@@ -8,6 +8,7 @@ import { IdeaFeedItem } from './renderers/IdeaFeedItem';
 import { KitFeedItem } from './renderers/KitFeedItem';
 import { ProductFeedItem } from './renderers/ProductFeedItem';
 import { QuestionFeedItem } from './renderers/QuestionFeedItem';
+import { NoveltyFeedItem } from './renderers/NoveltyFeedItem';
 import { TrendFeedItem } from './renderers/TrendFeedItem';
 
 /**
@@ -15,7 +16,7 @@ import { TrendFeedItem } from './renderers/TrendFeedItem';
  * conta. O tipo vive aqui, e não em cada renderizador, porque o registro precisa
  * da união completa para recusar um `kind` desconhecido sem quebrar a lista.
  */
-export type FeedItemKind = 'produto' | 'ideia' | 'kit' | 'tendencia' | 'pergunta' | 'bastidores' | 'conta' | 'fecho' | 'prazo';
+export type FeedItemKind = 'produto' | 'ideia' | 'kit' | 'tendencia' | 'pergunta' | 'bastidores' | 'conta' | 'fecho' | 'prazo' | 'novidade';
 
 export interface FeedQuestionItem {
   kind: 'pergunta';
@@ -58,6 +59,17 @@ export interface FeedKitItem {
   catalogHref?: string;
 }
 
+/** Z-287: bloco "chegou esta semana" ? ate seis pecas novas do catalogo; o item
+ * nao existe quando a semana nao trouxe nada (nunca "sem novidades"). */
+export interface FeedNoveltyItem {
+  kind: 'novidade';
+  id: string;
+  title: string;
+  summary: string;
+  products: CatalogProduct[];
+  href: string;
+  catalogHref?: string;
+}
 export interface FeedTrendItem {
   kind: 'tendencia';
   id: string;
@@ -129,7 +141,8 @@ export type FeedItem =
   | FeedBehindTheScenesItem
   | FeedAccountItem
   | FeedClosingItem
-  | FeedDeadlineItem;
+  | FeedDeadlineItem
+  | FeedNoveltyItem;
 
 export interface FeedRenderContext {
   index: number;
@@ -155,11 +168,12 @@ export const FEED_RENDERERS: Record<FeedItemKind, FeedRenderer> = {
   conta: AccountFeedItem,
   fecho: ClosingFeedItem,
   prazo: DeadlineFeedItem,
+  novidade: NoveltyFeedItem,
 };
 
 /**
  * O mapa de eventos do funil aceita três tipos (`produto`, `tendencia`,
- * `combinacao`); o feed tem nove. A tradução fica num lugar só para o
+ * `combinacao`); o feed tem dez. A tradução fica num lugar só para o
  * contrato de `feed_item_view`/`feed_item_save` não divergir do analytics.
  */
 const ANALYTICS_TYPE: Record<FeedItemKind, 'produto' | 'tendencia' | 'combinacao'> = {
@@ -172,6 +186,7 @@ const ANALYTICS_TYPE: Record<FeedItemKind, 'produto' | 'tendencia' | 'combinacao
   conta: 'combinacao',
   fecho: 'combinacao',
   prazo: 'tendencia',
+  novidade: 'produto',
 };
 
 export function feedAnalyticsType(kind: FeedItemKind) {
