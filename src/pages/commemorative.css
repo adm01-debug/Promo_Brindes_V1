@@ -136,6 +136,12 @@
 .saved-dates__content li > button:last-child { border: 0; border-left: 1px solid rgb(255 255 255 / 30%); color: var(--white); background: transparent; cursor: pointer; }
 .saved-dates__empty { display: flex; align-items:center; gap: 16px; min-height: 130px; padding: 25px; border: 2px dashed rgb(255 255 255 / 45%); border-radius: 18px; }
 .saved-dates__empty p { max-width: 480px; margin: 0; color: #edeaff; line-height: 1.6; }
+.saved-dates__bulk { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
+.saved-dates__bulk p { flex: 1 1 260px; margin: 0; color: #edeaff; font-size: .82rem; line-height: 1.5; }
+.saved-dates__bulk button { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid rgb(255 255 255 / 45%); border-radius: 12px; color: var(--white); background: transparent; font-size: .78rem; font-weight: 800; cursor: pointer; }
+.saved-dates__bulk button:hover { border-color: var(--acid); color: var(--acid); }
+.saved-dates__bulk button svg { width: 16px; height: 16px; }
+
 .saved-dates__error { padding: 12px; border: 1px solid #ffc9c0; background: rgb(89 18 18 / 35%); }
 .saved-dates__undo { display: flex; align-items:center; gap: 12px; margin-bottom: 12px; padding: 10px 13px; border: 1px solid rgb(255 255 255 / 45%); border-radius: 11px; background: rgb(0 0 0 / 18%); font-size: .72rem; }
 .saved-dates__undo button { min-height: 30px; border: 0; color: var(--acid); background: transparent; font: inherit; font-weight: 850; text-decoration: underline; cursor: pointer; }
