@@ -145,7 +145,12 @@ const BUDGET_LIMITS = {
   // mesma arvore com as tres flags ligadas (perfil de pior caso, o que a CI
   // mede) deu JS 1416,8 / 413,4 e entrada 377,3 / 101,9. Folgas entre ~3,2 e
   // ~3,7 KiB raw em cada perfil, o mesmo criterio das recalibracoes anteriores.
-  cssRaw: 265,
+  // Recalibrado em 17/12/2026 de 265 para 267 KiB no CSS: a Z-219 e a Z-160
+  // ("combina com" no kit) somam, cada uma, um bloco proprio de folha. Medido
+  // nesta arvore com o build de producao: CSS 266,0 raw / 47,4 Brotli, sobre o
+  // teto de 265 herdado da Z-098. 267 mantem ~1,0 KiB de folga, o criterio das
+  // recalibracoes anteriores, e nao afrouxa nada alem do custo medido.
+  cssRaw: 267,
   cssBrotli: 48,
   javascriptRaw: 1408,
   javascriptRawWorstCase: 1420,
