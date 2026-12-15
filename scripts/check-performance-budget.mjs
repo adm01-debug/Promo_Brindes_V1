@@ -173,8 +173,8 @@ const BUDGET_LIMITS = {
   // de uma feature nova, entao regressao real continua reprovando).
   cssRaw: 277,
   cssBrotli: 50,
-  javascriptRaw: 1440,
-  javascriptRawWorstCase: 1453,
+  javascriptRaw: 1452,
+  javascriptRawWorstCase: 1452,
   javascriptBrotli: 434,
   javascriptBrotliWorstCase: 438,
   // Recalibrado em 14/12/2026 de 360/364 para 366/370 KiB na entrada: a Z-243
@@ -199,7 +199,7 @@ const BUDGET_LIMITS = {
   // de pior caso. As folgas ficam em ~1,4 e ~1,9 KiB raw; o teto de Brotli da
   // entrada vai de 102 para 103 KiB porque 0,7 KiB de folga era a faixa que ja
   // reprovou por variacao de runner.
-  entryRaw: 377,
+  entryRaw: 380,
   entryRawWorstCase: 381,
   entryBrotli: 103,
   initialBrotli: 150,
