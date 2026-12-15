@@ -93,7 +93,9 @@ export function quantityBandFromScale(scale: string | undefined): IdeaQuantityBa
     case 'ate-50': return 'ate-50';
     case '51-200': return '51-200';
     case '201-500': return '201-500';
-    case '500-mais': return 'acima-2-mil';
+    // A escala do quiz é aberta ("500+"), então a faixa fechada seguinte
+    // (501 a 2 mil) é a que a contém — `acima-2-mil` excluiria 500 a 2 mil.
+    case '500-mais': return '501-2-mil';
     default: return 'a-definir';
   }
 }
