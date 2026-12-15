@@ -1,0 +1,26 @@
+{
+  "id": "hot-stamping",
+  "tipo": "tecnica",
+  "nome": "Hot stamping",
+  "resumo": "Folha metálica prensada a quente; dá acabamento dourado ou prateado em papel, papelão e couro sintético.",
+  "aplicacoes": [
+    "Caderno",
+    "Caixa",
+    "Agenda",
+    "Sacola"
+  ],
+  "materiaisCompativeis": [
+    "Papelao",
+    "Couro",
+    "Papel"
+  ],
+  "minimoUnidades": 50,
+  "prazoDiasUteis": {
+    "minimo": 7,
+    "maximo": 12
+  },
+  "fonte": {
+    "tipo": "conteudo",
+    "referencia": "Catalogo Promo - engraving_type Hot Stamping"
+  }
+}

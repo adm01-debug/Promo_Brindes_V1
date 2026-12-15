@@ -235,6 +235,24 @@ describe('HTML inicial das páginas estáticas', () => {
     expect(result.body).toContain(`https://promo-brindes-v1.vercel.app${IDEA_INDEX_PATH}`);
   });
 
+  // Z-270: `page` aceita `[a-z][a-zA-Z]*`, então `ideia-ia` era recusado pelo
+  // contrato e a tela respondia 404 em produção. O teste fixa o valor que
+  // sobrevive ao schema, para o rewrite não voltar a usar hífen.
+  it('publica a tela "Me dá uma ideia" com rewrite e título próprio (Z-270)', async () => {
+    vi.stubEnv('VITE_PUBLIC_URL', 'https://promo-brindes-v1.vercel.app');
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(appShell, { status: 200 })));
+    const config = JSON.parse(readFileSync(join(process.cwd(), 'vercel.json'), 'utf8')) as {
+      rewrites?: Array<{ source?: string; destination?: string }>;
+    };
+    expect(config.rewrites).toContainEqual({ source: '/ideia', destination: '/api/site-page?page=ideiaIa' });
+
+    const { result, response } = responseDouble();
+    await handler({ method: 'GET', query: { page: 'ideiaIa' } }, response);
+    expect(result.statusCode).toBe(200);
+    expect(result.body).toContain(`<title>${escapeHtml(`${publicPageMeta.ideia.title} | ${SITE_NAME}`)}</title>`);
+    expect(result.body).toContain(`https://promo-brindes-v1.vercel.app/ideia`);
+  });
+
   it('publica o mapa do site com rewrite, título próprio e trilha de dois níveis (N-068)', async () => {
     vi.stubEnv('VITE_PUBLIC_URL', 'https://promo-brindes-v1.vercel.app');
     vi.stubGlobal('fetch', vi.fn(async () => new Response(appShell, { status: 200 })));

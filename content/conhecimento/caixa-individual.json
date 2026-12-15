@@ -1,0 +1,15 @@
+{
+  "id": "caixa-individual",
+  "tipo": "caixa",
+  "nome": "Embalagem individual",
+  "resumo": "Cada peça vai na própria caixa: evita risco no transporte e permite entregar direto à pessoa.",
+  "aplicacoes": [
+    "Kits de boas-vindas",
+    "Eventos",
+    "Reconhecimento"
+  ],
+  "fonte": {
+    "tipo": "catalogo",
+    "referencia": "campo has_commercial_packaging do catalogo"
+  }
+}

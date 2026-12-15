@@ -17,6 +17,7 @@ import {
   type CampaignSelection,
 } from '../lib/campaignPresets';
 import { CAMPAIGN_NAME_LIMIT, campaignResult, cleanCampaignName } from '../lib/campaignResult';
+import { ideaPathFromCampaign } from '../lib/ideaCampaign';
 import { useCatalog } from '../lib/hooks';
 import { STORAGE_KEYS } from '../lib/storageKeys';
 import { previewItemsFromProducts } from '../lib/magazinePreview';
@@ -242,6 +243,15 @@ export default function QuizPage() {
               Ver produtos para esta campanha <ArrowRight aria-hidden />
             </button>
             <Link className="quiz-actions__secondary" to="/montar-kit">Montar um kit</Link>
+            {/* Z-273: o resultado já sabe público e escala, então a tela de
+                ideias abre com a faixa preenchida em vez de perguntar de novo. */}
+            <Link
+              className="quiz-actions__secondary"
+              to={ideaPathFromCampaign(state.selection, 'quiz')}
+              onClick={() => trackFunnelEvent('quiz_to_ideas', { result_count: result.skus.length })}
+            >
+              <Sparkles aria-hidden /> Quero caminhos de campanha
+            </Link>
             {persistentSharedSelectionsEnabled && products.data.products.length > 0 && (
               <button
                 type="button"

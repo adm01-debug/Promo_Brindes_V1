@@ -1,3 +1,5 @@
+import { buildIcs, type IcsEvent } from './ics';
+import { whatsappHandoffUrl } from './handoffLink';
 import { localDateInputValue } from './quoteCalendar';
 import { normalizeSearchText } from './search';
 
@@ -368,31 +370,56 @@ export function planningDate(occasion: DatedOccasion): Date {
   return date;
 }
 
-function escapeIcs(value: string): string {
-  return value.replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;');
-}
-
-function nextDateKey(date: Date): string {
-  const next = new Date(date);
-  next.setUTCDate(next.getUTCDate() + 1);
-  return toDateKey(next).replaceAll('-', '');
-}
-
-// RFC 5545 exige DTSTAMP (instante de geração, em UTC) em todo VEVENT.
-function icsTimestamp(date: Date): string {
-  return date.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-}
-
-export function occasionCalendarFile(occasion: DatedOccasion, pageUrl: string, planning = false, now = new Date()): string {
+function occasionEvent(occasion: DatedOccasion, pageUrl: string, planning: boolean): IcsEvent {
   const start = planning ? planningDate(occasion) : occasion.date;
-  const startKey = toDateKey(start).replaceAll('-', '');
   const title = planning ? `Começar planejamento — ${occasion.name}` : `${occasion.name} — campanha Promo Brindes`;
   const description = planning
     ? `Janela sugerida para iniciar a campanha de ${occasion.name}. Antecedência editorial: ${leadWeeksWindow(occasion)}. Orientação para planejar: prazo, personalização e disponibilidade são confirmados na proposta.`
     : `${occasion.concept} Veja ideias e prepare o briefing em ${pageUrl}`;
-  return [
-    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Promo Brindes//Agenda de conexoes//PT-BR', 'CALSCALE:GREGORIAN',
-    'BEGIN:VEVENT', `UID:${occasion.id}-${startKey}@promobrindes.com.br`, `DTSTAMP:${icsTimestamp(now)}`, `DTSTART;VALUE=DATE:${startKey}`, `DTEND;VALUE=DATE:${nextDateKey(start)}`,
-    `SUMMARY:${escapeIcs(title)}`, `DESCRIPTION:${escapeIcs(description)}`, `URL:${pageUrl}`, 'TRANSP:TRANSPARENT', 'END:VEVENT', 'END:VCALENDAR', '',
-  ].join('\r\n');
+  return {
+    uid: `${occasion.id}-${toDateKey(start)}@promobrindes.com.br`,
+    title,
+    date: toDateKey(start),
+    description,
+    url: pageUrl,
+  };
+}
+
+export function occasionCalendarFile(occasion: DatedOccasion, pageUrl: string, planning = false, now = new Date()): string {
+  return buildIcs({ events: [occasionEvent(occasion, pageUrl, planning)], name: 'Agenda de conexões | Promo Brindes', now });
+}
+
+/**
+ * Z-226: todas as datas salvas em um único arquivo de calendário, para quem quer o
+ * radar inteiro na agenda. A janela de planejamento entra como evento separado.
+ */
+export function savedOccasionsCalendarFile(occasions: DatedOccasion[], pageUrl: string, now = new Date()): string {
+  return buildIcs({
+    events: occasions.flatMap((occasion) => [occasionEvent(occasion, pageUrl, false), occasionEvent(occasion, pageUrl, true)]),
+    name: 'Minhas datas | Promo Brindes',
+    now,
+  });
+}
+
+/** Acima disso a mensagem vira parede no WhatsApp; o radar completo fica no link. */
+export const WHATSAPP_REMINDER_MAX_DATES = 10;
+
+/**
+ * Z-226: "me lembrar no WhatsApp" — mensagem para a pr00f3pria pessoa, nunca envio
+ * automático (D17/PF-52). Sem conta o texto vai igual; o link é o mesmo.
+ */
+export function whatsappReminderMessage(occasions: DatedOccasion[], pageUrl: string): string {
+  const linhas = occasions.slice(0, WHATSAPP_REMINDER_MAX_DATES).map((occasion) => {
+    const pedir = planningDate(occasion);
+    return `- ${occasion.name}: gesto em ${toDateKey(occasion.date)}, pedir até ${toDateKey(pedir)} (${leadWeeksWindow(occasion)})`;
+  });
+  const restantes = occasions.length - linhas.length;
+  const corpo = ['Agenda de conexões | Promo Brindes', pageUrl, '', ...linhas];
+  if (restantes > 0) corpo.push(`- e mais ${restantes} ${restantes === 1 ? 'data salva' : 'datas salvas'} no radar`);
+  corpo.push('', LEAD_WEEKS_DISCLAIMER);
+  return corpo.join('\n');
+}
+
+export function whatsappReminderUrl(occasions: DatedOccasion[], pageUrl: string): string {
+  return whatsappHandoffUrl(whatsappReminderMessage(occasions, pageUrl));
 }

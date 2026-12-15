@@ -67,6 +67,7 @@ Os registros `legacy` abaixo preservam ferramentas anteriores e seus chamadores;
 | --------------------------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------ |
 | `scripts/_lib/supabaseDbQuery.mjs`            | `node scripts/_lib/supabaseDbQuery.mjs`              | Helper importado por `scripts/generate-database-dictionary.mjs:4` e `scripts/generate-database-schema-doc.mjs:4`; teste em `tests/supabase-db-query.node.mjs` (`npm run test:supabase-db-query`). |
 | `scripts/ai-context/cenarios.mjs`             | `node scripts/ai-context/cenarios.mjs`               | .github/workflows/contexto.yml                                                       |
+| `scripts/build-knowledge.mjs`                 | `node scripts/build-knowledge.mjs --check`           | package.json:scripts (`build`, `content:check`, `content:knowledge`); gera o índice lido por `api/_lib/knowledgeIndex.ts` |
 | `scripts/ai-context/gerar.mjs`                | `node scripts/ai-context/gerar.mjs`                  | package.json:scripts, .github/workflows/contexto.yml                                 |
 | `scripts/ai-context/gerar.unit.mjs`           | `node --test scripts/ai-context/gerar.unit.mjs`      | package.json:scripts, .github/workflows/contexto.yml                                 |
 | `scripts/check-catalog-public-contract.mjs`   | `node scripts/check-catalog-public-contract.mjs`     | package.json:scripts, .github/workflows/catalog-contract.yml                         |

@@ -157,6 +157,7 @@ export interface FunnelEventMap {
   quiz_finish: { posicao_faixa: PositionBand };
   quiz_share: { mode: ShareMode };
   quiz_to_catalog: { result_count: number };
+  quiz_to_ideas: { result_count: number };
   swipe_start: { origem: ExperienceOrigin };
   swipe_card: { direcao: SwipeCardDirection; posicao_faixa: PositionBand };
   swipe_finish: { posicao_faixa: PositionBand };
@@ -283,6 +284,7 @@ export const ALLOWED_PROPERTIES: { [Name in FunnelEventName]: ReadonlyArray<keyo
   quiz_finish: ['posicao_faixa'],
   quiz_share: ['mode'],
   quiz_to_catalog: ['result_count'],
+  quiz_to_ideas: ['result_count'],
   swipe_start: ['origem'],
   swipe_card: ['direcao', 'posicao_faixa'],
   swipe_finish: ['posicao_faixa'],
@@ -346,7 +348,7 @@ const PUBLIC_ANALYTICS_PATHS = new Set([
   '/', '/catalogo', '/catalogos', '/montar-kit', '/datas-comemorativas', '/orcamento',
   '/selecoes/compartilhada', '/ideias', '/sobre', '/contato', '/privacidade', '/mapa-do-site',
   // Z-283: a pagina de tendencias e publica e tem endereco proprio no painel.
-  '/tendencias', '/quiz', '/escolher',
+  '/tendencias', '/quiz', '/escolher', '/ideia',
   '/entrar', '/auth/confirm', '/definir-senha', '/minha-conta', '/feed',
 ]);
 
@@ -453,7 +455,7 @@ export function shouldTrackFeedItemView(position: number, sessionSelected: boole
  */
 export const Z_FUNNEL_EVENTS = [
   'feed_item_view', 'feed_item_save', 'feed_item_share',
-  'quiz_start', 'quiz_step', 'quiz_finish', 'quiz_share', 'quiz_to_catalog',
+  'quiz_start', 'quiz_step', 'quiz_finish', 'quiz_share', 'quiz_to_catalog', 'quiz_to_ideas',
   'swipe_start', 'swipe_card', 'swipe_finish', 'swipe_share', 'swipe_campaign_link',
   'duel_open', 'duel_decide',
   'product_video_play',
