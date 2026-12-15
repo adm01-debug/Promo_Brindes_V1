@@ -143,6 +143,32 @@ describe('QuoteDrawer', () => {
     expect(screen.getByRole('link', { name: 'descobridor de campanhas' })).toHaveAttribute('href', '/#ache-pelo-briefing');
   });
 
+  it('abre o WhatsApp com campanha, briefing, itens e link da selecao (Z-219)', () => {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      items: [{
+        key: '11111111-1111-4111-8111-111111111111::sem-cor',
+        productId: '11111111-1111-4111-8111-111111111111', slug: 'mochila', name: 'Mochila', sku: 'MO-42',
+        imageUrl: '/images/product-placeholder.svg', minQuantity: 50, quantity: 100,
+      }],
+      campaign: { moment: 'onboarding', audience: 'colaboradores', source: 'finder' },
+      selectionTitle: 'Boas-vindas do time',
+    }));
+
+    render(<MemoryRouter><QuoteCartProvider><DrawerHarness /></QuoteCartProvider></MemoryRouter>);
+
+    const link = screen.getByRole('link', { name: /Abrir WhatsApp com este contexto/ });
+    const mensagem = decodeURIComponent((link.getAttribute('href') || '').split('text=')[1] || '');
+    expect(mensagem).toContain('Campanha: Boas-vindas do time');
+    expect(mensagem).toContain('Briefing: Onboarding · Colaboradores');
+    expect(mensagem).toContain('100× Mochila (MO-42)');
+    expect(mensagem).toContain('/selecoes/compartilhada?s=');
+    expect(mensagem).not.toContain('amostra');
+
+    fireEvent.click(screen.getByLabelText('Quero avaliar uma amostra'));
+    const comAmostra = decodeURIComponent((screen.getByRole('link', { name: /Abrir WhatsApp com este contexto/ }).getAttribute('href') || '').split('text=')[1] || '');
+    expect(comAmostra).toContain('Quero avaliar uma amostra');
+  });
+
   it('nao mostra briefing quando a selecao nao veio de uma campanha', () => {
     render(<MemoryRouter><QuoteCartProvider><DrawerHarness /></QuoteCartProvider></MemoryRouter>);
     expect(screen.queryByRole('group', { name: 'Briefing da campanha' })).not.toBeInTheDocument();
