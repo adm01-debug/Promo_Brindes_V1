@@ -8,7 +8,7 @@
  */
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { createIdeasHandler, IDEA_CLOSED_MESSAGE, IDEA_DAILY_LIMIT, ideaRequestSchema } from '../../api/ideas.js';
+import { createIdeasHandler, IDEA_CLOSED_MESSAGE, IDEA_DAILY_LIMIT, ideaRequestSchema, type IdeaDeps } from '../../api/ideas.js';
 import type { ApiRequest, ApiResponse } from '../../api/_lib/apiTypes.js';
 import { ApiError } from '../../api/_lib/apiError.js';
 import type { AiConfig } from '../../api/_lib/aiProvider.js';
@@ -212,7 +212,7 @@ describe('POST /api/ideas', () => {
     const { result, response } = responseDouble();
     // Sem SKU do catálogo o código descarta a saída do modelo e monta o
     // caminho só com dados do catálogo; o tipo aqui é o do transporte falso.
-    const askModel = (async () => ({
+    const askModel = vi.fn(async () => ({
       caminhos: modelOutput(3).caminhos.map((path) => ({ ...path, skus: ['SKU-INVENTADO-999'] })),
     })) as unknown as IdeaDeps['askModel'];
     await handlerWith({ askModel })(request(BODY), response);

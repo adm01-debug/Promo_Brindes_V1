@@ -26,6 +26,8 @@ import {
 export interface IdeaCandidate {
   readonly sku: string;
   readonly nome: string;
+  /** Z-270: link da ficha do produto no site; nulo quando a view não trouxe slug. */
+  readonly slug?: string | null;
   readonly materiais: readonly string[];
   readonly tecnica: string | null;
 }

@@ -41,12 +41,23 @@ export const ideaModelSchema = z.object({
 
 export type IdeaModelOutput = z.infer<typeof ideaModelSchema>;
 
+export interface IdeaPathSku {
+  readonly sku: string;
+  readonly nome: string;
+  readonly slug: string | null;
+}
+
 export interface IdeaPath {
   readonly nome: string;
   readonly ideia: string;
   readonly mecanica: string;
   readonly tecnica: { readonly id: string; readonly nome: string } | null;
   readonly skus: readonly string[];
+  /**
+   * Z-270: nome e link de cada SKU, para o cartão da tela abrir a ficha.
+   * Sempre do catálogo — o modelo não fornece nome nem slug.
+   */
+  readonly itens: readonly IdeaPathSku[];
   readonly minimoUnidades: number | null;
   readonly prazoDiasUteis: { readonly minimo: number; readonly maximo: number } | null;
   readonly reuniao: string;
@@ -85,15 +96,15 @@ function techniqueOf(model: IdeaModelOutput['caminhos'][number], knowledge: read
   return entry ? { entry, value: { id: entry.id, nome: entry.nome } } : null;
 }
 
-function pickSkus(raw: readonly string[], candidates: readonly IdeaCandidate[], catalogSkus: ReadonlySet<string>): string[] {
+function pickSkus(raw: readonly string[], candidates: readonly IdeaCandidate[], catalogSkus: ReadonlySet<string>): IdeaPathSku[] {
   const allowed = new Map(candidates.map((item) => [item.sku, item]));
-  const picked: string[] = [];
+  const picked: IdeaPathSku[] = [];
   for (const sku of raw) {
     const normalized = sku.trim().toUpperCase();
     const candidate = allowed.get(normalized) ?? allowed.get(sku.trim());
-    if (!candidate || picked.includes(candidate.sku)) continue;
+    if (!candidate || picked.some((item) => item.sku === candidate.sku)) continue;
     if (!catalogSkus.has(candidate.sku)) continue;
-    picked.push(candidate.sku);
+    picked.push({ sku: candidate.sku, nome: candidate.nome, slug: candidate.slug ?? null });
     if (picked.length === IDEA_SKUS_PER_PATH) break;
   }
   return picked;
@@ -106,8 +117,8 @@ export function composeIdeaPaths(input: ComposeInput): IdeaResult {
   const caminhos: IdeaPath[] = [];
   for (const raw of input.model.caminhos) {
     if (caminhos.length === IDEA_PATHS) break;
-    const skus = pickSkus(raw.skus, input.candidates, input.catalogSkus);
-    if (!skus.length) continue;
+    const itens = pickSkus(raw.skus, input.candidates, input.catalogSkus);
+    if (!itens.length) continue;
     const tecnica = techniqueOf(raw, input.knowledge);
     const findings = guardIdeaText([raw.nome, raw.ideia, raw.mecanica, raw.reuniao].join(' '), { numbers, companies: input.companies });
     const clean = (text: string) => stripGuarded(text, findings.filter((finding) => text.includes(finding.trecho)));
@@ -123,7 +134,8 @@ export function composeIdeaPaths(input: ComposeInput): IdeaResult {
       ideia: clean(raw.ideia),
       mecanica: clean(raw.mecanica),
       tecnica: tecnica?.value ?? null,
-      skus,
+      skus: itens.map((item) => item.sku),
+      itens,
       minimoUnidades: tecnica?.entry.minimoUnidades ?? null,
       prazoDiasUteis: tecnica?.entry.prazoDiasUteis ?? null,
       reuniao: clean(raw.reuniao),
@@ -166,6 +178,7 @@ export function fallbackPaths(
       mecanica: '',
       tecnica: tecnica ? { id: tecnica.id, nome: tecnica.nome } : null,
       skus: slice.map((item) => item.sku),
+      itens: slice.map((item) => ({ sku: item.sku, nome: item.nome, slug: item.slug ?? null })),
       minimoUnidades: tecnica?.minimoUnidades ?? null,
       prazoDiasUteis: tecnica?.prazoDiasUteis ?? null,
       reuniao: '',

@@ -83,6 +83,7 @@ export function ideaCandidatesFromRows(rows: readonly IdeaCatalogRow[], quantida
     candidates.push({
       sku,
       nome: row.name.trim(),
+      slug: typeof row.slug === 'string' && row.slug.trim() ? row.slug.trim() : null,
       materiais: materialList(row.materials),
       // A view pública não expõe `engraving_type`: a técnica vem da ficha pelo material.
       tecnica: null,
