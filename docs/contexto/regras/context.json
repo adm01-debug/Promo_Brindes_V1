@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "8bd89129eec61e0dc458b6ab99a53a3b8a3cb3c1",
+  "sha": "4a9f5ac7671297c4104437ddf413f18ac3d486e6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-15 07:44 UTC",
+  "generated_at": "2026-12-15 09:45 UTC",
   "files_total": 1338,
   "code_files": 970,
   "code_lines": 145155,
@@ -69422,10 +69422,20 @@
   }
  },
  "git": {
-  "sha": "8bd89129eec61e0dc458b6ab99a53a3b8a3cb3c1",
+  "sha": "4a9f5ac7671297c4104437ddf413f18ac3d486e6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "4a9f5ac",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "chore(plano-z): marcar etapas da revista ja entregues (Z-189, Z-192, Z-196, Z-199) (#662)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/plano-z/04-blocos-G-H.md"
+    ]
+   },
    {
     "sha": "8bd8912",
     "date": "2026-12-15",
@@ -70115,22 +70125,12 @@
      "tests/ui/foco-em-resultados.test.ts",
      "tests/validate-product-content-curados.node.mjs"
     ]
-   },
-   {
-    "sha": "bbe7ded",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix: raiz sai do artefato estático para a home ser servida pela função (#599)",
-    "files": [
-     "scripts/verify-vercel-artifact.mjs",
-     "tests/scripts/verify-vercel-artifact.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    21
+    22
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -70141,16 +70141,16 @@
     13
    ],
    [
+    "docs/plano-z/04-blocos-G-H.md",
+    8
+   ],
+   [
     "src/components/QuoteDrawer.tsx",
     8
    ],
    [
     "docs/plano-z/02-blocos-C-D.md",
     8
-   ],
-   [
-    "docs/plano-z/04-blocos-G-H.md",
-    7
    ],
    [
     "src/styles.css",

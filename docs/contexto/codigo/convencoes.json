@@ -53,11 +53,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(plano-z): marcar etapas da revista ja entregues (Z-189, Z-192, Z-196, Z-199) (#662)",
    "feat(z219): conversa no WhatsApp leva o contexto da selecao (Z-219) (#675)",
    "feat(z181): kit_template_pick quando a estrutura do kit muda (#665)",
    "feat(z098): link de retorno pelo WhatsApp com capa assinada (#679)",
-   "chore(plano-z): marca oito etapas ja entregues e registra a evidencia (#678)",
-   "feat(z255): secao vazia de revistas sugere o proximo passo (#676)"
+   "chore(plano-z): marca oito etapas ja entregues e registra a evidencia (#678)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8bd89129eec61e0dc458b6ab99a53a3b8a3cb3c1",
+  "commit": "4a9f5ac7671297c4104437ddf413f18ac3d486e6",
   "branch": "main",
-  "data_commit": "2026-12-15T07:28:19Z",
+  "data_commit": "2026-12-15T08:39:46Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "4a9f5ac",
+    "data": "2026-12-15",
+    "assunto": "chore(plano-z): marcar etapas da revista ja entregues (Z-189, Z-192, Z-196, Z-199) (#662)"
+   },
    {
     "sha": "8bd8912",
     "data": "2026-12-15",
@@ -126,18 +131,13 @@
     "sha": "9633da8",
     "data": "2026-12-13",
     "assunto": "chore(security): busca literal no teste de origem unica fecha dois achados do CodeQL (#616)"
-   },
-   {
-    "sha": "238e260",
-    "data": "2026-12-13",
-    "assunto": "feat(feed): trem das etapas Z-071 a Z-080 validado em conjunto (#617)"
    }
   ],
   "arquivos_mudados_7d": 579,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 141
+    "mudancas": 142
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/pages/QuotePage.tsx",
-    "mudancas": 35
+    "mudancas": 34
    },
    {
     "pasta": "tests/api/contracts",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 141
+    "mudancas": 142
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "src/pages/QuotePage.tsx",
-    "mudancas": 35
+    "mudancas": 34
    },
    {
     "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
