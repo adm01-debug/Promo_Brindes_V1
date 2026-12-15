@@ -150,7 +150,7 @@ describe('QuoteDrawer', () => {
         productId: '11111111-1111-4111-8111-111111111111', slug: 'mochila', name: 'Mochila', sku: 'MO-42',
         imageUrl: '/images/product-placeholder.svg', minQuantity: 50, quantity: 100,
       }],
-      campaign: { moment: 'onboarding', audience: 'colaboradores' },
+      campaign: { moment: 'onboarding', audience: 'colaboradores', source: 'finder' },
       selectionTitle: 'Boas-vindas do time',
     }));
 

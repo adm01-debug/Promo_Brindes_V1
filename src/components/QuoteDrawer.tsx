@@ -40,6 +40,12 @@ export function QuoteDrawer() {
   // abertura em vez de abandonar a página — sem entrada extra no histórico.
   const selectionInUrl = searchParams.get('selecao') === '1';
   const drawerOpen = cart.drawerOpen || selectionInUrl;
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const clearTriggerRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const [confirmClear, setConfirmClear] = useState(false);
+  // Z-219: chip opcional de amostra; entra no texto, nunca como promessa.
+  const [sampleRequest, setSampleRequest] = useState(false);
   // Z-219: a conversa no WhatsApp leva so o que a pessoa preencheu aqui — nome
   // da campanha, briefing, itens e o link efemero das referencias.
   const whatsappHref = useMemo(() => buildSelectionWhatsAppHref({
@@ -49,10 +55,6 @@ export function QuoteDrawer() {
     selectionUrl: sharedSelectionUrl(cart.items),
     sample: sampleRequest,
   }), [campaignLabels, cart.items, cart.selectionTitle, sampleRequest]);
-  const closeRef = useRef<HTMLButtonElement>(null);
-  const clearTriggerRef = useRef<HTMLButtonElement>(null);
-  const dialogRef = useRef<HTMLDivElement>(null);
-  const [confirmClear, setConfirmClear] = useState(false);
   // N-041: o manipulador de teclado lê a confirmação por referência. Antes ela
   // era dependência do efeito do painel, e abrir/fechar a confirmação refazia
   // trava de rolagem e devolução de foco do painel inteiro.
@@ -61,8 +63,6 @@ export function QuoteDrawer() {
   const [shareState, setShareState] = useState<'idle' | 'preparing' | 'copied' | 'shared' | 'limited' | 'error'>('idle');
   const [managedShareTokens, setManagedShareTokens] = useState<string[]>(managedSharedSelectionTokens);
   const [quantityDrafts, setQuantityDrafts] = useState<Record<string, string>>({});
-  // Z-219: chip opcional de amostra; entra no texto, nunca como promessa.
-  const [sampleRequest, setSampleRequest] = useState(false);
   const [quantityNotices, setQuantityNotices] = useState<Record<string, string>>({});
   // Z-193: previa da revista dentro da gaveta, com o modelo ja escolhido pelo
   // visitante lembrado no navegador; "Ver como revista" so existe quando o link

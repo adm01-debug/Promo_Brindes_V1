@@ -77,8 +77,7 @@ export function buildSelectionWhatsAppMessage(context: SelectionWhatsAppContext)
 
   if (context.sample) linhas.push('Quero avaliar uma amostra antes de fechar o pedido.');
 
-  const mensagem = linhas.join('
-');
+  const mensagem = linhas.join('\n');
   if (mensagem.length <= SELECTION_WHATSAPP_MAX_LENGTH) return mensagem;
   return `${mensagem.slice(0, SELECTION_WHATSAPP_MAX_LENGTH - 1).trimEnd()}…`;
 }
