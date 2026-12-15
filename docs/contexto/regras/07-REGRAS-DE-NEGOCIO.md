@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `920c2d2dde` · branch `main` · 2026-12-15 17:57 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c2e5b2a3eb` · branch `main` · 2026-12-15 19:40 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -916,7 +916,7 @@ Transições declaradas no banco — linhas que as migrations inserem em tabela 
 | QuoteResponseChannel | whatsapp \| email \| telefone \| sem-preferencia | `src/types.ts` |
 | QuoteBrandAssetStatus | logo-pronto \| identidade-em-criacao \| preciso-de-ajuda | `src/types.ts` |
 | QuoteDeadlineFlexibility | flexivel \| data-fixa | `src/types.ts` |
-| FeedItemKind | produto \| ideia \| kit \| tendencia \| pergunta \| bastidores \| conta \| fecho \| prazo | `src/components/feed/feedItems.ts` |
+| FeedItemKind | produto \| ideia \| kit \| tendencia \| pergunta \| bastidores \| conta \| fecho \| prazo \| novidade | `src/components/feed/feedItems.ts` |
 | SwipeDirection | save \| discard \| open | `src/components/gesture/useSwipeCard.ts` |
 | SwipeCardLayer | top \| middle \| bottom | `src/components/swipe/SwipeCard.tsx` |
 | NavigationSurface | header \| mobile_menu \| footer \| floating \| breadcrumb \| back \| back_to_results | `src/lib/analytics.ts` |
@@ -1587,6 +1587,9 @@ _nenhum item encontrado_
 | `MAGAZINE_LINK_ITEMS_MAX` | `8` | `src/lib/magazines.ts` |
 | `QUOTE_PAGE_LABEL` | `'Briefing do orçamento'` | `src/lib/navigation.ts` |
 | `CUSTOMER_AREA_LABEL` | `'Meus orçamentos'` | `src/lib/navigation.ts` |
+| `WEEK_NOVELTY_DAYS` | `7` | `src/lib/novelties.ts` |
+| `NOVELTY_FEED_LIMIT` | `6` | `src/lib/novelties.ts` |
+| `MS_PER_DAY` | `86_400_000` | `src/lib/novelties.ts` |
 | `NOVELTY_WINDOW_DAYS` | `30` | `src/lib/productBadges.ts` |
 | `MS_PER_DAY` | `86_400_000` | `src/lib/productBadges.ts` |
 | `PAGE_WIDTH` | `595.28` | `src/lib/productPack.ts` |
@@ -2062,7 +2065,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (4780 testes em 459 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4791 testes em 461 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2221,6 +2224,7 @@ _nenhum item encontrado_
 | `src/lib/catalogLibrary.test.ts` | 9 | biblioteca de catálogos · combina tema e busca sem depender de acentos · não inventa resultados quando os termos não aparecem juntos · usa o nome atual em links novos e mantém links antigos da coleção … |
 | `src/lib/feedClassic.test.ts` | 9 | versao classica no celular (Z-080) · a janela da escolha e de 7 dias · ?classico=1 liga e ?classico=0 desliga; sem o parametro nada decide · grava a escolha e le de volta dentro dos 7 dias … |
 | `src/lib/magazinePages.test.ts` | 9 | paginateMagazine (Z-187/Z-189, G07) · capricha a revista com um Ãºnico item · dois itens cabem numa folha do modelo editorial · sete itens viram duas folhas com cinco e dois … |
+| `src/lib/novelties.test.ts` | 9 | recentNovelties (Z-287) · a janela e a da semana, nao a dos 30 dias da badge · pega o limite exato da janela e recusa o instante seguinte · ordena da mais nova para a mais antiga e para em seis … |
 | `src/lib/searchIntent.test.ts` | 9 | buildIntentSuggestions (Z-063) · traduz o pedido falado no recorte de campanha · encontra o publico pelo nome · mantem codigo de produto como codigo e ignora texto curto … |
 | `src/pages/SetPasswordPage.test.tsx` | 9 | link vencido devolve a pessoa ao acesso com o motivo (N-012) · nova senha com erro por campo (N-148) · mostra a regra de tamanho só depois que a pessoa sai do campo · separa senhas diferentes da regra de tamanho … |
 | `src/pages/SharedSelectionPage.test.tsx` | 9 | SharedSelectionPage telemetria · registra a abertura do link compartilhado com a contagem de itens · nao registra a abertura quando a consulta falha · link expirado oferece o catálogo, sem repetir e sem copiar … |
@@ -2365,8 +2369,7 @@ _nenhum item encontrado_
 | `tests/ui/reenvio-acesso.test.tsx` | 5 | E-156: bloco de reenvio do acesso por e-mail · mostra o bloco, o destino e a contagem depois do primeiro envio · leva o foco para o campo de código · libera o reenvio quando a contagem termina e pede outro e-mail … |
 | `e2e/backoffice.spec.ts` | 4 | sem sessão, o back-office manda para o login guardando o endereço de volta · conta autenticada que não é operadora vê acesso restrito, sem a fila · N-017: voltar do navegador fecha o pedido aberto e avançar reabre · D30: os botões da fila têm a altura do design, não a do navegador |
 | `e2e/desktop-inalterado.spec.ts` | 4 | desktop inalterado (Z-078) · / continua sendo a home classica, sem feed · /catalogo mantem a grade com paginacao numerada · /produto/<slug> mantem a selecao com o botao de adicionar |
-| `e2e/feed-viewports.mobile.spec.ts` | 4 | feed na matriz de telas (Z-077) · feed em ${tela.nome}: barra inferior encostada no fundo e conteudo sem corte · a barra inferior do feed reserva a safe-area no motor Safari · a barra inferior cabe em 320px sem quebrar as acoes |
-| … +159 linhas — lista completa em `context.json` | | |
+| … +161 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -2529,6 +2532,7 @@ _nenhum item encontrado_
 | <data limite>". Só existe enquanto a próxima data comemorativa está a menos | `src/components/feed/feedItems.ts` |
 | * dia/mês da data-limite sugerida */ | `src/components/feed/feedItems.ts` |
 | Z-056/Q03: com a próxima data comemorativa a menos de 60 dias, o prazo | `src/components/feed/useFeedSource.ts` |
+| conta e do prazo, com ate seis pecas novas; sem novidade o bloco some. | `src/components/feed/useFeedSource.ts` |
 | * Z-056/Q03: item automático de prazo. Não vende urgência: diz a data, a | `src/components/feed/renderers/DeadlineFeedItem.tsx` |
 | data-limite editorial e deixa a decisão com quem está montando a ação. | `src/components/feed/renderers/DeadlineFeedItem.tsx` |
 | — no desktop, um deslize de touchpad não pode salvar produto sem querer (X16). | `src/components/gesture/useSwipeCard.ts` |
@@ -2689,5 +2693,4 @@ _nenhum item encontrado_
 | E-034: o campo recusado pelo servidor ganha o mesmo destaque da validação local. | `src/pages/QuotePage.tsx` |
 | CA 040: descartar o contexto nao pode depender de abrir o editor. */} | `src/pages/QuotePage.tsx` |
 | Estas linhas espelham apenas o estado devolvido pela API; não | `src/pages/QuoteSentPage.tsx` |
-| * N-148: cada regra com o seu próprio recado, em vez de um erro só para tudo. */ | `src/pages/SetPasswordPage.tsx` |
-| … +8 linhas — lista completa em `context.json` | |
+| … +9 linhas — lista completa em `context.json` | |

@@ -1,16 +1,16 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 410,
- "arestas": 1180,
+ "nos": 412,
+ "arestas": 1187,
  "hubs": [
   {
    "arquivo": "src/types.ts",
-   "importado_por": 111
+   "importado_por": 113
   },
   {
    "arquivo": "src/lib/analytics.ts",
-   "importado_por": 68
+   "importado_por": 69
   },
   {
    "arquivo": "src/components/Seo.tsx",
@@ -30,7 +30,7 @@
   },
   {
    "arquivo": "src/components/feed/feedItems.ts",
-   "importado_por": 23
+   "importado_por": 25
   },
   {
    "arquivo": "src/context/customerAuth.ts",
@@ -38,7 +38,7 @@
   },
   {
    "arquivo": "src/lib/sharedSelection.ts",
-   "importado_por": 21
+   "importado_por": 22
   },
   {
    "arquivo": "api/_lib/observability.ts",
@@ -101,6 +101,10 @@
    "importado_por": 13
   },
   {
+   "arquivo": "src/lib/siteFeatureFlags.ts",
+   "importado_por": 13
+  },
+  {
    "arquivo": "src/lib/siteOrigin.ts",
    "importado_por": 13
   },
@@ -118,10 +122,6 @@
   },
   {
    "arquivo": "src/lib/overlayDismiss.ts",
-   "importado_por": 12
-  },
-  {
-   "arquivo": "src/lib/siteFeatureFlags.ts",
    "importado_por": 12
   },
   {
@@ -169,7 +169,7 @@
   "total": 4,
   "maiores": [
    {
-    "tamanho": 10,
+    "tamanho": 12,
     "arquivos": [
      "src/components/feed/feedItems.ts",
      "src/components/feed/renderers/AccountFeedItem.tsx",
@@ -178,9 +178,11 @@
      "src/components/feed/renderers/DeadlineFeedItem.tsx",
      "src/components/feed/renderers/IdeaFeedItem.tsx",
      "src/components/feed/renderers/KitFeedItem.tsx",
+     "src/components/feed/renderers/NoveltyFeedItem.tsx",
      "src/components/feed/renderers/ProductFeedItem.tsx",
      "src/components/feed/renderers/QuestionFeedItem.tsx",
-     "src/components/feed/renderers/TrendFeedItem.tsx"
+     "src/components/feed/renderers/TrendFeedItem.tsx",
+     "src/lib/novelties.ts"
     ]
    },
    {

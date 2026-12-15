@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 108,
+ "total": 109,
  "orfaos": 0,
  "nomes_duplicados": {},
  "componentes": [
@@ -493,6 +493,20 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/feed/renderers/NoveltyFeedItem.tsx",
+   "exports": [
+    "NoveltyFeedItem"
+   ],
+   "export_default": null,
+   "linhas": 43,
+   "dominio": "components/feed",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/feed/renderers/ProductFeedItem.tsx",
    "exports": [
     "ProductFeedItem"
@@ -726,7 +740,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "orfao": false
   },
   {

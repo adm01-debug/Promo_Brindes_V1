@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "920c2d2ddeaf674ce7ab9bc72e256139fdf234f5",
+  "sha": "c2e5b2a3ebf969e7e79ec1d05d4ff672977a68be",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-15 17:57 UTC",
-  "files_total": 1384,
-  "code_files": 998,
-  "code_lines": 148694,
+  "generated_at": "2026-12-15 19:40 UTC",
+  "files_total": 1388,
+  "code_files": 1002,
+  "code_lines": 148913,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "053d4ad833e688ee",
+ "facts_hash": "68296668e9904787",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -366,8 +366,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 496,
-   ".tsx": 231,
+   ".ts": 498,
+   ".tsx": 233,
    ".sql": 164,
    ".mjs": 98,
    ".py": 8,
@@ -10994,7 +10994,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 73
+    "deps_count": 75
    },
    {
     "path": "/ideia",
@@ -11118,7 +11118,7 @@
      "delete_my_briefing_asset",
      "list_my_briefing_assets"
     ],
-    "deps_count": 76
+    "deps_count": 77
    },
    {
     "path": "/orcamento/enviado/:protocol",
@@ -11595,7 +11595,7 @@
     "file": ".github/workflows/stale-branches.yml"
    }
   ],
-  "components_count": 146,
+  "components_count": 147,
   "hooks": [
    {
     "name": "useFeedPosition",
@@ -12142,7 +12142,7 @@
   {
    "module": "scripts",
    "files": 60,
-   "lines": 25979,
+   "lines": 25976,
    "tables": [
     "a",
     "contacts",
@@ -12487,8 +12487,8 @@
   },
   {
    "module": "src",
-   "files": 4,
-   "lines": 472,
+   "files": 5,
+   "lines": 502,
    "tables": [],
    "exports": [
     "App.tsx: RouteFallback, App",
@@ -12498,11 +12498,13 @@
     "vite-env.d.ts: / <reference types=\"vite/client\" />"
    ],
    "deps": [
+    "@testing-library/react",
     "@vercel/analytics",
     "@vercel/speed-insights",
     "react",
     "react-dom",
-    "react-router-dom"
+    "react-router-dom",
+    "vitest"
    ],
    "imports_modules": [
     "shared",
@@ -12510,19 +12512,21 @@
     "src/components",
     "src/context",
     "src/lib",
+    "src/pages",
     "src/styles.css"
    ],
    "file_list": [
     "src/App.tsx",
     "src/main.tsx",
+    "src/repZ287.test.tsx",
     "src/types.ts",
     "src/vite-env.d.ts"
    ]
   },
   {
    "module": "src/components",
-   "files": 136,
-   "lines": 13841,
+   "files": 137,
+   "lines": 13905,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -12720,8 +12724,8 @@
   },
   {
    "module": "src/lib",
-   "files": 252,
-   "lines": 24249,
+   "files": 254,
+   "lines": 24377,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, OverlayCloseVia, LoadSurface, LoadFailureReason",
@@ -14522,7 +14526,7 @@
    {
     "file": "src/components/feed/feedItems.ts",
     "name": "FeedItemKind",
-    "values": "produto | ideia | kit | tendencia | pergunta | bastidores | conta | fecho | prazo"
+    "values": "produto | ideia | kit | tendencia | pergunta | bastidores | conta | fecho | prazo | novidade"
    },
    {
     "file": "src/components/gesture/useSwipeCard.ts",
@@ -16815,6 +16819,10 @@
    {
     "file": "src/components/feed/useFeedSource.ts",
     "text": "Z-056/Q03: com a próxima data comemorativa a menos de 60 dias, o prazo"
+   },
+   {
+    "file": "src/components/feed/useFeedSource.ts",
+    "text": "conta e do prazo, com ate seis pecas novas; sem novidade o bloco some."
    },
    {
     "file": "src/components/feed/renderers/DeadlineFeedItem.tsx",
@@ -19775,6 +19783,21 @@
     "file": "src/lib/navigation.ts",
     "name": "CUSTOMER_AREA_LABEL",
     "value": "'Meus orçamentos'"
+   },
+   {
+    "file": "src/lib/novelties.ts",
+    "name": "WEEK_NOVELTY_DAYS",
+    "value": "7"
+   },
+   {
+    "file": "src/lib/novelties.ts",
+    "name": "NOVELTY_FEED_LIMIT",
+    "value": "6"
+   },
+   {
+    "file": "src/lib/novelties.ts",
+    "name": "MS_PER_DAY",
+    "value": "86_400_000"
    },
    {
     "file": "src/lib/productBadges.ts",
@@ -28665,6 +28688,14 @@
     "name": "fixture: cada pedido do titular tem a copia por WhatsApp enfileirada"
    },
    {
+    "file": "src/repZ287.test.tsx",
+    "name": "repro"
+   },
+   {
+    "file": "src/repZ287.test.tsx",
+    "name": "conta paginas"
+   },
+   {
     "file": "src/components/AppErrorBoundary.test.tsx",
     "name": "padrao de manutencao do erro de interface (CA 089)"
    },
@@ -32479,6 +32510,42 @@
    {
     "file": "src/lib/magazinePreview.test.ts",
     "name": "aceita a quantidade que a página escolher"
+   },
+   {
+    "file": "src/lib/novelties.test.ts",
+    "name": "recentNovelties (Z-287)"
+   },
+   {
+    "file": "src/lib/novelties.test.ts",
+    "name": "a janela e a da semana, nao a dos 30 dias da badge"
+   },
+   {
+    "file": "src/lib/novelties.test.ts",
+    "name": "pega o limite exato da janela e recusa o instante seguinte"
+   },
+   {
+    "file": "src/lib/novelties.test.ts",
+    "name": "ordena da mais nova para a mais antiga e para em seis"
+   },
+   {
+    "file": "src/lib/novelties.test.ts",
+    "name": "ignora peca sem foto, sem data e com data invalida"
+   },
+   {
+    "file": "src/lib/novelties.test.ts",
+    "name": "noveltyFeedItem (Z-287/K07)"
+   },
+   {
+    "file": "src/lib/novelties.test.ts",
+    "name": "sem novidade na semana o bloco nao existe"
+   },
+   {
+    "file": "src/lib/novelties.test.ts",
+    "name": "sai com o contrato do feed e uma frase para uma peca so"
+   },
+   {
+    "file": "src/lib/novelties.test.ts",
+    "name": "a frase conta as pecas quando a semana trouxe mais de uma"
    },
    {
     "file": "src/lib/overlayDismiss.test.ts",
@@ -52440,7 +52507,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "path": "scripts/check-performance-budget.mjs",
-   "lines": 777,
+   "lines": 774,
    "env": [
     "PERFORMANCE_BUDGET_PROFILE"
    ],
@@ -58188,9 +58255,26 @@
     "Elemento #root não encontrado."
    ]
   },
+  "src/repZ287.test.tsx": {
+   "path": "src/repZ287.test.tsx",
+   "lines": 28,
+   "is_test": true,
+   "routes": [
+    {
+     "path": "/revista/:token",
+     "component": "MagazinePage",
+     "guard": "",
+     "roles": []
+    }
+   ],
+   "tests": [
+    "repro",
+    "conta paginas"
+   ]
+  },
   "src/types.ts": {
    "path": "src/types.ts",
-   "lines": 184,
+   "lines": 186,
    "exports": [
     "interface ProductColor",
     "interface CatalogProduct",
@@ -59557,7 +59641,7 @@
   },
   "src/components/feed/feedItems.test.tsx": {
    "path": "src/components/feed/feedItems.test.tsx",
-   "lines": 104,
+   "lines": 105,
    "is_test": true,
    "tests": [
     "registro do feed (Z-052)",
@@ -59570,13 +59654,14 @@
   },
   "src/components/feed/feedItems.ts": {
    "path": "src/components/feed/feedItems.ts",
-   "lines": 191,
+   "lines": 206,
    "exports": [
     "type FeedItemKind",
     "interface FeedQuestionItem",
     "interface FeedProductItem",
     "interface FeedIdeaItem",
     "interface FeedKitItem",
+    "interface FeedNoveltyItem",
     "interface FeedTrendItem",
     "interface FeedBehindTheScenesItem",
     "interface FeedAccountItem",
@@ -59593,7 +59678,7 @@
    "enums": [
     {
      "name": "FeedItemKind",
-     "values": "produto | ideia | kit | tendencia | pergunta | bastidores | conta | fecho | prazo"
+     "values": "produto | ideia | kit | tendencia | pergunta | bastidores | conta | fecho | prazo | novidade"
     }
    ],
    "rule_comments": [
@@ -59702,7 +59787,7 @@
   },
   "src/components/feed/useFeedSource.ts": {
    "path": "src/components/feed/useFeedSource.ts",
-   "lines": 156,
+   "lines": 161,
    "exports": [
     "interface FeedSource",
     "function useFeedSource"
@@ -59714,7 +59799,8 @@
     }
    ],
    "rule_comments": [
-    "Z-056/Q03: com a próxima data comemorativa a menos de 60 dias, o prazo"
+    "Z-056/Q03: com a próxima data comemorativa a menos de 60 dias, o prazo",
+    "conta e do prazo, com ate seis pecas novas; sem novidade o bloco some."
    ],
    "hooks": [
     "useFeedSource"
@@ -59779,6 +59865,13 @@
    "lines": 32,
    "exports": [
     "function KitFeedItem"
+   ]
+  },
+  "src/components/feed/renderers/NoveltyFeedItem.tsx": {
+   "path": "src/components/feed/renderers/NoveltyFeedItem.tsx",
+   "lines": 43,
+   "exports": [
+    "function NoveltyFeedItem"
    ]
   },
   "src/components/feed/renderers/ProductFeedItem.tsx": {
@@ -61438,7 +61531,7 @@
   },
   "src/lib/catalog.ts": {
    "path": "src/lib/catalog.ts",
-   "lines": 481,
+   "lines": 482,
    "exports": [
     "function resolveSupabaseUrl",
     "function resolvePublicApiKey",
@@ -63768,6 +63861,52 @@
     }
    ],
    "doc": "N-058 — fonte única do vocabulário de navegação. Cabeçalho, menu de celular, rodapé, trilha e rótulos de seção das páginas leem daqui. Antes, o mesmo destino tinha nomes diferentes entre menu, rodapé e título da página, e o visitante descobria que dois nomes levavam ao mesmo lugar só depois de clica …"
+  },
+  "src/lib/novelties.test.ts": {
+   "path": "src/lib/novelties.test.ts",
+   "lines": 67,
+   "is_test": true,
+   "params": [
+    {
+     "name": "DAY",
+     "value": "86_400_000"
+    }
+   ],
+   "tests": [
+    "recentNovelties (Z-287)",
+    "a janela e a da semana, nao a dos 30 dias da badge",
+    "pega o limite exato da janela e recusa o instante seguinte",
+    "ordena da mais nova para a mais antiga e para em seis",
+    "ignora peca sem foto, sem data e com data invalida",
+    "noveltyFeedItem (Z-287/K07)",
+    "sem novidade na semana o bloco nao existe",
+    "sai com o contrato do feed e uma frase para uma peca so",
+    "a frase conta as pecas quando a semana trouxe mais de uma"
+   ]
+  },
+  "src/lib/novelties.ts": {
+   "path": "src/lib/novelties.ts",
+   "lines": 60,
+   "exports": [
+    "const WEEK_NOVELTY_DAYS",
+    "const NOVELTY_FEED_LIMIT",
+    "function recentNovelties",
+    "function noveltyFeedItem"
+   ],
+   "params": [
+    {
+     "name": "WEEK_NOVELTY_DAYS",
+     "value": "7"
+    },
+    {
+     "name": "NOVELTY_FEED_LIMIT",
+     "value": "6"
+    },
+    {
+     "name": "MS_PER_DAY",
+     "value": "86_400_000"
+    }
+   ]
   },
   "src/lib/overlayDismiss.test.ts": {
    "path": "src/lib/overlayDismiss.test.ts",
@@ -70974,10 +71113,30 @@
   }
  },
  "git": {
-  "sha": "920c2d2ddeaf674ce7ab9bc72e256139fdf234f5",
+  "sha": "c2e5b2a3ebf969e7e79ec1d05d4ff672977a68be",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "c2e5b2a",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "feat(z287): bloco \"chegou esta semana\" no feed (#690)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/plano-z/05-blocos-I-J-K-L.md",
+     "scripts/check-performance-budget.mjs",
+     "src/components/feed/feedItems.test.tsx",
+     "src/components/feed/feedItems.ts",
+     "src/components/feed/renderers/NoveltyFeedItem.tsx",
+     "src/components/feed/useFeedSource.ts",
+     "src/lib/catalog.ts",
+     "src/lib/novelties.test.ts",
+     "src/lib/novelties.ts",
+     "src/repZ287.test.tsx",
+     "src/types.ts"
+    ]
+   },
    {
     "sha": "920c2d2",
     "date": "2026-12-15",
@@ -71663,16 +71822,6 @@
      "src/lib/feedDeadline.test.ts",
      "src/lib/feedDeadline.ts"
     ]
-   },
-   {
-    "sha": "d9ea034",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "docs(execucao): Z-059 marcada como entregue com a prova do codigo (#620)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/execucao/PLANO_Z_PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
@@ -71682,23 +71831,23 @@
    ],
    [
     "scripts/check-performance-budget.mjs",
-    15
+    16
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
-    12
+    11
    ],
    [
     "docs/plano-z/04-blocos-G-H.md",
     9
    ],
    [
-    "docs/plano-z/02-blocos-C-D.md",
+    "docs/plano-z/05-blocos-I-J-K-L.md",
     8
    ],
    [
-    "docs/plano-z/05-blocos-I-J-K-L.md",
-    7
+    "docs/plano-z/02-blocos-C-D.md",
+    8
    ],
    [
     "src/styles.css",
@@ -71733,6 +71882,10 @@
     5
    ],
    [
+    "src/components/feed/useFeedSource.ts",
+    4
+   ],
+   [
     "scripts/analytics-contract-baseline.json",
     4
    ],
@@ -71750,10 +71903,6 @@
    ],
    [
     "docs/DATABASE_DICTIONARY.md",
-    3
-   ],
-   [
-    "shared/site-database.types.ts",
     3
    ]
   ]

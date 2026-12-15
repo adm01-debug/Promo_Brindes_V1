@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `920c2d2dde` · branch `main` · 2026-12-15 17:57 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c2e5b2a3eb` · branch `main` · 2026-12-15 19:40 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -67,7 +67,7 @@
 | `QuoteResponseChannel` (TS) | whatsapp \| email \| telefone \| sem-preferencia |  | `src/types.ts` |
 | `QuoteBrandAssetStatus` (TS) | logo-pronto \| identidade-em-criacao \| preciso-de-ajuda |  | `src/types.ts` |
 | `QuoteDeadlineFlexibility` (TS) | flexivel \| data-fixa |  | `src/types.ts` |
-| `FeedItemKind` (TS) | produto \| ideia \| kit \| tendencia \| pergunta \| bastidores \| conta \| fecho \| prazo |  | `src/components/feed/feedItems.ts` |
+| `FeedItemKind` (TS) | produto \| ideia \| kit \| tendencia \| pergunta \| bastidores \| conta \| fecho \| prazo \| novidade |  | `src/components/feed/feedItems.ts` |
 | `SwipeDirection` (TS) | save \| discard \| open |  | `src/components/gesture/useSwipeCard.ts` |
 | `SwipeCardLayer` (TS) | top \| middle \| bottom |  | `src/components/swipe/SwipeCard.tsx` |
 | `NavigationSurface` (TS) | header \| mobile_menu \| footer \| floating \| breadcrumb \| back \| back_to_results |  | `src/lib/analytics.ts` |

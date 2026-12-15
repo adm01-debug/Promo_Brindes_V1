@@ -685,6 +685,7 @@
    "src/components/feed/renderers/DeadlineFeedItem.tsx",
    "src/components/feed/renderers/IdeaFeedItem.tsx",
    "src/components/feed/renderers/KitFeedItem.tsx",
+   "src/components/feed/renderers/NoveltyFeedItem.tsx",
    "src/components/feed/renderers/ProductFeedItem.tsx",
    "src/components/feed/renderers/QuestionFeedItem.tsx",
    "src/components/feed/renderers/TrendFeedItem.tsx",
@@ -716,6 +717,11 @@
   "src/components/feed/renderers/KitFeedItem.tsx": [
    "src/components/feed/feedItems.ts"
   ],
+  "src/components/feed/renderers/NoveltyFeedItem.tsx": [
+   "src/components/feed/feedItems.ts",
+   "src/components/media/BlurImage.tsx",
+   "src/lib/novelties.ts"
+  ],
   "src/components/feed/renderers/ProductFeedItem.tsx": [
    "src/components/feed/feedItems.ts",
    "src/components/media/BlurImage.tsx",
@@ -746,6 +752,7 @@
    "src/lib/hooks.ts",
    "src/lib/ideaLandings.ts",
    "src/lib/kitBuilder.ts",
+   "src/lib/novelties.ts",
    "src/lib/trends.ts"
   ],
   "src/components/ideas/IdeaCard.tsx": [
@@ -1094,6 +1101,10 @@
    "src/lib/sharedSelection.ts",
    "src/lib/siteRpc.ts",
    "src/lib/siteSupabase.ts"
+  ],
+  "src/lib/novelties.ts": [
+   "src/components/feed/feedItems.ts",
+   "src/types.ts"
   ],
   "src/lib/personalDataReset.ts": [
    "src/lib/contactDraft.ts",

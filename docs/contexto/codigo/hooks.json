@@ -31,7 +31,7 @@
    "hooks_exportados": [
     "useFeedSource"
    ],
-   "linhas": 156,
+   "linhas": 161,
    "dominio": "components/feed",
    "tabelas": [],
    "rpcs": [],

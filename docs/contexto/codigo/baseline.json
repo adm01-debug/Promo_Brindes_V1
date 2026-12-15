@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "920c2d2ddeaf674ce7ab9bc72e256139fdf234f5",
+  "commit": "c2e5b2a3ebf969e7e79ec1d05d4ff672977a68be",
   "branch": "main",
-  "data_commit": "2026-12-15T17:52:30Z",
+  "data_commit": "2026-12-15T19:02:07Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "c2e5b2a",
+    "data": "2026-12-15",
+    "assunto": "feat(z287): bloco \"chegou esta semana\" no feed (#690)"
+   },
    {
     "sha": "920c2d2",
     "data": "2026-12-15",
@@ -126,18 +131,13 @@
     "sha": "6bbde94",
     "data": "2026-12-14",
     "assunto": "chore(auditoria): remove aviso de conexao duplicado e registra varredura de orfaos (#638)"
-   },
-   {
-    "sha": "7bd760f",
-    "data": "2026-12-13",
-    "assunto": "docs(auditoria): reavalia as 128 PRs fechadas e corrige o progresso do plano Z (#625)"
    }
   ],
-  "arquivos_mudados_7d": 612,
+  "arquivos_mudados_7d": 616,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 148
+    "mudancas": 149
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -148,11 +148,11 @@
     "mudancas": 100
    },
    {
-    "pasta": "site-supabase/supabase/tests",
-    "mudancas": 77
+    "pasta": "src/components/feed",
+    "mudancas": 81
    },
    {
-    "pasta": "src/components/feed",
+    "pasta": "site-supabase/supabase/tests",
     "mudancas": 77
    },
    {
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 148
+    "mudancas": 149
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
@@ -318,21 +318,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1569,
-  "arquivos_codigo": 832,
-  "linhas_codigo": 120128,
+  "arquivos_total": 1573,
+  "arquivos_codigo": 836,
+  "linhas_codigo": 120347,
   "rotas": 52,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
   "itens_menu": 11,
   "modulos": 21,
-  "componentes": 108,
+  "componentes": 109,
   "hooks": 20,
   "edge_functions": 0,
   "tabelas": 34,
   "migrations": 103,
   "cron_jobs": 0,
-  "testes": 475,
+  "testes": 477,
   "workflows": 22,
   "scripts": 54,
   "docs_md": 228
@@ -616,7 +616,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "arquivos": 1,
-   "linhas": 777
+   "linhas": 774
   },
   "scripts/ci": {
    "arquivos": 1,
@@ -899,16 +899,16 @@
    "linhas": 251
   },
   "src/components": {
-   "arquivos": 136,
-   "linhas": 13841
+   "arquivos": 137,
+   "linhas": 13905
   },
   "src/context": {
    "arquivos": 13,
    "linhas": 1433
   },
   "src/lib": {
-   "arquivos": 252,
-   "linhas": 24249
+   "arquivos": 254,
+   "linhas": 24377
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -918,13 +918,17 @@
    "arquivos": 66,
    "linhas": 12319
   },
+  "src/repZ287.test.tsx": {
+   "arquivos": 1,
+   "linhas": 28
+  },
   "src/test": {
    "arquivos": 1,
    "linhas": 2
   },
   "src/types.ts": {
    "arquivos": 1,
-   "linhas": 184
+   "linhas": 186
   },
   "tests/api": {
    "arquivos": 52,
@@ -1170,7 +1174,7 @@
   },
   {
    "arquivo": "scripts/check-performance-budget.mjs",
-   "linhas": 777
+   "linhas": 774
   },
   {
    "arquivo": "src/pages/SwipePage.tsx",
@@ -1210,7 +1214,7 @@
   },
   {
    "arquivo": "src/lib/catalog.ts",
-   "linhas": 481
+   "linhas": 482
   },
   {
    "arquivo": "scripts/check-catalog-public-contract.mjs",
@@ -1227,7 +1231,7 @@
  ],
  "qualidade": {
   "any": 3,
-  "console_log": 121,
+  "console_log": 123,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 3,

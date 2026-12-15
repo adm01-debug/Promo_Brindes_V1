@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 205,
+ "total": 206,
  "por_camada": {
   "api": 61,
   "context": 4,
-  "lib": 137,
+  "lib": 138,
   "python": 3
  },
  "arquivos": [
@@ -2188,7 +2188,7 @@
     "lib",
     "pages"
    ],
-   "coberto_por_testes": 19,
+   "coberto_por_testes": 20,
    "orfao": false
   },
   {
@@ -2545,7 +2545,7 @@
     "sanitizeSearch"
    ],
    "export_default": null,
-   "linhas": 481,
+   "linhas": 482,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -4382,6 +4382,32 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/novelties.ts",
+   "camada": "lib",
+   "exports": [
+    "NOVELTY_FEED_LIMIT",
+    "WEEK_NOVELTY_DAYS",
+    "noveltyFeedItem",
+    "recentNovelties"
+   ],
+   "export_default": null,
+   "linhas": 60,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/feed"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/overlayDismiss.ts",
    "camada": "lib",
    "exports": [
@@ -5513,7 +5539,7 @@
     "lib",
     "pages"
    ],
-   "coberto_por_testes": 9,
+   "coberto_por_testes": 10,
    "orfao": false
   },
   {
@@ -5576,7 +5602,7 @@
     "components/feed",
     "pages"
    ],
-   "coberto_por_testes": 3,
+   "coberto_por_testes": 4,
    "orfao": false
   },
   {

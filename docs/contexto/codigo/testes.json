@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 475,
+ "total": 477,
  "por_tipo": {
   "contrato": 12,
   "e2e": 41,
   "pytest": 4,
-  "unit": 365
+  "unit": 367
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 217
+   "arquivos": 219
   },
   {
    "padrao": "tests/",
@@ -600,7 +600,7 @@
   {
    "arquivo": "src/components/feed/feedItems.test.tsx",
    "tipo": "unit",
-   "linhas": 104,
+   "linhas": 105,
    "testa": [
     "src/components/feed/feedItems.ts",
     "src/types.ts"
@@ -1724,6 +1724,16 @@
    "casos": 4
   },
   {
+   "arquivo": "src/lib/novelties.test.ts",
+   "tipo": "unit",
+   "linhas": 67,
+   "testa": [
+    "src/lib/novelties.ts",
+    "src/types.ts"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "src/lib/overlayDismiss.test.ts",
    "tipo": "unit",
    "linhas": 106,
@@ -2553,6 +2563,18 @@
     "src/pages/TrendsPage.tsx"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/repZ287.test.tsx",
+   "tipo": "unit",
+   "linhas": 28,
+   "testa": [
+    "src/lib/analytics.ts",
+    "src/lib/sharedSelection.ts",
+    "src/lib/siteFeatureFlags.ts",
+    "src/pages/MagazinePage.tsx"
+   ],
+   "casos": 1
   },
   {
    "arquivo": "src/test/setup.ts",
@@ -4159,7 +4181,7 @@
   "src/context/customerAuth.ts": 6,
   "src/context/quoteCart.ts": 7,
   "src/context/quoteCartReducer.ts": 1,
-  "src/lib/analytics.ts": 19,
+  "src/lib/analytics.ts": 20,
   "src/lib/analyticsConsent.ts": 1,
   "src/lib/atendimento.ts": 1,
   "src/lib/blurhash.ts": 2,
@@ -4223,6 +4245,7 @@
   "src/lib/magazines.ts": 1,
   "src/lib/mockup/compose.ts": 1,
   "src/lib/navigation.ts": 3,
+  "src/lib/novelties.ts": 1,
   "src/lib/overlayDismiss.ts": 1,
   "src/lib/personalDataReset.ts": 3,
   "src/lib/pg4/magazine/pagination.ts": 1,
@@ -4258,8 +4281,8 @@
   "src/lib/serverFieldErrors.ts": 1,
   "src/lib/session.ts": 1,
   "src/lib/shareLanding.ts": 1,
-  "src/lib/sharedSelection.ts": 9,
-  "src/lib/siteFeatureFlags.ts": 3,
+  "src/lib/sharedSelection.ts": 10,
+  "src/lib/siteFeatureFlags.ts": 4,
   "src/lib/siteRpc.ts": 1,
   "src/lib/siteSupabaseConfig.ts": 1,
   "src/lib/soundSession.ts": 2,
@@ -4294,7 +4317,7 @@
   "src/pages/IdeaIndexPage.tsx": 1,
   "src/pages/IdeaLandingPage.tsx": 2,
   "src/pages/KitBuilderPage.tsx": 3,
-  "src/pages/MagazinePage.tsx": 1,
+  "src/pages/MagazinePage.tsx": 2,
   "src/pages/MagazinePrintPage.tsx": 1,
   "src/pages/NotFoundPage.tsx": 1,
   "src/pages/PrivacyPage.tsx": 2,
@@ -4307,7 +4330,7 @@
   "src/pages/SiteMapPage.tsx": 1,
   "src/pages/StudioPage.tsx": 1,
   "src/pages/TrendsPage.tsx": 1,
-  "src/types.ts": 41
+  "src/types.ts": 42
  },
  "sem_teste": {
   "telas": [

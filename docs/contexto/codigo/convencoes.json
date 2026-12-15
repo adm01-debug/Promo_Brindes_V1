@@ -6,7 +6,7 @@
    "src/pages (32)"
   ],
   "componentes": [
-   "src/components (72)",
+   "src/components (73)",
    "src/pages (32)",
    "src/context (3)"
   ],
@@ -16,12 +16,12 @@
    "src/context (3)"
   ],
   "servicos_logica": [
-   "src/lib (137)",
+   "src/lib (138)",
    "api/_lib (41)",
    "src/context (4)"
   ],
   "testes": [
-   "co-localizado (*.test) (217)",
+   "co-localizado (*.test) (219)",
    "tests/ (155)",
    "e2e/ (41)"
   ],
@@ -47,17 +47,17 @@
  },
  "barrels_index": 0,
  "extensao_componentes": [
-  ".tsx (108)"
+  ".tsx (109)"
  ],
  "alias_imports": {},
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(z287): bloco \"chegou esta semana\" no feed (#690)",
    "feat(z245): \"ver com minha marca\" na página de produto (#689)",
    "feat(z249): data da última abertura da revista na lista de Minhas revistas (#684)",
    "feat(z220): bloco \"quem atende você\" na página de contato (#688)",
-   "feat(z226): lembrete por .ics e WhatsApp nas datas comemorativas (#687)",
-   "feat(z-270): tela \"Me da uma ideia\" ligada ponta a ponta (#683)"
+   "feat(z226): lembrete por .ics e WhatsApp nas datas comemorativas (#687)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",
