@@ -696,13 +696,13 @@
   },
   {
    "modulo": "components/product",
-   "arquivos": 3,
-   "testes": 2,
-   "linhas": 357,
+   "arquivos": 4,
+   "testes": 3,
+   "linhas": 416,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 3,
+   "componentes": 4,
    "hooks_locais": [
     "useDialogLayer"
    ],
@@ -737,7 +737,8 @@
     "lib"
    ],
    "pacotes_externos": [
-    "lucide-react"
+    "lucide-react",
+    "react-router-dom"
    ]
   },
   {
@@ -1143,7 +1144,7 @@
    "modulo": "pages",
    "arquivos": 31,
    "testes": 34,
-   "linhas": 8098,
+   "linhas": 8135,
    "itens_menu": [
     "Catálogos",
     "Como funciona",

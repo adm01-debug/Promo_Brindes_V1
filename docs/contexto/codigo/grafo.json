@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 390,
- "arestas": 1114,
+ "nos": 391,
+ "arestas": 1119,
  "hubs": [
   {
    "arquivo": "src/types.ts",
-   "importado_por": 109
+   "importado_por": 111
   },
   {
    "arquivo": "src/lib/analytics.ts",
@@ -21,11 +21,11 @@
    "importado_por": 36
   },
   {
-   "arquivo": "src/context/quoteCart.ts",
-   "importado_por": 26
+   "arquivo": "src/lib/catalog.ts",
+   "importado_por": 29
   },
   {
-   "arquivo": "src/lib/catalog.ts",
+   "arquivo": "src/context/quoteCart.ts",
    "importado_por": 26
   },
   {
@@ -93,6 +93,10 @@
    "importado_por": 14
   },
   {
+   "arquivo": "src/lib/images.ts",
+   "importado_por": 13
+  },
+  {
    "arquivo": "src/lib/siteOrigin.ts",
    "importado_por": 13
   },
@@ -106,10 +110,6 @@
   },
   {
    "arquivo": "src/lib/customerAccount.ts",
-   "importado_por": 12
-  },
-  {
-   "arquivo": "src/lib/images.ts",
    "importado_por": 12
   },
   {

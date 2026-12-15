@@ -118,7 +118,7 @@
   {
    "arquivo": "scripts/check-performance-budget.mjs",
    "descricao": "Fonte unica dos tetos: os asserts abaixo e tests/check-performance-budget.node.mjs leem daqui. Recalibrado em 13/12/2026 pela cadeia Z-071..Z-080: JS 1266/1273 e",
-   "linhas": 751,
+   "linhas": 756,
    "env": [
     "PERFORMANCE_BUDGET_PROFILE"
    ],
@@ -629,7 +629,7 @@
   {
    "arquivo": "scripts/validate-product-content.mjs",
    "descricao": "Z-137: verificador de conteudo por SKU (content/produtos/<SKU>.json) contra o esquema do Anexo A (Z-136) e as regras de dominio que o schema sozinho nao",
-   "linhas": 509,
+   "linhas": 552,
    "env": [
     "CONTENT_CHECK_SKIP_NETWORK",
     "VITE_SUPABASE_URL"

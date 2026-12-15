@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4a9f5ac7671297c4104437ddf413f18ac3d486e6",
+  "commit": "8c81cdbbe5292fc6566e3c3591eab8eed18dcb75",
   "branch": "main",
-  "data_commit": "2026-12-15T08:39:46Z",
+  "data_commit": "2026-12-15T11:57:34Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "8c81cdb",
+    "data": "2026-12-15",
+    "assunto": "feat(z160): \"combina com\" mistura a curadoria por SKU no kit (#685)"
+   },
    {
     "sha": "4a9f5ac",
     "data": "2026-12-15",
@@ -126,18 +131,13 @@
     "sha": "d9ea034",
     "data": "2026-12-13",
     "assunto": "docs(execucao): Z-059 marcada como entregue com a prova do codigo (#620)"
-   },
-   {
-    "sha": "9633da8",
-    "data": "2026-12-13",
-    "assunto": "chore(security): busca literal no teste de origem unica fecha dois achados do CodeQL (#616)"
    }
   ],
-  "arquivos_mudados_7d": 579,
+  "arquivos_mudados_7d": 567,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 142
+    "mudancas": 143
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -161,18 +161,18 @@
    },
    {
     "pasta": "scripts/check-performance-budget.mjs",
-    "mudancas": 51
+    "mudancas": 52
    },
    {
     "pasta": "e2e/smoke.spec.ts",
     "mudancas": 48
    },
    {
-    "pasta": "public/images/og",
-    "mudancas": 45
+    "pasta": "src/styles.css",
+    "mudancas": 46
    },
    {
-    "pasta": "src/styles.css",
+    "pasta": "public/images/og",
     "mudancas": 45
    },
    {
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 142
+    "mudancas": 143
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
-    "mudancas": 51
+    "mudancas": 52
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "src/styles.css",
-    "mudancas": 45
+    "mudancas": 46
    },
    {
     "arquivo": "tests/check-performance-budget.node.mjs",
@@ -259,7 +259,7 @@
    },
    {
     "arquivo": "src/pages/ProductPage.tsx",
-    "mudancas": 21
+    "mudancas": 22
    },
    {
     "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
@@ -282,6 +282,10 @@
     "mudancas": 17
    },
    {
+    "arquivo": "src/pages/KitBuilderPage.tsx",
+    "mudancas": 17
+   },
+   {
     "arquivo": "src/pages/QuotePage.context.test.tsx",
     "mudancas": 17
    },
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "src/App.tsx",
-    "mudancas": 16
-   },
-   {
-    "arquivo": "src/pages/CustomerQuotePage.tsx",
     "mudancas": 16
    }
   ],
@@ -318,21 +318,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1523,
-  "arquivos_codigo": 806,
-  "linhas_codigo": 116703,
+  "arquivos_total": 1525,
+  "arquivos_codigo": 808,
+  "linhas_codigo": 116963,
   "rotas": 50,
   "rotas_http_backend": 19,
   "vistas_por_id": 0,
   "itens_menu": 10,
   "modulos": 18,
-  "componentes": 102,
+  "componentes": 103,
   "hooks": 20,
   "edge_functions": 0,
   "tabelas": 34,
   "migrations": 101,
   "cron_jobs": 0,
-  "testes": 469,
+  "testes": 470,
   "workflows": 22,
   "scripts": 53,
   "docs_md": 227
@@ -604,7 +604,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "arquivos": 1,
-   "linhas": 751
+   "linhas": 756
   },
   "scripts/ci": {
    "arquivos": 1,
@@ -744,7 +744,7 @@
   },
   "scripts/validate-product-content.mjs": {
    "arquivos": 1,
-   "linhas": 509
+   "linhas": 552
   },
   "scripts/validate-site-supabase-target.mjs": {
    "arquivos": 1,
@@ -875,8 +875,8 @@
    "linhas": 247
   },
   "src/components": {
-   "arquivos": 130,
-   "linhas": 13413
+   "arquivos": 132,
+   "linhas": 13517
   },
   "src/context": {
    "arquivos": 13,
@@ -892,7 +892,7 @@
   },
   "src/pages": {
    "arquivos": 65,
-   "linhas": 11865
+   "linhas": 11939
   },
   "src/test": {
    "arquivos": 1,
@@ -1068,7 +1068,7 @@
   },
   "tests/validate-product-content.node.mjs": {
    "arquivos": 1,
-   "linhas": 231
+   "linhas": 265
   },
   "tests/validate-site-supabase-target.node.mjs": {
    "arquivos": 1,
@@ -1146,7 +1146,7 @@
   },
   {
    "arquivo": "scripts/check-performance-budget.mjs",
-   "linhas": 751
+   "linhas": 756
   },
   {
    "arquivo": "src/pages/SwipePage.tsx",
@@ -1169,16 +1169,16 @@
    "linhas": 571
   },
   {
+   "arquivo": "scripts/validate-product-content.mjs",
+   "linhas": 552
+  },
+  {
    "arquivo": "src/lib/commercialBackofficeContract.ts",
    "linhas": 552
   },
   {
    "arquivo": "api/notifications.ts",
    "linhas": 536
-  },
-  {
-   "arquivo": "scripts/validate-product-content.mjs",
-   "linhas": 509
   },
   {
    "arquivo": "src/lib/analytics.ts",

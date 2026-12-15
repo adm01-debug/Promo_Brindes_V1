@@ -2331,14 +2331,14 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 17,
+   "usado_por": 19,
    "usado_por_modulos": [
     "components/product",
     "context",
     "lib",
     "pages"
    ],
-   "coberto_por_testes": 9,
+   "coberto_por_testes": 10,
    "orfao": false
   },
   {
@@ -3693,11 +3693,12 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 12,
+   "usado_por": 13,
    "usado_por_modulos": [
     "components",
     "components/feed",
     "components/media",
+    "components/product",
     "pages"
    ],
    "coberto_por_testes": 0,

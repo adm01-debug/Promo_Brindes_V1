@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "4a9f5ac7671297c4104437ddf413f18ac3d486e6",
+  "sha": "8c81cdbbe5292fc6566e3c3591eab8eed18dcb75",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-15 09:45 UTC",
-  "files_total": 1338,
-  "code_files": 970,
-  "code_lines": 145155,
+  "generated_at": "2026-12-15 12:01 UTC",
+  "files_total": 1340,
+  "code_files": 972,
+  "code_lines": 145415,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "e1e8048c8e7fba3b",
+ "facts_hash": "8c8c6593cd4917c9",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -366,7 +366,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 478,
-   ".tsx": 224,
+   ".tsx": 226,
    ".sql": 162,
    ".mjs": 97,
    ".py": 8,
@@ -10553,7 +10553,7 @@
      "save_my_magazine",
      "set_my_magazine_archived"
     ],
-    "deps_count": 37
+    "deps_count": 38
    },
    {
     "path": "",
@@ -10568,7 +10568,7 @@
      "save_my_magazine",
      "set_my_magazine_archived"
     ],
-    "deps_count": 37
+    "deps_count": 38
    },
    {
     "path": "",
@@ -10634,7 +10634,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 64
+    "deps_count": 65
    },
    {
     "path": "",
@@ -10643,7 +10643,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 64
+    "deps_count": 65
    },
    {
     "path": "",
@@ -10652,7 +10652,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 64
+    "deps_count": 65
    },
    {
     "path": "",
@@ -11078,7 +11078,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 58
+    "deps_count": 59
    },
    {
     "path": "/quiz",
@@ -11512,7 +11512,7 @@
     "file": ".github/workflows/stale-branches.yml"
    }
   ],
-  "components_count": 140,
+  "components_count": 142,
   "hooks": [
    {
     "name": "useFeedPosition",
@@ -12044,7 +12044,7 @@
   {
    "module": "scripts",
    "files": 59,
-   "lines": 25847,
+   "lines": 25895,
    "tables": [
     "a",
     "contacts",
@@ -12087,7 +12087,7 @@
     "validate-error-catalog.mjs: extractErrorMessagesFromSql, findUndocumentedErrorMessages",
     "validate-migration-names.mjs: MIGRATION_DIRS, isValidCalendarTimestamp, validateMigrationFileNames, validateMigrationDirsOnDisk, validateMigrationDirsNotEmpty, validateNoTopLevelSupabaseMigrationsDir",
     "validate-persuasion-limits.mjs: LIMITS, STRUCTURAL_LIMIT_IDS, foldText, listInterfaceFiles, stripJsComments, findDefaultCheckedConsentInputs",
-    "validate-product-content.mjs: validateProductSchema, checkMediaAndOrigin, checkSustainabilityClaim, listProductFiles, validateTrendSchema, checkTrendRules",
+    "validate-product-content.mjs: validateProductSchema, checkMediaAndOrigin, checkSustainabilityClaim, checkPairsWith, listProductFiles, validateTrendSchema",
     "validate-visual-approvals.mjs: REGISTRY_PATH, sha256OfBuffer, pngDimensions, validateRegistry, readRegistryFromDisk, trackedPaths",
     "validate-voice.mjs: VOICE_RULES, BUTTON_EMOJI, NON_VISIBLE_FILES, BUTTON_EMOJI_LIMIT, quotedStrings, jsxTexts",
     "supabaseDbQuery.mjs: findBalancedJsonValues, extractRows, runSupabaseDbQuery",
@@ -12416,8 +12416,8 @@
   },
   {
    "module": "src/components",
-   "files": 130,
-   "lines": 13413,
+   "files": 132,
+   "lines": 13517,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -12466,6 +12466,7 @@
     "RouteFallback.test.tsx: N-088: a região de espera da troca de rota declarava role=\"status\" com três quadros vazios e um aria-label. Em elemento não interativo o aria-label não é anunciado de forma confiável como conteúdo da região viva: o leitor de tela percebia a mudança e não recebia texto nenhum.",
     "useSwipeCard.ts: Z-111: gesto de arrastar do modo escolha. Direita salva, esquerda descarta, cima abre. A decisão só acontece depois de 35% da largura, de uma sacudida rápida (toque) ou de 80 px com mouse/touchpad — no desktop, um deslize de touchpad não pode salvar produto sem querer (X16). A trava de eixo entra ao …",
     "DownloadPackButton.tsx: Z-020: \"Baixar o pack\" — gera o PDF do produto no proprio navegador, sem funcao serverless e sem custo. O motor (`productPack`) e o junta-dados vao num chunk separado (import dinamico): a pagina do produto nao paga esse peso antes do clique.",
+    "PairsWith.tsx: Z-160: \"combina com\" é curadoria manual por SKU (`content/produtos/<SKU>.json`). SKU que saiu do catálogo some sozinho — o bloco nunca mostra produto que não existe. Sobrando menos de dois, o bloco inteiro desaparece: kit de um item só não é kit, e a página não ganha uma seção vazia.",
     "ShareProductSheet.tsx: Z-027: \"compartilhar\" sai com o MESMO pack de Z-020 pronto para mandar — PDF no WhatsApp, imagem 1080x1350/1080x1920 no Instagram e o link com a cor escolhida. Tudo gerado no aparelho: sem funcao serverless e sem custo."
    ],
    "deps": [
@@ -12770,7 +12771,7 @@
   {
    "module": "src/pages",
    "files": 65,
-   "lines": 11865,
+   "lines": 11939,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -12923,7 +12924,7 @@
   {
    "module": "tests",
    "files": 153,
-   "lines": 21606,
+   "lines": 21640,
    "tables": [
     "constructor",
     "quote_requests",
@@ -13646,7 +13647,8 @@
     "scripts/maintenance/maintenance.unit.mjs",
     "scripts/validate-product-content.mjs",
     "tests/catalog-public-contract.node.mjs",
-    "tests/validate-product-content-curados.node.mjs"
+    "tests/validate-product-content-curados.node.mjs",
+    "tests/validate-product-content.node.mjs"
    ],
    "WHATSAPP_ACCESS_TOKEN": [
     "api/_lib/notificationProviders.ts"
@@ -19105,6 +19107,11 @@
     "file": "src/components/media/ShortVideo.tsx",
     "name": "VISIBLE_RATIO",
     "value": "0.6"
+   },
+   {
+    "file": "src/components/product/PairsWith.tsx",
+    "name": "MAX_PAIRS",
+    "value": "8"
    },
    {
     "file": "src/context/QuoteCartContext.tsx",
@@ -29592,6 +29599,18 @@
     "name": "o nome acessivel contem o texto visivel nos dois estados (WCAG 2.5.3)"
    },
    {
+    "file": "src/components/product/PairsWith.test.tsx",
+    "name": "PairsWith"
+   },
+   {
+    "file": "src/components/product/PairsWith.test.tsx",
+    "name": "mostra a curadoria e leva os SKUs vivos para o kit"
+   },
+   {
+    "file": "src/components/product/PairsWith.test.tsx",
+    "name": "SKU fora do catálogo some e, sobrando um, o bloco inteiro desaparece"
+   },
+   {
     "file": "src/context/BrandKitContext.test.tsx",
     "name": "BrandKitProvider"
    },
@@ -33932,6 +33951,18 @@
     "name": "abrir a tela nao anuncia escolha: a estrutura ja veio como padrao"
    },
    {
+    "file": "src/pages/KitBuilderPage.test.tsx",
+    "name": "pré-composição vinda de "
+   },
+   {
+    "file": "src/pages/KitBuilderPage.test.tsx",
+    "name": "as referências do link entram nos espaços vazios, sem trocar o que já estava escolhido"
+   },
+   {
+    "file": "src/pages/KitBuilderPage.test.tsx",
+    "name": "SKU morto não entra e o kit continua vazio"
+   },
+   {
     "file": "src/pages/KitBuilderPageMagazine.test.tsx",
     "name": "kit — Ver a composição como revista (Z-195)"
    },
@@ -36590,6 +36621,18 @@
    {
     "file": "tests/validate-product-content.node.mjs",
     "name": "validateTrendSchema aceita recorrente previsto no esquema"
+   },
+   {
+    "file": "tests/validate-product-content.node.mjs",
+    "name": "Z-160/E06: SKU de "
+   },
+   {
+    "file": "tests/validate-product-content.node.mjs",
+    "name": "Z-160/E06: SKU de "
+   },
+   {
+    "file": "tests/validate-product-content.node.mjs",
+    "name": "Z-160/E06: conferencia na view publica trata o SKU do bloco como referencia da curadoria"
    },
    {
     "file": "tests/validate-site-supabase-target.node.mjs",
@@ -51387,7 +51430,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "path": "scripts/check-performance-budget.mjs",
-   "lines": 751,
+   "lines": 756,
    "env": [
     "PERFORMANCE_BUDGET_PROFILE"
    ],
@@ -52198,11 +52241,12 @@
   },
   "scripts/validate-product-content.mjs": {
    "path": "scripts/validate-product-content.mjs",
-   "lines": 509,
+   "lines": 552,
    "exports": [
     "function validateProductSchema",
     "function checkMediaAndOrigin",
     "function checkSustainabilityClaim",
+    "function checkPairsWith",
     "function listProductFiles",
     "function validateTrendSchema",
     "function checkTrendRules",
@@ -58920,6 +58964,30 @@
     "compartilhado, sem abrir a pagina do produto. O item salvo guarda apenas"
    ]
   },
+  "src/components/product/PairsWith.test.tsx": {
+   "path": "src/components/product/PairsWith.test.tsx",
+   "lines": 45,
+   "is_test": true,
+   "tests": [
+    "PairsWith",
+    "mostra a curadoria e leva os SKUs vivos para o kit",
+    "SKU fora do catálogo some e, sobrando um, o bloco inteiro desaparece"
+   ]
+  },
+  "src/components/product/PairsWith.tsx": {
+   "path": "src/components/product/PairsWith.tsx",
+   "lines": 59,
+   "exports": [
+    "function PairsWith"
+   ],
+   "params": [
+    {
+     "name": "MAX_PAIRS",
+     "value": "8"
+    }
+   ],
+   "doc": "Z-160: \"combina com\" é curadoria manual por SKU (`content/produtos/<SKU>.json`). SKU que saiu do catálogo some sozinho — o bloco nunca mostra produto que não existe. Sobrando menos de dois, o bloco inteiro desaparece: kit de um item só não é kit, e a página não ganha uma seção vazia."
+  },
   "src/components/product/ShareProductSheet.tsx": {
    "path": "src/components/product/ShareProductSheet.tsx",
    "lines": 253,
@@ -65225,7 +65293,7 @@
   },
   "src/pages/KitBuilderPage.test.tsx": {
    "path": "src/pages/KitBuilderPage.test.tsx",
-   "lines": 250,
+   "lines": 287,
    "is_test": true,
    "rule_comments": [
     "N-142: a composição sobrevive na aba; um teste não pode herdar o rascunho do anterior.",
@@ -65252,12 +65320,15 @@
     "modelo desconhecido cai no padrao da tela",
     "estrutura escolhida no funil (Z-181)",
     "trocar a estrutura anuncia a posicao da nova na tela",
-    "abrir a tela nao anuncia escolha: a estrutura ja veio como padrao"
+    "abrir a tela nao anuncia escolha: a estrutura ja veio como padrao",
+    "pré-composição vinda de ",
+    "as referências do link entram nos espaços vazios, sem trocar o que já estava escolhido",
+    "SKU morto não entra e o kit continua vazio"
    ]
   },
   "src/pages/KitBuilderPage.tsx": {
    "path": "src/pages/KitBuilderPage.tsx",
-   "lines": 365,
+   "lines": 399,
    "exports": [
     "function KitBuilderPage"
    ],
@@ -65536,7 +65607,7 @@
   },
   "src/pages/ProductPage.tsx": {
    "path": "src/pages/ProductPage.tsx",
-   "lines": 327,
+   "lines": 330,
    "exports": [
     "function ProductPage"
    ],
@@ -67175,11 +67246,12 @@
   },
   "tests/validate-product-content.node.mjs": {
    "path": "tests/validate-product-content.node.mjs",
-   "lines": 231,
+   "lines": 265,
    "is_test": true,
    "env": [
     "CATALOG_SUPABASE_PUBLISHABLE_KEY",
-    "VITE_SUPABASE_PUBLISHABLE_KEY"
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
    ],
    "tests": [
     "produto minimo (so sku e atualizadoEm) passa no esquema",
@@ -67208,7 +67280,10 @@
     "expiraEm antes de publicadoEm reprova",
     "publicadoEm no futuro e permitido, apenas avisado (U13)",
     "publicadoEm de hoje vale no dia local: ao meio-dia entra, de madrugada ainda espera (Y04)",
-    "validateTrendSchema aceita recorrente previsto no esquema"
+    "validateTrendSchema aceita recorrente previsto no esquema",
+    "Z-160/E06: SKU de ",
+    "Z-160/E06: SKU de ",
+    "Z-160/E06: conferencia na view publica trata o SKU do bloco como referencia da curadoria"
    ]
   },
   "tests/validate-site-supabase-target.node.mjs": {
@@ -69422,10 +69497,29 @@
   }
  },
  "git": {
-  "sha": "4a9f5ac7671297c4104437ddf413f18ac3d486e6",
+  "sha": "8c81cdbbe5292fc6566e3c3591eab8eed18dcb75",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "8c81cdb",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "feat(z160): \"combina com\" mistura a curadoria por SKU no kit (#685)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/plano-z/03-blocos-E-F.md",
+     "scripts/check-performance-budget.mjs",
+     "scripts/validate-product-content.mjs",
+     "src/components/product/PairsWith.test.tsx",
+     "src/components/product/PairsWith.tsx",
+     "src/pages/KitBuilderPage.test.tsx",
+     "src/pages/KitBuilderPage.tsx",
+     "src/pages/ProductPage.tsx",
+     "src/styles.css",
+     "tests/validate-product-content.node.mjs"
+    ]
+   },
    {
     "sha": "4a9f5ac",
     "date": "2026-12-15",
@@ -70067,64 +70161,6 @@
      "src/components/feed/feedPreload.test.ts",
      "src/components/feed/feedPreload.ts"
     ]
-   },
-   {
-    "sha": "d5338e5",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat: cadeia Z-060..Z-069 (catalogo continuo, intencao, vazio, feed, curadoria, blurhash) (#598)",
-    "files": [
-     ".env.example",
-     "docs/AUTOMACAO_LOCAL.md",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/agentes/vercel-deploy.md",
-     "docs/execucao/PLANO_Z_PROGRESSO.md",
-     "e2e/catalog-continuo.spec.ts",
-     "e2e/performance-network.spec.ts",
-     "e2e/smoke.spec.ts",
-     "playwright.config.ts",
-     "scripts/automation.config.json",
-     "scripts/check-performance-budget.mjs",
-     "scripts/generate-blurhashes.mjs",
-     "scripts/validate-product-content.mjs",
-     "src/components/CatalogFeedback.test.tsx",
-     "src/components/CatalogFeedback.tsx",
-     "src/components/LoadingSurface.tsx",
-     "src/components/RouteSkeleton.tsx",
-     "src/components/SearchAutocomplete.tsx",
-     "src/components/feed/FilterChips.test.tsx",
-     "src/components/feed/FilterChips.tsx",
-     "src/components/feed/feedItems.ts",
-     "src/components/feed/renderers/ClosingFeedItem.tsx",
-     "src/components/feed/renderers/IdeaFeedItem.tsx",
-     "src/components/feed/renderers/ProductFeedItem.tsx",
-     "src/components/feed/useFeedSource.test.tsx",
-     "src/components/feed/useFeedSource.ts",
-     "src/components/media/BlurImage.test.tsx",
-     "src/components/media/BlurImage.tsx",
-     "src/components/media/media.css",
-     "src/lib/blurhash.test.ts",
-     "src/lib/blurhash.ts",
-     "src/lib/catalog.ts",
-     "src/lib/catalogInfinite.test.tsx",
-     "src/lib/catalogInfinite.ts",
-     "src/lib/catalogRanking.ts",
-     "src/lib/featureFlags.test.ts",
-     "src/lib/featureFlags.ts",
-     "src/lib/hooks.ts",
-     "src/lib/search.ts",
-     "src/lib/searchIntent.test.ts",
-     "src/lib/searchIntent.ts",
-     "src/lib/useCatalogPageState.ts",
-     "src/pages/CatalogPage.tsx",
-     "src/styles.css",
-     "src/types.ts",
-     "tests/check-performance-budget.node.mjs",
-     "tests/generate-blurhashes.node.mjs",
-     "tests/scripts/catalogo-refino-sem-esqueleto.test.ts",
-     "tests/ui/foco-em-resultados.test.ts",
-     "tests/validate-product-content-curados.node.mjs"
-    ]
    }
   ],
   "hot_files": [
@@ -70133,11 +70169,11 @@
     22
    ],
    [
-    "docs/execucao/PLANO_Z_PROGRESSO.md",
-    14
+    "scripts/check-performance-budget.mjs",
+    13
    ],
    [
-    "scripts/check-performance-budget.mjs",
+    "docs/execucao/PLANO_Z_PROGRESSO.md",
     13
    ],
    [
@@ -70173,8 +70209,8 @@
     5
    ],
    [
-    "src/components/feed/useFeedSource.ts",
-    5
+    "docs/plano-z/03-blocos-E-F.md",
+    4
    ],
    [
     "docs/plano-z/05-blocos-I-J-K-L.md",
@@ -70193,19 +70229,19 @@
     4
    ],
    [
+    "src/components/feed/useFeedSource.ts",
+    4
+   ],
+   [
+    "src/pages/KitBuilderPage.tsx",
+    3
+   ],
+   [
     "src/components/QuoteDrawer.test.tsx",
     3
    ],
    [
     "scripts/analytics-contract-baseline.json",
-    3
-   ],
-   [
-    "shared/campaignToken.test.ts",
-    3
-   ],
-   [
-    "docs/plano-z/03-blocos-E-F.md",
     3
    ]
   ]

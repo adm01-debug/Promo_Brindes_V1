@@ -731,6 +731,11 @@
    "src/lib/productPackDownload.ts",
    "src/types.ts"
   ],
+  "src/components/product/PairsWith.tsx": [
+   "src/lib/catalog.ts",
+   "src/lib/images.ts",
+   "src/types.ts"
+  ],
   "src/components/product/ShareProductSheet.tsx": [
    "src/components/OverlayCloseButton.tsx",
    "src/lib/analytics.ts",
@@ -1407,6 +1412,7 @@
    "src/context/quoteCart.ts",
    "src/lib/analytics.ts",
    "src/lib/browserCompat.ts",
+   "src/lib/catalog.ts",
    "src/lib/hooks.ts",
    "src/lib/images.ts",
    "src/lib/kitBuilder.ts",
@@ -1471,6 +1477,7 @@
    "src/components/Seo.tsx",
    "src/components/media/ShortVideo.tsx",
    "src/components/product/DownloadPackButton.tsx",
+   "src/components/product/PairsWith.tsx",
    "src/components/product/ShareProductSheet.tsx",
    "src/context/quoteCart.ts",
    "src/lib/analytics.ts",

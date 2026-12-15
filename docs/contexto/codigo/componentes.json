@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 102,
+ "total": 103,
  "orfaos": 0,
  "nomes_duplicados": {},
  "componentes": [
@@ -773,6 +773,20 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/product/PairsWith.tsx",
+   "exports": [
+    "PairsWith"
+   ],
+   "export_default": null,
+   "linhas": 59,
+   "dominio": "components/product",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/product/ShareProductSheet.tsx",
    "exports": [
     "ShareProductButton",
@@ -1336,7 +1350,7 @@
     "KitBuilderPage"
    ],
    "export_default": "KitBuilderPage",
-   "linhas": 365,
+   "linhas": 399,
    "dominio": "pages",
    "hooks_locais": [
     "useCatalog",
@@ -1409,7 +1423,7 @@
     "ProductPage"
    ],
    "export_default": "ProductPage",
-   "linhas": 327,
+   "linhas": 330,
    "dominio": "pages",
    "hooks_locais": [
     "useCatalog",

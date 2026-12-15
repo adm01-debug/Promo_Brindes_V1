@@ -6,7 +6,7 @@
    "src/pages (31)"
   ],
   "componentes": [
-   "src/components (67)",
+   "src/components (68)",
    "src/pages (31)",
    "src/context (3)"
   ],
@@ -21,7 +21,7 @@
    "src/context (4)"
   ],
   "testes": [
-   "co-localizado (*.test) (214)",
+   "co-localizado (*.test) (215)",
    "tests/ (153)",
    "e2e/ (40)"
   ],
@@ -47,17 +47,17 @@
  },
  "barrels_index": 0,
  "extensao_componentes": [
-  ".tsx (102)"
+  ".tsx (103)"
  ],
  "alias_imports": {},
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(z160): \"combina com\" mistura a curadoria por SKU no kit (#685)",
    "chore(plano-z): marcar etapas da revista ja entregues (Z-189, Z-192, Z-196, Z-199) (#662)",
    "feat(z219): conversa no WhatsApp leva o contexto da selecao (Z-219) (#675)",
    "feat(z181): kit_template_pick quando a estrutura do kit muda (#665)",
-   "feat(z098): link de retorno pelo WhatsApp com capa assinada (#679)",
-   "chore(plano-z): marca oito etapas ja entregues e registra a evidencia (#678)"
+   "feat(z098): link de retorno pelo WhatsApp com capa assinada (#679)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",
