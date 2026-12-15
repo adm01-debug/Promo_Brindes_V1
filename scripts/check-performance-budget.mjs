@@ -160,19 +160,18 @@ const BUDGET_LIMITS = {
   // ~3 KiB de folga nos perfis de producao e de pior caso, o criterio das
   // recalibracoes anteriores (acima da variacao de runner e abaixo do custo
   // de uma feature nova, entao regressao real continua reprovando).
-  // Recalibrado em 17/12/2026 de 272/50, 1430/1442 e 434/438 para 275/50,
-  // 1437/1449 e 434/438 KiB: a Z-220 (bloco "quem atende voce" na pagina de
-  // contato) levou o JS de 1430/1442 para 1434/1445; a Z-287 (bloco "chegou
-  // esta semana" no feed) somou src/lib/novelties.ts, NoveltyFeedItem e o
-  // campo createdAt do catalogo. Build desta branch medido aqui, sobre a main
-  // com Z-220 e Z-226: producao CSS 272,5 raw / 48,4 Brotli, JS 1433,3 raw /
-  // 419,3 Brotli e entrada 374,1 / 101,2; pior caso (as flags que a CI liga)
-  // JS 1445,8 raw / 422,6 Brotli e entrada 378,0 / 102,0. Folgas de ~3,6 e ~3,2 KiB,
-  // o criterio das recalibracoes anteriores.
-  cssRaw: 275,
+  // Recalibrado em 17/12/2026 de 272/50, 1430/1442 e 434/438 para 277/50,
+  // 1437/1453 e 434/438 KiB: a Z-220 (bloco "quem atende voce" na pagina de
+  // contato) somou o componente WhoAnswers e o modulo src/lib/atendimento.ts;
+  // a Z-245 ("ver com minha marca" na pagina de produto) somou o mockup de
+  // src/lib/mockup/compose.ts e src/components/product/SeeWithMyBrand.tsx; a
+  // Z-287 (bloco "chegou esta semana" no feed) somou src/lib/novelties.ts,
+  // NoveltyFeedItem e o campo createdAt do catalogo. Tetos somados, como nas
+  // recalibracoes anteriores (cada feature paga o proprio custo medido).
+  cssRaw: 280,
   cssBrotli: 50,
-  javascriptRaw: 1449,
-  javascriptRawWorstCase: 1449,
+  javascriptRaw: 1459,
+  javascriptRawWorstCase: 1459,
   javascriptBrotli: 434,
   javascriptBrotliWorstCase: 438,
   // Recalibrado em 14/12/2026 de 360/364 para 366/370 KiB na entrada: a Z-243

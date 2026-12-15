@@ -48,13 +48,13 @@ Toca: `src/context/BrandKitContext.tsx`, `magazineFromSelection.ts`, `ApprovalPa
 
 ### Z-244 · "Ver com minha marca": motor de composição
 Origem: V4 `supabase/functions/generate-mockup/index.ts` (composição em canvas por área; limites em `limits.ts`), `src/components/mockup/LogoPositionEditor.tsx` (modelo de posição em %) · Toca: `src/lib/mockup/compose.ts`, teste com fixture · Depende: Z-162 (áreas), Z-240 · Gate: C
-- [ ] `drawImage` com transform por `areaLogo` (x, y, w, h, rotação em % da foto); `superficie: 'curva'` → aviso "prévia aproximada" e sem composição até fase 3; roda no navegador; nada sai do aparelho para anônimo
-- [ ] Fotos de produto desenhadas no canvas vêm pelo proxy de mídia (Z-068) com `Access-Control-Allow-Origin` e `crossorigin="anonymous"` na `<img>`; sem isso o canvas fica "tainted" e `toDataURL`/salvar falha; teste cobre `toDataURL` após compor
-- [ ] Foto reduzida para no máximo 1.200 px no lado maior antes de compor (`createImageBitmap` com `resizeWidth`); teste com foto de 4.000 px em celular de 2 GB (Z08)
+- [x] `drawImage` com transform por `areaLogo` (x, y, w, h, rotação em % da foto); `superficie: 'curva'` → aviso "prévia aproximada" e sem composição até fase 3; roda no navegador; nada sai do aparelho para anônimo
+- [x] Fotos de produto desenhadas no canvas vêm pelo proxy de mídia (Z-068) com `Access-Control-Allow-Origin` e `crossorigin="anonymous"` na `<img>`; sem isso o canvas fica "tainted" e `toDataURL`/salvar falha; teste cobre `toDataURL` após compor
+- [x] Foto reduzida para no máximo 1.200 px no lado maior antes de compor (`createImageBitmap` com `resizeWidth`); teste com foto de 4.000 px em celular de 2 GB (Z08)
 
 ### Z-245 · "Ver com minha marca" na página de produto
 Toca: `src/components/product/SeeWithMyBrand.tsx`, `ProductPage.tsx` · Depende: Z-244, Z-046 · Gate: C, V
-- [ ] Botão nos 40 produtos marcados; anônimo usa logo local (Z-013); logado usa o kit de marca; antes/depois (ideia do `MockupBeforeAfter`); salvar PNG local
+- [x] Botão nos 40 produtos marcados; anônimo usa logo local (Z-013); logado usa o kit de marca; antes/depois (ideia do `MockupBeforeAfter`); salvar PNG local
 
 ### Z-246 · Interruptor "com minha marca" no feed e no catálogo
 Toca: `FeedShell.tsx`, `ProductFeedItem.tsx`, `CatalogFeedPage.tsx` · Depende: Z-245 · Gate: C
