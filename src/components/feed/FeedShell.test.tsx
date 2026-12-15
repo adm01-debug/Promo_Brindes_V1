@@ -50,6 +50,7 @@ describe('FeedShell (Z-051)', () => {
 
   afterEach(() => {
     vi.useRealTimers();
+    vi.unstubAllEnvs();
     mocks.track.mockReset();
     mocks.report.mockReset();
     mocks.addProduct.mockReset();
@@ -135,6 +136,7 @@ describe('FeedShell (Z-051)', () => {
   });
 
   it('na falha do catalogo mostra ideia e tendencia locais com aviso honesto (Z-079)', () => {
+    vi.stubEnv('VITE_TRENDS_FEED', 'on');
     render(<MemoryRouter><FeedShell items={[]} label="Feed de brindes" failed onRetry={() => {}} /></MemoryRouter>);
     expect(screen.getByRole('status')).toHaveTextContent('A loja está fora do ar agora');
     // Conteudo que mora no aparelho: a ideia do arquivo editorial e o radar de novidades.

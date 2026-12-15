@@ -17,6 +17,7 @@ import { useFeedPosition } from './useFeedPosition';
 import { preloadFeedWindow, resetFeedPreload } from './feedPreload';
 import { ideaLandings } from '../../lib/ideaLandings';
 import { ideaFeedItem } from '../../lib/feedEditorial';
+import { featureFlagEnabled } from '../../lib/featureFlags';
 import { catalogEditorialEntries } from '../../../shared/catalogEditorial';
 import './feed.css';
 
@@ -40,7 +41,7 @@ function offlineFeedItems(): FeedItem[] {
   const idea = ideaLandings[0];
   if (idea) items.push(ideaFeedItem(idea, []));
   const trend = catalogEditorialEntries['novas-tendencias'];
-  if (trend) {
+  if (trend && featureFlagEnabled('trendsFeed')) {
     items.push({
       kind: 'tendencia',
       id: 'tendencia-offline',
