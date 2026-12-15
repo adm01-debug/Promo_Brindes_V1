@@ -141,6 +141,19 @@ const ideaIndexPage: StaticPage = {
   breadcrumbs: ideaIndexBreadcrumbs(),
 };
 
+// Z-270: a tela me da uma ideia tambem tem shell no servidor. Quem chega do
+// quiz ou do baralho precisa de titulo e resumo antes da hidratacao, e a conta
+// de IA so entra depois do clique.
+const ideaAiPage: StaticPage = {
+  path: '/ideia',
+  title: publicPageMeta.ideia.title + ' | ' + SITE_NAME,
+  description: publicPageMeta.ideia.description,
+  breadcrumbs: [
+    { name: ideaLandingMeta.ideias.title, path: IDEA_INDEX_PATH },
+    { name: publicPageMeta.ideia.title, path: '/ideia' },
+  ],
+};
+
 function queryValue(request: VercelRequest, key: Exclude<keyof SitePageQuery, 'page'>): string {
   // E-013: o contrato dos parâmetros vive em `api/_lib/schemas/pages.ts`; valor
   // fora dele vira `''` e cai no 404 do shell, sem chegar em mapa nenhum.

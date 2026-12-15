@@ -221,7 +221,7 @@ export default function App() {
                     <Route path="/revista/:token/imprimir" element={<MagazinePrintPage />} />
                     <Route path="/ideias" element={<IdeaIndexPage />} />
                     <Route path="/ideias/:topic" element={<IdeaLandingPage />} />
-                    <Route path="/ideia" element={<IdeaAiPage />} />
+                    {featureFlagEnabled("ideasAi") ? <Route path="/ideia" element={<IdeaAiPage />} /> : null}
                     <Route path="/sobre" element={<AboutPage />} />
                     <Route path="/contato" element={<ContactPage />} />
                     <Route path="/privacidade" element={<PrivacyPage />} />
