@@ -6,7 +6,7 @@
  * índice é derivado e existe para o runtime não varrer o disco. Rode
  * `npm run content:knowledge` depois de acrescentar ou editar uma ficha.
  */
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { buildKnowledgeIndex } from '../shared/knowledge.js';
@@ -30,8 +30,33 @@ export function buildKnowledge(dir = DIR, output = OUTPUT) {
   return serialized;
 }
 
+/**
+ * `--check`: o índice gravado precisa ser igual ao gerado. É o que roda no
+ * `content:check` para que uma ficha nova ou editada não fique fora do ar.
+ */
+export function checkKnowledge(dir = DIR, output = OUTPUT) {
+  const expected = buildKnowledgeIndex(readdirSync(dir)
+    .filter((name) => name.endsWith('.json') && name !== 'index.json')
+    .sort()
+    .map((name) => JSON.parse(readFileSync(path.join(dir, name), 'utf8'))));
+  if (!existsSync(output)) return { ok: false, reason: `índice ausente: ${path.relative(ROOT, output)}` };
+  const current = readFileSync(output, 'utf8');
+  if (current === expected) return { ok: true, reason: '' };
+  return { ok: false, reason: `índice desatualizado: rode npm run content:knowledge` };
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const serialized = buildKnowledge();
-  const count = JSON.parse(serialized).fichas.length;
-  console.log(`conhecimento: ${count} fichas em ${path.relative(ROOT, OUTPUT)}`);
+  if (process.argv.includes('--check')) {
+    const result = checkKnowledge();
+    if (!result.ok) {
+      console.error(`conhecimento: ${result.reason}`);
+      process.exitCode = 1;
+    } else {
+      console.log('conhecimento: índice sincronizado com as fichas');
+    }
+  } else {
+    const serialized = buildKnowledge();
+    const count = JSON.parse(serialized).fichas.length;
+    console.log(`conhecimento: ${count} fichas em ${path.relative(ROOT, OUTPUT)}`);
+  }
 }
