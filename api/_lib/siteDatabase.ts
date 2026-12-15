@@ -1,6 +1,7 @@
 import { createHash, createHmac } from 'node:crypto';
 import type { LeadKind, NormalizedLeadPayload } from './contracts.js';
-import type { SiteRpcArgs, SiteRpcName } from './siteRpcContract.js';import { UUID_PATTERN } from './identifiers.js';
+import type { SiteRpcArgs, SiteRpcName } from './siteRpcContract.js';
+import { UUID_PATTERN } from './identifiers.js';
 
 // Allowlist exata: por definição, o catálogo canônico não pode receber escritas do site.
 const SITE_DATABASE_PROJECT = 'xlzmclcjdncjfdrjxclt';
