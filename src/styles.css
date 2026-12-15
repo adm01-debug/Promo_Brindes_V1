@@ -914,6 +914,15 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 .quote-drawer__share-actions { display: flex; flex-wrap: wrap; align-items:center; justify-content: flex-end; gap: 10px; }
 
 /* Z-194: consentimento do logo do titular, logo abaixo do bloco de compartilhar. */
+/* Z-219: conversa no WhatsApp com o contexto da selecao, logo abaixo de compartilhar. */
+.quote-drawer__whatsapp { display: grid; gap: 8px; margin: 6px 24px 4px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.quote-drawer__whatsapp div { display: grid; gap: 3px; }
+.quote-drawer__whatsapp strong { font-size: .75rem; }
+.quote-drawer__whatsapp span { color: var(--muted); font-size: .66rem; line-height: 1.4; }
+.quote-drawer__whatsapp-sample { display: flex; align-items: center; gap: 7px; color: var(--ink); font-size: .68rem; }
+.quote-drawer__whatsapp-sample input { flex: 0 0 auto; margin: 0; accent-color: var(--green-dark, #2f6b34); }
+.quote-drawer__whatsapp-open { display: inline-flex; align-items: center; justify-self: start; gap: 6px; }
+
 .quote-drawer .logo-consent { margin: 6px 24px 10px; }
 .logo-consent { display: grid; gap: 5px; }
 .logo-consent__choice { display: flex; align-items: flex-start; gap: 8px; color: var(--ink); font-size: .7rem; line-height: 1.35; }
