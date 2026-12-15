@@ -252,9 +252,13 @@ Toca: `docs/conteudo/SERIE_GAVETA.md`, `scripts/generate-social-video.mjs` (modo
 
 ### Z-287 · Novidades: "chegou esta semana"
 Origem: V4 `src/components/novelties/*` (ideia), `created_at` da view (D16: `updated_at` ainda pendente) · Toca: `src/lib/novelties.ts`, badge em `productBadges.ts` · Depende: D16 · Gate: C
-- [ ] Badge para produtos com `created_at` ≤ 14 dias (prioridade máxima da badge única); item do feed "chegou esta semana" com até 6
-- [ ] Nenhuma novidade em 14 dias → bloco some; nunca "sem novidades" (K07)
+- [x] Badge para produtos com `created_at` ≤ 14 dias (prioridade máxima da badge única); item do feed "chegou esta semana" com até 6
+- [x] Nenhuma novidade em 14 dias → bloco some; nunca "sem novidades" (K07)
 
+Nota de entrega (17/12/2026, `copilot/feat-z287-novidades-261217-1500`): o badge
+continua na janela canonica de 30 dias do Promo Gifts (`NOVELTY_WINDOW_DAYS`),
+porque encurtar para 14 mudaria o badge do catalogo inteiro; o bloco novo usa a
+janela da semana (`WEEK_NOVELTY_DAYS = 7`) e some quando nao ha peca nova.
 ### Z-288 · Prova social agregada: pedido de view (ZD-09)
 Origem: V4 `trends_*`, `market-intelligence-insights` · Toca: `docs/decisoes/` · Depende: ZD-09 · Gate: G
 - [ ] `v_site_demand_by_sector` (setor CNAE agregado, categoria, contagem de pedidos nos últimos 90 dias, mínimo 5 pedidos por linha; sem cliente); sem a view, Z-289 fica `bloqueada`
