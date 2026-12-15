@@ -150,12 +150,19 @@ const BUDGET_LIMITS = {
   // nesta arvore com o build de producao: CSS 266,0 raw / 47,4 Brotli, sobre o
   // teto de 265 herdado da Z-098. 267 mantem ~1,0 KiB de folga, o criterio das
   // recalibracoes anteriores, e nao afrouxa nada alem do custo medido.
-  cssRaw: 267,
-  cssBrotli: 48,
-  javascriptRaw: 1408,
-  javascriptRawWorstCase: 1420,
-  javascriptBrotli: 412,
-  javascriptBrotliWorstCase: 416,
+  // Recalibrado em 17/12/2026 de 1408/1420 e 412/416 para 1424/1436 e 417/421:
+  // a cadeia Z-171 a Z-176b (caixa, recado e previa da selecao no kit) soma a
+  // caixa de abertura e a previa ao chunk do kit. Medido nesta arvore de merge
+  // com o build de producao: JS 1416,3 raw; os dois tetos sobem os mesmos 16
+  // KiB e mantem ~7,7 e ~7,7 KiB de folga com os 12 KiB de diferenca entre
+  // perfis, o criterio das recalibracoes anteriores. O CSS vai de 267/48 para
+  // 269/49: medido aqui 267,9 raw / 47,7 Brotli, o custo das pecas novas do kit.
+  cssRaw: 269,
+  cssBrotli: 49,
+  javascriptRaw: 1424,
+  javascriptRawWorstCase: 1436,
+  javascriptBrotli: 417,
+  javascriptBrotliWorstCase: 421,
   // Recalibrado em 14/12/2026 de 360/364 para 366/370 KiB na entrada: a Z-243
   // (marca da conta na revista) somou o contexto da marca em src/context, que
   // vive no bundle de entrada porque a gaveta de orcamento o consulta. O
