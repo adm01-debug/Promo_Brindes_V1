@@ -1,0 +1,157 @@
+/* Z-290: pagina do presente aberta pelo QR da caixa. Uma coluna, alvo grande,
+   porque quem abre vem de celular em rede ruim. */
+.present-page {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3.5rem;
+  display: grid;
+  gap: 1.75rem;
+}
+
+.present-kicker {
+  margin: 0;
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted, #5d665f);
+}
+
+.present-head h1 {
+  margin: 0.35rem 0 0;
+  font-size: clamp(1.6rem, 5vw, 2.4rem);
+  line-height: 1.2;
+}
+
+.present-message {
+  margin: 0.85rem 0 0;
+  padding: 0 0 0 1rem;
+  border-left: 3px solid var(--color-green, #2f6b4f);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+.present-box h2,
+.present-actions h2 {
+  margin: 0 0 0.85rem;
+  font-size: 1.125rem;
+}
+
+.present-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  gap: 1rem;
+}
+
+.present-item {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border: 1px solid var(--color-line, #dcdad2);
+  border-radius: 0.85rem;
+  background: #fff;
+}
+
+.present-item img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  border-radius: 0.5rem;
+  background: #f5f4ef;
+}
+
+.present-item__name {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+
+.present-item__units {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--color-muted, #5d665f);
+}
+
+.present-actions {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+}
+
+.present-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.75rem 1.35rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-green, #2f6b4f);
+  background: var(--color-green, #2f6b4f);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.present-button--ghost {
+  background: transparent;
+  color: var(--color-green, #2f6b4f);
+}
+
+.present-note {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--color-muted, #5d665f);
+  max-width: 32rem;
+}
+
+.present-report {
+  margin: 0.5rem 0 0;
+  font-size: 0.875rem;
+}
+
+.present-status {
+  margin: 0;
+  color: var(--color-muted, #5d665f);
+}
+
+.present-empty {
+  display: grid;
+  gap: 0.85rem;
+  justify-items: start;
+}
+
+.present-empty h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 4.5vw, 2rem);
+}
+
+.present-empty p {
+  margin: 0;
+  max-width: 34rem;
+  line-height: 1.55;
+}
+
+.present-qr {
+  margin: 0;
+  display: grid;
+  gap: 0.5rem;
+  justify-items: center;
+}
+
+.present-qr svg {
+  background: #fff;
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+  border: 1px solid var(--color-line, #dcdad2);
+}
+
+.present-qr figcaption {
+  font-size: 0.8125rem;
+  color: var(--color-muted, #5d665f);
+  text-align: center;
+}

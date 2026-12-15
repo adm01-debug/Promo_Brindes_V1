@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, Check, PackagePlus, Plus, Search, ShoppingBag, Sparkles, Trash2 } from 'lucide-react';
+import { ArrowRight, BookOpen, Check, PackagePlus, Plus, QrCode, Search, ShoppingBag, Sparkles, Trash2 } from 'lucide-react';
 import { type FormEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Seo } from '../components/Seo';
@@ -19,6 +19,8 @@ import { kitDraftFromState, loadKitDraft, saveKitDraft } from '../lib/kitDraft';
 import { readMagazineModel } from '../lib/magazineModelPreference';
 import { createPersistentSharedSelection, MAX_SHARED_SELECTION_ITEMS } from '../lib/sharedSelection';
 import { persistentSharedSelectionsEnabled } from '../lib/siteFeatureFlags';
+import PresentQr from '../components/kit/PresentQr';
+import { createPresentLink } from '../lib/presentLink';
 
 interface SelectedComponent { product: CatalogProduct; unitsPerKit: number; }
 
@@ -125,6 +127,11 @@ export default function KitBuilderPage() {
   // Z-195: a composição termina numa seleção, então também abre a revista.
   const [openingMagazine, setOpeningMagazine] = useState(false);
   const [magazineStatus, setMagazineStatus] = useState('');
+  // Z-290: o QR impresso na caixa sai do mesmo kit, mas com um envelope proprio
+  // (so campanha, frase e pecas) em vez do token da selecao compartilhada.
+  const [presentQrLink, setPresentQrLink] = useState<{ token: string; path: string } | null>(null);
+  const [openingPresentQr, setOpeningPresentQr] = useState(false);
+  const [presentQrStatus, setPresentQrStatus] = useState('');
   // N-155: remover um componente tem volta, como a seleção de produtos.
   const [removido, setRemovido] = useState<{ slotId: string; product: SelectedComponent['product']; unitsPerKit: number } | null>(null);
   const slotButtonRefs = useRef<Record<string, HTMLButtonElement | null>>({});
@@ -264,6 +271,46 @@ export default function KitBuilderPage() {
       setMagazineStatus('Não foi possível abrir a revista agora. Tente de novo.');
     } finally {
       setOpeningMagazine(false);
+    }
+  }
+
+  // Z-290: o QrCode do presente leva so o que a caixa precisa contar.
+  async function openPresentQr() {
+    if (openingPresentQr) return;
+    const kitItems = components.map((component) => ({
+      n: component.product.name,
+      ...(component.product.imageUrl ? { i: component.product.imageUrl } : {}),
+      ...(component.unitsPerKit > 1 ? { q: component.unitsPerKit } : {}),
+    }));
+    if (!kitItems.length) {
+      setPresentQrStatus('Escolha os produtos do kit para gerar o QR.');
+      return;
+    }
+    try {
+      setOpeningPresentQr(true);
+      setPresentQrStatus('Gerando o QR para imprimir.');
+      const link = await createPresentLink({
+        campaign: kitName.trim() || 'Composição do kit',
+        items: kitItems,
+      });
+      setPresentQrLink(link);
+      setPresentQrStatus('');
+    } catch {
+      setPresentQrStatus('Não foi possível gerar o QR agora. Tente de novo.');
+    } finally {
+      setOpeningPresentQr(false);
+    }
+  }
+
+  async function copyPresentLink() {
+    if (!presentQrLink) return;
+    const url = `${window.location.origin}${presentQrLink.path}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      setPresentQrStatus('Link copiado.');
+    } catch {
+      // Navegador sem permissao de area de transferencia: o link fica visivel na tela.
+      setPresentQrStatus(url);
     }
   }
 
@@ -427,11 +474,26 @@ export default function KitBuilderPage() {
           {error && <p className="kit-builder-summary__error" role="alert">{error}</p>}
           <button className="button button--green button--large" type="button" onClick={addKitToBriefing} disabled={!complete || kitQuantity < minimum}><ShoppingBag /> Levar para o briefing <ArrowRight /></button>
           {persistentSharedSelectionsEnabled && components.length > 1 && (
+            <div className="kit-builder-summary__actions">
             <button className="button button--outline" type="button" onClick={() => void openCompositionMagazine()} disabled={openingMagazine || !complete || kitQuantity < minimum}>
               <BookOpen size={16} aria-hidden="true" /> {openingMagazine ? 'Preparando a revista…' : 'Ver a composição como revista'}
             </button>
+            <button className="button button--outline" type="button" onClick={() => void openPresentQr()} disabled={openingPresentQr}>
+              <QrCode size={16} aria-hidden="true" /> {openingPresentQr ? 'Gerando o QR…' : 'Gerar QR do presente'}
+            </button>
+            </div>
           )}
-          <span className="sr-only" role="status" aria-live="polite">{magazineStatus}</span>
+          {presentQrLink && (
+            <div className="kit-present-qr">
+              <PresentQr
+                url={`${window.location.origin}${presentQrLink.path}`}
+                caption={'Imprima e cole na caixa: quem receber abre o QR e vê este kit.'}
+              />
+              <a className="text-button" href={presentQrLink.path}>Abrir a página do presente</a>
+              <button type="button" className="text-button" onClick={() => void copyPresentLink()}>Copiar o link</button>
+            </div>
+          )}
+          <span className="sr-only" role="status" aria-live="polite">{magazineStatus}{presentQrStatus ? ` ${presentQrStatus}` : ''}</span>
         </aside>
       </div>
     </>

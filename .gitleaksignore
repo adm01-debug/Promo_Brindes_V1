@@ -3,3 +3,11 @@
 # gitleaks da PR varre todos os commits da PR, sem esta linha o check `validate`
 # continua vermelho sem reescrever histórico (force-push proibido).
 1f2bc82bf42399b5d47a7432454719e62e1e201a:e2e/account-journeys.spec.ts:generic-api-key:46
+# Falso positivo pontual (generic-api-key) da PR #692 (Z-290, commit 3204252a):
+# placeholder de documentacao em `.env.example`, sem valor real: o valor e o
+# proprio texto "cole_a_publishable_key_...". E o segredo literal do fixture
+# `tests/api/present-page.test.ts`, usado so para cifrar o token do teste.
+3204252a0801e966402b0f8261dd55946d4d621a:.env.example:generic-api-key:3
+3204252a0801e966402b0f8261dd55946d4d621a:.env.example:generic-api-key:50
+3204252a0801e966402b0f8261dd55946d4d621a:tests/api/present-page.test.ts:generic-api-key:5
+3204252a0801e966402b0f8261dd55946d4d621a:.env.example:generic-api-key:110

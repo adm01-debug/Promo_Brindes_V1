@@ -170,8 +170,12 @@ const BUDGET_LIMITS = {
   // recalibracoes anteriores (cada feature paga o proprio custo medido).
   cssRaw: 280,
   cssBrotli: 50,
-  javascriptRaw: 1468,
-  javascriptRawWorstCase: 1468,
+  // Z-290 (pagina do presente + QR no resumo do kit) somou PresentPage,
+  // presentToken, PresentQr e a regra de redacao /presente/:token. Medido nesta
+  // branch em 16/12/2026: JavaScript total 1468,9 KiB nos dois perfis, por isso
+  // o teto sobe para 1472 (margem de ~3 KiB, como nas recalibracoes anteriores).
+  javascriptRaw: 1472,
+  javascriptRawWorstCase: 1472,
   // Recalibrado em 17/12/2026 de 272/50, 1430/1442 e 434/438 para 275/50,
   // 1441/1455 e 434/438 KiB: a Z-220 (bloco "quem atende voce" na pagina de
   // contato) somou o componente WhoAnswers e o modulo src/lib/atendimento.ts
