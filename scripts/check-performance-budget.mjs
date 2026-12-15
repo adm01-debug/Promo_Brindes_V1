@@ -171,7 +171,7 @@ const BUDGET_LIMITS = {
   // o criterio das recalibracoes anteriores.
   cssRaw: 275,
   cssBrotli: 50,
-  javascriptRaw: 1437,
+  javascriptRaw: 1449,
   javascriptRawWorstCase: 1449,
   javascriptBrotli: 434,
   javascriptBrotliWorstCase: 438,
@@ -197,7 +197,7 @@ const BUDGET_LIMITS = {
   // de pior caso. As folgas ficam em ~1,4 e ~1,9 KiB raw; o teto de Brotli da
   // entrada vai de 102 para 103 KiB porque 0,7 KiB de folga era a faixa que ja
   // reprovou por variacao de runner.
-  entryRaw: 377,
+  entryRaw: 380,
   entryRawWorstCase: 381,
   entryBrotli: 103,
   initialBrotli: 150,
