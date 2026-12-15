@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-15 00:30 UTC · HEAD em `604b625c` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-15 01:42 UTC · HEAD em `78409b7f` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -14,8 +14,8 @@ anexos 11 e 12 da auditoria de 20/11 congelaram um placar de 29/11.
 |---|---:|---:|---:|
 | Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 190 | 0 |
 | Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 200 | 0 |
-| Plano Z — `docs/plano-z/` | 300 | 112 | 188 |
-| **Total** | **690** | **502** | **188** |
+| Plano Z — `docs/plano-z/` | 300 | 119 | 181 |
+| **Total** | **690** | **509** | **181** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -46,11 +46,11 @@ PR mergeada, deploy confirmado e comportamento verificado.
 |---|---|---|
 | `E-001` | Adicionar Zod como dependência direta e fixar a política de uso | `api/_lib/schemas/lead.ts:1` |
 | `E-002` | Criar o envelope único de erro de API | `api/_lib/apiError.ts:5`<br>`tests/api/contracts/backward-compatibility.contract.test.ts:9`<br>`tests/api/contracts/leadContractHarness.ts:96` |
-| `E-003` | Dar campo e código ao erro de validação do fluxo de lead | `api/_lib/contracts.ts:84` |
+| `E-003` | Dar campo e código ao erro de validação do fluxo de lead | `api/_lib/contracts.ts:88` |
 | `E-004` | Separar 400 (forma) de 422 (regra de campo) | `api/_lib/apiError.ts:7`<br>`api/_lib/apiError.ts:50`<br>`tests/api/contracts/backward-compatibility.contract.test.ts:54` |
-| `E-005` | Acumular todos os erros de campo em uma resposta | `api/_lib/contracts.ts:402` |
-| `E-006` | Schema Zod do payload de orçamento | `api/_lib/contracts.ts:436`<br>`api/_lib/schemas/lead.ts:8`<br>`api/_lib/schemas/lead.ts:116` |
-| `E-007` | Schema Zod do payload de contato | `api/_lib/contracts.ts:436`<br>`api/_lib/schemas/lead.ts:8`<br>`api/_lib/schemas/lead.ts:137` |
+| `E-005` | Acumular todos os erros de campo em uma resposta | `api/_lib/contracts.ts:417` |
+| `E-006` | Schema Zod do payload de orçamento | `api/_lib/contracts.ts:451`<br>`api/_lib/schemas/lead.ts:8`<br>`api/_lib/schemas/lead.ts:119` |
+| `E-007` | Schema Zod do payload de contato | `api/_lib/contracts.ts:451`<br>`api/_lib/schemas/lead.ts:8`<br>`api/_lib/schemas/lead.ts:140` |
 | `E-008` | Schema Zod das referências de seleção compartilhada | `api/_lib/sharedSelections.ts:102`<br>`tests/api/shared-selections.test.ts:78`<br>`tests/api/shared-selections.test.ts:154` |
 | `E-009` | Schema Zod do pedido de ativo de briefing | `api/_lib/schemas/briefingAsset.ts:4`<br>`api/briefing-assets.ts:33`<br>`tests/api/briefing-assets.test.ts:293` |
 | `E-010` | Schema Zod do pedido de proposta do cliente | `api/_lib/schemas/customerProposal.ts:4`<br>`api/customer-proposals.ts:33`<br>`api/customer-proposals.ts:107` |
@@ -83,7 +83,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-037` | Resolver a versão do contrato por requisição | `api/_lib/contractVersion.ts:4`<br>`tests/api/contracts/validation-matrix.contract.test.ts:255` |
 | `E-038` | `v1` continua com um erro por resposta | `api/_lib/apiError.ts:5` |
 | `E-039` | `v2` emite `fields` e 422 consistente | `api/_lib/apiError.ts:5`<br>`src/lib/http.ts:15`<br>`src/lib/http.ts:113` |
-| `E-040` | Versão no envelope do webhook comercial de saída | `api/_lib/commercialTeamAlerts.ts:364` |
+| `E-040` | Versão no envelope do webhook comercial de saída | `api/_lib/commercialTeamAlerts.ts:369` |
 | `E-041` | Versão no envelope dos alertas operacionais | `api/_lib/operationalAlerts.ts:32` |
 | `E-042` | Despacho por versão nos webhooks de entrada | `api/_lib/webhookVersion.ts:4`<br>`api/notification-events-resend.ts:80`<br>`api/notification-events-resend.ts:105` |
 | `E-043` | Teste de compatibilidade retroativa com fixtures congelados | `tests/api/contracts/backward-compatibility.contract.test.ts:9`<br>`tests/api/contracts/backward-compatibility.contract.test.ts:17`<br>`tests/api/contracts/leadContractHarness.ts:96` |
@@ -108,7 +108,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-062` | Canonical do 404 de produto não reflete a entrada | `api/product-page.ts:85`<br>`tests/api/product-page.test.ts:108` |
 | `E-063` | Sitemap passa a usar a origem validada | `api/sitemap.ts:148`<br>`tests/api/sitemap.test.ts:92` |
 | `E-064` | Campo "Nome da campanha" descarta o espaço digitado | `src/context/QuoteCartContext.test.ts:66`<br>`src/context/quoteCartReducer.ts:120` |
-| `E-065` | Quantidade de kits não aceita apagar nem valor intermediário | `src/pages/KitBuilderPage.test.tsx:102`<br>`src/pages/KitBuilderPage.tsx:78`<br>`src/pages/QuotePage.tsx:435` |
+| `E-065` | Quantidade de kits não aceita apagar nem valor intermediário | `src/pages/KitBuilderPage.test.tsx:102`<br>`src/pages/KitBuilderPage.tsx:83`<br>`src/pages/QuotePage.tsx:435` |
 | `E-066` | Sucesso do pedido de ajuste é apagado no mesmo instante | `src/pages/CustomerQuotePage.adjustment.test.tsx:48`<br>`src/pages/CustomerQuotePage.tsx:287` |
 | `E-067` | Mensagem técnica da RPC chega crua ao cliente | `src/lib/customerAccount.rpc.test.ts:67`<br>`src/lib/customerAccount.ts:115`<br>`src/lib/customerAccount.ts:136` |
 | `E-068` | Validação local do ajuste mostra erro de rede | `src/pages/CustomerQuotePage.adjustment.test.tsx:39`<br>`src/pages/CustomerQuotePage.tsx:266` |
@@ -131,7 +131,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-085` | Gravação do rascunho a cada tecla e a cada aviso | `src/pages/QuotePage.context.test.tsx:417`<br>`src/pages/QuotePage.tsx:48`<br>`src/pages/QuotePage.tsx:352` |
 | `E-086` | Rascunhos de quantidade não são limpos ao remover item | `src/components/QuoteDrawer.tsx:109`<br>`src/pages/QuotePage.tsx:150` |
 | `E-087` | Proposta assinada abre em nova aba em vez de sair da aplicação | `src/pages/CustomerQuotePage.tsx:242` |
-| `E-088` | Nova tentativa da seleção compartilhada recarrega a página inteira | `src/pages/SharedSelectionPage.tsx:43` |
+| `E-088` | Nova tentativa da seleção compartilhada recarrega a página inteira | `src/pages/SharedSelectionPage.tsx:45` |
 | `E-089` | Monte seu kit mostra 12 resultados sem "carregar mais" | `e2e/smoke.spec.ts:2226`<br>`src/pages/KitBuilderPage.e089.test.tsx:14`<br>`src/pages/KitBuilderPage.e089.test.tsx:34` |
 | `E-090` | Título da home é lido duas vezes pelo leitor de tela | `e2e/smoke.spec.ts:2288` |
 | `E-091` | Atributo de nome proibido em 14 elementos sem papel | `e2e/smoke.spec.ts:267` |
@@ -207,7 +207,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-161` | Nenhum teste cobre estouro horizontal nas rotas de conversão | `e2e/smoke.spec.ts:1551` |
 | `E-162` | Dependência circular entre o tratador de lead e o cron de notificações | `api/_lib/apiTypes.ts:3`<br>`api/_lib/leadHandler.ts:17`<br>`tests/api/architecture-boundaries.test.ts:38` |
 | `E-163` | Quatro implementações diferentes de chamada ao banco isolado | `api/_lib/siteDatabase.ts:300`<br>`tests/api/architecture-boundaries.test.ts:50` |
-| `E-164` | Duas chamadas de RPC fora do contrato tipado | `api/_lib/commercialTeamAlerts.ts:188`<br>`api/_lib/sharedSelections.ts:12`<br>`api/_lib/siteDatabase.ts:300` |
+| `E-164` | Duas chamadas de RPC fora do contrato tipado | `api/_lib/commercialTeamAlerts.ts:193`<br>`api/_lib/sharedSelections.ts:12`<br>`api/_lib/siteDatabase.ts:300` |
 | `E-165` | Padrão de identificador redefinido em cinco arquivos com duas formas | `api/_lib/identifiers.ts:2`<br>`tests/api/architecture-boundaries.test.ts:108` |
 | `E-166` | Validação de contato duplicada entre front e funções | `api/_lib/schemas/lead.ts:48`<br>`shared/contactRules.ts:1`<br>`tests/api/contact-parity.test.ts:27` |
 | `E-167` | Origem pública fixa em oito arquivos, dois ignorando a variável | `api/_lib/publicProductPage.ts:12`<br>`shared/siteOrigin.ts:2`<br>`src/components/Seo.tsx:43` |
@@ -231,7 +231,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-185` | Erro bruto do banco e erro de configuração renderizados como texto da interface | `e2e/smoke.spec.ts:871`<br>`src/lib/catalog.requests.test.ts:100`<br>`src/lib/catalog.test.ts:117` |
 | `E-186` | Aviso de privacidade não nomeia controlador, encarregado nem base legal | `src/pages/PrivacyPage.tsx:52`<br>`tests/ui/aviso-privacidade.test.tsx:17`<br>`tests/ui/aviso-privacidade.test.tsx:21` |
 | `E-187` | Transferência internacional de dados não é informada | `src/pages/PrivacyPage.test.tsx:37`<br>`src/pages/PrivacyPage.test.tsx:53`<br>`src/pages/PrivacyPage.tsx:87` |
-| `E-188` | Recibo de consentimento datado pelo relógio do visitante | `api/_lib/contracts.ts:333`<br>`api/_lib/contracts.ts:458`<br>`api/_lib/schemas/lead.ts:35` |
+| `E-188` | Recibo de consentimento datado pelo relógio do visitante | `api/_lib/contracts.ts:337`<br>`api/_lib/contracts.ts:473`<br>`api/_lib/schemas/lead.ts:35` |
 | `E-189` | Aviso de privacidade distante do ponto de coleta no acesso à conta | `src/pages/CustomerLoginPage.tsx:185`<br>`tests/ui/reenvio-acesso.test.tsx:45`<br>`tests/ui/reenvio-acesso.test.tsx:90` |
 | `E-190` | Data em formato técnico no e-mail, agenda no fuso do navegador e arquivo de calendário incompleto | `src/lib/commemorativeDates.test.ts:110`<br>`src/lib/commemorativeDates.test.ts:130`<br>`src/lib/commemorativeDates.ts:317` |
 | `N-001` | [alto · S] · Preservar a origem no link de produto | `e2e/smoke.spec.ts:1417`<br>`src/components/BackLink.tsx:9`<br>`src/components/ProductCard.tsx:26` |
@@ -246,9 +246,9 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-010` | [médio · S] · Vocabulário único de direção | `src/components/BackLink.tsx:17`<br>`src/components/ReturnActions.tsx:17` |
 | `N-011` | [médio · S] · Retorno na área do cliente com sessão visível | `src/pages/CustomerQuotePage.return.test.tsx:46` |
 | `N-012` | [médio · S] · Mensagem contextual quando o link de acesso expirou | `src/pages/CustomerLoginPage.test.tsx:6`<br>`src/pages/CustomerLoginPage.test.tsx:8`<br>`src/pages/CustomerLoginPage.tsx:39` |
-| `N-013` | [médio · S] · Saída explícita para o catálogo na seleção compartilhada | `src/pages/SharedSelectionPage.tsx:181` |
+| `N-013` | [médio · S] · Saída explícita para o catálogo na seleção compartilhada | `src/pages/SharedSelectionPage.tsx:185` |
 | `N-014` | [médio · M] · Rota própria para a confirmação do orçamento | `api/site-page.ts:88`<br>`scripts/check-performance-budget.mjs:439`<br>`src/App.tsx:215` |
-| `N-015` | [médio · S] · Retorno do briefing para a seleção sem perder itens | `e2e/journey.spec.ts:129`<br>`e2e/journey.spec.ts:132`<br>`src/components/QuoteDrawer.tsx:482` |
+| `N-015` | [médio · S] · Retorno do briefing para a seleção sem perder itens | `e2e/journey.spec.ts:129`<br>`e2e/journey.spec.ts:132`<br>`src/components/QuoteDrawer.tsx:484` |
 | `N-016` | [médio · S] · Política explícita de empilhar ou substituir no histórico | `src/lib/useCatalogPageState.ts:61`<br>`src/lib/useCatalogPageState.ts:472` |
 | `N-017` | [médio · S] · Histórico navegável no back-office | `e2e/backoffice.spec.ts:62`<br>`src/pages/BackofficePage.history.test.tsx:61`<br>`src/pages/BackofficePage.tsx:680` |
 | `N-018` | [baixo · S] · Trilha completa na ficha de produto | `src/components/Breadcrumbs.test.tsx:49`<br>`src/pages/ProductPage.tsx:194` |
@@ -256,7 +256,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-020` | [médio · S] · Testes de retorno no fluxo principal | `e2e/smoke.spec.ts:1417` |
 | `N-021` | [médio · S] · Retorno visível no cabeçalho das landings de ideias | `src/pages/IdeaLandingPage.tsx:44` |
 | `N-022` | [médio · S] · Retorno no cabeçalho das coleções e das datas | `src/pages/CatalogsPage.tsx:201` |
-| `N-023` | [baixo · S] · Retorno no montar kit | `src/pages/KitBuilderPage.tsx:254` |
+| `N-023` | [baixo · S] · Retorno no montar kit | `src/pages/KitBuilderPage.tsx:277` |
 | `N-024` | [baixo · S] · Rótulo de retorno que nomeia o destino | `src/components/BackLink.tsx:18`<br>`src/components/ReturnActions.tsx:9`<br>`src/components/ReturnActions.tsx:18` |
 | `N-025` | [baixo · S] · Área de toque e espaçamento do retorno no celular | `src/components/BackLink.tsx:18` |
 | `N-026` | [baixo · S] · Ordem de tabulação do retorno | `src/components/BackLink.tsx:17` |
@@ -388,9 +388,9 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-152` | [médio · S] · Anexos no rascunho do briefing | `src/lib/briefingAssets.prune.test.ts:8`<br>`src/lib/briefingAssets.ts:92`<br>`src/lib/quoteDraft.test.ts:74` |
 | `N-153` | [médio · S] · Nomear o que veio do orçamento repetido | `src/lib/quoteRepeat.test.ts:48`<br>`src/lib/quoteRepeat.ts:83`<br>`src/lib/quoteRepeat.ts:95` |
 | `N-154` | [médio · S] · Desfazer ao recomeçar o questionário de campanha | `src/components/CampaignFinder.test.tsx:59`<br>`src/components/CampaignFinder.tsx:36` |
-| `N-155` | [médio · S] · Desfazer ao remover componente do kit | `src/pages/KitBuilderPage.test.tsx:176`<br>`src/pages/KitBuilderPage.test.tsx:177`<br>`src/pages/KitBuilderPage.tsx:89` |
-| `N-156` | [médio · S] · Etapas reais no montar kit | `src/pages/KitBuilderPage.test.tsx:159`<br>`src/pages/KitBuilderPage.test.tsx:160`<br>`src/pages/KitBuilderPage.tsx:110` |
-| `N-157` | [médio · S] · Separar as três causas do erro de saída do kit | `src/lib/quoteItems.ts:225`<br>`src/pages/KitBuilderPage.test.tsx:190`<br>`src/pages/KitBuilderPage.test.tsx:192` |
+| `N-155` | [médio · S] · Desfazer ao remover componente do kit | `src/pages/KitBuilderPage.test.tsx:176`<br>`src/pages/KitBuilderPage.test.tsx:177`<br>`src/pages/KitBuilderPage.tsx:94` |
+| `N-156` | [médio · S] · Etapas reais no montar kit | `src/pages/KitBuilderPage.test.tsx:159`<br>`src/pages/KitBuilderPage.test.tsx:160`<br>`src/pages/KitBuilderPage.tsx:117` |
+| `N-157` | [médio · S] · Separar as três causas do erro de saída do kit | `src/lib/quoteItems.ts:234`<br>`src/pages/KitBuilderPage.test.tsx:190`<br>`src/pages/KitBuilderPage.test.tsx:192` |
 | `N-158` | [baixo · S] · Gravação do rascunho com atraso curto | `src/pages/QuotePage.tsx:48`<br>`src/pages/QuotePage.tsx:352` |
 | `N-159` | [baixo · S] · Explicar a diferença entre seleção e rascunho na retenção | `src/pages/QuotePage.context.test.tsx:143` |
 | `N-160` | [médio · S] · Eventos de funil dentro dos fluxos de várias etapas | `src/lib/quoteDraft.test.ts:15`<br>`src/lib/quoteDraft.test.ts:30`<br>`src/lib/quoteDraft.test.ts:63` |
@@ -476,7 +476,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-069` | Blurhash nas fotos do feed | `scripts/check-performance-budget.mjs:340`<br>`scripts/check-performance-budget.mjs:688`<br>`scripts/generate-blurhashes.mjs:2` |
 | `Z-070` | Pré-carregamento do próximo item | `src/components/feed/FeedShell.tsx:155`<br>`src/components/feed/feedPreload.test.ts:32`<br>`src/components/feed/feedPreload.ts:4` |
 | `Z-071` | Som nunca sozinho | `scripts/check-performance-budget.mjs:12`<br>`scripts/check-performance-budget.mjs:699`<br>`src/components/media/ShortVideo.test.tsx:138` |
-| `Z-072` | Compartilhar item do feed | `src/App.tsx:168`<br>`src/components/feed/FeedItemActions.tsx:74`<br>`src/lib/analytics.test.ts:260` |
+| `Z-072` | Compartilhar item do feed | `src/App.tsx:168`<br>`src/components/feed/FeedItemActions.tsx:74`<br>`src/lib/analytics.test.ts:262` |
 | `Z-073` | Salvar com motivo (opcional) | `e2e/feed-to-briefing.mobile.spec.ts:59`<br>`src/components/QuoteDrawer.test.tsx:107`<br>`src/components/QuoteDrawer.tsx:80` |
 | `Z-074` | Ranking local da visita | `src/components/feed/FeedItemActions.tsx:44`<br>`src/components/feed/FeedItemActions.tsx:231`<br>`src/components/feed/FeedShell.tsx:113` |
 | `Z-075` | Eventos de visualização | `src/components/feed/FeedShell.tsx:186`<br>`src/lib/feedViews.test.ts:11`<br>`src/lib/feedViews.ts:4` |
@@ -492,7 +492,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-091` | Resultado segue para catálogo, kit e briefing (sem repetir) | `src/pages/QuizPage.tsx:147` |
 | `Z-092` | Capa social do resultado da campanha | `api/_lib/campaignShareSecret.ts:2`<br>`api/campaign-token.ts:12`<br>`scripts/generate-social-cards.mjs:78` |
 | `Z-093` | Página pública do resultado (`/campanha/:token`) | `api/_lib/campaignShareSecret.ts:2`<br>`api/campaign-token.ts:8`<br>`api/site-page.ts:159` |
-| `Z-094` | Compartilhar no WhatsApp e no time | `e2e/swipe.mobile.spec.ts:5`<br>`src/lib/analytics.test.ts:253`<br>`src/lib/analytics.ts:163` |
+| `Z-094` | Compartilhar no WhatsApp e no time | `e2e/swipe.mobile.spec.ts:5`<br>`src/lib/analytics.test.ts:255`<br>`src/lib/analytics.ts:163` |
 | `Z-097` | Eventos do quiz | `src/pages/QuizPage.tsx:110` |
 | `Z-107` | Rascunho sobrevive à falha e ao fechamento | `src/lib/quoteDraft.test.ts:35`<br>`src/lib/quoteDraft.test.ts:46`<br>`src/lib/quoteDraft.test.ts:55` |
 | `Z-108` | Progresso que reconhece (Experiência 9) | `scripts/check-performance-budget.mjs:485`<br>`scripts/check-performance-budget.mjs:666`<br>`scripts/check-performance-budget.mjs:697` |
@@ -513,6 +513,13 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-139` | Índice gerado no build | `api/_lib/productContent.ts:2`<br>`scripts/stage-content.mjs:2`<br>`tests/api/maxDuration.test.ts:153` |
 | `Z-141` | Produto retirado do catálogo some com a camada | `api/_lib/publicProductPage.ts:167`<br>`content/README.md:42`<br>`scripts/stage-content.mjs:22` |
 | `Z-144` | Lote 1 de conteúdo: 10 produtos | `src/lib/feedCurados.ts:3` |
+| `Z-171` | Modelos de kit por ocasião | `src/lib/kitBuilder.test.ts:165`<br>`src/lib/kitBuilder.test.ts:166`<br>`src/lib/kitBuilder.ts:10` |
+| `Z-172` | Seletor de caixa | `src/lib/kitBuilder.test.ts:117`<br>`src/lib/kitBuilder.ts:90`<br>`src/pages/KitBuilderPage.tsx:120` |
+| `Z-173` | Caixa isométrica: cabe ou não cabe | `src/lib/kitBuilder.test.ts:117`<br>`src/lib/kitBuilder.ts:128`<br>`src/pages/KitBuilderPage.tsx:120` |
+| `Z-174` | Embalagem e mensagem no kit (CA067) | `api/_lib/contracts.ts:28`<br>`api/_lib/contracts.ts:387`<br>`api/_lib/notificationProviders.ts:73` |
+| `Z-175` | Abertura da caixa (animação) | `src/components/kit/BoxOpening.tsx:16` |
+| `Z-176` | Link compartilhado do kit mostra a abertura | `src/lib/kitShare.test.ts:8`<br>`src/lib/kitShare.ts:7`<br>`src/pages/SharedSelectionPage.tsx:61` |
+| `Z-181` | Eventos do kit | `src/components/QuoteDrawer.tsx:231`<br>`src/components/kit/BoxOpening.tsx:11`<br>`src/lib/analytics.test.ts:251` |
 | `Z-187` | Porte dos modelos de revista | `scripts/check-performance-budget.mjs:44`<br>`scripts/check-performance-budget.mjs:52`<br>`site-supabase/supabase/migrations/20261214070000_add_account_magazine_rpcs.sql:168` |
 | `Z-188` | Conversor seleção → revista | `scripts/check-performance-budget.mjs:44`<br>`src/lib/magazineFromSelection.test.ts:45`<br>`src/lib/magazineFromSelection.test.ts:80` |
 | `Z-189` | Leitor público da revista no site | `api/site-page.ts:92`<br>`scripts/check-performance-budget.mjs:44`<br>`scripts/check-performance-budget.mjs:96` |
