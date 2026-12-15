@@ -59,10 +59,22 @@ function text(value: unknown, limit: number): string {
   return value.replace(/https?:\/\/\S+/gi, ' ').replace(/[\u200b\u200e\u200f\u2060\ufeff]/g, '').replace(/\s+/g, ' ').trim().slice(0, limit);
 }
 
+// Host p?blico das fotos do cat?logo. URL de fora do site s? entra nesta lista
+// fechada: o envelope ? montado no navegador, ent?o n?o basta confiar no cliente.
+const PRESENT_IMAGE_HOSTS = ['promo-brindes-images.adm01.workers.dev'];
+
 function safeImagePath(value: unknown): string | undefined {
   if (typeof value !== 'string') return undefined;
   const path = value.trim();
-  return /^\/(?!\/)[\w\-./%]{1,180}$/.test(path) && !path.includes('..') ? path : undefined;
+  if (path.length > 300) return undefined;
+  if (/^\/(?!\/)[\w\-./%]{1,180}$/.test(path) && !path.includes('..')) return path;
+  try {
+    const url = new URL(path);
+    const host = url.hostname.toLowerCase();
+    return url.protocol === 'https:' && PRESENT_IMAGE_HOSTS.includes(host) ? url.toString() : undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 function sanitizeItem(input: unknown): PresentTokenItem | null {

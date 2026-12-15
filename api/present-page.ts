@@ -1,7 +1,7 @@
 import type { ApiRequest, ApiResponse } from './_lib/apiTypes.js';
 import { fallbackPageShell, renderPageShell, type PublicPageMetadata } from './_lib/pageShell.js';
 import { configuredSiteOrigin, loadAppShell } from './_lib/publicProductPage.js';
-import { decryptPresentToken, presentTokenSecret } from '../shared/presentToken.js';
+import { decryptPresentToken, presentTokenSecret, type PresentTokenPayload } from '../shared/presentToken.js';
 import { SITE_NAME } from '../shared/siteName.js';
 
 /**
@@ -21,12 +21,20 @@ interface PresentRequest extends ApiRequest {
   query?: Record<string, string | string[] | undefined>;
 }
 
+interface PresentResponse extends ApiResponse {
+  send(body: string): void;
+}
+
 const CACHE_CONTROL = 'public, s-maxage=300, stale-while-revalidate=600';
 
-function tokenOf(request: PresentRequest): string {
-  const raw = request.query?.token;
+function queryText(request: PresentRequest, name: string): string {
+  const raw = request.query?.[name];
   const value = Array.isArray(raw) ? raw[0] : raw;
   return typeof value === 'string' ? value.trim() : '';
+}
+
+function tokenOf(request: PresentRequest): string {
+  return queryText(request, 'token');
 }
 
 function notFoundMetadata(): PublicPageMetadata {
@@ -39,9 +47,12 @@ function notFoundMetadata(): PublicPageMetadata {
   };
 }
 
-function metadataFor(token: string): PublicPageMetadata | null {
-  const payload = decryptPresentToken(token, { secret: presentTokenSecret() });
-  if (!payload) return null;
+function imageUrlFor(origin: string, image: string | undefined): string {
+  if (!image) return `${origin}/images/hero-gen-z-v2.webp`;
+  return /^https:\/\//.test(image) ? image : `${origin}${image}`;
+}
+
+function metadataFor(token: string, payload: PresentTokenPayload): PublicPageMetadata {
   const origin = configuredSiteOrigin();
   const total = payload.i.length;
   return {
@@ -51,19 +62,33 @@ function metadataFor(token: string): PublicPageMetadata | null {
       : `Um kit com ${total} ${total === 1 ? 'peca' : 'pecas'} preparado pela Promo Brindes para ${payload.c}.`,
     canonicalUrl: `${origin}/presente/${token}`,
     // K03: o cartao mostra a primeira peca do kit; sem imagem no envelope, a capa do site.
-    imageUrl: payload.i[0]?.i ? `${origin}${payload.i[0].i}` : `${origin}/images/hero-gen-z-v2.webp`,
+    imageUrl: imageUrlFor(origin, payload.i[0]?.i),
     noIndex: true,
   };
 }
 
-export default async function handler(request: PresentRequest, response: ApiResponse) {
+export default async function handler(request: PresentRequest, response: PresentResponse) {
   if (request.method && !['GET', 'HEAD'].includes(request.method)) {
     response.setHeader('Allow', 'GET, HEAD');
     response.status(405).send('Method Not Allowed');
     return;
   }
   const token = tokenOf(request);
-  const metadata = token ? metadataFor(token) : null;
+  const payload = token ? decryptPresentToken(token, { secret: presentTokenSecret() }) : null;
+  if (queryText(request, 'format') === 'json') {
+    // A pagina React le o mesmo envelope por aqui: a chave continua so no
+    // servidor e o navegador recebe apenas o que a tela mostra.
+    response.setHeader('X-Robots-Tag', 'noindex, nofollow, noarchive');
+    response.setHeader('Cache-Control', 'no-store');
+    response.setHeader('Content-Type', 'application/json; charset=utf-8');
+    if (!payload) {
+      response.status(404).json({ error: 'present_not_found' });
+      return;
+    }
+    response.status(200).json({ present: payload });
+    return;
+  }
+  const metadata = payload ? metadataFor(token, payload) : null;
   response.setHeader('X-Robots-Tag', 'noindex, nofollow, noarchive');
   if (!metadata) {
     response.setHeader('Content-Type', 'text/html; charset=utf-8');
