@@ -16,6 +16,8 @@ import { backdropDismissProps, restoreFocus } from '../lib/overlayDismiss';
 import { useDialogLayer } from '../lib/dialogLayer';
 import BoxOpening from '../components/kit/BoxOpening';
 import { kitShareItems } from '../lib/kitShare';
+import { sharedSelectionDescription, sharedSelectionHeadline } from '../../shared/sharedSelectionPreview';
+import { kitBoxSocialImage } from '../../shared/socialImages';
 import { InternalBreadcrumbs } from '../components/InternalBreadcrumbs';
 import './sharedselection.css';
 
@@ -186,7 +188,13 @@ export default function SharedSelectionPage() {
   // aparece no cabeçalho, não só no rodapé depois de rolar a lista inteira.
   return (
     <>
-      <Seo title="Seleção compartilhada" description="Referências de brindes compartilhadas pela Promo Brindes." path="/selecoes/compartilhada" noIndex />
+      <Seo
+        title={sharedSelectionHeadline(kitShare?.name)}
+        description={sharedSelectionDescription(kitShare?.message)}
+        image={kitShare ? kitBoxSocialImage : undefined}
+        path="/selecoes/compartilhada"
+        noIndex
+      />
       <header className="shared-selection-hero"><div className="container"><span className="section-kicker">Seleção compartilhada</span><h1>Uma direção para<br /><em>começar a conversa.</em></h1><p>Estas referências refletem o catálogo público no momento da abertura. Disponibilidade, personalização e condições são confirmadas no briefing.</p><div className="shared-selection-hero__actions"><button ref={duplicateTriggerRef} className="button button--light" type="button" onClick={duplicate} disabled={visibleLoading || Boolean(visibleError) || !visibleItems.length || requiresSelectionReview}><ShoppingBag size={18} /> Duplicar e ajustar</button>{!visibleTerminalError && <>{persistentToken && <Link className="button button--ghost-light" to={`/revista/${persistentToken}?modelo=${readMagazineModel()}`}><BookOpen size={17} /> Ver como revista</Link>}<button className="button button--ghost-light" type="button" onClick={() => void copyLink()}><Copy size={17} /> {copyStatus.startsWith('Link copiado') ? 'Link copiado' : 'Copiar link'}</button></>}</div><span className="sr-only" role="status" aria-live="polite">{copyStatus}</span></div></header>
       <div className="container"><InternalBreadcrumbs steps={[{ label: "Catálogo", to: "/catalogo" }, { label: "Seleção compartilhada" }]} /></div>
       <section className="section shared-selection"><div className="container">

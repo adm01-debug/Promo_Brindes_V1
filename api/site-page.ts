@@ -5,7 +5,8 @@ import { currentCampaignYear, normalizeCampaignYear } from '../shared/campaignYe
 import { resolveCatalogEditorialId } from '../shared/catalogEditorial.js';
 import { ideaLandingContent, ideaLandingIds, ideaLandingMeta, IDEA_INDEX_PATH } from '../shared/ideaLandingPages.js';
 import { CATALOGS_INDEX_DESCRIPTION, CATALOGS_INDEX_TITLE, catalogCollectionTitle } from '../shared/catalogMeta.js';
-import { campaignSocialImage, catalogSocialImage, magazineSocialImage, occasionSocialImage } from '../shared/socialImages.js';
+import { campaignSocialImage, catalogSocialImage, kitBoxSocialImage, magazineSocialImage, occasionSocialImage } from '../shared/socialImages.js';
+import { sharedSelectionDescription, sharedSelectionHeadline, sharedSelectionPreview } from '../shared/sharedSelectionPreview.js';
 import { SITE_NAME } from '../shared/siteName.js';
 import { publicPageMeta, type PageMeta } from '../shared/pageMeta.js';
 import { catalogBaseline, catalogIndexDecision } from '../shared/catalogIndexing.js';
@@ -228,6 +229,19 @@ async function pageFrom(request: VercelRequest): Promise<StaticPage | null> {
     const decision = catalogIndexDecision(search.toString());
     const staticPage = own(pages, 'catalogo');
     if (staticPage) return { ...staticPage, path: decision.canonicalPath, noIndex: decision.noIndex };
+  }
+  if (page === 'compartilhada') {
+    // Z-176: o link legado carrega o kit no proprio token, entao o preview pode
+    // anunciar a caixa com o nome escolhido sem consultar o banco. Sem kit, o
+    // titulo padrao continua valendo.
+    const preview = sharedSelectionPreview(queryValue(request, 's'));
+    const staticPage = own(pages, 'compartilhada');
+    if (staticPage && preview) return {
+      ...staticPage,
+      title: `${sharedSelectionHeadline(preview.kitName)} | ${SITE_NAME}`,
+      description: sharedSelectionDescription(preview.kitMessage),
+      ...(preview.kitName ? { image: kitBoxSocialImage } : {}),
+    };
   }
   if (page === 'datas') {
     const occasionId = queryValue(request, 'data');
