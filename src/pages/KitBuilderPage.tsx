@@ -209,9 +209,6 @@ export default function KitBuilderPage() {
       setOpeningMagazine(true);
       setMagazineStatus('Preparando a revista.');
       const persistent = await createPersistentSharedSelection(items);
-      // Z-181: o compartilhamento do kit é anunciado com o artefato que abriu —
-      // link pronto é 'copy', compartilhamento do aparelho é 'native'.
-      trackFunnelEvent('kit_share', { mode: persistent.shared ? 'native' : 'copy' });
       void navigate(`/revista/${persistent.token}?modelo=${encodeURIComponent(readMagazineModel())}`);
     } catch {
       setMagazineStatus('Não foi possível abrir a revista agora. Tente de novo.');
