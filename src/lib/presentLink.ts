@@ -23,7 +23,7 @@ export interface PresentLink {
   t: number;
 }
 
-const PRESENT_TOKEN_PATTERN = /^v1\.[A-Za-z0-9_-]{10,64}\.[A-Za-z0-9_-]{20,2600}$/;
+const PRESENT_TOKEN_PATTERN = /^v1\.[A-Za-z0-9_-]{8,32}\.[A-Za-z0-9_-]{16,2048}$/;
 const PRESENT_LINK_TIMEOUT_MS = 10_000;
 
 export function presentPathFor(token: string): string {

@@ -49,7 +49,7 @@
     { "source": "/selecoes/compartilhada", "destination": "/api/site-page?page=compartilhada" },
     { "source": "/revista/:token/imprimir", "destination": "/api/site-page?page=revista" },
     { "source": "/revista/:token", "destination": "/api/site-page?page=revista" },
-    { "source": "/presente/:token", "destination": "/api/present-page" },
+    { "source": "/presente/:token", "destination": "/api/present-page?token=:token" },
     { "source": "/ideias", "destination": "/api/site-page?page=ideias" },
     { "source": "/ideias/:topic", "destination": "/api/site-page?page=ideia&topic=:topic" },
     { "source": "/ideia", "destination": "/api/site-page?page=ideiaIa" },
