@@ -4,6 +4,10 @@
 
 O [plano Carnegie de UX em 100 etapas](PLANO_CARNEGIE_UX_100_ETAPAS_20261005.md) traduz princípios de escuta, reconhecimento, autonomia e relacionamento em entregas verificáveis para descoberta, catálogo, produto, seleção, briefing e pós-solicitação. Ele é um plano de implementação, não evidência de que as etapas foram concluídas: cada lote continua sujeito a aprovação visual, testes, fontes de conteúdo e dependências operacionais próprias. A reconciliação futura deve atualizar a matriz requisito por requisito, sem alterar retroativamente as contagens históricas abaixo.
 
+## Plano Z — 300 etapas (02 de dezembro de 2026)
+
+O [plano Z](plano-z/00-index.md) é o sucessor operacional dos planos de outubro e novembro: 300 etapas em 21 lotes (`L0`..`L20`), com gates de código (C), aprovação visual (V), banco do site (B), Gold do Promo Gifts (G), texto (T), decisão do dono (D) e serviço externo (S) declarados etapa por etapa. Ele nasceu **planejado e sem nenhuma etapa executada** — a ausência de marcador `Z-NNN` no código era a evidência. O acompanhamento vive em [progresso do plano Z](execucao/PLANO_Z_PROGRESSO.md), uma linha por etapa com estado, PR, SHA e evidência. Este índice não duplica esse placar nem promove estado do ledger: o plano Z é escopo novo, não reconciliação retroativa das 230 linhas de setembro.
+
 ## Plano de fechamento de 01 de outubro de 2026
 
 O [novo plano de fechamento em 100 etapas](PLANO_FECHAMENTO_100_ETAPAS_20261001.md) organiza correções, entregas parciais, homologação e dependências externas sobre a base `cfb33e4`. Inclui critérios de aceite, cenários adversos, responsáveis por função, dependências e correspondência com os planos anteriores. O documento nasceu como planejamento; a [execução técnica parcial de 01/10](EXECUCAO_PLANO_FECHAMENTO_20261001.md) registra separadamente o lote já implementado e seus limites. Nenhum desses registros promove sozinho estados do ledger nem autoriza mudanças no Promo Gifts ou ativação de integrações adiadas.
@@ -12,11 +16,27 @@ As contagens e diagnósticos abaixo permanecem como registros históricos. Não 
 
 ## Matriz e evidências históricas
 
-Fonte vigente dos 230 requisitos: [matriz de fechamento](MATRIZ_FECHAMENTO_PLANOS_20260912.csv). A data no nome é a origem do arquivo, não a data da última revisão.
+Matriz completa dos 230 requisitos: [matriz de fechamento](MATRIZ_FECHAMENTO_PLANOS_20260912.csv). A data no nome é a origem do arquivo. A revisão de conteúdo de 22/09/2026 (`dafd3d9`) ficou congelada por **219 commits**; em 22/11/2026 ela foi reconciliada linha por linha contra `abcd725` — 17 linhas reavaliadas com fonte e teste relidos (detalhe em "Reconciliação de 22/11/2026" abaixo). É a única matriz completa que existe e segue sendo a referência de escopo.
 
 Última execução técnica: [lote controlado do plano de fechamento de 01/10/2026](EXECUCAO_PLANO_FECHAMENTO_20261001.md). A [navegação, impressão e governança editorial de 22/09/2026](EXECUCAO_VALIDACOES_UX_EDITORIAL_20260922.md), com código funcional `909b1eff043a45690a8b08f3b0f55d1dd624474f`, o [fechamento técnico anterior](EXECUCAO_FECHAMENTO_TECNICO_20260922.md), a [rodada complementar](EXECUCAO_COMPLEMENTAR_20260922.md) e a [validação independente](AUDITORIA_5_ESPECIALISTAS_20260922.md) permanecem como evidências históricas.
 
-Distribuição vigente: **118 I / 100 P / 1 N / 11 E**. A contagem não é um percentual de qualidade: cada linha conserva seu próprio critério e dependências externas não viram implementação por decreto.
+Distribuição **apurada em 22/09/2026**: 118 I / 100 P / 1 N / 11 E. Distribuição **após a reconciliação de 22/11/2026**: **119 I / 100 P / 0 N / 11 E** — a única linha que muda de estado é LK10 (N → I); as demais 16 tiveram evidência e método reescritos sem promoção. Nenhuma contagem é percentual de qualidade: cada linha conserva seu próprio critério, e dependência externa não vira implementação por decreto.
+
+### Reconciliação de 22/11/2026
+
+Commit auditado: `abcd725`. Cada linha abaixo teve fontes relidas no código atual e o estado corrigido — nenhuma promoção foi feita sem a fonte existir no commit.
+
+| Linha | Antes | Depois | Evidência |
+| --- | --- | --- | --- |
+| LK10 | N | I | Cards fotográficos de categoria em `HomePage.tsx:73-88` (desde #33); acervo autoral segue decisão editorial |
+| UX35 | P | P | `catalogRanking.ts:73-112` combina afinidade e diversidade (`catalogRanking.test.ts:24-31`), mas o aceite exige melhora medida na amostra de consultas reais da etapa 34 — não medida |
+| UX49 | P | P | `rankRelatedProducts` (`catalogRanking.ts:116-126`) ordena por categoria/material, mas não carrega contexto nem filtros de campanha (`ProductCard.tsx:29`) |
+| UX88 | P | P | RPCs `list_my_occasion_favorites`/`set_my_occasion_favorite` (`customerOccasionFavorites.ts:32,39`), sem teste da troca de ano nem da explicação recorrente × edição anual |
+| UX12, UX14, UX19, UX83, LK15 | I | I | reconferidos: vocabulário, 37 tokens, 404 do shell, dez coleções editoriais |
+| GR03, GR06, GR11, GR38 | I | I | reconferidos: dez perguntas, versão 0.9.105, `doctor`, runbook |
+| GR25, GR31, GR34, GR37 | P | P | continuam parciais: sem benchmark de testes afetados, sem `.md` no grafo, sem mapa direcional, sem ensaio de memória |
+
+A reconciliação **não** promove linhas cuja pendência é operacional ou humana (E): essas continuam em "Pendências que não podem desaparecer".
 
 ## Como ler
 

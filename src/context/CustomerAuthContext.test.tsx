@@ -8,6 +8,7 @@ const mocks = vi.hoisted(() => ({
   getSession: vi.fn(),
   onAuthStateChange: vi.fn(),
   reportClientError: vi.fn(),
+  signOut: vi.fn(),
 }));
 
 let emitAuthState: ((event: string, session: Session | null) => void) | undefined;
@@ -19,7 +20,7 @@ vi.mock('../lib/siteSupabase', () => ({
     auth: {
       getSession: mocks.getSession,
       onAuthStateChange: mocks.onAuthStateChange,
-      signOut: vi.fn(),
+      signOut: mocks.signOut,
     },
   },
 }));
@@ -96,7 +97,7 @@ describe('inicialização da autenticação do cliente', () => {
   });
 
   it('limpa dados pessoais de visitante anônimo antes de aceitar um login posterior', async () => {
-    sessionStorage.setItem('promo-brindes:quote-draft:v1', JSON.stringify({ contact: { email: 'visitante@exemplo.test' } }));
+    localStorage.setItem('promo-brindes:quote-draft:v1', JSON.stringify({ contact: { email: 'visitante@exemplo.test' } }));
     sessionStorage.setItem('promo-brindes:quote-attempt', JSON.stringify({ key: 'attempt-visitante' }));
     sessionStorage.setItem('promo-brindes:quote-repeat:v1', JSON.stringify({ quoteId: 'repeat-visitante' }));
     mocks.getSession.mockResolvedValue({ data: { session: null }, error: null });
@@ -111,5 +112,23 @@ describe('inicialização da autenticação do cliente', () => {
       expect(sessionStorage.getItem('promo-brindes:quote-attempt')).toBeNull();
       expect(sessionStorage.getItem('promo-brindes:quote-repeat:v1')).toBeNull();
     });
+  });
+
+  it('Sair sem rede encerra ao menos a sessão local e não rejeita (E-069)', async () => {
+    mocks.getSession.mockResolvedValue({ data: { session: sessionFor('u1') }, error: null });
+    mocks.signOut.mockReset()
+      .mockResolvedValueOnce({ error: new Error('Failed to fetch') })
+      .mockResolvedValueOnce({ error: null });
+    let signOut: (() => Promise<void>) | undefined;
+    function SignOutProbe() {
+      const auth = useCustomerAuth();
+      signOut = auth.signOut;
+      return null;
+    }
+    render(<CustomerAuthProvider><SignOutProbe /></CustomerAuthProvider>);
+    await waitFor(() => expect(signOut).toBeDefined());
+    await expect(signOut!()).resolves.toBeUndefined();
+    expect(mocks.signOut).toHaveBeenNthCalledWith(1);
+    expect(mocks.signOut).toHaveBeenNthCalledWith(2, { scope: 'local' });
   });
 });

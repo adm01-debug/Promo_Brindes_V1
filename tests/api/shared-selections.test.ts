@@ -75,7 +75,7 @@ describe('links persistentes de seleção', () => {
 
     const invalid = responseDouble();
     await handler(request({ action: 'create', items: [{ ...kitItem, q: 119 }] }), invalid.response);
-    expect(invalid.result.statusCode).toBe(400);
+    expect(invalid.result.statusCode).toBe(422); // E-008: referência inválida é erro de campo (422), não de forma (400)
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
@@ -95,6 +95,50 @@ describe('links persistentes de seleção', () => {
     expect(read.result.body).toMatchObject({ items: [alternative] });
   });
 
+  // Z-243: a marca da conta acompanha o link; so o contrato fechado chega ao banco.
+  it('leva a marca da conta no link e devolve na leitura', async () => {
+    configure();
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce(new Response(JSON.stringify({ token, expiresAt: '2026-10-11T12:00:00.000Z' })))
+      .mockResolvedValueOnce(new Response(JSON.stringify({
+        items: [item],
+        expiresAt: '2026-10-11T12:00:00.000Z',
+        branding: { marca: 'Atelie Aurora', principal: '#aabbcc', inventado: 'x' },
+      })));
+    vi.stubGlobal('fetch', fetchMock);
+
+    const created = responseDouble();
+    await handler(request({
+      action: 'create',
+      items: [item],
+      branding: { marca: '  Atelie Aurora  ', principal: '#AABBCC', paleta: ['#112233', 'roxo'], extra: 'ignorado' },
+    }), created.response);
+    expect(created.result.statusCode).toBe(201);
+    const sent = JSON.parse(String((fetchMock.mock.calls[0]?.[1] as RequestInit).body));
+    expect(sent.p_branding).toEqual({ marca: 'Atelie Aurora', paleta: ['#112233'], principal: '#aabbcc' });
+
+    const read = responseDouble();
+    await handler(request({ action: 'read', token }), read.response);
+    expect(read.result.body).toMatchObject({ items: [item], branding: { marca: 'Atelie Aurora', principal: '#aabbcc' } });
+    expect(JSON.stringify(read.result.body)).not.toContain('inventado');
+  });
+
+  it('marca invalida nao impede o link nem aparece na leitura', async () => {
+    configure();
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce(new Response(JSON.stringify({ token, expiresAt: '2026-10-11T12:00:00.000Z' })))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ items: [item], expiresAt: '2026-10-11T12:00:00.000Z', branding: { marca: '\u202eAtelie' } })));
+    vi.stubGlobal('fetch', fetchMock);
+
+    const created = responseDouble();
+    await handler(request({ action: 'create', items: [item], branding: { principal: 'azul', paleta: ['roxo'] } }), created.response);
+    expect(created.result.statusCode).toBe(201);
+    expect(JSON.parse(String((fetchMock.mock.calls[0]?.[1] as RequestInit).body)).p_branding).toBeNull();
+
+    const read = responseDouble();
+    await handler(request({ action: 'read', token }), read.response);
+    expect(read.result.body).toEqual({ items: [item], expiresAt: '2026-10-11T12:00:00.000Z' });
+  });
   it.each([
     ['kit unitário', [kitItem]],
     ['nome divergente', [kitItem, { ...secondKitItem, kn: 'Outro kit' }]],
@@ -107,7 +151,7 @@ describe('links persistentes de seleção', () => {
     vi.stubGlobal('fetch', fetchMock);
     const invalid = responseDouble();
     await handler(request({ action: 'create', items }), invalid.response);
-    expect(invalid.result.statusCode).toBe(400);
+    expect(invalid.result.statusCode).toBe(422); // E-008: referência inválida é erro de campo (422), não de forma (400)
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
@@ -138,7 +182,7 @@ describe('links persistentes de seleção', () => {
 
     const invalid = responseDouble();
     await handler(request({ action: 'create', items: [{ ...item, id: 'not-a-uuid' }] }), invalid.response);
-    expect(invalid.result.statusCode).toBe(400);
+    expect(invalid.result.statusCode).toBe(422); // E-008: referência inválida é erro de campo (422), não de forma (400)
 
     const foreign = responseDouble();
     await handler(request({ action: 'read', token }, { headers: { origin: 'https://evil.test' } }), foreign.response);
@@ -207,5 +251,252 @@ describe('links persistentes de seleção', () => {
     expect(read.result.statusCode).toBe(200);
     const readPayload = JSON.parse(String((fetchMock.mock.calls[1]?.[1] as RequestInit).body));
     expect(readPayload.p_identifier_hash).toMatch(/^[0-9a-f]{64}$/);
+  });
+
+  it('conta a abertura do link de revista sem deixar a estatistica derrubar a leitura (Z-249)', async () => {
+    configure();
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce(new Response(JSON.stringify({ items: [item], expiresAt: '2030-01-01T00:00:00.000Z' })))
+      .mockResolvedValueOnce(new Response('null', { status: 200 }));
+    vi.stubGlobal('fetch', fetchMock);
+    const read = responseDouble();
+    await handler(request({ action: 'read', token }), read.response);
+    expect(read.result.statusCode).toBe(200);
+    expect(String(fetchMock.mock.calls[1]?.[0])).toContain('/rest/v1/rpc/increment_magazine_open');
+    expect(JSON.parse(String((fetchMock.mock.calls[1]?.[1] as RequestInit).body))).toEqual({ p_token: token });
+
+    vi.stubGlobal('fetch', vi.fn()
+      .mockResolvedValueOnce(new Response(JSON.stringify({ items: [item], expiresAt: '2030-01-01T00:00:00.000Z' })))
+      .mockRejectedValueOnce(new TypeError('socket hang up')));
+    const retry = responseDouble();
+    await handler(request({ action: 'read', token }), retry.response);
+    expect(retry.result.statusCode).toBe(200);
+    expect(retry.result.body).toMatchObject({ expiresAt: '2030-01-01T00:00:00.000Z' });
+  });
+
+  // Z-243: a marca da conta acompanha o link; so o contrato fechado chega ao banco.
+  it('leva a marca da conta no link e devolve na leitura', async () => {
+    configure();
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce(new Response(JSON.stringify({ token, expiresAt: '2026-10-11T12:00:00.000Z' })))
+      .mockResolvedValueOnce(new Response(JSON.stringify({
+        items: [item],
+        expiresAt: '2026-10-11T12:00:00.000Z',
+        branding: { marca: 'Atelie Aurora', principal: '#aabbcc', inventado: 'x' },
+      })));
+    vi.stubGlobal('fetch', fetchMock);
+
+    const created = responseDouble();
+    await handler(request({
+      action: 'create',
+      items: [item],
+      branding: { marca: '  Atelie Aurora  ', principal: '#AABBCC', paleta: ['#112233', 'roxo'], extra: 'ignorado' },
+    }), created.response);
+    expect(created.result.statusCode).toBe(201);
+    const sent = JSON.parse(String((fetchMock.mock.calls[0]?.[1] as RequestInit).body));
+    expect(sent.p_branding).toEqual({ marca: 'Atelie Aurora', paleta: ['#112233'], principal: '#aabbcc' });
+
+    const read = responseDouble();
+    await handler(request({ action: 'read', token }), read.response);
+    expect(read.result.body).toMatchObject({ items: [item], branding: { marca: 'Atelie Aurora', principal: '#aabbcc' } });
+    expect(JSON.stringify(read.result.body)).not.toContain('inventado');
+  });
+
+  it('marca invalida nao impede o link nem aparece na leitura', async () => {
+    configure();
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce(new Response(JSON.stringify({ token, expiresAt: '2026-10-11T12:00:00.000Z' })))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ items: [item], expiresAt: '2026-10-11T12:00:00.000Z', branding: { marca: '\u202eAtelie' } })));
+    vi.stubGlobal('fetch', fetchMock);
+
+    const created = responseDouble();
+    await handler(request({ action: 'create', items: [item], branding: { principal: 'azul', paleta: ['roxo'] } }), created.response);
+    expect(created.result.statusCode).toBe(201);
+    expect(JSON.parse(String((fetchMock.mock.calls[0]?.[1] as RequestInit).body)).p_branding).toBeNull();
+
+    const read = responseDouble();
+    await handler(request({ action: 'read', token }), read.response);
+    expect(read.result.body).toEqual({ items: [item], expiresAt: '2026-10-11T12:00:00.000Z' });
+  });
+  it.each([
+    ['q booleano', [{ ...item, q: true }]],
+    ['q texto', [{ ...item, q: '5' }]],
+    ['q zero', [{ ...item, q: 0 }]],
+    ['q acima do teto', [{ ...item, q: 1_000_000 }]],
+    ['id que não é uuid', [{ ...item, id: 'abc' }]],
+    ['id numérico', [{ ...item, id: 123 }]],
+    ['variante numérica', [{ ...item, v: 7 }]],
+    // Kit com dois componentes válidos: só a checagem de tipo de `kq` pode recusar este envio.
+    ['kit com kq texto', [{ ...kitItem, kq: '60' }, secondKitItem]],
+  ])('recusa %s com 422 sem coerção nem consulta ao banco (E-008)', async (_label, items) => {
+    configure();
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+    const { result, response } = responseDouble();
+    await handler(request({ action: 'create', items }), response);
+    expect(result.statusCode).toBe(422);
+    expect(result.body).toMatchObject({ error: 'invalid_shared_selection' });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('ação desconhecida responde 422 e GET responde 405 com Allow (E-029)', async () => {
+    configure();
+    vi.stubGlobal('fetch', vi.fn());
+    const action = responseDouble();
+    await handler(request({ action: 'delete', token }), action.response);
+    expect(action.result.statusCode).toBe(422);
+    expect(action.result.body).toMatchObject({ error: 'invalid_shared_selection_action' });
+    const get = responseDouble();
+    await handler(request(undefined, { method: 'GET' }), get.response);
+    expect(get.result.statusCode).toBe(405);
+    expect(get.result.headers.get('Allow')).toBe('POST');
+  });
+
+  it('corpo lista responde 400 de forma e falha de rede responde 503 sem vazar detalhe (E-029)', async () => {
+    configure();
+    const list = responseDouble();
+    vi.stubGlobal('fetch', vi.fn());
+    await handler(request([]), list.response);
+    expect(list.result.statusCode).toBe(400);
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('socket hang up')));
+    const crash = responseDouble();
+    await handler(request({ action: 'read', token }), crash.response);
+    expect(crash.result.statusCode).toBe(503);
+    expect(JSON.stringify(crash.result.body)).not.toContain('socket');
+  });
+});
+
+// Z-194: o logo do titular so acompanha o link com consentimento explicito e
+// volta para a revista como URL assinada e curta do proprio servico.
+const logoAsset = '66666666-6666-4666-8666-666666666666';
+const logoPath = 'brand-kit/66666666-6666-4666-8666-666666666666/logo.png';
+
+function jsonResponse(body: unknown, status = 200) {
+  return new Response(JSON.stringify(body), { status });
+}
+
+function logoFetchMock(options: { locator?: unknown; signedUrl?: string; signStatus?: number } = {}) {
+  return vi.fn<typeof fetch>(async (input) => {
+    const url = String(input);
+    if (url.includes('/rpc/get_site_shared_selection_logo')) return jsonResponse(options.locator ?? null);
+    if (url.includes('/rpc/get_site_shared_selection')) {
+      return jsonResponse({
+        items: [item],
+        expiresAt: '2030-01-01T00:00:00.000Z',
+        branding: { marca: 'Atelie Aurora', logo: logoAsset },
+      });
+    }
+    if (url.includes('/storage/v1/object/sign/')) {
+      if (options.signStatus) return jsonResponse({ message: 'storage indisponivel' }, options.signStatus);
+      return jsonResponse({
+        signedURL: options.signedUrl ?? `/object/sign/customer-briefing-assets/${logoPath}?token=abc`,
+      });
+    }
+    if (url.includes('/rpc/increment_magazine_open')) return jsonResponse(null);
+    throw new Error(`fetch inesperado: ${url}`);
+  });
+}
+
+describe('logo do titular no link de revista (Z-194)', () => {
+  afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); });
+
+  it('envia o consentimento junto da marca quando a pessoa marca a caixa', async () => {
+    configure();
+    const fetchMock = vi.fn().mockResolvedValue(new Response(
+      JSON.stringify({ token, expiresAt: '2026-10-11T12:00:00.000Z' }), { status: 200 },
+    ));
+    vi.stubGlobal('fetch', fetchMock);
+    const created = responseDouble();
+
+    await handler(request({
+      action: 'create',
+      items: [item],
+      branding: { marca: 'Atelie Aurora', logo: logoAsset },
+      logoConsent: true,
+    }), created.response);
+
+    expect(created.result.statusCode).toBe(201);
+    const sent = JSON.parse(String((fetchMock.mock.calls[0]?.[1] as RequestInit).body));
+    expect(sent.p_logo_consent).toBe(true);
+    expect(sent.p_branding).toEqual({ marca: 'Atelie Aurora', logo: logoAsset });
+  });
+
+  it('sem a caixa marcada, ou com valor que nao e booleano, o consentimento vai falso', async () => {
+    configure();
+    const fetchMock = vi.fn<typeof fetch>(async () => new Response(
+      JSON.stringify({ token, expiresAt: '2026-10-11T12:00:00.000Z' }), { status: 200 },
+    ));
+    vi.stubGlobal('fetch', fetchMock);
+
+    const unmarked = responseDouble();
+    await handler(request({ action: 'create', items: [item], branding: { marca: 'Atelie Aurora', logo: logoAsset } }),
+      unmarked.response);
+    expect(unmarked.result.statusCode).toBe(201);
+    expect(JSON.parse(String((fetchMock.mock.calls[0]?.[1] as RequestInit).body)).p_logo_consent).toBe(false);
+
+    const forged = responseDouble();
+    await handler(request({
+      action: 'create',
+      items: [item],
+      branding: { marca: 'Atelie Aurora', logo: logoAsset },
+      logoConsent: 'true',
+    }), forged.response);
+    expect(forged.result.statusCode).toBe(201);
+    expect(JSON.parse(String((fetchMock.mock.calls[1]?.[1] as RequestInit).body)).p_logo_consent).toBe(false);
+  });
+
+  it('devolve o logo autorizado como URL assinada curta do proprio servico', async () => {
+    configure();
+    const fetchMock = logoFetchMock({ locator: { bucket: 'customer-briefing-assets', path: logoPath } });
+    vi.stubGlobal('fetch', fetchMock);
+    const read = responseDouble();
+
+    await handler(request({ action: 'read', token }), read.response);
+
+    expect(read.result.statusCode).toBe(200);
+    expect(read.result.body).toMatchObject({
+      items: [item],
+      branding: { marca: 'Atelie Aurora', logo: logoAsset },
+      logoUrl: `https://xlzmclcjdncjfdrjxclt.supabase.co/storage/v1/object/sign/customer-briefing-assets/${logoPath}?token=abc`,
+    });
+    const signCall = fetchMock.mock.calls.find(([url]) => String(url).includes('/storage/v1/object/sign/'));
+    if (!signCall) throw new Error('A assinatura do logo nao foi pedida.');
+    expect(String(signCall[0])).toBe(
+      `https://xlzmclcjdncjfdrjxclt.supabase.co/storage/v1/object/sign/customer-briefing-assets/${logoPath}`,
+    );
+    expect(JSON.parse(String((signCall[1] as RequestInit).body))).toEqual({ expiresIn: 600 });
+    expect((signCall[1] as RequestInit).headers).toMatchObject({
+      apikey: `sb_secret_${'x'.repeat(40)}`,
+    });
+  });
+
+  it('recusa arquivo fora do bucket ou caminho suspeito sem pedir assinatura', async () => {
+    configure();
+    for (const locator of [
+      { bucket: 'outro-bucket', path: logoPath },
+      { bucket: 'customer-briefing-assets', path: '../etc/passwd' },
+      { bucket: 'customer-briefing-assets', path: 'curto.png' },
+    ]) {
+      const fetchMock = logoFetchMock({ locator });
+      vi.stubGlobal('fetch', fetchMock);
+      const read = responseDouble();
+      await handler(request({ action: 'read', token }), read.response);
+      expect(read.result.statusCode).toBe(200);
+      expect(read.result.body).not.toHaveProperty('logoUrl');
+      expect(fetchMock.mock.calls.some(([url]) => String(url).includes('/storage/v1/object/sign/'))).toBe(false);
+    }
+  });
+
+  it('falha fechado quando a assinatura do storage nao responde', async () => {
+    configure();
+    vi.stubGlobal('fetch', logoFetchMock({
+      locator: { bucket: 'customer-briefing-assets', path: logoPath },
+      signStatus: 500,
+    }));
+    const read = responseDouble();
+    await handler(request({ action: 'read', token }), read.response);
+    expect(read.result.statusCode).toBe(200);
+    expect(read.result.body).not.toHaveProperty('logoUrl');
+    expect(JSON.stringify(read.result.body)).not.toContain('logo.png');
   });
 });

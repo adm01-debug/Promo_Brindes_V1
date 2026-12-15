@@ -23,6 +23,14 @@ function configure() {
   vi.stubEnv('CRON_SECRET', 'cron-secret-de-testes-com-mais-de-32-caracteres');
 }
 
+/**
+ * A gravacao de heartbeat (F-87) e best-effort e acontece em toda rodada; os
+ * testes de retencao contam apenas as chamadas que fazem parte da tarefa.
+ */
+function businessCalls(fetchMock: { mock: { calls: unknown[][] } }) {
+  return fetchMock.mock.calls.filter(([url]) => !String(url).includes('/record_cron_heartbeat'));
+}
+
 describe('tarefa de retenção', () => {
   afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); });
 
@@ -31,6 +39,144 @@ describe('tarefa de retenção', () => {
     const { result, response } = responseDouble();
     await handler(request('Bearer outra-chave'), response);
     expect(result.statusCode).toBe(401);
+  });
+
+  it('lote cheio sinaliza resíduo e alerta o canal operacional', async () => {
+    configure();
+    vi.stubEnv('OPERATIONS_ALERT_WEBHOOK_URL', 'https://alertas.test/hook');
+    // 100 = RETENTION_BATCH_SIZE: o lote voltou cheio, logo sobrou trabalho.
+    const quoteIds = Array.from({ length: 100 }, (_, index) => `${String(index).padStart(8, '0')}-1111-4111-8111-111111111111`);
+    const fetchMock = vi.fn(async (url: string, init?: RequestInit) => {
+      void init;
+      if (url.includes('/get_site_data_retention_candidates')) return new Response(JSON.stringify({ quoteIds, storagePaths: [] }), { status: 200 });
+      if (url.includes('/finalize_site_data_retention')) return new Response(JSON.stringify({ quotesDeleted: 100 }), { status: 200 });
+      if (url.includes('/purge_archived_customer_selections')) return new Response('0', { status: 200 });
+      if (url.includes('/get_briefing_asset_retention_candidates')) return new Response(JSON.stringify({ objects: [] }), { status: 200 });
+      if (url.includes('/finalize_site_storage_retention')) return new Response('{}', { status: 200 });
+      if (url.includes('/purge_site_admin_audit_logs')) return new Response('{}', { status: 200 });
+      if (url.includes('/purge_site_pii_read_audit_log')) return new Response('{}', { status: 200 });
+      if (url.includes('/reconcile_site_notification_provider_events')) return new Response(JSON.stringify({ linked: 0, appliedToDeliveryState: 0, unmatched: 0, unmatchedEventIds: [] }), { status: 200 });
+      if (url.includes('/purge_site_notification_provider_events')) return new Response(JSON.stringify({ orphanEventsDeleted: 0 }), { status: 200 });
+      if (url === 'https://alertas.test/hook') return new Response(null, { status: 204 });
+      return new Response('{}', { status: 500 });
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    const erro = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const { result, response } = responseDouble();
+    await handler(request(`Bearer ${process.env.CRON_SECRET}`), response);
+    expect(result.statusCode).toBe(200);
+    // O mock devolve lote cheio em toda passada: o laco esgota MAX_RETENTION_PASSES
+    // e reporta o motivo, em vez de parar na primeira e esconder o residuo.
+    expect(result.body).toEqual({ ok: true, passes: 5, stopReason: 'max_passes', backlogSaturated: ['quote_retention'] });
+    expect(erro).toHaveBeenCalledWith('site_retention_backlog_saturated', expect.objectContaining({ stages: ['quote_retention'] }));
+    const alerta = businessCalls(fetchMock).find(([url]) => String(url) === 'https://alertas.test/hook');
+    expect(alerta).toBeDefined();
+    expect(String((alerta?.[1] as RequestInit | undefined)?.body)).toContain('retention_backlog_saturated');
+    erro.mockRestore();
+  });
+
+  it('lote cheio de contatos vencidos sinaliza resíduo mesmo sem orçamento vencido', async () => {
+    configure();
+    vi.stubEnv('OPERATIONS_ALERT_WEBHOOK_URL', 'https://alertas.test/hook');
+    // Contatos têm lote próprio dentro da mesma RPC: 250 vencidos apagam 100 e
+    // deixam 150, sem nenhum orçamento vencido. Antes, isso reportava zero.
+    const fetchMock = vi.fn(async (url: string) => {
+      if (url.includes('/get_site_data_retention_candidates')) return new Response(JSON.stringify({ quoteIds: [], storagePaths: [] }), { status: 200 });
+      if (url.includes('/finalize_site_data_retention')) return new Response(JSON.stringify({ quotesDeleted: 0, contactsDeleted: 100 }), { status: 200 });
+      if (url.includes('/purge_archived_customer_selections')) return new Response('0', { status: 200 });
+      if (url.includes('/get_briefing_asset_retention_candidates')) return new Response(JSON.stringify({ objects: [] }), { status: 200 });
+      if (url.includes('/finalize_site_storage_retention')) return new Response('{}', { status: 200 });
+      if (url.includes('/purge_site_admin_audit_logs')) return new Response('{}', { status: 200 });
+      if (url.includes('/purge_site_pii_read_audit_log')) return new Response('{}', { status: 200 });
+      if (url.includes('/reconcile_site_notification_provider_events')) return new Response(JSON.stringify({ linked: 0, appliedToDeliveryState: 0, unmatched: 0, unmatchedEventIds: [] }), { status: 200 });
+      if (url.includes('/purge_site_notification_provider_events')) return new Response(JSON.stringify({ orphanEventsDeleted: 0 }), { status: 200 });
+      if (url === 'https://alertas.test/hook') return new Response(null, { status: 204 });
+      return new Response('{}', { status: 500 });
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    const erro = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const { result, response } = responseDouble();
+    await handler(request(`Bearer ${process.env.CRON_SECRET}`), response);
+    expect(result.body).toEqual({ ok: true, passes: 5, stopReason: 'max_passes', backlogSaturated: ['contact_retention'] });
+    expect(businessCalls(fetchMock).some(([url]) => String(url) === 'https://alertas.test/hook')).toBe(true);
+    erro.mockRestore();
+  });
+
+  it('99 contatos vencidos ficam abaixo do lote e não sinalizam resíduo', async () => {
+    configure();
+    const fetchMock = vi.fn(async (url: string) => {
+      if (url.includes('/get_site_data_retention_candidates')) return new Response(JSON.stringify({ quoteIds: [], storagePaths: [] }), { status: 200 });
+      if (url.includes('/finalize_site_data_retention')) return new Response(JSON.stringify({ quotesDeleted: 0, contactsDeleted: 99 }), { status: 200 });
+      if (url.includes('/purge_archived_customer_selections')) return new Response('0', { status: 200 });
+      if (url.includes('/get_briefing_asset_retention_candidates')) return new Response(JSON.stringify({ objects: [] }), { status: 200 });
+      if (url.includes('/finalize_site_storage_retention')) return new Response('{}', { status: 200 });
+      if (url.includes('/purge_site_admin_audit_logs')) return new Response('{}', { status: 200 });
+      if (url.includes('/purge_site_pii_read_audit_log')) return new Response('{}', { status: 200 });
+      if (url.includes('/reconcile_site_notification_provider_events')) return new Response(JSON.stringify({ linked: 0, appliedToDeliveryState: 0, unmatched: 0, unmatchedEventIds: [] }), { status: 200 });
+      if (url.includes('/purge_site_notification_provider_events')) return new Response(JSON.stringify({ orphanEventsDeleted: 0 }), { status: 200 });
+      return new Response('{}', { status: 500 });
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    const { result, response } = responseDouble();
+    await handler(request(`Bearer ${process.env.CRON_SECRET}`), response);
+    expect(result.body).toEqual({ ok: true, passes: 1, stopReason: 'drained', backlogSaturated: [] });
+  });
+
+  it('dreno repete a passada e para quando o lote volta vazio, sem alertar', async () => {
+    configure();
+    vi.stubEnv('OPERATIONS_ALERT_WEBHOOK_URL', 'https://alertas.test/hook');
+    const quoteIds = Array.from({ length: 100 }, (_, index) => `${String(index).padStart(8, '0')}-1111-4111-8111-111111111111`);
+    let candidatos = 0;
+    const fetchMock = vi.fn(async (url: string, init?: RequestInit) => {
+      void init;
+      if (url.includes('/get_site_data_retention_candidates')) {
+        candidatos += 1;
+        // Primeira passada cheia, segunda vazia: e o caso que a tarefa nao
+        // alcancava antes, porque fazia uma passada por dia.
+        return new Response(JSON.stringify({ quoteIds: candidatos === 1 ? quoteIds : [], storagePaths: [] }), { status: 200 });
+      }
+      if (url.includes('/finalize_site_data_retention')) return new Response(JSON.stringify({ quotesDeleted: candidatos === 1 ? 100 : 0 }), { status: 200 });
+      if (url.includes('/purge_archived_customer_selections')) return new Response('0', { status: 200 });
+      if (url.includes('/get_briefing_asset_retention_candidates')) return new Response(JSON.stringify({ objects: [] }), { status: 200 });
+      if (url.includes('/finalize_site_storage_retention')) return new Response('{}', { status: 200 });
+      if (url.includes('/purge_site_admin_audit_logs')) return new Response('{}', { status: 200 });
+      if (url.includes('/purge_site_pii_read_audit_log')) return new Response('{}', { status: 200 });
+      if (url.includes('/reconcile_site_notification_provider_events')) return new Response(JSON.stringify({ linked: 0, appliedToDeliveryState: 0, unmatched: 0, unmatchedEventIds: [] }), { status: 200 });
+      if (url.includes('/purge_site_notification_provider_events')) return new Response(JSON.stringify({ orphanEventsDeleted: 0 }), { status: 200 });
+      return new Response('{}', { status: 500 });
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    const { result, response } = responseDouble();
+    await handler(request(`Bearer ${process.env.CRON_SECRET}`), response);
+    expect(result.statusCode).toBe(200);
+    expect(result.body).toEqual({ ok: true, passes: 2, stopReason: 'drained', backlogSaturated: [] });
+    expect(candidatos).toBe(2);
+    // Residuo drenado na mesma execucao nao e incidente: ninguem e acordado.
+    expect(businessCalls(fetchMock).some(([url]) => String(url) === 'https://alertas.test/hook')).toBe(false);
+  });
+
+  it('lote incompleto não sinaliza resíduo nem alerta', async () => {
+    configure();
+    vi.stubEnv('OPERATIONS_ALERT_WEBHOOK_URL', 'https://alertas.test/hook');
+    const fetchMock = vi.fn(async (url: string) => {
+      if (url.includes('/get_site_data_retention_candidates')) return new Response(JSON.stringify({ quoteIds: ['11111111-1111-4111-8111-111111111111'], storagePaths: [] }), { status: 200 });
+      if (url.includes('/finalize_site_data_retention')) return new Response(JSON.stringify({ quotesDeleted: 1 }), { status: 200 });
+      if (url.includes('/purge_archived_customer_selections')) return new Response('99', { status: 200 });
+      if (url.includes('/get_briefing_asset_retention_candidates')) return new Response(JSON.stringify({ objects: [] }), { status: 200 });
+      if (url.includes('/finalize_site_storage_retention')) return new Response('{}', { status: 200 });
+      if (url.includes('/purge_site_admin_audit_logs')) return new Response(JSON.stringify({ writesDeleted: 999, ddlDeleted: 0 }), { status: 200 });
+      if (url.includes('/purge_site_pii_read_audit_log')) return new Response('{}', { status: 200 });
+      if (url.includes('/reconcile_site_notification_provider_events')) return new Response(JSON.stringify({ linked: 0, appliedToDeliveryState: 0, unmatched: 0, unmatchedEventIds: [] }), { status: 200 });
+      if (url.includes('/purge_site_notification_provider_events')) return new Response(JSON.stringify({ orphanEventsDeleted: 0 }), { status: 200 });
+      return new Response('{}', { status: 500 });
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    const { result, response } = responseDouble();
+    await handler(request(`Bearer ${process.env.CRON_SECRET}`), response);
+    expect(result.statusCode).toBe(200);
+    expect(result.body).toEqual({ ok: true, passes: 1, stopReason: 'drained', backlogSaturated: [] });
+    // 99 selecoes e 999 logs ficam um abaixo do lote: nenhum alerta disparado.
+    expect(businessCalls(fetchMock).some(([url]) => String(url) === 'https://alertas.test/hook')).toBe(false);
   });
 
   it('remove blobs pela Storage API e finaliza somente os metadados confirmados', async () => {
@@ -46,28 +192,34 @@ describe('tarefa de retenção', () => {
       if (url.includes('/get_briefing_asset_retention_candidates')) return new Response(JSON.stringify({ objects: [] }), { status: 200 });
       if (url.includes('/finalize_site_storage_retention')) return new Response('{}', { status: 200 });
       if (url.includes('/purge_site_admin_audit_logs')) return new Response('{}', { status: 200 });
+      if (url.includes('/purge_site_pii_read_audit_log')) return new Response('{}', { status: 200 });
+      if (url.includes('/reconcile_site_notification_provider_events')) return new Response(JSON.stringify({ linked: 0, appliedToDeliveryState: 0, unmatched: 0, unmatchedEventIds: [] }), { status: 200 });
+      if (url.includes('/purge_site_notification_provider_events')) return new Response(JSON.stringify({ orphanEventsDeleted: 0 }), { status: 200 });
       return new Response('{}', { status: 500 });
     });
     vi.stubGlobal('fetch', fetchMock);
     const { result, response } = responseDouble();
     await handler(request(`Bearer ${process.env.CRON_SECRET}`), response);
     expect(result.statusCode).toBe(200);
-    expect(fetchMock.mock.calls).toHaveLength(7);
-    const [candidatesUrl, candidatesInit] = fetchMock.mock.calls[0] as [string, RequestInit];
+    expect(businessCalls(fetchMock)).toHaveLength(10);
+    const [candidatesUrl, candidatesInit] = businessCalls(fetchMock)[0] as [string, RequestInit];
     expect(candidatesUrl).toBe('https://xlzmclcjdncjfdrjxclt.supabase.co/rest/v1/rpc/get_site_data_retention_candidates');
     expect(candidatesInit.headers).toMatchObject({ apikey: expect.stringMatching(/^sb_secret_/) });
     expect(candidatesInit.body).toBe('{"p_batch_size":100}');
-    const [storageUrl, storageInit] = fetchMock.mock.calls[1] as [string, RequestInit];
+    const [storageUrl, storageInit] = businessCalls(fetchMock)[1] as [string, RequestInit];
     expect(storageUrl).toBe('https://xlzmclcjdncjfdrjxclt.supabase.co/storage/v1/object/customer-proposals');
     expect(storageInit).toMatchObject({ method: 'DELETE', body: '{"prefixes":["cliente/proposta.pdf"]}' });
-    const [finalizeUrl, finalizeInit] = fetchMock.mock.calls[2] as [string, RequestInit];
+    const [finalizeUrl, finalizeInit] = businessCalls(fetchMock)[2] as [string, RequestInit];
     expect(finalizeUrl).toBe('https://xlzmclcjdncjfdrjxclt.supabase.co/rest/v1/rpc/finalize_site_data_retention');
     expect(finalizeInit.body).toBe(`{"p_quote_ids":["${quoteId}"],"p_storage_paths":["cliente/proposta.pdf"],"p_batch_size":100}`);
-    expect(String(fetchMock.mock.calls[3]?.[0])).toContain('/purge_archived_customer_selections');
-    expect(String(fetchMock.mock.calls[4]?.[0])).toContain('/get_briefing_asset_retention_candidates');
-    expect(String(fetchMock.mock.calls[5]?.[0])).toContain('/finalize_site_storage_retention');
-    expect((fetchMock.mock.calls[5]?.[1] as RequestInit).body).toBe('{"p_objects":[],"p_batch_size":100}');
-    expect(String(fetchMock.mock.calls[6]?.[0])).toContain('/purge_site_admin_audit_logs');
+    expect(String(businessCalls(fetchMock)[3]?.[0])).toContain('/purge_archived_customer_selections');
+    expect(String(businessCalls(fetchMock)[4]?.[0])).toContain('/get_briefing_asset_retention_candidates');
+    expect(String(businessCalls(fetchMock)[5]?.[0])).toContain('/finalize_site_storage_retention');
+    expect((businessCalls(fetchMock)[5]?.[1] as RequestInit).body).toBe('{"p_objects":[],"p_batch_size":100}');
+    expect(String(businessCalls(fetchMock)[6]?.[0])).toContain('/purge_site_admin_audit_logs');
+    // PF-34: a trilha de leitura de PII passa a ser expurgada na mesma janela da trilha de escritas.
+    expect(String(businessCalls(fetchMock)[7]?.[0])).toContain('/purge_site_pii_read_audit_log');
+    expect((businessCalls(fetchMock)[7]?.[1] as RequestInit).body).toBe('{"p_retention_days":400,"p_batch_size":1000}');
   });
 
   it('usa a role limitada para RPC e a chave de Storage separada ao migrar a autenticação', async () => {
@@ -85,6 +237,9 @@ describe('tarefa de retenção', () => {
       if (url.includes('/get_briefing_asset_retention_candidates')) return new Response(JSON.stringify({ objects: [] }), { status: 200 });
       if (url.includes('/finalize_site_storage_retention')) return new Response('{}', { status: 200 });
       if (url.includes('/purge_site_admin_audit_logs')) return new Response('{}', { status: 200 });
+      if (url.includes('/purge_site_pii_read_audit_log')) return new Response('{}', { status: 200 });
+      if (url.includes('/reconcile_site_notification_provider_events')) return new Response(JSON.stringify({ linked: 0, appliedToDeliveryState: 0, unmatched: 0, unmatchedEventIds: [] }), { status: 200 });
+      if (url.includes('/purge_site_notification_provider_events')) return new Response(JSON.stringify({ orphanEventsDeleted: 0 }), { status: 200 });
       return new Response('{}', { status: 500 });
     });
     vi.stubGlobal('fetch', fetchMock);
@@ -92,15 +247,15 @@ describe('tarefa de retenção', () => {
     await handler(request(`Bearer ${process.env.CRON_SECRET}`), response);
 
     expect(result.statusCode).toBe(200);
-    const rpcHeaders = (fetchMock.mock.calls[0]?.[1] as RequestInit).headers;
-    const storageHeaders = (fetchMock.mock.calls[1]?.[1] as RequestInit).headers;
+    const rpcHeaders = (businessCalls(fetchMock)[0]?.[1] as RequestInit).headers;
+    const storageHeaders = (businessCalls(fetchMock)[1]?.[1] as RequestInit).headers;
     expect(rpcHeaders).toMatchObject({ Authorization: `Bearer ${serviceJwt}` });
     expect(storageHeaders).toMatchObject({ Authorization: `Bearer ${storageSecret}`, apikey: storageSecret });
-    expect((fetchMock.mock.calls[2]?.[1] as RequestInit).headers).toMatchObject({ Authorization: `Bearer ${serviceJwt}` });
-    expect((fetchMock.mock.calls[3]?.[1] as RequestInit).headers).toMatchObject({ Authorization: `Bearer ${serviceJwt}` });
-    expect((fetchMock.mock.calls[4]?.[1] as RequestInit).headers).toMatchObject({ Authorization: `Bearer ${serviceJwt}` });
-    expect((fetchMock.mock.calls[5]?.[1] as RequestInit).headers).toMatchObject({ Authorization: `Bearer ${serviceJwt}` });
-    expect((fetchMock.mock.calls[6]?.[1] as RequestInit).headers).toMatchObject({ Authorization: `Bearer ${serviceJwt}` });
+    expect((businessCalls(fetchMock)[2]?.[1] as RequestInit).headers).toMatchObject({ Authorization: `Bearer ${serviceJwt}` });
+    expect((businessCalls(fetchMock)[3]?.[1] as RequestInit).headers).toMatchObject({ Authorization: `Bearer ${serviceJwt}` });
+    expect((businessCalls(fetchMock)[4]?.[1] as RequestInit).headers).toMatchObject({ Authorization: `Bearer ${serviceJwt}` });
+    expect((businessCalls(fetchMock)[5]?.[1] as RequestInit).headers).toMatchObject({ Authorization: `Bearer ${serviceJwt}` });
+    expect((businessCalls(fetchMock)[6]?.[1] as RequestInit).headers).toMatchObject({ Authorization: `Bearer ${serviceJwt}` });
   });
 
   it('não finaliza metadados quando falta credencial para apagar um blob existente', async () => {
@@ -114,7 +269,7 @@ describe('tarefa de retenção', () => {
     await handler(request(`Bearer ${process.env.CRON_SECRET}`), response);
 
     expect(result.statusCode).toBe(503);
-    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(businessCalls(fetchMock)).toHaveLength(1);
   });
 
   it('falha fechada e não remove metadados quando a Storage API falha', async () => {
@@ -129,8 +284,8 @@ describe('tarefa de retenção', () => {
     const { result, response } = responseDouble();
     await handler(request(`Bearer ${process.env.CRON_SECRET}`), response);
     expect(result.statusCode).toBe(503);
-    expect(fetchMock.mock.calls).toHaveLength(2);
-    const storageCall = fetchMock.mock.calls[1];
+    expect(businessCalls(fetchMock)).toHaveLength(2);
+    const storageCall = businessCalls(fetchMock)[1];
     if (!storageCall) throw new Error('A exclusão de Storage esperada não ocorreu.');
     expect(String(storageCall[0])).toContain('/storage/v1/object/customer-proposals');
   });
@@ -148,7 +303,7 @@ describe('tarefa de retenção', () => {
     await handler(request(`Bearer ${process.env.CRON_SECRET}`), response);
 
     expect(result.statusCode).toBe(503);
-    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(businessCalls(fetchMock)).toHaveLength(1);
   });
 
   it('recusa caminho de proposta não textual retornado pelo RPC antes de chamar a Storage API', async () => {
@@ -164,7 +319,7 @@ describe('tarefa de retenção', () => {
     await handler(request(`Bearer ${process.env.CRON_SECRET}`), response);
 
     expect(result.statusCode).toBe(503);
-    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(businessCalls(fetchMock)).toHaveLength(1);
   });
 
   // Etapa 33 do plano de correções: cenário de falha parcial que faltava — Storage
@@ -187,7 +342,7 @@ describe('tarefa de retenção', () => {
     const { result, response } = responseDouble();
     await handler(request(`Bearer ${process.env.CRON_SECRET}`), response);
     expect(result.statusCode).toBe(503);
-    expect(fetchMock.mock.calls).toHaveLength(3);
+    expect(businessCalls(fetchMock)).toHaveLength(3);
   });
 
   it('replay depois da falha: Storage já ausente (404) é tratado como sucesso, finalize conclui — idempotente', async () => {
@@ -208,17 +363,20 @@ describe('tarefa de retenção', () => {
       if (url.includes('/storage/v1/object/customer-briefing-assets')) return new Response('[]', { status: 200 });
       if (url.includes('/finalize_site_storage_retention')) return new Response(JSON.stringify({ assetsDeleted: 1, queueEntriesDeleted: 1 }), { status: 200 });
       if (url.includes('/purge_site_admin_audit_logs')) return new Response('{}', { status: 200 });
+      if (url.includes('/purge_site_pii_read_audit_log')) return new Response('{}', { status: 200 });
+      if (url.includes('/reconcile_site_notification_provider_events')) return new Response(JSON.stringify({ linked: 0, appliedToDeliveryState: 0, unmatched: 0, unmatchedEventIds: [] }), { status: 200 });
+      if (url.includes('/purge_site_notification_provider_events')) return new Response(JSON.stringify({ orphanEventsDeleted: 0 }), { status: 200 });
       return new Response('{}', { status: 500 });
     });
     vi.stubGlobal('fetch', fetchMock);
     const { result, response } = responseDouble();
     await handler(request(`Bearer ${process.env.CRON_SECRET}`), response);
     expect(result.statusCode).toBe(200);
-    expect(fetchMock.mock.calls).toHaveLength(8);
-    expect(String(fetchMock.mock.calls[5]?.[0])).toContain('/storage/v1/object/customer-briefing-assets');
-    expect((fetchMock.mock.calls[5]?.[1] as RequestInit).body).toBe('{"prefixes":["cliente/referencia.webp"]}');
-    expect(String(fetchMock.mock.calls[6]?.[0])).toContain('/finalize_site_storage_retention');
-    expect((fetchMock.mock.calls[6]?.[1] as RequestInit).body).toBe('{"p_objects":[{"bucket":"customer-briefing-assets","path":"cliente/referencia.webp"}],"p_batch_size":100}');
+    expect(businessCalls(fetchMock)).toHaveLength(11);
+    expect(String(businessCalls(fetchMock)[5]?.[0])).toContain('/storage/v1/object/customer-briefing-assets');
+    expect((businessCalls(fetchMock)[5]?.[1] as RequestInit).body).toBe('{"prefixes":["cliente/referencia.webp"]}');
+    expect(String(businessCalls(fetchMock)[6]?.[0])).toContain('/finalize_site_storage_retention');
+    expect((businessCalls(fetchMock)[6]?.[1] as RequestInit).body).toBe('{"p_objects":[{"bucket":"customer-briefing-assets","path":"cliente/referencia.webp"}],"p_batch_size":100}');
   });
 
   it('separa por bucket e só finaliza a fila após ambos os blobs serem removidos', async () => {
@@ -235,6 +393,9 @@ describe('tarefa de retenção', () => {
       if (url.includes('/storage/v1/object/')) return new Response('[]', { status: 200 });
       if (url.includes('/finalize_site_storage_retention')) return new Response(JSON.stringify({ assetsDeleted: 1, queueEntriesDeleted: 2 }), { status: 200 });
       if (url.includes('/purge_site_admin_audit_logs')) return new Response('{}', { status: 200 });
+      if (url.includes('/purge_site_pii_read_audit_log')) return new Response('{}', { status: 200 });
+      if (url.includes('/reconcile_site_notification_provider_events')) return new Response(JSON.stringify({ linked: 0, appliedToDeliveryState: 0, unmatched: 0, unmatchedEventIds: [] }), { status: 200 });
+      if (url.includes('/purge_site_notification_provider_events')) return new Response(JSON.stringify({ orphanEventsDeleted: 0 }), { status: 200 });
       return new Response('{}', { status: 500 });
     });
     vi.stubGlobal('fetch', fetchMock);
@@ -242,10 +403,10 @@ describe('tarefa de retenção', () => {
     await handler(request(`Bearer ${process.env.CRON_SECRET}`), response);
 
     expect(result.statusCode).toBe(200);
-    expect(String(fetchMock.mock.calls[4]?.[0])).toContain('/customer-briefing-assets');
-    expect(String(fetchMock.mock.calls[5]?.[0])).toContain('/customer-proposals');
-    expect(String(fetchMock.mock.calls[6]?.[0])).toContain('/finalize_site_storage_retention');
-    expect((fetchMock.mock.calls[6]?.[1] as RequestInit).body).toBe(JSON.stringify({ p_objects: objects, p_batch_size: 100 }));
+    expect(String(businessCalls(fetchMock)[4]?.[0])).toContain('/customer-briefing-assets');
+    expect(String(businessCalls(fetchMock)[5]?.[0])).toContain('/customer-proposals');
+    expect(String(businessCalls(fetchMock)[6]?.[0])).toContain('/finalize_site_storage_retention');
+    expect((businessCalls(fetchMock)[6]?.[1] as RequestInit).body).toBe(JSON.stringify({ p_objects: objects, p_batch_size: 100 }));
   });
 
   it('não finaliza nenhum bucket quando a remoção do segundo bucket falha', async () => {
@@ -267,7 +428,7 @@ describe('tarefa de retenção', () => {
     await handler(request(`Bearer ${process.env.CRON_SECRET}`), response);
 
     expect(result.statusCode).toBe(503);
-    expect(fetchMock.mock.calls.some(([url]) => String(url).includes('/finalize_site_storage_retention'))).toBe(false);
+    expect(businessCalls(fetchMock).some(([url]) => String(url).includes('/finalize_site_storage_retention'))).toBe(false);
   });
 
   it('recusa caminho inválido da fila de briefing antes de apagar qualquer blob', async () => {
@@ -286,7 +447,7 @@ describe('tarefa de retenção', () => {
     await handler(request(`Bearer ${process.env.CRON_SECRET}`), response);
 
     expect(result.statusCode).toBe(503);
-    expect(fetchMock).toHaveBeenCalledTimes(4);
-    expect(fetchMock.mock.calls.some(([url]) => String(url).includes('/storage/v1/object/'))).toBe(false);
+    expect(businessCalls(fetchMock)).toHaveLength(4);
+    expect(businessCalls(fetchMock).some(([url]) => String(url).includes('/storage/v1/object/'))).toBe(false);
   });
 });

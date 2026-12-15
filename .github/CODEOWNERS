@@ -1,3 +1,3 @@
-# Toda PR aberta neste repositório requer aprovação de @adm01-debug.
-# O GitHub solicita o review automaticamente quando um PR é aberto.
+# O GitHub PEDE review de @adm01-debug em toda PR aberta, mas a proteção da
+# main exige 0 aprovações: o review é pedido, não bloqueante (NOVO-WF-05).
 * @adm01-debug

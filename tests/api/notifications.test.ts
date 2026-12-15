@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import handler, { deliverQuoteConfirmationsNow, QUEUE_AGE_ALERT_SECONDS } from '../../api/notifications.js';
+import handler, { deliverQuoteConfirmationsNow, emailChannelConfigured, QUEUE_AGE_ALERT_SECONDS } from '../../api/notifications.js';
 import type { ApiRequest, ApiResponse } from '../../api/_lib/leadHandler.js';
 
 function responseDouble() {
@@ -53,15 +53,48 @@ describe('worker de comprovantes do orçamento', () => {
     expect(result.statusCode).toBe(401);
   });
 
-  it('não reivindica a fila enquanto nenhum provedor estiver configurado', async () => {
+  it('não reivindica a fila enquanto nenhum provedor estiver configurado, mas mede o tamanho dela', async () => {
     configure();
-    const fetchMock = vi.fn();
+    const fetchMock = vi.fn(async (url: string) => {
+      if (url.includes('/site_notification_queue_health')) return new Response(JSON.stringify([{ channel: 'email', eligibleCount: 7, exhaustedCount: 0, uncertainCount: 0, oldestEligibleAgeSeconds: 10 }]), { status: 200 });
+      return new Response('{}', { status: 500 });
+    });
     vi.stubGlobal('fetch', fetchMock);
+    const info = vi.spyOn(console, 'info').mockImplementation(() => {});
     const { result, response } = responseDouble();
     await handler(request(`Bearer ${process.env.CRON_SECRET}`), response);
     expect(result.statusCode).toBe(503);
     expect(result.body).toEqual({ error: 'notification_provider_not_configured' });
-    expect(fetchMock).not.toHaveBeenCalled();
+    // Nenhuma reivindicacao: sem provedor, reivindicar deixaria job preso.
+    expect(fetchMock.mock.calls.some(([url]) => String(url).includes('claim_site_notification_deliveries'))).toBe(false);
+    // PF-10: a medicao passa a acontecer exatamente no estado em que a fila
+    // cresce sem ninguem drenar — antes o 503 saia antes de medir.
+    expect(fetchMock.mock.calls.some(([url]) => String(url).includes('site_notification_queue_health'))).toBe(true);
+    expect(info).toHaveBeenCalledWith('site_notifications_queue_health', expect.objectContaining({ channels: [expect.objectContaining({ eligibleCount: 7 })] }));
+    info.mockRestore();
+  });
+
+  it('fila velha sem provedor configurado alerta o canal operacional', async () => {
+    configure();
+    vi.stubEnv('OPERATIONS_ALERT_WEBHOOK_URL', 'https://alertas.test/hook');
+    const fetchMock = vi.fn(async (url: string, init?: RequestInit) => {
+      void init;
+      // 4 horas de espera: acima do limite de idade, logo e incidente.
+      if (url.includes('/site_notification_queue_health')) return new Response(JSON.stringify([{ channel: 'email', eligibleCount: 12, exhaustedCount: 0, uncertainCount: 0, oldestEligibleAgeSeconds: 14_400 }]), { status: 200 });
+      if (url === 'https://alertas.test/hook') return new Response(null, { status: 204 });
+      return new Response('{}', { status: 500 });
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    const erro = vi.spyOn(console, 'error').mockImplementation(() => {});
+    vi.spyOn(console, 'info').mockImplementation(() => {});
+    const { result, response } = responseDouble();
+    await handler(request(`Bearer ${process.env.CRON_SECRET}`), response);
+    expect(result.statusCode).toBe(503);
+    expect(erro).toHaveBeenCalledWith('site_notifications_queue_alert', expect.objectContaining({ channel: 'email' }));
+    const alerta = fetchMock.mock.calls.find(([url]) => String(url) === 'https://alertas.test/hook');
+    expect(alerta).toBeDefined();
+    expect(String((alerta?.[1] as RequestInit | undefined)?.body)).toContain('notification_queue_alert');
+    vi.restoreAllMocks();
   });
 
   it('Preview não envia mensagens reais mesmo se herdar credenciais dos provedores', async () => {
@@ -71,11 +104,30 @@ describe('worker de comprovantes do orçamento', () => {
     vi.stubEnv('SITE_EMAIL_FROM', 'Promo Brindes <atendimento@example.test>');
     const fetchMock = vi.fn();
     vi.stubGlobal('fetch', fetchMock);
-    await expect(deliverQuoteConfirmationsNow(emailJob.requestId, false)).resolves.toEqual({ email: 'pending', whatsapp: 'not_requested' });
+    // Preview nunca envia mensagens reais: sem provedor, não existe entrega
+    // "registrada para envio" — o canal é honestamente reportado como indisponível.
+    await expect(deliverQuoteConfirmationsNow(emailJob.requestId, false)).resolves.toEqual({ email: 'unavailable', whatsapp: 'not_requested' });
     const { result, response } = responseDouble();
     await handler(request(`Bearer ${process.env.CRON_SECRET}`), response);
     expect(result.statusCode).toBe(503);
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('relata o WhatsApp como indisponível quando o provedor não está configurado', async () => {
+    configure();
+    // Só o e-mail tem provedor; nenhuma WHATSAPP_* existe, como em produção hoje.
+    vi.stubEnv('RESEND_API_KEY', 're_synthetic_test_key');
+    vi.stubEnv('SITE_EMAIL_FROM', 'Promo Brindes <atendimento@example.test>');
+    vi.stubEnv('WHATSAPP_ACCESS_TOKEN', '');
+    vi.stubEnv('WHATSAPP_PHONE_NUMBER_ID', '');
+    vi.stubEnv('WHATSAPP_QUOTE_TEMPLATE', '');
+    vi.stubEnv('WHATSAPP_GRAPH_API_VERSION', '');
+    vi.stubGlobal('fetch', vi.fn(async () => new Response('null', { status: 200 })));
+
+    // O visitante autorizou a cópia: `pending` prometeria um envio que nunca
+    // acontece, e `not_requested` negaria o consentimento dele.
+    const resultado = await deliverQuoteConfirmationsNow(emailJob.requestId, true);
+    expect(resultado.whatsapp).toBe('unavailable');
   });
 
   it('envia e-mail transacional escapado e finaliza a entrega', async () => {
@@ -110,6 +162,40 @@ describe('worker de comprovantes do orçamento', () => {
     expect(JSON.parse(String(acceptanceCall?.[1]?.body))).toMatchObject({ p_delivery_id: emailJob.id, p_lease_token: emailJob.leaseToken, p_provider: 'resend', p_provider_message_id: 'email-provider-1' });
     const finalizeCall = fetchMock.mock.calls.find(([url]) => String(url).includes('/finalize_site_notification_delivery'));
     expect(JSON.parse(String(finalizeCall?.[1]?.body))).toMatchObject({ p_delivery_id: emailJob.id, p_lease_token: emailJob.leaseToken, p_status: 'sent', p_provider: 'resend', p_provider_message_id: 'email-provider-1' });
+  });
+
+  it('D5: confirmação por e-mail nunca leva o telefone do contato e escapa os textos livres', async () => {
+    configure();
+    vi.stubEnv('RESEND_API_KEY', 're_synthetic_test_key');
+    vi.stubEnv('SITE_EMAIL_FROM', 'Promo Brindes <atendimento@example.test>');
+    const phoneJob = {
+      ...emailJob,
+      recipientPhone: '(11) 98888-7777',
+      briefing: { ...emailJob.briefing, actionName: '<b>x</b>' },
+      campaign: { ...emailJob.campaign, occasion: { name: '<i>y</i>', date: '2026-12-20' } },
+    };
+    const fetchMock = vi.fn(async (url: string | URL, _init?: RequestInit) => {
+      if (String(url).includes('/claim_site_notification_deliveries')) return new Response(JSON.stringify([phoneJob]), { status: 200 });
+      if (String(url) === 'https://api.resend.com/emails') return new Response('{"id":"email-provider-1"}', { status: 200 });
+      if (String(url).includes('/record_site_notification_provider_acceptance')) return new Response('true', { status: 200 });
+      if (String(url).includes('/finalize_site_notification_delivery')) return new Response('true', { status: 200 });
+      return notMocked();
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    const { result, response } = responseDouble();
+    await handler(request(`Bearer ${process.env.CRON_SECRET}`), response);
+
+    expect(result.statusCode).toBe(200);
+    const resendCall = fetchMock.mock.calls.find(([url]) => String(url) === 'https://api.resend.com/emails');
+    const resendPayload = JSON.parse(String(resendCall?.[1]?.body)) as { text: string; html: string };
+    for (const body of [resendPayload.text, resendPayload.html]) {
+      expect(body).not.toContain('98888-7777');
+      expect(body).not.toContain('11988887777');
+    }
+    expect(resendPayload.html).toContain('Ação: &lt;b&gt;x&lt;/b&gt;');
+    expect(resendPayload.html).not.toContain('<b>x</b>');
+    expect(resendPayload.html).toContain('Data especial: &lt;i&gt;y&lt;/i&gt;');
+    expect(resendPayload.html).not.toContain('<i>y</i>');
   });
 
   it('R01: boolean false da finalização não vira sucesso nem some silenciosamente', async () => {
@@ -299,7 +385,9 @@ describe('worker de comprovantes do orçamento', () => {
     });
     vi.stubGlobal('fetch', fetchMock);
 
-    await expect(deliverQuoteConfirmationsNow(emailJob.requestId, true)).resolves.toEqual({ email: 'pending', whatsapp: 'pending' });
+    // Só o WhatsApp tem provedor neste cenário; sem Resend, o e-mail não pode
+    // ser reportado como "registrado para envio" (PF-14).
+    await expect(deliverQuoteConfirmationsNow(emailJob.requestId, true)).resolves.toEqual({ email: 'unavailable', whatsapp: 'pending' });
     const finalizeCall = fetchMock.mock.calls.find(([url]) => String(url).includes('/finalize_site_notification_delivery'));
     expect(JSON.parse(String(finalizeCall?.[1]?.body))).toMatchObject({
       p_status: 'failed', p_error_code: 'whatsapp_provider_503', p_retry_after_seconds: 86_400,
@@ -600,5 +688,19 @@ describe('Etapa 29: sinal de saúde da fila (reportQueueHealth, via handler)', (
     expect(result.statusCode).toBe(200);
     expect(result.body).toEqual({ ok: true, claimed: 0, delivered: 0, failed: 0, inconclusive: 0 });
     expect(errorSpy).not.toHaveBeenCalled();
+  });
+
+  it('nao anuncia e-mail registrado para envio quando nao existe provedor (PF-14)', async () => {
+    const previous = { key: process.env.RESEND_API_KEY, from: process.env.SITE_EMAIL_FROM };
+    delete process.env.RESEND_API_KEY;
+    delete process.env.SITE_EMAIL_FROM;
+    try {
+      expect(emailChannelConfigured()).toBe(false);
+      const result = await deliverQuoteConfirmationsNow(emailJob.requestId, false);
+      expect(result.email).toBe('unavailable');
+    } finally {
+      if (previous.key !== undefined) process.env.RESEND_API_KEY = previous.key;
+      if (previous.from !== undefined) process.env.SITE_EMAIL_FROM = previous.from;
+    }
   });
 });

@@ -5,7 +5,7 @@ import http from 'node:http';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import test from 'node:test';
-import { runSmoke } from '../scripts/smoke-deployment.mjs';
+import { cspDirective, runSmoke } from '../scripts/smoke-deployment.mjs';
 
 // Todo cenário roda contra um servidor HTTP local efêmero; nenhum teste toca
 // um deployment real. As opções abaixo só encurtam as esperas entre tentativas.
@@ -14,10 +14,18 @@ const impatient = { ...fast, timeoutMs: 400 };
 const security = {
   'x-content-type-options': 'nosniff',
   'x-frame-options': 'DENY',
-  'content-security-policy': "default-src 'self'; base-uri 'self'; object-src 'none'",
+  'content-security-policy': "default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; media-src 'self' https://midia.exemplo.test",
 };
-const shell = '<!doctype html><html><head><script type="module" src="/assets/index-0a1b2c3d.js"></script></head><body><div id="root"></div></body></html>';
-const approved = (origin) => `Smoke aprovado em ${origin}: páginas HTML (CSP+X-Frame em todas as rotas), sitemap XML, Analytics 200, rota desconhecida 404, crons sem credencial 401.`;
+// Z-021: o HTML servido traz o bloco de conteúdo do servidor dentro do #root.
+const serverContent = '<section id="server-content"><h1>Brindes corporativos personalizados</h1><p>Catálogo com curadoria.</p><p><a href="/catalogo">Explorar o catálogo</a></p></section>';
+const shell = `<!doctype html><html><head><script type="module" src="/assets/index-0a1b2c3d.js"></script></head><body><div id="root">${serverContent}</div></body></html>`;
+const robotsTxt = 'User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: https://promo-brindes-v1.vercel.app/sitemap.xml\n\nResumo para agentes: https://promo-brindes-v1.vercel.app/llms.txt\n';
+const llmsTxt = '# Promo Brindes\n\n> Brindes corporativos com curadoria.\n';
+const llmsFullTxt = '# Promo Brindes\n\n## Curadorias por ocasião\n\n- Onboarding\n';
+// O sitemap real aponta para o domínio público mesmo num candidato: o smoke usa só o caminho.
+const productPath = '/produto/squeeze-azul';
+const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?><urlset><url><loc>https://promo-brindes-v1.vercel.app/catalogo</loc></url><url><loc>https://promo-brindes-v1.vercel.app${productPath}</loc></url></urlset>`;
+const approved = (origin) => `Smoke aprovado em ${origin}: páginas HTML (CSP+X-Frame em todas as rotas, ficha ${productPath} 200), conteúdo sem JavaScript em /, /ideias/onboarding e ficha, sitemap XML, robots e resumo para agentes, Analytics 200, rota desconhecida 404, crons sem credencial 401, configuração do banco saudável.`;
 
 const reply = (status, headers = security, body = '') => (request, response) => {
   response.writeHead(status, headers);
@@ -32,10 +40,20 @@ function healthyRoutes() {
     '/catalogo': page,
     '/catalogos': page,
     '/datas-comemorativas': page,
-    '/sitemap.xml': reply(200, { ...security, 'content-type': 'application/xml' }, '<?xml version="1.0" encoding="UTF-8"?><urlset></urlset>'),
+    '/tendencias': page,
+    '/quiz': page,
+    '/montar-kit': page,
+    '/orcamento': page,
+    '/ideias/onboarding': page,
+    [productPath]: page,
+    '/robots.txt': reply(200, { ...security, 'content-type': 'text/plain; charset=utf-8' }, robotsTxt),
+    '/llms.txt': reply(200, { ...security, 'content-type': 'text/plain; charset=utf-8' }, llmsTxt),
+    '/llms-full.txt': reply(200, { ...security, 'content-type': 'text/plain; charset=utf-8' }, llmsFullTxt),
+    '/sitemap.xml': reply(200, { ...security, 'content-type': 'application/xml' }, sitemapXml),
     '/_vercel/insights/script.js': reply(200, { 'content-type': 'application/javascript; charset=utf-8' }, '/* analytics */'),
     '/api/retention': cron,
     '/api/notifications': cron,
+    '/api/health': reply(200, { ...security, 'content-type': 'application/json' }, '{"ok":true}'),
   };
 }
 
@@ -101,11 +119,21 @@ test('aprova um deployment saudável consultando cada rota uma única vez', asyn
     '/catalogo': 1,
     '/catalogos': 1,
     '/datas-comemorativas': 1,
+    '/tendencias': 1,
+    '/quiz': 1,
+    '/montar-kit': 1,
+    '/orcamento': 1,
+    '/ideias/onboarding': 1,
     '/sitemap.xml': 1,
+    '/robots.txt': 1,
+    '/llms.txt': 1,
+    '/llms-full.txt': 1,
+    [productPath]: 1,
     '/rota-inexistente-smoke-20260923': 1,
     '/_vercel/insights/script.js': 1,
     '/api/retention': 1,
     '/api/notifications': 1,
+    '/api/health': 1,
   });
 });
 
@@ -115,16 +143,60 @@ test('reprova status inesperado sem repetir a rota', async () => {
     [{ '/catalogo': reply(401) }, '/catalogo: esperado 200, recebido 401', '/catalogo'],
     [{ '/catalogos': reply(429) }, '/catalogos: esperado 200, recebido 429', '/catalogos'],
     [{ '/sitemap.xml': reply(404) }, '/sitemap.xml: esperado 200, recebido 404', '/sitemap.xml'],
+    [{ '/montar-kit': reply(404) }, '/montar-kit: esperado 200, recebido 404', '/montar-kit'],
+    [{ '/orcamento': reply(404) }, '/orcamento: esperado 200, recebido 404', '/orcamento'],
+    [{ [productPath]: reply(404, security, shell) }, `${productPath}: esperado 200, recebido 404`, productPath],
     [{ '/rota-inexistente-smoke-20260923': reply(200, security, shell) }, 'rota inexistente: esperado 404, recebido 200', '/rota-inexistente-smoke-20260923'],
     [{ '/_vercel/insights/script.js': reply(404) }, 'Web Analytics: esperado 200, recebido 404', '/_vercel/insights/script.js'],
     [{ '/api/retention': reply(200) }, '/api/retention: chamada sem segredo deveria retornar 401, recebeu 200', '/api/retention'],
     [{ '/api/notifications': reply(403) }, '/api/notifications: chamada sem segredo deveria retornar 401, recebeu 403', '/api/notifications'],
+    [{ '/api/health': reply(200, { ...security, 'content-type': 'application/json' }, '{"ok":false,"code":"unsafe_database_target"}') }, '/api/health: esperado {"ok":true}, recebido {"ok":false,"code":"unsafe_database_target"}', '/api/health'],
+    [{ '/api/health': reply(200, { ...security, 'content-type': 'text/html' }, '<html>') }, '/api/health: corpo não é JSON: <html>', '/api/health'],
   ]) {
     const outcome = await smoke(overrides);
     assert.equal(outcome.ok, false, expected);
     assert.equal(outcome.message, expected);
     assert.equal(outcome.hits[path], 1);
   }
+});
+
+test('o 503 do health entra na mensagem com o código do problema', async () => {
+  const outcome = await smoke({
+    '/api/health': reply(503, { ...security, 'content-type': 'application/json' }, '{"ok":false,"code":"unsafe_database_target"}'),
+  });
+  assert.equal(outcome.ok, false);
+  assert.equal(outcome.message, '/api/health: HTTP 503 {"ok":false,"code":"unsafe_database_target"} (após 3 tentativas)');
+  assert.equal(outcome.hits['/api/health'], 3);
+});
+
+test('o 5xx de uma página HTML nao despeja o corpo no log', async () => {
+  // /api/site-page devolve a página inteira em 503: ler esse corpo e cortar em
+  // 200 caracteres enchia o log de "<!doctype html>" sem dizer qual falha era.
+  const html503 = reply(503, { ...security, 'content-type': 'text/html; charset=utf-8' }, `<!doctype html>${'x'.repeat(500)}`);
+  const outcome = await smoke({ '/': html503 });
+  assert.equal(outcome.ok, false);
+  assert.equal(outcome.message, '/: HTTP 503 (após 3 tentativas)');
+  assert.ok(!outcome.message.includes('doctype'), 'o corpo HTML nao deve entrar na mensagem');
+});
+
+test('o 503 do /api/health continua trazendo o codigo do problema', async () => {
+  const outcome = await smoke({
+    '/api/health': reply(503, { ...security, 'content-type': 'application/json' }, '{"ok":false,"code":"backend_not_configured"}'),
+  });
+  assert.equal(outcome.message, '/api/health: HTTP 503 {"ok":false,"code":"backend_not_configured"} (após 3 tentativas)');
+});
+
+test('o health roda antes das paginas e nomeia o motivo sem tentar as rotas HTML', async () => {
+  // O health é a primeira checagem: quando a configuração está inválida o smoke
+  // para ali, com o código do problema, em vez de gastar as tentativas das páginas.
+  const outcome = await smoke({
+    '/': reply(503),
+    '/api/health': reply(503, { ...security, 'content-type': 'application/json' }, '{"ok":false,"code":"unsafe_database_target"}'),
+  });
+  assert.equal(outcome.ok, false);
+  assert.equal(outcome.message, '/api/health: HTTP 503 {"ok":false,"code":"unsafe_database_target"} (após 3 tentativas)');
+  assert.equal(outcome.hits['/api/health'], 3);
+  assert.equal(outcome.hits['/'], undefined, 'nenhuma pagina deveria ter sido buscada');
 });
 
 test('reprova header de segurança ausente ou divergente em qualquer rota HTML', async () => {
@@ -134,10 +206,27 @@ test('reprova header de segurança ausente ou divergente em qualquer rota HTML',
     [{ '/catalogo': reply(200, { ...security, 'x-frame-options': 'SAMEORIGIN' }, shell) }, '/catalogo: X-Frame-Options divergente'],
     [{ '/catalogos': reply(200, without('x-frame-options'), shell) }, '/catalogos: X-Frame-Options divergente'],
     [{ '/datas-comemorativas': reply(200, without('content-security-policy'), shell) }, '/datas-comemorativas: CSP ausente ou divergente'],
+    [{ [productPath]: reply(200, without('content-security-policy'), shell) }, `${productPath}: CSP ausente ou divergente`],
     [{ '/': reply(200, { ...security, 'content-security-policy': 'default-src *' }, shell) }, '/: CSP ausente ou divergente'],
     [
       { '/': reply(200, { ...without('content-security-policy'), 'content-security-policy-report-only': "default-src 'self'" }, shell) },
       '/: CSP ausente ou divergente',
+    ],
+    [
+      { '/': reply(200, { ...security, 'content-security-policy': "default-src 'self'; script-src 'self'" }, shell) },
+      '/: CSP sem media-src proprio',
+    ],
+    [
+      { '/catalogo': reply(200, { ...security, 'content-security-policy': "default-src 'self'; script-src 'self' 'unsafe-eval'; media-src 'self'" }, shell) },
+      '/catalogo: CSP com script-src inseguro',
+    ],
+    [
+      { '/orcamento': reply(200, { ...security, 'content-security-policy': "default-src 'self'; script-src *; media-src 'self'" }, shell) },
+      '/orcamento: CSP com script-src inseguro',
+    ],
+    [
+      { '/montar-kit': reply(200, { ...security, 'content-security-policy': "default-src 'self'; script-src 'self'; media-src *" }, shell) },
+      '/montar-kit: CSP sem media-src proprio',
     ],
     [{ '/sitemap.xml': reply(200, {}, '<?xml version="1.0"?><urlset></urlset>') }, '/sitemap.xml: header nosniff ausente'],
   ]) {
@@ -152,6 +241,8 @@ test('reprova corpo errado no sitemap e content-type errado no Analytics', async
     [{ '/sitemap.xml': reply(200, security, shell) }, '/sitemap.xml: não inicia com declaração XML'],
     [{ '/sitemap.xml': reply(200, security, '') }, '/sitemap.xml: não inicia com declaração XML'],
     [{ '/sitemap.xml': reply(200, security, '<?xml version="1.0"?><sitemapindex></sitemapindex>') }, '/sitemap.xml: elemento <urlset> ausente'],
+    [{ '/sitemap.xml': reply(200, security, '<?xml version="1.0"?><urlset><url><loc>https://x.test/catalogo</loc></url></urlset>') }, '/sitemap.xml: nenhuma ficha de produto listada'],
+    [{ '/sitemap.xml': reply(200, security, '<?xml version="1.0"?><urlset><url><loc>sem-esquema/produto/x</loc></url></urlset>') }, '/sitemap.xml: endereço de ficha inválido: sem-esquema/produto/x'],
     [{ '/_vercel/insights/script.js': reply(200, { 'content-type': 'text/html' }, shell) }, 'Web Analytics: script JavaScript ausente'],
     [{ '/_vercel/insights/script.js': reply(200, {}, '1') }, 'Web Analytics: script JavaScript ausente'],
   ]) {
@@ -210,7 +301,8 @@ test('conexão derrubada e porta fechada reprovam com o caminho e a causa de red
 
   const closed = await deployment();
   await closed.close();
-  await assert.rejects(runSmoke(closed.origin, fast), /^Error: \/: fetch failed.* \(após 3 tentativas\)$/);
+  // O health é a primeira rota do smoke: numa porta fechada é ele que nomeia a falha.
+  await assert.rejects(runSmoke(closed.origin, fast), /^Error: \/api\/health: fetch failed.* \(após 3 tentativas\)$/);
 });
 
 test('segue redirecionamento e registra aviso quando outra origem responde', async () => {
@@ -240,7 +332,10 @@ test('corpo HTML interminável não segura o veredito', async () => {
   };
   const started = Date.now();
   const outcome = await smoke({ '/': endless, '/catalogo': endless }, { ...fast, timeoutMs: 5_000 });
-  assert.equal(outcome.ok, true, outcome.message);
+  // Z-026: a home agora é lida, mas com teto de bytes e de tempo: o corpo sem
+  // fim não pode segurar o veredito nem virar uma leitura infinita.
+  assert.equal(outcome.ok, false);
+  assert.match(outcome.message, /^\/: sem bloco de conteúdo do servidor$/);
   assert.ok(Date.now() - started < 4_000, 'o smoke esperou o corpo que não precisava ler');
 });
 
@@ -333,4 +428,14 @@ test('CLI roda quando o script é chamado por symlink', async () => {
     await target.close();
     rmSync(workspace, { recursive: true, force: true });
   }
+});
+
+test('cspDirective lê a diretiva certa, ignora prefixo parecido e devolve null quando falta', () => {
+  const csp = "default-src 'self'; script-src 'self' https://a.test; media-src 'self' https://midia.test";
+  assert.equal(cspDirective(csp, 'script-src'), "'self' https://a.test");
+  assert.equal(cspDirective(csp, 'media-src'), "'self' https://midia.test");
+  // `img-src` não pode ser encontrada dentro de outra diretiva.
+  assert.equal(cspDirective(csp, 'img-src'), null);
+  assert.equal(cspDirective(csp, 'frame-ancestors'), null);
+  assert.equal(cspDirective('', 'media-src'), null);
 });

@@ -2,6 +2,7 @@ import { act, cleanup, renderHook } from '@testing-library/react';
 import { Suspense, useLayoutEffect, type ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useOccasionFavorites } from './useOccasionFavorites';
+import { SiteRpcError } from './visitorErrors';
 
 const rpc = vi.hoisted(() => ({ list: vi.fn(), save: vi.fn() }));
 vi.mock('./customerOccasionFavorites', () => ({
@@ -433,5 +434,21 @@ describe('useOccasionFavorites', () => {
     await act(async () => { remove.reject(new Error('remoção recusada')); });
 
     expect(result.current.favorites.has(date)).toBe(true);
+  });
+
+  it('PF-53: promoção do cache anônimo que estoura o limite de 100 avisa o limite, não pede para tentar depois', async () => {
+    localStorage.setItem(anonymousKey, JSON.stringify([date]));
+    localStorage.setItem(legacyOwnerKey, 'anonymous');
+    rpc.list.mockResolvedValue([]);
+    rpc.save.mockRejectedValue(new SiteRpcError('occasion_favorite_limit_reached'));
+    const { result } = renderHook(() => useOccasionFavorites(options));
+    await act(async () => {});
+
+    expect(rpc.save).toHaveBeenCalledWith(date, true);
+    expect(result.current.favorites.has(date)).toBe(false);
+    expect(result.current.storageMessage).toBe('Você já salvou o máximo de 100 datas na sua conta. Remova uma para adicionar outra.');
+    // Sem marcar a promoção como feita: depois de liberar espaço, a próxima
+    // leitura ainda tenta levar a data anônima para a conta.
+    expect(localStorage.getItem('promo-brindes:occasion-favorites:account-promoted:conta-a')).toBeNull();
   });
 });

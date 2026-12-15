@@ -1,5 +1,6 @@
-import type { ApiRequest, ApiResponse } from './_lib/leadHandler.js';
-import { createSharedSelection, readSharedSelection, revokeSharedSelection } from './_lib/sharedSelections.js';
+import type { ApiRequest, ApiResponse } from './_lib/apiTypes.js';
+import { createSharedSelection, readSharedSelection, recordMagazineOpen, revokeSharedSelection } from './_lib/sharedSelections.js';
+import { errorClass, logServerError } from './_lib/observability.js';
 import { SiteDatabaseError } from './_lib/siteDatabase.js';
 import { allowedSiteOrigins } from './_lib/siteOrigin.js';
 
@@ -61,26 +62,31 @@ export default async function handler(request: ApiRequest, response: ApiResponse
     const payload = body(request);
     const action = String(payload.action || '');
     if (action === 'create') {
-      const result = await createSharedSelection(payload.items, { ip: requestIp(request), userAgent: header(request, 'user-agent'), origin: header(request, 'origin') });
+      const result = await createSharedSelection(payload.items, { ip: requestIp(request), userAgent: header(request, 'user-agent'), origin: header(request, 'origin') }, payload.branding, payload.logoConsent === true);
       response.status(201).json(result);
       return;
     }
     if (action === 'read') {
       const result = await readSharedSelection(String(payload.token || ''), { ip: requestIp(request), userAgent: header(request, 'user-agent'), origin: header(request, 'origin') });
+      // Z-249: abertura de revista e contada pela RPC; sem revista para o token, a RPC nao faz nada.
+      if (result) await recordMagazineOpen(String(payload.token || ''));
       response.status(result ? 200 : 404).json(result || { error: 'shared_selection_not_found', message: 'Esta seleção não está disponível.' });
       return;
     }
     if (action === 'revoke') {
       const revoked = await revokeSharedSelection(String(payload.token || ''), String(payload.managementToken || ''), { ip: requestIp(request), userAgent: header(request, 'user-agent'), origin: header(request, 'origin') });
-      response.status(revoked ? 200 : 404).json({ revoked });
+      // E-029: 404 com o mesmo envelope de erro dos demais endpoints (mantém `revoked` por compatibilidade).
+      response.status(revoked ? 200 : 404).json(revoked ? { revoked } : { error: 'shared_selection_not_found', message: 'Este link já foi revogado ou expirou.', revoked });
       return;
     }
-    throw new SiteDatabaseError('Ação de compartilhamento inválida.', 'invalid_shared_selection_action', 400);
+    throw new SiteDatabaseError('Ação de compartilhamento inválida.', 'invalid_shared_selection_action', 422);
   } catch (error) {
     if (error instanceof SiteDatabaseError) {
       response.status(error.status).json({ error: error.code, message: error.message });
       return;
     }
+    // E-054: o 500 deixa rastro no log (classe do erro, sem dados do visitante).
+    logServerError('shared_selection_request_failed', { errorClass: errorClass(error) });
     response.status(500).json({ error: 'internal_error', message: 'Não conseguimos processar este link agora.' });
   }
 }

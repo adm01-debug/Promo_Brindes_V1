@@ -21,13 +21,33 @@ qualquer outro canal) é atendido manualmente, seguindo este runbook.
 select public.erase_customer_data('email-do-titular@exemplo.com');
 ```
 
-A função, endurecida pela migration
-`20260923120000_audit_security_reliability_hardening.sql`:
+A função, criada em `20260916200000_add_customer_data_erasure.sql` e redefinida por
+último em `20261212000000_add_brand_studio_tables.sql` (passando por
+`20260923120000_audit_security_reliability_hardening.sql`,
+`20261117030000_complete_customer_data_erasure.sql`,
+`20261121110000_add_titular_lgpd_rights_rpcs.sql`,
+`20261122070000_add_customer_message_events.sql`,
+`20261201113800_erasure_audit_cleanup_and_event.sql` e
+`20261202140000_erasure_quote_backlog_via_core.sql`):
 
 - É idempotente — rodar duas vezes com o mesmo e-mail não duplica efeito nem falha.
 - Normaliza o e-mail internamente (`site_private.normalize_email`) — não precisa
   garantir maiúsculas/minúsculas ou espaços antes de chamar.
-- Anonimiza `quote_requests` e `contact_requests`, inclusive notas e texto livre.
+- Anonimiza `quote_requests` e `contact_requests`, inclusive notas e texto livre —
+  em `quote_requests`, também o texto livre de `request_metadata` (nome da ação do
+  briefing e ocasião da campanha).
+- Anonimiza o nome de kit digitado pelo cliente (`quote_items.kit_name_snapshot`), as
+  mensagens de ajuste (`quote_adjustment_requests`) e as mensagens que a equipe escreveu
+  ao cliente na linha do tempo (`quote_request_events` do tipo `message`).
+- Tira da fila, no ato, as entregas de notificação do pedido, do contato e do
+  ajuste, sempre pelo núcleo `site_private.cancel_ineligible_notification_backlog`:
+  cancela `pending`, `failed` e `processing` **com o lease já vencido**, e grava
+  a trilha em `admin_audit_log` com o motivo "apagamento a pedido do titular".
+  **Duas entregas ficam de fora de propósito** (envio incerto, para reconciliação):
+  a que está em `processing` com lease vivo e a que tem
+  `last_error_code = 'whatsapp_dispatch_started'` sem `provider_message_id` — nelas
+  a mensagem pode ter saído de verdade, e cancelar apagaria o único rastro disso.
+  Nenhuma delas é reenviada: a reivindicação recusa pedido anonimizado.
 - Remove a conta de `auth.users`; sessões, perfil, seleções, anexos e pedidos de ajuste
   ligados à conta desaparecem pelas FKs. O protocolo não identificável do pedido é
   preservado como evidência operacional.
@@ -79,8 +99,31 @@ o ticket jurídico/operacional. Guarde, fora do banco, como evidência de atendi
 - Confirmação de que a fila de Storage (passo 2) foi drenada.
 - Resposta enviada ao titular confirmando o atendimento.
 
+## O que a redefinição de 01/12/2026 acrescentou (MG5 e D10)
+
+- **Linha do tempo do pedido (D10):** cada pedido anonimizado nesta chamada ganha um
+  evento `data_erased`, `audience = 'internal'`, sem autor e sem descrição. Repetir a
+  chamada não duplica o evento. O titular não vê: `get_my_quote_request` só devolve
+  `audience = 'customer'`.
+- **Trilha comercial (MG5):** a resposta do operador ao ajuste já saía da linha do
+  tempo, mas a cópia integral sobrevivia em `commercial_audit_log.detail.response`.
+  Agora esse valor também vira o marcador; as demais chaves do `detail` continuam.
+- **Fila de notificação (MG5):** as entregas de contato e de ajuste saem da fila no
+  ato, por `site_private.cancel_ineligible_notification_backlog`. Entregas em
+  `processing` com lease vivo e `whatsapp_dispatch_started` ficam para a reconciliação,
+  como antes.
+- **Pedidos já anonimizados antes de 01/12:** a migration
+  `20261201142500_erase_past_commercial_audit_responses.sql` fez a limpeza retroativa
+  do `detail.response` uma única vez. Não precisa rodar nada à mão.
+
 ## Ensaiado em
 
-Banco local, 23/09/2026 — `customer_data_erasure.test.sql` cobre 28 contratos:
-idempotência, texto livre, Auth/perfil, tombstone, dois buckets e bloqueio de nova
-reivindicação. O conjunto completo soma 513 contratos pgTAP.
+Banco local, 23/09/2026, com 28 contratos na época. Hoje
+`site-supabase/supabase/tests/database/customer_data_erasure.test.sql` declara
+`plan(67)`: idempotência, texto livre (inclusive metadados e kit), Auth/perfil,
+tombstone, entregas canceladas, dois buckets, bloqueio de nova reivindicação,
+evento `data_erased` na linha do tempo e limpeza da resposta do operador na trilha
+comercial; o
+apagamento das mensagens da linha do tempo fica em `customer_message_events.test.sql`.
+Os dois rodam em toda PR no check obrigatório `Migrations and pgTAP` (`database.yml`),
+junto com o resto da suíte pgTAP.

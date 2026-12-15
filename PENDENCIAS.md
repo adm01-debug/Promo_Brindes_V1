@@ -1,10 +1,16 @@
 # Pendências de integração — Promo Brindes V1
 
-Atualizado em 28/10/2026. Idioma: pt-BR.
+Atualizado em 01/12/2026. Idioma: pt-BR.
 
-O conflito de dependências do [PR #99](https://github.com/adm01-debug/Promo_Brindes_V1/pull/99) foi corrigido com um plugin de acessibilidade compatível com ESLint 10. A causa, a comparação das regras e os testes estão registrados em `RELATORIO_CI.md`. Esta seção deixa de ser uma pendência após o merge do PR.
+Pendência de engenharia aberta neste arquivo: **nenhuma**. O que resta é a cota do Copilot, que é decisão de cobrança do dono, não correção de código.
 
-## Revisão automática do Copilot — limite externo
+## Resolvido — conflito de dependências do PR #99
+
+O [PR #99](https://github.com/adm01-debug/Promo_Brindes_V1/pull/99) (Dependabot, ESLint 9 → 10) foi fechado em 27/10/2026; o conflito foi resolvido na `main` pelo commit `e7ebf1b` ("compatibiliza ESLint 10 com regras de acessibilidade"), que trocou o plugin de acessibilidade por `eslint-plugin-jsx-a11y-x`. Hoje o `package.json` tem `eslint` `^10.15.0` e `eslint-plugin-jsx-a11y-x` `0.2.0`, e o `npm run lint` do check `validate` roda com eles. A causa e a comparação das regras estão em `RELATORIO_CI.md`.
+
+## Decisão do dono — revisão automática do Copilot (limite externo)
+
+Registro histórico de 28/10/2026, mantido porque a ação continua sendo do dono da conta; não é pendência de código e nenhum check obrigatório depende dela.
 
 - **Exemplo recente:** [check do PR #94](https://github.com/adm01-debug/Promo_Brindes_V1/actions/runs/40577026144/job/122446096607).
 - **Erro observado:** HTTP 402 — “You've reached your additional usage limit for your plan.”

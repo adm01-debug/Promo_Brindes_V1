@@ -29,6 +29,7 @@ Ler quando precisar saber onde fica algo antes de buscar por texto.
 | `tests/` | guardas `node --test` (`tests/*.node.mjs`) e testes das funções serverless (`tests/api/*.test.ts`, Vitest); fixtures em `tests/fixtures/` |
 | `e2e/` | specs Playwright (`smoke.spec.ts`, `product-detail.spec.ts`); projetos e viewports em `playwright.config.ts` |
 | `docs/` | runbooks, dicionários de banco, planos, auditorias, mockups e `agentes/` (esta pasta) |
+| `src/lib/useIsMobileViewport.ts` | **única** forma de decidir "é celular" (Z-012): `matchMedia('(max-width: 767px)')`, mesma media query do CSS; valor inicial `false`. Nunca decidir por user-agent, `navigator.userAgent` ou largura lida de `window.innerWidth` |
 | `docs/sql/` | SQL de referência: `canonical/` (contrato público aplicado no banco canônico) e `canonical-principal/` (pendências de hardening no banco canônico — não aplicar sem o dono) |
 | `.github/` | 12 workflows, `CODEOWNERS`, `dependabot.yml`, `pull_request_template.md`, `ISSUE_TEMPLATE/` |
 | `graphify-out/`, `.graphify-work/` | grafo de código gerado — ignorados pelo Git, cada clone gera o seu |

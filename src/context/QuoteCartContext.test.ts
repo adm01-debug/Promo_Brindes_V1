@@ -63,6 +63,13 @@ describe('seleção para orçamento', () => {
     expect(cartReducer(named, { type: 'reset' })).toEqual({ items: [] });
   });
 
+  it('preserva o espaço digitado no nome da seleção e descarta nome só de espaços (E-064)', () => {
+    const typing = cartReducer({ items: [item] }, { type: 'selection-title', title: 'Kit de ' });
+    expect(typing.selectionTitle).toBe('Kit de ');
+    expect(cartReducer(typing, { type: 'selection-title', title: 'Kit de boas-vindas' }).selectionTitle).toBe('Kit de boas-vindas');
+    expect(cartReducer(typing, { type: 'selection-title', title: '   ' }).selectionTitle).toBeUndefined();
+  });
+
   it('separa referência principal de alternativa sem perder o item', () => {
     const alternative = cartReducer({ items: [item] }, { type: 'decision-group', key: item.key, group: 'alternative' });
     expect(alternative.items[0]).toMatchObject({ ...item, decisionGroup: 'alternative' });
@@ -158,5 +165,23 @@ describe('seleção para orçamento', () => {
       campaign: { source: 'finder', moment: 'evento' },
       selectionTitle: 'Feira de outubro',
     });
+  });
+  it('reordena um degrau por vez e trava a primeira e a última posição (Z-193)', () => {
+    const segundo: QuoteItem = { ...item, key: '22222222-2222-4222-8222-222222222222::sem-cor', productId: '22222222-2222-4222-8222-222222222222', slug: 'produto-2', name: 'Produto 2', sku: 'P-2' };
+    const estado = { items: [item, segundo] };
+    expect(cartReducer(estado, { type: 'move', key: segundo.key, delta: -1 }).items.map((line) => line.name)).toEqual(['Produto 2', 'Produto 1']);
+    expect(cartReducer(estado, { type: 'move', key: item.key, delta: -1 })).toBe(estado);
+    expect(cartReducer(estado, { type: 'move', key: segundo.key, delta: 1 })).toBe(estado);
+    expect(cartReducer(estado, { type: 'move', key: 'nao-existe', delta: 1 })).toBe(estado);
+  });
+
+  it('move o kit inteiro junto, sem separar os componentes (Z-193)', () => {
+    const kit = [
+      { ...item, key: 'kit-a', kitGroupId: 'grupo', kitName: 'Kit', kitQuantity: 2, unitsPerKit: 2, quantity: 4 },
+      { ...item, key: 'kit-b', productId: '33333333-3333-4333-8333-333333333333', slug: 'produto-3', name: 'Produto 3', sku: 'P-3', kitGroupId: 'grupo', kitName: 'Kit', kitQuantity: 2, unitsPerKit: 2, quantity: 4 },
+      { ...item, key: 'avulso', productId: '44444444-4444-4444-8444-444444444444', slug: 'produto-4', name: 'Produto 4', sku: 'P-4' },
+    ];
+    const movido = cartReducer({ items: kit }, { type: 'move', key: 'kit-b', delta: 1 });
+    expect(movido.items.map((line) => line.key)).toEqual(['avulso', 'kit-a', 'kit-b']);
   });
 });

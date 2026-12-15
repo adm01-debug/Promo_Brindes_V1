@@ -3,47 +3,67 @@
   "git": {
     "deploymentEnabled": false
   },
+  "trailingSlash": false,
   "crons": [
     { "path": "/api/retention", "schedule": "0 3 * * *" },
-    { "path": "/api/notifications", "schedule": "*/15 * * * *" },
-    { "path": "/api/commercial-alerts", "schedule": "*/5 * * * *" }
+    { "path": "/api/notifications", "schedule": "0 4 * * *" }
   ],
   "functions": {
     "api/quote-requests.ts": { "maxDuration": 30 },
     "api/notifications.ts": { "maxDuration": 30 },
     "api/notification-events-resend.ts": { "maxDuration": 15 },
     "api/notification-events-whatsapp.ts": { "maxDuration": 15 },
-    "api/contact-requests.ts": { "maxDuration": 15 },
+    "api/contact-requests.ts": { "maxDuration": 30 },
     "api/retention.ts": { "maxDuration": 15 },
     "api/commercial-alerts.ts": { "maxDuration": 15 },
+    "api/cron-watchdog.ts": { "maxDuration": 15 },
     "api/customer-proposals.ts": { "maxDuration": 15 },
     "api/briefing-assets.ts": { "maxDuration": 15 },
     "api/sitemap.ts": { "maxDuration": 15 },
-    "api/product-page.ts": { "maxDuration": 15, "includeFiles": "api/_lib/app-shell.generated.html" },
+    "api/robots.ts": { "maxDuration": 10 },
+    "api/llms-full.ts": { "maxDuration": 10 },
+    "api/product-page.ts": { "maxDuration": 15, "includeFiles": "api/_lib/{app-shell.generated.html,content.generated.json}" },
     "api/site-page.ts": { "maxDuration": 15, "includeFiles": "api/_lib/app-shell.generated.html" },
+    "api/health.ts": { "maxDuration": 10 },
     "api/shared-selections.ts": { "maxDuration": 15 },
-    "api/not-found.ts": { "maxDuration": 15, "includeFiles": "api/_lib/app-shell.generated.html" }
+    "api/campaign-token.ts": { "maxDuration": 10 },
+    "api/not-found.ts": { "maxDuration": 15, "includeFiles": "api/_lib/app-shell.generated.html" },
+    "api/ideas.ts": { "maxDuration": 30, "includeFiles": "content/conhecimento/index.json" }
   },
   "rewrites": [
     { "source": "/sitemap.xml", "destination": "/api/sitemap" },
-    { "source": "/", "destination": "/index.html" },
+    { "source": "/robots.txt", "destination": "/api/robots" },
+    { "source": "/llms-full.txt", "destination": "/api/llms-full" },
+    { "source": "/", "destination": "/api/site-page?page=home" },
     { "source": "/catalogo", "destination": "/api/site-page?page=catalogo" },
     { "source": "/catalogos", "destination": "/api/site-page?page=catalogos" },
     { "source": "/montar-kit", "destination": "/api/site-page?page=montarKit" },
     { "source": "/datas-comemorativas", "destination": "/api/site-page?page=datas" },
+    { "source": "/tendencias", "destination": "/api/site-page?page=tendencias" },
+    { "source": "/quiz", "destination": "/api/site-page?page=quiz" },
+    { "source": "/escolher", "destination": "/api/site-page?page=escolher" },
+    { "source": "/campanha/:token", "destination": "/api/site-page?page=campanha" },
     { "source": "/produto/:identifier", "destination": "/api/product-page" },
     { "source": "/orcamento", "destination": "/api/site-page?page=orcamento" },
+    { "source": "/orcamento/enviado/:protocol", "destination": "/api/site-page?page=orcamentoEnviado" },
     { "source": "/selecoes/compartilhada", "destination": "/api/site-page?page=compartilhada" },
+    { "source": "/revista/:token/imprimir", "destination": "/api/site-page?page=revista" },
+    { "source": "/revista/:token", "destination": "/api/site-page?page=revista" },
+    { "source": "/ideias", "destination": "/api/site-page?page=ideias" },
     { "source": "/ideias/:topic", "destination": "/api/site-page?page=ideia&topic=:topic" },
+    { "source": "/ideia", "destination": "/api/site-page?page=ideiaIa" },
     { "source": "/sobre", "destination": "/api/site-page?page=sobre" },
     { "source": "/contato", "destination": "/api/site-page?page=contato" },
     { "source": "/privacidade", "destination": "/api/site-page?page=privacidade" },
+    { "source": "/mapa-do-site", "destination": "/api/site-page?page=mapaSite" },
     { "source": "/entrar", "destination": "/api/site-page?page=entrar" },
     { "source": "/auth/confirm", "destination": "/api/site-page?page=confirmar" },
     { "source": "/definir-senha", "destination": "/api/site-page?page=senha" },
     { "source": "/minha-conta", "destination": "/api/site-page?page=conta" },
     { "source": "/minha-conta/orcamentos/:id", "destination": "/api/site-page?page=detalheOrcamento" },
-    { "source": "/:path((?!api/|_vercel/|assets/|images/|brand/|sitemap\\.xml$|robots\\.txt$|favicon\\.svg$).*)", "destination": "/api/not-found" }
+    { "source": "/admin/orcamentos", "destination": "/api/site-page?page=backoffice" },
+    { "source": "/admin/contatos", "destination": "/api/site-page?page=contatos" },
+    { "source": "/:path((?!api/|_vercel/|assets/|images/|brand/|fonts/|sitemap\\.xml$|robots\\.txt$|favicon\\.svg$|manifest\\.webmanifest$|icons/).*)", "destination": "/api/not-found" }
   ],
   "headers": [
     {
@@ -52,6 +72,14 @@
     },
     {
       "source": "/minha-conta/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }]
+    },
+    {
+      "source": "/admin/orcamentos",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }]
+    },
+    {
+      "source": "/admin/contatos",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }]
     },
     {
@@ -71,7 +99,19 @@
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }]
     },
     {
+      "source": "/orcamento/enviado/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }]
+    },
+    {
       "source": "/selecoes/compartilhada",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }]
+    },
+    {
+      "source": "/revista/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }]
+    },
+    {
+      "source": "/campanha/(.*)",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }]
     },
     {
@@ -82,7 +122,7 @@
         { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
         { "key": "X-Frame-Options", "value": "DENY" },
         { "key": "Strict-Transport-Security", "value": "max-age=31536000; includeSubDomains" },
-        { "key": "Content-Security-Policy", "value": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; font-src 'self'; connect-src 'self' https://doufsxqlfjyuvxuezpln.supabase.co https://xlzmclcjdncjfdrjxclt.supabase.co https://va.vercel-scripts.com" }
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; font-src 'self'; media-src 'self' https://promo-brindes-images.adm01.workers.dev; connect-src 'self' https://doufsxqlfjyuvxuezpln.supabase.co https://xlzmclcjdncjfdrjxclt.supabase.co https://va.vercel-scripts.com" }
       ]
     },
     {
@@ -90,8 +130,8 @@
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
     },
     {
-      "source": "/hero-preload.js",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600, must-revalidate" }]
+      "source": "/fonts/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
     },
     {
       "source": "/images/(.*)",

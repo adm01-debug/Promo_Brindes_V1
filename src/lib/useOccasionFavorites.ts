@@ -1,16 +1,23 @@
+import { STORAGE_KEYS, STORAGE_KEY_PREFIXES } from './storageKeys';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { listMyOccasionFavorites, setMyOccasionFavorite } from './customerOccasionFavorites';
+import { SiteRpcError } from './visitorErrors';
 
 type FavoriteOwner = 'anonymous' | `account:${string}`;
 type FavoriteIntent = { saved: boolean; version: number; writeStatus: 'pending' | 'succeeded' };
 type FavoriteScope = { owner: FavoriteOwner; sessionEpoch: number };
 type FavoriteIntentSnapshot = Map<string, FavoriteIntent>;
 
-const FAVORITES_KEY = 'promo-brindes:occasion-favorites:v1';
-const FAVORITES_PROMOTION_KEY = 'promo-brindes:occasion-favorites:account-promoted:';
-const FAVORITES_OWNER_KEY = 'promo-brindes:occasion-favorites:local-owner';
-const FAVORITES_ACCOUNT_CACHE_PREFIX = 'promo-brindes:occasion-favorites:account:';
+const FAVORITES_KEY = STORAGE_KEYS.occasionFavorites.name;
+const FAVORITES_PROMOTION_KEY = STORAGE_KEY_PREFIXES.occasionFavoritesPromotion;
+const FAVORITES_OWNER_KEY = STORAGE_KEYS.occasionFavoritesOwner.name;
+const FAVORITES_ACCOUNT_CACHE_PREFIX = STORAGE_KEY_PREFIXES.occasionFavoritesCache;
 const EMPTY_FAVORITES = new Set<string>();
+const FAVORITE_LIMIT_MESSAGE = 'Você já salvou o máximo de 100 datas na sua conta. Remova uma para adicionar outra.';
+
+function isFavoriteLimitError(error: unknown) {
+  return error instanceof SiteRpcError && error.code === 'occasion_favorite_limit_reached';
+}
 
 function ownerFor(userId?: string): FavoriteOwner {
   return userId ? `account:${userId}` : 'anonymous';
@@ -288,14 +295,18 @@ export function useOccasionFavorites({ userId, authLoading, knownOccasionIdsKey 
             merged = new Set([...remoteFavorites, ...localOnly]);
             window.localStorage.setItem(promotionKey(userId), '1');
           }
-        } catch {
+        } catch (error: unknown) {
           if (active && readEpochRef.current === readEpoch && isCurrentScope(scope)) {
             reconcileConfirmedFavorites(scope, remoteFavorites, {
               intentsAtReadStart,
               confirmedRevisionAtReadStart,
               readKnownIds: knownIds,
             });
-            setStorageMessage('Não foi possível sincronizar todas as suas datas agora. Tente novamente mais tarde.');
+            // PF-53: a conta cheia não melhora com o tempo; "tente mais tarde"
+            // faria a pessoa repetir sem remover nenhuma data.
+            setStorageMessage(isFavoriteLimitError(error)
+              ? FAVORITE_LIMIT_MESSAGE
+              : 'Não foi possível sincronizar todas as suas datas agora. Tente novamente mais tarde.');
           }
           return;
         }
@@ -396,8 +407,8 @@ export function useOccasionFavorites({ userId, authLoading, knownOccasionIdsKey 
         if (intentsRef.current.get(occasionId)?.version === mutationEpoch) intentsRef.current.delete(occasionId);
         publishConfirmedAndIntents(scope);
         onRollback?.();
-        setStorageMessage(error instanceof Error && error.message === 'occasion_favorite_limit_reached'
-          ? 'Você já salvou o máximo de 100 datas na sua conta. Remova uma para adicionar outra.'
+        setStorageMessage(isFavoriteLimitError(error)
+          ? FAVORITE_LIMIT_MESSAGE
           : 'Não foi possível sincronizar esta alteração. Sua lista foi restaurada.');
       })
       .finally(() => undefined);

@@ -28,6 +28,10 @@ const row: ProductRow = {
   is_bestseller: false,
   is_kit: false,
   allows_personalization: true,
+  engraving_type: null,
+  engraving_description: null,
+  description_packaging_info: null,
+  lead_time_days: null,
   has_commercial_packaging: true,
   color_swatches: [{ color_name: 'Azul', color_hex: '#0047ab', stock_quantity: 0, is_in_stock: false }],
   materials: ['Aço inox'],
@@ -110,6 +114,16 @@ describe('catálogo público', () => {
     await assertion;
   });
 
+  it('não mostra a mensagem bruta do banco: o detalhe fica só na causa (E-185)', async () => {
+    const detail = { code: '42703', message: 'column v_site_products_public.foo does not exist' };
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(JSON.stringify(detail), { status: 400 })));
+    const error = await fetchCatalog().then(() => null, (reason: unknown) => reason) as Error & { status?: number };
+    expect(error.message).toBe('Não foi possível carregar o catálogo (400).');
+    expect(error.message).not.toContain('column');
+    expect(error.cause).toEqual(detail);
+    expect(error.status).toBe(400);
+  });
+
   it('recupera uma página fora do intervalo sem deixar a tela em retry infinito', async () => {
     const fetchMock = vi.fn()
       .mockResolvedValueOnce(new Response(JSON.stringify({ message: 'Requested range not satisfiable' }), {
@@ -140,8 +154,8 @@ describe('catálogo público', () => {
     const and = params.get('and') || '';
 
     expect(and).toContain(`category_id.in.(${rootCategoryId},${childCategoryId})`);
-    expect(and).toContain('or(name.ilike.*squeeze*');
-    expect(and).toContain('or(name.ilike.*premium*');
+    expect(and).toContain('or(name.imatch.sq[uúü][eéê][eéê]z[eéê],sku.ilike.*squeeze*');
+    expect(and).toContain('or(name.imatch.pr[eéê]m[ií][uúü]m,sku.ilike.*premium*');
     expect(and).toContain('colors.cs."[\\"PRETO\\"]"');
     expect(and).toContain('materials.cs."[\\"Aço Inox\\"]"');
     expect(params.get('allows_personalization')).toBe('eq.true');
@@ -152,9 +166,31 @@ describe('catálogo público', () => {
 
   it('expande sinônimos dentro de OR sem transformar alternativas em exigências simultâneas', () => {
     const and = buildCatalogParams({ search: 'power bank' }).get('and') || '';
-    expect(and).toContain('name.ilike.*powerbank*');
-    expect(and).toContain('name.ilike.*carregador portatil*');
+    expect(and).toContain('name.imatch.p[oóôõ]w[eéê]rb[aáàâã]nk');
+    expect(and).toContain('name.imatch.[cç][aáàâã]rr[eéê]g[aáàâã]d[oóôõ]r p[oóôõ]rt[aáàâã]t[ií]l');
     expect(and.match(/or\(/g)).toHaveLength(1);
+  });
+
+  it('Z-066: curadoria filtra por SKU normalizado e ignora lista vazia', () => {
+    expect(buildCatalogParams({ skus: [] }).get('and')).toBeNull();
+    const and = buildCatalogParams({ skus: ['PB-00063', ' pb-00063 ', 'P@02040', 'X),or(is_active.eq.false'] }).get('and') || '';
+    expect(and).toContain('sku.in.(PB-00063,P@02040)');
+    expect(and).not.toContain('is_active.eq.false');
+  });
+
+  it('CA 024: busca sem acento casa nome, título e resumo acentuados; SKU segue literal', () => {
+    const and = buildCatalogParams({ search: 'termica' }).get('and') || '';
+    const pattern = /name\.imatch\.([^,)]+)/.exec(and)?.[1] ?? '';
+    // O imatch do PostgREST é regex sem caixa: a classe aceita a vogal com e sem acento.
+    const regex = new RegExp(pattern, 'iu');
+    expect(regex.test('Garrafa Térmica 500 ml')).toBe(true);
+    expect(regex.test('Garrafa termica')).toBe(true);
+    expect(regex.test('Caneca de porcelana')).toBe(false);
+    expect(and).toContain(`short_description.imatch.${pattern}`);
+    expect(and).toContain(`ai_title.imatch.${pattern}`);
+    expect(and).toContain('sku.ilike.*termica*');
+    expect(and).not.toContain('name.ilike');
+    expect(new RegExp(/name\.imatch\.([^,)]+)/.exec(buildCatalogParams({ search: 'ação' }).get('and') || '')?.[1] ?? '', 'iu').test('Kit Ação Social')).toBe(true);
   });
 
   it('descarta IDs de categoria capazes de alterar a expressão PostgREST', () => {
@@ -182,10 +218,27 @@ describe('catálogo público', () => {
     expect(buildCatalogParams({ sort: 'name' }).get('order')).toBe('name.asc,id.asc');
   });
 
-  it('alinha o filtro Tendências à mesma janela do badge, sem aceitar data futura', () => {
+  it('alinha o filtro Novidades à mesma janela do badge, sem aceitar data futura', () => {
     const now = Date.parse('2026-09-09T12:00:00.000Z');
     expect(buildNoveltyProfileFilter(now)).toBe('(is_new.eq.true,and(created_at.gte.2026-08-10T12:00:00.000Z,created_at.lte.2026-09-09T12:00:00.000Z))');
     expect(buildCatalogParams({ profile: 'new' }).get('or')).toMatch(/^\(is_new\.eq\.true,and\(created_at\.gte\./);
+  });
+
+  it('CA 053: descrição e resumo do fornecedor chegam sem tags HTML nem links markdown', () => {
+    const product = mapProductRow({
+      ...row,
+      ai_description: null,
+      ai_summary: null,
+      short_description: '<p>Garrafa <b>térmica</b>&nbsp;de 500 ml</p>',
+      description: '<p>Parede dupla.</p><br/><img src="x" onerror="alert(1)">Veja [ficha técnica](https://fornecedor.example/x) ![foto](https://fornecedor.example/y.jpg)<ul><li>Aço inox</li><li>Tampa &amp; alça</li></ul><script>alert(1)</script>Medida < 5 cm',
+    });
+    expect(product?.shortDescription).toBe('Garrafa térmica de 500 ml');
+    expect(product?.description).toBe('Parede dupla.\n\nVeja ficha técnica\n\n- Aço inox\n\n- Tampa & alça\n\nMedida < 5 cm');
+  });
+
+  it('não lê variant_id do swatch, coluna proibida pelo contrato público', () => {
+    const product = mapProductRow({ ...row, color_swatches: [{ variant_id: 'interno-1', color_name: 'Azul', color_hex: '#0000ff' }] });
+    expect(product?.colors).toEqual([{ name: 'Azul', hex: '#0000ff', imageUrl: undefined }]);
   });
 
   it('recusa registros sem identidade pública completa', () => {
@@ -202,6 +255,28 @@ describe('catálogo público', () => {
     const and = params.get('and') || '';
     expect(and).toContain('sku.ilike.*02040*');
     expect(and).not.toContain('sku.ilike.*P 02040*');
+  });
+
+  it('busca por SKU exato via igualdade, sem reinterpretar como termo textual', () => {
+    const params = buildCatalogParams({ exactSku: 'PB-100' });
+    const and = params.get('and') || '';
+    expect(and).toContain('sku.eq.PB-100');
+    expect(and).not.toContain('ilike');
+    // O termo de busca textual não é combinado quando o SKU exato assume.
+    expect(buildCatalogParams({ search: 'caneca', exactSku: 'PB-100' }).get('and')).toBe('(sku.eq.PB-100)');
+  });
+
+  it('preserva SKU pontuado do fornecedor no eq e limpa filtros visíveis no fallback', () => {
+    // `P@02040` não pode virar `P 02040`: o `eq` é case-sensitive e o banco
+    // armazena a caixa/pontuação originais. Categoria/cor/material não podem
+    // restringir o fallback, senão ele nunca acha o SKU fora do recorte vazio.
+    const params = buildCatalogParams({ exactSku: 'P@02040', categoryIds: ['cat-1'], colors: ['preto'], materials: ['plastico'] });
+    const and = params.get('and') || '';
+    expect(and).toContain('sku.eq.P@02040');
+    expect(and).not.toContain('ilike');
+    expect(and).not.toContain('category_id');
+    expect(and).not.toContain('colors');
+    expect(and).not.toContain('materials');
   });
 
   it('recusa identificadores de produto abusivos antes de consultar a API', async () => {

@@ -1,19 +1,32 @@
 import { timingSafeEqual } from 'node:crypto';
 import { getSiteDatabaseConfig } from './_lib/siteDatabase.js';
-import type { ApiRequest, ApiResponse } from './_lib/leadHandler.js';
-import { errorClass, logServerError, logServerWarning } from './_lib/observability.js';
+import type { ApiRequest, ApiResponse } from './_lib/apiTypes.js';
+import { errorClass, logServerError, logServerWarning, logServerInfo } from './_lib/observability.js';
 import {
-  COMMERCIAL_ALERT_TIMEOUT_MS,
+  commercialAlertsEnabled,
   deliverCommercialAlertJob,
   parseCommercialAlertJob,
 } from './_lib/commercialTeamAlerts.js';
+import { recordCronHeartbeat } from './_lib/cronHeartbeats.js';
 import { sendOperationalAlert } from './_lib/operationalAlerts.js';
 
 /** Orçamento do cron abaixo do maxDuration de 15 s da Vercel. Exportado para
  * o gate de CI tests/api/maxDuration.test.ts. O sinal de deadline da rodada
  * é compartilhado pela reivindicação e pelas entregas do lote. */
 export const COMMERCIAL_ALERTS_TIMEOUT_MS = 10_000;
-const COMMERCIAL_ALERTS_BATCH_SIZE = 10;
+/** Alertas entregues por rodada. O lote inteiro roda EM PARALELO sobre a mesma
+ * janela de COMMERCIAL_ALERTS_TIMEOUT_MS, então nenhum job reivindicado fica
+ * sem tentativa (attempts consumido sem entrega real, R03). O valor é o que
+ * cabe em uma única janela: com o laço serial o lote efetivo era sempre 1
+ * (floor(10s / COMMERCIAL_ALERT_TIMEOUT_MS) = 1), ou seja 12 alertas por hora
+ * no cron de 5 min — num pico de orçamentos o time comercial era avisado com
+ * horas de atraso. */
+const COMMERCIAL_ALERTS_BATCH_SIZE = 4;
+
+/** Desfecho de um job dentro da rodada. 'invalid' é payload fora da forma
+ * mínima; 'untouched' é o caso em que a rodada já estava abortada quando o job
+ * foi iniciado (o claim consumiu a janela inteira) — resíduo, não a regra. */
+type CronJobOutcome = 'sent' | 'pending' | 'invalid' | 'untouched';
 
 function header(request: ApiRequest, name: string): string {
   const value = request.headers[name] ?? request.headers[name.toLowerCase()];
@@ -65,43 +78,70 @@ export default async function handler(request: ApiRequest, response: ApiResponse
     return;
   }
 
+  // Mesma trava do caminho sincrono (commercialTeamAlerts.ts: deliverCommercialTeamAlertNow):
+  // sem destino configurado (webhook do time ou e-mail interno) ou em preview, reivindicar o job so consome attempts do lead sem
+  // chance de entrega, levando a fila a exhausted sem nenhuma tentativa real. O cron roda a
+  // cada 5 min (vercel.json), entao a perda era continua.
+  if (!commercialAlertsEnabled('cron')) {
+    logServerInfo('commercial_alerts_cron_skipped', { reason: 'not_configured' });
+    // F-87: o cron rodou, so nao havia destino. Sem este heartbeat o vigia
+    // confundiria "sem provedor" com "agendador parado" e alertaria sem motivo.
+    await recordCronHeartbeat('commercial-alerts', true, 'skipped:not_configured');
+    response.status(200).json({ ok: true, skipped: 'not_configured', claimed: 0, delivered: 0, failed: 0, pending: 0 });
+    return;
+  }
+
   let timeout: ReturnType<typeof setTimeout> | undefined;
   try {
     const controller = new AbortController();
     timeout = setTimeout(() => controller.abort(), COMMERCIAL_ALERTS_TIMEOUT_MS);
-    const deadline = Date.now() + COMMERCIAL_ALERTS_TIMEOUT_MS;
-    let delivered = 0;
-    let failed = 0;
-    let pending = 0;
-    // Só reivindica o quanto cabe no tempo restante (padrão das confirmações):
-    // reivindicar muitos e abortar no meio consumiria attempts de jobs que
-    // nem tiveram tentativa, chegando a exhausted sem entrega real.
-    const batchSize = Math.max(1, Math.min(COMMERCIAL_ALERTS_BATCH_SIZE, Math.floor((deadline - Date.now()) / COMMERCIAL_ALERT_TIMEOUT_MS)));
-    const claimedJobs = await claimCommercialAlerts(controller.signal, batchSize);
-    for (const raw of claimedJobs) {
-      if (Date.now() >= deadline - COMMERCIAL_ALERT_TIMEOUT_MS || controller.signal.aborted) break;
+    // O lote roda em paralelo sobre o mesmo deadline: as entregas compartilham
+    // a janela em vez de dividi-la, então o critério por job é a rodada ainda
+    // estar de pé. Reservar COMMERCIAL_ALERT_TIMEOUT_MS de folga por job é
+    // herança do laço serial e aqui descartaria o lote inteiro sempre que a
+    // reivindicação demorasse — mas a reivindicação já consumiu attempts de
+    // todos eles, então alertas chegariam a exhausted sem uma única conexão
+    // aberta. allSettled, e não all, porque uma entrega que estourar não pode
+    // esconder o desfecho das outras do mesmo lote.
+    const claimedJobs = await claimCommercialAlerts(controller.signal, COMMERCIAL_ALERTS_BATCH_SIZE);
+    const settled = await Promise.allSettled(claimedJobs.map(async (raw): Promise<CronJobOutcome> => {
+      if (controller.signal.aborted) return 'untouched';
       const job = parseCommercialAlertJob(raw);
       if (!job) {
         logServerWarning('commercial_alert_invalid_payload_in_batch', {});
+        return 'invalid';
+      }
+      return deliverCommercialAlertJob(job, controller.signal);
+    }));
+    let delivered = 0;
+    let failed = 0;
+    let pending = 0;
+    let untouched = 0;
+    for (const result of settled) {
+      if (result.status === 'rejected') {
         failed += 1;
+        logServerWarning('commercial_alert_delivery_threw', { errorClass: errorClass(result.reason) });
         continue;
       }
-      const outcome = await deliverCommercialAlertJob(job, controller.signal);
-      if (outcome === 'sent') delivered += 1;
+      if (result.value === 'sent') delivered += 1;
+      else if (result.value === 'invalid') failed += 1;
+      else if (result.value === 'untouched') untouched += 1;
       else pending += 1;
     }
-    // Jobs reivindicados que não couberam na janela (break por tempo) voltam a
-    // ser atribuídos a 'pending' na resposta — a próxima rodada os recupera.
-    const pendingTotal = pending + Math.max(0, claimedJobs.length - delivered - failed - pending);
-    console.info('commercial_alerts_cron_completed', {
+    // Jobs que a guarda de tempo não chegou a tentar voltam como 'pending' na
+    // resposta — a próxima rodada os recupera.
+    const pendingTotal = pending + untouched;
+    logServerInfo('commercial_alerts_cron_completed', {
       claimed: claimedJobs.length,
       delivered,
       failed,
       pending: pendingTotal,
     });
+    await recordCronHeartbeat('commercial-alerts', true, failed ? `failed:${failed}` : undefined);
     response.status(200).json({ ok: true, claimed: claimedJobs.length, delivered, failed, pending: pendingTotal });
   } catch (error) {
     logServerError('commercial_alerts_cron_failed', { errorClass: errorClass(error) });
+    await recordCronHeartbeat('commercial-alerts', false, errorClass(error));
     const alerted = await sendOperationalAlert('commercial_alerts_cron_failed', { errorClass: errorClass(error) });
     if (process.env.OPERATIONS_ALERT_WEBHOOK_URL?.trim() && !alerted) {
       logServerWarning('commercial_alerts_failure_alert_delivery_failed', {});

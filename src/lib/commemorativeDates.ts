@@ -1,3 +1,6 @@
+import { buildIcs, type IcsEvent } from './ics';
+import { whatsappHandoffUrl } from './handoffLink';
+import { localDateInputValue } from './quoteCalendar';
 import { normalizeSearchText } from './search';
 
 export type OccasionAudience = 'clientes' | 'colaboradores' | 'eventos' | 'comunidade';
@@ -274,6 +277,32 @@ export function occasionsForYear(year: number): DatedOccasion[] {
     .sort((left, right) => left.date.getTime() - right.date.getTime());
 }
 
+// Z-227 (Q11): a agenda cobre o ano em exercicio. Quando o ano vira e o
+// arquivo do ano seguinte ainda nao foi publicado, a pagina avisa — o mes de
+// dezembro nao pode terminar sem a agenda nova.
+const AGENDA_FILE_KEYS = Object.keys(
+  import.meta.glob<string>('../../content/datas/*.json', { query: '?raw', import: 'default' }),
+);
+const AGENDA_CLOSING_WARNING_DAYS = 60;
+const DAY_MS = 86_400_000;
+
+export function agendaFileYears(files: string[] = AGENDA_FILE_KEYS): number[] {
+  return files
+    .map((file) => /(\d{4})\.json$/.exec(file)?.[1])
+    .filter((year): year is string => Boolean(year))
+    .map(Number)
+    .sort((left, right) => left - right);
+}
+
+export function agendaYearWarning(now = new Date(), files: string[] = AGENDA_FILE_KEYS): string | null {
+  const todayKey = toDateKey(saoPauloToday(now));
+  const year = Number(todayKey.slice(0, 4));
+  const daysLeft = Math.round((Date.parse(`${year}-12-31T00:00:00.000Z`) - Date.parse(`${todayKey}T00:00:00.000Z`)) / DAY_MS);
+  if (daysLeft >= AGENDA_CLOSING_WARNING_DAYS) return null;
+  if (agendaFileYears(files).includes(year + 1)) return null;
+  return `Faltam ${daysLeft} dias para o fim de ${year} e a agenda de ${year + 1} ainda não foi publicada.`;
+}
+
 export function filterOccasions(occasions: DatedOccasion[], filters: { month: number | null; audience: OccasionAudience | null; query: string }): DatedOccasion[] {
   const query = normalizeSearchText(filters.query);
   return occasions.filter((occasion) => {
@@ -285,9 +314,18 @@ export function filterOccasions(occasions: DatedOccasion[], filters: { month: nu
   });
 }
 
+/**
+ * Dia de referência da agenda no fuso de São Paulo, à meia-noite UTC como as
+ * datas da agenda (E-190). O fuso do dispositivo deslocava o dia nas horas de
+ * borda e fora do Brasil.
+ */
+export function saoPauloToday(now = new Date()): Date {
+  return new Date(`${localDateInputValue(now)}T00:00:00.000Z`);
+}
+
 /** Mantém o ano inteiro acessível, mas evita começar a agenda atual por datas já passadas. */
 export function prioritizeUpcomingOccasions(occasions: DatedOccasion[], now = new Date()): DatedOccasion[] {
-  const today = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())).getTime();
+  const today = saoPauloToday(now).getTime();
   return [...occasions].sort((left, right) => {
     const leftUpcoming = left.date.getTime() >= today;
     const rightUpcoming = right.date.getTime() >= today;
@@ -297,11 +335,33 @@ export function prioritizeUpcomingOccasions(occasions: DatedOccasion[], now = ne
 }
 
 export function nextOccasion(now = new Date()): DatedOccasion {
-  const today = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+  const today = saoPauloToday(now);
   const thisYear = occasionsForYear(today.getUTCFullYear());
   const next = thisYear.find((occasion) => occasion.date >= today) || occasionsForYear(today.getUTCFullYear() + 1)[0];
   if (!next) throw new Error('Agenda de datas comemorativas indisponível.');
   return next;
+}
+
+/**
+ * Faixa de antecedência editorial (em semanas) em texto — orientação de planejamento,
+ * não prazo comercial. Personalização e disponibilidade são confirmadas na proposta.
+ */
+export function leadWeeksWindow(occasion: Pick<CommemorativeOccasion, 'leadWeeks'>): string {
+  const [min, max] = occasion.leadWeeks;
+  return min === max ? `${min} semanas` : `${min} a ${max} semanas`;
+}
+
+export const LEAD_WEEKS_DISCLAIMER = 'Antecedência editorial: orientação para planejar. Prazo, personalização e disponibilidade são confirmados na proposta.';
+
+/** 'past' = data já passou; 'late' = já estamos dentro da janela editorial; 'open' = ainda há janela. */
+export function planningStatus(occasion: DatedOccasion, today = saoPauloToday()): 'past' | 'late' | 'open' {
+  if (occasion.date < today) return 'past';
+  return planningDate(occasion) <= today ? 'late' : 'open';
+}
+
+/** Data-limite sugerida para iniciar a conversa com o time comercial. */
+export function planningDeadline(occasion: DatedOccasion, today = saoPauloToday()): Date {
+  return planningStatus(occasion, today) === 'open' ? planningDate(occasion) : today;
 }
 
 export function planningDate(occasion: DatedOccasion): Date {
@@ -310,26 +370,56 @@ export function planningDate(occasion: DatedOccasion): Date {
   return date;
 }
 
-function escapeIcs(value: string): string {
-  return value.replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;');
-}
-
-function nextDateKey(date: Date): string {
-  const next = new Date(date);
-  next.setUTCDate(next.getUTCDate() + 1);
-  return toDateKey(next).replaceAll('-', '');
-}
-
-export function occasionCalendarFile(occasion: DatedOccasion, pageUrl: string, planning = false): string {
+function occasionEvent(occasion: DatedOccasion, pageUrl: string, planning: boolean): IcsEvent {
   const start = planning ? planningDate(occasion) : occasion.date;
-  const startKey = toDateKey(start).replaceAll('-', '');
   const title = planning ? `Começar planejamento — ${occasion.name}` : `${occasion.name} — campanha Promo Brindes`;
   const description = planning
-    ? `Janela sugerida para iniciar a campanha de ${occasion.name}. Antecedência editorial: ${occasion.leadWeeks[0]} a ${occasion.leadWeeks[1]} semanas.`
+    ? `Janela sugerida para iniciar a campanha de ${occasion.name}. Antecedência editorial: ${leadWeeksWindow(occasion)}. Orientação para planejar: prazo, personalização e disponibilidade são confirmados na proposta.`
     : `${occasion.concept} Veja ideias e prepare o briefing em ${pageUrl}`;
-  return [
-    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Promo Brindes//Agenda de conexoes//PT-BR', 'CALSCALE:GREGORIAN',
-    'BEGIN:VEVENT', `UID:${occasion.id}-${startKey}@promobrindes.com.br`, `DTSTART;VALUE=DATE:${startKey}`, `DTEND;VALUE=DATE:${nextDateKey(start)}`,
-    `SUMMARY:${escapeIcs(title)}`, `DESCRIPTION:${escapeIcs(description)}`, `URL:${pageUrl}`, 'TRANSP:TRANSPARENT', 'END:VEVENT', 'END:VCALENDAR', '',
-  ].join('\r\n');
+  return {
+    uid: `${occasion.id}-${toDateKey(start)}@promobrindes.com.br`,
+    title,
+    date: toDateKey(start),
+    description,
+    url: pageUrl,
+  };
+}
+
+export function occasionCalendarFile(occasion: DatedOccasion, pageUrl: string, planning = false, now = new Date()): string {
+  return buildIcs({ events: [occasionEvent(occasion, pageUrl, planning)], name: 'Agenda de conexões | Promo Brindes', now });
+}
+
+/**
+ * Z-226: todas as datas salvas em um único arquivo de calendário, para quem quer o
+ * radar inteiro na agenda. A janela de planejamento entra como evento separado.
+ */
+export function savedOccasionsCalendarFile(occasions: DatedOccasion[], pageUrl: string, now = new Date()): string {
+  return buildIcs({
+    events: occasions.flatMap((occasion) => [occasionEvent(occasion, pageUrl, false), occasionEvent(occasion, pageUrl, true)]),
+    name: 'Minhas datas | Promo Brindes',
+    now,
+  });
+}
+
+/** Acima disso a mensagem vira parede no WhatsApp; o radar completo fica no link. */
+export const WHATSAPP_REMINDER_MAX_DATES = 10;
+
+/**
+ * Z-226: "me lembrar no WhatsApp" — mensagem para a pr00f3pria pessoa, nunca envio
+ * automático (D17/PF-52). Sem conta o texto vai igual; o link é o mesmo.
+ */
+export function whatsappReminderMessage(occasions: DatedOccasion[], pageUrl: string): string {
+  const linhas = occasions.slice(0, WHATSAPP_REMINDER_MAX_DATES).map((occasion) => {
+    const pedir = planningDate(occasion);
+    return `- ${occasion.name}: gesto em ${toDateKey(occasion.date)}, pedir até ${toDateKey(pedir)} (${leadWeeksWindow(occasion)})`;
+  });
+  const restantes = occasions.length - linhas.length;
+  const corpo = ['Agenda de conexões | Promo Brindes', pageUrl, '', ...linhas];
+  if (restantes > 0) corpo.push(`- e mais ${restantes} ${restantes === 1 ? 'data salva' : 'datas salvas'} no radar`);
+  corpo.push('', LEAD_WEEKS_DISCLAIMER);
+  return corpo.join('\n');
+}
+
+export function whatsappReminderUrl(occasions: DatedOccasion[], pageUrl: string): string {
+  return whatsappHandoffUrl(whatsappReminderMessage(occasions, pageUrl));
 }

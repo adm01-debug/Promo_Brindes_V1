@@ -1,0 +1,20 @@
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.contact-card { min-height: 275px; display: flex; flex-direction:column; justify-content: flex-end; padding: 30px; background: #fff; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.contact-card > span { width: 47px; height: 47px; display: grid; place-items: center; margin-bottom: auto; color: #fff; background: var(--ink); border-radius: 50%; }
+.contact-card small { margin: 25px 0 7px; color: var(--muted); font-size: 0.64rem; font-weight: 800; text-transform: uppercase; }
+.contact-card a,
+.contact-card strong { overflow-wrap: anywhere; font-family: var(--font-display); font-size: clamp(1.3rem, 2.5vw, 2.15rem); font-weight: 400; }
+.who-answers { padding: 46px 0; background: #fff; border-top: 1px solid var(--line); }
+.who-answers__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; }
+.who-answers__pessoa { display: flex; align-items: center; gap: 18px; min-width: 260px; }
+.who-answers__pessoa img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; flex: none; }
+.who-answers h2 { margin: 0; font-family: var(--font-display); font-size: clamp(1.3rem, 2.4vw, 1.9rem); font-weight: 400; }
+.who-answers__role { margin: 6px 0 0; color: var(--muted); font-size: 0.8rem; }
+.who-answers__fatos { display: flex; flex-wrap: wrap; gap: 12px 26px; margin: 0; padding: 0; list-style: none; color: var(--muted); font-size: 0.82rem; }
+.who-answers__nota a { display: inline-flex; align-items: center; gap: 7px; color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 700px) { .who-answers__inner { flex-direction: column; align-items: flex-start; } }
+
+.contact-card p { margin: 9px 0 0; color: var(--muted); font-size: 0.76rem; }
+.contact-prompt__inner { min-height: 370px; display: flex; align-items:center; justify-content:space-between; gap: 50px; padding-block: 60px; }
+.contact-prompt h2 { max-width: 850px; margin-bottom: 14px; font-family: var(--font-display); font-size: clamp(2.3rem, 4vw, 4.5rem); font-weight: 400; letter-spacing: -0.04em; line-height: 0.98; }
+.contact-prompt p { margin: 0; color: #afb4b0; }

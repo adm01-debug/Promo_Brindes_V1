@@ -1,0 +1,60 @@
+# docs:
+#   gatilho: agendado a cada 30 minutos e dispatch manual
+#   prova: que `/api/cron-watchdog` e invocado com o `CRON_SECRET` mesmo com a Vercel no plano Hobby, que so aceita cron diario
+#   falha: o job fica vermelho quando a rota responde 401 (segredo divergente) ou status fora de 200 e 503
+#   avisa: aba Actions e o resumo do job, com o status HTTP e o corpo da resposta
+name: Cron watchdog
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: cron-cron-watchdog
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  invocar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Invocar /api/cron-watchdog
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          BASE_URL: https://promo-brindes-v1.vercel.app
+        run: |
+          set -uo pipefail
+          if [ -z "${CRON_SECRET:-}" ]; then
+            echo "::error::secret CRON_SECRET ausente no repositorio"
+            exit 1
+          fi
+          corpo=$(mktemp)
+          status=$(curl -sS -o "$corpo" -w '%{http_code}' \
+            -H "Authorization: Bearer $CRON_SECRET" \
+            --max-time 120 \
+            "$BASE_URL/api/cron-watchdog")
+          echo "status=$status"
+          head -c 2000 "$corpo"; echo
+          {
+            echo "### /api/cron-watchdog respondeu $status"
+            echo '```json'
+            head -c 2000 "$corpo"
+            echo
+            echo '```'
+            echo
+            echo 'A Vercel nao agenda o watchdog no plano Hobby; a cadencia de 30 minutos vem daqui.'
+          } >> "$GITHUB_STEP_SUMMARY"
+          case "$status" in
+            200) echo "ok" ;;
+            503) echo "ok - a propria rota registrou indisponibilidade (provedor nao configurado ou entrega falhando)" ;;
+            401) echo "::error::401 - o CRON_SECRET do repositorio divergiu do configurado na Vercel"; exit 1 ;;
+            *) echo "::error::resposta inesperada $status"; exit 1 ;;
+          esac

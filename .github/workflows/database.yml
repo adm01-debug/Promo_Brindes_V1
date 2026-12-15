@@ -1,3 +1,8 @@
+# docs:
+#   gatilho: pull_request e push em main
+#   prova: que todas as migrations aplicam do zero no Postgres isolado e que as suites pgTAP do site passam
+#   falha: migration invalida ou pgTAP vermelho bloqueiam a PR
+#   avisa: aba Actions e o resumo do job
 name: Isolated site database
 
 on:
@@ -22,10 +27,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24.15.0
       - name: Validate migration file names (guard contra o incidente de 15/09)
@@ -49,9 +54,9 @@ jobs:
       - name: Regenerate TypeScript types and fail on drift (Etapa 21)
         run: |
           npm run db:site:types
-          if ! git diff --exit-code -- src/types/site-database.types.ts; then
-            echo "::error::src/types/site-database.types.ts está desatualizado. Rode 'npm run db:site:types' e commite o resultado."
-            git diff -- src/types/site-database.types.ts
+          if ! git diff --exit-code -- shared/site-database.types.ts; then
+            echo "::error::shared/site-database.types.ts está desatualizado. Rode 'npm run db:site:types' e commite o resultado."
+            git diff -- shared/site-database.types.ts
             exit 1
           fi
       - name: Regenerate data dictionary and fail on drift (Etapa 35)

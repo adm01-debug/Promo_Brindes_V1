@@ -10,7 +10,7 @@ reaplicação de SQL).
 
 - [ ] `SUPABASE_ACCESS_TOKEN` de escopo mínimo configurado (ver
       `docs/RUNBOOK_VERIFICACAO_DB.md`).
-- [ ] Projeto linkado corretamente: `SUPABASE_WORKDIR=site-supabase npx supabase@latest
+- [ ] Projeto linkado corretamente: `SUPABASE_WORKDIR=site-supabase npx supabase@2.115.0
       link --project-ref xlzmclcjdncjfdrjxclt` (confirme visualmente que o ref **não**
       é `doufsxqlfjyuvxuezpln`, o projeto canônico).
 
@@ -26,7 +26,7 @@ no remoto. Drift aparece como uma versão presente só de um lado.
 ## 2. Confirmar o alcance do drift
 
 ```bash
-npm run db:site:guard && SUPABASE_WORKDIR=site-supabase npx supabase@latest db push --dry-run
+npm run db:site:guard && SUPABASE_WORKDIR=site-supabase npx supabase@2.115.0 db push --dry-run
 ```
 
 `db:site:guard` (`scripts/validate-site-supabase-target.mjs`) confirma que o projeto
@@ -40,11 +40,11 @@ Duas causas possíveis, duas respostas diferentes:
 
 - **Migration aplicada manualmente fora do CLI** (via Studio, por exemplo): registre-a
   no histórico do CLI sem reaplicar o SQL —
-  `SUPABASE_WORKDIR=site-supabase npx supabase@latest migration repair --status applied <versão>`.
+  `SUPABASE_WORKDIR=site-supabase npx supabase@2.115.0 migration repair --status applied <versão>`.
   **Nunca** rode a migration de novo achando que "não fez efeito" — confirme primeiro
   com `select * from information_schema.tables` ou equivalente que o efeito já existe.
 - **Migration do repositório nunca chegou ao remoto**: depois do dry-run confirmar que
-  o conteúdo é o esperado, `SUPABASE_WORKDIR=site-supabase npx supabase@latest db push`.
+  o conteúdo é o esperado, `SUPABASE_WORKDIR=site-supabase npx supabase@2.115.0 db push`.
 
 ## 4. Verificação
 

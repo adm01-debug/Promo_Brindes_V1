@@ -38,10 +38,21 @@ export function resolveSitePublishableKey(candidate?: string, expectedProjectRef
   }
 }
 
+/**
+ * E-168: URL, projeto e chave publicável do banco do site derivados num só
+ * lugar — o cliente Supabase e a checagem de configuração usam o mesmo cálculo.
+ */
+export function resolveSiteSupabaseRuntimeConfig(
+  urlCandidate: string | undefined = import.meta.env.VITE_SITE_SUPABASE_URL,
+  keyCandidate: string | undefined = import.meta.env.VITE_SITE_SUPABASE_PUBLISHABLE_KEY,
+): { url: string; projectRef: string; publishableKey: string } {
+  const url = resolveSiteSupabaseUrl(urlCandidate);
+  const projectRef = url ? new URL(url).hostname.split('.')[0] || '' : '';
+  const publishableKey = projectRef ? resolveSitePublishableKey(keyCandidate, projectRef) : '';
+  return { url, projectRef, publishableKey };
+}
+
 export function hasSiteAuthConfiguration(): boolean {
-  const url = resolveSiteSupabaseUrl(import.meta.env.VITE_SITE_SUPABASE_URL);
-  const projectRef = url ? new URL(url).hostname.split('.')[0] : '';
-  return Boolean(
-    url && resolveSitePublishableKey(import.meta.env.VITE_SITE_SUPABASE_PUBLISHABLE_KEY, projectRef),
-  );
+  const { url, publishableKey } = resolveSiteSupabaseRuntimeConfig();
+  return Boolean(url && publishableKey);
 }

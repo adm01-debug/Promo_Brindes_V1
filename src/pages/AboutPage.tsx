@@ -1,14 +1,20 @@
 import { ArrowRight, CheckCircle2, Headphones, PackageSearch, Palette, Send } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { BrandManifesto } from '../components/BrandManifesto';
 import { Seo } from '../components/Seo';
+import { publicPageMeta } from '../../shared/pageMeta';
+import { InternalBreadcrumbs } from '../components/InternalBreadcrumbs';
+import { navLabelFor } from '../lib/navigation';
+import './about.css';
 
 export default function AboutPage() {
   return (
     <>
-      <Seo title="Como trabalhamos" description="Conheça a jornada consultiva da Promo Brindes, da escolha dos produtos à proposta personalizada." path="/sobre" />
+      <Seo title={publicPageMeta.sobre.title} description={publicPageMeta.sobre.description} path="/sobre" />
+      <div className="container"><InternalBreadcrumbs steps={[{ label: "Sobre" }]} /></div>
       <header className="content-hero content-hero--green">
         <div className="container content-hero__grid">
-          <div><span className="section-kicker">Como trabalhamos</span><h1>Sua ideia vem primeiro. O produto vem depois.</h1></div>
+          <div><span className="section-kicker">{navLabelFor('/sobre')}</span><h1>Sua ideia vem primeiro. O produto vem depois.</h1></div>
           <p>O catálogo é o ponto de partida. A melhor escolha aparece quando entendemos a ação, o público, a quantidade e o momento da sua marca.</p>
         </div>
       </header>
@@ -29,6 +35,8 @@ export default function AboutPage() {
           </ol>
         </div>
       </section>
+      {/* Z-055: no celular a home passa a ser o feed; o manifesto continua aqui. */}
+      <BrandManifesto />
       <section className="principles-section section">
         <div className="container principles-grid">
           <div className="principles-title"><span className="section-kicker section-kicker--light">O que orienta a escolha</span><h2>Bom brinde é aquele que encontra um lugar na rotina.</h2></div>

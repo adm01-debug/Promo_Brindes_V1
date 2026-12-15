@@ -1,12 +1,13 @@
 import { createHash, createHmac } from 'node:crypto';
 import type { LeadKind, NormalizedLeadPayload } from './contracts.js';
+import type { SiteRpcArgs, SiteRpcName } from './siteRpcContract.js';
+import { UUID_PATTERN } from './identifiers.js';
 
 // Allowlist exata: por definição, o catálogo canônico não pode receber escritas do site.
 const SITE_DATABASE_PROJECT = 'xlzmclcjdncjfdrjxclt';
 const INTERNAL_DATABASE_PROJECT = 'doufsxqlfjyuvxuezpln';
 export const REQUEST_TIMEOUT_MS = 10_000;
 export const LEAD_PREFLIGHT_TIMEOUT_MS = 2_500;
-const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 export class SiteDatabaseError extends Error {
   constructor(message: string, readonly code = 'database_unavailable', readonly status = 503) {
@@ -26,6 +27,17 @@ interface SiteDatabaseConfig {
   serviceCredential: string;
   /** A Storage API exige uma credencial própria para exclusão de propostas. */
   storageDeleteCredential: string | null;
+  /**
+   * E-060: chave publicável do projeto isolado, usada como `apikey` nas chamadas
+   * feitas com o JWT do cliente. O papel do PostgREST vem do `Authorization`
+   * (os RPCs do titular são `grant ... to authenticated`), então a `apikey` só
+   * abre o portão do Supabase — não precisa ser a credencial de serviço, e
+   * mandar a de serviço junto do JWT do visitante é privilégio desnecessário na
+   * mesma requisição. Fica `null` onde a variável não está publicada (preview e
+   * ambiente local); nesse caso o chamador recua para a credencial de serviço,
+   * registrando o aviso, em vez de derrubar a Área do Cliente.
+   */
+  publishableKey: string | null;
   requestHashSalt: string;
 }
 
@@ -58,6 +70,9 @@ export function getSiteDatabaseConfig(): SiteDatabaseConfig {
   const serviceCredential = process.env.SITE_SUPABASE_SERVICE_JWT?.trim() || process.env.SITE_SUPABASE_SECRET_KEY?.trim();
   const storageDeleteCredential = process.env.SITE_SUPABASE_SECRET_KEY?.trim() || null;
   const requestHashSalt = process.env.SITE_REQUEST_HASH_SALT?.trim();
+  // Publicada na Vercel como VITE_SITE_SUPABASE_PUBLISHABLE_KEY (o front usa a
+  // mesma chave). Não é segredo: é a chave que o navegador já carrega.
+  const rawPublishableKey = process.env.VITE_SITE_SUPABASE_PUBLISHABLE_KEY?.trim();
   if (!rawUrl || !serviceCredential || !requestHashSalt) {
     throw new SiteDatabaseError('O recebimento online ainda não está configurado.', 'backend_not_configured');
   }
@@ -76,6 +91,9 @@ export function getSiteDatabaseConfig(): SiteDatabaseConfig {
     || !/^[a-z0-9]{20}$/.test(expectedProject)
     || (isPreview && [SITE_DATABASE_PROJECT, INTERNAL_DATABASE_PROJECT].includes(expectedProject))
     || projectHost[1] !== expectedProject
+    // porta explícita muda o host de destino: só o hostname batendo não prova que
+    // a API do banco responde nesse endereço. `:443` normaliza para '' e segue aceito.
+    || url.port !== ''
     || url.username || url.password || url.pathname !== '/' || url.search || url.hash) {
     throw new SiteDatabaseError('Destino isolado do banco do site inválido.', 'unsafe_database_target');
   }
@@ -84,7 +102,15 @@ export function getSiteDatabaseConfig(): SiteDatabaseConfig {
     || requestHashSalt.length < 32) {
     throw new SiteDatabaseError('Credenciais server-side do site inválidas.', 'backend_misconfigured');
   }
-  return { url: url.origin, serviceCredential, storageDeleteCredential, requestHashSalt };
+  // Formato conferido para uma variável trocada por engano não virar `apikey`
+  // inválida em toda chamada da Área do Cliente: aceita sb_publishable_ (chave
+  // nova) e o JWT anon legado, e descarta qualquer credencial de serviço.
+  const publishableKey = rawPublishableKey
+    && !rawPublishableKey.startsWith('sb_secret_')
+    && (rawPublishableKey.startsWith('sb_publishable_') || JWT_SHAPE.test(rawPublishableKey))
+    ? rawPublishableKey
+    : null;
+  return { url: url.origin, serviceCredential, storageDeleteCredential, requestHashSalt, publishableKey };
 }
 
 function identifierHash(ip: string, salt: string): string {
@@ -152,7 +178,7 @@ export function parseProviderEventApplyResponse(value: unknown): ProviderEventAp
   return { applied: result.applied, deliveryId: safeDeliveryId, reason: safeReason };
 }
 
-function responseErrorDetail(value: unknown): string {
+export function responseErrorDetail(value: unknown): string {
   const result = record(value);
   const message = typeof result?.message === 'string' ? result.message.slice(0, 160) : '';
   const code = typeof result?.code === 'string' ? result.code.slice(0, 80) : '';
@@ -261,20 +287,63 @@ export async function persistLead(kind: LeadKind, payload: NormalizedLeadPayload
   }
 }
 
-export function assertSafeSiteDatabaseConfiguration(): boolean {
-  getSiteDatabaseConfig();
-  return true;
+export interface SiteRpcRequestOptions {
+  /** Cancelamento vindo de quem chama (orçamento de tempo do cron ou da requisição). */
+  signal?: AbortSignal;
+  /** Tempo limite próprio da chamada; com `signal`, o que vencer primeiro cancela. */
+  timeoutMs?: number;
+  /** Destino e credencial já resolvidos; sem isso, lê getSiteDatabaseConfig(). */
+  config?: Pick<SiteDatabaseConfig, 'url' | 'serviceCredential'>;
+}
+
+/**
+ * E-163/E-164: única chamada HTTP de RPC ao banco isolado, tipada pelo contrato
+ * gerado (nome inexistente ou argumento errado não compila). `read` interpreta a
+ * resposta ainda dentro do tempo limite, para que cada módulo mantenha o próprio
+ * mapeamento de erro sem reimplementar fetch, cabeçalhos e cancelamento.
+ */
+export async function requestSiteRpc<Name extends SiteRpcName, T>(
+  name: Name,
+  body: SiteRpcArgs<Name>,
+  read: (response: Response) => Promise<T>,
+  options: SiteRpcRequestOptions = {},
+): Promise<T> {
+  const config = options.config ?? getSiteDatabaseConfig();
+  const { signal: externalSignal, timeoutMs } = options;
+  const controller = timeoutMs === undefined ? null : new AbortController();
+  const abort = () => controller?.abort();
+  const timeout = controller ? setTimeout(abort, timeoutMs) : undefined;
+  if (controller && externalSignal) {
+    if (externalSignal.aborted) abort();
+    else externalSignal.addEventListener('abort', abort, { once: true });
+  }
+  try {
+    const response = await fetch(`${config.url}/rest/v1/rpc/${name}`, {
+      method: 'POST',
+      headers: { apikey: config.serviceCredential, Authorization: `Bearer ${config.serviceCredential}`, 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(body),
+      signal: controller?.signal ?? externalSignal,
+    });
+    return await read(response);
+  } finally {
+    if (timeout !== undefined) clearTimeout(timeout);
+    externalSignal?.removeEventListener('abort', abort);
+  }
 }
 
 /** Chamada de RPC genérica ao banco do site (Etapa 30: webhooks de provedor). */
-export async function callSiteRpc<T>(name: string, body: Record<string, unknown>, signal: AbortSignal): Promise<T> {
-  const config = getSiteDatabaseConfig();
-  const response = await fetch(`${config.url}/rest/v1/rpc/${name}`, {
-    method: 'POST',
-    headers: { apikey: config.serviceCredential, Authorization: `Bearer ${config.serviceCredential}`, 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify(body),
-    signal,
-  });
-  if (!response.ok) throw new SiteDatabaseError(`site_rpc_${name}_failed`, 'database_unavailable', 502);
-  return response.json() as Promise<T>;
+export async function callSiteRpc<Name extends SiteRpcName, T = unknown>(name: Name, body: SiteRpcArgs<Name>, signal: AbortSignal): Promise<T> {
+  return requestSiteRpc(name, body, async (response) => {
+    if (!response.ok) {
+      // PF-09: `22023` (invalid_parameter_value) é a RPC recusando os argumentos,
+      // não indisponibilidade do banco. Um 5xx faria o provedor reentregar o mesmo
+      // evento para sempre; o chamador traduz este 400 em resposta definitiva.
+      const detail = await response.json().catch(() => null) as unknown;
+      if (record(detail)?.code === '22023') {
+        throw new SiteDatabaseError(`site_rpc_${name}_invalid_input`, 'invalid_rpc_input', 400);
+      }
+      throw new SiteDatabaseError(`site_rpc_${name}_failed`, 'database_unavailable', 502);
+    }
+    return response.json() as Promise<T>;
+  }, { signal });
 }

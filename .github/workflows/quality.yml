@@ -1,3 +1,11 @@
+# docs:
+#   gatilho: pull_request e push em main
+#   prova: lint, typecheck, testes com cobertura, e2e, performance budget, ledger de fechamento e os contratos estaticos (env, migration names, claims, persuasao); a segunda etapa repete o e2e em firefox e webkit
+#   falha: a PR fica vermelha e nao entra; push em main fica vermelho e o Release nao roda
+#   avisa: aba Actions e o resumo do job; nenhuma notificacao ativa
+# nao-e-bug:
+#   - cobertura-baixa: o limiar de cobertura e o do vitest.config, nao um numero escolhido aqui
+#   - cross-browser-lento: a etapa cross-browser espera o validate terminar e leva ~9 min; PR sem ela fica BLOCKED por tempo, nao por erro
 name: Quality gate
 
 on:
@@ -20,8 +28,10 @@ jobs:
   validate:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    outputs:
+      completa: ${{ steps.escopo.outputs.completa }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -29,21 +39,46 @@ jobs:
         uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: ./.github/actions/setup-node-project
         with:
           node-version: 24.15.0
-          cache: npm
-      - name: Use the declared npm version
-        run: npm install --global npm@11.17.0
-      - run: npm ci
-      - run: npm audit --audit-level=high
-      - run: npm audit signatures
+          npm-version: 11.17.0
+      # O escopo que bloqueia e o que vai ao ar: vulnerabilidade em dependencia de
+      # producao continua reprovando o build. Ferramenta de build (vite, vitest,
+      # eslint) nao e publicada no bundle, e passou a ser informativa depois que
+      # GHSA-fc5q-39xc-vjpf travou toda PR por `picomatch <=4.0.7` — faixa que
+      # inclui a ultima versao publicada, ou seja sem correcao para aplicar. Com o
+      # escopo anterior, uma PR de tres arquivos markdown morria neste passo.
+      - name: Run npm audit --audit-level=high (escopo de producao)
+        id: audit
+        run: npm audit --audit-level=high --omit=dev
+      # Mesma auditoria no escopo completo, sem bloquear: deixar de reprovar nao
+      # pode virar deixar de olhar. O resultado vai para o resumo do job.
+      - name: Run npm audit --audit-level=high (escopo completo, informativo)
+        id: audit_dev
         continue-on-error: true
+        run: npm audit --audit-level=high
+      - name: Run npm audit signatures
+        id: audit_signatures
+        run: npm audit signatures
       - run: npm run ledger:check
+      # docs/ci/README.md e projecao dos blocos `# docs:` de cada workflow; se
+      # alguem mexeu num gatilho sem atualizar o README, o check acusa.
+      - name: Conferir docs/ci/README.md contra os workflows
+        run: npm run ci:docs:check
       - name: Vigiar integridade das instruções para agentes
         run: |
           git fetch --no-tags --depth=1 origin main
           AGENT_INSTRUCTIONS_BASE=FETCH_HEAD node scripts/validate-agent-instructions.mjs
+      # E-177: o cache guarda só o download dos navegadores; a preparação do runner
+      # continua no passo próprio abaixo.
+      - name: Cache Playwright browsers
+        uses: actions/cache@3edfce9056124e459a23f683a21433670d47daca # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-chromium-${{ hashFiles('package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-playwright-chromium-
       # O Chromium do Playwright não depende do repositório do Google Chrome.
       # Removê-lo no runner efêmero evita falhas transitórias de hash nesse
       # espelho antes que os testes do projeto possam começar.
@@ -66,22 +101,39 @@ jobs:
           done
           echo "Playwright install falhou após 3 tentativas."
           exit 1
-      - run: npm run check
-      - name: Enforce unit and API coverage thresholds
-        run: npm run test:coverage
+      # `npm run check` roda a suíte Vitest uma única vez, já com cobertura e
+      # limiares (`test:coverage`), e termina com `test:e2e`, cujo servidor
+      # (playwright.config.ts) reconstrói `dist/` com os três recursos ligados.
+      # A PR nasce com `validacao-rapida`: o gate valida o essencial sem a
+      # matriz de navegadores, que entra so quando o mantenedor troca para
+      # `ci-completa` ou quando o merge leva a `main` (a `main` sempre roda o
+      # conjunto inteiro). Sem a label, nada muda: o padrao continua completo.
+      - name: Decide a profundidade da validacao
+        id: escopo
+        env:
+          PR_LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          completa=1
+          case ",${PR_LABELS}," in *,validacao-rapida,*) completa=0 ;; esac
+          case ",${PR_LABELS}," in *,ci-completa,*) completa=1 ;; esac
+          [ "$EVENT_NAME" != pull_request ] && completa=1
+          echo "completa=$completa" >> "$GITHUB_OUTPUT"
+          echo "Validacao completa para este commit: $completa"
+      - name: Run npm run check
+        id: check
+        run: npm run check
       - name: Record the performance budget evidence
         id: performance
         env:
-          VITE_SITE_SUPABASE_URL: https://xlzmclcjdncjfdrjxclt.supabase.co
-          VITE_SITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_playwright_test
-          VITE_CUSTOMER_ADJUSTMENTS_ENABLED: 'true'
-          VITE_QUOTE_DECISION_GROUPS_ENABLED: 'true'
-          VITE_PERSISTENT_SHARED_SELECTIONS_ENABLED: 'true'
-          VITE_QUOTE_REQUEST_ENDPOINT: /api/quote-requests
+          # Mede o `dist/` deixado pelo servidor do e2e no fim de `npm run check`,
+          # construído com os três recursos ligados (webServer em
+          # playwright.config.ts): é o pior caso, conferido contra o teto de pior
+          # caso, sem um terceiro build só para medir (E-183).
+          PERFORMANCE_BUDGET_PROFILE: worst-case
         run: |
           set -o pipefail
           mkdir -p artifacts
-          npm run build > artifacts/performance-build.log 2>&1
           npm run check:performance-budget 2>&1 | tee artifacts/performance-budget.log
       - name: Reject production sourcemaps
         run: test -z "$(find dist -type f -name '*.map' -print -quit)"
@@ -95,11 +147,14 @@ jobs:
             echo ""
             echo "| Check | Result |"
             echo "| ----- | ------ |"
-            echo "| npm audit | ${{ job.status }} |"
-            echo "| npm audit signatures | ${{ job.status }} |"
-            echo "| Lint / type-check | ${{ job.status }} |"
-            echo "| Unit + API coverage | ${{ job.status }} |"
-            echo "| Performance budget | ${{ steps.performance.outcome }} |"
+            echo "| npm audit | ${{ steps.audit.outcome || 'skipped' }} |"
+            echo "| npm audit (escopo completo, informativo) | ${{ steps.audit_dev.outcome || 'skipped' }} |"
+            echo "| npm audit signatures | ${{ steps.audit_signatures.outcome || 'skipped' }} |"
+            echo "| Lint / type-check / testes com cobertura / e2e (npm run check) | ${{ steps.check.outcome || 'skipped' }} |"
+            echo "| Performance budget | ${{ steps.performance.outcome || 'skipped' }} |"
+            echo ""
+            echo "Resultado do job: \`${{ job.status }}\`. Cada linha acima e o resultado do PROPRIO passo;"
+            echo "um passo que nao chegou a rodar aparece como \`skipped\`, nao como \`failure\`."
           } >> "$GITHUB_STEP_SUMMARY"
       - name: Upload coverage, browser and budget evidence
         if: always()
@@ -111,28 +166,42 @@ jobs:
             playwright-report/
             test-results/
             artifacts/performance-budget.log
-            artifacts/performance-build.log
           if-no-files-found: warn
           retention-days: 30
 
   cross-browser:
     needs: validate
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    # 08/12/2026 (run 48109670300): o passo de dependencias de sistema consumiu
+    # 34 dos 35 minutos do teto baixando ~130 pacotes do mirror da Ubuntu a
+    # ~65 KB/s, e o job terminou `cancelled` sem rodar um teste — o mesmo
+    # aconteceu em 17-18/11/2026 (execucao 44205830066). Gate `cancelled` nao e
+    # gate verde: o `Release` recusa publicar producao por causa disso.
+    # A imagem oficial do Playwright ja traz Firefox e WebKit com todas as
+    # bibliotecas de sistema na mesma versao do `package-lock.json`, entao o
+    # job deixa de depender do apt e do cache de navegadores.
+    timeout-minutes: 25
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579
+    # O container do job roda como root, mas o Actions monta /github/home com
+    # dono `pwuser`; o Firefox recusa iniciar nessa combinacao ("Firefox is
+    # unable to launch if the $HOME folder isn't owned by the current user",
+    # run 48162799372: 150 falhas de launch). HOME=/root e o workaround oficial.
+    env:
+      HOME: /root
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: ./.github/actions/setup-node-project
         with:
           node-version: 24.15.0
-          cache: npm
-      - name: Use the declared npm version
-        run: npm install --global npm@11.17.0
-      - run: npm ci
-      - name: Install Firefox and WebKit for Playwright
-        run: npx playwright install --with-deps firefox webkit
+          npm-version: 11.17.0
+      # A matriz so entra quando o escopo e completo: em `validacao-rapida` este
+      # job termina aprovado, porque o comportamento essencial ja passou no
+      # `validate`.
       - run: npm run test:e2e:cross-browser
+        if: needs.validate.outputs.completa == '1'
       - name: Upload cross-browser evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

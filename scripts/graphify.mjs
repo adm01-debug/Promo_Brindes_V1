@@ -60,6 +60,15 @@ const SENSITIVE_PATTERNS = [
   { name: 'Vercel token', pattern: /vercel(?:_token)?_[A-Za-z0-9]{20,}/i },
   { name: 'AWS access key', pattern: /AKIA[0-9A-Z]{16}/ },
   { name: 'Supabase service-role variable', pattern: /SUPABASE_(?:ACCESS_TOKEN|SERVICE_ROLE_KEY)\s*[=:]/i },
+  // Os formatos que ESTE projeto usa de verdade e que o scanner nao cobria: a
+  // secret key do Supabase (api/_lib/siteDatabase.ts:41 aceita `sb_secret_`), a
+  // chave do Resend, o segredo de webhook do Svix/Resend e o JWT de servico
+  // (SITE_SUPABASE_SERVICE_JWT). Medido antes de incluir: zero ocorrencia nos
+  // 5,7 MB da saida atual do grafo, logo nenhum falso positivo conhecido.
+  { name: 'Supabase secret key', pattern: /sb_secret_[A-Za-z0-9_-]{16,}/i },
+  { name: 'Resend API key', pattern: /\bre_[A-Za-z0-9]{20,}/ },
+  { name: 'webhook signing secret', pattern: /whsec_[A-Za-z0-9+/=_-]{16,}/i },
+  { name: 'JWT credential', pattern: /\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}/ },
   { name: 'private key material', pattern: /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/ },
   { name: 'generic secret assignment', pattern: /(?:api[_-]?key|secret|password)\s*[=:]\s*["'][^"'\s]{12,}/i },
   { name: 'personal absolute path', pattern: /\/(?:home|Users)\/[A-Za-z0-9_.-]+\// },
@@ -166,17 +175,65 @@ function ensureWithinRoot(root, candidate) {
   throw new Error(`Caminho fora da raiz recusado: ${candidate}`);
 }
 
-function listSourceFiles(root, roots) {
+// O `.graphifyignore` entrava apenas na impressão digital do grafo: um padrão
+// novo no arquivo invalidava o artefato mas não excluía nada da indexação. Ler
+// os padrões aqui faz o arquivo valer para o que ele promete governar.
+const GRAPH_IGNORE_FILE = '.graphifyignore';
+
+export function loadGraphIgnorePatterns(root) {
+  let raw;
+  try {
+    raw = fs.readFileSync(path.join(root, GRAPH_IGNORE_FILE), 'utf8');
+  } catch (error) {
+    if (error?.code === 'ENOENT') return [];
+    throw error;
+  }
+  return raw
+    .split('\n')
+    .map((line) => line.trim())
+    .filter((line) => line && !line.startsWith('#'))
+    .map((line) => {
+      // Recusar é mais seguro que aceitar sem aplicar: um padrão silenciosamente
+      // inerte daria a impressão de uma exclusão que não existe.
+      if (/^!|\*\*|[[\]?]/.test(line)) {
+        throw new Error(`${GRAPH_IGNORE_FILE}: padrão não suportado "${line}". Use "nome", "prefixo/" ou "*.ext".`);
+      }
+      return line.replace(/\\/g, '/').replace(/^\.\//, '');
+    });
+}
+
+function graphIgnoreRegex(pattern) {
+  return pattern.replace(/[.+^${}()|\\]/g, '\\$&').replace(/\*/g, '[^/]*');
+}
+
+export function isGraphIgnored(relativePath, patterns) {
+  const normalized = relativePath.replace(/\\/g, '/');
+  const segments = normalized.split('/').filter(Boolean);
+  return patterns.some((pattern) => {
+    const bare = pattern.replace(/\/$/, '');
+    // Com barra o padrão é ancorado na raiz, como no .gitignore.
+    if (bare.includes('/')) return new RegExp(`^${graphIgnoreRegex(bare)}(/|$)`).test(normalized);
+    // Sem barra vale em qualquer profundidade; `dist/` só casa diretório, por
+    // isso o último segmento (o nome do arquivo) sai do escopo.
+    const scope = pattern.endsWith('/') ? segments.slice(0, -1) : segments;
+    const matches = new RegExp(`^${graphIgnoreRegex(bare)}$`);
+    return scope.some((segment) => matches.test(segment));
+  });
+}
+
+export function listSourceFiles(root, roots) {
   const tracked = execFileSync('git', ['ls-files', '-co', '--exclude-standard', '-z'], { cwd: root, encoding: 'buffer' })
     .toString('utf8')
     .split('\0')
     .filter(Boolean)
     .sort(compareText);
   const allowedRoots = roots.map((entry) => entry.replace(/\\/g, '/').replace(/\/$/, ''));
+  const ignorePatterns = loadGraphIgnorePatterns(root);
   return tracked.filter((relative) => {
     const normalized = relative.replace(/\\/g, '/');
     const isAllowed = allowedRoots.some((allowed) => normalized === allowed || normalized.startsWith(`${allowed}/`));
     if (!isAllowed || normalized.includes('/..') || normalized.startsWith('../')) return false;
+    if (isGraphIgnored(normalized, ignorePatterns)) return false;
     const absolute = path.resolve(root, normalized);
     ensureWithinRoot(root, absolute);
     // `git ls-files -c` ainda lista o arquivo rastreado que foi apagado do disco sem `git rm`.
@@ -323,8 +380,14 @@ function graphComparisonMarkdown(comparison, { basePath, headPath }) {
 function readGraphFile(candidate, label) {
   if (!candidate) throw new Error(`Informe o arquivo ${label}.`);
   const absolute = path.resolve(PROJECT_ROOT, candidate);
-  if (!fs.existsSync(absolute) || !fs.statSync(absolute).isFile()) throw new Error(`Arquivo ${label} inválido: ${candidate}`);
-  return { path: absolute, graph: JSON.parse(fs.readFileSync(absolute, 'utf8')) };
+  // Abre uma vez e opera sobre o descritor: checar existencia/tipo pelo nome e depois ler pelo nome
+  // permitiria trocar o arquivo entre as duas operacoes (CodeQL js/file-system-race).
+  let fd;
+  try { fd = fs.openSync(absolute, 'r'); } catch { throw new Error(`Arquivo ${label} inválido: ${candidate}`); }
+  try {
+    if (!fs.fstatSync(fd).isFile()) throw new Error(`Arquivo ${label} inválido: ${candidate}`);
+    return { path: absolute, graph: JSON.parse(fs.readFileSync(fd, 'utf8')) };
+  } finally { try { fs.closeSync(fd); } catch { /* descritor ja fechado */ } }
 }
 
 function argumentValue(name) {
@@ -616,6 +679,11 @@ export function normalizeQuery(raw) {
     confirma: 'deliver quote confirmations',
     seleção: 'shared selection',
     selecao: 'shared selection',
+    // Z-249 (2026-12): as revistas da conta passaram a falar de 'seleção' e a página
+    // que abre o link compartilhado saiu da truncagem do orçamento de consulta.
+    // Desambiguação local, mesmo padrão do GR40-10 — não é bump no orçamento global.
+    'seleção compartilhada': 'SharedSelectionPage',
+    'selecao compartilhada': 'SharedSelectionPage',
     valida: 'normalizeLeadPayload contracts',
     retém: 'retention site_retention',
     retem: 'retention site_retention',
@@ -824,10 +892,33 @@ function tree({ database = false } = {}) {
   run(graphifyCommand(), ['tree', '--graph', graphPath, '--output', output, '--root', '.', '--label', database ? 'Promo Brindes V1 — banco' : 'Promo Brindes V1']);
 }
 
+/** Sonda a gramática SQL sem escrever nada: confirma que o módulo da linguagem
+ * carrega. O grafo do banco depende dela para ligar tabela a função. */
+const SQL_GRAMMAR_PROBE = [
+  'import importlib.util',
+  'mods = ["tree_sitter_sql", "tree_sitter_languages"]',
+  'print("ok" if any(importlib.util.find_spec(m) for m in mods) else "ausente")',
+].join(String.fromCharCode(10));
+
+/** Mede a gramática SQL antes de qualquer outra checagem: sem ela o grafo do
+ * banco sai sem as relações de tabela e o build continua "verde". Não
+ * interrompe o doctor -- apenas denuncia o que falta instalar. */
+export function reportSqlGrammar() {
+  let status = 'ausente';
+  try {
+    if (run('python3', ['-c', SQL_GRAMMAR_PROBE], { quiet: true }).trim() === 'ok') status = 'ok';
+  } catch {
+    status = 'ausente';
+  }
+  console.log(`Gramática SQL (tree_sitter_sql): ${status}${status === 'ok' ? '' : ' - o grafo do banco perde relações de tabela; instale com `pip install -r requirements-graphify.txt`.'}`);
+  return status;
+}
+
 function doctor() {
   const root = assertSafeRoot();
   const config = readProjectConfig(root);
   const version = run(graphifyCommand(), ['--version'], { quiet: true }).trim();
+  reportSqlGrammar();
   if (version !== `graphify ${config.graphifyVersion}`) throw new Error(`Versão incompatível: esperado graphify ${config.graphifyVersion}, recebido ${version}.`);
   const pythonSidecar = path.join(graphDirectory(config), '.graphify_python');
   const hookStatus = run(graphifyCommand(), ['hook', 'status'], { quiet: true }).trim().replace(/\n/g, '; ');

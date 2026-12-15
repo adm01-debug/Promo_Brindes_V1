@@ -16,6 +16,8 @@ O frontend e o sitemap usam `v_site_products_public` por padrão desde 08/09/202
 
 Ficam fora do contrato: preço de custo ou venda, estoque, fornecedor, URL do fornecedor, códigos internos de integração, quantidade por variante e identificadores de variantes.
 
+Fora das views de produto, o site lê só a tabela `categories` do canônico, com as colunas `id`, `name` e `parent_id`, filtro `is_active` e ordem por `name` (até 1000 linhas). A sonda `scripts/check-catalog-public-contract.mjs` repete essa consulta (`EXPECTED_CATEGORY_COLUMNS`) e `tests/catalog-select.test.ts` trava o lado do site.
+
 ### Risco semântico conhecido
 
 Embora os campos explícitos acima não existam na view mínima, a auditoria de 08/09/2026 encontrou equivalências de origem: `brand` coincide com fornecedor, `sku` coincide com referências de fornecedor e parte das imagens usa domínios identificáveis. Portanto, “campo ausente” não significa anonimização comercial completa. Ocultar essa origem exige uma decisão de produto e um pipeline de normalização/proxy de mídia; não foi feita uma alteração silenciosa porque isso muda o conteúdo público e pode quebrar referências comerciais.
@@ -77,5 +79,6 @@ Esse `REVOKE` não faz parte da migration aplicada. A auditoria por `pg_catalog`
 - Todo produto ativo aparece, independentemente do estoque informado pelo fornecedor.
 - Cores e materiais usam correspondência `jsonb` e combinam alternativas da mesma dimensão com `OR`.
 - Dimensões diferentes — busca, categoria, cor, material e recursos — combinam-se com `AND`.
+- A busca ignora acento: nome, título e resumo usam `imatch` com as vogais e o `c` trocados pela classe das formas acentuadas (`termica` casa `Térmica`); o SKU segue em `ilike` literal.
 - Categorias selecionadas incluem seus descendentes.
 - O estado do filtro fica na URL para compartilhamento e recuperação.

@@ -8,18 +8,41 @@ interface AsyncState<T> {
   error: string | null;
 }
 
-function errorMessage(error: unknown): string {
+export function errorMessage(error: unknown): string {
   if (error instanceof Error) return error.message;
   return 'Não foi possível concluir esta consulta.';
 }
 
-export function useCatalog(query: CatalogQuery, refreshKey = 0, enabled = true): AsyncState<CatalogResult> {
-  const [state, setState] = useState<AsyncState<CatalogResult>>({
-    data: { products: [], total: 0, page: query.page ?? 1, pageSize: query.pageSize ?? 24 },
-    loading: true,
-    error: null,
-  });
+// E-126: últimos resultados por chave de consulta. Voltar da ficha para o
+// catálogo mostra a lista guardada na hora (a rolagem tem onde se restaurar)
+// e revalida em segundo plano. Limitado para não crescer com a navegação.
+const CATALOG_CACHE_LIMIT = 30;
+const catalogCache = new Map<string, CatalogResult>();
+
+/** E-126: leitura do cache pelo catalogo continuo do celular. */
+export function peekCatalog(queryKey: string): CatalogResult | undefined {
+  return catalogCache.get(queryKey);
+}
+
+export function rememberCatalog(queryKey: string, data: CatalogResult) {
+  catalogCache.delete(queryKey);
+  catalogCache.set(queryKey, data);
+  if (catalogCache.size > CATALOG_CACHE_LIMIT) catalogCache.delete(catalogCache.keys().next().value as string);
+}
+
+/** Só para testes: esquece os resultados guardados. */
+export function clearCatalogCache() {
+  catalogCache.clear();
+}
+
+export function useCatalog(query: CatalogQuery, refreshKey = 0, enabled = true): AsyncState<CatalogResult> & { stale: boolean } {
   const queryKey = JSON.stringify(query);
+  const [state, setState] = useState<AsyncState<CatalogResult> & { queryKey: string }>(() => {
+    const cached = enabled ? catalogCache.get(queryKey) : undefined;
+    return cached
+      ? { data: cached, loading: false, error: null, queryKey }
+      : { data: { products: [], total: 0, page: query.page ?? 1, pageSize: query.pageSize ?? 24 }, loading: true, error: null, queryKey };
+  });
 
   useEffect(() => {
     if (!enabled) {
@@ -27,16 +50,25 @@ export function useCatalog(query: CatalogQuery, refreshKey = 0, enabled = true):
         data: { products: [], total: 0, page: query.page ?? 1, pageSize: query.pageSize ?? 24 },
         loading: false,
         error: null,
+        queryKey,
       });
       return;
     }
     const controller = new AbortController();
-    setState((current) => ({ ...current, loading: true, error: null }));
+    const cached = catalogCache.get(queryKey);
+    setState((current) => (cached
+      ? { data: cached, loading: false, error: null, queryKey }
+      : { ...current, loading: true, error: null }));
     void fetchCatalog(query, controller.signal)
-      .then((data) => setState({ data, loading: false, error: null }))
+      .then((data) => {
+        rememberCatalog(queryKey, data);
+        setState({ data, loading: false, error: null, queryKey });
+      })
       .catch((error: unknown) => {
         if (controller.signal.aborted) return;
-        setState((current) => ({ ...current, loading: false, error: errorMessage(error) }));
+        // Revalidação de algo já exibido não troca a lista por erro.
+        if (cached) return;
+        setState((current) => ({ ...current, loading: false, error: errorMessage(error), queryKey }));
       });
     return () => controller.abort();
     // queryKey é a chave estável (JSON.stringify) derivada de query, usada no
@@ -45,13 +77,19 @@ export function useCatalog(query: CatalogQuery, refreshKey = 0, enabled = true):
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [enabled, queryKey, refreshKey]);
 
-  return state;
+  // `stale` marca o intervalo em que o estado ainda descreve a consulta
+  // anterior: o React só aplica o loading:true no flush seguinte, então um
+  // efeito do chamador que rode no mesmo flush da troca de query leria
+  // data/loading do conteúdo antigo achando que já são do novo.
+  return { data: state.data, loading: state.loading, error: state.error, stale: state.queryKey !== queryKey };
 }
 
 export function useCategories(refreshKey = 0): AsyncState<Category[]> {
   const [state, setState] = useState<AsyncState<Category[]>>({ data: [], loading: true, error: null });
   useEffect(() => {
     const controller = new AbortController();
+    // E-078: "tentar novamente" após erro volta ao carregamento; categorias já carregadas ficam como estão.
+    setState((current) => (current.error ? { data: [], loading: true, error: null } : current));
     void fetchCategories(controller.signal)
       .then((data) => setState({ data, loading: false, error: null }))
       .catch((error: unknown) => {
@@ -66,6 +104,8 @@ export function useAllCategories(refreshKey = 0): AsyncState<Category[]> {
   const [state, setState] = useState<AsyncState<Category[]>>({ data: [], loading: true, error: null });
   useEffect(() => {
     const controller = new AbortController();
+    // E-078: "tentar novamente" após erro volta ao carregamento; categorias já carregadas ficam como estão.
+    setState((current) => (current.error ? { data: [], loading: true, error: null } : current));
     void fetchAllCategories(controller.signal)
       .then((data) => setState({ data, loading: false, error: null }))
       .catch((error: unknown) => {

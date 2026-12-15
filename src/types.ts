@@ -1,3 +1,5 @@
+import type { PrivacyNoticeVersion } from '../shared/privacyNotice';
+
 export interface ProductColor {
   variantId?: string;
   name: string;
@@ -13,6 +15,8 @@ export interface CatalogProduct {
   description: string;
   shortDescription: string;
   imageUrl: string;
+  /** Z-069 ? placeholder blurhash da foto principal, quando a curadoria publicou o hash. */
+  blurhash?: string;
   images: string[];
   categoryId: string | null;
   mainCategoryId: string | null;
@@ -24,6 +28,10 @@ export interface CatalogProduct {
   isKit: boolean;
   allowsPersonalization: boolean;
   hasCommercialPackaging: boolean;
+  engravingType: string | null;
+  engravingDescription: string | null;
+  packagingInfo: string | null;
+  leadTimeDays: number | null;
   colors: ProductColor[];
   materials: string[];
   dimensions: {
@@ -50,6 +58,8 @@ export interface QuoteItem {
   imageUrl: string;
   quantity: number;
   minQuantity: number;
+  /** Categoria real do produto no catálogo: a frase do progresso (Z-108) não inventa frente. */
+  categoryId?: string | null;
   /** Identificador publicado da variante, quando a pessoa escolhe uma cor específica. */
   variantId?: string;
   colorName?: string;
@@ -65,6 +75,8 @@ export interface QuoteItem {
   kitName?: string;
   kitQuantity?: number;
   unitsPerKit?: number;
+  /** Z-073: por que a pessoa quer este item, até 80 caracteres. Só local: não vai no pedido nem no link compartilhado. */
+  motivo?: string;
 }
 
 export type CampaignMoment = 'onboarding' | 'evento' | 'relacionamento' | 'reconhecimento' | 'sazonal';
@@ -74,7 +86,7 @@ export type CampaignMood = 'util' | 'premium' | 'sustentavel' | 'tech' | 'afetiv
 
 /** Contexto sem dados pessoais, reaproveitado entre descoberta, seleção e briefing. */
 export interface CampaignBrief {
-  source: 'finder' | 'commemorative_date';
+  source: 'finder' | 'commemorative_date' | 'feed';
   moment?: CampaignMoment;
   audience?: CampaignAudience;
   scale?: CampaignScale;
@@ -131,7 +143,7 @@ export interface QuoteRequestPayload {
   items: QuoteItem[];
   campaign?: CampaignBrief;
   briefing?: QuoteBriefingDetails;
-  consent: PrivacyConsentReceipt;
+  consent: SubmittedPrivacyConsent;
   source: 'site-promo-brindes';
   submittedAt: string;
   pageUrl: string;
@@ -153,7 +165,7 @@ export interface ContactLead {
 
 export interface ContactRequestPayload {
   contact: Omit<ContactLead, 'privacyAccepted'>;
-  consent: PrivacyConsentReceipt;
+  consent: SubmittedPrivacyConsent;
   source: 'site-promo-brindes-contact';
   submittedAt: string;
   pageUrl: string;
@@ -162,6 +174,10 @@ export interface ContactRequestPayload {
 
 export interface PrivacyConsentReceipt {
   accepted: boolean;
-  noticeVersion: '2026-09-08';
+  noticeVersion: PrivacyNoticeVersion;
+  /** Informativo: o recibo gravado usa a hora do servidor (E-188). */
   acceptedAt: string;
 }
+
+/** O que o front envia como recibo de consentimento; o servidor carimba o instante (E-188). */
+export type SubmittedPrivacyConsent = Omit<PrivacyConsentReceipt, 'acceptedAt'>;

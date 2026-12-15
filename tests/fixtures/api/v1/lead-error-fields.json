@@ -1,0 +1,466 @@
+{
+  "contato-ausente": {
+    "status": 422,
+    "body": {
+      "error": "validation_failed",
+      "message": "O campo contact é inválido.",
+      "fields": [
+        {
+          "field": "contact",
+          "code": "required",
+          "message": "O campo contact é inválido."
+        },
+        {
+          "field": "contact.name",
+          "code": "required",
+          "message": "O campo nome é inválido."
+        },
+        {
+          "field": "contact.company",
+          "code": "required",
+          "message": "O campo empresa é inválido."
+        },
+        {
+          "field": "contact.email",
+          "code": "required",
+          "message": "O campo e-mail é inválido."
+        },
+        {
+          "field": "contact.phone",
+          "code": "required",
+          "message": "O campo telefone é inválido."
+        }
+      ]
+    }
+  },
+  "nome-vazio": {
+    "status": 422,
+    "body": {
+      "error": "validation_failed",
+      "message": "O campo nome deve ter entre 2 e 100 caracteres.",
+      "fields": [
+        {
+          "field": "contact.name",
+          "code": "required",
+          "message": "O campo nome deve ter entre 2 e 100 caracteres."
+        }
+      ]
+    }
+  },
+  "nome-numero": {
+    "status": 422,
+    "body": {
+      "error": "validation_failed",
+      "message": "O campo nome é inválido.",
+      "fields": [
+        {
+          "field": "contact.name",
+          "code": "invalid_type",
+          "message": "O campo nome é inválido."
+        }
+      ]
+    }
+  },
+  "email-invalido": {
+    "status": 422,
+    "body": {
+      "error": "validation_failed",
+      "message": "O campo e-mail deve ter entre 5 e 160 caracteres.",
+      "fields": [
+        {
+          "field": "contact.email",
+          "code": "out_of_range",
+          "message": "O campo e-mail deve ter entre 5 e 160 caracteres."
+        }
+      ]
+    }
+  },
+  "telefone-curto": {
+    "status": 422,
+    "body": {
+      "error": "validation_failed",
+      "message": "O campo telefone deve ter entre 10 e 24 caracteres.",
+      "fields": [
+        {
+          "field": "contact.phone",
+          "code": "out_of_range",
+          "message": "O campo telefone deve ter entre 10 e 24 caracteres."
+        }
+      ]
+    }
+  },
+  "telefone-ausente-orcamento": {
+    "status": 422,
+    "body": {
+      "error": "validation_failed",
+      "message": "O campo telefone é inválido.",
+      "fields": [
+        {
+          "field": "contact.phone",
+          "code": "required",
+          "message": "O campo telefone é inválido."
+        }
+      ]
+    }
+  },
+  "mensagem-longa": {
+    "status": 422,
+    "body": {
+      "error": "validation_failed",
+      "message": "O campo mensagem deve ter entre 0 e 800 caracteres.",
+      "fields": [
+        {
+          "field": "contact.message",
+          "code": "out_of_range",
+          "message": "O campo mensagem deve ter entre 0 e 800 caracteres."
+        }
+      ]
+    }
+  },
+  "canal-desconhecido": {
+    "status": 422,
+    "body": {
+      "error": "validation_failed",
+      "message": "O campo canal de retorno é inválido.",
+      "fields": [
+        {
+          "field": "contact.responseChannel",
+          "code": "invalid_value",
+          "message": "O campo canal de retorno é inválido."
+        }
+      ]
+    }
+  },
+  "canal-exige-telefone": {
+    "status": 422,
+    "body": {
+      "error": "validation_failed",
+      "message": "Informe um telefone com DDD para o canal escolhido, ou escolha outro canal.",
+      "fields": [
+        {
+          "field": "contact.phone",
+          "code": "required",
+          "message": "Informe um telefone com DDD para o canal escolhido, ou escolha outro canal."
+        }
+      ]
+    }
+  },
+  "origem-payload-errada": {
+    "status": 422,
+    "body": {
+      "error": "validation_failed",
+      "message": "A origem da solicitação é inválida.",
+      "fields": [
+        {
+          "field": "source",
+          "code": "invalid_value",
+          "message": "A origem da solicitação é inválida."
+        }
+      ]
+    }
+  },
+  "submitted-at-ausente": {
+    "status": 422,
+    "body": {
+      "error": "validation_failed",
+      "message": "O campo submittedAt é inválido.",
+      "fields": [
+        {
+          "field": "submittedAt",
+          "code": "required",
+          "message": "O campo submittedAt é inválido."
+        }
+      ]
+    }
+  },
+  "submitted-at-futuro": {
+    "status": 422,
+    "body": {
+      "error": "validation_failed",
+      "message": "O campo submittedAt está fora da janela permitida.",
+      "fields": [
+        {
+          "field": "submittedAt",
+          "code": "out_of_range",
+          "message": "O campo submittedAt está fora da janela permitida."
+        }
+      ]
+    }
+  },
+  "client-request-id-curto": {
+    "status": 422,
+    "body": {
+      "error": "validation_failed",
+      "message": "O campo clientRequestId deve ter entre 8 e 100 caracteres.",
+      "fields": [
+        {
+          "field": "clientRequestId",
+          "code": "out_of_range",
+          "message": "O campo clientRequestId deve ter entre 8 e 100 caracteres."
+        }
+      ]
+    }
+  },
+  "page-url-hostil": {
+    "status": 422,
+    "body": {
+      "error": "validation_failed",
+      "message": "O campo pageUrl é inválido.",
+      "fields": [
+        {
+          "field": "pageUrl",
+          "code": "invalid_value",
+          "message": "O campo pageUrl é inválido."
+        }
+      ]
+    }
+  },
+  "page-url-javascript": {
+    "status": 422,
+    "body": {
+      "error": "validation_failed",
+      "message": "O campo pageUrl é inválido.",
+      "fields": [
+        {
+          "field": "pageUrl",
+          "code": "invalid_value",
+          "message": "O campo pageUrl é inválido."
+        }
+      ]
+    }
+  },
+  "consentimento-recusado": {
+    "status": 422,
+    "body": {
+      "error": "validation_failed",
+      "message": "O consentimento de privacidade é obrigatório.",
+      "fields": [
+        {
+          "field": "consent",
+          "code": "consent_required",
+          "message": "O consentimento de privacidade é obrigatório."
+        }
+      ]
+    }
+  },
+  "consentimento-versao": {
+    "status": 422,
+    "body": {
+      "error": "validation_failed",
+      "message": "A versão do aviso de privacidade é inválida.",
+      "fields": [
+        {
+          "field": "consent",
+          "code": "invalid_value",
+          "message": "A versão do aviso de privacidade é inválida."
+        }
+      ]
+    }
+  },
+  "envio-fora-da-janela": {
+    "status": 422,
+    "body": {
+      "error": "validation_failed",
+      "message": "O campo submittedAt está fora da janela permitida.",
+      "fields": [
+        {
+          "field": "submittedAt",
+          "code": "out_of_range",
+          "message": "O campo submittedAt está fora da janela permitida."
+        }
+      ]
+    }
+  },
+  "consentimento-ausente": {
+    "status": 422,
+    "body": {
+      "error": "validation_failed",
+      "message": "O campo consent é inválido.",
+      "fields": [
+        {
+          "field": "consent",
+          "code": "required",
+          "message": "O campo consent é inválido."
+        }
+      ]
+    }
+  },
+  "itens-vazios": {
+    "status": 422,
+    "body": {
+      "error": "validation_failed",
+      "message": "O orçamento deve conter entre 1 e 50 produtos.",
+      "fields": [
+        {
+          "field": "items",
+          "code": "required",
+          "message": "O orçamento deve conter entre 1 e 50 produtos."
+        }
+      ]
+    }
+  },
+  "itens-acima-do-teto": {
+    "status": 422,
+    "body": {
+      "error": "validation_failed",
+      "message": "O orçamento deve conter entre 1 e 50 produtos.",
+      "fields": [
+        {
+          "field": "items",
+          "code": "out_of_range",
+          "message": "O orçamento deve conter entre 1 e 50 produtos."
+        }
+      ]
+    }
+  },
+  "quantidade-zero": {
+    "status": 422,
+    "body": {
+      "error": "validation_failed",
+      "message": "O campo items[0].quantity é inválido.",
+      "fields": [
+        {
+          "field": "items[0].quantity",
+          "code": "out_of_range",
+          "message": "O campo items[0].quantity é inválido."
+        }
+      ]
+    }
+  },
+  "quantidade-texto": {
+    "status": 422,
+    "body": {
+      "error": "validation_failed",
+      "message": "O campo items[0].quantity é inválido.",
+      "fields": [
+        {
+          "field": "items[0].quantity",
+          "code": "invalid_type",
+          "message": "O campo items[0].quantity é inválido."
+        }
+      ]
+    }
+  },
+  "quantidade-abaixo-do-minimo": {
+    "status": 422,
+    "body": {
+      "error": "validation_failed",
+      "message": "A quantidade do produto 1 está abaixo do mínimo.",
+      "fields": [
+        {
+          "field": "items[0].quantity",
+          "code": "below_minimum",
+          "message": "A quantidade do produto 1 está abaixo do mínimo."
+        }
+      ]
+    }
+  },
+  "imagem-http": {
+    "status": 422,
+    "body": {
+      "error": "validation_failed",
+      "message": "O campo items[0].imageUrl é inválido.",
+      "fields": [
+        {
+          "field": "items[0].imageUrl",
+          "code": "invalid_format",
+          "message": "O campo items[0].imageUrl é inválido."
+        }
+      ]
+    }
+  },
+  "prazo-passado": {
+    "status": 422,
+    "body": {
+      "error": "validation_failed",
+      "message": "O prazo não pode estar no passado.",
+      "fields": [
+        {
+          "field": "contact.deadline",
+          "code": "out_of_range",
+          "message": "O prazo não pode estar no passado."
+        }
+      ]
+    }
+  },
+  "prazo-invalido": {
+    "status": 422,
+    "body": {
+      "error": "validation_failed",
+      "message": "O campo prazo é inválido.",
+      "fields": [
+        {
+          "field": "contact.deadline",
+          "code": "invalid_format",
+          "message": "O campo prazo é inválido."
+        }
+      ]
+    }
+  },
+  "campanha-vazia": {
+    "status": 422,
+    "body": {
+      "error": "validation_failed",
+      "message": "O contexto da campanha está vazio.",
+      "fields": [
+        {
+          "field": "campaign",
+          "code": "empty",
+          "message": "O contexto da campanha está vazio."
+        }
+      ]
+    }
+  },
+  "briefing-sem-escopo": {
+    "status": 422,
+    "body": {
+      "error": "validation_failed",
+      "message": "Informe se a faixa de investimento é por pessoa ou para o total da ação.",
+      "fields": [
+        {
+          "field": "briefing.budgetScope",
+          "code": "required",
+          "message": "Informe se a faixa de investimento é por pessoa ou para o total da ação."
+        }
+      ]
+    }
+  },
+  "preferencias-sem-email": {
+    "status": 422,
+    "body": {
+      "error": "validation_failed",
+      "message": "A cópia de confirmação por e-mail é obrigatória para este fluxo.",
+      "fields": [
+        {
+          "field": "notificationPreferences.emailCopy",
+          "code": "invalid_value",
+          "message": "A cópia de confirmação por e-mail é obrigatória para este fluxo."
+        }
+      ]
+    }
+  },
+  "tres-campos-errados": {
+    "status": 422,
+    "body": {
+      "error": "validation_failed",
+      "message": "O campo items[0].quantity é inválido.",
+      "fields": [
+        {
+          "field": "items[0].quantity",
+          "code": "out_of_range",
+          "message": "O campo items[0].quantity é inválido."
+        },
+        {
+          "field": "contact.name",
+          "code": "required",
+          "message": "O campo nome deve ter entre 2 e 100 caracteres."
+        },
+        {
+          "field": "contact.email",
+          "code": "out_of_range",
+          "message": "O campo e-mail deve ter entre 5 e 160 caracteres."
+        }
+      ]
+    }
+  }
+}

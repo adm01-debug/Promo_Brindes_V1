@@ -1,3 +1,8 @@
+# docs:
+#   gatilho: agendado e dispatch manual
+#   prova: que o SHA publicado na Vercel e o da main (deploy parado ou rollback acidental aparece aqui)
+#   falha: issue de drift de producao com os dois SHAs
+#   avisa: issue de drift de producao
 name: Production drift detector
 
 on:
@@ -29,7 +34,7 @@ jobs:
         continue-on-error: true
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-          VERCEL_ORG_ID: team_QyN41X0q8hrqhW80AwokbFLv
+          VERCEL_ORG_ID: team_MhzzrRgj5WOTw9VgJ1lmV9HD
           VERCEL_PRODUCTION_DOMAIN: promo-brindes-v1.vercel.app
         run: |
           set -euo pipefail
@@ -70,7 +75,7 @@ jobs:
 
       - name: Open or update drift issue
         if: steps.drift.outputs.diverged == 'true'
-        uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7.0.1
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
           PROD_SHA: ${{ steps.vercel.outputs.sha }}
           MAIN_SHA: ${{ steps.main.outputs.sha }}
@@ -120,7 +125,7 @@ jobs:
 
       - name: Close recovered detector alerts
         if: steps.vercel.outcome == 'success' && steps.main.outcome == 'success'
-        uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7.0.1
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
           DIVERGED: ${{ steps.drift.outputs.diverged }}
         with:
@@ -152,7 +157,7 @@ jobs:
 
       - name: Open or update detector failure issue
         if: steps.vercel.outcome == 'failure' || steps.main.outcome == 'failure'
-        uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7.0.1
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
           VERCEL_OUTCOME: ${{ steps.vercel.outcome }}
           MAIN_OUTCOME: ${{ steps.main.outcome }}

@@ -4,7 +4,7 @@ const momentValues = new Set<CampaignMoment>(['onboarding', 'evento', 'relaciona
 const audienceValues = new Set<CampaignAudience>(['clientes', 'colaboradores', 'lideranca', 'parceiros', 'publico-evento']);
 const scaleValues = new Set<CampaignScale>(['ate-50', '51-200', '201-500', '500-mais']);
 const moodValues = new Set<CampaignMood>(['util', 'premium', 'sustentavel', 'tech', 'afetivo', 'divertido']);
-const sourceValues = new Set<CampaignBrief['source']>(['finder', 'commemorative_date']);
+const sourceValues = new Set<CampaignBrief['source']>(['finder', 'commemorative_date', 'feed']);
 
 const labels = {
   moment: { onboarding: 'Onboarding', evento: 'Evento', relacionamento: 'Relacionamento', reconhecimento: 'Reconhecimento', sazonal: 'Data especial' },
@@ -53,6 +53,36 @@ export function campaignBriefLabels(brief?: CampaignBrief): string[] {
     brief.scale && labels.scale[brief.scale],
     brief.mood && labels.mood[brief.mood],
   ].filter((value): value is string => Boolean(value));
+}
+
+const occasionAudienceMap: Array<[string, CampaignAudience]> = [
+  ['clientes', 'clientes'],
+  ['colaboradores', 'colaboradores'],
+  ['eventos', 'publico-evento'],
+];
+
+const occasionMomentMap: Array<[string, CampaignMoment]> = [
+  ['relacionamento', 'relacionamento'],
+  ['reconhecimento', 'reconhecimento'],
+  ['sazonal', 'sazonal'],
+  ['evento', 'evento'],
+];
+
+function lookup<Value extends string>(pairs: Array<[string, Value]>, key: string): Value | undefined {
+  return (pairs.find(([name]) => name === key) ?? [undefined, undefined])[1];
+}
+
+/** CA 030 (NOVO-CA-18): quando a data especial chega ao catalogo, o contexto do
+ * briefing precisa carregar publico e intencao — antes so a ocasiao viajava, e o
+ * orcamento perdia a direcao da campanha montada em /datas-comemorativas. */
+export function occasionAudienceContext(values: string[]): Pick<CampaignBrief, 'audience' | 'moment'> {
+  const key = (values[0] ?? '').trim();
+  const audience = lookup(occasionAudienceMap, key);
+  const moment = values.length === 1 ? lookup(occasionMomentMap, key) : undefined;
+  return {
+    audience,
+    moment: values.length > 1 ? 'sazonal' : moment ?? 'sazonal',
+  };
 }
 
 export function occasionCatalogUrl(occasion: NonNullable<CampaignBrief['occasion']>, query = ''): string {

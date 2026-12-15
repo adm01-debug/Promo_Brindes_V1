@@ -1,0 +1,136 @@
+/* Z-093: o resultado compartilhado e uma leitura curta — nome, estilo, escolhas
+   e o proximo passo. Sem animacao: o link abre em qualquer aparelho. */
+.campaign-page {
+  padding: 2rem 0 5rem;
+  max-width: 52rem;
+}
+
+.campaign-kicker {
+  margin: 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-soft, #6b6b6b);
+}
+
+.campaign-head h1,
+.campaign-empty h1 {
+  margin: 0.35rem 0 0.5rem;
+  font-size: clamp(1.7rem, 5vw, 2.5rem);
+  line-height: 1.12;
+}
+
+.campaign-style {
+  margin: 0 0 0.75rem;
+  font-size: 1.05rem;
+  color: var(--color-text-soft, #4a4a4a);
+}
+
+.campaign-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.campaign-labels li {
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--color-border, #e4e4e4);
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  background: var(--color-surface-soft, #fafafa);
+}
+
+.campaign-picks,
+.campaign-next {
+  margin-top: 2rem;
+}
+
+.campaign-picks h2,
+.campaign-next h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.15rem;
+}
+
+.campaign-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.campaign-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.85rem;
+  border: 1px solid var(--color-border, #e4e4e4);
+  border-radius: 0.9rem;
+  background: #fff;
+}
+
+.campaign-card img {
+  width: 100%;
+  height: auto;
+  border-radius: 0.6rem;
+  background: var(--color-surface-soft, #fafafa);
+  object-fit: contain;
+}
+
+.campaign-card__name {
+  margin: 0;
+  font-weight: 600;
+}
+
+.campaign-hint {
+  margin: 0.75rem 0 0;
+  font-size: 0.875rem;
+  color: var(--color-text-soft, #6b6b6b);
+}
+
+.campaign-next p {
+  margin: 0 0 1rem;
+  color: var(--color-text-soft, #4a4a4a);
+}
+
+.campaign-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+
+.campaign-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border-radius: 999px;
+  background: var(--color-accent, #121511);
+  color: var(--color-accent-ink, #fff);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.campaign-link {
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.campaign-button:focus-visible,
+.campaign-link:focus-visible {
+  outline: 2px solid var(--color-focus, #1a56db);
+  outline-offset: 2px;
+}
+
+.campaign-empty {
+  max-width: 34rem;
+}
+
+.campaign-empty p {
+  color: var(--color-text-soft, #4a4a4a);
+}

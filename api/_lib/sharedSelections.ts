@@ -1,13 +1,16 @@
 import { createHash, createHmac, randomUUID } from 'node:crypto';
-import { getSiteDatabaseConfig, SiteDatabaseError, type RequestMetadata } from './siteDatabase.js';
+import { getSiteDatabaseConfig, requestSiteRpc, SiteDatabaseError, type RequestMetadata } from './siteDatabase.js';
+import type { SiteRpcArgs, SiteRpcName } from './siteRpcContract.js';
+import { UUID_PATTERN } from './identifiers.js';
+import { errorClass, logServerError } from './observability.js';
 
-const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const VARIANT_PATTERN = /^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,99}$/;
 const UNSAFE_DISPLAY_CODE_POINTS = new Set([0x200b, 0x200e, 0x200f, 0x2060, 0xfeff]);
 export const TIMEOUT_MS = 10_000;
 const MAX_SHARED_SELECTION_ITEMS = 50;
 
-export interface SharedSelectionReference {
+// Alias (não interface) para caber em `Json` no contrato tipado da RPC (E-164).
+export type SharedSelectionReference = {
   id: string;
   q: number;
   v?: string;
@@ -17,6 +20,56 @@ export interface SharedSelectionReference {
   kn?: string;
   kq?: number;
   ku?: number;
+};
+
+// Z-243: marca que a revista leva no link; as mesmas quatro chaves aceitas em
+// site_private.magazine_branding_is_valid.
+// Z-194: `logo` é o identificador do arquivo do titular e só viaja junto com o
+// consentimento explícito de uso da marca.
+export type SharedSelectionBranding = {
+  marca?: string;
+  paleta?: string[];
+  principal?: string;
+  secundaria?: string;
+  logo?: string;
+};
+
+const BRANDING_HEX = /^#[0-9a-f]{6}$/i;
+const MAX_BRANDING_BYTES = 2048;
+
+/**
+ * Z-243: o servidor so repassa o contrato fechado da marca. Valor invalido vira
+ * ausencia, para o link continuar valido e a revista cair no padrao.
+ */
+export function normalizeSharedSelectionBranding(value: unknown): SharedSelectionBranding | null {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+  const source = value as Record<string, unknown>;
+  const marca = typeof source.marca === 'string' ? source.marca.trim().slice(0, 80) : '';
+  if (marca && hasUnsafeDisplayControls(marca)) return null;
+  const paleta = Array.isArray(source.paleta)
+    ? source.paleta
+      .filter((cor): cor is string => typeof cor === 'string' && BRANDING_HEX.test(cor))
+      .slice(0, 5)
+      .map((cor) => cor.toLowerCase())
+    : [];
+  const principal = typeof source.principal === 'string' && BRANDING_HEX.test(source.principal) ? source.principal.toLowerCase() : '';
+  const secundaria = typeof source.secundaria === 'string' && BRANDING_HEX.test(source.secundaria) ? source.secundaria.toLowerCase() : '';
+  const branding: SharedSelectionBranding = {
+    ...(marca ? { marca } : {}),
+    ...(paleta.length ? { paleta } : {}),
+    ...(principal ? { principal } : {}),
+    ...(secundaria ? { secundaria } : {}),
+    ...(typeof source.logo === 'string' && UUID_PATTERN.test(source.logo.trim())
+      ? { logo: source.logo.trim().toLowerCase() }
+      : {}),
+  };
+  if (!Object.keys(branding).length || Buffer.byteLength(JSON.stringify(branding)) > MAX_BRANDING_BYTES) return null;
+  return branding;
+}
+
+/** Z-194: o validador do banco só aceita o logo como uuid do arquivo do titular. */
+export function hasSharedSelectionLogo(branding: SharedSelectionBranding | null | undefined): boolean {
+  return Boolean(branding && typeof branding.logo === 'string' && UUID_PATTERN.test(branding.logo));
 }
 
 function hash(value: string) {
@@ -38,14 +91,20 @@ function hasUnsafeDisplayControls(value: string): boolean {
 
 export function normalizeSharedSelectionReferences(value: unknown): SharedSelectionReference[] {
   if (!Array.isArray(value) || value.length < 1 || value.length > MAX_SHARED_SELECTION_ITEMS) {
-    throw new SiteDatabaseError(`Escolha entre 1 e ${MAX_SHARED_SELECTION_ITEMS} referências para compartilhar.`, 'invalid_shared_selection', 400);
+    throw new SiteDatabaseError(`Escolha entre 1 e ${MAX_SHARED_SELECTION_ITEMS} referências para compartilhar.`, 'invalid_shared_selection', 422);
   }
   const unique = new Map<string, SharedSelectionReference>();
   value.forEach((candidate) => {
     if (!candidate || typeof candidate !== 'object' || Array.isArray(candidate)) {
-      throw new SiteDatabaseError('Uma referência da seleção é inválida.', 'invalid_shared_selection', 400);
+      throw new SiteDatabaseError('Uma referência da seleção é inválida.', 'invalid_shared_selection', 422);
     }
     const record = candidate as Record<string, unknown>;
+    // E-008: sem coerção. `q: true` ou `q: '5'` eram aceitos como 1 e 5.
+    const wrongType = typeof record.id !== 'string' || typeof record.q !== 'number'
+      || (record.v != null && typeof record.v !== 'string') || (record.c != null && typeof record.c !== 'string')
+      || (record.k != null && typeof record.k !== 'string') || (record.kn != null && typeof record.kn !== 'string')
+      || (record.kq !== undefined && typeof record.kq !== 'number') || (record.ku !== undefined && typeof record.ku !== 'number');
+    if (wrongType) throw new SiteDatabaseError('Uma referência da seleção é inválida.', 'invalid_shared_selection', 422);
     const id = String(record.id || '');
     const quantity = Number(record.q);
     const variant = record.v == null ? undefined : String(record.v);
@@ -59,17 +118,17 @@ export function normalizeSharedSelectionReferences(value: unknown): SharedSelect
       || (colorName !== undefined && (!colorName || colorName.length > 100 || hasUnsafeDisplayControls(colorName)))
       || (variant !== undefined && colorName !== undefined)
       || (record.d !== undefined && record.d !== 'alternative')) {
-      throw new SiteDatabaseError('Uma referência da seleção é inválida.', 'invalid_shared_selection', 400);
+      throw new SiteDatabaseError('Uma referência da seleção é inválida.', 'invalid_shared_selection', 422);
     }
     if (hasKit && (!kitGroupId || !UUID_PATTERN.test(kitGroupId) || !kitName || kitName.length > 100 || hasUnsafeDisplayControls(kitName)
       || !Number.isInteger(kitQuantity) || kitQuantity < 1 || kitQuantity > 999_999
       || !Number.isInteger(unitsPerKit) || unitsPerKit < 1 || unitsPerKit > 100
       || quantity !== kitQuantity * unitsPerKit)) {
-      throw new SiteDatabaseError('A composição de kit da seleção é inválida.', 'invalid_shared_selection', 400);
+      throw new SiteDatabaseError('A composição de kit da seleção é inválida.', 'invalid_shared_selection', 422);
     }
     const normalized: SharedSelectionReference = { id: id.toLowerCase(), q: quantity, ...(variant ? { v: variant } : colorName ? { c: colorName } : {}), ...(record.d === 'alternative' ? { d: 'alternative' as const } : {}), ...(hasKit ? { k: kitGroupId!.toLowerCase(), kn: kitName!, kq: kitQuantity, ku: unitsPerKit } : {}) };
     const key = `${normalized.id}:${normalized.v || normalized.c || ''}`;
-    if (unique.has(key)) throw new SiteDatabaseError('A seleção contém referências repetidas.', 'invalid_shared_selection', 400);
+    if (unique.has(key)) throw new SiteDatabaseError('A seleção contém referências repetidas.', 'invalid_shared_selection', 422);
     unique.set(key, normalized);
   });
   const references = Array.from(unique.values());
@@ -79,47 +138,46 @@ export function normalizeSharedSelectionReferences(value: unknown): SharedSelect
   }
   for (const components of Array.from(kits.values())) {
     if (components.length < 2 || components.some((component) => component.kn !== components[0]!.kn || component.kq !== components[0]!.kq)) {
-      throw new SiteDatabaseError('Revise os componentes e as quantidades do kit antes de compartilhar.', 'invalid_shared_selection', 400);
+      throw new SiteDatabaseError('Revise os componentes e as quantidades do kit antes de compartilhar.', 'invalid_shared_selection', 422);
     }
   }
   return references;
 }
 
-async function rpc<T>(name: string, payload: Record<string, unknown>): Promise<T> {
+async function rpc<Name extends SiteRpcName, T>(name: Name, payload: SiteRpcArgs<Name>, signal?: AbortSignal, timeoutMs = TIMEOUT_MS): Promise<T> {
   const config = getSiteDatabaseConfig();
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), TIMEOUT_MS);
   try {
-    const response = await fetch(`${config.url}/rest/v1/rpc/${name}`, {
-      method: 'POST',
-      headers: { apikey: config.serviceCredential, Authorization: `Bearer ${config.serviceCredential}`, 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify(payload),
-      signal: controller.signal,
-    });
-    const result = await response.json().catch(() => null) as T | { message?: string } | null;
-    if (!response.ok) {
-      if ((result as { message?: string } | null)?.message?.includes('shared_selection_rate_limit_exceeded')) {
-        throw new SiteDatabaseError('Muitas tentativas em pouco tempo. Aguarde alguns minutos.', 'shared_selection_rate_limited', 429);
+    return await requestSiteRpc(name, payload, async (response) => {
+      const result = await response.json().catch(() => null) as T | { message?: string } | null;
+      if (!response.ok) {
+        if ((result as { message?: string } | null)?.message?.includes('shared_selection_rate_limit_exceeded')) {
+          throw new SiteDatabaseError('Muitas tentativas em pouco tempo. Aguarde alguns minutos.', 'shared_selection_rate_limited', 429);
+        }
+        throw new SiteDatabaseError('Não conseguimos preparar este link agora.', 'shared_selection_unavailable');
       }
-      throw new SiteDatabaseError('Não conseguimos preparar este link agora.', 'shared_selection_unavailable');
-    }
-    return result as T;
+      return result as T;
+    }, { config, signal, timeoutMs });
   } catch (error) {
     if (error instanceof SiteDatabaseError) throw error;
     throw new SiteDatabaseError('Não conseguimos preparar este link agora.', 'shared_selection_unavailable');
-  } finally {
-    clearTimeout(timeout);
   }
 }
 
-export async function createSharedSelection(items: unknown, metadata: RequestMetadata) {
+export async function createSharedSelection(
+  items: unknown,
+  metadata: RequestMetadata,
+  branding?: unknown,
+  logoConsent = false,
+) {
   const references = normalizeSharedSelectionReferences(items);
   const managementToken = randomUUID();
   const config = getSiteDatabaseConfig();
-  const result = await rpc<{ token?: string; expiresAt?: string }>('create_site_shared_selection', {
+  const result = await rpc<'create_site_shared_selection', { token?: string; expiresAt?: string }>('create_site_shared_selection', {
     p_items: references,
     p_management_token_hash: hash(managementToken),
     p_identifier_hash: identifierHash(metadata.ip, config.requestHashSalt),
+    p_branding: normalizeSharedSelectionBranding(branding),
+    p_logo_consent: Boolean(logoConsent),
   });
   if (!result.token || !UUID_PATTERN.test(result.token) || !result.expiresAt || Number.isNaN(Date.parse(result.expiresAt))) {
     throw new SiteDatabaseError('O serviço não confirmou um link válido.', 'invalid_shared_selection_response');
@@ -127,17 +185,107 @@ export async function createSharedSelection(items: unknown, metadata: RequestMet
   return { token: result.token, managementToken, expiresAt: result.expiresAt };
 }
 
+// Z-194: o blob do logo mora no bucket privado de anexos do titular. O link
+// público nunca recebe o arquivo: recebe uma URL assinada e curta, emitida só
+// depois que o banco confirma consentimento, dono e retenção do arquivo.
+const LOGO_BUCKET = 'customer-briefing-assets';
+const LOGO_SIGNED_URL_SECONDS = 600;
+const LOGO_PATH_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._-]*(\/[A-Za-z0-9][A-Za-z0-9._-]*)+$/;
+
+function isSafeLogoPath(path: string): boolean {
+  return path.length >= 40 && path.length <= 160 && LOGO_PATH_PATTERN.test(path) && !path.includes('..');
+}
+
+async function signedSelectionLogoUrl(token: string, metadata: RequestMetadata): Promise<string | null> {
+  const config = getSiteDatabaseConfig();
+  const locator = await rpc<'get_site_shared_selection_logo', { bucket?: string; path?: string } | null>(
+    'get_site_shared_selection_logo',
+    {
+      p_token: token,
+      p_identifier_hash: identifierHash(`${metadata.ip}:logo`, config.requestHashSalt),
+    },
+  ).catch((error: unknown) => {
+    logServerError('shared_selection_logo_lookup_failed', { errorClass: errorClass(error) });
+    return null;
+  });
+  if (locator?.bucket !== LOGO_BUCKET || !locator.path || !isSafeLogoPath(locator.path)) return null;
+  // O JWT site_api só alcança RPCs; Storage exige credencial própria.
+  if (!config.storageDeleteCredential) {
+    logServerError('shared_selection_logo_credential_missing', {});
+    return null;
+  }
+  const encodedPath = locator.path.split('/').map(encodeURIComponent).join('/');
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), TIMEOUT_MS);
+  try {
+    const signed = await fetch(`${config.url}/storage/v1/object/sign/${encodeURIComponent(LOGO_BUCKET)}/${encodedPath}`, {
+      method: 'POST',
+      headers: {
+        apikey: config.storageDeleteCredential,
+        Authorization: `Bearer ${config.storageDeleteCredential}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ expiresIn: LOGO_SIGNED_URL_SECONDS }),
+      signal: controller.signal,
+    });
+    const payload = await signed.json().catch(() => null) as { signedURL?: string } | null;
+    if (!signed.ok || !payload?.signedURL) return null;
+    const relative = payload.signedURL.startsWith('/storage/v1/')
+      ? payload.signedURL
+      : `/storage/v1${payload.signedURL.startsWith('/') ? '' : '/'}${payload.signedURL}`;
+    const url = new URL(relative, config.url);
+    if (url.origin !== config.url || !url.pathname.startsWith(`/storage/v1/object/sign/${LOGO_BUCKET}/`)) return null;
+    return url.toString();
+  } catch (error) {
+    logServerError('shared_selection_logo_sign_failed', { errorClass: errorClass(error) });
+    return null;
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
 export async function readSharedSelection(token: string, metadata: RequestMetadata) {
   if (!UUID_PATTERN.test(token)) throw new SiteDatabaseError('Este link não é válido.', 'invalid_shared_selection', 400);
   const config = getSiteDatabaseConfig();
-  const result = await rpc<{ items?: unknown; expiresAt?: string } | null>('get_site_shared_selection', {
+  const result = await rpc<'get_site_shared_selection', { items?: unknown; expiresAt?: string; branding?: unknown } | null>('get_site_shared_selection', {
     p_token: token,
     p_identifier_hash: identifierHash(`${metadata.ip}:read`, config.requestHashSalt),
   });
   if (!result) return null;
-  const items = normalizeSharedSelectionReferences(result.items);
+  // E-058: referência inválida vinda do banco é falha do serviço (503), não erro de quem pediu (4xx).
+  let items: SharedSelectionReference[];
+  try {
+    items = normalizeSharedSelectionReferences(result.items);
+  } catch {
+    throw new SiteDatabaseError('Este link não está disponível agora.', 'invalid_shared_selection_response');
+  }
   if (!result.expiresAt || Number.isNaN(Date.parse(result.expiresAt))) throw new SiteDatabaseError('Este link não está disponível.', 'invalid_shared_selection_response');
-  return { items, expiresAt: result.expiresAt };
+  const branding = normalizeSharedSelectionBranding(result.branding);
+  const logoUrl = hasSharedSelectionLogo(branding) ? await signedSelectionLogoUrl(token, metadata) : null;
+  return {
+    items,
+    expiresAt: result.expiresAt,
+    ...(branding ? { branding } : {}),
+    ...(logoUrl ? { logoUrl } : {}),
+  };
+}
+
+// Contador de aberturas da revista (Z-249). O analytics nao identifica o token,
+// entao o numero vem desta RPC. A estatistica nao pode derrubar a leitura do
+// link: falha aqui vira log e o visitante segue recebendo a selecao.
+const MAGAZINE_OPEN_TIMEOUT_MS = 2_000;
+
+export async function recordMagazineOpen(token: string): Promise<void> {
+  try {
+    await rpc<'increment_magazine_open', null>(
+      'increment_magazine_open',
+      { p_token: token },
+      undefined,
+      MAGAZINE_OPEN_TIMEOUT_MS,
+    );
+  } catch (error) {
+    logServerError('shared_selection_magazine_open_failed', { errorClass: errorClass(error) });
+  }
 }
 
 export async function revokeSharedSelection(token: string, managementToken: string, metadata: RequestMetadata) {
@@ -145,7 +293,7 @@ export async function revokeSharedSelection(token: string, managementToken: stri
     throw new SiteDatabaseError('Não foi possível confirmar a propriedade deste link.', 'invalid_shared_selection_management_token', 400);
   }
   const config = getSiteDatabaseConfig();
-  const result = await rpc<{ revoked?: boolean }>('revoke_site_shared_selection', {
+  const result = await rpc<'revoke_site_shared_selection', { revoked?: boolean }>('revoke_site_shared_selection', {
     p_token: token,
     p_management_token_hash: hash(managementToken),
     p_identifier_hash: identifierHash(`${metadata.ip}:revoke`, config.requestHashSalt),

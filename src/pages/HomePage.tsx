@@ -1,8 +1,11 @@
 import {
+  ArrowDown,
   ArrowRight,
   BadgeCheck,
   BookOpen,
+  Boxes,
   BriefcaseBusiness,
+  CalendarDays,
   CalendarHeart,
   ChevronRight,
   Gift,
@@ -23,21 +26,19 @@ import {
 import { type ReactNode, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { CatalogError, ProductGridSkeleton } from '../components/CatalogFeedback';
+import { BrandManifesto } from '../components/BrandManifesto';
 import { ConversationForm } from '../components/ConversationForm';
 import { CampaignFinder } from '../components/CampaignFinder';
 import { FoldText } from '../components/FoldText';
 import { GlitchText } from '../components/GlitchText';
-import { GiftLoversSignature } from '../components/GiftLoversSignature';
 import { ProductCard } from '../components/ProductCard';
 import { SearchAutocomplete } from '../components/SearchAutocomplete';
 import { Seo } from '../components/Seo';
 import { trackFunnelEvent } from '../lib/analytics';
 import { categoryQueryIds } from '../lib/catalogFilters';
 import { useAllCategories, useCatalog, useCategories } from '../lib/hooks';
+import { useNearViewport } from '../lib/useNearViewport';
 import type { Category } from '../types';
-
-const PUBLIC_SITE_URL =
-  import.meta.env.VITE_PUBLIC_URL?.replace(/\/$/, '') || 'https://promo-brindes-v1.vercel.app';
 
 const categoryIcons: Array<{ match: RegExp; icon: ReactNode; label: string }> = [
   { match: /tecnologia/i, icon: <Laptop />, label: 'Tecnologia' },
@@ -72,17 +73,21 @@ function CategoryPhotoCard({
 }) {
   // A imagem vem de um produto publicado da própria categoria; não é um banco
   // genérico de fotos nem uma promessa de disponibilidade daquele item.
+  // E-110: só consulta quando o cartão chega perto da tela, com colunas mínimas.
+  const [cardRef, nearViewport] = useNearViewport<HTMLAnchorElement>();
   const preview = useCatalog({
     pageSize: 1,
     categoryIds: categoryQueryIds(allCategories, [category.id]),
     sort: 'curated',
-  }, 0, allCategories.length > 0);
+    preview: true,
+  }, 0, allCategories.length > 0 && nearViewport);
   const product = preview.data.products[0];
 
   return (
     <Link
+      ref={cardRef}
       className={`category-card category-card--photo category-card--${(index % 4) + 1}`}
-      to={`/catalogo?categoria=${category.id}&nome=${encodeURIComponent(label)}`}
+      to={`/catalogo?categorias=${category.id}&nome=${encodeURIComponent(label)}`}
     >
       {product && <img className="category-card__photo" src={product.imageUrl} alt="" width="560" height="560" loading="lazy" decoding="async" referrerPolicy="no-referrer" />}
       <span className="category-card__photo-veil" aria-hidden="true" />
@@ -116,17 +121,8 @@ export default function HomePage() {
 
   return (
     <>
-      <Seo
-        path="/"
-        jsonLd={{
-          '@context': 'https://schema.org',
-          '@type': 'Organization',
-          name: 'Promo Brindes',
-          url: PUBLIC_SITE_URL,
-          telephone: '+55 11 4637-5517',
-          address: { '@type': 'PostalAddress', addressLocality: 'São Paulo', addressRegion: 'SP', addressCountry: 'BR' },
-        }}
-      />
+      {/* E-139: o dado da organização é estático no documento (index.html), servido em toda rota. */}
+      <Seo path="/" />
 
       <section className="hero" aria-labelledby="hero-title">
         <picture className="hero__media">
@@ -173,8 +169,8 @@ export default function HomePage() {
           </h1>
           <p className="hero__lead">Explore o que tem potencial, salve suas referências e compartilhe o briefing. A curadoria entra quando você quiser — sem checkout.</p>
           <div className="hero__actions">
-            <Link className="button button--green button--large" to="/catalogo">Montar minha seleção <ArrowRight size={19} /></Link>
-            <a className="button button--glass button--large" href="#tendencias-da-vez">Explorar tendências</a>
+            <Link className="button button--green button--large" to="/catalogo">Explorar o catálogo <ArrowRight size={19} /></Link>
+            <a className="button button--glass button--large button--scroll" href="#tendencias-da-vez">Explorar tendências <ArrowDown size={18} aria-hidden="true" /></a>
           </div>
           <SearchAutocomplete
             variant="hero"
@@ -188,16 +184,17 @@ export default function HomePage() {
             onSelect={(suggestion) => {
               trackFunnelEvent('search_started', { source: 'home', query_length: suggestion.value.length, suggestion: true });
               void navigate(suggestion.kind === 'category' && suggestion.categoryId
-                ? `/catalogo?categoria=${suggestion.categoryId}&nome=${encodeURIComponent(suggestion.label)}`
+                ? `/catalogo?categorias=${suggestion.categoryId}&nome=${encodeURIComponent(suggestion.label)}`
                 : `/catalogo?q=${encodeURIComponent(suggestion.value)}`);
             }}
           />
           <nav className="hero__quick-links" aria-label="Sugestões de busca">
             <span>Sugestões:</span>
-            <Link to="/catalogo?momento=onboarding&publico=colaboradores" onClick={() => trackFunnelEvent('search_started', { source: 'home', query_length: 0, suggestion: true })}>Ideias de onboarding</Link>
-            <Link to="/catalogo?q=camiseta" onClick={() => trackFunnelEvent('search_started', { source: 'home', query_length: 8, suggestion: true })}>Wearables</Link>
-            <Link to="/catalogo?q=carregador" onClick={() => trackFunnelEvent('search_started', { source: 'home', query_length: 10, suggestion: true })}>Tech útil</Link>
-            <Link to="/catalogo?q=reciclado" onClick={() => trackFunnelEvent('search_started', { source: 'home', query_length: 9, suggestion: true })}>Menor impacto</Link>
+            <Link to="/ideias/onboarding">Ideias de onboarding</Link>
+            {/* N-071: o rótulo é o termo buscado — "Wearables" mandava "camiseta" e o resultado não correspondia. */}
+            <Link to="/catalogo?q=camiseta" onClick={() => trackFunnelEvent('search_started', { source: 'home', query_length: 8, suggestion: true })}>Camisetas</Link>
+            <Link to="/catalogo?q=carregador" onClick={() => trackFunnelEvent('search_started', { source: 'home', query_length: 10, suggestion: true })}>Carregadores</Link>
+            <Link to="/catalogo?q=reciclado" onClick={() => trackFunnelEvent('search_started', { source: 'home', query_length: 9, suggestion: true })}>Reciclados</Link>
           </nav>
         </div>
         <div className="hero__sticker" aria-hidden="true"><Zap /><strong>ideia</strong><span>vira impacto</span></div>
@@ -208,7 +205,7 @@ export default function HomePage() {
           <p><span>01</span> Explore no seu ritmo</p>
           <p><span>02</span> Salve em um clique</p>
           <p><span>03</span> Chame a curadoria</p>
-          <p><span>04</span> Receba uma proposta real</p>
+          <p><span>04</span> Receba o orçamento</p>
         </div>
       </section>
 
@@ -217,14 +214,21 @@ export default function HomePage() {
         <div className="container">
           <div className="section-heading section-heading--split">
             <div>
-              <span className="section-kicker">Curadoria viva · atualizada pelo catálogo</span>
-              <h2 id="featured-title"><GlitchText>Tendências da vez.</GlitchText></h2>
+              <span className="section-kicker">Destaques · atualizados pelo catálogo</span>
+              <h2 id="featured-title"><GlitchText>Destaques da vez.</GlitchText></h2>
             </div>
             <Link className="text-link" to="/catalogo?perfil=destaques">Abrir a seleção completa <ArrowRight size={17} /></Link>
           </div>
           {featured.loading && <ProductGridSkeleton />}
-          {featured.error && <CatalogError message={featured.error} onRetry={() => setFeaturedRetryKey((key) => key + 1)} />}
-          {!featured.loading && !featured.error && (
+          {featured.error && <CatalogError surface="featured" message={featured.error} onRetry={() => setFeaturedRetryKey((key) => key + 1)} />}
+          {!featured.loading && !featured.error && !featured.data.products.length && (
+            <div className="catalog-empty">
+              <h3>Os destaques estão sendo atualizados.</h3>
+              <p>Enquanto isso, todos os produtos continuam disponíveis para filtrar por momento, público e contexto.</p>
+              <div><Link className="button button--dark" to="/catalogo">Ver todos os produtos <ArrowRight size={18} /></Link></div>
+            </div>
+          )}
+          {!featured.loading && !featured.error && featured.data.products.length > 0 && (
             <div className="product-grid" role="region" tabIndex={0} aria-label="Destaques do catálogo; deslize horizontalmente em telas pequenas">
               {featured.data.products.map((product, index) => (
                 <ProductCard
@@ -257,44 +261,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="brand-manifesto section" aria-labelledby="brand-manifesto-title">
-        <div className="container brand-manifesto__frame">
-          <div className="brand-manifesto__intro">
-            <div className="brand-manifesto__meta">
-              <span className="section-kicker">O jeito Promo</span>
-              <span aria-hidden="true">Manifesto 01—04</span>
-            </div>
-            <h2 id="brand-manifesto-title">Entender <span>para atender</span></h2>
-            <p>Antes de falar em produto, a gente escuta a ideia, lê o contexto e entende quem precisa ser conquistado.</p>
-          </div>
-
-          <div className="brand-manifesto__grid">
-            <article className="brand-statement brand-statement--connection">
-              <span className="brand-statement__number" aria-hidden="true">02</span>
-              <p>Nosso propósito</p>
-              <h3>Conectando <em>Marcas</em> e <em>Pessoas</em></h3>
-              <small>Brindes são pontos de contato: precisam carregar significado, não apenas um logo.</small>
-            </article>
-            <article className="brand-statement brand-statement--detail">
-              <span className="brand-statement__number" aria-hidden="true">03</span>
-              <p>Nosso padrão</p>
-              <h3>Excelência em cada detalhe</h3>
-              <small>Da curadoria ao acabamento, cada escolha trabalha para valorizar a experiência inteira.</small>
-            </article>
-            <article className="brand-statement brand-statement--delight">
-              <span className="brand-statement__number" aria-hidden="true">04</span>
-              <div>
-                <p>É isso que nos move</p>
-                <h3>Encantar pessoas, <em>somos bons nisso!</em></h3>
-              </div>
-              <a className="button button--light button--large" href="#conversa">Criar algo memorável <ArrowRight size={18} /></a>
-            </article>
-          </div>
-        </div>
-        <div className="container brand-manifesto__signature">
-          <GiftLoversSignature />
-        </div>
-      </section>
+      {/* Z-055: manifesto compartilhado com /sobre (mobile entra pelo feed). */}
+      <BrandManifesto showConversationCta />
 
       <section className="category-section section">
         <div className="container">
@@ -305,14 +273,17 @@ export default function HomePage() {
             </div>
             <p>Você pensa em público, contexto e impacto. Nós aproximamos isso de produtos que fazem sentido.</p>
           </div>
-          <div className="category-grid">
+          <p className="sr-only" role="status" aria-live="polite" aria-busy={categories.loading || undefined}>{categories.loading ? 'Carregando categorias…' : ''}</p>
+          <div className="category-grid" aria-busy={categories.loading || undefined}>
             {categories.error
-              ? <CatalogError message={categories.error} onRetry={() => setCategoryRetryKey((key) => key + 1)} />
+              ? <CatalogError surface="categories" message={categories.error} onRetry={() => setCategoryRetryKey((key) => key + 1)} />
               : categories.loading
               ? Array.from({ length: 8 }, (_, index) => <div key={index} className="category-card category-card--loading" />)
-              : homepageCategories.map(({ category, icon, label }, index) => (
+              : homepageCategories.length
+              ? homepageCategories.map(({ category, icon, label }, index) => (
                   <CategoryPhotoCard key={category.id} category={category} allCategories={allCategories.data} icon={icon} label={label} index={index} />
-                ))}
+                ))
+              : <div className="catalog-empty"><h3>As categorias estão sendo reorganizadas.</h3><p>Use a busca ou o radar completo para chegar aos produtos por momento e público.</p><div><Link className="button button--dark" to="/catalogo">Abrir o radar de produtos <ArrowRight size={18} /></Link></div></div>}
           </div>
         </div>
       </section>
@@ -342,10 +313,14 @@ export default function HomePage() {
             <Link className="button button--light" to="/contato">Trazer meu briefing <ArrowRight size={18} /></Link>
           </div>
           <div className="occasion-grid">
-            <Link className="occasion-card" to="/catalogo?momento=onboarding&publico=colaboradores"><span><BriefcaseBusiness /></span><div><p>01 / PEOPLE</p><h3>Onboarding sem kit genérico</h3><small>Boas-vindas que já apresentam a cultura da empresa.</small></div><ArrowRight aria-hidden="true" /></Link>
-            <Link className="occasion-card" to="/catalogo?momento=evento&publico=publico-evento"><span><CalendarHeart /></span><div><p>02 / LIVE</p><h3>Evento que continua no feed</h3><small>Itens que rendem uso, conversa e memória depois do credenciamento.</small></div><ArrowRight aria-hidden="true" /></Link>
-            <Link className="occasion-card" to="/catalogo?momento=reconhecimento&publico=colaboradores&clima=premium"><span><Trophy /></span><div><p>03 / RECOGNITION</p><h3>Reconhecimento com desejo</h3><small>Presentes que parecem escolha — não obrigação corporativa.</small></div><ArrowRight aria-hidden="true" /></Link>
-            <Link className="occasion-card" to="/catalogo?momento=relacionamento&publico=clientes"><span><HeartHandshake /></span><div><p>04 / COMMUNITY</p><h3>Merch que a comunidade quer usar</h3><small>Qualidade e estilo para a marca circular de verdade.</small></div><ArrowRight aria-hidden="true" /></Link>
+            <Link className="occasion-card" to="/ideias/onboarding"><span><BriefcaseBusiness /></span><div><p lang="en">01 / PEOPLE</p><h3>Onboarding sem kit genérico</h3><small>Boas-vindas que já apresentam a cultura da empresa.</small></div><ArrowRight aria-hidden="true" /></Link>
+            <Link className="occasion-card" to="/ideias/eventos"><span><CalendarHeart /></span><div><p lang="en">02 / LIVE</p><h3>Evento que continua no feed</h3><small>Itens que rendem uso, conversa e memória depois do credenciamento.</small></div><ArrowRight aria-hidden="true" /></Link>
+            <Link className="occasion-card" to="/catalogo?momento=reconhecimento&publico=colaboradores&clima=premium&origem=colecao"><span><Trophy /></span><div><p lang="en">03 / RECOGNITION</p><h3>Reconhecimento com desejo</h3><small>Presentes que parecem escolha — não obrigação corporativa.</small></div><ArrowRight aria-hidden="true" /></Link>
+            <Link className="occasion-card" to="/ideias/clientes-vip"><span><HeartHandshake /></span><div><p lang="en">04 / COMMUNITY</p><h3>Merch que a comunidade quer usar</h3><small>Qualidade e estilo para a marca circular de verdade.</small></div><ArrowRight aria-hidden="true" /></Link>
+            {/* N-063: datas comemorativas e montador de kits estão no menu, mas a
+                home não levava a eles e a numeração saltava de 02 para 04. */}
+            <Link className="occasion-card" to="/datas-comemorativas"><span><CalendarDays /></span><div><p lang="en">05 / CALENDAR</p><h3>Campanha que começa na data certa</h3><small>O calendário mostra o que presentear em cada ocasião, com antecedência.</small></div><ArrowRight aria-hidden="true" /></Link>
+            <Link className="occasion-card" to="/montar-kit"><span><Boxes /></span><div><p lang="en">06 / COMBO</p><h3>Kit montado item por item</h3><small>Combine produtos do catálogo e envie a composição no mesmo briefing.</small></div><ArrowRight aria-hidden="true" /></Link>
           </div>
         </div>
       </section>
@@ -357,9 +332,9 @@ export default function HomePage() {
             <h2 id="process-title">Do insight à proposta em três movimentos.</h2>
           </div>
           <ol className="process-list">
-            <li><span>01 / DISCOVERY</span><div><MousePointer2 /><h3>Salve referências</h3><p>Explore sem login, compare produtos e monte uma seleção visual no seu ritmo.</p></div></li>
-            <li><span>02 / BRIEF</span><div><Sparkles /><h3>Dê o contexto</h3><p>Ajuste quantidades, prazo e objetivo da ação em um briefing curto.</p></div></li>
-            <li><span>03 / HUMAN TOUCH</span><div><MessageCircleMore /><h3>Converse com quem entende</h3><p>Receba uma proposta consultiva, clara e pronta para levar ao time.</p></div></li>
+            <li><span lang="en">01 / DISCOVERY</span><div><MousePointer2 /><h3>Salve referências</h3><p>Explore sem login, compare produtos e monte uma seleção visual no seu ritmo.</p></div></li>
+            <li><span lang="en">02 / BRIEF</span><div><Sparkles /><h3>Dê o contexto</h3><p>Ajuste quantidades, prazo e objetivo da ação em um briefing curto.</p></div></li>
+            <li><span lang="en">03 / HUMAN TOUCH</span><div><MessageCircleMore /><h3>Converse com quem entende</h3><p>Receba um orçamento consultivo, clara e pronta para levar ao time.</p></div></li>
           </ol>
         </div>
       </section>

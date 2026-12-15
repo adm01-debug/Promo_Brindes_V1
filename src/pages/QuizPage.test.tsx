@@ -1,0 +1,112 @@
+import { render, screen, waitFor, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { MemoryRouter } from 'react-router-dom';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+const setCampaign = vi.fn();
+
+vi.mock('../components/Seo', () => ({ Seo: () => null }));
+vi.mock('../context/quoteCart', () => ({
+  useQuoteCart: () => ({ items: [], setCampaign, addKit: vi.fn(), setDrawerOpen: vi.fn() }),
+}));
+const trackMock = vi.hoisted(() => vi.fn());
+vi.mock('../lib/analytics', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../lib/analytics')>()),
+  trackFunnelEvent: trackMock,
+}));
+vi.mock('../lib/hooks', () => ({
+  useCatalog: () => ({
+    data: {
+      products: [{ id: 'p1', slug: 'mochila', name: 'Mochila Aurora', sku: 'MO-42', imageUrl: '/x.svg', minQuantity: 10, colors: [] }],
+      total: 1, page: 1, pageSize: 6,
+    },
+    loading: false, error: null, stale: false,
+  }),
+}));
+
+import QuizPage from './QuizPage';
+import { STORAGE_KEYS } from '../lib/storageKeys';
+import { loadQuoteDraft } from '../lib/quoteDraft';
+
+const ANSWERS_KEY = STORAGE_KEYS.quizAnswers.name;
+
+function renderPage() {
+  return render(<MemoryRouter initialEntries={['/quiz']}><QuizPage /></MemoryRouter>);
+}
+
+async function responderate(step: number) {
+  // Clica sempre na primeira opcao da etapa, que avanca em um toque.
+  const options = screen.getAllByRole('button').filter((button) => button.hasAttribute('aria-pressed'));
+  await userEvent.click(options[0]!);
+  expect(screen.getByRole('status')).toHaveTextContent(`${step + 1} de 6`);
+}
+
+describe('quiz de campanha (Z-089/Z-090)', () => {
+  beforeEach(() => {
+    window.localStorage.clear();
+    window.sessionStorage.clear();
+    setCampaign.mockClear();
+    trackMock.mockClear();
+  });
+  afterEach(() => vi.clearAllMocks());
+
+  it('mostra uma pergunta por tela com progresso e aceita pular para o catálogo', () => {
+    renderPage();
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('O que está acontecendo?');
+    expect(screen.getByRole('status')).toHaveTextContent('1 de 6');
+    expect(screen.getByRole('link', { name: /Ver o catálogo/ })).toHaveAttribute('href', '/catalogo');
+    expect(screen.getByRole('button', { name: /Pular esta pergunta/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Voltar/ })).toBeDisabled();
+  });
+
+  it('uma resposta avanca, guarda no navegador e o botao volta preserva a escolha', async () => {
+    renderPage();
+    await responderate(1);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Quem precisa ser encantado?');
+    const saved = JSON.parse(window.localStorage.getItem(ANSWERS_KEY) ?? '{}');
+    expect(saved.selection.moment).toBe('onboarding');
+    await userEvent.click(screen.getByRole('button', { name: /Voltar/ }));
+    const onboarding = screen.getByRole('button', { name: /Onboarding/ });
+    expect(onboarding).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  it('termina no resultado imprimivel e leva as respostas e o prazo ao briefing', async () => {
+    renderPage();
+    await responderate(1);
+    await responderate(2);
+    await responderate(3);
+    await responderate(4);
+    const date = screen.getByLabelText(/Data pretendida/);
+    await userEvent.type(date, '2027-03-10');
+    await userEvent.click(screen.getByRole('button', { name: /Continuar/ }));
+    // `type` no elemento `date`/`text` interpreta espaço como tecla ignorada; aqui o
+    // nome chega colando, como no celular.
+    await userEvent.click(screen.getByLabelText(/Nome da campanha/));
+    await userEvent.paste('Kickoff 2027');
+    await userEvent.click(screen.getByRole('button', { name: /Ver o resultado/ }));
+
+    const card = document.querySelector('.quiz-result__card') as HTMLElement;
+    expect(within(card).getByRole('heading', { level: 1 })).toHaveTextContent('Kickoff 2027');
+    expect(within(card).getByText(/Três mecânicas para a experiência/)).toBeInTheDocument();
+    expect(within(card).getAllByRole('listitem').length).toBeGreaterThanOrEqual(3);
+    expect(within(card).getByText(/^promobrindes\.com\.br/)).toBeInTheDocument();
+    expect(setCampaign).toHaveBeenCalledWith(expect.objectContaining({ source: 'finder', moment: 'onboarding' }));
+    await waitFor(() => expect(loadQuoteDraft().briefing.eventDate).toBe('2027-03-10'));
+    expect(trackMock).toHaveBeenCalledWith('quiz_finish', expect.anything());
+  });
+
+  it('pular todas as perguntas entrega o resultado neutro e nao grava campanha', async () => {
+    renderPage();
+    // C12: "ainda não sei" em tudo — cada etapa é pulada, nenhuma é respondida.
+    for (const step of [1, 2, 3, 4]) {
+      await userEvent.click(screen.getByRole('button', { name: /Pular esta pergunta/ }));
+      expect(screen.getByRole('status')).toHaveTextContent(`${step + 1} de 6`);
+    }
+    await userEvent.click(screen.getByRole('button', { name: /Sem data/ }));
+    await userEvent.click(screen.getByRole('button', { name: /Ver o resultado/ }));
+    const card = document.querySelector('.quiz-result__card') as HTMLElement;
+    expect(within(card).getByRole('heading', { level: 1 })).toHaveTextContent('Explorar com calma');
+    expect(card.querySelectorAll('.quiz-result__mechanics li')).toHaveLength(3);
+    expect(setCampaign).not.toHaveBeenCalled();
+  });
+});

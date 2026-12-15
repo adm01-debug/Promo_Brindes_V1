@@ -161,13 +161,18 @@ export function CatalogFilterPanel({
           <span className="sr-only">Buscar categoria</span>
           <input
             id={`${instanceId}-category-search`}
+            type="search"
+            enterKeyHint="search"
+            autoCorrect="off"
+            autoCapitalize="off"
+            spellCheck={false}
             value={categorySearch}
             onChange={(event) => setCategorySearch(event.target.value)}
             placeholder="Buscar categoria"
           />
           {categorySearch && <button type="button" aria-label="Limpar busca de categoria" onClick={() => setCategorySearch('')}>×</button>}
         </label>
-        {categoriesLoading && <p className="filter-status">Carregando categorias…</p>}
+        {categoriesLoading && <p className="filter-status" role="status" aria-live="polite" aria-busy="true">Carregando categorias…</p>}
         {!categoriesLoading && categories.length === 0 && (
           <div className="filter-status" role={categoriesError ? 'alert' : undefined}>
             <p>Categorias indisponíveis.</p>
@@ -197,7 +202,7 @@ export function CatalogFilterPanel({
                 type="button"
                 className={selected ? 'is-active' : ''}
                 aria-pressed={selected}
-                aria-label={`Cor ${color.label}${selected ? ', selecionada' : ''}`}
+                aria-label={`Cor ${color.label}`}
                 onClick={() => onToggleColor(color.id)}
               >
                 <span className="color-filter__swatch" style={{ background: color.hex }} />

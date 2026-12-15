@@ -1,3 +1,4 @@
+import type { KitComponent } from './kitBuilder';
 import type { CatalogProduct, QuoteItem } from '../types';
 
 export const MAX_QUOTE_ITEMS = 50;
@@ -39,6 +40,28 @@ function safeImageUrl(value: unknown): string {
   return /^(https?:\/\/|\/)/i.test(normalized) ? normalized.slice(0, 2_000) : '/images/product-placeholder.svg';
 }
 
+/** Z-073: motivo de um toque ou texto curto; mora só na seleção local. */
+export const QUOTE_REASON_MAX = 80;
+
+export const QUOTE_REASON_CHOICES = [
+  { id: 'util', label: 'Útil no dia a dia' },
+  { id: 'bonito', label: 'Bonito de dar' },
+  { id: 'verba', label: 'Cabe na verba' },
+] as const;
+
+export function normalizeQuoteReason(value: unknown): string | undefined {
+  if (typeof value !== 'string') return undefined;
+  const normalized = value.replace(/\s+/g, ' ').trim().normalize('NFC');
+  if (!normalized || hasUnsafeDisplayControls(normalized)) return undefined;
+  return normalized.slice(0, QUOTE_REASON_MAX);
+}
+
+/** Mesma chave do reducer, para quem acabou de guardar um produto sem cor. */
+export function quoteItemKey(productId: string, variantId?: string, colorName?: string): string {
+  const colorKey = variantId ? `variante-${variantId}` : colorName?.trim().toLocaleLowerCase('pt-BR') || 'sem-cor';
+  return `${productId}::${colorKey}`;
+}
+
 export function clampQuoteQuantity(quantity: number, minimum: number): number {
   const safeMinimum = Number.isFinite(minimum) ? Math.min(MAX_QUANTITY, Math.max(1, Math.round(minimum))) : 1;
   const safeQuantity = Number.isFinite(quantity) ? Math.round(quantity) : safeMinimum;
@@ -72,6 +95,7 @@ export function normalizeQuoteItems(values: unknown): QuoteItem[] {
     const kitName = normalizePublicLabel(raw.kitName, 100) || undefined;
     const kitQuantity = Number(raw.kitQuantity);
     const unitsPerKit = Number(raw.unitsPerKit);
+    const motivo = normalizeQuoteReason(raw.motivo);
     const hasValidKit = Boolean(
       kitGroupId && KIT_GROUP_PATTERN.test(kitGroupId) && kitName
       && Number.isInteger(kitQuantity) && kitQuantity >= 1 && kitQuantity <= MAX_QUANTITY
@@ -99,6 +123,7 @@ export function normalizeQuoteItems(values: unknown): QuoteItem[] {
       ...(raw.productUnavailable ? { productUnavailable: true } : {}),
       ...(decisionGroup === 'alternative' ? { decisionGroup } : {}),
       ...(hasValidKit ? { kitGroupId, kitName, kitQuantity, unitsPerKit } : {}),
+      ...(motivo ? { motivo } : {}),
     };
     const existing = normalized.get(key);
     normalized.set(key, existing ? { ...item, quantity: Math.max(existing.quantity, item.quantity) } : item);
@@ -127,7 +152,8 @@ export function normalizeQuoteItems(values: unknown): QuoteItem[] {
  * apagar silenciosamente a identidade de um kit ou algum item inválido.
  */
 export function normalizeQuoteItemsForTransmission(values: QuoteItem[]): QuoteItem[] {
-  const normalized = normalizeQuoteItems(values);
+  // Z-073: o motivo ? local; o pedido e o link compartilhado seguem sem ele.
+  const normalized = normalizeQuoteItems(values).map(({ motivo: _motivo, ...item }) => item);
   const inputKitCount = values.filter((item) => Boolean(item.kitGroupId || item.kitName || item.kitQuantity || item.unitsPerKit)).length;
   const normalizedKitCount = normalized.filter((item) => Boolean(item.kitGroupId)).length;
   const changedCriticalField = normalized.some((item, index) => {
@@ -149,6 +175,22 @@ export function normalizeQuoteItemsForTransmission(values: QuoteItem[]): QuoteIt
  * Revalida uma seleção histórica sem apagar silenciosamente o que mudou.
  * Referências indisponíveis permanecem visíveis e bloqueiam o novo envio até revisão.
  */
+/**
+ * PF-43: ao repetir um orçamento, quantidades abaixo do mínimo atual são
+ * elevadas silenciosamente pelo catálogo. Esta função lista o que mudou para a
+ * pessoa ver antes de reenviar, em vez de descobrir na proposta.
+ */
+export function describeRepeatQuantityChanges(before: QuoteItem[], after: QuoteItem[]): Array<{ name: string; from: number; to: number }> {
+  const afterByKey = new Map(after.map((item) => [item.key, item]));
+  const changes: Array<{ name: string; from: number; to: number }> = [];
+  for (const item of before) {
+    const updated = afterByKey.get(item.key) || after.find((candidate) => candidate.productId === item.productId);
+    if (!updated || updated.quantity === item.quantity) continue;
+    changes.push({ name: updated.name || item.name, from: item.quantity, to: updated.quantity });
+  }
+  return changes;
+}
+
 export function reconcileHistoricalQuoteItems(items: QuoteItem[], products: CatalogProduct[]): QuoteItem[] {
   const productsById = new Map(products.map((product) => [product.id, product]));
   return normalizeQuoteItems(items.map((item) => {
@@ -178,4 +220,20 @@ export function reconcileHistoricalQuoteItems(items: QuoteItem[], products: Cata
       productUnavailable: false,
     };
   }));
+}
+
+// N-157: as três causas do erro são distintas — produto repetido na composição,
+// produto que já está avulso na seleção e limite de itens da seleção.
+export function componentesRepetidos(lista: KitComponent[]): string {
+  const vistos = new Set<string>();
+  for (const item of lista) {
+    if (vistos.has(item.product.id)) return item.product.name;
+    vistos.add(item.product.id);
+  }
+  return '';
+}
+
+export function componentesEmConflito(selecao: QuoteItem[], lista: QuoteItem[]): string {
+  const chaves = new Set(selecao.filter((item) => item.kitGroupId !== lista[0]?.kitGroupId).map((item) => item.key));
+  return lista.find((item) => chaves.has(item.key))?.name || '';
 }

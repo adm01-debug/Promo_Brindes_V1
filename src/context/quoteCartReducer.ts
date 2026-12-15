@@ -1,8 +1,9 @@
-import { clampQuoteQuantity, MAX_QUOTE_ITEMS, normalizeQuoteItems } from '../lib/quoteItems';
+import { STORAGE_KEYS } from '../lib/storageKeys';
+import { clampQuoteQuantity, MAX_QUOTE_ITEMS, normalizeQuoteItems, normalizeQuoteReason } from '../lib/quoteItems';
 import { normalizeCampaignBrief } from '../lib/campaignBrief';
 import type { CampaignBrief, QuoteItem } from '../types';
 
-const STORAGE_KEY = 'promo-brindes:quote-selection:v1';
+const STORAGE_KEY = STORAGE_KEYS.quoteSelection.name;
 
 export interface CartState {
   items: QuoteItem[];
@@ -24,7 +25,11 @@ export type CartAction =
   | { type: 'restore'; item: QuoteItem; index: number }
   | { type: 'campaign'; campaign?: CampaignBrief }
   | { type: 'selection-title'; title?: string }
-  | { type: 'decision-group'; key: string; group: 'primary' | 'alternative' };
+  | { type: 'decision-group'; key: string; group: 'primary' | 'alternative' }
+  /** Z-073: motivo opcional do item, guardado só na seleção local. */
+  | { type: 'reason'; key: string; motivo?: string }
+  /** Z-193: ordem dos itens na selecao e na revista (G14). */
+  | { type: 'move'; key: string; delta: 1 | -1 };
 
 const initialState: CartState = { items: [] };
 
@@ -112,8 +117,47 @@ export function cartReducer(state: CartState, action: CartAction): CartState {
       if (JSON.stringify(state.campaign) === JSON.stringify(action.campaign)) return state;
       return { ...state, campaign: action.campaign };
     case 'selection-title': {
-      const title = action.title?.trim().slice(0, 100) || undefined;
+      // E-064: guarda o texto como digitado (com espaços) para o campo controlado
+      // não engolir o espaço entre palavras; a normalização acontece ao restaurar
+      // e ao usar o nome (pedido e briefing).
+      const raw = action.title?.slice(0, 100);
+      const title = raw?.trim() ? raw : undefined;
       return state.selectionTitle === title ? state : { ...state, selectionTitle: title };
+    }
+    case 'reason': {
+      const motivo = normalizeQuoteReason(action.motivo);
+      let changed = false;
+      const items = state.items.map((item) => {
+        if (item.key !== action.key || item.motivo === motivo) return item;
+        changed = true;
+        if (!motivo) {
+          const { motivo: _motivo, ...rest } = item;
+          return rest;
+        }
+        return { ...item, motivo };
+      });
+      return changed ? { ...state, items } : state;
+    }
+    case 'move': {
+      // Os componentes de um mesmo kit andam juntos: a revista nunca separa o kit.
+      type Bloco = { chave: string; itens: QuoteItem[] };
+      const blocos = state.items.reduce<Bloco[]>((lista, item) => {
+        const chave = item.kitGroupId ? `kit:${item.kitGroupId}` : `item:${item.key}`;
+        const atual = lista[lista.length - 1];
+        if (atual && atual.chave === chave) atual.itens.push(item);
+        else lista.push({ chave, itens: [item] });
+        return lista;
+      }, []);
+      const posicao = blocos.findIndex((bloco) => bloco.itens.some((item) => item.key === action.key));
+      if (posicao < 0) return state;
+      const destino = posicao + action.delta;
+      if (destino < 0 || destino >= blocos.length) return state;
+      const reordenados = blocos.map((bloco, indice) => {
+        if (indice === posicao) return blocos[destino] ?? bloco;
+        if (indice === destino) return blocos[posicao] ?? bloco;
+        return bloco;
+      });
+      return { ...state, items: reordenados.flatMap((bloco) => bloco.itens) };
     }
     case 'decision-group':
       return {

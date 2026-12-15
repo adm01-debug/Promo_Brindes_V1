@@ -1,0 +1,202 @@
+/**
+ * Z-093: o resultado da campanha viaja num token assinado, sem banco.
+ *
+ * Quem assina e o servidor (`api/campaign-token.ts`); o navegador so envia o
+ * JSON e recebe o token. Saem do mesmo par: `signCampaignToken` e
+ * `verifyCampaignToken` usam a mesma Web Crypto nos dois lados (Node 20 e
+ * navegador), sem `node:crypto`, porque `api/site-page.ts` roda em Edge.
+ *
+ * O conteudo e so o que a pessoa viu na tela: nome editado da campanha, os
+ * rotulos ja resolvidos, a frase do estilo e ate tres SKUs. Nada pessoal —
+ * nome, e-mail ou telefone nunca entram aqui.
+ */
+
+export interface CampaignTokenPayload {
+  /** Nome da campanha (C04, cortado em 40 pelo cliente). */
+  n: string;
+  /** Rotulos ja legiveis: momento, publico, escala, clima. */
+  r?: string[];
+  /** Frase do estilo calculada no navegador (Z-115/Z-090). */
+  s?: string;
+  /** Ate tres SKUs do catalogo publico. */
+  k?: string[];
+  /** Z-098: prazo combinado da campanha (AAAA-MM-DD), quando o briefing tem data. */
+  d?: string;
+  /** Z-098: motivo curto de cada SKU de `k`, na mesma ordem (Z-073). */
+  e?: string[];
+  /** Emissao em segundos desde a epoca. */
+  t: number;
+}
+
+export const CAMPAIGN_TOKEN_MAX_SKUS = 3;
+export const CAMPAIGN_TOKEN_MAX_LABELS = 4;
+export const CAMPAIGN_TOKEN_MAX_TEXT = 120;
+/** O motivo cabe numa linha da capa: acima disso nao e etiqueta, e texto. */
+export const CAMPAIGN_TOKEN_MAX_MOTIVE = 60;
+/** O link vale 30 dias: uma campanha planejada em um mes ainda abre no outro. */
+export const CAMPAIGN_TOKEN_TTL_SECONDS = 30 * 24 * 60 * 60;
+export const CAMPAIGN_TOKEN_MAX_LENGTH = 2000;
+
+function subtle(): SubtleCrypto {
+  // `globalThis.crypto` cobre Edge e Node 20 sem importar `node:crypto`.
+  const webcrypto = (globalThis as unknown as { crypto?: Crypto }).crypto;
+  if (!webcrypto?.subtle) throw new Error('Web Crypto indisponivel neste runtime.');
+  return webcrypto.subtle;
+}
+
+async function hmac(secret: string, data: string): Promise<Uint8Array> {
+  const material = new TextEncoder().encode(secret);
+  const key = await subtle().importKey('raw', material, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const signature = await subtle().sign('HMAC', key, new TextEncoder().encode(data));
+  return new Uint8Array(signature);
+}
+
+function base64UrlEncode(bytes: Uint8Array): string {
+  let binary = '';
+  for (const byte of bytes) binary += String.fromCharCode(byte);
+  return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function base64UrlDecode(value: string): Uint8Array {
+  const padded = value.replace(/-/g, '+').replace(/_/g, '/');
+  const binary = atob(padded + '='.repeat((4 - (padded.length % 4)) % 4));
+  const bytes = new Uint8Array(binary.length);
+  for (let index = 0; index < binary.length; index += 1) bytes[index] = binary.charCodeAt(index);
+  return bytes;
+}
+
+function compare(a: Uint8Array, b: Uint8Array): boolean {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let index = 0; index < a.length; index += 1) diff |= (a[index] ?? 0) ^ (b[index] ?? 0);
+  return diff === 0;
+}
+
+/** Corta texto do cartao: sem URL, sem quebra de linha e no limite do cartao. */
+export function campaignTokenText(value: unknown, limit = CAMPAIGN_TOKEN_MAX_TEXT): string {
+  if (typeof value !== 'string') return '';
+  return value.replace(/https?:\/\/\S+/gi, ' ').replace(/\s+/g, ' ').trim().slice(0, limit);
+}
+
+function sanitizePayload(input: unknown): CampaignTokenPayload | null {
+  if (!input || typeof input !== 'object') return null;
+  const raw = input as Record<string, unknown>;
+  const name = campaignTokenText(raw.n, 40);
+  if (!name) return null;
+  const labels = Array.isArray(raw.r)
+    ? raw.r.map((label) => campaignTokenText(label, 40)).filter(Boolean).slice(0, CAMPAIGN_TOKEN_MAX_LABELS)
+    : [];
+  const style = campaignTokenText(raw.s);
+  const skus = Array.isArray(raw.k)
+    ? raw.k
+      .filter((sku): sku is string => typeof sku === 'string')
+      .map((sku) => sku.trim().toUpperCase())
+      // Filtra antes de cortar (e antes do `trim`/`toUpperCase`, que vem na
+      // cadeia acima): um valor invalido nao pode gastar uma das tres vagas.
+      // Precisa de duas letras: o catalogo nao tem SKU de uma letra so.
+      .filter((sku) => /^(?=.*[A-Z])[A-Z0-9-]{2,20}$/.test(sku))
+      .slice(0, CAMPAIGN_TOKEN_MAX_SKUS)
+    : [];
+  // Z-098: os motivos acompanham os SKUs aceitos, entao a capa mostra "SKU: motivo"
+  // na mesma ordem em que os produtos aparecem no link.
+  const motives = skus.length && Array.isArray(raw.e)
+    ? raw.e
+      .slice(0, skus.length)
+      .map((motive) => campaignTokenText(motive, CAMPAIGN_TOKEN_MAX_MOTIVE))
+    : [];
+  const deadline = typeof raw.d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(raw.d.trim())
+    ? raw.d.trim()
+    : '';
+  const issuedAt = typeof raw.t === 'number' && Number.isFinite(raw.t)
+    ? Math.floor(raw.t)
+    : Math.floor(Date.now() / 1000);
+  return {
+    n: name,
+    ...(labels.length ? { r: labels } : {}),
+    ...(style ? { s: style } : {}),
+    ...(skus.length ? { k: skus } : {}),
+    ...(deadline ? { d: deadline } : {}),
+    ...(motives.some(Boolean) ? { e: motives } : {}),
+    t: issuedAt,
+  };
+}
+
+function bodyOf(payload: CampaignTokenPayload): string {
+  return base64UrlEncode(new TextEncoder().encode(JSON.stringify(payload)));
+}
+
+export async function signCampaignToken(input: unknown, secret: string): Promise<string | null> {
+  const payload = sanitizePayload(input);
+  if (!payload || !secret) return null;
+  const body = bodyOf(payload);
+  return `${body}.${base64UrlEncode(await hmac(secret, body))}`;
+}
+
+export interface VerifyCampaignTokenOptions {
+  secret: string;
+  now?: number;
+  ttlSeconds?: number;
+}
+
+/** Recalcula a assinatura em cima do corpo recebido, e nao do reserializado. */
+async function readBody(
+  token: string,
+  secret: string,
+): Promise<{ body: string; payload: CampaignTokenPayload } | null> {
+  if (token.length > CAMPAIGN_TOKEN_MAX_LENGTH) return null;
+  const parts = token.split('.');
+  const body = parts[0];
+  const signature = parts[1];
+  if (!body || !signature || parts.length !== 2) return null;
+  let received: Uint8Array;
+  let expected: Uint8Array;
+  try {
+    received = base64UrlDecode(signature);
+    expected = await hmac(secret, body);
+  } catch {
+    return null;
+  }
+  if (!compare(expected, received)) {
+    return null;
+  }
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(new TextDecoder().decode(base64UrlDecode(body)));
+  } catch {
+    return null;
+  }
+  const payload = sanitizePayload(parsed);
+  return payload ? { body, payload } : null;
+}
+
+export async function verifyCampaignToken(
+  token: string | null | undefined,
+  options: VerifyCampaignTokenOptions,
+): Promise<CampaignTokenPayload | null> {
+  const { secret, now = Date.now(), ttlSeconds = CAMPAIGN_TOKEN_TTL_SECONDS } = options;
+  if (!token || !secret) return null;
+  const read = await readBody(token, secret);
+  if (!read) return null;
+  const age = Math.floor(now / 1000) - read.payload.t;
+  // Assinatura valida mas velha: o link de 30 dias expirou (A12).
+  if (age > ttlSeconds || age < -300) return null;
+  return read.payload;
+}
+
+/**
+ * Le o conteudo do token no navegador, sem verificar assinatura.
+ *
+ * A verificacao e do servidor (`verifyCampaignToken`); o cliente so desenha o
+ * que veio na URL. Serve para `/campanha/:token` mostrar o resultado na hora,
+ * sem round-trip, e devolve `null` para qualquer token fora do formato.
+ */
+export function decodeCampaignToken(token: string | null | undefined): CampaignTokenPayload | null {
+  if (!token || token.length > CAMPAIGN_TOKEN_MAX_LENGTH) return null;
+  const body = token.split('.')[0];
+  if (!body) return null;
+  try {
+    return sanitizePayload(JSON.parse(new TextDecoder().decode(base64UrlDecode(body))));
+  } catch {
+    return null;
+  }
+}

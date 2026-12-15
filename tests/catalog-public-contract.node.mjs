@@ -7,8 +7,11 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import {
   EXPECTED_CATALOG_COLUMNS,
+  EXPECTED_CATEGORY_COLUMNS,
+  checkCatalogCategoriesContract,
   checkCatalogPublicContract,
   validateCatalogPublicContract,
+  validateCategoriesContract,
 } from '../scripts/check-catalog-public-contract.mjs';
 
 function validRow(overrides = {}) {
@@ -371,6 +374,34 @@ test('repete leitura após falha transitória de rede, 5xx ou 429 e aprova quand
   assert.equal(count('probe'), 6);
 });
 
+test('repetição de leitura também cobre 401 da camada Auth com backoff nas contagens e na varredura', async (t) => {
+  canonicalEnv(t);
+  const { fetchMock, count } = healthyFetch((kind, nth) => {
+    // 401 na 1ª contagem baseline, na 1ª página da varredura e na 1ª contagem site.
+    if (kind === 'baseline' && nth === 1) return new Response('{}', { status: 401 });
+    if (kind === 'scan' && nth === 1) return new Response('{}', { status: 401 });
+    if (kind === 'site-count' && nth === 1) return new Response('{}', { status: 401 });
+    return null;
+  });
+  assert.deepEqual(await checkCatalogPublicContract(fetchMock, NO_DELAY), {
+    inspectedRows: 1,
+    columns: 36,
+    warnings: { blankSwatchNames: 0, duplicateSwatchNames: 0 },
+  });
+  assert.equal(count('baseline'), 3);
+  assert.equal(count('scan'), 3);
+  assert.equal(count('site-count'), 2);
+});
+
+test('401 persistente nas leituras reprova com o código HTTP, sem esperar para sempre', async (t) => {
+  canonicalEnv(t);
+  const unauth = healthyFetch(() => new Response('{}', { status: 401 }));
+  await assert.rejects(
+    () => checkCatalogPublicContract(unauth.fetchMock, NO_DELAY),
+    /Contrato inconclusivo: v_products_public respondeu HTTP 401\./,
+  );
+});
+
 test('falha de rede persistente reprova com causa e recurso, depois de três tentativas', async (t) => {
   canonicalEnv(t);
   const refused = healthyFetch(() => { throw networkError('ECONNREFUSED'); });
@@ -389,14 +420,14 @@ test('falha de rede persistente reprova com causa e recurso, depois de três ten
   assert.equal(once.requests.length, 1);
 });
 
-test('erro HTTP persistente reprova com o status; 4xx não é repetido', async (t) => {
+test('erro HTTP persistente reprova com o status; 4xx de recusa não é repetido', async (t) => {
   canonicalEnv(t);
   const down = healthyFetch((kind) => (kind === 'scan' ? new Response('erro', { status: 500 }) : null));
   await assert.rejects(() => checkCatalogPublicContract(down.fetchMock, NO_DELAY), /Contrato indisponível: v_site_products_public respondeu HTTP 500\./);
   assert.equal(down.count('scan'), 3);
-  const unauthorized = healthyFetch((kind) => (kind === 'baseline' ? new Response('{}', { status: 401 }) : null));
-  await assert.rejects(() => checkCatalogPublicContract(unauthorized.fetchMock, NO_DELAY), /Contrato inconclusivo: v_products_public respondeu HTTP 401\./);
-  assert.equal(unauthorized.requests.length, 1);
+  const badRequest = healthyFetch((kind) => (kind === 'baseline' ? new Response('{}', { status: 400 }) : null));
+  await assert.rejects(() => checkCatalogPublicContract(badRequest.fetchMock, NO_DELAY), /Contrato inconclusivo: v_products_public respondeu HTTP 400\./);
+  assert.equal(badRequest.requests.length, 1);
 });
 
 test('erro que não é de rede atravessa sem repetição nem disfarce', async (t) => {
@@ -467,6 +498,7 @@ globalThis.fetch = async (input) => {
   if (url.origin !== 'https://doufsxqlfjyuvxuezpln.supabase.co') throw new Error('origem inesperada: ' + url.origin);
   if (${JSON.stringify(mode)} === 'offline') throw new TypeError('fetch failed', { cause: Object.assign(new Error('getaddrinfo ENOTFOUND'), { code: 'ENOTFOUND' }) });
   const select = url.searchParams.get('select');
+  if (url.pathname === '/rest/v1/categories') return json([{ id: 'b7f25f1c-ea51-41b8-8385-8b16f80fa5bc', name: 'Agro', parent_id: null }], 1);
   if (select === 'id') return json([{ id: row.id }], 1);
   if (select.startsWith('id,')) return new Response('{"code":"42703"}', { status: 400 });
   if (${JSON.stringify(mode)} === 'leak' && !url.searchParams.has('id')) return json([{ ...row, sale_price: 10 }], 1);
@@ -490,7 +522,7 @@ test('CLI: contrato íntegro sai com código 0, resultado e avisos em stdout', (
   for (const scriptPath of [SCRIPT, 'symlink']) {
     const result = runCli(t, { mode: 'ok', scriptPath });
     assert.equal(result.status, 0, result.stderr);
-    assert.equal(result.stdout, 'Contrato público aprovado: 36 colunas, 1 produtos inspecionados, nenhuma coluna proibida.\nAvisos de qualidade da origem: 1 swatch(es) sem nome e 0 nome(s) duplicado(s).\n');
+    assert.equal(result.stdout, 'Contrato público aprovado: 36 colunas, 1 produtos inspecionados, nenhuma coluna proibida.\nAvisos de qualidade da origem: 1 swatch(es) sem nome e 0 nome(s) duplicado(s).\nContrato de categories aprovado: 1 categorias ativas (1 raízes), colunas id, name, parent_id.\n');
     assert.equal(result.stderr, '');
   }
 });
@@ -510,4 +542,53 @@ test('CLI: vazamento, origem fora do ar e configuração ausente saem com códig
     assert.equal(unconfigured.status, 1, 'por symlink a sonda também tem de rodar, não sair com 0 em silêncio');
     assert.equal(unconfigured.stderr, 'VITE_SUPABASE_URL ausente.\n');
   }
+});
+
+const ROOT_CATEGORY = { id: 'b7f25f1c-ea51-41b8-8385-8b16f80fa5bc', name: 'Agro', parent_id: null };
+const CHILD_CATEGORY = { id: '1042c55e-89d4-4e7d-9547-72c852508af0', name: 'Kit Churrasco', parent_id: 'b7f25f1c-ea51-41b8-8385-8b16f80fa5bc' };
+
+test('categories: aceita somente as colunas que o site lê e exige ao menos uma raiz', () => {
+  assert.deepEqual(EXPECTED_CATEGORY_COLUMNS, ['id', 'name', 'parent_id']);
+  assert.deepEqual(validateCategoriesContract([ROOT_CATEGORY, CHILD_CATEGORY]), { inspectedCategories: 2, rootCategories: 1 });
+  assert.throws(() => validateCategoriesContract([]), /não devolveu categoria ativa/);
+  assert.throws(() => validateCategoriesContract([CHILD_CATEGORY]), /não tem categoria raiz/);
+  assert.throws(() => validateCategoriesContract([{ ...ROOT_CATEGORY, slug: 'agro' }]), /Drift no contrato de categories/);
+  assert.throws(() => validateCategoriesContract([{ id: ROOT_CATEGORY.id, name: 'Agro' }]), /Drift no contrato de categories/);
+  assert.throws(() => validateCategoriesContract([{ ...ROOT_CATEGORY, name: '  ' }]), /sem nome/);
+  assert.throws(() => validateCategoriesContract([{ ...ROOT_CATEGORY, parent_id: 7 }]), /parent_id/);
+});
+
+test('categories: repete a consulta do site no canônico com chave pública e contagem exata', async (t) => {
+  canonicalEnv(t);
+  const requests = [];
+  const result = await checkCatalogCategoriesContract(async (url, init) => {
+    requests.push(url);
+    assert.equal(url.origin, 'https://doufsxqlfjyuvxuezpln.supabase.co');
+    assert.equal(url.pathname, '/rest/v1/categories');
+    assert.equal(url.searchParams.get('select'), 'id,name,parent_id');
+    assert.equal(url.searchParams.get('is_active'), 'eq.true');
+    assert.equal(url.searchParams.get('order'), 'name.asc');
+    assert.equal(url.searchParams.get('limit'), '1000');
+    assert.equal(init.headers.apikey, 'sb_publishable_fixture');
+    assert.equal(init.headers.Prefer, 'count=exact');
+    return catalogResponse([ROOT_CATEGORY, CHILD_CATEGORY]);
+  }, NO_DELAY);
+  assert.deepEqual(result, { inspectedCategories: 2, rootCategories: 1 });
+  assert.equal(requests.length, 1);
+});
+
+test('categories: reprova recusa do PostgREST, lista truncada e mais categorias que o site lê', async (t) => {
+  canonicalEnv(t);
+  await assert.rejects(
+    () => checkCatalogCategoriesContract(async () => new Response('{"message":"column categories.parent_id does not exist"}', { status: 400 }), NO_DELAY),
+    /categories respondeu HTTP 400/,
+  );
+  await assert.rejects(
+    () => checkCatalogCategoriesContract(async () => catalogResponse([ROOT_CATEGORY], 2), NO_DELAY),
+    /devolveu 1 de 2 categorias/,
+  );
+  await assert.rejects(
+    () => checkCatalogCategoriesContract(async () => catalogResponse([ROOT_CATEGORY], 1001), NO_DELAY),
+    /site lê no máximo 1000/,
+  );
 });

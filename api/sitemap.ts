@@ -1,9 +1,12 @@
+import { ideaLandingIds, IDEA_INDEX_PATH } from '../shared/ideaLandingPages.js';
+import { SITE_MAP_PATH } from '../shared/siteMap.js';
 import { currentCampaignYear } from '../shared/campaignYears.js';
 import { catalogPreviews, occasionPreviews } from './_lib/curatedPagePreviews.js';
+import { configuredSiteOrigin } from './_lib/publicProductPage.js';
+import { LEGACY_PRODUCT_RESOURCE, resolveCatalogApiKey, resolveCatalogResource } from '../shared/catalogAccess.js';
 
 const CANONICAL_PROJECT_ID = 'doufsxqlfjyuvxuezpln';
 const SUPABASE_URL = `https://${CANONICAL_PROJECT_ID}.supabase.co`;
-const FALLBACK_SITE_URL = 'https://promo-brindes-v1.vercel.app';
 export const REQUEST_TIMEOUT_MS = 8_000;
 
 interface VercelRequest {
@@ -19,6 +22,31 @@ interface VercelResponse {
 interface ProductSitemapRow {
   id: string;
   slug: string | null;
+  /**
+   * D16(b): o sitemap fica **sem** `lastmod` nos produtos até o canônico
+   * publicar `updated_at`. `created_at` não é data de modificação, e publicá-la
+   * como `lastmod` mentiria para o mecanismo de busca. A view canônica do site
+   * (`v_site_products_public`) expõe só `created_at` — conferido no banco: 36
+   * colunas, nenhuma de atualização. Só a view de reserva (`v_products_public`)
+   * expõe `updated_at`, e é a única fonte com data real de edição.
+   * Acrescentar `updated_at` à view canônica é decisão do projeto canônico,
+   * não deste site (AGENTS.md: sem migrations daqui).
+   */
+  created_at?: string | null;
+  updated_at?: string | null;
+}
+
+/** E-134: a data que cada view oferece, sem pedir coluna que ela não tem. */
+function productDateColumns(resource: string): string {
+  return resource === 'v_products_public' ? 'created_at,updated_at' : 'created_at';
+}
+
+/**
+ * D16(b): só a data real de modificação publica `lastmod`. Sem `updated_at` na
+ * fonte, a entrada sai sem `lastmod` — nunca com `created_at` no lugar dela.
+ */
+export function productLastModified(product: ProductSitemapRow): string | null {
+  return product.updated_at?.trim() || null;
 }
 
 const MAX_SITEMAP_URLS = 50_000;
@@ -26,15 +54,22 @@ const STATIC_PAGES = [
   { path: '/', changeFrequency: 'weekly', priority: '1.0' },
   { path: '/catalogo', changeFrequency: 'daily', priority: '0.9' },
   { path: '/catalogos', changeFrequency: 'weekly', priority: '0.8' },
+  // N-065: o índice das ideias é o nível acima das quatro landings abaixo.
+  { path: IDEA_INDEX_PATH, changeFrequency: 'monthly', priority: '0.7' },
   { path: '/montar-kit', changeFrequency: 'weekly', priority: '0.8' },
   { path: '/datas-comemorativas', changeFrequency: 'monthly', priority: '0.8' },
+  { path: '/tendencias', changeFrequency: 'weekly', priority: '0.7' },
+  { path: '/quiz', changeFrequency: 'monthly', priority: '0.7' },
+  { path: '/escolher', changeFrequency: 'monthly', priority: '0.7' },
+  // Z-270: a tela "me da uma ideia" fica no mesmo nivel do quiz e do modo escolha.
+  { path: '/ideia', changeFrequency: 'monthly', priority: '0.7' },
   { path: '/sobre', changeFrequency: 'monthly', priority: '0.6' },
   { path: '/contato', changeFrequency: 'monthly', priority: '0.6' },
   { path: '/privacidade', changeFrequency: 'yearly', priority: '0.2' },
-  { path: '/ideias/onboarding', changeFrequency: 'monthly', priority: '0.7' },
-  { path: '/ideias/eventos', changeFrequency: 'monthly', priority: '0.7' },
-  { path: '/ideias/clientes-vip', changeFrequency: 'monthly', priority: '0.7' },
-  { path: '/ideias/sustentaveis', changeFrequency: 'monthly', priority: '0.7' },
+  // N-068: o mapa do site lista as mesmas rotas fixas de STATIC_PAGES.
+  { path: SITE_MAP_PATH, changeFrequency: 'monthly', priority: '0.3' },
+  // E-136: derivado de shared/ideaLandingPages.ts; uma landing nova entra aqui sem edição manual.
+  ...ideaLandingIds.map((id) => ({ path: `/ideias/${id}`, changeFrequency: 'monthly', priority: '0.7' }) as const),
 ] as const;
 
 class CatalogHttpError extends Error {
@@ -43,27 +78,7 @@ class CatalogHttpError extends Error {
   }
 }
 
-function publicApiKey(candidate?: string): string {
-  const value = candidate?.trim();
-  if (!value || value.startsWith('sb_secret_')) return '';
-  const parts = value.split('.');
-  if (parts.length === 3) {
-    try {
-      const tokenPayload = parts[1];
-      if (!tokenPayload) return '';
-      const encoded = tokenPayload.replace(/-/g, '+').replace(/_/g, '/');
-      const payload = JSON.parse(atob(encoded.padEnd(Math.ceil(encoded.length / 4) * 4, '='))) as { role?: string };
-      if (payload.role !== 'anon') return '';
-    } catch {
-      return '';
-    }
-  } else if (!value.startsWith('sb_publishable_')) return '';
-  return value;
-}
 
-function productResource(candidate?: string): 'v_site_products_public' | 'v_products_public' {
-  return candidate?.trim() === 'v_products_public' ? 'v_products_public' : 'v_site_products_public';
-}
 
 function escapeXml(value: string): string {
   return value.replace(/[<>&'"]/g, (character) => ({
@@ -92,7 +107,7 @@ async function fetchAllProducts(resource: string, apiKey: string, maxProductUrls
   for (let offset = 0; products.length < maxProductUrls; offset += pageSize) {
     const limit = Math.min(pageSize, maxProductUrls - products.length);
     const params = new URLSearchParams({
-      select: 'id,slug',
+      select: `id,slug,${productDateColumns(resource)}`,
       is_active: 'eq.true',
       slug: 'not.is.null',
       order: 'created_at.desc.nullslast,id.asc',
@@ -132,11 +147,13 @@ export default async function handler(request: VercelRequest, response: VercelRe
     return;
   }
 
-  const siteUrl = (process.env.VITE_PUBLIC_URL || FALLBACK_SITE_URL).replace(/\/$/, '');
+  // E-063: mesma origem validada (https, sem caminho) usada no canonical das páginas.
+  const siteUrl = configuredSiteOrigin();
   const currentCatalogPreviews = catalogPreviews();
   const maxProductUrls = MAX_SITEMAP_URLS - STATIC_PAGES.length - Object.keys(currentCatalogPreviews).length - Object.keys(occasionPreviews).length;
-  const apiKey = publicApiKey(process.env.VITE_SUPABASE_PUBLISHABLE_KEY);
-  const preferredResource = productResource(process.env.VITE_PRODUCT_CATALOG_RESOURCE);
+  // E-169: ordem unica em shared/catalogAccess.ts.
+  const apiKey = resolveCatalogApiKey(process.env as Record<string, string | undefined>);
+  const preferredResource = resolveCatalogResource(process.env.VITE_PRODUCT_CATALOG_RESOURCE);
   let products: ProductSitemapRow[] = [];
   let catalogAvailable = true;
 
@@ -145,7 +162,7 @@ export default async function handler(request: VercelRequest, response: VercelRe
   } catch (error) {
     if (preferredResource !== 'v_products_public' && error instanceof CatalogHttpError && error.status === 404) {
       try {
-        products = await fetchAllProducts('v_products_public', apiKey, maxProductUrls);
+        products = await fetchAllProducts(LEGACY_PRODUCT_RESOURCE, apiKey, maxProductUrls);
       } catch {
         catalogAvailable = false;
       }
@@ -176,7 +193,7 @@ export default async function handler(request: VercelRequest, response: VercelRe
     const slug = product.slug?.trim();
     if (!slug || seenSlugs.has(slug)) return [];
     seenSlugs.add(slug);
-    return [urlEntry(`${siteUrl}/produto/${encodeURIComponent(slug)}`, 'weekly', '0.8')];
+    return [urlEntry(`${siteUrl}/produto/${encodeURIComponent(slug)}`, 'weekly', '0.8', productLastModified(product))];
   });
   const xml = [
     '<?xml version="1.0" encoding="UTF-8"?>',

@@ -1,5 +1,5 @@
-import { ArrowRight, BookOpen, Check, Copy, FileText, Search, Share2, SlidersHorizontal, Sparkles, X } from 'lucide-react';
-import { type CSSProperties, type FormEvent, useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowDown, ArrowRight, BookOpen, Check, Copy, FileText, Search, Share2, SlidersHorizontal, Sparkles, X } from 'lucide-react';
+import { type CSSProperties, type FormEvent, useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Seo } from '../components/Seo';
 import { trackFunnelEvent } from '../lib/analytics';
@@ -12,8 +12,17 @@ import {
   type CatalogCollectionTheme,
 } from '../lib/catalogLibrary';
 import { useCatalog } from '../lib/hooks';
+import { useNearViewport } from '../lib/useNearViewport';
+import { CATALOGS_INDEX_DESCRIPTION, CATALOGS_INDEX_TITLE, catalogCollectionTitle } from '../../shared/catalogMeta';
+import { catalogSocialImage } from '../../shared/socialImages';
 import { replaceBrokenProductImage } from '../lib/images';
 import { resolveCatalogEditorialId } from '../../shared/catalogEditorial';
+import { InternalBreadcrumbs } from '../components/InternalBreadcrumbs';
+import { BackLink } from '../components/BackLink';
+import { breadcrumbJsonLd, catalogCollectionBreadcrumbs, jsonLdGraph } from '../../shared/structuredData';
+import { publicSiteOrigin } from '../lib/siteOrigin';
+import { navLabelFor } from '../lib/navigation';
+import './catalogs.css';
 
 type CatalogThemeFilter = 'all' | CatalogCollectionTheme;
 type ShareState = 'idle' | 'copied' | 'shared' | 'error';
@@ -30,22 +39,9 @@ function coverStyle(collection: CatalogCollection) {
 }
 
 function CatalogCover({ collection, index }: { collection: CatalogCollection; index: number }) {
-  const rootRef = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-  const cover = useCatalog(collection.coverQuery, 0, visible);
+  const [rootRef, visible] = useNearViewport<HTMLDivElement>();
+  const cover = useCatalog({ ...collection.coverQuery, preview: true }, 0, visible);
   const product = cover.data.products[0];
-
-  useEffect(() => {
-    const root = rootRef.current;
-    if (!root || !('IntersectionObserver' in window)) { setVisible(true); return; }
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry?.isIntersecting) return;
-      setVisible(true);
-      observer.disconnect();
-    }, { rootMargin: '180px 0px' });
-    observer.observe(root);
-    return () => observer.disconnect();
-  }, []);
 
   return (
     <div ref={rootRef} className="catalog-cover" style={coverStyle(collection)} aria-hidden="true">
@@ -116,6 +112,10 @@ export default function CatalogsPage() {
   const theme = validTheme(params.get('tema'));
   const sharedCollectionId = resolveCatalogEditorialId(params.get('colecao'));
   const sharedCollection = catalogCollections.find((collection) => collection.id === sharedCollectionId);
+  // E-133: mesma trilha estruturada que o shell do servidor publica para a coleção.
+  const sharedCollectionJsonLd = useMemo(() => sharedCollection
+    ? jsonLdGraph(breadcrumbJsonLd(publicSiteOrigin(), catalogCollectionBreadcrumbs(sharedCollection.id, sharedCollection.title)))
+    : undefined, [sharedCollection]);
   const [searchInput, setSearchInput] = useState(query);
   const [shareStates, setShareStates] = useState<Record<string, Exclude<ShareState, 'idle'>>>({});
   const [shareStatus, setShareStatus] = useState('');
@@ -190,18 +190,24 @@ export default function CatalogsPage() {
   return (
     <>
       <Seo
-        title={sharedCollection ? `${sharedCollection.title} | Catálogos` : 'Catálogos de brindes'}
-        description={sharedCollection?.description || 'Explore catálogos e coleções de brindes corporativos por campanha, público e objetivo. Encontre referências e monte seu briefing.'}
+        title={sharedCollection ? catalogCollectionTitle(sharedCollection.title) : CATALOGS_INDEX_TITLE}
+        description={sharedCollection?.description || CATALOGS_INDEX_DESCRIPTION}
         path={sharedCollection ? `/catalogos?colecao=${encodeURIComponent(sharedCollection.id)}` : '/catalogos'}
+        image={sharedCollection ? catalogSocialImage(sharedCollection.id) : undefined}
+        jsonLd={sharedCollectionJsonLd}
       />
 
-      <header className="catalogs-hero" aria-labelledby="catalogs-title">
+      <div className="container"><InternalBreadcrumbs steps={[{ label: "Catálogos" }]} /></div>
+      {/* N-022: coleção aberta ganha caminho de volta no conteúdo, não só na trilha. */}
+      {sharedCollectionId && <div className="container"><BackLink to="/catalogos" label="Voltar aos catálogos" /></div>}
+      <div className="catalogs-hero" role="group" aria-label="Resumo dos catálogos">
         <div className="container catalogs-hero__grid">
           <div className="catalogs-hero__copy">
-            <span className="section-kicker">Biblioteca Promo · inspiração aplicada</span>
+            <span className="section-kicker">{navLabelFor('/catalogos')} · inspiração aplicada</span>
             <h1 id="catalogs-title">Catálogos para tirar seu briefing <em>do branco.</em></h1>
             <p>Escolha uma ocasião, encontre uma direção e abra uma curadoria de produtos reais. Sem cadastro, sem preço genérico e sem cinquenta abas abertas.</p>
-            <a className="button button--green button--large" href="#biblioteca">Explorar catálogos <ArrowRight size={19} aria-hidden="true" /></a>
+            {/* N-116: seta para baixo = rola nesta página; seta para a direita continua reservada a troca de rota. */}
+            <a className="button button--green button--large button--scroll" href="#biblioteca">Explorar catálogos <ArrowDown size={19} aria-hidden="true" /></a>
           </div>
           <div className="catalogs-hero__visual" aria-hidden="true">
             <div className="catalogs-hero__book catalogs-hero__book--back"><span>PB—07</span><strong>Tech<br />útil</strong></div>
@@ -209,12 +215,12 @@ export default function CatalogsPage() {
             <div className="catalogs-hero__book catalogs-hero__book--front"><span>PB—01</span><strong>People<br />first</strong><small>curadoria viva</small></div>
           </div>
         </div>
-        <div className="container catalogs-hero__facts" aria-label="Características dos catálogos">
+        <div className="container catalogs-hero__facts" role="group" aria-label="Características dos catálogos">
           <span><Sparkles size={17} aria-hidden="true" /> Curadorias por contexto</span>
           <span><Copy size={17} aria-hidden="true" /> Links fáceis de compartilhar</span>
           <span><FileText size={17} aria-hidden="true" /> Formato sempre identificado</span>
         </div>
-      </header>
+      </div>
 
       <section className="catalog-library section" id="biblioteca" aria-labelledby="catalog-library-title">
         <div className="container">
@@ -226,7 +232,7 @@ export default function CatalogsPage() {
             <p>Coleções online acompanham o catálogo vivo. Quando houver um material fechado, ele aparecerá claramente como PDF ou revista digital.</p>
           </div>
 
-          <div className="catalog-toolbar" aria-label="Filtrar catálogos">
+          <div className="catalog-toolbar" role="group" aria-label="Filtrar catálogos">
             <form className="catalog-search" role="search" onSubmit={submitSearch}>
               <label htmlFor="catalog-library-search">O que você está planejando?</label>
               <div>
@@ -253,7 +259,7 @@ export default function CatalogsPage() {
           <span className="sr-only" role="status" aria-live="polite">{shareStatus}</span>
 
           {featured && (
-            <div className="catalog-featured" aria-label="Catálogo em destaque">
+            <div className="catalog-featured" role="group" aria-label="Catálogo em destaque">
               <CatalogCard collection={featured} index={0} featured onShare={(item) => void shareCollection(item)} shareState={shareStates[featured.id] || 'idle'} />
             </div>
           )}

@@ -29,7 +29,7 @@ function request(body: unknown, overrides: Partial<ApiRequest> = {}): ApiRequest
 }
 
 const common = {
-  consent: { accepted: true, noticeVersion: '2026-09-08', acceptedAt: '2026-09-08T12:00:00.000Z' },
+  consent: { accepted: true, noticeVersion: '2026-12-09', acceptedAt: '2026-09-08T12:00:00.000Z' },
   submittedAt: '2026-09-08T12:00:00.000Z',
   pageUrl: 'https://www.promobrindes.com.br/',
 };
@@ -55,7 +55,7 @@ const quotePayload = {
     key: '11111111-1111-4111-8111-111111111111::verde',
     productId: '11111111-1111-4111-8111-111111111111', slug: 'mochila', name: 'Mochila',
     sku: 'MO-42', imageUrl: 'https://cdn.example.test/mochila.webp', quantity: 100, minQuantity: 50,
-    variantId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', colorName: 'Verde', colorHex: '#00aa66', decisionGroup: 'alternative',
+    colorName: 'Verde', colorHex: '#00aa66', decisionGroup: 'alternative',
   }],
   campaign: { source: 'finder', moment: 'onboarding', audience: 'colaboradores', scale: '51-200', mood: 'sustentavel' },
   briefing: { actionName: 'Boas-vindas 2026', budgetRange: '51-100', budgetScope: 'por-pessoa', responseChannel: 'whatsapp', brandAssetStatus: 'logo-pronto' },
@@ -68,6 +68,10 @@ function configureSiteDatabase() {
   vi.stubEnv('SITE_REQUEST_HASH_SALT', 'salt-de-testes-com-mais-de-32-caracteres');
   vi.stubEnv('SITE_PUBLIC_ORIGIN', 'https://www.promobrindes.com.br');
   vi.stubEnv('CATALOG_SUPABASE_PUBLISHABLE_KEY', `sb_publishable_${'x'.repeat(40)}`);
+  // PF-14: ambiente com provedor de e-mail, como produção. Sem ele o atalho
+  // idempotente reporta 'unavailable' em vez de prometer envio.
+  vi.stubEnv('RESEND_API_KEY', 're_synthetic_test_key');
+  vi.stubEnv('SITE_EMAIL_FROM', 'Promo Brindes <atendimento@example.test>');
 }
 
 function catalogResponse() {
@@ -81,7 +85,6 @@ function catalogResponse() {
     min_quantity: quoteItem.minQuantity,
     primary_image_url: 'https://catalogo-canonico.test/mochila-validada.webp',
     color_swatches: [{
-      variant_id: quoteItem.variantId,
       color_name: quoteItem.colorName,
       color_hex: quoteItem.colorHex,
       image_url: 'https://catalogo-canonico.test/mochila-verde.webp',
@@ -127,7 +130,7 @@ describe('APIs de leads isoladas', () => {
     await contactHandler(request(contactPayload), response);
 
     expect(result.statusCode).toBe(201);
-    expect(result.body).toEqual({ requestId: REQUEST_ID, duplicate: false });
+    expect(result.body).toEqual({ requestId: REQUEST_ID, duplicate: false, commercialAlert: 'pending' });
     const [url, init] = fetchMock.mock.calls.find(([calledUrl]) => String(calledUrl).includes('/create_site_contact_request')) as [string, RequestInit];
     expect(url).toBe('https://xlzmclcjdncjfdrjxclt.supabase.co/rest/v1/rpc/create_site_contact_request');
     expect(init.headers).toMatchObject({ apikey: expect.stringMatching(/^sb_secret_/) });
@@ -137,6 +140,84 @@ describe('APIs de leads isoladas', () => {
     expect(sent.p_payload.contact.responseChannel).toBe('whatsapp');
     expect(sent.p_request_meta.identifierHash).toMatch(/^[0-9a-f]{64}$/);
     expect(sent.p_request_meta).not.toHaveProperty('ip');
+  });
+
+  it("aceita 'sem-preferencia' como canal e nao envia o rotulo ao banco (PF-42)", async () => {
+    configureSiteDatabase();
+    const fetchMock = leadFetchMock(JSON.stringify({ requestId: REQUEST_ID, duplicate: false }));
+    vi.stubGlobal('fetch', fetchMock);
+    const { result, response } = responseDouble();
+
+    await contactHandler(request({ ...contactPayload, contact: { ...contactPayload.contact, responseChannel: 'sem-preferencia' } }), response);
+
+    expect(result.statusCode).toBe(201);
+    const [, init] = fetchMock.mock.calls.find(([calledUrl]) => String(calledUrl).includes('/create_site_contact_request')) as [string, RequestInit];
+    const sent = JSON.parse(String(init.body));
+    // O rotulo e uma escolha do formulario, nao um canal: o banco recebe a ausencia.
+    expect(sent.p_payload.contact.responseChannel).toBeUndefined();
+  });
+
+  it('exige telefone quando o canal escolhido é WhatsApp (D6)', async () => {
+    configureSiteDatabase();
+    vi.stubGlobal('fetch', vi.fn());
+    const { result, response } = responseDouble();
+
+    await contactHandler(request({ ...contactPayload, contact: { ...contactPayload.contact, phone: '', responseChannel: 'whatsapp' } }), response);
+
+    expect(result.statusCode).toBe(422);
+    expect(result.body).toMatchObject({
+      error: 'validation_failed',
+      fields: [{ field: 'contact.phone', code: 'required' }],
+    });
+  });
+
+  it('exige telefone quando o canal escolhido é telefone (D6)', async () => {
+    configureSiteDatabase();
+    vi.stubGlobal('fetch', vi.fn());
+    const { result, response } = responseDouble();
+
+    await contactHandler(request({ ...contactPayload, contact: { ...contactPayload.contact, phone: '', responseChannel: 'telefone' } }), response);
+
+    expect(result.statusCode).toBe(422);
+    expect(result.body).toMatchObject({
+      error: 'validation_failed',
+      fields: [{ field: 'contact.phone', code: 'required' }],
+    });
+  });
+
+  it('aceita contato sem telefone quando o canal escolhido é e-mail (D6)', async () => {
+    configureSiteDatabase();
+    const fetchMock = leadFetchMock(JSON.stringify({ requestId: REQUEST_ID, duplicate: false }));
+    vi.stubGlobal('fetch', fetchMock);
+    const { result, response } = responseDouble();
+
+    await contactHandler(request({ ...contactPayload, contact: { ...contactPayload.contact, phone: '', responseChannel: 'email' } }), response);
+
+    expect(result.statusCode).toBe(201);
+  });
+
+  it('aceita contato por WhatsApp quando o telefone foi informado (D6)', async () => {
+    configureSiteDatabase();
+    const fetchMock = leadFetchMock(JSON.stringify({ requestId: REQUEST_ID, duplicate: false }));
+    vi.stubGlobal('fetch', fetchMock);
+    const { result, response } = responseDouble();
+
+    await contactHandler(request({ ...contactPayload, contact: { ...contactPayload.contact, responseChannel: 'whatsapp' } }), response);
+
+    expect(result.statusCode).toBe(201);
+  });
+
+  it('acumula nome inválido e telefone ausente para WhatsApp em um único erro (D6)', async () => {
+    configureSiteDatabase();
+    vi.stubGlobal('fetch', vi.fn());
+    const { result, response } = responseDouble();
+
+    await contactHandler(request({ ...contactPayload, contact: { ...contactPayload.contact, name: '', phone: '', responseChannel: 'whatsapp' } }), response);
+
+    expect(result.statusCode).toBe(422);
+    expect(result.body).toMatchObject({ error: 'validation_failed' });
+    const fields = (result.body as { fields: Array<{ field: string }> }).fields;
+    expect(fields.map((field) => field.field).sort()).toEqual(['contact.name', 'contact.phone']);
   });
 
   it.each([
@@ -155,6 +236,19 @@ describe('APIs de leads isoladas', () => {
     expect(result.body).toMatchObject({ error: 'invalid_database_response' });
   });
 
+  it('repetição idempotente promete envio quando o provedor de WhatsApp existe', async () => {
+    configureSiteDatabase();
+    vi.stubEnv('WHATSAPP_ACCESS_TOKEN', 'token-de-teste');
+    vi.stubEnv('WHATSAPP_PHONE_NUMBER_ID', '1234567890');
+    vi.stubEnv('WHATSAPP_QUOTE_TEMPLATE', 'confirmacao_orcamento_promo_brindes');
+    vi.stubEnv('WHATSAPP_GRAPH_API_VERSION', 'v23.0');
+    vi.stubGlobal('fetch', quoteFetchMock(JSON.stringify({ requestId: REQUEST_ID, duplicate: true })));
+    const { result, response } = responseDouble();
+    await quoteHandler(request(quotePayload, { headers: { 'content-type': 'application/json', origin: 'https://www.promobrindes.com.br', 'idempotency-key': 'quote-request-123' } }), response);
+    expect(result.statusCode).toBe(200);
+    expect(result.body).toMatchObject({ confirmations: { email: 'pending', whatsapp: 'pending' } });
+  });
+
   it('persiste orçamento e devolve 200 em repetição idempotente', async () => {
     configureSiteDatabase();
     vi.stubGlobal('fetch', quoteFetchMock(JSON.stringify({ requestId: REQUEST_ID, duplicate: true })));
@@ -163,7 +257,9 @@ describe('APIs de leads isoladas', () => {
     expect(result.statusCode).toBe(200);
     expect(result.body).toEqual({
       requestId: REQUEST_ID, duplicate: true,
-      confirmations: { email: 'pending', whatsapp: 'pending' },
+      // Sem provedor de WhatsApp neste ambiente, a repeticao idempotente nao
+      // pode prometer envio: o atalho de leadHandler devolve 'unavailable'.
+      confirmations: { email: 'pending', whatsapp: 'unavailable' },
     });
     const rpcCall = (globalThis.fetch as ReturnType<typeof vi.fn>).mock.calls.find(([url]) => String(url).includes('/create_site_quote_request'));
     const sent = JSON.parse(String(rpcCall?.[1]?.body));
@@ -171,7 +267,9 @@ describe('APIs de leads isoladas', () => {
     expect(sent.p_request_meta.briefing).toEqual(quotePayload.briefing);
     expect(sent.p_request_meta.notificationPreferences).toEqual({ emailCopy: true, whatsappCopy: true });
     expect(sent.p_request_meta).not.toHaveProperty('ip');
-    expect(sent.p_payload.items[0].variantId).toBe('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa');
+    // O catálogo público não publica ID de variante: a cor é conciliada só pelo nome.
+    expect(sent.p_payload.items[0]).not.toHaveProperty('variantId');
+    expect(sent.p_payload.items[0].colorName).toBe('Verde');
     expect(sent.p_payload.items[0].decisionGroup).toBe('alternative');
     expect(sent.p_payload.items[0].imageUrl).toBe('https://catalogo-canonico.test/mochila-verde.webp');
   });
@@ -277,13 +375,13 @@ describe('APIs de leads isoladas', () => {
 
     const invalid = responseDouble();
     await quoteHandler(request({ ...quotePayload, items: [{ ...quotePayload.items[0], quantity: 99, ...kit }] }), invalid.response);
-    expect(invalid.result.statusCode).toBe(400);
+    expect(invalid.result.statusCode).toBe(422);
     expect(fetchMock.mock.calls.filter(([url]) => String(url).includes('/create_site_quote_request'))).toHaveLength(1);
 
     const incomplete = responseDouble();
     await quoteHandler(request({ ...quotePayload, items: [{ ...quotePayload.items[0], quantity: 100, ...kit }] }), incomplete.response);
-    expect(incomplete.result.statusCode).toBe(400);
-    expect(incomplete.result.body).toMatchObject({ error: 'invalid_request' });
+    expect(incomplete.result.statusCode).toBe(422);
+    expect(incomplete.result.body).toMatchObject({ error: 'validation_failed' });
     expect(fetchMock.mock.calls.filter(([url]) => String(url).includes('/create_site_quote_request'))).toHaveLength(1);
   });
 
@@ -484,7 +582,8 @@ describe('APIs de leads isoladas', () => {
     }), response);
 
     expect(result.statusCode).toBe(201);
-    expect(fetchMock).toHaveBeenCalledTimes(2);
+    const leadCalls = fetchMock.mock.calls.filter(([url]) => String(url).includes('/preflight_site_lead_request') || String(url).includes('/create_site_contact_request'));
+    expect(leadCalls).toHaveLength(2);
     expect(fetchMock.mock.calls.some(([url]) => String(url).includes('/preflight_site_lead_request'))).toBe(true);
     expect(fetchMock.mock.calls.some(([url]) => String(url).includes('/create_site_contact_request'))).toBe(true);
   });
@@ -502,8 +601,8 @@ describe('APIs de leads isoladas', () => {
       consent: { ...contactPayload.consent, acceptedAt: submittedAt },
     }), response);
 
-    expect(result.statusCode).toBe(400);
-    expect(result.body).toMatchObject({ error: 'invalid_request' });
+    expect(result.statusCode).toBe(422);
+    expect(result.body).toMatchObject({ error: 'validation_failed' });
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
@@ -512,7 +611,7 @@ describe('APIs de leads isoladas', () => {
     const invalidQuote = { ...quotePayload, items: [{ ...quotePayload.items[0], quantity: 10 }] };
     const first = responseDouble();
     await quoteHandler(request(invalidQuote), first.response);
-    expect(first.result.statusCode).toBe(400);
+    expect(first.result.statusCode).toBe(422);
 
     const second = responseDouble();
     await contactHandler(request(JSON.stringify({ ...contactPayload, noise: 'x'.repeat(70_000) })), second.response);
@@ -530,7 +629,7 @@ describe('APIs de leads isoladas', () => {
     const { result, response } = responseDouble();
     await quoteHandler(request(duplicate), response);
     expect(result.statusCode).toBe(422);
-    expect(result.body).toMatchObject({ error: 'duplicate_quote_item' });
+    expect(result.body).toMatchObject({ error: 'validation_failed' });
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
@@ -541,12 +640,19 @@ describe('APIs de leads isoladas', () => {
     const invalidDeadline = { ...quotePayload, contact: { ...quotePayload.contact, deadline: 'not-a-date' } };
     const first = responseDouble();
     await quoteHandler(request(invalidDeadline), first.response);
-    expect(first.result.statusCode).toBe(400);
+    expect(first.result.statusCode).toBe(422);
 
     const invalidImage = { ...quotePayload, items: [{ ...quotePayload.items[0], imageUrl: 'javascript:alert(1)' }] };
     const second = responseDouble();
     await quoteHandler(request(invalidImage), second.response);
-    expect(second.result.statusCode).toBe(400);
+    expect(second.result.statusCode).toBe(422);
+
+    // E-020: URL hostil nunca vira pedido no banco, nem por pageUrl nem por imagem.
+    for (const pageUrl of ['https://evil.test/', 'javascript:alert(1)']) {
+      const hostile = responseDouble();
+      await quoteHandler(request({ ...quotePayload, pageUrl }), hostile.response);
+      expect(hostile.result.statusCode).toBe(422);
+    }
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
@@ -557,7 +663,7 @@ describe('APIs de leads isoladas', () => {
     const invalidCampaign = { ...quotePayload, campaign: { source: 'finder', mood: 'nao-existe' } };
     const result = responseDouble();
     await quoteHandler(request(invalidCampaign), result.response);
-    expect(result.result.statusCode).toBe(400);
+    expect(result.result.statusCode).toBe(422);
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
@@ -573,8 +679,8 @@ describe('APIs de leads isoladas', () => {
 
     await quoteHandler(request(inconsistentBriefing), result.response);
 
-    expect(result.result.statusCode).toBe(400);
-    expect(result.result.body).toMatchObject({ error: 'invalid_request' });
+    expect(result.result.statusCode).toBe(422);
+    expect(result.result.body).toMatchObject({ error: 'validation_failed' });
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
@@ -591,8 +697,8 @@ describe('APIs de leads isoladas', () => {
 
     await quoteHandler(request(inconsistentDates), result.response);
 
-    expect(result.result.statusCode).toBe(400);
-    expect(result.result.body).toMatchObject({ error: 'invalid_request' });
+    expect(result.result.statusCode).toBe(422);
+    expect(result.result.body).toMatchObject({ error: 'validation_failed' });
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
@@ -622,7 +728,7 @@ describe('APIs de leads isoladas', () => {
     vi.stubGlobal('fetch', fetchMock);
     const result = responseDouble();
     await quoteHandler(request({ ...quotePayload, items: [{ ...quotePayload.items[0], decisionGroup: 'preferido' }] }), result.response);
-    expect(result.result.statusCode).toBe(400);
+    expect(result.result.statusCode).toBe(422);
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
@@ -635,7 +741,7 @@ describe('APIs de leads isoladas', () => {
       ...quotePayload,
       notificationPreferences: { emailCopy: false, whatsappCopy: 'sim' },
     }), result.response);
-    expect(result.result.statusCode).toBe(400);
+    expect(result.result.statusCode).toBe(422);
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
@@ -708,5 +814,30 @@ describe('APIs de leads isoladas', () => {
       kind: 'contact', correlationId, errorClass: 'TypeError',
     });
     expect(JSON.stringify(errorSpy.mock.calls)).not.toContain('ana@empresa.com.br');
+  });
+
+  it('sem SITE_PUBLIC_ORIGIN responde 503 origin_not_configured antes de tocar no banco (E-031)', async () => {
+    configureSiteDatabase();
+    vi.stubEnv('SITE_PUBLIC_ORIGIN', '');
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+    const { result, response } = responseDouble();
+    await quoteHandler(request(quotePayload), response);
+    expect(result.statusCode).toBe(503);
+    expect(result.body).toMatchObject({ error: 'origin_not_configured' });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('banco que não responde vira 503 controlado, nunca 500 (E-031)', async () => {
+    configureSiteDatabase();
+    vi.stubGlobal('fetch', vi.fn((_url: string | URL, init?: RequestInit) => new Promise<Response>((_resolve, reject) => {
+      init?.signal?.addEventListener('abort', () => reject(new DOMException('Aborted', 'AbortError')));
+    })));
+    const { result, response } = responseDouble();
+    const pending = contactHandler(request(contactPayload), response);
+    await vi.advanceTimersByTimeAsync(30_000);
+    await pending;
+    expect(result.statusCode).toBe(503);
+    expect(['request_deadline_exceeded', 'database_unavailable']).toContain((result.body as { error: string }).error);
   });
 });

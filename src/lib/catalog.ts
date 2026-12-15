@@ -1,7 +1,11 @@
 import type { CatalogProduct, Category, ProductColor } from '../types';
-import { buildCatalogSearchGroups } from './search';
+import { accentInsensitivePattern, buildCatalogSearchGroups, normalizeSku } from './search';
 import { isCatalogCategoryId, parseCatalogPage, resolveColorValues, resolveMaterialValues } from './catalogFilters';
 import { isWithinNoveltyWindow, productBadgeConfig } from './productBadges';
+import { CATALOG_REQUEST_TIMEOUT_MS, productRest, parseContentRange, rest } from './catalogTransport';
+export { CATALOG_REQUEST_TIMEOUT_MS, parseContentRange };
+import { cleanSupplierText } from '../../shared/supplierText';
+import { LEGACY_PRODUCT_RESOURCE, PUBLIC_PRODUCT_RESOURCE, isPublicCatalogKey, resolveCatalogResource } from '../../shared/catalogAccess';
 
 const CANONICAL_PROJECT_ID = 'doufsxqlfjyuvxuezpln';
 const CANONICAL_URL = `https://${CANONICAL_PROJECT_ID}.supabase.co`;
@@ -20,42 +24,16 @@ export function resolveSupabaseUrl(candidate?: string): string {
   return CANONICAL_URL;
 }
 
+// E-169: reexporta a regra única (shared/catalogAccess.ts) em vez de manter um clone.
 export function resolvePublicApiKey(candidate?: string): string {
-  const value = candidate?.trim();
-  if (!value || value.startsWith('sb_secret_')) return '';
-  const parts = value.split('.');
-  if (parts.length === 3) {
-    try {
-      const tokenPayload = parts[1];
-      if (!tokenPayload) return '';
-      const encoded = tokenPayload.replaceAll('-', '+').replaceAll('_', '/');
-      const payload = JSON.parse(atob(encoded.padEnd(Math.ceil(encoded.length / 4) * 4, '='))) as { role?: string };
-      if (payload.role !== 'anon') return '';
-    } catch {
-      return '';
-    }
-  } else if (!value.startsWith('sb_publishable_')) {
-    return '';
-  }
-  return value;
+  return isPublicCatalogKey(candidate) ? (candidate as string).trim() : '';
 }
 
 export function resolveProductResource(candidate?: string): typeof PUBLIC_PRODUCT_RESOURCE | typeof LEGACY_PRODUCT_RESOURCE {
-  return candidate?.trim() === LEGACY_PRODUCT_RESOURCE ? LEGACY_PRODUCT_RESOURCE : PUBLIC_PRODUCT_RESOURCE;
+  return resolveCatalogResource(candidate) === LEGACY_PRODUCT_RESOURCE ? LEGACY_PRODUCT_RESOURCE : PUBLIC_PRODUCT_RESOURCE;
 }
 
-function resolveUrl(): string {
-  return resolveSupabaseUrl(import.meta.env.VITE_SUPABASE_URL);
-}
-
-const API_URL = `${resolveUrl()}/rest/v1`;
-const LEGACY_PRODUCT_RESOURCE = 'v_products_public';
-const PUBLIC_PRODUCT_RESOURCE = 'v_site_products_public';
-const API_KEY = resolvePublicApiKey(import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY);
-const PREFERRED_PRODUCT_RESOURCE = resolveProductResource(import.meta.env.VITE_PRODUCT_CATALOG_RESOURCE);
-let activeProductResource = PREFERRED_PRODUCT_RESOURCE;
-
-const PRODUCT_FIELDS = [
+export const PRODUCT_FIELDS = [
   'id',
   'name',
   'sku',
@@ -80,6 +58,11 @@ const PRODUCT_FIELDS = [
   'is_kit',
   'allows_personalization',
   'has_commercial_packaging',
+  // engraving_type, engraving_description, description_packaging_info e lead_time_days
+  // NÃO existem em v_site_products_public (só parte delas em v_products_public). Pedi-las
+  // derrubou o catálogo inteiro em produção (PostgREST 400) entre 29/11 e 01/12/2026.
+  // Antes de acrescentar coluna aqui, ela precisa existir na view do site:
+  // EXPECTED_CATALOG_COLUMNS em scripts/check-catalog-public-contract.mjs (trava: tests/catalog-select.test.ts).
   'color_swatches',
   'materials',
   'dimensions',
@@ -90,6 +73,10 @@ const PRODUCT_FIELDS = [
   'weight_g',
   'created_at',
 ].join(',');
+
+// E-110: prévias que só exibem a foto (cartões de categoria, capas) pedem o mínimo
+// que mapProductRow exige — sempre um subconjunto de PRODUCT_FIELDS, nunca coluna nova.
+export const PREVIEW_PRODUCT_FIELDS = ['id', 'name', 'sku', 'slug', 'primary_image_url', 'primary_image_fallback_url', 'images'].join(',');
 
 export interface ProductRow {
   id: string | null;
@@ -115,6 +102,10 @@ export interface ProductRow {
   is_bestseller: boolean | null;
   is_kit: boolean | null;
   allows_personalization: boolean | null;
+  engraving_type: string | null;
+  engraving_description: string | null;
+  description_packaging_info: string | null;
+  lead_time_days: number | null;
   has_commercial_packaging: boolean | null;
   color_swatches: unknown;
   materials: unknown;
@@ -125,12 +116,17 @@ export interface ProductRow {
   capacity_ml: number | null;
   weight_g: number | null;
   created_at?: string | null;
+  /** Z-069: a view pode publicar o hash do placeholder; ausente = sem placeholder. */
+  blurhash?: string | null;
 }
 
 export interface CatalogQuery {
   page?: number;
   pageSize?: number;
   search?: string;
+  exactSku?: string;
+  /** Z-066: lista escrita à mão (`content/curados.json`) — filtra por igualdade de SKU. */
+  skus?: string[];
   categoryId?: string;
   categoryIds?: string[];
   colors?: string[];
@@ -140,6 +136,8 @@ export interface CatalogQuery {
   maxMinQuantity?: number;
   profile?: 'all' | 'featured' | 'new' | 'kits';
   sort?: 'curated' | 'newest' | 'name';
+  /** Prévia de foto: colunas mínimas e sem contagem exata (E-110/E-115). */
+  preview?: boolean;
 }
 
 /**
@@ -159,6 +157,11 @@ export interface CatalogResult {
   total: number;
   page: number;
   pageSize: number;
+}
+
+function textOrNull(value: unknown): string | null {
+  const text = typeof value === "string" ? value.trim() : "";
+  return text ? text : null;
 }
 
 function safeNumber(value: unknown, fallback = 0): number {
@@ -183,9 +186,10 @@ function normalizeColors(value: unknown): ProductColor[] {
     const item = raw as Record<string, unknown>;
     const name = typeof item.color_name === 'string' ? item.color_name.trim() : '';
     if (!name) return [];
+    // O contrato público só publica nome, cor e imagem do swatch: variant_id é coluna
+    // proibida (scripts/check-catalog-public-contract.mjs) e nunca é lido daqui.
     return [
       {
-        variantId: typeof item.variant_id === 'string' ? item.variant_id : undefined,
         name,
         hex: typeof item.color_hex === 'string' ? item.color_hex : '#d7d7d2',
         imageUrl: typeof item.image_url === 'string' ? item.image_url : undefined,
@@ -207,7 +211,7 @@ export function mapProductRow(row: ProductRow): CatalogProduct | null {
   const dimensions = row.dimensions && typeof row.dimensions === 'object'
     ? (row.dimensions as Record<string, unknown>)
     : {};
-  const shortDescription = row.ai_summary?.trim() || row.short_description?.trim() || '';
+  const shortDescription = cleanSupplierText(row.ai_summary) || cleanSupplierText(row.short_description);
 
   return {
     id: row.id,
@@ -215,10 +219,11 @@ export function mapProductRow(row: ProductRow): CatalogProduct | null {
     sku: row.sku.trim(),
     slug: row.slug?.trim() || row.id,
     description:
-      row.ai_description?.trim() || row.description?.trim() || shortDescription ||
+      cleanSupplierText(row.ai_description) || cleanSupplierText(row.description) || shortDescription ||
       'Um brinde pensado para valorizar a presença da sua marca.',
     shortDescription,
     imageUrl: images[0] || '/images/product-placeholder.svg',
+    blurhash: typeof row.blurhash === 'string' && row.blurhash ? row.blurhash : undefined,
     images: images.length ? images : ['/images/product-placeholder.svg'],
     categoryId: row.category_id,
     mainCategoryId: row.main_category_id,
@@ -230,6 +235,10 @@ export function mapProductRow(row: ProductRow): CatalogProduct | null {
     isKit: Boolean(row.is_kit),
     allowsPersonalization: Boolean(row.allows_personalization),
     hasCommercialPackaging: Boolean(row.has_commercial_packaging),
+    engravingType: textOrNull(row.engraving_type),
+    engravingDescription: textOrNull(row.engraving_description),
+    packagingInfo: textOrNull(row.description_packaging_info),
+    leadTimeDays: safeNumber(row.lead_time_days, 0) > 0 ? safeNumber(row.lead_time_days) : null,
     colors: normalizeColors(row.color_swatches),
     materials: stringArray(row.materials),
     dimensions: {
@@ -251,95 +260,6 @@ export function sanitizeSearch(input: string): string {
     .slice(0, 80);
 }
 
-export function parseContentRange(value: string | null, fallback: number): number {
-  if (!value) return fallback;
-  const total = Number(value.split('/')[1]);
-  return Number.isFinite(total) ? total : fallback;
-}
-
-const RETRYABLE_HTTP_STATUS = new Set([429, 500, 502, 503, 504]);
-export const CATALOG_REQUEST_TIMEOUT_MS = 12_000;
-
-function waitForRetry(signal?: AbortSignal): Promise<void> {
-  return new Promise((resolve, reject) => {
-    const onAbort = () => {
-      globalThis.clearTimeout(timeout);
-      reject(signal?.reason ?? new DOMException('Consulta interrompida.', 'AbortError'));
-    };
-    const timeout = globalThis.setTimeout(() => {
-      signal?.removeEventListener('abort', onAbort);
-      resolve();
-    }, 180);
-    signal?.addEventListener('abort', onAbort, { once: true });
-  });
-}
-
-async function fetchRestResponse(url: string, signal?: AbortSignal): Promise<Response> {
-  const options: RequestInit = {
-    signal,
-    headers: {
-      apikey: API_KEY,
-      Authorization: `Bearer ${API_KEY}`,
-      Accept: 'application/json',
-      Prefer: 'count=exact',
-    },
-  };
-
-  for (let attempt = 0; attempt < 2; attempt += 1) {
-    try {
-      const response = await fetch(url, options);
-      if (response.ok || !RETRYABLE_HTTP_STATUS.has(response.status) || attempt === 1) return response;
-      void response.body?.cancel();
-    } catch (error) {
-      if (signal?.aborted || attempt === 1) throw error;
-    }
-    await waitForRetry(signal);
-  }
-  throw new Error('Não foi possível consultar o catálogo.');
-}
-
-async function rest<T>(resource: string, params: URLSearchParams, signal?: AbortSignal): Promise<{ data: T; total: number }> {
-  const controller = new AbortController();
-  const requestSignal = signal ? AbortSignal.any([signal, controller.signal]) : controller.signal;
-  const timeout = globalThis.setTimeout(() => controller.abort(new DOMException('Catálogo demorou além do esperado.', 'TimeoutError')), CATALOG_REQUEST_TIMEOUT_MS);
-  try {
-    const response = await fetchRestResponse(`${API_URL}/${resource}?${params.toString()}`, requestSignal);
-    if (!response.ok) {
-      const detail = await response.json().catch(() => null) as { message?: string } | null;
-      if (controller.signal.aborted && !signal?.aborted) throw new Error('O catálogo demorou além do esperado. Tente novamente.');
-      const error = new Error(detail?.message || `Não foi possível carregar o catálogo (${response.status}).`);
-      const rangeTotal = Number(response.headers.get('content-range')?.split('/')[1]);
-      Object.assign(error, { status: response.status, total: Number.isFinite(rangeTotal) ? rangeTotal : undefined });
-      throw error;
-    }
-    const data = await response.json() as T;
-    return { data, total: parseContentRange(response.headers.get('content-range'), Array.isArray(data) ? data.length : 0) };
-  } catch (error) {
-    if (controller.signal.aborted && !signal?.aborted) throw new Error('O catálogo demorou além do esperado. Tente novamente.', { cause: error });
-    throw error;
-  } finally {
-    globalThis.clearTimeout(timeout);
-  }
-}
-
-async function productRest<T>(params: URLSearchParams, signal?: AbortSignal): Promise<{ data: T; total: number }> {
-  try {
-    return await rest<T>(activeProductResource, params, signal);
-  } catch (error) {
-    // Compatibilidade temporária: a nova view é preferida automaticamente assim que a
-    // migração for aprovada. Até lá, só um 404 permite recuar para o contrato legado.
-    if (
-      activeProductResource !== LEGACY_PRODUCT_RESOURCE &&
-      error instanceof Error &&
-      (error as Error & { status?: number }).status === 404
-    ) {
-      activeProductResource = LEGACY_PRODUCT_RESOURCE;
-      return rest<T>(activeProductResource, params, signal);
-    }
-    throw error;
-  }
-}
-
 function safeCatalogId(value: string): string {
   return isCatalogCategoryId(value) ? value : '';
 }
@@ -354,39 +274,70 @@ export function buildCatalogParams(query: CatalogQuery = {}): URLSearchParams {
   const pageSize = Math.min(48, Math.max(1, query.pageSize ?? 24));
   const page = parseCatalogPage(query.page);
   const params = new URLSearchParams({
-    select: PRODUCT_FIELDS,
+    select: query.preview ? PREVIEW_PRODUCT_FIELDS : PRODUCT_FIELDS,
     is_active: 'eq.true',
     limit: String(pageSize),
-    offset: String((page - 1) * pageSize),
   });
+  // Sem offset a consulta não pede contagem (fetchRestResponse): prévia é sempre a primeira página.
+  if (!query.preview) params.set('offset', String((page - 1) * pageSize));
   const andGroups: string[] = [];
+  const search = sanitizeSearch(query.search ?? '');
+  const exactSku = normalizeSku(query.exactSku ?? '');
+  // Z-066: a curadoria é uma lista de SKUs; o código é normalizado como na
+  // busca exata e só entra no `in` o que é seguro para a expressão PostgREST
+  // (`,` `(` `)` quebram a lista e derrubariam o feed inteiro).
+  const curatedSeen = new Set<string>();
+  const curatedSkus: string[] = [];
+  for (const raw of query.skus ?? []) {
+    const sku = normalizeSku(raw);
+    const key = sku.toLowerCase();
+    if (!sku || curatedSeen.has(key) || /[,()]/.test(sku)) continue;
+    curatedSeen.add(key);
+    curatedSkus.push(sku);
+    if (curatedSkus.length === 200) break;
+  }
   const categoryIds = [...new Set([...(query.categoryIds ?? []), ...(query.categoryId ? [query.categoryId] : [])]
     .map(safeCatalogId)
     .filter(Boolean))]
     .slice(0, 500);
-  if (categoryIds.length) {
-    const list = categoryIds.join(',');
-    // `category_id` é completo no contrato público; `main_category_id` da origem não é.
-    andGroups.push(`category_id.in.(${list})`);
+  if (exactSku) {
+    // Fallback do NOVO-CA-22: busca por igualdade exata do código de produto.
+    // O `ilike.*term*` da busca textual não casa um SKU com prefixo (ex.:
+    // "PB-100") ou pontuado ("P@02040"). Aqui o produto aparece mesmo sem o
+    // texto corresponder a nome/descrição. Para que o fallback agregue valor
+    // sobre o `ilike`, os filtros visíveis (categoria/cor/material) são
+    // descartados — o SKU exato deve ser encontrado fora do recorte que
+    // causou o estado vazio. Só um grupo é emitido, sem sinonímias.
+    andGroups.push(`sku.eq.${exactSku}`);
+  } else {
+    if (categoryIds.length) {
+      const list = categoryIds.join(',');
+      // `category_id` é completo no contrato público; `main_category_id` da origem não é.
+      andGroups.push(`category_id.in.(${list})`);
+    }
+    // Z-066: curadoria do feed — o produto entra mesmo que não esteja entre os
+    // destaques da primeira página do catálogo.
+    if (curatedSkus.length) andGroups.push(`sku.in.(${curatedSkus.join(',')})`);
+    buildCatalogSearchGroups(search).forEach((alternatives) => {
+      const fields = alternatives.flatMap((term) => {
+        const pattern = accentInsensitivePattern(term);
+        return [
+          `name.imatch.${pattern}`,
+          `sku.ilike.*${term}*`,
+          `short_description.imatch.${pattern}`,
+          `ai_title.imatch.${pattern}`,
+        ];
+      });
+      andGroups.push(`or(${fields.join(',')})`);
+    });
   }
 
-  const search = sanitizeSearch(query.search ?? '');
-  buildCatalogSearchGroups(search).forEach((alternatives) => {
-    const fields = alternatives.flatMap((term) => [
-      `name.ilike.*${term}*`,
-      `sku.ilike.*${term}*`,
-      `short_description.ilike.*${term}*`,
-      `ai_title.ilike.*${term}*`,
-    ]);
-    andGroups.push(`or(${fields.join(',')})`);
-  });
-
-  const colorValues = resolveColorValues(query.colors ?? []);
+  const colorValues = resolveColorValues(exactSku ? [] : query.colors ?? []);
   if (colorValues.length) {
     andGroups.push(`or(${colorValues.map((value) => jsonContains('colors', value)).join(',')})`);
   }
 
-  const materialValues = resolveMaterialValues(query.materials ?? []);
+  const materialValues = resolveMaterialValues(exactSku ? [] : query.materials ?? []);
   if (materialValues.length) {
     andGroups.push(`or(${materialValues.map((value) => jsonContains('materials', value)).join(',')})`);
   }
@@ -459,47 +410,71 @@ export async function fetchProductsByIds(ids: string[], signal?: AbortSignal, ma
   return result.data.map(mapProductRow).filter((item): item is CatalogProduct => item !== null);
 }
 
+type CategoryRow = { id: string; name: string; parent_id: string | null };
+
+function mapCategories(rows: CategoryRow[]): Category[] {
+  return rows
+    .filter((category) => category.name !== 'Outros' && !category.name.startsWith('Brindes |'))
+    .map((category) => ({ id: category.id, name: category.name, parentId: category.parent_id }));
+}
+
+// E-114: cabeçalho, home, catálogo e ficha pediam a mesma tabela a cada montagem.
+// A promessa fica no módulo (uma consulta de cada tipo por sessão) e a lista de
+// pais sai da lista completa quando ela já foi pedida. A lista completa (~54 KB)
+// não substitui a de pais (~3 KB) nas rotas que só precisam dos pais.
+let allCategoriesRequest: Promise<Category[]> | null = null;
+let rootCategoriesRequest: Promise<Category[]> | null = null;
+
+function cachedCategories(params: URLSearchParams, forget: () => void): Promise<Category[]> {
+  // Sem o signal de quem chamou: a consulta é compartilhada e não pode ser
+  // cancelada por um componente que desmontou. Falha não fica guardada.
+  return rest<CategoryRow[]>('categories', params).then((result) => mapCategories(result.data), (error: unknown) => {
+    forget();
+    throw error;
+  });
+}
+
+function abortable<T>(request: Promise<T>, signal?: AbortSignal): Promise<T> {
+  if (!signal) return request;
+  if (signal.aborted) return Promise.reject(signal.reason);
+  return new Promise<T>((resolve, reject) => {
+    const onAbort = () => reject(signal.reason);
+    signal.addEventListener('abort', onAbort, { once: true });
+    request.then(resolve, reject).finally(() => signal.removeEventListener('abort', onAbort));
+  });
+}
+
 export async function fetchCategories(signal?: AbortSignal): Promise<Category[]> {
-  const params = new URLSearchParams({
+  if (allCategoriesRequest) {
+    const all = await abortable(allCategoriesRequest, signal);
+    return all.filter((category) => category.parentId === null);
+  }
+  rootCategoriesRequest ??= cachedCategories(new URLSearchParams({
     select: 'id,name,parent_id',
     is_active: 'eq.true',
     parent_id: 'is.null',
     order: 'name.asc',
     limit: '100',
-  });
-  const result = await rest<Array<{ id: string; name: string; parent_id: string | null }>>(
-    'categories',
-    params,
-    signal,
-  );
-  return result.data
-    .filter((category) => category.name !== 'Outros' && !category.name.startsWith('Brindes |'))
-    .map((category) => ({ id: category.id, name: category.name, parentId: category.parent_id }));
+  }), () => { rootCategoriesRequest = null; });
+  return abortable(rootCategoriesRequest, signal);
 }
 
 export async function fetchAllCategories(signal?: AbortSignal): Promise<Category[]> {
-  const params = new URLSearchParams({
+  allCategoriesRequest ??= cachedCategories(new URLSearchParams({
     select: 'id,name,parent_id',
     is_active: 'eq.true',
     order: 'name.asc',
     limit: '1000',
-  });
-  const result = await rest<Array<{ id: string; name: string; parent_id: string | null }>>(
-    'categories',
-    params,
-    signal,
-  );
-  return result.data
-    .filter((category) => category.name !== 'Outros' && !category.name.startsWith('Brindes |'))
-    .map((category) => ({ id: category.id, name: category.name, parentId: category.parent_id }));
+  }), () => { allCategoriesRequest = null; });
+  return abortable(allCategoriesRequest, signal);
+}
+
+/** Só para testes: esquece as categorias guardadas no módulo. */
+export function resetCategoryCache(): void {
+  allCategoriesRequest = null;
+  rootCategoriesRequest = null;
 }
 
 export function defaultQuoteQuantity(product: Pick<CatalogProduct, 'minQuantity'>): number {
   return Math.max(product.minQuantity, 100);
 }
-
-export const catalogConfig = {
-  canonicalProjectId: CANONICAL_PROJECT_ID,
-  isCanonical: resolveUrl().includes(CANONICAL_PROJECT_ID),
-  preferredProductResource: PREFERRED_PRODUCT_RESOURCE,
-};

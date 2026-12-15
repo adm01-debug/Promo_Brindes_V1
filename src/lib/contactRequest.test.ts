@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { buildContactEmailHref, buildContactPayload, submitContactRequest } from './contactRequest';
+import { PRIVACY_NOTICE_VERSION } from '../../shared/privacyNotice';
 
 const lead = { name: 'Ana Lima', email: 'ana@empresa.com.br', phone: '(11) 99999-0000', message: 'Quero criar um kit para onboarding.', responseChannel: 'whatsapp' as const, privacyAccepted: true };
 
@@ -14,7 +15,8 @@ describe('contato rápido', () => {
     expect(payload).toMatchObject({
       source: 'site-promo-brindes-contact',
       contact: { name: 'Ana Lima' },
-      consent: { accepted: true, noticeVersion: '2026-09-08', acceptedAt: '2026-09-08T10:00:00.000Z' },
+      // E-188: o instante do aceite é carimbado pelo servidor, não vem do front.
+      consent: { accepted: true, noticeVersion: PRIVACY_NOTICE_VERSION },
       clientRequestId: 'request-contact-1',
     });
     expect(payload.contact).not.toHaveProperty('privacyAccepted');
@@ -36,7 +38,7 @@ describe('contato rápido', () => {
 
   it('recusa endpoint inseguro', async () => {
     vi.stubEnv('VITE_CONTACT_REQUEST_ENDPOINT', 'http://inseguro.test/lead');
-    await expect(submitContactRequest(buildContactPayload(lead))).rejects.toThrow('HTTPS');
+    await expect(submitContactRequest(buildContactPayload(lead))).rejects.toThrow('Não conseguimos enviar agora. Tente novamente em alguns instantes.');
   });
 
   it('converte falha de rede em mensagem útil', async () => {

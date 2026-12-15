@@ -62,4 +62,17 @@ describe('confirmação de acesso do cliente', () => {
     expect(screen.getByRole('alert')).toHaveTextContent('ACESSO NÃO CONCLUÍDO');
     expect(screen.queryByText('IDENTIDADE VERIFICADA')).not.toBeInTheDocument();
   });
+  it.each([
+    ['otp_expired', 'LINK EXPIRADO', 'Pedir um link novo'],
+    ['access_denied', 'LINK JÁ USADO', 'Entrar com a senha'],
+    ['invalid_request', 'LINK INVÁLIDO', 'Pedir um link novo'],
+  ])('explica o motivo do link recusado (%s) com a acao certa', (code, kicker, acao) => {
+    mocks.auth.loading = false;
+    mocks.auth.user = null;
+    render(<MemoryRouter initialEntries={[`/auth/confirm?error=access_denied&error_code=${code}`]}><AuthConfirmPage /></MemoryRouter>);
+
+    expect(screen.getByText(kicker)).toBeVisible();
+    expect(screen.getByRole('link', { name: acao })).toBeVisible();
+    expect(screen.getByRole('link', { name: 'Falar com o time' })).toHaveAttribute('href', '/contato');
+  });
 });

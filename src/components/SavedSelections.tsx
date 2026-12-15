@@ -3,16 +3,22 @@ import { type FormEvent, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useQuoteCart } from '../context/quoteCart';
 import { deleteMySelection, hydrateMySelection, listMySelections, saveMySelection, setMySelectionArchived, type SavedSelection } from '../lib/customerSelections';
+import { restoreFocus } from '../lib/overlayDismiss';
+import { useDialogLayer } from '../lib/dialogLayer';
+import { SiteRpcError } from '../lib/visitorErrors';
 
 function dateLabel(value: string): string {
-  return new Intl.DateTimeFormat('pt-BR', { dateStyle: 'medium' }).format(new Date(value));
+  // E-080: data inválida mostra "—" em vez de derrubar a lista (RangeError).
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return '—';
+  return new Intl.DateTimeFormat('pt-BR', { dateStyle: 'medium' }).format(date);
 }
 
 function errorLabel(error: unknown): string {
-  if (error instanceof Error) {
-    if (error.message === 'selection_version_conflict') return 'Esta seleção mudou em outra aba ou dispositivo. Atualize a lista antes de tentar novamente.';
-    if (error.message === 'selection_limit_reached') return 'Você atingiu o limite de 30 seleções. Exclua uma seleção antiga para salvar outra.';
-    if (error.message === 'selection_catalog_changed') return 'O catálogo mudou: há produto ou variante indisponível nesta seleção. Sua seleção atual foi preservada.';
+  if (error instanceof SiteRpcError) {
+    if (error.code === 'selection_version_conflict') return 'Esta seleção mudou em outra aba ou dispositivo. Atualize a lista antes de tentar novamente.';
+    if (error.code === 'selection_limit_reached') return 'Você atingiu o limite de 30 seleções. Exclua uma seleção antiga para salvar outra.';
+    if (error.code === 'selection_catalog_changed') return 'O catálogo mudou: há produto ou variante indisponível nesta seleção. Sua seleção atual foi preservada.';
   }
   return 'Não conseguimos concluir esta ação agora. Sua seleção atual foi preservada.';
 }
@@ -29,8 +35,12 @@ export function SavedSelections() {
   const [retryKey, setRetryKey] = useState(0);
   const [pendingAction, setPendingAction] = useState<{ type: 'restore' | 'delete'; selection: SavedSelection } | null>(null);
   const [conflict, setConflict] = useState<{ stale: SavedSelection; latest: SavedSelection } | null>(null);
-  const cancelRef = useRef<HTMLButtonElement>(null);
-  const dialogRef = useRef<HTMLDivElement>(null);
+  // N-044: uma referência por diálogo. Antes os dois compartilhavam
+  // `dialogRef`/`cancelRef`, e o Esc zerava os dois estados de uma vez.
+  const confirmDialogRef = useRef<HTMLDivElement>(null);
+  const confirmCancelRef = useRef<HTMLButtonElement>(null);
+  const conflictDialogRef = useRef<HTMLDivElement>(null);
+  const conflictCancelRef = useRef<HTMLButtonElement>(null);
   const returnFocusRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -44,29 +54,21 @@ export function SavedSelections() {
     return () => { active = false; };
   }, [showArchived, retryKey]);
 
-  useEffect(() => {
-    if (!pendingAction && !conflict) return;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    cancelRef.current?.focus();
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') { event.preventDefault(); setPendingAction(null); setConflict(null); }
-      if (event.key !== 'Tab') return;
-      const focusable = dialogRef.current?.querySelectorAll<HTMLButtonElement>('button:not([disabled])');
-      if (!focusable?.length) return;
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (!first || !last) return;
-      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
-      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => {
-      window.removeEventListener('keydown', onKeyDown);
-      document.body.style.overflow = previousOverflow;
-      window.requestAnimationFrame(() => returnFocusRef.current?.focus());
-    };
-  }, [pendingAction, conflict]);
+  // N-044: o Esc e a armadilha de foco agem só na camada do topo (a versão da
+  // conta, quando ela existe), em vez de fechar os dois diálogos de uma vez.
+  const conflictOpen = Boolean(conflict);
+  // N-032: o papel de diálogo vem de um lugar só. `layerKey` remonta o papel
+  // quando a confirmação dá lugar ao aviso de conflito, então a armadilha e o
+  // foco seguem o diálogo do topo — a camada de baixo nunca fecha junto (N-044).
+  useDialogLayer({
+    open: Boolean(pendingAction || conflict),
+    layerKey: conflictOpen ? 'conflict' : 'confirm',
+    layerRef: conflictOpen ? conflictDialogRef : confirmDialogRef,
+    onEscape: () => { if (conflictOpen) setConflict(null); else setPendingAction(null); },
+    focusOnOpen: () => (conflictOpen ? conflictCancelRef : confirmCancelRef).current?.focus(),
+    focusable: 'button:not([disabled])',
+    onClosedFocus: () => window.requestAnimationFrame(() => restoreFocus(returnFocusRef.current)),
+  });
 
   async function reload() {
     const rows = await listMySelections(showArchived);
@@ -105,7 +107,7 @@ export function SavedSelections() {
       setConflict(null);
       setNotice('Seleção atualizada na sua conta.');
     } catch (failure) {
-      if (failure instanceof Error && failure.message === 'selection_version_conflict') {
+      if (failure instanceof SiteRpcError && failure.code === 'selection_version_conflict') {
         try {
           const rows = await listMySelections(true);
           const latest = rows.find((item) => item.id === selection.id);
@@ -155,7 +157,7 @@ export function SavedSelections() {
     await act(async () => {
       const items = await hydrateMySelection(selection);
       cart.restoreSavedSelection(items, selection.campaign, selection.title);
-      cart.setDrawerOpen(true);
+      cart.setDrawerOpen(true, 'button');
       setTitle(selection.title);
     }, 'Seleção restaurada. Confira os produtos antes de solicitar orçamento.');
   }
@@ -206,15 +208,15 @@ export function SavedSelections() {
       </div>
 
       {pendingAction && <div className="saved-selections__dialog-backdrop">
-        <div ref={dialogRef} className="saved-selections__dialog" role="alertdialog" aria-modal="true" aria-labelledby="selection-confirm-title" aria-describedby="selection-confirm-description">
+        <div ref={confirmDialogRef} className="saved-selections__dialog" role="alertdialog" aria-modal="true" aria-labelledby="selection-confirm-title" aria-describedby="selection-confirm-description">
           <h2 id="selection-confirm-title">{pendingAction.type === 'delete' ? 'Excluir esta seleção?' : 'Trocar a seleção atual?'}</h2>
           <p id="selection-confirm-description">{pendingAction.type === 'delete' ? 'A seleção salva será removida da sua conta. Os produtos que estão no carrinho deste navegador continuarão lá.' : 'Os produtos deste navegador serão substituídos pela seleção salva. Você pode salvá-los antes de continuar.'}</p>
-          <div><button ref={cancelRef} type="button" onClick={() => setPendingAction(null)}>Cancelar</button><button type="button" onClick={() => void confirmAction()}>{pendingAction.type === 'delete' ? 'Excluir seleção' : 'Trocar seleção'}</button></div>
+          <div><button ref={confirmCancelRef} type="button" onClick={() => setPendingAction(null)}>Cancelar</button><button type="button" onClick={() => void confirmAction()}>{pendingAction.type === 'delete' ? 'Excluir seleção' : 'Trocar seleção'}</button></div>
         </div>
       </div>}
 
       {conflict && <div className="saved-selections__dialog-backdrop">
-        <div ref={dialogRef} className="saved-selections__dialog saved-selections__dialog--conflict" role="alertdialog" aria-modal="true" aria-labelledby="selection-conflict-title" aria-describedby="selection-conflict-description">
+        <div ref={conflictDialogRef} className="saved-selections__dialog saved-selections__dialog--conflict" role="alertdialog" aria-modal="true" aria-labelledby="selection-conflict-title" aria-describedby="selection-conflict-description">
           <h2 id="selection-conflict-title">Esta campanha mudou em outro dispositivo.</h2>
           <p id="selection-conflict-description">Compare as versões e escolha conscientemente. Nenhuma delas será apagada sem sua decisão.</p>
           <div className="saved-selections__conflict-compare">
@@ -222,7 +224,7 @@ export function SavedSelections() {
             <section aria-label="Versão salva na conta"><strong>Versão da conta</strong><span>{conflict.latest.references.length} {conflict.latest.references.length === 1 ? 'produto' : 'produtos'}</span><small>{conflict.latest.archivedAt ? 'Arquivada' : 'Atualizada'} em {dateLabel(conflict.latest.updatedAt)} · versão {conflict.latest.version}</small></section>
           </div>
           <div className="saved-selections__conflict-actions">
-            <button ref={cancelRef} type="button" onClick={() => setConflict(null)}>Decidir depois</button>
+            <button ref={conflictCancelRef} type="button" onClick={() => setConflict(null)}>Decidir depois</button>
             <button type="button" onClick={() => void resolveConflict('remote')}>Usar versão da conta</button>
             <button type="button" onClick={() => void resolveConflict('copy')}>Preservar as duas</button>
             {!conflict.latest.archivedAt && <button type="button" className="button button--green" onClick={() => void resolveConflict('overwrite')}>Substituir pela deste navegador</button>}

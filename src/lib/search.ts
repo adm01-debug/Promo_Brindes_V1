@@ -1,4 +1,5 @@
 import type { Category } from '../types';
+import type { CampaignSelection } from './campaignPresets';
 
 const CONTEXT_WORDS = new Set([
   'a', 'acao', 'acoes', 'as', 'ate', 'brinde', 'brindes', 'campanha', 'cliente', 'clientes',
@@ -52,8 +53,10 @@ export interface SearchSuggestion {
   id: string;
   label: string;
   value: string;
-  kind: 'idea' | 'category';
+  kind: 'query' | 'idea' | 'category' | 'campaign';
   categoryId?: string;
+  /** Z-063: recorte de campanha que a sugestao de intencao aplica no catalogo. */
+  campaign?: CampaignSelection;
 }
 
 export function normalizeSearchText(value: string): string {
@@ -64,6 +67,49 @@ export function normalizeSearchText(value: string): string {
     .replace(/[^a-z0-9\s-]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
+}
+
+// CA 024: o termo chega sem acento (normalizeSearchText) e o ILIKE do banco diferencia
+// "termico" de "térmico". Cada vogal/c vira a classe com as formas acentuadas do português,
+// para a busca casar o nome com ou sem acento (operador imatch, regex sem caixa).
+const ACCENT_CLASSES: Record<string, string> = { a: '[aáàâã]', e: '[eéê]', i: '[ií]', o: '[oóôõ]', u: '[uúü]', c: '[cç]' };
+
+export function accentInsensitivePattern(term: string): string {
+  return normalizeSearchText(term).replace(/[aeiouc]/g, (letter) => ACCENT_CLASSES[letter] ?? letter);
+}
+
+const SKU_CODE_PATTERN = /^[a-z]{0,5}-?\d{1,8}$/;
+const SKU_CODE_PATTERN_PUNCT = /^[a-z0-9]{1,14}[-@$][a-z0-9]{1,14}$/i;
+
+/**
+ * Normaliza um código de produto preservando a pontuação (`@`, `$`, `-`) e a
+ * caixa, ao contrário de `normalizeSearchText`, que troca pontuação por espaço
+ * (ex.: `P@02040` viraria `P 02040`). O `sku.eq` do PostgREST é case-sensitive,
+ * então a caixa original do SKU deve chegar intacta. Só remove acentos e
+ * compacta espaços em volta.
+ */
+export function normalizeSku(value: string): string {
+  return value
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 40);
+}
+
+/**
+ * Reconhece uma consulta que parece um código de produto (SKU), como "PB-100",
+ * "MO42", "02040" ou o SKU pontuado "P@02040". Quando a busca por texto não
+ * encontra correspondência, estes códigos merecem um fallback por igualdade
+ * exata — o `ilike.*term*` não cobre códigos com prefixo que o tokenizador da
+ * busca textual quebra, nem um SKU que só existe na forma exata.
+ */
+export function isSkuQuery(input: string): boolean {
+  const normalized = normalizeSearchText(input);
+  if (!normalized) return false;
+  if (SKU_CODE_PATTERN.test(normalized)) return true;
+  const literal = normalizeSku(input);
+  return Boolean(literal) && SKU_CODE_PATTERN_PUNCT.test(literal);
 }
 
 function synonymsFor(term: string): string[] {
@@ -162,6 +208,9 @@ export function buildSearchSuggestions(input: string, categories: Category[], li
   const query = normalizeSearchText(input);
   if (query.length < 2) return [];
 
+  // N-171: a busca literal pelo texto digitado vem primeiro, para nenhum termo
+  // ficar sem caminho quando não há sugestão correspondente.
+  const literal: SearchSuggestion[] = [{ id: 'query-literal', label: `Buscar “${input.trim()}”`, value: input.trim(), kind: 'query' as const }];
   const ideas: SearchSuggestion[] = CURATED_SUGGESTIONS
     .filter((item) => normalizeSearchText(`${item.label} ${item.value} ${item.keywords}`).includes(query))
     .map((item) => ({ id: `idea-${item.value}`, label: item.label, value: item.value, kind: 'idea' as const }));
@@ -176,7 +225,7 @@ export function buildSearchSuggestions(input: string, categories: Category[], li
       categoryId: category.id,
     }));
 
-  return [...ideas, ...categorySuggestions]
+  return [...literal, ...ideas, ...categorySuggestions]
     .filter((item, index, all) => all.findIndex((candidate) => candidate.id === item.id) === index)
     .slice(0, limit);
 }

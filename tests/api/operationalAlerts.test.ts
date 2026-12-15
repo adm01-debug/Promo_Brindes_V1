@@ -22,7 +22,7 @@ describe('alertas operacionais', () => {
     await expect(sendOperationalAlert('notification_cron_failed', { claimed: 2, errorClass: 'TypeError' })).resolves.toBe(true);
     expect(fetchMock).toHaveBeenCalledWith(new URL('https://alertas.example.test/hook'), expect.objectContaining({
       headers: expect.objectContaining({ Authorization: 'Bearer token-de-alerta' }),
-      body: expect.stringContaining('notification_cron_failed'),
+      body: expect.stringMatching(/^\{"version":"v1","event":"notification_cron_failed"/),
     }));
   });
 });

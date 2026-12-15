@@ -1,5 +1,8 @@
 import { X } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { useMemo } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { productLinkState } from '../lib/catalogReturn';
+import { duelProducts } from '../lib/duel';
 import { replaceBrokenProductImage } from '../lib/images';
 import type { CatalogProduct } from '../types';
 
@@ -20,7 +23,11 @@ interface CatalogComparisonTrayProps {
 
 /** Painel local de decisão separado do radar para manter a página focada na busca. */
 export function CatalogComparisonTray({ comparison, expanded, notice, onToggleExpanded, onClear, onRemove }: CatalogComparisonTrayProps) {
+  const location = useLocation();
+  const [first, second] = comparison;
+  const duel = useMemo(() => (first && second ? duelProducts(first, second) : null), [first, second]);
   if (!comparison.length) return null;
+  const linkState = productLinkState(location.pathname, location.search);
   return (
     <aside className={`compare-tray ${expanded ? 'is-expanded' : ''}`} aria-labelledby="compare-tray-title">
       <div className="container compare-tray__inner">
@@ -37,7 +44,7 @@ export function CatalogComparisonTray({ comparison, expanded, notice, onToggleEx
             {comparison.map((item) => (
               <article key={item.id} className="compare-tray__item">
                 <img src={item.imageUrl} alt="" width="72" height="72" referrerPolicy="no-referrer" onError={replaceBrokenProductImage} />
-                <div><Link to={`/produto/${item.slug}`}>{item.name}</Link><p>Cód. {item.sku} · {item.minQuantity > 1 ? `mín. ${item.minQuantity.toLocaleString('pt-BR')} un.` : 'quantidade a confirmar'}</p></div>
+                <div><Link to={`/produto/${item.slug}`} state={linkState}>{item.name}</Link><p>Cód. {item.sku} · {item.minQuantity > 1 ? `mín. ${item.minQuantity.toLocaleString('pt-BR')} un.` : 'quantidade a confirmar'}</p></div>
                 <button type="button" onClick={() => onRemove(item)} aria-label={`Remover ${item.name} da comparação`}><X size={17} /></button>
               </article>
             ))}
@@ -58,10 +65,19 @@ export function CatalogComparisonTray({ comparison, expanded, notice, onToggleEx
                     ['Embalagem', comparison.map((item) => item.hasCommercialPackaging ? 'Individual publicada' : 'A confirmar')],
                   ] as Array<[string, string[]]>).map(([label, values]) => <tr key={label}><th scope="row">{label}</th>{values.map((value, index) => {
                     const compared = comparison[index];
-                    return compared ? <td key={compared.id} className={new Set(values).size > 1 ? 'is-different' : undefined}>{value}</td> : null;
+                    const different = new Set(values).size > 1;
+                    // E-095: a diferença não fica só na cor de fundo.
+                    return compared ? <td key={compared.id} className={different ? 'is-different' : undefined}>{value}{different && <span className="sr-only"> (difere)</span>}</td> : null;
                   })}</tr>)}
                 </tbody>
               </table>
+            </div>
+          )}
+          {duel && (
+            <div className="compare-tray__duel" role="note">
+              <p className="compare-tray__duel-headline">{duel.headline}</p>
+              {duel.reasons.length > 0 && <ul>{duel.reasons.map((reason) => <li key={reason}>{reason}</li>)}</ul>}
+              <p className="compare-tray__duel-note">Recomendação a partir do que o catálogo publica. Preço, prazo e amostra são confirmados no briefing.</p>
             </div>
           )}
         </div>

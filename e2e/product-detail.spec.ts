@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
+import AxeBuilder from './support/axe';
+import { mockCatalog } from './support/catalog-mocks';
 
 const image = '/images/product-placeholder.svg';
 const product = {
@@ -17,10 +18,7 @@ const product = {
 };
 
 async function mockProduct(page: Page, overrides: Record<string, unknown> = {}) {
-  await page.route('**/rest/v1/categories?**', (route) => route.fulfill({ contentType: 'application/json', body: '[]' }));
-  await page.route(/\/rest\/v1\/v_(?:site_)?products_public\?/, (route) => route.fulfill({
-    contentType: 'application/json', headers: { 'content-range': '0-0/1' }, body: JSON.stringify([{ ...product, ...overrides }]),
-  }));
+  await mockCatalog(page, { products: [{ ...product, ...overrides }] });
 }
 
 test.beforeEach(async ({ page }) => { await mockProduct(page); });
@@ -38,10 +36,15 @@ test('ficha compacta reúne seleção e especificações ao lado da galeria no d
   expect(Math.abs(selection!.y - specs!.y)).toBeLessThan(2);
   expect(Math.abs((selection!.y + selection!.height) - (specs!.y + specs!.height))).toBeLessThan(2);
   expect(title!.y).toBeLessThan(selection!.y);
-  expect(specs!.y + specs!.height).toBeLessThan(1100);
+  // Z-020 acrescentou o botão "Baixar o pack" na coluna de seleção (44 px + dica de 1 linha);
+  // Z-027 pôs "Compartilhar o pack" logo abaixo (44 px + 8 px de respiro). O teto sobe para
+  // 1220 mantendo ~18 px de folga sobre os 1173 px medidos, sem tirar a garantia de compactura.
+  expect(specs!.y + specs!.height).toBeLessThan(1220);
   expect(await page.locator('.product-story').count()).toBe(0);
   await expect(page.getByRole('heading', { name: 'Especificações' })).toBeInViewport();
-  const panelStyles = await page.locator('.product-panel').evaluateAll((panels) => panels.map((panel) => {
+  // F-45 acrescentou uma seção com o mesmo estilo de painel quando há atributos
+  // aproveitáveis; a geometria comparada aqui é a da ficha (seleção + especificações).
+  const panelStyles = await page.locator('.product-detail .product-panel').evaluateAll((panels) => panels.map((panel) => {
     const style = getComputedStyle(panel);
     return { borderLeft: style.borderLeftWidth, borderRight: style.borderRightWidth, radius: style.borderRadius };
   }));
@@ -102,10 +105,13 @@ test('cor e quantidade seguem para o orçamento, sem preço ou bloqueio por esto
   await page.getByLabel('Quantidade estimada').blur();
   await expect(page.getByLabel('Quantidade estimada')).toHaveValue('50');
   await page.getByLabel('Quantidade estimada').fill('250');
+  await page.getByLabel('Quantidade estimada').blur();
   await page.getByRole('button', { name: 'Adicionar à minha seleção' }).click();
   await expect(page.getByRole('dialog', { name: 'Minha seleção' })).toBeVisible();
   const selection = await page.evaluate(() => JSON.parse(localStorage.getItem('promo-brindes:quote-selection:v1') || '{}'));
-  expect(selection.items[0]).toMatchObject({ productId: product.id, quantity: 250, variantId: 'variant-wood', colorName: 'Madeira' });
+  expect(selection.items[0]).toMatchObject({ productId: product.id, quantity: 250, colorName: 'Madeira' });
+  // variant_id é coluna proibida no contrato público: mesmo vazado no swatch, não vira referência.
+  expect(selection.items[0]).not.toHaveProperty('variantId');
   await expect(page.locator('.product-detail')).not.toContainText(/R\$|Fora de estoque|Comprar agora/);
 });
 

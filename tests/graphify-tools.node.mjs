@@ -16,11 +16,15 @@ import {
   explainGraphNode,
   fingerprintEntries,
   findSensitiveArtifacts,
+  isGraphIgnored,
+  listSourceFiles,
+  loadGraphIgnorePatterns,
   normalizeGraphReport,
   normalizeQuery,
   projectGapMetrics,
   promoteCandidate,
   readProjectConfig,
+  reportSqlGrammar,
   resolveGraphNode,
   shortestGraphPath,
   splitGraphSourceFiles,
@@ -268,6 +272,39 @@ test('varredura de artefatos identifica token de exemplo sem expor o valor', () 
     const findings = findSensitiveArtifacts(directory);
     assert.equal(findings.length, 1);
     assert.equal(findings[0].kind, 'Supabase personal access token');
+  } finally {
+    fs.rmSync(directory, { recursive: true, force: true });
+  }
+});
+
+test('varredura bloqueia os formatos de segredo que este projeto usa', () => {
+  const directory = makeTestDirectory('test-sensitive-project-families-');
+  try {
+    // Fixtures montadas em runtime: validam o detector sem que o arquivo de
+    // teste pareca conter credencial exposta ao proprio scanner.
+    const supabaseSecret = `sb_${'secret'}_${'abcdefghijklmnopqrstuvwxyz123456'}`;
+    const resendKey = `${'re'}_${'abcdefghijklmnopqrstuvwxyz1234'}`;
+    const webhookSecret = `${'whsec'}_${'abcdefghijklmnopqrstuvwxyz=='}`;
+    const serviceJwt = [`${'eyJ'}abcdefghijklmnop`, 'abcdefghijklmnopqrst', 'abcdefghijklmnopqrst'].join('.');
+    fs.writeFileSync(`${directory}/artifact.txt`, `${supabaseSecret}\n${resendKey}\n${webhookSecret}\n${serviceJwt}`);
+    const kinds = findSensitiveArtifacts(directory).map((finding) => finding.kind);
+    assert.deepEqual(kinds.sort(), ['JWT credential', 'Resend API key', 'Supabase secret key', 'webhook signing secret']);
+  } finally {
+    fs.rmSync(directory, { recursive: true, force: true });
+  }
+});
+
+test('varredura nao acusa o prefixo de segredo que aparece em codigo legitimo', () => {
+  const directory = makeTestDirectory('test-sensitive-no-false-positive-');
+  try {
+    // api/_lib/siteDatabase.ts cita o prefixo para validar formato, e scripts
+    // citam nomes de variavel: nenhum dos dois e credencial.
+    fs.writeFileSync(`${directory}/artifact.txt`, [
+      "if (value.startsWith('sb_secret_')) return true;",
+      'const store_abcdefghijklmnopqrstuvwxyz = 1;',
+      'SITE_SUPABASE_SERVICE_JWT is read from the environment',
+    ].join('\n'));
+    assert.deepEqual(findSensitiveArtifacts(directory), []);
   } finally {
     fs.rmSync(directory, { recursive: true, force: true });
   }
@@ -607,4 +644,51 @@ test('saída cortada pelo leitor (| head) não derruba o CLI com EPIPE', async (
   } finally {
     project.cleanup();
   }
+});
+
+test('.graphifyignore exclui da indexação, não só da impressão digital', () => {
+  const project = makeProjectFixture();
+  try {
+    fs.mkdirSync(path.join(project.root, 'src', 'gerado'));
+    fs.writeFileSync(path.join(project.root, 'src', 'gerado', 'x.ts'), 'export const x = 1;\n');
+    assert.deepEqual(listSourceFiles(project.root, ['src']), ['src/a.ts', 'src/b.ts', 'src/gerado/x.ts']);
+    fs.appendFileSync(path.join(project.root, '.graphifyignore'), 'src/gerado/\n');
+    assert.deepEqual(listSourceFiles(project.root, ['src']), ['src/a.ts', 'src/b.ts']);
+  } finally {
+    project.cleanup();
+  }
+});
+
+test('padrões do .graphifyignore: diretório em qualquer profundidade, caminho ancorado e extensão', () => {
+  const patterns = ['coverage/', 'docs/audits/', '*.log', 'raw'];
+  assert.equal(isGraphIgnored('src/coverage/relatorio.ts', patterns), true);
+  assert.equal(isGraphIgnored('docs/audits/x.ts', patterns), true);
+  assert.equal(isGraphIgnored('scripts/saida.log', patterns), true);
+  assert.equal(isGraphIgnored('raw/base.sql', patterns), true);
+  // `coverage/` casa diretório: um arquivo com esse nome continua indexado.
+  assert.equal(isGraphIgnored('src/coverage', patterns), false);
+  // Padrão com barra é ancorado na raiz, como no .gitignore.
+  assert.equal(isGraphIgnored('src/docs/audits/x.ts', patterns), false);
+  assert.equal(isGraphIgnored('src/a.ts', patterns), false);
+});
+
+test('.graphifyignore recusa padrão que não seria aplicado em vez de ignorá-lo em silêncio', () => {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'graphify-ignore-'));
+  try {
+    fs.writeFileSync(path.join(directory, '.graphifyignore'), '# comentario\nsrc/**/gerado\n');
+    assert.throws(() => loadGraphIgnorePatterns(directory), /padrão não suportado "src\/\*\*\/gerado"/);
+    fs.writeFileSync(path.join(directory, '.graphifyignore'), 'dist/\n');
+    assert.deepEqual(loadGraphIgnorePatterns(directory), ['dist/']);
+    fs.rmSync(path.join(directory, '.graphifyignore'));
+    assert.deepEqual(loadGraphIgnorePatterns(directory), []);
+  } finally {
+    fs.rmSync(directory, { recursive: true, force: true });
+  }
+});
+
+test('doctor mede a gramática SQL e nao finge saúde quando ela falta (NOVO-GR-02)', () => {
+  const status = reportSqlGrammar();
+  assert.equal(status === 'ok' || status === 'ausente', true);
+  // A sonda e a mesma que o doctor usa: rodar de novo nao muda o veredito.
+  assert.equal(reportSqlGrammar(), status);
 });

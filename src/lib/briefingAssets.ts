@@ -1,5 +1,6 @@
 import { siteSupabase } from './siteSupabase';
 import { runSiteRpc } from './siteRpc';
+import { attachmentOrProposalErrorMessage, SiteRpcError } from './visitorErrors';
 
 export const BRIEFING_ASSET_BUCKET = 'customer-briefing-assets';
 export const MAX_BRIEFING_ASSET_BYTES = 10 * 1024 * 1024;
@@ -70,9 +71,13 @@ async function verifyUploadedAsset(asset: BriefingAsset): Promise<BriefingAsset>
     headers: { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json', Accept: 'application/json' },
     body: JSON.stringify({ assetId: asset.id }),
   });
-  const payload = await response.json().catch(() => ({})) as { verifiedAt?: unknown; message?: unknown };
+  const payload = await response.json().catch(() => ({})) as { verifiedAt?: unknown; error?: unknown; message?: unknown };
   if (!response.ok || typeof payload.verifiedAt !== 'string' || Number.isNaN(Date.parse(payload.verifiedAt))) {
-    throw new Error(typeof payload.message === 'string' ? payload.message : 'Não conseguimos verificar o conteúdo do arquivo.');
+    const code = typeof payload.error === 'string' ? payload.error : undefined;
+    const serverMessage = typeof payload.message === 'string' ? payload.message : 'Não conseguimos verificar o conteúdo do arquivo.';
+    // D29: invalid_briefing_asset e briefing_asset_not_found ganham texto
+    // próprio; os demais códigos mantêm o texto do servidor, já humano.
+    throw new SiteRpcError(code ?? 'briefing_asset_verification_failed', attachmentOrProposalErrorMessage(code, serverMessage));
   }
   return { ...asset, verifiedAt: payload.verifiedAt };
 }
@@ -81,6 +86,16 @@ export async function listMyBriefingAssets(): Promise<BriefingAsset[]> {
   const { data, error } = await runSiteRpc(client().rpc('list_my_briefing_assets'));
   if (error) throw rpcError(error.message);
   return (Array.isArray(data) ? data : []).map(normalizeAsset).filter((asset): asset is BriefingAsset => Boolean(asset));
+}
+
+/**
+ * N-152: o rascunho guarda só ids. Ao retomar, o que ainda existe na conta
+ * continua marcado; o que foi apagado em outra aba sai em silêncio.
+ */
+export async function pruneMyBriefingAssetIds(ids: string[]): Promise<string[]> {
+  if (!ids.length) return [];
+  const atuais = new Set((await listMyBriefingAssets()).map((asset) => asset.id));
+  return ids.filter((id) => atuais.has(id));
 }
 
 export async function uploadMyBriefingAsset(file: File, kind: BriefingAssetKind): Promise<BriefingAsset> {

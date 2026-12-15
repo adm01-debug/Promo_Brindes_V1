@@ -1,5 +1,5 @@
-import { describe, expect, it, vi } from 'vitest';
-import { restoreScrollPosition, type ScrollRestorationAdapter } from './scrollRestoration';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { loadScrollPositions, restoreScrollPosition, saveScrollPositions, type ScrollRestorationAdapter } from './scrollRestoration';
 
 function scenario(initialMax: number) {
   let current = 0;
@@ -62,5 +62,29 @@ describe('restauração de rolagem', () => {
     state.growTo(1_000);
     state.advance();
     expect(state.scrollTo).toHaveBeenCalledTimes(1);
+  });
+
+});
+
+// N-019: a memória de rolagem sobrevive ao recarregar dentro da mesma sessão,
+// para o retorno do navegador cair onde a pessoa estava lendo.
+describe('memória de rolagem da sessão (N-019)', () => {
+  beforeEach(() => window.sessionStorage.clear());
+  afterEach(() => window.sessionStorage.clear());
+
+  it('guarda e devolve as posições conhecidas', () => {
+    saveScrollPositions(new Map([['/catalogo/mochila', 840]]));
+    expect(loadScrollPositions().get('/catalogo/mochila')).toBe(840);
+  });
+
+  it('descarta entradas inválidas sem perder as válidas', () => {
+    window.sessionStorage.setItem('promo:scroll-positions', JSON.stringify({ '/a': 100, '/b': 'x', '/c': -5, '/d': null }));
+    expect([...loadScrollPositions().entries()]).toEqual([['/a', 100]]);
+  });
+
+  it('conteúdo corrompido ou ausente começa vazio', () => {
+    expect(loadScrollPositions().size).toBe(0);
+    window.sessionStorage.setItem('promo:scroll-positions', 'nada');
+    expect(loadScrollPositions().size).toBe(0);
   });
 });

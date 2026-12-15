@@ -1,12 +1,14 @@
-import { getSiteDatabaseConfig } from './_lib/siteDatabase.js';
-import type { ApiRequest, ApiResponse } from './_lib/leadHandler.js';
+import { getSiteDatabaseConfig, responseErrorDetail } from './_lib/siteDatabase.js';
+import type { ApiRequest, ApiResponse } from './_lib/apiTypes.js';
 import { allowedSiteOrigins } from './_lib/siteOrigin.js';
+import { errorClass, logServerError, logServerWarning } from './_lib/observability.js';
+import { UUID_PATTERN } from './_lib/identifiers.js';
+import { missingProposalField, proposalIdFromBody } from './_lib/schemas/customerProposal.js';
 
 const PROPOSAL_BUCKET = 'customer-proposals';
 export const REQUEST_TIMEOUT_MS = 10_000;
 const MAX_PROPOSAL_BODY_BYTES = 4 * 1024;
 const MAX_PROPOSAL_PATH_LENGTH = 500;
-const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 function header(request: ApiRequest, name: string): string {
   const value = request.headers[name] ?? request.headers[name.toLowerCase()];
@@ -17,7 +19,7 @@ function hasAllowedOrigin(request: ApiRequest): boolean {
   return allowedSiteOrigins().has(header(request, 'origin'));
 }
 
-function proposalPayload(request: ApiRequest): { proposalId?: string; error?: 'unsupported_media_type' | 'payload_too_large' | 'invalid_proposal' } {
+function proposalPayload(request: ApiRequest): { proposalId?: string; body?: Record<string, unknown>; error?: 'unsupported_media_type' | 'payload_too_large' | 'invalid_proposal' } {
   if (header(request, 'content-type').split(';', 1)[0]?.trim().toLowerCase() !== 'application/json') return { error: 'unsupported_media_type' };
   let parsed: unknown;
   try {
@@ -28,8 +30,10 @@ function proposalPayload(request: ApiRequest): { proposalId?: string; error?: 'u
   } catch {
     return { error: 'invalid_proposal' };
   }
-  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return { error: 'invalid_proposal' };
-  return { proposalId: String((parsed as { proposalId?: unknown }).proposalId || '') };
+  // E-010: contrato em `api/_lib/schemas/customerProposal.ts` — sem coerção,
+  // `proposalId` precisa ser UUID.
+  const proposalId = proposalIdFromBody(parsed);
+  return { proposalId: proposalId || undefined, body: parsed as Record<string, unknown> };
 }
 
 function hasControlCharacter(value: string): boolean {
@@ -62,6 +66,15 @@ function signedStorageUrl(baseUrl: string, candidate: string): string {
   return url.toString();
 }
 
+// E-060: a chave publicável quando ela está publicada; onde não está (preview e
+// ambiente local) recua para a credencial de serviço e avisa, em vez de derrubar
+// o download da proposta com uma apikey vazia.
+function userApiKey(config: { publishableKey: string | null; serviceCredential: string }): string {
+  if (config.publishableKey) return config.publishableKey;
+  logServerWarning('site_user_call_without_publishable_key', { endpoint: 'customer-proposals' });
+  return config.serviceCredential;
+}
+
 export default async function handler(request: ApiRequest, response: ApiResponse) {
   response.setHeader('Cache-Control', 'no-store');
   response.setHeader('Content-Type', 'application/json; charset=utf-8');
@@ -91,7 +104,14 @@ export default async function handler(request: ApiRequest, response: ApiResponse
   }
   const proposalId = payload.proposalId || '';
   if (!UUID_PATTERN.test(proposalId)) {
-    response.status(400).json({ error: 'invalid_proposal', message: 'Proposta inválida.' });
+    // E-010: quando o cliente manda outro nome de campo (`quoteId`), a resposta
+    // 422 diz qual veio; com `proposalId` presente e inválido, fica a genérica.
+    // O corpo já foi lido em `proposalPayload` — reler `request.body` aqui
+    // reexecuta o getter da Vercel e estoura SyntaxError fora do `try`.
+    const field = missingProposalField(payload.body);
+    response.status(422).json(field
+      ? { error: 'invalid_proposal', field, message: 'Proposta inválida.' }
+      : { error: 'invalid_proposal', message: 'Proposta inválida.' });
     return;
   }
   let timeout: ReturnType<typeof setTimeout> | undefined;
@@ -101,13 +121,23 @@ export default async function handler(request: ApiRequest, response: ApiResponse
     timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
     const rpcResponse = await fetch(`${config.url}/rest/v1/rpc/get_my_proposal_document`, {
       method: 'POST',
-      headers: { apikey: config.serviceCredential, Authorization: authorization, 'Content-Type': 'application/json' },
+      // E-060: get_my_proposal_document e `grant ... to authenticated`; o papel
+      // vem do JWT do titular, e a `apikey` só abre o portão do Supabase.
+      headers: { apikey: userApiKey(config), Authorization: authorization, 'Content-Type': 'application/json' },
       body: JSON.stringify({ p_proposal_id: proposalId }),
       signal: controller.signal,
     });
     const document = await rpcResponse.json().catch(() => null) as { bucket?: string; path?: string } | null;
     if (rpcResponse.status === 401 || rpcResponse.status === 403) {
       response.status(401).json({ error: 'authentication_required', message: 'Sua sessão expirou. Entre novamente.' });
+      return;
+    }
+    // O limite de 30 downloads por 15 minutos (site_private.consume_rate_limit,
+    // chamado por get_my_proposal_document) chega aqui como P0001. Sem este ramo
+    // o estouro virava "Proposta nao encontrada": o cliente concluia que o
+    // documento havia sumido e repetia a tentativa que o fez bater no limite.
+    if (!rpcResponse.ok && responseErrorDetail(document).includes('rate_limit_exceeded')) {
+      response.status(429).json({ error: 'proposal_download_rate_limited', message: 'Muitas tentativas em pouco tempo. Aguarde alguns minutos.' });
       return;
     }
     if (!rpcResponse.ok || document?.bucket !== PROPOSAL_BUCKET || !isSafeProposalPath(document?.path)) {
@@ -128,7 +158,11 @@ export default async function handler(request: ApiRequest, response: ApiResponse
     const signed = await signedResponse.json().catch(() => null) as { signedURL?: string } | null;
     if (!signedResponse.ok || !signed?.signedURL) throw new Error('sign_failed');
     response.status(200).json({ url: signedStorageUrl(config.url, signed.signedURL) });
-  } catch {
+  } catch (error) {
+    // Sem este registro a falha era invisivel: o cliente via "nao conseguimos abrir"
+    // e nao sobrava rastro de qual etapa caiu (credencial ausente, assinatura
+    // recusada pelo storage, tempo esgotado).
+    logServerError('customer_proposal_download_failed', { errorClass: errorClass(error) });
     response.status(503).json({ error: 'proposal_unavailable', message: 'Não conseguimos abrir esta proposta agora.' });
   } finally {
     if (timeout) clearTimeout(timeout);

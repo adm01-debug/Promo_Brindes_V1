@@ -32,3 +32,16 @@ As quatro alternativas antes sem dono passam a ser especificação vigente do pr
 | GR30 | Não instalar hooks Git locais; usar comando explícito e CI. | Hooks ocultam trabalho no computador da pessoa e não são reproduzíveis em todos os clones. O workflow constrói o mapa e bloqueia estado defasado. | `.github/workflows/graphify.yml`; `docs/GRAPHIFY.md` |
 
 GR40 é atendida por um benchmark versionado de dez perguntas estruturais; GR44 por um relatório base/head gerado no workflow de pull request. Ambos são deliberadamente honestos: medem recuperação estrutural, não compreensão humana e nem causalidade.
+
+## Encerramento por consolidação — 01/12/2026
+
+Decisão D22, tomada por delegação escrita do dono (`docs/decisoes/2026-12-01-decisoes-delegadas.md`, PR #330). Espelhada como regra humana em `docs/contexto/regras/manual/encerramento-planos-20261201.md`.
+
+| Plano | Arquivo (não é reescrito) | Estado | Destino do que faltava |
+| --- | --- | --- | --- |
+| Fechamento | `docs/PLANO_FECHAMENTO_100_ETAPAS_20261001.md` | Encerrado por consolidação | Backlog consolidado de 01/12/2026, com os ids de origem preservados |
+| Carnegie | `docs/PLANO_CARNEGIE_UX_100_ETAPAS_20261005.md` | Encerrado por consolidação | Backlog consolidado de 01/12/2026, com os ids de origem preservados |
+
+- **Papéis:** o dono `adm01-debug` decide e aceita; os agentes executam. Nenhum outro dono é atribuído.
+- **Ledger:** nenhum plano novo entra no CSV de 230 linhas e o validador continua só com UX/LK/GR/AC. O CSV não muda com este encerramento.
+- **Janela de observação:** 60 min após cada promoção a produção, consultando `/api/health` a cada 5 min, num workflow separado que só reporta (lote L41), fora do grupo de concorrência `production-release`. Se falhar, marca a run e avisa; **sem rollback automático**.

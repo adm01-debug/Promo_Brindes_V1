@@ -1,35 +1,61 @@
-import { ArrowRight, BellRing, Bookmark, BookmarkCheck, CalendarDays, Clock3, Download, Gift, HeartHandshake, Lightbulb, Search, Share2, Sparkles, Users, X } from 'lucide-react';
+import { ArrowDown, ArrowRight, BellRing, Bookmark, BookmarkCheck, CalendarDays, CalendarPlus, Clock3, Download, Gift, HeartHandshake, Lightbulb, MessageCircle, Search, Share2, Sparkles, Users, X } from 'lucide-react';
 import { type FormEvent, useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { normalizeCampaignYear, supportedCampaignYears } from '../../shared/campaignYears';
 import { Seo } from '../components/Seo';
+import { publicPageMeta } from '../../shared/pageMeta';
 import { useCustomerAuth } from '../context/customerAuth';
 import { trackFunnelEvent } from '../lib/analytics';
-import { occasionCatalogUrl } from '../lib/campaignBrief';
+import { occasionAudienceContext, occasionCatalogUrl } from '../lib/campaignBrief';
 import { useOccasionFavorites } from '../lib/useOccasionFavorites';
 import {
+  agendaYearWarning,
   filterOccasions,
+  leadWeeksWindow,
   monthNames,
   nextOccasion,
   occasionAudienceOptions,
   occasionCalendarFile,
   occasionsForYear,
-  planningDate,
+  planningDeadline,
+  planningStatus,
   prioritizeUpcomingOccasions,
+  saoPauloToday,
+  savedOccasionsCalendarFile,
   toDateKey,
+  whatsappReminderUrl,
   type DatedOccasion,
   type OccasionAudience,
   type OccasionKind,
 } from '../lib/commemorativeDates';
+import { occasionSocialImage } from '../../shared/socialImages.js';
+import { publicSiteOrigin } from '../lib/siteOrigin';
+import { useDialogLayer } from '../lib/dialogLayer';
+import { backdropDismissProps } from '../lib/overlayDismiss';
+import { navLabelFor } from '../lib/navigation';
+import { InternalBreadcrumbs } from '../components/InternalBreadcrumbs';
+import './commemorative.css';
+import { OverlayCloseButton } from '../components/OverlayCloseButton';
 
 type CalendarView = 'list' | 'calendar';
 type ShareState = 'idle' | 'copied' | 'shared' | 'error';
 
 const kindLabels: Record<OccasionKind, string> = { relacionamento: 'Relacionamento', cultura: 'Pessoas & cultura', impacto: 'Causas & impacto', sazonal: 'Sazonal' };
 const audienceLabels: Record<OccasionAudience, string> = { clientes: 'Clientes & parceiros', colaboradores: 'Colaboradores', eventos: 'Eventos & comunidades', comunidade: 'Causas & impacto' };
+// E-100: a grade esconde o cabeçalho abreviado dos dias da semana do leitor de tela;
+// o dia da semana, o dia do mês e o tipo (que na tela é só cor) vão no nome do evento.
+const weekdayNames = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
+
+function occasionAudienceQuery(audiences: string[]): string {
+  const context = occasionAudienceContext(audiences);
+  const params = new URLSearchParams();
+  if (context.audience) params.set('publico', context.audience);
+  if (context.moment) params.set('momento', context.moment);
+  return params.toString() ? `&${params.toString()}` : '';
+}
 
 function utcToday(now = new Date()) {
-  return new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+  return saoPauloToday(now);
 }
 
 function formatDate(date: Date, options: Intl.DateTimeFormatOptions = { day: '2-digit', month: 'long' }) {
@@ -45,24 +71,36 @@ function proximityLabel(date: Date) {
 }
 
 function planningLabel(occasion: DatedOccasion) {
-  const start = planningDate(occasion);
-  const today = utcToday();
-  if (occasion.date < today) return 'Planeje a próxima edição';
-  if (start <= today) return 'Consulte a viabilidade agora';
-  return `Comece até ${formatDate(start)}`;
+  const status = planningStatus(occasion, utcToday());
+  if (status === 'past') return 'Planeje a próxima edição';
+  if (status === 'late') return 'Consulte a viabilidade agora';
+  return `Comece até ${formatDate(planningDeadline(occasion, utcToday()))}`;
 }
 
-function downloadCalendar(occasion: DatedOccasion, planning: boolean) {
-  const pageUrl = `${window.location.origin}/datas-comemorativas?ano=${occasion.date.getUTCFullYear()}&data=${encodeURIComponent(occasion.id)}`;
-  const blob = new Blob([occasionCalendarFile(occasion, pageUrl, planning)], { type: 'text/calendar;charset=utf-8' });
+function downloadIcs(content: string, fileName: string) {
+  const blob = new Blob([content], { type: 'text/calendar;charset=utf-8' });
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement('a');
   anchor.href = url;
-  anchor.download = `${planning ? 'planejar-' : ''}${occasion.id}-${occasion.date.getUTCFullYear()}.ics`;
+  anchor.download = fileName;
   document.body.appendChild(anchor);
   anchor.click();
   anchor.remove();
   URL.revokeObjectURL(url);
+}
+
+function occasionPageUrl(occasion: DatedOccasion) {
+  return `${window.location.origin}/datas-comemorativas?ano=${occasion.date.getUTCFullYear()}&data=${encodeURIComponent(occasion.id)}`;
+}
+
+function downloadCalendar(occasion: DatedOccasion, planning: boolean) {
+  const pageUrl = occasionPageUrl(occasion);
+  downloadIcs(occasionCalendarFile(occasion, pageUrl, planning), `${planning ? 'planejar-' : ''}${occasion.id}-${occasion.date.getUTCFullYear()}.ics`);
+}
+
+/** Z-226: lembrete para a propria pessoa; nunca envio automatico. */
+function openWhatsAppReminder(occasions: DatedOccasion[], pageUrl: string) {
+  window.open(whatsappReminderUrl(occasions, pageUrl), '_blank', 'noopener,noreferrer');
 }
 
 function CalendarGrid({ year, month, occasions, onOpen }: { year: number; month: number; occasions: DatedOccasion[]; onOpen: (occasion: DatedOccasion) => void }) {
@@ -77,7 +115,7 @@ function CalendarGrid({ year, month, occasions, onOpen }: { year: number; month:
   });
 
   return (
-    <div className="dates-calendar" aria-label={`${monthNames[month]} de ${year}`}>
+    <div className="dates-calendar" role="group" aria-label={`${monthNames[month]} de ${year}`}>
       <div className="dates-calendar__weekdays" aria-hidden="true">{['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'].map((day) => <span key={day}>{day}</span>)}</div>
       <div className="dates-calendar__days">
         {Array.from({ length: weeks }, (_, index) => {
@@ -88,7 +126,7 @@ function CalendarGrid({ year, month, occasions, onOpen }: { year: number; month:
           return (
             <div className={`dates-calendar__day ${dateKey === todayKey ? 'is-today' : ''} ${events.length ? 'has-events' : ''}`} key={dateKey}>
               <span className="dates-calendar__number">{day}</span>
-              {events.map((occasion) => <button key={occasion.id} type="button" className={`is-${occasion.kind}`} onClick={() => onOpen(occasion)}>{occasion.name}</button>)}
+              {events.map((occasion) => <button key={occasion.id} type="button" className={`is-${occasion.kind}`} aria-label={`${occasion.name}, ${weekdayNames[index % 7]}, dia ${day}, ${kindLabels[occasion.kind]}`} onClick={() => onOpen(occasion)}>{occasion.name}</button>)}
             </div>
           );
         })}
@@ -102,7 +140,7 @@ function OccasionCard({ occasion, favorite, onFavorite, onOpen }: { occasion: Da
     <article className={`commemorative-card commemorative-card--${occasion.kind}`}>
       <div className="commemorative-card__date"><strong>{String(occasion.date.getUTCDate()).padStart(2, '0')}</strong><span>{(monthNames[occasion.date.getUTCMonth()] || '').slice(0, 3)}</span></div>
       <div className="commemorative-card__content">
-        <div className="commemorative-card__meta"><span>{kindLabels[occasion.kind]}</span><span><Clock3 size={14} /> {planningLabel(occasion)}</span></div>
+        <div className="commemorative-card__meta"><span>{kindLabels[occasion.kind]}</span><span title="Antecedência editorial: prazo e disponibilidade são confirmados na proposta."><Clock3 size={14} /> {planningLabel(occasion)}</span></div>
         <h2>{occasion.name}</h2>
         <p>{occasion.description}</p>
         <blockquote>“{occasion.concept}”</blockquote>
@@ -116,14 +154,16 @@ function OccasionCard({ occasion, favorite, onFavorite, onOpen }: { occasion: Da
 }
 
 export default function CommemorativeDatesPage() {
+  const location = useLocation();
   const auth = useCustomerAuth();
   const now = new Date();
-  // Chave estável de granularidade diária: prioritizeUpcomingOccasions e
-  // nextOccasion truncam `now` para o dia internamente, então esta chave capta
-  // exatamente a precisão de que precisam, sem recalcular a cada render (now
-  // é um objeto novo sempre) nem ficar presa por até um ano (currentYear sozinho
-  // não refletiria a virada do dia).
-  const today = now.toDateString();
+  // Chave estável de granularidade diária no MESMO fuso que prioritizeUpcomingOccasions,
+  // nextOccasion e proximityLabel usam (dia de São Paulo, E-190). Com o dia do
+  // dispositivo a chave podia não virar junto e o hero mostrava uma data já
+  // passada como "próxima" com o rótulo "Data realizada neste ano".
+  const today = saoPauloToday(now).toISOString().slice(0, 10);
+  // Z-227 (Q11): dezembro sem a agenda do ano seguinte aparece como aviso.
+  const agendaNotice = agendaYearWarning(now);
   const availableYears = supportedCampaignYears(now);
   const currentYear = availableYears[0];
   const [params, setParams] = useSearchParams();
@@ -143,7 +183,7 @@ export default function CommemorativeDatesPage() {
 
   const allOccasions = useMemo(() => occasionsForYear(year), [year]);
   const results = useMemo(() => filterOccasions(allOccasions, { month, audience, query }), [allOccasions, audience, month, query]);
-  // today (toDateString) é a chave estável derivada de `now` na granularidade
+  // today (dia de São Paulo) é a chave estável derivada de `now` na granularidade
   // que prioritizeUpcomingOccasions/nextOccasion realmente usam (dia). `now` é
   // um Date novo a cada render; incluí-lo aqui anularia a memoização por
   // completo, recalculando em toda renderização.
@@ -173,36 +213,16 @@ export default function CommemorativeDatesPage() {
     return () => window.clearTimeout(timeout);
   }, [lastRemovedFavorite]);
 
-  useEffect(() => {
-    if (!selected) return;
-    const priorOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    closeRef.current?.focus();
-    function handleKeyboard(event: KeyboardEvent) {
-      if (event.key === 'Escape') closeDetail();
-      if (event.key !== 'Tab') return;
-      const focusable = Array.from(panelRef.current?.querySelectorAll<HTMLElement>('a[href], button:not([disabled])') || []);
-      if (!focusable.length) return;
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (!first || !last) return;
-      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
-      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
-    }
-    window.addEventListener('keydown', handleKeyboard);
-    return () => {
-      document.body.style.overflow = priorOverflow;
-      window.removeEventListener('keydown', handleKeyboard);
-      returnFocusRef.current?.focus();
-    };
-  // closeDetail é recriada a cada render, mas só limpa o parâmetro `data` da
-  // URL — não lê nem captura `selected`, então é seguro chamá-la via closure
-  // sem incluí-la aqui. O corpo do efeito só verifica a presença de `selected`
-  // (guard no início); nunca lê seu conteúdo, então o id já é suficiente para
-  // saber quando reabrir o painel — incluir o objeto inteiro dispararia o
-  // efeito por qualquer mudança de referência, não só por troca de ocasião.
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selected?.id]);
+  // N-032: papel de diálogo, escape, armadilha e devolução de foco vêm do hook
+  // único; o corpo do efeito só depende da ocasião aberta.
+  useDialogLayer({
+    open: Boolean(selected),
+    layerRef: panelRef,
+    onEscape: closeDetail,
+    focusOnOpen: () => closeRef.current?.focus(),
+    focusable: 'a[href], button:not([disabled])',
+    onClosedFocus: () => returnFocusRef.current?.focus(),
+  });
 
   function updateParams(updates: Record<string, string | number | null>, replace = true) {
     const nextParams = new URLSearchParams(params);
@@ -271,25 +291,28 @@ export default function CommemorativeDatesPage() {
   const jsonLd = useMemo(() => ({
     '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Agenda de conexões — datas comemorativas',
     description: 'Calendário editorial de datas comemorativas para campanhas de brindes corporativos.',
-    mainEntity: { '@type': 'ItemList', itemListElement: allOccasions.map((occasion, index) => ({ '@type': 'ListItem', position: index + 1, name: occasion.name, url: `https://promo-brindes-v1.vercel.app/datas-comemorativas?ano=${year}&data=${occasion.id}` })) },
+    mainEntity: { '@type': 'ItemList', itemListElement: allOccasions.map((occasion, index) => ({ '@type': 'ListItem', position: index + 1, name: occasion.name, url: `${publicSiteOrigin()}/datas-comemorativas?ano=${year}&data=${occasion.id}` })) },
   }), [allOccasions, year]);
 
   return (
     <>
       <Seo
-        title={selected ? `${selected.name} ${year}` : 'Datas comemorativas para campanhas'}
-        description={selected?.description || 'Planeje campanhas de brindes por data, público e objetivo. Explore ideias, salve ocasiões e comece seu briefing com antecedência.'}
-        path={selected ? `/datas-comemorativas?ano=${year}&data=${encodeURIComponent(selected.id)}` : '/datas-comemorativas'}
+        title={selected ? `${selected.name} ${year}` : publicPageMeta.datas.title}
+        description={selected?.description || publicPageMeta.datas.description}
+        // E-138: o canonical da data consolida no ano corrente, o único publicado no sitemap.
+        path={selected ? `/datas-comemorativas?ano=${currentYear}&data=${encodeURIComponent(selected.id)}` : '/datas-comemorativas'}
+        image={selected ? occasionSocialImage(selected.id) : undefined}
         jsonLd={jsonLd}
       />
 
-      <header className="dates-hero">
+      <div className="container"><InternalBreadcrumbs steps={[{ label: "Datas comemorativas" }]} /></div>
+      <div className="dates-hero" role="group" aria-label="Resumo do radar de datas">
         <div className="container dates-hero__grid">
           <div className="dates-hero__copy">
-            <span className="section-kicker">Agenda de conexões · {currentYear}/{currentYear + 1}</span>
+            <span className="section-kicker">{navLabelFor('/datas-comemorativas')} · {currentYear}/{currentYear + 1}</span>
             <h1>Marque a data.<br /><em>Deixe sua marca.</em></h1>
             <p>Um calendário para transformar ocasiões em histórias, presentes em vínculos e briefings em campanhas que as pessoas lembram.</p>
-            <a className="button button--green button--large" href="#agenda">Explorar oportunidades <ArrowRight size={19} /></a>
+            <a className="button button--green button--large button--scroll" href="#agenda">Explorar oportunidades <ArrowDown size={19} aria-hidden="true" /></a>
           </div>
           <div className="dates-hero__calendar" aria-hidden="true">
             <span className="dates-hero__pin dates-hero__pin--one" /><span className="dates-hero__pin dates-hero__pin--two" />
@@ -302,11 +325,12 @@ export default function CommemorativeDatesPage() {
           <div><span>PRÓXIMA NO RADAR</span><strong>{next.name}</strong><small>{formatDate(next.date, { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' })} · {proximityLabel(next.date)}</small></div>
           <button type="button" onClick={() => openDetail(next)}>Abrir oportunidade <ArrowRight size={18} /></button>
         </div>
-      </header>
+      </div>
 
       <section className="dates-planner section" id="agenda" aria-labelledby="dates-planner-title">
         <div className="container">
           <div className="dates-planner__heading"><div><span className="section-kicker">Seu ano, com intenção</span><h2 id="dates-planner-title">Encontre a ocasião certa para cada conexão.</h2></div><p>Filtre pelo público, abra as ideias e salve o que merece entrar no calendário do seu time.</p></div>
+          {agendaNotice && <p className="dates-planner__year-warning" role="status">{agendaNotice}</p>}
 
           <div className="dates-toolbar">
             <form role="search" onSubmit={submitSearch} className="dates-search">
@@ -319,7 +343,7 @@ export default function CommemorativeDatesPage() {
 
           <div className="dates-audiences" role="group" aria-label="Filtrar por público">{occasionAudienceOptions.map((option) => { const active = option.id === (audience || 'todos'); return <button key={option.id} type="button" aria-pressed={active} className={active ? 'is-active' : ''} onClick={() => { updateParams({ publico: option.id === 'todos' ? null : option.id }); trackFunnelEvent('occasion_filtered', { has_query: Boolean(query), audience: option.id, month: month === null ? 0 : month + 1, result_count: filterOccasions(allOccasions, { month, audience: option.id === 'todos' ? null : option.id, query }).length }); }}>{option.label}</button>; })}</div>
 
-          <div className="dates-months" aria-label="Meses do ano"><button type="button" aria-pressed={month === null} className={month === null ? 'is-active' : ''} onClick={() => updateParams({ mes: null, visualizacao: view === 'calendar' ? null : params.get('visualizacao') })}><span>ANO</span><strong>{allOccasions.length}</strong></button>{monthNames.map((name, index) => <button type="button" key={name} aria-pressed={month === index} className={month === index ? 'is-active' : ''} onClick={() => updateParams({ mes: index + 1 })}><span>{name.slice(0, 3)}</span><strong>{monthCounts[index]}</strong></button>)}</div>
+          <div className="dates-months" role="group" aria-label="Meses do ano"><button type="button" aria-pressed={month === null} className={month === null ? 'is-active' : ''} onClick={() => updateParams({ mes: null, visualizacao: view === 'calendar' ? null : params.get('visualizacao') })}><span>ANO</span><strong>{allOccasions.length}</strong></button>{monthNames.map((name, index) => <button type="button" key={name} aria-pressed={month === index} className={month === index ? 'is-active' : ''} onClick={() => updateParams({ mes: index + 1 })}><span>{name.slice(0, 3)}</span><strong>{monthCounts[index]}</strong></button>)}</div>
 
           <div className="dates-results-meta" aria-live="polite"><p><strong>{results.length}</strong> {results.length === 1 ? 'oportunidade encontrada' : 'oportunidades encontradas'}{month !== null ? ` em ${monthNames[month]}` : ` em ${year}`}</p>{(query || audience || month !== null) && <button type="button" onClick={() => { setSearch(''); setParams({ ano: String(year) }, { replace: true }); }}>Limpar filtros</button>}</div>
 
@@ -329,11 +353,11 @@ export default function CommemorativeDatesPage() {
 
       <section className="saved-dates section" aria-labelledby="saved-dates-title">
         <div className="container saved-dates__grid">
-          <div><span className="section-kicker">Seu shortlist</span><h2 id="saved-dates-title">Minhas datas</h2><p>{auth.user ? 'Guarde oportunidades para revisar com seu time. Elas acompanham sua conta.' : <>Guarde oportunidades para revisar com seu time. Elas ficam salvas neste dispositivo. <Link to="/entrar">Entre para sincronizar.</Link></>}</p></div>
+          <div><span className="section-kicker">Seu shortlist</span><h2 id="saved-dates-title">Minhas datas</h2><p>{auth.user ? 'Guarde oportunidades para revisar com seu time. Elas acompanham sua conta.' : <>Guarde oportunidades para revisar com seu time. Elas ficam salvas neste dispositivo. <Link to={`/entrar?next=${encodeURIComponent(`${location.pathname}${location.search}`)}`}>Entre para sincronizar.</Link></>}</p></div>
           <div className="saved-dates__content">
             {storageMessage && <p className="saved-dates__error" role="alert">{storageMessage}</p>}
-            {lastRemovedFavorite && <div className="saved-dates__undo" role="status"><span>{lastRemovedFavorite.name} removida.</span><button type="button" onClick={restoreLastFavorite}>Desfazer</button><button type="button" aria-label="Fechar aviso" onClick={() => setLastRemovedFavorite(null)}><X size={15} /></button></div>}
-            {favoriteOccasions.length ? <ul>{favoriteOccasions.map((occasion) => <li key={occasion.id}><button type="button" onClick={() => openDetail(occasion)}><span>{formatDate(occasion.date, { day: '2-digit', month: 'short' })}</span><strong>{occasion.name}</strong><ArrowRight size={17} /></button><button type="button" aria-label={`Remover ${occasion.name} de Minhas datas`} onClick={() => toggleFavorite(occasion)}><X size={16} /></button></li>)}</ul> : <div className="saved-dates__empty"><Bookmark size={27} /><p>Use “Salvar” nas ocasiões que merecem entrar no seu radar.</p></div>}
+            {lastRemovedFavorite && <div className="saved-dates__undo" role="status"><span>{lastRemovedFavorite.name} removida.</span><button type="button" onClick={restoreLastFavorite}>Desfazer</button><OverlayCloseButton size={15} aria-label="Fechar aviso" onClick={() => setLastRemovedFavorite(null)} /></div>}
+            {favoriteOccasions.length ? <><ul>{favoriteOccasions.map((occasion) => <li key={occasion.id}><button type="button" onClick={() => openDetail(occasion)}><span>{formatDate(occasion.date, { day: '2-digit', month: 'short' })}</span><strong>{occasion.name}</strong><ArrowRight size={17} /></button><button type="button" aria-label={`Remover ${occasion.name} de Minhas datas`} onClick={() => toggleFavorite(occasion)}><X size={16} /></button></li>)}</ul><div className="saved-dates__bulk"><p>Leve o radar inteiro: baixe as datas salvas em um só arquivo ou receba o lembrete no seu WhatsApp.</p><button type="button" onClick={() => downloadIcs(savedOccasionsCalendarFile(favoriteOccasions, `${window.location.origin}/datas-comemorativas?ano=${year}`), `minhas-datas-${year}.ics`)}><CalendarPlus /> Baixar todas (.ics)</button><button type="button" onClick={() => openWhatsAppReminder(favoriteOccasions, `${window.location.origin}/datas-comemorativas?ano=${year}`)}><MessageCircle /> Receber no WhatsApp</button></div></> : <div className="saved-dates__empty"><Bookmark size={27} /><p>Use “Salvar” nas ocasiões que merecem entrar no seu radar.</p></div>}
           </div>
         </div>
       </section>
@@ -344,7 +368,7 @@ export default function CommemorativeDatesPage() {
 
       <aside className="dates-sources"><div className="container"><Sparkles size={18} /><p>Curadoria editorial baseada em calendários de referência do <a href="https://cliente.sebraees.com.br/calendario-promocional" target="_blank" rel="noreferrer">Sebrae</a> e de observâncias da <a href="https://www.un.org/en/observances/list-days-weeks" target="_blank" rel="noreferrer">ONU</a>. Datas sazonais próprias estão identificadas pelo contexto.</p></div></aside>
 
-      {selected && <div className="occasion-detail-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) closeDetail(); }}><section ref={panelRef} className={`occasion-detail occasion-detail--${selected.kind}`} role="dialog" aria-modal="true" aria-labelledby="occasion-detail-title" aria-describedby="occasion-detail-description"><button ref={closeRef} type="button" className="occasion-detail__close" onClick={closeDetail} aria-label="Fechar detalhes"><X /></button><div className="occasion-detail__header"><div className="occasion-detail__date"><strong>{String(selected.date.getUTCDate()).padStart(2, '0')}</strong><span>{monthNames[selected.date.getUTCMonth()]}</span></div><div><span>{kindLabels[selected.kind]} · {selected.date.getUTCFullYear()}</span><h2 id="occasion-detail-title">{selected.name}</h2><p id="occasion-detail-description">{selected.description}</p></div></div><blockquote>“{selected.concept}”</blockquote><div className="occasion-detail__planning"><BellRing /><div><strong>{planningLabel(selected)}</strong><span>Janela sugerida: {selected.leadWeeks[0]} a {selected.leadWeeks[1]} semanas antes.</span></div></div><div className="occasion-detail__audiences"><span>Boa conexão para</span><ul>{selected.audiences.map((item) => <li key={item}>{audienceLabels[item]}</li>)}</ul></div><div className="occasion-detail__ideas"><span>POR ONDE COMEÇAR</span>{selected.ideas.map((item) => <article key={item.label}><Gift /><div><h3>{item.label}</h3><p>{item.reason}</p><Link to={occasionCatalogUrl({ id: selected.id, name: selected.name, date: toDateKey(selected.date) }, item.query)} onClick={() => trackFunnelEvent('occasion_catalog_opened', { occasion_id: selected.id, idea: item.query })}>Explorar no catálogo <ArrowRight size={16} /></Link></div></article>)}</div><div className="occasion-detail__actions"><button type="button" onClick={() => toggleFavorite(selected)} className={favorites.has(selected.id) ? 'is-active' : ''}>{favorites.has(selected.id) ? <BookmarkCheck /> : <Bookmark />}{favorites.has(selected.id) ? 'Data salva' : 'Salvar data'}</button><button type="button" onClick={() => void shareOccasion(selected)}>{shareState === 'copied' || shareState === 'shared' ? <span aria-hidden="true">✓</span> : <Share2 />}{shareState === 'copied' ? 'Link copiado' : shareState === 'shared' ? 'Compartilhado' : shareState === 'error' ? 'Tente novamente' : 'Compartilhar'}</button></div><div className="occasion-detail__calendar-actions"><button type="button" onClick={() => exportOccasion(selected, false)}><CalendarDays /> Adicionar a data à agenda</button><button type="button" onClick={() => exportOccasion(selected, true)}><Download /> Lembrar quando começar</button></div>{selected.source && <a className="occasion-detail__source" href={selected.source.href} target="_blank" rel="noreferrer">Fonte da data: {selected.source.label}</a>}</section></div>}
+      {selected && <div className="occasion-detail-backdrop" role="presentation" {...backdropDismissProps(closeDetail)}><section ref={panelRef} className={`occasion-detail occasion-detail--${selected.kind}`} role="dialog" aria-modal="true" aria-labelledby="occasion-detail-title" aria-describedby="occasion-detail-description"><OverlayCloseButton ref={closeRef} className="occasion-detail__close" onClick={closeDetail} aria-label="Fechar detalhes" /><div className="occasion-detail__header"><div className="occasion-detail__date"><strong>{String(selected.date.getUTCDate()).padStart(2, '0')}</strong><span>{monthNames[selected.date.getUTCMonth()]}</span></div><div><span>{kindLabels[selected.kind]} · {selected.date.getUTCFullYear()}</span><h2 id="occasion-detail-title">{selected.name}</h2><p id="occasion-detail-description">{selected.description}</p></div></div><blockquote>“{selected.concept}”</blockquote><div className="occasion-detail__planning"><BellRing /><div><strong>{planningLabel(selected)}</strong><span>Janela sugerida: {leadWeeksWindow(selected)} antes. Orientação de planejamento — prazo, personalização e disponibilidade são confirmados na proposta.</span></div></div><div className="occasion-detail__audiences"><span>Boa conexão para</span><ul>{selected.audiences.map((item) => <li key={item}>{audienceLabels[item]}</li>)}</ul></div><div className="occasion-detail__ideas"><span>POR ONDE COMEÇAR</span>{selected.ideas.map((item) => <article key={item.label}><Gift /><div><h3>{item.label}</h3><p>{item.reason}</p><Link to={occasionCatalogUrl({ id: selected.id, name: selected.name, date: toDateKey(selected.date) }, item.query) + occasionAudienceQuery(selected.audiences)} onClick={() => trackFunnelEvent('occasion_catalog_opened', { occasion_id: selected.id, idea: item.query })}>Explorar no catálogo <ArrowRight size={16} /></Link></div></article>)}</div><div className="occasion-detail__actions"><button type="button" onClick={() => toggleFavorite(selected)} className={favorites.has(selected.id) ? 'is-active' : ''}>{favorites.has(selected.id) ? <BookmarkCheck /> : <Bookmark />}{favorites.has(selected.id) ? 'Data salva' : 'Salvar data'}</button><button type="button" onClick={() => void shareOccasion(selected)}>{shareState === 'copied' || shareState === 'shared' ? <span aria-hidden="true">✓</span> : <Share2 />}{shareState === 'copied' ? 'Link copiado' : shareState === 'shared' ? 'Compartilhado' : shareState === 'error' ? 'Tente novamente' : 'Compartilhar'}</button></div><div className="occasion-detail__calendar-actions"><button type="button" onClick={() => exportOccasion(selected, false)}><CalendarDays /> Adicionar a data à agenda</button><button type="button" onClick={() => exportOccasion(selected, true)}><Download /> Lembrar quando começar</button><button type="button" onClick={() => openWhatsAppReminder([selected], occasionPageUrl(selected))}><MessageCircle /> Me lembrar no WhatsApp</button></div>{selected.source && <a className="occasion-detail__source" href={selected.source.href} target="_blank" rel="noreferrer">Fonte da data: {selected.source.label}</a>}</section></div>}
     </>
   );
 }

@@ -1,0 +1,664 @@
+/* Z-189: leitor público da revista. Papel claro de propósito: a revista é uma
+   peça de vitrine e o print/PDF sai igual ao que se vê na tela. */
+.magazine-reader {
+  --magazine-ink: #14110f;
+  --magazine-muted: #6b5f57;
+  --magazine-paper: #fbf8f3;
+  --magazine-rule: #ded5c8;
+  --magazine-accent: #8a3b12;
+  background: var(--magazine-paper);
+  color: var(--magazine-ink);
+  min-height: 100dvh;
+  zoom: var(--magazine-zoom, 1);
+}
+
+.magazine-reader__zoom {
+  display: inline-flex;
+  gap: 0.3rem;
+}
+
+.magazine-reader__bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem clamp(0.75rem, 3vw, 2rem);
+  background: color-mix(in srgb, var(--magazine-paper) 92%, #fff);
+  border-bottom: 1px solid var(--magazine-rule);
+}
+
+.magazine-reader__identity {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.magazine-reader__eyebrow {
+  margin: 0;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--magazine-muted);
+}
+
+.magazine-reader__title {
+  margin: 0;
+  font-family: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  font-size: clamp(1rem, 2.4vw, 1.25rem);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.magazine-reader__actions {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.magazine-reader__button {
+  font: inherit;
+  font-size: 0.82rem;
+  padding: 0.42rem 0.7rem;
+  border: 1px solid var(--magazine-rule);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--magazine-ink);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.magazine-reader__button:hover {
+  border-color: var(--magazine-accent);
+  color: var(--magazine-accent);
+}
+
+.magazine-reader__button:focus-visible,
+.magazine-sheet__favorite:focus-visible {
+  outline: 2px solid var(--magazine-accent);
+  outline-offset: 2px;
+}
+
+.magazine-reader__feedback {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--magazine-accent);
+}
+
+.magazine-reader__track {
+  scroll-snap-type: y mandatory;
+  overflow-y: auto;
+  height: calc(100dvh - 3.4rem);
+  scroll-behavior: smooth;
+}
+
+.magazine-reader__nav {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  background: color-mix(in srgb, var(--magazine-paper) 94%, #fff);
+  border-top: 1px solid var(--magazine-rule);
+}
+
+.magazine-reader__counter {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.82rem;
+  color: var(--magazine-muted);
+}
+
+/* Z-194/T07: canal discreto para quem recebe a revista e reconhece uma marca alheia. */
+.magazine-reader__report {
+  margin: 0;
+  padding: 0 0.5rem 1rem;
+  text-align: center;
+  font-size: 0.72rem;
+  color: var(--magazine-muted);
+}
+
+.magazine-reader__report a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.magazine-reader__report a:hover,
+.magazine-reader__report a:focus-visible {
+  color: var(--magazine-accent);
+}
+
+.magazine-reader__state {
+  padding: clamp(2rem, 8vw, 5rem) clamp(1rem, 5vw, 3rem);
+  max-width: 46rem;
+  margin: 0 auto;
+}
+
+.magazine-reader__state h1 {
+  font-family: 'DM Serif Display', Georgia, serif;
+  margin-top: 0;
+}
+
+.magazine-reader__skeleton {
+  display: grid;
+  gap: 0.75rem;
+  padding: 2rem;
+}
+
+.magazine-reader__skeleton span {
+  display: block;
+  height: 1.1rem;
+  border-radius: 0.4rem;
+  background: linear-gradient(90deg, #ece4d8, #f6f0e7, #ece4d8);
+  background-size: 200% 100%;
+  animation: magazine-skeleton 1.4s ease-in-out infinite;
+}
+
+.magazine-reader__skeleton span:first-child {
+  height: 2.6rem;
+  width: 60%;
+}
+
+@keyframes magazine-skeleton {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .magazine-reader__track { scroll-behavior: auto; }
+  .magazine-reader__skeleton span { animation: none; }
+}
+
+.magazine-sheet {
+  position: relative;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  box-sizing: border-box;
+  min-height: calc(100dvh - 3.4rem);
+  padding: clamp(1.2rem, 4vw, 3rem);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.8rem, 2vw, 1.4rem);
+  border-bottom: 1px solid var(--magazine-rule);
+  background: var(--magazine-paper);
+}
+
+.magazine-sheet__masthead {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin: auto 0;
+}
+
+.magazine-sheet__brand {
+  margin: 0;
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--magazine-muted);
+}
+
+/* Z-194: logo do titular na capa do link, só presente com consentimento. */
+.magazine-sheet__logo {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(12rem, 40%);
+  max-height: 3.4rem;
+  object-fit: contain;
+}
+
+.magazine-sheet__title {
+  margin: 0;
+  font-family: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  font-size: clamp(2.2rem, 9vw, 4.4rem);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+
+.magazine-sheet__subject {
+  margin: 0;
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: clamp(1.1rem, 3.4vw, 1.6rem);
+  font-style: italic;
+  color: var(--magazine-accent);
+}
+
+.magazine-sheet__portrait,
+.magazine-sheet__notice {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--magazine-muted);
+}
+
+.magazine-sheet__notice {
+  color: var(--magazine-accent);
+}
+
+.magazine-sheet__section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: auto 0;
+}
+
+.magazine-sheet__section-title {
+  margin: 0;
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: clamp(1.8rem, 7vw, 3.2rem);
+}
+
+.magazine-sheet__folio {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px solid var(--magazine-rule);
+  padding-bottom: 0.4rem;
+}
+
+.magazine-sheet__count {
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--magazine-muted);
+}
+
+.magazine-sheet__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: clamp(0.8rem, 2.4vw, 1.6rem);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  flex: 1;
+}
+
+.magazine-sheet--editorial .magazine-sheet__grid {
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  grid-auto-rows: minmax(0, 1fr);
+}
+
+.magazine-sheet--editorial .magazine-card--hero {
+  grid-row: span 4;
+}
+
+.magazine-sheet--grade .magazine-sheet__grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.magazine-sheet--conjunto .magazine-sheet__grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.magazine-sheet--corporativo .magazine-sheet__grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.2rem, 4vw, 2.6rem);
+}
+
+.magazine-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.magazine-card__media {
+  margin: 0;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 0.6rem;
+  background: #f1ebe2;
+  display: grid;
+  place-items: center;
+}
+
+.magazine-sheet--editorial .magazine-card--hero .magazine-card__media {
+  aspect-ratio: 4 / 5;
+}
+
+.magazine-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.magazine-card__placeholder {
+  display: block;
+  width: 40%;
+  height: 40%;
+  border-radius: 50%;
+  background: #e6ddd0;
+}
+
+.magazine-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.magazine-card__name {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.2;
+}
+
+.magazine-sheet--editorial .magazine-card--hero .magazine-card__name {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: clamp(1.1rem, 3.2vw, 1.7rem);
+}
+
+.magazine-card__kit,
+.magazine-card__color,
+.magazine-card__meta {
+  margin: 0;
+  font-size: 0.76rem;
+  color: var(--magazine-muted);
+}
+
+.magazine-card__kit {
+  color: var(--magazine-accent);
+}
+
+.magazine-sheet__closing {
+  margin: auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  align-items: flex-start;
+}
+
+/* Z-190: capa com o cliente e ultima pagina com o que ele aprova. */
+.magazine-sheet__exclusive {
+  margin: 0.2rem 0 0;
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--magazine-accent);
+}
+
+.magazine-sheet__closing-title {
+  margin: 0;
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: clamp(1.4rem, 5vw, 2.2rem);
+  line-height: 1.1;
+}
+
+.magazine-sheet__approval {
+  display: grid;
+  gap: 0.45rem;
+  width: 100%;
+  margin: 0;
+  padding: 0.8rem 0;
+  border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+}
+
+.magazine-sheet__approval > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.magazine-sheet__approval dt {
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--magazine-muted);
+}
+
+.magazine-sheet__approval dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+}
+
+.magazine-sheet__closing-text {
+  margin: 0;
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: clamp(1.1rem, 3.6vw, 1.6rem);
+  line-height: 1.2;
+}
+
+.magazine-sheet__cta,
+.magazine-sheet__back {
+  font-size: 0.9rem;
+}
+
+.magazine-sheet__cta {
+  display: inline-block;
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  background: var(--magazine-accent);
+  color: #fff;
+  text-decoration: none;
+}
+
+.magazine-sheet__back {
+  color: var(--magazine-muted);
+}
+
+.magazine-sheet__favorite {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 1px solid var(--magazine-rule);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--magazine-accent);
+  cursor: pointer;
+}
+
+@media (max-width: 40rem) {
+  .magazine-sheet__grid,
+  .magazine-sheet--grade .magazine-sheet__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .magazine-sheet--editorial .magazine-sheet__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .magazine-sheet--editorial .magazine-card--hero {
+    grid-row: auto;
+  }
+}
+
+.magazine-print__bar {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 0.8rem clamp(0.75rem, 3vw, 2rem);
+  border-bottom: 1px solid var(--magazine-rule);
+  background: #fff;
+}
+
+.magazine-print__sheets {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 1.2rem;
+}
+
+.magazine-print .magazine-sheet {
+  width: min(100%, 21cm);
+  min-height: 27.7cm;
+  border: 1px solid var(--magazine-rule);
+  border-radius: 0.2rem;
+  box-shadow: 0 0.4rem 1.4rem rgb(20 17 15 / 12%);
+  page-break-after: always;
+  break-after: page;
+}
+
+@media print {
+  .magazine-print__bar,
+  .magazine-sheet__favorite {
+    display: none !important;
+  }
+
+  .magazine-print__sheets {
+    padding: 0;
+    gap: 0;
+  }
+
+  .magazine-print .magazine-sheet {
+    width: 100%;
+    min-height: auto;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+/* Z-193: previa dos quatro modelos na gaveta da selecao. A folha real e
+   desenhada dentro do cartao e reduzida por escala, entao a miniatura nunca
+   diverge do modelo que abre no leitor. */
+.magazine-model-preview {
+  display: grid;
+  gap: 0.85rem;
+  padding: 0.9rem 0 0;
+  border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+}
+
+.magazine-model-preview__intro {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  opacity: 0.82;
+}
+
+.magazine-model-preview__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.magazine-model-card {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.35rem;
+  border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+  border-radius: 0.6rem;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.magazine-model-card[aria-pressed='true'] {
+  border-color: currentColor;
+  box-shadow: 0 0 0 1px currentColor inset;
+}
+
+.magazine-model-card__sheet {
+  display: block;
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 0.35rem;
+  background: #fffdf8;
+  pointer-events: none;
+}
+
+.magazine-model-card__sheet > .magazine-sheet {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 420px;
+  height: 560px;
+  min-height: 0;
+  padding: 1.6rem;
+  overflow: hidden;
+  transform: scale(0.29);
+  transform-origin: top left;
+}
+
+.magazine-model-card__sheet .magazine-sheet__item img {
+  max-height: 96px;
+}
+
+.magazine-model-card__label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+@media (min-width: 30rem) {
+  .magazine-model-preview__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .magazine-model-card__sheet > .magazine-sheet {
+    transform: scale(0.22);
+  }
+}
+/* Z-193: ajuste de ordem e de itens ocultos antes de gerar o link da revista. */
+.magazine-tuning {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.magazine-tuning__hint {
+  margin: 0;
+  color: var(--ink-soft, #5b5b5b);
+  font-size: 0.86rem;
+  line-height: 1.4;
+}
+
+.magazine-tuning__list {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.magazine-tuning__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  border: 1px solid var(--line, #e2e2e2);
+  border-radius: 10px;
+  background: var(--surface, #fff);
+}
+
+.magazine-tuning__row--hidden {
+  border-style: dashed;
+  opacity: 0.72;
+}
+
+.magazine-tuning__name {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.magazine-tuning__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}

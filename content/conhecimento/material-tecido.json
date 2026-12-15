@@ -1,0 +1,15 @@
+{
+  "id": "material-tecido",
+  "tipo": "material",
+  "nome": "Têxtil",
+  "resumo": "Camiseta, moletom e boné pedem bordado ou serigrafia; gravação a laser não serve no tecido.",
+  "aplicacoes": [
+    "Camiseta",
+    "Moletom",
+    "Boné"
+  ],
+  "fonte": {
+    "tipo": "catalogo",
+    "referencia": "campo materials do catalogo"
+  }
+}

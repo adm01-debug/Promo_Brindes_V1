@@ -1,0 +1,102 @@
+.idea-landing-hero { padding-block: clamp(80px, 12vw, 160px); color: var(--white); background: var(--ink); }
+.idea-landing-hero h1 { max-width: 1050px; margin: 20px 0; font-size: clamp(3.5rem, 8vw, 9rem); letter-spacing: -.09em; line-height: .8; }
+.idea-landing-hero p { max-width: 700px; margin: 0; color: #e4e2db; font-size: 1.03rem; line-height: 1.7; }
+.idea-landing-intro { background: #f0eee7; }
+.idea-landing-checkpoints { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.idea-landing-checkpoints article { min-height: 220px; padding: 24px; border: 1.5px solid var(--ink); border-radius: 18px; background: var(--white); }
+.idea-landing-checkpoints span { color: var(--blue); font-size: .67rem; font-weight: 900; letter-spacing: .1em; }
+.idea-landing-checkpoints h2 { margin: 37px 0 9px; font-size: 1.42rem; letter-spacing: -.045em; }
+.idea-landing-checkpoints p { margin: 0; color: var(--muted); font-size: .8rem; line-height: 1.58; }
+.idea-landing-next span { color: var(--acid); font-size: .66rem; font-weight: 900; letter-spacing: .1em; }
+.idea-landing-next h2 { max-width: 780px; margin: 8px 0; font-size: clamp(2.1rem, 4vw, 4.5rem); letter-spacing: -.075em; line-height: .89; }
+.idea-landing-next p { max-width: 620px; margin: 0; color: #eeedff; line-height: 1.6; }
+.idea-landing-faq { padding-bottom: 95px; }
+.idea-landing-state { min-height: 560px; display: grid; align-content: center; justify-items: start; gap: 16px; }
+.idea-landing-state h1 { margin: 0; font-size: clamp(3rem, 6vw, 6rem); letter-spacing: -.08em; }
+.idea-landing-state p { max-width: 570px; margin: 0; color: var(--muted); }
+
+/* N-065: índice das ideias. Mesmo vocabulário visual da landing (fundo escuro
+   no herói, cartão com borda de tinta), sem repetir a escala gigante do herói:
+   esta página é porta de entrada, não manifesto. */
+.idea-index-hero { padding-block: clamp(56px, 8vw, 104px); color: var(--white); background: var(--ink); }
+.idea-index-hero h1 { max-width: 900px; margin: 16px 0; font-size: clamp(2.6rem, 6vw, 6rem); letter-spacing: -.08em; line-height: .86; }
+.idea-index-hero p { max-width: 720px; margin: 0; color: #e4e2db; font-size: 1rem; line-height: 1.7; }
+.idea-index__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; margin: 32px 0 0; padding: 0; list-style: none; }
+.idea-index__card { height: 100%; display: flex; flex-direction: column; gap: 10px; padding: 24px; color: var(--ink); background: var(--white); border: 1.5px solid var(--ink); border-radius: 18px; transition: box-shadow 180ms ease, transform 180ms ease; }
+.idea-index__card:hover { box-shadow: 5px 5px 0 var(--ink); transform: translate(-2px, -2px); }
+.idea-index__card > span:first-child { color: var(--blue); font-size: .67rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+.idea-index__card h3 { margin: 0; font-size: 1.35rem; letter-spacing: -.045em; line-height: 1.12; }
+.idea-index__card p { flex: 1; margin: 0; color: var(--muted); font-size: .82rem; line-height: 1.58; }
+.idea-index__action { display: inline-flex; align-items: center; gap: 6px; color: var(--green-dark); font-size: .72rem; font-weight: 850; text-transform: uppercase; letter-spacing: .06em; }
+.idea-index__catalog { margin: 32px 0 0; color: var(--muted); font-size: .85rem; line-height: 1.8; }
+.idea-index__catalog a { color: var(--green-dark); font-weight: 750; }
+@media (prefers-reduced-motion: reduce) { .idea-index__card { transition: none; } .idea-index__card:hover { transform: none; } }
+
+/* N-068 — mapa do site: colunas de links com a descrição curta de cada porta. */
+.site-map__group { padding: 24px 0; border-top: 1.5px solid var(--ink); }
+.site-map__group h3 { margin: 0 0 14px; color: var(--blue); font-size: .67rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+.site-map__group ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 14px 24px; margin: 0; padding: 0; list-style: none; }
+.site-map__group li { display: flex; flex-direction: column; gap: 4px; }
+.site-map__group a { color: var(--ink); font-size: .95rem; font-weight: 800; letter-spacing: -.02em; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; text-decoration-color: var(--blue); }
+.site-map__group a:hover { color: var(--green-dark); }
+.site-map__group span { color: var(--muted); font-size: .8rem; line-height: 1.5; }
+
+/* Z-270 — tela "Me dá uma ideia". O formulário e os três caminhos usam o mesmo
+   vocabulário do índice: herói escuro, cartão branco com borda de tinta e o
+   verde de ação. Nada de preço: o rodapé do resultado diz onde o número aparece. */
+.idea-ai-hero { padding-block: clamp(48px, 7vw, 88px); color: var(--white); background: var(--ink); }
+.idea-ai-hero h1 { max-width: 860px; margin: 14px 0 12px; font-size: clamp(2.4rem, 5.6vw, 5rem); letter-spacing: -.08em; line-height: .88; }
+.idea-ai-hero p { max-width: 680px; margin: 0; color: #e4e2db; font-size: .98rem; line-height: 1.7; }
+.idea-ai { padding-block: clamp(40px, 6vw, 72px); }
+.idea-ai__form { display: grid; gap: 22px; max-width: 900px; padding: 26px; background: var(--white); border: 1.5px solid var(--ink); border-radius: 20px; }
+.idea-ai__label { display: grid; gap: 8px; font-size: .72rem; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
+.idea-ai__field { position: relative; display: grid; gap: 6px; }
+.idea-ai__field textarea { width: 100%; min-height: 132px; padding: 14px 16px; color: var(--ink); font: inherit; font-size: .95rem; line-height: 1.55; background: #f7f6f1; border: 1.5px solid var(--ink); border-radius: 14px; resize: vertical; }
+.idea-ai__field textarea:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.idea-ai__hint { color: var(--muted); font-size: .78rem; font-weight: 500; letter-spacing: 0; text-transform: none; }
+.idea-ai__counter { justify-self: end; color: var(--muted); font-size: .72rem; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.idea-ai__counter[data-over='true'] { color: #a4161a; }
+.idea-ai__voice { justify-self: start; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; color: var(--ink); font: inherit; font-size: .78rem; font-weight: 800; background: var(--white); border: 1.5px solid var(--ink); border-radius: 999px; cursor: pointer; }
+.idea-ai__voice[aria-pressed='true'] { color: var(--white); background: var(--ink); }
+.idea-ai__voice:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.idea-ai__bands { display: grid; gap: 10px; margin: 0; padding: 0; border: 0; }
+.idea-ai__bands legend { padding: 0; margin-bottom: 8px; font-size: .72rem; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
+.idea-ai__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.idea-ai__chip { min-height: 40px; padding: 0 14px; color: var(--ink); font: inherit; font-size: .8rem; font-weight: 700; background: var(--white); border: 1.5px solid var(--ink); border-radius: 999px; cursor: pointer; }
+.idea-ai__chip[aria-pressed='true'] { color: var(--white); background: var(--ink); }
+.idea-ai__chip:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.idea-ai__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.idea-ai__submit[aria-busy='true'] { opacity: .7; cursor: progress; }
+.idea-ai__error { margin: 0; padding: 12px 14px; color: #7f1d1d; font-size: .85rem; line-height: 1.5; background: #fdecec; border: 1.5px solid #b91c1c; border-radius: 12px; }
+.idea-ai__loading { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 28px; padding: 18px 20px; color: var(--ink); background: #f0eee7; border-radius: 16px; }
+.idea-ai__loading p { margin: 0; font-size: .86rem; line-height: 1.5; }
+.idea-ai__result { margin-top: 34px; }
+.idea-ai__result-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px; }
+.idea-ai__result-head h2 { margin: 0; font-size: clamp(1.7rem, 3vw, 2.6rem); letter-spacing: -.06em; }
+.idea-ai__result-head span { color: var(--muted); font-size: .74rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.idea-ai__paths { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; margin: 22px 0 0; padding: 0; list-style: none; }
+.idea-ai__path { height: 100%; display: flex; flex-direction: column; gap: 12px; padding: 22px; background: var(--white); border: 1.5px solid var(--ink); border-radius: 18px; }
+.idea-ai__path[data-selected='true'] { box-shadow: 5px 5px 0 var(--ink); transform: translate(-2px, -2px); }
+.idea-ai__path h3 { margin: 0; font-size: 1.28rem; letter-spacing: -.045em; line-height: 1.12; }
+.idea-ai__path p { margin: 0; color: var(--muted); font-size: .84rem; line-height: 1.6; }
+.idea-ai__path strong { color: var(--ink); }
+.idea-ai__path-skus { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.idea-ai__path-skus li { font-size: .8rem; line-height: 1.45; }
+.idea-ai__path-skus a { color: var(--green-dark); font-weight: 750; }
+.idea-ai__path-skus span { color: var(--muted); }
+.idea-ai__path-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0; padding: 0; color: var(--muted); font-size: .74rem; list-style: none; }
+.idea-ai__path-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 6px; }
+.idea-ai__path-actions button { min-height: 40px; padding: 0 14px; color: var(--ink); font: inherit; font-size: .76rem; font-weight: 800; background: var(--white); border: 1.5px solid var(--ink); border-radius: 999px; cursor: pointer; }
+.idea-ai__path-actions button[aria-pressed='true'] { color: var(--white); background: var(--ink); }
+.idea-ai__path-actions button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.idea-ai__note { margin: 18px 0 0; color: var(--muted); font-size: .76rem; line-height: 1.6; }
+.idea-ai__handoff { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.idea-ai__empty { margin-top: 28px; padding: 22px; color: var(--ink); background: #f0eee7; border-radius: 16px; }
+.idea-ai__empty p { margin: 0 0 12px; font-size: .9rem; line-height: 1.6; }
+.idea-ai__empty-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (prefers-reduced-motion: reduce) { .idea-ai__path[data-selected='true'] { transform: none; } }
+@media (max-width: 640px) {
+  .idea-ai__form { padding: 18px; gap: 18px; }
+  .idea-ai__actions .button { width: 100%; justify-content: center; }
+  .idea-ai__path-actions button { flex: 1 1 auto; }
+}

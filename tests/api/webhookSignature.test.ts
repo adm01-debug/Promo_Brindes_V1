@@ -11,43 +11,50 @@ function svixSignature(id: string, timestamp: string, body: string, secret = SVI
   return `v1,${digest}`;
 }
 
+// E-026: relógio fixo. O timestamp era calculado com Date.now() na coleta do
+// `describe`, então uma execução lenta podia empurrar a assinatura para fora da
+// janela de replay e reprovar um teste correto. Agora o instante é constante e
+// vai explícito em `now`, o que também torna o resultado igual em qualquer fuso.
+const NOW_MS = Date.UTC(2026, 10, 22, 12, 0, 0);
+const NOW_SECONDS = Math.floor(NOW_MS / 1000);
+
 describe('verifySvixSignature (Etapa 30, Resend)', () => {
   const id = 'msg_test_1';
-  const timestamp = String(Math.floor(Date.now() / 1000));
+  const timestamp = String(NOW_SECONDS);
 
   it('aceita uma assinatura válida', () => {
     const signatureHeader = svixSignature(id, timestamp, RAW_BODY);
-    expect(verifySvixSignature({ id, timestamp, signatureHeader, rawBody: RAW_BODY, secret: SVIX_SECRET })).toBe(true);
+    expect(verifySvixSignature({ id, timestamp, signatureHeader, rawBody: RAW_BODY, secret: SVIX_SECRET, now: NOW_MS })).toBe(true);
   });
 
   it('aceita quando o header traz múltiplas assinaturas e uma delas bate (rotação de segredo)', () => {
     const valid = svixSignature(id, timestamp, RAW_BODY);
     const signatureHeader = `v1,AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= ${valid}`;
-    expect(verifySvixSignature({ id, timestamp, signatureHeader, rawBody: RAW_BODY, secret: SVIX_SECRET })).toBe(true);
+    expect(verifySvixSignature({ id, timestamp, signatureHeader, rawBody: RAW_BODY, secret: SVIX_SECRET, now: NOW_MS })).toBe(true);
   });
 
   it('rejeita corpo adulterado', () => {
     const signatureHeader = svixSignature(id, timestamp, RAW_BODY);
     const tampered = RAW_BODY.replace('email.delivered', 'email.bounced');
-    expect(verifySvixSignature({ id, timestamp, signatureHeader, rawBody: tampered, secret: SVIX_SECRET })).toBe(false);
+    expect(verifySvixSignature({ id, timestamp, signatureHeader, rawBody: tampered, secret: SVIX_SECRET, now: NOW_MS })).toBe(false);
   });
 
   it('rejeita segredo errado', () => {
     const wrongSecret = `whsec_${Buffer.from('outro-segredo-completamente-diferente').toString('base64')}`;
     const signatureHeader = svixSignature(id, timestamp, RAW_BODY, wrongSecret);
-    expect(verifySvixSignature({ id, timestamp, signatureHeader, rawBody: RAW_BODY, secret: SVIX_SECRET })).toBe(false);
+    expect(verifySvixSignature({ id, timestamp, signatureHeader, rawBody: RAW_BODY, secret: SVIX_SECRET, now: NOW_MS })).toBe(false);
   });
 
   it('rejeita timestamp fora da tolerância de replay', () => {
-    const staleTimestamp = String(Math.floor(Date.now() / 1000) - 600);
+    const staleTimestamp = String(NOW_SECONDS - 600);
     const signatureHeader = svixSignature(id, staleTimestamp, RAW_BODY);
-    expect(verifySvixSignature({ id, timestamp: staleTimestamp, signatureHeader, rawBody: RAW_BODY, secret: SVIX_SECRET })).toBe(false);
+    expect(verifySvixSignature({ id, timestamp: staleTimestamp, signatureHeader, rawBody: RAW_BODY, secret: SVIX_SECRET, now: NOW_MS })).toBe(false);
   });
 
   it('rejeita quando algum campo obrigatório está ausente', () => {
-    expect(verifySvixSignature({ id: '', timestamp, signatureHeader: 'v1,x', rawBody: RAW_BODY, secret: SVIX_SECRET })).toBe(false);
-    expect(verifySvixSignature({ id, timestamp, signatureHeader: '', rawBody: RAW_BODY, secret: SVIX_SECRET })).toBe(false);
-    expect(verifySvixSignature({ id, timestamp, signatureHeader: 'v1,x', rawBody: RAW_BODY, secret: '' })).toBe(false);
+    expect(verifySvixSignature({ id: '', timestamp, signatureHeader: 'v1,x', rawBody: RAW_BODY, secret: SVIX_SECRET, now: NOW_MS })).toBe(false);
+    expect(verifySvixSignature({ id, timestamp, signatureHeader: '', rawBody: RAW_BODY, secret: SVIX_SECRET, now: NOW_MS })).toBe(false);
+    expect(verifySvixSignature({ id, timestamp, signatureHeader: 'v1,x', rawBody: RAW_BODY, secret: '', now: NOW_MS })).toBe(false);
   });
 });
 

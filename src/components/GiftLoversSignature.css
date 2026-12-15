@@ -1,10 +1,15 @@
-/* Nome próprio de família para limitar Inter à assinatura aprovada. */
+/* Nome próprio de família para limitar Inter à assinatura aprovada.
+   E-124: subconjunto com os glifos de "by Promo" (1,2 KB em vez dos 24 KB do arquivo latino),
+   gerado de @fontsource/inter 5.3.0 com pyftsubset --text="by Promo" --layout-features=kern,liga,calt --name-IDs=*.
+   Fica em public/fonts (licença OFL ao lado): abaixo de 4 KB o Vite embutiria
+   o arquivo como data: no CSS, e a CSP (font-src 'self') bloqueia fonte data:.
+   Mudou o texto do crédito? Gere o subconjunto de novo, senão os glifos novos caem na fonte de reserva. */
 @font-face {
   font-family: 'Promo Signature Inter';
   font-style: normal;
   font-display: swap;
   font-weight: 500;
-  src: url('@fontsource/inter/files/inter-latin-500-normal.woff2') format('woff2');
+  src: url('/fonts/inter-500-by-promo.woff2') format('woff2');
 }
 
 .gift-lovers {

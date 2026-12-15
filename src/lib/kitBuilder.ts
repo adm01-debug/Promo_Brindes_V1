@@ -25,6 +25,37 @@ export function minimumKitQuantity(components: KitComponent[]): number {
   }, 1);
 }
 
+export interface KitPackagingAdvice {
+  /** Peças que o cliente precisa comprar de verdade (mínimo x unidades por kit). */
+  piecesNeeded: number;
+  /** false quando o total pedido não fecha um kit por inteiro. */
+  roundsToWholeKits: boolean;
+  /** Embalagens individuais que o cliente recebe, sem somar uma por componente. */
+  individualPackages: number;
+  /** Componentes do kit que têm embalagem própria. */
+  packagedComponents: string[];
+  /** Componentes sem embalagem informada no catálogo. */
+  unpackagedComponents: string[];
+}
+
+/**
+ * O que a embalagem de um kit significa para quem compra:
+ * um kit é uma caixa (não uma por item), então o número de embalagens
+ * individuais é o de kits, e não a soma dos componentes.
+ */
+export function kitPackagingAdvice(quantity: number, components: KitComponent[]): KitPackagingAdvice {
+  const safeQuantity = Number.isFinite(quantity) ? Math.max(0, Math.floor(quantity)) : 0;
+  const totalUnits = kitTotalUnits(safeQuantity, components);
+  const perKit = components.reduce((total, component) => total + Math.max(1, Math.round(component.unitsPerKit)), 0);
+  return {
+    piecesNeeded: components.length ? safeQuantity * perKit : 0,
+    roundsToWholeKits: perKit === 0 || totalUnits % perKit === 0,
+    individualPackages: safeQuantity,
+    packagedComponents: components.filter((c) => c.product.hasCommercialPackaging).map((c) => c.slotLabel),
+    unpackagedComponents: components.filter((c) => !c.product.hasCommercialPackaging).map((c) => c.slotLabel),
+  };
+}
+
 export function kitTotalUnits(quantity: number, components: KitComponent[]): number {
   return components.reduce((total, component) => total + quantity * component.unitsPerKit, 0);
 }

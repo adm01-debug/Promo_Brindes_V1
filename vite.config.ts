@@ -25,7 +25,18 @@ export default defineConfig({
   build: {
     target: 'es2022',
     modulePreload: { polyfill: false },
-    rollupOptions: { output: { hashCharacters: 'hex' } },
+    rollupOptions: {
+      output: {
+        hashCharacters: 'hex',
+        // Vite 8.4 (rolldown 1.3) passou a fundir na entrada os módulos que a
+        // entrada compartilha com rotas lazy (React, React Router), levando-a de
+        // ~290 para ~345 KiB. Este grupo devolve esses pacotes a um arquivo próprio,
+        // como no Vite 8.3, que fica em cache entre deploys.
+        codeSplitting: {
+          groups: [{ name: 'vendor-router', test: /node_modules[\\/](react|react-router|react-router-dom)[\\/]/ }],
+        },
+      },
+    },
     sourcemap: process.env.VITE_BUILD_SOURCEMAP === 'true',
     cssCodeSplit: true,
     // O manifest permite distinguir o JavaScript inicial dos chunks lazy no
@@ -48,12 +59,23 @@ export default defineConfig({
         // cenários E2E de desktop e mobile, assim como src/pages/**. Mantê-lo
         // no agregado de lógica pura de src/lib/** distorceria o limiar.
         'src/lib/useCatalogPageState.ts',
+        // E-045: estes quatro arquivos só ganham cobertura no projeto Vitest
+        // `node` (`vitest.node.config.ts`, rodado por `npm run test:api`), que
+        // executa os handlers de `/api` fora do jsdom. Aqui eles entrariam no
+        // denominador com 0% sem que nenhuma linha tivesse sido removida.
+        'api/_lib/apiError.ts',
+        'api/_lib/contractVersion.ts',
+        'api/_lib/contracts.ts',
+        'api/_lib/leadHandler.ts',
       ],
       // Limiares medidos em 14/09/2026 (docs/PLANO_CORRECOES_50_ETAPAS_20260913.md,
       // Etapa 8), fixados alguns pontos abaixo do valor real para dar folga sem
       // permitir regressão. api/** e src/lib/** são lógica pura, cobertas pelo
       // Vitest. src/pages/** e a maior parte de src/components/** são cobertas
-      // pelos 72 testes E2E do Playwright (npm run test:e2e), não pelo Vitest —
+      // pela suíte E2E do Playwright (npm run test:e2e), não pelo Vitest —
+      // deliberadamente sem citar a contagem de testes: ela muda a cada caso
+      // novo, e um comentário que a carrega envelhece errado sem que nada
+      // reprove — foi o que aconteceu com a contagem anterior —
       // um limiar alto aqui puniria uma divisão de responsabilidade real entre
       // as duas suítes, não uma lacuna de teste.
       thresholds: {

@@ -1,20 +1,30 @@
 # Diagrama entidade-relacionamento — site_private (Etapa 48)
 
-Gerado por `npm run db:site:schema-doc` a partir de `pg_constraint` no banco local, na versão do schema da migration mais recente (2026-11-06). Complementa `docs/DATABASE_DICTIONARY.md` (colunas e comentários) com as relações entre tabelas.
+Gerado por `npm run db:site:schema-doc` a partir de `pg_constraint` no banco local, na versão do schema da migration mais recente (2026-12-16). Complementa `docs/DATABASE_DICTIONARY.md` (colunas e comentários) com as relações entre tabelas.
 
 ```mermaid
 erDiagram
   admin_audit_log
   admin_ddl_log
+  commercial_audit_log
+  commercial_operators
   consent_receipts
   contact_requests
+  cron_heartbeats
+  customer_brand_kits
   customer_briefing_assets
+  customer_kits
+  customer_magazines
+  customer_mockups
+  customer_moments
   customer_occasion_favorites
   customer_profiles
   customer_selections
   erased_customer_identities
   notification_deliveries
   notification_provider_events
+  pii_read_audit_log
+  privacy_notice_versions
   proposal_documents
   quote_adjustment_requests
   quote_items
@@ -23,12 +33,26 @@ erDiagram
   rate_limit_buckets
   shared_selection_rate_limits
   shared_selections
+  site_rate_limits
   status_transitions
   storage_deletion_queue
+  subject_right_requests
+  commercial_audit_log }o--|| users : references
+  commercial_audit_log }o--|| contact_requests : references
+  commercial_audit_log }o--|| quote_requests : references
+  commercial_operators }o--|| users : references
   consent_receipts }o--|| contact_requests : references
   consent_receipts }o--|| quote_requests : references
+  customer_brand_kits }o--|| users : references
+  customer_brand_kits }o--|| customer_briefing_assets : references
   customer_briefing_assets }o--|| users : references
   customer_briefing_assets }o--|| quote_requests : references
+  customer_kits }o--|| users : references
+  customer_magazines }o--|| users : references
+  customer_mockups }o--|| users : references
+  customer_mockups }o--|| customer_briefing_assets : references
+  customer_mockups }o--|| customer_briefing_assets : references
+  customer_moments }o--|| users : references
   customer_occasion_favorites }o--|| users : references
   customer_profiles }o--|| users : references
   customer_selections }o--|| users : references
@@ -40,6 +64,7 @@ erDiagram
   quote_items }o--|| quote_requests : references
   quote_request_events }o--|| quote_requests : references
   quote_requests }o--|| users : references
+  subject_right_requests }o--|| users : references
 ```
 
 ## Verificação de drift

@@ -1,3 +1,8 @@
+# docs:
+#   gatilho: agendado e dispatch manual
+#   prova: a taxa de falha e o custo dos ultimos runs por workflow, para achar CI que gasta sem provar nada
+#   falha: o relatorio nao e publicado; nao bloqueia nada
+#   avisa: job summary com a tabela e a issue de saude do CI
 name: CI health report
 
 on:
@@ -22,7 +27,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
@@ -81,7 +86,7 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Alert if failure rate > 30%
-        uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7.0.1
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           script: |
             const terminal = parseInt('${{ steps.runs.outputs.terminal }}');

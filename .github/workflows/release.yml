@@ -1,3 +1,10 @@
+# docs:
+#   gatilho: push em main e dispatch manual
+#   prova: que o SHA da main no isolado do site bate com a URL publicada na Vercel e que as migrations estao aplicadas
+#   falha: a producao nao recebe o deploy e a issue de release fica aberta com o motivo
+#   avisa: comentario na conclusao do job e a Observacao pos-release
+# nao-e-bug:
+#   - sem-mudanca: main sem migration nova ainda publica o front; a verificacao de banco passa sem aplicar nada
 name: Release isolated database then Vercel
 
 on:
@@ -38,20 +45,24 @@ jobs:
     name: Verify DB migration and gates
     needs: authorize-main
     runs-on: ubuntu-24.04
-    # Gates podem esperar 30 min e o ledger 15 min; reserva margem de rede
+    # Gates podem esperar ate 40 min (cross-browser teto 35) e o ledger 15 min; reserva margem de rede
     # explícita em vez de encerrar o job antes do seu próprio limite lógico.
-    timeout-minutes: 55
+    timeout-minutes: 70
     env:
       SUPABASE_PROJECT_REF: xlzmclcjdncjfdrjxclt
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.0
+      # E-181: este é o único clone do job que instala ferramenta de terceiros depois;
+      # não persiste a credencial do Actions na configuração do git.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Wait for every protected main-branch gate
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eo pipefail
           required=('validate' 'cross-browser' 'Migrations and pgTAP' 'Build structural Graphify map')
-          for attempt in $(seq 1 90); do
+          for attempt in $(seq 1 120); do
             checks="$(gh api "repos/${GITHUB_REPOSITORY}/commits/${GITHUB_SHA}/check-runs?per_page=100")"
             total="$(jq -r '.total_count' <<<"$checks")"
             count="$(jq -r '.check_runs | length' <<<"$checks")"
@@ -68,31 +79,61 @@ jobs:
               [ "$conclusion" = success ] || pending=1
             done
             [ "$pending" -eq 0 ] && break
-            if [ "$attempt" -eq 90 ]; then
-              echo "::error::Timeout aguardando os gates protegidos."
+            if [ "$attempt" -eq 120 ]; then
+              echo "::error::Timeout aguardando os gates protegidos (40 min)."
               exit 1
             fi
             sleep 20
           done
-      - name: Wait for the isolated Supabase migration ledger
+      - name: Install locked Supabase CLI
+        run: npm install --global supabase@2.115.0
+      - name: Apply versioned migrations to the isolated database
         env:
-          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SITE_SUPABASE_DB_URL: ${{ secrets.SITE_SUPABASE_DB_URL }}
         run: |
           set -eo pipefail
-          test -n "$SUPABASE_ACCESS_TOKEN" || { echo '::error::SUPABASE_ACCESS_TOKEN ausente'; exit 1; }
+          test -n "$SITE_SUPABASE_DB_URL" || {
+            echo '::error::SITE_SUPABASE_DB_URL ausente: sem ele o release nao aplica migration e o ledger trava o deploy.'
+            exit 1
+          }
+          # Mesmo guard do scripts/validate-site-supabase-target.mjs, aqui sobre a
+          # string de conexao: o alvo precisa ser o projeto ISOLADO DO SITE. O
+          # catalogo canonico doufsxqlfjyuvxuezpln e externo e somente leitura.
+          case "$SITE_SUPABASE_DB_URL" in
+            *doufsxqlfjyuvxuezpln*)
+              echo '::error::SITE_SUPABASE_DB_URL aponta para o catalogo canonico. Abortado antes de qualquer DDL.'
+              exit 1
+              ;;
+            *"$SUPABASE_PROJECT_REF"*) : ;;
+            *)
+              echo "::error::SITE_SUPABASE_DB_URL nao contem o ref $SUPABASE_PROJECT_REF do projeto isolado."
+              exit 1
+              ;;
+          esac
+          # --include-all: um merge tardio pode versionar uma migration ANTERIOR a
+          # ultima do ledger remoto; sem a flag o CLI recusa e o job cai, deixando o
+          # deploy da Vercel pulado. A flag aplica apenas o que falta no ledger, entao
+          # nao reaplica migration ja registrada.
+          supabase db push --workdir site-supabase --db-url "$SITE_SUPABASE_DB_URL" --skip-vault --include-all --dry-run
+          supabase db push --workdir site-supabase --db-url "$SITE_SUPABASE_DB_URL" --skip-vault --include-all --yes
+      - name: Wait for the isolated Supabase migration ledger
+        env:
+          # Sem o PAT: o `supabase db push` do passo anterior ja autentica pelo DB
+          # URL. Com o PAT expirado a API respondia 403 e o job derrubava o deploy
+          # mesmo com o banco ja migrado; aqui a leitura vai direto no Postgres.
+          SITE_SUPABASE_DB_URL: ${{ secrets.SITE_SUPABASE_DB_URL }}
+        run: |
+          set -eo pipefail
+          test -n "$SITE_SUPABASE_DB_URL" || { echo '::error::SITE_SUPABASE_DB_URL ausente'; exit 1; }
+          command -v psql >/dev/null || { echo '::error::psql ausente no runner'; exit 1; }
           find site-supabase/supabase/migrations -maxdepth 1 -type f -name '*.sql' -printf '%f\n' \
             | grep -E '^[0-9]{14}_' \
             | sed -E 's/^([0-9]{14})_.*/\1/' | sort > expected-migration-versions.txt
-          query='{"query":"select version from supabase_migrations.schema_migrations order by version"}'
           for attempt in $(seq 1 60); do
-            response="$(curl --silent --show-error --fail \
-              -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" \
-              -H 'Content-Type: application/json' \
-              --data "$query" \
-              "https://api.supabase.com/v1/projects/$SUPABASE_PROJECT_REF/database/query")" \
-              || { echo "::error::Falha ao consultar a API do Supabase (tentativa $attempt — verifique SUPABASE_ACCESS_TOKEN e SUPABASE_PROJECT_REF)."; exit 1; }
-            jq -er 'if type == "array" then .[].version else error("Resposta inesperada da API: " + (. | tostring)) end' \
-              <<<"$response" | sort > remote-migration-versions.txt
+            psql "$SITE_SUPABASE_DB_URL" --no-psqlrc -A -t \
+              -c 'select version from supabase_migrations.schema_migrations order by version' \
+              > remote-migration-versions.txt \
+              || { echo "::error::Falha ao consultar o ledger do projeto isolado (tentativa $attempt — verifique SITE_SUPABASE_DB_URL)."; exit 1; }
             comm -3 expected-migration-versions.txt remote-migration-versions.txt > migration-ledger-drift.txt
             if [ ! -s migration-ledger-drift.txt ]; then
               break
@@ -122,15 +163,15 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
-      VERCEL_ORG_ID: team_QyN41X0q8hrqhW80AwokbFLv
+      VERCEL_ORG_ID: team_MhzzrRgj5WOTw9VgJ1lmV9HD
       VERCEL_PROJECT_ID: prj_LVKX7uhs1VhTjDDznD7KinvjgHXU
-      VERCEL_SCOPE: juca1
-      VERCEL_BRANCH_ALIAS: promo-brindes-v1-git-main-juca1.vercel.app
+      VERCEL_SCOPE: promo-brindes-2027
+      VERCEL_BRANCH_ALIAS: promo-brindes-v1-git-main-promo-brindes-2027.vercel.app
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24.15.0
           cache: npm
@@ -142,18 +183,40 @@ jobs:
         run: |
           set -euo pipefail
           test -n "$VERCEL_TOKEN" || { echo '::error::VERCEL_TOKEN ausente'; exit 1; }
-          PREVIOUS_META="$(curl --silent --show-error --fail \
-            -H "Authorization: Bearer $VERCEL_TOKEN" \
-            "https://api.vercel.com/v13/deployments/$VERCEL_PRODUCTION_DOMAIN?teamId=$VERCEL_ORG_ID")"
+          # Falha fechada, mas diz qual alias nao resolveu e o que a Vercel lista,
+          # em vez de apenas "curl: (22) 404" sem contexto.
+          lookup() {
+            local alias="$1" out="$2" code
+            code="$(curl --silent --show-error -o "$out" -w '%{http_code}' \
+              -H "Authorization: Bearer $VERCEL_TOKEN" \
+              "https://api.vercel.com/v13/deployments/$alias?teamId=$VERCEL_ORG_ID")"
+            if [ "$code" != "200" ]; then
+              echo "::error::Vercel respondeu $code para o alias $alias"
+              jq -c '{error}' "$out" 2>/dev/null || true
+              echo "Deploys de producao do projeto (ultimos 5):"
+              curl --silent --show-error \
+                -H "Authorization: Bearer $VERCEL_TOKEN" \
+                "https://api.vercel.com/v6/deployments?projectId=$VERCEL_PROJECT_ID&teamId=$VERCEL_ORG_ID&target=production&limit=5" \
+                | jq -c '.deployments[]? | {uid,url,state,created,sha:.meta.githubCommitSha}' || true
+              echo "Dominios do projeto:"
+              curl --silent --show-error \
+                -H "Authorization: Bearer $VERCEL_TOKEN" \
+                "https://api.vercel.com/v9/projects/$VERCEL_PROJECT_ID/domains?teamId=$VERCEL_ORG_ID" \
+                | jq -c '.domains[]? | {name,gitBranch,redirect,verified}' || true
+              return 1
+            fi
+          }
+          lookup "$VERCEL_PRODUCTION_DOMAIN" previous-meta.json
+          PREVIOUS_META="$(cat previous-meta.json)"
           PREVIOUS_ID="$(jq -er '.id // .uid | select(type == "string" and length > 0)' <<<"$PREVIOUS_META")"
           jq '{id:(.id // .uid),url,readyState,target,createdAt,meta:{githubCommitSha:.meta.githubCommitSha}}' \
             <<<"$PREVIOUS_META" > previous-deployment.json
-          PREVIOUS_BRANCH_META="$(curl --silent --show-error --fail \
-            -H "Authorization: Bearer $VERCEL_TOKEN" \
-            "https://api.vercel.com/v13/deployments/$VERCEL_BRANCH_ALIAS?teamId=$VERCEL_ORG_ID")"
+          lookup "$VERCEL_BRANCH_ALIAS" previous-branch-meta.json
+          PREVIOUS_BRANCH_META="$(cat previous-branch-meta.json)"
           PREVIOUS_BRANCH_ID="$(jq -er '.id // .uid | select(type == "string" and length > 0)' <<<"$PREVIOUS_BRANCH_META")"
           jq '{id:(.id // .uid),url,readyState,target,createdAt,meta:{githubCommitSha:.meta.githubCommitSha}}' \
             <<<"$PREVIOUS_BRANCH_META" > previous-branch-alias-deployment.json
+          rm -f previous-meta.json previous-branch-meta.json
           printf 'id=%s\nbranch_alias_id=%s\n' "$PREVIOUS_ID" "$PREVIOUS_BRANCH_ID" >> "$GITHUB_OUTPUT"
       - name: Build and create an unpromoted production candidate
         id: candidate
@@ -254,7 +317,7 @@ jobs:
           cat production-smoke.log
       - name: Smoke the main branch alias after synchronization
         env:
-          SMOKE_BASE_URL: https://promo-brindes-v1-git-main-juca1.vercel.app
+          SMOKE_BASE_URL: https://promo-brindes-v1-git-main-promo-brindes-2027.vercel.app
         run: |
           set -euo pipefail
           npm run smoke:deployment > branch-alias-smoke.log 2>&1

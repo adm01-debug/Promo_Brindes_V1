@@ -16,6 +16,8 @@
   background: var(--glitch-background, var(--paper));
   clip-path: inset(0 0 100% 0);
   content: attr(data-text);
+  /* E-090: texto alternativo vazio tira a duplicata do leitor de tela; navegadores sem suporte ficam na linha acima. */
+  content: attr(data-text) / "";
   opacity: 0;
   pointer-events: none;
 }

@@ -23,8 +23,6 @@ export default tseslint.config(
       'site-supabase/supabase/.branches/**',
       'site-supabase/supabase/.temp/**',
       'supabase/.temp/**',
-      // Script minimalista injetado por tag <script> antes do bundle; sem tipos, sem módulo.
-      'public/hero-preload.js',
     ],
   },
 

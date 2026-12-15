@@ -113,15 +113,23 @@ export function runSupabaseDbQuery(sql, {
   cwd,
   cliVersion = '2.115.0',
   workdir = 'site-supabase',
+  // 'local' consulta o Postgres do `supabase start` (inventário e scripts de leitura);
+  // 'linked' consulta o projeto vinculado de verdade — só para escrita operacional
+  // deliberada (ex.: cadastro de operador), nunca para os geradores de inventário.
+  target = 'local',
   timeoutMs = DEFAULT_TIMEOUT_MS,
   exec = execFileSync,
 } = {}) {
   if (typeof sql !== 'string' || !sql.trim()) throw new Error('runSupabaseDbQuery: SQL vazio.');
   // O SQL vai como argumento posicional: começando com "-" o CLI o leria como flag.
   if (sql.startsWith('-')) throw new Error('runSupabaseDbQuery: o SQL não pode começar com "-".');
+  if (target !== 'local' && target !== 'linked') throw new Error(`runSupabaseDbQuery: target inválido: "${target}".`);
+  const args = [`supabase@${cliVersion}`, 'db', 'query'];
+  if (target === 'local') args.push('--local');
+  args.push('--output-format', 'json', sql);
   let raw;
   try {
-    raw = exec('npx', [`supabase@${cliVersion}`, 'db', 'query', '--local', '--output-format', 'json', sql], {
+    raw = exec('npx', args, {
       cwd,
       env: { ...process.env, SUPABASE_WORKDIR: workdir },
       encoding: 'utf8',

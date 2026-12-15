@@ -1,5 +1,6 @@
 import { siteSupabase } from './siteSupabase';
 import { runSiteRpc } from './siteRpc';
+import { SiteRpcError } from './visitorErrors';
 
 const OCCASION_ID_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+){0,15}$/;
 
@@ -40,7 +41,7 @@ export async function setMyOccasionFavorite(occasionId: string, saved: boolean):
     p_occasion_id: normalizeOccasionId(occasionId),
     p_saved: saved,
   }));
-  if (error?.message?.includes('occasion_favorite_limit_reached')) throw new Error('occasion_favorite_limit_reached');
+  if (error?.message?.includes('occasion_favorite_limit_reached')) throw new SiteRpcError('occasion_favorite_limit_reached');
   if (error || !data || typeof data !== 'object' || (data as { saved?: unknown }).saved !== saved) {
     throw new Error('occasion_favorites_unavailable');
   }

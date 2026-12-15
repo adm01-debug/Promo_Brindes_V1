@@ -180,7 +180,11 @@ test('hook: sem CLAUDE_PROJECT_DIR usa a raiz do próprio arquivo, não o diret�
 });
 
 test('hook: requirements com CRLF ou hash não força reinstalação quando a versão já confere', { skip }, () => {
-  for (const requirements of [`graphifyy[sql]==${PINNED}\r\ntree_sitter_sql==0.3.5\r\n`, `graphifyy[sql]==${PINNED} \\\n    --hash=sha256:abc\n`]) {
+  for (const requirements of [
+    `graphifyy[sql]==${PINNED}\r\ntree_sitter_sql==0.3.5\r\n`,
+    `graphifyy[sql]==${PINNED} \\\n    --hash=sha256:abc\n`,
+    `graphifyy==${PINNED} \\\n    --hash=sha256:abc\n    # via -r requirements-graphify.in\n`,
+  ]) {
     const fixture = makeHookFixture({ requirements });
     try {
       fixture.writeGraph(fixture.head);

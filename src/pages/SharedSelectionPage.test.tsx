@@ -1,0 +1,123 @@
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import SharedSelectionPage from './SharedSelectionPage';
+import { QuoteCartProvider } from '../context/QuoteCartContext';
+
+const mocks = vi.hoisted(() => ({ track: vi.fn(), fetchProductsByIds: vi.fn(), fetchPersistent: vi.fn() }));
+
+vi.mock('../lib/analytics', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../lib/analytics')>()),
+  trackFunnelEvent: mocks.track,
+}));
+vi.mock('../lib/catalog', () => ({ fetchProductsByIds: mocks.fetchProductsByIds }));
+vi.mock('../lib/siteFeatureFlags', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../lib/siteFeatureFlags')>()),
+  persistentSharedSelectionsEnabled: true,
+}));
+vi.mock('../lib/sharedSelection', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../lib/sharedSelection')>()),
+  fetchPersistentSharedSelection: mocks.fetchPersistent,
+}));
+
+const STORAGE_KEY = 'promo-brindes:quote-selection:v1';
+const persistentToken = '11111111-1111-4111-8111-111111111111';
+
+const product = {
+  id: '11111111-1111-4111-8111-111111111111', name: 'Mochila', sku: 'MO-42', slug: 'mochila',
+  description: '', shortDescription: '', imageUrl: '/m.webp', images: [], categoryId: null, mainCategoryId: null,
+  brand: null, minQuantity: 50, isNew: false, isFeatured: false, isBestseller: false, isKit: false,
+  allowsPersonalization: false, hasCommercialPackaging: false, engravingType: null, engravingDescription: null, packagingInfo: null, leadTimeDays: null,
+  colors: [{ name: 'Azul', hex: '#00f', variantId: 'var-1' }],
+  materials: [], dimensions: {},
+};
+
+// payload v2: {"v":2,"i":[{"id":"...","c":"Azul","q":100}]}
+const token = btoa(JSON.stringify({
+  v: 2,
+  i: [{ id: '11111111-1111-4111-8111-111111111111', c: 'Azul', q: 100 }],
+})).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '');
+
+describe('SharedSelectionPage telemetria', () => {
+  beforeEach(() => {
+    mocks.track.mockClear();
+    mocks.fetchProductsByIds.mockReset();
+    mocks.fetchPersistent.mockReset();
+  });
+  afterEach(() => vi.clearAllMocks());
+
+  it('registra a abertura do link compartilhado com a contagem de itens', async () => {
+    mocks.fetchProductsByIds.mockResolvedValue([product]);
+    render(<MemoryRouter initialEntries={[`/selecao?s=${token}`]}><QuoteCartProvider><SharedSelectionPage /></QuoteCartProvider></MemoryRouter>);
+    await waitFor(() => expect(mocks.track).toHaveBeenCalledWith('shared_selection_opened', { item_count: 1, persistent: false }));
+    expect(mocks.track).toHaveBeenCalledTimes(1);
+  });
+
+  it('nao registra a abertura quando a consulta falha', async () => {
+    mocks.fetchProductsByIds.mockRejectedValue(new Error('offline'));
+    render(<MemoryRouter initialEntries={[`/selecao?s=${token}`]}><QuoteCartProvider><SharedSelectionPage /></QuoteCartProvider></MemoryRouter>);
+    // Espera o estado de erro renderizado: esperar só a chamada ao catálogo deixaria
+    // uma regressão que emitisse o evento ao tratar a rejeição passar despercebida.
+    expect(await screen.findByText('Não foi possível consultar esta seleção agora.')).toBeInTheDocument();
+    expect(mocks.track).not.toHaveBeenCalledWith('shared_selection_opened', expect.anything());
+  });
+
+  // UX57: expirar ou revogar é estado final; repetir a consulta nunca resolve.
+  it('link expirado oferece o catálogo, sem repetir e sem copiar', async () => {
+    mocks.fetchPersistent.mockResolvedValue(null);
+    render(<MemoryRouter initialEntries={[`/selecao?s=${persistentToken}`]}><QuoteCartProvider><SharedSelectionPage /></QuoteCartProvider></MemoryRouter>);
+    expect(await screen.findByText('Este link expirou ou foi revogado.')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Tentar novamente' })).toBeNull();
+    expect(screen.queryByRole('button', { name: /Copiar link/ })).toBeNull();
+    expect(screen.getByRole('link', { name: 'Ver o catálogo' })).toHaveAttribute('href', '/catalogo');
+  });
+
+  it('falha de consulta continua sendo erro transitório, com repetir', async () => {
+    mocks.fetchPersistent.mockRejectedValue(new Error('offline'));
+    render(<MemoryRouter initialEntries={[`/selecao?s=${persistentToken}`]}><QuoteCartProvider><SharedSelectionPage /></QuoteCartProvider></MemoryRouter>);
+    expect(await screen.findByRole('button', { name: 'Tentar novamente' })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Ver o catálogo' })).toBeNull();
+  });
+});
+
+describe('SharedSelectionPage retorno pelo WhatsApp (Z-098)', () => {
+  beforeEach(() => {
+    mocks.track.mockClear();
+    mocks.fetchProductsByIds.mockReset().mockResolvedValue([product]);
+    mocks.fetchPersistent.mockReset();
+  });
+  afterEach(() => {
+    vi.clearAllMocks();
+    window.localStorage.removeItem(STORAGE_KEY);
+  });
+
+  it('junta com a seleção atual somando a quantidade do mesmo item', async () => {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ items: [{
+      key: '11111111-1111-4111-8111-111111111111::variante-var-1',
+      productId: '11111111-1111-4111-8111-111111111111', slug: 'mochila', name: 'Mochila', sku: 'MO-42',
+      imageUrl: '/m.webp', minQuantity: 50, quantity: 50, variantId: 'var-1', colorName: 'Azul', colorHex: '#00f',
+    }] }));
+    render(<MemoryRouter initialEntries={[`/selecao?s=${token}`]}><QuoteCartProvider><SharedSelectionPage /></QuoteCartProvider></MemoryRouter>);
+    fireEvent.click(await screen.findByRole('button', { name: 'Juntar com a minha seleção' }));
+    expect(await screen.findByText(/1 referência somada à sua seleção/)).toBeInTheDocument();
+  });
+
+  it('carrinho vazio não oferece juntar: só a importação do link', async () => {
+    render(<MemoryRouter initialEntries={[`/selecao?s=${token}`]}><QuoteCartProvider><SharedSelectionPage /></QuoteCartProvider></MemoryRouter>);
+    expect(await screen.findByRole('button', { name: 'Duplicar e ajustar' })).toBeEnabled();
+    expect(screen.queryByRole('button', { name: 'Juntar com a minha seleção' })).toBeNull();
+  });
+
+  it('mostra a capa assinada que veio junto do link', async () => {
+    // Mesma codificação do servidor: UTF-8 + base64url (btoa cru corromperia acentos).
+    const cover = btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify({
+      n: 'Boas-vindas 2026', r: ['Onboarding'], k: ['MO-42'], e: ['uso diário'], d: '2026-03-10', t: 1,
+    }))))
+      .replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '');
+    render(<MemoryRouter initialEntries={[`/selecao?s=${token}&c=${cover}.assinatura`]}><QuoteCartProvider><SharedSelectionPage /></QuoteCartProvider></MemoryRouter>);
+    expect(await screen.findByText('Boas-vindas 2026')).toBeInTheDocument();
+    expect(screen.getByText('Onboarding')).toBeInTheDocument();
+    expect(screen.getByText(/10\/03\/2026/)).toBeInTheDocument();
+    expect(screen.getByRole('listitem')).toHaveTextContent('MO-42: uso diário');
+  });
+});

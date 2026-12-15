@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createHmac } from 'node:crypto';
-import handler from '../../api/notification-events-whatsapp.js';
+import handler, { MAX_CONCURRENT_STATUS_RPCS, MAX_WEBHOOK_BODY_BYTES } from '../../api/notification-events-whatsapp.js';
 
 const APP_SECRET = 'whatsapp-webhook-test-app-secret';
 const VERIFY_TOKEN = 'verify-token-de-testes-0001';
@@ -14,12 +14,16 @@ function configureEnv() {
   vi.stubEnv('WHATSAPP_WEBHOOK_VERIFY_TOKEN', VERIFY_TOKEN);
 }
 
-function signedPostRequest(payload: unknown, overrides: { rawBody?: string; signature?: string } = {}): Request {
+function signedPostRequest(payload: unknown, overrides: { rawBody?: string; signature?: string; contentLength?: string; version?: string } = {}): Request {
   const rawBody = overrides.rawBody ?? JSON.stringify(payload);
   const signature = overrides.signature ?? `sha256=${createHmac('sha256', APP_SECRET).update(rawBody).digest('hex')}`;
   return new Request('https://example.test/api/notification-events-whatsapp', {
     method: 'POST',
-    headers: { 'x-hub-signature-256': signature, 'content-type': 'application/json' },
+    headers: {
+      'x-hub-signature-256': signature, 'content-type': 'application/json',
+      ...(overrides.contentLength ? { 'content-length': overrides.contentLength } : {}),
+      ...(overrides.version ? { 'x-webhook-version': overrides.version } : {}),
+    },
     body: rawBody,
   });
 }
@@ -31,10 +35,12 @@ function statusPayload(statuses: Array<Record<string, unknown>>): unknown {
 describe('api/notification-events-whatsapp (Etapa 30)', () => {
   afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 
-  it('rejeita método diferente de GET/POST', async () => {
+  it('rejeita método diferente de GET/POST com Allow e sem cache (E-022/E-056)', async () => {
     configureEnv();
     const response = await handler.fetch(new Request('https://example.test/api/notification-events-whatsapp', { method: 'DELETE' }));
     expect(response.status).toBe(405);
+    expect(response.headers.get('Allow')).toBe('GET, POST');
+    expect(response.headers.get('Cache-Control')).toBe('no-store');
   });
 
   describe('handshake GET', () => {
@@ -75,6 +81,17 @@ describe('api/notification-events-whatsapp (Etapa 30)', () => {
       expect(response.status).toBe(503);
     });
 
+    // E-042: o lote é despachado por versão do formato do evento.
+    it('E-042: versão de webhook desconhecida responde 400 e não chama a RPC', async () => {
+      configureEnv();
+      const fetchMock = vi.fn();
+      vi.stubGlobal('fetch', fetchMock);
+      const response = await handler.fetch(signedPostRequest(statusPayload([{ id: 'wamid.1', status: 'delivered' }]), { version: 'v2' }));
+      expect(response.status).toBe(400);
+      expect(await response.json()).toEqual({ error: 'unsupported_webhook_version' });
+      expect(fetchMock).not.toHaveBeenCalled();
+    });
+
     it('rejeita assinatura ausente ou inválida sem chamar o banco', async () => {
       configureEnv();
       const fetchMock = vi.fn();
@@ -82,6 +99,74 @@ describe('api/notification-events-whatsapp (Etapa 30)', () => {
       const response = await handler.fetch(signedPostRequest(statusPayload([{ id: 'wamid.1', status: 'delivered' }]), { signature: 'sha256=invalido'.padEnd(71, '0') }));
       expect(response.status).toBe(401);
       expect(fetchMock).not.toHaveBeenCalled();
+    });
+
+    // E-025: os caminhos de recusa de assinatura que faltavam no nível do
+    // handler. O caso acima cobre hex inválido; aqui entram outro segredo,
+    // corpo alterado depois de assinar, header ausente e assinatura de tamanho
+    // diferente — este último é o caminho da comparação em tempo constante, que
+    // estoura se o verificador não conferir o tamanho antes.
+    it('E-025: assinatura gerada com outro app secret é recusada sem chamar o banco', async () => {
+      configureEnv();
+      const fetchMock = vi.fn();
+      vi.stubGlobal('fetch', fetchMock);
+      const rawBody = JSON.stringify(statusPayload([{ id: 'wamid.1', status: 'delivered', timestamp: '1700000000' }]));
+      const response = await handler.fetch(signedPostRequest(null, {
+        rawBody,
+        signature: `sha256=${createHmac('sha256', 'outro-app-secret-qualquer').update(rawBody).digest('hex')}`,
+      }));
+      expect(response.status).toBe(401);
+      expect(fetchMock).not.toHaveBeenCalled();
+    });
+
+    it('E-025: corpo alterado depois de assinar é recusado sem chamar o banco', async () => {
+      configureEnv();
+      const fetchMock = vi.fn();
+      vi.stubGlobal('fetch', fetchMock);
+      const assinado = JSON.stringify(statusPayload([{ id: 'wamid.1', status: 'delivered', timestamp: '1700000000' }]));
+      const alterado = assinado.replace('delivered', 'failed');
+      const response = await handler.fetch(signedPostRequest(null, {
+        rawBody: alterado,
+        signature: `sha256=${createHmac('sha256', APP_SECRET).update(assinado).digest('hex')}`,
+      }));
+      expect(response.status).toBe(401);
+      expect(fetchMock).not.toHaveBeenCalled();
+    });
+
+    it('E-025: requisição sem o header de assinatura é recusada sem chamar o banco', async () => {
+      configureEnv();
+      const fetchMock = vi.fn();
+      vi.stubGlobal('fetch', fetchMock);
+      const response = await handler.fetch(new Request('https://example.test/api/notification-events-whatsapp', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(statusPayload([{ id: 'wamid.1', status: 'delivered', timestamp: '1700000000' }])),
+      }));
+      expect(response.status).toBe(401);
+      expect(fetchMock).not.toHaveBeenCalled();
+    });
+
+    it('E-025: assinatura hexadecimal de tamanho diferente é recusada sem estourar', async () => {
+      configureEnv();
+      const fetchMock = vi.fn();
+      vi.stubGlobal('fetch', fetchMock);
+      // hex válido, mas 8 bytes contra os 32 do HMAC.
+      const response = await handler.fetch(signedPostRequest(
+        statusPayload([{ id: 'wamid.1', status: 'delivered', timestamp: '1700000000' }]),
+        { signature: `sha256=${Buffer.alloc(8, 7).toString('hex')}` },
+      ));
+      expect(response.status).toBe(401);
+      expect(fetchMock).not.toHaveBeenCalled();
+    });
+
+    // PF-09: recusa permanente da RPC não pode virar 5xx, senão a Meta reentrega
+    // o mesmo lote indefinidamente.
+    it('PF-09: status recusado pela RPC (22023) encerra o lote com 200', async () => {
+      configureEnv();
+      vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ code: '22023', message: 'invalid_notification_provider_event_input' }), { status: 400 })));
+      const response = await handler.fetch(signedPostRequest(statusPayload([{ id: 'wamid.1', status: 'delivered', timestamp: '1700000000' }])));
+      expect(response.status).toBe(200);
+      expect(await response.json()).toEqual({ ok: true });
     });
 
     it('chama a RPC apenas para status delivered/failed, ignorando sent/read', async () => {
@@ -110,6 +195,71 @@ describe('api/notification-events-whatsapp (Etapa 30)', () => {
 
       const bounced = calls.find((c) => c.p_provider_message_id === 'wamid.3');
       expect(bounced).toMatchObject({ p_event_type: 'bounced', p_provider_event_id: 'wamid.3:failed', p_bounce_reason: 'Recipient opted out' });
+    });
+
+    it('status com tipos inesperados não derruba o lote: aplica o válido e ignora o malformado (E-012)', async () => {
+      configureEnv();
+      const calls: Array<Record<string, unknown>> = [];
+      const fetchMock = vi.fn(async (_url: string | URL, init?: RequestInit) => {
+        calls.push(JSON.parse(String(init?.body)) as Record<string, unknown>);
+        return new Response(JSON.stringify({ applied: true, deliveryId: DELIVERY_ID, reason: null }), { status: 200 });
+      });
+      vi.stubGlobal('fetch', fetchMock);
+
+      const response = await handler.fetch(signedPostRequest(statusPayload([
+        { id: 'wamid.ok', status: 'failed', timestamp: '1700000003', errors: [{ title: 42 }] },
+        { id: 99, status: 'delivered', timestamp: '1700000004' },
+        { id: 'wamid.x', status: ['delivered'] },
+        { id: 'wamid.y', status: 'delivered', timestamp: 1700000005 },
+        { id: 'wamid.z', status: 'failed', errors: 'texto' },
+      ])));
+
+      expect(response.status).toBe(200);
+      expect(response.headers.get('Cache-Control')).toBe('no-store');
+      expect(calls.map((call) => call.p_provider_message_id)).toEqual(['wamid.ok', 'wamid.z']);
+      expect(calls[0]).toMatchObject({ p_event_type: 'bounced' });
+      expect(calls[0]?.p_bounce_reason).toBeUndefined();
+      expect(calls[1]?.p_bounce_reason).toBeUndefined();
+    });
+
+    // E-012: o envelope é validado em Zod antes de qualquer leitura. Forma que
+    // não é evento da Meta vira 400 invalid_payload sem tocar o banco.
+    it.each([
+      ['entry que não é lista', { entry: {} }],
+      ['changes que não é lista', { entry: [{ changes: 'x' }] }],
+      ['value que não é objeto', { entry: [{ changes: [{ value: 3 }] }] }],
+      ['statuses que não é lista', { entry: [{ changes: [{ value: { statuses: 'x' } }] }] }],
+      ['status que não é objeto', { entry: [{ changes: [{ value: { statuses: ['x'] } }] }] }],
+      ['entry com item nulo', { entry: [null] }],
+    ])('E-012: envelope com %s responde 400 invalid_payload sem chamar a RPC', async (_label, payload) => {
+      configureEnv();
+      const fetchMock = vi.fn();
+      vi.stubGlobal('fetch', fetchMock);
+      const response = await handler.fetch(signedPostRequest(payload));
+      expect(response.status).toBe(400);
+      expect(await response.json()).toEqual({ error: 'invalid_payload' });
+      expect(fetchMock).not.toHaveBeenCalled();
+    });
+
+    it('E-012: o schema aceita envelope vazio e lista mista mantém os status aplicáveis', async () => {
+      configureEnv();
+      const calls: Array<Record<string, unknown>> = [];
+      vi.stubGlobal('fetch', vi.fn(async (_url: string | URL, init?: RequestInit) => {
+        calls.push(JSON.parse(String(init?.body)) as Record<string, unknown>);
+        return new Response(JSON.stringify({ applied: true, deliveryId: DELIVERY_ID, reason: null }), { status: 200 });
+      }));
+
+      const vazio = await handler.fetch(signedPostRequest({ entry: [] }));
+      expect(vazio.status).toBe(200);
+      expect(calls).toHaveLength(0);
+
+      const misto = await handler.fetch(signedPostRequest(statusPayload([
+        { id: 'wamid.a', status: 'delivered' },
+        { id: 'wamid.b', status: 'failed', errors: [{ title: 'Número inexistente', code: 131026 }] },
+      ])));
+      expect(misto.status).toBe(200);
+      expect(calls.map((call) => call.p_provider_message_id)).toEqual(['wamid.a', 'wamid.b']);
+      expect(calls[1]?.p_bounce_reason).toBe('Número inexistente');
     });
 
     it('solicita reentrega quando qualquer evento assinado não pôde ser persistido', async () => {
@@ -190,6 +340,69 @@ describe('api/notification-events-whatsapp (Etapa 30)', () => {
       expect(response.status).toBe(413);
       expect(await response.json()).toEqual({ error: 'too_many_events' });
       expect(fetchMock).not.toHaveBeenCalled();
+    });
+
+    it('E-050: content-length declarado acima do teto vira 413 sem ler o corpo', async () => {
+      configureEnv();
+      const fetchMock = vi.fn();
+      vi.stubGlobal('fetch', fetchMock);
+      const response = await handler.fetch(signedPostRequest({}, {
+        rawBody: '{"object":"whatsapp_business_account"}',
+        signature: 'sha256=00',
+        contentLength: String(MAX_WEBHOOK_BODY_BYTES + 1),
+      }));
+      expect(response.status).toBe(413);
+      expect(await response.json()).toEqual({ error: 'payload_too_large' });
+      expect(fetchMock).not.toHaveBeenCalled();
+    });
+
+    it('E-057: 40 status nunca abrem mais de 10 chamadas simultaneas ao banco', async () => {
+      configureEnv();
+      let inFlight = 0;
+      let peak = 0;
+      const fetchMock = vi.fn(async () => {
+        inFlight += 1;
+        peak = Math.max(peak, inFlight);
+        // Cede o controle: sem o await, cada chamada resolveria antes da
+        // proxima comecar e o contador nunca passaria de 1, mesmo com o
+        // Promise.all irrestrito de antes.
+        await new Promise((resolve) => setTimeout(resolve, 5));
+        inFlight -= 1;
+        return new Response(JSON.stringify({ applied: true, deliveryId: DELIVERY_ID, reason: null }), { status: 200 });
+      });
+      vi.stubGlobal('fetch', fetchMock);
+
+      const response = await handler.fetch(signedPostRequest(statusPayload(
+        Array.from({ length: 40 }, (_, index) => ({ id: `wamid.${index}`, status: 'delivered', timestamp: '1700000000' })),
+      )));
+
+      expect(response.status).toBe(200);
+      expect(fetchMock).toHaveBeenCalledTimes(40);
+      expect(peak).toBeLessThanOrEqual(MAX_CONCURRENT_STATUS_RPCS);
+      expect(peak).toBeGreaterThan(1);
+    });
+
+    it('E-055: a falha e registrada sem a mensagem do provedor', async () => {
+      configureEnv();
+      const logged: Array<Record<string, unknown>> = [];
+      vi.spyOn(console, 'error').mockImplementation((_event: unknown, details: unknown) => {
+        logged.push(details as Record<string, unknown>);
+      });
+      // A mensagem de erro da Meta costuma citar o numero do destinatario.
+      vi.stubGlobal('fetch', vi.fn(async () => {
+        throw new Error('meta recusou o numero 5511999998888');
+      }));
+
+      const response = await handler.fetch(signedPostRequest(statusPayload([
+        { id: 'wamid.pii', status: 'delivered', timestamp: '1700000000' },
+      ])));
+
+      expect(response.status).toBe(500);
+      const failure = logged.find((entry) => entry.provider === 'meta-whatsapp-cloud' && 'error' in entry);
+      expect(failure).toBeDefined();
+      expect(failure!.error).toBe('Error');
+      expect(JSON.stringify(failure)).not.toContain('5511999998888');
+      expect(failure).not.toHaveProperty('message');
     });
 
     it('recusa corpo acima de 256 KiB antes de verificar assinatura ou parsear JSON', async () => {

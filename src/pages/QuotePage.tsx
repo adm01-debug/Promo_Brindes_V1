@@ -1,46 +1,95 @@
-import { ArrowLeft, ArrowRight, CheckCircle2, Clock3, Mail, MessageCircle, Minus, Plus, Printer, Send, ShieldCheck, ShoppingBag, Trash2 } from 'lucide-react';
+import { emailIsValid, formatPhone, phoneIsValid } from '../../shared/contactRules';
+import { ArrowRight, CheckCircle2, Minus, Plus, Printer, Send, ShieldCheck, ShoppingBag, Trash2 } from 'lucide-react';
+import { buildDefaultWhatsAppHref, buildSelectionWhatsAppHref } from '../lib/whatsappContact';
+import { sharedSelectionUrl } from '../lib/sharedSelection';
+import { STORAGE_KEYS } from '../lib/storageKeys';
+
+const EMAIL_SUCCESS_MESSAGE = 'Seu e-mail foi preparado. Revise a mensagem aberta e envie para concluir.';
 import { type FormEvent, useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, Navigate, useLocation, useSearchParams } from 'react-router-dom';
 import { Seo } from '../components/Seo';
 import { ContextualFaq } from '../components/ContextualFaq';
 import { BriefingAssetUploader } from '../components/BriefingAssetUploader';
+import { pruneMyBriefingAssetIds } from '../lib/briefingAssets';
+import { BackLink } from '../components/BackLink';
+import { ClearSelectionConfirm } from '../components/ClearSelectionConfirm';
+import { minimumQuantityNotice } from '../lib/quantityAdjustment';
 import { useQuoteCart } from '../context/quoteCart';
 import { useCustomerAuth } from '../context/customerAuth';
 import { buildQuotePayload, submitQuoteRequest } from '../lib/quoteRequest';
-import { trackFunnelEvent } from '../lib/analytics';
+import { draftAgeBand, trackFunnelEvent, type QuoteFormField } from '../lib/analytics';
 import { ClientRequestError, clearSubmissionAttempt, getOrCreateSubmissionAttempt } from '../lib/http';
+import { contactFieldErrors } from '../lib/serverFieldErrors';
+import { isUncertain, visitorErrorMessage } from '../lib/visitorErrors';
 import { replaceBrokenProductImage } from '../lib/images';
-import { clearQuoteDraft, EMPTY_QUOTE_CONTACT, loadQuoteDraft, QUOTE_DRAFT_RETENTION_LABEL, saveQuoteDraft } from '../lib/quoteDraft';
+import { QUOTE_PAGE_LABEL } from '../lib/navigation';
+import { clearQuoteDraft, EMPTY_QUOTE_CONTACT, loadQuoteDraft, QUOTE_DRAFT_RETENTION_LABEL, saveQuoteDraft, type QuoteDraft } from '../lib/quoteDraft';
 import { clearPersonalQuoteStorage } from '../lib/personalDataReset';
 import { campaignBriefLabels } from '../lib/campaignBrief';
-import { EMPTY_QUOTE_BRIEFING, getQuoteBriefingValidationError, normalizeQuoteBriefing, quoteBriefingLabels } from '../lib/quoteBriefing';
-import { clearQuoteRepeat, loadQuoteRepeat } from '../lib/quoteRepeat';
-import type { QuoteBriefingForm, QuoteContact } from '../types';
+import {
+  CAMPAIGN_AUDIENCES,
+  CAMPAIGN_MOMENTS,
+  CAMPAIGN_MOODS,
+  CAMPAIGN_SCALES,
+} from '../lib/campaignPresets';
+import { EMPTY_QUOTE_BRIEFING, getQuoteBriefingValidationError, localizedDate, normalizeQuoteBriefing, quoteBriefingChannelNotice, quoteBriefingLabels, shortDeadlineNotice } from '../lib/quoteBriefing';
+import { fetchProductsByIds } from '../lib/catalog';
+import { readQuoteOrigin } from '../lib/quoteOrigin';
+import { clearQuoteRepeat, loadQuoteRepeat, repeatBriefingFields } from '../lib/quoteRepeat';
+import type { CampaignBrief, QuoteBriefingForm, QuoteContact } from '../types';
 import { quoteDecisionGroupsEnabled } from '../lib/siteFeatureFlags';
 import { localDateInputValue } from '../lib/quoteCalendar';
 import { attachMyBriefingAssetsToQuote } from '../lib/briefingAssets';
-import { confirmationDeliveryLabel, quoteConfirmationTitle, type ConfirmationDeliveryStatus } from '../lib/quoteConfirmation';
-import { useInitialSuccessScroll } from '../lib/useInitialSuccessScroll';
-import { remainingItemsAfterSubmission, sameQuoteSelection, sameQuoteSelectionContext } from '../lib/quoteSubmission';
 
-function formatPhone(value: string): string {
-  const digits = value.replace(/\D/g, '').slice(0, 11);
-  if (digits.length <= 2) return digits;
-  if (digits.length <= 6) return `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
-  if (digits.length <= 10) return `(${digits.slice(0, 2)}) ${digits.slice(2, 6)}-${digits.slice(6)}`;
-  return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
-}
+import { receiptPath, saveQuoteReceipt, updateQuoteReceipt } from '../lib/quoteReceipt';
+import { remainingItemsAfterSubmission, sameQuoteSelection, sameQuoteSelectionContext } from '../lib/quoteSubmission';
+import { useUnsavedExitGuard } from '../lib/useUnsavedExitGuard';
+import { useSlowLoadingNotice } from '../lib/useSlowLoadingNotice';
+
+/** Atraso da gravação do rascunho depois da última edição (E-085, mesma etapa de N-158). */
+const QUOTE_DRAFT_SAVE_DELAY_MS = 400;
+
 
 function validate(contact: QuoteContact) {
   const errors: Partial<Record<keyof QuoteContact, string>> = {};
-  if (contact.name.trim().length < 2) errors.name = 'Informe seu nome.';
-  if (contact.company.trim().length < 2) errors.company = 'Informe o nome da empresa.';
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact.email)) errors.email = 'Informe um e-mail válido.';
-  if (contact.phone.replace(/\D/g, '').length < 10) errors.phone = 'Informe um telefone com DDD.';
-  if (contact.deadline && contact.deadline < localDateInputValue()) errors.deadline = 'Escolha uma data a partir de hoje.';
-  if (!contact.privacyAccepted) errors.privacyAccepted = 'Confirme que leu o aviso de privacidade.';
+  if (contact.name.trim().length < 2) errors.name = 'Precisamos do seu nome para responder pelo nome certo.';
+  if (contact.company.trim().length < 2) errors.company = 'Conte o nome da empresa para o orçamento sair no nome dela.';
+  if (!emailIsValid(contact.email)) errors.email = 'Confira o e-mail: é por ele que enviamos o orçamento e o protocolo.';
+  if (!phoneIsValid(contact.phone)) errors.phone = 'Inclua o DDD: é por WhatsApp ou telefone que alinhamos os detalhes.';
+  if (contact.deadline && contact.deadline < localDateInputValue()) errors.deadline = 'Escolha uma data de hoje em diante, para o prazo caber na sua campanha.';
+  if (!contact.privacyAccepted) errors.privacyAccepted = 'Marque a autorizacao de contato para podermos responder esta solicitacao.';
   return errors;
 }
+
+// PF-120: quantos campos do briefing ficaram preenchidos no momento em que o
+// visitante saiu. Conta só a quantidade — nunca o valor digitado.
+function countFilledQuoteFields(contact: QuoteContact, briefing: QuoteBriefingForm): number {
+  return [...Object.values(contact), ...Object.values(briefing)].filter((value) =>
+    typeof value === 'boolean' ? value : String(value ?? '').trim().length > 0,
+  ).length;
+}
+
+const QUOTE_BRIEFING_LABELS: Partial<Record<keyof QuoteBriefingForm, string>> = {
+  actionName: 'Como você chama esta ação',
+  eventDate: 'Quando é o evento',
+  deadlineFlexibility: 'Recebimento',
+  budgetScope: 'Investimento considerado',
+  budgetRange: 'Faixa de investimento',
+  responseChannel: 'Canal de resposta',
+  brandAssetStatus: 'Materiais da marca',
+};
+
+const QUOTE_CONTACT_LABELS: Record<keyof QuoteContact, string> = {
+  name: 'Seu nome',
+  company: 'Empresa',
+  email: 'Seu e-mail',
+  phone: 'Telefone / WhatsApp',
+  city: 'Cidade / UF',
+  deadline: 'Quando você precisa receber',
+  notes: 'Observações',
+  privacyAccepted: 'Aviso de privacidade',
+  whatsappCopyAccepted: 'Cópia no WhatsApp',
+};
 
 function browserLocationKey(): string {
   // submit só roda no navegador, mas este fallback mantém o módulo seguro em
@@ -51,10 +100,10 @@ function browserLocationKey(): string {
   return `${window.location.pathname}${window.location.search}`;
 }
 
-function ConfirmationStatusIcon({ status }: { status: ConfirmationDeliveryStatus }) {
-  if (status === 'sent') return <CheckCircle2 size={18} aria-hidden="true" />;
-  if (status === 'pending') return <Clock3 size={18} className="sp-confirm__pending" aria-hidden="true" />;
-  return <Minus size={18} className="sp-confirm__pending" aria-hidden="true" />;
+// N-007: só aceita origem que o próprio site oferece, nunca um endereço arbitrário
+// vindo do estado da navegação.
+function campaignFieldsCount(brief: CampaignBrief): number {
+  return [brief.occasion, brief.moment, brief.audience, brief.scale, brief.mood].filter(Boolean).length;
 }
 
 export default function QuotePage() {
@@ -62,28 +111,94 @@ export default function QuotePage() {
   const auth = useCustomerAuth();
   const identityKey = `${auth.user?.id || 'anonymous'}:${auth.identityEpoch}`;
   const [params] = useSearchParams();
+  // N-007: origem informada pela página que abriu o orçamento (montar kit).
+  const quoteOrigin = readQuoteOrigin(useLocation().state);
   const [savedDraft] = useState(loadQuoteDraft);
   const [repeatContext] = useState(() => loadQuoteRepeat(params.get('repetir')));
+  const [repeatQuantityChanges] = useState(() => repeatContext?.quantityChanges || []);
+  // N-153: mesmo sem campanha, o briefing repetido é anunciado com os campos que vieram.
+  const repeatFields = useState(() => repeatBriefingFields(repeatContext?.briefing))[0];
   const [contact, setContact] = useState(savedDraft.contact);
   const [briefing, setBriefing] = useState(() => {
     const restored = repeatContext?.briefing ? { ...EMPTY_QUOTE_BRIEFING, ...repeatContext.briefing } : savedDraft.briefing;
-    return { ...restored, actionName: restored.actionName || cart.selectionTitle || '' };
+    return { ...restored, actionName: restored.actionName || cart.selectionTitle?.trim() || '' };
   });
   const [errors, setErrors] = useState<Partial<Record<keyof QuoteContact, string>>>({});
   const [briefingErrors, setBriefingErrors] = useState<Partial<Record<keyof QuoteBriefingForm, string>>>({});
+  // N-147: o campo só mostra erro depois que a pessoa tentou sair dele (ou tentou enviar).
+  const [touchedFields, setTouchedFields] = useState<Partial<Record<keyof QuoteContact, boolean>>>({});
   const [sending, setSending] = useState(false);
+  // N-092: envio demorado ganha explicação em vez de silêncio.
+  const slowSending = useSlowLoadingNotice(sending);
+
   const [submitError, setSubmitError] = useState('');
+  const [uncertainSubmission, setUncertainSubmission] = useState(false);
   const [draftNotice, setDraftNotice] = useState('');
+  // N-143: apagar o rascunho tira o que o visitante digitou; a cópia fica aqui
+  // até a próxima ação para que o mesmo "Desfazer" da seleção a devolva.
+  const [discardedDraft, setDiscardedDraft] = useState<{ draft: QuoteDraft; title?: string } | null>(null);
+  const [draftDismissed, setDraftDismissed] = useState(false);
+  // Enquanto um arquivo está subindo, o envio fica travado: enviar antes do
+  // anexo terminar entregaria o briefing sem o arquivo que o visitante escolheu.
+  const [assetBusy, setAssetBusy] = useState(false);
+  // N-047: o que já foi digitado não pode se perder por uma saída acidental. Um
+  // envio em andamento mantém a chave de tentativa e é retomado ao voltar, então
+  // não interrompe: sair durante o envio é justamente o caminho coberto por teste.
+  useUnsavedExitGuard(!sending && Object.values(contact).some((value) => typeof value === 'string' && value.trim()));
   const [quantityDrafts, setQuantityDrafts] = useState<Record<string, string>>({});
-  const [briefingAssetIds, setBriefingAssetIds] = useState<string[]>([]);
-  const [success, setSuccess] = useState<{ mode: 'endpoint' | 'email'; href?: string; requestId?: string; contactName?: string; itemCount?: number; confirmations?: { email: 'sent' | 'pending'; whatsapp: 'sent' | 'pending' | 'not_requested' }; assets?: { status: 'attached' | 'pending'; count: number } } | null>(null);
+  const [quantityNotices, setQuantityNotices] = useState<Record<string, string>>({});
+
+  // E-086: rascunho de quantidade de item removido (ou da seleção limpa) não fica pendurado.
+  useEffect(() => {
+    setQuantityDrafts((drafts) => {
+      const keys = new Set(cart.items.map((item) => item.key));
+      const kept = Object.entries(drafts).filter(([key]) => keys.has(key));
+      return kept.length === Object.keys(drafts).length ? drafts : Object.fromEntries(kept);
+    });
+  }, [cart.items]);
+  // N-152: os anexos do rascunho retomado voltam marcados; na retomada só ficam
+  // os que ainda existem na conta.
+  const [briefingAssetIds, setBriefingAssetIds] = useState<string[]>(() => savedDraft.assetIds ?? []);
+  useEffect(() => {
+    if (!savedDraft.assetIds?.length) return;
+    let cancelado = false;
+    void pruneMyBriefingAssetIds(savedDraft.assetIds)
+      .then((vivos) => {
+        if (cancelado) return;
+        // Só poda o que veio do rascunho; anexo escolhido depois não é afetado.
+        setBriefingAssetIds((current) => current.filter((id) => vivos.includes(id) || !savedDraft.assetIds!.includes(id)));
+      })
+      .catch(() => undefined);
+    return () => { cancelado = true; };
+    // Só na montagem: a lista que vem do rascunho não muda depois.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  // N-014: a confirmação deixou de ser estado desta página; aqui só se marca
+  // que o envio concluiu, e a tela de confirmação lê o recibo da sessão.
+  const [sent, setSent] = useState(false);
+  // N-095: confirmação visível e focável quando o envio cai no modo e-mail.
+  const [emailSuccess, setEmailSuccess] = useState<{ message: string; href: string } | null>(null);
+  const emailLinkRef = useRef<HTMLAnchorElement>(null);
+  const emailSuccessTitleRef = useRef<HTMLHeadingElement>(null);
+  const [successProtocol, setSuccessProtocol] = useState('');
   const [website, setWebsite] = useState('');
+  const [confirmClearSelection, setConfirmClearSelection] = useState(false);
+  const clearSelection = () => { if (cart.itemCount > 0) setConfirmClearSelection(true); };
   const formRef = useRef<HTMLFormElement>(null);
   const availabilityNoticeRef = useRef<HTMLDivElement>(null);
+  // Ao responder ou recusar, os quatro botões deixam de existir. Sem mover o
+  // foco, o teclado perde a posição e a região de status nasce já preenchida,
+  // então o leitor de tela não anuncia nada.
   const submittingRef = useRef(false);
   const requestAttemptRef = useRef<{ id: string; submittedAt: string } | null>(null);
   const cartInitializedRef = useRef(false);
   const briefingTrackedRef = useRef(false);
+  const draftResumeTrackedRef = useRef(false);
+  // PF-120: último campo tocado e retrato do preenchimento, para o evento de
+  // abandono disparado na saída da rota.
+  const lastQuoteFieldRef = useRef<QuoteFormField | 'none'>('none');
+  const abandonSnapshotRef = useRef({ filledFields: 0, submitted: false });
+  // N-095: o título da confirmação recebe o foco ao chegar.
   const identityInitializedRef = useRef(false);
   const submitAbortControllerRef = useRef<AbortController | null>(null);
   const currentIdentityRef = useRef(identityKey);
@@ -95,10 +210,85 @@ export default function QuotePage() {
   // enquanto aguarda o useEffect passivo da seleção recém-editada.
   latestSelectionRef.current = { items: cart.items, campaign: cart.campaign, selectionTitle: cart.selectionTitle };
   const totalUnits = useMemo(() => cart.items.reduce((sum, item) => sum + item.quantity, 0), [cart.items]);
+  // Z-219: o contexto que a pessoa preencheu aqui — itens, campanha, verba e
+  // prazo — tambem abre a conversa no WhatsApp, para quem prefere falar antes.
+  const whatsappHref = buildSelectionWhatsAppHref({
+    campaignName: cart.selectionTitle,
+    briefing: campaignBriefLabels(cart.campaign),
+    items: cart.items,
+    selectionUrl: sharedSelectionUrl(cart.items),
+    budget: briefing.budgetRange
+      ? `${quoteBriefingLabels.budgetRange[briefing.budgetRange]}${briefing.budgetScope ? ` ${quoteBriefingLabels.budgetScope[briefing.budgetScope]}` : ''}`
+      : null,
+    deadline: briefing.eventDate ? `Evento em ${localizedDate(briefing.eventDate)}` : null,
+  });
+  // UX63/ZD-11: o aviso de prazo curto usa o prazo publicado do produto, nunca um
+  // número genérico. A revalidação segue o caminho das referências salvas; se o
+  // produto não publica prazo, a seleção não recebe aviso.
+  const selectedProductIds = useMemo(
+    () => [...new Set(cart.items.map((item) => item.productId))].sort(),
+    [cart.items],
+  );
+  const [productionBusinessDays, setProductionBusinessDays] = useState<number | null>(null);
+  useEffect(() => {
+    if (selectedProductIds.length === 0) {
+      setProductionBusinessDays(null);
+      return;
+    }
+    const controller = new AbortController();
+    void (async () => {
+      try {
+        const products = await fetchProductsByIds(selectedProductIds, controller.signal, Math.min(selectedProductIds.length, 50));
+        const longest = products.reduce((max, product) => (
+          product.leadTimeDays && product.leadTimeDays > 0 ? Math.max(max, product.leadTimeDays) : max
+        ), 0);
+        if (!controller.signal.aborted) setProductionBusinessDays(longest > 0 ? longest : null);
+      } catch {
+        if (!controller.signal.aborted) setProductionBusinessDays(null);
+      }
+    })();
+    return () => controller.abort();
+  }, [selectedProductIds]);
   const campaignLabels = useMemo(() => campaignBriefLabels(cart.campaign), [cart.campaign]);
+  const [campaignContextOpen, setCampaignContextOpen] = useState(false);
+  const activeCampaign = cart.campaign;
+  const setActiveCampaign = (campaign: CampaignBrief | undefined) => {
+    setCampaignContextOpen(false);
+    // PF-54: o contexto recuperado só pode ser editado ou removido aqui; os
+    // dois casos descrevem um conflito real com a direção que veio do catálogo.
+    if (activeCampaign && !campaign) {
+      trackFunnelEvent('campaign_context_adjusted', { resolution: 'removida', fields: campaignFieldsCount(activeCampaign) });
+    }
+    cart.setCampaign(campaign);
+    requestAttemptRef.current = null;
+    clearSubmissionAttempt(STORAGE_KEYS.quoteAttempt.name);
+  };
+  const updateActiveCampaign = <Key extends keyof CampaignBrief>(key: Key, value: CampaignBrief[Key]) => {
+    const next: CampaignBrief = {
+      source: activeCampaign?.source ?? 'finder',
+      ...activeCampaign,
+      [key]: value,
+    };
+    if (activeCampaign?.[key] !== value) {
+      trackFunnelEvent('campaign_context_adjusted', { resolution: 'editada', fields: campaignFieldsCount(next) });
+    }
+    cart.setCampaign(next);
+    requestAttemptRef.current = null;
+    clearSubmissionAttempt(STORAGE_KEYS.quoteAttempt.name);
+  };
   const minimumDeadline = localDateInputValue();
-  const hasSuccess = Boolean(success);
-  useInitialSuccessScroll(hasSuccess);
+  const deadlineNotice = shortDeadlineNotice(contact.deadline, undefined, productionBusinessDays);
+  const eventDateNotice = shortDeadlineNotice(briefing.eventDate, undefined, productionBusinessDays);
+  const hasSuccess = sent;
+  // Atualizado no render, como `currentIdentityRef` acima: a limpeza de efeito
+  // que dispara o abandono roda depois do último commit e precisa ler o estado
+  // daquele commit, não o da montagem.
+  abandonSnapshotRef.current = {
+    filledFields: countFilledQuoteFields(contact, briefing),
+    submitted: hasSuccess,
+  };
+  // PF-54: a resposta sobre clareza é opcional e só aparece para o envio que
+  // acabou de ser confirmado; recusar não altera nada no atendimento.
 
   useEffect(() => () => {
     // A navegação não pode deixar uma solicitação antiga concluir em segundo
@@ -118,6 +308,28 @@ export default function QuotePage() {
     trackFunnelEvent('briefing_started', { item_count: cart.items.length });
   }, [cart.items.length]);
 
+  // N-160: rascunho recuperado era invisível ao funil. `ageMs` só existe quando
+  // loadQuoteDraft de fato restaurou algo, então a guarda é a própria idade.
+  useEffect(() => {
+    if (draftResumeTrackedRef.current || savedDraft.ageMs === undefined) return;
+    draftResumeTrackedRef.current = true;
+    trackFunnelEvent('quote_draft_resumed', {
+      age_band: draftAgeBand(savedDraft.ageMs),
+      item_count: cart.items.length,
+    });
+  }, [savedDraft.ageMs, cart.items.length]);
+
+  // PF-120: fecha o par de `briefing_started`. Sem este evento, briefing aberto
+  // e abandonado não se distingue de briefing nunca aberto, e o funil não tem
+  // denominador. Só sai quando o briefing começou e não houve envio confirmado.
+  useEffect(() => () => {
+    if (!briefingTrackedRef.current || abandonSnapshotRef.current.submitted) return;
+    trackFunnelEvent('briefing_abandoned', {
+      last_field: lastQuoteFieldRef.current,
+      filled_fields: abandonSnapshotRef.current.filledFields,
+    });
+  }, []);
+
   // R08: troca de titular (login → outro login, ou logout) em qualquer aba
   // deve invalidar os dados pessoais ativos deste formulário. Sem isto, o
   // storage é limpo (CustomerAuthContext) mas o estado React permanece — a
@@ -132,14 +344,14 @@ export default function QuotePage() {
     }
     submitAbortControllerRef.current?.abort();
     setContact(EMPTY_QUOTE_CONTACT);
-    setBriefing({ ...EMPTY_QUOTE_BRIEFING, actionName: cart.selectionTitle || '' });
+    setBriefing({ ...EMPTY_QUOTE_BRIEFING, actionName: cart.selectionTitle?.trim() || '' });
     setErrors({});
     setBriefingErrors({});
     setWebsite('');
     setQuantityDrafts({});
     setBriefingAssetIds([]);
     setSubmitError('');
-    setSuccess(null);
+    setSent(false);
     setSending(false);
     submittingRef.current = false;
     requestAttemptRef.current = null;
@@ -150,39 +362,100 @@ export default function QuotePage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [identityKey]);
 
+  // E-085/N-158: grava o rascunho 400 ms depois da última tecla, não a cada tecla, e o
+  // próprio aviso de rascunho não dispara nova gravação.
   useEffect(() => {
-    if (success) {
+    if (hasSuccess) {
       clearQuoteDraft();
       return;
     }
-    saveQuoteDraft({ contact, briefing });
-  }, [briefing, contact, success]);
+    const timeout = window.setTimeout(() => {
+      const saved = saveQuoteDraft({ contact, briefing, assetIds: briefingAssetIds });
+      if (saved) {
+        // Preserva avisos de descarte; limpa apenas o aviso de falha de salvamento.
+        setDraftNotice((current) => (current.startsWith('Não foi possível') ? '' : current));
+      } else {
+        setDraftNotice('Não foi possível salvar o rascunho neste navegador. Os campos continuam visíveis até você sair da página.');
+      }
+    }, QUOTE_DRAFT_SAVE_DELAY_MS);
+    return () => window.clearTimeout(timeout);
+  }, [briefing, briefingAssetIds, contact, hasSuccess]);
+
+  // O atraso acima não pode perder a última edição: sair da página, recarregar ou
+  // trocar de rota grava na hora o que ainda estava esperando.
+  const latestDraftRef = useRef({ contact, briefing, assetIds: briefingAssetIds, hasSuccess });
+  latestDraftRef.current = { contact, briefing, assetIds: briefingAssetIds, hasSuccess };
+  useEffect(() => {
+    const flush = () => {
+      const latest = latestDraftRef.current;
+      if (!latest.hasSuccess) saveQuoteDraft({ contact: latest.contact, briefing: latest.briefing, assetIds: latest.assetIds });
+    };
+    window.addEventListener('pagehide', flush);
+    return () => {
+      window.removeEventListener('pagehide', flush);
+      flush();
+    };
+  }, []);
 
   function updateField<Key extends keyof QuoteContact>(key: Key, value: QuoteContact[Key]) {
     setContact((current) => ({ ...current, [key]: value }));
+    lastQuoteFieldRef.current = key;
     requestAttemptRef.current = null;
-    clearSubmissionAttempt('promo-brindes:quote-attempt');
+    clearSubmissionAttempt(STORAGE_KEYS.quoteAttempt.name);
     if (errors[key]) setErrors((current) => ({ ...current, [key]: undefined }));
+  }
+
+  // N-147: valida uma única chave ao sair do campo, reaproveitando `validate`.
+  function validateField<Key extends keyof QuoteContact>(key: Key, nextContact: QuoteContact) {
+    if (submittingRef.current) return;
+    setTouchedFields((current) => (current[key] ? current : { ...current, [key]: true }));
+    const message = validate(nextContact)[key];
+    // N-160: o funil não via em qual campo o visitante para. Só o nome do
+    // campo sai; nunca o valor digitado nem a mensagem.
+    if (message) trackFunnelEvent('quote_validation_failed', { field: key });
+    setErrors((current) => (current[key] === message ? current : { ...current, [key]: message }));
   }
 
   function updateBriefing<Key extends keyof QuoteBriefingForm>(key: Key, value: QuoteBriefingForm[Key]) {
     setBriefing((current) => ({ ...current, [key]: value }));
+    lastQuoteFieldRef.current = key;
     if (briefingErrors[key]) setBriefingErrors((current) => ({ ...current, [key]: undefined }));
     if (submitError) setSubmitError('');
+    if (uncertainSubmission) setUncertainSubmission(false);
     if (key === 'actionName') cart.setSelectionTitle(value as string);
+    // PF-54: registra quais dimensões do resumo foram ajustadas, nunca o texto.
+    trackFunnelEvent('summary_edited', { field: key, filled: Boolean(String(value ?? '').trim()) });
     requestAttemptRef.current = null;
-    clearSubmissionAttempt('promo-brindes:quote-attempt');
+    clearSubmissionAttempt(STORAGE_KEYS.quoteAttempt.name);
   }
 
   function commitItemQuantity(key: string, minimum: number) {
     const draft = quantityDrafts[key];
     if (draft === undefined) return;
     const nextQuantity = draft ? Number(draft) : minimum;
+    const notice = minimumQuantityNotice(nextQuantity, minimum);
+    setQuantityNotices((notices) => {
+      const { [key]: _notice, ...remaining } = notices;
+      return notice ? { ...remaining, [key]: notice } : remaining;
+    });
     setQuantityDrafts((drafts) => {
       const { [key]: _draft, ...remaining } = drafts;
       return remaining;
     });
     cart.updateQuantity(key, nextQuantity);
+  }
+
+  // E-065: a quantidade de kits segue o mesmo rascunho dos itens avulsos — digitar
+  // "150" não vira o mínimo no primeiro dígito; o limite é aplicado ao sair do campo.
+  function commitKitQuantity(groupId: string, minimum: number) {
+    const key = `kit:${groupId}`;
+    const draft = quantityDrafts[key];
+    if (draft === undefined) return;
+    setQuantityDrafts((drafts) => {
+      const { [key]: _draft, ...remaining } = drafts;
+      return remaining;
+    });
+    cart.updateKitQuantity(groupId, draft ? Number(draft) : minimum);
   }
 
   function adjustItemQuantity(key: string, currentQuantity: number, minimum: number, delta: number) {
@@ -206,13 +479,54 @@ export default function QuotePage() {
   }
 
   function discardDraft() {
+    // N-160: só este caminho é descarte do visitante. Os outros dois
+    // clearQuoteDraft() da tela são limpeza depois do envio confirmado.
+    trackFunnelEvent('quote_draft_discarded', { age_band: draftAgeBand(savedDraft.ageMs ?? 0) });
+    saveQuoteDraft({ contact, briefing, assetIds: briefingAssetIds });
     clearQuoteDraft();
+    // E-079: o campo "Como você chama esta ação" grava no nome da seleção; apagar o
+    // rascunho limpa os dois, senão o nome volta sozinho no título e ao recarregar.
+    const removedTitle = cart.selectionTitle;
+    setDiscardedDraft({ draft: { contact, briefing }, title: removedTitle });
+    cart.setSelectionTitle(undefined);
     setContact(EMPTY_QUOTE_CONTACT);
     setBriefing(EMPTY_QUOTE_BRIEFING);
     setErrors({});
     setBriefingErrors({});
-    setDraftNotice('Rascunho apagado deste navegador. A sua seleção de produtos foi mantida.');
+    setTouchedFields({});
+    setDraftNotice('O rascunho foi apagado deste navegador. A sua seleção de produtos foi mantida.');
+    setDraftDismissed(true);
   }
+
+  // N-143: devolve o briefing apagado (e o nome da ação) e regrava o rascunho.
+  function undoDiscardDraft() {
+    if (!discardedDraft) return;
+    setContact(discardedDraft.draft.contact);
+    setBriefing(discardedDraft.draft.briefing);
+    if (discardedDraft.title !== undefined) cart.setSelectionTitle(discardedDraft.title);
+    saveQuoteDraft(discardedDraft.draft);
+    setDiscardedDraft(null);
+    setDraftNotice('');
+  }
+
+  // N-139: enquanto o visitante não mexer no formulário nem descartar, o aviso
+  // do rascunho recuperado fica visível com a data e a saída.
+  function dismissDraftNotice() {
+    setDraftDismissed(true);
+  }
+
+  // N-139: a data do rascunho aparece junto ao aviso, no formato que o visitante
+  // reconhece; a mensagem só existe quando algo de fato foi recuperado.
+  const draftResumeLabel = savedDraft.updatedAt
+    ? `Recuperamos o que você preencheu em ${new Date(savedDraft.updatedAt).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })}.`
+    : '';
+  const showDraftResume = Boolean(draftResumeLabel) && !draftDismissed;
+
+  const accountEmail = auth.user?.email?.trim() || '';
+  useEffect(() => {
+    if (!accountEmail) return;
+    setContact((current) => (current.email.trim() ? current : { ...current, email: accountEmail }));
+  }, [accountEmail]);
 
   useEffect(() => {
     if (!cartInitializedRef.current) {
@@ -220,7 +534,7 @@ export default function QuotePage() {
       return;
     }
     requestAttemptRef.current = null;
-    clearSubmissionAttempt('promo-brindes:quote-attempt');
+    clearSubmissionAttempt(STORAGE_KEYS.quoteAttempt.name);
   }, [cart.items]);
 
   async function submit(event: FormEvent) {
@@ -233,6 +547,11 @@ export default function QuotePage() {
     }
     const nextErrors = validate(contact);
     setErrors(nextErrors);
+    setTouchedFields(
+      Object.fromEntries(Object.keys(QUOTE_CONTACT_LABELS).map((field) => [field, true])) as Partial<
+        Record<keyof QuoteContact, boolean>
+      >,
+    );
     const firstError = Object.keys(nextErrors)[0] as keyof QuoteContact | undefined;
     if (firstError) {
       formRef.current?.querySelector<HTMLElement>(`[name="${firstError}"]`)?.focus();
@@ -269,7 +588,7 @@ export default function QuotePage() {
     submitAbortControllerRef.current = controller;
     const submittedSelection = latestSelectionRef.current;
     try {
-      const attempt = requestAttemptRef.current || getOrCreateSubmissionAttempt('promo-brindes:quote-attempt');
+      const attempt = requestAttemptRef.current || getOrCreateSubmissionAttempt(STORAGE_KEYS.quoteAttempt.name);
       requestAttemptRef.current = attempt;
       const payload = buildQuotePayload(contact, submittedSelection.items, undefined, attempt.submittedAt, attempt.id, submittedSelection.campaign, normalizeQuoteBriefing(briefing));
       const result = await submitQuoteRequest(payload, controller.signal);
@@ -298,16 +617,23 @@ export default function QuotePage() {
         clearQuoteRepeat();
         setContact(EMPTY_QUOTE_CONTACT);
         setBriefing(EMPTY_QUOTE_BRIEFING);
-        setSuccess({
-          mode: 'endpoint',
-          requestId: result.requestId,
-          contactName: submittedContactName,
-          itemCount: submittedItemCount,
-          confirmations: result.confirmations,
-          assets: pendingAssets,
-        });
+        // N-014: o recibo vai para o armazenamento da sessão e o endereço da
+        // confirmação passa a ser próprio; recarregar não apaga o protocolo.
+        if (result.requestId) {
+          saveQuoteReceipt({
+            protocol: result.requestId,
+            contactName: submittedContactName,
+            itemCount: submittedItemCount,
+            confirmations: result.confirmations,
+            assets: pendingAssets,
+            hasCampaign: Boolean(submittedSelection.campaign),
+            createdAt: new Date().toISOString(),
+          });
+        }
+        setSent(true);
+        setSuccessProtocol(result.requestId ?? '');
         requestAttemptRef.current = null;
-        clearSubmissionAttempt('promo-brindes:quote-attempt');
+        clearSubmissionAttempt(STORAGE_KEYS.quoteAttempt.name);
 
         if (result.requestId && briefingAssetIds.length && auth.user) {
           try {
@@ -315,32 +641,63 @@ export default function QuotePage() {
             if (operationIsStale()) return;
             const count = await attachMyBriefingAssetsToQuote(result.requestId, briefingAssetIds);
             if (operationIsStale()) return;
-            setSuccess((current) => current?.mode === 'endpoint'
-              ? { ...current, assets: { status: 'attached', count } }
-              : current);
+            updateQuoteReceipt({ assets: { status: 'attached', count } });
           } catch {
             if (operationIsStale()) return;
             // O orçamento já foi persistido. Uma falha de vínculo de arquivo não
             // pode transformar sucesso em retry e criar uma tentativa duplicada.
-            setSuccess((current) => current?.mode === 'endpoint'
-              ? { ...current, assets: { status: 'pending', count: briefingAssetIds.length } }
-              : current);
+            updateQuoteReceipt({ assets: { status: 'pending', count: briefingAssetIds.length } });
           }
         }
       } else {
-        setSuccess({ mode: 'email', href: result.href });
-        window.location.href = result.href;
+        // O modo e-mail abre o aplicativo externo: não há confirmação de servidor
+        // para mostrar, e por isso não existe recibo a gravar.
+        // N-191: o evento é próprio — o rascunho aberto não é pedido recebido.
+        trackFunnelEvent('quote_email_draft_opened', { item_count: submittedSelection.items.length });
+        setSent(true);
+        setSuccessProtocol('');
+        // N-095: no modo e-mail não há rota de confirmação. Em vez de sair sem
+        // aviso, a página mostra o status e leva o foco ao título do painel.
+        setEmailSuccess({ message: EMAIL_SUCCESS_MESSAGE, href: result.href });
+        window.requestAnimationFrame(() => {
+          emailLinkRef.current?.click();
+          emailSuccessTitleRef.current?.focus({ preventScroll: true });
+        });
+        return;
       }
     } catch (error) {
       // A troca de titular já assumiu o estado da UI (efeito de identityEpoch);
       // mostrar um erro genérico agora exibiria uma mensagem sem relação com o
       // formulário recém-resetado, referente a uma submissão de outra pessoa.
       if (operationIsStale()) return;
-      const reason = error instanceof ClientRequestError
-        ? error.status === 429 ? 'rate_limited' : error.status === 409 ? 'conflict' : error.status && error.status < 500 ? 'validation' : 'network'
-        : 'unknown';
+      const status = error instanceof ClientRequestError ? error.status : undefined;
+      const code = error instanceof ClientRequestError ? error.code : undefined;
+      // D29: o estado de incerteza vem do código/status, nunca mais do texto.
+      setUncertainSubmission(isUncertain(code, status));
+      if (code === 'idempotency_conflict') {
+        // A chave sobrevive ao recarregar a página; sem apagá-la, o próximo
+        // envio voltaria a colidir com esta mesma tentativa.
+        requestAttemptRef.current = null;
+        clearSubmissionAttempt(STORAGE_KEYS.quoteAttempt.name);
+      }
+      const reason = code === 'client_timeout' ? 'timeout'
+        : status === 429 ? 'rate_limited' : status === 409 ? 'conflict' : status !== undefined && status < 500 ? 'validation' : 'network';
+      if (error instanceof ClientRequestError && error.fields.length) {
+        // E-034: o campo recusado pelo servidor ganha o mesmo destaque da validação local.
+        const serverErrors = contactFieldErrors(error.fields, Object.keys(QUOTE_CONTACT_LABELS) as Array<keyof QuoteContact>);
+        const firstServerField = Object.keys(serverErrors)[0];
+        if (firstServerField) {
+          setErrors((current) => ({ ...current, ...serverErrors }));
+          setTouchedFields((current) => ({ ...current, ...Object.fromEntries(Object.keys(serverErrors).map((field) => [field, true])) }));
+          requestAnimationFrame(() => formRef.current?.querySelector<HTMLElement>(`[name="${firstServerField}"]`)?.focus());
+        }
+      }
       trackFunnelEvent('quote_submission_failed', { item_count: cart.items.length, reason });
-      setSubmitError(error instanceof Error ? error.message : 'Não conseguimos enviar sua solicitação.');
+      // D29: a tabela por status/código decide o texto nos casos que ela
+      // redefine; fora dela, fica o que o servidor/http.ts já monta (origem,
+      // 413, consentimento, item duplicado, erro de campo).
+      const translated = visitorErrorMessage({ status, code, context: 'quote', customerAccountAvailable: Boolean(auth.user) });
+      setSubmitError(translated ?? (error instanceof Error ? error.message : 'Não conseguimos enviar sua solicitação.'));
     } finally {
       if (submitAbortControllerRef.current === controller) submitAbortControllerRef.current = null;
       submittingRef.current = false;
@@ -348,62 +705,25 @@ export default function QuotePage() {
     }
   }
 
-  async function retryAssetAttachment() {
-    if (!success?.requestId || !briefingAssetIds.length) return;
-    const operationIdentity = identityKey;
-    const requestId = success.requestId;
-    try {
-      await auth.claimHistory();
-      if (currentIdentityRef.current !== operationIdentity) return;
-      const count = await attachMyBriefingAssetsToQuote(requestId, briefingAssetIds);
-      if (currentIdentityRef.current !== operationIdentity) return;
-      setSuccess((current) => current ? { ...current, assets: { status: 'attached', count } } : current);
-    } catch {
-      if (currentIdentityRef.current !== operationIdentity) return;
-      setSuccess((current) => current ? { ...current, assets: { status: 'pending', count: briefingAssetIds.length } } : current);
-    }
-  }
+  // N-014: depois de o servidor criar o orçamento, a página troca para a rota da
+  // confirmação. A checagem fica antes do carrinho vazio porque o envio reseta a seleção.
+  if (hasSuccess && successProtocol) return <Navigate to={receiptPath(successProtocol)} replace />;
 
-  if (success) {
-    const endpointSuccess = success.mode === 'endpoint';
+  if (emailSuccess) {
     return (
       <div className="success-page container">
-        <Seo title={endpointSuccess ? 'Solicitação recebida' : 'Solicitação preparada'} path="/orcamento" noIndex />
+        <Seo title="Briefing preparado" path="/orcamento" noIndex />
         <div className="sp-panel">
           <span className="success-page__icon"><CheckCircle2 size={42} /></span>
-          <span className="section-kicker">{endpointSuccess ? 'Solicitação recebida' : 'Briefing em movimento'}</span>
-          <h1>{endpointSuccess ? quoteConfirmationTitle(success.contactName || '', success.itemCount ?? 0) : 'Seu e-mail está pronto.'}</h1>
-          <p>{endpointSuccess ? 'Nosso time de especialistas vai analisar suas referências e confirmar as possibilidades de personalização e prazo.' : 'Abrimos seu aplicativo de e-mail com a seleção preenchida. Revise a mensagem e toque em enviar para concluir.'}</p>
-          {success.requestId && <span className="success-page__protocol">Protocolo: {success.requestId}</span>}
-
-          {endpointSuccess && (
-            <section className="sp-next" aria-labelledby="success-next-title">
-              <h2 id="success-next-title">O que acontece agora</h2>
-              <ol>
-                <li><span>1</span><div><strong>Analisamos sua seleção</strong><small>Entendemos referências, quantidades e contexto.</small></div></li>
-                <li><span>2</span><div><strong>Confirmamos os detalhes</strong><small>Alinhamos personalização, prazo e possibilidades.</small></div></li>
-                <li><span>3</span><div><strong>Construímos sua proposta</strong><small>Você recebe uma recomendação sob medida.</small></div></li>
-              </ol>
-            </section>
-          )}
-
-          {/* Estas linhas espelham apenas o estado devolvido pela API; não
-          prometem uma cópia integral do briefing nem antecipam um envio. */}
-          {endpointSuccess && success.confirmations && (
-            <section className="sp-confirm" aria-labelledby="success-confirmations-title" role="status">
-              <h2 id="success-confirmations-title">Confirmações</h2>
-              <div><Mail size={19} aria-hidden="true" /><span><strong>E-mail</strong><small>{confirmationDeliveryLabel(success.confirmations.email)}</small></span><ConfirmationStatusIcon status={success.confirmations.email} /></div>
-              <div><MessageCircle size={19} aria-hidden="true" /><span><strong>WhatsApp</strong><small>{confirmationDeliveryLabel(success.confirmations.whatsapp)}</small></span><ConfirmationStatusIcon status={success.confirmations.whatsapp} /></div>
-            </section>
-          )}
-
-          {success.assets && <div className={`sp-asset ${success.assets.status === 'pending' ? 'sp-asset--warning' : ''}`} role="status"><strong>{success.assets.status === 'attached' ? 'Arquivos protegidos vinculados' : 'Orçamento recebido; vínculo dos arquivos pendente'}</strong><span>{success.assets.status === 'attached' ? `${success.assets.count} ${success.assets.count === 1 ? 'arquivo acompanha' : 'arquivos acompanham'} este briefing.` : 'Os arquivos continuam privados na sua conta. Tente vinculá-los novamente sem reenviar o orçamento.'}</span>{success.assets.status === 'pending' && <button type="button" className="text-button" onClick={() => void retryAssetAttachment()}>Tentar vincular novamente</button>}</div>}
+          <span className="section-kicker">Briefing preparado</span>
+          <h1 ref={emailSuccessTitleRef} tabIndex={-1}>Falta só o envio do e-mail.</h1>
+          <p role="status" aria-live="polite">{emailSuccess.message}</p>
+          <a ref={emailLinkRef} className="sr-only" href={emailSuccess.href} tabIndex={-1} aria-hidden="true">Abrir e-mail</a>
           <div className="success-page__actions">
-            {success.href && <a className="button button--green" href={success.href}><Mail size={18} /> Abrir e-mail novamente</a>}
-            {endpointSuccess && <Link className="button button--green" to="/entrar?next=/minha-conta">Acompanhar meus orçamentos</Link>}
+            <a className="button button--green" href={emailSuccess.href}>Abrir e-mail novamente</a>
+            <button type="button" className="button button--outline" onClick={() => setEmailSuccess(null)}>Voltar ao briefing</button>
             <Link className="button button--outline" to="/catalogo">Voltar ao catálogo</Link>
           </div>
-          {endpointSuccess && <p className="success-page__account-note">Entre com o mesmo e-mail informado no briefing para ver esta solicitação no seu histórico.</p>}
         </div>
       </div>
     );
@@ -412,9 +732,9 @@ export default function QuotePage() {
   if (cart.items.length === 0) {
     return (
       <div className="empty-quote container">
-        <Seo title="Solicitar orçamento" path="/orcamento" noIndex />
+        <Seo title={QUOTE_PAGE_LABEL} path="/orcamento" noIndex />
         <span className="empty-icon"><ShoppingBag size={34} /></span>
-        <span className="section-kicker">Minha seleção</span>
+        <span className="section-kicker">{QUOTE_PAGE_LABEL}</span>
         <h1>Sua seleção ainda está em branco.</h1>
         <p>Salve ao menos um produto. Depois você organiza quantidades, contexto e prazo em um único briefing.</p>
         <Link className="button button--green button--large" to="/catalogo">Explorar catálogo <ArrowRight size={18} /></Link>
@@ -424,36 +744,38 @@ export default function QuotePage() {
 
   return (
     <>
-      <Seo title="Solicitar orçamento" description="Revise sua seleção de brindes e envie um briefing para receber uma proposta personalizada." path="/orcamento" noIndex />
-      <header className="quote-page__header">
+      <Seo title={QUOTE_PAGE_LABEL} description="Revise sua seleção de brindes, preencha o briefing e receba o orçamento personalizado." path="/orcamento" noIndex />
+      <div className="quote-page__header" role="group" aria-label="Resumo do seu briefing">
         <div className="container">
-          <div className="quote-print-identity"><img src="/brand/promo-brindes-logo-v2-800.webp" width="800" height="420" alt="Promo Brindes" /><span>Seleção para cotação · {new Intl.DateTimeFormat('pt-BR').format(new Date(`${localDateInputValue()}T12:00:00`))}</span></div>
-          <Link className="back-link" to="/catalogo"><ArrowLeft size={17} /> Continuar escolhendo</Link>
+          <div className="quote-print-identity"><img src="/brand/promo-brindes-logo-v2-800.webp" width="800" height="420" alt="Promo Brindes" /><span>Seleção de produtos · {new Intl.DateTimeFormat('pt-BR').format(new Date(`${localDateInputValue()}T12:00:00`))}</span></div>
+          <BackLink to="/catalogo" label="Continuar escolhendo" preferred={quoteOrigin?.path ?? null} preferredLabel={quoteOrigin?.label ?? undefined} />
           <span className="section-kicker">Seleção feita. Contexto agora.</span>
           <h1>Transforme sua seleção em briefing.</h1>
           <p>Revise quantidades e compartilhe o essencial. Não há pagamento nem compromisso nesta etapa.</p>
           <button className="quote-print-button" type="button" onClick={() => { trackFunnelEvent('selection_printed', { item_count: cart.items.length }); window.print(); }}><Printer size={17} /> Imprimir / salvar em PDF</button>
-          <ol className="quote-steps" aria-label="Etapas da solicitação"><li className="is-complete"><span><CheckCircle2 /></span>Seleção</li><li className="is-current"><span>2</span>Briefing</li><li><span>3</span>Curadoria</li></ol>
+          {/* N-140: a barra de etapas também é lida em texto, e a etapa atual é identificada. */}
+          <p className="quote-steps__count">Passo 2 de 3 · Briefing</p>
+          <ol className="quote-steps" aria-label="Etapas da solicitação"><li className="is-complete"><span aria-hidden="true"><CheckCircle2 /></span><span className="quote-steps__label">Seleção<small>Concluído</small></span></li><li className="is-current" aria-current="step"><span aria-hidden="true">2</span><span className="quote-steps__label">Briefing<small>Etapa atual</small></span></li><li className="is-pending"><span aria-hidden="true">3</span><span className="quote-steps__label">Curadoria</span></li></ol>
         </div>
-      </header>
+      </div>
 
       <section className="quote-print-summary" aria-label="Resumo da campanha para impressão">
-        <strong>{briefing.actionName || cart.selectionTitle || 'Seleção para cotação'}</strong>
-        <span>{campaignLabels.length ? campaignLabels.join(' · ') : 'Curadoria personalizada'}</span>
+        <strong>{briefing.actionName || cart.selectionTitle || 'Seleção de produtos'}</strong>
+        <span>{campaignLabels.length ? campaignLabels.join(' · ') : 'Minha seleção'}</span>
         {contact.deadline && <span>Recebimento desejado: {new Intl.DateTimeFormat('pt-BR').format(new Date(`${contact.deadline}T12:00:00`))}</span>}
         <small>Resumo sem dados pessoais. O briefing completo permanece protegido no envio.</small>
       </section>
 
       <div className="container quote-layout">
         <fieldset className="quote-items submission-lock" aria-labelledby="selection-title" disabled={sending}>
-          <div className="quote-section-heading"><div><span>01</span><div><h2 id="selection-title">Produtos selecionados</h2><p>{cart.itemCount} {cart.itemCount === 1 ? 'item' : 'itens'} · {totalUnits.toLocaleString('pt-BR')} unidades estimadas</p></div></div><button type="button" onClick={cart.clear}>Limpar seleção</button></div>
+          <div className="quote-section-heading"><div><span>01</span><div><h2 id="selection-title">Produtos selecionados</h2><p>{cart.itemCount} {cart.itemCount === 1 ? 'item' : 'itens'} · {totalUnits.toLocaleString('pt-BR')} unidades estimadas</p></div></div><button type="button" onClick={clearSelection}>Limpar seleção</button></div>
           {cart.items.some((item) => item.productUnavailable || item.variantUnavailable) && <div ref={availabilityNoticeRef} className="quote-availability-alert" role="alert" tabIndex={-1}><strong>Esta seleção precisa de revisão.</strong><span>Um produto ou uma cor de uma solicitação anterior mudou no catálogo. Remova a referência sinalizada ou escolha uma opção atual.</span></div>}
           <div className="quote-items__list">
             {cart.items.map((item) => (
               <article className="quote-item" key={item.key}>
-                <Link className="quote-item__image" to={`/produto/${item.slug}`} aria-label={`Abrir ${item.name}`}><img src={item.imageUrl} alt="" width="130" height="130" referrerPolicy="no-referrer" onError={replaceBrokenProductImage} /></Link>
-                <div className="quote-item__main"><Link to={`/produto/${item.slug}`}>{item.name}</Link><p>Cód. {item.sku}</p>{item.kitGroupId && <span className="quote-item__kit">{item.kitName} · {item.kitQuantity?.toLocaleString('pt-BR')} kits × {item.unitsPerKit} un.</span>}{item.colorName && <span className="quote-item__color"><i style={{ backgroundColor: item.colorHex }} /> {item.colorName}</span>}{item.productUnavailable && <span className="quote-item__unavailable">Produto não publicado. Escolha outra opção no catálogo.</span>}{item.variantUnavailable && !item.productUnavailable && <span className="quote-item__unavailable">Cor não publicada. Escolha uma opção atual.</span>}{quoteDecisionGroupsEnabled && <label className="quote-item__decision"><span>Como considerar</span><select aria-label={`Como considerar ${item.name}`} value={item.decisionGroup || 'primary'} onChange={(event) => cart.setItemDecisionGroup(item.key, event.target.value as 'primary' | 'alternative')}><option value="primary">Referência principal</option><option value="alternative">Alternativa para comparar</option></select></label>}<span className="quote-item__print-decision">{item.decisionGroup === 'alternative' ? 'Alternativa para comparar' : 'Referência principal'}</span></div>
-                {item.kitGroupId && item.kitQuantity && item.unitsPerKit ? (() => { const bounds = kitQuantityBounds(item.kitGroupId); return <div className="quote-item__quantity"><label htmlFor={`kit-quantity-${item.key}`}>Kits</label><div className="quantity-control quantity-control--small"><button type="button" onClick={() => cart.updateKitQuantity(item.kitGroupId!, item.kitQuantity! - 10)} aria-label="Diminuir quantidade de kits"><Minus size={15} /></button><input id={`kit-quantity-${item.key}`} type="number" min={bounds.minimum} max={bounds.maximum} inputMode="numeric" value={item.kitQuantity} onFocus={(event) => event.currentTarget.select()} onChange={(event) => cart.updateKitQuantity(item.kitGroupId!, Number(event.target.value))} /><button type="button" onClick={() => cart.updateKitQuantity(item.kitGroupId!, item.kitQuantity! + 10)} aria-label="Aumentar quantidade de kits"><Plus size={15} /></button></div><small>{item.kitQuantity.toLocaleString('pt-BR')} × {item.unitsPerKit} = {item.quantity.toLocaleString('pt-BR')} un.</small></div>; })() : <div className="quote-item__quantity"><label htmlFor={`quantity-${item.key}`}>Quantidade</label><div className="quantity-control quantity-control--small"><button type="button" onClick={() => adjustItemQuantity(item.key, item.quantity, item.minQuantity, -10)} aria-label="Diminuir quantidade"><Minus size={15} /></button><input id={`quantity-${item.key}`} type="number" min={item.minQuantity} max="999999" inputMode="numeric" value={quantityDrafts[item.key] ?? item.quantity} onFocus={(event) => event.currentTarget.select()} onChange={(event) => setQuantityDrafts((drafts) => ({ ...drafts, [item.key]: event.target.value.replace(/\D/g, '') }))} onBlur={() => commitItemQuantity(item.key, item.minQuantity)} onKeyDown={(event) => { if (event.key === 'Enter') event.currentTarget.blur(); }} /><button type="button" onClick={() => adjustItemQuantity(item.key, item.quantity, item.minQuantity, 10)} aria-label="Aumentar quantidade"><Plus size={15} /></button></div>{item.minQuantity > 1 && <small>Mín. {item.minQuantity}</small>}</div>}
+                <Link className="quote-item__image" to={`/produto/${item.slug}`} aria-label={`Abrir ${item.name}`}><img src={item.imageUrl} alt="" width="130" height="130" decoding="async" referrerPolicy="no-referrer" onError={replaceBrokenProductImage} /></Link>
+                <div className="quote-item__main"><Link to={`/produto/${item.slug}`}>{item.name}</Link><p>Cód. {item.sku}</p>{item.kitGroupId && <span className="quote-item__kit">{item.kitName} · {item.kitQuantity?.toLocaleString('pt-BR')} kits × {item.unitsPerKit} un.</span>}{item.colorName && <span className="quote-item__color"><i style={{ backgroundColor: item.colorHex }} /> {item.colorName}</span>}{item.productUnavailable && <span className="quote-item__unavailable">Produto não publicado. Escolha outra opção no catálogo.</span>}{item.variantUnavailable && !item.productUnavailable && <span className="quote-item__unavailable">Cor não publicada. Escolha uma opção atual.</span>}{quoteDecisionGroupsEnabled && <label className="quote-item__decision"><span>Como considerar</span><select aria-label={`Como considerar ${item.name}`} value={item.decisionGroup || 'primary'} onChange={(event) => cart.setItemDecisionGroup(item.key, event.target.value as 'primary' | 'alternative')}><option value="primary">Referência principal</option><option value="alternative">Alternativa para comparar</option></select></label>}{item.motivo && <p className="quote-item__reason">Por que: {item.motivo}</p>}{item.motivo && <span className="quote-item__print-reason">Por que: {item.motivo}</span>}{quoteDecisionGroupsEnabled && <span className="quote-item__print-decision">{item.decisionGroup === 'alternative' ? 'Alternativa para comparar' : 'Referência principal'}</span>}</div>
+                {item.kitGroupId && item.kitQuantity && item.unitsPerKit ? (() => { const bounds = kitQuantityBounds(item.kitGroupId); return <div className="quote-item__quantity"><label htmlFor={`kit-quantity-${item.key}`}>Kits</label><div className="quantity-control quantity-control--small"><button type="button" onClick={() => cart.updateKitQuantity(item.kitGroupId!, item.kitQuantity! - 10)} aria-label="Diminuir quantidade de kits"><Minus size={15} /></button><input id={`kit-quantity-${item.key}`} type="number" min={bounds.minimum} max={bounds.maximum} inputMode="numeric" value={quantityDrafts[`kit:${item.kitGroupId}`] ?? item.kitQuantity} onFocus={(event) => event.currentTarget.select()} onChange={(event) => { const value = event.target.value.replace(/\D/g, ''); setQuantityDrafts((drafts) => ({ ...drafts, [`kit:${item.kitGroupId}`]: value })); }} onBlur={() => commitKitQuantity(item.kitGroupId!, bounds.minimum)} onKeyDown={(event) => { if (event.key === 'Enter') event.currentTarget.blur(); }} /><button type="button" onClick={() => cart.updateKitQuantity(item.kitGroupId!, item.kitQuantity! + 10)} aria-label="Aumentar quantidade de kits"><Plus size={15} /></button></div><small>{item.kitQuantity.toLocaleString('pt-BR')} × {item.unitsPerKit} = {item.quantity.toLocaleString('pt-BR')} un.</small></div>; })() : <div className="quote-item__quantity"><label htmlFor={`quantity-${item.key}`}>Quantidade</label><div className="quantity-control quantity-control--small"><button type="button" onClick={() => adjustItemQuantity(item.key, item.quantity, item.minQuantity, -10)} aria-label="Diminuir quantidade"><Minus size={15} /></button><input id={`quantity-${item.key}`} type="number" min={item.minQuantity} max="999999" inputMode="numeric" value={quantityDrafts[item.key] ?? item.quantity} onFocus={(event) => event.currentTarget.select()} onChange={(event) => setQuantityDrafts((drafts) => ({ ...drafts, [item.key]: event.target.value.replace(/\D/g, '') }))} onBlur={() => commitItemQuantity(item.key, item.minQuantity)} onKeyDown={(event) => { if (event.key === 'Enter') event.currentTarget.blur(); }} /><button type="button" onClick={() => adjustItemQuantity(item.key, item.quantity, item.minQuantity, 10)} aria-label="Aumentar quantidade"><Plus size={15} /></button></div>{item.minQuantity > 1 && <small>Mín. {item.minQuantity}</small>}{quantityNotices[item.key] && <small className="quantity-adjustment-notice" role="status">{quantityNotices[item.key]}</small>}</div>}
                 <button className="quote-item__remove" type="button" onClick={() => cart.removeItem(item.key)} aria-label={`Remover ${item.name}`}><Trash2 size={18} /></button>
                 <strong className="quote-item__print-quantity">{item.kitGroupId && item.kitQuantity ? `${item.kitQuantity.toLocaleString('pt-BR')} kits · ` : ''}{item.quantity.toLocaleString('pt-BR')} un.</strong>
               </article>
@@ -464,39 +786,121 @@ export default function QuotePage() {
 
         <section className="quote-form-section" aria-labelledby="briefing-title">
           <div className="quote-section-heading"><div><span>02</span><div><h2 id="briefing-title">Seu briefing</h2><p>Campos com * são obrigatórios</p></div></div><button type="button" className="text-button" disabled={sending} onClick={discardDraft}>Apagar rascunho</button></div>
-          <p className="quote-draft-notice" role="status">Seus dados deste formulário ficam salvos por {QUOTE_DRAFT_RETENTION_LABEL} para evitar perda de trabalho. Não use este campo para dados sensíveis.</p>
-          {draftNotice && <p className="quote-draft-notice quote-draft-notice--success" role="status">{draftNotice}</p>}
-          {campaignLabels.length > 0 && <aside className="quote-campaign-context" aria-label="Contexto recuperado da sua campanha"><div><span>Contexto recuperado</span><strong>Esta seleção já tem uma direção.</strong><p>Você pode complementar no briefing; essas referências acompanham a análise do nosso time de especialistas.</p></div><ul>{campaignLabels.map((label) => <li key={label}>{label}</li>)}</ul></aside>}
+          {repeatFields.length > 0 && (
+            <aside className="quote-repeat-notice" role="status" aria-label="Briefing repetido do orçamento anterior">
+              <strong>Este briefing vem do seu orçamento anterior.</strong>
+              <p>Preenchemos {repeatFields.join(', ')}. Confira e ajuste antes de enviar; você pode mudar qualquer campo abaixo.</p>
+            </aside>
+          )}
+          {repeatQuantityChanges.length > 0 && (
+            <aside className="quote-repeat-notice" role="status" aria-label="Quantidades ajustadas ao repetir o briefing">
+              <strong>O catálogo mudou desde o briefing original.</strong>
+              <ul>
+                {repeatQuantityChanges.map((change) => (
+                  <li key={change.name}>{change.name}: {change.from.toLocaleString('pt-BR')} → {change.to.toLocaleString('pt-BR')} unidades (mínimo atual)</li>
+                ))}
+              </ul>
+              <span>Confira as quantidades antes de enviar; você pode ajustar cada item na seleção.</span>
+            </aside>
+          )}
+          {showDraftResume && (
+            <aside className="quote-draft-resume" role="status" aria-label="Rascunho recuperado">
+              <span>{draftResumeLabel} Neste navegador, o rascunho fica por {QUOTE_DRAFT_RETENTION_LABEL}.</span>
+              <button type="button" className="text-button" onClick={dismissDraftNotice}>Descartar aviso</button>
+            </aside>
+          )}
+          <p className="quote-draft-notice" role="status">{draftNotice || `Seus dados deste formulário ficam salvos por ${QUOTE_DRAFT_RETENTION_LABEL} para evitar perda de trabalho; a seleção de produtos acima fica guardada separadamente e não expira sozinha (você a limpa com “Limpar seleção”).`} Não use este campo para dados sensíveis.{discardedDraft && (
+            <> <button type="button" className="text-button quote-draft-notice__undo" onClick={undoDiscardDraft}>Desfazer</button></>
+          )}</p>
+          {(campaignLabels.length > 0 || campaignContextOpen) && (
+            <aside className="quote-campaign-context" aria-label="Contexto recuperado da sua campanha">
+              <div>
+                <span>Contexto recuperado</span>
+                <strong>Esta seleção já tem uma direção.</strong>
+                <p>Você pode complementar no briefing; essas referências acompanham a análise do nosso time de especialistas. Se a direção mudou, ajuste o contexto antes de enviar.</p>
+                {campaignContextOpen && (
+                  <div className="quote-campaign-context__editor" style={{ display: 'grid', gap: 14, marginTop: 12 }} role="group" aria-label="Editor do contexto da campanha">
+                    {([{ key: 'moment', id: 'campaignMoment', label: 'Momento', empty: 'Sem momento definido', options: CAMPAIGN_MOMENTS }, { key: 'audience', id: 'campaignAudience', label: 'Público', empty: 'Sem público definido', options: CAMPAIGN_AUDIENCES }, { key: 'scale', id: 'campaignScale', label: 'Escala', empty: 'Sem escala definida', options: CAMPAIGN_SCALES }, { key: 'mood', id: 'campaignMood', label: 'Clima', empty: 'Sem clima definido', options: CAMPAIGN_MOODS }] as const).map((field) => (
+                      <div className="form-field form-field--wide" key={field.id}><label htmlFor={field.id}>{field.label}</label><select id={field.id} value={activeCampaign?.[field.key] ?? ''} onChange={(event) => updateActiveCampaign(field.key, event.target.value as CampaignBrief[typeof field.key])}><option value="">{field.empty}</option>{field.options.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}</select></div>
+                    ))}
+                    <button type="button" className="button button--compact button--green" style={{ justifySelf: 'start' }} onClick={() => setCampaignContextOpen(false)}>Concluir</button>
+                  </div>
+                )}
+              </div>
+              <div className="quote-campaign-context__actions" style={{ display: 'grid', gap: 10, justifyItems: 'end' }}>
+                {!campaignContextOpen && <ul>{campaignLabels.map((label) => <li key={label}>{label}</li>)}</ul>}
+                <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
+                  {/* CA 040: descartar o contexto nao pode depender de abrir o editor. */}
+                  <button type="button" className="text-button text-button--danger" onClick={() => setActiveCampaign(undefined)}>Remover contexto</button>
+                  {!campaignContextOpen && <button type="button" className="text-button" onClick={() => setCampaignContextOpen(true)}>Ajustar contexto</button>}
+                </div>
+              </div>
+            </aside>
+          )}
           <form ref={formRef} className="quote-form" onSubmit={(event) => void submit(event)} noValidate aria-busy={sending}>
             <fieldset className="submission-lock" disabled={sending}>
             <div className="honeypot" aria-hidden="true"><label>Website<input value={website} onChange={(event) => setWebsite(event.target.value)} autoComplete="off" tabIndex={-1} /></label></div>
+            {!auth.user && <p className="quote-form__account-hint" id="quote-account-hint">Preencher o briefing não exige conta. Criar uma conta (opcional) guarda este briefing e o orçamento no seu histórico, permite anexar referências com segurança e acompanhar cada etapa. <Link to="/entrar?next=/orcamento">Entrar ou criar conta</Link></p>}
+            {(() => {
+              const summary = [
+                ...(Object.keys(QUOTE_CONTACT_LABELS) as Array<keyof QuoteContact>)
+                  .filter((field) => errors[field])
+                  .map((field) => ({ id: field, label: QUOTE_CONTACT_LABELS[field], message: errors[field] as string })),
+                ...(Object.keys(briefingErrors) as Array<keyof QuoteBriefingForm>)
+                  .filter((field) => briefingErrors[field])
+                  .map((field) => ({
+                    id: field,
+                    label: QUOTE_BRIEFING_LABELS[field] ?? 'Briefing',
+                    message: briefingErrors[field] as string,
+                  })),
+              ];
+              if (!summary.length) return null;
+              return (
+                <div className="quote-form-errors" role="group" aria-labelledby="quote-form-errors-title">
+                  <p id="quote-form-errors-title">
+                    Revise {summary.length === 1 ? 'o campo abaixo' : `os ${summary.length} campos abaixo`} para enviar:
+                  </p>
+                  <ul>
+                    {summary.map((entry) => (
+                      <li key={entry.id}>
+                        <a href={`#${entry.id}`}>{entry.label}</a> — {entry.message}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })()}
             <div className="form-grid">
-              <div className="form-field"><label htmlFor="name">Seu nome *</label><input id="name" name="name" autoComplete="name" maxLength={100} value={contact.name} onChange={(event) => updateField('name', event.target.value)} aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? 'name-error' : undefined} />{errors.name && <span id="name-error" className="field-error">{errors.name}</span>}</div>
-              <div className="form-field"><label htmlFor="company">Empresa *</label><input id="company" name="company" autoComplete="organization" maxLength={150} value={contact.company} onChange={(event) => updateField('company', event.target.value)} aria-invalid={Boolean(errors.company)} aria-describedby={errors.company ? 'company-error' : undefined} />{errors.company && <span id="company-error" className="field-error">{errors.company}</span>}</div>
-              <div className="form-field"><label htmlFor="email">Seu e-mail *</label><input id="email" name="email" type="email" inputMode="email" autoComplete="email" maxLength={160} value={contact.email} onChange={(event) => updateField('email', event.target.value)} aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? 'email-error' : undefined} />{errors.email && <span id="email-error" className="field-error">{errors.email}</span>}</div>
-              <div className="form-field"><label htmlFor="phone">Telefone / WhatsApp *</label><input id="phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" maxLength={16} placeholder="(11) 99999-9999" value={contact.phone} onChange={(event) => updateField('phone', formatPhone(event.target.value))} aria-invalid={Boolean(errors.phone)} aria-describedby={errors.phone ? 'phone-error' : undefined} />{errors.phone && <span id="phone-error" className="field-error">{errors.phone}</span>}</div>
+              <div className="form-field"><label htmlFor="name">Seu nome *</label><input id="name" name="name" autoComplete="name" maxLength={100} value={contact.name} onChange={(event) => updateField('name', event.target.value)} onBlur={() => validateField('name', contact)} aria-invalid={Boolean(touchedFields.name && errors.name)} aria-describedby={touchedFields.name && errors.name ? 'name-error' : undefined} />{touchedFields.name && errors.name && <span id="name-error" className="field-error">{errors.name}</span>}</div>
+              <div className="form-field"><label htmlFor="company">Empresa *</label><input id="company" name="company" autoComplete="organization" maxLength={150} value={contact.company} onChange={(event) => updateField('company', event.target.value)} onBlur={() => validateField('company', contact)} aria-invalid={Boolean(touchedFields.company && errors.company)} aria-describedby={touchedFields.company && errors.company ? 'company-error' : undefined} />{touchedFields.company && errors.company && <span id="company-error" className="field-error">{errors.company}</span>}</div>
+              <div className="form-field"><label htmlFor="email">Seu e-mail *</label><input id="email" name="email" type="email" inputMode="email" autoComplete="email" maxLength={160} value={contact.email} onChange={(event) => updateField('email', event.target.value)} onBlur={() => validateField('email', contact)} aria-invalid={Boolean(touchedFields.email && errors.email)} aria-describedby={touchedFields.email && errors.email ? 'email-error' : undefined} />{touchedFields.email && errors.email && <span id="email-error" className="field-error">{errors.email}</span>}</div>
+              <div className="form-field"><label htmlFor="phone">Telefone / WhatsApp *</label><input id="phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" maxLength={16} placeholder="(11) 99999-9999" value={contact.phone} onChange={(event) => updateField('phone', formatPhone(event.target.value))} onBlur={() => validateField('phone', contact)} aria-invalid={Boolean(touchedFields.phone && errors.phone)} aria-describedby={touchedFields.phone && errors.phone ? 'phone-error' : undefined} />{touchedFields.phone && errors.phone && <span id="phone-error" className="field-error">{errors.phone}</span>}</div>
               <div className="form-field"><label htmlFor="city">Cidade / UF <span>opcional</span></label><input id="city" name="city" autoComplete="address-level2" maxLength={100} placeholder="Ex.: São Paulo / SP" value={contact.city} onChange={(event) => updateField('city', event.target.value)} /></div>
-              <div className="form-field"><label htmlFor="deadline">Quando você precisa receber? <span>opcional</span></label><input id="deadline" name="deadline" type="date" min={minimumDeadline} value={contact.deadline} onChange={(event) => updateField('deadline', event.target.value)} aria-invalid={Boolean(errors.deadline)} aria-describedby={errors.deadline ? 'deadline-error' : undefined} />{errors.deadline && <span id="deadline-error" className="field-error">{errors.deadline}</span>}</div>
+              <div className="form-field"><label htmlFor="deadline">Quando você precisa receber? <span>opcional</span></label><input id="deadline" name="deadline" type="date" min={minimumDeadline} value={contact.deadline} onChange={(event) => updateField('deadline', event.target.value)} onBlur={() => validateField('deadline', contact)} aria-invalid={Boolean(touchedFields.deadline && errors.deadline)} aria-describedby={touchedFields.deadline && errors.deadline ? 'deadline-error' : deadlineNotice ? 'deadline-notice' : undefined} />{touchedFields.deadline && errors.deadline && <span id="deadline-error" className="field-error">{errors.deadline}</span>}{!errors.deadline && deadlineNotice && <small id="deadline-notice" className="field-hint" role="status">{deadlineNotice.message}</small>}</div>
               <div className="form-field form-field--wide"><label htmlFor="actionName">Como você chama esta ação? <span>opcional</span></label><input id="actionName" name="actionName" maxLength={100} placeholder="Ex.: Kit de boas-vindas do time 2026" value={briefing.actionName} onChange={(event) => updateBriefing('actionName', event.target.value)} /><small>Um nome ajuda nosso time de especialistas a reconhecer este briefing.</small></div>
-              <div className="form-field"><label htmlFor="eventDate">Quando é o evento? <span>opcional</span></label><input id="eventDate" name="eventDate" type="date" min={minimumDeadline} value={briefing.eventDate} onChange={(event) => updateBriefing('eventDate', event.target.value)} aria-invalid={Boolean(briefingErrors.eventDate)} aria-describedby={briefingErrors.eventDate ? 'event-date-error' : 'event-date-help'} />{briefingErrors.eventDate ? <span id="event-date-error" className="field-error">{briefingErrors.eventDate}</span> : <small id="event-date-help">Se for diferente da data de recebimento.</small>}</div>
+              <div className="form-field"><label htmlFor="eventDate">Quando é o evento? <span>opcional</span></label><input id="eventDate" name="eventDate" type="date" min={minimumDeadline} value={briefing.eventDate} onChange={(event) => updateBriefing('eventDate', event.target.value)} aria-invalid={Boolean(briefingErrors.eventDate)} aria-describedby={briefingErrors.eventDate ? 'event-date-error' : eventDateNotice ? 'event-date-help event-date-notice' : 'event-date-help'} />{briefingErrors.eventDate ? <span id="event-date-error" className="field-error">{briefingErrors.eventDate}</span> : <><small id="event-date-help">Se for diferente da data de recebimento.</small>{eventDateNotice && <small id="event-date-notice" className="field-hint" role="status">{eventDateNotice.message}</small>}</>}</div>
               <div className="form-field"><label htmlFor="deadlineFlexibility">Recebimento <span>opcional</span></label><select id="deadlineFlexibility" name="deadlineFlexibility" value={briefing.deadlineFlexibility} onChange={(event) => updateBriefing('deadlineFlexibility', event.target.value as QuoteBriefingForm['deadlineFlexibility'])}><option value="">Ainda vou confirmar</option>{Object.entries(quoteBriefingLabels.deadlineFlexibility).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></div>
               <div className="form-field"><label htmlFor="budgetScope">Investimento considerado <span>opcional</span></label><select id="budgetScope" name="budgetScope" value={briefing.budgetScope} onChange={(event) => updateBriefing('budgetScope', event.target.value as QuoteBriefingForm['budgetScope'])} aria-invalid={Boolean(briefingErrors.budgetScope)} aria-describedby={briefingErrors.budgetScope ? 'budget-scope-error' : undefined}><option value="">Prefiro conversar sobre isso</option>{Object.entries(quoteBriefingLabels.budgetScope).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select>{briefingErrors.budgetScope && <span id="budget-scope-error" className="field-error">{briefingErrors.budgetScope}</span>}</div>
               <div className="form-field"><label htmlFor="budgetRange">Faixa de investimento <span>opcional</span></label><select id="budgetRange" name="budgetRange" value={briefing.budgetRange} onChange={(event) => updateBriefing('budgetRange', event.target.value as QuoteBriefingForm['budgetRange'])} aria-invalid={Boolean(briefingErrors.budgetRange)} aria-describedby={briefingErrors.budgetRange ? 'budget-range-error' : undefined}><option value="">Prefiro conversar sobre isso</option>{Object.entries(quoteBriefingLabels.budgetRange).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select>{briefingErrors.budgetRange && <span id="budget-range-error" className="field-error">{briefingErrors.budgetRange}</span>}</div>
-              <div className="form-field"><label htmlFor="responseChannel">Como prefere continuar a conversa? <span>opcional</span></label><select id="responseChannel" name="responseChannel" value={briefing.responseChannel} onChange={(event) => updateBriefing('responseChannel', event.target.value as QuoteBriefingForm['responseChannel'])}><option value="">Sem preferência</option>{Object.entries(quoteBriefingLabels.responseChannel).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></div>
+              <div className="form-field"><label htmlFor="responseChannel">Como prefere continuar a conversa? <span>opcional</span></label><select id="responseChannel" name="responseChannel" value={briefing.responseChannel} aria-describedby="response-channel-hint" onChange={(event) => updateBriefing('responseChannel', event.target.value as QuoteBriefingForm['responseChannel'])}><option value="">Selecione um canal</option>{Object.entries(quoteBriefingLabels.responseChannel).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select><small id="response-channel-hint">{quoteBriefingChannelNotice(briefing)}</small></div>
               <div className="form-field form-field--wide"><label htmlFor="brandAssetStatus">Identidade visual <span>opcional</span></label><select id="brandAssetStatus" name="brandAssetStatus" value={briefing.brandAssetStatus} onChange={(event) => updateBriefing('brandAssetStatus', event.target.value as QuoteBriefingForm['brandAssetStatus'])}><option value="">Conte para a gente em que ponto está</option>{Object.entries(quoteBriefingLabels.brandAssetStatus).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select><small>Se estiver conectado à sua conta, você pode anexar logo e referências no espaço privado abaixo.</small></div>
-              <div className="form-field form-field--wide"><BriefingAssetUploader value={briefingAssetIds} onChange={setBriefingAssetIds} contactEmail={contact.email} /></div>
+              <div className="form-field form-field--wide"><BriefingAssetUploader value={briefingAssetIds} onChange={setBriefingAssetIds} contactEmail={contact.email} onBusyChange={setAssetBusy} /></div>
               <div className="form-field form-field--wide"><label htmlFor="notes">Qual é a ideia da ação? <span>opcional</span></label><textarea id="notes" name="notes" rows={5} maxLength={800} placeholder="Ex.: onboarding para 300 pessoas, visual mais street, preferência por materiais reciclados, logo em uma cor…" value={contact.notes} onChange={(event) => updateField('notes', event.target.value)} /><small className="char-count">{contact.notes.length}/800</small></div>
             </div>
             <label className={`privacy-check ${errors.privacyAccepted ? 'has-error' : ''}`}><input name="privacyAccepted" type="checkbox" checked={contact.privacyAccepted} onChange={(event) => updateField('privacyAccepted', event.target.checked)} aria-invalid={Boolean(errors.privacyAccepted)} aria-describedby={errors.privacyAccepted ? 'privacy-error' : undefined} /><span><ShieldCheck size={20} /></span><span>Li o <Link to="/privacidade" target="_blank">aviso de privacidade</Link> e autorizo o contato da Promo Brindes sobre esta solicitação. *</span></label>
             {errors.privacyAccepted && <span id="privacy-error" className="field-error privacy-error">{errors.privacyAccepted}</span>}
-            <label className="privacy-check privacy-check--optional"><input name="whatsappCopyAccepted" type="checkbox" checked={contact.whatsappCopyAccepted} onChange={(event) => updateField('whatsappCopyAccepted', event.target.checked)} /><span><ShieldCheck size={20} /></span><span>Quero receber uma cópia desta solicitação também pelo WhatsApp informado. Esta autorização é opcional e vale apenas para o atendimento deste orçamento.</span></label>
-            {submitError && <div className="submit-error" role="alert">{submitError}</div>}
-            <div className="quote-submit"><div><strong>Pronto para ativar a curadoria?</strong><span>Você alinha todos os detalhes com nosso time de especialistas antes de qualquer decisão.</span></div><button className="button button--green button--large" type="submit">{sending ? 'Enviando…' : <><Send size={18} /> Enviar briefing</>}</button></div>
+            <label className="privacy-check privacy-check--optional"><input name="whatsappCopyAccepted" type="checkbox" checked={contact.whatsappCopyAccepted} onChange={(event) => updateField('whatsappCopyAccepted', event.target.checked)} /><span><ShieldCheck size={20} /></span><span>Quero receber a confirmação deste envio também pelo WhatsApp informado, com o número do protocolo. Esta autorização é opcional e vale apenas para o atendimento deste briefing.</span></label>
+            {submitError && <div className="submit-error" role="alert"><p>{submitError}</p>{!uncertainSubmission && <p className="submit-error__recovery">Se o problema continuar, <a href={buildDefaultWhatsAppHref()} target="_blank" rel="noopener noreferrer">fale com a gente pelo WhatsApp</a>.</p>}</div>}
+            <span className="sr-only" role="status" aria-live="polite">{sending ? 'Enviando o briefing.' : ''}</span>
+            {slowSending && <p className="quote-submit-note">O envio está demorando mais que o normal — não feche a página.</p>}
+            <div className="quote-submit"><div><strong>Pronto para ativar a curadoria?</strong><span>Você alinha todos os detalhes com nosso time de especialistas antes de qualquer decisão.</span></div><button className="button button--green button--large" type="submit" disabled={sending || assetBusy} aria-busy={sending}>{sending ? <><span className="submit-spinner" aria-hidden="true" />Enviando o briefing…</> : assetBusy ? 'Aguardando o anexo…' : <><Send size={18} /> Enviar briefing</>}</button></div>
+            <p className="quote-submit-note"><a href={whatsappHref} target="_blank" rel="noopener noreferrer" onClick={() => trackFunnelEvent('whatsapp_opened', { placement: 'utility' })}>Prefere falar direto? Abrir no WhatsApp com este contexto</a></p>
             </fieldset>
           </form>
         </section>
       </div>
       <div className="container quote-faq-wrap"><ContextualFaq scope="quote" /></div>
+      <ClearSelectionConfirm open={confirmClearSelection} itemCount={cart.itemCount} idSuffix="quote-page" onCancel={() => setConfirmClearSelection(false)} onConfirm={() => { cart.clear(); setConfirmClearSelection(false); }} />
     </>
   );
 }

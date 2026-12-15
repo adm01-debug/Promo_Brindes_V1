@@ -1,8 +1,10 @@
 import type { ContactLead, ContactRequestPayload } from '../types';
 import { createClientRequestId, postJson } from './http';
 import { sanitizeLeadPageUrl } from './quoteRequest';
+import { PRIVACY_NOTICE_VERSION } from '../../shared/privacyNotice';
+import { CONTACT_EMAIL } from './contactEmail';
 
-const DEFAULT_CONTACT_EMAIL = 'adm01@promobrindes.com.br';
+const DEFAULT_CONTACT_EMAIL = CONTACT_EMAIL;
 
 export function buildContactPayload(
   lead: ContactLead,
@@ -13,7 +15,8 @@ export function buildContactPayload(
   const { privacyAccepted: _privacyAccepted, ...contact } = lead;
   return {
     contact,
-    consent: { accepted: lead.privacyAccepted, noticeVersion: '2026-09-08', acceptedAt: submittedAt },
+    // E-188: o instante do aceite é carimbado pelo servidor; o front só relata a versão aceita.
+    consent: { accepted: lead.privacyAccepted, noticeVersion: PRIVACY_NOTICE_VERSION },
     source: 'site-promo-brindes-contact',
     submittedAt,
     pageUrl: sanitizeLeadPageUrl(pageUrl),

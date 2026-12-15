@@ -1,0 +1,73 @@
+import { useState } from 'react';
+import { Compass } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { loadJourneyIdentity, saveJourneyIdentity, type JourneyIdentity } from '../../../lib/feedJourneyIdentity';
+import type { FeedItem, FeedRenderContext } from '../feedItems';
+
+/**
+ * Z-052/Z-058: pergunta de campanha. Cada resposta é um toque só e já grava o
+ * público; "pular" fica visível e não bloqueia o feed. "Ainda não sei" segue sem
+ * gravar nada, para o feed continuar com ideia e tendência.
+ */
+export function QuestionFeedItem({ item, context }: { item: FeedItem; context: FeedRenderContext }) {
+  const [identity, setIdentity] = useState<JourneyIdentity>(() => loadJourneyIdentity());
+  if (item.kind !== 'pergunta') return null;
+  return (
+    <section className="feed-card" aria-label={item.question}>
+      <div className="feed-card__body">
+        <p className="feed-card__eyebrow"><Compass size={15} aria-hidden="true" /><span>Sua campanha</span></p>
+        <h2 className="feed-card__title"><span>{item.question}</span></h2>
+        <ul className="feed-card__options">
+          {item.options.map((option) => (
+            <li key={option.id}>
+              {option.audience && context.onAnswer ? (
+                <button
+                  type="button"
+                  className="button button--outline button--compact"
+                  onClick={() => context.onAnswer?.(option.audience!)}
+                >
+                  {option.label}
+                </button>
+              ) : (
+                <Link className="button button--outline button--compact" to={option.href ?? '/catalogo'}>
+                  {option.label}
+                </Link>
+              )}
+            </li>
+          ))}
+        </ul>
+        <Link className="feed-card__skip" to={item.skipHref}>Pular esta pergunta</Link>
+        <details className="feed-card__identity">
+          <summary>Chamar a jornada pelo seu nome (opcional)</summary>
+          <form
+            onSubmit={(event) => {
+              event.preventDefault();
+              setIdentity(saveJourneyIdentity(identity));
+            }}
+          >
+            <label>
+              <span>Seu nome</span>
+              <input
+                value={identity.name ?? ''}
+                maxLength={80}
+                autoComplete="name"
+                onChange={(event) => setIdentity((current) => ({ ...current, name: event.target.value }))}
+              />
+            </label>
+            <label>
+              <span>Empresa</span>
+              <input
+                value={identity.company ?? ''}
+                maxLength={80}
+                autoComplete="organization"
+                onChange={(event) => setIdentity((current) => ({ ...current, company: event.target.value }))}
+              />
+            </label>
+            <button type="submit" className="button button--outline button--compact">Guardar neste aparelho</button>
+          </form>
+        </details>
+        <Link className="feed-card__skip" to="/catalogo">Ver o catálogo inteiro</Link>
+      </div>
+    </section>
+  );
+}

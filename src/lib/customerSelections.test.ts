@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { QuoteItem } from '../types';
 import { deleteMySelection, listMySelections, referencesFromCart, saveMySelection, setMySelectionArchived, type SavedSelection } from './customerSelections';
+import { SiteRpcError } from './visitorErrors';
 
 const { rpc } = vi.hoisted(() => ({ rpc: vi.fn() }));
 vi.mock('./siteSupabase', () => ({ siteSupabase: { rpc } }));
@@ -58,6 +59,20 @@ describe('seleções privadas da conta', () => {
     await expect(saveMySelection('Feira', [product], undefined, saved)).rejects.toThrow('selection_version_conflict');
     await expect(setMySelectionArchived(saved, true)).rejects.toThrow('selection_version_conflict');
     await expect(deleteMySelection(saved)).rejects.toThrow('selection_version_conflict');
+  });
+
+  // D29: quem compara o erro por `.code` (SavedSelections.tsx) precisa receber
+  // um SiteRpcError de verdade, não um Error genérico com a mesma mensagem.
+  it('erro de versão e de limite chegam como SiteRpcError com o código certo', async () => {
+    rpc.mockReturnValue(response({ data: null, error: { message: 'selection_version_conflict' } }));
+    const conflito = await saveMySelection('Feira', [product], undefined, saved).then(() => null, (reason: unknown) => reason);
+    expect(conflito).toBeInstanceOf(SiteRpcError);
+    expect((conflito as SiteRpcError).code).toBe('selection_version_conflict');
+
+    rpc.mockReturnValue(response({ data: null, error: { message: 'selection_limit_reached' } }));
+    const limite = await saveMySelection('Feira', [product]).then(() => null, (reason: unknown) => reason);
+    expect(limite).toBeInstanceOf(SiteRpcError);
+    expect((limite as SiteRpcError).code).toBe('selection_limit_reached');
   });
 
   it('não aceita resposta de seleção de outro formato', async () => {

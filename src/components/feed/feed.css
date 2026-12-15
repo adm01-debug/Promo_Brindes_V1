@@ -1,0 +1,520 @@
+/* Z-051 — casca do feed. Só carrega com a rota /feed; nada aqui entra no bundle global.
+   `color-scheme` deixa os controles nativos seguirem o tema do sistema (B27). */
+.feed {
+  --feed-bar-height: 60px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  /* B30: `vh` primeiro; onde `dvh` existe ele corrige a barra do navegador móvel. */
+  height: calc(100vh - var(--feed-top-offset, 0px) - var(--feed-bar-height) - env(safe-area-inset-bottom, 0px));
+  height: calc(100dvh - var(--feed-top-offset, 0px) - var(--feed-bar-height) - env(safe-area-inset-bottom, 0px));
+  overflow: hidden;
+  background: var(--paper, #fffefa);
+  color: var(--ink, #171a18);
+  color-scheme: light dark;
+}
+
+.feed__viewport {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+  outline: none;
+}
+
+.feed__viewport::-webkit-scrollbar { display: none; }
+
+.feed__viewport:focus-visible { box-shadow: inset 0 0 0 3px var(--green, #00c853); }
+
+/* O trilho tem a altura de todos os itens; só a janela de cinco está montada. */
+.feed__track { position: relative; width: 100%; }
+
+.feed__item {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  width: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  display: flex;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 10px 14px 14px;
+}
+
+/* Região viva só para leitor de tela: "item N de M" (B15). */
+.feed__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.feed-product {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 520px;
+  height: 100%;
+  gap: 10px;
+  margin: 0;
+}
+
+.feed-product__media {
+  position: relative;
+  display: block;
+  flex: 1 1 auto;
+  min-height: 0;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #efefec;
+}
+
+.feed-product__image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #fff;
+}
+
+.feed-product__badge { position: absolute; top: 12px; left: 12px; }
+
+.feed-product__body { flex: 0 0 auto; display: flex; flex-direction: column; gap: 6px; }
+
+.feed-product__eyebrow,
+.feed-product__title,
+.feed-product__description { margin: 0; }
+
+.feed-product__eyebrow { font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; opacity: 0.72; }
+.feed-product__title { font-size: 1.12rem; line-height: 1.25; }
+.feed-product__title a { color: inherit; text-decoration: none; }
+
+.feed-product__description {
+  font-size: 0.85rem;
+  line-height: 1.35;
+  opacity: 0.8;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* B03: em tela baixa (paisagem) a foto fica à esquerda e o texto à direita. */
+@media (orientation: landscape) and (max-height: 620px) {
+  .feed-product {
+    flex-direction: row;
+    align-items: stretch;
+    max-width: 760px;
+    gap: 14px;
+  }
+
+  .feed-product__media { flex: 1 1 55%; }
+  .feed-product__body { flex: 1 1 45%; align-self: center; }
+}
+
+/* G16: esqueleto com a forma do item, nunca spinner, para não haver salto. */
+.feed-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 520px;
+  height: 100%;
+  padding: 10px 14px;
+  box-sizing: border-box;
+}
+
+.feed-skeleton__media { flex: 1 1 auto; border-radius: 20px; background: #e9e9e5; }
+
+.feed-skeleton__line,
+.feed-skeleton__actions { display: block; height: 14px; border-radius: 8px; background: #e9e9e5; }
+
+.feed-skeleton__line--short { width: 55%; }
+.feed-skeleton__actions { height: 46px; border-radius: 14px; }
+
+.feed--message {
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+}
+
+.feed--message p { margin: 0; }
+
+/* Z-079 — aviso de catalogo fora do ar, acima do conteudo local. */
+.feed-offline {
+  margin: 0;
+  padding: 12px 16px;
+  background: var(--surface-2, #f3f4f6);
+  color: var(--text-1, #111827);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.feed-offline__list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 14px;
+}
+
+.feed-offline__item {
+  display: flex;
+  justify-content: center;
+}
+
+.feed-offline__retry {
+  align-self: center;
+  margin: 12px auto;
+}
+
+/* Z-053 — barra inferior: 44 px de toque, safe-area e contador da seleção. */
+.feed-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: var(--z-fab, 45);
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  align-items: center;
+  height: calc(var(--feed-bar-height) + env(safe-area-inset-bottom, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  box-sizing: border-box;
+  background: rgb(255 254 250 / 0.96);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid rgb(23 26 24 / 0.1);
+}
+
+.feed-bar__action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 44px;
+  padding: 6px 4px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 0.66rem;
+  line-height: 1.1;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.feed-bar__action:focus-visible { outline: 3px solid var(--green, #00c853); outline-offset: -3px; }
+.feed-bar__count { font-size: 0.6rem; opacity: 0.72; }
+
+@media (prefers-color-scheme: dark) {
+  .feed { background: #141614; color: #f2f4f1; }
+  .feed-bar { background: rgb(20 22 20 / 0.96); border-top-color: rgb(242 244 241 / 0.14); }
+  .feed-product__media,
+  .feed-skeleton__media,
+  .feed-skeleton__line,
+  .feed-skeleton__actions { background: #232622; }
+  .feed-product__image { background: #1b1e1b; }
+}
+
+/* B29: quem pediu menos movimento no sistema não recebe rolagem animada. */
+@media (prefers-reduced-motion: reduce) {
+  .feed__viewport { scroll-behavior: auto; }
+}
+/* Z-052 — itens editoriais (ideia, kit, tendência, pergunta, bastidores).
+   Mesma moldura do produto: ocupa a tela, texto no lugar da foto. */
+.feed-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 520px;
+  height: 100%;
+  gap: 12px;
+  margin: 0;
+  justify-content: center;
+}
+
+.feed-card__body { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+
+.feed-card__eyebrow,
+.feed-card__title,
+.feed-card__summary { margin: 0; }
+
+.feed-card__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+
+.feed-card__title { font-size: 1.35rem; line-height: 1.2; }
+
+.feed-card__summary {
+  font-size: 0.92rem;
+  line-height: 1.4;
+  opacity: 0.82;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.feed-card__thumbs { display: flex; gap: 8px; margin: 0; padding: 0; list-style: none; }
+
+.feed-card__thumbs img {
+  display: block;
+  width: 84px;
+  height: 84px;
+  object-fit: contain;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.feed-card__options { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; width: 100%; }
+
+/* Z-059: os itens que o modelo de kit pede, antes de escolher cada peça. */
+.feed-card__slots { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.feed-card__slots li { padding: 6px 10px; border: 1px solid #d7d8d2; border-radius: 999px; background: #fafaf7; font-size: 0.78rem; color: var(--ink); }
+
+.feed-card__options .button { width: 100%; justify-content: center; }
+
+.feed-card__skip { font-size: 0.85rem; opacity: 0.75; }
+
+.feed-card__video { flex: 1 1 auto; min-height: 0; border-radius: 20px; overflow: hidden; background: #000; }
+
+.feed-card__video video { width: 100%; height: 100%; object-fit: contain; }
+
+/* Z-054 — barra lateral do item: guardar, compartilhar, abrir e ficha.
+   A área de toque é 44 px e o rótulo fica embaixo do ícone, como apps de feed. */
+.feed-slot {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  justify-content: center;
+}
+
+.feed-actions {
+  position: absolute;
+  top: 16px;
+  right: 6px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.feed-actions__action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 5px 4px;
+  border: 0;
+  border-radius: 16px;
+  background: rgb(255 255 255 / 0.86);
+  backdrop-filter: blur(8px);
+  color: inherit;
+  font-size: 0.6rem;
+  line-height: 1.1;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.feed-actions__action:focus-visible { outline: 3px solid var(--green, #00c853); outline-offset: 2px; }
+.feed-actions__action:disabled { opacity: 0.45; cursor: default; }
+.feed-actions__action--done { color: var(--green-ink, #0b6b34); }
+.feed-actions__label { font-weight: 600; }
+
+/* G14: o guardado por toque duplo pisca o ícone do site por ≤ 300 ms. */
+.feed-slot__saved {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  color: #fff;
+  animation: feed-saved-pop 280ms ease-out both;
+}
+
+@keyframes feed-saved-pop {
+  0% { opacity: 0; transform: scale(0.7); }
+  40% { opacity: 1; transform: scale(1.08); }
+  100% { opacity: 0; transform: scale(1); }
+}
+
+/* B02: o aviso de limite mora na barra lateral e leva ao briefing. */
+.feed-limit {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 10px;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 10px;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgb(23 26 24 / 0.92);
+  color: #f2f4f1;
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+.feed-limit a { color: inherit; font-weight: 700; }
+
+.feed-toast {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--feed-bar-height) + 14px);
+  transform: translateX(-50%);
+  z-index: 4;
+  max-width: calc(100% - 32px);
+  margin: 0;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: rgb(23 26 24 / 0.92);
+  color: #f2f4f1;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+/* Toque longo: ficha em folha inferior, sem sair do feed. A camada fica acima
+   do painel de seleção (z-overlay 100) porque guardar a primeira peça abre o
+   painel (N-031) e a folha do motivo (Z-073) precisa ser respondível por cima. */
+.feed-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 130;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgb(0 0 0 / 0.45);
+}
+
+.feed-sheet__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 520px;
+  max-height: 82vh;
+  overflow: auto;
+  padding: 18px 18px calc(18px + env(safe-area-inset-bottom, 0px));
+  border-radius: 20px 20px 0 0;
+  background: var(--paper, #fffefa);
+  color: var(--ink, #171a18);
+  box-sizing: border-box;
+}
+
+.feed-sheet__panel h2,
+.feed-sheet__panel p { margin: 0; }
+.feed-sheet__panel h2 { font-size: 1.1rem; line-height: 1.25; }
+.feed-sheet__panel p { font-size: 0.88rem; opacity: 0.82; }
+.feed-sheet__image { align-self: center; width: 160px; height: 160px; object-fit: contain; background: #fff; border-radius: 14px; }
+.feed-sheet__panel .button { align-self: flex-start; }
+
+@media (orientation: landscape) and (max-height: 620px) {
+  /* B03: em tela baixa a barra vira linha no canto inferior direito. */
+  .feed-actions { top: auto; bottom: 8px; right: 4px; flex-direction: row; }
+}
+
+@media (prefers-color-scheme: dark) {
+  .feed-actions__action { background: rgb(20 22 20 / 0.86); color: #f2f4f1; }
+  .feed-sheet__panel { background: #141614; color: #f2f4f1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* B29: quem pediu menos movimento não recebe a piscada do guardado. */
+  .feed-slot__saved { animation: none; }
+}
+
+/* Z-055/G15: o fecho do feed é uma tela legítima, não uma repetição — três
+   saídas em coluna única para o polegar, com 44 px de alvo. */
+.feed-closing__links {
+  display: grid;
+  gap: 8px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feed-closing__links .button {
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 44px;
+  gap: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feed-closing__links .button {
+    transition: none;
+  }
+}
+
+/* Z-058 — chip da jornada no topo do feed: mostra a escolha e permite trocar
+   sem sair do feed. Fica acima da área de rolagem para não competir com o item. */
+.feed-journey-chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 6px;
+  padding: 6px 10px;
+  border: 1px solid #e3e3df;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 0.8rem;
+  line-height: 1.2;
+}
+
+.feed-journey-chip__change {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.78rem;
+  opacity: 0.72;
+  cursor: pointer;
+}
+
+.feed-journey-chip__change:focus-visible { outline: 3px solid var(--green, #00c853); outline-offset: 2px; }
+
+/* Z-058 — identidade opcional da jornada (nome e empresa), guardada só no aparelho. */
+.feed-card__identity { width: 100%; font-size: 0.85rem; }
+
+.feed-card__identity summary { cursor: pointer; opacity: 0.75; }
+
+.feed-card__identity form { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+
+.feed-card__identity label { display: flex; flex-direction: column; gap: 4px; }
+
+.feed-card__identity input {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid #d9d9d4;
+  border-radius: 12px;
+  font: inherit;
+}
