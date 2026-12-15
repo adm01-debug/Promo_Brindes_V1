@@ -18,6 +18,7 @@ import { ProductApplications } from '../components/ProductApplications';
 import { ProductCard } from '../components/ProductCard';
 import { ProductDescription } from '../components/ProductDescription';
 import { DownloadPackButton } from '../components/product/DownloadPackButton';
+import { SeeWithMyBrand } from '../components/product/SeeWithMyBrand';
 import { PairsWith } from '../components/product/PairsWith';
 import { ShareProductButton } from '../components/product/ShareProductSheet';
 import { ProductLimits } from '../components/ProductLimits';
@@ -246,6 +247,12 @@ export default function ProductPage() {
 
             <button className="button button--green button--wide button--large" type="button" onClick={() => { const alreadySelected = cart.items.some((item) => item.productId === product.id); cart.addProduct(product, commitQuantityDraft(), selectedColor); if (alreadySelected) cart.setDrawerOpen(true, 'product'); }}><Plus size={19} /> Adicionar à minha seleção</button>
             <div className="product-share-actions">
+              <SeeWithMyBrand
+                photoUrl={selectedColor?.imageUrl ?? product.imageUrl ?? productImages[0] ?? null}
+                area={content?.areaLogo ?? null}
+                sku={product.sku}
+                productName={product.name}
+              />
               <DownloadPackButton product={product} color={selectedColor} />
               <ShareProductButton
                 product={product}

@@ -160,9 +160,15 @@ const BUDGET_LIMITS = {
   // ~3 KiB de folga nos perfis de producao e de pior caso, o criterio das
   // recalibracoes anteriores (acima da variacao de runner e abaixo do custo
   // de uma feature nova, entao regressao real continua reprovando).
-  cssRaw: 272,
+  // Recalibrado em 17/12/2026 de 272/50 para 274/50: a Z-245 ("ver com
+  // minha marca") somou o bloco `.see-brand` (previa antes/depois e gaveta)
+  // em src/styles.css. Build desta branch medido aqui: CSS 272,2 raw /
+  // 48,4 Brotli, JS 1428,9 raw / 418,2 Brotli e entrada 374,0 / 101,1.
+  cssRaw: 274,
   cssBrotli: 50,
-  javascriptRaw: 1430,
+  // Z-245: o motor de composicao e o botao entraram no chunk do produto
+  // (build medido: 1428,9 raw / 418,2 Brotli).
+  javascriptRaw: 1432,
   javascriptRawWorstCase: 1442,
   javascriptBrotli: 434,
   javascriptBrotliWorstCase: 438,
