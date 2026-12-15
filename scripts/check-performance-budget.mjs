@@ -160,24 +160,20 @@ const BUDGET_LIMITS = {
   // ~3 KiB de folga nos perfis de producao e de pior caso, o criterio das
   // recalibracoes anteriores (acima da variacao de runner e abaixo do custo
   // de uma feature nova, entao regressao real continua reprovando).
-  // Recalibrado em 17/12/2026 de 272/50 para 274/50: a Z-245 ("ver com
-  // minha marca") somou o bloco `.see-brand` (previa antes/depois e gaveta)
-  // em src/styles.css. Build desta branch medido aqui: CSS 272,2 raw /
-  // 48,4 Brotli, JS 1428,9 raw / 418,2 Brotli e entrada 374,0 / 101,1.
-  // Recalibrado em 17/12/2026 de 274/50 e 1432/1442 para 276/50 e 1437/1448
-  // KiB: o rebase da Z-245 sobre a main que ja tinha a Z-226 (lembrete por
-  // .ics nas datas comemorativas) somou CSS e JS ao que esta branch ja media
-  // antes. Build desta branch medido aqui: producao CSS 272,7 raw / 48,4
-  // Brotli, JS 1433,9 raw / 419,4 Brotli e entrada 374,7 / 101,3; pior caso
-  // (as flags persistentes ligadas, o que a CI mede) JS 1444,4 raw / 422,1
-  // Brotli e entrada 378,2 / 102,2. Folgas ~3,1 a ~3,6 KiB, o criterio das
-  // recalibracoes anteriores.
-  cssRaw: 276,
+  // Recalibrado em 17/12/2026 de 272/50, 1430/1442 e 434/438 para 275/50,
+  // 1434/1445 e 434/438 KiB: a Z-220 (bloco "quem atende voce" na pagina de
+  // contato) somou o componente WhoAnswers e o modulo src/lib/atendimento.ts
+  // sobre a main que ja tinha a Z-226. Build desta branch medido aqui:
+  // producao CSS 272,5 raw / 48,4 Brotli, JS 1431,2 raw / 419,0 Brotli e
+  // entrada 374,0 / 101,2; pior caso (as flags persistentes ligadas, o que a
+  // CI mede) JS 1441,7 raw / 421,4 Brotli e entrada 377,5 / 101,9. As folgas
+  // ficam em ~2,5 a ~3,3 KiB nos tetos que subiram, o criterio das
+  // recalibracoes anteriores (acima da variacao de runner e abaixo do custo
+  // de uma feature nova). So ha classes e um modulo novos.
+  cssRaw: 275,
   cssBrotli: 50,
-  // Z-245: o motor de composicao e o botao entraram no chunk do produto
-  // (build medido: 1428,9 raw / 418,2 Brotli).
-  javascriptRaw: 1437,
-  javascriptRawWorstCase: 1448,
+  javascriptRaw: 1434,
+  javascriptRawWorstCase: 1445,
   javascriptBrotli: 434,
   javascriptBrotliWorstCase: 438,
   // Recalibrado em 14/12/2026 de 360/364 para 366/370 KiB na entrada: a Z-243
