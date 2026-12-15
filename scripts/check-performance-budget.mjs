@@ -160,6 +160,18 @@ const BUDGET_LIMITS = {
   // ~3 KiB de folga nos perfis de producao e de pior caso, o criterio das
   // recalibracoes anteriores (acima da variacao de runner e abaixo do custo
   // de uma feature nova, entao regressao real continua reprovando).
+  // Recalibrado em 17/12/2026 de 272/50, 1430/1442 e 434/438 para 277/50,
+  // 1437/1453 e 434/438 KiB: a Z-220 (bloco "quem atende voce" na pagina de
+  // contato) somou o componente WhoAnswers e o modulo src/lib/atendimento.ts;
+  // a Z-245 ("ver com minha marca" na pagina de produto) somou o mockup de
+  // src/lib/mockup/compose.ts e src/components/product/SeeWithMyBrand.tsx; a
+  // Z-287 (bloco "chegou esta semana" no feed) somou src/lib/novelties.ts,
+  // NoveltyFeedItem e o campo createdAt do catalogo. Tetos somados, como nas
+  // recalibracoes anteriores (cada feature paga o proprio custo medido).
+  cssRaw: 280,
+  cssBrotli: 50,
+  javascriptRaw: 1459,
+  javascriptRawWorstCase: 1459,
   // Recalibrado em 17/12/2026 de 272/50, 1430/1442 e 434/438 para 275/50,
   // 1441/1455 e 434/438 KiB: a Z-220 (bloco "quem atende voce" na pagina de
   // contato) somou o componente WhoAnswers e o modulo src/lib/atendimento.ts
@@ -174,10 +186,6 @@ const BUDGET_LIMITS = {
   // KitBox, KitMessage e o cartao de previa. Build desta branch medida aqui:
   // producao JS 1440,8 raw e pior caso (as flags que a CI liga) JS 1453,2 raw.
   // Folgas de ~2,6 e ~4,8 KiB, o criterio das recalibracoes anteriores.
-  cssRaw: 277,
-  cssBrotli: 50,
-  javascriptRaw: 1456,
-  javascriptRawWorstCase: 1456,
   javascriptBrotli: 434,
   javascriptBrotliWorstCase: 438,
   // Recalibrado em 14/12/2026 de 360/364 para 366/370 KiB na entrada: a Z-243

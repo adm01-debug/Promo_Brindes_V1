@@ -230,6 +230,7 @@ export function mapProductRow(row: ProductRow): CatalogProduct | null {
     brand: row.brand,
     minQuantity: Math.max(1, safeNumber(row.min_quantity, 1)),
     isNew: Boolean(row.is_new) || isWithinNoveltyWindow(row.created_at),
+    createdAt: typeof row.created_at === 'string' && row.created_at ? row.created_at : undefined,
     isFeatured: Boolean(row.is_featured),
     isBestseller: Boolean(row.is_bestseller),
     isKit: Boolean(row.is_kit),
