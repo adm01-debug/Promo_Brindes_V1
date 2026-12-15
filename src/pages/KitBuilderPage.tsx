@@ -474,14 +474,14 @@ export default function KitBuilderPage() {
           {error && <p className="kit-builder-summary__error" role="alert">{error}</p>}
           <button className="button button--green button--large" type="button" onClick={addKitToBriefing} disabled={!complete || kitQuantity < minimum}><ShoppingBag /> Levar para o briefing <ArrowRight /></button>
           {persistentSharedSelectionsEnabled && components.length > 1 && (
+            <div className="kit-builder-summary__actions">
             <button className="button button--outline" type="button" onClick={() => void openCompositionMagazine()} disabled={openingMagazine || !complete || kitQuantity < minimum}>
               <BookOpen size={16} aria-hidden="true" /> {openingMagazine ? 'Preparando a revista…' : 'Ver a composição como revista'}
             </button>
-          )}
-          {persistentSharedSelectionsEnabled && components.length > 1 && (
             <button className="button button--outline" type="button" onClick={() => void openPresentQr()} disabled={openingPresentQr}>
               <QrCode size={16} aria-hidden="true" /> {openingPresentQr ? 'Gerando o QR…' : 'Gerar QR do presente'}
             </button>
+            </div>
           )}
           {presentQrLink && (
             <div className="kit-present-qr">
