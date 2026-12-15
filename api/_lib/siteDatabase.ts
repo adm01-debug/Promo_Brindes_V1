@@ -1,12 +1,6 @@
 import { createHash, createHmac } from 'node:crypto';
 import type { LeadKind, NormalizedLeadPayload } from './contracts.js';
-import type { SiteRpcArgs, SiteRpcName } from './siteRpcContract.js';
-
-// Z-267: o contrato gerado só descreve as RPCs do banco; a função de ideias lê
-// `site_idea_products`, que precisa entrar em `siteRpcContract.ts` quando o banco
-// publicar a view. Reexportar o tipo aqui evita que cada módulo importe o contrato.
-export type { SiteRpcArgs, SiteRpcName };
-import { UUID_PATTERN } from './identifiers.js';
+import type { SiteRpcArgs, SiteRpcName } from './siteRpcContract.js';import { UUID_PATTERN } from './identifiers.js';
 
 // Allowlist exata: por definição, o catálogo canônico não pode receber escritas do site.
 const SITE_DATABASE_PROJECT = 'xlzmclcjdncjfdrjxclt';

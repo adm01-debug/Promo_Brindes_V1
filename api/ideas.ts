@@ -32,8 +32,8 @@ import {
   IDEA_QUANTITY_BANDS,
   IDEA_TEXT_LIMIT,
 } from '../shared/ideaBands.js';
-import { parseKnowledgeIndex, techniquesForMaterial, type KnowledgeEntry } from '../shared/knowledge.js';
-import knowledgeFile from '../content/conhecimento/index.json' with { type: 'json' };
+import { techniquesForMaterial, type KnowledgeEntry } from '../shared/knowledge.js';
+import { readKnowledgeIndex } from './_lib/knowledgeIndex.js';
 
 /** Z-267: 10 pedidos por visitante por dia. */
 export const IDEA_DAILY_LIMIT = 10;
@@ -55,8 +55,6 @@ export const ideaRequestSchema = z.object({
 });
 
 export type IdeaRequest = z.infer<typeof ideaRequestSchema>;
-
-const knowledge = parseKnowledgeIndex(knowledgeFile as unknown);
 
 function header(request: ApiRequest, name: string): string {
   const value = request.headers[name] ?? request.headers[name.toLowerCase()];
@@ -105,7 +103,8 @@ export interface IdeaDeps {
 }
 
 async function runIdeas(input: IdeaRequest, deps: IdeaDeps, signal?: AbortSignal): Promise<IdeaResult> {
-  const entries = deps.knowledge ?? knowledge;
+  const entries = deps.knowledge ?? readKnowledgeIndex();
+  if (!entries.length) throw new ApiError('A base de conhecimento não carregou; tente de novo em instantes.', 503, 'knowledge_unavailable');
   const candidates = deps.loadCandidates
     ? await deps.loadCandidates(input)
     : ideaCandidatesFromRows(await loadIdeaCatalogRows(signal) as IdeaCatalogRow[], input.quantidade);
