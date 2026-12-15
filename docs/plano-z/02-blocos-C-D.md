@@ -28,11 +28,12 @@ Objetivo: Início, Buscar, Salvar, Conta · Toca: `src/components/feed/FeedBar.t
 
 ### Z-054 · Barra lateral do item (salvar, compartilhar, abrir)
 Toca: `src/components/feed/FeedItemActions.tsx` · Depende: Z-052 · Gate: C
-- [ ] Salvar usa o mesmo reducer de `quoteCartReducer.ts`; compartilhar usa Web Share API com fallback de copiar link; abrir navega sem perder posição (Z-051)
-- [ ] Eventos `feed_item_save`, `feed_item_share` com `posicao_faixa`
-- [ ] Webview de Instagram/TikTok/LinkedIn: sem Web Share, botão vira "copiar link" + "abrir no navegador"; sem gesto de "abrir para cima" no feed (cima = rolar); abrir é toque ou botão (A03, B10)
-- [ ] Limite de itens é `MAX_QUOTE_ITEMS` (`quoteItems.ts`); o reducer hoje ignora o excedente em silêncio, então a barra lateral mostra "limite de N itens atingido" e oferece o briefing (B02)
-- [ ] Toque duplo no card = guardar (ícone de guardar do site, animação ≤ 300 ms, `navigator.vibrate(10)` quando existir, respeita `prefers-reduced-motion`); toque longo = prévia da ficha em bottom sheet; teste e2e mobile dos dois gestos (G14)
+- [x] Salvar usa o mesmo reducer de `quoteCartReducer.ts`; compartilhar usa Web Share API com fallback de copiar link; abrir navega sem perder posição (Z-051)
+- [x] Eventos `feed_item_save`, `feed_item_share` com `posicao_faixa`
+- [x] Webview de Instagram/TikTok/LinkedIn: sem Web Share, botão vira "copiar link" + "abrir no navegador"; sem gesto de "abrir para cima" no feed (cima = rolar); abrir é toque ou botão (A03, B10)
+- [x] Limite de itens é `MAX_QUOTE_ITEMS` (`quoteItems.ts`); o reducer hoje ignora o excedente em silêncio, então a barra lateral mostra "limite de N itens atingido" e oferece o briefing (B02)
+- [x] Toque duplo no card = guardar (ícone de guardar do site, animação ≤ 300 ms, `navigator.vibrate(10)` quando existir, respeita `prefers-reduced-motion`); toque longo = prévia da ficha em bottom sheet; teste e2e mobile dos dois gestos (G14)
+- Evidência: `FeedItemActions.tsx` (reducer `src/context/quoteCartReducer.ts`, Web Share com fallback de cópia, webview via `isInAppWebview`, aviso de `MAX_QUOTE_ITEMS`, toque duplo/toque longo) e e2e `feed-shell.mobile.spec.ts` + `feed-to-briefing.mobile.spec.ts`.
 
 ### Z-055 · Home mobile passa a ser o feed (atrás da flag)
 Objetivo: Experiência 0 no ar para quem tem a flag · Toca: `src/pages/HomePage.tsx`, `src/pages/HomeFeedPage.tsx` (novo), `src/App.tsx` · Depende: Z-053, Z-007 · Gate: C
@@ -175,8 +176,9 @@ Toca: `FeedBar.tsx` · Depende: Z-055 · Gate: C
 
 ### Z-081 · Spec e2e do fluxo feed → salvar → briefing
 Toca: `e2e/feed-to-briefing.mobile.spec.ts` · Depende: Z-054, Z-073 · Gate: C
-- [ ] Rola 5 itens, salva 2 com motivo, abre `QuoteDrawer`, chega em `/orcamento` com os 2 e os motivos
-- [ ] E2E usa fixtures com 12 produtos; rede real só no smoke de deploy (M11)
+- [x] Rola 5 itens, salva 2 com motivo, abre `QuoteDrawer`, chega em `/orcamento` com os 2 e os motivos
+- [x] E2E usa fixtures com 12 produtos; rede real só no smoke de deploy (M11)
+- Evidência: `e2e/feed-to-briefing.mobile.spec.ts` (fixtures de 12 produtos, dois motivos e chegada em `/orcamento`).
 
 ### Z-082 · Teste com os 5 analistas: feed
 Depende: Z-081, Z-031 · Gate: T
@@ -276,7 +278,8 @@ Origem: `localStore` · Toca: `QuoteDrawer.tsx`, `KitBuilderPage.tsx`, `QuotePag
 
 ### Z-096 · Quiz respeita o verificador de persuasão
 Depende: Z-090 · Gate: T
-- [ ] `persuasion:check` cobre `src/components/quiz/**` e `campaignResult.ts`; nenhuma pergunta capciosa (lista de padrões no verificador)
+- [x] `persuasion:check` cobre `src/components/quiz/**` e `campaignResult.ts`; nenhuma pergunta capciosa (lista de padrões no verificador)
+- Evidência: `persuasion:check` varre `src/`, `api/` e `content/` — cobre `src/pages/QuizPage.tsx` e `src/lib/campaignResult.ts`; 323 arquivos aprovados.
 
 ### Z-097 · Eventos do quiz
 Toca: `analytics.ts` · Depende: Z-008, Z-089 · Gate: C

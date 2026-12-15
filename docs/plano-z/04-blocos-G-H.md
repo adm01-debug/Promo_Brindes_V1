@@ -127,7 +127,8 @@ Depende: Z-197 · Gate: C
 
 ### Z-199 · e2e da revista
 Toca: `e2e/magazine.mobile.spec.ts`, `e2e/magazine.print.spec.ts` · Depende: Z-192..Z-194 · Gate: C
-- [ ] Seleção → modelo → revista → compartilhar → abrir link anônimo → imprimir
+- [x] Seleção → modelo → revista → compartilhar → abrir link anônimo → imprimir
+- Evidência: `e2e/magazine.mobile.spec.ts` (seleção → modelo → compartilhar → link anônimo) e `e2e/magazine.print.spec.ts` (A4 e `window.print`).
 
 ### Z-200 · Teste com os 5 analistas: revista e aprovação
 Depende: Z-199, Z-220 · Gate: T
