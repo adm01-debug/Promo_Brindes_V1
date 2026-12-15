@@ -1,6 +1,6 @@
 # Dicionário de dados — site_private (Etapa 35)
 
-Gerado por `npm run db:site:dictionary` a partir de `pg_description` no banco local, na versão do schema da migration mais recente (2026-12-14). Não editar à mão — a fonte de verdade é o comentário na migration (`comment on table`/`comment on column`); rode o script de novo depois de qualquer mudança de schema.
+Gerado por `npm run db:site:dictionary` a partir de `pg_description` no banco local, na versão do schema da migration mais recente (2026-12-16). Não editar à mão — a fonte de verdade é o comentário na migration (`comment on table`/`comment on column`); rode o script de novo depois de qualquer mudança de schema.
 
 ## Tabelas
 
@@ -179,6 +179,7 @@ Revista digital gerada pelo titular. Limite 20/conta. open_count incrementado vi
 | `archived` | `boolean` | — |
 | `created_at` | `timestamp with time zone` | — |
 | `updated_at` | `timestamp with time zone` | — |
+| `last_open_at` | `timestamp with time zone` | Instante da abertura mais recente do link da revista; nulo enquanto ninguem abriu. |
 
 ### `site_private.customer_mockups`
 
@@ -561,10 +562,10 @@ Trilha do exercicio dos direitos do titular (LGPD art. 18) na Area do Cliente: a
 | `get_site_quote_request` | `p_request_id uuid` | Detalhe interno do orçamento para o back-office (F-03), com itens, eventos de ambas as audiências, propostas, ajustes, status permitidos pela state machine e trilha de auditoria. |
 | `get_site_shared_selection` | `p_token uuid, p_identifier_hash text` | — |
 | `get_site_shared_selection_logo` | `p_token uuid, p_identifier_hash text` | Z-194: devolve bucket e caminho do logo autorizado de um link, ou nulo quando nao ha consentimento ou o arquivo saiu da retencao. |
-| `increment_magazine_open` | `p_token text` | Incrementa open_count na revista via selection_token. Sem JWT; chamada por api/shared-selections.ts. |
+| `increment_magazine_open` | `p_token text` | Incrementa open_count e grava last_open_at na revista via selection_token. Sem JWT; chamada por api/shared-selections.ts. |
 | `list_my_brand_kits` | `` | Z-243: kits de marca do auth.uid(), do mais novo para o mais antigo. Devolve [] quando a conta ainda nao guardou nenhum. Exige e-mail confirmado. |
 | `list_my_briefing_assets` | `` | — |
-| `list_my_magazines` | `p_include_archived boolean` | Z-249: revistas digitais do auth.uid(), da mais nova para a mais antiga, com aberturas do link e contagem de itens. Arquivadas ficam fora por padrao. Exige e-mail confirmado. |
+| `list_my_magazines` | `p_include_archived boolean` | Z-249: revistas digitais do auth.uid(), da mais nova para a mais antiga, com aberturas do link, data da abertura mais recente e contagem de itens. Arquivadas ficam fora por padrao. Exige e-mail confirmado. |
 | `list_my_occasion_favorites` | `` | Lista IDs editoriais do titular autenticado. EXECUTE somente para authenticated. |
 | `list_my_selections` | `p_include_archived boolean` | — |
 | `list_site_contact_requests` | `p_status text, p_search text, p_limit integer, p_offset integer` | MG9: fila paginada dos pedidos de contato para o back-office. Só operador ativo (42501 nos demais); limite 1..100; filtro de status validado; busca por id, nome, e-mail ou telefone. Registra a leitura de PII em pii_read_audit_log. |

@@ -73,8 +73,9 @@ Toca: `CustomerAccountPage.tsx`, `src/components/account/MyKits.tsx`, `api/custo
 
 ### Z-249 · Minhas revistas
 Toca: `src/components/account/MyMagazines.tsx`, `api/customer-magazines.ts` · Depende: Z-239, Z-189 · Gate: C
-- [ ] Lista com modelo, data, aberturas do link (contador próprio `customer_magazines.open_count`, incrementado pela RPC `increment_magazine_open` de Z-239 quando `api/shared-selections.ts` serve o token; o analytics não serve para isso porque não identifica o token); duplicar; arquivar
-- [ ] Revista da conta guarda cópia própria (modelo, branding, snapshot dos itens) e sobrevive à expiração da seleção compartilhada
+- [x] Lista com modelo, data, aberturas do link (contador próprio `customer_magazines.open_count`, incrementado pela RPC `increment_magazine_open` de Z-239 quando `api/shared-selections.ts` serve o token; o analytics não serve para isso porque não identifica o token); duplicar; arquivar
+- [x] Revista da conta guarda cópia própria (modelo, branding, snapshot dos itens) e sobrevive à expiração da seleção compartilhada
+- [x] Registro da última abertura (`customer_magazines.last_open_at`, gravado por `increment_magazine_open` e exposto como `lastOpenAt` por `list_my_magazines`, exibido em "última abertura em ..." na lista)
 
 ### Z-250 · Identidade de quem está logado no feed e no quiz
 Depende: Z-058, Z-243 · Gate: C
