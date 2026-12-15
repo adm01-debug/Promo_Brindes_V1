@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowRight, BellRing, Bookmark, BookmarkCheck, CalendarDays, Clock3, Download, Gift, HeartHandshake, Lightbulb, Search, Share2, Sparkles, Users, X } from 'lucide-react';
+import { ArrowDown, ArrowRight, BellRing, Bookmark, BookmarkCheck, CalendarDays, CalendarPlus, Clock3, Download, Gift, HeartHandshake, Lightbulb, MessageCircle, Search, Share2, Sparkles, Users, X } from 'lucide-react';
 import { type FormEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { normalizeCampaignYear, supportedCampaignYears } from '../../shared/campaignYears';
@@ -21,7 +21,9 @@ import {
   planningStatus,
   prioritizeUpcomingOccasions,
   saoPauloToday,
+  savedOccasionsCalendarFile,
   toDateKey,
+  whatsappReminderUrl,
   type DatedOccasion,
   type OccasionAudience,
   type OccasionKind,
@@ -75,17 +77,30 @@ function planningLabel(occasion: DatedOccasion) {
   return `Comece até ${formatDate(planningDeadline(occasion, utcToday()))}`;
 }
 
-function downloadCalendar(occasion: DatedOccasion, planning: boolean) {
-  const pageUrl = `${window.location.origin}/datas-comemorativas?ano=${occasion.date.getUTCFullYear()}&data=${encodeURIComponent(occasion.id)}`;
-  const blob = new Blob([occasionCalendarFile(occasion, pageUrl, planning)], { type: 'text/calendar;charset=utf-8' });
+function downloadIcs(content: string, fileName: string) {
+  const blob = new Blob([content], { type: 'text/calendar;charset=utf-8' });
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement('a');
   anchor.href = url;
-  anchor.download = `${planning ? 'planejar-' : ''}${occasion.id}-${occasion.date.getUTCFullYear()}.ics`;
+  anchor.download = fileName;
   document.body.appendChild(anchor);
   anchor.click();
   anchor.remove();
   URL.revokeObjectURL(url);
+}
+
+function occasionPageUrl(occasion: DatedOccasion) {
+  return `${window.location.origin}/datas-comemorativas?ano=${occasion.date.getUTCFullYear()}&data=${encodeURIComponent(occasion.id)}`;
+}
+
+function downloadCalendar(occasion: DatedOccasion, planning: boolean) {
+  const pageUrl = occasionPageUrl(occasion);
+  downloadIcs(occasionCalendarFile(occasion, pageUrl, planning), `${planning ? 'planejar-' : ''}${occasion.id}-${occasion.date.getUTCFullYear()}.ics`);
+}
+
+/** Z-226: lembrete para a propria pessoa; nunca envio automatico. */
+function openWhatsAppReminder(occasions: DatedOccasion[], pageUrl: string) {
+  window.open(whatsappReminderUrl(occasions, pageUrl), '_blank', 'noopener,noreferrer');
 }
 
 function CalendarGrid({ year, month, occasions, onOpen }: { year: number; month: number; occasions: DatedOccasion[]; onOpen: (occasion: DatedOccasion) => void }) {
@@ -342,7 +357,7 @@ export default function CommemorativeDatesPage() {
           <div className="saved-dates__content">
             {storageMessage && <p className="saved-dates__error" role="alert">{storageMessage}</p>}
             {lastRemovedFavorite && <div className="saved-dates__undo" role="status"><span>{lastRemovedFavorite.name} removida.</span><button type="button" onClick={restoreLastFavorite}>Desfazer</button><OverlayCloseButton size={15} aria-label="Fechar aviso" onClick={() => setLastRemovedFavorite(null)} /></div>}
-            {favoriteOccasions.length ? <ul>{favoriteOccasions.map((occasion) => <li key={occasion.id}><button type="button" onClick={() => openDetail(occasion)}><span>{formatDate(occasion.date, { day: '2-digit', month: 'short' })}</span><strong>{occasion.name}</strong><ArrowRight size={17} /></button><button type="button" aria-label={`Remover ${occasion.name} de Minhas datas`} onClick={() => toggleFavorite(occasion)}><X size={16} /></button></li>)}</ul> : <div className="saved-dates__empty"><Bookmark size={27} /><p>Use “Salvar” nas ocasiões que merecem entrar no seu radar.</p></div>}
+            {favoriteOccasions.length ? <><ul>{favoriteOccasions.map((occasion) => <li key={occasion.id}><button type="button" onClick={() => openDetail(occasion)}><span>{formatDate(occasion.date, { day: '2-digit', month: 'short' })}</span><strong>{occasion.name}</strong><ArrowRight size={17} /></button><button type="button" aria-label={`Remover ${occasion.name} de Minhas datas`} onClick={() => toggleFavorite(occasion)}><X size={16} /></button></li>)}</ul><div className="saved-dates__bulk"><p>Leve o radar inteiro: baixe as datas salvas em um só arquivo ou receba o lembrete no seu WhatsApp.</p><button type="button" onClick={() => downloadIcs(savedOccasionsCalendarFile(favoriteOccasions, `${window.location.origin}/datas-comemorativas?ano=${year}`), `minhas-datas-${year}.ics`)}><CalendarPlus /> Baixar todas (.ics)</button><button type="button" onClick={() => openWhatsAppReminder(favoriteOccasions, `${window.location.origin}/datas-comemorativas?ano=${year}`)}><MessageCircle /> Receber no WhatsApp</button></div></> : <div className="saved-dates__empty"><Bookmark size={27} /><p>Use “Salvar” nas ocasiões que merecem entrar no seu radar.</p></div>}
           </div>
         </div>
       </section>
@@ -353,7 +368,7 @@ export default function CommemorativeDatesPage() {
 
       <aside className="dates-sources"><div className="container"><Sparkles size={18} /><p>Curadoria editorial baseada em calendários de referência do <a href="https://cliente.sebraees.com.br/calendario-promocional" target="_blank" rel="noreferrer">Sebrae</a> e de observâncias da <a href="https://www.un.org/en/observances/list-days-weeks" target="_blank" rel="noreferrer">ONU</a>. Datas sazonais próprias estão identificadas pelo contexto.</p></div></aside>
 
-      {selected && <div className="occasion-detail-backdrop" role="presentation" {...backdropDismissProps(closeDetail)}><section ref={panelRef} className={`occasion-detail occasion-detail--${selected.kind}`} role="dialog" aria-modal="true" aria-labelledby="occasion-detail-title" aria-describedby="occasion-detail-description"><OverlayCloseButton ref={closeRef} className="occasion-detail__close" onClick={closeDetail} aria-label="Fechar detalhes" /><div className="occasion-detail__header"><div className="occasion-detail__date"><strong>{String(selected.date.getUTCDate()).padStart(2, '0')}</strong><span>{monthNames[selected.date.getUTCMonth()]}</span></div><div><span>{kindLabels[selected.kind]} · {selected.date.getUTCFullYear()}</span><h2 id="occasion-detail-title">{selected.name}</h2><p id="occasion-detail-description">{selected.description}</p></div></div><blockquote>“{selected.concept}”</blockquote><div className="occasion-detail__planning"><BellRing /><div><strong>{planningLabel(selected)}</strong><span>Janela sugerida: {leadWeeksWindow(selected)} antes. Orientação de planejamento — prazo, personalização e disponibilidade são confirmados na proposta.</span></div></div><div className="occasion-detail__audiences"><span>Boa conexão para</span><ul>{selected.audiences.map((item) => <li key={item}>{audienceLabels[item]}</li>)}</ul></div><div className="occasion-detail__ideas"><span>POR ONDE COMEÇAR</span>{selected.ideas.map((item) => <article key={item.label}><Gift /><div><h3>{item.label}</h3><p>{item.reason}</p><Link to={occasionCatalogUrl({ id: selected.id, name: selected.name, date: toDateKey(selected.date) }, item.query) + occasionAudienceQuery(selected.audiences)} onClick={() => trackFunnelEvent('occasion_catalog_opened', { occasion_id: selected.id, idea: item.query })}>Explorar no catálogo <ArrowRight size={16} /></Link></div></article>)}</div><div className="occasion-detail__actions"><button type="button" onClick={() => toggleFavorite(selected)} className={favorites.has(selected.id) ? 'is-active' : ''}>{favorites.has(selected.id) ? <BookmarkCheck /> : <Bookmark />}{favorites.has(selected.id) ? 'Data salva' : 'Salvar data'}</button><button type="button" onClick={() => void shareOccasion(selected)}>{shareState === 'copied' || shareState === 'shared' ? <span aria-hidden="true">✓</span> : <Share2 />}{shareState === 'copied' ? 'Link copiado' : shareState === 'shared' ? 'Compartilhado' : shareState === 'error' ? 'Tente novamente' : 'Compartilhar'}</button></div><div className="occasion-detail__calendar-actions"><button type="button" onClick={() => exportOccasion(selected, false)}><CalendarDays /> Adicionar a data à agenda</button><button type="button" onClick={() => exportOccasion(selected, true)}><Download /> Lembrar quando começar</button></div>{selected.source && <a className="occasion-detail__source" href={selected.source.href} target="_blank" rel="noreferrer">Fonte da data: {selected.source.label}</a>}</section></div>}
+      {selected && <div className="occasion-detail-backdrop" role="presentation" {...backdropDismissProps(closeDetail)}><section ref={panelRef} className={`occasion-detail occasion-detail--${selected.kind}`} role="dialog" aria-modal="true" aria-labelledby="occasion-detail-title" aria-describedby="occasion-detail-description"><OverlayCloseButton ref={closeRef} className="occasion-detail__close" onClick={closeDetail} aria-label="Fechar detalhes" /><div className="occasion-detail__header"><div className="occasion-detail__date"><strong>{String(selected.date.getUTCDate()).padStart(2, '0')}</strong><span>{monthNames[selected.date.getUTCMonth()]}</span></div><div><span>{kindLabels[selected.kind]} · {selected.date.getUTCFullYear()}</span><h2 id="occasion-detail-title">{selected.name}</h2><p id="occasion-detail-description">{selected.description}</p></div></div><blockquote>“{selected.concept}”</blockquote><div className="occasion-detail__planning"><BellRing /><div><strong>{planningLabel(selected)}</strong><span>Janela sugerida: {leadWeeksWindow(selected)} antes. Orientação de planejamento — prazo, personalização e disponibilidade são confirmados na proposta.</span></div></div><div className="occasion-detail__audiences"><span>Boa conexão para</span><ul>{selected.audiences.map((item) => <li key={item}>{audienceLabels[item]}</li>)}</ul></div><div className="occasion-detail__ideas"><span>POR ONDE COMEÇAR</span>{selected.ideas.map((item) => <article key={item.label}><Gift /><div><h3>{item.label}</h3><p>{item.reason}</p><Link to={occasionCatalogUrl({ id: selected.id, name: selected.name, date: toDateKey(selected.date) }, item.query) + occasionAudienceQuery(selected.audiences)} onClick={() => trackFunnelEvent('occasion_catalog_opened', { occasion_id: selected.id, idea: item.query })}>Explorar no catálogo <ArrowRight size={16} /></Link></div></article>)}</div><div className="occasion-detail__actions"><button type="button" onClick={() => toggleFavorite(selected)} className={favorites.has(selected.id) ? 'is-active' : ''}>{favorites.has(selected.id) ? <BookmarkCheck /> : <Bookmark />}{favorites.has(selected.id) ? 'Data salva' : 'Salvar data'}</button><button type="button" onClick={() => void shareOccasion(selected)}>{shareState === 'copied' || shareState === 'shared' ? <span aria-hidden="true">✓</span> : <Share2 />}{shareState === 'copied' ? 'Link copiado' : shareState === 'shared' ? 'Compartilhado' : shareState === 'error' ? 'Tente novamente' : 'Compartilhar'}</button></div><div className="occasion-detail__calendar-actions"><button type="button" onClick={() => exportOccasion(selected, false)}><CalendarDays /> Adicionar a data à agenda</button><button type="button" onClick={() => exportOccasion(selected, true)}><Download /> Lembrar quando começar</button><button type="button" onClick={() => openWhatsAppReminder([selected], occasionPageUrl(selected))}><MessageCircle /> Me lembrar no WhatsApp</button></div>{selected.source && <a className="occasion-detail__source" href={selected.source.href} target="_blank" rel="noreferrer">Fonte da data: {selected.source.label}</a>}</section></div>}
     </>
   );
 }
