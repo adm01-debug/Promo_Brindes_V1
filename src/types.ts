@@ -23,6 +23,8 @@ export interface CatalogProduct {
   brand: string | null;
   minQuantity: number;
   isNew: boolean;
+  /** Z-287 ? quando o produto entrou no catalogo; alimenta o bloco "chegou esta semana". */
+  createdAt?: string;
   isFeatured: boolean;
   isBestseller: boolean;
   isKit: boolean;
