@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, Copy, PackageOpen, ShieldCheck, ShoppingBag } from 'lucide-react';
+import { ArrowRight, BookOpen, Copy, History, PackageOpen, ShieldCheck, ShoppingBag } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Seo } from '../components/Seo';
@@ -25,6 +25,13 @@ function totalUnits(items: QuoteItem[]): number {
   return items.reduce((total, item) => total + item.quantity, 0);
 }
 
+// Z-176b: o link e um retrato do momento em que foi criado.
+function formatSnapshot(value: string): string {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return '';
+  return new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'America/Sao_Paulo' }).format(date);
+}
+
 export default function SharedSelectionPage() {
   const [params] = useSearchParams();
   const cart = useQuoteCart();
@@ -47,6 +54,7 @@ export default function SharedSelectionPage() {
   // E-088: "Tentar novamente" refaz só as consultas, sem recarregar a página inteira.
   const [retryKey, setRetryKey] = useState(0);
   const [copyStatus, setCopyStatus] = useState('');
+  const [snapshotAt, setSnapshotAt] = useState<string | null>(null);
   const [duplicateConfirmationOpen, setDuplicateConfirmationOpen] = useState(false);
   const duplicateDialogRef = useRef<HTMLElement>(null);
   const duplicateCancelRef = useRef<HTMLButtonElement>(null);
@@ -62,12 +70,14 @@ export default function SharedSelectionPage() {
   const visibleLoading = loading || !contentIsCurrent || (visiblePayload.length > 0 && itemsKey !== selectionKey);
   // Z-176: um link com kit abre como caixa: o nome do kit e os itens que saem dela.
   const kitShare = kitShareItems(visibleItems);
+  const snapshotLabel = snapshotAt ? formatSnapshot(snapshotAt) : '';
   const requiresSelectionReview = Boolean(visibleUnavailableProducts.length || visibleUnavailableVariants.length || visibleInvalidKitReferences.length);
 
   useEffect(() => {
     let active = true;
     setDuplicateConfirmationOpen(false);
     setCopyStatus('');
+    setSnapshotAt(null);
     if (persistentToken) {
       setLoading(true);
       setError('');
@@ -82,6 +92,7 @@ export default function SharedSelectionPage() {
         .then((selection) => {
           if (!active) return;
           setPayload(selection?.items || []);
+          setSnapshotAt(selection?.createdAt || null);
           if (!selection) {
             setItems([]);
             setUnavailableProducts([]);
@@ -199,6 +210,7 @@ export default function SharedSelectionPage() {
       <div className="container"><InternalBreadcrumbs steps={[{ label: "Catálogo", to: "/catalogo" }, { label: "Seleção compartilhada" }]} /></div>
       <section className="section shared-selection"><div className="container">
         <aside className="shared-selection__privacy"><ShieldCheck size={19} /><p>Qualquer pessoa com este link pode ver os produtos, quantidades, variantes, alternativas e nomes dos kits. Contato e observações do briefing não são compartilhados.</p></aside>
+        {!visibleLoading && !visibleError && snapshotLabel && <aside className="shared-selection__privacy"><History size={19} /><p><strong>Este link mostra a versão de {snapshotLabel}.</strong> Alterou o kit depois disso? Peça um link novo a quem compartilhou — este continua sendo o retrato daquele momento.</p></aside>}
         {!visibleLoading && !visibleError && visibleInvalidKitReferences.length > 0 && <aside className="shared-selection__privacy shared-selection__privacy--warning" role="alert"><PackageOpen size={19} /><p><strong>A composição do kit precisa de revisão.</strong> Produtos ou mínimos mudaram desde a criação do link. Peça uma seleção atualizada para preservar a composição e as quantidades.</p></aside>}
         {!visibleLoading && !visibleError && (visibleUnavailableProducts.length > 0 || visibleUnavailableVariants.length > 0) && <aside className="shared-selection__privacy shared-selection__privacy--warning" role="alert"><PackageOpen size={19} /><p><strong>Esta seleção precisa de revisão.</strong> {visibleUnavailableProducts.length > 0 && `${visibleUnavailableProducts.length} ${visibleUnavailableProducts.length === 1 ? 'produto não está mais publicado' : 'produtos não estão mais publicados'}. `}{visibleUnavailableVariants.length > 0 && `${visibleUnavailableVariants.length} ${visibleUnavailableVariants.length === 1 ? 'variante não está mais disponível' : 'variantes não estão mais disponíveis'}. `}A duplicação fica protegida até você escolher alternativas atuais no catálogo.</p></aside>}
         {visibleLoading && <div className="shared-selection-state" role="status">Carregando referências…</div>}

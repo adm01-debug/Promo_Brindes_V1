@@ -344,13 +344,15 @@ export async function createPersistentSharedSelectionFromReferences(
 export async function fetchPersistentSharedSelection(token: string): Promise<{
   items: SharedSelectionItem[];
   expiresAt: string;
+  /** Z-176b: quando o instantaneo foi criado; o link nao se atualiza depois. */
+  createdAt: string | null;
   branding: SharedSelectionBranding | null;
   /** Z-194: URL assinada e curta do logo autorizado, quando o link tem consentimento. */
   logoUrl?: string | null;
 } | null> {
   if (!UUID_PATTERN.test(token)) return null;
   try {
-    const payload = await selectionApi<{ items?: unknown; expiresAt?: string; branding?: unknown; logoUrl?: unknown }>({ action: 'read', token });
+    const payload = await selectionApi<{ items?: unknown; expiresAt?: string; createdAt?: unknown; branding?: unknown; logoUrl?: unknown }>({ action: 'read', token });
     const items = normalizeSharedSelectionItems(payload.items);
     if (!items.length) return null;
     // A URL do logo só passa se apontar para o caminho assinado do bucket de anexos do titular.
@@ -361,6 +363,7 @@ export async function fetchPersistentSharedSelection(token: string): Promise<{
     return {
       items,
       expiresAt: String(payload.expiresAt || ''),
+      createdAt: typeof payload.createdAt === 'string' && !Number.isNaN(Date.parse(payload.createdAt)) ? payload.createdAt : null,
       branding: normalizeSharedSelectionBranding(payload.branding),
       ...(logoUrl ? { logoUrl } : {}),
     };

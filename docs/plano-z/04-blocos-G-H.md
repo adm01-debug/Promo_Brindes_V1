@@ -25,7 +25,7 @@ Origem: `gsap` (já no projeto), mockup Z-040 · Toca: `src/components/kit/BoxOp
 ### Z-176 · Link compartilhado do kit mostra a abertura
 Toca: `SharedSelectionPage.tsx` · Depende: Z-175, `preserve_kits_in_shared_selections` · Gate: C
 - [x] Seleção compartilhada com kit abre com a animação; OG do link = caixa fechada com nome do kit — a capa é estática (`public/images/og/kit-caixa.png`, gerada por `scripts/generate-social-cards.mjs`), porque `api/og-card.ts` foi descartado em Z-092; o shell de `/selecoes/compartilhada` lê o kit do token (`shared/sharedSelectionPreview.ts`) e põe o nome no `<title>`
-- [ ] A seleção compartilhada é um instantâneo (`create_site_shared_selection` grava as referências na hora); a tela do link diz "este link mostra a versão de <data e hora>; alterou o kit? gere um novo link" (F05, S17)
+- [x] A seleção compartilhada é um instantâneo (`create_site_shared_selection` grava as referências na hora); a tela do link diz "este link mostra a versão de <data e hora>; alterou o kit? gere um novo link" (F05, S17) — `get_site_shared_selection` devolve `createdAt` (`site-supabase/supabase/migrations/20261216100000_return_created_at_from_shared_selection.sql`), `api/_lib/sharedSelections.ts` e `src/lib/sharedSelection.ts` propagam, `SharedSelectionPage.tsx` mostra em pt-BR (America/Sao_Paulo)
 
 ### Z-177 · Kit por uma frase: função `api/kit-ai.ts`
 Origem: V4 `supabase/functions/kit-ai-builder/index.ts` (prompt, esquema Zod de saída: box keywords, item keywords, kit_type, justificativa) · Toca: `api/kit-ai.ts`, `tests/api/kit-ai.test.ts` · Depende: Z-029, ZD-02 · Gate: C, S
