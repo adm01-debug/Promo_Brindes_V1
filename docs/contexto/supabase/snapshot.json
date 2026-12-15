@@ -10612,9 +10612,17 @@
             {
               "file": "site-supabase/supabase/migrations/20260922210000_close_selection_and_asset_integrity_gaps.sql",
               "hits": 2
+            },
+            {
+              "file": "site-supabase/supabase/migrations/20261214161000_add_logo_consent_to_shared_selection.sql",
+              "hits": 1
+            },
+            {
+              "file": "site-supabase/supabase/migrations/20261214183000_add_branding_to_shared_selection.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.get_site_shared_selection",
@@ -11509,9 +11517,13 @@
             {
               "file": "site-supabase/supabase/migrations/20261214070000_add_account_magazine_rpcs.sql",
               "hits": 1
+            },
+            {
+              "file": "site-supabase/supabase/migrations/20261214161000_add_logo_consent_to_shared_selection.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.save_my_magazine"
@@ -11735,9 +11747,13 @@
             {
               "file": "site-supabase/supabase/migrations/20260922210000_close_selection_and_asset_integrity_gaps.sql",
               "hits": 3
+            },
+            {
+              "file": "site-supabase/supabase/migrations/20261214161000_add_logo_consent_to_shared_selection.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.create_site_shared_selection",

@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-15 00:16 UTC
+
+- **functions** alterado (3): `site_private.consume_shared_selection_action_limit(p_identifier_hash text, p_limit integer)`, `site_private.magazine_branding_is_valid(p_branding jsonb)`, `site_private.normalize_selection_references(p_items jsonb)`
+
 ## 2026-12-14 13:48 UTC
 
 - **functions** adicionado (11): `public.delete_my_brand_kit(p_id uuid)`, `public.delete_my_magazine(p_id uuid)`, `public.duplicate_my_magazine(p_id uuid)`, `public.list_my_brand_kits()`, `public.list_my_magazines(p_include_archived boolean)`, `public.save_my_brand_kit(p_nome text, p_cores jsonb, p_logo_asset_id uuid)`, `public.save_my_magazine(p_nome text, p_modelo text, p_items jsonb, p_branding jsonb, p_selection_token text)`, `public.set_my_magazine_archived(p_id uuid, p_archived boolean)`, `site_private.brand_kit_colors_are_valid(p_cores jsonb)`, `site_private.magazine_branding_is_valid(p_branding jsonb)`, `site_private.magazine_items_are_valid(p_items jsonb)`
