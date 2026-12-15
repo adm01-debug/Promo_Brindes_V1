@@ -126,13 +126,36 @@ const BUDGET_LIMITS = {
   // desta branch medida aqui: CSS 263,6 raw / 47,1 Brotli, JS 1396,9 / 407,9 e
   // entrada 368,5 / 99,7. Folgas de ~2,1 KiB raw na JS e ~1,5 KiB na entrada, o
   // criterio das recalibracoes anteriores; nenhuma rota passou do teto dela.
-  cssRaw: 265,
+  // Recalibrado em 17/12/2026 de 1399/1410 e 409/412 para 1404/1416 e
+  // 411/415: a Z-098 (retorno da selecao pelo WhatsApp) somou handoffLink, o
+  // botao com a nota na gaveta de orcamento, a capa do link e a uniao de
+  // selecoes na tela compartilhada, tudo carregado junto da gaveta e da propria
+  // tela. Build de producao desta branch medida aqui: CSS 264,4 raw / 47,2
+  // Brotli, JS 1402,1 / 409,3 e entrada 371,6 / 100,5; a mesma arvore com as
+  // tres flags persistentes ligadas (perfil de pior caso, o que a CI mede) deu
+  // JS 1414,1 / 412,7 e entrada 375,1 / 101,3. Folgas de ~1,9 KiB raw e ~1,7
+  // KiB Brotli em cada perfil, o criterio das recalibracoes anteriores;
+  // nenhuma rota passou do teto dela.
+  // Recalibrado em 17/12/2026 de 1404/1416 e 411/415 para 1408/1420 e
+  // 412/416: a Z-219 (conversa no WhatsApp com o contexto da selecao) leva o
+  // montador do texto para src/lib/whatsappContact.ts, um modulo que a entrada
+  // ja carrega (Layout, contato e gaveta), e dois pontos de entrada: a gaveta
+  // de orcamento e o rodape do briefing. Producao desta branch medida aqui:
+  // CSS 264,9 raw / 47,3 Brotli, JS 1404,4 / 410,1 e entrada 373,5 / 101,1; a
+  // mesma arvore com as tres flags ligadas (perfil de pior caso, o que a CI
+  // mede) deu JS 1416,8 / 413,4 e entrada 377,3 / 101,9. Folgas entre ~3,2 e
+  // ~3,7 KiB raw em cada perfil, o mesmo criterio das recalibracoes anteriores.
+  // Recalibrado em 17/12/2026 de 265 para 267 KiB no CSS: a Z-219 e a Z-160
+  // ("combina com" no kit) somam, cada uma, um bloco proprio de folha. Medido
+  // nesta arvore com o build de producao: CSS 266,0 raw / 47,4 Brotli, sobre o
+  // teto de 265 herdado da Z-098. 267 mantem ~1,0 KiB de folga, o criterio das
+  // recalibracoes anteriores, e nao afrouxa nada alem do custo medido.
+  cssRaw: 267,
   cssBrotli: 48,
-  javascriptRaw: 1399,
-  javascriptRawWorstCase: 1410,
-
-  javascriptBrotli: 409,
-  javascriptBrotliWorstCase: 412,
+  javascriptRaw: 1408,
+  javascriptRawWorstCase: 1420,
+  javascriptBrotli: 412,
+  javascriptBrotliWorstCase: 416,
   // Recalibrado em 14/12/2026 de 360/364 para 366/370 KiB na entrada: a Z-243
   // (marca da conta na revista) somou o contexto da marca em src/context, que
   // vive no bundle de entrada porque a gaveta de orcamento o consulta. O
@@ -148,9 +171,16 @@ const BUDGET_LIMITS = {
   // itens para a mesma gaveta e para a revista da conta, tudo na entrada. Build
   // desta branch medida aqui: entrada 368,5 raw / 99,7 Brotli, absorvida nos
   // numeros acima.
-  entryRaw: 370,
-  entryRawWorstCase: 374,
-  entryBrotli: 102,
+  // Recalibrado em 17/12/2026 de 370/374 para 373/377 KiB na entrada: a Z-098
+  // leva a capa do link e o botao do WhatsApp para a gaveta e para a tela
+  // compartilhada, ambos na entrada. Build desta branch medida aqui: entrada
+  // 371,6 raw / 100,5 Brotli em producao e 375,1 raw / 101,3 Brotli no perfil
+  // de pior caso. As folgas ficam em ~1,4 e ~1,9 KiB raw; o teto de Brotli da
+  // entrada vai de 102 para 103 KiB porque 0,7 KiB de folga era a faixa que ja
+  // reprovou por variacao de runner.
+  entryRaw: 377,
+  entryRawWorstCase: 381,
+  entryBrotli: 103,
   initialBrotli: 150,
   // Z-111: o chunk da rota mais pesada subiu a 50,4 KiB com a pilha do swipe.
   largestAsyncBrotli: 53,

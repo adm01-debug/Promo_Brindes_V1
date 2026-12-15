@@ -1,6 +1,7 @@
 import { emailIsValid, formatPhone, phoneIsValid } from '../../shared/contactRules';
 import { ArrowRight, CheckCircle2, Minus, Plus, Printer, Send, ShieldCheck, ShoppingBag, Trash2 } from 'lucide-react';
-import { buildDefaultWhatsAppHref } from '../lib/whatsappContact';
+import { buildDefaultWhatsAppHref, buildSelectionWhatsAppHref } from '../lib/whatsappContact';
+import { sharedSelectionUrl } from '../lib/sharedSelection';
 import { STORAGE_KEYS } from '../lib/storageKeys';
 
 const EMAIL_SUCCESS_MESSAGE = 'Seu e-mail foi preparado. Revise a mensagem aberta e envie para concluir.';
@@ -31,7 +32,7 @@ import {
   CAMPAIGN_MOODS,
   CAMPAIGN_SCALES,
 } from '../lib/campaignPresets';
-import { EMPTY_QUOTE_BRIEFING, getQuoteBriefingValidationError, normalizeQuoteBriefing, quoteBriefingChannelNotice, quoteBriefingLabels, shortDeadlineNotice } from '../lib/quoteBriefing';
+import { EMPTY_QUOTE_BRIEFING, getQuoteBriefingValidationError, localizedDate, normalizeQuoteBriefing, quoteBriefingChannelNotice, quoteBriefingLabels, shortDeadlineNotice } from '../lib/quoteBriefing';
 import { fetchProductsByIds } from '../lib/catalog';
 import { readQuoteOrigin } from '../lib/quoteOrigin';
 import { clearQuoteRepeat, loadQuoteRepeat, repeatBriefingFields } from '../lib/quoteRepeat';
@@ -209,6 +210,18 @@ export default function QuotePage() {
   // enquanto aguarda o useEffect passivo da seleção recém-editada.
   latestSelectionRef.current = { items: cart.items, campaign: cart.campaign, selectionTitle: cart.selectionTitle };
   const totalUnits = useMemo(() => cart.items.reduce((sum, item) => sum + item.quantity, 0), [cart.items]);
+  // Z-219: o contexto que a pessoa preencheu aqui — itens, campanha, verba e
+  // prazo — tambem abre a conversa no WhatsApp, para quem prefere falar antes.
+  const whatsappHref = buildSelectionWhatsAppHref({
+    campaignName: cart.selectionTitle,
+    briefing: campaignBriefLabels(cart.campaign),
+    items: cart.items,
+    selectionUrl: sharedSelectionUrl(cart.items),
+    budget: briefing.budgetRange
+      ? `${quoteBriefingLabels.budgetRange[briefing.budgetRange]}${briefing.budgetScope ? ` ${quoteBriefingLabels.budgetScope[briefing.budgetScope]}` : ''}`
+      : null,
+    deadline: briefing.eventDate ? `Evento em ${localizedDate(briefing.eventDate)}` : null,
+  });
   // UX63/ZD-11: o aviso de prazo curto usa o prazo publicado do produto, nunca um
   // número genérico. A revalidação segue o caminho das referências salvas; se o
   // produto não publica prazo, a seleção não recebe aviso.
@@ -881,6 +894,7 @@ export default function QuotePage() {
             <span className="sr-only" role="status" aria-live="polite">{sending ? 'Enviando o briefing.' : ''}</span>
             {slowSending && <p className="quote-submit-note">O envio está demorando mais que o normal — não feche a página.</p>}
             <div className="quote-submit"><div><strong>Pronto para ativar a curadoria?</strong><span>Você alinha todos os detalhes com nosso time de especialistas antes de qualquer decisão.</span></div><button className="button button--green button--large" type="submit" disabled={sending || assetBusy} aria-busy={sending}>{sending ? <><span className="submit-spinner" aria-hidden="true" />Enviando o briefing…</> : assetBusy ? 'Aguardando o anexo…' : <><Send size={18} /> Enviar briefing</>}</button></div>
+            <p className="quote-submit-note"><a href={whatsappHref} target="_blank" rel="noopener noreferrer" onClick={() => trackFunnelEvent('whatsapp_opened', { placement: 'utility' })}>Prefere falar direto? Abrir no WhatsApp com este contexto</a></p>
             </fieldset>
           </form>
         </section>

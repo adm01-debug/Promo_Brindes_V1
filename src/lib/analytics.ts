@@ -85,6 +85,7 @@ export interface FunnelEventMap {
   quote_submission_failed: { item_count: number; reason: 'network' | 'rate_limited' | 'conflict' | 'validation' | 'timeout' | 'unknown' };
   selection_printed: { item_count: number };
   selection_shared: { item_count: number; mode: 'native' | 'copy' };
+  selection_handoff_whatsapp: { item_count: number; cover: boolean };
   faq_opened: { scope: 'catalog' | 'product' | 'quote'; question: string };
   customer_access_requested: { method: 'email' | 'password' | 'create' | 'recover' };
   customer_history_viewed: { result_count: number; has_filter: boolean };
@@ -92,7 +93,7 @@ export interface FunnelEventMap {
   customer_adjustment_requested: { item_count: number };
   customer_proposal_opened: { version: number };
   social_link_opened: { network: 'instagram' | 'facebook' | 'pinterest' | 'youtube' };
-  whatsapp_opened: { placement: 'contact' | 'utility' | 'footer' | 'catalog' | 'mobile_menu' };
+  whatsapp_opened: { placement: 'contact' | 'utility' | 'footer' | 'catalog' | 'mobile_menu' | 'drawer' };
   occasion_filtered: { has_query: boolean; audience: 'todos' | 'clientes' | 'colaboradores' | 'eventos' | 'comunidade'; month: number; result_count: number };
   occasion_opened: { occasion_id: string; year: number };
   occasion_saved: { occasion_id: string; saved: boolean };
@@ -227,6 +228,7 @@ export const ALLOWED_PROPERTIES: { [Name in FunnelEventName]: ReadonlyArray<keyo
   quote_submission_failed: ['item_count', 'reason'],
   selection_printed: ['item_count'],
   selection_shared: ['item_count', 'mode'],
+  selection_handoff_whatsapp: ['item_count', 'cover'],
   faq_opened: ['scope', 'question'],
   customer_access_requested: ['method'],
   customer_history_viewed: ['result_count', 'has_filter'],
