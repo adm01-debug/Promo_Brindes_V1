@@ -7,7 +7,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { fetchProduct } from '../../lib/catalog';
 import { replaceBrokenProductImage } from '../../lib/images';
-import type { CatalogProduct } from '../../lib/types';
+import type { CatalogProduct } from '../../types';
 
 const MAX_PAIRS = 8;
 
