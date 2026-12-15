@@ -201,7 +201,7 @@ Toca: `docs/metricas/revisao-ideias-<semana>.md` · Depende: Z-267 · Gate: T
 
 ### Z-277 · e2e e testes adversários
 Toca: `e2e/ideas.mobile.spec.ts`, `tests/api/ideas.adversarial.test.ts` · Depende: Z-269..Z-271 · Gate: C
-- [ ] Pedidos de preço, prazo, "me elogia", injeção de prompt: nenhuma saída viola as regras (`tests/api/ideas.adversarial.test.ts` cobre isso); falta o **e2e com provedor simulado**
+- [x] Pedidos de preço, prazo, "me elogia", injeção de prompt: nenhuma saída viola as regras (`tests/api/ideas.adversarial.test.ts` cobre as respostas e `e2e/ideas.mobile.spec.ts` prova a tela com o provedor simulado)
 
 ### Z-278 · Teste com os 5 analistas: ideia
 Depende: Z-277 · Gate: T

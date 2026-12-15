@@ -855,6 +855,22 @@
       ]
     },
     {
+      "id": "build-knowledge",
+      "kind": "legacy",
+      "files": [
+        "scripts/build-knowledge.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/build-knowledge.mjs",
+        "--check"
+      ],
+      "triggers": [
+        "manual",
+        "PR"
+      ]
+    },
+    {
       "id": "legacy-generate-blurhashes",
       "kind": "legacy",
       "files": [
