@@ -7,7 +7,7 @@ import { useQuoteCart } from '../context/quoteCart';
 import { positionBand, trackFunnelEvent } from '../lib/analytics';
 import { useCatalog } from '../lib/hooks';
 import { replaceBrokenProductImage } from '../lib/images';
-import { buildKitQuoteItems, kitPackagingAdvice, kitTemplates, kitTotalUnits, mergeKitIntoSelection, minimumKitQuantity, missingRequiredKitSlots } from '../lib/kitBuilder';
+import { buildKitQuoteItems, kitBoxEstimate, kitPackagingAdvice, kitTemplates, kitTotalUnits, mergeKitIntoSelection, minimumKitQuantity, missingRequiredKitSlots } from '../lib/kitBuilder';
 import { componentesEmConflito, componentesRepetidos, MAX_QUOTE_ITEMS } from '../lib/quoteItems';
 import type { CatalogProduct } from '../types';
 import { InternalBreadcrumbs } from '../components/InternalBreadcrumbs';
@@ -110,6 +110,9 @@ export default function KitBuilderPage() {
   // N-156: os rótulos numerados passam a dizer também o que já está concluído.
   const filledSlots = template.slots.filter((slot) => selected[slot.id]);
   const packaging = kitPackagingAdvice(kitQuantity, components);
+  // Z-172/Z-173: cabe ou nao cabe e afirmacao sobre o catalogo real, nao sobre
+  // uma caixa inventada: usa as medidas de cada produto e diz quando falta.
+  const box = kitBoxEstimate(components);
 
   useEffect(() => {
     setKitQuantity((current) => Math.max(minimum, Math.min(maximum, Math.round(current) || minimum)));
@@ -346,6 +349,11 @@ export default function KitBuilderPage() {
               <p>Cada kit é uma embalagem: {packaging.individualPackages.toLocaleString('pt-BR')} embalagens para {packaging.piecesNeeded.toLocaleString('pt-BR')} peças no total, não uma caixa por item.</p>
               {packaging.packagedComponents.length > 0 && <p>Com embalagem própria: {packaging.packagedComponents.join(', ')}.</p>}
               {packaging.unpackagedComponents.length > 0 && <p>Embalagem a confirmar com nosso time: {packaging.unpackagedComponents.join(', ')}.</p>}
+              {box.fit === 'cabe' && box.smallest && <p role="status"><strong>Cabe na {box.smallest.name.toLowerCase()}.</strong> Os itens ocupam {box.usedLiters.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} L e sobram {box.spareLiters?.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} L.</p>}
+              {box.fit === 'apertado' && box.smallest && <p role="status"><strong>Fica apertado na {box.smallest.name.toLowerCase()}.</strong> Os itens ocupam {box.usedLiters.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} L de {box.smallest.usableVolumeLiters.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} L. Nossa caixa ampla acomoda com folga.</p>}
+              {box.fit === 'nao-cabe' && <p role="status"><strong>Nenhuma caixa padrão comporta esta composição.</strong> Nosso time monta a embalagem sob medida — ou divida em dois kits menores, com uma caixa para cada.</p>}
+              {box.fit === 'sem-medida' && <p role="status"><strong>Ainda não dá para dizer se cabe.</strong> Nenhum componente tem medida publicada no catálogo; nosso time monta a embalagem com você.</p>}
+              {box.fit !== 'sem-medida' && box.unmeasured.length > 0 && <p>Sem medida no catálogo (fora do volume): {box.unmeasured.join(', ')}.</p>}
               <p>O mínimo de cada componente dobra a conta: por isso os kits começam em {minimum.toLocaleString('pt-BR')}.</p>
             </div>
           )}

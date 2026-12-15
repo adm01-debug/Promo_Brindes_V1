@@ -56,6 +56,63 @@ export function kitPackagingAdvice(quantity: number, components: KitComponent[])
   };
 }
 
+/**
+ * Z-172: caixas reais de referência da Promo. O volume util e o produto das
+ * medidas internas menos uma folga de 10% para o papel e o acolchoado, entao
+ * nenhuma caixa e declarada "cabe" no limite exato. Nao ha foto nem SKU aqui:
+ * o time comercial confirma o modelo na proposta.
+ */
+export interface KitBox { id: string; name: string; inner: { widthCm: number; heightCm: number; lengthCm: number }; usableVolumeLiters: number; }
+
+export const kitBoxes: KitBox[] = [
+  { id: 'envelope', name: 'Envelope rígido', inner: { widthCm: 24, heightCm: 4, lengthCm: 32 }, usableVolumeLiters: 2.7 },
+  { id: 'compacta', name: 'Caixa compacta', inner: { widthCm: 20, heightCm: 10, lengthCm: 20 }, usableVolumeLiters: 3.6 },
+  { id: 'padrao', name: 'Caixa padrão', inner: { widthCm: 25, heightCm: 15, lengthCm: 35 }, usableVolumeLiters: 11.8 },
+  { id: 'ampla', name: 'Caixa ampla', inner: { widthCm: 32, heightCm: 20, lengthCm: 42 }, usableVolumeLiters: 24.2 },
+  { id: 'kit-corporativo', name: 'Caixa de kit corporativo', inner: { widthCm: 38, heightCm: 24, lengthCm: 50 }, usableVolumeLiters: 41 },
+];
+
+export type KitBoxFit = 'cabe' | 'apertado' | 'nao-cabe' | 'sem-medida';
+
+export interface KitBoxEstimate {
+  fit: KitBoxFit;
+  /** Litros ocupados pelos itens medidos, ja multiplicados por unidades por kit. */
+  usedLiters: number;
+  /** Espaços sem medida no catálogo: nao contam no volume. */
+  unmeasured: string[];
+  /** Menor caixa que ainda serve, quando existe. */
+  smallest: KitBox | null;
+  /** Sobra de volume na menor caixa que serve, em litros. */
+  spareLiters: number | null;
+}
+
+function itemVolumeLiters(component: KitComponent): number | null {
+  // Produto antigo ou mock sem `dimensions` cai em "sem medida", nunca em erro.
+  const { widthCm, heightCm, lengthCm } = component.product.dimensions ?? {};
+  if (!widthCm || !heightCm || !lengthCm) return null;
+  const units = Math.max(1, Math.round(component.unitsPerKit));
+  return (widthCm * heightCm * lengthCm * units) / 1000;
+}
+
+/**
+ * Z-173: "cabe" quando a menor caixa tem pelo menos 15% de sobra, "apertado"
+ * entre 0% e 15% e "nao-cabe" quando nenhuma caixa serve. Sem nenhuma medida no
+ * catalogo nao da para afirmar nada: o resultado e "sem-medida" e a tela convida
+ * o time a montar a embalagem.
+ */
+export function kitBoxEstimate(components: KitComponent[], boxes: KitBox[] = kitBoxes): KitBoxEstimate {
+  const measured = components.map((component) => ({ component, liters: itemVolumeLiters(component) }));
+  const unmeasured = measured.filter((entry) => entry.liters === null).map((entry) => entry.component.slotLabel);
+  const usedLiters = Number(measured.reduce((total, entry) => total + (entry.liters ?? 0), 0).toFixed(2));
+  if (usedLiters <= 0) return { fit: 'sem-medida', usedLiters: 0, unmeasured, smallest: null, spareLiters: null };
+  const ordered = [...boxes].sort((a, b) => a.usableVolumeLiters - b.usableVolumeLiters);
+  const smallest = ordered.find((box) => box.usableVolumeLiters >= usedLiters) ?? null;
+  if (!smallest) return { fit: 'nao-cabe', usedLiters, unmeasured, smallest: null, spareLiters: null };
+  const spareLiters = Number((smallest.usableVolumeLiters - usedLiters).toFixed(2));
+  const fit: KitBoxFit = spareLiters >= smallest.usableVolumeLiters * 0.15 ? 'cabe' : 'apertado';
+  return { fit, usedLiters, unmeasured, smallest, spareLiters };
+}
+
 export function kitTotalUnits(quantity: number, components: KitComponent[]): number {
   return components.reduce((total, component) => total + quantity * component.unitsPerKit, 0);
 }

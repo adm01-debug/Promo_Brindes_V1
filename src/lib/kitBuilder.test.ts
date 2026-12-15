@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { CatalogProduct } from '../types';
-import { buildKitQuoteItems, kitPackagingAdvice, kitTemplates, kitTotalUnits, mergeKitIntoSelection, minimumKitQuantity, missingRequiredKitSlots, type KitComponent } from './kitBuilder';
+import { buildKitQuoteItems, kitBoxEstimate, kitPackagingAdvice, kitTemplates, kitTotalUnits, mergeKitIntoSelection, minimumKitQuantity, missingRequiredKitSlots, type KitComponent } from './kitBuilder';
 
 function product(id: string, name: string, minimum: number): CatalogProduct {
   return { id, name, sku: name, slug: name.toLowerCase(), description: '', shortDescription: '', imageUrl: '/x.png', images: [], categoryId: null, mainCategoryId: null, brand: null, minQuantity: minimum, isNew: false, isFeatured: false, isBestseller: false, isKit: false, allowsPersonalization: true, hasCommercialPackaging: false, engravingType: null, engravingDescription: null, packagingInfo: null, leadTimeDays: null, colors: [], materials: [], dimensions: {} };
@@ -85,5 +85,53 @@ describe('kitPackagingAdvice', () => {
     expect(advice.piecesNeeded).toBe(0);
     expect(advice.individualPackages).toBe(10);
     expect(advice.roundsToWholeKits).toBe(true);
+  });
+});
+
+// Z-172/Z-173: a caixa deixa de ser suposicao. O volume dos itens vem das medidas
+// do catalogo; sem medida o item nao conta e a resposta e "sem-medida".
+describe('kitBoxEstimate', () => {
+  function measured(id: string, name: string, widthCm: number, heightCm: number, lengthCm: number, unitsPerKit = 1): KitComponent {
+    return { slotId: id, slotLabel: name, unitsPerKit, product: { ...product(id, name, 1), dimensions: { widthCm, heightCm, lengthCm } } };
+  }
+
+  it('caixa pequena e sobra grande: cabe', () => {
+    const estimate = kitBoxEstimate([measured('a', 'Caneca', 8, 9, 8)]);
+    expect(estimate.fit).toBe('cabe');
+    expect(estimate.usedLiters).toBeCloseTo(0.58, 2);
+    expect(estimate.smallest?.id).toBe('envelope');
+  });
+
+  it('volume quase no limite da caixa: apertado', () => {
+    const estimate = kitBoxEstimate([measured('a', 'Kit amplo', 23, 14, 33)]);
+    expect(estimate.fit).toBe('apertado');
+    expect(estimate.smallest?.id).toBe('padrao');
+  });
+
+  it('volume acima da maior caixa: nao cabe e sem caixa sugerida', () => {
+    const estimate = kitBoxEstimate([measured('a', 'Item grande', 40, 30, 40)]);
+    expect(estimate.fit).toBe('nao-cabe');
+    expect(estimate.smallest).toBeNull();
+    expect(estimate.spareLiters).toBeNull();
+  });
+
+  it('item sem medida nao conta no volume e aparece na lista', () => {
+    const estimate = kitBoxEstimate([measured('a', 'Caneca', 8, 9, 8), components[1]!]);
+    expect(estimate.fit).toBe('cabe');
+    expect(estimate.unmeasured).toEqual(['B']);
+    expect(estimate.usedLiters).toBeCloseTo(0.58, 2);
+  });
+
+  it('nenhum item medido: sem-medida em vez de afirmar que nao cabe', () => {
+    const estimate = kitBoxEstimate([components[0]!]);
+    expect(estimate.fit).toBe('sem-medida');
+    expect(estimate.usedLiters).toBe(0);
+    expect(estimate.unmeasured).toEqual(['A']);
+  });
+
+  it('unidades por kit multiplicam o volume', () => {
+    const single = kitBoxEstimate([measured('a', 'Caneca', 10, 10, 10)]);
+    const triple = kitBoxEstimate([measured('a', 'Caneca', 10, 10, 10, 3)]);
+    expect(triple.usedLiters).toBeCloseTo(single.usedLiters * 3, 2);
   });
 });
