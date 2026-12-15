@@ -59,6 +59,20 @@ export type IdeaDeadlineBand = (typeof IDEA_DEADLINE_BANDS)[number]['value'];
 export const IDEA_ORIGINS = ['pagina', 'quiz', 'swipe', 'dica'] as const;
 export type IdeaOrigin = (typeof IDEA_ORIGINS)[number];
 
+export const IDEA_OPENING =
+  'Conta o que a campanha precisa fazer acontecer, com as palavras do seu dia, e eu devolvo três caminhos para levar à reunião.';
+
+/** Texto da espera (J06): a tela pode cancelar e a frase diz quanto tempo. */
+export const IDEA_THINKING_MESSAGE = 'Pensando, leva uns 10 segundos. Dá para cancelar se quiser reformular.';
+
+export const IDEA_EMPTY_MESSAGE =
+  'Não achei caminho que honre o seu pedido com o catálogo de agora. Tente contar por outro ângulo ou monte a sua seleção no catálogo.';
+
+/** Z-269: caminho reprovado duas vezes volta só com o dado do código. */
+export const IDEA_GUARDED_NOTE = 'Este caminho voltou só com o conteúdo confirmado do catálogo.';
+
+export const IDEA_AI_LABEL = 'Gerado com IA, revisado pelas regras do site.';
+
 export function bandLabel<Value extends string>(bands: readonly IdeaBand<Value>[], value: Value): string {
   return bands.find((band) => band.value === value)?.label ?? value;
 }

@@ -34,6 +34,7 @@ import {
 } from '../shared/ideaBands.js';
 import { techniquesForMaterial, type KnowledgeEntry } from '../shared/knowledge.js';
 import { readKnowledgeIndex } from './_lib/knowledgeIndex.js';
+import { IDEAS_CLOSED_MESSAGE } from '../shared/ideaResult.js';
 
 /** Z-267: 10 pedidos por visitante por dia. */
 export const IDEA_DAILY_LIMIT = 10;
@@ -41,7 +42,7 @@ export const IDEA_DAILY_LIMIT = 10;
 export const IDEA_GLOBAL_DAILY_LIMIT = 200;
 export const IDEA_GLOBAL_ALERT_PERCENT = 80;
 
-export const IDEA_CLOSED_MESSAGE = 'Hoje o limite de ideias acabou; amanhã volta. Enquanto isso, o catálogo e o quiz de campanha continuam abertos.';
+export { IDEAS_CLOSED_MESSAGE as IDEA_CLOSED_MESSAGE };
 
 const values = <Value extends string>(bands: readonly { value: Value }[]) => bands.map((band) => band.value) as [Value, ...Value[]];
 
