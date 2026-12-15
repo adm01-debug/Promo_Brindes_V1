@@ -136,7 +136,10 @@ const BUDGET_LIMITS = {
   // JS 1414,1 / 412,7 e entrada 375,1 / 101,3. Folgas de ~1,9 KiB raw e ~1,7
   // KiB Brotli em cada perfil, o criterio das recalibracoes anteriores;
   // nenhuma rota passou do teto dela.
-  cssRaw: 265,
+  // 17/12/2026: a cadeia Z-171..Z-176 acrescenta a caixa que abre no link
+  // compartilhado (`kit/BoxOpening`) e o recado da tampa ao kit montado:
+  // CSS medido a 266,3 KiB. Teto em 268 (1,7 KiB de folga).
+  cssRaw: 268,
   cssBrotli: 48,
   javascriptRaw: 1404,
   javascriptRawWorstCase: 1416,
