@@ -51,6 +51,12 @@ export const publicPageMeta = {
     title: 'Tendências para campanhas',
     description: 'Cartões de tendência com fonte e prazo de validade: o momento do calendário antes do produto.',
   },
+  // Z-290: /presente/:token ? a p?gina aberta pelo QR do kit; o par fixo vale
+  // para leitores e buscadores, porque o conte?do do presente vem do token.
+  presente: {
+    title: 'Um presente da Promo Brindes',
+    description: 'Um kit de brindes montado para voc? ? abra para ver as pe?as, quem enviou e como pedir o seu.',
+  },
   // Z-111: /escolher é o baralho de cartas, uma decisão por gesto.
   escolher: {
     title: 'Modo escolha',

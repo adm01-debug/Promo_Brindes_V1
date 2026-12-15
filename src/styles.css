@@ -2794,6 +2794,9 @@ form.catalog-search > .search-suggestions { display: none; pointer-events: none;
 .kit-packaging-note { display: grid; gap: 4px; padding-top: 8px; border-top: 1px dashed currentColor; }
 .kit-packaging-note strong { font-size: 0.625rem; letter-spacing: .07em; text-transform: uppercase; }
 .kit-builder-summary .kit-builder-summary__error { color: #721f19; }
+/* Z-290: QR do presente ao lado do resumo do kit, para imprimir e colar na caixa. */
+.kit-present-qr { display: grid; gap: 0.5rem; justify-items: center; margin-top: 0.75rem; }
+.kit-present-qr .text-button { justify-self: center; }
 
 .kit-builder-summary .kit-builder-summary__draft { margin: 0 0 12px; font-size: .74rem; line-height: 1.55; color: #454a47; }
 .kit-builder-summary .kit-builder-summary__undo { margin: 0 0 12px; font-size: .74rem; line-height: 1.55; color: #454a47; }
