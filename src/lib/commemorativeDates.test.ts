@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { agendaFileYears, agendaYearWarning, commemorativeOccasions, easterDate, filterOccasions, leadWeeksWindow, nextOccasion, occasionCalendarFile, occasionsForYear, planningDate, planningDeadline, planningStatus, prioritizeUpcomingOccasions, resolveOccasionDate, saoPauloToday, toDateKey } from './commemorativeDates';
+import { agendaFileYears, agendaYearWarning, commemorativeOccasions, easterDate, filterOccasions, leadWeeksWindow, nextOccasion, occasionCalendarFile, occasionsForYear, savedOccasionsCalendarFile, whatsappReminderMessage, whatsappReminderUrl, planningDate, planningDeadline, planningStatus, prioritizeUpcomingOccasions, resolveOccasionDate, saoPauloToday, toDateKey } from './commemorativeDates';
 
 describe('commemorativeDates', () => {
   it('calcula datas móveis brasileiras sem depender do fuso do navegador', () => {
@@ -63,7 +63,7 @@ describe('commemorativeDates', () => {
     const ics = occasionCalendarFile(clientDay!, 'https://example.com/datas-comemorativas?data=dia-do-cliente');
     expect(ics).toContain('DTSTART;VALUE=DATE:20260915');
     expect(ics).toContain('DTEND;VALUE=DATE:20260916');
-    // Z-226: o VTIMEZONE traz DTSTART próprio; o que não pode existir \u00e9 evento com hora.
+    // Z-226: o VTIMEZONE tem um DTSTART proprio; o que nao pode existir e evento com hora.
     const evento = ics.slice(ics.indexOf('BEGIN:VEVENT'), ics.indexOf('END:VEVENT'));
     expect(evento).not.toContain('DTSTART:');
   });
@@ -151,6 +151,46 @@ describe('commemorativeDates', () => {
     expect(descricao).toContain('Anteced\u00eancia editorial: 3 a 8 semanas');
     expect(descricao).toContain('prazo');
     expect(descricao).toContain('confirmados na proposta');
+  });
+
+  it('Z-226: o .ics declara VTIMEZONE de America/Sao_Paulo para Google Agenda e Outlook', () => {
+    const clientDay = occasionsForYear(2026).find((item) => item.id === 'dia-do-cliente')!;
+    const ics = occasionCalendarFile(clientDay, 'https://example.com/datas');
+    expect(ics).toContain('BEGIN:VTIMEZONE');
+    expect(ics).toContain('TZID:America/Sao_Paulo');
+    expect(ics).toContain('X-WR-TIMEZONE:America/Sao_Paulo');
+    expect(ics).toContain('TZOFFSETTO:-0300');
+    // VTIMEZONE antes de qualquer VEVENT: parser antigo descarta o arquivo se vier depois.
+    expect(ics.indexOf('BEGIN:VTIMEZONE')).toBeLessThan(ics.indexOf('BEGIN:VEVENT'));
+  });
+
+  it('Z-226: todas as datas salvas cabem em um unico .ics, com evento de gesto e de planejamento', () => {
+    const salvas = occasionsForYear(2026).filter((item) => ['dia-do-cliente', 'ano-novo'].includes(item.id));
+    const ics = savedOccasionsCalendarFile(salvas, 'https://example.com/datas');
+    expect(ics.match(/BEGIN:VEVENT/g)).toHaveLength(salvas.length * 2);
+    expect(new Set(ics.split('\r\n').filter((linha) => linha.startsWith('UID:'))).size).toBe(salvas.length * 2);
+    expect(ics.endsWith('END:VCALENDAR\r\n')).toBe(true);
+  });
+
+  it('Z-226: o lembrete no WhatsApp mostra pedir ate e gesto em, e abre wa.me para si mesmo', () => {
+    const salvas = occasionsForYear(2026).filter((item) => item.id === 'dia-do-cliente');
+    const mensagem = whatsappReminderMessage(salvas, 'https://promobrindes.com.br/datas-comemorativas');
+    expect(mensagem).toContain('Dia do Cliente');
+    expect(mensagem).toContain('gesto em 2026-09-15');
+    expect(mensagem).toContain('pedir at\u00e9');
+    expect(mensagem).toContain('Anteced\u00eancia editorial');
+    const url = whatsappReminderUrl(salvas, 'https://promobrindes.com.br/datas-comemorativas');
+    expect(url.startsWith('https://wa.me/?text=')).toBe(true);
+    expect(decodeURIComponent(url.split('text=')[1])).toBe(mensagem);
+    // Nada de envio automatico: nenhum numero de destino no link.
+    expect(url).not.toMatch(/wa\.me\/\d/);
+  });
+
+  it('Z-226: acima do limite o lembrete resume em vez de virar parede no WhatsApp', () => {
+    const todas = occasionsForYear(2026);
+    const mensagem = whatsappReminderMessage(todas, 'https://example.com/datas');
+    expect(mensagem).toContain('e mais');
+    expect(mensagem.split('\n').length).toBeLessThan(20);
   });
 
   it('CRIT-1-6: planningStatus e planningDeadline distinguem data passada, janela vencida e janela aberta', () => {
