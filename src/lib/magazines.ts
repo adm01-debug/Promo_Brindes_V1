@@ -45,6 +45,8 @@ export interface SavedMagazine {
   nome: string;
   modelo: string;
   openCount: number;
+  /** Z-249: instante da abertura mais recente do link; nulo enquanto ninguém abriu. */
+  lastOpenAt: string | null;
   itemCount: number;
   hasLink: boolean;
   linkToken: string | null;
@@ -127,6 +129,7 @@ function normalizeMagazine(value: unknown): SavedMagazine | null {
     nome: item.nome,
     modelo: item.modelo,
     openCount: Number(item.openCount ?? 0) || 0,
+    lastOpenAt: typeof item.lastOpenAt === 'string' && item.lastOpenAt ? item.lastOpenAt : null,
     itemCount: Number(item.itemCount ?? 0) || 0,
     hasLink: item.hasLink === true,
     linkToken: typeof item.linkToken === 'string' && UUID.test(item.linkToken) ? item.linkToken : null,

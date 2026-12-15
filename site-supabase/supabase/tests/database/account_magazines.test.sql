@@ -6,7 +6,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(44);
+select plan(47);
 
 -- As cinco RPCs e os dois validadores existem
 select has_function('public', 'list_my_magazines', array['boolean'], 'list_my_magazines existe');
@@ -108,6 +108,10 @@ select is((
   select open_count from site_private.customer_magazines
   where selection_token = 'f1f1f1f1-1111-4111-8111-111111111111'
 ), 0, 'abertura de revista arquivada nao e contada');
+select is((
+  select last_open_at from site_private.customer_magazines
+  where selection_token = 'f1f1f1f1-1111-4111-8111-111111111111'
+), null::timestamptz, 'revista arquivada nao grava a data da abertura');
 select ok(public.set_my_magazine_archived((select (result ->> 'id')::uuid from revista_link), false) is true,
   'desarquivar devolve a revista para a lista');
 select public.increment_magazine_open('f1f1f1f1-1111-4111-8111-111111111111');
@@ -116,6 +120,14 @@ select is((
   select open_count from site_private.customer_magazines
   where selection_token = 'f1f1f1f1-1111-4111-8111-111111111111'
 ), 2, 'increment_magazine_open conta as aberturas do link');
+select ok((
+  select last_open_at is not null from site_private.customer_magazines
+  where selection_token = 'f1f1f1f1-1111-4111-8111-111111111111'
+), 'increment_magazine_open grava a data da abertura mais recente');
+select ok((
+  select last_open_at >= created_at from site_private.customer_magazines
+  where selection_token = 'f1f1f1f1-1111-4111-8111-111111111111'
+), 'data da abertura e posterior a criacao da revista');
 
 -- Duplicar copia snapshot e modelo, sem o link
 create temporary table copia_a as
