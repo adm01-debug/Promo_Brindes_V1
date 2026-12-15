@@ -7,7 +7,7 @@
 # placeholder de documentacao em `.env.example`, sem valor real: o valor e o
 # proprio texto "cole_a_publishable_key_...". E o segredo literal do fixture
 # `tests/api/present-page.test.ts`, usado so para cifrar o token do teste.
-831a39e4e02790ae9ffc719b16d09f771186ed68:.env.example:generic-api-key:3
-831a39e4e02790ae9ffc719b16d09f771186ed68:.env.example:generic-api-key:50
-831a39e4e02790ae9ffc719b16d09f771186ed68:tests/api/present-page.test.ts:generic-api-key:5
-831a39e4e02790ae9ffc719b16d09f771186ed68:.env.example:generic-api-key:110
+491be12b576acef3793779c68b02860f51841c8d:.env.example:generic-api-key:3
+491be12b576acef3793779c68b02860f51841c8d:.env.example:generic-api-key:50
+491be12b576acef3793779c68b02860f51841c8d:tests/api/present-page.test.ts:generic-api-key:5
+491be12b576acef3793779c68b02860f51841c8d:.env.example:generic-api-key:110
