@@ -58,8 +58,8 @@ describe('sitemap público', () => {
     const lastUrl = new URL(String(lastCall?.[0]));
     // 940 = 50.000 menos as 60 rotas fixas (STATIC_PAGES + prévias de coleção e
     // ocasião) e menos as 49 páginas de mil produtos já cheias; a Z-283 somou
-    // /tendencias, a Z-089/Z-090 somou /quiz, a Z-111 somou /escolher e a Z-270 somou /ideia.
-    expect(lastUrl.searchParams.get('limit')).toBe('939');
+    // /tendencias, a Z-089/Z-090 somou /quiz e a Z-111 somou /escolher.
+    expect(lastUrl.searchParams.get('limit')).toBe('940');
     expect(lastUrl.searchParams.get('order')).toBe('created_at.desc.nullslast,id.asc');
   });
 
