@@ -1,0 +1,15 @@
+{
+  "id": "material-papelao",
+  "tipo": "material",
+  "nome": "Papelão",
+  "resumo": "Caixa e caderno aceitam serigrafia, UV e hot stamping; a cor da peça muda a leitura da marca.",
+  "aplicacoes": [
+    "Caixa",
+    "Caderno",
+    "Sacola"
+  ],
+  "fonte": {
+    "tipo": "catalogo",
+    "referencia": "campo materials do catalogo"
+  }
+}

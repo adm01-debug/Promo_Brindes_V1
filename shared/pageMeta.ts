@@ -17,6 +17,10 @@ export const publicPageMeta = {
     title: 'Produtos',
     description: 'Descubra produtos, kits e ideias com potencial para sua próxima campanha e monte um briefing visual.',
   },
+  ideia: {
+    title: 'Me dá uma ideia',
+    description: 'Descreva a campanha em uma frase e receba três caminhos de brinde corporativo com ficha, prazo e próximos passos para a reunião.',
+  },
   montarKit: {
     title: 'Montar kit',
     description: 'Combine produtos reais do catálogo, calcule quantidades por kit e envie a composição em um briefing.',

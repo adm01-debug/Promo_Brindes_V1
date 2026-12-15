@@ -184,11 +184,11 @@ Toca: `src/components/ideas/VoiceInput.tsx` · Depende: Z-270 · Gate: C
 
 ### Z-273 · Ideia a partir do quiz e do swipe
 Depende: Z-090, Z-115, Z-270 · Gate: C
-- [ ] Resultado do quiz/swipe preenche público, verba e estilo; "quero caminhos de campanha" chama a função com esse contexto
+- [x] Resultado do quiz preenche público e quantidade; "Quero caminhos de campanha" abre `/ideia` com `origem=quiz`, `publico` e `quantidade` (o estilo entra pelo texto da ideia, não pela faixa de verba)
 
 ### Z-274 · Eventos da IA
 Depende: Z-008 · Gate: C
-- [ ] `idea_request` (`faixa_verba`, `faixa_qtd`, `origem`), `idea_result`, `idea_combine`, `idea_to_briefing`, `idea_to_contact`, `idea_error`
+- [x] `idea_request` (`faixa_verba`, `faixa_qtd`, `origem`), `idea_result`, `idea_combine`, `idea_to_briefing`, `idea_to_contact`, `idea_error`, mais `quiz_to_ideas` (Z-273) — todos fora da linha de base do contrato
 
 ### Z-275 · Custo e teto
 Toca: `api/ideas.ts`, `docs/agentes/vercel-deploy.md`, alerta em `api/commercial-alerts.ts` · Depende: ZD-02 · Gate: C, D
@@ -202,7 +202,7 @@ Toca: `docs/metricas/revisao-ideias-<semana>.md` · Depende: Z-267 · Gate: T
 
 ### Z-277 · e2e e testes adversários
 Toca: `e2e/ideas.mobile.spec.ts`, `tests/api/ideas.adversarial.test.ts` · Depende: Z-269..Z-271 · Gate: C
-- [ ] Pedidos de preço, prazo, "me elogia", injeção de prompt: nenhuma saída viola as regras; e2e com provedor simulado
+- [x] Pedidos de preço, prazo, "me elogia", injeção de prompt: nenhuma saída viola as regras (`tests/api/ideas.adversarial.test.ts` cobre as respostas e `e2e/ideas.mobile.spec.ts` prova a tela com o provedor simulado)
 
 ### Z-278 · Teste com os 5 analistas: ideia
 Depende: Z-277 · Gate: T

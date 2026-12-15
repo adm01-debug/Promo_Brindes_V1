@@ -3,6 +3,7 @@ import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { Layout } from './components/Layout';
+import { featureFlagEnabled } from './lib/featureFlags';
 import { RouteProgress } from './components/RouteProgress';
 import { RouteTransition } from './components/RouteTransition';
 import { RouteSkeleton } from './components/RouteSkeleton';
@@ -47,6 +48,8 @@ const SetPasswordPage = lazy(() => import('./pages/SetPasswordPage'));
 const SharedSelectionPage = lazy(() => import('./pages/SharedSelectionPage'));
 const IdeaLandingPage = lazy(() => import('./pages/IdeaLandingPage'));
 const IdeaIndexPage = lazy(() => import('./pages/IdeaIndexPage'));
+// Z-270: tela de ideias com IA (backend em api/ideas.ts).
+const IdeaAiPage = lazy(() => import('./pages/IdeaAiPage'));
 const SiteMapPage = lazy(() => import('./pages/SiteMapPage'));
 const KitBuilderPage = lazy(() => import('./pages/KitBuilderPage'));
 const BackofficePage = lazy(() => import('./pages/BackofficePage'));
@@ -219,6 +222,7 @@ export default function App() {
                     <Route path="/revista/:token/imprimir" element={<MagazinePrintPage />} />
                     <Route path="/ideias" element={<IdeaIndexPage />} />
                     <Route path="/ideias/:topic" element={<IdeaLandingPage />} />
+                    {featureFlagEnabled("ideasAi") ? <Route path="/ideia" element={<IdeaAiPage />} /> : null}
                     <Route path="/sobre" element={<AboutPage />} />
                     <Route path="/contato" element={<ContactPage />} />
                     <Route path="/privacidade" element={<PrivacyPage />} />
