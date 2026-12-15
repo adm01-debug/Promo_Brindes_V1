@@ -221,3 +221,29 @@ describe('modelo escolhido pela URL (Z-059)', () => {
     expect(screen.getByRole('button', { name: /Trio de experiência/ }).getAttribute('aria-pressed')).toBe('true');
   });
 });
+// Z-181: os eventos do kit estavam tipados em analytics.ts e ninguem os emitia.
+describe('estrutura escolhida no funil (Z-181)', () => {
+  const chamadas = () => trackMock.mock.calls.filter(([evento]) => evento === 'kit_template_pick');
+
+  afterEach(() => { cleanup(); trackMock.mockClear(); clearKitDraft(); });
+
+  it('trocar a estrutura anuncia a posicao da nova na tela', async () => {
+    trackMock.mockClear();
+    renderPage();
+    await waitFor(() => expect(document.querySelector('.kit-product-grid button')).not.toBeNull());
+    // 1 = Dupla essencial, 2 = Trio de experiencia, 3 = Composicao flexivel.
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: /Dupla essencial/ }));
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+    expect(chamadas()).toHaveLength(1);
+    expect(chamadas()[0]![1]).toEqual({ posicao_faixa: '1-5' });
+  });
+
+  it('abrir a tela nao anuncia escolha: a estrutura ja veio como padrao', async () => {
+    trackMock.mockClear();
+    renderPage();
+    await waitFor(() => expect(document.querySelector('.kit-product-grid button')).not.toBeNull());
+    expect(chamadas()).toEqual([]);
+  });
+});
