@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, Copy, PackageOpen, Plus, ShieldCheck, ShoppingBag } from 'lucide-react';
+import { ArrowRight, BookOpen, Copy, History, PackageOpen, Plus, ShieldCheck, ShoppingBag } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Seo } from '../components/Seo';
@@ -16,11 +16,22 @@ import { decodeCampaignToken } from '../../shared/campaignToken';
 import { readMagazineModel } from '../lib/magazineModelPreference';
 import { backdropDismissProps, restoreFocus } from '../lib/overlayDismiss';
 import { useDialogLayer } from '../lib/dialogLayer';
+import BoxOpening from '../components/kit/BoxOpening';
+import { kitShareItems } from '../lib/kitShare';
+import { sharedSelectionDescription, sharedSelectionHeadline } from '../../shared/sharedSelectionPreview';
+import { kitBoxSocialImage } from '../../shared/socialImages';
 import { InternalBreadcrumbs } from '../components/InternalBreadcrumbs';
 import './sharedselection.css';
 
 function totalUnits(items: QuoteItem[]): number {
   return items.reduce((total, item) => total + item.quantity, 0);
+}
+
+// Z-176b: o link e um retrato do momento em que foi criado.
+function formatSnapshot(value: string): string {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return '';
+  return new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'America/Sao_Paulo' }).format(date);
 }
 
 export default function SharedSelectionPage() {
@@ -45,6 +56,7 @@ export default function SharedSelectionPage() {
   // E-088: "Tentar novamente" refaz só as consultas, sem recarregar a página inteira.
   const [retryKey, setRetryKey] = useState(0);
   const [copyStatus, setCopyStatus] = useState('');
+  const [snapshotAt, setSnapshotAt] = useState<string | null>(null);
   const [duplicateConfirmationOpen, setDuplicateConfirmationOpen] = useState(false);
   // Z-098: capa assinada (`?c=`) que veio junto com o link de retorno.
   const cover = useMemo(() => decodeCampaignToken(params.get('c')), [params]);
@@ -61,12 +73,16 @@ export default function SharedSelectionPage() {
   const visibleError = contentIsCurrent ? error : '';
   const visibleTerminalError = contentIsCurrent && terminalError;
   const visibleLoading = loading || !contentIsCurrent || (visiblePayload.length > 0 && itemsKey !== selectionKey);
+  // Z-176: um link com kit abre como caixa: o nome do kit e os itens que saem dela.
+  const kitShare = kitShareItems(visibleItems);
+  const snapshotLabel = snapshotAt ? formatSnapshot(snapshotAt) : '';
   const requiresSelectionReview = Boolean(visibleUnavailableProducts.length || visibleUnavailableVariants.length || visibleInvalidKitReferences.length);
 
   useEffect(() => {
     let active = true;
     setDuplicateConfirmationOpen(false);
     setCopyStatus('');
+    setSnapshotAt(null);
     if (persistentToken) {
       setLoading(true);
       setError('');
@@ -81,6 +97,7 @@ export default function SharedSelectionPage() {
         .then((selection) => {
           if (!active) return;
           setPayload(selection?.items || []);
+          setSnapshotAt(selection?.createdAt || null);
           if (!selection) {
             setItems([]);
             setUnavailableProducts([]);
@@ -218,6 +235,7 @@ export default function SharedSelectionPage() {
           ? <><p>Peça um novo link a quem compartilhou esta seleção ou comece outra pelo catálogo.</p><Link className="button button--dark" to="/catalogo">Ver o catálogo</Link></>
           : <button className="button button--dark" type="button" onClick={() => setRetryKey((key) => key + 1)}>Tentar novamente</button>}</div>}
         {!visibleLoading && !visibleError && !visibleItems.length && <div className="shared-selection-state"><PackageOpen size={40} /><h2>Os produtos deste link não estão mais publicados.</h2><p>O catálogo muda; explore as alternativas disponíveis agora.</p><Link className="button button--dark" to="/catalogo">Ver alternativas</Link></div>}
+        {!visibleLoading && !visibleError && kitShare ? <BoxOpening kitName={kitShare.name} items={kitShare.items} message={kitShare.message} onOpen={(pulou) => trackFunnelEvent('kit_open_box', { item_count: kitShare.items.length, pulou })} /> : null}
         {!visibleLoading && !visibleError && visibleItems.length > 0 && <><div className="shared-selection__heading"><div><span>{visibleItems.length} {visibleItems.length === 1 ? 'referência atual' : 'referências atuais'}</span><h2>{totalUnits(visibleItems).toLocaleString('pt-BR')} unidades estimadas</h2></div><p>{requiresSelectionReview ? 'Revise as referências sinalizadas e peça um link atualizado antes de duplicar esta seleção.' : 'Você pode duplicar esta base e ajustar quantidades antes de pedir uma proposta.'}</p></div><div className="shared-selection__grid">{visibleItems.map((item) => <article key={item.key}><img src={item.imageUrl} alt="" width="180" height="180" referrerPolicy="no-referrer" onError={replaceBrokenProductImage} /><div><p>Cód. {item.sku}</p><h2>{item.name}</h2>{item.decisionGroup === 'alternative' && <span>Alternativa para comparar</span>}{item.kitGroupId && <span>{item.kitName} · {item.kitQuantity} kits × {item.unitsPerKit} un.</span>}{item.colorName && <span>{item.colorName}</span>}{item.variantUnavailable && <span>Variante não publicada</span>}</div><strong>{item.quantity.toLocaleString('pt-BR')} un.</strong><Link to={`/produto/${item.slug}`}>Ver produto <ArrowRight size={16} /></Link>{!item.kitGroupId && !item.variantUnavailable && <DownloadPackLink productId={item.productId} slug={item.slug} name={item.name} colorName={item.colorName} colorHex={item.colorHex} />}</article>)}</div></>}
       </div></section>
       {duplicateConfirmationOpen && <div className="customer-confirmation-backdrop" role="presentation" {...backdropDismissProps(() => { setDuplicateConfirmationOpen(false); window.requestAnimationFrame(() => restoreFocus(duplicateTriggerRef.current)); })}><section ref={duplicateDialogRef} className="customer-confirmation" role="dialog" aria-modal="true" aria-labelledby="shared-selection-replace-title" aria-describedby="shared-selection-replace-description"><span className="section-kicker">SUA SELEÇÃO ATUAL</span><h2 id="shared-selection-replace-title">Substituir sua seleção atual?</h2><p id="shared-selection-replace-description">Você tem {cart.itemCount} {cart.itemCount === 1 ? 'produto salvo' : 'produtos salvos'}. Ao continuar, eles serão substituídos pelas {visibleItems.length} referências deste link. O contexto anterior será removido para não misturar campanhas.</p><div><button ref={duplicateCancelRef} className="button button--outline" type="button" onClick={() => { setDuplicateConfirmationOpen(false); window.requestAnimationFrame(() => duplicateTriggerRef.current?.focus()); }}>Manter minha seleção</button><button className="button button--green" type="button" onClick={applyDuplicate}>Substituir e ajustar <ShoppingBag size={17} /></button></div></section></div>}
