@@ -37,6 +37,15 @@ export function whatsappHandoffUrl(message: string): string {
   return `https://wa.me/?text=${encodeURIComponent(message)}`;
 }
 
+/**
+ * Z-098: acrescenta a capa assinada (`?c=`, `api/campaign-token.ts`, tipo `capa`)
+ * ao link da selecao. Sem token o link continua valido: a capa e complemento.
+ */
+export function withCoverToken(url: string, coverToken: string | null | undefined): string {
+  if (!coverToken) return url;
+  return `${url}${url.includes('?') ? '&' : '?'}c=${encodeURIComponent(coverToken)}`;
+}
+
 export interface MergeSelectionResult {
   items: QuoteItem[];
   /** Itens que ja existiam na selecao atual e tiveram a quantidade somada. */
