@@ -2751,6 +2751,8 @@ form.catalog-search > .search-suggestions { display: none; pointer-events: none;
 .kit-builder__custom input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--blue); }
 .kit-builder__custom small { display: block; margin-top: 3px; font-size: .72rem; font-weight: 500; opacity: .7; }
 .kit-template-grid button.is-active small { color: var(--white); opacity: 1; }
+/* Z-171: no botao ativo o realce de fundo exige a ocasiao em cheio; .7 dava 3,48:1. */
+.kit-template-grid button.is-active em { opacity: 1; }
 .kit-template-grid button svg { position: absolute; top: 15px; right: 15px; width: 22px; }
 .kit-builder__identity { display: grid; grid-template-columns: 1fr 180px; gap: 14px; margin: 32px 0 18px; }
 .kit-builder__identity label { display: grid; gap: 7px; font-size: .68rem; font-weight: 800; }
