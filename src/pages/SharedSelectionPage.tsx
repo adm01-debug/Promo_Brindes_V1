@@ -16,6 +16,8 @@ import { backdropDismissProps, restoreFocus } from '../lib/overlayDismiss';
 import { useDialogLayer } from '../lib/dialogLayer';
 import BoxOpening from '../components/kit/BoxOpening';
 import { kitShareItems } from '../lib/kitShare';
+import { sharedSelectionDescription, sharedSelectionHeadline } from '../../shared/sharedSelectionPreview';
+import { kitBoxSocialImage } from '../../shared/socialImages';
 import { InternalBreadcrumbs } from '../components/InternalBreadcrumbs';
 import './sharedselection.css';
 
