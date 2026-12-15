@@ -99,7 +99,7 @@ Toca: `shared/privacyNotice.ts`, migration de versão do aviso (processo D8) · 
 
 ### Z-255 · Estados vazios da conta
 Origem: V4 `FavoritesEmptyStateSmart.tsx` (padrão) · Toca: `CustomerAccountPage.tsx` · Depende: Z-247..Z-249 · Gate: C, T
-- [ ] Cada seção vazia sugere o próximo passo com um link; sem tour
+- [x] Cada seção vazia sugere o próximo passo com um link; sem tour
 
 ### Z-256 · Eventos do estúdio
 Depende: Z-008 · Gate: C
