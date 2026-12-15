@@ -2,7 +2,6 @@ import { emailIsValid, formatPhone, phoneIsValid } from '../../shared/contactRul
 import { ArrowRight, CheckCircle2, Minus, Plus, Printer, Send, ShieldCheck, ShoppingBag, Trash2 } from 'lucide-react';
 import { buildDefaultWhatsAppHref, buildSelectionWhatsAppHref } from '../lib/whatsappContact';
 import { sharedSelectionUrl } from '../lib/sharedSelection';
-import { campaignBriefLabels } from '../lib/campaignBrief';
 import { STORAGE_KEYS } from '../lib/storageKeys';
 
 const EMAIL_SUCCESS_MESSAGE = 'Seu e-mail foi preparado. Revise a mensagem aberta e envie para concluir.';

@@ -220,9 +220,9 @@ Toca: `api/quote-requests.ts`, `quoteBriefing.ts`, `BackofficePage.tsx` · Depen
 
 ### Z-219 · Conversa com contexto: mensagem pré-preenchida (CA088)
 Origem: `src/lib/whatsappContact.ts`, `quoteBriefing.ts` · Toca: `whatsappContact.ts`, `ContactPage.tsx`, `QuoteDrawer.tsx` · Depende: Z-091, Z-116 · Gate: C, T
-- [ ] WhatsApp abre com nome da campanha, público, verba (faixa), prazo, itens (até 8) e link da seleção; texto no guia de voz; nada que a pessoa não tenha digitado
-- [ ] Chip opcional "quero uma amostra" na mensagem (sem promessa de gratuidade) (E17)
-- [ ] Mensagem limitada a 8 itens e ~1.500 caracteres; excedente vira "…(mais N itens no link)" (H16)
+- [x] WhatsApp abre com nome da campanha, público, verba (faixa), prazo, itens (até 8) e link da seleção; texto no guia de voz; nada que a pessoa não tenha digitado — `buildSelectionWhatsAppMessage` (`src/lib/whatsappContact.ts`) monta o texto só com `selectionTitle`, `campaignBriefLabels`, `budget`/`deadline` rotulados por `quoteBriefingLabels`, itens e `sharedSelectionUrl`; usado na gaveta (`src/components/QuoteDrawer.tsx`) e no envio do briefing (`src/pages/QuotePage.tsx`, link "Prefere falar direto? Abrir no WhatsApp com este contexto"); verba e prazo só entram quando a pessoa os preencheu
+- [x] Chip opcional "quero uma amostra" na mensagem (sem promessa de gratuidade) (E17) — checkbox "Quero avaliar uma amostra" na gaveta (`QuoteDrawer.tsx`, estado `sampleRequest`) acrescenta "Quero avaliar uma amostra antes de fechar o pedido." e nada além disso; sem o chip a palavra não aparece
+- [x] Mensagem limitada a 8 itens e ~1.500 caracteres; excedente vira "…(mais N itens no link)" (H16) — `SELECTION_WHATSAPP_MAX_ITEMS = 8` e `SELECTION_WHATSAPP_MAX_LENGTH = 1500` com corte em "…"; testes em `src/lib/whatsappContact.test.ts` (8 itens, 10 itens, limite, amostra, verba/prazo) e em `src/components/QuoteDrawer.test.tsx` (href decodificado com campanha, briefing, item e link)
 
 ### Z-220 · Quem atende: rosto, nome, horário, prazo de resposta
 Toca: `ContactPage.tsx`, `src/components/contact/WhoAnswers.tsx`, `content/atendimento.json` · Depende: D12, D4, Z-043 · Gate: C, T, D

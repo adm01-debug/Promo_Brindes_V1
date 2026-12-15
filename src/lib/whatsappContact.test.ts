@@ -52,6 +52,17 @@ describe('mensagem da seleção no WhatsApp (Z-219)', () => {
     expect(mensagem).not.toContain('amostra');
   });
 
+  it('leva verba e prazo já rotulados, sem virar preço final', () => {
+    const mensagem = buildSelectionWhatsAppMessage({
+      items: [],
+      budget: 'De R$ 51 a R$ 100 por pessoa',
+      deadline: 'Evento em 20 de dezembro de 2026',
+    });
+
+    expect(mensagem).toContain('Verba: De R$ 51 a R$ 100 por pessoa');
+    expect(mensagem).toContain('Prazo: Evento em 20 de dezembro de 2026');
+  });
+
   it('resume a partir do nono item e aponta o link da seleção', () => {
     const items = Array.from({ length: 10 }, (_, index) => ({ name: `Produto ${index + 1}`, quantity: 10 }));
     const mensagem = buildSelectionWhatsAppMessage({ items, selectionUrl: 'https://promobrindes.com.br/selecoes/compartilhada?s=abc' });
