@@ -25,12 +25,15 @@
 | 5 | `revoked_at` | `timestamp with time zone` | sim |  |  |  |
 | 6 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 7 | `updated_at` | `timestamp with time zone` | não | `now()` |  |  |
+| 8 | `logo_consent_at` | `timestamp with time zone` | sim |  |  | Z-194: instante em que quem compartilhou declarou ter direito de usar o logo na revista publica. Sem este registro o logo nao e exibido. |
+| 9 | `branding` | `jsonb` | sim |  |  |  |
 
 
 ## Constraints
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
+| shared_selections_branding_shape | CHECK | `CHECK (branding IS NULL OR jsonb_typeof(branding) = 'object'::text AND pg_column_size(branding) <= 2048)` |  |  | sim |
 | shared_selections_check | CHECK | `CHECK (expires_at > created_at)` |  |  | sim |
 | shared_selections_check1 | CHECK | `CHECK (expires_at <= (created_at + '31 days'::interval))` |  |  | sim |
 | shared_selections_items_count_check | CHECK | `CHECK (jsonb_typeof(items) = 'array'::text AND jsonb_array_length(items) >= 1 AND jsonb_array_length(items) <= 50)` |  |  | sim |

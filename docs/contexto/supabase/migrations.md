@@ -103,3 +103,5 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261212150000 | [bump_privacy_notice_brand_studio](migrations/20261212150000_bump_privacy_notice_brand_studio.sql) | 2 |
 | 20261214033000 | [add_brand_kit_account_rpcs](migrations/20261214033000_add_brand_kit_account_rpcs.sql) | 15 |
 | 20261214070000 | [add_account_magazine_rpcs](migrations/20261214070000_add_account_magazine_rpcs.sql) | 26 |
+| 20261214161000 | [add_logo_consent_to_shared_selection](migrations/20261214161000_add_logo_consent_to_shared_selection.sql) | 20 |
+| 20261214183000 | [add_branding_to_shared_selection](migrations/20261214183000_add_branding_to_shared_selection.sql) | 6 |

@@ -357,6 +357,8 @@ erDiagram
         timestamp_with_time_zone revoked_at
         timestamp_with_time_zone created_at
         timestamp_with_time_zone updated_at
+        timestamp_with_time_zone logo_consent_at
+        jsonb branding
     }
     site_private_site_rate_limits {
         text key PK

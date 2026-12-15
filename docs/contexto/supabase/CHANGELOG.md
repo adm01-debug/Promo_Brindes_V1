@@ -2,6 +2,15 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-15 00:51 UTC
+
+- **colunas** adicionado (2): `site_private.shared_selections.branding`, `site_private.shared_selections.logo_consent_at`
+- **constraints** adicionado (1): `site_private.shared_selections.shared_selections_branding_shape`
+- **functions** adicionado (4): `public.create_site_shared_selection(p_items jsonb, p_management_token_hash text, p_identifier_hash text, p_branding jsonb, p_logo_consent boolean)`, `public.get_site_shared_selection_logo(p_token uuid, p_identifier_hash text)`, `site_private.normalize_shared_selection_branding(p_branding jsonb, p_logo_consent boolean)`, `site_private.shared_selection_branding_is_valid(p_branding jsonb)`
+- **functions** removido (1): `public.create_site_shared_selection(p_items jsonb, p_management_token_hash text, p_identifier_hash text)`
+- **functions** alterado (3): `public.get_site_shared_selection(p_token uuid, p_identifier_hash text)`, `site_private.consume_shared_selection_action_limit(p_identifier_hash text, p_limit integer)`, `site_private.magazine_branding_is_valid(p_branding jsonb)`
+- **migrations** adicionado (2): `20261214161000_add_logo_consent_to_shared_selection`, `20261214183000_add_branding_to_shared_selection`
+
 ## 2026-12-15 00:16 UTC
 
 - **functions** alterado (3): `site_private.consume_shared_selection_action_limit(p_identifier_hash text, p_limit integer)`, `site_private.magazine_branding_is_valid(p_branding jsonb)`, `site_private.normalize_selection_references(p_items jsonb)`

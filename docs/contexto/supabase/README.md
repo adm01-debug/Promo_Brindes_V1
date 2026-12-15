@@ -20,9 +20,9 @@ Gerado automaticamente de hora em hora (minuto 7) pelo workflow `contexto` (job 
 | categoria | quantidade |
 |---|---|
 | tabelas | 33 |
-| colunas | 277 |
+| colunas | 279 |
 | views | 0 |
-| functions | 131 |
+| functions | 134 |
 | triggers | 55 |
 | policies (RLS) | 3 |
 | índices | 98 |
@@ -30,7 +30,7 @@ Gerado automaticamente de hora em hora (minuto 7) pelo workflow `contexto` (job 
 | extensões | 5 |
 | cron jobs | 0 |
 | filas pgmq | 0 |
-| migrations | 99 |
+| migrations | 101 |
 | buckets | 2 |
 | edge functions | n/d |
 | webhooks | 0 |
