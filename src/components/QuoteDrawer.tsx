@@ -50,13 +50,13 @@ export function QuoteDrawer() {
   const [sampleRequest, setSampleRequest] = useState(false);
   // Z-219: a conversa no WhatsApp leva so o que a pessoa preencheu aqui — nome
   // da campanha, briefing, itens e o link efemero das referencias.
-  const whatsappHref = useMemo(() => buildSelectionWhatsAppHref({
+  const whatsappHref = buildSelectionWhatsAppHref({
     campaignName: cart.selectionTitle,
     briefing: campaignLabels,
     items: cart.items,
     selectionUrl: sharedSelectionUrl(cart.items),
     sample: sampleRequest,
-  }), [campaignLabels, cart.items, cart.selectionTitle, sampleRequest]);
+  });
   // N-041: o manipulador de teclado lê a confirmação por referência. Antes ela
   // era dependência do efeito do painel, e abrir/fechar a confirmação refazia
   // trava de rolagem e devolução de foco do painel inteiro.

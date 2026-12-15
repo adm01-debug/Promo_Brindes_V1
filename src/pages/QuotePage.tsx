@@ -212,7 +212,7 @@ export default function QuotePage() {
   const totalUnits = useMemo(() => cart.items.reduce((sum, item) => sum + item.quantity, 0), [cart.items]);
   // Z-219: o contexto que a pessoa preencheu aqui — itens, campanha, verba e
   // prazo — tambem abre a conversa no WhatsApp, para quem prefere falar antes.
-  const whatsappHref = useMemo(() => buildSelectionWhatsAppHref({
+  const whatsappHref = buildSelectionWhatsAppHref({
     campaignName: cart.selectionTitle,
     briefing: campaignBriefLabels(cart.campaign),
     items: cart.items,
@@ -221,7 +221,7 @@ export default function QuotePage() {
       ? `${quoteBriefingLabels.budgetRange[briefing.budgetRange]}${briefing.budgetScope ? ` ${quoteBriefingLabels.budgetScope[briefing.budgetScope]}` : ''}`
       : null,
     deadline: briefing.eventDate ? `Evento em ${localizedDate(briefing.eventDate)}` : null,
-  }), [briefing, cart.campaign, cart.items, cart.selectionTitle]);
+  });
   // UX63/ZD-11: o aviso de prazo curto usa o prazo publicado do produto, nunca um
   // número genérico. A revalidação segue o caminho das referências salvas; se o
   // produto não publica prazo, a seleção não recebe aviso.
