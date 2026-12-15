@@ -44,6 +44,32 @@ describe('composição de kits', () => {
     expect(buildKitQuoteItems({ id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', name: 'Kit', quantity: 100, components: [components[0]!] })).toEqual([]);
   });
 
+  it('Z-174: leva caixa, recado cortado em 140 e embalagem personalizada para cada componente', () => {
+    const items = buildKitQuoteItems({
+      id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', name: 'Kit boas-vindas', quantity: 60, components,
+      boxName: 'Caixa padrão', message: `  ${'a'.repeat(160)}  `, customPackaging: true,
+    });
+    expect(items).toHaveLength(2);
+    for (const item of items) {
+      expect(item.kitBoxName).toBe('Caixa padrão');
+      expect(item.kitMessage).toHaveLength(140);
+      expect(item.kitCustomPackaging).toBe(true);
+    }
+  });
+
+  it('Z-174: sem caixa, recado ou embalagem os campos ficam ausentes, nunca vazios', () => {
+    const items = buildKitQuoteItems({
+      id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', name: 'Kit boas-vindas', quantity: 60, components,
+      boxName: '   ', message: '', customPackaging: false,
+    });
+    expect(items).toHaveLength(2);
+    for (const item of items) {
+      expect(item).not.toHaveProperty('kitBoxName');
+      expect(item).not.toHaveProperty('kitMessage');
+      expect(item).not.toHaveProperty('kitCustomPackaging');
+    }
+  });
+
   it('não mistura silenciosamente componente de kit com item avulso existente', () => {
     const items = buildKitQuoteItems({ id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', name: 'Kit boas-vindas', quantity: 60, components });
     const existing = { ...items[0]!, kitGroupId: undefined, kitName: undefined, kitQuantity: undefined, unitsPerKit: undefined };
