@@ -46,6 +46,10 @@ Depende: Z-059, Z-091, Z-171 · Gate: C
 ### Z-181 · Eventos do kit
 Depende: Z-008 · Gate: C
 - [ ] `kit_template_pick`, `kit_box_pick`, `kit_open_box` (`pulou: sim|nao`), `kit_ai_request`, `kit_share`
+  Evidência parcial (17/12/2026): `kit_template_pick` dispara em `src/pages/KitBuilderPage.tsx:146` e saiu da linha de base
+  (`scripts/analytics-contract-baseline.json`). Faltam quatro: `kit_box_pick` e `kit_open_box` nascem com a abertura da caixa
+  (Z-175/Z-176), `kit_ai_request` com o kit por frase (Z-178) e `kit_share` quando o kit tiver superfície de compartilhamento
+  própria — hoje a composição só abre a revista (Z-195), que não compartilha nem copia nada.
 
 ### Z-182 · e2e do kit
 Toca: `e2e/kit.mobile.spec.ts` · Depende: Z-174..Z-176 · Gate: C
