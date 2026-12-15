@@ -7,7 +7,7 @@ import { useQuoteCart } from '../context/quoteCart';
 import { positionBand, trackFunnelEvent } from '../lib/analytics';
 import { useCatalog } from '../lib/hooks';
 import { replaceBrokenProductImage } from '../lib/images';
-import { buildKitQuoteItems, kitPackagingAdvice, kitTemplates, kitTotalUnits, mergeKitIntoSelection, minimumKitQuantity, missingRequiredKitSlots } from '../lib/kitBuilder';
+import { buildKitQuoteItems, kitBoxes, kitBoxEstimate, kitPackagingAdvice, kitTemplates, kitTotalUnits, mergeKitIntoSelection, minimumKitQuantity, missingRequiredKitSlots } from '../lib/kitBuilder';
 import { componentesEmConflito, componentesRepetidos, MAX_QUOTE_ITEMS } from '../lib/quoteItems';
 import type { CatalogProduct } from '../types';
 import { InternalBreadcrumbs } from '../components/InternalBreadcrumbs';
@@ -73,6 +73,11 @@ export default function KitBuilderPage() {
   };
   const [kitName, setKitName] = useState(restoredDraft?.kitName ?? 'Minha composição');
   const [kitQuantity, setKitQuantity] = useState(restoredDraft?.kitQuantity ?? 100);
+  // Z-174: caixa escolhida, recado de ate 140 caracteres e pedido de embalagem
+  // personalizada. 'auto' = o time escolhe a menor caixa que serve.
+  const [kitBoxId, setKitBoxId] = useState(restoredDraft?.kitBoxId ?? 'auto');
+  const [kitMessage, setKitMessage] = useState(restoredDraft?.kitMessage ?? '');
+  const [kitCustomPackaging, setKitCustomPackaging] = useState(restoredDraft?.kitCustomPackaging ?? false);
   // N-160: o início da composição é anunciado uma vez por visita à tela.
   const compositionStartedRef = useRef(false);
   // E-065: texto livre enquanto digita; o limite é aplicado ao sair do campo.
@@ -98,10 +103,12 @@ export default function KitBuilderPage() {
   // os campos do produto e o que saiu de linha é descartado no carregamento.
   const [draftRestoredAt, setDraftRestoredAt] = useState(restoredDraft?.updatedAt);
   useEffect(() => {
-    const draft = kitDraftFromState({ templateId, activeSlotId, selected, kitName, kitQuantity });
+    const draft = kitDraftFromState({
+      templateId, activeSlotId, selected, kitName, kitQuantity, kitBoxId, kitMessage, kitCustomPackaging,
+    });
     // Apagar a composição também apaga o rascunho e o aviso de retomada.
     if (saveKitDraft(draft) && Object.keys(draft.selected).length === 0) setDraftRestoredAt(undefined);
-  }, [templateId, activeSlotId, selected, kitName, kitQuantity]);
+  }, [templateId, activeSlotId, selected, kitName, kitQuantity, kitBoxId, kitMessage, kitCustomPackaging]);
   const minimum = minimumKitQuantity(components);
   const maximum = components.reduce((value, component) => Math.min(value, Math.floor(999_999 / Math.max(1, component.unitsPerKit))), 999_999);
   const missingSlots = missingRequiredKitSlots(template, components);
@@ -110,6 +117,12 @@ export default function KitBuilderPage() {
   // N-156: os rótulos numerados passam a dizer também o que já está concluído.
   const filledSlots = template.slots.filter((slot) => selected[slot.id]);
   const packaging = kitPackagingAdvice(kitQuantity, components);
+  // Z-172/Z-173: cabe ou nao cabe e afirmacao sobre o catalogo real, nao sobre
+  // uma caixa inventada: usa as medidas de cada produto e diz quando falta.
+  const box = kitBoxEstimate(components);
+  // Z-171: o modelo sugere CATEGORIA no espaco ativo, nunca um SKU.
+  const suggestedCategories = template.suggests?.[activeSlotId] ?? [];
+  const selectedBox = kitBoxes.find((item) => item.id === kitBoxId) ?? null;
 
   useEffect(() => {
     setKitQuantity((current) => Math.max(minimum, Math.min(maximum, Math.round(current) || minimum)));
@@ -196,6 +209,9 @@ export default function KitBuilderPage() {
       name: kitName.trim() || 'Composição do kit',
       quantity: kitQuantity,
       components,
+      boxName: selectedBox?.name,
+      message: kitMessage,
+      customPackaging: kitCustomPackaging,
     });
     if (!items.length) {
       setMagazineStatus('Confira a composição e a quantidade: a revista precisa do kit completo.');
@@ -222,7 +238,10 @@ export default function KitBuilderPage() {
     if (!complete) { setError('Escolha um produto para cada espaço obrigatório da composição.'); return; }
     if (!kitName.trim()) { setError('Dê um nome para reconhecer esta composição.'); return; }
     if (kitQuantity < minimum) { setError(`A composição precisa de pelo menos ${minimum.toLocaleString('pt-BR')} kits para respeitar os mínimos dos componentes.`); return; }
-    const items = buildKitQuoteItems({ id: randomUuid(), name: kitName, quantity: kitQuantity, components });
+    const items = buildKitQuoteItems({
+      id: randomUuid(), name: kitName, quantity: kitQuantity, components,
+      boxName: selectedBox?.name, message: kitMessage, customPackaging: kitCustomPackaging,
+    });
     // N-157: o erro de saída diz o que fazer; cada causa tem a sua frase e o produto.
     if (!items.length) {
       const repetido = componentesRepetidos(components);
@@ -281,7 +300,7 @@ export default function KitBuilderPage() {
               // Destaque para a estrutura pedida enquanto o aviso espera a decisao: a tela nao pode
               // parecer travada depois do clique (N-146).
               const destacada = item.id === template.id;
-              return <button key={item.id} type="button" className={destacada ? 'is-active' : ''} onClick={() => selectTemplate(item.id)} aria-pressed={destacada}><span>{item.slots.some((slot) => slot.optional) ? `${item.slots.filter((slot) => !slot.optional).length} a ${item.slots.length}` : item.slots.length} itens</span><strong>{item.name}</strong><small>{item.description}</small>{item.id === template.id && <Check aria-hidden="true" />}</button>;
+              return <button key={item.id} type="button" className={destacada ? 'is-active' : ''} onClick={() => selectTemplate(item.id)} aria-pressed={destacada}><span>{item.slots.some((slot) => slot.optional) ? `${item.slots.filter((slot) => !slot.optional).length} a ${item.slots.length}` : item.slots.length} itens</span><strong>{item.name}</strong><small>{item.description}</small>{item.occasion ? <em>{item.occasion}</em> : null}{item.id === template.id && <Check aria-hidden="true" />}</button>;
             })}
           </div>
           <div className="kit-builder__identity"><label>Nome da composição<input value={kitName} maxLength={100} onChange={(event) => { setKitName(event.target.value); setError(''); }} /></label><label>Quantidade de kits<input type="number" step="1" min={minimum} max={maximum} value={kitQuantityDraft ?? kitQuantity} onChange={(event) => setKitQuantityDraft(event.target.value.replace(/\D/g, ''))} onBlur={() => { if (kitQuantityDraft === null) return; setKitQuantity(Math.max(minimum, Math.min(maximum, Math.round(Number(kitQuantityDraft)) || minimum))); setKitQuantityDraft(null); }} onKeyDown={(event) => { if (event.key === 'Enter') event.currentTarget.blur(); }} /></label></div>
@@ -298,10 +317,27 @@ export default function KitBuilderPage() {
               </article>;
             })}
           </div>
+          <div className="kit-builder__packaging">
+            <div className="section-heading"><span className="section-kicker">03 · Caixa e recado</span><h2>Como a caixa chega.</h2></div>
+            <label className="kit-builder__box"><span>Caixa</span><select value={kitBoxId} onChange={(event) => {
+              setKitBoxId(event.target.value);
+              trackFunnelEvent('kit_box_pick', { quantity: components.length });
+            }}>
+              <option value="auto">{box.smallest ? `Deixar o time escolher (sugerimos a ${box.smallest.name.toLowerCase()})` : 'Deixar o time escolher'}</option>
+              {kitBoxes.map((item) => <option key={item.id} value={item.id}>{`${item.name} — ${item.usableVolumeLiters.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} L úteis`}</option>)}
+            </select></label>
+            <label className="kit-builder__message"><span>Mensagem na caixa <small>{kitMessage.length}/140</small></span>
+              <textarea value={kitMessage} maxLength={140} rows={3} placeholder="Um recado curto para quem recebe. Ex.: Bem-vindo ao time!" onChange={(event) => { setKitMessage(event.target.value); setError(''); }} />
+            </label>
+            <label className="kit-builder__custom"><input type="checkbox" checked={kitCustomPackaging} onChange={(event) => setKitCustomPackaging(event.target.checked)} /><span>Quero embalagem personalizada <small>O time confirma o que dá para fazer e o custo na proposta.</small></span></label>
+          </div>
         </section>
 
         <section className="kit-builder__catalog" aria-labelledby="kit-catalog-title">
           <div className="section-heading"><span className="section-kicker">{filledSlots.length === template.slots.length ? <Check aria-hidden="true" size={13} /> : null} 02 · Produtos reais <small className="kit-step-state">{filledSlots.length} de {template.slots.length} espaços preenchidos</small></span><h2 id="kit-catalog-title">Escolha para “{template.slots.find((slot) => slot.id === activeSlotId)?.label}”.</h2></div>
+          {suggestedCategories.length > 0 && (
+            <p className="kit-builder__suggestion">Para este espaço, este modelo costuma pedir {suggestedCategories.join(', ')}. A busca mostra o catálogo inteiro — o espaço aceita qualquer referência.</p>
+          )}
           <form className="kit-builder-search" role="search" onSubmit={submitSearch}><Search aria-hidden="true" /><input aria-label="Buscar produtos para o kit" value={searchInput} onChange={(event) => setSearchInput(event.target.value)} placeholder="Busque caderno, garrafa, tech…" maxLength={80} /><button type="submit">Buscar</button></form>
           {catalog.loading && <div className="kit-builder-state" role="status">Buscando referências…</div>}
           {catalog.error && <div className="kit-builder-state" role="alert">{catalog.error}</div>}
@@ -346,6 +382,11 @@ export default function KitBuilderPage() {
               <p>Cada kit é uma embalagem: {packaging.individualPackages.toLocaleString('pt-BR')} embalagens para {packaging.piecesNeeded.toLocaleString('pt-BR')} peças no total, não uma caixa por item.</p>
               {packaging.packagedComponents.length > 0 && <p>Com embalagem própria: {packaging.packagedComponents.join(', ')}.</p>}
               {packaging.unpackagedComponents.length > 0 && <p>Embalagem a confirmar com nosso time: {packaging.unpackagedComponents.join(', ')}.</p>}
+              {box.fit === 'cabe' && box.smallest && <p role="status"><strong>Cabe na {box.smallest.name.toLowerCase()}.</strong> Os itens ocupam {box.usedLiters.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} L e sobram {box.spareLiters?.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} L.</p>}
+              {box.fit === 'apertado' && box.smallest && <p role="status"><strong>Fica apertado na {box.smallest.name.toLowerCase()}.</strong> Os itens ocupam {box.usedLiters.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} L de {box.smallest.usableVolumeLiters.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} L. Nossa caixa ampla acomoda com folga.</p>}
+              {box.fit === 'nao-cabe' && <p role="status"><strong>Nenhuma caixa padrão comporta esta composição.</strong> Nosso time monta a embalagem sob medida — ou divida em dois kits menores, com uma caixa para cada.</p>}
+              {box.fit === 'sem-medida' && <p role="status"><strong>Ainda não dá para dizer se cabe.</strong> Nenhum componente tem medida publicada no catálogo; nosso time monta a embalagem com você.</p>}
+              {box.fit !== 'sem-medida' && box.unmeasured.length > 0 && <p>Sem medida no catálogo (fora do volume): {box.unmeasured.join(', ')}.</p>}
               <p>O mínimo de cada componente dobra a conta: por isso os kits começam em {minimum.toLocaleString('pt-BR')}.</p>
             </div>
           )}

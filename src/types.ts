@@ -75,6 +75,12 @@ export interface QuoteItem {
   kitName?: string;
   kitQuantity?: number;
   unitsPerKit?: number;
+  /** Z-174: caixa escolhida, no nome comercial que a pessoa viu na tela. */
+  kitBoxName?: string;
+  /** Z-174: recado que vai dentro da caixa, ate 140 caracteres. */
+  kitMessage?: string;
+  /** Z-174: a pessoa pediu embalagem personalizada; o time confirma o que da para fazer. */
+  kitCustomPackaging?: boolean;
   /** Z-073: por que a pessoa quer este item, até 80 caracteres. Só local: não vai no pedido nem no link compartilhado. */
   motivo?: string;
 }

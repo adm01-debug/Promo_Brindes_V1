@@ -258,6 +258,8 @@ export function QuoteDrawer() {
         setShareState('copied');
       }
       trackFunnelEvent('selection_shared', { item_count: cart.itemCount, mode });
+      // Z-181: composicao compartilhada tem evento proprio, com o modo usado.
+      if (cart.items.some((item) => item.kitGroupId)) trackFunnelEvent('kit_share', { mode });
     } catch (error) {
       if (error instanceof DOMException && error.name === 'AbortError') {
         setShareState('idle');
