@@ -22,7 +22,7 @@
           "usename": "authenticator"
         },
         {
-          "n": 2,
+          "n": 1,
           "state": "idle",
           "usename": "pgbouncer"
         },
@@ -40,11 +40,6 @@
           "n": 1,
           "state": null,
           "usename": "supabase_admin"
-        },
-        {
-          "n": 1,
-          "state": "idle",
-          "usename": "supabase_storage_admin"
         }
       ],
       "database_bytes": 15912083,
@@ -74,20 +69,20 @@
           "total_ms": 52279
         },
         {
-          "calls": 5297,
+          "calls": 5302,
           "mean_ms": 5.43,
           "query": "WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT \"p_batch_size\" FROM json_to_record(pgrst_payload.json_data) AS _(\"p_batch_size\" integer) LIMIT $4) pgrst_b",
           "role": "service_role",
-          "rows": 5297,
-          "total_ms": 28783
+          "rows": 5302,
+          "total_ms": 28813
         },
         {
-          "calls": 2523,
+          "calls": 2526,
           "mean_ms": 6.51,
           "query": "WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT \"p_channels\", \"p_batch_size\" FROM json_to_record(pgrst_payload.json_data) AS _(\"p_channels\" text[], \"p_bat",
           "role": "service_role",
-          "rows": 2523,
-          "total_ms": 16418
+          "rows": 2526,
+          "total_ms": 16439
         },
         {
           "calls": 93,
@@ -114,44 +109,44 @@
           "total_ms": 10819
         },
         {
-          "calls": 621,
-          "mean_ms": 13.72,
-          "query": "SELECT e.extname AS name, e.extversion AS version, n.nspname AS schema, (SELECT default_version FROM pg_available_extensions a WHERE a.name = e.extname) AS available_version FROM pg_extension e JOIN pg_namespace n ON n.o",
-          "role": "postgres",
-          "rows": 3105,
-          "total_ms": 8521
-        },
-        {
-          "calls": 1218,
+          "calls": 1221,
           "mean_ms": 6.99,
           "query": "SELECT t.oid, t.typname, t.typsend, t.typreceive, t.typoutput, t.typinput, coalesce(d.typelem, t.typelem), coalesce(r.rngsubtype, $1), ARRAY ( SELECT a.atttypid FROM pg_attribute AS a WHERE a.attrelid = t.typrelid AND a.",
           "role": "pgbouncer",
-          "rows": 266736,
-          "total_ms": 8511
+          "rows": 267393,
+          "total_ms": 8530
         },
         {
-          "calls": 621,
-          "mean_ms": 12.2,
+          "calls": 622,
+          "mean_ms": 13.71,
+          "query": "SELECT e.extname AS name, e.extversion AS version, n.nspname AS schema, (SELECT default_version FROM pg_available_extensions a WHERE a.name = e.extname) AS available_version FROM pg_extension e JOIN pg_namespace n ON n.o",
+          "role": "postgres",
+          "rows": 3110,
+          "total_ms": 8525
+        },
+        {
+          "calls": 622,
+          "mean_ms": 12.21,
           "query": "SELECT n.nspname AS schema, p.proname AS name, pg_get_function_identity_arguments(p.oid) AS args, pg_get_function_result(p.oid) AS returns, l.lanname AS language, CASE p.prokind WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 TH",
           "role": "postgres",
-          "rows": 55965,
-          "total_ms": 7576
+          "rows": 56099,
+          "total_ms": 7592
         },
         {
-          "calls": 621,
+          "calls": 622,
           "mean_ms": 10.36,
           "query": "SELECT n.nspname AS schema, c.relname AS \"table\", con.conname AS name, CASE con.contype WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 THEN $6 WHEN $7 THEN $8 WHEN $9 THEN $10 ELSE con.contype::text END AS type, pg_get_constrai",
           "role": "postgres",
-          "rows": 98236,
-          "total_ms": 6434
+          "rows": 98441,
+          "total_ms": 6445
         },
         {
-          "calls": 5951,
+          "calls": 5959,
           "mean_ms": 1.04,
           "query": "WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT \"p_name\", \"p_ok\", \"p_detail\" FROM json_to_record(pgrst_payload.json_data) AS _(\"p_name\" text, \"p_ok\" boole",
           "role": "service_role",
-          "rows": 5951,
-          "total_ms": 6172
+          "rows": 5959,
+          "total_ms": 6180
         },
         {
           "calls": 157,
@@ -162,20 +157,20 @@
           "total_ms": 5419
         },
         {
-          "calls": 621,
+          "calls": 622,
           "mean_ms": 8.25,
           "query": "SELECT n.nspname AS schema, c.relname AS name, GREATEST(c.reltuples::bigint, $1) AS est_rows, pg_total_relation_size(c.oid) AS total_bytes, pg_relation_size(c.oid) AS heap_bytes, pg_indexes_size(c.oid) AS index_bytes, s.",
           "role": "postgres",
-          "rows": 14778,
-          "total_ms": 5123
+          "rows": 14811,
+          "total_ms": 5132
         },
         {
-          "calls": 621,
+          "calls": 622,
           "mean_ms": 7.79,
           "query": "SELECT n.nspname AS schema, t.relname AS \"table\", ic.relname AS name, pg_get_indexdef(ix.indexrelid) AS definition, ix.indisunique AS is_unique, ix.indisprimary AS is_primary, ix.indisvalid AS is_valid, am.amname AS meth",
           "role": "postgres",
-          "rows": 46248,
-          "total_ms": 4839
+          "rows": 46346,
+          "total_ms": 4848
         }
       ]
     },
@@ -365,7 +360,7 @@
         "is_primary": true,
         "is_unique": true,
         "name": "cron_heartbeats_pkey",
-        "scans": 6020,
+        "scans": 6028,
         "schema": "site_private",
         "table": "cron_heartbeats"
       },
@@ -617,7 +612,7 @@
         "is_primary": false,
         "is_unique": false,
         "name": "notification_deliveries_pending_idx",
-        "scans": 10260,
+        "scans": 10276,
         "schema": "site_private",
         "table": "notification_deliveries"
       },
@@ -626,7 +621,7 @@
         "is_primary": true,
         "is_unique": true,
         "name": "notification_deliveries_pkey",
-        "scans": 41620,
+        "scans": 41668,
         "schema": "site_private",
         "table": "notification_deliveries"
       },
@@ -635,7 +630,7 @@
         "is_primary": false,
         "is_unique": false,
         "name": "notification_deliveries_processing_lease_idx",
-        "scans": 10382,
+        "scans": 10398,
         "schema": "site_private",
         "table": "notification_deliveries"
       },
@@ -662,7 +657,7 @@
         "is_primary": false,
         "is_unique": false,
         "name": "notification_deliveries_retry_idx",
-        "scans": 5130,
+        "scans": 5138,
         "schema": "site_private",
         "table": "notification_deliveries"
       },
@@ -1074,7 +1069,7 @@
         "last_autovacuum": "2026-09-27T16:26:33.117516+00:00",
         "name": "admin_ddl_log",
         "schema": "site_private",
-        "seq_scan": 15,
+        "seq_scan": 16,
         "total_bytes": 212992
       },
       {
@@ -1087,20 +1082,20 @@
         "last_autovacuum": null,
         "name": "quote_requests",
         "schema": "site_private",
-        "seq_scan": 227,
+        "seq_scan": 228,
         "total_bytes": 172032
       },
       {
         "dead_rows": 49,
         "est_rows": 8,
         "heap_bytes": 16384,
-        "idx_scan": 67517,
+        "idx_scan": 67605,
         "index_bytes": 106496,
         "last_autoanalyze": "2026-11-24T15:11:06.629291+00:00",
         "last_autovacuum": "2026-11-11T23:41:01.591129+00:00",
         "name": "notification_deliveries",
         "schema": "site_private",
-        "seq_scan": 31220,
+        "seq_scan": 31263,
         "total_bytes": 163840
       },
       {
@@ -1113,7 +1108,7 @@
         "last_autovacuum": null,
         "name": "contact_requests",
         "schema": "site_private",
-        "seq_scan": 32,
+        "seq_scan": 33,
         "total_bytes": 98304
       },
       {
@@ -1126,7 +1121,7 @@
         "last_autovacuum": null,
         "name": "customer_briefing_assets",
         "schema": "site_private",
-        "seq_scan": 21,
+        "seq_scan": 22,
         "total_bytes": 90112
       },
       {
@@ -1139,7 +1134,7 @@
         "last_autovacuum": null,
         "name": "consent_receipts",
         "schema": "site_private",
-        "seq_scan": 25,
+        "seq_scan": 26,
         "total_bytes": 73728
       },
       {
@@ -1152,7 +1147,7 @@
         "last_autovacuum": null,
         "name": "quote_items",
         "schema": "site_private",
-        "seq_scan": 21,
+        "seq_scan": 22,
         "total_bytes": 73728
       },
       {
@@ -1165,20 +1160,20 @@
         "last_autovacuum": null,
         "name": "rate_limit_buckets",
         "schema": "site_private",
-        "seq_scan": 112,
+        "seq_scan": 113,
         "total_bytes": 73728
       },
       {
-        "dead_rows": 4,
+        "dead_rows": 12,
         "est_rows": 3,
         "heap_bytes": 8192,
-        "idx_scan": 6020,
+        "idx_scan": 6028,
         "index_bytes": 16384,
         "last_autoanalyze": "2026-12-15T06:22:40.154473+00:00",
         "last_autovacuum": "2026-12-15T07:02:41.081191+00:00",
         "name": "cron_heartbeats",
         "schema": "site_private",
-        "seq_scan": 6742,
+        "seq_scan": 6754,
         "total_bytes": 65536
       },
       {
@@ -1191,7 +1186,7 @@
         "last_autovacuum": null,
         "name": "quote_request_events",
         "schema": "site_private",
-        "seq_scan": 23,
+        "seq_scan": 24,
         "total_bytes": 65536
       },
       {
@@ -1204,7 +1199,7 @@
         "last_autovacuum": null,
         "name": "customer_selections",
         "schema": "site_private",
-        "seq_scan": 97,
+        "seq_scan": 98,
         "total_bytes": 57344
       },
       {
@@ -1217,7 +1212,7 @@
         "last_autovacuum": null,
         "name": "admin_audit_log",
         "schema": "site_private",
-        "seq_scan": 103,
+        "seq_scan": 104,
         "total_bytes": 49152
       },
       {
@@ -1230,7 +1225,7 @@
         "last_autovacuum": null,
         "name": "customer_profiles",
         "schema": "site_private",
-        "seq_scan": 17,
+        "seq_scan": 18,
         "total_bytes": 49152
       },
       {
@@ -1243,7 +1238,7 @@
         "last_autovacuum": null,
         "name": "shared_selection_rate_limits",
         "schema": "site_private",
-        "seq_scan": 109,
+        "seq_scan": 110,
         "total_bytes": 49152
       },
       {
@@ -1256,7 +1251,7 @@
         "last_autovacuum": null,
         "name": "shared_selections",
         "schema": "site_private",
-        "seq_scan": 108,
+        "seq_scan": 109,
         "total_bytes": 49152
       },
       {
@@ -1269,7 +1264,7 @@
         "last_autovacuum": null,
         "name": "subject_right_requests",
         "schema": "site_private",
-        "seq_scan": 10,
+        "seq_scan": 11,
         "total_bytes": 49152
       },
       {
@@ -1282,7 +1277,7 @@
         "last_autovacuum": null,
         "name": "commercial_audit_log",
         "schema": "site_private",
-        "seq_scan": 14,
+        "seq_scan": 15,
         "total_bytes": 40960
       },
       {
@@ -1295,7 +1290,7 @@
         "last_autovacuum": null,
         "name": "notification_provider_events",
         "schema": "site_private",
-        "seq_scan": 19,
+        "seq_scan": 20,
         "total_bytes": 40960
       },
       {
@@ -1308,7 +1303,7 @@
         "last_autovacuum": null,
         "name": "proposal_documents",
         "schema": "site_private",
-        "seq_scan": 17,
+        "seq_scan": 18,
         "total_bytes": 40960
       },
       {
@@ -1321,7 +1316,7 @@
         "last_autovacuum": null,
         "name": "quote_adjustment_requests",
         "schema": "site_private",
-        "seq_scan": 18,
+        "seq_scan": 19,
         "total_bytes": 40960
       },
       {
@@ -1334,7 +1329,7 @@
         "last_autovacuum": null,
         "name": "customer_kits",
         "schema": "site_private",
-        "seq_scan": 3,
+        "seq_scan": 4,
         "total_bytes": 32768
       },
       {
@@ -1347,7 +1342,7 @@
         "last_autovacuum": null,
         "name": "customer_magazines",
         "schema": "site_private",
-        "seq_scan": 4,
+        "seq_scan": 5,
         "total_bytes": 32768
       },
       {
@@ -1360,7 +1355,7 @@
         "last_autovacuum": null,
         "name": "customer_mockups",
         "schema": "site_private",
-        "seq_scan": 3,
+        "seq_scan": 4,
         "total_bytes": 32768
       },
       {
@@ -1373,7 +1368,7 @@
         "last_autovacuum": null,
         "name": "erased_customer_identities",
         "schema": "site_private",
-        "seq_scan": 11,
+        "seq_scan": 12,
         "total_bytes": 32768
       },
       {
@@ -1386,7 +1381,7 @@
         "last_autovacuum": null,
         "name": "pii_read_audit_log",
         "schema": "site_private",
-        "seq_scan": 16,
+        "seq_scan": 17,
         "total_bytes": 32768
       },
       {
@@ -1399,7 +1394,7 @@
         "last_autovacuum": null,
         "name": "privacy_notice_versions",
         "schema": "site_private",
-        "seq_scan": 1,
+        "seq_scan": 2,
         "total_bytes": 32768
       },
       {
@@ -1412,7 +1407,7 @@
         "last_autovacuum": null,
         "name": "status_transitions",
         "schema": "site_private",
-        "seq_scan": 14,
+        "seq_scan": 15,
         "total_bytes": 32768
       },
       {
@@ -1425,7 +1420,7 @@
         "last_autovacuum": null,
         "name": "storage_deletion_queue",
         "schema": "site_private",
-        "seq_scan": 181,
+        "seq_scan": 184,
         "total_bytes": 32768
       },
       {
@@ -1438,7 +1433,7 @@
         "last_autovacuum": null,
         "name": "commercial_operators",
         "schema": "site_private",
-        "seq_scan": 11,
+        "seq_scan": 12,
         "total_bytes": 24576
       },
       {
@@ -1451,7 +1446,7 @@
         "last_autovacuum": null,
         "name": "customer_brand_kits",
         "schema": "site_private",
-        "seq_scan": 2,
+        "seq_scan": 3,
         "total_bytes": 24576
       },
       {
@@ -1464,7 +1459,7 @@
         "last_autovacuum": null,
         "name": "customer_moments",
         "schema": "site_private",
-        "seq_scan": 2,
+        "seq_scan": 3,
         "total_bytes": 24576
       },
       {
@@ -1477,7 +1472,7 @@
         "last_autovacuum": null,
         "name": "customer_occasion_favorites",
         "schema": "site_private",
-        "seq_scan": 11,
+        "seq_scan": 12,
         "total_bytes": 24576
       },
       {
@@ -1490,7 +1485,7 @@
         "last_autovacuum": null,
         "name": "site_rate_limits",
         "schema": "site_private",
-        "seq_scan": 2,
+        "seq_scan": 3,
         "total_bytes": 24576
       }
     ]
