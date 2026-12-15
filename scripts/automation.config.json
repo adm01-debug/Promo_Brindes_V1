@@ -866,9 +866,9 @@
         "--check"
       ],
       "triggers": [
-        "manual",
-        "PR"
-      ]
+        "manual"
+      ],
+      "reason": "Constrói o índice de conhecimento consumido por api/_lib/knowledgeIndex.ts (build e content:check); roda no build do site, não em suíte própria."
     },
     {
       "id": "legacy-generate-blurhashes",
