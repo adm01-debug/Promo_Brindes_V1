@@ -387,7 +387,7 @@
   {
    "arquivo": "shared/campaignToken.test.ts",
    "tipo": "unit",
-   "linhas": 82,
+   "linhas": 88,
    "testa": [
     "shared/campaignToken.ts"
    ],

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7171336a7073dfce1af110b8f46e450cc59c2ff6` (2026-12-15T01:14:57Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `72064a78657c304eca69b2fd40ab4a289d24574b` (2026-12-15T02:29:24Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1521 |
 | arquivos_codigo | 804 |
-| linhas_codigo | 116108 |
+| linhas_codigo | 116114 |
 | rotas | 50 |
 | rotas_http_backend | 19 |
 | vistas_por_id | 0 |
@@ -448,6 +448,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-15 `72064a7` test(z093): adulterar o primeiro caractere da assinatura, nao o ultimo (#670)
 - 2026-12-15 `7171336` fix(z197)+feat(z195)+test(z198): revista com acento legivel, atalho Ver como revista e teto de LCP na capa (#664)
 - 2026-12-14 `c1635a2` feat(z-194): logo do link so com consentimento explicito do titular (#659)
 - 2026-12-14 `79d1ece` chore(deps): bump the actions-minor-and-patch group across 2 directories with 1 update (#629)
@@ -462,7 +463,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-13 `7bd760f` docs(auditoria): reavalia as 128 PRs fechadas e corrige o progresso do plano Z (#625)
 - 2026-12-13 `546962a` feat(feed): curadoria dos 40 SKUs na frente do feed (Z-066) (#624)
 - 2026-12-13 `3773a76` docs(ci): registra que a protecao da main esta com strict desligado (#612)
-- 2026-12-13 `2acc5a1` feat(e2e): retrato do desktop garantido contra vazamento do portao do feed (Z-078) (#623)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

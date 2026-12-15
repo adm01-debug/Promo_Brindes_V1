@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "7171336a7073dfce1af110b8f46e450cc59c2ff6",
+  "sha": "72064a78657c304eca69b2fd40ab4a289d24574b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-15 01:39 UTC",
+  "generated_at": "2026-12-15 03:29 UTC",
   "files_total": 1336,
   "code_files": 968,
-  "code_lines": 144560,
+  "code_lines": 144566,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "c9095cef328ff380",
+ "facts_hash": "2711d0f4a6785948",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -12219,7 +12219,7 @@
   {
    "module": "shared",
    "files": 27,
-   "lines": 3451,
+   "lines": 3457,
    "tables": [],
    "exports": [
     "businessHours.ts: BUSINESS_OPEN_HOUR, BUSINESS_CLOSE_HOUR, BUSINESS_TIME_ZONE, isBusinessDay, businessMinutesElapsed, businessHoursElapsed",
@@ -53587,7 +53587,7 @@
   },
   "shared/campaignToken.test.ts": {
    "path": "shared/campaignToken.test.ts",
-   "lines": 82,
+   "lines": 88,
    "is_test": true,
    "rule_comments": [
     "'SKU-4' sobra porque o limite e tres. O valor com espaco nao gasta vaga."
@@ -69197,10 +69197,19 @@
   }
  },
  "git": {
-  "sha": "7171336a7073dfce1af110b8f46e450cc59c2ff6",
+  "sha": "72064a78657c304eca69b2fd40ab4a289d24574b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "72064a7",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "test(z093): adulterar o primeiro caractere da assinatura, nao o ultimo (#670)",
+    "files": [
+     "shared/campaignToken.test.ts"
+    ]
+   },
    {
     "sha": "7171336",
     "date": "2026-12-14",
@@ -69936,15 +69945,6 @@
      "src/components/feed/renderers/TrendFeedItem.tsx",
      "src/components/feed/useFeedSource.ts",
      "tests/check-performance-budget.node.mjs"
-    ]
-   },
-   {
-    "sha": "7ce0262",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix: entrada para a fila de contatos no back-office (#582)",
-    "files": [
-     "src/pages/BackofficePage.tsx"
     ]
    }
   ],
