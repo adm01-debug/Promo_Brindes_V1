@@ -1293,6 +1293,19 @@
         "type": "timestamp with time zone"
       },
       {
+        "comment": "Instante da abertura mais recente do link da revista; nulo enquanto ninguem abriu.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "last_open_at",
+        "nullable": true,
+        "position": 12,
+        "schema": "site_private",
+        "table": "customer_magazines",
+        "type": "timestamp with time zone"
+      },
+      {
         "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
@@ -8780,12 +8793,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": "Incrementa open_count na revista via selection_token. Sem JWT; chamada por api/shared-selections.ts.",
+        "comment": "Incrementa open_count e grava last_open_at na revista via selection_token. Sem JWT; chamada por api/shared-selections.ts.",
         "config": [
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "b2c04c815538f875",
+        "definition_sha": "ce6a56cf11a876de",
         "execute_api_roles": "anon, authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -8893,12 +8906,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": "Z-249: revistas digitais do auth.uid(), da mais nova para a mais antiga, com aberturas do link e contagem de itens. Arquivadas ficam fora por padrao. Exige e-mail confirmado.",
+        "comment": "Z-249: revistas digitais do auth.uid(), da mais nova para a mais antiga, com aberturas do link, data da abertura mais recente e contagem de itens. Arquivadas ficam fora por padrao. Exige e-mail confirmado.",
         "config": [
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "06da48a46c7f5bed",
+        "definition_sha": "6cf2bbad3d0542ee",
         "execute_api_roles": "authenticated",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -10760,9 +10773,13 @@
             {
               "file": "site-supabase/supabase/migrations/20261214070000_add_account_magazine_rpcs.sql",
               "hits": 5
+            },
+            {
+              "file": "site-supabase/supabase/migrations/20261216130000_list_my_magazines_last_open_at.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 8,
+          "code_total_files": 9,
           "cron": [],
           "db": [
             "public.correct_my_data",
@@ -15346,6 +15363,18 @@
         "statements": 6,
         "statements_sha": "55b575ff84eba300",
         "version": "20261214183000"
+      },
+      {
+        "name": "add_last_open_at_to_customer_magazines",
+        "statements": 6,
+        "statements_sha": "0bd34fb955ff4b4f",
+        "version": "20261214190000"
+      },
+      {
+        "name": "list_my_magazines_last_open_at",
+        "statements": 4,
+        "statements_sha": "b483a340aa6e7999",
+        "version": "20261216130000"
       }
     ],
     "policies": [

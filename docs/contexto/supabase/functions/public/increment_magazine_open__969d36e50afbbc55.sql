@@ -11,6 +11,7 @@ begin
 
   update site_private.customer_magazines
   set open_count = open_count + 1,
+      last_open_at = now(),
       updated_at = now()
   where selection_token = p_token
     and not archived;

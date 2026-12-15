@@ -29,6 +29,7 @@
 | 9 | `archived` | `boolean` | não | `false` |  |  |
 | 10 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 11 | `updated_at` | `timestamp with time zone` | não | `now()` |  |  |
+| 12 | `last_open_at` | `timestamp with time zone` | sim |  |  | Instante da abertura mais recente do link da revista; nulo enquanto ninguem abriu. |
 
 
 ## Constraints

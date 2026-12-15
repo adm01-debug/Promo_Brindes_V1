@@ -2,6 +2,12 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-15 17:22 UTC
+
+- **colunas** adicionado (1): `site_private.customer_magazines.last_open_at`
+- **functions** alterado (3): `public.increment_magazine_open(p_token text)`, `public.list_my_magazines(p_include_archived boolean)`, `site_private.current_titular_verified_email()`
+- **migrations** adicionado (2): `20261214190000_add_last_open_at_to_customer_magazines`, `20261216130000_list_my_magazines_last_open_at`
+
 ## 2026-12-15 00:51 UTC
 
 - **colunas** adicionado (2): `site_private.shared_selections.branding`, `site_private.shared_selections.logo_consent_at`
