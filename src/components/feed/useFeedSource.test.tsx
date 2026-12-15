@@ -1,5 +1,5 @@
 import { renderHook } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { CampaignBrief } from '../../types';
 import { rankCatalogProducts } from '../../lib/catalogRanking';
 import { CURADOS_SKUS } from '../../lib/feedCurados';
@@ -31,6 +31,10 @@ const products = [
 ];
 
 describe('useFeedSource (Z-052/Z-058)', () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
   it('abre com a pergunta de campanha antes dos produtos', () => {
     mocks.campaign = undefined;
     mocks.products = products;
@@ -68,6 +72,7 @@ describe('useFeedSource (Z-052/Z-058)', () => {
   });
 
   it('Z-283: cartao de tendencia ativo vira item do feed e leva a /tendencias', () => {
+    vi.stubEnv('VITE_TRENDS_FEED', 'on');
     mocks.campaign = undefined;
     mocks.curated = [];
     mocks.products = Array.from({ length: 12 }, (_, index) => ({
@@ -82,6 +87,22 @@ describe('useFeedSource (Z-052/Z-058)', () => {
     expect(trends).toHaveLength(1);
     expect(trends[0]).toMatchObject({ href: '/tendencias' });
     expect(trends[0]?.kind === 'tendencia' && trends[0].title.length).toBeGreaterThan(0);
+    mocks.products = products;
+  });
+
+  // Z-292: a flag e o unico liga/desliga do item de tendencia no feed.
+  it('Z-292: sem VITE_TRENDS_FEED o feed nao tem item de tendencia', () => {
+    mocks.campaign = undefined;
+    mocks.curated = [];
+    mocks.products = Array.from({ length: 12 }, (_, index) => ({
+      id: `brinde-${index}`,
+      imageUrl: `/brinde-${index}.png`,
+      mainCategoryId: 'papelaria',
+      materials: [],
+      name: `Brinde ${index}`,
+    }));
+    const { result } = renderHook(() => useFeedSource());
+    expect(result.current.items.some((item) => item.kind === 'tendencia')).toBe(false);
     mocks.products = products;
   });
 
