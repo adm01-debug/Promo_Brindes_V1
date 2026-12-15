@@ -914,6 +914,15 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 .quote-drawer__share-actions { display: flex; flex-wrap: wrap; align-items:center; justify-content: flex-end; gap: 10px; }
 
 /* Z-194: consentimento do logo do titular, logo abaixo do bloco de compartilhar. */
+/* Z-219: conversa no WhatsApp com o contexto da selecao, logo abaixo de compartilhar. */
+.quote-drawer__whatsapp { display: grid; gap: 8px; margin: 6px 24px 4px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.quote-drawer__whatsapp div { display: grid; gap: 3px; }
+.quote-drawer__whatsapp strong { font-size: .75rem; }
+.quote-drawer__whatsapp span { color: var(--muted); font-size: .66rem; line-height: 1.4; }
+.quote-drawer__whatsapp-sample { display: flex; align-items: center; gap: 7px; color: var(--ink); font-size: .68rem; }
+.quote-drawer__whatsapp-sample input { flex: 0 0 auto; margin: 0; accent-color: var(--green-dark, #2f6b34); }
+.quote-drawer__whatsapp-open { display: inline-flex; align-items: center; justify-self: start; gap: 6px; }
+
 .quote-drawer .logo-consent { margin: 6px 24px 10px; }
 .logo-consent { display: grid; gap: 5px; }
 .logo-consent__choice { display: flex; align-items: flex-start; gap: 8px; color: var(--ink); font-size: .7rem; line-height: 1.35; }
@@ -3107,18 +3116,4 @@ form.catalog-search > .search-suggestions { display: none; pointer-events: none;
 @media (min-width: 720px) {
   .product-share__backdrop { place-items: center; padding: 20px; }
   .product-share { border: 2px solid var(--ink); border-radius: 22px; box-shadow: 9px 9px 0 var(--lime); }
-}
-
-/* Z-160: "combina com" — curadoria por SKU; o bloco só aparece com dois produtos vivos. */
-.pairs-with__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
-.pairs-with__card { min-width: 0; padding: 12px; background: var(--white); border: 1.5px solid var(--ink); border-radius: 17px; box-shadow: 4px 4px 0 #d4d0c4; }
-.pairs-with__image { display: block; aspect-ratio: 1 / 1; overflow: hidden; background: linear-gradient(145deg, #f8f7f2 0%, #eeece5 100%); border-bottom: 1.5px solid var(--ink); border-radius: 12px; }
-.pairs-with__image img { width: 100%; height: 100%; object-fit: contain; padding: 14px; mix-blend-mode: multiply; }
-.pairs-with__sku { margin: 10px 0 4px; color: var(--muted); font-size: .63rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
-.pairs-with__name { display: -webkit-box; overflow: hidden; font-family: var(--font-display); font-size: 1.02rem; letter-spacing: -.02em; line-height: 1.15; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-@media (min-width: 720px) {
-  .pairs-with__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-}
-@media (min-width: 1080px) {
-  .pairs-with__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
