@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "72064a78657c304eca69b2fd40ab4a289d24574b",
+  "commit": "060b459781b437a09009e53aca95c8b5317c9da4",
   "branch": "main",
-  "data_commit": "2026-12-15T02:29:24Z",
+  "data_commit": "2026-12-15T03:50:22Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "060b459",
+    "data": "2026-12-15",
+    "assunto": "feat(z255): secao vazia de revistas sugere o proximo passo (#676)"
+   },
    {
     "sha": "72064a7",
     "data": "2026-12-15",
@@ -126,18 +131,13 @@
     "sha": "d5338e5",
     "data": "2026-12-13",
     "assunto": "feat: cadeia Z-060..Z-069 (catalogo continuo, intencao, vazio, feed, curadoria, blurhash) (#598)"
-   },
-   {
-    "sha": "bbe7ded",
-    "data": "2026-12-13",
-    "assunto": "fix: raiz sai do artefato estático para a home ser servida pela função (#599)"
    }
   ],
   "arquivos_mudados_7d": 574,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 136
+    "mudancas": 137
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -192,14 +192,14 @@
     "mudancas": 28
    },
    {
-    "pasta": "package.json",
+    "pasta": "docs/execucao/PLANO_Z_PROGRESSO.md",
     "mudancas": 28
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 136
+    "mudancas": 137
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
@@ -226,15 +226,15 @@
     "mudancas": 28
    },
    {
+    "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
+    "mudancas": 28
+   },
+   {
     "arquivo": "package.json",
     "mudancas": 28
    },
    {
     "arquivo": "docs/DATABASE_DICTIONARY.md",
-    "mudancas": 27
-   },
-   {
-    "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
     "mudancas": 27
    },
    {
@@ -320,7 +320,7 @@
  "contagens": {
   "arquivos_total": 1521,
   "arquivos_codigo": 804,
-  "linhas_codigo": 116114,
+  "linhas_codigo": 116124,
   "rotas": 50,
   "rotas_http_backend": 19,
   "vistas_por_id": 0,
@@ -876,7 +876,7 @@
   },
   "src/components": {
    "arquivos": 130,
-   "linhas": 13287
+   "linhas": 13297
   },
   "src/context": {
    "arquivos": 13,

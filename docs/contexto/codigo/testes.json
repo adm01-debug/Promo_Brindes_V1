@@ -414,7 +414,7 @@
   {
    "arquivo": "src/components/account/MyMagazines.test.tsx",
    "tipo": "unit",
-   "linhas": 219,
+   "linhas": 224,
    "testa": [
     "src/components/account/MyMagazines.tsx",
     "src/context/BrandKitContext.tsx",

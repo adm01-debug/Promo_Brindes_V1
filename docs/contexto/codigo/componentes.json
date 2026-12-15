@@ -26,7 +26,7 @@
     "MyMagazines"
    ],
    "export_default": null,
-   "linhas": 346,
+   "linhas": 351,
    "dominio": "components/account",
    "hooks_locais": [
     "useBrandKit",

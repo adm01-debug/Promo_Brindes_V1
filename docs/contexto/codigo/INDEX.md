@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `72064a78657c304eca69b2fd40ab4a289d24574b` (2026-12-15T02:29:24Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `060b459781b437a09009e53aca95c8b5317c9da4` (2026-12-15T03:50:22Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1521 |
 | arquivos_codigo | 804 |
-| linhas_codigo | 116114 |
+| linhas_codigo | 116124 |
 | rotas | 50 |
 | rotas_http_backend | 19 |
 | vistas_por_id | 0 |
@@ -194,16 +194,16 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (136)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (137)
 - scripts/check-performance-budget.mjs (49)
 - e2e/smoke.spec.ts (48)
 - src/styles.css (43)
 - tests/check-performance-budget.node.mjs (38)
 - src/pages/QuotePage.tsx (34)
 - docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (28)
+- docs/execucao/PLANO_Z_PROGRESSO.md (28)
 - package.json (28)
 - docs/DATABASE_DICTIONARY.md (27)
-- docs/execucao/PLANO_Z_PROGRESSO.md (27)
 - analise-prs/funcionalidades.csv (24)
 - src/components/QuoteDrawer.tsx (24)
 - docs/inventario-afirmacoes/afirmacoes.json (23)
@@ -392,7 +392,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/GRAPHIFY_0994_EVALUATION_20261027.md` — Avaliação isolada do Graphify 0.9.94 — 27/10/2026 (21 linhas)
 - `docs/GRAPHIFY_IMPLEMENTATION_20260911.md` — Execução da integração Graphify — 11/09/2026 (32 linhas)
 - `docs/GUIA_DE_VOZ.md` — Guia de voz da Promo Brindes (74 linhas)
-- `docs/INDICE_EXECUCAO_PLANOS_20261122.md` — Índice de execução dos planos de 22/11/2026 (549 linhas)
+- `docs/INDICE_EXECUCAO_PLANOS_20261122.md` — Índice de execução dos planos de 22/11/2026 (550 linhas)
 - `docs/LUKKA_BENCHMARK_PLANO_50_ETAPAS_20260909.md` — Promo Brindes: análise da Lukka e plano de melhorias em 50 etapas (335 linhas)
 - `docs/MATRIZ_INDEX.md` — Índice de planos e aceites (79 linhas)
 - `docs/MATRIZ_RISCO_CAMADA_TESTE.md` — Matriz risco → camada de teste — 18/11/2026, revista em 01/12/2026 (65 linhas)
@@ -448,6 +448,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-15 `060b459` feat(z255): secao vazia de revistas sugere o proximo passo (#676)
 - 2026-12-15 `72064a7` test(z093): adulterar o primeiro caractere da assinatura, nao o ultimo (#670)
 - 2026-12-15 `7171336` fix(z197)+feat(z195)+test(z198): revista com acento legivel, atalho Ver como revista e teto de LCP na capa (#664)
 - 2026-12-14 `c1635a2` feat(z-194): logo do link so com consentimento explicito do titular (#659)
@@ -462,7 +463,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-14 `6bbde94` chore(auditoria): remove aviso de conexao duplicado e registra varredura de orfaos (#638)
 - 2026-12-13 `7bd760f` docs(auditoria): reavalia as 128 PRs fechadas e corrige o progresso do plano Z (#625)
 - 2026-12-13 `546962a` feat(feed): curadoria dos 40 SKUs na frente do feed (Z-066) (#624)
-- 2026-12-13 `3773a76` docs(ci): registra que a protecao da main esta com strict desligado (#612)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
