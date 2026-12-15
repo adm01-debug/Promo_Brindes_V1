@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "e3a8bb8452037fa2e40a53a5b7d41ea76d7d14e6",
+  "sha": "c1635a2c2e9e9c1177da0f9c9ca171e90c91ed7c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-14 21:06 UTC",
-  "files_total": 1321,
-  "code_files": 953,
-  "code_lines": 142908,
+  "generated_at": "2026-12-14 23:54 UTC",
+  "files_total": 1330,
+  "code_files": 962,
+  "code_lines": 144033,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "41dd5b5c7ccd9721",
+ "facts_hash": "c18028cf071de61b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -365,9 +365,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 470,
-   ".tsx": 219,
-   ".sql": 158,
+   ".ts": 472,
+   ".tsx": 222,
+   ".sql": 162,
    ".mjs": 97,
    ".py": 8,
    ".js": 1
@@ -1427,12 +1427,27 @@
       "fk": "",
       "generated": "",
       "src": "site-supabase/supabase/migrations/20260911170000_add_revocable_shared_selections.sql"
+     },
+     {
+      "name": "logo_consent_at",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261214161000_add_logo_consent_to_shared_selection.sql"
+     },
+     {
+      "name": "branding",
+      "type": "jsonb",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261214183000_add_branding_to_shared_selection.sql"
      }
     ],
     "constraints": [
      "check (expires_at > created_at)",
      "check (expires_at <= created_at + interval '31 days')",
-     "constraint shared_selections_items_count_check check ( jsonb_typeof(items) = 'array' and jsonb_array_length(items) between 1 and 50 )"
+     "constraint shared_selections_items_count_check check ( jsonb_typeof(items) = 'array' and jsonb_array_length(items) between 1 and 50 )",
+     "constraint shared_selections_branding_shape check (branding is null or (pg_catalog.jsonb_typeof(branding) = 'object' and pg_catalog.pg_column_size(branding) <= 2048))"
     ],
     "src": "site-supabase/supabase/migrations/20260911170000_add_revocable_shared_selections.sql",
     "comment": "Link de seleção compartilhada, opaco e revogável. Expira sozinho em até 30 dias (coluna expires_at) ou antes, se revogado.",
@@ -3150,36 +3165,14 @@
     "raises": [],
     "tables": []
    },
-   "create_site_shared_selection": {
-    "args": "p_items jsonb, p_management_token_hash text, p_identifier_hash text",
-    "returns": "jsonb",
-    "lang": "plpgsql",
-    "src": "site-supabase/supabase/migrations/20260922210000_close_selection_and_asset_integrity_gaps.sql",
-    "security_definer": false,
-    "search_path": true,
-    "body": "declare v_clean_items jsonb; v_token uuid; v_count integer; begin if coalesce(p_management_token_hash, '') !~ '^[0-9a-f]{64}$' or coalesce(p_identifier_hash, '') !~ '^[0-9a-f]{64}$' then raise exception using errcode = '22023', message = 'invalid_shared_selection_payload'; end if; begin v_clean_items := site_private.normalize_selection_references(p_items); exception when sqlstate '22023' then if sqlerrm = 'duplicate_selection_reference' then raise exception using errcode = '22023', message = 'duplicate_shared_selection_item'; elsif sqlerrm = 'invalid_kit_reference_set' then raise exception using errcode = '22023', message = 'invalid_kit_reference_set'; end if; raise exception using errcode = …",
-    "raises": [
-     "invalid_shared_selection_payload",
-     "duplicate_shared_selection_item",
-     "invalid_kit_reference_set",
-     "invalid_shared_selection_item",
-     "shared_selection_rate_limit_exceeded"
-    ],
-    "tables": [
-     "set",
-     "site_private",
-     "v_count",
-     "v_token"
-    ]
-   },
    "get_site_shared_selection": {
     "args": "p_token uuid, p_identifier_hash text",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "site-supabase/supabase/migrations/20260922210000_close_selection_and_asset_integrity_gaps.sql",
+    "src": "site-supabase/supabase/migrations/20261214183000_add_branding_to_shared_selection.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "declare v_result jsonb; begin perform site_private.consume_shared_selection_action_limit(p_identifier_hash, 120); select pg_catalog.jsonb_build_object('items', selection.items, 'expiresAt', selection.expires_at) into v_result from site_private.shared_selections selection where selection.token = p_token and selection.revoked_at is null and selection.expires_at > now(); return v_result; end;",
+    "body": "declare v_result jsonb; begin perform site_private.consume_shared_selection_action_limit(p_identifier_hash, 120); select pg_catalog.jsonb_build_object( 'items', selection.items, 'expiresAt', selection.expires_at, 'branding', selection.branding ) into v_result from site_private.shared_selections selection where selection.token = p_token and selection.revoked_at is null and selection.expires_at > now(); return v_result; end;",
     "raises": [],
     "tables": [
      "site_private",
@@ -5007,6 +5000,34 @@
      "site_private",
      "v_removidas"
     ]
+   },
+   "shared_selection_branding_is_valid": {
+    "args": "p_branding jsonb",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "site-supabase/supabase/migrations/20261214161000_add_logo_consent_to_shared_selection.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "select jsonb_typeof(p_branding) = 'object' and not exists ( select 1 from jsonb_object_keys(p_branding) as chave where chave not in ('marca', 'paleta', 'principal', 'secundaria', 'logo') ) and coalesce( jsonb_typeof(p_branding -> 'logo') is null or jsonb_typeof(p_branding -> 'logo') = 'null' or (jsonb_typeof(p_branding -> 'logo') = 'string' and (p_branding ->> 'logo') ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'), true) and site_private.magazine_branding_is_valid(p_branding - 'logo');",
+    "raises": [],
+    "tables": [
+     "jsonb_object_keys"
+    ]
+   },
+   "get_site_shared_selection_logo": {
+    "args": "p_token uuid, p_identifier_hash text",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "site-supabase/supabase/migrations/20261214161000_add_logo_consent_to_shared_selection.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "declare v_logo uuid; v_bucket text; v_path text; begin perform site_private.consume_shared_selection_action_limit(p_identifier_hash, 180); select nullif(selection.branding ->> 'logo', '')::uuid into v_logo from site_private.shared_selections selection where selection.token = p_token and selection.revoked_at is null and selection.expires_at > now() and selection.logo_consent_at is not null; if v_logo is null then return null; end if; select asset.storage_bucket, asset.storage_path into v_bucket, v_path from site_private.customer_briefing_assets asset join site_private.customer_brand_kits kit on kit.logo_asset_id = asset.id and kit.owner_id = asset.customer_user_id and kit.consent_at is not nu …",
+    "raises": [],
+    "tables": [
+     "site_private",
+     "v_bucket",
+     "v_logo"
+    ]
    }
   },
   "enums": {},
@@ -5537,7 +5558,9 @@
    "site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql",
    "site-supabase/supabase/migrations/20261212150000_bump_privacy_notice_brand_studio.sql",
    "site-supabase/supabase/migrations/20261214033000_add_brand_kit_account_rpcs.sql",
-   "site-supabase/supabase/migrations/20261214070000_add_account_magazine_rpcs.sql"
+   "site-supabase/supabase/migrations/20261214070000_add_account_magazine_rpcs.sql",
+   "site-supabase/supabase/migrations/20261214161000_add_logo_consent_to_shared_selection.sql",
+   "site-supabase/supabase/migrations/20261214183000_add_branding_to_shared_selection.sql"
   ],
   "rls": {
    "site_private.quote_requests": "forced",
@@ -9118,6 +9141,78 @@
     "objkind": "function",
     "roles": "authenticated",
     "src": "site-supabase/supabase/migrations/20261214070000_add_account_magazine_rpcs.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "site_private.shared_selection_branding_is_valid",
+    "objkind": "function",
+    "roles": "public, anon, authenticated, service_role, site_api",
+    "src": "site-supabase/supabase/migrations/20261214161000_add_logo_consent_to_shared_selection.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "site_private.normalize_shared_selection_branding",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261214161000_add_logo_consent_to_shared_selection.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "site_private.normalize_shared_selection_branding",
+    "objkind": "function",
+    "roles": "site_api, service_role",
+    "src": "site-supabase/supabase/migrations/20261214161000_add_logo_consent_to_shared_selection.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "create_site_shared_selection",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261214161000_add_logo_consent_to_shared_selection.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "create_site_shared_selection",
+    "objkind": "function",
+    "roles": "site_api, service_role",
+    "src": "site-supabase/supabase/migrations/20261214161000_add_logo_consent_to_shared_selection.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_site_shared_selection_logo",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261214161000_add_logo_consent_to_shared_selection.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_site_shared_selection_logo",
+    "objkind": "function",
+    "roles": "site_api, service_role",
+    "src": "site-supabase/supabase/migrations/20261214161000_add_logo_consent_to_shared_selection.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_site_shared_selection",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261214183000_add_branding_to_shared_selection.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_site_shared_selection",
+    "objkind": "function",
+    "roles": "site_api, service_role",
+    "src": "site-supabase/supabase/migrations/20261214183000_add_branding_to_shared_selection.sql"
    }
   ],
   "raises": [
@@ -9254,31 +9349,6 @@
    {
     "function": "enforce_valid_kit_reference_set",
     "msg": "invalid_kit_reference_set",
-    "src": "site-supabase/supabase/migrations/20260922210000_close_selection_and_asset_integrity_gaps.sql"
-   },
-   {
-    "function": "create_site_shared_selection",
-    "msg": "invalid_shared_selection_payload",
-    "src": "site-supabase/supabase/migrations/20260922210000_close_selection_and_asset_integrity_gaps.sql"
-   },
-   {
-    "function": "create_site_shared_selection",
-    "msg": "duplicate_shared_selection_item",
-    "src": "site-supabase/supabase/migrations/20260922210000_close_selection_and_asset_integrity_gaps.sql"
-   },
-   {
-    "function": "create_site_shared_selection",
-    "msg": "invalid_kit_reference_set",
-    "src": "site-supabase/supabase/migrations/20260922210000_close_selection_and_asset_integrity_gaps.sql"
-   },
-   {
-    "function": "create_site_shared_selection",
-    "msg": "invalid_shared_selection_item",
-    "src": "site-supabase/supabase/migrations/20260922210000_close_selection_and_asset_integrity_gaps.sql"
-   },
-   {
-    "function": "create_site_shared_selection",
-    "msg": "shared_selection_rate_limit_exceeded",
     "src": "site-supabase/supabase/migrations/20260922210000_close_selection_and_asset_integrity_gaps.sql"
    },
    {
@@ -9963,7 +10033,8 @@
    "table:site_private.customer_magazines": "Revista digital gerada pelo titular. Limite 20/conta. ",
    "table:site_private.customer_mockups": "Mockup \"ver com minha marca\" salvo. Limite 50/conta. ",
    "table:site_private.site_rate_limits": "Contadores de uso por chave e janela deslizante. ",
-   "table:site_private.customer_moments": "Datas da empresa salvas pelo titular. Limite 50/conta. "
+   "table:site_private.customer_moments": "Datas da empresa salvas pelo titular. Limite 50/conta. ",
+   "column:site_private.shared_selections.logo_consent_at": "Z-194: instante em que quem compartilhou declarou ter direito de usar o logo na revista publica. Sem este registro o logo nao e exibido."
   },
   "types_file": "",
   "transitions": [
@@ -10368,7 +10439,7 @@
      "withdraw_my_quote_contact_consent",
      "withdraw_my_whatsapp_consent"
     ],
-    "deps_count": 47
+    "deps_count": 49
    },
    {
     "path": "",
@@ -10894,7 +10965,7 @@
      "withdraw_my_quote_contact_consent",
      "withdraw_my_whatsapp_consent"
     ],
-    "deps_count": 53
+    "deps_count": 55
    },
    {
     "path": "/minha-conta/orcamentos/:id",
@@ -11393,7 +11464,7 @@
     "file": ".github/workflows/stale-branches.yml"
    }
   ],
-  "components_count": 137,
+  "components_count": 140,
   "hooks": [
    {
     "name": "useFeedPosition",
@@ -11678,7 +11749,7 @@
   {
    "module": "api",
    "files": 55,
-   "lines": 7137,
+   "lines": 7260,
    "tables": [],
    "exports": [
     "briefing-assets.ts: REQUEST_TIMEOUT_MS, handler, async",
@@ -11925,7 +11996,7 @@
   {
    "module": "scripts",
    "files": 59,
-   "lines": 25815,
+   "lines": 25822,
    "tables": [
     "a",
     "contacts",
@@ -12100,7 +12171,7 @@
   {
    "module": "shared",
    "files": 27,
-   "lines": 3431,
+   "lines": 3451,
    "tables": [],
    "exports": [
     "businessHours.ts: BUSINESS_OPEN_HOUR, BUSINESS_CLOSE_HOUR, BUSINESS_TIME_ZONE, isBusinessDay, businessMinutesElapsed, businessHoursElapsed",
@@ -12171,8 +12242,8 @@
   },
   {
    "module": "site-supabase",
-   "files": 150,
-   "lines": 27291,
+   "files": 154,
+   "lines": 27675,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -12297,8 +12368,8 @@
   },
   {
    "module": "src/components",
-   "files": 127,
-   "lines": 13135,
+   "files": 130,
+   "lines": 13286,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -12495,8 +12566,8 @@
   },
   {
    "module": "src/lib",
-   "files": 238,
-   "lines": 22919,
+   "files": 240,
+   "lines": 23122,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, OverlayCloseVia, LoadSurface, LoadFailureReason",
@@ -12651,7 +12722,7 @@
   {
    "module": "src/pages",
    "files": 63,
-   "lines": 11508,
+   "lines": 11522,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -12802,7 +12873,7 @@
   {
    "module": "tests",
    "files": 153,
-   "lines": 21383,
+   "lines": 21606,
    "tables": [
     "constructor",
     "quote_requests",
@@ -17702,6 +17773,11 @@
     "rule": "constraint shared_selections_items_count_check check ( jsonb_typeof(items) = 'array' and jsonb_array_length(items) between 1 and 50 )"
    },
    {
+    "table": "site_private.shared_selections",
+    "column": "(tabela)",
+    "rule": "constraint shared_selections_branding_shape check (branding is null or (pg_catalog.jsonb_typeof(branding) = 'object' and pg_catalog.pg_column_size(branding) <= 2048))"
+   },
+   {
     "table": "site_private.shared_selection_rate_limits",
     "column": "identifier_hash",
     "rule": "PK; CHECK identifier_hash ~ '^[0-9a-f]{64}$'"
@@ -18682,6 +18758,16 @@
     "file": "api/_lib/sharedSelections.ts",
     "name": "MAX_SHARED_SELECTION_ITEMS",
     "value": "50"
+   },
+   {
+    "file": "api/_lib/sharedSelections.ts",
+    "name": "MAX_BRANDING_BYTES",
+    "value": "2048"
+   },
+   {
+    "file": "api/_lib/sharedSelections.ts",
+    "name": "LOGO_BUCKET",
+    "value": "'customer-briefing-assets'"
    },
    {
     "file": "api/_lib/sharedSelections.ts",
@@ -20911,6 +20997,12 @@
     "body": "return components.reduce((total, component) => total + quantity * component.unitsPerKit, 0);"
    },
    {
+    "file": "src/lib/magazineLogo.ts",
+    "name": "canConsentLogo",
+    "params": "logoAssetId: string | null | undefined",
+    "body": "return Boolean(logoAssetId);"
+   },
+   {
     "file": "src/lib/productShareCard.ts",
     "name": "roundRect",
     "params": "ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number",
@@ -21303,6 +21395,18 @@
    {
     "file": "site-supabase/supabase/migrations/20261214070000_add_account_magazine_rpcs.sql",
     "line": "if not public.check_site_rate_limit('magazine-save:' || v_user_id::text, interval '1 hour', 30) then"
+   },
+   {
+    "file": "site-supabase/supabase/migrations/20261214161000_add_logo_consent_to_shared_selection.sql",
+    "line": "return pg_catalog.jsonb_build_object('token', v_token, 'expiresAt', now() + interval '30 days');"
+   },
+   {
+    "file": "site-supabase/supabase/migrations/20261214161000_add_logo_consent_to_shared_selection.sql",
+    "line": "set request_count = case when bucket.window_started_at <= now() - interval '1 hour' then 1 else bucket.request_count + 1 end,"
+   },
+   {
+    "file": "site-supabase/supabase/migrations/20261214161000_add_logo_consent_to_shared_selection.sql",
+    "line": "window_started_at = case when bucket.window_started_at <= now() - interval '1 hour' then now() else bucket.window_started_at end,"
    },
    {
     "file": "src/components/feed/FeedShell.tsx",
@@ -27033,6 +27137,94 @@
     "name": "policy de Storage exige metadado real"
    },
    {
+    "file": "site-supabase/supabase/tests/database/shared_selection_branding.test.sql",
+    "name": "link compartilhado guarda a marca da revista"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/shared_selection_branding.test.sql",
+    "name": "criacao aceita a marca opcional"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/shared_selection_branding.test.sql",
+    "name": "anonimo nao cria link direto"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/shared_selection_branding.test.sql",
+    "name": "marca chega normalizada a quem abre o link"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/shared_selection_branding.test.sql",
+    "name": "cor principal acompanha a marca"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/shared_selection_branding.test.sql",
+    "name": "chave fora do contrato da marca e recusada"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/shared_selection_branding.test.sql",
+    "name": "link sem marca continua aceito"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/shared_selection_logo_consent.test.sql",
+    "name": "link guarda quando o uso do logo foi consentido"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/shared_selection_logo_consent.test.sql",
+    "name": "criacao aceita o consentimento do logo"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/shared_selection_logo_consent.test.sql",
+    "name": "leitura do logo tem RPC propria"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/shared_selection_logo_consent.test.sql",
+    "name": "site_api consulta o logo autorizado"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/shared_selection_logo_consent.test.sql",
+    "name": "anonimo nao consulta o logo direto"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/shared_selection_logo_consent.test.sql",
+    "name": "sem consentimento o logo nao viaja no link"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/shared_selection_logo_consent.test.sql",
+    "name": "sem consentimento o instante do uso nao fica registrado"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/shared_selection_logo_consent.test.sql",
+    "name": "com consentimento o logo acompanha a marca"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/shared_selection_logo_consent.test.sql",
+    "name": "com consentimento o instante do uso fica registrado"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/shared_selection_logo_consent.test.sql",
+    "name": "normalizacao descarta o logo sem consentimento"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/shared_selection_logo_consent.test.sql",
+    "name": "normalizacao mantem o logo com consentimento"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/shared_selection_logo_consent.test.sql",
+    "name": "sem consentimento o arquivo do logo nao e exposto"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/shared_selection_logo_consent.test.sql",
+    "name": "sem arquivo do titular o logo nao e exposto"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/shared_selection_logo_consent.test.sql",
+    "name": "arquivo do titular com consentimento ativo e entregue ao link"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/shared_selection_logo_consent.test.sql",
+    "name": "revogar o consentimento do kit tira o logo da revista"
+   },
+   {
     "file": "site-supabase/supabase/tests/database/shared_selection_priorities.test.sql",
     "name": "criar e ler preserva prioridade alternativa"
    },
@@ -29057,6 +29249,22 @@
     "name": "teclado usa a mesma decisão do gesto"
    },
    {
+    "file": "src/components/magazine/LogoConsentField.test.tsx",
+    "name": "LogoConsentField (Z-194)"
+   },
+   {
+    "file": "src/components/magazine/LogoConsentField.test.tsx",
+    "name": "nasce desmarcado e declara onde o logo fica e como tirá-lo depois"
+   },
+   {
+    "file": "src/components/magazine/LogoConsentField.test.tsx",
+    "name": "devolve o consentimento marcado e o retirado"
+   },
+   {
+    "file": "src/components/magazine/LogoConsentField.test.tsx",
+    "name": "usa o nome da marca quando a conta informa um"
+   },
+   {
     "file": "src/components/magazine/MagazineItemTuning.test.tsx",
     "name": "MagazineItemTuning"
    },
@@ -29103,6 +29311,18 @@
    {
     "file": "src/components/magazine/MagazineModelPreview.test.tsx",
     "name": "segue funcionando com a sele\\u00e7\\u00e3o vazia"
+   },
+   {
+    "file": "src/components/magazine/MagazineSheet.logo.test.tsx",
+    "name": "MagazineSheet — logo do titular na capa (Z-194)"
+   },
+   {
+    "file": "src/components/magazine/MagazineSheet.logo.test.tsx",
+    "name": "mostra o logo autorizado em vez de só nome e cores"
+   },
+   {
+    "file": "src/components/magazine/MagazineSheet.logo.test.tsx",
+    "name": "a capa sai sem logo quando o link não autoriza o uso"
    },
    {
     "file": "src/components/magazine/MagazineSheet.test.tsx",
@@ -31397,6 +31617,26 @@
     "name": "aplica a ordem guardada sobre a lista atual"
    },
    {
+    "file": "src/lib/magazineLogo.test.ts",
+    "name": "logo do titular no link (Z-194)"
+   },
+   {
+    "file": "src/lib/magazineLogo.test.ts",
+    "name": "mantém a marca sem o logo enquanto o consentimento não é marcado"
+   },
+   {
+    "file": "src/lib/magazineLogo.test.ts",
+    "name": "não inventa marca quando a conta não tem nada aplicado"
+   },
+   {
+    "file": "src/lib/magazineLogo.test.ts",
+    "name": "com consentimento e sem logo guardado mantém apenas as cores da conta"
+   },
+   {
+    "file": "src/lib/magazineLogo.test.ts",
+    "name": "só oferece o consentimento quando existe logo guardado na conta"
+   },
+   {
     "file": "src/lib/magazinePages.test.ts",
     "name": "paginateMagazine (Z-187/Z-189, G07)"
    },
@@ -32303,6 +32543,10 @@
    {
     "file": "src/lib/sharedSelection.test.ts",
     "name": "usa token opaco persistente e conserva a chave de revogação somente no dispositivo criador"
+   },
+   {
+    "file": "src/lib/sharedSelection.test.ts",
+    "name": "envia o logo apenas com consentimento e descarta logo fora do caminho assinado"
    },
    {
     "file": "src/lib/sharedSelection.test.ts",
@@ -37830,6 +38074,14 @@
    },
    {
     "file": "tests/api/shared-selections.test.ts",
+    "name": "leva a marca da conta no link e devolve na leitura"
+   },
+   {
+    "file": "tests/api/shared-selections.test.ts",
+    "name": "marca invalida nao impede o link nem aparece na leitura"
+   },
+   {
+    "file": "tests/api/shared-selections.test.ts",
     "name": "recusa %s antes de consultar o banco"
    },
    {
@@ -37858,6 +38110,14 @@
    },
    {
     "file": "tests/api/shared-selections.test.ts",
+    "name": "leva a marca da conta no link e devolve na leitura"
+   },
+   {
+    "file": "tests/api/shared-selections.test.ts",
+    "name": "marca invalida nao impede o link nem aparece na leitura"
+   },
+   {
+    "file": "tests/api/shared-selections.test.ts",
     "name": "recusa %s com 422 sem coerção nem consulta ao banco (E-008)"
    },
    {
@@ -37867,6 +38127,30 @@
    {
     "file": "tests/api/shared-selections.test.ts",
     "name": "corpo lista responde 400 de forma e falha de rede responde 503 sem vazar detalhe (E-029)"
+   },
+   {
+    "file": "tests/api/shared-selections.test.ts",
+    "name": "logo do titular no link de revista (Z-194)"
+   },
+   {
+    "file": "tests/api/shared-selections.test.ts",
+    "name": "envia o consentimento junto da marca quando a pessoa marca a caixa"
+   },
+   {
+    "file": "tests/api/shared-selections.test.ts",
+    "name": "sem a caixa marcada, ou com valor que nao e booleano, o consentimento vai falso"
+   },
+   {
+    "file": "tests/api/shared-selections.test.ts",
+    "name": "devolve o logo autorizado como URL assinada curta do proprio servico"
+   },
+   {
+    "file": "tests/api/shared-selections.test.ts",
+    "name": "recusa arquivo fora do bucket ou caminho suspeito sem pedir assinatura"
+   },
+   {
+    "file": "tests/api/shared-selections.test.ts",
+    "name": "falha fechado quando a assinatura do storage nao responde"
    },
    {
     "file": "tests/api/site-origin.test.ts",
@@ -40490,36 +40774,14 @@
     "raises": [],
     "tables": []
    },
-   "create_site_shared_selection": {
-    "args": "p_items jsonb, p_management_token_hash text, p_identifier_hash text",
-    "returns": "jsonb",
-    "lang": "plpgsql",
-    "src": "site-supabase/supabase/migrations/20260922210000_close_selection_and_asset_integrity_gaps.sql",
-    "security_definer": false,
-    "search_path": true,
-    "body": "declare v_clean_items jsonb; v_token uuid; v_count integer; begin if coalesce(p_management_token_hash, '') !~ '^[0-9a-f]{64}$' or coalesce(p_identifier_hash, '') !~ '^[0-9a-f]{64}$' then raise exception using errcode = '22023', message = 'invalid_shared_selection_payload'; end if; begin v_clean_items := site_private.normalize_selection_references(p_items); exception when sqlstate '22023' then if sqlerrm = 'duplicate_selection_reference' then raise exception using errcode = '22023', message = 'duplicate_shared_selection_item'; elsif sqlerrm = 'invalid_kit_reference_set' then raise exception using errcode = '22023', message = 'invalid_kit_reference_set'; end if; raise exception using errcode = …",
-    "raises": [
-     "invalid_shared_selection_payload",
-     "duplicate_shared_selection_item",
-     "invalid_kit_reference_set",
-     "invalid_shared_selection_item",
-     "shared_selection_rate_limit_exceeded"
-    ],
-    "tables": [
-     "set",
-     "site_private",
-     "v_count",
-     "v_token"
-    ]
-   },
    "get_site_shared_selection": {
     "args": "p_token uuid, p_identifier_hash text",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "site-supabase/supabase/migrations/20260922210000_close_selection_and_asset_integrity_gaps.sql",
+    "src": "site-supabase/supabase/migrations/20261214183000_add_branding_to_shared_selection.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "declare v_result jsonb; begin perform site_private.consume_shared_selection_action_limit(p_identifier_hash, 120); select pg_catalog.jsonb_build_object('items', selection.items, 'expiresAt', selection.expires_at) into v_result from site_private.shared_selections selection where selection.token = p_token and selection.revoked_at is null and selection.expires_at > now(); return v_result; end;",
+    "body": "declare v_result jsonb; begin perform site_private.consume_shared_selection_action_limit(p_identifier_hash, 120); select pg_catalog.jsonb_build_object( 'items', selection.items, 'expiresAt', selection.expires_at, 'branding', selection.branding ) into v_result from site_private.shared_selections selection where selection.token = p_token and selection.revoked_at is null and selection.expires_at > now(); return v_result; end;",
     "raises": [],
     "tables": [
      "site_private",
@@ -42347,6 +42609,34 @@
      "site_private",
      "v_removidas"
     ]
+   },
+   "shared_selection_branding_is_valid": {
+    "args": "p_branding jsonb",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "site-supabase/supabase/migrations/20261214161000_add_logo_consent_to_shared_selection.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "select jsonb_typeof(p_branding) = 'object' and not exists ( select 1 from jsonb_object_keys(p_branding) as chave where chave not in ('marca', 'paleta', 'principal', 'secundaria', 'logo') ) and coalesce( jsonb_typeof(p_branding -> 'logo') is null or jsonb_typeof(p_branding -> 'logo') = 'null' or (jsonb_typeof(p_branding -> 'logo') = 'string' and (p_branding ->> 'logo') ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'), true) and site_private.magazine_branding_is_valid(p_branding - 'logo');",
+    "raises": [],
+    "tables": [
+     "jsonb_object_keys"
+    ]
+   },
+   "get_site_shared_selection_logo": {
+    "args": "p_token uuid, p_identifier_hash text",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "site-supabase/supabase/migrations/20261214161000_add_logo_consent_to_shared_selection.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "declare v_logo uuid; v_bucket text; v_path text; begin perform site_private.consume_shared_selection_action_limit(p_identifier_hash, 180); select nullif(selection.branding ->> 'logo', '')::uuid into v_logo from site_private.shared_selections selection where selection.token = p_token and selection.revoked_at is null and selection.expires_at > now() and selection.logo_consent_at is not null; if v_logo is null then return null; end if; select asset.storage_bucket, asset.storage_path into v_bucket, v_path from site_private.customer_briefing_assets asset join site_private.customer_brand_kits kit on kit.logo_asset_id = asset.id and kit.owner_id = asset.customer_user_id and kit.consent_at is not nu …",
+    "raises": [],
+    "tables": [
+     "site_private",
+     "v_bucket",
+     "v_logo"
+    ]
    }
   },
   "db_enums": {},
@@ -42484,31 +42774,6 @@
    {
     "function": "enforce_valid_kit_reference_set",
     "msg": "invalid_kit_reference_set",
-    "src": "site-supabase/supabase/migrations/20260922210000_close_selection_and_asset_integrity_gaps.sql"
-   },
-   {
-    "function": "create_site_shared_selection",
-    "msg": "invalid_shared_selection_payload",
-    "src": "site-supabase/supabase/migrations/20260922210000_close_selection_and_asset_integrity_gaps.sql"
-   },
-   {
-    "function": "create_site_shared_selection",
-    "msg": "duplicate_shared_selection_item",
-    "src": "site-supabase/supabase/migrations/20260922210000_close_selection_and_asset_integrity_gaps.sql"
-   },
-   {
-    "function": "create_site_shared_selection",
-    "msg": "invalid_kit_reference_set",
-    "src": "site-supabase/supabase/migrations/20260922210000_close_selection_and_asset_integrity_gaps.sql"
-   },
-   {
-    "function": "create_site_shared_selection",
-    "msg": "invalid_shared_selection_item",
-    "src": "site-supabase/supabase/migrations/20260922210000_close_selection_and_asset_integrity_gaps.sql"
-   },
-   {
-    "function": "create_site_shared_selection",
-    "msg": "shared_selection_rate_limit_exceeded",
     "src": "site-supabase/supabase/migrations/20260922210000_close_selection_and_asset_integrity_gaps.sql"
    },
    {
@@ -47808,6 +48073,78 @@
     "objkind": "function",
     "roles": "authenticated",
     "src": "site-supabase/supabase/migrations/20261214070000_add_account_magazine_rpcs.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "site_private.shared_selection_branding_is_valid",
+    "objkind": "function",
+    "roles": "public, anon, authenticated, service_role, site_api",
+    "src": "site-supabase/supabase/migrations/20261214161000_add_logo_consent_to_shared_selection.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "site_private.normalize_shared_selection_branding",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261214161000_add_logo_consent_to_shared_selection.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "site_private.normalize_shared_selection_branding",
+    "objkind": "function",
+    "roles": "site_api, service_role",
+    "src": "site-supabase/supabase/migrations/20261214161000_add_logo_consent_to_shared_selection.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "create_site_shared_selection",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261214161000_add_logo_consent_to_shared_selection.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "create_site_shared_selection",
+    "objkind": "function",
+    "roles": "site_api, service_role",
+    "src": "site-supabase/supabase/migrations/20261214161000_add_logo_consent_to_shared_selection.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_site_shared_selection_logo",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261214161000_add_logo_consent_to_shared_selection.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_site_shared_selection_logo",
+    "objkind": "function",
+    "roles": "site_api, service_role",
+    "src": "site-supabase/supabase/migrations/20261214161000_add_logo_consent_to_shared_selection.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_site_shared_selection",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261214183000_add_branding_to_shared_selection.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_site_shared_selection",
+    "objkind": "function",
+    "roles": "site_api, service_role",
+    "src": "site-supabase/supabase/migrations/20261214183000_add_branding_to_shared_selection.sql"
    }
   ],
   "guards": [],
@@ -49413,10 +49750,13 @@
   },
   "api/_lib/sharedSelections.ts": {
    "path": "api/_lib/sharedSelections.ts",
-   "lines": 180,
+   "lines": 303,
    "exports": [
     "const TIMEOUT_MS",
     "type SharedSelectionReference",
+    "type SharedSelectionBranding",
+    "function normalizeSharedSelectionBranding",
+    "function hasSharedSelectionLogo",
     "function normalizeSharedSelectionReferences",
     "function createSharedSelection",
     "function readSharedSelection",
@@ -49445,6 +49785,14 @@
     {
      "name": "MAX_SHARED_SELECTION_ITEMS",
      "value": "50"
+    },
+    {
+     "name": "MAX_BRANDING_BYTES",
+     "value": "2048"
+    },
+    {
+     "name": "LOGO_BUCKET",
+     "value": "'customer-briefing-assets'"
     },
     {
      "name": "MAGAZINE_OPEN_TIMEOUT_MS",
@@ -50740,7 +51088,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "path": "scripts/check-performance-budget.mjs",
-   "lines": 719,
+   "lines": 726,
    "env": [
     "PERFORMANCE_BUDGET_PROFILE"
    ],
@@ -53443,7 +53791,7 @@
   },
   "shared/site-database.types.ts": {
    "path": "shared/site-database.types.ts",
-   "lines": 1945,
+   "lines": 1965,
    "exports": [
     "type Json",
     "type Database",
@@ -54181,6 +54529,21 @@
    "temporal": [
     "if not public.check_site_rate_limit('magazine-save:' || v_user_id::text, interval '1 hour', 30) then"
    ],
+   "uses_service_role": true
+  },
+  "site-supabase/supabase/migrations/20261214161000_add_logo_consent_to_shared_selection.sql": {
+   "path": "site-supabase/supabase/migrations/20261214161000_add_logo_consent_to_shared_selection.sql",
+   "lines": 202,
+   "temporal": [
+    "return pg_catalog.jsonb_build_object('token', v_token, 'expiresAt', now() + interval '30 days');",
+    "set request_count = case when bucket.window_started_at <= now() - interval '1 hour' then 1 else bucket.request_count + 1 end,",
+    "window_started_at = case when bucket.window_started_at <= now() - interval '1 hour' then now() else bucket.window_started_at end,"
+   ],
+   "uses_service_role": true
+  },
+  "site-supabase/supabase/migrations/20261214183000_add_branding_to_shared_selection.sql": {
+   "path": "site-supabase/supabase/migrations/20261214183000_add_branding_to_shared_selection.sql",
+   "lines": 42,
    "uses_service_role": true
   },
   "site-supabase/supabase/tests/database/account_magazines.test.sql": {
@@ -55803,6 +56166,42 @@
     "policy de Storage exige metadado real"
    ]
   },
+  "site-supabase/supabase/tests/database/shared_selection_branding.test.sql": {
+   "path": "site-supabase/supabase/tests/database/shared_selection_branding.test.sql",
+   "lines": 38,
+   "is_test": true,
+   "tests": [
+    "link compartilhado guarda a marca da revista",
+    "criacao aceita a marca opcional",
+    "anonimo nao cria link direto",
+    "marca chega normalizada a quem abre o link",
+    "cor principal acompanha a marca",
+    "chave fora do contrato da marca e recusada",
+    "link sem marca continua aceito"
+   ]
+  },
+  "site-supabase/supabase/tests/database/shared_selection_logo_consent.test.sql": {
+   "path": "site-supabase/supabase/tests/database/shared_selection_logo_consent.test.sql",
+   "lines": 102,
+   "is_test": true,
+   "tests": [
+    "link guarda quando o uso do logo foi consentido",
+    "criacao aceita o consentimento do logo",
+    "leitura do logo tem RPC propria",
+    "site_api consulta o logo autorizado",
+    "anonimo nao consulta o logo direto",
+    "sem consentimento o logo nao viaja no link",
+    "sem consentimento o instante do uso nao fica registrado",
+    "com consentimento o logo acompanha a marca",
+    "com consentimento o instante do uso fica registrado",
+    "normalizacao descarta o logo sem consentimento",
+    "normalizacao mantem o logo com consentimento",
+    "sem consentimento o arquivo do logo nao e exposto",
+    "sem arquivo do titular o logo nao e exposto",
+    "arquivo do titular com consentimento ativo e entregue ao link",
+    "revogar o consentimento do kit tira o logo da revista"
+   ]
+  },
   "site-supabase/supabase/tests/database/shared_selection_priorities.test.sql": {
    "path": "site-supabase/supabase/tests/database/shared_selection_priorities.test.sql",
    "lines": 35,
@@ -57051,7 +57450,7 @@
   },
   "src/components/QuoteDrawer.tsx": {
    "path": "src/components/QuoteDrawer.tsx",
-   "lines": 481,
+   "lines": 496,
    "exports": [
     "function QuoteDrawer"
    ],
@@ -57341,7 +57740,7 @@
   },
   "src/components/account/MyMagazines.tsx": {
    "path": "src/components/account/MyMagazines.tsx",
-   "lines": 331,
+   "lines": 346,
    "exports": [
     "function MyMagazines"
    ],
@@ -57976,6 +58375,24 @@
     "/** Largura da carta em px, para o limiar de 35%. */"
    ]
   },
+  "src/components/magazine/LogoConsentField.test.tsx": {
+   "path": "src/components/magazine/LogoConsentField.test.tsx",
+   "lines": 27,
+   "is_test": true,
+   "tests": [
+    "LogoConsentField (Z-194)",
+    "nasce desmarcado e declara onde o logo fica e como tirá-lo depois",
+    "devolve o consentimento marcado e o retirado",
+    "usa o nome da marca quando a conta informa um"
+   ]
+  },
+  "src/components/magazine/LogoConsentField.tsx": {
+   "path": "src/components/magazine/LogoConsentField.tsx",
+   "lines": 37,
+   "exports": [
+    "function LogoConsentField"
+   ]
+  },
   "src/components/magazine/MagazineItemTuning.test.tsx": {
    "path": "src/components/magazine/MagazineItemTuning.test.tsx",
    "lines": 53,
@@ -58013,6 +58430,16 @@
    "path": "src/components/magazine/MagazineModelPreview.tsx",
    "lines": 75
   },
+  "src/components/magazine/MagazineSheet.logo.test.tsx": {
+   "path": "src/components/magazine/MagazineSheet.logo.test.tsx",
+   "lines": 47,
+   "is_test": true,
+   "tests": [
+    "MagazineSheet — logo do titular na capa (Z-194)",
+    "mostra o logo autorizado em vez de só nome e cores",
+    "a capa sai sem logo quando o link não autoriza o uso"
+   ]
+  },
   "src/components/magazine/MagazineSheet.test.tsx": {
    "path": "src/components/magazine/MagazineSheet.test.tsx",
    "lines": 80,
@@ -58028,7 +58455,7 @@
   },
   "src/components/magazine/MagazineSheet.tsx": {
    "path": "src/components/magazine/MagazineSheet.tsx",
-   "lines": 190,
+   "lines": 200,
    "exports": [
     "function MagazineSheet"
    ],
@@ -61413,6 +61840,33 @@
     "useMagazineItemTuning"
    ]
   },
+  "src/lib/magazineLogo.test.ts": {
+   "path": "src/lib/magazineLogo.test.ts",
+   "lines": 26,
+   "is_test": true,
+   "tests": [
+    "logo do titular no link (Z-194)",
+    "mantém a marca sem o logo enquanto o consentimento não é marcado",
+    "não inventa marca quando a conta não tem nada aplicado",
+    "com consentimento e sem logo guardado mantém apenas as cores da conta",
+    "só oferece o consentimento quando existe logo guardado na conta"
+   ]
+  },
+  "src/lib/magazineLogo.ts": {
+   "path": "src/lib/magazineLogo.ts",
+   "lines": 22,
+   "exports": [
+    "function brandingWithLogoConsent",
+    "function canConsentLogo"
+   ],
+   "calc_fns": [
+    {
+     "name": "canConsentLogo",
+     "params": "logoAssetId: string | null | undefined",
+     "body": "return Boolean(logoAssetId);"
+    }
+   ]
+  },
   "src/lib/magazineModelPreference.ts": {
    "path": "src/lib/magazineModelPreference.ts",
    "lines": 23,
@@ -62801,9 +63255,12 @@
   },
   "src/lib/sharedSelection.test.ts": {
    "path": "src/lib/sharedSelection.test.ts",
-   "lines": 224,
+   "lines": 307,
    "is_test": true,
    "errors": [
+    "A criacao com logo nao ocorreu.",
+    "A criacao com marca nao ocorreu.",
+    "A criacao sem consentimento nao ocorreu.",
     "A criação persistente esperada não ocorreu."
    ],
    "temporal": [
@@ -62820,6 +63277,7 @@
     "rejeita payloads inválidos e reidrata somente produtos publicados",
     "preserva variantes não publicadas e aponta produtos removidos sem perder quantidades",
     "usa token opaco persistente e conserva a chave de revogação somente no dispositivo criador",
+    "envia o logo apenas com consentimento e descarta logo fora do caminho assinado",
     "404 shared_selection_not_found devolve null em vez de propagar o erro",
     "mantém o mesmo limite do moodboard e remove chaves expiradas do dispositivo",
     "mantém cinquenta variantes longas no link persistente sem forçar o limite da URL legada",
@@ -62830,10 +63288,11 @@
   },
   "src/lib/sharedSelection.ts": {
    "path": "src/lib/sharedSelection.ts",
-   "lines": 352,
+   "lines": 424,
    "exports": [
     "const MAX_SHARED_SELECTION_ITEMS",
     "interface SharedSelectionItem",
+    "interface SharedSelectionBranding",
     "interface PersistentSharedSelection",
     "interface SharedSelectionHydration",
     "function encodeSharedSelection",
@@ -62844,6 +63303,7 @@
     "function isPersistentSharedSelectionToken",
     "const SHARED_SELECTION_TIMEOUT_MS",
     "function createPersistentSharedSelection",
+    "function normalizeSharedSelectionBranding",
     "function createPersistentSharedSelectionFromReferences",
     "function fetchPersistentSharedSelection",
     "function revokePersistentSharedSelection",
@@ -64404,7 +64864,7 @@
   },
   "src/pages/MagazinePage.tsx": {
    "path": "src/pages/MagazinePage.tsx",
-   "lines": 367,
+   "lines": 378,
    "exports": [
     "function MagazinePage"
    ],
@@ -64469,7 +64929,7 @@
   },
   "src/pages/MagazinePrintPage.tsx": {
    "path": "src/pages/MagazinePrintPage.tsx",
-   "lines": 140,
+   "lines": 143,
    "exports": [
     "function MagazinePrintPage"
    ],
@@ -67138,16 +67598,23 @@
   },
   "tests/api/shared-selections.test.ts": {
    "path": "tests/api/shared-selections.test.ts",
-   "lines": 280,
+   "lines": 502,
    "is_test": true,
    "errors": [
-    "A revogação esperada não ocorreu."
+    "A assinatura do logo nao foi pedida.",
+    "A revogação esperada não ocorreu.",
+    "fetch inesperado: ${url}"
+   ],
+   "temporal": [
+    "expect(JSON.parse(String((signCall[1] as RequestInit).body))).toEqual({ expiresIn: 600 });"
    ],
    "tests": [
     "links persistentes de seleção",
     "cria link opaco, sem dados de produto ou contato no banco público",
     "preserva a composição do kit e rejeita aritmética adulterada",
     "preserva alternativas no envio e na leitura, sem incluir campos privados",
+    "leva a marca da conta no link e devolve na leitura",
+    "marca invalida nao impede o link nem aparece na leitura",
     "recusa %s antes de consultar o banco",
     "lê somente referências públicas e trata ausência como 404",
     "revoga apenas com a chave de gestão e não aceita origem ou referências forjadas",
@@ -67155,9 +67622,17 @@
     "exige JSON e limita o payload antes de consultar o banco",
     "aceita cinquenta referências válidas no pior envelope e limita leitura por identificador",
     "conta a abertura do link de revista sem deixar a estatistica derrubar a leitura (Z-249)",
+    "leva a marca da conta no link e devolve na leitura",
+    "marca invalida nao impede o link nem aparece na leitura",
     "recusa %s com 422 sem coerção nem consulta ao banco (E-008)",
     "ação desconhecida responde 422 e GET responde 405 com Allow (E-029)",
-    "corpo lista responde 400 de forma e falha de rede responde 503 sem vazar detalhe (E-029)"
+    "corpo lista responde 400 de forma e falha de rede responde 503 sem vazar detalhe (E-029)",
+    "logo do titular no link de revista (Z-194)",
+    "envia o consentimento junto da marca quando a pessoa marca a caixa",
+    "sem a caixa marcada, ou com valor que nao e booleano, o consentimento vai falso",
+    "devolve o logo autorizado como URL assinada curta do proprio servico",
+    "recusa arquivo fora do bucket ou caminho suspeito sem pedir assinatura",
+    "falha fechado quando a assinatura do storage nao responde"
    ]
   },
   "tests/api/site-origin.test.ts": {
@@ -67478,7 +67953,7 @@
   },
   "tests/api/contracts/validation-matrix.contract.test.ts": {
    "path": "tests/api/contracts/validation-matrix.contract.test.ts",
-   "lines": 427,
+   "lines": 428,
    "is_test": true,
    "errors": [
     "fetch inesperado: ${target}"
@@ -68449,10 +68924,65 @@
   }
  },
  "git": {
-  "sha": "e3a8bb8452037fa2e40a53a5b7d41ea76d7d14e6",
+  "sha": "c1635a2c2e9e9c1177da0f9c9ca171e90c91ed7c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "c1635a2",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "feat(z-194): logo do link so com consentimento explicito do titular (#659)",
+    "files": [
+     "api/_lib/sharedSelections.ts",
+     "api/shared-selections.ts",
+     "docs/DATABASE_DICTIONARY.md",
+     "docs/DATABASE_FUNCTION_CONTRACTS.md",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/plano-z/04-blocos-G-H.md",
+     "scripts/check-performance-budget.mjs",
+     "shared/site-database.types.ts",
+     "site-supabase/supabase/migrations/20261214161000_add_logo_consent_to_shared_selection.sql",
+     "site-supabase/supabase/migrations/20261214183000_add_branding_to_shared_selection.sql",
+     "site-supabase/supabase/tests/database/lead_storage.test.sql",
+     "site-supabase/supabase/tests/database/shared_selection_branding.test.sql",
+     "site-supabase/supabase/tests/database/shared_selection_logo_consent.test.sql",
+     "src/components/QuoteDrawer.tsx",
+     "src/components/account/MyMagazines.test.tsx",
+     "src/components/account/MyMagazines.tsx",
+     "src/components/magazine/LogoConsentField.test.tsx",
+     "src/components/magazine/LogoConsentField.tsx",
+     "src/components/magazine/MagazineSheet.logo.test.tsx",
+     "src/components/magazine/MagazineSheet.tsx",
+     "src/components/magazine/magazine.css",
+     "src/lib/magazineLogo.test.ts",
+     "src/lib/magazineLogo.ts",
+     "src/lib/sharedSelection.test.ts",
+     "src/lib/sharedSelection.ts",
+     "src/pages/MagazinePage.tsx",
+     "src/pages/MagazinePrintPage.tsx",
+     "src/styles.css",
+     "tests/api/contracts/validation-matrix.contract.test.ts",
+     "tests/api/shared-selections.test.ts"
+    ]
+   },
+   {
+    "sha": "79d1ece",
+    "date": "2026-12-14",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps): bump the actions-minor-and-patch group across 2 directories with 1 update (#629)",
+    "files": [
+     ".github/actions/setup-node-project/action.yml",
+     ".github/workflows/automation-local.yml",
+     ".github/workflows/catalog-contract.yml",
+     ".github/workflows/contexto.yml",
+     ".github/workflows/database-drift.yml",
+     ".github/workflows/database.yml",
+     ".github/workflows/graphify.yml",
+     ".github/workflows/inventario-estado-semanal.yml",
+     ".github/workflows/release.yml"
+    ]
+   },
    {
     "sha": "e3a8bb8",
     "date": "2026-12-14",
@@ -69150,25 +69680,6 @@
      "src/pages/FeedPage.tsx",
      "tests/check-performance-budget.node.mjs"
     ]
-   },
-   {
-    "sha": "5b956b8",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix: estabiliza o teste de foco do campo recusado no briefing (#580)",
-    "files": [
-     "src/pages/QuotePage.context.test.tsx"
-    ]
-   },
-   {
-    "sha": "02b2e2e",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): fechamento byte a byte do zero perda e 117 tags de arquivo (#579)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/audits/zero-perda/2026-12-13-fechamento.md"
-    ]
    }
   ],
   "hot_files": [
@@ -69182,7 +69693,7 @@
    ],
    [
     "scripts/check-performance-budget.mjs",
-    14
+    15
    ],
    [
     "src/components/feed/useFeedSource.ts",
@@ -69195,6 +69706,10 @@
    [
     "src/components/feed/feed.css",
     7
+   ],
+   [
+    "src/components/QuoteDrawer.tsx",
+    6
    ],
    [
     "docs/inventario-afirmacoes/INVENTARIO.md",
@@ -69221,12 +69736,24 @@
     6
    ],
    [
-    "src/components/QuoteDrawer.tsx",
+    "src/styles.css",
     5
    ],
    [
     "e2e/feed-shell.mobile.spec.ts",
     5
+   ],
+   [
+    "src/components/account/MyMagazines.test.tsx",
+    4
+   ],
+   [
+    "src/components/account/MyMagazines.tsx",
+    4
+   ],
+   [
+    "src/components/magazine/MagazineSheet.tsx",
+    4
    ],
    [
     "scripts/analytics-contract-baseline.json",
@@ -69235,22 +69762,6 @@
    [
     "src/components/feed/useFeedSource.test.tsx",
     4
-   ],
-   [
-    "src/lib/analytics.ts",
-    4
-   ],
-   [
-    "src/styles.css",
-    4
-   ],
-   [
-    "src/components/account/MyMagazines.test.tsx",
-    3
-   ],
-   [
-    "src/components/account/MyMagazines.tsx",
-    3
    ]
   ]
  }

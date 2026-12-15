@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 101,
+ "total": 102,
  "orfaos": 0,
  "nomes_duplicados": {},
  "componentes": [
@@ -26,7 +26,7 @@
     "MyMagazines"
    ],
    "export_default": null,
-   "linhas": 331,
+   "linhas": 346,
    "dominio": "components/account",
    "hooks_locais": [
     "useBrandKit",
@@ -616,6 +616,20 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/magazine/LogoConsentField.tsx",
+   "exports": [
+    "LogoConsentField"
+   ],
+   "export_default": "LogoConsentField",
+   "linhas": 37,
+   "dominio": "components/magazine",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/magazine/MagazineItemTuning.tsx",
    "exports": [
     "MagazineItemTuning"
@@ -649,7 +663,7 @@
     "MagazineSheet"
    ],
    "export_default": "MagazineSheet",
-   "linhas": 190,
+   "linhas": 200,
    "dominio": "components/magazine",
    "hooks_locais": [],
    "tabelas": [],
@@ -871,7 +885,7 @@
     "QuoteDrawer"
    ],
    "export_default": null,
-   "linhas": 481,
+   "linhas": 496,
    "dominio": "components",
    "hooks_locais": [
     "useBrandKit",
@@ -1339,7 +1353,7 @@
     "MagazinePage"
    ],
    "export_default": "MagazinePage",
-   "linhas": 367,
+   "linhas": 378,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],
@@ -1353,7 +1367,7 @@
     "MagazinePrintPage"
    ],
    "export_default": "MagazinePrintPage",
-   "linhas": 140,
+   "linhas": 143,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],

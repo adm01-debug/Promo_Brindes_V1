@@ -6,7 +6,7 @@
   "shared/site-database.types.ts",
   "site-supabase/supabase/migrations"
  ],
- "migrations": 99,
+ "migrations": 101,
  "seeds": [],
  "avisos": [
   "5 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -33,7 +33,6 @@
   "create_my_briefing_asset",
   "create_site_contact_request",
   "create_site_quote_request",
-  "create_site_shared_selection",
   "delete_my_brand_kit",
   "delete_my_briefing_asset",
   "delete_my_data",
@@ -57,6 +56,7 @@
   "get_site_notification_suppression",
   "get_site_quote_request",
   "get_site_shared_selection",
+  "get_site_shared_selection_logo",
   "increment_magazine_open",
   "list_my_brand_kits",
   "list_my_briefing_assets",
@@ -141,6 +141,7 @@
   "site_private.reprocess_notification_deliveries_core",
   "site_private.require_verified_briefing_asset_attachment",
   "site_private.set_updated_at",
+  "site_private.shared_selection_branding_is_valid",
   "site_private.suppress_notification_delivery",
   "update_site_contact_status",
   "update_site_quote_status",
@@ -3312,6 +3313,13 @@
   },
   "site_private.shared_selections": {
    "colunas": {
+    "branding": {
+     "tipo": "jsonb",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "created_at": {
      "tipo": "timestamptz",
      "nn": true,
@@ -3329,6 +3337,13 @@
     "items": {
      "tipo": "jsonb",
      "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "logo_consent_at": {
+     "tipo": "timestamptz",
+     "nn": false,
      "pk": false,
      "default": null,
      "ref": null
@@ -3374,9 +3389,11 @@
    "fks": [],
    "criada_em": "20260911170000_add_revocable_shared_selections.sql",
    "colunas_types": {
+    "branding": "Json | null",
     "created_at": "string",
     "expires_at": "string",
     "items": "Json",
+    "logo_consent_at": "string | null",
     "management_token_hash": "string",
     "revoked_at": "string | null",
     "token": "string",
@@ -3714,7 +3731,7 @@
   },
   {
    "nome": "create_site_shared_selection",
-   "definida": true,
+   "definida": false,
    "usada_em": 1
   },
   {
@@ -3814,6 +3831,11 @@
   },
   {
    "nome": "get_site_shared_selection",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "get_site_shared_selection_logo",
    "definida": true,
    "usada_em": 1
   },

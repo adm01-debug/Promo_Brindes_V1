@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e3a8bb8452` · branch `main` · 2026-12-14 21:06 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c1635a2c2e` · branch `main` · 2026-12-14 23:54 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -440,6 +440,7 @@ Nenhuma nova.
 | `site_private.shared_selections` | `(tabela)` | check (expires_at > created_at) |
 | `site_private.shared_selections` | `(tabela)` | check (expires_at <= created_at + interval '31 days') |
 | `site_private.shared_selections` | `(tabela)` | constraint shared_selections_items_count_check check ( jsonb_typeof(items) = 'array' and jsonb_array_length(items) between 1 and 50 ) |
+| `site_private.shared_selections` | `(tabela)` | constraint shared_selections_branding_shape check (branding is null or (pg_catalog.jsonb_typeof(branding) = 'object' and pg_catalog.pg_column_size(branding) <= 2048)) |
 | `site_private.shared_selection_rate_limits` | `identifier_hash` | PK; CHECK identifier_hash ~ '^[0-9a-f]{64}$' |
 | `site_private.shared_selection_rate_limits` | `window_started_at` | obrigatório |
 | `site_private.shared_selection_rate_limits` | `request_count` | obrigatório; CHECK request_count > 0 |
@@ -643,11 +644,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `normalize_selection_references` | invalid_kit_reference_set | `site-supabase/supabase/migrations/20260922210000_close_selection_and_asset_integrity_gaps.sql` |
 | `normalize_selection_references` | duplicate_selection_reference | `site-supabase/supabase/migrations/20260922210000_close_selection_and_asset_integrity_gaps.sql` |
 | `enforce_valid_kit_reference_set` | invalid_kit_reference_set | `site-supabase/supabase/migrations/20260922210000_close_selection_and_asset_integrity_gaps.sql` |
-| `create_site_shared_selection` | invalid_shared_selection_payload | `site-supabase/supabase/migrations/20260922210000_close_selection_and_asset_integrity_gaps.sql` |
-| `create_site_shared_selection` | duplicate_shared_selection_item | `site-supabase/supabase/migrations/20260922210000_close_selection_and_asset_integrity_gaps.sql` |
-| `create_site_shared_selection` | invalid_kit_reference_set | `site-supabase/supabase/migrations/20260922210000_close_selection_and_asset_integrity_gaps.sql` |
-| `create_site_shared_selection` | invalid_shared_selection_item | `site-supabase/supabase/migrations/20260922210000_close_selection_and_asset_integrity_gaps.sql` |
-| `create_site_shared_selection` | shared_selection_rate_limit_exceeded | `site-supabase/supabase/migrations/20260922210000_close_selection_and_asset_integrity_gaps.sql` |
 | `consume_shared_selection_action_limit` | invalid_shared_selection_rate_limit | `site-supabase/supabase/migrations/20260922210000_close_selection_and_asset_integrity_gaps.sql` |
 | `consume_shared_selection_action_limit` | shared_selection_rate_limit_exceeded | `site-supabase/supabase/migrations/20260922210000_close_selection_and_asset_integrity_gaps.sql` |
 | `save_my_selection` | authentication_required | `site-supabase/supabase/migrations/20260922210000_close_selection_and_asset_integrity_gaps.sql` |
@@ -1282,6 +1278,10 @@ _nenhum item encontrado_
   ```
   return components.reduce((total, component) => total + quantity * component.unitsPerKit, 0);
   ```
+- **canConsentLogo(logoAssetId: string | null | undefined)** — `src/lib/magazineLogo.ts`
+  ```
+  return Boolean(logoAssetId);
+  ```
 - **roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number)** — `src/lib/productShareCard.ts`
   ```
   ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
@@ -1444,6 +1444,8 @@ _nenhum item encontrado_
 | `NETWORK_TIMEOUT_MS` | `8_000` | `api/_lib/publicProductPage.ts` |
 | `TIMEOUT_MS` | `10_000` | `api/_lib/sharedSelections.ts` |
 | `MAX_SHARED_SELECTION_ITEMS` | `50` | `api/_lib/sharedSelections.ts` |
+| `MAX_BRANDING_BYTES` | `2048` | `api/_lib/sharedSelections.ts` |
+| `LOGO_BUCKET` | `'customer-briefing-assets'` | `api/_lib/sharedSelections.ts` |
 | `MAGAZINE_OPEN_TIMEOUT_MS` | `2_000` | `api/_lib/sharedSelections.ts` |
 | `SITE_DATABASE_PROJECT` | `'xlzmclcjdncjfdrjxclt'` | `api/_lib/siteDatabase.ts` |
 | `INTERNAL_DATABASE_PROJECT` | `'doufsxqlfjyuvxuezpln'` | `api/_lib/siteDatabase.ts` |
@@ -1677,6 +1679,9 @@ _nenhum item encontrado_
 | `'quote', v_target_id, 'erase_customer_data', 'apagamento a pedido do titular', interval '100 years'` | `site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql` |
 | `if not public.check_site_rate_limit('brand-kit-save:' \|\| v_user_id::text, interval '1 hour', 30) then` | `site-supabase/supabase/migrations/20261214033000_add_brand_kit_account_rpcs.sql` |
 | `if not public.check_site_rate_limit('magazine-save:' \|\| v_user_id::text, interval '1 hour', 30) then` | `site-supabase/supabase/migrations/20261214070000_add_account_magazine_rpcs.sql` |
+| `return pg_catalog.jsonb_build_object('token', v_token, 'expiresAt', now() + interval '30 days');` | `site-supabase/supabase/migrations/20261214161000_add_logo_consent_to_shared_selection.sql` |
+| `set request_count = case when bucket.window_started_at <= now() - interval '1 hour' then 1 else bucket.request_count + 1 end,` | `site-supabase/supabase/migrations/20261214161000_add_logo_consent_to_shared_selection.sql` |
+| `window_started_at = case when bucket.window_started_at <= now() - interval '1 hour' then now() else bucket.window_started_at end,` | `site-supabase/supabase/migrations/20261214161000_add_logo_consent_to_shared_selection.sql` |
 | `const timer = window.setTimeout(() => setNotice(null), 2600);` | `src/components/feed/FeedShell.tsx` |
 | `const hour = 60 * 60 * 1000;` | `src/lib/analytics.ts` |
 | `const MAX_AGE_MS = 24 * 60 * 60 * 1_000;` | `src/lib/contactDraft.ts` |
@@ -2009,7 +2014,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (4633 testes em 443 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4678 testes em 448 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2054,6 +2059,7 @@ _nenhum item encontrado_
 | `src/lib/useOccasionFavorites.test.tsx` | 26 | useOccasionFavorites · preserva uma adição confirmada quando uma leitura iniciada antes dela retorna vazia · preserva uma remoção enquanto uma leitura antiga ainda contém o favorito · não deixa uma leitura antiga apagar a escrita anterior quando a intenção seguinte falha … |
 | `site-supabase/supabase/tests/database/customer_message_events.test.sql` | 24 | check de event_type aceita message · operador responde o ajuste · a resposta produziu exatamente um evento de mensagem · o titulo da mensagem e fixo, sem copiar o texto do cliente … |
 | `tests/validate-commercial-claims.node.mjs` | 24 | inventario valido passa sem erros · inventario sem afirmacoes reprova · afirmacao sem localizacao reprova · campo obrigatorio ausente reprova … |
+| `tests/api/shared-selections.test.ts` | 24 | links persistentes de seleção · cria link opaco, sem dados de produto ou contato no banco público · preserva a composição do kit e rejeita aritmética adulterada · preserva alternativas no envio e na leitura, sem incluir campos privados … |
 | `site-supabase/supabase/tests/database/operator_notification_suppression_lookup.test.sql` | 23 | consulta de supressão do operador existe · anon não consulta a supressão pela porta do operador · site_api não usa a porta do operador (ele tem a RPC de backend) · authenticated chama a consulta (a checagem de operador fica dentro) … |
 | `site-supabase/supabase/tests/database/customer_occasion_favorites.test.sql` | 22 | favoritos de datas existem no schema privado · RLS é forçada nos favoritos de datas · cliente não recebe uso do schema privado · cliente não lê a tabela diretamente … |
 | `src/context/QuoteCartContext.test.ts` | 22 | seleção para orçamento · adiciona e mantém uma linha por produto e cor · respeita a quantidade mínima do item · limita quantidades acidentalmente excessivas … |
@@ -2084,12 +2090,13 @@ _nenhum item encontrado_
 | `site-supabase/supabase/tests/database/selection_asset_integrity.test.sql` | 17 | leitura limitada recebe hash do solicitante · revogação limitada recebe hash do solicitante · site_api usa leitura limitada · anônimo não chama leitura limitada diretamente … |
 | `site-supabase/supabase/tests/database/site_api_privileges.test.sql` | 17 | anon continua sem create_site_quote_request · authenticated continua sem create_site_quote_request · site_api não tem acesso a customer_profiles (fora do escopo das 13 RPCs) · site_api não insere proposal_documents (isso é fluxo administrativo) … |
 | `site-supabase/supabase/tests/database/storage_retention_finalize.test.sql` | 17 | finalize_site_storage_retention e SECURITY DEFINER · search_path fixo e vazio (sem resolucao por nome de schema) · anon nao executa · authenticated nao executa … |
+| `src/lib/sharedSelection.test.ts` | 17 | sharedSelection · preserva prioridade alternativa no link e na seleção reconstruída · preserva cor sem variantId e bloqueia fallback ambíguo ou removido · aceita nomes Unicode e mantém links Latin-1 antigos legíveis … |
 | `tests/api/briefing-assets.test.ts` | 17 | inspeção server-side de anexos privados · estouro do limite devolve 429, não  · sessão que expira entre o upload e a verificação devolve 401, não  · confirma um PNG somente depois de ler a assinatura no Storage privado … |
 | `tests/ui/seo-route-parity.test.tsx` | 17 | E-128: título e descrição das rotas fixas iguais no shell e na hidratação · $path · E-130: datas comemorativas com o mesmo título e descrição nos dois lados · compara título e descrição por identificador, para todas as datas publicadas … |
 | `tests/ui/seo-shell-infra.test.tsx` | 17 | E-135: barra final redireciona em vez de cair no 404 · vercel.json declara trailingSlash: false · E-137: robots bloqueia o caminho das funções · exige Disallow: /api/ e mantém as rotas públicas liberadas … |
 | `site-supabase/supabase/tests/database/contact_commercial_alert.test.sql` | 16 | novo contato alimenta a fila do alerta comercial na mesma transação · contato enfileira exatamente uma entrega · a entrega é o alerta comercial pendente do contato · o envelope identifica o tipo do lead (a API não renderiza texto de orçamento) … |
-| `src/lib/sharedSelection.test.ts` | 16 | sharedSelection · preserva prioridade alternativa no link e na seleção reconstruída · preserva cor sem variantId e bloqueia fallback ambíguo ou removido · aceita nomes Unicode e mantém links Latin-1 antigos legíveis … |
 | `site-supabase/supabase/tests/database/customer_kit_history.test.sql` | 15 | detalhe devolve os 3 itens da selecao · detalhe entrega o identificador do kit no primeiro componente · detalhe entrega o nome do kit · detalhe entrega quantos kits foram pedidos … |
+| `site-supabase/supabase/tests/database/shared_selection_logo_consent.test.sql` | 15 | link guarda quando o uso do logo foi consentido · criacao aceita o consentimento do logo · leitura do logo tem RPC propria · site_api consulta o logo autorizado … |
 | `src/components/ConversationForm.test.tsx` | 15 | formulário de conversa · congela os dados enquanto o envio está em andamento para não apagar edições tardias · registra contact_submitted no canal do formulário quando a API aceita · registra rascunho de e-mail, e não contato enviado, quando o envio cai no fallback … |
 | `src/components/QuoteDrawer.test.tsx` | 15 | QuoteDrawer · registra a remoção de um item com a contagem restante · registra a limpeza da seleção somente depois da confirmação · usa o mesmo rótulo de decisão do orçamento e grava a escolha (UX54) … |
 | `src/lib/trends.test.ts` | 15 | parseTrendDate · aceita AAAA-MM-DD e recusa o dia que nao existe · parseTrendCards · ignora JSON invalido e cartao sem campo obrigatorio … |
@@ -2104,7 +2111,6 @@ _nenhum item encontrado_
 | `src/lib/quoteItems.test.ts` | 14 | revalidação de itens históricos · preserva referência removida como bloqueio visível · marca produto removido sem apagá-lo silenciosamente · mantém os marcadores ao normalizar armazenamento local … |
 | `src/pages/MagazinePage.test.tsx` | 14 | MagazinePage (Z-189) · mostra capa, páginas de itens e fecho a partir da seleção compartilhada · oferece o canal de denúncia com o link da revista dentro do e-mail (Z-194/T07) · abre no modelo pedido pela consulta e deixa trocar de modelo … |
 | `tests/soak-test-notification-queue.node.mjs` | 14 | percentile usa o método nearest-rank e devolve null para lista vazia · parseSoakConfig aplica os padrões e recusa valores fora do contrato · isTerminalDelivery reconhece sent, exhausted e failed com tentativas esgotadas · maxBackoffBeforeAttemptMs soma a escada de next_retry_at com o jitter máximo … |
-| `tests/api/shared-selections.test.ts` | 14 | links persistentes de seleção · cria link opaco, sem dados de produto ou contato no banco público · preserva a composição do kit e rejeita aritmética adulterada · preserva alternativas no envio e na leitura, sem incluir campos privados … |
 | `tests/api/sitemap.test.ts` | 14 | sitemap público · nunca ultrapassa 50 mil URLs incluindo páginas estáticas · mantém o ano das datas no fuso editorial durante a virada UTC · prioriza o host público configurado e remove a barra final … |
 | `tests/scripts/areas-seguras-e-camadas.test.ts` | 14 | área segura nos elementos fixos (N-184) · o aviso de desfazer respeita os insets lateral e inferior · a bandeja de comparação reserva os insets no próprio preenchimento · o botão flutuante e o voltar ao topo respeitam o lado do recorte … |
 | `e2e/feed-shell.mobile.spec.ts` | 13 | feed de tela cheia · mostra um item por tela, anuncia a posição e avança pelas setas · a barra inferior tem as cinco saídas e o contador da seleção · o feed não rola na horizontal no celular … |
@@ -2194,6 +2200,7 @@ _nenhum item encontrado_
 | `shared/campaignToken.test.ts` | 7 | token da campanha compartilhada (Z-093) · assina e verifica o mesmo conteudo · recusa token adulterado, com outro segredo e com formato invalido · vence depois de 30 dias e ignora emissao no futuro … |
 | `site-supabase/supabase/tests/database/default_privileges.test.sql` | 7 | anon não recebe nenhum privilégio implícito em futura tabela pública · authenticated não recebe nenhum privilégio implícito em futura tabela pública · anon não recebe privilégio implícito em futura sequência pública · authenticated não recebe privilégio implícito em futura sequência pública … |
 | `site-supabase/supabase/tests/database/privacy_notice_versions.test.sql` | 7 | versão vigente (Z-254) está sem prazo de expiração · versão anterior (2026-12-09) tem data-limite de 30 dias após o merge · versão de 2026-09-08 mantém a data-limite original · RPC aceita a versão vigente do aviso … |
+| `site-supabase/supabase/tests/database/shared_selection_branding.test.sql` | 7 | link compartilhado guarda a marca da revista · criacao aceita a marca opcional · anonimo nao cria link direto · marca chega normalizada a quem abre o link … |
 | `site-supabase/supabase/tests/database/storage_tuning.test.sql` | 7 | rate_limit_buckets é UNLOGGED (Etapa 30) · shared_selection_rate_limits é UNLOGGED (Etapa 30) · notification_deliveries continua persistente (não é efêmera como as tabelas de rate limit) · notification_deliveries tem fillfactor 80 (Etapa 40, espaço para HOT updates) … |
 | `src/components/Breadcrumbs.test.tsx` | 7 | trilha de navegação pública (N-051) · usa lista ordenada com Início no primeiro nível · marca o último nível como página corrente e sem link · separadores ficam escondidos do leitor de tela … |
 | `src/components/brand/BrandKitAccount.test.tsx` | 7 | BrandKitAccount · sem login convida a entrar e nao consulta a conta · lista vazia mostra o estado vazio e explica o limite da conta · so guarda depois do consentimento explicito … |
@@ -2274,6 +2281,7 @@ _nenhum item encontrado_
 | `src/lib/feedCurados.test.ts` | 5 | feedCurados (Z-066) · lê a lista de SKUs, tira espaço, vazio e repetido · lista vazia ou JSON inválido não reordena nada · curados vêm na ordem escrita e o resto do catálogo segue depois … |
 | `src/lib/feedJourneyIdentity.test.ts` | 5 | feedJourneyIdentity (Z-058) · comeca vazio · guarda nome e empresa normalizados · apagar o campo remove o dado do aparelho … |
 | `src/lib/journeyName.test.ts` | 5 | journeyName (Z-058/G07) · cai em  · usa o nome da jornada para cada publico escolhido · momento sazonal vence o publico … |
+| `src/lib/magazineLogo.test.ts` | 5 | logo do titular no link (Z-194) · mantém a marca sem o logo enquanto o consentimento não é marcado · não inventa marca quando a conta não tem nada aplicado · com consentimento e sem logo guardado mantém apenas as cores da conta … |
 | `src/lib/personalDataReset.test.ts` | 5 | limpeza de dados pessoais alcança o prefixo pb: (Z-013) · apaga tudo o que o localStore guarda sob o prefixo · preserva a seleção de produtos, que vive fora do prefixo · limpeza de dados pessoais esquece o som pedido (Z-071) … |
 | `src/lib/productContent.test.ts` | 5 | loadProductContent (Z-138) · retorna null quando o SKU nao tem arquivo de conteudo · retorna null quando o SKU esta vazio, sem consultar o mapa de modulos · importa o JSON do SKU aberto via import dinamico … |
 | `src/lib/productPack.test.ts` | 5 | buildPackPdf · gera um PDF de uma página com o nome, o código e os acentos no conteúdo · não carrega preço e nomeia o arquivo com slug e cor · nunca trava quando a foto falta ou o conteúdo é mínimo … |
@@ -2310,10 +2318,7 @@ _nenhum item encontrado_
 | `shared/dates.test.ts` | 4 | parseLocalDate (Z-281/Y04) · lê AAAA-MM-DD como meio-dia local, sem cair no dia anterior · recusa formato errado e data impossível · mantém o dia do calendário nos meses de borda |
 | `src/components/AppErrorBoundary.test.tsx` | 4 | padrao de manutencao do erro de interface (CA 089) · explica manutencao programada e mostra codigo do incidente · N-084: fica dentro do layout, sem assumir o papel de conteudo principal, e oferece a volta · gera codigos sem caracteres ambiguos e sempre com 8 simbolos |
 | `src/components/ClearSelectionConfirm.test.tsx` | 4 | confirmacao ao limpar a selecao (PF-44) · pede confirmacao antes de limpar e deixa a pessoa desistir · cancela com Escape e descreve o item unico no singular · nao renderiza nada quando esta fechado |
-| `src/components/QuoteDrawerMagazine.test.tsx` | 4 | QuoteDrawer — Ver como revista (Z-193) · abre a previa dos modelos ao clicar em Ver como revista · guarda o modelo escolhido antes de abrir · cria o link persistente e abre o leitor no modelo escolhido |
-| `src/components/RouteSkeleton.test.tsx` | 4 | esqueleto por rota (N-077) · reconhece a forma de cada destino · anuncia com texto real e mantém os quadros decorativos · a ficha reserva foto e painel |
-| `src/components/feed/FeedBar.test.tsx` | 4 | FeedBar (Z-053) · leva ao início, à busca, à seleção e ao login, mostrando o contador · troca o login pela conta quando o cliente já entrou · tem link para a versao completa e grava a escolha por 7 dias |
-| … +143 linhas — lista completa em `context.json` | | |
+| … +148 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

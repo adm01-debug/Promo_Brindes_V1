@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 191,
+ "total": 192,
  "por_camada": {
   "api": 55,
   "context": 4,
-  "lib": 129,
+  "lib": 130,
   "python": 3
  },
  "arquivos": [
@@ -851,20 +851,24 @@
    "arquivo": "api/_lib/sharedSelections.ts",
    "camada": "api",
    "exports": [
+    "SharedSelectionBranding",
     "SharedSelectionReference",
     "TIMEOUT_MS",
     "createSharedSelection",
+    "hasSharedSelectionLogo",
+    "normalizeSharedSelectionBranding",
     "normalizeSharedSelectionReferences",
     "readSharedSelection",
     "recordMagazineOpen",
     "revokeSharedSelection"
    ],
    "export_default": null,
-   "linhas": 180,
+   "linhas": 303,
    "tabelas": [],
    "rpcs": [
     "create_site_shared_selection",
     "get_site_shared_selection",
+    "get_site_shared_selection_logo",
     "increment_magazine_open",
     "revoke_site_shared_selection"
    ],
@@ -3848,6 +3852,31 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/magazineLogo.ts",
+   "camada": "lib",
+   "exports": [
+    "brandingWithLogoConsent",
+    "canConsentLogo"
+   ],
+   "export_default": null,
+   "linhas": 22,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components",
+    "components/account"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/magazineModelPreference.ts",
    "camada": "lib",
    "exports": [
@@ -4083,7 +4112,7 @@
     "lib/pg4",
     "pages"
    ],
-   "coberto_por_testes": 4,
+   "coberto_por_testes": 5,
    "orfao": false
   },
   {
@@ -5051,6 +5080,7 @@
     "MAX_SHARED_SELECTION_ITEMS",
     "PersistentSharedSelection",
     "SHARED_SELECTION_TIMEOUT_MS",
+    "SharedSelectionBranding",
     "SharedSelectionHydration",
     "SharedSelectionItem",
     "createPersistentSharedSelection",
@@ -5062,11 +5092,12 @@
     "isPersistentSharedSelectionToken",
     "managedSharedSelectionToken",
     "managedSharedSelectionTokens",
+    "normalizeSharedSelectionBranding",
     "revokePersistentSharedSelection",
     "sharedSelectionUrl"
    ],
    "export_default": null,
-   "linhas": 352,
+   "linhas": 424,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -5075,7 +5106,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 8,
+   "usado_por": 9,
    "usado_por_modulos": [
     "components",
     "components/account",

@@ -734,6 +734,7 @@
     "create_site_shared_selection",
     "finalize_site_notification_delivery",
     "get_site_shared_selection",
+    "get_site_shared_selection_logo",
     "increment_magazine_open",
     "preflight_site_lead_request",
     "record_cron_heartbeat",
@@ -1406,6 +1407,7 @@
     "useCustomerAuth",
     "useDialogLayer",
     "useEffect",
+    "useId",
     "useLocation",
     "useMagazineItemTuning",
     "useMemo",
@@ -1461,7 +1463,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 57
+   "arquivos_puxados": 59
   },
   {
    "protegida": false,
@@ -2810,6 +2812,7 @@
     "create_site_shared_selection",
     "finalize_site_notification_delivery",
     "get_site_shared_selection",
+    "get_site_shared_selection_logo",
     "increment_magazine_open",
     "preflight_site_lead_request",
     "record_cron_heartbeat",

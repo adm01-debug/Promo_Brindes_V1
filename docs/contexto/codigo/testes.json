@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 459,
+ "total": 464,
  "por_tipo": {
   "contrato": 12,
   "e2e": 40,
   "pytest": 4,
-  "unit": 352
+  "unit": 355
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 206
+   "arquivos": 209
   },
   {
    "padrao": "tests/",
@@ -742,6 +742,15 @@
    "casos": 1
   },
   {
+   "arquivo": "src/components/magazine/LogoConsentField.test.tsx",
+   "tipo": "unit",
+   "linhas": 27,
+   "testa": [
+    "src/components/magazine/LogoConsentField.tsx"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/components/magazine/MagazineItemTuning.test.tsx",
    "tipo": "unit",
    "linhas": 53,
@@ -761,6 +770,16 @@
     "src/lib/pg4/magazine/types.ts"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "src/components/magazine/MagazineSheet.logo.test.tsx",
+   "tipo": "unit",
+   "linhas": 47,
+   "testa": [
+    "src/components/magazine/MagazineSheet.tsx",
+    "src/lib/pg4/magazine/types.ts"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/components/magazine/MagazineSheet.test.tsx",
@@ -1621,6 +1640,15 @@
    "casos": 5
   },
   {
+   "arquivo": "src/lib/magazineLogo.test.ts",
+   "tipo": "unit",
+   "linhas": 26,
+   "testa": [
+    "src/lib/magazineLogo.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/lib/magazinePages.test.ts",
    "tipo": "unit",
    "linhas": 74,
@@ -1910,12 +1938,12 @@
   {
    "arquivo": "src/lib/sharedSelection.test.ts",
    "tipo": "unit",
-   "linhas": 224,
+   "linhas": 307,
    "testa": [
     "src/lib/sharedSelection.ts",
     "src/types.ts"
    ],
-   "casos": 15
+   "casos": 16
   },
   {
    "arquivo": "src/lib/shareLanding.test.ts",
@@ -2609,7 +2637,7 @@
   {
    "arquivo": "tests/api/contracts/validation-matrix.contract.test.ts",
    "tipo": "contrato",
-   "linhas": 427,
+   "linhas": 428,
    "testa": [
     "api/_lib/schemas/lead.ts",
     "api/contact-requests.ts",
@@ -2866,12 +2894,12 @@
   {
    "arquivo": "tests/api/shared-selections.test.ts",
    "tipo": "unit",
-   "linhas": 280,
+   "linhas": 502,
    "testa": [
     "api/_lib/leadHandler.ts",
     "api/shared-selections.ts"
    ],
-   "casos": 13
+   "casos": 22
   },
   {
    "arquivo": "tests/api/site-origin.test.ts",
@@ -3841,6 +3869,8 @@
   "site-supabase/supabase/tests/database/query_plans.test.sql",
   "site-supabase/supabase/tests/database/quote_protocol.test.sql",
   "site-supabase/supabase/tests/database/selection_asset_integrity.test.sql",
+  "site-supabase/supabase/tests/database/shared_selection_branding.test.sql",
+  "site-supabase/supabase/tests/database/shared_selection_logo_consent.test.sql",
   "site-supabase/supabase/tests/database/shared_selection_priorities.test.sql",
   "site-supabase/supabase/tests/database/site_api_privileges.test.sql",
   "site-supabase/supabase/tests/database/site_api_timeouts.test.sql",
@@ -3989,9 +4019,10 @@
   "src/components/feed/renderers/QuestionFeedItem.tsx": 1,
   "src/components/feed/useFeedSource.ts": 1,
   "src/components/gesture/useSwipeCard.ts": 1,
+  "src/components/magazine/LogoConsentField.tsx": 1,
   "src/components/magazine/MagazineItemTuning.tsx": 1,
   "src/components/magazine/MagazineModelPreview.tsx": 1,
-  "src/components/magazine/MagazineSheet.tsx": 1,
+  "src/components/magazine/MagazineSheet.tsx": 2,
   "src/components/media/BlurImage.tsx": 1,
   "src/components/media/ShortVideo.tsx": 1,
   "src/components/product/DownloadPackButton.tsx": 1,
@@ -4058,13 +4089,14 @@
   "src/lib/localStore.ts": 9,
   "src/lib/magazineFromSelection.ts": 1,
   "src/lib/magazineItemTuning.ts": 1,
+  "src/lib/magazineLogo.ts": 1,
   "src/lib/magazineModelPreference.ts": 1,
   "src/lib/magazines.ts": 1,
   "src/lib/navigation.ts": 3,
   "src/lib/overlayDismiss.ts": 1,
   "src/lib/personalDataReset.ts": 3,
   "src/lib/pg4/magazine/pagination.ts": 1,
-  "src/lib/pg4/magazine/types.ts": 4,
+  "src/lib/pg4/magazine/types.ts": 5,
   "src/lib/productApplications.ts": 1,
   "src/lib/productBadges.ts": 1,
   "src/lib/productContent.ts": 4,
