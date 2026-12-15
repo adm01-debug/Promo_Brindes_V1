@@ -15,38 +15,38 @@ export function SeeWithMyBrand({ photoUrl, area, sku, productName }: { photoUrl:
   const { active } = useBrandKit();
   const [aberto, setAberto] = useState(false);
   const [estado, setEstado] = useState<'idle' | 'gerando' | 'pronto' | 'erro'>('idle');
-  const [mensagem, setMensagem] = useState<string>('');
+  const [mensagem, setMensagem] = useState('');
   const [resultado, setResultado] = useState<string | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const indisponivel = composeUnavailable(area);
+  const marcaAtiva = active?.id ?? null;
+  const logoLocal = active?.logoDataUrl ?? null;
 
   useEffect(() => {
     setResultado(null);
     setEstado('idle');
     setMensagem('');
-  }, [photoUrl, active?.id, active?.logoDataUrl]);
+  }, [photoUrl, marcaAtiva, logoLocal]);
 
   const compor = useCallback(async () => {
     if (!area || !photoUrl) return;
-    const logoSource = brandLogoSource(active);
-    if (!logoSource) {
+    setEstado('gerando');
+    setMensagem('');
+    const logoSrc = await brandLogoSource(active);
+    if (!logoSrc) {
       setEstado('erro');
       setMensagem('Envie o logo da sua marca na sua conta para ver esta prévia.');
       return;
     }
-    setEstado('gerando');
-    setMensagem('');
-    const bitmapFoto = await carregarImagem(photoUrl);
-    const bitmapLogo = await carregarImagem(logoSource);
-    if (!bitmapFoto || !bitmapLogo) {
+    const [foto, logo] = await Promise.all([carregarImagem(photoUrl), carregarImagem(logoSrc)]);
+    if (!foto || !logo) {
       setEstado('erro');
-      setMensagem('Não conseguimos carregar a foto com segurança agora. Tente de novo em instantes.');
+      setMensagem('Não conseguimos carregar a foto agora. Tente de novo em instantes.');
       return;
     }
     try {
-      const foto = 'close' in bitmapFoto ? await fitBitmap(bitmapFoto as ImageBitmap) : bitmapFoto;
-      const final = 'close' in bitmapLogo ? bitmapLogo : bitmapLogo;
-      const canvas = composeMockup({ photo: foto, logo: final, area });
+      const fotoFinal = 'close' in foto ? await fitBitmap(foto as ImageBitmap) : foto;
+      const canvas = composeMockup({ photo: fotoFinal, logo, area });
       canvasRef.current = canvas;
       setResultado(canvas.toDataURL('image/png'));
       setEstado('pronto');
@@ -63,12 +63,14 @@ export function SeeWithMyBrand({ photoUrl, area, sku, productName }: { photoUrl:
       <button type="button" className="button button--paper button--wide" onClick={() => { setAberto(true); if (estado === 'idle') void compor(); }}>
         <ImageIcon size={17} /> Ver com minha marca
       </button>
-      {active?.nome ? <p className="see-brand__hint">Usa a marca <strong>{active.nome}</strong> deste aparelho ou da sua conta.</p> : <p className="see-brand__hint">Sem conta? Envie o logo na página de marca e ele fica só neste aparelho.</p>}
+      {active?.nome
+        ? <p className="see-brand__hint">Usa a marca <strong>{active.nome}</strong> da sua conta ou deste aparelho.</p>
+        : <p className="see-brand__hint">Envie o logo na página de marca e ele fica só neste aparelho.</p>}
       {aberto && (
         <div className="see-brand__sheet" role="dialog" aria-modal="true" aria-label={`Prévia de ${productName} com a sua marca`}>
           <button type="button" className="see-brand__close" onClick={() => setAberto(false)} aria-label="Fechar prévia"><X size={18} /></button>
           <h3>Assim fica com a sua marca</h3>
-          {estado === 'gerando' && <p className="see-brand__status"><Loader2 size={16} className="spin" /> Montando a prévia…</p>}
+          {estado === 'gerando' && <p className="see-brand__status" role="status"><Loader2 size={16} /> Montando a prévia…</p>}
           {estado === 'erro' && <p className="see-brand__status" role="alert">{mensagem}</p>}
           {resultado && photoUrl && (
             <div className="see-brand__compare">
@@ -86,6 +88,7 @@ export function SeeWithMyBrand({ photoUrl, area, sku, productName }: { photoUrl:
   );
 }
 
+/** Carrega a imagem com CORS; sem CORS o canvas ficaria "tainted" ao salvar. */
 function carregarImagem(src: string): Promise<CanvasImageSource | null> {
   return new Promise((resolve) => {
     const imagem = new Image();
