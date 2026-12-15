@@ -18,7 +18,7 @@ import type { ApiRequest, ApiResponse } from './_lib/apiTypes.js';
 import { ApiError, sendApiError } from './_lib/apiError.js';
 import type { ContractVersion } from './_lib/contractVersion.js';
 import { isAiConfigured, requestJson, type AiConfig } from './_lib/aiProvider.js';
-import { errorClass, logServerError, logServerWarning } from './_lib/observability.js';
+import { errorClass, logServerError, logServerInfo, logServerWarning } from './_lib/observability.js';
 import { createRateLimiter } from './_lib/rateLimit.js';
 import { allowedSiteOrigins } from './_lib/siteOrigin.js';
 import { ideaCandidatesFromRows, loadIdeaCatalogRows, type IdeaCatalogRow } from './_lib/ideaCatalog.js';
@@ -192,7 +192,7 @@ export function createIdeasHandler(deps: IdeaDeps = {}) {
       }
       const result = await runIdeas(parsed.data, deps);
       // Log sem o texto da pessoa: só faixas, contagem e o que o guard descartou.
-      logServerWarning('ideas_result', {
+      logServerInfo('ideas_result', {
         origem: parsed.data.origem,
         verba: parsed.data.verba,
         quantidade: parsed.data.quantidade,

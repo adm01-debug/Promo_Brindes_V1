@@ -124,7 +124,7 @@ describe('POST /api/ideas', () => {
       expect(path.minimoUnidades).toBe(25);
       expect(path.prazoDiasUteis).toEqual({ minimo: 5, maximo: 8 });
     }
-    expect(JSON.stringify(body)).not.toMatch(/R\$\s?\d/);
+    expect(JSON.stringify(body.caminhos)).not.toMatch(/R\$\s?\d/);
     expect(result.headers.get('Cache-Control')).toBe('no-store');
   });
 

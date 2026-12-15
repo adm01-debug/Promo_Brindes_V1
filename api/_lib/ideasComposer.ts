@@ -150,18 +150,22 @@ export function fallbackPaths(
   quantidade: IdeaQuantityBand,
 ): IdeaResult {
   const tecnicas = knowledge.filter((entry) => entry.tipo === 'tecnica');
+  const pool = candidates.filter((item) => catalogSkus.has(item.sku));
+  // Candidato suficiente para três caminhos, três caminhos; catálogo pequeno,
+  // um caminho por produto, para a resposta continuar sendo uma escolha.
+  const pathCount = Math.min(IDEA_PATHS, Math.max(1, pool.length));
+  const perPath = Math.max(1, Math.min(IDEA_SKUS_PER_PATH, Math.floor(pool.length / pathCount)));
   const caminhos: IdeaPath[] = [];
-  const pool = [...candidates];
-  for (let index = 0; index < IDEA_PATHS && pool.length; index += 1) {
-    const tecnica = tecnicas[index % Math.max(1, tecnicas.length)];
-    const skus = pool.splice(0, IDEA_SKUS_PER_PATH).map((item) => item.sku).filter((sku) => catalogSkus.has(sku));
-    if (!skus.length) continue;
+  for (let index = 0; index < pathCount; index += 1) {
+    const slice = pool.slice(index * perPath, index * perPath + perPath);
+    if (!slice.length) continue;
+    const tecnica = tecnicas.length ? tecnicas[index % tecnicas.length] : undefined;
     caminhos.push({
       nome: tecnica ? `Campanha com ${tecnica.nome.toLowerCase()}` : `Caminho ${index + 1}`,
       ideia: '',
       mecanica: '',
       tecnica: tecnica ? { id: tecnica.id, nome: tecnica.nome } : null,
-      skus,
+      skus: slice.map((item) => item.sku),
       minimoUnidades: tecnica?.minimoUnidades ?? null,
       prazoDiasUteis: tecnica?.prazoDiasUteis ?? null,
       reuniao: '',
