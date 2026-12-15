@@ -38,18 +38,28 @@ function compactDate(dateKey: string): string {
   return dateKey.replaceAll('-', '');
 }
 
+/** `YYYY-MM-DD` -> partes numericas, com fallback seguro para entrada invalida. */
+function parseDateKey(dateKey: string): [number, number, number] {
+  const partes = dateKey.split('-').map(Number);
+  return [partes[0] ?? 1970, partes[1] ?? 1, partes[2] ?? 1];
+}
+
+function formatStamp(value: Date): string {
+  return `${value.getUTCFullYear()}${String(value.getUTCMonth() + 1).padStart(2, '0')}${String(value.getUTCDate()).padStart(2, '0')}T${String(value.getUTCHours()).padStart(2, '0')}${String(value.getUTCMinutes()).padStart(2, '0')}00`;
+}
+
 function nextDateKey(dateKey: string): string {
-  const [year, month, day] = dateKey.split('-').map(Number);
+  const [year, month, day] = parseDateKey(dateKey);
   const next = new Date(Date.UTC(year, month - 1, day + 1));
   return `${next.getUTCFullYear()}-${String(next.getUTCMonth() + 1).padStart(2, '0')}-${String(next.getUTCDate()).padStart(2, '0')}`;
 }
 
 function timeRange(dateKey: string, time: string, durationMinutes: number): [string, string] {
-  const [hour, minute] = time.split(':').map(Number);
-  const start = new Date(Date.UTC(Number(dateKey.slice(0, 4)), Number(dateKey.slice(5, 7)) - 1, Number(dateKey.slice(8, 10)), hour, minute));
+  const [year, month, day] = parseDateKey(dateKey);
+  const partes = time.split(':').map(Number);
+  const start = new Date(Date.UTC(year, month - 1, day, partes[0] ?? 0, partes[1] ?? 0));
   const end = new Date(start.getTime() + durationMinutes * 60_000);
-  const stamp = (value: Date) => `${value.getUTCFullYear()}${String(value.getUTCMonth() + 1).padStart(2, '0')}${String(value.getUTCDate()).padStart(2, '0')}T${String(value.getUTCHours()).padStart(2, '0')}${String(value.getUTCMinutes()).padStart(2, '0')}00`;
-  return [stamp(start), stamp(end)];
+  return [formatStamp(start), formatStamp(end)];
 }
 
 // America/Sao_Paulo: UTC-03 desde 2019, sem horario de verao. O bloco fixa o

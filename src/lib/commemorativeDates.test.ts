@@ -181,7 +181,7 @@ describe('commemorativeDates', () => {
     expect(mensagem).toContain('Anteced\u00eancia editorial');
     const url = whatsappReminderUrl(salvas, 'https://promobrindes.com.br/datas-comemorativas');
     expect(url.startsWith('https://wa.me/?text=')).toBe(true);
-    expect(decodeURIComponent(url.split('text=')[1])).toBe(mensagem);
+    expect(decodeURIComponent(url.split('text=')[1] ?? '')).toBe(mensagem);
     // Nada de envio automatico: nenhum numero de destino no link.
     expect(url).not.toMatch(/wa\.me\/\d/);
   });
