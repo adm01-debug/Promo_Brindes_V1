@@ -3107,7 +3107,7 @@ form.catalog-search > .search-suggestions { display: none; pointer-events: none;
 .see-brand__compare img { width: 100%; aspect-ratio: 1; object-fit: contain; background: #f4f2ec; border-radius: 10px; }
 .see-brand__compare figcaption { margin-top: 6px; color: var(--muted); font-size: 0.7rem; text-align: center; }
 .see-brand__note { margin: 0; color: var(--muted); font-size: 0.7rem; }
-@media (max-width: 520px) { .see-brand__compare { grid-template-columns: 1fr; } }
+@media (max-width: 35em) { .see-brand__compare { grid-template-columns: 1fr; } }
 
 .product-share-actions .product-pack { margin-top: 0; }
 .product-share-trigger { min-height: 44px; padding-inline: 16px; font-size: .84rem; }
