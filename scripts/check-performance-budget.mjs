@@ -136,12 +136,23 @@ const BUDGET_LIMITS = {
   // JS 1414,1 / 412,7 e entrada 375,1 / 101,3. Folgas de ~1,9 KiB raw e ~1,7
   // KiB Brotli em cada perfil, o criterio das recalibracoes anteriores;
   // nenhuma rota passou do teto dela.
-  cssRaw: 265,
+  // 17/12/2026: a cadeia Z-171..Z-176 acrescenta a caixa que abre no link
+  // compartilhado (`kit/BoxOpening`) e o recado da tampa ao kit montado:
+  // CSS medido a 266,3 KiB. Teto em 268 (1,7 KiB de folga).
+  cssRaw: 268,
   cssBrotli: 48,
-  javascriptRaw: 1404,
-  javascriptRawWorstCase: 1416,
-  javascriptBrotli: 411,
-  javascriptBrotliWorstCase: 415,
+  // Recalibrado em 17/12/2026 de 1404/1416 raw e 411/415 Brotli: a cadeia
+  // Z-171..Z-176 leva a caixa que abre no link (`kit/BoxOpening`) e o recado
+  // da tampa para a tela compartilhada e para o kit montado, os dois na
+  // entrada. Build de producao medida aqui: JS 1411,7 KiB raw. Teto em
+  // 1415/1427 raw com ~3 KiB de folga, o criterio das recalibracoes
+  // anteriores. Pior caso medido na mesma arvore: JS 1423,7 raw / 415,5
+  // Brotli, entrada 375,7 / 101,5, CSS 266,3 / 47,6 — por isso o Brotli
+  // vai a 416/419, mantendo a mesma folga em cada perfil.
+  javascriptRaw: 1415,
+  javascriptRawWorstCase: 1427,
+  javascriptBrotli: 416,
+  javascriptBrotliWorstCase: 419,
   // Recalibrado em 14/12/2026 de 360/364 para 366/370 KiB na entrada: a Z-243
   // (marca da conta na revista) somou o contexto da marca em src/context, que
   // vive no bundle de entrada porque a gaveta de orcamento o consulta. O
