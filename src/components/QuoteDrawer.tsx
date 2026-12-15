@@ -8,6 +8,7 @@ import { minimumQuantityNotice } from '../lib/quantityAdjustment';
 import { campaignBriefLabels } from '../lib/campaignBrief';
 import { replaceBrokenProductImage } from '../lib/images';
 import { createPersistentSharedSelection, managedSharedSelectionTokens, revokePersistentSharedSelection, sharedSelectionUrl, MAX_SHARED_SELECTION_ITEMS } from '../lib/sharedSelection';
+import { buildSelectionWhatsAppHref } from '../lib/whatsappContact';
 import { trackFunnelEvent, type OverlayCloseVia } from '../lib/analytics';
 import { persistentSharedSelectionsEnabled, quoteDecisionGroupsEnabled } from '../lib/siteFeatureFlags';
 import { useOverlayHistory } from '../lib/useOverlayHistory';
@@ -39,6 +40,15 @@ export function QuoteDrawer() {
   // abertura em vez de abandonar a página — sem entrada extra no histórico.
   const selectionInUrl = searchParams.get('selecao') === '1';
   const drawerOpen = cart.drawerOpen || selectionInUrl;
+  // Z-219: a conversa no WhatsApp leva so o que a pessoa preencheu aqui — nome
+  // da campanha, briefing, itens e o link efemero das referencias.
+  const whatsappHref = useMemo(() => buildSelectionWhatsAppHref({
+    campaignName: cart.selectionTitle,
+    briefing: campaignLabels,
+    items: cart.items,
+    selectionUrl: sharedSelectionUrl(cart.items),
+    sample: sampleRequest,
+  }), [campaignLabels, cart.items, cart.selectionTitle, sampleRequest]);
   const closeRef = useRef<HTMLButtonElement>(null);
   const clearTriggerRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -51,6 +61,8 @@ export function QuoteDrawer() {
   const [shareState, setShareState] = useState<'idle' | 'preparing' | 'copied' | 'shared' | 'limited' | 'error'>('idle');
   const [managedShareTokens, setManagedShareTokens] = useState<string[]>(managedSharedSelectionTokens);
   const [quantityDrafts, setQuantityDrafts] = useState<Record<string, string>>({});
+  // Z-219: chip opcional de amostra; entra no texto, nunca como promessa.
+  const [sampleRequest, setSampleRequest] = useState(false);
   const [quantityNotices, setQuantityNotices] = useState<Record<string, string>>({});
   // Z-193: previa da revista dentro da gaveta, com o modelo ja escolhido pelo
   // visitante lembrado no navegador; "Ver como revista" so existe quando o link
@@ -359,6 +371,27 @@ export function QuoteDrawer() {
               <small>Use um nome interno da campanha; evite nomes de pessoas, e-mails ou dados sensíveis.</small>
             </label>
             <div className="quote-drawer__share"><div><strong>Compartilhar referências</strong><span>Quem tiver o link verá produtos, quantidades, variantes, alternativas e nomes dos kits.{persistentSharedSelectionsEnabled ? ' Válido por 30 dias e revogável neste dispositivo.' : ''}</span></div><div className="quote-drawer__share-actions"><button type="button" className="text-button" disabled={shareState === 'preparing'} onClick={() => void shareSelection()}><Share2 size={16} /> {shareState === 'preparing' ? 'Preparando link…' : shareState === 'shared' ? 'Compartilhado' : shareState === 'copied' ? <><Check size={15} /> Link copiado</> : shareState === 'limited' ? `Máximo de ${MAX_SHARED_SELECTION_ITEMS} itens` : shareState === 'error' ? <><Copy size={15} /> Tentar copiar</> : 'Compartilhar'}</button>{managedShareTokens.map((token, index) => <button key={token} type="button" className="text-button text-button--danger" onClick={() => void revokeShare(token)}>Revogar link {managedShareTokens.length > 1 ? index + 1 : ''}</button>)}</div><span className="sr-only" role="status" aria-live="polite">{shareState === 'preparing' ? 'Preparando link de referências.' : shareState === 'copied' ? 'Link da seleção copiado.' : shareState === 'shared' ? 'Seleção compartilhada.' : shareState === 'limited' ? `O compartilhamento é limitado a ${MAX_SHARED_SELECTION_ITEMS} itens.` : shareState === 'error' ? 'Não foi possível compartilhar agora.' : ''}</span></div>{canConsentLogo(marcaAtiva?.logoAssetId) ? <LogoConsentField checked={logoConsent} onChange={setLogoConsent} marca={marcaAtiva?.nome || null} /> : null}
+            {cart.items.length > 0 && (
+              <div className="quote-drawer__whatsapp">
+                <div>
+                  <strong>Conversar no WhatsApp</strong>
+                  <span>Abre a conversa com o nome da campanha, o briefing, os itens e o link desta seleção — só o que você preencheu aqui.</span>
+                </div>
+                <label className="quote-drawer__whatsapp-sample">
+                  <input type="checkbox" checked={sampleRequest} onChange={(event) => setSampleRequest(event.target.checked)} />
+                  Quero avaliar uma amostra
+                </label>
+                <a
+                  className="text-button quote-drawer__whatsapp-open"
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackFunnelEvent('whatsapp_opened', { placement: 'drawer' })}
+                >
+                  Abrir WhatsApp com este contexto <ArrowRight size={16} />
+                </a>
+              </div>
+            )}
             {persistentSharedSelectionsEnabled && cart.items.length > 0 && (
               <div className="quote-drawer__magazine">
                 <button

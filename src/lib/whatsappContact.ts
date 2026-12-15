@@ -27,3 +27,65 @@ export function buildDefaultWhatsAppHref(
     number,
   );
 }
+
+/** Z-219: a conversa aberta no WhatsApp carrega o que a pessoa já escolheu no site. */
+export interface SelectionWhatsAppContext {
+  /** Nome interno que a pessoa deu à seleção — nunca nome de pessoa ou e-mail. */
+  campaignName?: string | null;
+  /** Rótulos do briefing respondidos no descobridor (ocasião, público, escala...). */
+  briefing?: string[];
+  items: Array<{ name: string; quantity: number; sku?: string | null }>;
+  /** Link da seleção, quando as referências couberem no link. */
+  selectionUrl?: string | null;
+  /** Chip opcional de amostra; o texto não promete gratuidade nem prazo. */
+  sample?: boolean;
+}
+
+export const SELECTION_WHATSAPP_MAX_ITEMS = 8;
+export const SELECTION_WHATSAPP_MAX_LENGTH = 1500;
+
+/**
+ * Monta o texto da conversa apenas com o que a pessoa informou no site: nome da
+ * campanha, briefing, itens escolhidos, link da seleção e o pedido opcional de
+ * amostra. Acima de 8 itens o texto cita "(mais N itens no link)" em vez de
+ * despejar a seleção inteira no WhatsApp.
+ */
+export function buildSelectionWhatsAppMessage(context: SelectionWhatsAppContext): string {
+  const linhas: string[] = ['Olá! Vim pelo site da Promo Brindes e quero conversar sobre esta seleção.'];
+
+  const campanha = context.campaignName?.trim();
+  if (campanha) linhas.push(`Campanha: ${campanha}`);
+
+  const briefing = (context.briefing ?? []).map((valor) => valor.trim()).filter(Boolean);
+  if (briefing.length > 0) linhas.push(`Briefing: ${briefing.join(' · ')}`);
+
+  const itens = context.items.filter((item) => item.name.trim().length > 0);
+  if (itens.length > 0) {
+    const mostrados = itens.slice(0, SELECTION_WHATSAPP_MAX_ITEMS).map((item) => {
+      const sku = item.sku?.trim();
+      return `${item.quantity.toLocaleString('pt-BR')}× ${item.name.trim()}${sku ? ` (${sku})` : ''}`;
+    });
+    const restantes = itens.length - mostrados.length;
+    const resto = restantes > 0
+      ? `; …(mais ${restantes} ${restantes === 1 ? 'item' : 'itens'} no link)`
+      : '';
+    linhas.push(`Itens: ${mostrados.join('; ')}${resto}`);
+  }
+
+  const link = context.selectionUrl?.trim();
+  if (link) linhas.push(`Seleção: ${link}`);
+
+  if (context.sample) linhas.push('Quero avaliar uma amostra antes de fechar o pedido.');
+
+  const mensagem = linhas.join('
+');
+  if (mensagem.length <= SELECTION_WHATSAPP_MAX_LENGTH) return mensagem;
+  return `${mensagem.slice(0, SELECTION_WHATSAPP_MAX_LENGTH - 1).trimEnd()}…`;
+}
+
+export function buildSelectionWhatsAppHref(
+  context: SelectionWhatsAppContext,
+  number: string = resolveWhatsAppNumber(),
+): string {
+  return buildWhatsAppHref(buildSelectionWhatsAppMessage(context), number);
+}
