@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-15 02:29 UTC · HEAD em `7143c29b` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-15 02:36 UTC · HEAD em `6864d5d3` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -72,7 +72,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-026` | Relógio fixo na verificação de assinatura | `tests/api/notification-events-resend.test.ts:7`<br>`tests/api/webhookSignature.test.ts:14` |
 | `E-027` | Testes do handler sem cobertura nenhuma (`commercial-alerts`) | `tests/api/commercial-alerts-cron.test.ts:203`<br>`tests/api/commercial-alerts-cron.test.ts:215`<br>`tests/api/commercial-alerts-cron.test.ts:228` |
 | `E-028` | Casos faltantes do webhook do Resend | `tests/api/notification-events-resend.test.ts:311`<br>`tests/api/notification-events-resend.test.ts:312`<br>`tests/api/notification-events-resend.test.ts:322` |
-| `E-029` | Casos faltantes de `shared-selections` | `api/shared-selections.ts:78`<br>`tests/api/shared-selections.test.ts:342`<br>`tests/api/shared-selections.test.ts:355` |
+| `E-029` | Casos faltantes de `shared-selections` | `api/shared-selections.ts:78`<br>`tests/api/shared-selections.test.ts:354`<br>`tests/api/shared-selections.test.ts:367` |
 | `E-030` | Asserções exatas onde hoje se aceita `status >= 400` | `tests/api/briefing-assets.test.ts:293`<br>`tests/api/customer-proposals.test.ts:128` |
 | `E-031` | Cobrir os 503 do fluxo de lead | `tests/api/lead-requests.test.ts:819`<br>`tests/api/lead-requests.test.ts:831` |
 | `E-032` | Teste golden do shape de resposta de sucesso e de erro | `tests/api/contracts/response-shapes.contract.test.ts:6`<br>`tests/api/contracts/response-shapes.contract.test.ts:52` |
@@ -113,7 +113,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-067` | Mensagem técnica da RPC chega crua ao cliente | `src/lib/customerAccount.rpc.test.ts:67`<br>`src/lib/customerAccount.ts:115`<br>`src/lib/customerAccount.ts:136` |
 | `E-068` | Validação local do ajuste mostra erro de rede | `src/pages/CustomerQuotePage.adjustment.test.tsx:39`<br>`src/pages/CustomerQuotePage.tsx:266` |
 | `E-069` | "Sair" ignora o erro e deixa a sessão ativa | `src/context/CustomerAuthContext.test.tsx:117`<br>`src/context/CustomerAuthContext.tsx:101` |
-| `E-070` | "Preparando link…" pode ficar para sempre | `src/lib/sharedSelection.test.ts:311`<br>`src/lib/sharedSelection.ts:257` |
+| `E-070` | "Preparando link…" pode ficar para sempre | `src/lib/sharedSelection.test.ts:312`<br>`src/lib/sharedSelection.ts:257` |
 | `E-071` | Envio falha com erro cru em Safari antigo | `src/lib/browserCompat.test.ts:4`<br>`src/lib/browserCompat.ts:3` |
 | `E-072` | Falha de ação no back-office apaga o pedido inteiro | `src/pages/BackofficePage.test.tsx:129`<br>`src/pages/BackofficePage.tsx:411` |
 | `E-073` | Rascunho de proposta é zerado a cada recarga do detalhe | `src/pages/BackofficePage.test.tsx:86`<br>`src/pages/BackofficePage.tsx:424` |
@@ -131,7 +131,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-085` | Gravação do rascunho a cada tecla e a cada aviso | `src/pages/QuotePage.context.test.tsx:417`<br>`src/pages/QuotePage.tsx:48`<br>`src/pages/QuotePage.tsx:352` |
 | `E-086` | Rascunhos de quantidade não são limpos ao remover item | `src/components/QuoteDrawer.tsx:109`<br>`src/pages/QuotePage.tsx:150` |
 | `E-087` | Proposta assinada abre em nova aba em vez de sair da aplicação | `src/pages/CustomerQuotePage.tsx:242` |
-| `E-088` | Nova tentativa da seleção compartilhada recarrega a página inteira | `src/pages/SharedSelectionPage.tsx:47` |
+| `E-088` | Nova tentativa da seleção compartilhada recarrega a página inteira | `src/pages/SharedSelectionPage.tsx:54` |
 | `E-089` | Monte seu kit mostra 12 resultados sem "carregar mais" | `e2e/smoke.spec.ts:2226`<br>`src/pages/KitBuilderPage.e089.test.tsx:14`<br>`src/pages/KitBuilderPage.e089.test.tsx:34` |
 | `E-090` | Título da home é lido duas vezes pelo leitor de tela | `e2e/smoke.spec.ts:2288` |
 | `E-091` | Atributo de nome proibido em 14 elementos sem papel | `e2e/smoke.spec.ts:267` |
@@ -246,7 +246,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-010` | [médio · S] · Vocabulário único de direção | `src/components/BackLink.tsx:17`<br>`src/components/ReturnActions.tsx:17` |
 | `N-011` | [médio · S] · Retorno na área do cliente com sessão visível | `src/pages/CustomerQuotePage.return.test.tsx:46` |
 | `N-012` | [médio · S] · Mensagem contextual quando o link de acesso expirou | `src/pages/CustomerLoginPage.test.tsx:6`<br>`src/pages/CustomerLoginPage.test.tsx:8`<br>`src/pages/CustomerLoginPage.tsx:39` |
-| `N-013` | [médio · S] · Saída explícita para o catálogo na seleção compartilhada | `src/pages/SharedSelectionPage.tsx:187` |
+| `N-013` | [médio · S] · Saída explícita para o catálogo na seleção compartilhada | `src/pages/SharedSelectionPage.tsx:198` |
 | `N-014` | [médio · M] · Rota própria para a confirmação do orçamento | `api/site-page.ts:89`<br>`scripts/check-performance-budget.mjs:439`<br>`src/App.tsx:215` |
 | `N-015` | [médio · S] · Retorno do briefing para a seleção sem perder itens | `e2e/journey.spec.ts:129`<br>`e2e/journey.spec.ts:132`<br>`src/components/QuoteDrawer.tsx:484` |
 | `N-016` | [médio · S] · Política explícita de empilhar ou substituir no histórico | `src/lib/useCatalogPageState.ts:61`<br>`src/lib/useCatalogPageState.ts:472` |
@@ -518,7 +518,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-173` | Caixa isométrica: cabe ou não cabe | `src/lib/kitBuilder.test.ts:117`<br>`src/lib/kitBuilder.ts:128`<br>`src/pages/KitBuilderPage.tsx:120` |
 | `Z-174` | Embalagem e mensagem no kit (CA067) | `api/_lib/contracts.ts:28`<br>`api/_lib/contracts.ts:387`<br>`api/_lib/notificationProviders.ts:73` |
 | `Z-175` | Abertura da caixa (animação) | `src/components/kit/BoxOpening.tsx:16` |
-| `Z-176` | Link compartilhado do kit mostra a abertura | `api/_lib/schemas/pages.ts:39`<br>`api/site-page.ts:234`<br>`e2e/kit.mobile.spec.ts:46` |
+| `Z-176` | Link compartilhado do kit mostra a abertura | `api/_lib/schemas/pages.ts:39`<br>`api/_lib/sharedSelections.ts:264`<br>`api/site-page.ts:234` |
 | `Z-181` | Eventos do kit | `src/components/QuoteDrawer.tsx:231`<br>`src/components/kit/BoxOpening.tsx:11`<br>`src/lib/analytics.test.ts:251` |
 | `Z-182` | e2e do kit | `e2e/kit.mobile.spec.ts:4`<br>`e2e/kit.mobile.spec.ts:46`<br>`e2e/kit.mobile.spec.ts:65` |
 | `Z-187` | Porte dos modelos de revista | `scripts/check-performance-budget.mjs:44`<br>`scripts/check-performance-budget.mjs:52`<br>`site-supabase/supabase/migrations/20261214070000_add_account_magazine_rpcs.sql:168` |
@@ -545,7 +545,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-242` | Cores do logo sem IA | `scripts/check-performance-budget.mjs:17`<br>`site-supabase/supabase/migrations/20261214033000_add_brand_kit_account_rpcs.sql:1`<br>`src/components/brand/LogoUpload.tsx:42` |
 | `Z-243` | Kit de marca aplicado em tudo | `api/_lib/sharedSelections.ts:25`<br>`api/_lib/sharedSelections.ts:41`<br>`scripts/check-performance-budget.mjs:24` |
 | `Z-244` | "Ver com minha marca": motor de composição | `src/lib/brandKit.ts:118` |
-| `Z-249` | Minhas revistas | `api/_lib/sharedSelections.ts:273`<br>`api/shared-selections.ts:71`<br>`scripts/check-performance-budget.mjs:37` |
+| `Z-249` | Minhas revistas | `api/_lib/sharedSelections.ts:276`<br>`api/shared-selections.ts:71`<br>`scripts/check-performance-budget.mjs:37` |
 | `Z-253` | Apagamento e exportação cobrem o estúdio | `site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql:21`<br>`site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql:22`<br>`site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql:422` |
 | `Z-254` | Aviso de privacidade: estúdio e flag de retorno | `site-supabase/supabase/migrations/20261212150000_bump_privacy_notice_brand_studio.sql:1`<br>`site-supabase/supabase/tests/database/privacy_notice_versions.test.sql:6`<br>`site-supabase/supabase/tests/database/privacy_notice_versions.test.sql:10` |
 | `Z-267` | Função `api/ideas.ts` | `api/_lib/aiProvider.ts:14` |
