@@ -253,7 +253,7 @@ test('Z-160/E06: conferencia na view publica trata o SKU do bloco como referenci
   try {
     const warnings = await checkViewPresence([], {}, {
       paresSkus: ['03112'],
-      cacheFile: path.join(tmpdir(), 'cache-combina-com-sem-hit.json'),
+      cacheFile: path.join(mkdtempSync(path.join(tmpdir(), 'cache-combina-com-')), 'sem-hit.json'),
       fetchImpl: async () => ({ ok: true, json: async () => [] }),
     });
     assert.equal(warnings.length, 1);
