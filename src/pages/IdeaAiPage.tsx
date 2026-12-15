@@ -37,7 +37,7 @@ import {
 } from '../../shared/ideaBands';
 import { IDEAS_CLOSED_MESSAGE, IDEA_PRICE_NOTE, ideaRequestError, parseIdeaResponse, type IdeaPath, type IdeaRequest, type IdeaResponse } from '../../shared/ideaResult';
 import { useQuoteCart } from '../context/quoteCart';
-import { trackFunnelEvent, type IdeaErrorReason } from '../lib/analytics';
+import { trackFunnelEvent, type ExperienceOrigin, type IdeaErrorReason } from '../lib/analytics';
 import { combinedIdeaText, ideaCampaignText, ideaItemCount, IDEA_BRIEFING_PREFIX } from '../lib/ideaCampaign';
 import { buildDefaultWhatsAppHref } from '../lib/whatsappContact';
 import { navLabelFor } from '../lib/navigation';
@@ -100,7 +100,7 @@ export default function IdeaAiPage() {
     controllerRef.current = controller;
     setStatus('loading');
     setErro(null);
-    trackFunnelEvent('idea_request', { origem });
+    trackFunnelEvent('idea_request', { origem: (origem === 'quiz' || origem === 'swipe' ? origem : 'ideias') as ExperienceOrigin });
     try {
       const response = await fetch('/api/ideas', {
         method: 'POST',
@@ -165,7 +165,7 @@ export default function IdeaAiPage() {
     }
     trackFunnelEvent('idea_to_briefing', { item_count: ideaItemCount(caminhoUnico, escolhidos) });
     cart.setSelectionTitle(escolhidos.length > 1 ? `${IDEA_BRIEFING_PREFIX} combinada` : nomeDoCaminho(caminhos.indexOf(escolhidos[0] as IdeaPath), escolhidos[0] as IdeaPath));
-    cart.setDrawerOpen(true, 'action');
+    cart.setDrawerOpen(true, 'button');
   };
 
   const mandarParaAtendimento = () => {
@@ -310,7 +310,7 @@ export default function IdeaAiPage() {
                     } catch { /* storage bloqueado não trava o caminho */ }
                     trackFunnelEvent('idea_to_briefing', { item_count: ideaItemCount(path, []) });
                     cart.setSelectionTitle(nomeDoCaminho(index, path));
-                    cart.setDrawerOpen(true, 'action');
+                    cart.setDrawerOpen(true, 'button');
                   }}
                   onMandarParaAtendimento={() => {
                     trackFunnelEvent('idea_to_contact', { item_count: ideaItemCount(path, []) });
