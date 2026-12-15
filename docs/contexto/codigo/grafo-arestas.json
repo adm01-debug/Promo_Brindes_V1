@@ -521,7 +521,8 @@
    "src/lib/siteOrigin.ts",
    "src/lib/usageIndex.ts",
    "src/lib/usageIndexSelection.ts",
-   "src/lib/useOverlayHistory.ts"
+   "src/lib/useOverlayHistory.ts",
+   "src/lib/whatsappContact.ts"
   ],
   "src/components/QuoteReasonPicker.tsx": [
    "src/lib/quoteItems.ts"
@@ -1529,6 +1530,7 @@
    "src/lib/quoteRequest.ts",
    "src/lib/quoteSubmission.ts",
    "src/lib/serverFieldErrors.ts",
+   "src/lib/sharedSelection.ts",
    "src/lib/siteFeatureFlags.ts",
    "src/lib/storageKeys.ts",
    "src/lib/useSlowLoadingNotice.ts",

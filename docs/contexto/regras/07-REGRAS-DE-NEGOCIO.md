@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8f15822564` · branch `main` · 2026-12-15 07:07 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8bd89129ee` · branch `main` · 2026-12-15 07:44 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1605,6 +1605,8 @@ _nenhum item encontrado_
 | `SKIP_LINK_SELECTOR` | `'.skip-link'` | `src/lib/useBackgroundInert.ts` |
 | `SLOW_LOADING_DELAY_MS` | `6000` | `src/lib/useSlowLoadingNotice.ts` |
 | `DEFAULT_WHATSAPP_NUMBER` | `'551146375517'` | `src/lib/whatsappContact.ts` |
+| `SELECTION_WHATSAPP_MAX_ITEMS` | `8` | `src/lib/whatsappContact.ts` |
+| `SELECTION_WHATSAPP_MAX_LENGTH` | `1500` | `src/lib/whatsappContact.ts` |
 | `MAX_ITEM_PAGES` | `52` | `src/lib/pg4/magazine/pagination.ts` |
 | `PAGE_SIZE` | `25` | `src/pages/BackofficePage.tsx` |
 | `PAGE_SIZE` | `25` | `src/pages/ContactBackofficePage.tsx` |
@@ -2021,7 +2023,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (4712 testes em 453 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4720 testes em 453 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2102,10 +2104,10 @@ _nenhum item encontrado_
 | `tests/ui/seo-route-parity.test.tsx` | 17 | E-128: título e descrição das rotas fixas iguais no shell e na hidratação · $path · E-130: datas comemorativas com o mesmo título e descrição nos dois lados · compara título e descrição por identificador, para todas as datas publicadas … |
 | `tests/ui/seo-shell-infra.test.tsx` | 17 | E-135: barra final redireciona em vez de cair no 404 · vercel.json declara trailingSlash: false · E-137: robots bloqueia o caminho das funções · exige Disallow: /api/ e mantém as rotas públicas liberadas … |
 | `site-supabase/supabase/tests/database/contact_commercial_alert.test.sql` | 16 | novo contato alimenta a fila do alerta comercial na mesma transação · contato enfileira exatamente uma entrega · a entrega é o alerta comercial pendente do contato · o envelope identifica o tipo do lead (a API não renderiza texto de orçamento) … |
+| `src/components/QuoteDrawer.test.tsx` | 16 | QuoteDrawer · registra a remoção de um item com a contagem restante · registra a limpeza da seleção somente depois da confirmação · usa o mesmo rótulo de decisão do orçamento e grava a escolha (UX54) … |
 | `site-supabase/supabase/tests/database/customer_kit_history.test.sql` | 15 | detalhe devolve os 3 itens da selecao · detalhe entrega o identificador do kit no primeiro componente · detalhe entrega o nome do kit · detalhe entrega quantos kits foram pedidos … |
 | `site-supabase/supabase/tests/database/shared_selection_logo_consent.test.sql` | 15 | link guarda quando o uso do logo foi consentido · criacao aceita o consentimento do logo · leitura do logo tem RPC propria · site_api consulta o logo autorizado … |
 | `src/components/ConversationForm.test.tsx` | 15 | formulário de conversa · congela os dados enquanto o envio está em andamento para não apagar edições tardias · registra contact_submitted no canal do formulário quando a API aceita · registra rascunho de e-mail, e não contato enviado, quando o envio cai no fallback … |
-| `src/components/QuoteDrawer.test.tsx` | 15 | QuoteDrawer · registra a remoção de um item com a contagem restante · registra a limpeza da seleção somente depois da confirmação · usa o mesmo rótulo de decisão do orçamento e grava a escolha (UX54) … |
 | `src/lib/trends.test.ts` | 15 | parseTrendDate · aceita AAAA-MM-DD e recusa o dia que nao existe · parseTrendCards · ignora JSON invalido e cartao sem campo obrigatorio … |
 | `tests/validate-persuasion-limits.node.mjs` | 15 | os seis limites da etapa 009 estao declarados · interface sem nenhum dos seis padroes passa limpa · reprova ${limit[0]}: ${limit[1]} · reprova consentimento disfarcado em checkbox multilinha: ${body.replace(/\s+/g,  … |
 | `tests/api/aiProvider.test.ts` | 15 | readAiConfig · exige URL, chave e os tres agentes · remove a barra final da URL para nao duplicar o caminho · callAgent … |
@@ -2145,6 +2147,7 @@ _nenhum item encontrado_
 | `src/lib/magazineFromSelection.test.ts` | 12 | magazineFromQuoteItems — capa e aprovação (Z-190) · usa o nome da campanha como destinatário quando ninguém informa a empresa · deixa a capa anônima quando não há empresa nem campanha · leva empresa, prazo e contato para a página de aprovação … |
 | `src/lib/overlayDismiss.test.ts` | 12 | fechamento pelo fundo (N-042) · fecha só quando pressionar e soltar acontecem no próprio fundo · não fecha quando o gesto começa dentro do painel e termina no fundo (seleção de texto) · não fecha quando aperta no fundo e solta dentro do painel … |
 | `src/lib/quoteBriefing.test.ts` | 12 | contexto opcional do briefing · preserva apenas escolhas reconhecidas e texto limitado · descarta briefing vazio ou valores manipulados · gera um resumo humano para e-mail e área do cliente … |
+| `src/lib/whatsappContact.test.ts` | 12 | contato via WhatsApp (F-47) · monta link wa.me com mensagem codificada · usa o numero padrao quando nao ha mensagem personalizada · codifica espacos e caracteres especiais … |
 | `src/pages/CustomerAccountPage.test.tsx` | 12 | Área do Cliente · reivindica o histórico uma vez por identidade e só refaz a listagem ao filtrar (E-076) · falha no resumo dos dados mostra erro com nova tentativa, sem  · falha ao recarregar o resumo depois de salvar o perfil avisa e oferece nova tentativa (E-075) … |
 | `tests/api/vercelContract.test.ts` | 12 | contrato de crons da Vercel (FE 089) · declara pelo menos um cron e nunca duplica o mesmo caminho · %s existe no repositorio e mantem a cadencia esperada · %s mantem a cadencia curta no workflow %s … |
 | `e2e/product-share.spec.ts` | 11 | compartilhar abre a folha do pack e fecha no Escape · link sai com a cor escolhida e é copiado para a área de transferência · aparelho sem compartilhamento nativo · imagem do feed sai em 1080x1350 com a página e sem preço … |
@@ -2300,7 +2303,6 @@ _nenhum item encontrado_
 | `src/lib/siteSupabase.test.ts` | 5 | configuração pública da Área do Cliente · aceita somente o projeto Supabase isolado do site · recusa secret key no bundle e aceita somente chave pública · em Preview recusa o banco de produção e o banco interno, inclusive sem configuração explícita … |
 | `src/lib/swipeGesture.test.ts` | 5 | deslize na galeria (N-185) · deslizar para a esquerda avança e para a direita volta · movimento curto ou predominantemente vertical não troca a foto · cancelar o gesto e soltar sem pressionar não disparam nada … |
 | `src/lib/swipeStyle.test.ts` | 5 | estilo da campanha (Z-115) · nada salvo não recebe estilo (D01) · menos de três frentes fala de uso, não de estilo (D12) · fala da campanha e cita a evidência, nunca da pessoa … |
-| `src/lib/whatsappContact.test.ts` | 5 | contato via WhatsApp (F-47) · monta link wa.me com mensagem codificada · usa o numero padrao quando nao ha mensagem personalizada · codifica espacos e caracteres especiais … |
 | `src/pages/CommemorativeDatesPage.test.tsx` | 5 | favoritos de datas comemorativas por titular · promove favoritos anônimos depois do login sem perdê-los · não exibe cache da conta anterior se o carregamento da nova conta falhar · ignora rollback tardio de uma mutação da conta anterior … |
 | `src/pages/CustomerLoginPage.test.tsx` | 5 | login com motivo (N-012) · link vencido abre a recuperação de senha com a explicação do vencimento · sem motivo a tela abre no acesso por e-mail · redirects da Área do Cliente … |
 | `src/pages/CustomerQuotePage.adjustment.test.tsx` | 5 | pedido de ajuste na Área do Cliente · mensagem curta mostra o motivo, não um erro de conexão (E-068) · a confirmação de envio continua na tela depois de atualizar o orçamento (E-066) · E-067: falha desconhecida da RPC vira frase gen?rica em portugu?s, sem o texto do banco … |
@@ -2591,6 +2593,9 @@ _nenhum item encontrado_
 | Somente uma escrita já concluída pode ser liberada por uma observação | `src/lib/useOccasionFavorites.ts` |
 | `storage` é emitido somente nas outras abas do mesmo navegador. A ação | `src/lib/useOccasionFavorites.ts` |
 | válido, e qualquer 5xx (os nomeados pela decisão — 500, 502, 503 de prazo — | `src/lib/visitorErrors.ts` |
+| * Prazo de recebimento/evento já rotulado pelo formulário. */ | `src/lib/whatsappContact.ts` |
+| * Chip opcional de amostra; o texto não promete gratuidade nem prazo. */ | `src/lib/whatsappContact.ts` |
+| * Monta o texto da conversa apenas com o que a pessoa informou no site: nome da | `src/lib/whatsappContact.ts` |
 | * Prazo pretendido da campanha, em ISO (`AAAA-MM-DD`); vai para a pagina de aprovacao. */ | `src/lib/pg4/magazine/types.ts` |
 | * Idade do pedido em horas úteis com o prazo de primeira resposta (Z-222). */ | `src/pages/BackofficePage.tsx` |
 | entrada passaria na RPC, senão o operador descobre o limite por um erro. | `src/pages/BackofficePage.tsx` |
@@ -2606,6 +2611,7 @@ _nenhum item encontrado_
 | paralelo. O prazo so e gravado quando a pessoa informou uma data. | `src/pages/QuizPage.tsx` |
 | Uma âncora só desloca a mesma página; ela não pode invalidar uma | `src/pages/QuotePage.tsx` |
 | N-047: o que já foi digitado não pode se perder por uma saída acidental. Um | `src/pages/QuotePage.tsx` |
+| prazo — tambem abre a conversa no WhatsApp, para quem prefere falar antes. | `src/pages/QuotePage.tsx` |
 | UX63/ZD-11: o aviso de prazo curto usa o prazo publicado do produto, nunca um | `src/pages/QuotePage.tsx` |
 | produto não publica prazo, a seleção não recebe aviso. | `src/pages/QuotePage.tsx` |
 | A navegação não pode deixar uma solicitação antiga concluir em segundo | `src/pages/QuotePage.tsx` |

@@ -885,7 +885,7 @@
     "QuoteDrawer"
    ],
    "export_default": null,
-   "linhas": 553,
+   "linhas": 586,
    "dominio": "components",
    "hooks_locais": [
     "useBrandKit",
@@ -1445,7 +1445,7 @@
     "QuotePage"
    ],
    "export_default": "QuotePage",
-   "linhas": 893,
+   "linhas": 907,
    "dominio": "pages",
    "hooks_locais": [
     "useCustomerAuth",

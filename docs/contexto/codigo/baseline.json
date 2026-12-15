@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8f1582256473103771ecb77b0c92d7129aba596c",
+  "commit": "8bd89129eec61e0dc458b6ab99a53a3b8a3cb3c1",
   "branch": "main",
-  "data_commit": "2026-12-15T06:30:35Z",
+  "data_commit": "2026-12-15T07:28:19Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "8bd8912",
+    "data": "2026-12-15",
+    "assunto": "feat(z219): conversa no WhatsApp leva o contexto da selecao (Z-219) (#675)"
+   },
    {
     "sha": "8f15822",
     "data": "2026-12-15",
@@ -126,18 +131,13 @@
     "sha": "238e260",
     "data": "2026-12-13",
     "assunto": "feat(feed): trem das etapas Z-071 a Z-080 validado em conjunto (#617)"
-   },
-   {
-    "sha": "e2614d9",
-    "data": "2026-12-13",
-    "assunto": "fix: todo estatico de caminho literal sai do artefato quando a funcao serve a rota (#618)"
    }
   ],
-  "arquivos_mudados_7d": 577,
+  "arquivos_mudados_7d": 579,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 140
+    "mudancas": 141
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "scripts/check-performance-budget.mjs",
-    "mudancas": 50
+    "mudancas": 51
    },
    {
     "pasta": "e2e/smoke.spec.ts",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/styles.css",
-    "mudancas": 44
+    "mudancas": 45
    },
    {
     "pasta": "tests/check-performance-budget.node.mjs",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/pages/QuotePage.tsx",
-    "mudancas": 34
+    "mudancas": 35
    },
    {
     "pasta": "tests/api/contracts",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 140
+    "mudancas": 141
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
-    "mudancas": 50
+    "mudancas": 51
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "src/styles.css",
-    "mudancas": 44
+    "mudancas": 45
    },
    {
     "arquivo": "tests/check-performance-budget.node.mjs",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "src/pages/QuotePage.tsx",
-    "mudancas": 34
+    "mudancas": 35
    },
    {
     "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
@@ -239,7 +239,7 @@
    },
    {
     "arquivo": "src/components/QuoteDrawer.tsx",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "arquivo": "analise-prs/funcionalidades.csv",
@@ -255,7 +255,7 @@
    },
    {
     "arquivo": "src/lib/analytics.ts",
-    "mudancas": 21
+    "mudancas": 22
    },
    {
     "arquivo": "src/pages/ProductPage.tsx",
@@ -320,7 +320,7 @@
  "contagens": {
   "arquivos_total": 1523,
   "arquivos_codigo": 806,
-  "linhas_codigo": 116482,
+  "linhas_codigo": 116703,
   "rotas": 50,
   "rotas_http_backend": 19,
   "vistas_por_id": 0,
@@ -604,7 +604,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "arquivos": 1,
-   "linhas": 742
+   "linhas": 751
   },
   "scripts/ci": {
    "arquivos": 1,
@@ -876,7 +876,7 @@
   },
   "src/components": {
    "arquivos": 130,
-   "linhas": 13354
+   "linhas": 13413
   },
   "src/context": {
    "arquivos": 13,
@@ -884,7 +884,7 @@
   },
   "src/lib": {
    "arquivos": 246,
-   "linhas": 23531
+   "linhas": 23670
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -892,7 +892,7 @@
   },
   "src/pages": {
    "arquivos": 65,
-   "linhas": 11851
+   "linhas": 11865
   },
   "src/test": {
    "arquivos": 1,
@@ -1137,20 +1137,24 @@
    "linhas": 954
   },
   {
+   "arquivo": "src/pages/QuotePage.tsx",
+   "linhas": 907
+  },
+  {
    "arquivo": "scripts/maintenance/run.mjs",
    "linhas": 899
   },
   {
-   "arquivo": "src/pages/QuotePage.tsx",
-   "linhas": 893
-  },
-  {
    "arquivo": "scripts/check-performance-budget.mjs",
-   "linhas": 742
+   "linhas": 751
   },
   {
    "arquivo": "src/pages/SwipePage.tsx",
    "linhas": 590
+  },
+  {
+   "arquivo": "src/components/QuoteDrawer.tsx",
+   "linhas": 586
   },
   {
    "arquivo": "scripts/inventario/gerar-banco.mjs",
@@ -1163,10 +1167,6 @@
   {
    "arquivo": "src/lib/useCatalogPageState.ts",
    "linhas": 571
-  },
-  {
-   "arquivo": "src/components/QuoteDrawer.tsx",
-   "linhas": 553
   },
   {
    "arquivo": "src/lib/commercialBackofficeContract.ts",

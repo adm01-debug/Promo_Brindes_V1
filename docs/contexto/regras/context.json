@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "8f1582256473103771ecb77b0c92d7129aba596c",
+  "sha": "8bd89129eec61e0dc458b6ab99a53a3b8a3cb3c1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-15 07:07 UTC",
+  "generated_at": "2026-12-15 07:44 UTC",
   "files_total": 1338,
   "code_files": 970,
-  "code_lines": 144934,
+  "code_lines": 145155,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "ae8b2de35fb376a6",
+ "facts_hash": "e1e8048c8e7fba3b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -10690,7 +10690,7 @@
      "delete_my_briefing_asset",
      "list_my_briefing_assets"
     ],
-    "deps_count": 69
+    "deps_count": 70
    },
    {
     "path": "",
@@ -11051,7 +11051,7 @@
      "delete_my_briefing_asset",
      "list_my_briefing_assets"
     ],
-    "deps_count": 75
+    "deps_count": 76
    },
    {
     "path": "/orcamento/enviado/:protocol",
@@ -12044,7 +12044,7 @@
   {
    "module": "scripts",
    "files": 59,
-   "lines": 25838,
+   "lines": 25847,
    "tables": [
     "a",
     "contacts",
@@ -12417,7 +12417,7 @@
   {
    "module": "src/components",
    "files": 130,
-   "lines": 13354,
+   "lines": 13413,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -12615,7 +12615,7 @@
   {
    "module": "src/lib",
    "files": 246,
-   "lines": 23531,
+   "lines": 23670,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, OverlayCloseVia, LoadSurface, LoadFailureReason",
@@ -12770,7 +12770,7 @@
   {
    "module": "src/pages",
    "files": 65,
-   "lines": 11851,
+   "lines": 11865,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -17007,6 +17007,18 @@
     "text": "válido, e qualquer 5xx (os nomeados pela decisão — 500, 502, 503 de prazo —"
    },
    {
+    "file": "src/lib/whatsappContact.ts",
+    "text": "* Prazo de recebimento/evento já rotulado pelo formulário. */"
+   },
+   {
+    "file": "src/lib/whatsappContact.ts",
+    "text": "* Chip opcional de amostra; o texto não promete gratuidade nem prazo. */"
+   },
+   {
+    "file": "src/lib/whatsappContact.ts",
+    "text": "* Monta o texto da conversa apenas com o que a pessoa informou no site: nome da"
+   },
+   {
     "file": "src/lib/pg4/magazine/types.ts",
     "text": "* Prazo pretendido da campanha, em ISO (`AAAA-MM-DD`); vai para a pagina de aprovacao. */"
    },
@@ -17065,6 +17077,10 @@
    {
     "file": "src/pages/QuotePage.tsx",
     "text": "N-047: o que já foi digitado não pode se perder por uma saída acidental. Um"
+   },
+   {
+    "file": "src/pages/QuotePage.tsx",
+    "text": "prazo — tambem abre a conversa no WhatsApp, para quem prefere falar antes."
    },
    {
     "file": "src/pages/QuotePage.tsx",
@@ -19629,6 +19645,16 @@
     "file": "src/lib/whatsappContact.ts",
     "name": "DEFAULT_WHATSAPP_NUMBER",
     "value": "'551146375517'"
+   },
+   {
+    "file": "src/lib/whatsappContact.ts",
+    "name": "SELECTION_WHATSAPP_MAX_ITEMS",
+    "value": "8"
+   },
+   {
+    "file": "src/lib/whatsappContact.ts",
+    "name": "SELECTION_WHATSAPP_MAX_LENGTH",
+    "value": "1500"
    },
    {
     "file": "src/lib/pg4/magazine/pagination.ts",
@@ -28719,6 +28745,10 @@
    },
    {
     "file": "src/components/QuoteDrawer.test.tsx",
+    "name": "abre o WhatsApp com campanha, briefing, itens e link da selecao (Z-219)"
+   },
+   {
+    "file": "src/components/QuoteDrawer.test.tsx",
     "name": "nao mostra briefing quando a selecao nao veio de uma campanha"
    },
    {
@@ -33408,6 +33438,34 @@
    {
     "file": "src/lib/whatsappContact.test.ts",
     "name": "expoe um numero padrao em formato internacional"
+   },
+   {
+    "file": "src/lib/whatsappContact.test.ts",
+    "name": "mensagem da seleção no WhatsApp (Z-219)"
+   },
+   {
+    "file": "src/lib/whatsappContact.test.ts",
+    "name": "leva campanha, briefing, itens e link sem inventar nada"
+   },
+   {
+    "file": "src/lib/whatsappContact.test.ts",
+    "name": "leva verba e prazo já rotulados, sem virar preço final"
+   },
+   {
+    "file": "src/lib/whatsappContact.test.ts",
+    "name": "resume a partir do nono item e aponta o link da seleção"
+   },
+   {
+    "file": "src/lib/whatsappContact.test.ts",
+    "name": "não passa do limite de caracteres"
+   },
+   {
+    "file": "src/lib/whatsappContact.test.ts",
+    "name": "só pede amostra quando a pessoa marcou o chip"
+   },
+   {
+    "file": "src/lib/whatsappContact.test.ts",
+    "name": "monta o link wa.me com a mensagem contextual codificada"
    },
    {
     "file": "src/lib/image/palette.test.ts",
@@ -51329,7 +51387,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "path": "scripts/check-performance-budget.mjs",
-   "lines": 742,
+   "lines": 751,
    "env": [
     "PERFORMANCE_BUDGET_PROFILE"
    ],
@@ -57670,7 +57728,7 @@
   },
   "src/components/QuoteDrawer.test.tsx": {
    "path": "src/components/QuoteDrawer.test.tsx",
-   "lines": 269,
+   "lines": 295,
    "is_test": true,
    "rule_comments": [
     "O orçamento chama esse campo de \"Como considerar\"; o drawer não pode"
@@ -57682,6 +57740,7 @@
     "usa o mesmo rótulo de decisão do orçamento e grava a escolha (UX54)",
     "grava e remove o motivo do item na gaveta (Z-073/D11)",
     "mostra o briefing da campanha junto da selecao",
+    "abre o WhatsApp com campanha, briefing, itens e link da selecao (Z-219)",
     "nao mostra briefing quando a selecao nao veio de uma campanha",
     "deixa substituir a quantidade inteira antes de aplicar o mínimo no blur",
     "mostra o mínimo e avisa quando a quantidade digitada sobe para ele (E-150)",
@@ -57695,7 +57754,7 @@
   },
   "src/components/QuoteDrawer.tsx": {
    "path": "src/components/QuoteDrawer.tsx",
-   "lines": 553,
+   "lines": 586,
    "exports": [
     "function QuoteDrawer"
    ],
@@ -64414,24 +64473,36 @@
   },
   "src/lib/whatsappContact.test.ts": {
    "path": "src/lib/whatsappContact.test.ts",
-   "lines": 27,
+   "lines": 95,
    "is_test": true,
    "tests": [
     "contato via WhatsApp (F-47)",
     "monta link wa.me com mensagem codificada",
     "usa o numero padrao quando nao ha mensagem personalizada",
     "codifica espacos e caracteres especiais",
-    "expoe um numero padrao em formato internacional"
+    "expoe um numero padrao em formato internacional",
+    "mensagem da seleção no WhatsApp (Z-219)",
+    "leva campanha, briefing, itens e link sem inventar nada",
+    "leva verba e prazo já rotulados, sem virar preço final",
+    "resume a partir do nono item e aponta o link da seleção",
+    "não passa do limite de caracteres",
+    "só pede amostra quando a pessoa marcou o chip",
+    "monta o link wa.me com a mensagem contextual codificada"
    ]
   },
   "src/lib/whatsappContact.ts": {
    "path": "src/lib/whatsappContact.ts",
-   "lines": 30,
+   "lines": 101,
    "exports": [
     "const DEFAULT_WHATSAPP_NUMBER",
     "function resolveWhatsAppNumber",
     "function buildWhatsAppHref",
-    "function buildDefaultWhatsAppHref"
+    "function buildDefaultWhatsAppHref",
+    "interface SelectionWhatsAppContext",
+    "const SELECTION_WHATSAPP_MAX_ITEMS",
+    "const SELECTION_WHATSAPP_MAX_LENGTH",
+    "function buildSelectionWhatsAppMessage",
+    "function buildSelectionWhatsAppHref"
    ],
    "env": [
     "VITE_CONTACT_WHATSAPP"
@@ -64440,7 +64511,20 @@
     {
      "name": "DEFAULT_WHATSAPP_NUMBER",
      "value": "'551146375517'"
+    },
+    {
+     "name": "SELECTION_WHATSAPP_MAX_ITEMS",
+     "value": "8"
+    },
+    {
+     "name": "SELECTION_WHATSAPP_MAX_LENGTH",
+     "value": "1500"
     }
+   ],
+   "rule_comments": [
+    "* Prazo de recebimento/evento já rotulado pelo formulário. */",
+    "* Chip opcional de amostra; o texto não promete gratuidade nem prazo. */",
+    "* Monta o texto da conversa apenas com o que a pessoa informou no site: nome da"
    ],
    "doc": "Contato via WhatsApp iniciado pelo visitante (F-47). O link wa.me é aberto no app/navegador do próprio visitante; não depende de nenhum secret da Vercel (o envio transacional da confirmação, que usa a WhatsApp Cloud API, continua governado pelas WHATSAPP_* no backend)."
   },
@@ -65655,7 +65739,7 @@
   },
   "src/pages/QuotePage.tsx": {
    "path": "src/pages/QuotePage.tsx",
-   "lines": 893,
+   "lines": 907,
    "exports": [
     "function QuotePage"
    ],
@@ -65723,6 +65807,7 @@
    "rule_comments": [
     "Uma âncora só desloca a mesma página; ela não pode invalidar uma",
     "N-047: o que já foi digitado não pode se perder por uma saída acidental. Um",
+    "prazo — tambem abre a conversa no WhatsApp, para quem prefere falar antes.",
     "UX63/ZD-11: o aviso de prazo curto usa o prazo publicado do produto, nunca um",
     "produto não publica prazo, a seleção não recebe aviso.",
     "A navegação não pode deixar uma solicitação antiga concluir em segundo",
@@ -69337,10 +69422,28 @@
   }
  },
  "git": {
-  "sha": "8f1582256473103771ecb77b0c92d7129aba596c",
+  "sha": "8bd89129eec61e0dc458b6ab99a53a3b8a3cb3c1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "8bd8912",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "feat(z219): conversa no WhatsApp leva o contexto da selecao (Z-219) (#675)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/plano-z/04-blocos-G-H.md",
+     "scripts/check-performance-budget.mjs",
+     "src/components/QuoteDrawer.test.tsx",
+     "src/components/QuoteDrawer.tsx",
+     "src/lib/analytics.ts",
+     "src/lib/whatsappContact.test.ts",
+     "src/lib/whatsappContact.ts",
+     "src/pages/QuotePage.tsx",
+     "src/styles.css"
+    ]
+   },
    {
     "sha": "8f15822",
     "date": "2026-12-15",
@@ -70022,27 +70125,6 @@
      "scripts/verify-vercel-artifact.mjs",
      "tests/scripts/verify-vercel-artifact.test.ts"
     ]
-   },
-   {
-    "sha": "db1b1ea",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat: ideia e kit do feed chegam montados (Z-059) (#588)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/execucao/PLANO_Z_PROGRESSO.md",
-     "e2e/feed-editorial.mobile.spec.ts",
-     "src/components/feed/feed.css",
-     "src/components/feed/feedItems.ts",
-     "src/components/feed/renderers/EditorialFeedItems.test.tsx",
-     "src/components/feed/renderers/IdeaFeedItem.tsx",
-     "src/components/feed/renderers/KitFeedItem.tsx",
-     "src/components/feed/useFeedSource.ts",
-     "src/lib/feedEditorial.test.ts",
-     "src/lib/feedEditorial.ts",
-     "src/pages/KitBuilderPage.test.tsx",
-     "src/pages/KitBuilderPage.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -70052,31 +70134,31 @@
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
-    15
+    14
    ],
    [
     "scripts/check-performance-budget.mjs",
-    12
+    13
+   ],
+   [
+    "src/components/QuoteDrawer.tsx",
+    8
    ],
    [
     "docs/plano-z/02-blocos-C-D.md",
     8
    ],
    [
-    "src/components/QuoteDrawer.tsx",
+    "docs/plano-z/04-blocos-G-H.md",
     7
    ],
    [
-    "docs/plano-z/04-blocos-G-H.md",
-    6
-   ],
-   [
     "src/styles.css",
-    6
+    7
    ],
    [
-    "src/components/feed/useFeedSource.ts",
-    6
+    "src/lib/analytics.ts",
+    5
    ],
    [
     "src/components/account/MyMagazines.test.tsx",
@@ -70091,8 +70173,8 @@
     5
    ],
    [
-    "src/lib/analytics.ts",
-    4
+    "src/components/feed/useFeedSource.ts",
+    5
    ],
    [
     "docs/plano-z/05-blocos-I-J-K-L.md",
@@ -70111,11 +70193,11 @@
     4
    ],
    [
-    "scripts/analytics-contract-baseline.json",
+    "src/components/QuoteDrawer.test.tsx",
     3
    ],
    [
-    "src/pages/KitBuilderPage.tsx",
+    "scripts/analytics-contract-baseline.json",
     3
    ],
    [

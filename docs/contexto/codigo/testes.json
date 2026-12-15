@@ -894,14 +894,14 @@
   {
    "arquivo": "src/components/QuoteDrawer.test.tsx",
    "tipo": "unit",
-   "linhas": 269,
+   "linhas": 295,
    "testa": [
     "src/components/QuoteDrawer.tsx",
     "src/context/QuoteCartContext.tsx",
     "src/context/quoteCart.ts",
     "src/lib/analytics.ts"
    ],
-   "casos": 15
+   "casos": 16
   },
   {
    "arquivo": "src/components/QuoteDrawer.uso.test.tsx",
@@ -2146,11 +2146,11 @@
   {
    "arquivo": "src/lib/whatsappContact.test.ts",
    "tipo": "unit",
-   "linhas": 27,
+   "linhas": 95,
    "testa": [
     "src/lib/whatsappContact.ts"
    ],
-   "casos": 4
+   "casos": 10
   },
   {
    "arquivo": "src/pages/AuthConfirmPage.test.tsx",

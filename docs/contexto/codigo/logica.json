@@ -5187,7 +5187,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 11,
+   "usado_por": 12,
    "usado_por_modulos": [
     "components",
     "components/account",
@@ -5901,12 +5901,17 @@
    "camada": "lib",
    "exports": [
     "DEFAULT_WHATSAPP_NUMBER",
+    "SELECTION_WHATSAPP_MAX_ITEMS",
+    "SELECTION_WHATSAPP_MAX_LENGTH",
+    "SelectionWhatsAppContext",
     "buildDefaultWhatsAppHref",
+    "buildSelectionWhatsAppHref",
+    "buildSelectionWhatsAppMessage",
     "buildWhatsAppHref",
     "resolveWhatsAppNumber"
    ],
    "export_default": null,
-   "linhas": 30,
+   "linhas": 101,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -5917,7 +5922,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "usado_por_modulos": [
     "components",
     "pages"

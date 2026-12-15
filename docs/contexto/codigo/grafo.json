@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 390,
- "arestas": 1112,
+ "arestas": 1114,
  "hubs": [
   {
    "arquivo": "src/types.ts",
@@ -38,7 +38,7 @@
   },
   {
    "arquivo": "src/lib/sharedSelection.ts",
-   "importado_por": 20
+   "importado_por": 21
   },
   {
    "arquivo": "api/_lib/observability.ts",
