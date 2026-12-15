@@ -40,7 +40,7 @@ export type PositionBand = '1-5' | '6-20' | '21+';
 /** De onde a experiência nova foi aberta. */
 export type ExperienceOrigin = 'feed' | 'catalogo' | 'quiz' | 'swipe' | 'duelo' | 'kit' | 'revista' | 'ideias' | 'tendencias' | 'produto';
 /** Z-072: de onde veio o link compartilhado que abriu a pagina. */
-export type ShareLandingOrigin = 'feed' | 'quiz' | 'swipe' | 'revista' | 'aprovacao' | 'presente';
+export type ShareLandingOrigin = 'feed' | 'quiz' | 'swipe' | 'revista' | 'aprovacao' | 'presente' | 'reels' | 'tiktok';
 /** Superfície que pediu criação de conta. */
 export type ExperienceSurface = 'feed' | 'quiz' | 'kit' | 'revista' | 'ideias' | 'tendencias' | 'combinacao';
 /** Modo de compartilhamento, igual ao dos eventos que já existiam. */
