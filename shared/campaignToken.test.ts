@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  CAMPAIGN_TOKEN_MAX_MOTIVE,
   CAMPAIGN_TOKEN_TTL_SECONDS,
   campaignTokenText,
   signCampaignToken,
@@ -71,6 +72,34 @@ describe('token da campanha compartilhada (Z-093)', () => {
     // Tres vagas na ordem de envio: 'C3' e SKU legado valido e ocupa a terceira;
     // 'SKU-4' sobra porque o limite e tres. O valor com espaco nao gasta vaga.
     expect(verified?.k).toEqual(['SKU-1', 'SKU-2', 'C3']);
+  });
+
+  it('Z-098: leva prazo e motivo por SKU aceito na capa', async () => {
+    const token = await signCampaignToken({
+      n: 'Boas-vindas 2026',
+      r: ['Onboarding', 'Colaboradores'],
+      k: ['SKU-1', 'SKU-2'],
+      e: ['util no dia a dia', 'presente de boas-vindas'],
+      d: '2026-03-10',
+      t: 1,
+    }, SECRET);
+    const verified = await verifyCampaignToken(token, { secret: SECRET, now: 2_000 });
+    expect(verified?.k).toEqual(['SKU-1', 'SKU-2']);
+    expect(verified?.e).toEqual(['util no dia a dia', 'presente de boas-vindas']);
+    expect(verified?.d).toBe('2026-03-10');
+  });
+
+  it('Z-098: descarta prazo invalido e motivo acima do limite da capa', async () => {
+    const token = await signCampaignToken({
+      n: 'Campanha',
+      k: ['SKU-1'],
+      e: ['m'.repeat(200)],
+      d: '10/03/2026',
+      t: 1,
+    }, SECRET);
+    const verified = await verifyCampaignToken(token, { secret: SECRET, now: 2_000 });
+    expect(verified?.d).toBeUndefined();
+    expect(verified?.e?.[0]).toHaveLength(CAMPAIGN_TOKEN_MAX_MOTIVE);
   });
 
   it('sem nome nao existe token', async () => {

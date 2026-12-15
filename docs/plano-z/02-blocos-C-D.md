@@ -287,12 +287,23 @@ Toca: `analytics.ts` · Depende: Z-008, Z-089 · Gate: C
 
 ### Z-098 · Link de retorno pelo WhatsApp ("continuar em outro aparelho")
 Objetivo: começar no celular, terminar no computador, sem conta e sem D17 (PF-52 continua fora: nenhuma sincronização automática) · Toca: `src/lib/handoffLink.ts`, `QuoteDrawer.tsx` · Depende: Z-093 · Gate: C
-- [ ] "Mandar para mim" reaproveita a seleção compartilhada que já existe (`api/shared-selections.ts`: token, retenção e revogação prontos) em vez de inventar link assinado; o link não cabe 60 itens na URL e o navegador não pode assinar
-- [ ] Abrir o link em outro aparelho oferece "importar para a minha seleção" (reaproveitar o que `SharedSelectionPage` já faz ao adicionar itens); motivos (Z-073) viajam dentro do JSON da seleção se o contrato aceitar, senão ficam de fora com aviso
-- [ ] Sem sincronização automática (PF-52 continua fora do roadmap, D17)
-- [ ] O link leva também um token de capa assinado (`?c=`, `api/campaign-token.ts`, tipo `capa`) com nome da campanha, ideia, público, faixa de verba, prazo e até 3 etiquetas curtas por SKU; nada disso vai ao banco na fase 1; quem abre vê a capa e os motivos (S01, Z15)
-- [ ] Ao abrir, além de "Substituir sua seleção atual?" existe "Juntar com a minha seleção" (união sem duplicar SKU, respeitando `MAX_QUOTE_ITEMS`) (S08)
-- [ ] Rótulo "Me manda no WhatsApp"; a mensagem leva o link de retorno e os links dos itens, um por linha (G24)
+- [x] "Mandar para mim" reaproveita a seleção compartilhada que já existe (`api/shared-selections.ts`: token, retenção e revogação prontos) em vez de inventar link assinado; o link não cabe 60 itens na URL e o navegador não pode assinar
+- [x] Abrir o link em outro aparelho oferece "importar para a minha seleção" (reaproveitar o que `SharedSelectionPage` já faz ao adicionar itens); motivos (Z-073) viajam dentro do JSON da seleção se o contrato aceitar, senão ficam de fora com aviso
+- [x] Sem sincronização automática (PF-52 continua fora do roadmap, D17)
+- [x] O link leva também um token de capa assinado (`?c=`, `api/campaign-token.ts`, tipo `capa`) com nome da campanha, ideia, público, faixa de verba, prazo e até 3 etiquetas curtas por SKU; nada disso vai ao banco na fase 1; quem abre vê a capa e os motivos (S01, Z15)
+- [x] Ao abrir, além de "Substituir sua seleção atual?" existe "Juntar com a minha seleção" (união sem duplicar SKU, respeitando `MAX_QUOTE_ITEMS`) (S08)
+- [x] Rótulo "Me manda no WhatsApp"; a mensagem leva o link de retorno e os links dos itens, um por linha (G24)
+
+- Evidência: `src/lib/handoffLink.ts` monta a mensagem (`handoffMessage`, link de retorno e um item por linha,
+  corte em `HANDOFF_MAX_ITEM_LINES`) e a união sem duplicar SKU (`mergeSelectionItems`, respeitando
+  `MAX_QUOTE_ITEMS`); `QuoteDrawer.shareViaWhatsApp` reaproveita `ensureSelectionUrl` (mesma seleção persistente
+  de `api/shared-selections.ts`) e pede a capa a `api/campaign-token`; `SharedSelectionPage` mostra a capa
+  (`decodeCampaignToken`) e oferece "Juntar com a minha seleção" além de "Importar para a minha seleção"/"Duplicar
+  e ajustar". Testes: `src/lib/handoffLink.test.ts` e `shared/campaignToken.test.ts`.
+- Pendência registrada: a capa leva nome, rótulos do briefing (momento, público, escala, clima), frase do estilo,
+  prazo (`occasion.date`) e o motivo de cada SKU (Z-073), mas **faixa de verba não existe na seleção** — ela só
+  aparece no briefing detalhado do pedido (`QuoteBriefingDetails.budgetRange`), então esse campo da capa espera uma
+  entrada de verba na própria seleção.
 
 ### Z-099 · e2e do quiz
 Toca: `e2e/quiz.mobile.spec.ts`, `e2e/quiz.desktop.spec.ts` · Depende: Z-091, Z-094 · Gate: C
