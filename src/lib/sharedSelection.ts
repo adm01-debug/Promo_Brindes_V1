@@ -26,6 +26,8 @@ export interface SharedSelectionItem {
   kn?: string;
   kq?: number;
   ku?: number;
+  /** Z-174: recado que vai impresso dentro da tampa; so existe junto com o kit. */
+  km?: string;
 }
 
 interface SharedSelectionPayload {
@@ -82,7 +84,7 @@ function normalizeSharedSelectionItems(value: unknown): SharedSelectionItem[] {
     if (candidate.v !== undefined && !variant) { invalid = true; return; }
     const legacyColor = candidate.v === undefined ? normalizePublicLabel(candidate.c, 100) || undefined : undefined;
     if (candidate.c !== undefined && !legacyColor) { invalid = true; return; }
-    const hasKit = ['k', 'kn', 'kq', 'ku'].some((field) => (candidate as Record<string, unknown>)[field] !== undefined);
+    const hasKit = ['k', 'kn', 'kq', 'ku', 'km'].some((field) => (candidate as Record<string, unknown>)[field] !== undefined);
     const kit = hasKit && typeof candidate.k === 'string' && UUID_PATTERN.test(candidate.k)
       && typeof candidate.kn === 'string' && Boolean(normalizePublicLabel(candidate.kn, 100))
       && Number.isInteger(candidate.kq) && Number(candidate.kq) >= 1 && Number(candidate.kq) <= 999_999
@@ -91,9 +93,11 @@ function normalizeSharedSelectionItems(value: unknown): SharedSelectionItem[] {
       ? { k: candidate.k, kn: normalizePublicLabel(candidate.kn, 100)!, kq: Number(candidate.kq), ku: Number(candidate.ku) }
       : undefined;
     if (hasKit && !kit) { invalid = true; return; }
+    const kitMessage = typeof candidate.km === 'string' ? normalizePublicLabel(candidate.km, 140) : undefined;
+    if (candidate.km !== undefined && !kitMessage) { invalid = true; return; }
     const key = `${id}:${variant || legacyColor || ''}:${kit?.k || ''}`;
     if (result.has(key)) { invalid = true; return; }
-    result.set(key, { id, q: quantity, ...(variant ? { v: variant } : legacyColor ? { c: legacyColor } : {}), ...(candidate.d === 'alternative' ? { d: 'alternative' as const } : {}), ...kit });
+    result.set(key, { id, q: quantity, ...(variant ? { v: variant } : legacyColor ? { c: legacyColor } : {}), ...(candidate.d === 'alternative' ? { d: 'alternative' as const } : {}), ...kit, ...(kitMessage ? { km: kitMessage } : {}) });
   });
   return invalid || result.size !== value.length ? [] : [...result.values()];
 }
@@ -111,6 +115,8 @@ function referencesFromQuoteItems(items: QuoteItem[]): SharedSelectionItem[] {
       ...(item.variantId && VARIANT_PATTERN.test(item.variantId) ? { v: item.variantId } : item.colorName ? { c: normalizePublicLabel(item.colorName, 100) || undefined } : {}),
       ...(item.decisionGroup === 'alternative' ? { d: 'alternative' as const } : {}),
       ...(item.kitGroupId ? { k: item.kitGroupId, kn: item.kitName, kq: item.kitQuantity, ku: item.unitsPerKit } : {}),
+      // Z-174: o recado so anda junto com a composicao; km solto invalidaria o link.
+      ...(item.kitGroupId && item.kitMessage ? { km: item.kitMessage } : {}),
     });
     if (unique.size >= MAX_SHARED_SELECTION_ITEMS) break;
   }
@@ -412,6 +418,7 @@ export function hydrateSharedSelectionDetails(payload: SharedSelectionItem[], pr
       ...(variantUnavailable ? { variantUnavailable: true } : {}),
       ...(shared.d === 'alternative' ? { decisionGroup: 'alternative' as const } : {}),
       ...(shared.k ? { kitGroupId: shared.k, kitName: shared.kn, kitQuantity: shared.kq, unitsPerKit: shared.ku } : {}),
+      ...(shared.km ? { kitMessage: shared.km } : {}),
     }];
   }));
   const invalidKitReferences = payload.filter((reference) => reference.k && !items.some((item) =>

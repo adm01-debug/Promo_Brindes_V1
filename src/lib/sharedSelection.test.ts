@@ -64,6 +64,20 @@ describe('sharedSelection', () => {
     expect(decodeSharedSelection(encoded)).toEqual([{ id: item.productId, q: 25, v: 'azul' }]);
   });
 
+  it('leva o recado da tampa no link e o devolve na composicao hidratada (Z-174)', () => {
+    const kitItem = { ...item, quantity: 100, kitGroupId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', kitName: 'Kit Cultura', kitQuantity: 50, unitsPerKit: 2, kitMessage: 'Bom trabalho!' };
+    const references = decodeSharedSelection(encodeSharedSelection([kitItem]));
+    expect(references[0]?.km).toBe('Bom trabalho!');
+    const hydrated = hydrateSharedSelectionDetails(references, [{ ...item, id: item.productId, colors: [{ variantId: 'azul', name: 'Azul' }] } as unknown as CatalogProduct]);
+    expect(hydrated.items[0]).toMatchObject({ kitName: 'Kit Cultura', kitMessage: 'Bom trabalho!' });
+  });
+
+  it('recado solto, sem composicao, ou acima de 140 invalida o link inteiro', () => {
+    const payload = (reference: Record<string, unknown>) => btoa(JSON.stringify({ v: 1, i: [reference] }));
+    expect(decodeSharedSelection(payload({ id: item.productId, q: 25, km: 'oi' }))).toEqual([]);
+    expect(decodeSharedSelection(payload({ id: item.productId, q: 100, k: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', kn: 'Kit', kq: 100, ku: 1, km: 'x'.repeat(141) }))).toEqual([]);
+  });
+
   it('preserva a aritmética pública do kit sem expor dados do contato', () => {
     const kitItem = { ...item, quantity: 100, kitGroupId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', kitName: 'Kit Cultura', kitQuantity: 50, unitsPerKit: 2 };
     const secondKitItem = { ...kitItem, key: '22222222-2222-4222-8222-222222222222::sem-cor', productId: '22222222-2222-4222-8222-222222222222', slug: 'caderno', name: 'Caderno', sku: 'PB-2', variantId: undefined, colorName: undefined, colorHex: undefined, quantity: 50, unitsPerKit: 1 };
