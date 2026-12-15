@@ -49,7 +49,7 @@ Depende: Z-008 · Gate: C
 
 ### Z-182 · e2e do kit
 Toca: `e2e/kit.mobile.spec.ts` · Depende: Z-174..Z-176 · Gate: C
-- [ ] Modelo → itens → caixa → mensagem → abertura → link compartilhado → briefing
+- [x] Modelo → itens → caixa → mensagem → abertura → link compartilhado → briefing — `e2e/kit.mobile.spec.ts` em `mobile-chromium` e `desktop-chromium`
 
 ### Z-183 · Verificador cobre o kit
 Depende: Z-171, Z-178 · Gate: T

@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-15 02:05 UTC · HEAD em `f964d16d` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-15 02:17 UTC · HEAD em `aa14232b` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -14,8 +14,8 @@ anexos 11 e 12 da auditoria de 20/11 congelaram um placar de 29/11.
 |---|---:|---:|---:|
 | Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 190 | 0 |
 | Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 200 | 0 |
-| Plano Z — `docs/plano-z/` | 300 | 119 | 181 |
-| **Total** | **690** | **509** | **181** |
+| Plano Z — `docs/plano-z/` | 300 | 120 | 180 |
+| **Total** | **690** | **510** | **180** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -518,8 +518,9 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-173` | Caixa isométrica: cabe ou não cabe | `src/lib/kitBuilder.test.ts:117`<br>`src/lib/kitBuilder.ts:128`<br>`src/pages/KitBuilderPage.tsx:120` |
 | `Z-174` | Embalagem e mensagem no kit (CA067) | `api/_lib/contracts.ts:28`<br>`api/_lib/contracts.ts:387`<br>`api/_lib/notificationProviders.ts:73` |
 | `Z-175` | Abertura da caixa (animação) | `src/components/kit/BoxOpening.tsx:16` |
-| `Z-176` | Link compartilhado do kit mostra a abertura | `src/lib/kitShare.test.ts:8`<br>`src/lib/kitShare.ts:9`<br>`src/pages/SharedSelectionPage.tsx:61` |
+| `Z-176` | Link compartilhado do kit mostra a abertura | `e2e/kit.mobile.spec.ts:46`<br>`src/lib/kitShare.test.ts:8`<br>`src/lib/kitShare.ts:9` |
 | `Z-181` | Eventos do kit | `src/components/QuoteDrawer.tsx:231`<br>`src/components/kit/BoxOpening.tsx:11`<br>`src/lib/analytics.test.ts:251` |
+| `Z-182` | e2e do kit | `e2e/kit.mobile.spec.ts:4`<br>`e2e/kit.mobile.spec.ts:46`<br>`e2e/kit.mobile.spec.ts:65` |
 | `Z-187` | Porte dos modelos de revista | `scripts/check-performance-budget.mjs:44`<br>`scripts/check-performance-budget.mjs:52`<br>`site-supabase/supabase/migrations/20261214070000_add_account_magazine_rpcs.sql:168` |
 | `Z-188` | Conversor seleção → revista | `scripts/check-performance-budget.mjs:44`<br>`src/lib/magazineFromSelection.test.ts:45`<br>`src/lib/magazineFromSelection.test.ts:80` |
 | `Z-189` | Leitor público da revista no site | `api/site-page.ts:92`<br>`scripts/check-performance-budget.mjs:44`<br>`scripts/check-performance-budget.mjs:96` |
