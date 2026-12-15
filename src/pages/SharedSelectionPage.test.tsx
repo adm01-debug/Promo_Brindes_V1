@@ -72,6 +72,19 @@ describe('SharedSelectionPage telemetria', () => {
     expect(screen.getByRole('link', { name: 'Ver o catálogo' })).toHaveAttribute('href', '/catalogo');
   });
 
+  // Z-176b: o aviso diz de quando e o instantaneo, para ninguem achar que o link se atualiza.
+  it('avisa de quando e o instantaneo do link', async () => {
+    mocks.fetchPersistent.mockResolvedValue({
+      items: [{ id: product.id, q: 25 }],
+      expiresAt: '2030-01-01T00:00:00.000Z',
+      createdAt: '2026-09-11T15:30:00.000Z',
+      branding: null,
+    });
+    mocks.fetchProductsByIds.mockResolvedValue([product]);
+    render(<MemoryRouter initialEntries={[`/selecao?s=${persistentToken}`]}><QuoteCartProvider><SharedSelectionPage /></QuoteCartProvider></MemoryRouter>);
+    expect(await screen.findByText(/Este link mostra a versão de 11\/09\/2026/)).toBeInTheDocument();
+  });
+
   it('falha de consulta continua sendo erro transitório, com repetir', async () => {
     mocks.fetchPersistent.mockRejectedValue(new Error('offline'));
     render(<MemoryRouter initialEntries={[`/selecao?s=${persistentToken}`]}><QuoteCartProvider><SharedSelectionPage /></QuoteCartProvider></MemoryRouter>);

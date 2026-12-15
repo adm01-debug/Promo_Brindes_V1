@@ -247,3 +247,41 @@ describe('estrutura escolhida no funil (Z-181)', () => {
     expect(chamadas()).toEqual([]);
   });
 });
+
+// Z-174: caixa escolhida, recado curto e pedido de embalagem personalizada vivem
+// na tela do kit; a montagem do item do orçamento já leva os três ao pedido.
+describe('caixa e recado do kit (Z-174)', () => {
+  afterEach(() => { cleanup(); clearKitDraft(); trackMock.mockClear(); });
+
+  const comAct = async (acao: () => void) => { await act(async () => { acao(); await new Promise((r) => setTimeout(r, 
+0)); }); };
+
+  it('escolher a caixa anuncia a escolha no funil', async () => {
+    renderPage();
+    const select = screen.getByLabelText('Caixa') as HTMLSelectElement;
+    expect(select.value).toBe('auto');
+    const escolhida = select.options[1]!.value;
+    await comAct(() => fireEvent.change(select, { target: { value: escolhida } }));
+    expect(select.value).toBe(escolhida);
+    const evento = trackMock.mock.calls.find(([nome]) => nome === 'kit_box_pick');
+    expect(evento).toBeDefined();
+    expect(evento![1]).toEqual({ quantity: expect.any(Number) });
+  });
+
+  it('o recado conta os 140 caracteres e para no limite', async () => {
+    renderPage();
+    const campo = screen.getByPlaceholderText(/Um recado curto para quem recebe/) as HTMLTextAreaElement;
+    expect(campo.getAttribute('maxlength')).toBe('140');
+    await comAct(() => fireEvent.change(campo, { target: { value: 'Bem-vindo ao time!' } }));
+    expect(document.querySelector('.kit-builder__message')?.textContent).toContain('18/140');
+    expect(campo.value).toBe('Bem-vindo ao time!');
+  });
+
+  it('a embalagem personalizada fica marcada para o pedido', () => {
+    renderPage();
+    const caixa = screen.getByRole('checkbox', { name: /Quero embalagem personalizada/ }) as HTMLInputElement;
+    expect(caixa.checked).toBe(false);
+    fireEvent.click(caixa);
+    expect(caixa.checked).toBe(true);
+  });
+});
