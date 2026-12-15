@@ -248,8 +248,6 @@ describe('eventos das experiências novas (Z-008)', () => {
     'moments', 'colors', 'slide_count', 'product_id',
     // Z-118: direcao da carta (guardar/descartar) e enum, nao texto livre.
     'direcao',
-    // Z-181: se a pessoa pulou a abertura da caixa, tambem e enum sim/nao.
-    'pulou',
   ]);
 
   // Z-094: `swipe_campaign_link` mede o link da campanha do Modo escolha. Ele

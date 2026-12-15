@@ -15,17 +15,17 @@ Origem: V4 `kit-builder/{KitIsometricPreview.tsx,VolumeIndicator.tsx,kitMockupDi
 
 ### Z-174 · Embalagem e mensagem no kit (CA067)
 Toca: `KitBuilderPage.tsx`, `kitBuilder.ts`, `quoteBriefing.ts` (kit com embalagem e múltiplos no briefing; contrato `preserve_kits_in_*` já guarda kit) · Depende: Z-172 · Gate: C
-- [x] Caixa escolhida, mensagem (≤ 140 caracteres), múltiplos por item; vai no briefing e na seleção compartilhada sem DDL (campos dentro do JSON de kit já aceito; confirmar com `tests/verify-shared-selection-contract.node.mjs`)
-- [x] Campo "quero embalagem personalizada" vai no briefing como texto (F14) — checkbox em `src/pages/KitBuilderPage.tsx:318-331` vira `kitCustomPackaging` no item e "embalagem personalizada a combinar" na descrição (`api/_lib/notificationProviders.ts:93`)
+- [ ] Caixa escolhida, mensagem (≤ 140 caracteres), múltiplos por item; vai no briefing e na seleção compartilhada sem DDL (campos dentro do JSON de kit já aceito; confirmar com `tests/verify-shared-selection-contract.node.mjs`)
+- [ ] Campo "quero embalagem personalizada" vai no briefing como texto (F14)
 
 ### Z-175 · Abertura da caixa (animação)
 Origem: `gsap` (já no projeto), mockup Z-040 · Toca: `src/components/kit/BoxOpening.tsx` · Depende: Z-173 · Gate: C, V
-- [x] Caixa fechada → toque → tampa → itens um a um → mensagem; 4 s no total; pulável; `prefers-reduced-motion` mostra o estado final direto; `aria-live` descreve — `src/components/kit/BoxOpening.tsx`
+- [ ] Caixa fechada → toque → tampa → itens um a um → mensagem; 4 s no total; pulável; `prefers-reduced-motion` mostra o estado final direto; `aria-live` descreve
 
 ### Z-176 · Link compartilhado do kit mostra a abertura
 Toca: `SharedSelectionPage.tsx` · Depende: Z-175, `preserve_kits_in_shared_selections` · Gate: C
-- [x] Seleção compartilhada com kit abre com a animação; OG do link = caixa fechada com nome do kit — a capa é estática (`public/images/og/kit-caixa.png`, gerada por `scripts/generate-social-cards.mjs`), porque `api/og-card.ts` foi descartado em Z-092; o shell de `/selecoes/compartilhada` lê o kit do token (`shared/sharedSelectionPreview.ts`) e põe o nome no `<title>`
-- [x] A seleção compartilhada é um instantâneo (`create_site_shared_selection` grava as referências na hora); a tela do link diz "este link mostra a versão de <data e hora>; alterou o kit? gere um novo link" (F05, S17) — `get_site_shared_selection` devolve `createdAt` (`site-supabase/supabase/migrations/20261216100000_return_created_at_from_shared_selection.sql`), `api/_lib/sharedSelections.ts` e `src/lib/sharedSelection.ts` propagam, `SharedSelectionPage.tsx` mostra em pt-BR (America/Sao_Paulo)
+- [ ] Seleção compartilhada com kit abre com a animação; OG do link = caixa fechada com nome do kit (`api/og-card.ts` tipo `kit`)
+- [ ] A seleção compartilhada é um instantâneo (`create_site_shared_selection` grava as referências na hora); a tela do link diz "este link mostra a versão de <data e hora>; alterou o kit? gere um novo link" (F05, S17)
 
 ### Z-177 · Kit por uma frase: função `api/kit-ai.ts`
 Origem: V4 `supabase/functions/kit-ai-builder/index.ts` (prompt, esquema Zod de saída: box keywords, item keywords, kit_type, justificativa) · Toca: `api/kit-ai.ts`, `tests/api/kit-ai.test.ts` · Depende: Z-029, ZD-02 · Gate: C, S
@@ -49,7 +49,7 @@ Depende: Z-008 · Gate: C
 
 ### Z-182 · e2e do kit
 Toca: `e2e/kit.mobile.spec.ts` · Depende: Z-174..Z-176 · Gate: C
-- [x] Modelo → itens → caixa → mensagem → abertura → link compartilhado → briefing — `e2e/kit.mobile.spec.ts` em `mobile-chromium` e `desktop-chromium`
+- [ ] Modelo → itens → caixa → mensagem → abertura → link compartilhado → briefing
 
 ### Z-183 · Verificador cobre o kit
 Depende: Z-171, Z-178 · Gate: T
@@ -127,7 +127,8 @@ Depende: Z-197 · Gate: C
 
 ### Z-199 · e2e da revista
 Toca: `e2e/magazine.mobile.spec.ts`, `e2e/magazine.print.spec.ts` · Depende: Z-192..Z-194 · Gate: C
-- [ ] Seleção → modelo → revista → compartilhar → abrir link anônimo → imprimir
+- [x] Seleção → modelo → revista → compartilhar → abrir link anônimo → imprimir
+- Evidência: `e2e/magazine.mobile.spec.ts` (seleção → modelo → compartilhar → link anônimo) e `e2e/magazine.print.spec.ts` (A4 e `window.print`).
 
 ### Z-200 · Teste com os 5 analistas: revista e aprovação
 Depende: Z-199, Z-220 · Gate: T

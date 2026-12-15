@@ -139,18 +139,11 @@ function parseJobs(value: unknown): NotificationJob[] {
       const kitQuantity = Number.isInteger(item.kitQuantity) && Number(item.kitQuantity) > 0 ? Number(item.kitQuantity) : null;
       const unitsPerKit = Number.isInteger(item.unitsPerKit) && Number(item.unitsPerKit) > 0 ? Number(item.unitsPerKit) : null;
       const completeKit = kitGroupId && kitName && kitQuantity && unitsPerKit;
-      const kitBoxName = safeText(item.kitBoxName, 60) || null;
-      const kitMessage = safeText(item.kitMessage, 140) || null;
       return {
         name: safeText(item.name, 240), sku: safeText(item.sku, 120), quantity: Number(item.quantity),
         colorName: safeText(item.colorName, 120) || null,
         decisionGroup: safeEnum(item.decisionGroup, ['primary', 'alternative']),
-        ...(completeKit ? {
-          kitGroupId, kitName, kitQuantity, unitsPerKit,
-          ...(kitBoxName ? { kitBoxName } : {}),
-          ...(kitMessage ? { kitMessage } : {}),
-          ...(item.kitCustomPackaging === true ? { kitCustomPackaging: true } : {}),
-        } : {}),
+        ...(completeKit ? { kitGroupId, kitName, kitQuantity, unitsPerKit } : {}),
       };
     });
     return {

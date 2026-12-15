@@ -25,10 +25,6 @@ export interface NormalizedQuoteItem {
   kitName?: string;
   kitQuantity?: number;
   unitsPerKit?: number;
-  /** Z-174: caixa escolhida, recado da caixa e pedido de embalagem personalizada. */
-  kitBoxName?: string;
-  kitMessage?: string;
-  kitCustomPackaging?: boolean;
 }
 
 interface NormalizedConsent {
@@ -373,8 +369,7 @@ function quoteItem(value: unknown, index: number): NormalizedQuoteItem {
   const minQuantity = integer(item.minQuantity, `items[${index}].minQuantity`, 1, 999_999);
   if (quantity < minQuantity) throw fieldError(`items[${index}].quantity`, 'below_minimum', `A quantidade do produto ${index + 1} está abaixo do mínimo.`);
   const hasKit = ['kitGroupId', 'kitName', 'kitQuantity', 'unitsPerKit'].some((field) => item[field] !== undefined);
-  let kit: Pick<NormalizedQuoteItem, 'kitGroupId' | 'kitName' | 'kitQuantity' | 'unitsPerKit' | 'kitBoxName' | 
-'kitMessage' | 'kitCustomPackaging'> = {};
+  let kit: Pick<NormalizedQuoteItem, 'kitGroupId' | 'kitName' | 'kitQuantity' | 'unitsPerKit'> = {};
   if (hasKit) {
     const kitGroupId = text(item.kitGroupId, `items[${index}].kitGroupId`, 36, 36);
     if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(kitGroupId)) {
@@ -384,17 +379,7 @@ function quoteItem(value: unknown, index: number): NormalizedQuoteItem {
     const kitQuantity = integer(item.kitQuantity, `items[${index}].kitQuantity`, 1, 999_999);
     const unitsPerKit = integer(item.unitsPerKit, `items[${index}].unitsPerKit`, 1, 100);
     if (quantity !== kitQuantity * unitsPerKit) throw fieldError(`items[${index}].quantity`, 'invalid_value', `A aritmética do kit no produto ${index + 1} é inválida.`);
-    // Z-174: opcionais e curtos. Ausentes no payload antigo, nunca obrigatorios.
-    const kitBoxName = item.kitBoxName === undefined ? undefined
-      : text(item.kitBoxName, `items[${index}].kitBoxName`, 1, 60);
-    const kitMessage = item.kitMessage === undefined ? undefined
-      : text(item.kitMessage, `items[${index}].kitMessage`, 1, 140);
-    kit = {
-      kitGroupId, kitName, kitQuantity, unitsPerKit,
-      ...(kitBoxName ? { kitBoxName } : {}),
-      ...(kitMessage ? { kitMessage } : {}),
-      ...(item.kitCustomPackaging === true ? { kitCustomPackaging: true } : {}),
-    };
+    kit = { kitGroupId, kitName, kitQuantity, unitsPerKit };
   }
   return {
     key: text(item.key, `items[${index}].key`, 1, 220),

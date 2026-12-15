@@ -85,6 +85,7 @@ export interface FunnelEventMap {
   quote_submission_failed: { item_count: number; reason: 'network' | 'rate_limited' | 'conflict' | 'validation' | 'timeout' | 'unknown' };
   selection_printed: { item_count: number };
   selection_shared: { item_count: number; mode: 'native' | 'copy' };
+  selection_handoff_whatsapp: { item_count: number; cover: boolean };
   faq_opened: { scope: 'catalog' | 'product' | 'quote'; question: string };
   customer_access_requested: { method: 'email' | 'password' | 'create' | 'recover' };
   customer_history_viewed: { result_count: number; has_filter: boolean };
@@ -168,7 +169,7 @@ export interface FunnelEventMap {
   product_pack_download: { product_id: string; cor: string };
   kit_template_pick: { posicao_faixa: PositionBand };
   kit_box_pick: { quantity: number };
-  kit_open_box: { item_count: number; pulou: 'sim' | 'nao' };
+  kit_open_box: { item_count: number };
   kit_ai_request: { item_count: number };
   kit_share: { mode: ShareMode };
   magazine_create: { template: number };
@@ -227,6 +228,7 @@ export const ALLOWED_PROPERTIES: { [Name in FunnelEventName]: ReadonlyArray<keyo
   quote_submission_failed: ['item_count', 'reason'],
   selection_printed: ['item_count'],
   selection_shared: ['item_count', 'mode'],
+  selection_handoff_whatsapp: ['item_count', 'cover'],
   faq_opened: ['scope', 'question'],
   customer_access_requested: ['method'],
   customer_history_viewed: ['result_count', 'has_filter'],
@@ -292,7 +294,7 @@ export const ALLOWED_PROPERTIES: { [Name in FunnelEventName]: ReadonlyArray<keyo
   product_pack_download: ['product_id', 'cor'],
   kit_template_pick: ['posicao_faixa'],
   kit_box_pick: ['quantity'],
-  kit_open_box: ['item_count', 'pulou'],
+  kit_open_box: ['item_count'],
   kit_ai_request: ['item_count'],
   kit_share: ['mode'],
   magazine_create: ['template'],

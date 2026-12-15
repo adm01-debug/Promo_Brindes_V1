@@ -1,5 +1,5 @@
 import { STORAGE_KEYS } from './storageKeys';
-import { kitBoxes, kitTemplates, type KitTemplate } from './kitBuilder';
+import { kitTemplates, type KitTemplate } from './kitBuilder';
 import type { CatalogProduct } from '../types';
 
 const STORAGE_KEY = STORAGE_KEYS.kitDraft.name;
@@ -24,10 +24,6 @@ export interface KitDraft {
   selected: Record<string, KitDraftComponent>;
   kitName: string;
   kitQuantity: number;
-  /** Z-174: a escolha de caixa, o recado e a embalagem também sobrevivem à aba. */
-  kitBoxId?: string;
-  kitMessage?: string;
-  kitCustomPackaging?: boolean;
   updatedAt?: string;
   ageMs?: number;
 }
@@ -45,9 +41,6 @@ export function kitDraftFromState(state: {
   selected: Record<string, { product: CatalogProduct; unitsPerKit: number }>;
   kitName: string;
   kitQuantity: number;
-  kitBoxId?: string;
-  kitMessage?: string;
-  kitCustomPackaging?: boolean;
 }, now = new Date()): KitDraft {
   const selected: Record<string, KitDraftComponent> = {};
   for (const [slotId, item] of Object.entries(state.selected)) {
@@ -67,9 +60,6 @@ export function kitDraftFromState(state: {
     selected,
     kitName: state.kitName,
     kitQuantity: state.kitQuantity,
-    ...(state.kitBoxId ? { kitBoxId: state.kitBoxId } : {}),
-    ...(state.kitMessage?.trim() ? { kitMessage: state.kitMessage.slice(0, 140) } : {}),
-    ...(state.kitCustomPackaging ? { kitCustomPackaging: true } : {}),
     updatedAt: now.toISOString(),
   };
 }
@@ -91,9 +81,6 @@ export function saveKitDraft(draft: KitDraft, now = new Date()): boolean {
       selected: draft.selected,
       kitName: draft.kitName,
       kitQuantity: draft.kitQuantity,
-      ...(draft.kitBoxId ? { kitBoxId: draft.kitBoxId } : {}),
-      ...(draft.kitMessage?.trim() ? { kitMessage: draft.kitMessage.trim().slice(0, 140) } : {}),
-      ...(draft.kitCustomPackaging ? { kitCustomPackaging: true } : {}),
       updatedAt: now.toISOString(),
     } satisfies StoredKitDraft));
     return true;
@@ -130,11 +117,6 @@ export function loadKitDraft(now = Date.now(), templates: KitTemplateOption[] = 
       selected,
       kitName: typeof stored.kitName === 'string' && stored.kitName.trim() ? stored.kitName.slice(0, 80) : 'Minha composição',
       kitQuantity: Number.isFinite(stored.kitQuantity) && (stored.kitQuantity as number) > 0 ? Math.floor(stored.kitQuantity as number) : 100,
-      kitBoxId: typeof stored.kitBoxId === 'string'
-        && (stored.kitBoxId === 'auto' || kitBoxes.some((box) => box.id === stored.kitBoxId))
-        ? stored.kitBoxId : 'auto',
-      kitMessage: typeof stored.kitMessage === 'string' ? stored.kitMessage.slice(0, 140) : '',
-      kitCustomPackaging: stored.kitCustomPackaging === true,
       updatedAt: stored.updatedAt,
       ageMs: now - updatedAt,
     };

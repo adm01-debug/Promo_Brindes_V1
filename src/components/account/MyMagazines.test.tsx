@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { User } from '@supabase/supabase-js';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { MemoryRouter } from 'react-router-dom';
 import { MyMagazines } from './MyMagazines';
 import { BrandKitProvider } from '../../context/BrandKitContext';
 import { CustomerAuthContext, type CustomerAuthValue } from '../../context/customerAuth';
@@ -55,11 +56,13 @@ function authValue(user: User | null): CustomerAuthValue {
 
 function renderList(user: User | null = usuario) {
   return render(
-    <CustomerAuthContext.Provider value={authValue(user)}>
-      <BrandKitProvider>
-        <MyMagazines />
-      </BrandKitProvider>
-    </CustomerAuthContext.Provider>,
+    <MemoryRouter initialEntries={['/minha-conta']}>
+      <CustomerAuthContext.Provider value={authValue(user)}>
+        <BrandKitProvider>
+          <MyMagazines />
+        </BrandKitProvider>
+      </CustomerAuthContext.Provider>
+    </MemoryRouter>,
   );
 }
 
@@ -128,6 +131,8 @@ describe('MyMagazines', () => {
     renderList();
     expect(await screen.findByText(/nenhuma revista ainda/i)).toBeInTheDocument();
     expect(screen.getByText(/marca aplicada: Aurora/i)).toBeInTheDocument();
+    // Z-255: a seção vazia sugere o proximo passo com um link, sem tour.
+    expect(screen.getByRole('link', { name: /explorar catálogo para salvar uma seleção/i })).toHaveAttribute('href', '/catalogo');
   });
 
   it('mostra modelo, aberturas e o link publico de cada revista', async () => {

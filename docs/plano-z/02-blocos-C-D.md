@@ -28,11 +28,12 @@ Objetivo: Início, Buscar, Salvar, Conta · Toca: `src/components/feed/FeedBar.t
 
 ### Z-054 · Barra lateral do item (salvar, compartilhar, abrir)
 Toca: `src/components/feed/FeedItemActions.tsx` · Depende: Z-052 · Gate: C
-- [ ] Salvar usa o mesmo reducer de `quoteCartReducer.ts`; compartilhar usa Web Share API com fallback de copiar link; abrir navega sem perder posição (Z-051)
-- [ ] Eventos `feed_item_save`, `feed_item_share` com `posicao_faixa`
-- [ ] Webview de Instagram/TikTok/LinkedIn: sem Web Share, botão vira "copiar link" + "abrir no navegador"; sem gesto de "abrir para cima" no feed (cima = rolar); abrir é toque ou botão (A03, B10)
-- [ ] Limite de itens é `MAX_QUOTE_ITEMS` (`quoteItems.ts`); o reducer hoje ignora o excedente em silêncio, então a barra lateral mostra "limite de N itens atingido" e oferece o briefing (B02)
-- [ ] Toque duplo no card = guardar (ícone de guardar do site, animação ≤ 300 ms, `navigator.vibrate(10)` quando existir, respeita `prefers-reduced-motion`); toque longo = prévia da ficha em bottom sheet; teste e2e mobile dos dois gestos (G14)
+- [x] Salvar usa o mesmo reducer de `quoteCartReducer.ts`; compartilhar usa Web Share API com fallback de copiar link; abrir navega sem perder posição (Z-051)
+- [x] Eventos `feed_item_save`, `feed_item_share` com `posicao_faixa`
+- [x] Webview de Instagram/TikTok/LinkedIn: sem Web Share, botão vira "copiar link" + "abrir no navegador"; sem gesto de "abrir para cima" no feed (cima = rolar); abrir é toque ou botão (A03, B10)
+- [x] Limite de itens é `MAX_QUOTE_ITEMS` (`quoteItems.ts`); o reducer hoje ignora o excedente em silêncio, então a barra lateral mostra "limite de N itens atingido" e oferece o briefing (B02)
+- [x] Toque duplo no card = guardar (ícone de guardar do site, animação ≤ 300 ms, `navigator.vibrate(10)` quando existir, respeita `prefers-reduced-motion`); toque longo = prévia da ficha em bottom sheet; teste e2e mobile dos dois gestos (G14)
+- Evidência: `FeedItemActions.tsx` (reducer `src/context/quoteCartReducer.ts`, Web Share com fallback de cópia, webview via `isInAppWebview`, aviso de `MAX_QUOTE_ITEMS`, toque duplo/toque longo) e e2e `feed-shell.mobile.spec.ts` + `feed-to-briefing.mobile.spec.ts`.
 
 ### Z-055 · Home mobile passa a ser o feed (atrás da flag)
 Objetivo: Experiência 0 no ar para quem tem a flag · Toca: `src/pages/HomePage.tsx`, `src/pages/HomeFeedPage.tsx` (novo), `src/App.tsx` · Depende: Z-053, Z-007 · Gate: C
@@ -175,8 +176,9 @@ Toca: `FeedBar.tsx` · Depende: Z-055 · Gate: C
 
 ### Z-081 · Spec e2e do fluxo feed → salvar → briefing
 Toca: `e2e/feed-to-briefing.mobile.spec.ts` · Depende: Z-054, Z-073 · Gate: C
-- [ ] Rola 5 itens, salva 2 com motivo, abre `QuoteDrawer`, chega em `/orcamento` com os 2 e os motivos
-- [ ] E2E usa fixtures com 12 produtos; rede real só no smoke de deploy (M11)
+- [x] Rola 5 itens, salva 2 com motivo, abre `QuoteDrawer`, chega em `/orcamento` com os 2 e os motivos
+- [x] E2E usa fixtures com 12 produtos; rede real só no smoke de deploy (M11)
+- Evidência: `e2e/feed-to-briefing.mobile.spec.ts` (fixtures de 12 produtos, dois motivos e chegada em `/orcamento`).
 
 ### Z-082 · Teste com os 5 analistas: feed
 Depende: Z-081, Z-031 · Gate: T
@@ -276,7 +278,8 @@ Origem: `localStore` · Toca: `QuoteDrawer.tsx`, `KitBuilderPage.tsx`, `QuotePag
 
 ### Z-096 · Quiz respeita o verificador de persuasão
 Depende: Z-090 · Gate: T
-- [ ] `persuasion:check` cobre `src/components/quiz/**` e `campaignResult.ts`; nenhuma pergunta capciosa (lista de padrões no verificador)
+- [x] `persuasion:check` cobre `src/components/quiz/**` e `campaignResult.ts`; nenhuma pergunta capciosa (lista de padrões no verificador)
+- Evidência: `persuasion:check` varre `src/`, `api/` e `content/` — cobre `src/pages/QuizPage.tsx` e `src/lib/campaignResult.ts`; 323 arquivos aprovados.
 
 ### Z-097 · Eventos do quiz
 Toca: `analytics.ts` · Depende: Z-008, Z-089 · Gate: C
@@ -284,12 +287,23 @@ Toca: `analytics.ts` · Depende: Z-008, Z-089 · Gate: C
 
 ### Z-098 · Link de retorno pelo WhatsApp ("continuar em outro aparelho")
 Objetivo: começar no celular, terminar no computador, sem conta e sem D17 (PF-52 continua fora: nenhuma sincronização automática) · Toca: `src/lib/handoffLink.ts`, `QuoteDrawer.tsx` · Depende: Z-093 · Gate: C
-- [ ] "Mandar para mim" reaproveita a seleção compartilhada que já existe (`api/shared-selections.ts`: token, retenção e revogação prontos) em vez de inventar link assinado; o link não cabe 60 itens na URL e o navegador não pode assinar
-- [ ] Abrir o link em outro aparelho oferece "importar para a minha seleção" (reaproveitar o que `SharedSelectionPage` já faz ao adicionar itens); motivos (Z-073) viajam dentro do JSON da seleção se o contrato aceitar, senão ficam de fora com aviso
-- [ ] Sem sincronização automática (PF-52 continua fora do roadmap, D17)
-- [ ] O link leva também um token de capa assinado (`?c=`, `api/campaign-token.ts`, tipo `capa`) com nome da campanha, ideia, público, faixa de verba, prazo e até 3 etiquetas curtas por SKU; nada disso vai ao banco na fase 1; quem abre vê a capa e os motivos (S01, Z15)
-- [ ] Ao abrir, além de "Substituir sua seleção atual?" existe "Juntar com a minha seleção" (união sem duplicar SKU, respeitando `MAX_QUOTE_ITEMS`) (S08)
-- [ ] Rótulo "Me manda no WhatsApp"; a mensagem leva o link de retorno e os links dos itens, um por linha (G24)
+- [x] "Mandar para mim" reaproveita a seleção compartilhada que já existe (`api/shared-selections.ts`: token, retenção e revogação prontos) em vez de inventar link assinado; o link não cabe 60 itens na URL e o navegador não pode assinar
+- [x] Abrir o link em outro aparelho oferece "importar para a minha seleção" (reaproveitar o que `SharedSelectionPage` já faz ao adicionar itens); motivos (Z-073) viajam dentro do JSON da seleção se o contrato aceitar, senão ficam de fora com aviso
+- [x] Sem sincronização automática (PF-52 continua fora do roadmap, D17)
+- [x] O link leva também um token de capa assinado (`?c=`, `api/campaign-token.ts`, tipo `capa`) com nome da campanha, ideia, público, faixa de verba, prazo e até 3 etiquetas curtas por SKU; nada disso vai ao banco na fase 1; quem abre vê a capa e os motivos (S01, Z15)
+- [x] Ao abrir, além de "Substituir sua seleção atual?" existe "Juntar com a minha seleção" (união sem duplicar SKU, respeitando `MAX_QUOTE_ITEMS`) (S08)
+- [x] Rótulo "Me manda no WhatsApp"; a mensagem leva o link de retorno e os links dos itens, um por linha (G24)
+
+- Evidência: `src/lib/handoffLink.ts` monta a mensagem (`handoffMessage`, link de retorno e um item por linha,
+  corte em `HANDOFF_MAX_ITEM_LINES`) e a união sem duplicar SKU (`mergeSelectionItems`, respeitando
+  `MAX_QUOTE_ITEMS`); `QuoteDrawer.shareViaWhatsApp` reaproveita `ensureSelectionUrl` (mesma seleção persistente
+  de `api/shared-selections.ts`) e pede a capa a `api/campaign-token`; `SharedSelectionPage` mostra a capa
+  (`decodeCampaignToken`) e oferece "Juntar com a minha seleção" além de "Importar para a minha seleção"/"Duplicar
+  e ajustar". Testes: `src/lib/handoffLink.test.ts` e `shared/campaignToken.test.ts`.
+- Pendência registrada: a capa leva nome, rótulos do briefing (momento, público, escala, clima), frase do estilo,
+  prazo (`occasion.date`) e o motivo de cada SKU (Z-073), mas **faixa de verba não existe na seleção** — ela só
+  aparece no briefing detalhado do pedido (`QuoteBriefingDetails.budgetRange`), então esse campo da capa espera uma
+  entrada de verba na própria seleção.
 
 ### Z-099 · e2e do quiz
 Toca: `e2e/quiz.mobile.spec.ts`, `e2e/quiz.desktop.spec.ts` · Depende: Z-091, Z-094 · Gate: C

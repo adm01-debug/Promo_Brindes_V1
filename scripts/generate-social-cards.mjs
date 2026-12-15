@@ -15,7 +15,6 @@ const catalogsSiteLabel = 'promo-brindes-v1.vercel.app/catalogos';
 const occasionsSiteLabel = 'promo-brindes-v1.vercel.app/datas-comemorativas';
 const magazinesSiteLabel = 'promo-brindes-v1.vercel.app/revista';
 const campaignsSiteLabel = 'promo-brindes-v1.vercel.app/campanha';
-const kitsSiteLabel = 'promo-brindes-v1.vercel.app/selecoes/compartilhada';
 
 const collections = [
   { id: 'onboarding-com-cultura', eyebrow: 'People experience', title: 'Onboarding com cultura', description: 'Boas-vindas que apresentam a empresa antes mesmo da primeira reunião.', palette: { background: '#d9ff3f', accent: '#4844ff', ink: '#121511' } },
@@ -81,13 +80,6 @@ const magazines = [
 // shared/socialImages.ts.
 const campaigns = [
   { id: 'capa', eyebrow: 'Modo escolha', title: 'Uma seleção para o time', description: 'Produtos escolhidos a dedo no Modo escolha, com estilo definido e próximos passos para orçar.', palette: { background: '#d9ff3f', accent: '#4844ff', ink: '#121511' } },
-];
-
-// Z-176: capa social do link de selecao compartilhada com kit. Card unico pelo
-// mesmo motivo da revista: o token guarda o kit, mas o card e fixo. O mapa de
-// runtime e shared/socialImages.ts.
-const kits = [
-  { id: 'caixa', eyebrow: 'Kit da campanha', title: 'A caixa do seu kit', description: 'Uma caixa fechada com o nome do kit e o recado de quem montou. Toque para abrir.', palette: { background: '#d9ff3f', accent: '#4844ff', ink: '#121511' } },
 ];
 
 async function fontFace(family, file) {
@@ -167,7 +159,6 @@ async function main() {
     await renderCards(page, occasions, 'data', occasionsSiteLabel, fonts);
     await renderCards(page, magazines, 'revista', magazinesSiteLabel, fonts);
     await renderCards(page, campaigns, 'campanha', campaignsSiteLabel, fonts);
-    await renderCards(page, kits, 'kit', kitsSiteLabel, fonts);
   } finally {
     await browser.close();
   }

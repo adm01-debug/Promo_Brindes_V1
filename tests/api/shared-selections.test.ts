@@ -169,18 +169,6 @@ describe('links persistentes de seleção', () => {
     expect(second.result.statusCode).toBe(404);
   });
 
-  // Z-176b: quem recebeu o link precisa saber de quando e o retrato que esta vendo.
-  it('devolve a data de criacao do instantaneo junto com as referencias', async () => {
-    configure();
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValueOnce(new Response(JSON.stringify({
-      items: [item], expiresAt: '2026-10-11T12:00:00.000Z', createdAt: '2026-09-11T12:00:00.000Z',
-    }), { status: 200 })));
-    const read = responseDouble();
-    await handler(request({ action: 'read', token }), read.response);
-    expect(read.result.statusCode).toBe(200);
-    expect(read.result.body).toMatchObject({ createdAt: '2026-09-11T12:00:00.000Z' });
-  });
-
   it('revoga apenas com a chave de gestão e não aceita origem ou referências forjadas', async () => {
     configure();
     const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify({ revoked: true }), { status: 200 }));

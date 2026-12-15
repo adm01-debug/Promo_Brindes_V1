@@ -15,7 +15,9 @@
 .my-magazines__list-header { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; font-size: 0.85rem; }
 .my-magazines__filter { display: inline-flex; gap: 8px; align-items: center; font-weight: 400; cursor: pointer; }
 .my-magazines__filter input { width: 16px; height: 16px; accent-color: var(--green-dark); }
-.my-magazines__empty { margin: 0; color: var(--muted); font-size: 0.85rem; }
+.my-magazines__empty { display: grid; justify-items: start; gap: 6px; margin: 0; color: var(--muted); font-size: 0.85rem; }
+.my-magazines__empty p { margin: 0; }
+.my-magazines__empty a { color: var(--accent); font-weight: 600; }
 .my-magazines__items { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .my-magazines__items > li { display: grid; gap: 10px; padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--white); }
 .my-magazines__items > li.is-archived { opacity: 0.7; background: var(--cream); }

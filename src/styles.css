@@ -909,6 +909,7 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 .quote-drawer__share div { display: grid; gap: 3px; }
 .quote-drawer__share strong { font-size: .75rem; }
 .quote-drawer__share span { color: var(--muted); font-size: .66rem; line-height: 1.4; }
+.quote-drawer__share-note { display: block; margin: 2px 24px 0; color: var(--muted); font-size: .64rem; line-height: 1.4; }
 .quote-drawer__share button { display: inline-flex; align-items:center; flex: 0 0 auto; gap: 5px; }
 .quote-drawer__share-actions { display: flex; flex-wrap: wrap; align-items:center; justify-content: flex-end; gap: 10px; }
 
@@ -2745,19 +2746,6 @@ form.catalog-search > .search-suggestions { display: none; pointer-events: none;
 .kit-template-grid button > span { font-size: 0.625rem; font-weight: 850; letter-spacing: .08em; text-transform: uppercase; }
 .kit-template-grid button strong { font-size: 1.15rem; line-height: 1.05; }
 .kit-template-grid button small { color: inherit; font-size: .63rem; line-height: 1.45; opacity: .78; }
-.kit-template-grid button em { font-style: normal; font-size: .625rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; opacity: .7; }
-.kit-builder__suggestion { margin: 0 0 12px; font-size: .82rem; line-height: 1.5; color: var(--ink); opacity: .8; }
-
-/* Z-174: caixa escolhida, recado de ate 140 caracteres e embalagem personalizada. */
-.kit-builder__packaging { display: grid; gap: 14px; margin-top: 32px; }
-.kit-builder__packaging .section-heading { margin-bottom: 0; }
-.kit-builder__box, .kit-builder__message { display: grid; gap: 7px; font-size: .68rem; font-weight: 800; }
-.kit-builder__message span { display: flex; justify-content: space-between; gap: 8px; }
-.kit-builder__message small { font-weight: 700; opacity: .6; }
-.kit-builder__box select, .kit-builder__message textarea { width: 100%; min-height: 50px; padding: 11px 13px; border: 1px solid #aaa89f; border-radius: 9px; font: inherit; font-size: .9rem; font-weight: 500; background: var(--white); resize: vertical; }
-.kit-builder__custom { display: flex; align-items: start; gap: 10px; padding: 12px 14px; border: 1px solid #aaa89f; border-radius: 9px; background: var(--white); font-size: .82rem; font-weight: 700; cursor: pointer; }
-.kit-builder__custom input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--blue); }
-.kit-builder__custom small { display: block; margin-top: 3px; font-size: .72rem; font-weight: 500; opacity: .7; }
 .kit-template-grid button.is-active small { color: var(--white); opacity: 1; }
 .kit-template-grid button svg { position: absolute; top: 15px; right: 15px; width: 22px; }
 .kit-builder__identity { display: grid; grid-template-columns: 1fr 180px; gap: 14px; margin: 32px 0 18px; }

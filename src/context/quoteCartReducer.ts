@@ -72,7 +72,7 @@ export function cartReducer(state: CartState, action: CartAction): CartState {
       }
       return { ...state, items: remaining.map((item) => {
         if (item.kitGroupId !== removed.kitGroupId) return item;
-        const { kitGroupId: _group, kitName: _name, kitQuantity: _quantity, unitsPerKit: _units, kitBoxName: _boxName, kitMessage: _message, kitCustomPackaging: _custom, ...standalone } = item;
+        const { kitGroupId: _group, kitName: _name, kitQuantity: _quantity, unitsPerKit: _units, ...standalone } = item;
         return standalone;
       }) };
     }
