@@ -10,3 +10,20 @@ useDefault = true
 description = "Fixture sintética histórica do teste Graphify"
 commits = ["3bac17e4107149563ea24e8f582c5df3071f3e98"]
 
+# Falsos positivos da PR #692 (Z-290), liberados por CAMINHO + REGRA em vez de
+# SHA do commit: o fingerprint por commit morre a cada squash-merge e a cada
+# rebase, e o gate de segredos volta a reprovar a main depois do merge. O
+# escopo e minimo e o texto liberado e conferido linha a linha:
+#   - .env.example: placeholders "gere_um_..." da rota /presente;
+#   - tests/api/present-page.test.ts: segredo sintetico do fixture de teste.
+[[allowlists]]
+description = "Placeholders de .env.example e segredo sintetico do fixture da pagina do presente (Z-290)"
+paths = [
+  '''(^|/)\.env\.example$''',
+  '''(^|/)tests/api/present-page\.test\.ts$''',
+]
+regexTarget = "line"
+regexes = [
+  '''PRESENT_TOKEN_SECRET=gere_um_segredo_aleatorio_com_32_caracteres_ou_mais''',
+  '''const SECRET = 'segredo-de-teste-com-mais-de-32-caracteres';''',
+]
