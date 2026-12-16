@@ -12,6 +12,8 @@ vi.mock('../lib/analytics', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../lib/analytics')>()),
   trackFunnelEvent: vi.fn(),
 }));
+// Z-248: o resumo oferece "Guardar na conta"; sem sessao o botao vira link de login.
+vi.mock('../context/customerAuth', () => ({ useCustomerAuth: () => ({ user: null }) }));
 vi.mock('../lib/hooks', () => ({
   useCatalog: () => ({
     data: {
