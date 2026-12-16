@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8b79b501e1ba7d3759074a0d2a5fb16671037d45` (2026-12-15T23:58:28Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e35230a3a8aa59654af9d5f320a04ee27c1b8189` (2026-12-16T00:48:06Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -213,8 +213,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/components/QuoteDrawer.tsx (27)
 - docs/DATABASE_DICTIONARY.md (26)
 - src/lib/analytics.ts (26)
-- analise-prs/funcionalidades.csv (24)
 - docs/inventario-afirmacoes/afirmacoes.json (24)
+- analise-prs/funcionalidades.csv (23)
 - src/pages/ProductPage.tsx (23)
 
 ## Workflows
@@ -456,6 +456,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-15 `e35230a` fix(ci): gate de segredos sobrevive ao squash-merge da pagina do presente (#694)
 - 2026-12-15 `8b79b50` feat(z290): pagina do presente com QR cifrado no kit (#692)
 - 2026-12-15 `ea2332b` feat(kit): cadeia Z-171 a Z-176b — caixa, recado e prévia da seleção (#686)
 - 2026-12-15 `18f235c` feat(z292): ligar VITE_TRENDS_FEED no feed e contar origem reels/tiktok (#691)
@@ -470,7 +471,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-15 `8bd8912` feat(z219): conversa no WhatsApp leva o contexto da selecao (Z-219) (#675)
 - 2026-12-15 `8f15822` feat(z181): kit_template_pick quando a estrutura do kit muda (#665)
 - 2026-12-15 `9039eab` feat(z098): link de retorno pelo WhatsApp com capa assinada (#679)
-- 2026-12-15 `230084c` chore(plano-z): marca oito etapas ja entregues e registra a evidencia (#678)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
