@@ -1,0 +1,23 @@
+.mockup-gallery { display: grid; gap: 14px; padding: 20px; background: var(--white); border: 1px solid var(--ink); border-radius: 12px; }
+.mockup-gallery > header { display: flex; gap: 12px; align-items: flex-start; }
+.mockup-gallery > header div { display: grid; gap: 3px; }
+.mockup-gallery h3 { margin: 0; font-family: var(--font-display); font-size: 1.05rem; }
+.mockup-gallery > header p { margin: 0; color: var(--muted); font-size: 0.86rem; line-height: 1.45; }
+.mockup-gallery__notice, .mockup-gallery__error { margin: 0; padding: 10px 12px; border-radius: 10px; font-size: 0.85rem; overflow-wrap: anywhere; }
+.mockup-gallery__notice { background: var(--mint); color: var(--green-dark); }
+.mockup-gallery__error { background: var(--cream); color: var(--ink); border: 1px solid var(--ink); }
+.mockup-gallery__count { font-size: 0.85rem; }
+.mockup-gallery__empty { display: grid; justify-items: start; gap: 6px; margin: 0; color: var(--muted); font-size: 0.85rem; }
+.mockup-gallery__empty p { margin: 0; }
+.mockup-gallery__empty a { color: var(--accent); font-weight: 600; }
+.mockup-gallery__items { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.mockup-gallery__items > li { display: grid; gap: 8px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--white); }
+.mockup-gallery__thumb { display: grid; place-items: center; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 8px; background: var(--cream); }
+.mockup-gallery__thumb img { width: 100%; height: 100%; object-fit: contain; }
+.mockup-gallery__missing { display: grid; justify-items: center; gap: 4px; color: var(--muted); font-size: 0.76rem; }
+.mockup-gallery__info { display: grid; gap: 2px; }
+.mockup-gallery__info strong { font-family: var(--font-display); font-size: 0.92rem; }
+.mockup-gallery__info span { color: var(--muted); font-size: 0.76rem; }
+.mockup-gallery__actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.mockup-gallery__actions button, .mockup-gallery__actions a { display: inline-flex; gap: 5px; align-items: center; font-size: 0.76rem; padding: 5px 9px; }
+@media (max-width: 620px) { .mockup-gallery__items { grid-template-columns: 1fr 1fr; } }

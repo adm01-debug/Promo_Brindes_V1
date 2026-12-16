@@ -18,6 +18,7 @@ vi.mock('../components/CustomerRoute', () => ({ CustomerRoute: ({ children }: { 
 vi.mock('../components/SavedSelections', () => ({ SavedSelections: () => null }));
 vi.mock('../components/account/MyMagazines', () => ({ MyMagazines: () => null }));
 vi.mock('../components/account/MyKits', () => ({ MyKits: () => null }));
+vi.mock('../components/account/MockupGallery', () => ({ MockupGallery: () => null }));
 vi.mock('../context/customerAuth', () => ({ useCustomerAuth: () => auth }));
 vi.mock('../lib/analytics', () => ({ trackFunnelEvent: mocks.track }));
 vi.mock('../lib/customerAccount', async (importOriginal) => ({

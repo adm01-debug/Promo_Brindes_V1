@@ -15,6 +15,9 @@ vi.mock('../lib/analytics', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../lib/analytics')>()),
   trackFunnelEvent: vi.fn(),
 }));
+vi.mock('../context/customerAuth', () => ({
+  useCustomerAuth: () => ({ configured: true, loading: false, initializationFailed: false, user: null, identityEpoch: 0, retryInitialization: () => undefined, claimHistory: async () => 0, signOut: async () => undefined }),
+}));
 
 function renderPage() {
   return render(

@@ -1,22 +1,47 @@
 import { Image as ImageIcon, Loader2, X } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useBrandKit } from '../../context/brandKit';
+import { useCustomerAuth } from '../../context/customerAuth';
 import { brandLogoSource } from '../../lib/brandKit';
+import { siteSupabase } from '../../lib/siteSupabase';
+import { trackFunnelEvent } from '../../lib/analytics';
+import { uploadMyBriefingAsset } from '../../lib/briefingAssets';
+import { saveMyMockup } from '../../lib/customerMockups';
 import { composeMockup, composeUnavailable, downloadMockup, fitBitmap, mockupFileName } from '../../lib/mockup/compose';
+import { techniqueGroup } from '../../lib/mockup/techniqueGroup';
 import type { LogoArea } from '../../lib/mockup/compose';
+
+/** Converte o canvas da prévia em PNG para enviar ao bucket privado de anexos. */
+function canvasToPngFile(canvas: HTMLCanvasElement, sku: string): Promise<File> {
+  return new Promise((resolve, reject) => {
+    canvas.toBlob((blob) => {
+      if (!blob) {
+        reject(new Error('Não conseguimos preparar a imagem para salvar.'));
+        return;
+      }
+      resolve(new File([blob], `previa-${sku.toLowerCase().slice(0, 40)}.png`, { type: 'image/png' }));
+    }, 'image/png');
+  });
+}
 
 /**
  * Z-245: "Ver com minha marca" na página do produto. Só aparece nos produtos
  * que declaram `areaLogo` na ficha. Usa o kit da marca de quem está logado ou,
  * sem conta, o logo guardado neste aparelho. Antes e depois lado a lado e
  * download do PNG — a composição inteira acontece no navegador.
+ * Z-247: logado também guarda a prévia na conta ("Salvar na conta").
  */
-export function SeeWithMyBrand({ photoUrl, area, sku, productName }: { photoUrl: string | null; area: LogoArea | null; sku: string; productName: string }) {
+export function SeeWithMyBrand({ photoUrl, area, sku, productName, techniqueId }: { photoUrl: string | null; area: LogoArea | null; sku: string; productName: string; techniqueId?: string | null }) {
   const { active } = useBrandKit();
+  const { user } = useCustomerAuth();
   const [aberto, setAberto] = useState(false);
   const [estado, setEstado] = useState<'idle' | 'gerando' | 'pronto' | 'erro'>('idle');
   const [mensagem, setMensagem] = useState('');
   const [resultado, setResultado] = useState<string | null>(null);
+  const [salvando, setSalvando] = useState(false);
+  const [salvo, setSalvo] = useState('');
+  const [erroSalvar, setErroSalvar] = useState('');
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const indisponivel = composeUnavailable(area);
   const marcaAtiva = active?.id ?? null;
@@ -26,6 +51,8 @@ export function SeeWithMyBrand({ photoUrl, area, sku, productName }: { photoUrl:
     setResultado(null);
     setEstado('idle');
     setMensagem('');
+    setSalvo('');
+    setErroSalvar('');
   }, [photoUrl, marcaAtiva, logoLocal]);
 
   const compor = useCallback(async () => {
@@ -56,6 +83,34 @@ export function SeeWithMyBrand({ photoUrl, area, sku, productName }: { photoUrl:
     }
   }, [area, photoUrl, active]);
 
+  /**
+   * Z-247: guarda a prévia na conta. A imagem composta entra no bucket privado de
+   * anexos (referência) e a RPC amarra o mockup ao SKU, à área e ao logo usado.
+   * Regravar o mesmo produto atualiza o registro do próprio cliente (I16).
+   */
+  const salvarNaConta = useCallback(async () => {
+    if (!area || !canvasRef.current || salvando) return;
+    setSalvando(true);
+    setErroSalvar('');
+    setSalvo('');
+    try {
+      if (!siteSupabase) throw new Error('Entre na sua conta para guardar esta prévia.');
+      const upload = await uploadMyBriefingAsset(await canvasToPngFile(canvasRef.current, sku), 'reference');
+      await saveMyMockup({
+        sku,
+        area,
+        imageAssetId: upload.id,
+        logoAssetId: active?.logoAssetId ?? null,
+      });
+      trackFunnelEvent('mockup_save', { tecnica_grupo: techniqueGroup(techniqueId) });
+      setSalvo('Prévia salva em “Meus mockups”, na sua conta.');
+    } catch (failure) {
+      setErroSalvar(failure instanceof Error && failure.message ? failure.message : 'Não conseguimos salvar esta prévia agora. Tente de novo.');
+    } finally {
+      setSalvando(false);
+    }
+  }, [active?.logoAssetId, area, salvando, sku, techniqueId]);
+
   if (indisponivel) return null;
 
   return (
@@ -81,6 +136,16 @@ export function SeeWithMyBrand({ photoUrl, area, sku, productName }: { photoUrl:
           {resultado && (
             <button type="button" className="button button--green button--wide" onClick={() => { if (canvasRef.current) downloadMockup(canvasRef.current, mockupFileName(sku)); }}>Salvar imagem</button>
           )}
+          {resultado && user ? (
+            salvando
+              ? <p className="see-brand__status" role="status"><Loader2 size={16} /> Salvando na sua conta…</p>
+              : <button type="button" className="button button--paper button--wide" onClick={() => { void salvarNaConta(); }}>Salvar na conta</button>
+          ) : null}
+          {resultado && !user ? (
+            <p className="see-brand__note"><Link to="/conta">Entre na sua conta</Link> para guardar esta prévia em “Meus mockups”.</p>
+          ) : null}
+          {salvo ? <p className="see-brand__note" role="status">{salvo}</p> : null}
+          {erroSalvar ? <p className="see-brand__status" role="alert">{erroSalvar}</p> : null}
           <p className="see-brand__note">Prévia ilustrativa. A gravação final é confirmada pelo time com o arquivo vetorial do seu logo.</p>
         </div>
       )}

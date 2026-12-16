@@ -252,6 +252,7 @@ export default function ProductPage() {
                 area={content?.areaLogo ?? null}
                 sku={product.sku}
                 productName={product.name}
+                techniqueId={content?.tecnicas?.[0]?.id ?? null}
               />
               <DownloadPackButton product={product} color={selectedColor} />
               <ShareProductButton

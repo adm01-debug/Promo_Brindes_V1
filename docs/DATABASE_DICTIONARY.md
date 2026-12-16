@@ -543,6 +543,7 @@ Trilha do exercicio dos direitos do titular (LGPD art. 18) na Area do Cliente: a
 | `delete_my_data` | `` | F-30: autoexclusao — entrega o e-mail verificado do titular a erase_customer_data restrita ao auth.uid() (segundo argumento), que anonimiza registros do proprio titular, remove a conta Auth por cascade e grava o tombstone SHA-256 irreversivel. O JSON devolvido e o mesmo de erase_customer_data (contagens e storagePathsToRemove). |
 | `delete_my_kit` | `p_id uuid` | Z-248: apaga definitivamente um kit do auth.uid(). Devolve false quando o id nao pertence a conta. |
 | `delete_my_magazine` | `p_id uuid` | Z-249: exclui uma revista do auth.uid(). Devolve false quando o id nao pertence a conta. O link compartilhado segue a propria retencao. |
+| `delete_my_mockup` | `p_id uuid` | Z-247: apaga um mockup do auth.uid() e enfileira o blob da imagem na storage_deletion_queue. Devolve false quando o id nao pertence a conta. O logo do kit de marca continua na biblioteca. |
 | `delete_my_selection` | `p_id uuid, p_expected_version integer` | — |
 | `duplicate_my_kit` | `p_id uuid` | Z-248: copia um kit do auth.uid() com itens, identidade, caixa e recado, com " (copia)" no nome. Devolve null quando o id nao pertence a conta e respeita o limite de 20 kits ativos. |
 | `duplicate_my_magazine` | `p_id uuid` | Z-249: copia uma revista do auth.uid() com o snapshot, modelo e marca, sem o link compartilhado e comecando em zero aberturas. Devolve null quando o id nao pertence a conta e respeita o limite de 20 revistas ativas. |
@@ -569,6 +570,7 @@ Trilha do exercicio dos direitos do titular (LGPD art. 18) na Area do Cliente: a
 | `list_my_briefing_assets` | `` | — |
 | `list_my_kits` | `p_include_archived boolean` | Z-248: kits do auth.uid(), do mais novo para o mais antigo, com itens, identidade, caixa e recado. Arquivados ficam fora por padrao. Exige e-mail confirmado. |
 | `list_my_magazines` | `p_include_archived boolean` | Z-249: revistas digitais do auth.uid(), da mais nova para a mais antiga, com aberturas do link, data da abertura mais recente e contagem de itens. Arquivadas ficam fora por padrao. Exige e-mail confirmado. |
+| `list_my_mockups` | `` | Z-247: mockups "ver com minha marca" do auth.uid(), do mais novo para o mais antigo, com o caminho da imagem no bucket privado. imageAvailable false quando a imagem saiu na retencao. Limite 50 por conta. |
 | `list_my_occasion_favorites` | `` | Lista IDs editoriais do titular autenticado. EXECUTE somente para authenticated. |
 | `list_my_selections` | `p_include_archived boolean` | — |
 | `list_site_contact_requests` | `p_status text, p_search text, p_limit integer, p_offset integer` | MG9: fila paginada dos pedidos de contato para o back-office. Só operador ativo (42501 nos demais); limite 1..100; filtro de status validado; busca por id, nome, e-mail ou telefone. Registra a leitura de PII em pii_read_audit_log. |
@@ -596,6 +598,7 @@ Trilha do exercicio dos direitos do titular (LGPD art. 18) na Area do Cliente: a
 | `save_my_brand_kit` | `p_nome text, p_cores jsonb, p_logo_asset_id uuid` | Z-243: cria ou atualiza o kit de marca do auth.uid() pelo nome (ate 80 caracteres, limite de 5 kits por conta), renovando o consentimento. O logo precisa ser anexo do proprio titular e, quando omitido, o anterior e preservado. |
 | `save_my_kit` | `p_nome text, p_items jsonb, p_identity jsonb, p_box text, p_mensagem text` | Z-248: guarda um kit do auth.uid() (nome ate 100, snapshot de 1 a 50 itens, identidade, caixa e recado), ate 20 kits ativos por conta e 30 gravacoes por hora. |
 | `save_my_magazine` | `p_nome text, p_modelo text, p_items jsonb, p_branding jsonb, p_selection_token text` | Z-249: guarda uma revista digital do auth.uid() (nome ate 100, um dos quatro modelos, snapshot de 1 a 50 itens, marca aplicada e opcionalmente o token do link compartilhado), ate 20 revistas ativas por conta. |
+| `save_my_mockup` | `p_sku text, p_area jsonb, p_image_asset_id uuid, p_logo_asset_id uuid, p_id uuid` | Z-247: cria (p_id nulo) ou regrava um mockup do auth.uid(). A imagem precisa ser anexo verificado do proprio titular; o logo, um anexo kind=logo. Estende expires_at da imagem por 30 dias para o cron de retencao nao apagar. 50 mockups por conta, 60 gravacoes por hora. |
 | `save_my_selection` | `p_title text, p_references jsonb, p_campaign jsonb, p_id uuid, p_expected_version integer` | — |
 | `set_my_kit_archived` | `p_id uuid, p_archived boolean` | Z-248: arquiva ou desarquiva um kit do auth.uid(). Devolve false quando o id nao pertence a conta. |
 | `set_my_magazine_archived` | `p_id uuid, p_archived boolean` | Z-249: arquiva ou desarquiva uma revista do auth.uid(). Devolve false quando o id nao pertence a conta. |
