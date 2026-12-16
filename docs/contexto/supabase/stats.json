@@ -53,12 +53,12 @@
       "storage": [],
       "top_queries": [
         {
-          "calls": 296,
-          "mean_ms": 216.43,
+          "calls": 297,
+          "mean_ms": 216.55,
           "query": "SELECT version, coalesce(name, $1) as name, statements FROM supabase_migrations.schema_migrations",
           "role": "postgres",
-          "rows": 24349,
-          "total_ms": 64064
+          "rows": 24453,
+          "total_ms": 64314
         },
         {
           "calls": 165,
@@ -69,20 +69,20 @@
           "total_ms": 55381
         },
         {
-          "calls": 5457,
+          "calls": 5472,
           "mean_ms": 5.49,
           "query": "WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT \"p_batch_size\" FROM json_to_record(pgrst_payload.json_data) AS _(\"p_batch_size\" integer) LIMIT $4) pgrst_b",
           "role": "service_role",
-          "rows": 5457,
-          "total_ms": 29938
+          "rows": 5472,
+          "total_ms": 30041
         },
         {
-          "calls": 2611,
-          "mean_ms": 6.54,
+          "calls": 2618,
+          "mean_ms": 6.55,
           "query": "WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT \"p_channels\", \"p_batch_size\" FROM json_to_record(pgrst_payload.json_data) AS _(\"p_channels\" text[], \"p_bat",
           "role": "service_role",
-          "rows": 2611,
-          "total_ms": 17082
+          "rows": 2618,
+          "total_ms": 17137
         },
         {
           "calls": 93,
@@ -109,44 +109,44 @@
           "total_ms": 10819
         },
         {
-          "calls": 1277,
+          "calls": 1283,
           "mean_ms": 7,
           "query": "SELECT t.oid, t.typname, t.typsend, t.typreceive, t.typoutput, t.typinput, coalesce(d.typelem, t.typelem), coalesce(r.rngsubtype, $1), ARRAY ( SELECT a.atttypid FROM pg_attribute AS a WHERE a.attrelid = t.typrelid AND a.",
           "role": "pgbouncer",
-          "rows": 279657,
-          "total_ms": 8936
+          "rows": 280971,
+          "total_ms": 8981
         },
         {
-          "calls": 646,
-          "mean_ms": 13.57,
+          "calls": 648,
+          "mean_ms": 13.63,
           "query": "SELECT e.extname AS name, e.extversion AS version, n.nspname AS schema, (SELECT default_version FROM pg_available_extensions a WHERE a.name = e.extname) AS available_version FROM pg_extension e JOIN pg_namespace n ON n.o",
           "role": "postgres",
-          "rows": 3230,
-          "total_ms": 8764
+          "rows": 3240,
+          "total_ms": 8832
         },
         {
-          "calls": 646,
-          "mean_ms": 12.42,
+          "calls": 648,
+          "mean_ms": 12.44,
           "query": "SELECT n.nspname AS schema, p.proname AS name, pg_get_function_identity_arguments(p.oid) AS args, pg_get_function_result(p.oid) AS returns, l.lanname AS language, CASE p.prokind WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 TH",
           "role": "postgres",
-          "rows": 59315,
-          "total_ms": 8022
+          "rows": 59583,
+          "total_ms": 8063
         },
         {
-          "calls": 646,
-          "mean_ms": 10.5,
+          "calls": 648,
+          "mean_ms": 10.51,
           "query": "SELECT n.nspname AS schema, c.relname AS \"table\", con.conname AS name, CASE con.contype WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 THEN $6 WHEN $7 THEN $8 WHEN $9 THEN $10 ELSE con.contype::text END AS type, pg_get_constrai",
           "role": "postgres",
-          "rows": 103361,
-          "total_ms": 6781
+          "rows": 103771,
+          "total_ms": 6813
         },
         {
-          "calls": 6200,
+          "calls": 6222,
           "mean_ms": 1.04,
           "query": "WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT \"p_name\", \"p_ok\", \"p_detail\" FROM json_to_record(pgrst_payload.json_data) AS _(\"p_name\" text, \"p_ok\" boole",
           "role": "service_role",
-          "rows": 6200,
-          "total_ms": 6465
+          "rows": 6222,
+          "total_ms": 6490
         },
         {
           "calls": 162,
@@ -157,20 +157,20 @@
           "total_ms": 5685
         },
         {
-          "calls": 646,
-          "mean_ms": 8.38,
+          "calls": 648,
+          "mean_ms": 8.39,
           "query": "SELECT n.nspname AS schema, c.relname AS name, GREATEST(c.reltuples::bigint, $1) AS est_rows, pg_total_relation_size(c.oid) AS total_bytes, pg_relation_size(c.oid) AS heap_bytes, pg_indexes_size(c.oid) AS index_bytes, s.",
           "role": "postgres",
-          "rows": 15603,
-          "total_ms": 5414
+          "rows": 15669,
+          "total_ms": 5434
         },
         {
-          "calls": 646,
-          "mean_ms": 7.9,
+          "calls": 648,
+          "mean_ms": 7.91,
           "query": "SELECT n.nspname AS schema, t.relname AS \"table\", ic.relname AS name, pg_get_indexdef(ix.indexrelid) AS definition, ix.indisunique AS is_unique, ix.indisprimary AS is_primary, ix.indisvalid AS is_valid, am.amname AS meth",
           "role": "postgres",
-          "rows": 48698,
-          "total_ms": 5105
+          "rows": 48894,
+          "total_ms": 5129
         }
       ]
     },
@@ -360,7 +360,7 @@
         "is_primary": true,
         "is_unique": true,
         "name": "cron_heartbeats_pkey",
-        "scans": 6269,
+        "scans": 6291,
         "schema": "site_private",
         "table": "cron_heartbeats"
       },
@@ -612,7 +612,7 @@
         "is_primary": false,
         "is_unique": false,
         "name": "notification_deliveries_pending_idx",
-        "scans": 10756,
+        "scans": 10800,
         "schema": "site_private",
         "table": "notification_deliveries"
       },
@@ -621,7 +621,7 @@
         "is_primary": true,
         "is_unique": true,
         "name": "notification_deliveries_pkey",
-        "scans": 43108,
+        "scans": 43240,
         "schema": "site_private",
         "table": "notification_deliveries"
       },
@@ -630,7 +630,7 @@
         "is_primary": false,
         "is_unique": false,
         "name": "notification_deliveries_processing_lease_idx",
-        "scans": 10878,
+        "scans": 10922,
         "schema": "site_private",
         "table": "notification_deliveries"
       },
@@ -657,7 +657,7 @@
         "is_primary": false,
         "is_unique": false,
         "name": "notification_deliveries_retry_idx",
-        "scans": 5378,
+        "scans": 5400,
         "schema": "site_private",
         "table": "notification_deliveries"
       },
@@ -1089,13 +1089,13 @@
         "dead_rows": 49,
         "est_rows": 8,
         "heap_bytes": 16384,
-        "idx_scan": 70245,
+        "idx_scan": 70487,
         "index_bytes": 106496,
         "last_autoanalyze": "2026-11-24T15:11:06.629291+00:00",
         "last_autovacuum": "2026-11-11T23:41:01.591129+00:00",
         "name": "notification_deliveries",
         "schema": "site_private",
-        "seq_scan": 32393,
+        "seq_scan": 32495,
         "total_bytes": 163840
       },
       {
@@ -1164,16 +1164,16 @@
         "total_bytes": 73728
       },
       {
-        "dead_rows": 49,
+        "dead_rows": 20,
         "est_rows": 3,
         "heap_bytes": 8192,
-        "idx_scan": 6269,
+        "idx_scan": 6291,
         "index_bytes": 16384,
         "last_autoanalyze": "2026-12-16T08:17:48.479120+00:00",
-        "last_autovacuum": "2026-12-16T04:08:43.240671+00:00",
+        "last_autovacuum": "2026-12-16T08:37:48.979774+00:00",
         "name": "cron_heartbeats",
         "schema": "site_private",
-        "seq_scan": 7067,
+        "seq_scan": 7095,
         "total_bytes": 65536
       },
       {
