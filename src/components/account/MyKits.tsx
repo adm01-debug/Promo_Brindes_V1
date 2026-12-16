@@ -16,6 +16,7 @@ import {
   type SavedKitItem,
 } from '../../lib/customerKits';
 import { createPersistentSharedSelectionFromReferences } from '../../lib/sharedSelection';
+import { kitBuilderUrl } from '../../lib/kitRoutes';
 import './my-kits.css';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -34,14 +35,6 @@ function errorLabel(error: unknown): string {
 function unitsLabel(items: readonly SavedKitItem[]): string {
   const total = items.reduce((soma, item) => soma + (Number(item.q) || 0), 0);
   return `${total.toLocaleString('pt-BR')} peça(s)`;
-}
-
-/**
- * Z-248: abre o kit guardado no montador. O montador restaura composicoes a partir
- * de `?kit=<id>`; o id so chega aqui quando o snapshot e do proprio titular.
- */
-export function kitBuilderUrl(id: string): string {
-  return `/montar-kit?kit=${encodeURIComponent(id)}`;
 }
 
 function nameLabel(kit: SavedKit): string {
@@ -243,4 +236,5 @@ export function isKitRouteParam(value: string | null): value is string {
   return Boolean(value && UUID.test(value));
 }
 
+/** `true` quando o valor e um id de kit aceitavel para a rota do montador. */
 export default MyKits;
