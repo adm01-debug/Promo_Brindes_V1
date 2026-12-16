@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import handler from '../../api/present-page.js';
 import { encryptPresentPayload } from '../../shared/presentToken.js';
 
@@ -30,11 +30,12 @@ async function tokenFor(payload: unknown) {
 describe('Z-290: rota do presente', () => {
   beforeEach(() => {
     process.env.PRESENT_TOKEN_SECRET = SECRET;
-    process.env.SITE_TEST_APP_SHELL = '1';
+    vi.stubEnv('SITE_TEST_APP_SHELL', '1');
   });
   afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.restoreAllMocks();
     delete process.env.PRESENT_TOKEN_SECRET;
-    delete process.env.SITE_TEST_APP_SHELL;
   });
 
   it('devolve o envelope so pelo JSON, com noindex e sem cache', async () => {
@@ -82,7 +83,9 @@ describe('Z-290: rota do presente', () => {
   });
 
   it('cai no HTML de reserva quando o shell do site falha', async () => {
-    process.env.SITE_TEST_APP_SHELL = '0';
+    // Fora do '1' o handler le o app-shell.generated.html criado pelo build; o teste
+    // aponta para um arquivo inexistente para nao depender do artefato de build.
+    vi.stubEnv('SITE_TEST_APP_SHELL', '0');
     const token = await tokenFor({ c: 'Time Aurora', i: [{ n: 'Caneca' }] });
     const result = await call({ token });
     expect(result.statusCode).toBe(503);
