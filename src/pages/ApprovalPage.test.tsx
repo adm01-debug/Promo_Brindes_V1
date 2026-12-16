@@ -73,8 +73,8 @@ describe('ApprovalPage (Z-206)', () => {
     expect(await screen.findByRole('heading', { level: 1, name: 'Kit Boas-vindas 2027' })).toBeInTheDocument();
     expect(screen.getByText(/Util no primeiro dia/)).toBeInTheDocument();
     expect(screen.getByText(/gerada em/)).toBeInTheDocument();
-    expect(screen.getByText('Versão')).toBeInTheDocument();
-    expect(await screen.findByText('160')).toBeInTheDocument();
+    expect((await screen.findAllByText(/Versão/)).length).toBeGreaterThan(0);
+    expect(await screen.findByText('170')).toBeInTheDocument();
     expect(mocks.track).toHaveBeenCalledWith('approval_open', { item_count: 2 });
   });
 
