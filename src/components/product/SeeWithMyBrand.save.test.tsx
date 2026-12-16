@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { User } from '@supabase/supabase-js';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { MemoryRouter } from 'react-router-dom';
 import { SeeWithMyBrand, techniqueGroup } from './SeeWithMyBrand';
 import { CustomerAuthContext, type CustomerAuthValue } from '../../context/customerAuth';
@@ -76,6 +76,8 @@ function renderBrand(user: User | null = usuario) {
   );
 }
 
+const originalImageBitmap = Object.getOwnPropertyDescriptor(globalThis, 'createImageBitmap');
+
 beforeEach(() => {
   vi.clearAllMocks();
   vi.mocked(uploadMyBriefingAsset).mockResolvedValue({ id: '55555555-5555-4555-8555-555555555555' } as never);
@@ -87,6 +89,16 @@ beforeEach(() => {
     onerror: (() => void) | null = null;
     set src(_value: string) { setTimeout(() => this.onload?.(), 0); }
   });
+  // Sem decoder de imagem no jsdom, o bitmap é o próprio Image (com 'close').
+  Object.defineProperty(globalThis, 'createImageBitmap', {
+    configurable: true,
+    writable: true,
+    value: vi.fn(async (source: unknown) => Object.assign({ close: () => undefined }, source as object)),
+  });
+});
+
+afterAll(() => {
+  if (!originalImageBitmap) delete (globalThis as { createImageBitmap?: unknown }).createImageBitmap;
 });
 
 afterEach(() => {
@@ -102,11 +114,29 @@ describe('SeeWithMyBrand — salvar na conta (Z-247)', () => {
   });
 
   it('envia a prévia como anexo, salva o mockup e emite mockup_save', async () => {
-    // O ambiente de teste não carrega imagens: a prévia falha e não há o que salvar.
     renderBrand();
     fireEvent.click(screen.getByRole('button', { name: /Ver com minha marca/ }));
-    expect(await screen.findByRole('alert')).toBeTruthy();
-    expect(uploadMyBriefingAsset).not.toHaveBeenCalled();
+    fireEvent.click(await screen.findByRole('button', { name: 'Salvar na conta' }));
+    await waitFor(() => expect(saveMyMockup).toHaveBeenCalledTimes(1));
+    const anexo = vi.mocked(uploadMyBriefingAsset).mock.calls[0];
+    expect(anexo[1]).toBe('reference');
+    expect(anexo[0]).toBeInstanceOf(File);
+    expect(vi.mocked(saveMyMockup).mock.calls[0][0]).toMatchObject({
+      sku: 'CAN-001',
+      imageAssetId: '55555555-5555-4555-8555-555555555555',
+      logoAssetId: '44444444-4444-4444-8444-444444444444',
+      area: { x: 10, y: 10, w: 30, h: 30 },
+    });
+    expect(trackFunnelEvent).toHaveBeenCalledWith('mockup_save', { tecnica_grupo: 'impressao' });
+    expect(await screen.findByText(/Prévia salva em “Meus mockups”/)).toBeTruthy();
+  });
+
+  it('mostra o erro do banco sem fingir que salvou', async () => {
+    vi.mocked(saveMyMockup).mockRejectedValue(new Error('Você chegou a 50 mockups. Apague um para guardar outro.'));
+    renderBrand();
+    fireEvent.click(screen.getByRole('button', { name: /Ver com minha marca/ }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Salvar na conta' }));
+    expect(await screen.findByText(/chegou a 50 mockups/)).toBeTruthy();
     expect(trackFunnelEvent).not.toHaveBeenCalledWith('mockup_save', expect.anything());
   });
 
