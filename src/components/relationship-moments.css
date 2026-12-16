@@ -1,0 +1,197 @@
+/* Z-225: momentos da empresa dentro de "Minhas datas". */
+.relationship-moments {
+  display: grid;
+  gap: 20px;
+  margin-top: 28px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(15, 32, 26, 0.14);
+}
+
+.relationship-moments__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.relationship-moments__header h3 {
+  margin: 6px 0 4px;
+  font-size: 1.25rem;
+}
+
+.relationship-moments__header p {
+  margin: 0;
+  max-width: 46ch;
+  color: rgba(15, 32, 26, 0.72);
+}
+
+.relationship-moments__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.relationship-moments__actions button,
+.relationship-moments__list button,
+.relationship-moments__form-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid rgba(15, 32, 26, 0.2);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.relationship-moments__list button {
+  min-height: 32px;
+  padding: 4px 10px;
+  border-color: transparent;
+}
+
+.relationship-moments__list button.is-confirming {
+  border-color: #b3261e;
+  color: #b3261e;
+}
+
+.relationship-moments__list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.relationship-moments__list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.relationship-moments__list strong {
+  grid-column: 1;
+}
+
+.relationship-moments__list button {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+}
+
+.relationship-moments__date {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(15, 32, 26, 0.62);
+}
+
+.relationship-moments__origin {
+  grid-column: 1;
+  font-size: 0.8rem;
+  color: rgba(15, 32, 26, 0.55);
+}
+
+.relationship-moments__empty,
+.relationship-moments__loading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.6);
+  color: rgba(15, 32, 26, 0.7);
+}
+
+.relationship-moments__empty p {
+  margin: 0;
+}
+
+.relationship-moments__error {
+  margin: 0;
+  color: #b3261e;
+}
+
+.relationship-moments__notice {
+  margin: 0;
+  color: #1b5e3f;
+}
+
+.relationship-moments__limit {
+  margin: 0;
+  font-size: 0.78rem;
+  color: rgba(15, 32, 26, 0.5);
+}
+
+.relationship-moments__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(8, 20, 16, 0.55);
+}
+
+.relationship-moments__form {
+  position: relative;
+  display: grid;
+  gap: 14px;
+  width: min(420px, 100%);
+  padding: 24px;
+  border-radius: 18px;
+  background: #fffdf7;
+  color: #0f201a;
+}
+
+.relationship-moments__form h4 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.relationship-moments__form label {
+  display: grid;
+  gap: 6px;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.relationship-moments__form input,
+.relationship-moments__form select {
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 1px solid rgba(15, 32, 26, 0.25);
+  border-radius: 10px;
+  background: #fff;
+  font: inherit;
+}
+
+.relationship-moments__form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.spin {
+  animation: relationship-moments-spin 1s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin {
+    animation: none;
+  }
+}
+
+@keyframes relationship-moments-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -36,6 +36,7 @@ import { navLabelFor } from '../lib/navigation';
 import { InternalBreadcrumbs } from '../components/InternalBreadcrumbs';
 import './commemorative.css';
 import { OverlayCloseButton } from '../components/OverlayCloseButton';
+import { RelationshipMoments } from '../components/RelationshipMoments';
 
 type CalendarView = 'list' | 'calendar';
 type ShareState = 'idle' | 'copied' | 'shared' | 'error';
@@ -358,6 +359,11 @@ export default function CommemorativeDatesPage() {
             {storageMessage && <p className="saved-dates__error" role="alert">{storageMessage}</p>}
             {lastRemovedFavorite && <div className="saved-dates__undo" role="status"><span>{lastRemovedFavorite.name} removida.</span><button type="button" onClick={restoreLastFavorite}>Desfazer</button><OverlayCloseButton size={15} aria-label="Fechar aviso" onClick={() => setLastRemovedFavorite(null)} /></div>}
             {favoriteOccasions.length ? <><ul>{favoriteOccasions.map((occasion) => <li key={occasion.id}><button type="button" onClick={() => openDetail(occasion)}><span>{formatDate(occasion.date, { day: '2-digit', month: 'short' })}</span><strong>{occasion.name}</strong><ArrowRight size={17} /></button><button type="button" aria-label={`Remover ${occasion.name} de Minhas datas`} onClick={() => toggleFavorite(occasion)}><X size={16} /></button></li>)}</ul><div className="saved-dates__bulk"><p>Leve o radar inteiro: baixe as datas salvas em um só arquivo ou receba o lembrete no seu WhatsApp.</p><button type="button" onClick={() => downloadIcs(savedOccasionsCalendarFile(favoriteOccasions, `${window.location.origin}/datas-comemorativas?ano=${year}`), `minhas-datas-${year}.ics`)}><CalendarPlus /> Baixar todas (.ics)</button><button type="button" onClick={() => openWhatsAppReminder(favoriteOccasions, `${window.location.origin}/datas-comemorativas?ano=${year}`)}><MessageCircle /> Receber no WhatsApp</button></div></> : <div className="saved-dates__empty"><Bookmark size={27} /><p>Use “Salvar” nas ocasiões que merecem entrar no seu radar.</p></div>}
+            <RelationshipMoments
+              userId={auth.user?.id}
+              authLoading={auth.loading}
+              nextPath={`${location.pathname}${location.search}`}
+            />
           </div>
         </div>
       </section>
