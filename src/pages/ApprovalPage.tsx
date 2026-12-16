@@ -39,7 +39,6 @@ export default function ApprovalPage() {
   const { token = '' } = useParams<{ token: string }>();
   const [params] = useSearchParams();
   const coverToken = params.get('c');
-  const printable = /\/imprimir\/?$/.test(window.location.pathname);
   const cover = useMemo(() => readApprovalCover(coverToken), [coverToken]);
   const [phase, setPhase] = useState<Phase>('carregando');
   const [items, setItems] = useState<QuoteItem[]>([]);
@@ -203,8 +202,8 @@ export default function ApprovalPage() {
               {copyState === 'copied' ? <Check size={18} /> : <Copy size={18} />}
               {copyState === 'copied' ? 'Link copiado' : copyState === 'error' ? 'Copie da barra de endereço' : 'Copiar link de aprovação'}
             </button>
-            {!printable && <button className="button button--light" type="button" onClick={() => setPresenting(true)}><Play size={17} /> Apresentar</button>}
-            {!printable && <a className="button button--ghost-light" href={`${approvalUrl(token, coverToken)}/imprimir`} target="_blank" rel="noopener noreferrer"><Printer size={17} /> Versão para imprimir</a>}
+            <button className="button button--light" type="button" onClick={() => setPresenting(true)}><Play size={17} /> Apresentar</button>
+            <a className="button button--ghost-light" href={coverToken ? `${approvalUrl(token)}/imprimir?c=${encodeURIComponent(coverToken)}` : `${approvalUrl(token)}/imprimir`} target="_blank" rel="noopener noreferrer"><Printer size={17} /> Versão para imprimir</a>
             <Link className="button button--ghost-light" to={`/selecoes/compartilhada?s=${encodeURIComponent(token)}`}><Link2 size={17} /> Ver a seleção completa</Link>
           </div>
           <span ref={liveRef} className="sr-only" role="status" aria-live="polite">{copyState === 'copied' ? 'Link copiado.' : ''}</span>
@@ -220,7 +219,7 @@ export default function ApprovalPage() {
               Preço, prazo de produção e personalização são confirmados no briefing — nada aqui é cobrança.
             </p>
           </aside>
-          {!hasApprovalCover(cover) && !printable && (
+          {!hasApprovalCover(cover) && (
             <section className="approval__builder" aria-labelledby="approval-builder-title">
               <h2 id="approval-builder-title"><Sparkles size={18} /> Deixe esta campanha apresentável</h2>
               <p>De um nome à campanha e explique em uma frase por que ela faz sentido. Quem recebe entende em 30 segundos e o link já sai pronto para aprovação.</p>
@@ -272,7 +271,7 @@ export default function ApprovalPage() {
               <p>Monte a campanha do seu time: em poucos minutos você tem uma direção para levar à diretoria.</p>
             </div>
             <div className="approval__cta-actions">
-              {!printable && items.length ? <button className="button button--light" type="button" onClick={() => setPresenting(true)}><Play size={17} /> Apresentar na sala</button> : null}
+              {items.length ? <button className="button button--light" type="button" onClick={() => setPresenting(true)}><Play size={17} /> Apresentar na sala</button> : null}
               <Link className="button button--green" to="/escolher">Montar a minha campanha <ArrowRight size={17} /></Link>
             </div>
           </aside>
