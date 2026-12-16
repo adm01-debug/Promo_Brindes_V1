@@ -45,6 +45,10 @@ export function kitBuilderUrl(id: string): string {
   return `/montar-kit?kit=${encodeURIComponent(id)}`;
 }
 
+function nameLabel(kit: SavedKit): string {
+  return `"${kit.nome}"`;
+}
+
 export function MyKits() {
   const { user } = useCustomerAuth();
   const [kits, setKits] = useState<SavedKit[]>([]);
@@ -201,27 +205,27 @@ export function MyKits() {
                       <PencilRuler aria-hidden="true" size={15} /> Abrir no montador
                     </Link>
                   )}
-                  <button type="button" onClick={() => duplicate(kit)} disabled={Boolean(busy)}>
+                  <button type="button" aria-label={`Duplicar o kit ${nameLabel(kit)}`} onClick={() => duplicate(kit)} disabled={Boolean(busy)}>
                     <Copy aria-hidden="true" size={15} /> Duplicar
                   </button>
-                  <button type="button" onClick={() => toggleArchived(kit)} disabled={Boolean(busy)}>
+                  <button type="button" aria-label={`${kit.archived ? 'Restaurar' : 'Arquivar'} o kit ${nameLabel(kit)}`} onClick={() => toggleArchived(kit)} disabled={Boolean(busy)}>
                     {kit.archived ? <RotateCcw aria-hidden="true" size={15} /> : <Archive aria-hidden="true" size={15} />}
                     {busy === `archive:${kit.id}` ? 'Salvando' : kit.archived ? 'Restaurar' : 'Arquivar'}
                   </button>
                   {semProduto ? null : (
-                    <button type="button" onClick={() => share(kit)} disabled={Boolean(busy)}>
+                    <button type="button" aria-label={`Compartilhar o kit ${nameLabel(kit)}`} onClick={() => share(kit)} disabled={Boolean(busy)}>
                       <Link2 aria-hidden="true" size={15} /> {busy === `share:${kit.id}` ? 'Gerando' : 'Compartilhar'}
                     </button>
                   )}
                   {confirmingDelete === kit.id ? (
                     <>
-                      <button type="button" className="is-danger" onClick={() => remove(kit)} disabled={Boolean(busy)}>
+                      <button type="button" className="is-danger" aria-label={`Confirmar exclusão do kit ${nameLabel(kit)}`} onClick={() => remove(kit)} disabled={Boolean(busy)}>
                         <Trash2 aria-hidden="true" size={15} /> {busy === `delete:${kit.id}` ? 'Excluindo' : 'Confirmar exclusão'}
                       </button>
-                      <button type="button" onClick={() => setConfirmingDelete(null)} disabled={Boolean(busy)}>Cancelar</button>
+                      <button type="button" aria-label={`Cancelar exclusão do kit ${nameLabel(kit)}`} onClick={() => setConfirmingDelete(null)} disabled={Boolean(busy)}>Cancelar</button>
                     </>
                   ) : (
-                    <button type="button" onClick={() => setConfirmingDelete(kit.id)} disabled={Boolean(busy)}>
+                    <button type="button" aria-label={`Excluir o kit ${nameLabel(kit)}`} onClick={() => setConfirmingDelete(kit.id)} disabled={Boolean(busy)}>
                       <Trash2 aria-hidden="true" size={15} /> Excluir
                     </button>
                   )}
