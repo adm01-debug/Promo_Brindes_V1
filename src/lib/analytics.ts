@@ -180,6 +180,7 @@ export interface FunnelEventMap {
   approval_open: { item_count: number };
   approval_marked: { item_count: number };
   approval_present: { item_count: number };
+  approval_print: { item_count: number };
   contact_whatsapp_prefilled: { origem: ExperienceOrigin };
   calendar_ics: { moments: number };
   calendar_whatsapp: { moments: number };
@@ -309,6 +310,7 @@ export const ALLOWED_PROPERTIES: { [Name in FunnelEventName]: ReadonlyArray<keyo
   approval_open: ['item_count'],
   approval_marked: ['item_count'],
   approval_present: ['item_count'],
+  approval_print: ['item_count'],
   contact_whatsapp_prefilled: ['origem'],
   calendar_ics: ['moments'],
   calendar_whatsapp: ['moments'],
@@ -472,7 +474,7 @@ export const Z_FUNNEL_EVENTS = [
   'product_video_play',
   'kit_template_pick', 'kit_box_pick', 'kit_open_box', 'kit_ai_request', 'kit_share',
   'magazine_create', 'magazine_open', 'magazine_share', 'magazine_print',
-  'approval_open', 'approval_marked', 'approval_present',
+  'approval_open', 'approval_marked', 'approval_present', 'approval_print',
   'contact_whatsapp_prefilled', 'calendar_ics', 'calendar_whatsapp',
   'account_prompt_shown', 'account_prompt_accepted',
   'brandkit_create', 'mockup_create', 'mockup_save', 'kit_save', 'magazine_save', 'moment_save', 'moment_ics', 'approval_share',
