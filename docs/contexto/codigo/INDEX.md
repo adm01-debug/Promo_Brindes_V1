@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e35230a3a8aa59654af9d5f320a04ee27c1b8189` (2026-12-16T00:48:06Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6e0d3433feb14a19618a8d2d9c115b793a63ab2f` (2026-12-16T01:14:47Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -208,11 +208,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - tests/check-performance-budget.node.mjs (39)
 - src/pages/QuotePage.tsx (34)
 - docs/execucao/PLANO_Z_PROGRESSO.md (29)
+- package.json (29)
 - docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (28)
-- package.json (28)
 - src/components/QuoteDrawer.tsx (27)
 - docs/DATABASE_DICTIONARY.md (26)
-- src/lib/analytics.ts (26)
+- src/lib/analytics.ts (25)
 - docs/inventario-afirmacoes/afirmacoes.json (24)
 - analise-prs/funcionalidades.csv (23)
 - src/pages/ProductPage.tsx (23)
@@ -456,6 +456,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-16 `6e0d343` chore(deps): bump the npm-minor-and-patch group across 1 directory with 9 updates (#627)
 - 2026-12-15 `e35230a` fix(ci): gate de segredos sobrevive ao squash-merge da pagina do presente (#694)
 - 2026-12-15 `8b79b50` feat(z290): pagina do presente com QR cifrado no kit (#692)
 - 2026-12-15 `ea2332b` feat(kit): cadeia Z-171 a Z-176b — caixa, recado e prévia da seleção (#686)
@@ -470,7 +471,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-15 `4a9f5ac` chore(plano-z): marcar etapas da revista ja entregues (Z-189, Z-192, Z-196, Z-199) (#662)
 - 2026-12-15 `8bd8912` feat(z219): conversa no WhatsApp leva o contexto da selecao (Z-219) (#675)
 - 2026-12-15 `8f15822` feat(z181): kit_template_pick quando a estrutura do kit muda (#665)
-- 2026-12-15 `9039eab` feat(z098): link de retorno pelo WhatsApp com capa assinada (#679)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -164,7 +164,7 @@
   "dependencias": 12,
   "dev_dependencias": 22,
   "principais": {
-   "@supabase/supabase-js": "^2.119.2",
+   "@supabase/supabase-js": "^2.120.0",
    "react": "^19.3.1",
    "react-dom": "^19.3.1",
    "react-router-dom": "^7.18.7",
@@ -1549,7 +1549,7 @@
    {
     "pacote": "@supabase/supabase-js",
     "servico": "Supabase",
-    "versao": "^2.119.2"
+    "versao": "^2.120.0"
    },
    {
     "pacote": "@vercel/analytics",

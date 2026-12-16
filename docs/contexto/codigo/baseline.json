@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e35230a3a8aa59654af9d5f320a04ee27c1b8189",
+  "commit": "6e0d3433feb14a19618a8d2d9c115b793a63ab2f",
   "branch": "main",
-  "data_commit": "2026-12-16T00:48:06Z",
+  "data_commit": "2026-12-16T01:14:47Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "6e0d343",
+    "data": "2026-12-16",
+    "assunto": "chore(deps): bump the npm-minor-and-patch group across 1 directory with 9 updates (#627)"
+   },
    {
     "sha": "e35230a",
     "data": "2026-12-15",
@@ -126,11 +131,6 @@
     "sha": "4aad5df",
     "data": "2026-12-14",
     "assunto": "feat(conteudo): nove cartões de tendência e agenda de datas 2026/2027 (Z-282, Z-227) (#656)"
-   },
-   {
-    "sha": "ee15f44",
-    "data": "2026-12-14",
-    "assunto": "feat: integra estudio de marca, revista e swipe (16 PRs da cadeia numa so branch) (#655)"
    }
   ],
   "arquivos_mudados_7d": 646,
@@ -192,8 +192,8 @@
     "mudancas": 29
    },
    {
-    "pasta": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
-    "mudancas": 28
+    "pasta": "package.json",
+    "mudancas": 29
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -226,11 +226,11 @@
     "mudancas": 29
    },
    {
-    "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
-    "mudancas": 28
+    "arquivo": "package.json",
+    "mudancas": 29
    },
    {
-    "arquivo": "package.json",
+    "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
     "mudancas": 28
    },
    {
@@ -243,7 +243,7 @@
    },
    {
     "arquivo": "src/lib/analytics.ts",
-    "mudancas": 26
+    "mudancas": 25
    },
    {
     "arquivo": "docs/inventario-afirmacoes/afirmacoes.json",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 327
+    "commits": 326
    },
    {
     "autor": "Claude",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 8
+    "commits": 9
    },
    {
     "autor": "claude",
