@@ -2,11 +2,12 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { User } from '@supabase/supabase-js';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { MemoryRouter } from 'react-router-dom';
-import { MyKits, isKitRouteParam, kitBuilderUrl } from './MyKits';
+import { MyKits } from './MyKits';
 import { CustomerAuthContext, type CustomerAuthValue } from '../../context/customerAuth';
 import { trackFunnelEvent } from '../../lib/analytics';
 import type { SavedKit } from '../../lib/customerKits';
 import { deleteMyKit, duplicateMyKit, listMyKits, setMyKitArchived } from '../../lib/customerKits';
+import { isKitRouteParam, kitBuilderUrl } from '../../lib/kitRoutes';
 import { createPersistentSharedSelectionFromReferences } from '../../lib/sharedSelection';
 
 vi.mock('../../lib/analytics', () => ({ trackFunnelEvent: vi.fn() }));

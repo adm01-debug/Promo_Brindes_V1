@@ -19,8 +19,6 @@ import { createPersistentSharedSelectionFromReferences } from '../../lib/sharedS
 import { kitBuilderUrl } from '../../lib/kitRoutes';
 import './my-kits.css';
 
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-
 function dateLabel(value: string): string {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return '—';
@@ -231,10 +229,4 @@ export function MyKits() {
   );
 }
 
-/** `true` quando o valor e um id de kit aceitavel para a rota do montador. */
-export function isKitRouteParam(value: string | null): value is string {
-  return Boolean(value && UUID.test(value));
-}
-
-/** `true` quando o valor e um id de kit aceitavel para a rota do montador. */
 export default MyKits;
