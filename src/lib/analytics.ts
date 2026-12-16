@@ -192,6 +192,7 @@ export interface FunnelEventMap {
   magazine_save: { template: number };
   moment_save: { origem: string; account: boolean };
   moment_ics: { total: number; account: boolean };
+  approval_share: { acao: 'copiar' | 'imprimir' };
   idea_request: { origem: ExperienceOrigin };
   idea_result: { result_count: number };
   idea_combine: { item_count: number };
@@ -320,6 +321,7 @@ export const ALLOWED_PROPERTIES: { [Name in FunnelEventName]: ReadonlyArray<keyo
   magazine_save: ['template'],
   moment_save: ['origem', 'account'],
   moment_ics: ['total', 'account'],
+  approval_share: ['acao'],
   idea_request: ['origem'],
   idea_result: ['result_count'],
   idea_combine: ['item_count'],
@@ -471,7 +473,7 @@ export const Z_FUNNEL_EVENTS = [
   'approval_open', 'approval_marked', 'approval_present',
   'contact_whatsapp_prefilled', 'calendar_ics', 'calendar_whatsapp',
   'account_prompt_shown', 'account_prompt_accepted',
-  'brandkit_create', 'mockup_create', 'mockup_save', 'kit_save', 'magazine_save', 'moment_save', 'moment_ics',
+  'brandkit_create', 'mockup_create', 'mockup_save', 'kit_save', 'magazine_save', 'moment_save', 'moment_ics', 'approval_share',
   'idea_request', 'idea_result', 'idea_combine', 'idea_to_briefing', 'idea_to_contact', 'idea_error',
   'trend_view', 'trend_save',
   'present_page_open',
