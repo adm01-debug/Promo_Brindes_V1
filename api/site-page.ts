@@ -15,6 +15,7 @@ import { SITE_MAP_PATH, siteMapFixedLinks } from '../shared/siteMap.js';
 import { pageParam, yearParam, type SitePageQuery } from './_lib/schemas/pages.js';
 import { CAMPAIGN_TOKEN_MAX_LENGTH, campaignTokenText, verifyCampaignToken } from '../shared/campaignToken.js';
 import { campaignShareSecret } from './_lib/campaignShareSecret.js';
+import { decodeApprovalToken } from '../shared/approvalToken.js';
 
 interface VercelRequest {
   method?: string;
