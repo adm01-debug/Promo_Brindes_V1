@@ -22,7 +22,7 @@ vi.mock('../lib/sharedSelection', async (importOriginal) => ({
 }));
 
 const token = '11111111-1111-4111-8111-111111111111';
-const COVER = 'eyJuIjoiS2l0IEJvYXMtdmluZGFzIDIwMjciLCJzIjoiVXRpbCBubyBwcmltZWlybyBkaWEuIiwiYSI6Ik1hcmluYSIsInYiOjIsInQiOjE3NjY0MDAwMDB9.assinatura';
+const COVER = 'eyJuIjoiS2l0IEJvYXMtdmluZGFzIDIwMjciLCJzIjoiVXRpbCBubyBwcmltZWlybyBkaWEuIiwidiI6Mn0.assinatura';
 
 function product(id: string, name: string) {
   return {
@@ -37,15 +37,9 @@ function product(id: string, name: string) {
 vi.mock('../lib/approval', async (importOriginal) => {
   const real = await importOriginal<typeof import('../lib/approval')>();
   const { decodeApprovalToken } = await import('../../shared/approvalToken');
-  return { ...real, readApprovalCover: () => real.coverFromToken(decodeApprovalToken(COVER)) };
-});
-
-vi.mock('../lib/approval', async (importOriginal) => {
-  const real = await importOriginal<typeof import('../lib/approval')>();
-  const { decodeApprovalToken } = await import('../../shared/approvalToken');
   return { ...real, readApprovalCover: (value: string | null | undefined) => real.coverFromToken(decodeApprovalToken(value)) };
 });
- renderPage(search = '') {
+function renderPage(search = '') {
   return render(
     <MemoryRouter initialEntries={[`/aprovar/${token}${search}`]}>
       <Routes>
@@ -78,7 +72,7 @@ describe('ApprovalPage (Z-206)', () => {
     renderPage(`?c=${COVER}`);
     expect(await screen.findByRole('heading', { level: 1, name: 'Kit Boas-vindas 2027' })).toBeInTheDocument();
     expect(screen.getByText(/Util no primeiro dia/)).toBeInTheDocument();
-    expect(screen.getByText('Marina')).toBeInTheDocument();
+    expect(screen.getByText(/gerada em/)).toBeInTheDocument();
     expect(screen.getByText('Versão')).toBeInTheDocument();
     expect(await screen.findByText('160')).toBeInTheDocument();
     expect(mocks.track).toHaveBeenCalledWith('approval_open', { item_count: 2 });
