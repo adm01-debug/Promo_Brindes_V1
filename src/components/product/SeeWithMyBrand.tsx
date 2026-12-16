@@ -146,6 +146,16 @@ export function SeeWithMyBrand({ photoUrl, area, sku, productName, techniqueId }
           {resultado && (
             <button type="button" className="button button--green button--wide" onClick={() => { if (canvasRef.current) downloadMockup(canvasRef.current, mockupFileName(sku)); }}>Salvar imagem</button>
           )}
+          {resultado && user ? (
+            salvando
+              ? <p className="see-brand__status" role="status"><Loader2 size={16} /> Salvando na sua conta…</p>
+              : <button type="button" className="button button--paper button--wide" onClick={() => { void salvarNaConta(); }}>Salvar na conta</button>
+          ) : null}
+          {resultado && !user ? (
+            <p className="see-brand__note"><Link to="/conta">Entre na sua conta</Link> para guardar esta prévia em “Meus mockups”.</p>
+          ) : null}
+          {salvo ? <p className="see-brand__note" role="status">{salvo}</p> : null}
+          {erroSalvar ? <p className="see-brand__status" role="alert">{erroSalvar}</p> : null}
           <p className="see-brand__note">Prévia ilustrativa. A gravação final é confirmada pelo time com o arquivo vetorial do seu logo.</p>
         </div>
       )}
