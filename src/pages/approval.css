@@ -36,6 +36,7 @@
 .approval__cta { display: grid; gap: 16px; padding: 26px; border-radius: 18px; background: var(--ink); color: var(--white); }
 .approval__cta h2 { margin: 0 0 6px; font-size: 1.35rem; }
 .approval__cta p { margin: 0; color: #d8d6cc; font-size: .88rem; line-height: 1.6; }
+.approval__cta-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
 .approval-state { display: grid; justify-items: center; gap: 14px; padding-block: clamp(70px, 12vw, 140px); text-align: center; }
 .approval-state h1 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.6rem); }
@@ -46,6 +47,7 @@
   .approval__item { grid-template-columns: 34px 180px 1fr auto; align-items: start; }
   .approval__item img { width: 180px; }
   .approval__cta { grid-template-columns: 1fr auto; align-items: center; }
+  .approval__cta-actions { justify-content: flex-end; }
 }
 
 @media print {
