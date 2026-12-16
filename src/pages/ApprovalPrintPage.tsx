@@ -10,7 +10,7 @@ import {
 import { fetchProductsByIds } from '../lib/catalog';
 import { replaceBrokenProductImage } from '../lib/images';
 import { loadProductContent } from '../lib/productContent';
-import { fetchPersistentSharedSelection, hydrateSharedSelectionDetails, isPersistentSharedSelectionToken } from '../lib/sharedSelection';
+import { fetchPersistentSharedSelection, hydrateSharedSelectionDetails } from '../lib/sharedSelection';
 import { persistentSharedSelectionsEnabled } from '../lib/siteFeatureFlags';
 import { usageIndex } from '../lib/usageIndex';
 import type { QuoteItem } from '../types';

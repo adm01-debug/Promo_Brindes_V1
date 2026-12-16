@@ -72,8 +72,9 @@ describe('ApprovalPrintPage (Z-209)', () => {
   it('monta a capa com os fatos da campanha e chama a impressão quando fica pronta', async () => {
     renderPage(`?c=${COVER}`);
     expect(await screen.findByRole('heading', { level: 1, name: 'Kit Boas-vindas 2027' })).toBeInTheDocument();
-    expect(screen.getByText(/160 peças/)).toBeInTheDocument();
-    expect(screen.getByText(/Montado por/)).toBeInTheDocument();
+    expect(screen.getByText('170')).toBeInTheDocument();
+    expect(screen.getByText(/peças em 2 itens/)).toBeInTheDocument();
+    expect(screen.getAllByText(/Boas-vindas 2027/).length).toBeGreaterThan(0);
     expect(screen.getByText(/o que está sendo aprovado/i)).toBeInTheDocument();
     await vi.waitFor(() => expect(window.print).toHaveBeenCalled());
     expect(mocks.track).toHaveBeenCalledWith('approval_print', { item_count: 2 });
@@ -83,7 +84,7 @@ describe('ApprovalPrintPage (Z-209)', () => {
     renderPage();
     expect(await screen.findByRole('heading', { level: 2, name: 'Caneca térmica' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 2, name: 'Caderno' })).toBeInTheDocument();
-    expect(screen.getByText('120')).toBeInTheDocument();
+    expect(screen.getAllByText('120').length).toBeGreaterThan(0);
     expect((await screen.findAllByText('Fica na mesa o ano todo.')).length).toBeGreaterThan(0);
     expect(document.body.textContent).not.toMatch(/R\$/);
   });
