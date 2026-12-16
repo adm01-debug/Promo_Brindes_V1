@@ -34,7 +34,18 @@ function product(id: string, name: string) {
   };
 }
 
-function renderPage(search = '') {
+vi.mock('../lib/approval', async (importOriginal) => {
+  const real = await importOriginal<typeof import('../lib/approval')>();
+  const { decodeApprovalToken } = await import('../../shared/approvalToken');
+  return { ...real, readApprovalCover: () => real.coverFromToken(decodeApprovalToken(COVER)) };
+});
+
+vi.mock('../lib/approval', async (importOriginal) => {
+  const real = await importOriginal<typeof import('../lib/approval')>();
+  const { decodeApprovalToken } = await import('../../shared/approvalToken');
+  return { ...real, readApprovalCover: (value: string | null | undefined) => real.coverFromToken(decodeApprovalToken(value)) };
+});
+ renderPage(search = '') {
   return render(
     <MemoryRouter initialEntries={[`/aprovar/${token}${search}`]}>
       <Routes>
