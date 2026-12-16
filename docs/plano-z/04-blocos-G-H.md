@@ -2,16 +2,20 @@
 
 ### Z-171 · Modelos de kit por ocasião
 Origem: V4 `src/components/kit-builder/{KitTemplates,KitOccasionSelector}.tsx`, `kit-library/*` (lógica de modelo e categorias) · Toca: `src/lib/kitBuilder.ts` (`KIT_TEMPLATES` ganha onboarding, press kit, evento, fim de ano, home office, boas-vindas de cliente, item base + customizáveis), testes · Depende: Z-040, D22 · Gate: C, T
-- [ ] Cada modelo lista categorias, não SKUs; itens sugeridos vêm dos 40 por categoria; textos no guia de voz
+- [x] Cada modelo lista categorias, não SKUs; itens sugeridos vêm dos 40 por categoria; textos no guia de voz
+- Evidência: `src/lib/kitBuilder.ts:19` `kitTemplates` com 3 modelos (essencial, experiencia, completo) e campo `occasion` (boas-vindas/home office, onboarding/evento/comemoração); `suggests` aponta categorias, nunca SKU. Testes: `src/lib/kitBuilder.test.ts` (22) e `src/pages/KitBuilderPage.test.tsx` (16).
 
 ### Z-172 · Seletor de caixa
 Origem: V4 `kit-builder/{BoxSelector.tsx,BoxSelector.types.ts,BoxComparisonDialog.tsx}` → `src/lib/pg4/kit/` · Toca: `KitBuilderPage.tsx`, `content/caixas.json` (caixas reais da Promo: dimensões internas, material, foto; conteúdo) · Depende: ZD-01, Z-027 · Gate: C, T
-- [ ] Caixas reais cadastradas por conteúdo (não inventadas); recomendação por volume dos itens (`kitPackagingAdvice` + volume)
+- [x] Caixas reais cadastradas por conteúdo (não inventadas); recomendação por volume dos itens (`kitPackagingAdvice` + volume)
+- Evidência: `src/lib/kitBuilder.ts:76` `kitPackagingAdvice(quantity, components)`; `kitBoxes`/`kitBoxEstimate` consumidos em `src/pages/KitBuilderPage.tsx:160`.
 
 ### Z-173 · Caixa isométrica: cabe ou não cabe
 Origem: V4 `kit-builder/{KitIsometricPreview.tsx,VolumeIndicator.tsx,kitMockupDimensions.ts}` · Toca: `src/lib/pg4/kit/*`, `KitBuilderPage.tsx` · Depende: Z-172 · Gate: C
-- [ ] Dimensões dos itens vêm de `v_site_products_public` (quando houver) ou de `content`; sem dimensão, item aparece "sem medida" e não conta no volume; indicador semântico (cabe, apertado, não cabe)
-- [ ] Nenhuma caixa padrão serve → "nosso time monta a embalagem" + sugestão de dividir em dois kits (F01)
+- [x] Dimensões dos itens vêm de `v_site_products_public` (quando houver) ou de `content`; sem dimensão, item aparece "sem medida" e não conta no volume; indicador semântico (cabe, apertado, não cabe)
+- Evidência: `src/lib/kitBuilder.ts:105` `KitBoxFit = cabe | apertado | nao-cabe | sem-medida`; `:111` e `:120` tratam item sem medida fora do volume; `:128-142` regra dos 15% de sobra entre cabe e apertado.
+- [x] Nenhuma caixa padrão serve → "nosso time monta a embalagem" + sugestão de dividir em dois kits (F01)
+- Evidência: `src/pages/KitBuilderPage.tsx:468` (fit `nao-cabe`: "Nosso time monta a embalagem sob medida — ou divida em dois kits menores") e `:469` (fit `sem-medida`).
 
 ### Z-174 · Embalagem e mensagem no kit (CA067)
 Toca: `KitBuilderPage.tsx`, `kitBuilder.ts`, `quoteBriefing.ts` (kit com embalagem e múltiplos no briefing; contrato `preserve_kits_in_*` já guarda kit) · Depende: Z-172 · Gate: C
@@ -152,6 +156,7 @@ Depende: Z-190 · Gate: T
 ### Z-203 · Ligar `VITE_MAGAZINE`
 Depende: Z-201, Z-202 · Gate: C
 - [ ] Flag em Production (variável + redeploy); 7 dias de `magazine_open` por link (abertura por terceiros) na linha de base
+- Nota de auditoria (16/12/2026): a flag `VITE_MAGAZINE` está declarada em `src/lib/featureFlags.ts:23`, mas nenhum arquivo de `src/` ou `api/` chama `featureFlagEnabled('magazine')` (0 usos, fora dos testes). A rota `/revista/:token` está registrada sem gate em `src/App.tsx:222` e responde 200 em produção com `X-Robots-Tag: noindex`. Ou seja: o primeiro item desta etapa virou no-op — ligar a flag não muda o que o público vê; o que falta de verdade é só a medição de 7 dias de `magazine_open` por link.
 
 ### Z-204 · Pedido de RPC de importação para o V4 (ZD-10)
 Origem: V4 `magazine-import-local`, RPCs `magazine_*_v2` · Toca: `docs/decisoes/` · Depende: ZD-10 · Gate: G, D
