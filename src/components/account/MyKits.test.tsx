@@ -107,7 +107,7 @@ describe('MyKits', () => {
   it('abre o kit da conta no montador com o id na rota', async () => {
     vi.mocked(listMyKits).mockResolvedValue([kitSalvo]);
     renderKits();
-    const abrir = await screen.findByRole('link', { name: /abrir no montador/i });
+    const abrir = await screen.findByRole('link', { name: /abrir o kit onboarding no montador/i });
     expect(abrir).toHaveAttribute('href', `/montar-kit?kit=${kitSalvo.id}`);
     expect(kitBuilderUrl(kitSalvo.id)).toBe(`/montar-kit?kit=${kitSalvo.id}`);
   });
