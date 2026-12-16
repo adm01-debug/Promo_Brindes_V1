@@ -260,7 +260,7 @@ describe('eventos das experiências novas (Z-008)', () => {
   // Z-094: `swipe_campaign_link` mede o link da campanha do Modo escolha. Ele
   // nasceu nesta sessao, entao nao esta no documento do anexo C; sai da
   // comparacao literal para nao inventar linha no plano.
-  const DEPOIS_DO_ANEXO = new Set(['swipe_campaign_link', 'moment_save', 'moment_ics', 'approval_share']);
+  const DEPOIS_DO_ANEXO = new Set(['swipe_campaign_link', 'moment_save', 'moment_ics', 'approval_share', 'approval_print']);
 
   it('os eventos do anexo C estão todos no mapa, sem repetição', () => {
     // A lista do anexo é o contrato: o texto do plano fala em "45 eventos", mas

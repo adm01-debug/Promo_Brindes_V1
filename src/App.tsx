@@ -57,6 +57,7 @@ const ContactBackofficePage = lazy(() => import('./pages/ContactBackofficePage')
 // Z-189: leitor público e versão de impressão da revista compartilhada.
 const MagazinePage = lazy(() => import('./pages/MagazinePage'));
 const ApprovalPage = lazy(() => import('./pages/ApprovalPage'));
+const ApprovalPrintPage = lazy(() => import('./pages/ApprovalPrintPage'));
 const PresentPage = lazy(() => import('./pages/PresentPage'));
 const MagazinePrintPage = lazy(() => import('./pages/MagazinePrintPage'));
 
@@ -222,7 +223,8 @@ export default function App() {
                     <Route path="/selecoes/compartilhada" element={<SharedSelectionPage />} />
                     {/* Z-206: o token da aprovacao e o mesmo da selecao compartilhada. */}
                     <Route path="/aprovar/:token" element={<ApprovalPage />} />
-                    <Route path="/aprovar/:token/imprimir" element={<ApprovalPage />} />
+                    <Route path="/aprovar/:token/imprimir" element={<ApprovalPrintPage />} />
+                    <Route path="/aprovar/:token" element={<ApprovalPage />} />
                     <Route path="/revista/:token" element={<MagazinePage />} />
                     <Route path="/revista/:token/imprimir" element={<MagazinePrintPage />} />
                     {/* Z-290: pagina do presente aberta pelo QR do kit. */}

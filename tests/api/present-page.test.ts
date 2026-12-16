@@ -86,6 +86,7 @@ describe('Z-290: rota do presente', () => {
     // Fora do '1' o handler le o app-shell.generated.html criado pelo build; o teste
     // aponta para um arquivo inexistente para nao depender do artefato de build.
     vi.stubEnv('SITE_TEST_APP_SHELL', '0');
+    vi.spyOn(process, 'cwd').mockReturnValue('/nao-existe-present-page');
     const token = await tokenFor({ c: 'Time Aurora', i: [{ n: 'Caneca' }] });
     const result = await call({ token });
     expect(result.statusCode).toBe(503);

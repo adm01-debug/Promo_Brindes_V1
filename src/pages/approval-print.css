@@ -1,0 +1,44 @@
+/* Z-209: a aprovaÃ§Ã£o em A4 â€” capa, itens e o "por que" de cada escolha. */
+.approval-sheet { --sheet-line: #cfccc0; padding: 0 0 48px; color: var(--ink); background: #fff; }
+.approval-sheet__bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding: 12px 4vw; border-bottom: 1px solid var(--sheet-line); }
+.approval-sheet__bar p { margin: 0; font-weight: 600; }
+.approval-sheet__state { display: grid; gap: 10px; justify-items: center; padding: 72px 6vw; text-align: center; }
+.approval-sheet__state h1 { margin: 0; font-size: 1.6rem; }
+.approval-sheet__state p { margin: 0; color: var(--muted); }
+
+.approval-sheet__cover { padding: 32px 4vw 20px; border-bottom: 2px solid var(--ink); }
+.approval-sheet__kicker { margin: 0 0 8px; color: var(--muted); font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; }
+.approval-sheet__cover h1 { margin: 0 0 8px; font-size: clamp(1.8rem, 3.4vw, 2.6rem); line-height: 1.1; }
+.approval-sheet__idea { margin: 0 0 12px; color: #333; font-size: 1.02rem; line-height: 1.5; }
+.approval-sheet__facts { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 0 0 12px; padding: 0; list-style: none; font-size: .84rem; }
+.approval-sheet__note { margin: 0 0 6px; color: var(--muted); font-size: .76rem; line-height: 1.5; }
+
+.approval-sheet__items { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.approval-sheet__item { display: grid; grid-template-columns: 34px 150px 1fr auto; gap: 16px; align-items: start; padding: 18px 4vw; border-bottom: 1px solid var(--sheet-line); break-inside: avoid; }
+.approval-sheet__item img { width: 150px; height: 150px; aspect-ratio: 1; object-fit: contain; border-radius: 10px; background: #f4f1e8; }
+.approval-sheet__index { color: var(--muted); font-size: .74rem; letter-spacing: .12em; padding-top: 2px; }
+.approval-sheet__copy { display: grid; gap: 4px; }
+.approval-sheet__sku { margin: 0; color: var(--muted); font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; }
+.approval-sheet__copy h2 { margin: 0; font-size: 1.02rem; line-height: 1.3; }
+.approval-sheet__meta { margin: 0; color: var(--muted); font-size: .76rem; }
+.approval-sheet__why { margin: 2px 0 0; font-size: .82rem; line-height: 1.5; }
+.approval-sheet__quantity { font-size: 1.2rem; white-space: nowrap; }
+.approval-sheet__quantity small { color: var(--muted); font-size: .68rem; font-weight: 500; }
+.approval-sheet__counter { margin: 18px 4vw 0; color: var(--muted); font-size: .74rem; }
+
+@media (max-width: 640px) {
+  .approval-sheet__item { grid-template-columns: 28px 96px 1fr; }
+  .approval-sheet__item img { width: 96px; height: 96px; }
+  .approval-sheet__quantity { grid-column: 2 / -1; font-size: 1.05rem; }
+}
+
+@page { size: A4; margin: 12mm; }
+@media print {
+  .approval-sheet { padding: 0; }
+  .approval-sheet__bar { display: none !important; }
+  .approval-sheet__cover { padding: 0 0 14px; }
+  .approval-sheet__cover h1 { font-size: 26pt; }
+  .approval-sheet__item { padding: 10px 0; grid-template-columns: 28px 110px 1fr auto; }
+  .approval-sheet__item img { width: 110px; height: 110px; }
+  .approval-sheet__counter { display: none !important; }
+}
