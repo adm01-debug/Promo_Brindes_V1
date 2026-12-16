@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "f9b353f00fc4846b14a94193859c531bc96364f3",
+  "sha": "b2fd16ea47728cad633a3847175e67125526a298",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-16 02:17 UTC",
+  "generated_at": "2026-12-16 03:15 UTC",
   "files_total": 1407,
   "code_files": 1020,
   "code_lines": 150812,
@@ -71948,10 +71948,20 @@
   }
  },
  "git": {
-  "sha": "f9b353f00fc4846b14a94193859c531bc96364f3",
+  "sha": "b2fd16ea47728cad633a3847175e67125526a298",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "b2fd16e",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "chore(plano-z): marcar Z-171, Z-172 e Z-173 como entregues (#697)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/plano-z/04-blocos-G-H.md"
+    ]
+   },
    {
     "sha": "f9b353f",
     "date": "2026-12-15",
@@ -72683,21 +72693,12 @@
      "src/pages/StudioPage.tsx",
      "src/pages/studio.css"
     ]
-   },
-   {
-    "sha": "ed997b6",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): prova linha a linha das PRs #563 e #569 (#640)",
-    "files": [
-     "docs/audits/zero-perda/2026-12-14-varredura-codigo-orfao.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    25
+    26
    ],
    [
     "scripts/check-performance-budget.mjs",
@@ -72705,7 +72706,7 @@
    ],
    [
     "docs/plano-z/04-blocos-G-H.md",
-    10
+    11
    ],
    [
     "src/styles.css",

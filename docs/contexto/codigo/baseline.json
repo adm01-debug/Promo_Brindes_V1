@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f9b353f00fc4846b14a94193859c531bc96364f3",
+  "commit": "b2fd16ea47728cad633a3847175e67125526a298",
   "branch": "main",
-  "data_commit": "2026-12-16T01:57:45Z",
+  "data_commit": "2026-12-16T02:36:40Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "b2fd16e",
+    "data": "2026-12-15",
+    "assunto": "chore(plano-z): marcar Z-171, Z-172 e Z-173 como entregues (#697)"
+   },
    {
     "sha": "f9b353f",
     "data": "2026-12-15",
@@ -126,18 +131,13 @@
     "sha": "e3a8bb8",
     "data": "2026-12-14",
     "assunto": "feat(z193): reordenar e ocultar brindes so na revista, sem mexer na selecao (#661)"
-   },
-   {
-    "sha": "0c4bf53",
-    "data": "2026-12-14",
-    "assunto": "feat(z243): marca da conta no contexto, na previa da revista e na capa (#657)"
    }
   ],
   "arquivos_mudados_7d": 646,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 153
+    "mudancas": 154
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -168,12 +168,12 @@
     "mudancas": 48
    },
    {
-    "pasta": "e2e/smoke.spec.ts",
+    "pasta": "public/images/og",
     "mudancas": 46
    },
    {
-    "pasta": "public/images/og",
-    "mudancas": 46
+    "pasta": "e2e/smoke.spec.ts",
+    "mudancas": 45
    },
    {
     "pasta": "tests/check-performance-budget.node.mjs",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 153
+    "mudancas": 154
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
-    "mudancas": 46
+    "mudancas": 45
    },
    {
     "arquivo": "tests/check-performance-budget.node.mjs",
