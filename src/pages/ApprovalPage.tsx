@@ -1,4 +1,4 @@
-import { ArrowRight, Check, Copy, Link2, PackageOpen, Printer, ShieldCheck, Sparkles } from 'lucide-react';
+import { ArrowRight, Check, Copy, Link2, PackageOpen, Play, Printer, ShieldCheck, Sparkles } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { Seo } from '../components/Seo';
@@ -22,6 +22,7 @@ import { persistentSharedSelectionsEnabled } from '../lib/siteFeatureFlags';
 import { usageIndex } from '../lib/usageIndex';
 import type { QuoteItem } from '../types';
 import { kitBoxSocialImage } from '../../shared/socialImages';
+import ApprovalPresentation from '../components/ApprovalPresentation';
 import './approval.css';
 
 type Phase = 'carregando' | 'pronto' | 'indisponivel' | 'erro';
@@ -45,6 +46,8 @@ export default function ApprovalPage() {
   const [unavailable, setUnavailable] = useState(0);
   const [reasons, setReasons] = useState<Record<string, string>>({});
   const [copyState, setCopyState] = useState<'idle' | 'copied' | 'error'>('idle');
+  // Z-208: quem monta a campanha vai mostrar na sala (ou na TV via celular).
+  const [presenting, setPresenting] = useState(false);
   const [builder, setBuilder] = useState({ open: false, name: '', idea: '', author: '', busy: false, error: '' });
   const [localVersion, setLocalVersion] = useState(0);
   const liveRef = useRef<HTMLSpanElement>(null);
@@ -104,6 +107,10 @@ export default function ApprovalPage() {
     if (phase !== 'pronto') return;
     trackFunnelEvent('approval_open', { item_count: items.length });
   }, [cover, items.length, phase]);
+
+  useEffect(() => {
+    if (presenting) trackFunnelEvent('approval_present', { item_count: items.length });
+  }, [items.length, presenting]);
 
   const summary = approvalSummary(items, cover);
 
@@ -196,6 +203,7 @@ export default function ApprovalPage() {
               {copyState === 'copied' ? <Check size={18} /> : <Copy size={18} />}
               {copyState === 'copied' ? 'Link copiado' : copyState === 'error' ? 'Copie da barra de endereço' : 'Copiar link de aprovação'}
             </button>
+            {!printable && <button className="button button--light" type="button" onClick={() => setPresenting(true)}><Play size={17} /> Apresentar</button>}
             {!printable && <a className="button button--ghost-light" href={`${approvalUrl(token, coverToken)}/imprimir`} target="_blank" rel="noopener noreferrer"><Printer size={17} /> Versão para imprimir</a>}
             <Link className="button button--ghost-light" to={`/selecoes/compartilhada?s=${encodeURIComponent(token)}`}><Link2 size={17} /> Ver a seleção completa</Link>
           </div>
@@ -263,10 +271,25 @@ export default function ApprovalPage() {
               <h2>Gostou do caminho?</h2>
               <p>Monte a campanha do seu time: em poucos minutos você tem uma direção para levar à diretoria.</p>
             </div>
-            <Link className="button button--green" to="/escolher">Montar a minha campanha <ArrowRight size={17} /></Link>
+            <div className="approval__cta-actions">
+              {!printable && items.length ? <button className="button button--light" type="button" onClick={() => setPresenting(true)}><Play size={17} /> Apresentar na sala</button> : null}
+              <Link className="button button--green" to="/escolher">Montar a minha campanha <ArrowRight size={17} /></Link>
+            </div>
           </aside>
         </div>
       </section>
+      {presenting && items.length ? (
+        <ApprovalPresentation
+          title={cover.name || 'Campanha para o seu time'}
+          idea={cover.idea}
+          author={cover.author}
+          version={localVersion}
+          items={items}
+          reasons={reasons}
+          summary={summary}
+          onClose={() => setPresenting(false)}
+        />
+      ) : null}
     </>
   );
 }
