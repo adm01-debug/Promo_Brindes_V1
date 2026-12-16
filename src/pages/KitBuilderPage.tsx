@@ -149,7 +149,6 @@ export default function KitBuilderPage() {
       .catch(() => { if (!controller.signal.aborted) setKitRestoreNotice('Não foi possível abrir o kit guardado agora. Tente de novo.'); });
     return () => controller.abort();
     // patchKit mantem as referencias sincronas; o id e a unica dependencia que importa.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [requestedKitId, user]);
   const patchKit = (patch: Partial<{ templateId: string; activeSlotId: string; selected: Record<string, SelectedComponent> }>) => {
     // A estrutura exibida e a clicada: sem isso o primeiro clique depois de escolher produtos e um no-op.
@@ -159,6 +158,7 @@ export default function KitBuilderPage() {
       return next;
     });
   };
+  patchKitRef.current = patchKit;
   const updateSelected = (update: (current: Record<string, SelectedComponent>) => Record<string, SelectedComponent>) => {
     setKitState((current) => {
       const next = { ...current, selected: update(current.selected) };
@@ -373,6 +373,45 @@ export default function KitBuilderPage() {
     }
   }
 
+  // Z-248: guardar a composição na conta. A RPC recebe o snapshot ja multiplicado
+  // (quantidade de kits x unidades por kit) com `u` para reabrir o montador igual.
+  async function saveKitToAccount() {
+    if (savingKit) return;
+    if (!complete || kitQuantity < minimum) {
+      setKitSaveStatus('Escolha um produto para cada espaço obrigatório antes de guardar.');
+      return;
+    }
+    const nomeErro = kitNameError(kitName);
+    if (nomeErro) { setKitSaveStatus(nomeErro); return; }
+    const items: SavedKitItem[] = components.map((component) => ({
+      id: component.product.id,
+      q: kitQuantity * component.unitsPerKit,
+      u: component.unitsPerKit,
+    }));
+    try {
+      setSavingKit(true);
+      setKitSaveStatus('Guardando o kit.');
+      const kit = await saveMyKit({
+        nome: kitName,
+        items,
+        box: selectedBox?.name ?? null,
+        mensagem: kitMessage,
+      });
+      trackFunnelEvent('kit_save', { item_count: kit.itemCount });
+      setSavedKitId(kit.id);
+      setKitSaveStatus('Kit guardado na sua conta.');
+      // Reabre pelos mesmos parametros que "Meus kits" usa: recarregar a pagina
+      // continua recuperando o kit guardado, nao o rascunho da sessao.
+      void navigate(`/montar-kit?kit=${encodeURIComponent(kit.id)}`, { replace: true });
+    } catch (failure) {
+      setKitSaveStatus(failure instanceof Error && failure.message
+        ? failure.message
+        : 'Não foi possível guardar o kit agora. Tente de novo.');
+    } finally {
+      setSavingKit(false);
+    }
+  }
+
   function addKitToBriefing() {
 
     if (!complete) { setError('Escolha um produto para cada espaço obrigatório da composição.'); return; }
@@ -531,7 +570,22 @@ export default function KitBuilderPage() {
             </div>
           )}
           {error && <p className="kit-builder-summary__error" role="alert">{error}</p>}
+          {kitRestoreNotice ? <p className="kit-builder-summary__error" role="status">{kitRestoreNotice}</p> : null}
           <button className="button button--green button--large" type="button" onClick={addKitToBriefing} disabled={!complete || kitQuantity < minimum}><ShoppingBag /> Levar para o briefing <ArrowRight /></button>
+          {user ? (
+            <button
+              className="button button--outline"
+              type="button"
+              onClick={() => void saveKitToAccount()}
+              disabled={savingKit || !complete || kitQuantity < minimum}
+            >
+              <Save size={16} aria-hidden="true" /> {savingKit ? 'Guardando…' : savedKitId ? 'Guardar de novo na conta' : 'Guardar na conta'}
+            </button>
+          ) : (
+            <Link className="button button--outline" to="/minha-conta">Entrar para guardar este kit</Link>
+          )}
+          {savedKitId ? <Link className="text-button" to="/minha-conta">Ver meus kits na conta</Link> : null}
+          {kitSaveStatus ? <p role="status">{kitSaveStatus}</p> : null}
           {persistentSharedSelectionsEnabled && components.length > 1 && (
             <div className="kit-builder-summary__actions">
             <button className="button button--outline" type="button" onClick={() => void openCompositionMagazine()} disabled={openingMagazine || !complete || kitQuantity < minimum}>
