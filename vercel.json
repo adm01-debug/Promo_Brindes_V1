@@ -27,6 +27,7 @@
     "api/health.ts": { "maxDuration": 10 },
     "api/shared-selections.ts": { "maxDuration": 15 },
     "api/campaign-token.ts": { "maxDuration": 10 },
+    "api/approval-token.ts": { "maxDuration": 10 },
     "api/not-found.ts": { "maxDuration": 15, "includeFiles": "api/_lib/app-shell.generated.html" },
     "api/present-page.ts": { "maxDuration": 15, "includeFiles": "api/_lib/app-shell.generated.html" },
     "api/ideas.ts": { "maxDuration": 30, "includeFiles": "content/conhecimento/index.json" }
@@ -48,6 +49,8 @@
     { "source": "/orcamento", "destination": "/api/site-page?page=orcamento" },
     { "source": "/orcamento/enviado/:protocol", "destination": "/api/site-page?page=orcamentoEnviado" },
     { "source": "/selecoes/compartilhada", "destination": "/api/site-page?page=compartilhada" },
+    { "source": "/aprovar/:token/imprimir", "destination": "/api/site-page?page=aprovar&s=:token" },
+    { "source": "/aprovar/:token", "destination": "/api/site-page?page=aprovar&s=:token" },
     { "source": "/revista/:token/imprimir", "destination": "/api/site-page?page=revista" },
     { "source": "/revista/:token", "destination": "/api/site-page?page=revista" },
     { "source": "/presente/:token", "destination": "/api/present-page?token=:token" },
@@ -118,6 +121,9 @@
     },
     {
       "source": "/campanha/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }]
+    },    {
+      "source": "/aprovar/(.*)",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }]
     },
     {

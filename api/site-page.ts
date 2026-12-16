@@ -90,6 +90,9 @@ const pages: Record<string, StaticPage> = {
   // N-014: confirmação do briefing. O recibo vive no armazenamento da sessão do
   // visitante, então o shell só entrega o documento e os metadados da rota.
   orcamentoEnviado: { path: '/orcamento/enviado', title: 'Briefing enviado | Promo Brindes', description: 'Confirmação do envio do seu briefing para a Promo Brindes.', noIndex: true },
+  // Z-206: a pagina de aprovacao vive no token da selecao compartilhada; o
+  // link e pessoal e temporario, entao o buscador recebe noindex.
+  aprovar: { path: '/aprovar', title: 'Aprovação de campanha | Promo Brindes', description: 'Confira e aprove a campanha montada para o seu time.', noIndex: true },
   compartilhada: { path: '/selecoes/compartilhada', title: 'Seleção compartilhada | Promo Brindes', description: 'Referências compartilhadas para começar uma conversa sobre a próxima campanha.', noIndex: true },
   // Z-189: o shell do leitor publico da revista; o conteudo chega pelo SPA e o
   // buscador recebe noindex porque o link e pessoal e temporario.
@@ -211,10 +214,46 @@ seleção e mande para o time.`,
   };
 }
 
+/**
+ * Z-206: o shell da pagina de aprovacao. O token da selecao e o mesmo da
+ * selecao compartilhada (sem DDL); a capa assinada (`?c=`) so acrescenta o que
+ * a pessoa escreveu. Sem capa valida, o kit do token legado ainda vira titulo.
+ */
+function approvalPage(request: VercelRequest): StaticPage | null {
+  const staticPage = own(pages, 'aprovar');
+  if (!staticPage) return null;
+  const selection = sharedSelectionPreview(queryValue(request, 's'));
+  const cover = decodeApprovalToken(queryValue(request, 'c'));
+  const name = cover?.n || (selection?.kitName ? `Kit ${selection.kitName}` : '');
+  const idea = cover ? campaignTokenText(cover.s, 140) : '';
+  const author = campaignTokenText(cover?.a, 24);
+  if (!name) return staticPage;
+  return {
+    ...staticPage,
+    title: `${name} | Aprovação | ${SITE_NAME}`,
+    description: idea || (selection?.kitMessage ? `${selection.kitMessage} — campanha montada na ${SITE_NAME} para você aprovar.` : `Confira e aprove a campanha "${name}" montada na ${SITE_NAME}.`),
+    image: selection?.kitName || cover?.k?.length ? kitBoxSocialImage : campaignSocialImage,
+    serverCopy: {
+      heading: name,
+      summary: idea || (selection?.kitMessage ?? 'Uma campanha montada na Promo Brindes para você aprovar.'),
+      facts: [
+        ...(author ? [{ label: 'Montado por', value: author }] : []),
+        ...(cover?.v ? [{ label: 'Versão', value: String(cover.v) }] : []),
+        ...(selection?.itemCount ? [{ label: 'Itens', value: String(selection.itemCount) }] : []),
+        ...(cover?.d ? [{ label: 'Prazo pretendido', value: new Date(`${cover.d}T12:00:00`).toLocaleDateString('pt-BR') }] : []),
+      ],
+      links: [{ label: 'Montar a minha campanha', href: '/escolher' }],
+    },
+  };
+}
 async function pageFrom(request: VercelRequest): Promise<StaticPage | null> {
   // E-013: `page` também vem do contrato; chave fora dele nem chega ao mapa.
   const page = pageParam(request.query, 'page');
   if (!page) return null;
+  // Z-206: /aprovar/:token?c=capa. O token abre os itens (selecao compartilhada)
+  // e a capa assinada (`?c=`) entrega nome, ideia e autor. Sem capa, a pagina
+  // continua abrindo: os itens sao o conteudo, a capa e o resumo.
+  if (page === 'aprovar') return approvalPage(request);
   if (page === 'campanha') return campaignPage(request);
   if (page === 'ideia') return own(ideas, queryValue(request, 'topic')) || null;
   if (page === 'ideias') return ideaIndexPage;
