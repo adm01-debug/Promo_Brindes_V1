@@ -1,3 +1,4 @@
+import type { ApiRequest, ApiResponse } from './_lib/apiTypes.js';
 import { errorClass, logServerError } from './_lib/observability.js';
 import { allowedSiteOrigins } from './_lib/siteOrigin.js';
 import { campaignShareSecret } from './_lib/campaignShareSecret.js';

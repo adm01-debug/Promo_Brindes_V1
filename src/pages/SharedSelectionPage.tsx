@@ -42,7 +42,7 @@ export default function SharedSelectionPage() {
   const persistentToken = persistentSharedSelectionsEnabled && isPersistentSharedSelectionToken(rawToken) ? rawToken : null;
   const selectionKey = rawToken || '';
   // Z-206: a mesma selecao vira pedido de aprovacao; a capa entra depois, na pagina.
-  const approvalLink = /aprovar/${rawToken};
+  const approvalLink = `/aprovar/${rawToken}`;
   const [payload, setPayload] = useState(legacyPayload);
   const [contentKey, setContentKey] = useState(selectionKey);
   const [itemsKey, setItemsKey] = useState(legacyPayload.length ? '' : selectionKey);
