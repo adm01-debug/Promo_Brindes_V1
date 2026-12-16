@@ -71,6 +71,7 @@ describe('Z-206 approval', () => {
   });
 
   it('limpa o "por que" de URL e de quebra de linha', () => {
-    expect(approvalReason('Fica na mesa.\nVeja https://x.test e mais')).toBe('Fica na mesa. e mais');
+    expect(approvalReason('Fica na mesa.\nVeja https://x.test e mais')).toBe('Fica na mesa. Veja e mais');
+    expect(approvalReason(undefined)).toBe('');
   });
 });

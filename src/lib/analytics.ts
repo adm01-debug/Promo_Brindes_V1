@@ -379,6 +379,8 @@ export function redactAnalyticsPathname(pathname: string): string {
   // Z-290: o QR do kit abre a pagina do presente por token; o token nao vai para
   // o painel pelo mesmo motivo das outras rotas com segredo no caminho.
   if (/^\/presente\/[^/]+\/?$/i.test(pathname)) return '/presente/:token';
+  // Z-206: a aprovacao abre no token da selecao; a impressao usa o mesmo rotulo.
+  if (/^\/aprovar\/[^/]+(\/imprimir)?\/?$/i.test(pathname)) return '/aprovar/:token';
   if (UNLISTED_APP_PATHS.has(normalized)) return '/rota-nao-listada';
   // N-196: qualquer outro caminho cai na página 404 do roteador (`path="*"`);
   // separado para revelar link interno quebrado em vez de sumir no agregado.

@@ -185,7 +185,11 @@ export default function ApprovalPage() {
             {summary.kits ? <li><strong>{summary.kits}</strong> {summary.kits === 1 ? 'kit montado' : 'kits montados'}</li> : null}
             {summary.deadlineLabel ? <li>Prazo pretendido: <strong>{summary.deadlineLabel}</strong></li> : null}
             {cover.author ? <li>Montado por <strong>{cover.author}</strong></li> : null}
-            {localVersion ? <li>Versão <strong>{localVersion}</strong>{summary.issuedLabel ? ` · gerada em ${summary.issuedLabel}` : ''}</li> : null}
+            {localVersion ? (
+              <li>
+                Versão <strong>{localVersion}</strong>{summary.issuedLabel ? ` · gerada em ${summary.issuedLabel}` : ''}
+              </li>
+            ) : null}
           </ul>
           <div className="approval-hero__actions">
             <button className="button button--light" type="button" onClick={() => void copyApprovalLink()}>
