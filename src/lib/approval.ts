@@ -67,7 +67,7 @@ export function rememberApprovalVersion(token: string, version: number): void {
 
 export interface ApprovalCopyInput {
   name: string;
-  idea: string;
+  idea?: string;
   author?: string;
   version?: number;
   deadline?: string;
