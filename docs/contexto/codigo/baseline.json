@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b2fd16ea47728cad633a3847175e67125526a298",
+  "commit": "4a8e6ccb01349f0fbd2e12f8877747ddbe184f5c",
   "branch": "main",
-  "data_commit": "2026-12-16T02:36:40Z",
+  "data_commit": "2026-12-16T09:52:39Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "4a8e6cc",
+    "data": "2026-12-16",
+    "assunto": "infra(ci): log do smoke sai em tempo real com tee, sem cat redundante (#696)"
+   },
    {
     "sha": "b2fd16e",
     "data": "2026-12-15",
@@ -126,11 +131,6 @@
     "sha": "79d1ece",
     "data": "2026-12-14",
     "assunto": "chore(deps): bump the actions-minor-and-patch group across 2 directories with 1 update (#629)"
-   },
-   {
-    "sha": "e3a8bb8",
-    "data": "2026-12-14",
-    "assunto": "feat(z193): reordenar e ocultar brindes so na revista, sem mexer na selecao (#661)"
    }
   ],
   "arquivos_mudados_7d": 646,
