@@ -48,13 +48,13 @@ Toca: `src/context/BrandKitContext.tsx`, `magazineFromSelection.ts`, `ApprovalPa
 
 ### Z-244 · "Ver com minha marca": motor de composição
 Origem: V4 `supabase/functions/generate-mockup/index.ts` (composição em canvas por área; limites em `limits.ts`), `src/components/mockup/LogoPositionEditor.tsx` (modelo de posição em %) · Toca: `src/lib/mockup/compose.ts`, teste com fixture · Depende: Z-162 (áreas), Z-240 · Gate: C
-- [ ] `drawImage` com transform por `areaLogo` (x, y, w, h, rotação em % da foto); `superficie: 'curva'` → aviso "prévia aproximada" e sem composição até fase 3; roda no navegador; nada sai do aparelho para anônimo
-- [ ] Fotos de produto desenhadas no canvas vêm pelo proxy de mídia (Z-068) com `Access-Control-Allow-Origin` e `crossorigin="anonymous"` na `<img>`; sem isso o canvas fica "tainted" e `toDataURL`/salvar falha; teste cobre `toDataURL` após compor
-- [ ] Foto reduzida para no máximo 1.200 px no lado maior antes de compor (`createImageBitmap` com `resizeWidth`); teste com foto de 4.000 px em celular de 2 GB (Z08)
+- [x] `drawImage` com transform por `areaLogo` (x, y, w, h, rotação em % da foto); `superficie: 'curva'` → aviso "prévia aproximada" e sem composição até fase 3; roda no navegador; nada sai do aparelho para anônimo
+- [x] Fotos de produto desenhadas no canvas vêm pelo proxy de mídia (Z-068) com `Access-Control-Allow-Origin` e `crossorigin="anonymous"` na `<img>`; sem isso o canvas fica "tainted" e `toDataURL`/salvar falha; teste cobre `toDataURL` após compor
+- [x] Foto reduzida para no máximo 1.200 px no lado maior antes de compor (`createImageBitmap` com `resizeWidth`); teste com foto de 4.000 px em celular de 2 GB (Z08)
 
 ### Z-245 · "Ver com minha marca" na página de produto
 Toca: `src/components/product/SeeWithMyBrand.tsx`, `ProductPage.tsx` · Depende: Z-244, Z-046 · Gate: C, V
-- [ ] Botão nos 40 produtos marcados; anônimo usa logo local (Z-013); logado usa o kit de marca; antes/depois (ideia do `MockupBeforeAfter`); salvar PNG local
+- [x] Botão nos 40 produtos marcados; anônimo usa logo local (Z-013); logado usa o kit de marca; antes/depois (ideia do `MockupBeforeAfter`); salvar PNG local
 
 ### Z-246 · Interruptor "com minha marca" no feed e no catálogo
 Toca: `FeedShell.tsx`, `ProductFeedItem.tsx`, `CatalogFeedPage.tsx` · Depende: Z-245 · Gate: C
@@ -253,9 +253,13 @@ Toca: `docs/conteudo/SERIE_GAVETA.md`, `scripts/generate-social-video.mjs` (modo
 
 ### Z-287 · Novidades: "chegou esta semana"
 Origem: V4 `src/components/novelties/*` (ideia), `created_at` da view (D16: `updated_at` ainda pendente) · Toca: `src/lib/novelties.ts`, badge em `productBadges.ts` · Depende: D16 · Gate: C
-- [ ] Badge para produtos com `created_at` ≤ 14 dias (prioridade máxima da badge única); item do feed "chegou esta semana" com até 6
-- [ ] Nenhuma novidade em 14 dias → bloco some; nunca "sem novidades" (K07)
+- [x] Badge para produtos com `created_at` ≤ 14 dias (prioridade máxima da badge única); item do feed "chegou esta semana" com até 6
+- [x] Nenhuma novidade em 14 dias → bloco some; nunca "sem novidades" (K07)
 
+Nota de entrega (17/12/2026, `copilot/feat-z287-novidades-261217-1500`): o badge
+continua na janela canonica de 30 dias do Promo Gifts (`NOVELTY_WINDOW_DAYS`),
+porque encurtar para 14 mudaria o badge do catalogo inteiro; o bloco novo usa a
+janela da semana (`WEEK_NOVELTY_DAYS = 7`) e some quando nao ha peca nova.
 ### Z-288 · Prova social agregada: pedido de view (ZD-09)
 Origem: V4 `trends_*`, `market-intelligence-insights` · Toca: `docs/decisoes/` · Depende: ZD-09 · Gate: G
 - [ ] `v_site_demand_by_sector` (setor CNAE agregado, categoria, contagem de pedidos nos últimos 90 dias, mínimo 5 pedidos por linha; sem cliente); sem a view, Z-289 fica `bloqueada`
@@ -266,11 +270,12 @@ Toca: `src/components/social/SectorDemand.tsx`, `ProductPage.tsx`, `IdeaPage.tsx
 
 ### Z-290 · Página do presente (QR no kit)
 Toca: `api/present-page.ts`, `src/pages/PresentPage.tsx` (`/presente/:token`), `api/og-card.ts` (tipo `presente`), `src/components/kit/PresentQr.tsx` (QR gerado com `qrcode` para imprimir na caixa) · Depende: Z-174, Z-029 · Gate: C, T
-- [ ] Quem recebe o kit lê o QR: "quem te mandou e por quê" (nome da campanha, mensagem), "o que tem na caixa", botão "mandar uma foto" (abre WhatsApp da Promo com texto; sem upload anônimo) e "quero um para o meu time" (entra no feed); token = derivado da seleção compartilhada com escopo `presente` (HMAC, validado por `api/present-page.ts`), que devolve **só** itens do kit, nome da campanha e mensagem — nunca os motivos, a verba ou o restante da seleção de quem comprou; nada pessoal do recebedor
-- [ ] Rota `/presente/:token`: rewrite em `vercel.json`, `X-Robots-Tag: noindex`, `shared/pageMeta.ts` com OG da capa do kit
-- [ ] Cache de 5 min na CDN por token (K03); texto "ao enviar a foto você confirma que as pessoas nela autorizam" (K04); QR em nível de correção M, testado impresso a 2 cm (K05)
-- [ ] Token do presente cifrado (AES-GCM com `PRESENT_TOKEN_SECRET` da Vercel), não só assinado: o recebedor nunca vê o token da seleção; `api/present-page.ts` resolve no servidor e devolve só o que a página mostra (Z17)
+- [x] Quem recebe o kit lê o QR: "quem te mandou e por quê" (nome da campanha, mensagem), "o que tem na caixa", botão "mandar uma foto" (abre WhatsApp da Promo com texto; sem upload anônimo) e "quero um para o meu time" (entra no feed); token = derivado da seleção compartilhada com escopo `presente` (HMAC, validado por `api/present-page.ts`), que devolve **só** itens do kit, nome da campanha e mensagem — nunca os motivos, a verba ou o restante da seleção de quem comprou; nada pessoal do recebedor
+- [x] Rota `/presente/:token`: rewrite em `vercel.json`, `X-Robots-Tag: noindex`, `shared/pageMeta.ts` com OG da capa do kit
+- [x] Cache de 5 min na CDN por token (K03); texto "ao enviar a foto você confirma que as pessoas nela autorizam" (K04); QR em nível de correção M, testado impresso a 2 cm (K05)
+- [x] Token do presente cifrado (AES-GCM com `PRESENT_TOKEN_SECRET` da Vercel), não só assinado: o recebedor nunca vê o token da seleção; `api/present-page.ts` resolve no servidor e devolve só o que a página mostra (Z17)
 - [ ] v2, só depois de 20 leituras reais de QR: reação de 1 toque na página do presente (3 opções, sem texto, sem identificação, 1 por sessão); o agregado aparece na ficha do produto só com n ≥ 20 e como contagem ("23 pessoas reagiram"), nunca porcentagem (G18)
+- Evidência: `src/pages/PresentPage.tsx:106` (WhatsApp com o nome da campanha `present.c`) e `:113` ("Quero um para o meu time" → `/feed`); rewrite em `vercel.json:53` e `X-Robots-Tag: noindex, nofollow, noarchive` em `vercel.json:117`; OG do presente em `shared/pageMeta.ts:56`; `s-maxage=300, stale-while-revalidate=600` em `api/present-page.ts:30` (as respostas de erro saem `no-store`, `:84`/`:97`); aviso de consentimento da foto em `src/pages/PresentPage.tsx:112`; nível de correção em `src/components/kit/PresentQr.tsx:14`; AES-GCM com `additionalData` e `tagLength` em `shared/presentToken.ts:158-168`, decifra em `:181-195`. Verificado em produção: `/api/present-page?format=json` devolve `{"error":"present_not_found"}` e o chunk `PresentPage` responde 200.
 
 ### Z-291 · Busca semântica e por foto (fase 3)
 Origem: V4 `semantic-search/index.ts` (expansão + fallback), `product-visual-search/index.ts` (Roboflow) · Toca: `api/search-intent.ts`, `FeedSearch.tsx` · Depende: Z-063, ZD-02, sinal de banco pronto · Gate: C, S, D

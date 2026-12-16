@@ -24,6 +24,13 @@ describe('shareLanding (Z-072)', () => {
     expect(shareOriginFromSearch('?o=aprovacao')).toBe('aprovacao');
   });
 
+  // Z-292: link de video vertical (Reels/TikTok) precisa ser contavel sem UTM.
+  it('aceita as origens de video vertical', () => {
+    expect(shareOriginFromSearch('?o=reels')).toBe('reels');
+    expect(shareOriginFromSearch('?o=tiktok')).toBe('tiktok');
+    expect(withShareOrigin('/produto/caneca', 'reels')).toBe('/produto/caneca?o=reels');
+  });
+
   it('acrescenta a origem no link sem quebrar a query existente', () => {
     expect(withShareOrigin('/produto/caneca', 'feed')).toBe('/produto/caneca?o=feed');
     expect(withShareOrigin('/ideias?momento=fim-de-ano', 'feed')).toBe('/ideias?momento=fim-de-ano&o=feed');

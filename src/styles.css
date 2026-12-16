@@ -2732,7 +2732,9 @@ form.catalog-search > .search-suggestions { display: none; pointer-events: none;
 .kit-builder-hero p { max-width: 690px; margin: 0; color: #c8cbc7; font-size: 1rem; line-height: 1.7; }
 .kit-builder { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(360px, .72fr); gap: 56px; padding-block: 70px 150px; }
 .kit-builder__config { grid-column: 1; grid-row: 1; }
-.kit-builder__catalog { grid-column: 1 / -1; grid-row: 2; }
+/* O catalogo ocupa so a coluna do conteudo: o resumo sticky flutua sobre a coluna 2 e,
+   em tela larga, cobria os cards da grade de produtos e bloqueava o clique. */
+.kit-builder__catalog { grid-column: 1; grid-row: 2; }
 .kit-builder .section-heading { margin-bottom: 25px; }
 /* N-146: a troca de estrutura nomeia o que sai antes de descartar escolhas. */
 .kit-template-warning {
@@ -2746,7 +2748,22 @@ form.catalog-search > .search-suggestions { display: none; pointer-events: none;
 .kit-template-grid button > span { font-size: 0.625rem; font-weight: 850; letter-spacing: .08em; text-transform: uppercase; }
 .kit-template-grid button strong { font-size: 1.15rem; line-height: 1.05; }
 .kit-template-grid button small { color: inherit; font-size: .63rem; line-height: 1.45; opacity: .78; }
+.kit-template-grid button em { font-style: normal; font-size: .625rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; opacity: .7; }
+.kit-builder__suggestion { margin: 0 0 12px; font-size: .82rem; line-height: 1.5; color: var(--ink); opacity: .8; }
+
+/* Z-174: caixa escolhida, recado de ate 140 caracteres e embalagem personalizada. */
+.kit-builder__packaging { display: grid; gap: 14px; margin-top: 32px; }
+.kit-builder__packaging .section-heading { margin-bottom: 0; }
+.kit-builder__box, .kit-builder__message { display: grid; gap: 7px; font-size: .68rem; font-weight: 800; }
+.kit-builder__message span { display: flex; justify-content: space-between; gap: 8px; }
+.kit-builder__message small { font-weight: 700; opacity: .6; }
+.kit-builder__box select, .kit-builder__message textarea { width: 100%; min-height: 50px; padding: 11px 13px; border: 1px solid #aaa89f; border-radius: 9px; font: inherit; font-size: .9rem; font-weight: 500; background: var(--white); resize: vertical; }
+.kit-builder__custom { display: flex; align-items: start; gap: 10px; padding: 12px 14px; border: 1px solid #aaa89f; border-radius: 9px; background: var(--white); font-size: .82rem; font-weight: 700; cursor: pointer; }
+.kit-builder__custom input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--blue); }
+.kit-builder__custom small { display: block; margin-top: 3px; font-size: .72rem; font-weight: 500; opacity: .7; }
 .kit-template-grid button.is-active small { color: var(--white); opacity: 1; }
+/* Z-171: no botao ativo o realce de fundo exige a ocasiao em cheio; .7 dava 3,48:1. */
+.kit-template-grid button.is-active em { opacity: 1; }
 .kit-template-grid button svg { position: absolute; top: 15px; right: 15px; width: 22px; }
 .kit-builder__identity { display: grid; grid-template-columns: 1fr 180px; gap: 14px; margin: 32px 0 18px; }
 .kit-builder__identity label { display: grid; gap: 7px; font-size: .68rem; font-weight: 800; }
@@ -2794,6 +2811,12 @@ form.catalog-search > .search-suggestions { display: none; pointer-events: none;
 .kit-packaging-note { display: grid; gap: 4px; padding-top: 8px; border-top: 1px dashed currentColor; }
 .kit-packaging-note strong { font-size: 0.625rem; letter-spacing: .07em; text-transform: uppercase; }
 .kit-builder-summary .kit-builder-summary__error { color: #721f19; }
+/* Z-290: revista e QR lado a lado; empilhados o resumo ficava alto demais e cobria o grid. */
+.kit-builder-summary__actions { display: grid; gap: 10px; }
+@media (min-width: 61.25em) { .kit-builder-summary__actions { grid-template-columns: 1fr 1fr; } .kit-builder-summary__actions .button { width: 100%; padding-inline: 12px; font-size: .74rem; } }
+/* Z-290: QR do presente ao lado do resumo do kit, para imprimir e colar na caixa. */
+.kit-present-qr { display: grid; gap: 0.5rem; justify-items: center; margin-top: 0.75rem; }
+.kit-present-qr .text-button { justify-self: center; }
 
 .kit-builder-summary .kit-builder-summary__draft { margin: 0 0 12px; font-size: .74rem; line-height: 1.55; color: #454a47; }
 .kit-builder-summary .kit-builder-summary__undo { margin: 0 0 12px; font-size: .74rem; line-height: 1.55; color: #454a47; }
@@ -3094,6 +3117,21 @@ form.catalog-search > .search-suggestions { display: none; pointer-events: none;
 .progress-trail__sentence { margin: 0; color: var(--muted); }
 /* Z-027 — compartilhar o pack: WhatsApp com o PDF, Instagram com a imagem e link da cor. */
 .product-share-actions { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; margin-top: 6px; }
+
+/* Z-245: "ver com minha marca" - botao, previa antes/depois e download. */
+.see-brand { flex: 1 1 220px; }
+.see-brand__hint { margin: 6px 0 0; color: var(--muted); font-size: 0.72rem; }
+.see-brand__sheet { position: fixed; inset: 0; z-index: 80; display: flex; flex-direction: column; gap: 14px; max-width: 560px; margin: auto; padding: 22px; overflow-y: auto; background: #fff; border-radius: 18px; box-shadow: 0 30px 80px rgba(0,0,0,.35); }
+.see-brand__close { align-self: flex-end; display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 50%; background: #fff; }
+.see-brand__sheet h3 { margin: 0; font-family: var(--font-display); font-size: 1.3rem; font-weight: 400; }
+.see-brand__status { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--muted); font-size: 0.82rem; }
+.see-brand__compare { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.see-brand__compare figure { margin: 0; }
+.see-brand__compare img { width: 100%; aspect-ratio: 1; object-fit: contain; background: #f4f2ec; border-radius: 10px; }
+.see-brand__compare figcaption { margin-top: 6px; color: var(--muted); font-size: 0.7rem; text-align: center; }
+.see-brand__note { margin: 0; color: var(--muted); font-size: 0.7rem; }
+@media (max-width: 35em) { .see-brand__compare { grid-template-columns: 1fr; } }
+
 .product-share-actions .product-pack { margin-top: 0; }
 .product-share-trigger { min-height: 44px; padding-inline: 16px; font-size: .84rem; }
 .product-share__backdrop { position: fixed; z-index: var(--z-dialog); inset: 0; display: grid; place-items: end center; background: rgb(9 13 10 / 76%); }

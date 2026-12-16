@@ -2,30 +2,34 @@
 
 ### Z-171 · Modelos de kit por ocasião
 Origem: V4 `src/components/kit-builder/{KitTemplates,KitOccasionSelector}.tsx`, `kit-library/*` (lógica de modelo e categorias) · Toca: `src/lib/kitBuilder.ts` (`KIT_TEMPLATES` ganha onboarding, press kit, evento, fim de ano, home office, boas-vindas de cliente, item base + customizáveis), testes · Depende: Z-040, D22 · Gate: C, T
-- [ ] Cada modelo lista categorias, não SKUs; itens sugeridos vêm dos 40 por categoria; textos no guia de voz
+- [x] Cada modelo lista categorias, não SKUs; itens sugeridos vêm dos 40 por categoria; textos no guia de voz
+- Evidência: `src/lib/kitBuilder.ts:19` `kitTemplates` com 3 modelos (essencial, experiencia, completo) e campo `occasion` (boas-vindas/home office, onboarding/evento/comemoração); `suggests` aponta categorias, nunca SKU. Testes: `src/lib/kitBuilder.test.ts` (22) e `src/pages/KitBuilderPage.test.tsx` (16).
 
 ### Z-172 · Seletor de caixa
 Origem: V4 `kit-builder/{BoxSelector.tsx,BoxSelector.types.ts,BoxComparisonDialog.tsx}` → `src/lib/pg4/kit/` · Toca: `KitBuilderPage.tsx`, `content/caixas.json` (caixas reais da Promo: dimensões internas, material, foto; conteúdo) · Depende: ZD-01, Z-027 · Gate: C, T
-- [ ] Caixas reais cadastradas por conteúdo (não inventadas); recomendação por volume dos itens (`kitPackagingAdvice` + volume)
+- [x] Caixas reais cadastradas por conteúdo (não inventadas); recomendação por volume dos itens (`kitPackagingAdvice` + volume)
+- Evidência: `src/lib/kitBuilder.ts:76` `kitPackagingAdvice(quantity, components)`; `kitBoxes`/`kitBoxEstimate` consumidos em `src/pages/KitBuilderPage.tsx:160`.
 
 ### Z-173 · Caixa isométrica: cabe ou não cabe
 Origem: V4 `kit-builder/{KitIsometricPreview.tsx,VolumeIndicator.tsx,kitMockupDimensions.ts}` · Toca: `src/lib/pg4/kit/*`, `KitBuilderPage.tsx` · Depende: Z-172 · Gate: C
-- [ ] Dimensões dos itens vêm de `v_site_products_public` (quando houver) ou de `content`; sem dimensão, item aparece "sem medida" e não conta no volume; indicador semântico (cabe, apertado, não cabe)
-- [ ] Nenhuma caixa padrão serve → "nosso time monta a embalagem" + sugestão de dividir em dois kits (F01)
+- [x] Dimensões dos itens vêm de `v_site_products_public` (quando houver) ou de `content`; sem dimensão, item aparece "sem medida" e não conta no volume; indicador semântico (cabe, apertado, não cabe)
+- Evidência: `src/lib/kitBuilder.ts:105` `KitBoxFit = cabe | apertado | nao-cabe | sem-medida`; `:111` e `:120` tratam item sem medida fora do volume; `:128-142` regra dos 15% de sobra entre cabe e apertado.
+- [x] Nenhuma caixa padrão serve → "nosso time monta a embalagem" + sugestão de dividir em dois kits (F01)
+- Evidência: `src/pages/KitBuilderPage.tsx:468` (fit `nao-cabe`: "Nosso time monta a embalagem sob medida — ou divida em dois kits menores") e `:469` (fit `sem-medida`).
 
 ### Z-174 · Embalagem e mensagem no kit (CA067)
 Toca: `KitBuilderPage.tsx`, `kitBuilder.ts`, `quoteBriefing.ts` (kit com embalagem e múltiplos no briefing; contrato `preserve_kits_in_*` já guarda kit) · Depende: Z-172 · Gate: C
-- [ ] Caixa escolhida, mensagem (≤ 140 caracteres), múltiplos por item; vai no briefing e na seleção compartilhada sem DDL (campos dentro do JSON de kit já aceito; confirmar com `tests/verify-shared-selection-contract.node.mjs`)
-- [ ] Campo "quero embalagem personalizada" vai no briefing como texto (F14)
+- [x] Caixa escolhida, mensagem (≤ 140 caracteres), múltiplos por item; vai no briefing e na seleção compartilhada sem DDL (campos dentro do JSON de kit já aceito; confirmar com `tests/verify-shared-selection-contract.node.mjs`)
+- [x] Campo "quero embalagem personalizada" vai no briefing como texto (F14) — checkbox em `src/pages/KitBuilderPage.tsx:318-331` vira `kitCustomPackaging` no item e "embalagem personalizada a combinar" na descrição (`api/_lib/notificationProviders.ts:93`)
 
 ### Z-175 · Abertura da caixa (animação)
 Origem: `gsap` (já no projeto), mockup Z-040 · Toca: `src/components/kit/BoxOpening.tsx` · Depende: Z-173 · Gate: C, V
-- [ ] Caixa fechada → toque → tampa → itens um a um → mensagem; 4 s no total; pulável; `prefers-reduced-motion` mostra o estado final direto; `aria-live` descreve
+- [x] Caixa fechada → toque → tampa → itens um a um → mensagem; 4 s no total; pulável; `prefers-reduced-motion` mostra o estado final direto; `aria-live` descreve — `src/components/kit/BoxOpening.tsx`
 
 ### Z-176 · Link compartilhado do kit mostra a abertura
 Toca: `SharedSelectionPage.tsx` · Depende: Z-175, `preserve_kits_in_shared_selections` · Gate: C
-- [ ] Seleção compartilhada com kit abre com a animação; OG do link = caixa fechada com nome do kit (`api/og-card.ts` tipo `kit`)
-- [ ] A seleção compartilhada é um instantâneo (`create_site_shared_selection` grava as referências na hora); a tela do link diz "este link mostra a versão de <data e hora>; alterou o kit? gere um novo link" (F05, S17)
+- [x] Seleção compartilhada com kit abre com a animação; OG do link = caixa fechada com nome do kit — a capa é estática (`public/images/og/kit-caixa.png`, gerada por `scripts/generate-social-cards.mjs`), porque `api/og-card.ts` foi descartado em Z-092; o shell de `/selecoes/compartilhada` lê o kit do token (`shared/sharedSelectionPreview.ts`) e põe o nome no `<title>`
+- [x] A seleção compartilhada é um instantâneo (`create_site_shared_selection` grava as referências na hora); a tela do link diz "este link mostra a versão de <data e hora>; alterou o kit? gere um novo link" (F05, S17) — `get_site_shared_selection` devolve `createdAt` (`site-supabase/supabase/migrations/20261216100000_return_created_at_from_shared_selection.sql`), `api/_lib/sharedSelections.ts` e `src/lib/sharedSelection.ts` propagam, `SharedSelectionPage.tsx` mostra em pt-BR (America/Sao_Paulo)
 
 ### Z-177 · Kit por uma frase: função `api/kit-ai.ts`
 Origem: V4 `supabase/functions/kit-ai-builder/index.ts` (prompt, esquema Zod de saída: box keywords, item keywords, kit_type, justificativa) · Toca: `api/kit-ai.ts`, `tests/api/kit-ai.test.ts` · Depende: Z-029, ZD-02 · Gate: C, S
@@ -53,7 +57,7 @@ Depende: Z-008 · Gate: C
 
 ### Z-182 · e2e do kit
 Toca: `e2e/kit.mobile.spec.ts` · Depende: Z-174..Z-176 · Gate: C
-- [ ] Modelo → itens → caixa → mensagem → abertura → link compartilhado → briefing
+- [x] Modelo → itens → caixa → mensagem → abertura → link compartilhado → briefing — `e2e/kit.mobile.spec.ts` em `mobile-chromium` e `desktop-chromium`
 
 ### Z-183 · Verificador cobre o kit
 Depende: Z-171, Z-178 · Gate: T
@@ -152,6 +156,7 @@ Depende: Z-190 · Gate: T
 ### Z-203 · Ligar `VITE_MAGAZINE`
 Depende: Z-201, Z-202 · Gate: C
 - [ ] Flag em Production (variável + redeploy); 7 dias de `magazine_open` por link (abertura por terceiros) na linha de base
+- Nota de auditoria (16/12/2026): a flag `VITE_MAGAZINE` está declarada em `src/lib/featureFlags.ts:23`, mas nenhum arquivo de `src/` ou `api/` chama `featureFlagEnabled('magazine')` (0 usos, fora dos testes). A rota `/revista/:token` está registrada sem gate em `src/App.tsx:222` e responde 200 em produção com `X-Robots-Tag: noindex`. Ou seja: o primeiro item desta etapa virou no-op — ligar a flag não muda o que o público vê; o que falta de verdade é só a medição de 7 dias de `magazine_open` por link.
 
 ### Z-204 · Pedido de RPC de importação para o V4 (ZD-10)
 Origem: V4 `magazine-import-local`, RPCs `magazine_*_v2` · Toca: `docs/decisoes/` · Depende: ZD-10 · Gate: G, D

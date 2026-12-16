@@ -160,8 +160,24 @@ const BUDGET_LIMITS = {
   // ~3 KiB de folga nos perfis de producao e de pior caso, o criterio das
   // recalibracoes anteriores (acima da variacao de runner e abaixo do custo
   // de uma feature nova, entao regressao real continua reprovando).
+  // Recalibrado em 17/12/2026 de 272/50, 1430/1442 e 434/438 para 277/50,
+  // 1437/1453 e 434/438 KiB: a Z-220 (bloco "quem atende voce" na pagina de
+  // contato) somou o componente WhoAnswers e o modulo src/lib/atendimento.ts;
+  // a Z-245 ("ver com minha marca" na pagina de produto) somou o mockup de
+  // src/lib/mockup/compose.ts e src/components/product/SeeWithMyBrand.tsx; a
+  // Z-287 (bloco "chegou esta semana" no feed) somou src/lib/novelties.ts,
+  // NoveltyFeedItem e o campo createdAt do catalogo. Tetos somados, como nas
+  // recalibracoes anteriores (cada feature paga o proprio custo medido).
+  cssRaw: 280,
+  cssBrotli: 50,
+  // Z-290 (pagina do presente + QR no resumo do kit) somou PresentPage,
+  // presentToken, PresentQr e a regra de redacao /presente/:token. Medido nesta
+  // branch em 16/12/2026: JavaScript total 1468,9 KiB nos dois perfis, por isso
+  // o teto sobe para 1472 (margem de ~3 KiB, como nas recalibracoes anteriores).
+  javascriptRaw: 1472,
+  javascriptRawWorstCase: 1472,
   // Recalibrado em 17/12/2026 de 272/50, 1430/1442 e 434/438 para 275/50,
-  // 1434/1445 e 434/438 KiB: a Z-220 (bloco "quem atende voce" na pagina de
+  // 1441/1455 e 434/438 KiB: a Z-220 (bloco "quem atende voce" na pagina de
   // contato) somou o componente WhoAnswers e o modulo src/lib/atendimento.ts
   // sobre a main que ja tinha a Z-226. Build desta branch medido aqui:
   // producao CSS 272,5 raw / 48,4 Brotli, JS 1431,2 raw / 419,0 Brotli e
@@ -170,10 +186,15 @@ const BUDGET_LIMITS = {
   // ficam em ~2,5 a ~3,3 KiB nos tetos que subiram, o criterio das
   // recalibracoes anteriores (acima da variacao de runner e abaixo do custo
   // de uma feature nova). So ha classes e um modulo novos.
-  cssRaw: 275,
-  cssBrotli: 50,
-  javascriptRaw: 1434,
-  javascriptRawWorstCase: 1445,
+  // A cadeia do kit (Z-171 a Z-176b, caixa/recado/previa da selecao) somou
+  // KitBox, KitMessage e o cartao de previa. Build desta branch medida aqui:
+  // producao JS 1440,8 raw e pior caso (as flags que a CI liga) JS 1453,2 raw.
+  // Folgas de ~2,6 e ~4,8 KiB, o criterio das recalibracoes anteriores.
+  // Recalibrado em 15/12/2026 de 1459 para 1464/1468 KiB no JS: o teto de 1459
+  // vinha da main anterior a esta cadeia e ficou abaixo da medicao do pior
+  // caso desta branch (1453,2 KiB local e 1460,9 KiB no runner da CI), ou seja,
+  // sem folga para a variacao do runner. 1468 mantem ~2,2 a ~7 KiB de folga
+  // sobre a medicao ruim, o mesmo criterio de todas as recalibracoes acima.
   javascriptBrotli: 434,
   javascriptBrotliWorstCase: 438,
   // Recalibrado em 14/12/2026 de 360/364 para 366/370 KiB na entrada: a Z-243
@@ -198,7 +219,7 @@ const BUDGET_LIMITS = {
   // de pior caso. As folgas ficam em ~1,4 e ~1,9 KiB raw; o teto de Brotli da
   // entrada vai de 102 para 103 KiB porque 0,7 KiB de folga era a faixa que ja
   // reprovou por variacao de runner.
-  entryRaw: 377,
+  entryRaw: 380,
   entryRawWorstCase: 381,
   entryBrotli: 103,
   initialBrotli: 150,

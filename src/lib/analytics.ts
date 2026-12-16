@@ -40,7 +40,7 @@ export type PositionBand = '1-5' | '6-20' | '21+';
 /** De onde a experiência nova foi aberta. */
 export type ExperienceOrigin = 'feed' | 'catalogo' | 'quiz' | 'swipe' | 'duelo' | 'kit' | 'revista' | 'ideias' | 'tendencias' | 'produto';
 /** Z-072: de onde veio o link compartilhado que abriu a pagina. */
-export type ShareLandingOrigin = 'feed' | 'quiz' | 'swipe' | 'revista' | 'aprovacao' | 'presente';
+export type ShareLandingOrigin = 'feed' | 'quiz' | 'swipe' | 'revista' | 'aprovacao' | 'presente' | 'reels' | 'tiktok';
 /** Superfície que pediu criação de conta. */
 export type ExperienceSurface = 'feed' | 'quiz' | 'kit' | 'revista' | 'ideias' | 'tendencias' | 'combinacao';
 /** Modo de compartilhamento, igual ao dos eventos que já existiam. */
@@ -170,7 +170,7 @@ export interface FunnelEventMap {
   product_pack_download: { product_id: string; cor: string };
   kit_template_pick: { posicao_faixa: PositionBand };
   kit_box_pick: { quantity: number };
-  kit_open_box: { item_count: number };
+  kit_open_box: { item_count: number; pulou: 'sim' | 'nao' };
   kit_ai_request: { item_count: number };
   kit_share: { mode: ShareMode };
   magazine_create: { template: number };
@@ -296,7 +296,7 @@ export const ALLOWED_PROPERTIES: { [Name in FunnelEventName]: ReadonlyArray<keyo
   product_pack_download: ['product_id', 'cor'],
   kit_template_pick: ['posicao_faixa'],
   kit_box_pick: ['quantity'],
-  kit_open_box: ['item_count'],
+  kit_open_box: ['item_count', 'pulou'],
   kit_ai_request: ['item_count'],
   kit_share: ['mode'],
   magazine_create: ['template'],
@@ -370,6 +370,9 @@ export function redactAnalyticsPathname(pathname: string): string {
   if (/^\/revista\/[^/]+(\/imprimir)?\/?$/i.test(pathname)) return '/revista/:token';
   // Z-093: quem recebe o link da campanha aparece no painel sem o token junto.
   if (/^\/campanha\/[^/]+\/?$/i.test(pathname)) return '/campanha/:token';
+  // Z-290: o QR do kit abre a pagina do presente por token; o token nao vai para
+  // o painel pelo mesmo motivo das outras rotas com segredo no caminho.
+  if (/^\/presente\/[^/]+\/?$/i.test(pathname)) return '/presente/:token';
   if (UNLISTED_APP_PATHS.has(normalized)) return '/rota-nao-listada';
   // N-196: qualquer outro caminho cai na página 404 do roteador (`path="*"`);
   // separado para revelar link interno quebrado em vez de sumir no agregado.

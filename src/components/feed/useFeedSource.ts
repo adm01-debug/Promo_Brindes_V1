@@ -9,6 +9,8 @@ import type { CampaignSelection } from '../../lib/campaignPresets';
 import { feedDeadline } from '../../lib/feedDeadline';
 import { CURADOS_SKUS, orderByCurados } from '../../lib/feedCurados';
 import { ideaFeedItem, kitFeedItem } from '../../lib/feedEditorial';
+import { featureFlagEnabled } from '../../lib/featureFlags';
+import { noveltyFeedItem } from '../../lib/novelties';
 import { activeTrends, TREND_CARDS } from '../../lib/trends';
 import type { FeedItem } from './feedItems';
 
@@ -120,8 +122,12 @@ export function useFeedSource(): FeedSource {
     if (feedItems.length > 13 && EDITORIAL_KIT) {
       feedItems.splice(13, 0, kitFeedItem(EDITORIAL_KIT));
     }
+    // Z-287: "chegou esta semana" entra perto do topo, depois do convite de
+    // conta e do prazo, com ate seis pecas novas; sem novidade o bloco some.
+    const novidade = noveltyFeedItem(products);
+    if (novidade) feedItems.splice(Math.min(5, feedItems.length), 0, novidade);
     // Z-283: a tendência entra depois da ideia e do kit, antes do miolo longo.
-    if (feedItems.length > 10 && EDITORIAL_TREND) {
+    if (featureFlagEnabled('trendsFeed') && feedItems.length > 10 && EDITORIAL_TREND) {
       feedItems.splice(10, 0, {
         kind: 'tendencia',
         id: `tendencia-${EDITORIAL_TREND.card.id}`,

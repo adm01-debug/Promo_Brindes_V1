@@ -28,6 +28,7 @@
     "api/shared-selections.ts": { "maxDuration": 15 },
     "api/campaign-token.ts": { "maxDuration": 10 },
     "api/not-found.ts": { "maxDuration": 15, "includeFiles": "api/_lib/app-shell.generated.html" },
+    "api/present-page.ts": { "maxDuration": 15, "includeFiles": "api/_lib/app-shell.generated.html" },
     "api/ideas.ts": { "maxDuration": 30, "includeFiles": "content/conhecimento/index.json" }
   },
   "rewrites": [
@@ -49,6 +50,7 @@
     { "source": "/selecoes/compartilhada", "destination": "/api/site-page?page=compartilhada" },
     { "source": "/revista/:token/imprimir", "destination": "/api/site-page?page=revista" },
     { "source": "/revista/:token", "destination": "/api/site-page?page=revista" },
+    { "source": "/presente/:token", "destination": "/api/present-page?token=:token" },
     { "source": "/ideias", "destination": "/api/site-page?page=ideias" },
     { "source": "/ideias/:topic", "destination": "/api/site-page?page=ideia&topic=:topic" },
     { "source": "/ideia", "destination": "/api/site-page?page=ideiaIa" },
@@ -108,6 +110,10 @@
     },
     {
       "source": "/revista/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }]
+    },
+    {
+      "source": "/presente/(.*)",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }]
     },
     {
