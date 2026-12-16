@@ -6,7 +6,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(45);
+select plan(49);
 
 -- As cinco RPCs e os dois validadores existem
 select has_function('public', 'list_my_kits', array['boolean'], 'list_my_kits existe');
@@ -86,7 +86,7 @@ select ok(
   site_private.kit_items_are_valid('[{"id":"a1a1a1a1-1111-4111-8111-111111111111","q":1,"km":""}]'::jsonb),
   'recado na tampa vazio e aceito como texto curto');
 select throws_ok(
-  $$select public.save_my_kit('Kit', format('[{"id":"a1a1a1a1-1111-4111-8111-111111111111","q":1,"km":"%s"}]', repeat('x', 141))::jsonb)$$,
+  $$select public.save_my_kit('Kit', ('[{"id":"a1a1a1a1-1111-4111-8111-111111111111","q":1,"km":"' || repeat('x', 141) || '"}]')::jsonb)$$,
   '22023', 'kit_items_invalid', 'recado na tampa acima de 140 caracteres e recusado');
 select throws_ok(
   $$select public.save_my_kit('Kit', '[{"id":"a1a1a1a1-1111-4111-8111-111111111111","q":1}]'::jsonb, '{"cor":"vermelho"}'::jsonb)$$,
@@ -126,7 +126,8 @@ create temporary table copia_a as
 select public.duplicate_my_kit((select (result ->> 'id')::uuid from kit_a)) as result;
 select is((select result ->> 'nome' from copia_a), 'Kit de onboarding (copia)', 'copia recebe nome de copia');
 select is((select (result ->> 'itemCount')::integer from copia_a), 2, 'copia leva o snapshot inteiro');
-select is((select (result ->> 'box' from copia_a)), 'Caixa rígida', 'copia leva a caixa');
+select is((select result ->> 'box' from copia_a), 'Caixa rígida', 'copia leva a caixa');
+select is((select result ->> 'mensagem' from copia_a), 'Bem-vindo ao time', 'copia leva o recado');
 select ok(public.delete_my_kit((select (result ->> 'id')::uuid from copia_a)) is true,
   'dono exclui o proprio kit');
 select is(jsonb_array_length(public.list_my_kits(true)), 1, 'kit excluido sai da lista');
