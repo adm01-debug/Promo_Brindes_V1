@@ -222,7 +222,7 @@ export function RelationshipMoments({ userId, authLoading, nextPath }: Relations
 
       {open && (
         <div className="relationship-moments__backdrop" role="presentation" onClick={(event) => { if (event.target === event.currentTarget) setOpen(false); }}>
-          <form className="relationship-moments__form" onSubmit={submit} aria-label="Novo momento da empresa">
+          <form className="relationship-moments__form" onSubmit={(event) => void submit(event)} aria-label="Novo momento da empresa">
             <OverlayCloseButton aria-label="Fechar formulário" onClick={() => setOpen(false)} />
             <h4>Novo momento</h4>
             <label>

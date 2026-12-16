@@ -74,7 +74,6 @@ export function validateMomentDraft(draft: MomentDraft, today: Date): string | n
   if (!DATE_KEY.test(draft.data)) return 'Escolha a data do momento.';
   const parsed = Date.parse(`${draft.data}T00:00:00Z`);
   if (Number.isNaN(parsed)) return 'Essa data não existe no calendário.';
-  const day = new Date(parsed);
   const limiteInferior = Date.UTC(today.getUTCFullYear() - 1, today.getUTCMonth(), today.getUTCDate());
   const limiteSuperior = Date.UTC(today.getUTCFullYear() + 10, today.getUTCMonth(), today.getUTCDate());
   if (parsed < limiteInferior || parsed > limiteSuperior) return 'Escolha uma data entre um ano atrás e dez anos à frente.';
