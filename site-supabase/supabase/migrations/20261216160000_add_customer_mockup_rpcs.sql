@@ -82,7 +82,7 @@ set search_path = ''
 as $$
 declare
   v_user_id uuid := auth.uid();
-  v_email text := public.current_titular_verified_email();
+  v_email text := site_private.current_titular_verified_email();
   v_items jsonb;
 begin
   if v_user_id is null then
@@ -135,7 +135,7 @@ set search_path = ''
 as $$
 declare
   v_user_id uuid := auth.uid();
-  v_email text := public.current_titular_verified_email();
+  v_email text := site_private.current_titular_verified_email();
   v_count integer;
   v_mockup site_private.customer_mockups;
 begin
@@ -224,7 +224,7 @@ set search_path = ''
 as $$
 declare
   v_user_id uuid := auth.uid();
-  v_email text := public.current_titular_verified_email();
+  v_email text := site_private.current_titular_verified_email();
   v_mockup site_private.customer_mockups;
   v_asset site_private.customer_briefing_assets;
 begin

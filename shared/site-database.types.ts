@@ -131,6 +131,7 @@ export type Database = {
       delete_my_data: { Args: never; Returns: Json }
       delete_my_kit: { Args: { p_id: string }; Returns: boolean }
       delete_my_magazine: { Args: { p_id: string }; Returns: boolean }
+      delete_my_mockup: { Args: { p_id: string }; Returns: boolean }
       delete_my_selection: {
         Args: { p_expected_version: number; p_id: string }
         Returns: boolean
@@ -222,6 +223,7 @@ export type Database = {
         Args: { p_include_archived?: boolean }
         Returns: Json
       }
+      list_my_mockups: { Args: never; Returns: Json }
       list_my_occasion_favorites: { Args: never; Returns: Json }
       list_my_selections: {
         Args: { p_include_archived?: boolean }
@@ -361,6 +363,16 @@ export type Database = {
           p_modelo: string
           p_nome: string
           p_selection_token?: string
+        }
+        Returns: Json
+      }
+      save_my_mockup: {
+        Args: {
+          p_area: Json
+          p_id?: string
+          p_image_asset_id: string
+          p_logo_asset_id?: string
+          p_sku: string
         }
         Returns: Json
       }
@@ -1772,6 +1784,7 @@ export type Database = {
         Returns: boolean
       }
       magazine_items_are_valid: { Args: { p_items: Json }; Returns: boolean }
+      mockup_area_is_valid: { Args: { p_area: Json }; Returns: boolean }
       mod11_check_digit: { Args: { p_digits: string }; Returns: string }
       next_retry_at: {
         Args: { p_attempts: number; p_jitter?: number; p_now?: string }
