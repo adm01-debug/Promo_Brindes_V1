@@ -7,7 +7,6 @@ import {
   KIT_BOX_MAX,
   KIT_LINK_ITEMS_MAX,
   KIT_MESSAGE_MAX,
-  KIT_NAME_MAX,
   deleteMyKit,
   duplicateMyKit,
   kitItemsFrom,
