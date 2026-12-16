@@ -23,11 +23,13 @@ vi.mock('../../context/brandKit', () => ({
 }));
 vi.mock('../../lib/siteSupabase', () => ({ siteSupabase: {} }));
 vi.mock('../../lib/brandKit', () => ({ brandLogoSource: vi.fn().mockResolvedValue('data:image/png;base64,AA==') }));
+// jsdom não decodifica imagens: foto e logo entram como bitmap simulado.
 vi.mock('../../lib/mockup/compose', async (importOriginal) => {
   const real = await importOriginal<typeof import('../../lib/mockup/compose')>();
   return {
     ...real,
     composeUnavailable: vi.fn(() => null),
+  fitBitmap: vi.fn(async () => ({ close: () => undefined })),
     composeMockup: vi.fn(() => canvas),
     downloadMockup: vi.fn(),
   };
@@ -85,15 +87,32 @@ beforeEach(() => {
   // jsdom não decodifica imagens: toda Image dispara onload no próximo tick.
   vi.stubGlobal('Image', class {
     crossOrigin = '';
+    width = 10;
+    height = 10;
     onload: (() => void) | null = null;
     onerror: (() => void) | null = null;
-    set src(_value: string) { setTimeout(() => this.onload?.(), 0); }
+    set src(_value: string) {
+      setTimeout(() => {
+        try { this.onload?.(); } catch { this.onerror?.(); }
+      }, 0);
+    }
   });
-  // Sem decoder de imagem no jsdom, o bitmap é o próprio Image (com 'close').
+  // `carregarImagem` chama createImageBitmap direto do global; sem decoder no
+  // jsdom, devolve um bitmap simulado para a composição continuar.
   Object.defineProperty(globalThis, 'createImageBitmap', {
     configurable: true,
     writable: true,
-    value: vi.fn(async (source: unknown) => Object.assign({ close: () => undefined }, source as object)),
+    value: async () => ({ close: () => undefined, width: 10, height: 10 }),
+  });
+  // O jsdom não implementa toDataURL/toBlob: a prévia vira uma data URL fixa
+  // e o PNG que sobe é um conteúdo qualquer (o upload é mockado).
+  Object.defineProperty(window.HTMLCanvasElement.prototype, 'toDataURL', {
+    configurable: true,
+    value: () => 'data:image/png;base64,CC==',
+  });
+  Object.defineProperty(window.HTMLCanvasElement.prototype, 'toBlob', {
+    configurable: true,
+    value: (callback: (blob: Blob) => void) => callback(new Blob([new Uint8Array([1, 2, 3])], { type: 'image/png' })),
   });
 });
 
@@ -118,10 +137,10 @@ describe('SeeWithMyBrand — salvar na conta (Z-247)', () => {
     fireEvent.click(screen.getByRole('button', { name: /Ver com minha marca/ }));
     fireEvent.click(await screen.findByRole('button', { name: 'Salvar na conta' }));
     await waitFor(() => expect(saveMyMockup).toHaveBeenCalledTimes(1));
-    const anexo = vi.mocked(uploadMyBriefingAsset).mock.calls[0];
+    const anexo = vi.mocked(uploadMyBriefingAsset).mock.calls[0] ?? [];
     expect(anexo[1]).toBe('reference');
     expect(anexo[0]).toBeInstanceOf(File);
-    expect(vi.mocked(saveMyMockup).mock.calls[0][0]).toMatchObject({
+    expect(vi.mocked(saveMyMockup).mock.calls[0]?.[0]).toMatchObject({
       sku: 'CAN-001',
       imageAssetId: '55555555-5555-4555-8555-555555555555',
       logoAssetId: '44444444-4444-4444-8444-444444444444',
