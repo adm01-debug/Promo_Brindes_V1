@@ -8,6 +8,8 @@ vi.mock('../context/quoteCart', () => ({
     items: [], addKit: vi.fn(), setDrawerOpen: vi.fn(), setSelectionTitle: vi.fn(), replaceItems: vi.fn(),
   }),
 }));
+// Z-248: o resumo oferece "Guardar na conta"; sem sessao o botao vira link de login.
+vi.mock('../context/customerAuth', () => ({ useCustomerAuth: () => ({ user: null }) }));
 // N-160: o disparo do início da composição é asserido, então o mock precisa de
 // alça. `draftAgeBand` e o resto vêm do módulo real.
 const trackMock = vi.hoisted(() => vi.fn());

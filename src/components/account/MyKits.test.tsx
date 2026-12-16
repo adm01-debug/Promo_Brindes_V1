@@ -1,0 +1,187 @@
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import type { User } from '@supabase/supabase-js';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { MemoryRouter } from 'react-router-dom';
+import { MyKits } from './MyKits';
+import { CustomerAuthContext, type CustomerAuthValue } from '../../context/customerAuth';
+import { trackFunnelEvent } from '../../lib/analytics';
+import type { SavedKit } from '../../lib/customerKits';
+import { deleteMyKit, duplicateMyKit, listMyKits, setMyKitArchived } from '../../lib/customerKits';
+import { isKitRouteParam, kitBuilderUrl } from '../../lib/kitRoutes';
+import { createPersistentSharedSelectionFromReferences } from '../../lib/sharedSelection';
+
+vi.mock('../../lib/analytics', () => ({ trackFunnelEvent: vi.fn() }));
+vi.mock('../../lib/customerKits', async (importOriginal) => {
+  const real = await importOriginal<typeof import('../../lib/customerKits')>();
+  return {
+    ...real,
+    listMyKits: vi.fn(),
+    duplicateMyKit: vi.fn(),
+    setMyKitArchived: vi.fn(),
+    deleteMyKit: vi.fn(),
+  };
+});
+vi.mock('../../lib/sharedSelection', async (importOriginal) => {
+  const real = await importOriginal<typeof import('../../lib/sharedSelection')>();
+  return { ...real, createPersistentSharedSelectionFromReferences: vi.fn() };
+});
+
+const usuario = { id: 'u-1', email: 'cliente@exemplo.com' } as User;
+
+function authValue(user: User | null): CustomerAuthValue {
+  return {
+    configured: true,
+    loading: false,
+    initializationFailed: false,
+    user,
+    identityEpoch: 0,
+    retryInitialization: () => undefined,
+    claimHistory: async () => 0,
+    signOut: async () => undefined,
+  };
+}
+
+function renderKits(user: User | null = usuario) {
+  return render(
+    <MemoryRouter initialEntries={['/minha-conta']}>
+      <CustomerAuthContext.Provider value={authValue(user)}>
+        <MyKits />
+      </CustomerAuthContext.Provider>
+    </MemoryRouter>,
+  );
+}
+
+const produtoId = (n: number) => `00000000-0000-4000-8000-00000000000${n}`;
+
+const kitSalvo: SavedKit = {
+  id: '11111111-1111-4111-8111-111111111111',
+  nome: 'Onboarding',
+  itemCount: 2,
+  items: [
+    { id: produtoId(1), q: 4, u: 2 },
+    { id: produtoId(2), q: 3, u: 3 },
+  ],
+  identity: { tag: 'Aurora', cor: '#123456', icone: null },
+  box: 'Caixa rígida',
+  mensagem: 'Bem-vindo ao time',
+  archived: false,
+  createdAt: '2026-12-14T00:00:00.000Z',
+  updatedAt: '2026-12-14T00:00:00.000Z',
+};
+
+beforeEach(() => {
+  vi.mocked(listMyKits).mockReset().mockResolvedValue([]);
+  vi.mocked(duplicateMyKit).mockReset().mockResolvedValue(kitSalvo);
+  vi.mocked(setMyKitArchived).mockReset().mockResolvedValue(true);
+  vi.mocked(deleteMyKit).mockReset().mockResolvedValue(true);
+  vi.mocked(createPersistentSharedSelectionFromReferences).mockReset().mockResolvedValue({
+    token: '22222222-2222-4222-8222-222222222222',
+    expiresAt: '2027-01-14T00:00:00.000Z',
+    url: 'https://promo.test/selecoes/compartilhada?s=22222222-2222-4222-8222-222222222222',
+  });
+  vi.mocked(trackFunnelEvent).mockClear();
+});
+
+describe('MyKits', () => {
+  it('sem login convida a entrar e nao consulta a conta', async () => {
+    renderKits(null);
+    expect(await screen.findByText(/entre na sua conta para guardar kits/i)).toBeInTheDocument();
+    expect(listMyKits).not.toHaveBeenCalled();
+  });
+
+  it('lista vazia explica o estado e leva ao montador', async () => {
+    renderKits();
+    expect(await screen.findByText(/nenhum kit guardado ainda/i)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /montar um kit/i })).toHaveAttribute('href', '/montar-kit');
+    expect(listMyKits).toHaveBeenCalledWith(false);
+  });
+
+  it('mostra pecas, caixa, recado e identidade de cada kit guardado', async () => {
+    vi.mocked(listMyKits).mockResolvedValue([kitSalvo]);
+    renderKits();
+    expect(await screen.findByText('Onboarding')).toBeInTheDocument();
+    expect(screen.getByText(/2 produto\(s\) · 7 peça\(s\)/)).toBeInTheDocument();
+    expect(screen.getByText(/Caixa: Caixa rígida · Recado: “Bem-vindo ao time”/)).toBeInTheDocument();
+    expect(screen.getByText('Aurora')).toBeInTheDocument();
+  });
+
+  it('abre o kit da conta no montador com o id na rota', async () => {
+    vi.mocked(listMyKits).mockResolvedValue([kitSalvo]);
+    renderKits();
+    const abrir = await screen.findByRole('link', { name: /abrir o kit onboarding no montador/i });
+    expect(abrir).toHaveAttribute('href', `/montar-kit?kit=${kitSalvo.id}`);
+    expect(kitBuilderUrl(kitSalvo.id)).toBe(`/montar-kit?kit=${kitSalvo.id}`);
+  });
+
+  it('duplica o kit e recarrega a lista', async () => {
+    vi.mocked(listMyKits).mockResolvedValue([kitSalvo]);
+    renderKits();
+    fireEvent.click(await screen.findByRole('button', { name: /duplicar o kit "onboarding"/i }));
+    await waitFor(() => expect(duplicateMyKit).toHaveBeenCalledWith(kitSalvo.id));
+    expect(await screen.findByText(/Cópia criada na sua conta/i)).toBeInTheDocument();
+    expect(trackFunnelEvent).toHaveBeenCalledWith('kit_save', { item_count: 2 });
+    await waitFor(() => expect(listMyKits).toHaveBeenCalledTimes(2));
+  });
+
+  it('arquiva o kit e, com arquivados a vista, oferece restaurar', async () => {
+    vi.mocked(listMyKits).mockResolvedValue([kitSalvo]);
+    renderKits();
+    fireEvent.click(await screen.findByRole('button', { name: /arquivar o kit "onboarding"/i }));
+    await waitFor(() => expect(setMyKitArchived).toHaveBeenCalledWith(kitSalvo.id, true));
+    expect(await screen.findByText(/Kit arquivado/i)).toBeInTheDocument();
+
+    vi.mocked(listMyKits).mockResolvedValue([{ ...kitSalvo, archived: true }]);
+    fireEvent.click(screen.getByLabelText(/mostrar arquivados/i));
+    await waitFor(() => expect(listMyKits).toHaveBeenLastCalledWith(true));
+    fireEvent.click(await screen.findByRole('button', { name: /restaurar o kit "onboarding"/i }));
+    await waitFor(() => expect(setMyKitArchived).toHaveBeenLastCalledWith(kitSalvo.id, false));
+    expect(await screen.findByText(/Kit restaurado na sua lista/i)).toBeInTheDocument();
+  });
+
+  it('so exclui depois da confirmacao', async () => {
+    vi.mocked(listMyKits).mockResolvedValue([kitSalvo]);
+    renderKits();
+    fireEvent.click(await screen.findByRole('button', { name: /excluir o kit "onboarding"/i }));
+    expect(deleteMyKit).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: /cancelar exclusão do kit "onboarding"/i }));
+    expect(screen.queryByRole('button', { name: /confirmar exclusão/i })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /excluir o kit "onboarding"/i }));
+    fireEvent.click(screen.getByRole('button', { name: /confirmar exclusão do kit "onboarding"/i }));
+    await waitFor(() => expect(deleteMyKit).toHaveBeenCalledWith(kitSalvo.id));
+    expect(await screen.findByText(/Kit excluído da conta/i)).toBeInTheDocument();
+  });
+
+  it('compartilha o kit como link de catalogo e registra o evento', async () => {
+    vi.mocked(listMyKits).mockResolvedValue([kitSalvo]);
+    renderKits();
+    fireEvent.click(await screen.findByRole('button', { name: /compartilhar o kit "onboarding"/i }));
+    await waitFor(() => expect(createPersistentSharedSelectionFromReferences).toHaveBeenCalledTimes(1));
+    expect(vi.mocked(createPersistentSharedSelectionFromReferences).mock.calls[0]?.[0]).toEqual(kitSalvo.items);
+    expect(await screen.findByText(/Link do kit copiado/i)).toBeInTheDocument();
+    expect(trackFunnelEvent).toHaveBeenCalledWith('kit_share', { mode: 'copy' });
+  });
+
+  it('avisa quando o kit passa do limite de produtos do link publico', async () => {
+    vi.mocked(listMyKits).mockResolvedValue([{
+      ...kitSalvo,
+      items: Array.from({ length: 9 }, (_, i) => ({ id: produtoId(i + 1), q: 1, u: 1 })),
+    }]);
+    renderKits();
+    fireEvent.click(await screen.findByRole('button', { name: /compartilhar o kit "onboarding"/i }));
+    expect(await screen.findByRole('alert')).toHaveTextContent(/aceita até 8 produtos/i);
+    expect(createPersistentSharedSelectionFromReferences).not.toHaveBeenCalled();
+  });
+
+  it('mostra o erro da conta sem esconder a secao', async () => {
+    vi.mocked(listMyKits).mockRejectedValue(new Error('Entre na sua conta para ver os kits guardados.'));
+    renderKits();
+    expect(await screen.findByRole('alert')).toHaveTextContent(/entre na sua conta para ver os kits/i);
+    expect(screen.getByText(/meus kits/i)).toBeInTheDocument();
+  });
+
+  it('aceita apenas id de kit valido na rota do montador', () => {
+    expect(isKitRouteParam(kitSalvo.id)).toBe(true);
+    expect(isKitRouteParam('abc')).toBe(false);
+    expect(isKitRouteParam(null)).toBe(false);
+  });
+});

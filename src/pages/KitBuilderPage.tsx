@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, Check, PackagePlus, Plus, QrCode, Search, ShoppingBag, Sparkles, Trash2 } from 'lucide-react';
+import { ArrowRight, BookOpen, Check, PackagePlus, Plus, QrCode, Save, Search, ShoppingBag, Sparkles, Trash2 } from 'lucide-react';
 import { type FormEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Seo } from '../components/Seo';
@@ -6,6 +6,8 @@ import { publicPageMeta } from '../../shared/pageMeta';
 import { useQuoteCart } from '../context/quoteCart';
 import { positionBand, trackFunnelEvent } from '../lib/analytics';
 import { fetchProduct } from '../lib/catalog';
+import { listMyKits, kitNameError, saveMyKit, type SavedKit, type SavedKitItem } from '../lib/customerKits';
+import { useCustomerAuth } from '../context/customerAuth';
 import { useCatalog } from '../lib/hooks';
 import { replaceBrokenProductImage } from '../lib/images';
 import { buildKitQuoteItems, kitBoxes, kitBoxEstimate, kitPackagingAdvice, kitTemplates, kitTotalUnits, mergeKitIntoSelection, minimumKitQuantity, missingRequiredKitSlots } from '../lib/kitBuilder';
@@ -34,6 +36,7 @@ function escolhidosParaTroca(next: { slots: { id: string }[] }, escolhidos: stri
 export default function KitBuilderPage() {
   const cart = useQuoteCart();
   const navigate = useNavigate();
+  const { user } = useCustomerAuth();
   // Z-059: o item "kit" do feed chega com `?modelo=`; o rascunho da sessão
   // manda mais, porque trocar a estrutura apagaria o que já foi escolhido.
   const [searchParams] = useSearchParams();
@@ -92,6 +95,61 @@ export default function KitBuilderPage() {
   }, [requestedItemsKey]);
   const templateRefSlots = useRef(template.slots);
   templateRefSlots.current = template.slots;
+  // Z-248: "Meus kits" abre o montador com `?kit=<id>`. O snapshot da conta entra nos
+  // mesmos espacos da estrutura; o que nao cabe ou saiu de linha e contado numa frase,
+  // nunca descartado em silencio. Roda uma vez por id.
+  const requestedKitId = searchParams.get('kit');
+  const [kitRestoreNotice, setKitRestoreNotice] = useState('');
+  const [savedKitId, setSavedKitId] = useState<string | null>(null);
+  const [savingKit, setSavingKit] = useState(false);
+  const [kitSaveStatus, setKitSaveStatus] = useState('');
+  const restoredKitRef = useRef<string | null>(null);
+  const patchKitRef = useRef<(patch: Partial<{ templateId: string; activeSlotId: string; selected: Record<string, SelectedComponent> }>) => void>(() => undefined);
+  useEffect(() => {
+    if (!user || !requestedKitId || restoredKitRef.current === requestedKitId) return;
+    restoredKitRef.current = requestedKitId;
+    const controller = new AbortController();
+    void listMyKits(true)
+      .then(async (guardados) => {
+        const kit: SavedKit | undefined = guardados.find((item) => item.id === requestedKitId);
+        if (!kit) {
+          if (!controller.signal.aborted) setKitRestoreNotice('Este kit não está mais na sua conta.');
+          return;
+        }
+        const itens = kit.items.filter((item): item is SavedKitItem => Boolean(item?.id));
+        const produtos = await Promise.all(itens.slice(0, 8).map((item) => fetchProduct(item.id, controller.signal).catch(() => null)));
+        if (controller.signal.aborted) return;
+        const encontrados = produtos.filter((produto): produto is CatalogProduct => Boolean(produto));
+        const estrutura = kitTemplates.reduce((melhor, atual) =>
+          encontrados.length >= atual.slots.length && atual.slots.length > melhor.slots.length ? atual : melhor,
+          kitTemplates[0]!);
+        const selected: Record<string, SelectedComponent> = {};
+        const usados = new Set<string>();
+        const espacos = estrutura.slots.filter((slot) => !selected[slot.id]);
+        encontrados.forEach((produto, index) => {
+          if (usados.has(produto.id)) return;
+          const espaco = espacos[index];
+          const unidades = Math.max(1, Math.min(100, Math.round(itens[index]?.u ?? 1)));
+          if (!espaco) return;
+          selected[espaco.id] = { product: produto, unitsPerKit: unidades };
+          usados.add(produto.id);
+        });
+        if (Object.keys(selected).length) {
+          patchKitRef.current({ templateId: estrutura.id, activeSlotId: Object.keys(selected)[0]!, selected });
+        }
+        setKitName(kit.nome.slice(0, 100));
+        const caixa = kitBoxes.find((item) => item.name === kit.box);
+        if (caixa) setKitBoxId(caixa.id);
+        if (kit.mensagem) setKitMessage(kit.mensagem.slice(0, 140));
+        const perdidos = encontrados.length - Object.keys(selected).length;
+        setKitRestoreNotice(perdidos > 0
+          ? `Abrimos “${kit.nome}” com ${Object.keys(selected).length} de ${encontrados.length} produtos: ${perdidos} saiu de linha ou não cabe na estrutura.`
+          : `Abrimos “${kit.nome}” do seu kit guardado.`);
+      })
+      .catch(() => { if (!controller.signal.aborted) setKitRestoreNotice('Não foi possível abrir o kit guardado agora. Tente de novo.'); });
+    return () => controller.abort();
+    // patchKit mantem as referencias sincronas; o id e a unica dependencia que importa.
+  }, [requestedKitId, user]);
   const patchKit = (patch: Partial<{ templateId: string; activeSlotId: string; selected: Record<string, SelectedComponent> }>) => {
     // A estrutura exibida e a clicada: sem isso o primeiro clique depois de escolher produtos e um no-op.
     setKitState((current) => {
@@ -100,6 +158,7 @@ export default function KitBuilderPage() {
       return next;
     });
   };
+  patchKitRef.current = patchKit;
   const updateSelected = (update: (current: Record<string, SelectedComponent>) => Record<string, SelectedComponent>) => {
     setKitState((current) => {
       const next = { ...current, selected: update(current.selected) };
@@ -314,6 +373,45 @@ export default function KitBuilderPage() {
     }
   }
 
+  // Z-248: guardar a composição na conta. A RPC recebe o snapshot ja multiplicado
+  // (quantidade de kits x unidades por kit) com `u` para reabrir o montador igual.
+  async function saveKitToAccount() {
+    if (savingKit) return;
+    if (!complete || kitQuantity < minimum) {
+      setKitSaveStatus('Escolha um produto para cada espaço obrigatório antes de guardar.');
+      return;
+    }
+    const nomeErro = kitNameError(kitName);
+    if (nomeErro) { setKitSaveStatus(nomeErro); return; }
+    const items: SavedKitItem[] = components.map((component) => ({
+      id: component.product.id,
+      q: kitQuantity * component.unitsPerKit,
+      u: component.unitsPerKit,
+    }));
+    try {
+      setSavingKit(true);
+      setKitSaveStatus('Guardando o kit.');
+      const kit = await saveMyKit({
+        nome: kitName,
+        items,
+        box: selectedBox?.name ?? null,
+        mensagem: kitMessage,
+      });
+      trackFunnelEvent('kit_save', { item_count: kit.itemCount });
+      setSavedKitId(kit.id);
+      setKitSaveStatus('Kit guardado na sua conta.');
+      // Reabre pelos mesmos parametros que "Meus kits" usa: recarregar a pagina
+      // continua recuperando o kit guardado, nao o rascunho da sessao.
+      void navigate(`/montar-kit?kit=${encodeURIComponent(kit.id)}`, { replace: true });
+    } catch (failure) {
+      setKitSaveStatus(failure instanceof Error && failure.message
+        ? failure.message
+        : 'Não foi possível guardar o kit agora. Tente de novo.');
+    } finally {
+      setSavingKit(false);
+    }
+  }
+
   function addKitToBriefing() {
 
     if (!complete) { setError('Escolha um produto para cada espaço obrigatório da composição.'); return; }
@@ -472,7 +570,22 @@ export default function KitBuilderPage() {
             </div>
           )}
           {error && <p className="kit-builder-summary__error" role="alert">{error}</p>}
+          {kitRestoreNotice ? <p className="kit-builder-summary__error" role="status">{kitRestoreNotice}</p> : null}
           <button className="button button--green button--large" type="button" onClick={addKitToBriefing} disabled={!complete || kitQuantity < minimum}><ShoppingBag /> Levar para o briefing <ArrowRight /></button>
+          {user ? (
+            <button
+              className="button button--outline"
+              type="button"
+              onClick={() => void saveKitToAccount()}
+              disabled={savingKit || !complete || kitQuantity < minimum}
+            >
+              <Save size={16} aria-hidden="true" /> {savingKit ? 'Guardando…' : savedKitId ? 'Guardar de novo na conta' : 'Guardar na conta'}
+            </button>
+          ) : (
+            <Link className="button button--outline" to="/minha-conta">Entrar para guardar este kit</Link>
+          )}
+          {savedKitId ? <Link className="text-button" to="/minha-conta">Ver meus kits na conta</Link> : null}
+          {kitSaveStatus ? <p role="status">{kitSaveStatus}</p> : null}
           {persistentSharedSelectionsEnabled && components.length > 1 && (
             <div className="kit-builder-summary__actions">
             <button className="button button--outline" type="button" onClick={() => void openCompositionMagazine()} disabled={openingMagazine || !complete || kitQuantity < minimum}>

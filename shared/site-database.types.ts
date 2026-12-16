@@ -129,11 +129,13 @@ export type Database = {
       delete_my_brand_kit: { Args: { p_id: string }; Returns: boolean }
       delete_my_briefing_asset: { Args: { p_id: string }; Returns: boolean }
       delete_my_data: { Args: never; Returns: Json }
+      delete_my_kit: { Args: { p_id: string }; Returns: boolean }
       delete_my_magazine: { Args: { p_id: string }; Returns: boolean }
       delete_my_selection: {
         Args: { p_expected_version: number; p_id: string }
         Returns: boolean
       }
+      duplicate_my_kit: { Args: { p_id: string }; Returns: Json }
       duplicate_my_magazine: { Args: { p_id: string }; Returns: Json }
       erase_customer_data: {
         Args: { p_email: string; p_user_id?: string }
@@ -215,6 +217,7 @@ export type Database = {
       increment_magazine_open: { Args: { p_token: string }; Returns: undefined }
       list_my_brand_kits: { Args: never; Returns: Json }
       list_my_briefing_assets: { Args: never; Returns: Json }
+      list_my_kits: { Args: { p_include_archived?: boolean }; Returns: Json }
       list_my_magazines: {
         Args: { p_include_archived?: boolean }
         Returns: Json
@@ -341,6 +344,16 @@ export type Database = {
         Args: { p_cores: Json; p_logo_asset_id?: string; p_nome: string }
         Returns: Json
       }
+      save_my_kit: {
+        Args: {
+          p_box?: string
+          p_identity?: Json
+          p_items: Json
+          p_mensagem?: string
+          p_nome: string
+        }
+        Returns: Json
+      }
       save_my_magazine: {
         Args: {
           p_branding?: Json
@@ -360,6 +373,10 @@ export type Database = {
           p_title: string
         }
         Returns: Json
+      }
+      set_my_kit_archived: {
+        Args: { p_archived: boolean; p_id: string }
+        Returns: boolean
       }
       set_my_magazine_archived: {
         Args: { p_archived: boolean; p_id: string }
@@ -1738,6 +1755,8 @@ export type Database = {
         Args: { p_path: string }
         Returns: boolean
       }
+      kit_identity_is_valid: { Args: { p_identity: Json }; Returns: boolean }
+      kit_items_are_valid: { Args: { p_items: Json }; Returns: boolean }
       log_pii_read: {
         Args: {
           p_actor_kind?: string

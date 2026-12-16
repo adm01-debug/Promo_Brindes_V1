@@ -10,6 +10,8 @@ vi.mock('../context/quoteCart', () => ({
   }),
 }));
 vi.mock('../lib/analytics', () => ({ trackFunnelEvent: vi.fn() }));
+// Z-248: o resumo oferece "Guardar na conta"; sem sessao o botao vira link de login.
+vi.mock('../context/customerAuth', () => ({ useCustomerAuth: () => ({ user: null }) }));
 
 // E-089: a busca entregava 12 resultados e escondia o resto da lista.
 const produtos = Array.from({ length: 30 }, (_, index) => ({
