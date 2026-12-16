@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 207,
+ "total": 210,
  "por_camada": {
-  "api": 61,
+  "api": 63,
   "context": 4,
-  "lib": 139,
+  "lib": 140,
   "python": 3
  },
  "arquivos": [
@@ -92,7 +92,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 13,
+   "usado_por": 14,
    "usado_por_modulos": [
     "api",
     "api/_lib"
@@ -699,7 +699,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_modulos": [
     "api",
     "api/_lib"
@@ -736,6 +736,29 @@
     "api/_lib"
    ],
    "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "api/_lib/presentTokenSecret.ts",
+   "camada": "api",
+   "exports": [
+    "presentTokenSecret"
+   ],
+   "export_default": null,
+   "linhas": 13,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "api"
+   ],
+   "coberto_por_testes": 0,
    "orfao": false
   },
   {
@@ -799,7 +822,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 6,
+   "usado_por": 7,
    "usado_por_modulos": [
     "api"
    ],
@@ -1577,6 +1600,27 @@
    "orfao": false
   },
   {
+   "arquivo": "api/present-page.ts",
+   "camada": "api",
+   "exports": [
+    "handler"
+   ],
+   "export_default": "handler",
+   "linhas": 114,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "api/product-page.ts",
    "camada": "api",
    "exports": [
@@ -1691,7 +1735,7 @@
     "handler"
    ],
    "export_default": "handler",
-   "linhas": 93,
+   "linhas": 114,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2165,7 +2209,7 @@
     "trackNavigationUsed"
    ],
    "export_default": null,
-   "linhas": 500,
+   "linhas": 503,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -3132,7 +3176,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 7,
+   "usado_por": 8,
    "usado_por_modulos": [
     "components",
     "lib",
@@ -3978,7 +4022,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 13,
+   "usado_por": 14,
    "usado_por_modulos": [
     "components",
     "components/feed",
@@ -4568,6 +4612,33 @@
     "pages"
    ],
    "coberto_por_testes": 5,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/presentLink.ts",
+   "camada": "lib",
+   "exports": [
+    "PresentLink",
+    "PresentLinkItem",
+    "createPresentLink",
+    "fetchPresentLink",
+    "presentPathFor"
+   ],
+   "export_default": null,
+   "linhas": 82,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "pages"
+   ],
+   "coberto_por_testes": 0,
    "orfao": false
   },
   {
@@ -6296,7 +6367,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 6,
+   "usado_por": 7,
    "usado_por_modulos": [
     "components",
     "pages"

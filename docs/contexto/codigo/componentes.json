@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 110,
+ "total": 112,
  "orfaos": 0,
  "nomes_duplicados": {},
  "componentes": [
@@ -12,7 +12,7 @@
     "RouteFallback"
    ],
    "export_default": "App",
-   "linhas": 251,
+   "linhas": 254,
    "dominio": null,
    "hooks_locais": [],
    "tabelas": [],
@@ -646,6 +646,21 @@
    ],
    "export_default": "BoxOpening",
    "linhas": 65,
+   "dominio": "components/kit",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/kit/PresentQr.tsx",
+   "exports": [
+    "PRESENT_QR_ERROR_CORRECTION_LEVEL",
+    "PresentQr"
+   ],
+   "export_default": "PresentQr",
+   "linhas": 50,
    "dominio": "components/kit",
    "hooks_locais": [],
    "tabelas": [],
@@ -1455,7 +1470,7 @@
     "KitBuilderPage"
    ],
    "export_default": "KitBuilderPage",
-   "linhas": 440,
+   "linhas": 502,
    "dominio": "pages",
    "hooks_locais": [
     "useCatalog",
@@ -1501,6 +1516,20 @@
    ],
    "export_default": "NotFoundPage",
    "linhas": 42,
+   "dominio": "pages",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/PresentPage.tsx",
+   "exports": [
+    "PresentPage"
+   ],
+   "export_default": "PresentPage",
+   "linhas": 121,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],

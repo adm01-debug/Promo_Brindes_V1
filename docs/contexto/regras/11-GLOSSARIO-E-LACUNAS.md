@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ea2332bbd4` · branch `main` · 2026-12-15 23:16 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8b79b501e1` · branch `main` · 2026-12-16 00:10 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -157,10 +157,10 @@ _nenhum item encontrado_
 | status | valor `idle` para `estado` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/product/SeeWithMyBrand.tsx` |
 | status | valor `gerando` para `estado` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/product/SeeWithMyBrand.tsx` |
 | status | valor `erro` para `estado` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/product/SeeWithMyBrand.tsx` |
-| status | valor `pronto` para `phase` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/MagazinePage.tsx`<br>`compara:src/pages/MagazinePrintPage.tsx` |
-| status | valor `carregando` para `phase` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/MagazinePage.tsx`<br>`compara:src/pages/MagazinePrintPage.tsx` |
-| status | valor `indisponivel` para `phase` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/MagazinePage.tsx`<br>`compara:src/pages/MagazinePrintPage.tsx` |
-| status | valor `erro` para `phase` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/MagazinePage.tsx`<br>`compara:src/pages/MagazinePrintPage.tsx` |
+| status | valor `pronto` para `phase` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/MagazinePage.tsx`<br>`compara:src/pages/MagazinePrintPage.tsx`<br>`compara:src/pages/PresentPage.tsx` |
+| status | valor `carregando` para `phase` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/MagazinePage.tsx`<br>`compara:src/pages/MagazinePrintPage.tsx`<br>`compara:src/pages/PresentPage.tsx` |
+| status | valor `indisponivel` para `phase` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/MagazinePage.tsx`<br>`compara:src/pages/MagazinePrintPage.tsx`<br>`compara:src/pages/PresentPage.tsx` |
+| status | valor `erro` para `phase` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/MagazinePage.tsx`<br>`compara:src/pages/MagazinePrintPage.tsx`<br>`compara:src/pages/PresentPage.tsx` |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 

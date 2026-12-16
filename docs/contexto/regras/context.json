@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "ea2332bbd42da110919bceb0256b3b104619d28f",
+  "sha": "8b79b501e1ba7d3759074a0d2a5fb16671037d45",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-15 23:16 UTC",
-  "files_total": 1397,
-  "code_files": 1011,
-  "code_lines": 149927,
+  "generated_at": "2026-12-16 00:10 UTC",
+  "files_total": 1407,
+  "code_files": 1020,
+  "code_lines": 150812,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "3e69a53bf4fd1742",
+ "facts_hash": "f6bf8aadee25cfbc",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -366,8 +366,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 504,
-   ".tsx": 234,
+   ".ts": 511,
+   ".tsx": 236,
    ".sql": 166,
    ".mjs": 98,
    ".py": 8,
@@ -10613,7 +10613,7 @@
      "save_my_magazine",
      "set_my_magazine_archived"
     ],
-    "deps_count": 38
+    "deps_count": 40
    },
    {
     "path": "",
@@ -10628,7 +10628,7 @@
      "save_my_magazine",
      "set_my_magazine_archived"
     ],
-    "deps_count": 38
+    "deps_count": 40
    },
    {
     "path": "",
@@ -11121,7 +11121,7 @@
      "save_my_magazine",
      "set_my_magazine_archived"
     ],
-    "deps_count": 39
+    "deps_count": 41
    },
    {
     "path": "/orcamento",
@@ -11145,6 +11145,15 @@
     "invokes_transitive": [],
     "rpc_transitive": [],
     "deps_count": 15
+   },
+   {
+    "path": "/presente/:token",
+    "file": "src/pages/PresentPage.tsx",
+    "component": "PresentPage",
+    "tables_transitive": [],
+    "invokes_transitive": [],
+    "rpc_transitive": [],
+    "deps_count": 11
    },
    {
     "path": "/privacidade",
@@ -11424,6 +11433,13 @@
     "file": "src/App.tsx"
    },
    {
+    "path": "/presente/:token",
+    "component": "PresentPage",
+    "guard": "",
+    "roles": [],
+    "file": "src/App.tsx"
+   },
+   {
     "path": "/privacidade",
     "component": "PrivacyPage",
     "guard": "",
@@ -11612,7 +11628,7 @@
     "file": ".github/workflows/stale-branches.yml"
    }
   ],
-  "components_count": 148,
+  "components_count": 150,
   "hooks": [
    {
     "name": "useFeedPosition",
@@ -11812,6 +11828,14 @@
     ]
    },
    {
+    "route": "/api/present-page",
+    "file": "api/present-page.ts",
+    "cron": "",
+    "methods": [
+     "HEAD"
+    ]
+   },
+   {
     "route": "/api/product-page",
     "file": "api/product-page.ts",
     "cron": "",
@@ -11904,8 +11928,8 @@
   },
   {
    "module": "api",
-   "files": 61,
-   "lines": 8147,
+   "files": 63,
+   "lines": 8295,
    "tables": [],
    "exports": [
     "briefing-assets.ts: REQUEST_TIMEOUT_MS, handler, async",
@@ -11921,6 +11945,7 @@
     "notification-events-resend.ts: REQUEST_TIMEOUT_MS, MAX_WEBHOOK_BODY_BYTES",
     "notification-events-whatsapp.ts: REQUEST_TIMEOUT_MS, MAX_WEBHOOK_BODY_BYTES, MAX_STATUSES_PER_WEBHOOK, MAX_CONCURRENT_STATUS_RPCS",
     "notifications.ts: OVERALL_TIME_BUDGET_MS, MIN_TIME_PER_JOB_MS, QUEUE_HEALTH_TIMEOUT_MS, ALERTABLE_CHANNELS, CRON_TAIL_MS, TOTAL_TIME_BUDGET_MS",
+    "present-page.ts: handler, async",
     "product-page.ts: CATALOG_ALERT_SILENCE_MS, CATALOG_ALERT_RETRY_MS, handler, async",
     "quote-requests.ts: handler, async",
     "retention.ts: REQUEST_TIMEOUT_MS, TOTAL_TIME_BUDGET_MS, MAX_RETENTION_PASSES, PASS_RESERVE_MS, handler, async",
@@ -11946,8 +11971,7 @@
     "identifiers.ts: UUID_PATTERN",
     "imageMetadata.ts: StripResult, exifOrientation, minimalOrientationApp1, stripImageMetadata",
     "knowledgeIndex.ts: KNOWLEDGE_INDEX_RELATIVE, readKnowledgeIndex",
-    "leadHandler.ts: LEAD_TOTAL_TIME_BUDGET_MS, MIN_CONFIRMATION_WINDOW_MS, handleLeadRequest",
-    "notificationProviders.ts: safeText, safeDate, ProviderDeliveryError, confirmationContext, itemDescription, sendEmail"
+    "leadHandler.ts: LEAD_TOTAL_TIME_BUDGET_MS, MIN_CONFIRMATION_WINDOW_MS, handleLeadRequest"
    ],
    "docs": [
     "notification-events-resend.ts: Etapa 30 (R07): webhook de entrega/devolução do Resend. Este arquivo usa o estilo Request/Response (Web API) da Vercel, diferente dos outros endpoints em api/ (estilo clássico (request, response), com request.body já parseado). Verificação de assinatura HMAC exige os bytes BRUTOS do corpo — reserial …",
@@ -11980,6 +12004,7 @@
     "api/notification-events-resend.ts",
     "api/notification-events-whatsapp.ts",
     "api/notifications.ts",
+    "api/present-page.ts",
     "api/product-page.ts",
     "api/quote-requests.ts",
     "api/retention.ts",
@@ -12012,6 +12037,7 @@
     "api/_lib/operationalAlerts.ts",
     "api/_lib/pageShell.ts",
     "api/_lib/persuasionGuard.ts",
+    "api/_lib/presentTokenSecret.ts",
     "api/_lib/productContent.ts",
     "api/_lib/publicProductPage.ts",
     "api/_lib/rateLimit.ts",
@@ -12160,7 +12186,7 @@
   {
    "module": "scripts",
    "files": 60,
-   "lines": 26004,
+   "lines": 26008,
    "tables": [
     "a",
     "contacts",
@@ -12335,8 +12361,8 @@
   },
   {
    "module": "shared",
-   "files": 32,
-   "lines": 3961,
+   "files": 34,
+   "lines": 4259,
    "tables": [],
    "exports": [
     "businessHours.ts: BUSINESS_OPEN_HOUR, BUSINESS_CLOSE_HOUR, BUSINESS_TIME_ZONE, isBusinessDay, businessMinutesElapsed, businessHoursElapsed",
@@ -12355,6 +12381,7 @@
     "knowledge.ts: KnowledgeKind, KnowledgeEntry, KnowledgeIndexFile, KNOWLEDGE_GENERATOR, sameTerm, buildKnowledgeIndex",
     "pageMeta.ts: PageMeta, publicPageMeta",
     "persuasionLimits.ts: PersuasionLimit, TEXT_LIMITS, EXPERIENCE_ATTRIBUTE, EXPERIENCE_EXIT_ATTRIBUTE, EXPERIENCE_EXIT_VALUES, EXPERIENCE_EXIT_LIMIT",
+    "presentToken.ts: PRESENT_TOKEN_MAX_NAME, PRESENT_TOKEN_MAX_MESSAGE, PRESENT_TOKEN_MAX_ITEMS, PRESENT_TOKEN_TTL_SECONDS, PRESENT_TOKEN_SECRET_MIN_LENGTH, PresentTokenItem",
     "privacyNotice.ts: PRIVACY_NOTICE_VERSION, PrivacyNoticeVersion, PREVIOUS_PRIVACY_NOTICE_VERSION, PREVIOUS_PRIVACY_NOTICE_VERSION_ACCEPTED_UNTIL, AcceptedPrivacyNoticeVersion",
     "productContentTypes.ts: ProductContentMedia, ProductContent",
     "sharedSelectionPreview.ts: SharedSelectionPreview, sharedSelectionPreview, sharedSelectionHeadline, sharedSelectionDescription",
@@ -12400,6 +12427,8 @@
     "shared/knowledge.ts",
     "shared/pageMeta.ts",
     "shared/persuasionLimits.ts",
+    "shared/presentToken.test.ts",
+    "shared/presentToken.ts",
     "shared/privacyNotice.ts",
     "shared/productContentTypes.ts",
     "shared/sharedSelectionPreview.test.ts",
@@ -12509,7 +12538,7 @@
   {
    "module": "src",
    "files": 5,
-   "lines": 508,
+   "lines": 511,
    "tables": [],
    "exports": [
     "App.tsx: RouteFallback, App",
@@ -12546,8 +12575,8 @@
   },
   {
    "module": "src/components",
-   "files": 138,
-   "lines": 13997,
+   "files": 140,
+   "lines": 14068,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -12604,6 +12633,7 @@
     "@testing-library/react",
     "@testing-library/user-event",
     "lucide-react",
+    "qrcode",
     "react",
     "react-dom",
     "react-router-dom",
@@ -12745,8 +12775,8 @@
   },
   {
    "module": "src/lib",
-   "files": 256,
-   "lines": 24764,
+   "files": 257,
+   "lines": 24849,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, OverlayCloseVia, LoadSurface, LoadFailureReason",
@@ -12901,8 +12931,8 @@
   },
   {
    "module": "src/pages",
-   "files": 66,
-   "lines": 12398,
+   "files": 67,
+   "lines": 12581,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -12926,6 +12956,7 @@
     "MagazinePage.tsx: MagazinePage",
     "MagazinePrintPage.tsx: MagazinePrintPage",
     "NotFoundPage.tsx: NotFoundPage",
+    "PresentPage.tsx: PresentPage",
     "PrivacyPage.tsx: PrivacyPage",
     "ProductPage.tsx: ProductPage",
     "QuizPage.tsx: QuizPage",
@@ -13001,6 +13032,7 @@
     "src/pages/MagazinePrintPage.tsx",
     "src/pages/NotFoundPage.test.tsx",
     "src/pages/NotFoundPage.tsx",
+    "src/pages/PresentPage.tsx",
     "src/pages/PrivacyPage.test.tsx",
     "src/pages/PrivacyPage.tsx",
     "src/pages/ProductPage.quantity.test.tsx",
@@ -13057,8 +13089,8 @@
   },
   {
    "module": "tests",
-   "files": 156,
-   "lines": 22230,
+   "files": 157,
+   "lines": 22323,
    "tables": [
     "constructor",
     "quote_requests",
@@ -13175,6 +13207,7 @@
     "tests/api/notifications.test.ts",
     "tests/api/operationalAlerts.test.ts",
     "tests/api/page-shell-preload.test.ts",
+    "tests/api/present-page.test.ts",
     "tests/api/privacy-notice-version.test.ts",
     "tests/api/product-content-metadata.test.ts",
     "tests/api/product-content.test.ts",
@@ -13183,8 +13216,7 @@
     "tests/api/product-page.test.ts",
     "tests/api/rateLimit.test.ts",
     "tests/api/retention.test.ts",
-    "tests/api/robots.test.ts",
-    "tests/api/serverless-hardening.test.ts"
+    "tests/api/robots.test.ts"
    ]
   }
  ],
@@ -13509,6 +13541,9 @@
    "PLAYWRIGHT_PORT": [
     "playwright.config.ts"
    ],
+   "PRESENT_TOKEN_SECRET": [
+    "tests/api/present-page.test.ts"
+   ],
    "PY": [
     "scripts/ai-context/cenarios.mjs"
    ],
@@ -13594,6 +13629,7 @@
    ],
    "SITE_TEST_APP_SHELL": [
     "api/_lib/publicProductPage.ts",
+    "tests/api/present-page.test.ts",
     "tests/validate-env-example.node.mjs"
    ],
    "SITE_URL": [
@@ -14968,11 +15004,19 @@
    },
    {
     "file": "api/shared-selections.ts",
+    "msg": "Confira o nome da campanha e as pecas do kit."
+   },
+   {
+    "file": "api/shared-selections.ts",
     "msg": "Envie o conteúdo como application/json."
    },
    {
     "file": "api/shared-selections.ts",
     "msg": "Envie uma solicitação válida."
+   },
+   {
+    "file": "api/shared-selections.ts",
+    "msg": "O QR do presente nao esta disponivel agora."
    },
    {
     "file": "api/shared-selections.ts",
@@ -15971,6 +16015,10 @@
     "msg": "Web Crypto indisponivel neste runtime."
    },
    {
+    "file": "shared/presentToken.ts",
+    "msg": "Web Crypto indisponivel neste runtime."
+   },
+   {
     "file": "src/main.tsx",
     "msg": "Elemento #root não encontrado."
    },
@@ -16215,6 +16263,18 @@
     "msg": "Escolha uma sele??o com produtos para montar a revista."
    },
    {
+    "file": "src/lib/presentLink.ts",
+    "msg": "O QR demorou além do esperado. Tente de novo."
+   },
+   {
+    "file": "src/lib/presentLink.ts",
+    "msg": "O presente não abriu agora."
+   },
+   {
+    "file": "src/lib/presentLink.ts",
+    "msg": "O serviço não confirmou um QR válido."
+   },
+   {
     "file": "src/lib/productShareCard.ts",
     "msg": "canvas indisponível"
    },
@@ -16397,6 +16457,10 @@
    {
     "file": "api/notifications.ts",
     "text": "um e-mail lento não pode consumir o tempo do WhatsApp até zero, como"
+   },
+   {
+    "file": "api/present-page.ts",
+    "text": "servidor e o navegador recebe apenas o que a tela mostra."
    },
    {
     "file": "api/retention.ts",
@@ -17429,6 +17493,10 @@
    {
     "file": "src/pages/KitBuilderPage.tsx",
     "text": "E-065: texto livre enquanto digita; o limite é aplicado ao sair do campo."
+   },
+   {
+    "file": "src/pages/KitBuilderPage.tsx",
+    "text": "Navegador sem permissao de area de transferencia: o link fica visivel na tela."
    },
    {
     "file": "src/pages/KitBuilderPage.tsx",
@@ -19059,6 +19127,11 @@
     "value": "45 * 60"
    },
    {
+    "file": "api/present-page.ts",
+    "name": "CACHE_CONTROL",
+    "value": "'public, s-maxage=300, stale-while-revalidate=600'"
+   },
+   {
     "file": "api/product-page.ts",
     "name": "CATALOG_ALERT_SILENCE_MS",
     "value": "5 * 60_000"
@@ -19384,6 +19457,21 @@
     "value": "'data-saida'"
    },
    {
+    "file": "shared/presentToken.ts",
+    "name": "ENVELOPE_VERSION",
+    "value": "'v1'"
+   },
+   {
+    "file": "shared/presentToken.ts",
+    "name": "IV_BYTES",
+    "value": "12"
+   },
+   {
+    "file": "shared/presentToken.ts",
+    "name": "TAG_BITS",
+    "value": "128"
+   },
+   {
     "file": "shared/privacyNotice.ts",
     "name": "PRIVACY_NOTICE_VERSION",
     "value": "'2026-12-12'"
@@ -19527,6 +19615,11 @@
     "file": "src/components/ideas/IdeaCard.tsx",
     "name": "SKU_LIMIT",
     "value": "3"
+   },
+   {
+    "file": "src/components/kit/PresentQr.tsx",
+    "name": "PRESENT_QR_ERROR_CORRECTION_LEVEL",
+    "value": "'M'"
    },
    {
     "file": "src/components/media/BlurImage.tsx",
@@ -19842,6 +19935,11 @@
     "file": "src/lib/novelties.ts",
     "name": "MS_PER_DAY",
     "value": "86_400_000"
+   },
+   {
+    "file": "src/lib/presentLink.ts",
+    "name": "PRESENT_LINK_TIMEOUT_MS",
+    "value": "10_000"
    },
    {
     "file": "src/lib/productBadges.ts",
@@ -21238,6 +21336,30 @@
     "kind": "compara"
    },
    {
+    "file": "src/pages/PresentPage.tsx",
+    "field": "phase",
+    "value": "carregando",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/PresentPage.tsx",
+    "field": "phase",
+    "value": "indisponivel",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/PresentPage.tsx",
+    "field": "phase",
+    "value": "erro",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/PresentPage.tsx",
+    "field": "phase",
+    "value": "pronto",
+    "kind": "compara"
+   },
+   {
     "file": "src/pages/QuotePage.tsx",
     "field": "status",
     "value": "pending",
@@ -21834,6 +21956,10 @@
    {
     "file": "shared/campaignToken.ts",
     "line": "export const CAMPAIGN_TOKEN_TTL_SECONDS = 30 * 24 * 60 * 60;"
+   },
+   {
+    "file": "shared/presentToken.ts",
+    "line": "export const PRESENT_TOKEN_TTL_SECONDS = 365 * 24 * 60 * 60;"
    },
    {
     "file": "site-supabase/supabase/migrations/20260908230000_create_site_lead_storage.sql",
@@ -23162,6 +23288,46 @@
    {
     "file": "shared/dates.test.ts",
     "name": "mantém o dia do calendário nos meses de borda"
+   },
+   {
+    "file": "shared/presentToken.test.ts",
+    "name": "Z-290: envelope do presente"
+   },
+   {
+    "file": "shared/presentToken.test.ts",
+    "name": "ida e volta devolve campanha, mensagem e pecas"
+   },
+   {
+    "file": "shared/presentToken.test.ts",
+    "name": "nao carrega nada alem do que a pagina mostra"
+   },
+   {
+    "file": "shared/presentToken.test.ts",
+    "name": "token adulterado nao abre"
+   },
+   {
+    "file": "shared/presentToken.test.ts",
+    "name": "segredo diferente nao abre"
+   },
+   {
+    "file": "shared/presentToken.test.ts",
+    "name": "sem segredo o recurso fica desligado"
+   },
+   {
+    "file": "shared/presentToken.test.ts",
+    "name": "vale um ano e expira depois disso"
+   },
+   {
+    "file": "shared/presentToken.test.ts",
+    "name": "remove link e espaco invisivel do texto"
+   },
+   {
+    "file": "shared/presentToken.test.ts",
+    "name": "imagem de fora do site nao entra no envelope"
+   },
+   {
+    "file": "shared/presentToken.test.ts",
+    "name": "kit sem pecas nao gera token"
    },
    {
     "file": "shared/sharedSelectionPreview.test.ts",
@@ -30062,6 +30228,18 @@
    {
     "file": "src/components/gesture/useSwipeCard.test.ts",
     "name": "teclado usa a mesma decisão do gesto"
+   },
+   {
+    "file": "src/components/kit/PresentQr.test.ts",
+    "name": "Z-290: QR do presente"
+   },
+   {
+    "file": "src/components/kit/PresentQr.test.ts",
+    "name": "desenha um path unico com todos os modulos escuros"
+   },
+   {
+    "file": "src/components/kit/PresentQr.test.ts",
+    "name": "gera desenhos diferentes para links diferentes"
    },
    {
     "file": "src/components/magazine/LogoConsentField.test.tsx",
@@ -39136,6 +39314,34 @@
     "name": "E-116: a ficha pré-carrega a mesma foto que a galeria abre primeiro, não a de compartilhamento"
    },
    {
+    "file": "tests/api/present-page.test.ts",
+    "name": "Z-290: rota do presente"
+   },
+   {
+    "file": "tests/api/present-page.test.ts",
+    "name": "devolve o envelope so pelo JSON, com noindex e sem cache"
+   },
+   {
+    "file": "tests/api/present-page.test.ts",
+    "name": "explica o 404 em JSON quando o token nao abre"
+   },
+   {
+    "file": "tests/api/present-page.test.ts",
+    "name": "recusa metodo que nao seja GET ou HEAD"
+   },
+   {
+    "file": "tests/api/present-page.test.ts",
+    "name": "responde 404 com shell completo quando o QR nao existe mais"
+   },
+   {
+    "file": "tests/api/present-page.test.ts",
+    "name": "serve o HTML do presente com cache de CDN curto e noindex"
+   },
+   {
+    "file": "tests/api/present-page.test.ts",
+    "name": "cai no HTML de reserva quando o shell do site falha"
+   },
+   {
     "file": "tests/api/privacy-notice-version.test.ts",
     "name": "versão do aviso de privacidade (E-170)"
    },
@@ -45382,19 +45588,23 @@
     "phase": {
      "pronto": [
       "compara:src/pages/MagazinePage.tsx",
-      "compara:src/pages/MagazinePrintPage.tsx"
+      "compara:src/pages/MagazinePrintPage.tsx",
+      "compara:src/pages/PresentPage.tsx"
      ],
      "carregando": [
       "compara:src/pages/MagazinePage.tsx",
-      "compara:src/pages/MagazinePrintPage.tsx"
+      "compara:src/pages/MagazinePrintPage.tsx",
+      "compara:src/pages/PresentPage.tsx"
      ],
      "indisponivel": [
       "compara:src/pages/MagazinePage.tsx",
-      "compara:src/pages/MagazinePrintPage.tsx"
+      "compara:src/pages/MagazinePrintPage.tsx",
+      "compara:src/pages/PresentPage.tsx"
      ],
      "erro": [
       "compara:src/pages/MagazinePage.tsx",
-      "compara:src/pages/MagazinePrintPage.tsx"
+      "compara:src/pages/MagazinePrintPage.tsx",
+      "compara:src/pages/PresentPage.tsx"
      ]
     }
    }
@@ -45774,6 +45984,14 @@
     "cron": "0 4 * * *",
     "methods": [
      "GET"
+    ]
+   },
+   {
+    "route": "/api/present-page",
+    "file": "api/present-page.ts",
+    "cron": "",
+    "methods": [
+     "HEAD"
     ]
    },
    {
@@ -49883,7 +50101,8 @@
     "msg": "valor `pronto` para `phase` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/pages/MagazinePage.tsx",
-     "compara:src/pages/MagazinePrintPage.tsx"
+     "compara:src/pages/MagazinePrintPage.tsx",
+     "compara:src/pages/PresentPage.tsx"
     ]
    },
    {
@@ -49891,7 +50110,8 @@
     "msg": "valor `carregando` para `phase` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/pages/MagazinePage.tsx",
-     "compara:src/pages/MagazinePrintPage.tsx"
+     "compara:src/pages/MagazinePrintPage.tsx",
+     "compara:src/pages/PresentPage.tsx"
     ]
    },
    {
@@ -49899,7 +50119,8 @@
     "msg": "valor `indisponivel` para `phase` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/pages/MagazinePage.tsx",
-     "compara:src/pages/MagazinePrintPage.tsx"
+     "compara:src/pages/MagazinePrintPage.tsx",
+     "compara:src/pages/PresentPage.tsx"
     ]
    },
    {
@@ -49907,7 +50128,8 @@
     "msg": "valor `erro` para `phase` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/pages/MagazinePage.tsx",
-     "compara:src/pages/MagazinePrintPage.tsx"
+     "compara:src/pages/MagazinePrintPage.tsx",
+     "compara:src/pages/PresentPage.tsx"
     ]
    }
   ],
@@ -50495,6 +50717,23 @@
     "sendWhatsApp"
    ]
   },
+  "api/present-page.ts": {
+   "path": "api/present-page.ts",
+   "lines": 114,
+   "exports": [
+    "function handler",
+    "default async"
+   ],
+   "params": [
+    {
+     "name": "CACHE_CONTROL",
+     "value": "'public, s-maxage=300, stale-while-revalidate=600'"
+    }
+   ],
+   "rule_comments": [
+    "servidor e o navegador recebe apenas o que a tela mostra."
+   ]
+  },
   "api/product-page.ts": {
    "path": "api/product-page.ts",
    "lines": 143,
@@ -50605,7 +50844,7 @@
   },
   "api/shared-selections.ts": {
    "path": "api/shared-selections.ts",
-   "lines": 93,
+   "lines": 114,
    "exports": [
     "function handler",
     "default async"
@@ -50613,8 +50852,10 @@
    "errors": [
     "A solicitação ultrapassa o limite permitido.",
     "Ação de compartilhamento inválida.",
+    "Confira o nome da campanha e as pecas do kit.",
     "Envie o conteúdo como application/json.",
     "Envie uma solicitação válida.",
+    "O QR do presente nao esta disponivel agora.",
     "Origem não autorizada.",
     "empty_body"
    ],
@@ -51337,6 +51578,13 @@
     "* Mínimo de unidades aceito (vem do catálogo/conhecimento). */",
     "* Prazo em dias úteis (vem do catálogo/conhecimento). */",
     "* Regra de número: preço nunca vem do modelo (ZD-03) e prazo/mínimo só podem ser"
+   ]
+  },
+  "api/_lib/presentTokenSecret.ts": {
+   "path": "api/_lib/presentTokenSecret.ts",
+   "lines": 13,
+   "exports": [
+    "function presentTokenSecret"
    ]
   },
   "api/_lib/productContent.ts": {
@@ -52792,7 +53040,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "path": "scripts/check-performance-budget.mjs",
-   "lines": 793,
+   "lines": 797,
    "env": [
     "PERFORMANCE_BUDGET_PROFILE"
    ],
@@ -52811,6 +53059,7 @@
     "componentes novos, nenhuma regra ou modulo legado alterado.",
     "mediu CSS 245,0 KiB raw / 42,9 Brotli. So ha classes novas, nenhuma regra",
     "6,3 KiB de conteudo editorial novo e nenhuma regra de codigo. Build de",
+    "presentToken, PresentQr e a regra de redacao /presente/:token. Medido nesta",
     "entrada. Rota cujo modulo ainda nao existe no manifest e ignorada: o limite",
     "quality gate passou a reprovar qualquer PR que apenas rodasse no HEAD",
     "variacao de runner sem mascarar regressao acima disso; o limite de",
@@ -52819,8 +53068,7 @@
     "customer-privacy*, suppression*), nenhuma regra legada alterada. 209 KiB",
     "nenhuma regra legada alterada; 214 KiB mantem ~1,1 KiB de folga e o gate de",
     "mediu 216,6 KiB. So ha prefixos novos, nenhuma regra legada alterada; 218",
-    "feed) somou o bloco .feed-slot/.feed-actions/.feed-sheet/.feed-limit/",
-    "(.feed-slot*, .feed-actions*, .feed-sheet*, .feed-limit, .feed-toast),"
+    "feed) somou o bloco .feed-slot/.feed-actions/.feed-sheet/.feed-limit/"
    ]
   },
   "scripts/ci-health-metrics.mjs": {
@@ -55546,7 +55794,7 @@
   },
   "shared/pageMeta.ts": {
    "path": "shared/pageMeta.ts",
-   "lines": 65,
+   "lines": 71,
    "exports": [
     "interface PageMeta",
     "const publicPageMeta"
@@ -55588,6 +55836,65 @@
     "\"sem graça\" e \"errado\" dizem que a escolha foi inferior — a regra é descrever"
    ],
    "doc": "Z-009: as oito regras de persuasão e de resultado saem do script e passam a morar aqui, porque o verificador varre `src/`, `api/` e `content/` e a função de IA do Z-269 precisa das mesmas regras sem importar um script de linha de comando. O script continua sendo quem reprova; este arquivo só declara …"
+  },
+  "shared/presentToken.test.ts": {
+   "path": "shared/presentToken.test.ts",
+   "lines": 76,
+   "is_test": true,
+   "temporal": [
+    "expect(await decryptPresentToken(token, { secret: SECRET, now: NOW + 300 * 24 * 60 * 60 * 1000 })).toBeTruthy();",
+    "expect(await decryptPresentToken(token, { secret: SECRET, now: NOW + 366 * 24 * 60 * 60 * 1000 })).toBeNull();"
+   ],
+   "tests": [
+    "Z-290: envelope do presente",
+    "ida e volta devolve campanha, mensagem e pecas",
+    "nao carrega nada alem do que a pagina mostra",
+    "token adulterado nao abre",
+    "segredo diferente nao abre",
+    "sem segredo o recurso fica desligado",
+    "vale um ano e expira depois disso",
+    "remove link e espaco invisivel do texto",
+    "imagem de fora do site nao entra no envelope",
+    "kit sem pecas nao gera token"
+   ]
+  },
+  "shared/presentToken.ts": {
+   "path": "shared/presentToken.ts",
+   "lines": 216,
+   "exports": [
+    "const PRESENT_TOKEN_MAX_NAME",
+    "const PRESENT_TOKEN_MAX_MESSAGE",
+    "const PRESENT_TOKEN_MAX_ITEMS",
+    "const PRESENT_TOKEN_TTL_SECONDS",
+    "const PRESENT_TOKEN_SECRET_MIN_LENGTH",
+    "interface PresentTokenItem",
+    "interface PresentTokenPayload",
+    "function sanitizePresentPayload",
+    "function normalizePresentTokenSecret",
+    "function encryptPresentPayload",
+    "interface ReadPresentTokenOptions",
+    "function decryptPresentToken"
+   ],
+   "errors": [
+    "Web Crypto indisponivel neste runtime."
+   ],
+   "params": [
+    {
+     "name": "ENVELOPE_VERSION",
+     "value": "'v1'"
+    },
+    {
+     "name": "IV_BYTES",
+     "value": "12"
+    },
+    {
+     "name": "TAG_BITS",
+     "value": "128"
+    }
+   ],
+   "temporal": [
+    "export const PRESENT_TOKEN_TTL_SECONDS = 365 * 24 * 60 * 60;"
+   ]
   },
   "shared/privacyNotice.ts": {
    "path": "shared/privacyNotice.ts",
@@ -58378,7 +58685,7 @@
   },
   "src/App.tsx": {
    "path": "src/App.tsx",
-   "lines": 251,
+   "lines": 254,
    "exports": [
     "function RouteFallback",
     "function App"
@@ -58477,6 +58784,12 @@
     {
      "path": "/revista/:token/imprimir",
      "component": "MagazinePrintPage",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/presente/:token",
+     "component": "PresentPage",
      "guard": "",
      "roles": []
     },
@@ -60358,6 +60671,31 @@
     "function BoxOpening"
    ]
   },
+  "src/components/kit/PresentQr.test.ts": {
+   "path": "src/components/kit/PresentQr.test.ts",
+   "lines": 21,
+   "is_test": true,
+   "tests": [
+    "Z-290: QR do presente",
+    "desenha um path unico com todos os modulos escuros",
+    "gera desenhos diferentes para links diferentes"
+   ]
+  },
+  "src/components/kit/PresentQr.tsx": {
+   "path": "src/components/kit/PresentQr.tsx",
+   "lines": 50,
+   "exports": [
+    "const PRESENT_QR_ERROR_CORRECTION_LEVEL",
+    "function presentQrPath",
+    "function PresentQr"
+   ],
+   "params": [
+    {
+     "name": "PRESENT_QR_ERROR_CORRECTION_LEVEL",
+     "value": "'M'"
+    }
+   ]
+  },
   "src/components/magazine/LogoConsentField.test.tsx": {
    "path": "src/components/magazine/LogoConsentField.test.tsx",
    "lines": 27,
@@ -61224,7 +61562,7 @@
   },
   "src/lib/analytics.ts": {
    "path": "src/lib/analytics.ts",
-   "lines": 500,
+   "lines": 503,
    "exports": [
     "type NavigationSurface",
     "type OverlayName",
@@ -64356,6 +64694,29 @@
     "function clearPersonalQuoteStorage"
    ]
   },
+  "src/lib/presentLink.ts": {
+   "path": "src/lib/presentLink.ts",
+   "lines": 82,
+   "exports": [
+    "interface PresentLinkItem",
+    "interface PresentLink",
+    "function presentPathFor",
+    "function createPresentLink",
+    "function fetchPresentLink"
+   ],
+   "errors": [
+    "O QR demorou além do esperado. Tente de novo.",
+    "O presente não abriu agora.",
+    "O serviço não confirmou um QR válido."
+   ],
+   "params": [
+    {
+     "name": "PRESENT_LINK_TIMEOUT_MS",
+     "value": "10_000"
+    }
+   ],
+   "doc": "Z-290: o link do presente que vai impresso dentro do QR. O envelope e cifrado no servidor (`api/present-page.ts`) e o navegador so recebe o que a pagina mostra: nome da campanha, mensagem e pecas do kit. O token da selecao compartilhada, os motivos e a verba de quem comprou ficam de fora do QR."
+  },
   "src/lib/privacyNotice.test.ts": {
    "path": "src/lib/privacyNotice.test.ts",
    "lines": 18,
@@ -67284,7 +67645,7 @@
   },
   "src/pages/KitBuilderPage.tsx": {
    "path": "src/pages/KitBuilderPage.tsx",
-   "lines": 440,
+   "lines": 502,
    "exports": [
     "function KitBuilderPage"
    ],
@@ -67294,6 +67655,7 @@
    ],
    "rule_comments": [
     "E-065: texto livre enquanto digita; o limite é aplicado ao sair do campo.",
+    "Navegador sem permissao de area de transferencia: o link fica visivel na tela.",
     "Destaque para a estrutura pedida enquanto o aviso espera a decisao: a tela nao pode"
    ],
    "calc_fns": [
@@ -67513,6 +67875,35 @@
    "lines": 42,
    "exports": [
     "function NotFoundPage"
+   ]
+  },
+  "src/pages/PresentPage.tsx": {
+   "path": "src/pages/PresentPage.tsx",
+   "lines": 121,
+   "exports": [
+    "function PresentPage"
+   ],
+   "status_values": [
+    {
+     "field": "phase",
+     "value": "carregando",
+     "kind": "compara"
+    },
+    {
+     "field": "phase",
+     "value": "indisponivel",
+     "kind": "compara"
+    },
+    {
+     "field": "phase",
+     "value": "erro",
+     "kind": "compara"
+    },
+    {
+     "field": "phase",
+     "value": "pronto",
+     "kind": "compara"
+    }
    ]
   },
   "src/pages/PrivacyPage.test.tsx": {
@@ -70046,6 +70437,27 @@
     "E-116: a ficha pré-carrega a mesma foto que a galeria abre primeiro, não a de compartilhamento"
    ]
   },
+  "tests/api/present-page.test.ts": {
+   "path": "tests/api/present-page.test.ts",
+   "lines": 93,
+   "is_test": true,
+   "env": [
+    "PRESENT_TOKEN_SECRET",
+    "SITE_TEST_APP_SHELL"
+   ],
+   "errors": [
+    "token de teste nao gerado"
+   ],
+   "tests": [
+    "Z-290: rota do presente",
+    "devolve o envelope so pelo JSON, com noindex e sem cache",
+    "explica o 404 em JSON quando o token nao abre",
+    "recusa metodo que nao seja GET ou HEAD",
+    "responde 404 com shell completo quando o QR nao existe mais",
+    "serve o HTML do presente com cache de CDN curto e noindex",
+    "cai no HTML de reserva quando o shell do site falha"
+   ]
+  },
   "tests/api/privacy-notice-version.test.ts": {
    "path": "tests/api/privacy-notice-version.test.ts",
    "lines": 47,
@@ -71536,10 +71948,39 @@
   }
  },
  "git": {
-  "sha": "ea2332bbd42da110919bceb0256b3b104619d28f",
+  "sha": "8b79b501e1ba7d3759074a0d2a5fb16671037d45",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "8b79b50",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "feat(z290): pagina do presente com QR cifrado no kit (#692)",
+    "files": [
+     ".env.example",
+     ".gitleaksignore",
+     "api/_lib/presentTokenSecret.ts",
+     "api/present-page.ts",
+     "api/shared-selections.ts",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "scripts/check-performance-budget.mjs",
+     "shared/pageMeta.ts",
+     "shared/presentToken.test.ts",
+     "shared/presentToken.ts",
+     "src/App.tsx",
+     "src/components/kit/PresentQr.test.ts",
+     "src/components/kit/PresentQr.tsx",
+     "src/lib/analytics.ts",
+     "src/lib/presentLink.ts",
+     "src/pages/KitBuilderPage.tsx",
+     "src/pages/PresentPage.tsx",
+     "src/pages/present.css",
+     "src/styles.css",
+     "tests/api/present-page.test.ts",
+     "vercel.json"
+    ]
+   },
    {
     "sha": "ea2332b",
     "date": "2026-12-15",
@@ -72271,52 +72712,40 @@
      "src/lib/feedCurados.ts",
      "tests/check-performance-budget.node.mjs"
     ]
-   },
-   {
-    "sha": "3773a76",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "docs(ci): registra que a protecao da main esta com strict desligado (#612)",
-    "files": [
-     ".github/CODEOWNERS",
-     "AGENTS.md",
-     "docs/RUNBOOK_RELEASE.md",
-     "docs/agentes/github-ci.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    25
+    26
    ],
    [
     "scripts/check-performance-budget.mjs",
-    16
+    17
    ],
    [
     "docs/plano-z/04-blocos-G-H.md",
     10
    ],
    [
+    "src/styles.css",
+    9
+   ],
+   [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
     9
+   ],
+   [
+    "src/lib/analytics.ts",
+    8
    ],
    [
     "src/components/QuoteDrawer.tsx",
     8
    ],
    [
-    "src/styles.css",
-    8
-   ],
-   [
     "docs/plano-z/05-blocos-I-J-K-L.md",
     8
-   ],
-   [
-    "src/lib/analytics.ts",
-    7
    ],
    [
     "src/components/account/MyMagazines.test.tsx",
@@ -72331,16 +72760,20 @@
     6
    ],
    [
+    "src/App.tsx",
+    5
+   ],
+   [
+    "src/pages/KitBuilderPage.tsx",
+    5
+   ],
+   [
     "scripts/analytics-contract-baseline.json",
     5
    ],
    [
     "src/components/magazine/MagazineSheet.tsx",
     5
-   ],
-   [
-    "src/pages/KitBuilderPage.tsx",
-    4
    ],
    [
     "src/components/feed/useFeedSource.ts",
@@ -72355,15 +72788,11 @@
     4
    ],
    [
-    "src/App.tsx",
-    4
-   ],
-   [
     "docs/plano-z/03-blocos-E-F.md",
     4
    ],
    [
-    "api/site-page.ts",
+    "shared/pageMeta.ts",
     3
    ]
   ]

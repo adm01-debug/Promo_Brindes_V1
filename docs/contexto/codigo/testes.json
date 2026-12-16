@@ -5,21 +5,21 @@
   "vitest",
   "playwright"
  ],
- "total": 482,
+ "total": 485,
  "por_tipo": {
   "contrato": 12,
   "e2e": 42,
   "pytest": 4,
-  "unit": 370
+  "unit": 373
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 221
+   "arquivos": 223
   },
   {
    "padrao": "tests/",
-   "arquivos": 156
+   "arquivos": 157
   },
   {
    "padrao": "e2e/",
@@ -426,6 +426,15 @@
    "casos": 3
   },
   {
+   "arquivo": "shared/presentToken.test.ts",
+   "tipo": "unit",
+   "linhas": 76,
+   "testa": [
+    "shared/presentToken.ts"
+   ],
+   "casos": 9
+  },
+  {
    "arquivo": "shared/sharedSelectionPreview.test.ts",
    "tipo": "unit",
    "linhas": 48,
@@ -717,6 +726,15 @@
     "src/components/InternalBreadcrumbs.tsx"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/components/kit/PresentQr.test.ts",
+   "tipo": "unit",
+   "linhas": 21,
+   "testa": [
+    "src/components/kit/PresentQr.tsx"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/components/Layout.addNotice.test.tsx",
@@ -2970,6 +2988,16 @@
    "casos": 6
   },
   {
+   "arquivo": "tests/api/present-page.test.ts",
+   "tipo": "unit",
+   "linhas": 93,
+   "testa": [
+    "api/present-page.ts",
+    "shared/presentToken.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "tests/api/privacy-notice-version.test.ts",
    "tipo": "unit",
    "linhas": 47,
@@ -4098,6 +4126,7 @@
   "api/notification-events-resend.ts": 1,
   "api/notification-events-whatsapp.ts": 1,
   "api/notifications.ts": 2,
+  "api/present-page.ts": 1,
   "api/product-page.ts": 4,
   "api/quote-requests.ts": 4,
   "api/retention.ts": 2,
@@ -4150,6 +4179,7 @@
   "shared/ideaLandingPages.ts": 5,
   "shared/knowledge.ts": 2,
   "shared/pageMeta.ts": 2,
+  "shared/presentToken.ts": 2,
   "shared/privacyNotice.ts": 4,
   "shared/sharedSelectionPreview.ts": 1,
   "shared/siteMap.ts": 2,
@@ -4204,6 +4234,7 @@
   "src/components/feed/renderers/QuestionFeedItem.tsx": 1,
   "src/components/feed/useFeedSource.ts": 1,
   "src/components/gesture/useSwipeCard.ts": 1,
+  "src/components/kit/PresentQr.tsx": 1,
   "src/components/magazine/LogoConsentField.tsx": 1,
   "src/components/magazine/MagazineItemTuning.tsx": 1,
   "src/components/magazine/MagazineModelPreview.tsx": 1,
@@ -4381,6 +4412,7 @@
    "src/pages/ContactPage.tsx",
    "src/pages/FeedPage.tsx",
    "src/pages/IdeaAiPage.tsx",
+   "src/pages/PresentPage.tsx",
    "src/pages/SwipePage.tsx"
   ],
   "hooks": [

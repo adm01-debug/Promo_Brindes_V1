@@ -3,11 +3,11 @@
  "format_version": 2,
  "onde_ficam": {
   "telas": [
-   "src/pages (32)"
+   "src/pages (33)"
   ],
   "componentes": [
-   "src/components (74)",
-   "src/pages (32)",
+   "src/components (75)",
+   "src/pages (33)",
    "src/context (3)"
   ],
   "hooks": [
@@ -16,13 +16,13 @@
    "src/context (3)"
   ],
   "servicos_logica": [
-   "src/lib (139)",
-   "api/_lib (41)",
+   "src/lib (140)",
+   "api/_lib (42)",
    "src/context (4)"
   ],
   "testes": [
-   "co-localizado (*.test) (221)",
-   "tests/ (156)",
+   "co-localizado (*.test) (223)",
+   "tests/ (157)",
    "e2e/ (42)"
   ],
   "edge_functions": null,
@@ -47,17 +47,17 @@
  },
  "barrels_index": 0,
  "extensao_componentes": [
-  ".tsx (110)"
+  ".tsx (112)"
  ],
  "alias_imports": {},
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(z290): pagina do presente com QR cifrado no kit (#692)",
    "feat(kit): cadeia Z-171 a Z-176b — caixa, recado e prévia da seleção (#686)",
    "feat(z292): ligar VITE_TRENDS_FEED no feed e contar origem reels/tiktok (#691)",
    "feat(z287): bloco \"chegou esta semana\" no feed (#690)",
-   "feat(z245): \"ver com minha marca\" na página de produto (#689)",
-   "feat(z249): data da última abertura da revista na lista de Minhas revistas (#684)"
+   "feat(z245): \"ver com minha marca\" na página de produto (#689)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

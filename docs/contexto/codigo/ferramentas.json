@@ -3,13 +3,13 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (738)",
+   "TypeScript (747)",
    "Markdown (228)",
    "SQL (166)",
    "JavaScript (99)",
    "JSON (71)",
    "YAML (26)",
-   "CSS (22)",
+   "CSS (23)",
    "Python (8)"
   ],
   "linguagem_principal": "TypeScript",
@@ -1076,7 +1076,7 @@
   {
    "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
    "titulo": "Índice de execução dos planos de 22/11/2026",
-   "linhas": 574
+   "linhas": 575
   },
   {
    "arquivo": "docs/LUKKA_BENCHMARK_PLANO_50_ETAPAS_20260909.md",
@@ -1404,6 +1404,7 @@
    "LEAD_SCHEMA_STRICT",
    "OPERATIONS_ALERT_WEBHOOK_TOKEN",
    "OPERATIONS_ALERT_WEBHOOK_URL",
+   "PRESENT_TOKEN_SECRET",
    "RESEND_API_KEY",
    "RESEND_WEBHOOK_SECRET",
    "SITE_EMAIL_FROM",
@@ -1533,9 +1534,9 @@
   "vercel": {
    "framework": null,
    "build": null,
-   "rewrites": 33,
+   "rewrites": 34,
    "redirects": 0,
-   "headers": 17,
+   "headers": 18,
    "ignore_command": null,
    "crons": [
     "0 3 * * * /api/retention",
@@ -1625,6 +1626,7 @@
    "CRON_SECRET",
    "OPERATIONS_ALERT_WEBHOOK_TOKEN",
    "OPERATIONS_ALERT_WEBHOOK_URL",
+   "PRESENT_TOKEN_SECRET",
    "RESEND_API_KEY",
    "RESEND_WEBHOOK_SECRET",
    "SITE_SUPABASE_SECRET_KEY",
@@ -1684,6 +1686,7 @@
    "/montar-kit",
    "/orcamento",
    "/orcamento/enviado/:protocol",
+   "/presente/:token",
    "/privacidade",
    "/produto/:identifier",
    "/quiz",

@@ -5,9 +5,9 @@
  "modulos": [
   {
    "modulo": "api",
-   "arquivos": 20,
+   "arquivos": 21,
    "testes": 0,
-   "linhas": 3211,
+   "linhas": 3346,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [
@@ -24,6 +24,7 @@
     "POST /api/notification-events-resend",
     "GET,POST /api/notification-events-whatsapp",
     "GET /api/notifications",
+    "GET,HEAD /api/present-page",
     "GET,HEAD /api/product-page",
     "POST /api/quote-requests",
     "GET /api/retention",
@@ -153,9 +154,9 @@
   },
   {
    "modulo": "api/_lib",
-   "arquivos": 41,
+   "arquivos": 42,
    "testes": 0,
-   "linhas": 4936,
+   "linhas": 4949,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -685,13 +686,13 @@
   },
   {
    "modulo": "components/kit",
-   "arquivos": 1,
-   "testes": 0,
-   "linhas": 65,
+   "arquivos": 2,
+   "testes": 1,
+   "linhas": 115,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 1,
+   "componentes": 2,
    "hooks_locais": [],
    "hooks_definidos": [],
    "edges": [],
@@ -713,7 +714,8 @@
    "depende_de_modulos": [],
    "pacotes_externos": [
     "gsap",
-    "lucide-react"
+    "lucide-react",
+    "qrcode"
    ]
   },
   {
@@ -994,9 +996,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 133,
+   "arquivos": 134,
    "testes": 114,
-   "linhas": 14937,
+   "linhas": 15022,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1298,9 +1300,9 @@
   },
   {
    "modulo": "pages",
-   "arquivos": 32,
+   "arquivos": 33,
    "testes": 34,
-   "linhas": 8581,
+   "linhas": 8764,
    "itens_menu": [
     "Catálogos",
     "Como funciona",
@@ -1339,6 +1341,7 @@
     "/montar-kit",
     "/orcamento",
     "/orcamento/enviado/:protocol",
+    "/presente/:token",
     "/privacidade",
     "/produto/:identifier",
     "/quiz",
@@ -1349,7 +1352,7 @@
     "/tendencias"
    ],
    "rotas_http": [],
-   "componentes": 32,
+   "componentes": 33,
    "hooks_locais": [
     "useAllCategories",
     "useBackgroundInert",
@@ -1482,9 +1485,9 @@
   },
   {
    "modulo": "shared",
-   "arquivos": 27,
-   "testes": 5,
-   "linhas": 3690,
+   "arquivos": 28,
+   "testes": 6,
+   "linhas": 3912,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

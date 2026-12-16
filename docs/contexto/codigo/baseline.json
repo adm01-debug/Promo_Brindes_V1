@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ea2332bbd42da110919bceb0256b3b104619d28f",
+  "commit": "8b79b501e1ba7d3759074a0d2a5fb16671037d45",
   "branch": "main",
-  "data_commit": "2026-12-15T22:43:43Z",
+  "data_commit": "2026-12-15T23:58:28Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "8b79b50",
+    "data": "2026-12-15",
+    "assunto": "feat(z290): pagina do presente com QR cifrado no kit (#692)"
+   },
    {
     "sha": "ea2332b",
     "data": "2026-12-15",
@@ -126,18 +131,13 @@
     "sha": "16b59dc",
     "data": "2026-12-14",
     "assunto": "feat(produto): vida do brinde com índice de uso e fonte (Z-121, Z-122, Z-123) (#654)"
-   },
-   {
-    "sha": "1bdd37a",
-    "data": "2026-12-14",
-    "assunto": "feat(estudio): estúdio da marca entregue com rota no analytics e orçamento remedido (Z-240..Z-242) (#630)"
    }
   ],
-  "arquivos_mudados_7d": 634,
+  "arquivos_mudados_7d": 645,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 151
+    "mudancas": 152
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "scripts/check-performance-budget.mjs",
-    "mudancas": 56
+    "mudancas": 57
    },
    {
     "pasta": "src/styles.css",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "e2e/smoke.spec.ts",
-    "mudancas": 47
+    "mudancas": 46
    },
    {
     "pasta": "public/images/og",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 151
+    "mudancas": 152
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
-    "mudancas": 56
+    "mudancas": 57
    },
    {
     "arquivo": "src/styles.css",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
-    "mudancas": 47
+    "mudancas": 46
    },
    {
     "arquivo": "tests/check-performance-budget.node.mjs",
@@ -243,7 +243,7 @@
    },
    {
     "arquivo": "src/lib/analytics.ts",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "arquivo": "analise-prs/funcionalidades.csv",
@@ -254,12 +254,12 @@
     "mudancas": 24
    },
    {
-    "arquivo": "src/components/Layout.tsx",
+    "arquivo": "src/pages/ProductPage.tsx",
     "mudancas": 23
    },
    {
-    "arquivo": "src/pages/ProductPage.tsx",
-    "mudancas": 23
+    "arquivo": "src/components/Layout.tsx",
+    "mudancas": 22
    },
    {
     "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
@@ -278,11 +278,15 @@
     "mudancas": 19
    },
    {
-    "arquivo": "src/pages/CommemorativeDatesPage.tsx",
+    "arquivo": "src/pages/KitBuilderPage.tsx",
+    "mudancas": 19
+   },
+   {
+    "arquivo": "src/App.tsx",
     "mudancas": 18
    },
    {
-    "arquivo": "src/pages/KitBuilderPage.tsx",
+    "arquivo": "src/pages/CommemorativeDatesPage.tsx",
     "mudancas": 18
    },
    {
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 17
-   },
-   {
-    "arquivo": "src/App.tsx",
     "mudancas": 17
    }
   ],
@@ -318,29 +318,29 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1583,
-  "arquivos_codigo": 843,
-  "linhas_codigo": 121303,
-  "rotas": 52,
-  "rotas_http_backend": 20,
+  "arquivos_total": 1593,
+  "arquivos_codigo": 852,
+  "linhas_codigo": 122188,
+  "rotas": 54,
+  "rotas_http_backend": 21,
   "vistas_por_id": 0,
   "itens_menu": 11,
   "modulos": 22,
-  "componentes": 110,
+  "componentes": 112,
   "hooks": 20,
   "edge_functions": 0,
   "tabelas": 34,
   "migrations": 104,
   "cron_jobs": 0,
-  "testes": 482,
+  "testes": 485,
   "workflows": 22,
   "scripts": 54,
   "docs_md": 228
  },
  "por_pasta": {
   "api/_lib": {
-   "arquivos": 41,
-   "linhas": 4936
+   "arquivos": 42,
+   "linhas": 4949
   },
   "api/briefing-assets.ts": {
    "arquivos": 1,
@@ -394,6 +394,10 @@
    "arquivos": 1,
    "linhas": 543
   },
+  "api/present-page.ts": {
+   "arquivos": 1,
+   "linhas": 114
+  },
   "api/product-page.ts": {
    "arquivos": 1,
    "linhas": 143
@@ -412,7 +416,7 @@
   },
   "api/shared-selections.ts": {
    "arquivos": 1,
-   "linhas": 93
+   "linhas": 114
   },
   "api/site-page.ts": {
    "arquivos": 1,
@@ -620,7 +624,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "arquivos": 1,
-   "linhas": 793
+   "linhas": 797
   },
   "scripts/ci": {
    "arquivos": 1,
@@ -852,11 +856,19 @@
   },
   "shared/pageMeta.ts": {
    "arquivos": 1,
-   "linhas": 65
+   "linhas": 71
   },
   "shared/persuasionLimits.ts": {
    "arquivos": 1,
    "linhas": 119
+  },
+  "shared/presentToken.test.ts": {
+   "arquivos": 1,
+   "linhas": 76
+  },
+  "shared/presentToken.ts": {
+   "arquivos": 1,
+   "linhas": 216
   },
   "shared/privacyNotice.ts": {
    "arquivos": 1,
@@ -908,27 +920,27 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 251
+   "linhas": 254
   },
   "src/components": {
-   "arquivos": 138,
-   "linhas": 13997
+   "arquivos": 140,
+   "linhas": 14068
   },
   "src/context": {
    "arquivos": 13,
    "linhas": 1433
   },
   "src/lib": {
-   "arquivos": 256,
-   "linhas": 24764
+   "arquivos": 257,
+   "linhas": 24849
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 12
   },
   "src/pages": {
-   "arquivos": 66,
-   "linhas": 12398
+   "arquivos": 67,
+   "linhas": 12581
   },
   "src/repZ287.test.tsx": {
    "arquivos": 1,
@@ -943,8 +955,8 @@
    "linhas": 192
   },
   "tests/api": {
-   "arquivos": 53,
-   "linhas": 9660
+   "arquivos": 54,
+   "linhas": 9753
   },
   "tests/catalog-public-contract.node.mjs": {
    "arquivos": 1,
@@ -1186,7 +1198,7 @@
   },
   {
    "arquivo": "scripts/check-performance-budget.mjs",
-   "linhas": 793
+   "linhas": 797
   },
   {
    "arquivo": "api/_lib/contracts.ts",
@@ -1222,7 +1234,11 @@
   },
   {
    "arquivo": "src/lib/analytics.ts",
-   "linhas": 500
+   "linhas": 503
+  },
+  {
+   "arquivo": "src/pages/KitBuilderPage.tsx",
+   "linhas": 502
   },
   {
    "arquivo": "src/lib/catalog.ts",
@@ -1235,10 +1251,6 @@
   {
    "arquivo": "src/components/Layout.tsx",
    "linhas": 462
-  },
-  {
-   "arquivo": "scripts/soak-test-notification-queue.mjs",
-   "linhas": 458
   }
  ],
  "qualidade": {
@@ -1247,7 +1259,7 @@
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 3,
-  "arquivos_acima_500_linhas": 20
+  "arquivos_acima_500_linhas": 22
  },
  "todos": [
   {

@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 415,
- "arestas": 1194,
+ "nos": 421,
+ "arestas": 1213,
  "hubs": [
   {
    "arquivo": "src/types.ts",
@@ -14,7 +14,7 @@
   },
   {
    "arquivo": "src/components/Seo.tsx",
-   "importado_por": 37
+   "importado_por": 38
   },
   {
    "arquivo": "src/lib/storageKeys.ts",
@@ -53,7 +53,15 @@
    "importado_por": 17
   },
   {
+   "arquivo": "api/_lib/apiTypes.ts",
+   "importado_por": 16
+  },
+  {
    "arquivo": "api/_lib/siteDatabase.ts",
+   "importado_por": 16
+  },
+  {
+   "arquivo": "shared/pageMeta.ts",
    "importado_por": 16
   },
   {
@@ -73,15 +81,7 @@
    "importado_por": 16
   },
   {
-   "arquivo": "api/_lib/apiTypes.ts",
-   "importado_por": 15
-  },
-  {
    "arquivo": "api/_lib/leadHandler.ts",
-   "importado_por": 15
-  },
-  {
-   "arquivo": "shared/pageMeta.ts",
    "importado_por": 15
   },
   {
@@ -93,12 +93,12 @@
    "importado_por": 14
   },
   {
-   "arquivo": "src/lib/localStore.ts",
+   "arquivo": "src/lib/images.ts",
    "importado_por": 14
   },
   {
-   "arquivo": "src/lib/images.ts",
-   "importado_por": 13
+   "arquivo": "src/lib/localStore.ts",
+   "importado_por": 14
   },
   {
    "arquivo": "src/lib/siteFeatureFlags.ts",
@@ -129,6 +129,10 @@
    "importado_por": 12
   },
   {
+   "arquivo": "api/_lib/publicProductPage.ts",
+   "importado_por": 11
+  },
+  {
    "arquivo": "src/lib/http.ts",
    "importado_por": 11
   },
@@ -143,10 +147,6 @@
   {
    "arquivo": "src/lib/search.ts",
    "importado_por": 11
-  },
-  {
-   "arquivo": "api/_lib/publicProductPage.ts",
-   "importado_por": 10
   },
   {
    "arquivo": "src/lib/dialogLayer.ts",

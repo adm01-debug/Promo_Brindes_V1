@@ -2,11 +2,11 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "resumo": {
-  "urls": 52,
-  "rotas_http_backend": 20,
+  "urls": 54,
+  "rotas_http_backend": 21,
   "vistas_por_id": 0,
   "itens_menu": 11,
-  "lazy": 32
+  "lazy": 33
  },
  "urls": [
   {
@@ -629,6 +629,29 @@
    "indice": false,
    "lazy": false,
    "tipo": "api",
+   "caminho": "/api/present-page",
+   "componente": "present-page",
+   "arquivo": "api/present-page.ts",
+   "definida_em": "vercel/api",
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 15
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "api",
    "caminho": "/api/product-page",
    "componente": "product-page",
    "arquivo": "api/product-page.ts",
@@ -788,7 +811,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 23
+   "arquivos_puxados": 25
   },
   {
    "protegida": false,
@@ -1649,7 +1672,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 41
+   "arquivos_puxados": 43
   },
   {
    "protegida": false,
@@ -1741,6 +1764,30 @@
    ],
    "papeis": [],
    "arquivos_puxados": 15
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/presente/:token",
+   "componente": "PresentPage",
+   "arquivo": "src/pages/PresentPage.tsx",
+   "definida_em": "src/App.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useEffect"
+   ],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 12
   },
   {
    "protegida": false,
@@ -2755,6 +2802,32 @@
   },
   {
    "metodo": "GET,HEAD",
+   "caminho": "/api/present-page",
+   "arquivo": "api/present-page.ts",
+   "tabelas": [],
+   "env": [
+    "NODE_ENV",
+    "SITE_TEST_APP_SHELL",
+    "VITE_PRODUCT_CATALOG_RESOURCE"
+   ],
+   "rpcs": [],
+   "diretos": {
+    "tabelas": [],
+    "rpcs": [],
+    "env": []
+   },
+   "origem": "vercel/api",
+   "rewrites_de": [
+    "/presente/:token"
+   ],
+   "cron": null,
+   "max_duration": 15,
+   "chamada_por": [
+    "src/lib/presentLink.ts"
+   ]
+  },
+  {
+   "metodo": "GET,HEAD",
    "caminho": "/api/product-page",
    "arquivo": "api/product-page.ts",
    "tabelas": [],
@@ -2998,6 +3071,7 @@
    "cron": null,
    "max_duration": 15,
    "chamada_por": [
+    "src/lib/presentLink.ts",
     "src/lib/sharedSelection.ts"
    ]
   },
@@ -3203,6 +3277,7 @@
   "MagazinePage": "src/pages/MagazinePage.tsx",
   "MagazinePrintPage": "src/pages/MagazinePrintPage.tsx",
   "NotFoundPage": "src/pages/NotFoundPage.tsx",
+  "PresentPage": "src/pages/PresentPage.tsx",
   "PrivacyPage": "src/pages/PrivacyPage.tsx",
   "ProductPage": "src/pages/ProductPage.tsx",
   "QuizPage": "src/pages/QuizPage.tsx",

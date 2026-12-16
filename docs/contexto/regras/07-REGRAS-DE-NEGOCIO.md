@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ea2332bbd4` · branch `main` · 2026-12-15 23:16 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8b79b501e1` · branch `main` · 2026-12-16 00:10 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -880,10 +880,10 @@ Transições declaradas no banco — linhas que as migrations inserem em tabela 
 | `stage` | `briefing` | compara | `src/lib/progressTrail.ts` |
 | `stage` | `kit` | compara | `src/lib/progressTrail.ts` |
 | `stage` | `selecao` | compara | `src/lib/progressTrail.ts` |
-| `phase` | `carregando` | compara | `src/pages/MagazinePage.tsx`<br>`src/pages/MagazinePrintPage.tsx` |
-| `phase` | `erro` | compara | `src/pages/MagazinePage.tsx`<br>`src/pages/MagazinePrintPage.tsx` |
-| `phase` | `indisponivel` | compara | `src/pages/MagazinePage.tsx`<br>`src/pages/MagazinePrintPage.tsx` |
-| `phase` | `pronto` | compara | `src/pages/MagazinePage.tsx`<br>`src/pages/MagazinePrintPage.tsx` |
+| `phase` | `carregando` | compara | `src/pages/MagazinePage.tsx`<br>`src/pages/MagazinePrintPage.tsx`<br>`src/pages/PresentPage.tsx` |
+| `phase` | `erro` | compara | `src/pages/MagazinePage.tsx`<br>`src/pages/MagazinePrintPage.tsx`<br>`src/pages/PresentPage.tsx` |
+| `phase` | `indisponivel` | compara | `src/pages/MagazinePage.tsx`<br>`src/pages/MagazinePrintPage.tsx`<br>`src/pages/PresentPage.tsx` |
+| `phase` | `pronto` | compara | `src/pages/MagazinePage.tsx`<br>`src/pages/MagazinePrintPage.tsx`<br>`src/pages/PresentPage.tsx` |
 
 ### E.4 Enums e listas de valores
 
@@ -1439,6 +1439,7 @@ _nenhum item encontrado_
 | `QUEUE_HEALTH_TIMEOUT_MS` | `3_000` | `api/notifications.ts` |
 | `ALERTABLE_CHANNELS` | `2` | `api/notifications.ts` |
 | `QUEUE_AGE_ALERT_SECONDS` | `45 * 60` | `api/notifications.ts` |
+| `CACHE_CONTROL` | `'public, s-maxage=300, stale-while-revalidate=600'` | `api/present-page.ts` |
 | `CATALOG_ALERT_SILENCE_MS` | `5 * 60_000` | `api/product-page.ts` |
 | `CATALOG_ALERT_RETRY_MS` | `30_000` | `api/product-page.ts` |
 | `REQUEST_TIMEOUT_MS` | `10_000` | `api/retention.ts` |
@@ -1504,6 +1505,9 @@ _nenhum item encontrado_
 | `KNOWLEDGE_GENERATOR` | `'scripts/build-knowledge.mjs'` | `shared/knowledge.ts` |
 | `EXPERIENCE_ATTRIBUTE` | `'data-experiencia'` | `shared/persuasionLimits.ts` |
 | `EXPERIENCE_EXIT_ATTRIBUTE` | `'data-saida'` | `shared/persuasionLimits.ts` |
+| `ENVELOPE_VERSION` | `'v1'` | `shared/presentToken.ts` |
+| `IV_BYTES` | `12` | `shared/presentToken.ts` |
+| `TAG_BITS` | `128` | `shared/presentToken.ts` |
 | `PRIVACY_NOTICE_VERSION` | `'2026-12-12'` | `shared/privacyNotice.ts` |
 | `PREVIOUS_PRIVACY_NOTICE_VERSION` | `'2026-12-09'` | `shared/privacyNotice.ts` |
 | `PREVIOUS_PRIVACY_NOTICE_VERSION_ACCEPTED_UNTIL` | `'2027-01-11T00:00:00.000Z'` | `shared/privacyNotice.ts` |
@@ -1533,6 +1537,7 @@ _nenhum item encontrado_
 | `SWIPE_VELOCITY` | `0.6` | `src/components/gesture/useSwipeCard.ts` |
 | `VELOCITY_MIN_PX` | `20` | `src/components/gesture/useSwipeCard.ts` |
 | `SKU_LIMIT` | `3` | `src/components/ideas/IdeaCard.tsx` |
+| `PRESENT_QR_ERROR_CORRECTION_LEVEL` | `'M'` | `src/components/kit/PresentQr.tsx` |
 | `PLACEHOLDER_SIZE` | `32` | `src/components/media/BlurImage.tsx` |
 | `VISIBLE_RATIO` | `0.6` | `src/components/media/ShortVideo.tsx` |
 | `MAX_PAIRS` | `8` | `src/components/product/PairsWith.tsx` |
@@ -1596,6 +1601,7 @@ _nenhum item encontrado_
 | `WEEK_NOVELTY_DAYS` | `7` | `src/lib/novelties.ts` |
 | `NOVELTY_FEED_LIMIT` | `6` | `src/lib/novelties.ts` |
 | `MS_PER_DAY` | `86_400_000` | `src/lib/novelties.ts` |
+| `PRESENT_LINK_TIMEOUT_MS` | `10_000` | `src/lib/presentLink.ts` |
 | `NOVELTY_WINDOW_DAYS` | `30` | `src/lib/productBadges.ts` |
 | `MS_PER_DAY` | `86_400_000` | `src/lib/productBadges.ts` |
 | `PAGE_WIDTH` | `595.28` | `src/lib/productPack.ts` |
@@ -1671,6 +1677,7 @@ _nenhum item encontrado_
 | `body: JSON.stringify({ expiresIn: 60 }),` | `api/customer-proposals.ts` |
 | `if (difference > 10 * 60_000 \|\| difference < -7 * 24 * 60 * 60_000) {` | `api/_lib/contracts.ts` |
 | `export const CAMPAIGN_TOKEN_TTL_SECONDS = 30 * 24 * 60 * 60;` | `shared/campaignToken.ts` |
+| `export const PRESENT_TOKEN_TTL_SECONDS = 365 * 24 * 60 * 60;` | `shared/presentToken.ts` |
 | `or p_window <= interval '0 seconds' then` | `site-supabase/supabase/migrations/20260908230000_create_site_lead_storage.sql` |
 | `perform site_private.consume_rate_limit('contact', p_request_meta ->> 'identifierHash', 8, interval '15 minutes');` | `site-supabase/supabase/migrations/20260908230000_create_site_lead_storage.sql` |
 | `perform site_private.consume_rate_limit('quote', p_request_meta ->> 'identifierHash', 5, interval '15 minutes');` | `site-supabase/supabase/migrations/20260908230000_create_site_lead_storage.sql` |
@@ -1791,8 +1798,10 @@ _nenhum item encontrado_
 | unsafe_storage_bucket | `api/retention.ts` |
 | A solicitação ultrapassa o limite permitido. | `api/shared-selections.ts` |
 | Ação de compartilhamento inválida. | `api/shared-selections.ts` |
+| Confira o nome da campanha e as pecas do kit. | `api/shared-selections.ts` |
 | Envie o conteúdo como application/json. | `api/shared-selections.ts` |
 | Envie uma solicitação válida. | `api/shared-selections.ts` |
+| O QR do presente nao esta disponivel agora. | `api/shared-selections.ts` |
 | Origem não autorizada. | `api/shared-selections.ts` |
 | empty_body | `api/shared-selections.ts` |
 | Assistente indisponível no momento; tente em breve. | `api/_lib/aiProvider.ts` |
@@ -2042,6 +2051,7 @@ _nenhum item encontrado_
 | view removida depois da consulta ao catálogo | `scripts/supabase_snapshot/test_snapshot.py` |
 | view sem permissão na fixture | `scripts/supabase_snapshot/test_snapshot.py` |
 | Web Crypto indisponivel neste runtime. | `shared/campaignToken.ts` |
+| Web Crypto indisponivel neste runtime. | `shared/presentToken.ts` |
 | Elemento #root não encontrado. | `src/main.tsx` |
 | Etapa de briefing inválida. | `src/components/CampaignFinder.tsx` |
 | legacy_link_too_large | `src/components/QuoteDrawer.tsx` |
@@ -2058,10 +2068,7 @@ _nenhum item encontrado_
 | A marca não voltou com um identificador válido. | `src/lib/brandKits.ts` |
 | Entre na sua conta para guardar a marca. | `src/lib/brandKits.ts` |
 | Entre na sua conta para enviar arquivos. | `src/lib/briefingAssets.ts` |
-| Este arquivo já faz parte de um briefing e não pode ser removido por aqui. | `src/lib/briefingAssets.ts` |
-| Não foi possível transferir o arquivo. Ele não foi anexado. | `src/lib/briefingAssets.ts` |
-| O arquivo não recebeu um identificador válido. | `src/lib/briefingAssets.ts` |
-| … +57 linhas — lista completa em `context.json` | |
+| … +63 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2071,7 +2078,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (4841 testes em 466 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4861 testes em 469 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2213,6 +2220,7 @@ _nenhum item encontrado_
 | `tests/api/health.test.ts` | 11 | PF-75: /api/health confere a configuração do banco sem expor segredo · responde 200 quando o deployment aponta para o projeto isolado do site · responde 503 backend_not_configured quando falta variável obrigatória · rejeita o banco canônico com unsafe_database_target … |
 | `tests/api/site-origin.test.ts` | 11 | allowedSiteOrigins · sem configuracao devolve conjunto vazio (falha fechada) · producao aceita exatamente a origem configurada · rejeita origin com caminho, com barra final ou com porta implicita … |
 | `tests/ui/pagina-atual-e-aviso.test.ts` | 11 | N-131 · página atual nas três superfícies · a ficha de produto e as rotas filhas contam como a seção dona · o orçamento e a área do cliente contam com suas rotas filhas · o rodapé usa a mesma regra do menu … |
+| `shared/presentToken.test.ts` | 10 | Z-290: envelope do presente · ida e volta devolve campanha, mensagem e pecas · nao carrega nada alem do que a pagina mostra · token adulterado nao abre … |
 | `site-supabase/supabase/tests/database/notification_dispatch_uncertainty.test.sql` | 10 | anon não marca intenção de disparo · worker limitado pode marcar a intenção antes de chamar a Meta · orçamento com opt-in WhatsApp é criado · worker reivindica o WhatsApp … |
 | `src/components/ProductDescription.test.tsx` | 10 | descrição compacta e segura do produto · preserva texto curto sem exigir expansão · usa o resumo editorial no estado compacto e revela a descrição integral · limita um resumo longo antes de revelar a descrição integral … |
 | `src/components/account/MyMagazines.test.tsx` | 10 | MyMagazines · sem login convida a entrar e nao consulta a conta · lista vazia explica o estado e mostra a marca aplicada · mostra modelo, aberturas e o link publico de cada revista … |
@@ -2287,6 +2295,7 @@ _nenhum item encontrado_
 | `src/pages/PrivacyPage.test.tsx` | 7 | PrivacyPage · declara que a entrega pode estar indisponível em vez de prometer envio · não promete que a cópia por WhatsApp sempre será entregue · declara a transferência internacional de dados e a salvaguarda adotada (E-187) … |
 | `tests/catalog-select.test.ts` | 7 | consulta do catálogo × colunas reais de v_site_products_public · só pede colunas que existem na view do site · os filtros da listagem só usam colunas da view · as outras listas de colunas do canônico × contrato oficial … |
 | `tests/api/cron-watchdog.test.ts` | 7 | vigia dos crons (F-87) · recusa chamadas sem o segredo da tarefa agendada · recusa métodos que não são GET · responde 200 quando todos os crons estão saudáveis … |
+| `tests/api/present-page.test.ts` | 7 | Z-290: rota do presente · devolve o envelope so pelo JSON, com noindex e sem cache · explica o 404 em JSON quando o token nao abre · recusa metodo que nao seja GET ou HEAD … |
 | `tests/api/validatedHandler.test.ts` | 7 | validatedHandler · chama fn com body válido · retorna 422 quando body inválido · retorna 422 com fields quando campo ausente … |
 | `tests/ui/menu-celular-modal.test.ts` | 7 | N-125 · menu de celular como diálogo de verdade · o diálogo é nomeado pelo título visível · o fechar fica dentro do painel, antes do resto da navegação · o cabeçalho do painel tem estilo próprio … |
 | `e2e/feed-a11y.mobile.spec.ts` | 6 | acessibilidade do feed · a home e o catalogo mobile nao tem violacao seria de acessibilidade · o foco atravessa as acoes do item na ordem em que elas aparecem · com texto a 200% o item nao corta o texto nem cria rolagem horizontal … |
@@ -2373,9 +2382,7 @@ _nenhum item encontrado_
 | `tests/ui/chaves-armazenamento.test.ts` | 5 | E-171: chaves de armazenamento em um só lugar · a limpeza alcança toda chave marcada como pessoal · as chaves que escapavam da limpeza estão na lista de pessoais · a seleção de produtos continua preservada de propósito … |
 | `tests/ui/etapas-do-orcamento-contraste.test.ts` | 5 | rótulos das etapas do orçamento · o rótulo textual não herda a cor nem o círculo da etapa · cada tipo de etapa mantém o texto branco sobre o cabeçalho azul · a legenda não usa o cinza de apoio mais claro … |
 | `tests/ui/menu-ativo-secao.test.tsx` | 5 | N-052: menu ativo por seção, não por igualdade de rota · deriva a seção pelo prefixo da rota · a ficha de produto conta como Produtos · os dois menus usam a marcação por seção … |
-| `tests/ui/ordenacao-chave-catalogo.test.ts` | 5 | E-169 / ordem unica da chave do catalogo · as tres camadas leem a mesma chave, nas mesmas ordens · chave secreta nunca e aceita, venha de qual variavel vier · recursos e origem seguem a mesma regra em todas as camadas … |
-| `tests/ui/reenvio-acesso.test.tsx` | 5 | E-156: bloco de reenvio do acesso por e-mail · mostra o bloco, o destino e a contagem depois do primeiro envio · leva o foco para o campo de código · libera o reenvio quando a contagem termina e pede outro e-mail … |
-| … +166 linhas — lista completa em `context.json` | | |
+| … +169 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -2426,6 +2433,7 @@ _nenhum item encontrado_
 | não concluiu a finalização. Não reenvia a mensagem — apenas finaliza. | `api/notifications.ts` |
 | chamada. `console.error` funciona como o sinal mínimo (visível em log); | `api/notifications.ts` |
 | um e-mail lento não pode consumir o tempo do WhatsApp até zero, como | `api/notifications.ts` |
+| servidor e o navegador recebe apenas o que a tela mostra. | `api/present-page.ts` |
 | nunca era expurgada — crescia sem limite com cada leitura do titular. | `api/retention.ts` |
 | (20260911190000_harden_retention_metadata.sql:55-62, `limit p_batch_size` | `api/retention.ts` |
 | Cinquenta referências válidas com variantes e nomes de kit no limite ocupam | `api/shared-selections.ts` |
@@ -2684,6 +2692,7 @@ _nenhum item encontrado_
 | Storage bloqueado não pode travar o caminho para o briefing. | `src/pages/IdeaAiPage.tsx` |
 | Storage bloqueado nao pode travar o caminho para o briefing. | `src/pages/IdeaAiPage.tsx` |
 | E-065: texto livre enquanto digita; o limite é aplicado ao sair do campo. | `src/pages/KitBuilderPage.tsx` |
+| Navegador sem permissao de area de transferencia: o link fica visivel na tela. | `src/pages/KitBuilderPage.tsx` |
 | Destaque para a estrutura pedida enquanto o aviso espera a decisao: a tela nao pode | `src/pages/KitBuilderPage.tsx` |
 | * Z-089: seis perguntas, uma por tela; as quatro do briefing mais prazo e nome (Z-088, C04). */ | `src/pages/QuizPage.tsx` |
 | paralelo. O prazo so e gravado quando a pessoa informou uma data. | `src/pages/QuizPage.tsx` |
@@ -2697,6 +2706,4 @@ _nenhum item encontrado_
 | efeitos deste projeto); só a troca de titular deve disparar este reset. | `src/pages/QuotePage.tsx` |
 | Preserva avisos de descarte; limpa apenas o aviso de falha de salvamento. | `src/pages/QuotePage.tsx` |
 | O atraso acima não pode perder a última edição: sair da página, recarregar ou | `src/pages/QuotePage.tsx` |
-| "150" não vira o mínimo no primeiro dígito; o limite é aplicado ao sair do campo. | `src/pages/QuotePage.tsx` |
-| E-034: o campo recusado pelo servidor ganha o mesmo destaque da validação local. | `src/pages/QuotePage.tsx` |
-| … +11 linhas — lista completa em `context.json` | |
+| … +13 linhas — lista completa em `context.json` | |

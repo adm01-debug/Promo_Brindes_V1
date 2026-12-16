@@ -77,6 +77,9 @@
   "api/_lib/persuasionGuard.ts": [
    "shared/persuasionLimits.ts"
   ],
+  "api/_lib/presentTokenSecret.ts": [
+   "shared/presentToken.ts"
+  ],
   "api/_lib/productContent.ts": [
    "shared/productContentTypes.ts"
   ],
@@ -218,6 +221,14 @@
    "api/_lib/siteDatabase.ts",
    "api/_lib/siteRpcContract.ts"
   ],
+  "api/present-page.ts": [
+   "api/_lib/apiTypes.ts",
+   "api/_lib/pageShell.ts",
+   "api/_lib/presentTokenSecret.ts",
+   "api/_lib/publicProductPage.ts",
+   "shared/presentToken.ts",
+   "shared/siteName.ts"
+  ],
   "api/product-page.ts": [
    "api/_lib/observability.ts",
    "api/_lib/operationalAlerts.ts",
@@ -244,9 +255,11 @@
   "api/shared-selections.ts": [
    "api/_lib/apiTypes.ts",
    "api/_lib/observability.ts",
+   "api/_lib/presentTokenSecret.ts",
    "api/_lib/sharedSelections.ts",
    "api/_lib/siteDatabase.ts",
-   "api/_lib/siteOrigin.ts"
+   "api/_lib/siteOrigin.ts",
+   "shared/presentToken.ts"
   ],
   "api/site-page.ts": [
    "api/_lib/campaignShareSecret.ts",
@@ -392,6 +405,7 @@
    "src/pages/MagazinePage.tsx",
    "src/pages/MagazinePrintPage.tsx",
    "src/pages/NotFoundPage.tsx",
+   "src/pages/PresentPage.tsx",
    "src/pages/PrivacyPage.tsx",
    "src/pages/ProductPage.tsx",
    "src/pages/QuizPage.tsx",
@@ -1510,6 +1524,7 @@
    "src/components/BackLink.tsx",
    "src/components/InternalBreadcrumbs.tsx",
    "src/components/Seo.tsx",
+   "src/components/kit/PresentQr.tsx",
    "src/context/quoteCart.ts",
    "src/lib/analytics.ts",
    "src/lib/browserCompat.ts",
@@ -1520,6 +1535,7 @@
    "src/lib/kitDraft.ts",
    "src/lib/magazineModelPreference.ts",
    "src/lib/navigation.ts",
+   "src/lib/presentLink.ts",
    "src/lib/quoteItems.ts",
    "src/lib/sharedSelection.ts",
    "src/lib/siteFeatureFlags.ts",
@@ -1555,6 +1571,15 @@
   "src/pages/NotFoundPage.tsx": [
    "src/components/ReturnActions.tsx",
    "src/components/Seo.tsx"
+  ],
+  "src/pages/PresentPage.tsx": [
+   "shared/pageMeta.ts",
+   "src/components/Seo.tsx",
+   "src/lib/contactEmail.ts",
+   "src/lib/images.ts",
+   "src/lib/presentLink.ts",
+   "src/lib/whatsappContact.ts",
+   "src/pages/present.css"
   ],
   "src/pages/PrivacyPage.tsx": [
    "shared/pageMeta.ts",
