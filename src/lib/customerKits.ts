@@ -143,8 +143,8 @@ export async function saveMyKit({ nome, items, identity, box, mensagem }: SaveKi
     p_nome: nome.trim(),
     p_items: itens as unknown as never,
     p_identity: (identity ?? {}) as unknown as never,
-    p_box: box?.trim() || null,
-    p_mensagem: mensagem?.trim() || null,
+    p_box: box?.trim() || undefined,
+    p_mensagem: mensagem?.trim() || undefined,
   }));
   if (error) throw rpcError(error.message);
   const kit = normalizeKit(data);
