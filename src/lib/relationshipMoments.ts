@@ -133,8 +133,7 @@ export function saveLocalMoment(draft: MomentDraft): RelationshipMoment[] {
   const key = momentKey(titulo, draft.data);
   const existing = current.find((moment) => momentKey(moment.titulo, moment.data) === key);
   const next: RelationshipMoment[] = existing
-    ? current.map((moment) => (moment === existing ? { ...moment, remindAt: draft.remindAt ?? null, origem: draft.origem ?? null } : moment))
-    : [
+    ? current.map((moment) => (moment === existing ? { ...moment, remindAt: draft.remindAt ?? null, origem: draft.origem ?? null } : moment))    : [
         ...current,
         {
           id: `local-${crypto.randomUUID?.() ?? String(Date.now())}`,
@@ -168,8 +167,8 @@ export async function saveMyMoment(draft: MomentDraft): Promise<RelationshipMome
     client().rpc('save_my_moment', {
       p_titulo: draft.titulo.trim().replace(/\s+/g, ' '),
       p_data: draft.data,
-      p_remind_at: draft.remindAt ?? null,
-      p_origem: draft.origem ?? null,
+      p_remind_at: draft.remindAt ?? undefined,
+      p_origem: draft.origem ?? undefined,
     }),
   );
   if (error) throw rpcError(error.message);

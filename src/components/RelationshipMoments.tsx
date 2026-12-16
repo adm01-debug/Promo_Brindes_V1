@@ -116,7 +116,7 @@ export function RelationshipMoments({ userId, authLoading, nextPath }: Relations
         setMoments(saveLocalMoment({ titulo: draft.titulo, data: draft.data }));
       }
       setNotice(`“${draft.titulo.trim()}” entrou no seu calendário de momentos.`);
-      trackFunnelEvent('relationship_moment_saved', { origem: draft.origem, account: logged });
+      trackFunnelEvent('moment_save', { origem: draft.origem, account: logged });
       resetForm();
       setOpen(false);
     } catch (reason) {
@@ -161,7 +161,7 @@ export function RelationshipMoments({ userId, authLoading, nextPath }: Relations
       })),
     });
     download(content, `momentos-da-empresa-${year}.ics`);
-    trackFunnelEvent('relationship_moments_ics', { total: moments.length, account: logged });
+    trackFunnelEvent('moment_ics', { total: moments.length, account: logged });
   }
 
   return (

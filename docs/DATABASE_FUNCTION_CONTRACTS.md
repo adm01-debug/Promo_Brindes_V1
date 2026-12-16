@@ -136,6 +136,13 @@ Todas usam `errcode = '22023'` (invalid_text_representation, reaproveitado como
 | `mockup_limit_reached` (`errcode P0001`) | `save_my_mockup` (limite de 50 mockups por conta, o mesmo anotado em `customer_mockups`) | `MOCKUP_LIMIT` em `src/lib/customerMockups.ts` mostra "Guardados: N de 50" antes de tentar | erro visível na galeria de mockups |
 | `mockup_rate_limited` (`errcode P0001`) | `save_my_mockup` (`public.check_site_rate_limit`, chave `mockup-save:<uid>`, 60 gravações por hora) | `rpcError` em `src/lib/customerMockups.ts` traduz para "Aguarde alguns minutos e tente de novo." | erro visível na galeria de mockups |
 | `mockup_id_invalid` | `save_my_mockup` (id que não é da conta), `delete_my_mockup` (id nulo) | O `id` vem de `list_my_mockups`; `delete_my_mockup` devolve `false` para id alheio e a tela avisa que a ação não completou | aviso na lista |
+| `moment_title_invalid` (`errcode 22023`) | `save_my_moment` (`site_private.moment_title_is_valid`: 1..100 caracteres, sem caractere de controle) | `validateMomentDraft` em `src/lib/relationshipMoments.ts` roda com a mesma regra antes de enviar | erro no formulário de momento |
+| `moment_date_invalid` (`errcode 22023`) | `save_my_moment` (data de um ano atrás a dez anos à frente, fuso de São Paulo) | `validateMomentDraft` avisa antes; o `input type="date"` já limita o formato | erro no formulário de momento |
+| `moment_origin_invalid` (`errcode 22023`) | `save_my_moment` (origem acima de 80 caracteres) | A origem vem da lista `momentOrigins`, então o erro só aparece em chamada manual | erro no formulário de momento |
+| `moment_reminder_invalid` (`errcode 22023`) | `save_my_moment` (lembrete no passado) | `validateMomentDraft` recusa antes de enviar (D7: lembrete é opcional e nulo por padrão) | erro no formulário de momento |
+| `moment_limit_reached` (`errcode P0001`) | `save_my_moment` (limite de 50 momentos por conta, o mesmo anotado em `customer_moments`) | `MOMENT_LIMIT` em `src/lib/relationshipMoments.ts` mostra "N de 50" na lista antes de tentar | erro visível no bloco "Meus momentos" |
+| `moment_rate_limited` (`errcode P0001`) | `save_my_moment` (`public.check_site_rate_limit`, chave `moment-save:<uid>`, 30 gravações por hora) | `rpcError` traduz para "Aguarde alguns minutos e tente de novo." | erro visível no bloco "Meus momentos" |
+| `moment_id_invalid` (`errcode 22023`) | `delete_my_moment` (id nulo) | `delete_my_moment` devolve `false` para momento de outra conta e a tela avisa | aviso na lista |
 
 **Leitura honesta desta tabela**: a maioria das mensagens `invalid_*` de `create_site_*`
 não tem tratamento HTTP específico porque **não deveriam ser alcançáveis** — a validação
