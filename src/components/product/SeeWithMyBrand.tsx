@@ -5,22 +5,12 @@ import { useBrandKit } from '../../context/brandKit';
 import { useCustomerAuth } from '../../context/customerAuth';
 import { brandLogoSource } from '../../lib/brandKit';
 import { siteSupabase } from '../../lib/siteSupabase';
-import { trackFunnelEvent, type TechniqueGroup } from '../../lib/analytics';
+import { trackFunnelEvent } from '../../lib/analytics';
 import { uploadMyBriefingAsset } from '../../lib/briefingAssets';
 import { saveMyMockup } from '../../lib/customerMockups';
 import { composeMockup, composeUnavailable, downloadMockup, fitBitmap, mockupFileName } from '../../lib/mockup/compose';
+import { techniqueGroup } from '../../lib/mockup/techniqueGroup';
 import type { LogoArea } from '../../lib/mockup/compose';
-
-/**
- * O grupo da técnica é decidido pelo catálogo; a técnica exata nunca vai no evento.
- */
-export function techniqueGroup(techniqueId: string | null | undefined): TechniqueGroup {
-  const id = (techniqueId ?? '').toLowerCase();
-  if (/bordad|embroider/.test(id)) return 'bordado';
-  if (/laser|grav/.test(id)) return 'gravacao';
-  if (/silk|serigraf|tampograf|pad-|sublima|digital|transfer|uv|hot|stamp|doming|offset|flexo|print/.test(id)) return 'impressao';
-  return 'outra';
-}
 
 /** Converte o canvas da prévia em PNG para enviar ao bucket privado de anexos. */
 function canvasToPngFile(canvas: HTMLCanvasElement, sku: string): Promise<File> {
