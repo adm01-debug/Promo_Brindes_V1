@@ -6,7 +6,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(44);
+select plan(45);
 
 -- As cinco RPCs e os dois validadores existem
 select has_function('public', 'list_my_kits', array['boolean'], 'list_my_kits existe');
@@ -82,10 +82,9 @@ select throws_ok(
 select throws_ok(
   $$select public.save_my_kit('Kit', '[{"id":"a1a1a1a1-1111-4111-8111-111111111111","q":1,"u":0}]'::jsonb)$$,
   '22023', 'kit_items_invalid', 'unidades por kit fora de 1..999 e recusada');
-select throws_ok(
-  $$select public.save_my_kit('Kit', '[{"id":"a1a1a1a1-1111-4111-8111-111111111111","q":1,"km":""}]'::jsonb)$$,
-  '22023', 'kit_items_invalid', 'recado na tampa vazio e aceito como texto curto'),
-  5, 'nao ha erro: km vazio e string valida');
+select ok(
+  site_private.kit_items_are_valid('[{"id":"a1a1a1a1-1111-4111-8111-111111111111","q":1,"km":""}]'::jsonb),
+  'recado na tampa vazio e aceito como texto curto');
 select throws_ok(
   $$select public.save_my_kit('Kit', format('[{"id":"a1a1a1a1-1111-4111-8111-111111111111","q":1,"km":"%s"}]', repeat('x', 141))::jsonb)$$,
   '22023', 'kit_items_invalid', 'recado na tampa acima de 140 caracteres e recusado');
@@ -104,7 +103,9 @@ select ok(public.set_my_kit_archived((select (result ->> 'id')::uuid from kit_a)
   'dono arquiva o proprio kit');
 select is(jsonb_array_length(public.list_my_kits()), 0, 'kit arquivado sai da lista ativa');
 select is(jsonb_array_length(public.list_my_kits(true)), 1, 'lista com arquivados traz o kit');
-select is(public.set_my_kit_archived(null, true), false, 'arquivar sem id devolve false');
+select throws_ok(
+  $$select public.set_my_kit_archived(null, true)$$,
+  '22023', 'kit_id_invalid', 'arquivar sem id e recusado');
 select ok(public.set_my_kit_archived((select (result ->> 'id')::uuid from kit_a), false) is true,
   'desarquivar devolve o kit para a lista');
 select is(jsonb_array_length(public.list_my_kits()), 1, 'kit restaurado volta para a lista ativa');
