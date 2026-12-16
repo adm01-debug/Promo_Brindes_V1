@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6e0d3433feb14a19618a8d2d9c115b793a63ab2f",
+  "commit": "f9b353f00fc4846b14a94193859c531bc96364f3",
   "branch": "main",
-  "data_commit": "2026-12-16T01:14:47Z",
+  "data_commit": "2026-12-16T01:57:45Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "f9b353f",
+    "data": "2026-12-15",
+    "assunto": "docs(plano-z): marca Z-290 como entregue e registra que VITE_MAGAZINE e no-op (#695)"
+   },
    {
     "sha": "6e0d343",
     "data": "2026-12-16",
@@ -126,18 +131,13 @@
     "sha": "0c4bf53",
     "data": "2026-12-14",
     "assunto": "feat(z243): marca da conta no contexto, na previa da revista e na capa (#657)"
-   },
-   {
-    "sha": "4aad5df",
-    "data": "2026-12-14",
-    "assunto": "feat(conteudo): nove cartões de tendência e agenda de datas 2026/2027 (Z-282, Z-227) (#656)"
    }
   ],
   "arquivos_mudados_7d": 646,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 152
+    "mudancas": 153
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 152
+    "mudancas": 153
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
@@ -290,11 +290,11 @@
     "mudancas": 18
    },
    {
-    "arquivo": "api/site-page.ts",
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 17
    },
    {
-    "arquivo": "scripts/automation.config.json",
+    "arquivo": "src/pages/QuotePage.context.test.tsx",
     "mudancas": 17
    }
   ],

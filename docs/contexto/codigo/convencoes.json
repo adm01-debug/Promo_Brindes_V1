@@ -53,11 +53,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(plano-z): marca Z-290 como entregue e registra que VITE_MAGAZINE e no-op (#695)",
    "chore(deps): bump the npm-minor-and-patch group across 1 directory with 9 updates (#627)",
    "fix(ci): gate de segredos sobrevive ao squash-merge da pagina do presente (#694)",
    "feat(z290): pagina do presente com QR cifrado no kit (#692)",
-   "feat(kit): cadeia Z-171 a Z-176b — caixa, recado e prévia da seleção (#686)",
-   "feat(z292): ligar VITE_TRENDS_FEED no feed e contar origem reels/tiktok (#691)"
+   "feat(kit): cadeia Z-171 a Z-176b — caixa, recado e prévia da seleção (#686)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

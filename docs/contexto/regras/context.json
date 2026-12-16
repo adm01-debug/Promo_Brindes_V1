@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "6e0d3433feb14a19618a8d2d9c115b793a63ab2f",
+  "sha": "f9b353f00fc4846b14a94193859c531bc96364f3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-16 01:15 UTC",
+  "generated_at": "2026-12-16 02:17 UTC",
   "files_total": 1407,
   "code_files": 1020,
   "code_lines": 150812,
@@ -71948,10 +71948,21 @@
   }
  },
  "git": {
-  "sha": "6e0d3433feb14a19618a8d2d9c115b793a63ab2f",
+  "sha": "f9b353f00fc4846b14a94193859c531bc96364f3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "f9b353f",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "docs(plano-z): marca Z-290 como entregue e registra que VITE_MAGAZINE e no-op (#695)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/plano-z/04-blocos-G-H.md",
+     "docs/plano-z/05-blocos-I-J-K-L.md"
+    ]
+   },
    {
     "sha": "6e0d343",
     "date": "2026-12-16",
@@ -72681,38 +72692,28 @@
     "files": [
      "docs/audits/zero-perda/2026-12-14-varredura-codigo-orfao.md"
     ]
-   },
-   {
-    "sha": "6bbde94",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "chore(auditoria): remove aviso de conexao duplicado e registra varredura de orfaos (#638)",
-    "files": [
-     "docs/audits/zero-perda/2026-12-14-varredura-codigo-orfao.md",
-     "docs/plano-z/02-blocos-C-D.md",
-     "src/components/OfflineBanner.css",
-     "src/components/OfflineBanner.test.tsx",
-     "src/components/OfflineBanner.tsx",
-     "src/lib/connection.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    24
+    25
    ],
    [
     "scripts/check-performance-budget.mjs",
     16
    ],
    [
+    "docs/plano-z/04-blocos-G-H.md",
+    10
+   ],
+   [
     "src/styles.css",
     9
    ],
    [
-    "docs/plano-z/04-blocos-G-H.md",
-    9
+    "docs/plano-z/05-blocos-I-J-K-L.md",
+    8
    ],
    [
     "src/lib/analytics.ts",
@@ -72721,10 +72722,6 @@
    [
     "src/components/QuoteDrawer.tsx",
     8
-   ],
-   [
-    "docs/plano-z/05-blocos-I-J-K-L.md",
-    7
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -72767,15 +72764,15 @@
     4
    ],
    [
-    "docs/plano-z/02-blocos-C-D.md",
-    4
-   ],
-   [
     "package.json",
     3
    ],
    [
     "shared/pageMeta.ts",
+    3
+   ],
+   [
+    "vercel.json",
     3
    ]
   ]
