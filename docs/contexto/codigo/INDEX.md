@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `406c44f98ab09084644583a4022360a67b951ab8` (2026-12-17T21:55:53Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d7b6782a727e8c955af6ca40b8d7694d82302997` (2026-12-17T22:38:39Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1729 |
 | arquivos_codigo | 950 |
-| linhas_codigo | 132705 |
+| linhas_codigo | 132708 |
 | rotas | 62 |
 | rotas_http_backend | 26 |
 | vistas_por_id | 0 |
@@ -220,7 +220,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/styles.css (49)
 - e2e/smoke.spec.ts (44)
 - tests/check-performance-budget.node.mjs (39)
-- src/pages/QuotePage.tsx (35)
+- src/pages/QuotePage.tsx (34)
 - docs/execucao/PLANO_Z_PROGRESSO.md (31)
 - package.json (30)
 - docs/DATABASE_DICTIONARY.md (28)
@@ -471,6 +471,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-17 `d7b6782` fix: typecheck de api quebrava o release por BufferSource (#710)
 - 2026-12-17 `406c44f` fix: import ESM com extensão derrubava site-page em produção (#709)
 - 2026-12-17 `5227046` chore(docs): regera dicionario e schema apos a issue #703
 - 2026-12-17 `1dc45c7` fix(db): retira de anon o execute de increment_magazine_open (issue #703)
@@ -485,7 +486,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-15 `f9b353f` docs(plano-z): marca Z-290 como entregue e registra que VITE_MAGAZINE e no-op (#695)
 - 2026-12-16 `6e0d343` chore(deps): bump the npm-minor-and-patch group across 1 directory with 9 updates (#627)
 - 2026-12-15 `e35230a` fix(ci): gate de segredos sobrevive ao squash-merge da pagina do presente (#694)
-- 2026-12-15 `8b79b50` feat(z290): pagina do presente com QR cifrado no kit (#692)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "406c44f98ab09084644583a4022360a67b951ab8",
+  "commit": "d7b6782a727e8c955af6ca40b8d7694d82302997",
   "branch": "main",
-  "data_commit": "2026-12-17T21:55:53Z",
+  "data_commit": "2026-12-17T22:38:39Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "d7b6782",
+    "data": "2026-12-17",
+    "assunto": "fix: typecheck de api quebrava o release por BufferSource (#710)"
+   },
    {
     "sha": "406c44f",
     "data": "2026-12-17",
@@ -126,11 +131,6 @@
     "sha": "8c81cdb",
     "data": "2026-12-15",
     "assunto": "feat(z160): \"combina com\" mistura a curadoria por SKU no kit (#685)"
-   },
-   {
-    "sha": "4a9f5ac",
-    "data": "2026-12-15",
-    "assunto": "chore(plano-z): marcar etapas da revista ja entregues (Z-189, Z-192, Z-196, Z-199) (#662)"
    }
   ],
   "arquivos_mudados_7d": 769,
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "src/pages/QuotePage.tsx",
-    "mudancas": 35
+    "mudancas": 34
    },
    {
     "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 314
+    "commits": 313
    },
    {
     "autor": "Claude",
@@ -320,7 +320,7 @@
  "contagens": {
   "arquivos_total": 1729,
   "arquivos_codigo": 950,
-  "linhas_codigo": 132705,
+  "linhas_codigo": 132708,
   "rotas": 62,
   "rotas_http_backend": 26,
   "vistas_por_id": 0,
@@ -936,7 +936,7 @@
   },
   "shared/presentToken.ts": {
    "arquivos": 1,
-   "linhas": 216
+   "linhas": 219
   },
   "shared/privacyNotice.ts": {
    "arquivos": 1,
