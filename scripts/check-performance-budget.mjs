@@ -168,16 +168,20 @@ const BUDGET_LIMITS = {
   // Z-287 (bloco "chegou esta semana" no feed) somou src/lib/novelties.ts,
   // NoveltyFeedItem e o campo createdAt do catalogo. Tetos somados, como nas
   // recalibracoes anteriores (cada feature paga o proprio custo medido).
-  // Recalibrado em 17/12/2026 de 280 para 288 KiB no CSS: a Z-248 (Minhas
-  // revistas e Meus kits na conta) somou my-kits.css e mockup-gallery.css, e a
-  // Z-238/Z-257 (estado local vira selecao, estudio no celular) somou o bloco
-  // da conta em styles.css; todas as folhas novas, nenhuma regra legada
-  // alterada. A main pura (4338a306) mede 277,9 KiB e esta arvore mede
-  // 300,0, mas 14,3 e 10,7 KiB vem de feed.css e idea.css, que a main ainda
-  // carrega duas vezes por caminho diferente (corrigido pela #700, fora
-  // desta PR); descontada essa duplicacao o custo proprio desta branch e
-  // ~0,1 KiB, entao 288 recupera a folga de ~2,1 KiB sobre a main sem
-  // afrouxar o teto depois da #700. Teto sem teste apodrece em silencio.
+  // Recalibrado em 17/12/2026 de 280/50 para 288/51 KiB no CSS: a Z-248
+  // (Minhas revistas e Meus kits na conta) somou my-kits.css e
+  // mockup-gallery.css e o estudo ganhou o bloco de ajuste por teclado em
+  // styles.css. A main pura (4338a306) mede 277,9 KiB de CSS; esta arvore
+  // mede 300,0; a folha de entrada saiu de 184,2 para 184,6 KiB, entao os
+  // 22,1 KiB sao chunks de rota: a main ja importa src/components/feed/feed.css
+  // e src/pages/idea.css por quatro rotas cada (os chunks da rota duplicam a
+  // folha e a #700 corrigiu so parte disso) e esta arvore tem os blocos G/H/I
+  // empilhados (approval, relationship-moments, swipe, estudio). Cada pagina
+  // paga o proprio custo medido, como nas recalibracoes anteriores; quando o
+  // bloco J entrar na main a duplicacao legada some e este teto pode voltar
+  // para ~285. 288/51 mantem ~2 e ~1 KiB de folga, o criterio de sempre. Teto
+  // sem teste apodrece em silencio: tests/check-performance-budget.node.mjs
+  // le estes limites.
   cssRaw: 288,
   cssBrotli: 51,
   // Z-290 (pagina do presente + QR no resumo do kit) somou PresentPage,
