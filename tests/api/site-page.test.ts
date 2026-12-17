@@ -467,7 +467,8 @@ describe('Z-093: HTML da campanha compartilhada', () => {
     const result = await call({ page: 'campanha', token });
     expect(result.statusCode).toBe(200);
     expect(result.body).toContain('Boas-vindas de janeiro');
-    expect(result.body).toContain('content="https://promo-brindes-v1.vercel.app/images/og/campanha-capa.png"');
+    // Z-243: o cartao da campanha passa a ser desenhado em /api/og-card.
+    expect(result.body).toContain(`content="https://promo-brindes-v1.vercel.app/api/og-card?token=${token}"`);
     expect(result.headers.get('X-Robots-Tag')).toContain('noindex');
     expect(result.headers.get('Cache-Control')).toBe('no-store');
   });

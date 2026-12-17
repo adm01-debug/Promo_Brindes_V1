@@ -1,8 +1,8 @@
-import { useEffect, useMemo, useState } from 'react';
+import { type CSSProperties, useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Seo } from '../components/Seo';
 import { decodeCampaignToken } from '../../shared/campaignToken';
-import { campaignSocialImage } from '../../shared/socialImages';
+import { campaignCardImage } from '../../shared/socialImages';
 import { fetchCatalog } from '../lib/catalog';
 import type { CatalogProduct } from '../types';
 import './campaign.css';
@@ -16,6 +16,8 @@ import './campaign.css';
  */
 export default function CampaignResultPage() {
   const { token = '' } = useParams<{ token: string }>();
+  // Z-243: o cartao social acompanha a marca do link; `/api/og-card` cai no padrao sem token.
+  const socialImage = campaignCardImage(token);
   const payload = useMemo(() => decodeCampaignToken(token), [token]);
   const skus = useMemo(() => payload?.k ?? [], [payload]);
   const skuKey = skus.join('|');
@@ -43,7 +45,7 @@ export default function CampaignResultPage() {
           title="Campanha compartilhada"
           description="Link de campanha da Promo Brindes."
           path={`/campanha/${token}`}
-          image={campaignSocialImage}
+          image={socialImage}
           noIndex
         />
         <div className="campaign-empty">
@@ -60,17 +62,21 @@ export default function CampaignResultPage() {
   }
 
   const labels = payload.r ?? [];
+  // Z-243: com marca no link, a cor de destaque e o nome sao os da conta; sem
+  // marca, a classe nem entra e a pagina fica exatamente como estava.
+  const marca = typeof payload.m === 'string' ? payload.m : '';
+  const acento = /^#[0-9a-f]{6}$/i.test(payload.c ?? '') ? (payload.c as string) : '';
   return (
-    <main className="campaign-page">
+    <main className="campaign-page" style={acento ? ({ '--campaign-accent': acento } as CSSProperties) : undefined}>
       <Seo
         title={payload.n}
         description={payload.s ? `${payload.n}: ${payload.s}` : `Campanha ${payload.n} montada no Modo escolha da Promo Brindes.`}
         path={`/campanha/${token}`}
-        image={campaignSocialImage}
+        image={socialImage}
         noIndex
       />
       <header className="campaign-head">
-        <p className="campaign-kicker">Campanha compartilhada</p>
+        <p className="campaign-kicker">{marca ? `Campanha de ${marca}` : 'Campanha compartilhada'}</p>
         <h1>{payload.n}</h1>
         {payload.s ? <p className="campaign-style">“{payload.s}”</p> : null}
         {labels.length ? (

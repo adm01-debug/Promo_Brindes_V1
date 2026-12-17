@@ -5,7 +5,7 @@ import { currentCampaignYear, normalizeCampaignYear } from '../shared/campaignYe
 import { resolveCatalogEditorialId } from '../shared/catalogEditorial.js';
 import { ideaLandingContent, ideaLandingIds, ideaLandingMeta, IDEA_INDEX_PATH } from '../shared/ideaLandingPages.js';
 import { CATALOGS_INDEX_DESCRIPTION, CATALOGS_INDEX_TITLE, catalogCollectionTitle } from '../shared/catalogMeta.js';
-import { campaignSocialImage, catalogSocialImage, kitBoxSocialImage, magazineSocialImage, occasionSocialImage } from '../shared/socialImages.js';
+import { campaignCardImage, catalogSocialImage, kitBoxSocialImage, magazineSocialImage, occasionSocialImage } from '../shared/socialImages.js';
 import { sharedSelectionDescription, sharedSelectionHeadline, sharedSelectionPreview } from '../shared/sharedSelectionPreview.js';
 import { SITE_NAME } from '../shared/siteName.js';
 import { publicPageMeta, type PageMeta } from '../shared/pageMeta.js';
@@ -192,7 +192,8 @@ async function campaignPage(request: VercelRequest): Promise<StaticPage | null> 
 seleção e mande para o time.`,
     // A12: resultado de uma pessoa aberto por outra — o link circula, o indice nao ve.
     noIndex: true,
-    image: campaignSocialImage,
+    // Z-243: o cartao usa a cor da marca quando o link traz uma.
+    image: campaignCardImage(token),
     serverCopy: {
       heading: payload.n,
       summary: style || 'Uma campanha montada no Modo escolha da Promo Brindes.',
