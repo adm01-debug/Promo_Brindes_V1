@@ -1,0 +1,1835 @@
+{
+ "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
+ "format_version": 2,
+ "descricao": "menu → módulo (pasta de domínio) → telas/rotas → hooks → edge functions → tabelas → dependências entre módulos. edges/tabelas/rpcs são TRANSITIVOS (tudo que os arquivos do módulo puxam); `diretos` tem só o que está escrito nos arquivos do próprio módulo.",
+ "modulos": [
+  {
+   "modulo": "api",
+   "arquivos": 26,
+   "testes": 1,
+   "linhas": 4014,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [
+    "POST /api/approval-token",
+    "POST /api/briefing-assets",
+    "POST /api/campaign-token",
+    "POST /api/cnpj",
+    "GET /api/commercial-alerts",
+    "POST /api/contact-requests",
+    "GET /api/cron-watchdog",
+    "POST /api/customer-proposals",
+    "GET,HEAD /api/health",
+    "POST /api/ideas",
+    "GET,HEAD /api/llms-full",
+    "GET,HEAD /api/not-found",
+    "POST /api/notification-events-resend",
+    "GET,POST /api/notification-events-whatsapp",
+    "GET /api/notifications",
+    "GET,HEAD /api/og-card",
+    "GET,HEAD /api/present-page",
+    "GET,HEAD /api/product-page",
+    "POST /api/quote-requests",
+    "GET /api/retention",
+    "GET,HEAD /api/robots",
+    "POST /api/search-intent",
+    "GET /api/sector-demand",
+    "POST /api/shared-selections",
+    "GET,HEAD /api/site-page",
+    "GET,HEAD /api/sitemap"
+   ],
+   "componentes": 0,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [
+    "widget-proxy"
+   ],
+   "tabelas": [],
+   "rpcs": [
+    "apply_site_notification_provider_event",
+    "check_cron_heartbeats",
+    "check_site_rate_limit",
+    "claim_site_commercial_team_alert",
+    "claim_site_commercial_team_alerts",
+    "claim_site_notification_deliveries",
+    "claim_site_quote_notification",
+    "confirm_site_briefing_asset_sanitized",
+    "create_site_contact_request",
+    "create_site_quote_request",
+    "create_site_shared_selection",
+    "finalize_site_data_retention",
+    "finalize_site_notification_delivery",
+    "finalize_site_storage_retention",
+    "get_briefing_asset_retention_candidates",
+    "get_my_briefing_asset_verification",
+    "get_my_proposal_document",
+    "get_site_data_retention_candidates",
+    "get_site_shared_selection",
+    "get_site_shared_selection_logo",
+    "increment_magazine_open",
+    "preflight_site_lead_request",
+    "purge_archived_customer_selections",
+    "purge_site_admin_audit_logs",
+    "purge_site_notification_provider_events",
+    "purge_site_pii_read_audit_log",
+    "reconcile_site_notification_provider_events",
+    "record_cron_heartbeat",
+    "record_site_notification_dispatch_started",
+    "record_site_notification_provider_acceptance",
+    "reject_site_briefing_asset_verification",
+    "revoke_site_shared_selection",
+    "site_notification_queue_health"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "CATALOG_BASE_URL",
+    "COMMERCIAL_TEAM_ALERT_EMAIL",
+    "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
+    "COMMERCIAL_TEAM_WEBHOOK_URL",
+    "CRON_SECRET",
+    "LEAD_SCHEMA_STRICT",
+    "NODE_ENV",
+    "OPERATIONS_ALERT_WEBHOOK_TOKEN",
+    "OPERATIONS_ALERT_WEBHOOK_URL",
+    "RESEND_API_KEY",
+    "RESEND_WEBHOOK_SECRET",
+    "SITE_EMAIL_FROM",
+    "SITE_PREVIEW_SUPABASE_PROJECT_REF",
+    "SITE_PUBLIC_ORIGIN",
+    "SITE_REQUEST_HASH_SALT",
+    "SITE_SUPABASE_SECRET_KEY",
+    "SITE_SUPABASE_SERVICE_JWT",
+    "SITE_SUPABASE_URL",
+    "SITE_TEST_APP_SHELL",
+    "VERCEL_BRANCH_URL",
+    "VERCEL_ENV",
+    "VERCEL_URL",
+    "VITE_PRODUCT_CATALOG_RESOURCE",
+    "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
+    "WHATSAPP_ACCESS_TOKEN",
+    "WHATSAPP_APP_SECRET",
+    "WHATSAPP_GRAPH_API_VERSION",
+    "WHATSAPP_PHONE_NUMBER_ID",
+    "WHATSAPP_QUOTE_TEMPLATE",
+    "WHATSAPP_WEBHOOK_VERIFY_TOKEN"
+   ],
+   "flags": [],
+   "papeis": [
+    "anon"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": [
+     "apply_site_notification_provider_event",
+     "claim_site_commercial_team_alerts",
+     "claim_site_notification_deliveries",
+     "claim_site_quote_notification",
+     "confirm_site_briefing_asset_sanitized",
+     "finalize_site_data_retention",
+     "finalize_site_notification_delivery",
+     "finalize_site_storage_retention",
+     "get_briefing_asset_retention_candidates",
+     "get_my_briefing_asset_verification",
+     "get_my_proposal_document",
+     "get_site_data_retention_candidates",
+     "purge_archived_customer_selections",
+     "purge_site_admin_audit_logs",
+     "purge_site_notification_provider_events",
+     "purge_site_pii_read_audit_log",
+     "reconcile_site_notification_provider_events",
+     "record_site_notification_dispatch_started",
+     "record_site_notification_provider_acceptance",
+     "reject_site_briefing_asset_verification",
+     "site_notification_queue_health"
+    ]
+   },
+   "importado_por_outros_modulos": [
+    "api/_lib"
+   ],
+   "depende_de_modulos": [
+    "api/_lib",
+    "shared"
+   ],
+   "pacotes_externos": [
+    "node:crypto",
+    "zod"
+   ]
+  },
+  {
+   "modulo": "api/_lib",
+   "arquivos": 43,
+   "testes": 0,
+   "linhas": 5014,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [
+    "widget-proxy"
+   ],
+   "tabelas": [],
+   "rpcs": [
+    "check_cron_heartbeats",
+    "check_site_rate_limit",
+    "claim_site_commercial_team_alert",
+    "claim_site_notification_deliveries",
+    "claim_site_quote_notification",
+    "create_site_contact_request",
+    "create_site_quote_request",
+    "create_site_shared_selection",
+    "finalize_site_notification_delivery",
+    "get_site_shared_selection",
+    "get_site_shared_selection_logo",
+    "increment_magazine_open",
+    "preflight_site_lead_request",
+    "record_cron_heartbeat",
+    "record_site_notification_dispatch_started",
+    "record_site_notification_provider_acceptance",
+    "revoke_site_shared_selection",
+    "site_notification_queue_health"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "CATALOG_BASE_URL",
+    "COMMERCIAL_TEAM_ALERT_EMAIL",
+    "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
+    "COMMERCIAL_TEAM_WEBHOOK_URL",
+    "CRON_SECRET",
+    "LEAD_SCHEMA_STRICT",
+    "NODE_ENV",
+    "OPERATIONS_ALERT_WEBHOOK_TOKEN",
+    "OPERATIONS_ALERT_WEBHOOK_URL",
+    "RESEND_API_KEY",
+    "SITE_EMAIL_FROM",
+    "SITE_PREVIEW_SUPABASE_PROJECT_REF",
+    "SITE_PUBLIC_ORIGIN",
+    "SITE_REQUEST_HASH_SALT",
+    "SITE_SUPABASE_SECRET_KEY",
+    "SITE_SUPABASE_SERVICE_JWT",
+    "SITE_SUPABASE_URL",
+    "SITE_TEST_APP_SHELL",
+    "VERCEL_BRANCH_URL",
+    "VERCEL_ENV",
+    "VERCEL_URL",
+    "VITE_PRODUCT_CATALOG_RESOURCE",
+    "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
+    "WHATSAPP_ACCESS_TOKEN",
+    "WHATSAPP_GRAPH_API_VERSION",
+    "WHATSAPP_PHONE_NUMBER_ID",
+    "WHATSAPP_QUOTE_TEMPLATE"
+   ],
+   "flags": [],
+   "papeis": [
+    "anon"
+   ],
+   "diretos": {
+    "edges": [
+     "widget-proxy"
+    ],
+    "tabelas": [],
+    "rpcs": [
+     "check_cron_heartbeats",
+     "check_site_rate_limit",
+     "claim_site_commercial_team_alert",
+     "create_site_contact_request",
+     "create_site_quote_request",
+     "create_site_shared_selection",
+     "finalize_site_notification_delivery",
+     "get_site_shared_selection",
+     "get_site_shared_selection_logo",
+     "increment_magazine_open",
+     "preflight_site_lead_request",
+     "record_cron_heartbeat",
+     "record_site_notification_provider_acceptance",
+     "revoke_site_shared_selection"
+    ]
+   },
+   "importado_por_outros_modulos": [
+    "api",
+    "pages"
+   ],
+   "depende_de_modulos": [
+    "api",
+    "shared"
+   ],
+   "pacotes_externos": [
+    "node:crypto",
+    "node:fs",
+    "node:path",
+    "zod"
+   ]
+  },
+  {
+   "modulo": "components",
+   "arquivos": 42,
+   "testes": 34,
+   "linhas": 4955,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 41,
+   "hooks_locais": [
+    "useAllCategories",
+    "useBackgroundInert",
+    "useBrandKit",
+    "useCatalog",
+    "useCatalogInfinite",
+    "useCatalogPageState",
+    "useCategories",
+    "useCustomerAuth",
+    "useDialogLayer",
+    "useFeedPosition",
+    "useFeedSource",
+    "useIsMobileViewport",
+    "useMagazineItemTuning",
+    "useOccasionFavorites",
+    "useOnlineStatus",
+    "useOverlayHistory",
+    "useProduct",
+    "useQuoteCart",
+    "useSlowLoadingNotice",
+    "useUnsavedExitGuard"
+   ],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [
+    "attach_my_briefing_assets_to_quote",
+    "cancel_site_notification_backlog",
+    "claim_my_quote_requests",
+    "correct_my_data",
+    "correct_my_quote_phone",
+    "create_my_briefing_asset",
+    "delete_my_brand_kit",
+    "delete_my_briefing_asset",
+    "delete_my_data",
+    "delete_my_kit",
+    "delete_my_magazine",
+    "delete_my_moment",
+    "delete_my_selection",
+    "duplicate_my_kit",
+    "duplicate_my_magazine",
+    "export_my_data",
+    "get_my_data_access",
+    "get_my_quote_request",
+    "get_my_quote_requests",
+    "get_site_notification_delivery_report",
+    "get_site_quote_request",
+    "list_my_brand_kits",
+    "list_my_briefing_assets",
+    "list_my_kits",
+    "list_my_magazines",
+    "list_my_moments",
+    "list_my_occasion_favorites",
+    "list_my_selections",
+    "list_site_contact_requests",
+    "list_site_quote_requests",
+    "lookup_site_notification_suppression",
+    "publish_site_quote_proposal",
+    "reply_site_quote_adjustment",
+    "reprocess_site_notification_deliveries",
+    "request_my_quote_adjustment",
+    "revoke_my_brand_kit_consent",
+    "save_my_brand_kit",
+    "save_my_kit",
+    "save_my_magazine",
+    "save_my_moment",
+    "save_my_selection",
+    "set_my_kit_archived",
+    "set_my_magazine_archived",
+    "set_my_occasion_favorite",
+    "set_my_selection_archived",
+    "update_site_contact_status",
+    "update_site_quote_status",
+    "withdraw_my_quote_contact_consent",
+    "withdraw_my_whatsapp_consent"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_CONTACT_EMAIL",
+    "VITE_CONTACT_REQUEST_ENDPOINT",
+    "VITE_CONTACT_WHATSAPP",
+    "VITE_CUSTOMER_ADJUSTMENTS_ENABLED",
+    "VITE_PERSISTENT_SHARED_SELECTIONS_ENABLED",
+    "VITE_PRODUCT_CATALOG_RESOURCE",
+    "VITE_PUBLIC_URL",
+    "VITE_QUOTE_DECISION_GROUPS_ENABLED",
+    "VITE_QUOTE_REQUEST_ENDPOINT",
+    "VITE_SITE_DEPLOYMENT_ENV",
+    "VITE_SITE_PREVIEW_PROJECT_REF",
+    "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SITE_SUPABASE_URL",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [
+    "CUSTOMER_ADJUSTMENTS_ENABLED",
+    "EXPERIMENTS_ENABLED",
+    "FEATURE_FLAG_VALUES",
+    "PERSISTENT_SHARED_SELECTIONS_ENABLED",
+    "QUOTE_DECISION_GROUPS_ENABLED"
+   ],
+   "papeis": [
+    "anon",
+    "papel"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "components/feed",
+    "components/product",
+    "pages"
+   ],
+   "depende_de_modulos": [
+    "components/magazine",
+    "components/product",
+    "context",
+    "lib",
+    "pages",
+    "shared"
+   ],
+   "pacotes_externos": [
+    "gsap",
+    "lucide-react",
+    "react-router-dom"
+   ]
+  },
+  {
+   "modulo": "components/account",
+   "arquivos": 5,
+   "testes": 4,
+   "linhas": 981,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 4,
+   "hooks_locais": [
+    "useBrandKit",
+    "useCustomerAuth",
+    "useMagazineItemTuning",
+    "useQuoteCart"
+   ],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [
+    "attach_my_briefing_assets_to_quote",
+    "create_my_briefing_asset",
+    "delete_my_brand_kit",
+    "delete_my_briefing_asset",
+    "delete_my_kit",
+    "delete_my_magazine",
+    "delete_my_mockup",
+    "delete_my_moment",
+    "delete_my_selection",
+    "duplicate_my_kit",
+    "duplicate_my_magazine",
+    "list_my_brand_kits",
+    "list_my_briefing_assets",
+    "list_my_kits",
+    "list_my_magazines",
+    "list_my_mockups",
+    "list_my_moments",
+    "list_my_selections",
+    "revoke_my_brand_kit_consent",
+    "save_my_brand_kit",
+    "save_my_kit",
+    "save_my_magazine",
+    "save_my_mockup",
+    "save_my_moment",
+    "save_my_selection",
+    "set_my_kit_archived",
+    "set_my_magazine_archived",
+    "set_my_selection_archived"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_PRODUCT_CATALOG_RESOURCE",
+    "VITE_PUBLIC_URL",
+    "VITE_SITE_DEPLOYMENT_ENV",
+    "VITE_SITE_PREVIEW_PROJECT_REF",
+    "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SITE_SUPABASE_URL",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [
+    "EXPERIMENTS_ENABLED"
+   ],
+   "papeis": [
+    "anon"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "pages"
+   ],
+   "depende_de_modulos": [
+    "components/magazine",
+    "context",
+    "lib"
+   ],
+   "pacotes_externos": [
+    "lucide-react",
+    "react-router-dom"
+   ]
+  },
+  {
+   "modulo": "components/approval",
+   "arquivos": 1,
+   "testes": 1,
+   "linhas": 132,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 1,
+   "hooks_locais": [
+    "useQuoteCart"
+   ],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_CONTACT_WHATSAPP"
+   ],
+   "flags": [
+    "EXPERIMENTS_ENABLED"
+   ],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "pages"
+   ],
+   "depende_de_modulos": [
+    "context",
+    "lib"
+   ],
+   "pacotes_externos": [
+    "lucide-react",
+    "react-router-dom"
+   ]
+  },
+  {
+   "modulo": "components/brand",
+   "arquivos": 3,
+   "testes": 3,
+   "linhas": 730,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 3,
+   "hooks_locais": [
+    "useCustomerAuth"
+   ],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [
+    "attach_my_briefing_assets_to_quote",
+    "create_my_briefing_asset",
+    "delete_my_brand_kit",
+    "delete_my_briefing_asset",
+    "list_my_brand_kits",
+    "list_my_briefing_assets",
+    "revoke_my_brand_kit_consent",
+    "save_my_brand_kit"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SITE_DEPLOYMENT_ENV",
+    "VITE_SITE_PREVIEW_PROJECT_REF",
+    "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SITE_SUPABASE_URL"
+   ],
+   "flags": [
+    "EXPERIMENTS_ENABLED"
+   ],
+   "papeis": [
+    "anon"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "pages"
+   ],
+   "depende_de_modulos": [
+    "context",
+    "lib",
+    "lib/image"
+   ],
+   "pacotes_externos": [
+    "lucide-react",
+    "react-router-dom"
+   ]
+  },
+  {
+   "modulo": "components/contact",
+   "arquivos": 1,
+   "testes": 0,
+   "linhas": 48,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 1,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "pages"
+   ],
+   "depende_de_modulos": [
+    "lib"
+   ],
+   "pacotes_externos": [
+    "lucide-react"
+   ]
+  },
+  {
+   "modulo": "components/feed",
+   "arquivos": 19,
+   "testes": 12,
+   "linhas": 1902,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 15,
+   "hooks_locais": [
+    "useAllCategories",
+    "useBrandKit",
+    "useCatalog",
+    "useCategories",
+    "useCustomerAuth",
+    "useDialogLayer",
+    "useFeedPosition",
+    "useFeedSource",
+    "useProduct",
+    "useQuoteCart"
+   ],
+   "hooks_definidos": [
+    "useFeedPosition",
+    "useFeedSource"
+   ],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [
+    "attach_my_briefing_assets_to_quote",
+    "claim_my_quote_requests",
+    "correct_my_data",
+    "correct_my_quote_phone",
+    "create_my_briefing_asset",
+    "delete_my_brand_kit",
+    "delete_my_briefing_asset",
+    "delete_my_data",
+    "delete_my_magazine",
+    "duplicate_my_magazine",
+    "export_my_data",
+    "get_my_data_access",
+    "get_my_quote_request",
+    "get_my_quote_requests",
+    "list_my_brand_kits",
+    "list_my_briefing_assets",
+    "list_my_magazines",
+    "request_my_quote_adjustment",
+    "revoke_my_brand_kit_consent",
+    "save_my_brand_kit",
+    "save_my_magazine",
+    "set_my_magazine_archived",
+    "withdraw_my_quote_contact_consent",
+    "withdraw_my_whatsapp_consent"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_CUSTOMER_ADJUSTMENTS_ENABLED",
+    "VITE_PERSISTENT_SHARED_SELECTIONS_ENABLED",
+    "VITE_PRODUCT_CATALOG_RESOURCE",
+    "VITE_PUBLIC_URL",
+    "VITE_QUOTE_DECISION_GROUPS_ENABLED",
+    "VITE_SITE_DEPLOYMENT_ENV",
+    "VITE_SITE_PREVIEW_PROJECT_REF",
+    "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SITE_SUPABASE_URL",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [
+    "CUSTOMER_ADJUSTMENTS_ENABLED",
+    "EXPERIMENTS_ENABLED",
+    "FEATURE_FLAG_VALUES",
+    "PERSISTENT_SHARED_SELECTIONS_ENABLED",
+    "QUOTE_DECISION_GROUPS_ENABLED"
+   ],
+   "papeis": [
+    "anon"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "lib",
+    "pages"
+   ],
+   "depende_de_modulos": [
+    "components",
+    "components/media",
+    "context",
+    "lib",
+    "shared"
+   ],
+   "pacotes_externos": [
+    "lucide-react",
+    "react-router-dom"
+   ]
+  },
+  {
+   "modulo": "components/gesture",
+   "arquivos": 1,
+   "testes": 1,
+   "linhas": 185,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [
+    "useSwipeCard"
+   ],
+   "hooks_definidos": [
+    "useSwipeCard"
+   ],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "components/swipe",
+    "pages"
+   ],
+   "depende_de_modulos": [],
+   "pacotes_externos": []
+  },
+  {
+   "modulo": "components/ideas",
+   "arquivos": 2,
+   "testes": 0,
+   "linhas": 172,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 2,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "pages"
+   ],
+   "depende_de_modulos": [
+    "shared"
+   ],
+   "pacotes_externos": [
+    "lucide-react"
+   ]
+  },
+  {
+   "modulo": "components/kit",
+   "arquivos": 2,
+   "testes": 1,
+   "linhas": 115,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 2,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "pages"
+   ],
+   "depende_de_modulos": [],
+   "pacotes_externos": [
+    "gsap",
+    "lucide-react",
+    "qrcode"
+   ]
+  },
+  {
+   "modulo": "components/magazine",
+   "arquivos": 4,
+   "testes": 5,
+   "linhas": 382,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 4,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [
+    "delete_my_magazine",
+    "duplicate_my_magazine",
+    "list_my_magazines",
+    "save_my_magazine",
+    "set_my_magazine_archived"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_PUBLIC_URL",
+    "VITE_SITE_DEPLOYMENT_ENV",
+    "VITE_SITE_PREVIEW_PROJECT_REF",
+    "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [
+    "anon"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "components",
+    "components/account",
+    "pages"
+   ],
+   "depende_de_modulos": [
+    "lib",
+    "lib/pg4"
+   ],
+   "pacotes_externos": []
+  },
+  {
+   "modulo": "components/media",
+   "arquivos": 2,
+   "testes": 2,
+   "linhas": 236,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 2,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [
+    "EXPERIMENTS_ENABLED"
+   ],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "components/feed",
+    "components/swipe",
+    "pages"
+   ],
+   "depende_de_modulos": [
+    "lib"
+   ],
+   "pacotes_externos": [
+    "lucide-react"
+   ]
+  },
+  {
+   "modulo": "components/product",
+   "arquivos": 6,
+   "testes": 4,
+   "linhas": 686,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 6,
+   "hooks_locais": [
+    "useBrandKit",
+    "useCustomerAuth",
+    "useDialogLayer"
+   ],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [
+    "attach_my_briefing_assets_to_quote",
+    "create_my_briefing_asset",
+    "delete_my_brand_kit",
+    "delete_my_briefing_asset",
+    "delete_my_mockup",
+    "list_my_brand_kits",
+    "list_my_briefing_assets",
+    "list_my_mockups",
+    "revoke_my_brand_kit_consent",
+    "save_my_brand_kit",
+    "save_my_mockup"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_PRODUCT_CATALOG_RESOURCE",
+    "VITE_PUBLIC_URL",
+    "VITE_SITE_DEPLOYMENT_ENV",
+    "VITE_SITE_PREVIEW_PROJECT_REF",
+    "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SITE_SUPABASE_URL",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [
+    "EXPERIMENTS_ENABLED"
+   ],
+   "papeis": [
+    "anon"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "components",
+    "pages"
+   ],
+   "depende_de_modulos": [
+    "components",
+    "context",
+    "lib",
+    "lib/mockup"
+   ],
+   "pacotes_externos": [
+    "lucide-react",
+    "react-router-dom"
+   ]
+  },
+  {
+   "modulo": "components/quiz",
+   "arquivos": 1,
+   "testes": 1,
+   "linhas": 198,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 1,
+   "hooks_locais": [
+    "useBrandKit"
+   ],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [
+    "attach_my_briefing_assets_to_quote",
+    "create_my_briefing_asset",
+    "delete_my_brand_kit",
+    "delete_my_briefing_asset",
+    "list_my_brand_kits",
+    "list_my_briefing_assets",
+    "revoke_my_brand_kit_consent",
+    "save_my_brand_kit"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_PUBLIC_URL",
+    "VITE_SITE_DEPLOYMENT_ENV",
+    "VITE_SITE_PREVIEW_PROJECT_REF",
+    "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SITE_SUPABASE_URL"
+   ],
+   "flags": [
+    "EXPERIMENTS_ENABLED"
+   ],
+   "papeis": [
+    "anon"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "pages"
+   ],
+   "depende_de_modulos": [
+    "context",
+    "lib",
+    "shared"
+   ],
+   "pacotes_externos": [
+    "lucide-react"
+   ]
+  },
+  {
+   "modulo": "components/social",
+   "arquivos": 1,
+   "testes": 0,
+   "linhas": 60,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 1,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "pages"
+   ],
+   "depende_de_modulos": [
+    "lib"
+   ],
+   "pacotes_externos": []
+  },
+  {
+   "modulo": "components/swipe",
+   "arquivos": 1,
+   "testes": 0,
+   "linhas": 67,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 1,
+   "hooks_locais": [
+    "useSwipeCard"
+   ],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [
+    "EXPERIMENTS_ENABLED"
+   ],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "pages"
+   ],
+   "depende_de_modulos": [
+    "components/gesture",
+    "components/media"
+   ],
+   "pacotes_externos": []
+  },
+  {
+   "modulo": "context",
+   "arquivos": 7,
+   "testes": 6,
+   "linhas": 745,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 3,
+   "hooks_locais": [
+    "useBrandKit",
+    "useCustomerAuth",
+    "useQuoteCart"
+   ],
+   "hooks_definidos": [
+    "useBrandKit",
+    "useCustomerAuth",
+    "useQuoteCart"
+   ],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [
+    "attach_my_briefing_assets_to_quote",
+    "claim_my_quote_requests",
+    "correct_my_data",
+    "correct_my_quote_phone",
+    "create_my_briefing_asset",
+    "delete_my_brand_kit",
+    "delete_my_briefing_asset",
+    "delete_my_data",
+    "delete_my_magazine",
+    "duplicate_my_magazine",
+    "export_my_data",
+    "get_my_data_access",
+    "get_my_quote_request",
+    "get_my_quote_requests",
+    "list_my_brand_kits",
+    "list_my_briefing_assets",
+    "list_my_magazines",
+    "request_my_quote_adjustment",
+    "revoke_my_brand_kit_consent",
+    "save_my_brand_kit",
+    "save_my_magazine",
+    "set_my_magazine_archived",
+    "withdraw_my_quote_contact_consent",
+    "withdraw_my_whatsapp_consent"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_CUSTOMER_ADJUSTMENTS_ENABLED",
+    "VITE_PERSISTENT_SHARED_SELECTIONS_ENABLED",
+    "VITE_PRODUCT_CATALOG_RESOURCE",
+    "VITE_PUBLIC_URL",
+    "VITE_QUOTE_DECISION_GROUPS_ENABLED",
+    "VITE_SITE_DEPLOYMENT_ENV",
+    "VITE_SITE_PREVIEW_PROJECT_REF",
+    "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SITE_SUPABASE_URL",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [
+    "CUSTOMER_ADJUSTMENTS_ENABLED",
+    "EXPERIMENTS_ENABLED",
+    "PERSISTENT_SHARED_SELECTIONS_ENABLED",
+    "QUOTE_DECISION_GROUPS_ENABLED"
+   ],
+   "papeis": [
+    "anon"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "components",
+    "components/account",
+    "components/approval",
+    "components/brand",
+    "components/feed",
+    "components/product",
+    "components/quiz",
+    "lib",
+    "pages"
+   ],
+   "depende_de_modulos": [
+    "lib"
+   ],
+   "pacotes_externos": [
+    "@supabase/supabase-js"
+   ]
+  },
+  {
+   "modulo": "lib",
+   "arquivos": 158,
+   "testes": 134,
+   "linhas": 17134,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [
+    "useAllCategories",
+    "useBackgroundInert",
+    "useBrandKit",
+    "useCatalog",
+    "useCatalogInfinite",
+    "useCatalogPageState",
+    "useCategories",
+    "useCustomerAuth",
+    "useDialogLayer",
+    "useInitialSuccessScroll",
+    "useIsMobileViewport",
+    "useOccasionFavorites",
+    "useOnlineStatus",
+    "useOverlayHistory",
+    "useProduct",
+    "useQuoteCart",
+    "useSlowLoadingNotice",
+    "useUnsavedExitGuard"
+   ],
+   "hooks_definidos": [
+    "useCatalogInfinite",
+    "useDialogLayer",
+    "useAllCategories",
+    "useCatalog",
+    "useCategories",
+    "useProduct",
+    "useMagazineItemTuning",
+    "useBackgroundInert",
+    "useCatalogPageState",
+    "useInitialSuccessScroll",
+    "useIsMobileViewport",
+    "useNearViewport",
+    "useOccasionFavorites",
+    "useOnlineStatus",
+    "useOverlayHistory",
+    "useSlowLoadingNotice",
+    "useUnsavedExitGuard"
+   ],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [
+    "attach_my_briefing_assets_to_quote",
+    "cancel_site_notification_backlog",
+    "claim_my_quote_requests",
+    "correct_my_data",
+    "correct_my_quote_phone",
+    "create_my_briefing_asset",
+    "delete_my_brand_kit",
+    "delete_my_briefing_asset",
+    "delete_my_data",
+    "delete_my_kit",
+    "delete_my_magazine",
+    "delete_my_mockup",
+    "delete_my_moment",
+    "delete_my_selection",
+    "duplicate_my_kit",
+    "duplicate_my_magazine",
+    "export_my_data",
+    "get_my_data_access",
+    "get_my_quote_request",
+    "get_my_quote_requests",
+    "get_site_notification_delivery_report",
+    "get_site_quote_request",
+    "list_my_brand_kits",
+    "list_my_briefing_assets",
+    "list_my_kits",
+    "list_my_magazines",
+    "list_my_mockups",
+    "list_my_moments",
+    "list_my_occasion_favorites",
+    "list_my_selections",
+    "list_site_contact_requests",
+    "list_site_quote_requests",
+    "lookup_site_notification_suppression",
+    "publish_site_quote_proposal",
+    "reply_site_quote_adjustment",
+    "reprocess_site_notification_deliveries",
+    "request_my_quote_adjustment",
+    "revoke_my_brand_kit_consent",
+    "save_my_brand_kit",
+    "save_my_kit",
+    "save_my_magazine",
+    "save_my_mockup",
+    "save_my_moment",
+    "save_my_selection",
+    "set_my_kit_archived",
+    "set_my_magazine_archived",
+    "set_my_occasion_favorite",
+    "set_my_selection_archived",
+    "update_site_contact_status",
+    "update_site_quote_status",
+    "withdraw_my_quote_contact_consent",
+    "withdraw_my_whatsapp_consent"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_CONTACT_EMAIL",
+    "VITE_CONTACT_REQUEST_ENDPOINT",
+    "VITE_CONTACT_WHATSAPP",
+    "VITE_CUSTOMER_ADJUSTMENTS_ENABLED",
+    "VITE_PERSISTENT_SHARED_SELECTIONS_ENABLED",
+    "VITE_PRODUCT_CATALOG_RESOURCE",
+    "VITE_PUBLIC_URL",
+    "VITE_QUOTE_DECISION_GROUPS_ENABLED",
+    "VITE_QUOTE_REQUEST_ENDPOINT",
+    "VITE_SITE_DEPLOYMENT_ENV",
+    "VITE_SITE_PREVIEW_PROJECT_REF",
+    "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SITE_SUPABASE_URL",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [
+    "CUSTOMER_ADJUSTMENTS_ENABLED",
+    "EXPERIMENTS_ENABLED",
+    "FEATURE_FLAG_VALUES",
+    "PERSISTENT_SHARED_SELECTIONS_ENABLED",
+    "QUOTE_DECISION_GROUPS_ENABLED"
+   ],
+   "papeis": [
+    "anon",
+    "papel"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": [
+     "attach_my_briefing_assets_to_quote",
+     "cancel_site_notification_backlog",
+     "claim_my_quote_requests",
+     "correct_my_data",
+     "correct_my_quote_phone",
+     "create_my_briefing_asset",
+     "delete_my_brand_kit",
+     "delete_my_briefing_asset",
+     "delete_my_data",
+     "delete_my_kit",
+     "delete_my_magazine",
+     "delete_my_mockup",
+     "delete_my_moment",
+     "delete_my_selection",
+     "duplicate_my_kit",
+     "duplicate_my_magazine",
+     "export_my_data",
+     "get_my_data_access",
+     "get_my_quote_request",
+     "get_my_quote_requests",
+     "get_site_notification_delivery_report",
+     "get_site_quote_request",
+     "list_my_brand_kits",
+     "list_my_briefing_assets",
+     "list_my_kits",
+     "list_my_magazines",
+     "list_my_mockups",
+     "list_my_moments",
+     "list_my_occasion_favorites",
+     "list_my_selections",
+     "list_site_contact_requests",
+     "list_site_quote_requests",
+     "lookup_site_notification_suppression",
+     "publish_site_quote_proposal",
+     "reply_site_quote_adjustment",
+     "reprocess_site_notification_deliveries",
+     "request_my_quote_adjustment",
+     "revoke_my_brand_kit_consent",
+     "save_my_brand_kit",
+     "save_my_kit",
+     "save_my_magazine",
+     "save_my_mockup",
+     "save_my_moment",
+     "save_my_selection",
+     "set_my_kit_archived",
+     "set_my_magazine_archived",
+     "set_my_occasion_favorite",
+     "set_my_selection_archived",
+     "update_site_contact_status",
+     "update_site_quote_status",
+     "withdraw_my_quote_contact_consent",
+     "withdraw_my_whatsapp_consent"
+    ]
+   },
+   "importado_por_outros_modulos": [
+    "components",
+    "components/account",
+    "components/approval",
+    "components/brand",
+    "components/contact",
+    "components/feed",
+    "components/magazine",
+    "components/media",
+    "components/product",
+    "components/quiz",
+    "components/social",
+    "context",
+    "lib/mockup",
+    "lib/pg4",
+    "pages"
+   ],
+   "depende_de_modulos": [
+    "components/feed",
+    "context",
+    "lib/image",
+    "lib/mockup",
+    "lib/pg4",
+    "pages",
+    "shared"
+   ],
+   "pacotes_externos": [
+    "@supabase/supabase-js",
+    "@vercel/analytics",
+    "qrcode",
+    "react-router-dom"
+   ]
+  },
+  {
+   "modulo": "lib/auth",
+   "arquivos": 1,
+   "testes": 1,
+   "linhas": 53,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "pages"
+   ],
+   "depende_de_modulos": [],
+   "pacotes_externos": []
+  },
+  {
+   "modulo": "lib/image",
+   "arquivos": 2,
+   "testes": 2,
+   "linhas": 251,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "components/brand",
+    "lib"
+   ],
+   "depende_de_modulos": [],
+   "pacotes_externos": []
+  },
+  {
+   "modulo": "lib/mockup",
+   "arquivos": 3,
+   "testes": 3,
+   "linhas": 198,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [
+    "EXPERIMENTS_ENABLED"
+   ],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "components/product",
+    "lib"
+   ],
+   "depende_de_modulos": [
+    "lib"
+   ],
+   "pacotes_externos": []
+  },
+  {
+   "modulo": "lib/pg4",
+   "arquivos": 3,
+   "testes": 0,
+   "linhas": 158,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [
+    "delete_my_magazine",
+    "duplicate_my_magazine",
+    "list_my_magazines",
+    "save_my_magazine",
+    "set_my_magazine_archived"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_PUBLIC_URL",
+    "VITE_SITE_DEPLOYMENT_ENV",
+    "VITE_SITE_PREVIEW_PROJECT_REF",
+    "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [
+    "anon"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "components/magazine",
+    "lib",
+    "pages"
+   ],
+   "depende_de_modulos": [
+    "lib"
+   ],
+   "pacotes_externos": []
+  },
+  {
+   "modulo": "pages",
+   "arquivos": 36,
+   "testes": 36,
+   "linhas": 9719,
+   "itens_menu": [
+    "Catálogos",
+    "Como funciona",
+    "Contato",
+    "Datas comemorativas",
+    "Ideias",
+    "Me dá uma ideia",
+    "Modo escolha",
+    "Montar kit",
+    "Novidades",
+    "Produtos",
+    "Tendências"
+   ],
+   "telas": [
+    "/",
+    "/*",
+    "/admin/contatos",
+    "/admin/orcamentos",
+    "/aprovar/:token",
+    "/aprovar/:token/imprimir",
+    "/auth/confirm",
+    "/campanha/:token",
+    "/catalogo",
+    "/catalogos",
+    "/contato",
+    "/datas-comemorativas",
+    "/definir-senha",
+    "/duelo",
+    "/entrar",
+    "/escolher",
+    "/estudio",
+    "/feed",
+    "/ideia",
+    "/ideias",
+    "/ideias/:topic",
+    "/mapa-do-site",
+    "/minha-conta",
+    "/minha-conta/orcamentos/:id",
+    "/montar-kit",
+    "/orcamento",
+    "/orcamento/enviado/:protocol",
+    "/presente/:token",
+    "/privacidade",
+    "/produto/:identifier",
+    "/quiz",
+    "/revista/:token",
+    "/revista/:token/imprimir",
+    "/selecoes/compartilhada",
+    "/sobre",
+    "/tendencias"
+   ],
+   "rotas_http": [],
+   "componentes": 36,
+   "hooks_locais": [
+    "useAllCategories",
+    "useBackgroundInert",
+    "useBrandKit",
+    "useCatalog",
+    "useCatalogInfinite",
+    "useCatalogPageState",
+    "useCategories",
+    "useCustomerAuth",
+    "useDialogLayer",
+    "useFeedPosition",
+    "useFeedSource",
+    "useInitialSuccessScroll",
+    "useIsMobileViewport",
+    "useMagazineItemTuning",
+    "useOccasionFavorites",
+    "useOverlayHistory",
+    "useProduct",
+    "useQuoteCart",
+    "useSlowLoadingNotice",
+    "useSwipeCard",
+    "useUnsavedExitGuard"
+   ],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [
+    "attach_my_briefing_assets_to_quote",
+    "cancel_site_notification_backlog",
+    "claim_my_quote_requests",
+    "correct_my_data",
+    "correct_my_quote_phone",
+    "create_my_briefing_asset",
+    "delete_my_brand_kit",
+    "delete_my_briefing_asset",
+    "delete_my_data",
+    "delete_my_kit",
+    "delete_my_magazine",
+    "delete_my_mockup",
+    "delete_my_moment",
+    "delete_my_selection",
+    "duplicate_my_kit",
+    "duplicate_my_magazine",
+    "export_my_data",
+    "get_my_data_access",
+    "get_my_quote_request",
+    "get_my_quote_requests",
+    "get_site_notification_delivery_report",
+    "get_site_quote_request",
+    "list_my_brand_kits",
+    "list_my_briefing_assets",
+    "list_my_kits",
+    "list_my_magazines",
+    "list_my_mockups",
+    "list_my_moments",
+    "list_my_occasion_favorites",
+    "list_my_selections",
+    "list_site_contact_requests",
+    "list_site_quote_requests",
+    "lookup_site_notification_suppression",
+    "publish_site_quote_proposal",
+    "reply_site_quote_adjustment",
+    "reprocess_site_notification_deliveries",
+    "request_my_quote_adjustment",
+    "revoke_my_brand_kit_consent",
+    "save_my_brand_kit",
+    "save_my_kit",
+    "save_my_magazine",
+    "save_my_mockup",
+    "save_my_moment",
+    "save_my_selection",
+    "set_my_kit_archived",
+    "set_my_magazine_archived",
+    "set_my_occasion_favorite",
+    "set_my_selection_archived",
+    "update_site_contact_status",
+    "update_site_quote_status",
+    "withdraw_my_quote_contact_consent",
+    "withdraw_my_whatsapp_consent"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_CONTACT_EMAIL",
+    "VITE_CONTACT_REQUEST_ENDPOINT",
+    "VITE_CONTACT_WHATSAPP",
+    "VITE_CUSTOMER_ADJUSTMENTS_ENABLED",
+    "VITE_PERSISTENT_SHARED_SELECTIONS_ENABLED",
+    "VITE_PRODUCT_CATALOG_RESOURCE",
+    "VITE_PUBLIC_URL",
+    "VITE_QUOTE_DECISION_GROUPS_ENABLED",
+    "VITE_QUOTE_REQUEST_ENDPOINT",
+    "VITE_SITE_DEPLOYMENT_ENV",
+    "VITE_SITE_PREVIEW_PROJECT_REF",
+    "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SITE_SUPABASE_URL",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [
+    "CUSTOMER_ADJUSTMENTS_ENABLED",
+    "EXPERIMENTS_ENABLED",
+    "FEATURE_FLAG_VALUES",
+    "PERSISTENT_SHARED_SELECTIONS_ENABLED",
+    "QUOTE_DECISION_GROUPS_ENABLED"
+   ],
+   "papeis": [
+    "anon",
+    "papel"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "components",
+    "lib"
+   ],
+   "depende_de_modulos": [
+    "api/_lib",
+    "components",
+    "components/account",
+    "components/approval",
+    "components/brand",
+    "components/contact",
+    "components/feed",
+    "components/gesture",
+    "components/ideas",
+    "components/kit",
+    "components/magazine",
+    "components/media",
+    "components/product",
+    "components/quiz",
+    "components/social",
+    "components/swipe",
+    "context",
+    "lib",
+    "lib/auth",
+    "lib/pg4",
+    "shared"
+   ],
+   "pacotes_externos": [
+    "lucide-react",
+    "react-router-dom"
+   ]
+  },
+  {
+   "modulo": "shared",
+   "arquivos": 32,
+   "testes": 9,
+   "linhas": 4372,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [
+    "anon"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "api",
+    "api/_lib",
+    "components",
+    "components/feed",
+    "components/ideas",
+    "components/quiz",
+    "lib",
+    "pages"
+   ],
+   "depende_de_modulos": [],
+   "pacotes_externos": []
+  },
+  {
+   "modulo": "test",
+   "arquivos": 0,
+   "testes": 1,
+   "linhas": 0,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [],
+   "depende_de_modulos": [],
+   "pacotes_externos": []
+  }
+ ]
+}
