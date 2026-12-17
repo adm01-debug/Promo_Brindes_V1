@@ -28,7 +28,7 @@ export function SectorDemand({ sector, heading }: SectorDemandProps) {
     }
     const controller = new AbortController();
     let active = true;
-    loadSectorDemand(setor, controller.signal).then((result) => {
+    void loadSectorDemand(setor, controller.signal).then((result) => {
       if (active) setData(result);
     });
     return () => {

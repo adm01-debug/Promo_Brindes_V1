@@ -268,11 +268,29 @@ porque encurtar para 14 mudaria o badge do catalogo inteiro; o bloco novo usa a
 janela da semana (`WEEK_NOVELTY_DAYS = 7`) e some quando nao ha peca nova.
 ### Z-288 · Prova social agregada: pedido de view (ZD-09)
 Origem: V4 `trends_*`, `market-intelligence-insights` · Toca: `docs/decisoes/` · Depende: ZD-09 · Gate: G
-- [ ] `v_site_demand_by_sector` (setor CNAE agregado, categoria, contagem de pedidos nos últimos 90 dias, mínimo 5 pedidos por linha; sem cliente); sem a view, Z-289 fica `bloqueada`
+- [x] `v_site_demand_by_sector` (setor CNAE agregado, categoria, contagem de pedidos nos últimos 90 dias, mínimo 5 pedidos por linha; sem cliente); sem a view, Z-289 fica `bloqueada`
+
+Nota de entrega (17/12/2026, `claude/feat-z248-meus-kits-261216-1300`): a view
+nasceu em `site-supabase/supabase/migrations/20261217120000_add_v_site_demand_by_sector.sql`
+(`security_invoker`, acento removido, piso de 5, `revoke all`/`grant select`), porque
+setor e pedido moram no banco do site e não no BD Gold — registrado em
+`docs/decisoes/2026-12-17-zd-09-view-prova-social.md`. pgTAP em
+`site-supabase/supabase/tests/database/demand_by_sector.test.sql` (rodado com
+`supabase test db`: 10/10). O setor passou a ser gravado em `request_metadata.sector`
+por `api/_lib/siteDatabase.ts`; sem isso a view ficaria vazia para sempre.
 
 ### Z-289 · "Empresas do seu setor pedem…"
 Toca: `src/components/social/SectorDemand.tsx`, `ProductPage.tsx`, `IdeaPage.tsx` · Depende: Z-288, Z-251 (setor) · Gate: C, T
-- [ ] Só com setor informado pela pessoa; frase "empresas de <setor> pediram mais <categoria> nos últimos 90 dias (fonte: pedidos da Promo)"; nunca nome de cliente; `claims:check`
+- [x] Só com setor informado pela pessoa; frase "empresas de <setor> pediram mais <categoria> nos últimos 90 dias (fonte: pedidos da Promo)"; nunca nome de cliente; `claims:check`
+
+Nota de entrega (17/12/2026, `claude/feat-z248-meus-kits-261216-1300`): campo
+opcional "Setor da sua empresa" em `IdeaAiPage` (guardado só no aparelho,
+`src/lib/sectorMemory.ts`), `api/sector-demand.ts` com allowlist de origem e 503 sem
+detalhe, `src/lib/sectorDemand.ts` (sem setor não chama a rede) e
+`src/components/social/SectorDemand.tsx` montado na ideia e na ficha do produto —
+para quem nunca informou setor, nada aparece. Testes: 15 em
+`tests/api/sectorDemand.test.ts`, `src/lib/sectorDemand.test.ts` e
+`src/lib/sectorMemory.test.ts`.
 
 ### Z-290 · Página do presente (QR no kit)
 Toca: `api/present-page.ts`, `src/pages/PresentPage.tsx` (`/presente/:token`), `api/og-card.ts` (tipo `presente`), `src/components/kit/PresentQr.tsx` (QR gerado com `qrcode` para imprimir na caixa) · Depende: Z-174, Z-029 · Gate: C, T
@@ -289,7 +307,15 @@ Origem: V4 `semantic-search/index.ts` (expansão + fallback), `product-visual-se
 
 ### Z-292 · Ligar `VITE_TRENDS_FEED` e relatório do bloco K
 Depende: Z-283, Z-287 · Gate: C
-- [ ] Flag em Production (variável + redeploy); 7 dias de `trend_view`/`trend_save`; visitas vindas de Reels/TikTok contadas pelo evento `share_landing` (`origem: 'reels'|'tiktok'`), não pelo painel de UTM
+- [~] Flag em Production (variável + redeploy); 7 dias de `trend_view`/`trend_save`; visitas vindas de Reels/TikTok contadas pelo evento `share_landing` (`origem: 'reels'|'tiktok'`), não pelo painel de UTM
+
+Estado (17/12/2026, `claude/feat-z248-meus-kits-261216-1300`): o lado do código está
+pronto e verificado — a flag `trendsFeed` (`VITE_TRENDS_FEED`) liga o item `tendencia`
+no feed (`src/components/feed/useFeedSource.ts:130`), `trend_view`/`trend_save` são
+emitidos pela `/tendencias` (`src/pages/TrendsPage.tsx:53,133`) e `?o=reels`/`?o=tiktok`
+já entram em `share_landing` (`src/lib/shareLanding.ts:9`). Faltam as duas atividades que
+só existem depois do deploy: ligar `VITE_TRENDS_FEED=on` no projeto de Production da
+Vercel (redeploy) e esperar os 7 dias de coleta antes do relatório.
 
 ## Bloco L — Verificação final e encerramento (Z-293..Z-300)
 

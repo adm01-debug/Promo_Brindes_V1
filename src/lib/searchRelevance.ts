@@ -1,4 +1,6 @@
 import { buildCatalogSearchGroups, normalizeSearchText } from './search';
+import type { SearchIntentPlan } from '../../shared/searchIntent';
+import { isSearchIntentNumber, isSearchLexiconTerm, stripSearchIntentFillers } from '../../shared/searchLexicon';
 
 export interface SearchRelevanceJudgment {
   id: string;
@@ -53,6 +55,19 @@ export const searchRelevanceJudgments: SearchRelevanceJudgment[] = [
   { id: 'preco-02', query: 'squeezes baratos', expectedConcepts: ['squeeze'], forbiddenConcepts: ['baratos'], rationale: 'Adjetivo de preço no plural também é descartado.' },
   { id: 'bebida-03', query: 'garrafas recicladas', expectedConcepts: ['garrafa'], rationale: 'Objeto deve ser recuperado mesmo acompanhado de atributo ambiental.' },
 ];
+
+/**
+ * Z-291: só a parte da frase que o dicionário não explicou pede IA. Devolve os
+ * grupos do dicionário e as palavras sobrando, ignorando o que não é produto
+ * (número, preço, verbo de pedido) — sem sobra, a IA nem é chamada.
+ */
+export function searchIntentPlan(query: string): SearchIntentPlan {
+  const groups = buildCatalogSearchGroups(query);
+  const covered = new Set(groups.flat().map(normalizeSearchText));
+  const unknown = stripSearchIntentFillers(normalizeSearchText(query).split(' ').filter(Boolean))
+    .filter((token) => !covered.has(token) && !isSearchIntentNumber(token) && !isSearchLexiconTerm(token));
+  return { groups, unknown: [...new Set(unknown)] };
+}
 
 export function evaluateSearchRelevance(judgments = searchRelevanceJudgments) {
   const results = judgments.map((judgment) => {
