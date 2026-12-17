@@ -45,6 +45,10 @@ describe('HTML inicial das páginas estáticas', () => {
     vi.stubEnv('VITE_PUBLIC_URL', 'https://promo-brindes-v1.vercel.app');
     vi.stubEnv('CAMPAIGN_SHARE_SECRET', 'segredo-de-teste-da-campanha');
   });
+  // Z-093: o token vale 30 dias e um caso abaixo adianta o relogio 12 horas;
+  // sem restaurar a hora real aqui, qualquer caso seguinte assina no passado e
+  // a assinatura cai por idade, nao por adulteracao (o teste falhava sozinho
+  // em uma execucao a cada duas, conforme a hora do runner).
   afterEach(() => { vi.useRealTimers(); vi.unstubAllEnvs(); vi.unstubAllGlobals(); });
 
   it('Z-022: a home serve os itens do feed no HTML e publica ItemList', async () => {
