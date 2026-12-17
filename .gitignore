@@ -46,5 +46,10 @@ graphify-local-out/
 /.cache/
 api/_lib/content.generated.json
 
+# Z-285: video vertical e derivado de `scripts/social-cards.json` (mesmo texto e
+# paleta do cartao estatico). 12 MB de binario regeneravel nao pertencem ao repo:
+# `npm run assets:social-video` recria os 43 arquivos em algumas minutos.
+public/videos/social/
+
 # impeccable: cache local do revisor de design, nao versionado
 .impeccable/

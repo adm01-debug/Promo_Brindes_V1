@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-17 07:03 UTC · HEAD em `fd2c6762` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-17 07:23 UTC · HEAD em `cc10a75a` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -14,8 +14,8 @@ anexos 11 e 12 da auditoria de 20/11 congelaram um placar de 29/11.
 |---|---:|---:|---:|
 | Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 190 | 0 |
 | Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 200 | 0 |
-| Plano Z — `docs/plano-z/` | 300 | 164 | 136 |
-| **Total** | **690** | **554** | **136** |
+| Plano Z — `docs/plano-z/` | 300 | 165 | 135 |
+| **Total** | **690** | **555** | **135** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -490,7 +490,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-089` | `QuizPage` mobile, uma pergunta por tela | `scripts/check-performance-budget.mjs:84`<br>`shared/pageMeta.ts:44`<br>`src/lib/storageKeys.ts:53` |
 | `Z-090` | Resultado do quiz: a cara da campanha | `scripts/check-performance-budget.mjs:84`<br>`shared/campaignToken.ts:19`<br>`shared/pageMeta.ts:44` |
 | `Z-091` | Resultado segue para catálogo, kit e briefing (sem repetir) | `src/pages/QuizPage.tsx:148` |
-| `Z-092` | Capa social do resultado da campanha | `api/_lib/campaignShareSecret.ts:2`<br>`api/campaign-token.ts:12`<br>`scripts/generate-social-cards.mjs:80` |
+| `Z-092` | Capa social do resultado da campanha | `api/_lib/campaignShareSecret.ts:2`<br>`api/campaign-token.ts:12`<br>`scripts/generate-social-cards.mjs:32` |
 | `Z-093` | Página pública do resultado (`/campanha/:token`) | `api/_lib/campaignShareSecret.ts:2`<br>`api/campaign-token.ts:8`<br>`api/site-page.ts:177` |
 | `Z-094` | Compartilhar no WhatsApp e no time | `e2e/swipe.mobile.spec.ts:5`<br>`src/lib/analytics.test.ts:262`<br>`src/lib/analytics.ts:170` |
 | `Z-095` | Nome da pessoa em pontos escolhidos | `src/components/QuoteDrawer.tsx:40`<br>`src/pages/KitBuilderPage.test.tsx:291`<br>`src/pages/KitBuilderPage.test.tsx:300` |
@@ -545,7 +545,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-209` | PDF da aprovação | `src/pages/ApprovalPrintPage.test.tsx:71`<br>`src/pages/ApprovalPrintPage.tsx:41` |
 | `Z-210` | Motivos e índice de uso na aprovação | `src/lib/approvalUsage.test.ts:11`<br>`src/lib/approvalUsage.test.ts:38`<br>`src/lib/approvalUsage.ts:2` |
 | `Z-211` | Prazo honesto na aprovação | `src/lib/approvalLeadTime.test.ts:4`<br>`src/lib/approvalLeadTime.ts:2`<br>`src/pages/ApprovalPage.tsx:49` |
-| `Z-212` | OG da página de aprovação | `api/site-page.ts:235`<br>`scripts/generate-social-cards.mjs:94`<br>`shared/socialImages.ts:51` |
+| `Z-212` | OG da página de aprovação | `api/site-page.ts:235`<br>`scripts/generate-social-cards.mjs:46`<br>`shared/socialImages.ts:51` |
 | `Z-213` | "Aprovo" v1: sem persistência (respeita D17) | `src/components/approval/ApproveActions.test.tsx:38`<br>`src/components/approval/ApproveActions.tsx:2`<br>`src/lib/approvalMark.test.ts:9` |
 | `Z-214` | "Pedir orçamento oficial" para quem recebe o link | `scripts/validate-voice.mjs:8`<br>`scripts/validate-voice.mjs:10`<br>`src/components/approval/ApproveActions.test.tsx:60` |
 | `Z-219` | Conversa com contexto: mensagem pré-preenchida (CA088) | `scripts/check-performance-budget.mjs:140`<br>`scripts/check-performance-budget.mjs:148`<br>`src/components/QuoteDrawer.test.tsx:147` |
@@ -589,8 +589,9 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-275` | Custo e teto | `api/_lib/aiProvider.ts:56`<br>`api/ideas.ts:10`<br>`api/ideas.ts:40` |
 | `Z-277` | e2e e testes adversários | `e2e/ideas.mobile.spec.ts:4`<br>`tests/api/ideas.adversarial.test.ts:2` |
 | `Z-281` | Esquema e verificador dos cartões de tendência | `scripts/check-performance-budget.mjs:570`<br>`scripts/check-performance-budget.mjs:751`<br>`scripts/validate-product-content.mjs:231` |
-| `Z-282` | Lote inicial: 12 cartões | `scripts/check-performance-budget.mjs:114` |
+| `Z-282` | Lote inicial: 12 cartões | `scripts/check-performance-budget.mjs:114`<br>`scripts/generate-social-video.mjs:47` |
 | `Z-283` | Item tendência no feed e página `/tendencias` | `scripts/check-performance-budget.mjs:77`<br>`scripts/check-performance-budget.mjs:83`<br>`shared/pageMeta.ts:49` |
+| `Z-285` | Exportar cartão como vídeo vertical para Reels/TikTok | `scripts/generate-social-cards.mjs:21`<br>`scripts/generate-social-video.mjs:1` |
 | `Z-287` | Novidades: "chegou esta semana" | `scripts/check-performance-budget.mjs:168`<br>`src/components/feed/feedItems.ts:62`<br>`src/components/feed/renderers/NoveltyFeedItem.tsx:7` |
 | `Z-288` | Prova social agregada: pedido de view (ZD-09) | `api/_lib/siteDatabase.ts:262`<br>`api/sector-demand.ts:4`<br>`site-supabase/supabase/migrations/20261217120000_add_v_site_demand_by_sector.sql:1` |
 | `Z-289` | "Empresas do seu setor pedem…" | `api/_lib/siteDatabase.ts:262`<br>`api/sector-demand.ts:2`<br>`site-supabase/supabase/migrations/20261217120000_add_v_site_demand_by_sector.sql:44` |

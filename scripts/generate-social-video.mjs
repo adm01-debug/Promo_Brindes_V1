@@ -14,6 +14,7 @@
 //
 // Uso: npm run assets:social-video            (todos os cartoes de colecao e data)
 //      npm run assets:social-video -- colecao-onboarding-com-cultura
+/* global MediaRecorder, Image, document */
 import { mkdir, readFile, stat, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';

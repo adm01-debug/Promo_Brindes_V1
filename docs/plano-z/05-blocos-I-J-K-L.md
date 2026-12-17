@@ -249,9 +249,18 @@ Toca: `docs/conteudo/ROTINA_TENDENCIAS.md` · Depende: Z-282 · Gate: T
 - [ ] Relatório mensal de conteúdo órfão (`npm run content:orphans`): SKU fora da view, foto trocada (hash diferente de `midia.fotoHash`), link morto; sai como issue com rótulo `conteudo` (Q18)
 
 ### Z-285 · Exportar cartão como vídeo vertical para Reels/TikTok
-Origem: `scripts/generate-social-cards.mjs` (já gera imagens sociais) · Toca: `scripts/generate-social-video.mjs` (ffmpeg: imagem + texto + 6 s, 1080×1920) · Depende: Z-282, Z-143 · Gate: C
-- [ ] Um comando gera o MP4 do cartão; postagem é manual (sem API de rede social)
-- [ ] Só mídia própria da Promo (K08)
+Origem: `scripts/generate-social-cards.mjs` (já gera imagens sociais) · Toca: `scripts/generate-social-video.mjs` (imagem + texto + 6 s, 1080×1920) · Depende: Z-282, Z-143 · Gate: C
+- [x] Um comando gera o vídeo do cartão; postagem é manual (sem API de rede social)
+- [x] Só mídia própria da Promo (K08)
+
+> **Decisão de execução**: o plano previa `ffmpeg`, que não existe no ambiente do repositório.
+> O vídeo é montado no Chromium que o Playwright já usa: cada quadro sai de `page.screenshot()`
+> com a animação parada no instante pedido e os quadros entram num canvas gravado por
+> `MediaRecorder` — zero dependência nova, `npm ci` basta. Saída em WebM/VP9 (o Chromium não
+> entrega H.264 pelo `MediaRecorder`); Reels, TikTok, Shorts e YouTube aceitam WebM no upload.
+> Texto e paleta vêm de `scripts/social-cards.json`, que o cartão estático também lê, para capa
+> e vídeo não divergirem. Verificado: 43 arquivos, 6,006 s, 1080×1920, quadros distintos entre
+> si (1,58% dos pixels mudam do início ao fim).
 
 ### Z-286 · Série "esse brinde vai pra gaveta?"
 Toca: `docs/conteudo/SERIE_GAVETA.md`, `scripts/generate-social-video.mjs` (modo "índice") · Depende: Z-121, Z-285 · Gate: T
