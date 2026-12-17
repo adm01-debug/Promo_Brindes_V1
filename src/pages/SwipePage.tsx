@@ -16,7 +16,7 @@ import { SWIPE_MIN_CARDS, buildSwipeDeck, cardWhy } from '../lib/swipeDeck';
 import { swipeStyle } from '../lib/swipeStyle';
 import { STORAGE_KEYS } from '../lib/storageKeys';
 import { campaignBriefLabels } from '../lib/campaignBrief';
-import { cleanCampaignName } from '../lib/campaignResult';
+import { CAMPAIGN_NAME_LIMIT, cleanCampaignName } from '../lib/campaignResult';
 import { withShareOrigin } from '../lib/shareLanding';
 import { publicSiteOrigin } from '../lib/siteOrigin';
 import type { CatalogProduct } from '../types';
@@ -27,8 +27,6 @@ import './swipe.css';
 export const SWIPE_STYLE_AFTER = 8;
 const PROGRESS_KEY = STORAGE_KEYS.swipeProgress.name;
 const CAMPAIGN_LINK_KEY = STORAGE_KEYS.swipeCampaign.name;
-/** Z-093: o nome do link tem o mesmo limite do cartao social. */
-const CAMPAIGN_NAME_LIMIT = 40;
 const CURADOS_QUERY: CatalogQuery = { profile: 'all', skus: CURADOS_SKUS, pageSize: 40 };
 
 interface SwipeDecision {
