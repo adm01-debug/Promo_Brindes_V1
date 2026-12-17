@@ -18,6 +18,7 @@ import { BackLink } from '../components/BackLink';
 import { randomUuid } from '../lib/browserCompat';
 import { navLabelFor } from '../lib/navigation';
 import { loadKnownIdentity } from '../lib/journeyIdentityStore';
+import './kit-builder.css';
 import { kitDraftFromState, loadKitDraft, saveKitDraft } from '../lib/kitDraft';
 import { readMagazineModel } from '../lib/magazineModelPreference';
 import { createPersistentSharedSelection, MAX_SHARED_SELECTION_ITEMS } from '../lib/sharedSelection';
