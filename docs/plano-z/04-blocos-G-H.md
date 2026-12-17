@@ -61,7 +61,7 @@ Toca: `e2e/kit.mobile.spec.ts` · Depende: Z-174..Z-176 · Gate: C
 
 ### Z-183 · Verificador cobre o kit
 Depende: Z-171, Z-178 · Gate: T
-- [ ] `persuasion:check` sobre `src/components/kit/**` e `src/lib/pg4/kit/**`
+- [x] `persuasion:check` sobre `src/components/kit/**` e `src/lib/pg4/kit/**` — *entrega: a varredura ja cobre `src/` inteiro; novo caso em `tests/validate-persuasion-limits.node.mjs` ("componentes do kit entram na varredura (Z-183)") firma `kit/BoxOpening.tsx` e `kit/PresentQr.tsx`. `src/lib/pg4/kit/` nao existe (o kit nasceu direto no site), entao nao ha alvo a declarar.*
 
 ### Z-184 · Teste com os 5 analistas: kit
 Depende: Z-182 · Gate: T
@@ -278,7 +278,7 @@ Origem: `CommemorativeDatesPage.tsx`, `commemorativeDates.ts`, `customer_occasio
 Toca: `src/lib/ics.ts`, `CommemorativeDatesPage.tsx` · Depende: Z-225, Z-158 · Gate: C
 - [x] "Adicionar ao calendário" gera `.ics` com a data de pedir (prazo honesto) e a data do gesto; "me lembrar no WhatsApp" abre mensagem para si mesmo com as datas; nenhum envio automático sem conta
 - **Feito (17/12/2026):** `.ics` em `src/lib/ics.ts` (VTIMEZONE de São Paulo, dia inteiro) usado por `RelationshipMoments.tsx`; "Me lembrar no WhatsApp" em `src/lib/momentReminder.ts` abre `wa.me` com os próximos 5 momentos, dispara `calendar_whatsapp` e não envia nada sozinho.
-- [ ] `.ics` com `TZID=America/Sao_Paulo` explícito e `VTIMEZONE`; teste abre no Google Agenda e no Outlook (Q08)
+- [x] `.ics` com `TZID=America/Sao_Paulo` explícito e `VTIMEZONE`; teste abre no Google Agenda e no Outlook (Q08) — *entrega: `src/lib/ics.ts` ganhou dobramento RFC 5545 (75 octetos, corte em fronteira de caractere UTF-8) — linha longa era o que fazia o Outlook descartar `SUMMARY`/`DESCRIPTION`. `src/lib/ics.test.ts` confere octetos por linha, CRLF, `VTIMEZONE` de Sao Paulo, `DTSTART;VALUE=DATE` com `DTEND` exclusivo, `DTSTART;TZID` no evento com hora, escape de texto e nome de arquivo: 5/5.*
 
 ### Z-227 · Datas comemorativas: mesma fonte do V4
 Origem: V4 `supabase/functions/commemorative-dates/index.ts` (fonte dos dados) · Toca: `content/datas/<ano>.json`, `commemorativeDates.ts` · Depende: ZD-09 · Gate: C
@@ -304,7 +304,7 @@ Depende: Z-230 · Gate: C
 
 ### Z-232 · Verificador cobre o bloco
 Depende: Z-206..Z-226 · Gate: T
-- [ ] `persuasion:check` sobre `src/components/approval/**`, `contact/**`, `whatsappContact.ts`
+- [x] `persuasion:check` sobre `src/components/approval/**`, `contact/**`, `whatsappContact.ts` — *entrega: novo caso em `tests/validate-persuasion-limits.node.mjs` ("aprovacao e contato entram na varredura (Z-232)") firma `approval/ApproveActions.tsx`, `contact/WhoAnswers.tsx` e `lib/whatsappContact.ts`; `test:persuasion` 32/32.*
 
 ### Z-233 · Teste com os 5 analistas: conversa
 Depende: Z-230 · Gate: T

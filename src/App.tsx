@@ -229,7 +229,6 @@ export default function App() {
                     {/* Z-206: o token da aprovacao e o mesmo da selecao compartilhada. */}
                     <Route path="/aprovar/:token" element={<ApprovalPage />} />
                     <Route path="/aprovar/:token/imprimir" element={<ApprovalPrintPage />} />
-                    <Route path="/aprovar/:token" element={<ApprovalPage />} />
                     <Route path="/revista/:token" element={<MagazinePage />} />
                     <Route path="/revista/:token/imprimir" element={<MagazinePrintPage />} />
                     {/* Z-290: pagina do presente aberta pelo QR do kit. */}

@@ -165,6 +165,14 @@ describe('página não encontrada separada de rota não listada (N-196)', () => 
     expect(redactAnalyticsPathname('/admin/orcamentos/')).toBe('/rota-nao-listada');
   });
 
+  it('nenhuma rota aparece duas vezes no App.tsx', () => {
+    // Rota repetida e residuo de merge: o React Router fica com a primeira e a
+    // segunda vira codigo morto. Silencioso, por isso o guard fica aqui.
+    const paths = [...appSource.matchAll(/<Route path="([^"]+)"/g)].map((match) => match[1] ?? '');
+    const repetidas = paths.filter((path, index) => paths.indexOf(path) !== index);
+    expect(repetidas).toEqual([]);
+  });
+
   it('toda rota declarada no App.tsx é reconhecida, nunca vira 404', () => {
     const paths = [...appSource.matchAll(/<Route path="([^"]+)"/g)].map((match) => match[1] ?? '').filter((path) => path && path !== '*');
     expect(paths.length).toBeGreaterThan(10);
