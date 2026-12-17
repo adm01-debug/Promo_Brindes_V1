@@ -30,12 +30,12 @@ Gerado automaticamente de hora em hora (minuto 7) pelo workflow `contexto` (job 
 | extensões | 5 |
 | cron jobs | 0 |
 | filas pgmq | 0 |
-| migrations | 110 |
+| migrations | 111 |
 | buckets | 2 |
 | edge functions | n/d |
 | webhooks | 0 |
 | lints ALTA | 0 |
-| lints total | 6 |
+| lints total | 5 |
 
 ## Estado das fontes do mapa de referências
 

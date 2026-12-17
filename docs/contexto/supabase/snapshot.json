@@ -9021,13 +9021,13 @@
           "triggers": [],
           "views": []
         },
-        "comment": "Contador de aberturas do link da revista: total (open_count), ultima abertura (last_open_at) e aberturas por dia em open_days (America/Sao_Paulo), para a linha de base de 7 dias.",
+        "comment": "Incrementa open_count e grava last_open_at na revista via selection_token. So service_role/site_api (api/_lib/sharedSelections.ts); anon e authenticated nao chamam (issue #703).",
         "config": [
           "search_path=\"\""
         ],
         "definition": null,
         "definition_sha": "940a8a795a83d3a2",
-        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -15434,12 +15434,6 @@
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "storage.objects.customer_briefing_assets_insert_own",
         "severity": "BAIXA"
-      },
-      {
-        "code": "rpc_anon_executable",
-        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
-        "object": "public.increment_magazine_open(p_token text)",
-        "severity": "INFO"
       }
     ],
     "migrations": [
@@ -16099,6 +16093,12 @@
         "statements": 5,
         "statements_sha": "586cb764bc82afb1",
         "version": "20261217120000"
+      },
+      {
+        "name": "revoke_anon_increment_magazine_open",
+        "statements": 2,
+        "statements_sha": "024574df371f6553",
+        "version": "20261217130000"
       }
     ],
     "policies": [

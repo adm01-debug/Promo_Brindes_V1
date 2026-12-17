@@ -2,6 +2,12 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-17 20:12 UTC
+
+- **functions** alterado (1): `public.increment_magazine_open(p_token text)`
+- **lints** removido (1): `rpc_anon_executable:public.increment_magazine_open(p_token text)`
+- **migrations** adicionado (1): `20261217130000_revoke_anon_increment_magazine_open`
+
 ## 2026-12-17 19:22 UTC
 
 - **colunas** adicionado (5): `public.v_site_demand_by_sector.category`, `public.v_site_demand_by_sector.orders`, `public.v_site_demand_by_sector.sector`, `public.v_site_demand_by_sector.window_days`, `site_private.customer_magazines.open_days`

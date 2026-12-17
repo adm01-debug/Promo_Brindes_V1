@@ -114,3 +114,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261217100000 | [magazine_open_days_to_customer_magazines](migrations/20261217100000_magazine_open_days_to_customer_magazines.sql) | 6 |
 | 20261217110000 | [list_my_magazines_open_days](migrations/20261217110000_list_my_magazines_open_days.sql) | 4 |
 | 20261217120000 | [add_v_site_demand_by_sector](migrations/20261217120000_add_v_site_demand_by_sector.sql) | 5 |
+| 20261217130000 | [revoke_anon_increment_magazine_open](migrations/20261217130000_revoke_anon_increment_magazine_open.sql) | 2 |
