@@ -46,14 +46,35 @@ test('a area do cliente nao tem violacao seria de acessibilidade', async ({ page
 
 test('o ajuste do logo na previa do produto funciona so com teclado', async ({ page }) => {
   await signInByStorage(page, titular);
-  await page.goto('/produto/caneca-ceramica-executiva');
+  // O mock do catalogo entrega a mochila de `catalogProduct`; sem `areaLogo` na
+  // ficha a previa usa a area de peito (Z-244), entao o botao nunca some.
+  await mockCatalog(page);
+  // Rascunho de marca neste aparelho: 2x2 PNG vermelho, o mesmo caminho que a
+  // pessoa sem conta usa na página de marca.
+  const png = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0cAAAAEUlEQVR4nGP8z8DAwMDAwAAABC0A/U0X7sQAAAAASUVORK5CYII=';
+  await page.addInitScript((logo) => {
+    // localStore guarda em envelope `{ v, e }` (valor + expiração).
+    window.localStorage.setItem('pb:brand-kit-draft', JSON.stringify({ e: Date.now() + 86400000, v: JSON.stringify({
+      name: 'Marca do teste',
+      logoDataUrl: logo,
+      logoWidth: 2,
+      logoHeight: 2,
+      backgroundRemoved: false,
+      palette: [{ hex: '#c8102e' }],
+      primary: { hex: '#c8102e' },
+      secondary: null,
+      rightsDeclared: true,
+      savedAt: new Date().toISOString(),
+    }) }));
+  }, png);
+  await page.goto('/produto/mochila-executiva-sustentavel');
   const abrir = page.getByRole('button', { name: /Ver com minha marca/ });
-  if (!(await abrir.count())) test.skip(true, 'esta ficha nao declara area de logo');
+  await expect(abrir.first()).toBeVisible({ timeout: 15000 });
   await abrir.first().focus();
   await page.keyboard.press('Enter');
   const ajuste = page.getByRole('group', { name: 'Ajustar a posição do logo' });
-  await expect(ajuste).toBeVisible();
-  await expect(page.getByRole('status').filter({ hasText: /Logo em/ }).or(page.getByText(/Use as setas do teclado/))).toBeVisible();
+  await expect(ajuste).toBeVisible({ timeout: 15000 });
+  await expect(page.getByText(/Use as setas do teclado/)).toBeVisible();
   await ajuste.getByRole('button', { name: 'Mover o logo para a direita' }).focus();
   await page.keyboard.press('ArrowRight');
   await expect(page.getByText(/Logo em 41/)).toBeVisible();
