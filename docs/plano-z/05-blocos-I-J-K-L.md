@@ -3,9 +3,9 @@
 ### Z-236 · Login progressivo: pedir conta só no primeiro "guardar"
 Origem: `CustomerLoginPage.tsx`, `CustomerAuthContext.tsx`, `customerAuthRedirect.ts` · Toca: `src/components/account/SaveToAccountPrompt.tsx`, `QuoteDrawer.tsx`, `KitBuilderPage.tsx`, `MagazinePage.tsx` · Depende: Z-045 · Gate: C, V, T
 - [ ] Convite aparece no primeiro "guardar"/"compartilhar", nunca na entrada; texto "guardar isso na sua conta?"; "agora não" sempre visível; depois do login, volta exatamente para onde estava com o estado local importado
-- [ ] Limite do envio de link mágico (Supabase) vira mensagem "já enviamos um link há pouco; procure na caixa de entrada ou no spam", nunca erro técnico (R12)
-- [ ] Campo de e-mail sugere e-mail corporativo ("use o e-mail da empresa para a equipe encontrar depois") sem exigir (S09)
-- [ ] Ponto de extensão para login por código no WhatsApp (ZD-14, futuro): o provedor de OTP fica atrás de `src/lib/auth/providers.ts`; nada de SMS agora (G21)
+- [x] Limite do envio de link mágico (Supabase) vira mensagem "já enviamos um link há pouco; procure na caixa de entrada ou no spam", nunca erro técnico (R12) — **Feito (17/12/2026):** `authMessage` em `src/pages/CustomerLoginPage.tsx` traduz `email rate limit exceeded` e `only request this after`.
+- [x] Campo de e-mail sugere e-mail corporativo ("use o e-mail da empresa para a equipe encontrar depois") sem exigir (S09) — **Feito (17/12/2026):** texto de apoio sob o campo de e-mail do login; nada é validado nem bloqueado.
+- [x] Ponto de extensão para login por código no WhatsApp (ZD-14, futuro): o provedor de OTP fica atrás de `src/lib/auth/providers.ts`; nada de SMS agora (G21) — **Feito (17/12/2026):** registro `registerOtpSender`/`otpSenderFor`/`availableOtpChannels`, `supabaseEmailOtp` como padrão; o login usa o provedor registrado e cai no Supabase quando não há outro. Canais não registrados continuam escondidos.
 
 ### Z-237 · Entrar com Google e Microsoft (ZD-06)
 Toca: `CustomerLoginPage.tsx`, `customerAuth.ts`, `docs/agentes/vercel-deploy.md` (provedores configurados no Supabase do site pelo dono) · Depende: ZD-06 · Gate: D, C
