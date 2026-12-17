@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { prefersReducedMotion } from '../../lib/scrollBehavior';
 import { STORAGE_KEYS } from '../../lib/storageKeys';
 
 /**
@@ -39,10 +40,6 @@ function savePosition(index: number) {
   } catch {
     // Sem armazenamento (modo privado de alguns navegadores) o feed só não lembra a posição.
   }
-}
-
-function prefersReducedMotion() {
-  return typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
 /**

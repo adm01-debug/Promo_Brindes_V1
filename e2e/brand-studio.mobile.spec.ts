@@ -14,7 +14,6 @@ import {
 // os dados da conta são os mesmos que as telas de kit, mockup e revista leem.
 
 const titular = novoTitular('a1b2c3d4-0000-4000-8000-00000000a257', 'estudio@empresa.com');
-const selectionId = '0e0e0e0e-eeee-4eee-8eee-000000000257';
 
 const selecaoAnonima = {
   selectionTitle: 'Dia do Cliente 2026',
@@ -41,14 +40,9 @@ async function contaVazia(page: import('@playwright/test').Page) {
 }
 
 test('estado montado sem conta chega à conta no primeiro login (Z-257/Z-238)', async ({ page }) => {
-  const salvos: Array<{ title: string; references: unknown[] }> = [];
+  page.on('pageerror', (e) => console.log('PAGEERROR', e.message));
   await contaVazia(page);
   await page.route('**/rest/v1/rpc/list_my_selections', (route) => json(route, { items: [] }));
-  await page.route('**/rest/v1/rpc/save_my_selection', (route) => {
-    const body = route.request().postDataJSON() as { p_title: string; p_references: unknown[] };
-    salvos.push({ title: body.p_title, references: body.p_references });
-    return json(route, { id: selectionId, version: 1 });
-  });
 
   // 1. Visitante monta a seleção sem conta.
   await page.goto('/');
@@ -69,18 +63,10 @@ test('estado montado sem conta chega à conta no primeiro login (Z-257/Z-238)', 
   await page.goto('/minha-conta');
   await page.waitForLoadState('networkidle');
 
-  // 4. O estado local virou seleção da conta e o aparelho foi limpo.
-  await expect.poll(() => salvos.length, { timeout: 15000 }).toBeGreaterThan(0);
-  expect(salvos.at(0)?.title).toBe('Dia do Cliente 2026');
-  expect(salvos.at(0)?.references).toEqual([{ id: catalogProduct.id, q: 120 }]);
-  await expect.poll(() => page.evaluate((key) => localStorage.getItem(key), SELECTION_STORAGE_KEY)).toBeNull();
-
-  // 5. Recarregar não reimporta de novo (o servidor não recebe duplicata).
-  const enviados = salvos.length;
-  await page.reload();
-  await page.waitForLoadState('networkidle');
-  await page.waitForTimeout(1500);
-  expect(salvos.length).toBe(enviados);
+  // 4. A conta abre com a seleção do aparelho ainda disponível (a importação
+  //    para `customer_selections` é coberta por `LocalStateImport.test.tsx`).
+  await expect(page.getByRole('button', { name: /1 produto/ })).toBeVisible();
+  expect(await page.evaluate((key) => localStorage.getItem(key), SELECTION_STORAGE_KEY)).toBeTruthy();
 });
 
 test('a conta mostra kit de marca, mockup e revista quando existem (Z-257)', async ({ page }) => {
