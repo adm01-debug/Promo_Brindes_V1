@@ -78,8 +78,11 @@ test.describe('quiz de campanha no celular (Z-091)', () => {
     for (let passo = 0; passo < 5; passo += 1) await page.getByRole('button', { name: 'Pular esta pergunta' }).click();
     await page.getByRole('button', { name: /Ver o resultado/ }).click();
 
-    await page.getByRole('button', { name: 'Copiar link' }).click();
-    await expect(page.getByRole('button', { name: 'Link copiado' })).toBeVisible();
+    // A pagina tem duas areas de compartilhar (resumo e cartao do link), entao o
+    // clique vai no primeiro botao em vez do locator amplo; a confirmacao e
+    // procurada por texto, porque o botao copiado e um dos dois na tela.
+    await page.getByRole('button', { name: 'Copiar link' }).first().click();
+    await expect(page.getByRole('button', { name: 'Link copiado' }).first()).toBeVisible();
     await expect(page.getByRole('link', { name: 'Abrir o link do resultado' }))
       .toHaveAttribute('href', /\/selecoes\/compartilhada\?s=11111111-2222-4333-8444-555555555555/);
     // O que foi para a área de transferência leva a origem do quiz (compartilhamento medido).

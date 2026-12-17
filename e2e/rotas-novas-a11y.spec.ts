@@ -62,4 +62,22 @@ test.describe('acessibilidade das rotas novas (Z-295)', () => {
     await expect(page.locator('.compare-tray__item')).toHaveCount(par.length);
     await semViolacoesGraves(page, '/catalogo com a bandeja de comparação');
   });
+  test('a revista com link desconhecido nao tem violacao seria', async ({ page }) => {
+    await mockCatalog(page);
+    await page.route('**/api/site-page**', (route) => route.fulfill({
+      status: 404,
+      contentType: 'application/json',
+      body: JSON.stringify({ error: 'magazine_not_found' }),
+    }));
+    await page.goto('/revista/00000000-0000-4000-8000-000000000297');
+    await expect(page.locator('main')).toBeVisible();
+    await semViolacoesGraves(page, '/revista (link desconhecido)');
+  });
+
+  test('o duelo abre com par na URL e nao tem violacao seria', async ({ page }) => {
+    await mockCatalog(page);
+    await page.goto('/duelo');
+    await expect(page.locator('main')).toBeVisible();
+    await semViolacoesGraves(page, '/duelo');
+  });
 });
