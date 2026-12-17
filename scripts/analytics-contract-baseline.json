@@ -3,9 +3,6 @@
     "calendar_ics",
     "contact_whatsapp_prefilled",
     "kit_ai_request",
-    "kit_save",
-    "mockup_create",
-    "mockup_save",
     "present_page_open"
   ],
   "nota": "Anexo C do plano Z: eventos declarados no mapa (`src/lib/analytics.ts`) cujo disparo entra numa etapa posterior. Cada etapa que instrumenta o evento remove o nome daqui, sob pena de `staleBaseline`. Mantido em ordem alfabetica para revisao."

@@ -5,7 +5,7 @@ import { currentCampaignYear, normalizeCampaignYear } from '../shared/campaignYe
 import { resolveCatalogEditorialId } from '../shared/catalogEditorial.js';
 import { ideaLandingContent, ideaLandingIds, ideaLandingMeta, IDEA_INDEX_PATH } from '../shared/ideaLandingPages.js';
 import { CATALOGS_INDEX_DESCRIPTION, CATALOGS_INDEX_TITLE, catalogCollectionTitle } from '../shared/catalogMeta.js';
-import { approvalSocialImage, campaignSocialImage, catalogSocialImage, kitBoxSocialImage, magazineSocialImage, occasionSocialImage } from '../shared/socialImages.js';
+import { approvalSocialImage, campaignCardImage, catalogSocialImage, kitBoxSocialImage, magazineSocialImage, occasionSocialImage } from '../shared/socialImages.js';
 import { sharedSelectionDescription, sharedSelectionHeadline, sharedSelectionPreview } from '../shared/sharedSelectionPreview.js';
 import { SITE_NAME } from '../shared/siteName.js';
 import { publicPageMeta, type PageMeta } from '../shared/pageMeta.js';
@@ -201,7 +201,8 @@ async function campaignPage(request: VercelRequest): Promise<StaticPage | null> 
 seleção e mande para o time.`,
     // A12: resultado de uma pessoa aberto por outra — o link circula, o indice nao ve.
     noIndex: true,
-    image: campaignSocialImage,
+    // Z-243: o cartao usa a cor da marca quando o link traz uma.
+    image: campaignCardImage(token),
     // Z-092: um dia por token na CDN, sem `stale-while-revalidate` — link de
     // uma pessoa aberto por outra nao deve aparecer para quem nao tem o token.
     cacheControl: 'public, max-age=0, s-maxage=86400',
