@@ -21,9 +21,9 @@ export function QuestionFeedItem({ item, context }: { item: FeedItem; context: F
     void loadKnownIdentity({ signedIn: true }).then((conhecida) => { if (vivo) setIdentity(conhecida); });
     return () => { vivo = false; };
   }, [user]);
-  if (item.kind !== 'pergunta') return null;
   // Com nome e empresa já conhecidos, o pedido some: nada de formulário vazio.
   const [jaGuardou, setJaGuardou] = useState(false);
+  if (item.kind !== 'pergunta') return null;
   const pedeIdentidade = !jaGuardou && (!identity.name || !identity.company);
   return (
     <section className="feed-card" aria-label={item.question}>
@@ -53,6 +53,7 @@ export function QuestionFeedItem({ item, context }: { item: FeedItem; context: F
         {pedeIdentidade && <details className="feed-card__identity" open>
           <summary>Chamar a jornada pelo seu nome (opcional)</summary>
           <form
+            data-feed-identity=""
             onSubmit={(event) => {
               event.preventDefault();
               const guardada = saveJourneyIdentity(identity);

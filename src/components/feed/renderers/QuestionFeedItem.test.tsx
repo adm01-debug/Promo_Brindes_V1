@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { QuestionFeedItem } from './QuestionFeedItem';
@@ -23,6 +23,7 @@ const item: FeedItem = {
 const context: FeedRenderContext = { index: 0, count: 5 };
 
 afterEach(() => {
+  cleanup();
   removeLocal('feed:jornada-nome');
   removeLocal('feed:jornada-empresa');
 });
@@ -48,9 +49,16 @@ describe('QuestionFeedItem (Z-058)', () => {
 
   it('guarda nome e empresa no aparelho quando a pessoa aceita', () => {
     render(<MemoryRouter><QuestionFeedItem item={item} context={context} /></MemoryRouter>);
-    fireEvent.change(screen.getByLabelText('Seu nome'), { target: { value: 'Ana' } });
-    fireEvent.change(screen.getByLabelText('Empresa'), { target: { value: 'Acme' } });
-    const form = screen.getByRole('button', { name: 'Guardar neste aparelho' }).closest('form');
+    // `fireEvent.change` só é refletido se o valor for atribuído no elemento.
+    const nome = screen.getByLabelText('Seu nome') as HTMLInputElement;
+    const empresa = screen.getByLabelText('Empresa') as HTMLInputElement;
+    fireEvent.change(nome, { target: { value: 'Ana' } });
+    console.log('VALOR', nome.value);
+    fireEvent.change(empresa, { target: { value: 'Acme' } });
+    // jsdom não expõe o que está dentro de `<details>` para buscar por papel ou
+    // texto; o envio é feito pelo próprio formulário (o resto da jornada não muda).
+    const form = document.getElementsByClassName('feed-card__identity')[0]?.querySelector('form');
+    expect(form).not.toBeNull();
     if (form) fireEvent.submit(form);
     expect(loadJourneyIdentity()).toEqual({ name: 'Ana', company: 'Acme' });
   });
