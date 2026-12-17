@@ -24,8 +24,19 @@ export interface CampaignTokenPayload {
   d?: string;
   /** Z-098: motivo curto de cada SKU de `k`, na mesma ordem (Z-073). */
   e?: string[];
+  /** Z-243: nome da marca da conta que assina a campanha (kit de marca). */
+  m?: string;
+  /** Z-243: cor de destaque `#rrggbb` da marca; sem ela, o cartao usa o padrao. */
+  c?: string;
   /** Emissao em segundos desde a epoca. */
   t: number;
+}
+
+/** Z-243: a marca viaja so como rotulo e cor — o logo nunca entra no link. */
+export const CAMPAIGN_TOKEN_MAX_BRAND = 40;
+
+function hexColor(value: unknown): string {
+  return typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value.trim()) ? value.trim().toLowerCase() : '';
 }
 
 export const CAMPAIGN_TOKEN_MAX_SKUS = 3;
@@ -107,6 +118,8 @@ function sanitizePayload(input: unknown): CampaignTokenPayload | null {
   const deadline = typeof raw.d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(raw.d.trim())
     ? raw.d.trim()
     : '';
+  const brand = campaignTokenText(raw.m, CAMPAIGN_TOKEN_MAX_BRAND);
+  const brandColor = hexColor(raw.c);
   const issuedAt = typeof raw.t === 'number' && Number.isFinite(raw.t)
     ? Math.floor(raw.t)
     : Math.floor(Date.now() / 1000);
@@ -117,6 +130,8 @@ function sanitizePayload(input: unknown): CampaignTokenPayload | null {
     ...(skus.length ? { k: skus } : {}),
     ...(deadline ? { d: deadline } : {}),
     ...(motives.some(Boolean) ? { e: motives } : {}),
+    ...(brand ? { m: brand } : {}),
+    ...(brandColor ? { c: brandColor } : {}),
     t: issuedAt,
   };
 }
