@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4a8e6ccb01` · branch `main` · 2026-12-16 09:53 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4338a30608` · branch `main` · 2026-12-17 05:46 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2706,4 +2706,4 @@ _nenhum item encontrado_
 | efeitos deste projeto); só a troca de titular deve disparar este reset. | `src/pages/QuotePage.tsx` |
 | Preserva avisos de descarte; limpa apenas o aviso de falha de salvamento. | `src/pages/QuotePage.tsx` |
 | O atraso acima não pode perder a última edição: sair da página, recarregar ou | `src/pages/QuotePage.tsx` |
-| … +13 linhas — lista completa em `context.json` | |
+| … +12 linhas — lista completa em `context.json` | |

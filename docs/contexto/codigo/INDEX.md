@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4a8e6ccb01349f0fbd2e12f8877747ddbe184f5c` (2026-12-16T09:52:39Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4338a30608399cb4cfb19ef0cdce4916ddd0e422` (2026-12-17T04:10:23Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1593 |
 | arquivos_codigo | 852 |
-| linhas_codigo | 122188 |
+| linhas_codigo | 122181 |
 | rotas | 54 |
 | rotas_http_backend | 21 |
 | vistas_por_id | 0 |
@@ -201,10 +201,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (154)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (155)
 - scripts/check-performance-budget.mjs (57)
 - src/styles.css (48)
-- e2e/smoke.spec.ts (45)
+- e2e/smoke.spec.ts (44)
 - tests/check-performance-budget.node.mjs (39)
 - src/pages/QuotePage.tsx (34)
 - docs/execucao/PLANO_Z_PROGRESSO.md (29)
@@ -215,7 +215,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/lib/analytics.ts (25)
 - docs/inventario-afirmacoes/afirmacoes.json (24)
 - analise-prs/funcionalidades.csv (23)
-- src/pages/ProductPage.tsx (23)
+- src/components/Layout.tsx (23)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -456,6 +456,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-17 `4338a30` fix: telas passam a consumir os modulos canonicos em vez de recopia-los (#700)
 - 2026-12-16 `4a8e6cc` infra(ci): log do smoke sai em tempo real com tee, sem cat redundante (#696)
 - 2026-12-15 `b2fd16e` chore(plano-z): marcar Z-171, Z-172 e Z-173 como entregues (#697)
 - 2026-12-15 `f9b353f` docs(plano-z): marca Z-290 como entregue e registra que VITE_MAGAZINE e no-op (#695)
@@ -470,7 +471,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-15 `8d3253f` feat(z220): bloco "quem atende você" na página de contato (#688)
 - 2026-12-15 `15ad96f` feat(z226): lembrete por .ics e WhatsApp nas datas comemorativas (#687)
 - 2026-12-15 `69a4df4` feat(z-270): tela "Me da uma ideia" ligada ponta a ponta (#683)
-- 2026-12-15 `8c81cdb` feat(z160): "combina com" mistura a curadoria por SKU no kit (#685)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "4a8e6ccb01349f0fbd2e12f8877747ddbe184f5c",
+  "sha": "4338a30608399cb4cfb19ef0cdce4916ddd0e422",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-16 09:53 UTC",
+  "generated_at": "2026-12-17 05:46 UTC",
   "files_total": 1407,
   "code_files": 1020,
-  "code_lines": 150812,
+  "code_lines": 150805,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "7a8d8890d046aad7",
+ "facts_hash": "8765dcadb87be07d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -11011,7 +11011,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 76
+    "deps_count": 77
    },
    {
     "path": "/ideia",
@@ -12576,7 +12576,7 @@
   {
    "module": "src/components",
    "files": 140,
-   "lines": 14068,
+   "lines": 14063,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -12932,7 +12932,7 @@
   {
    "module": "src/pages",
    "files": 67,
-   "lines": 12581,
+   "lines": 12579,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -17577,10 +17577,6 @@
    {
     "file": "src/pages/SiteMapPage.tsx",
     "text": "lista não pode crescer em um lugar só."
-   },
-   {
-    "file": "src/pages/SwipePage.tsx",
-    "text": "* Z-093: o nome do link tem o mesmo limite do cartao social. */"
    },
    {
     "file": "src/pages/SwipePage.tsx",
@@ -59458,7 +59454,7 @@
   },
   "src/components/Layout.tsx": {
    "path": "src/components/Layout.tsx",
-   "lines": 462,
+   "lines": 460,
    "exports": [
     "function Layout"
    ],
@@ -60401,7 +60397,7 @@
   },
   "src/components/feed/useFeedPosition.ts": {
    "path": "src/components/feed/useFeedPosition.ts",
-   "lines": 136,
+   "lines": 133,
    "exports": [
     "const FEED_OVERSCAN",
     "interface FeedWindow",
@@ -68438,7 +68434,7 @@
   },
   "src/pages/SwipePage.tsx": {
    "path": "src/pages/SwipePage.tsx",
-   "lines": 590,
+   "lines": 588,
    "exports": [
     "const SWIPE_STYLE_AFTER",
     "function SwipePage"
@@ -68535,7 +68531,6 @@
     }
    ],
    "rule_comments": [
-    "* Z-093: o nome do link tem o mesmo limite do cartao social. */",
     "* O item já estava na seleção antes da carta: desfazer não pode apagar o anterior. */",
     "* A carta entra sem cor escolhida; a chave segue a regra do carrinho (`addProduct`). */",
     "Z-119: quando o controle que agiu sai da tela com a carta, o foco nao pode"
@@ -71948,10 +71943,22 @@
   }
  },
  "git": {
-  "sha": "4a8e6ccb01349f0fbd2e12f8877747ddbe184f5c",
+  "sha": "4338a30608399cb4cfb19ef0cdce4916ddd0e422",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "4338a30",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix: telas passam a consumir os modulos canonicos em vez de recopia-los (#700)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "src/components/Layout.tsx",
+     "src/components/feed/useFeedPosition.ts",
+     "src/pages/SwipePage.tsx"
+    ]
+   },
    {
     "sha": "4a8e6cc",
     "date": "2026-12-16",
@@ -72647,31 +72654,6 @@
      "tests/validate-persuasion-limits.node.mjs",
      "vercel.json"
     ]
-   },
-   {
-    "sha": "16b59dc",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "feat(produto): vida do brinde com índice de uso e fonte (Z-121, Z-122, Z-123) (#654)",
-    "files": [
-     "content/schema/produto.schema.json",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/execucao/PLANO_Z_PROGRESSO.md",
-     "docs/inventario-afirmacoes/INVENTARIO.md",
-     "docs/inventario-afirmacoes/afirmacoes.json",
-     "docs/plano-z/03-blocos-E-F.md",
-     "scripts/check-performance-budget.mjs",
-     "shared/productContentTypes.ts",
-     "src/components/QuoteDrawer.tsx",
-     "src/components/QuoteDrawer.uso.test.tsx",
-     "src/lib/usageIndex.test.ts",
-     "src/lib/usageIndex.ts",
-     "src/lib/usageIndexSelection.test.ts",
-     "src/lib/usageIndexSelection.ts",
-     "src/pages/ProductPage.tsx",
-     "src/pages/ProductPage.vida.test.tsx",
-     "src/styles.css"
-    ]
    }
   ],
   "hot_files": [
@@ -72681,7 +72663,7 @@
    ],
    [
     "scripts/check-performance-budget.mjs",
-    15
+    14
    ],
    [
     "docs/plano-z/04-blocos-G-H.md",
@@ -72689,10 +72671,6 @@
    ],
    [
     "src/styles.css",
-    9
-   ],
-   [
-    "src/components/QuoteDrawer.tsx",
     8
    ],
    [
@@ -72704,6 +72682,10 @@
     7
    ],
    [
+    "src/components/QuoteDrawer.tsx",
+    7
+   ],
+   [
     "src/components/account/MyMagazines.test.tsx",
     6
    ],
@@ -72712,11 +72694,11 @@
     6
    ],
    [
-    "docs/execucao/PLANO_Z_PROGRESSO.md",
-    6
+    "src/pages/KitBuilderPage.tsx",
+    5
    ],
    [
-    "src/pages/KitBuilderPage.tsx",
+    "docs/execucao/PLANO_Z_PROGRESSO.md",
     5
    ],
    [
@@ -72732,18 +72714,6 @@
     4
    ],
    [
-    "docs/inventario-afirmacoes/INVENTARIO.md",
-    4
-   ],
-   [
-    "docs/inventario-afirmacoes/afirmacoes.json",
-    4
-   ],
-   [
-    "docs/plano-z/03-blocos-E-F.md",
-    4
-   ],
-   [
     "package.json",
     3
    ],
@@ -72753,6 +72723,18 @@
    ],
    [
     "vercel.json",
+    3
+   ],
+   [
+    "api/site-page.ts",
+    3
+   ],
+   [
+    "src/lib/sharedSelection.ts",
+    3
+   ],
+   [
+    "src/pages/SharedSelectionPage.tsx",
     3
    ]
   ]

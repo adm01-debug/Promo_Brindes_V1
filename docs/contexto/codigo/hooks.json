@@ -8,7 +8,7 @@
    "hooks_exportados": [
     "useFeedPosition"
    ],
-   "linhas": 136,
+   "linhas": 133,
    "dominio": "components/feed",
    "tabelas": [],
    "rpcs": [],

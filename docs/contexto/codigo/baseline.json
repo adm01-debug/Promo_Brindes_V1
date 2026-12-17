@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4a8e6ccb01349f0fbd2e12f8877747ddbe184f5c",
+  "commit": "4338a30608399cb4cfb19ef0cdce4916ddd0e422",
   "branch": "main",
-  "data_commit": "2026-12-16T09:52:39Z",
+  "data_commit": "2026-12-17T04:10:23Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "4338a30",
+    "data": "2026-12-17",
+    "assunto": "fix: telas passam a consumir os modulos canonicos em vez de recopia-los (#700)"
+   },
    {
     "sha": "4a8e6cc",
     "data": "2026-12-16",
@@ -126,18 +131,13 @@
     "sha": "c1635a2",
     "data": "2026-12-14",
     "assunto": "feat(z-194): logo do link so com consentimento explicito do titular (#659)"
-   },
-   {
-    "sha": "79d1ece",
-    "data": "2026-12-14",
-    "assunto": "chore(deps): bump the actions-minor-and-patch group across 2 directories with 1 update (#629)"
    }
   ],
-  "arquivos_mudados_7d": 646,
+  "arquivos_mudados_7d": 616,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 154
+    "mudancas": 155
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/feed",
-    "mudancas": 85
+    "mudancas": 86
    },
    {
     "pasta": "site-supabase/supabase/tests",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "e2e/smoke.spec.ts",
-    "mudancas": 45
+    "mudancas": 44
    },
    {
     "pasta": "tests/check-performance-budget.node.mjs",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 154
+    "mudancas": 155
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
-    "mudancas": 45
+    "mudancas": 44
    },
    {
     "arquivo": "tests/check-performance-budget.node.mjs",
@@ -254,12 +254,12 @@
     "mudancas": 23
    },
    {
-    "arquivo": "src/pages/ProductPage.tsx",
+    "arquivo": "src/components/Layout.tsx",
     "mudancas": 23
    },
    {
-    "arquivo": "src/components/Layout.tsx",
-    "mudancas": 22
+    "arquivo": "src/pages/ProductPage.tsx",
+    "mudancas": 23
    },
    {
     "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
@@ -320,7 +320,7 @@
  "contagens": {
   "arquivos_total": 1593,
   "arquivos_codigo": 852,
-  "linhas_codigo": 122188,
+  "linhas_codigo": 122181,
   "rotas": 54,
   "rotas_http_backend": 21,
   "vistas_por_id": 0,
@@ -924,7 +924,7 @@
   },
   "src/components": {
    "arquivos": 140,
-   "linhas": 14068
+   "linhas": 14063
   },
   "src/context": {
    "arquivos": 13,
@@ -940,7 +940,7 @@
   },
   "src/pages": {
    "arquivos": 67,
-   "linhas": 12581
+   "linhas": 12579
   },
   "src/repZ287.test.tsx": {
    "arquivos": 1,
@@ -1205,11 +1205,11 @@
    "linhas": 591
   },
   {
-   "arquivo": "src/pages/SwipePage.tsx",
-   "linhas": 590
+   "arquivo": "src/components/QuoteDrawer.tsx",
+   "linhas": 588
   },
   {
-   "arquivo": "src/components/QuoteDrawer.tsx",
+   "arquivo": "src/pages/SwipePage.tsx",
    "linhas": 588
   },
   {
@@ -1250,7 +1250,7 @@
   },
   {
    "arquivo": "src/components/Layout.tsx",
-   "linhas": 462
+   "linhas": 460
   }
  ],
  "qualidade": {

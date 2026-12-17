@@ -53,11 +53,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: telas passam a consumir os modulos canonicos em vez de recopia-los (#700)",
    "infra(ci): log do smoke sai em tempo real com tee, sem cat redundante (#696)",
    "chore(plano-z): marcar Z-171, Z-172 e Z-173 como entregues (#697)",
    "docs(plano-z): marca Z-290 como entregue e registra que VITE_MAGAZINE e no-op (#695)",
-   "chore(deps): bump the npm-minor-and-patch group across 1 directory with 9 updates (#627)",
-   "fix(ci): gate de segredos sobrevive ao squash-merge da pagina do presente (#694)"
+   "chore(deps): bump the npm-minor-and-patch group across 1 directory with 9 updates (#627)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

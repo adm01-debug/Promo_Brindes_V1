@@ -674,7 +674,7 @@
     "Layout"
    ],
    "export_default": null,
-   "linhas": 462,
+   "linhas": 460,
    "dominio": "components",
    "hooks_locais": [
     "useBackgroundInert",
@@ -1690,7 +1690,7 @@
     "SwipePage"
    ],
    "export_default": "SwipePage",
-   "linhas": 590,
+   "linhas": 588,
    "dominio": "pages",
    "hooks_locais": [
     "useAllCategories",
