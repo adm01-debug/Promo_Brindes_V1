@@ -1,19 +1,10 @@
 {
   "missing": [
-    "account_prompt_accepted",
-    "account_prompt_shown",
-    "approval_marked",
-    "approval_open",
-    "approval_present",
     "calendar_ics",
-    "calendar_whatsapp",
     "contact_whatsapp_prefilled",
     "duel_decide",
     "duel_open",
     "kit_ai_request",
-    "kit_save",
-    "mockup_create",
-    "mockup_save",
     "present_page_open",
     "quiz_share"
   ],
