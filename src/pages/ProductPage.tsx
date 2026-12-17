@@ -20,6 +20,7 @@ import { ProductApplications } from '../components/ProductApplications';
 import { ProductCard } from '../components/ProductCard';
 import { ProductDescription } from '../components/ProductDescription';
 import { DownloadPackButton } from '../components/product/DownloadPackButton';
+import { UsageQuickCheck } from '../components/product/UsageQuickCheck';
 import { MOCKUP_FALLBACK_AREA } from '../lib/mockupFeed';
 import { SeeWithMyBrand } from '../components/product/SeeWithMyBrand';
 import { PairsWith } from '../components/product/PairsWith';
@@ -291,6 +292,7 @@ export default function ProductPage() {
                     </p>
                   )}
                   {vidaBrinde?.resumo && <p className="product-life__resumo">{vidaBrinde.resumo}</p>}
+                  {uso && <UsageQuickCheck />}
                   {degrausVida.length > 0 && (
                     <dl className="product-life__steps">
                       {degrausVida.map(([chave, rotulo]) => (

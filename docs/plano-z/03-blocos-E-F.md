@@ -81,7 +81,15 @@ Depende: Z-121, Z-057, Z-113 · Gate: C
 
 ### Z-125 · Pergunta rápida "onde ele vai viver?" (opcional, 20 s)
 Origem: Experiência 8 reduzida · Toca: `src/components/product/UsageQuickCheck.tsx` · Depende: Z-123 · Gate: C, T
-- [ ] Três toques (onde, com que frequência, visível para outros) só refinam a frase, não o índice; sem resultado "ruim" (limite 8)
+- [x] Três toques (onde, com que frequência, visível para outros) só refinam a frase, não o índice; sem resultado "ruim" (limite 8)
+
+> **Entrega**: `src/lib/usageQuickCheck.ts` (3 perguntas, até 4 opções cada) monta a
+> frase "Aqui, ele fica na mesa e volta todo dia." O índice **não** muda: número
+> que a pessoa ajustou não é prova, e o índice continua vindo da ficha (Z-121).
+> Não existe veredito ruim, e a frase nunca fala de nota nem de gaveta (D09).
+> `UsageQuickCheck` entra dentro de "Vida do brinde" na ficha, `<details>` fechado
+> para não empurrar o conteúdo. Verificado no navegador com a ficha real do 05045:
+> índice 4 de 5 antes e depois das três respostas; frase final montada corretamente.
 
 ### Z-126 · Dados próprios de uso (preparação)
 Objetivo: a página do presente (Z-289) alimentará o índice · Toca: `content/schema/produto.schema.json` (`indiceDeUso.fonte: 'asi'|'propria'`) · Depende: Z-121 · Gate: C
