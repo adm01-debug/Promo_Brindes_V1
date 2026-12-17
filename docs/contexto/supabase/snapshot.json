@@ -9,6 +9,58 @@
         "comment": null,
         "default": null,
         "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "sector",
+        "nullable": true,
+        "position": 1,
+        "schema": "public",
+        "table": "v_site_demand_by_sector",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "category",
+        "nullable": true,
+        "position": 2,
+        "schema": "public",
+        "table": "v_site_demand_by_sector",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "orders",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "v_site_demand_by_sector",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "window_days",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "v_site_demand_by_sector",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
         "identity": "a",
         "is_enum": false,
         "name": "id",
@@ -1304,6 +1356,19 @@
         "schema": "site_private",
         "table": "customer_magazines",
         "type": "timestamp with time zone"
+      },
+      {
+        "comment": "Aberturas do link por dia (YYYY-MM-DD, America/Sao_Paulo), para medir uso recente; escrito so por increment_magazine_open.",
+        "default": "'{}'::jsonb",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "open_days",
+        "nullable": false,
+        "position": 13,
+        "schema": "site_private",
+        "table": "customer_magazines",
+        "type": "jsonb"
       },
       {
         "comment": null,
@@ -7455,13 +7520,28 @@
             {
               "file": "site-supabase/supabase/migrations/20261214070000_add_account_magazine_rpcs.sql",
               "hits": 1
+            },
+            {
+              "file": "site-supabase/supabase/migrations/20261216140000_add_account_kit_rpcs.sql",
+              "hits": 1
+            },
+            {
+              "file": "site-supabase/supabase/migrations/20261216160000_add_customer_mockup_rpcs.sql",
+              "hits": 2
+            },
+            {
+              "file": "site-supabase/supabase/migrations/20261216170000_add_customer_moment_rpcs.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 7,
           "cron": [],
           "db": [
             "public.save_my_brand_kit",
-            "public.save_my_magazine"
+            "public.save_my_kit",
+            "public.save_my_magazine",
+            "public.save_my_mockup",
+            "public.save_my_moment"
           ],
           "triggers": [],
           "views": []
@@ -8042,6 +8122,45 @@
         "callers": {
           "code": [
             {
+              "file": "site-supabase/supabase/migrations/20261216140000_add_account_kit_rpcs.sql",
+              "hits": 1
+            },
+            {
+              "file": "src/lib/customerKits.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Z-248: apaga definitivamente um kit do auth.uid(). Devolve false quando o id nao pertence a conta.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "dbafee0fe4799f10",
+        "execute_api_roles": "authenticated",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "delete_my_kit",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_id uuid",
+        "callers": {
+          "code": [
+            {
               "file": "site-supabase/supabase/migrations/20261214070000_add_account_magazine_rpcs.sql",
               "hits": 1
             },
@@ -8069,6 +8188,76 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "delete_my_magazine",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "src/lib/customerMockups.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Z-247: apaga um mockup do auth.uid() e enfileira o blob da imagem na storage_deletion_queue. Devolve false quando o id nao pertence a conta. O logo do kit de marca continua na biblioteca.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "060bc62c8973a85c",
+        "execute_api_roles": "authenticated",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "delete_my_mockup",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "src/lib/relationshipMoments.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Z-225: apaga momento do auth.uid(); devolve false quando o momento nao e da conta.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "7fb2182b50b6695b",
+        "execute_api_roles": "authenticated",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "delete_my_moment",
         "owner": "postgres",
         "returns": "boolean",
         "schema": "public",
@@ -8106,6 +8295,45 @@
         "name": "delete_my_selection",
         "owner": "postgres",
         "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "site-supabase/supabase/migrations/20261216140000_add_account_kit_rpcs.sql",
+              "hits": 1
+            },
+            {
+              "file": "src/lib/customerKits.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Z-248: copia um kit do auth.uid() com itens, identidade, caixa e recado, com \" (copia)\" no nome. Devolve null quando o id nao pertence a conta e respeita o limite de 20 kits ativos.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "31beb59781219cee",
+        "execute_api_roles": "authenticated",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "duplicate_my_kit",
+        "owner": "postgres",
+        "returns": "jsonb",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -8793,12 +9021,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": "Incrementa open_count e grava last_open_at na revista via selection_token. Sem JWT; chamada por api/shared-selections.ts.",
+        "comment": "Contador de aberturas do link da revista: total (open_count), ultima abertura (last_open_at) e aberturas por dia em open_days (America/Sao_Paulo), para a linha de base de 7 dias.",
         "config": [
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "ce6a56cf11a876de",
+        "definition_sha": "940a8a795a83d3a2",
         "execute_api_roles": "anon, authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -8892,6 +9120,45 @@
         "callers": {
           "code": [
             {
+              "file": "site-supabase/supabase/migrations/20261216140000_add_account_kit_rpcs.sql",
+              "hits": 1
+            },
+            {
+              "file": "src/lib/customerKits.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Z-248: kits do auth.uid(), do mais novo para o mais antigo, com itens, identidade, caixa e recado. Arquivados ficam fora por padrao. Exige e-mail confirmado.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "f8fdef0cd4854944",
+        "execute_api_roles": "authenticated",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "list_my_kits",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_include_archived boolean",
+        "callers": {
+          "code": [
+            {
               "file": "site-supabase/supabase/migrations/20261214070000_add_account_magazine_rpcs.sql",
               "hits": 1
             },
@@ -8906,12 +9173,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": "Z-249: revistas digitais do auth.uid(), da mais nova para a mais antiga, com aberturas do link, data da abertura mais recente e contagem de itens. Arquivadas ficam fora por padrao. Exige e-mail confirmado.",
+        "comment": "Z-249/Z-203: revistas digitais do auth.uid(), da mais nova para a mais antiga, com aberturas do link, data da abertura mais recente, aberturas por dia (openDays) e contagem de itens. Arquivadas ficam fora por padrao. Exige e-mail confirmado.",
         "config": [
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "6cf2bbad3d0542ee",
+        "definition_sha": "fab3aab5f81a86d7",
         "execute_api_roles": "authenticated",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -8919,6 +9186,76 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "list_my_magazines",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "src/lib/customerMockups.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Z-247: mockups \"ver com minha marca\" do auth.uid(), do mais novo para o mais antigo, com o caminho da imagem no bucket privado. imageAvailable false quando a imagem saiu na retencao. Limite 50 por conta.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "92515d315e1d1343",
+        "execute_api_roles": "authenticated",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "list_my_mockups",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "src/lib/relationshipMoments.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Z-225: momentos da empresa do auth.uid(), do mais proximo no ano para o mais distante. Exige e-mail confirmado.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "07298f6c9b9cf41e",
+        "execute_api_roles": "authenticated",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "list_my_moments",
         "owner": "postgres",
         "returns": "jsonb",
         "schema": "public",
@@ -9801,6 +10138,45 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_nome text, p_items jsonb, p_identity jsonb, p_box text, p_mensagem text",
+        "callers": {
+          "code": [
+            {
+              "file": "site-supabase/supabase/migrations/20261216140000_add_account_kit_rpcs.sql",
+              "hits": 1
+            },
+            {
+              "file": "src/lib/customerKits.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Z-248: guarda um kit do auth.uid() (nome ate 100, snapshot de 1 a 50 itens, identidade, caixa e recado), ate 20 kits ativos por conta e 30 gravacoes por hora.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "493f248930eea99c",
+        "execute_api_roles": "authenticated",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "save_my_kit",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_nome text, p_modelo text, p_items jsonb, p_branding jsonb, p_selection_token text",
         "callers": {
           "code": [
@@ -9840,6 +10216,76 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_sku text, p_area jsonb, p_image_asset_id uuid, p_logo_asset_id uuid, p_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "src/lib/customerMockups.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Z-247: cria (p_id nulo) ou regrava um mockup do auth.uid(). A imagem precisa ser anexo verificado do proprio titular; o logo, um anexo kind=logo. Estende expires_at da imagem por 30 dias para o cron de retencao nao apagar. 50 mockups por conta, 60 gravacoes por hora.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "d256b655ef9f6d06",
+        "execute_api_roles": "authenticated",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "save_my_mockup",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_titulo text, p_data date, p_remind_at timestamp with time zone, p_origem text",
+        "callers": {
+          "code": [
+            {
+              "file": "src/lib/relationshipMoments.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Z-225: grava momento da empresa (titulo 1..100, data de um ano atras a dez a frente, lembrete opcional). Limite 50 por conta, 30 gravacoes por hora.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "4f59788c7312fbc1",
+        "execute_api_roles": "authenticated",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "save_my_moment",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_title text, p_references jsonb, p_campaign jsonb, p_id uuid, p_expected_version integer",
         "callers": {
           "code": [
@@ -9869,6 +10315,45 @@
         "name": "save_my_selection",
         "owner": "postgres",
         "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_id uuid, p_archived boolean",
+        "callers": {
+          "code": [
+            {
+              "file": "site-supabase/supabase/migrations/20261216140000_add_account_kit_rpcs.sql",
+              "hits": 1
+            },
+            {
+              "file": "src/lib/customerKits.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Z-248: arquiva ou desarquiva um kit do auth.uid(). Devolve false quando o id nao pertence a conta.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "b6b61ef02a50b996",
+        "execute_api_roles": "authenticated",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "set_my_kit_archived",
+        "owner": "postgres",
+        "returns": "boolean",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -10781,24 +11266,51 @@
             {
               "file": "site-supabase/supabase/migrations/20261216130000_list_my_magazines_last_open_at.sql",
               "hits": 1
+            },
+            {
+              "file": "site-supabase/supabase/migrations/20261216140000_add_account_kit_rpcs.sql",
+              "hits": 5
+            },
+            {
+              "file": "site-supabase/supabase/migrations/20261216160000_add_customer_mockup_rpcs.sql",
+              "hits": 3
+            },
+            {
+              "file": "site-supabase/supabase/migrations/20261216170000_add_customer_moment_rpcs.sql",
+              "hits": 3
+            },
+            {
+              "file": "site-supabase/supabase/migrations/20261217110000_list_my_magazines_open_days.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 9,
+          "code_total_files": 13,
           "cron": [],
           "db": [
             "public.correct_my_data",
             "public.correct_my_quote_phone",
             "public.delete_my_brand_kit",
             "public.delete_my_data",
+            "public.delete_my_kit",
             "public.delete_my_magazine",
+            "public.delete_my_mockup",
+            "public.delete_my_moment",
+            "public.duplicate_my_kit",
             "public.duplicate_my_magazine",
             "public.export_my_data",
             "public.get_my_data_access",
             "public.list_my_brand_kits",
+            "public.list_my_kits",
             "public.list_my_magazines",
+            "public.list_my_mockups",
+            "public.list_my_moments",
             "public.revoke_my_brand_kit_consent",
             "public.save_my_brand_kit",
+            "public.save_my_kit",
             "public.save_my_magazine",
+            "public.save_my_mockup",
+            "public.save_my_moment",
+            "public.set_my_kit_archived",
             "public.set_my_magazine_archived",
             "public.withdraw_my_quote_contact_consent",
             "public.withdraw_my_whatsapp_consent"
@@ -11438,6 +11950,80 @@
         "volatility": "immutable"
       },
       {
+        "args": "p_identity jsonb",
+        "callers": {
+          "code": [
+            {
+              "file": "site-supabase/supabase/migrations/20261216140000_add_account_kit_rpcs.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.save_my_kit"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Z-248: valida a identidade do kit (tag ate 40 caracteres, cor hex e nome de icone lucide em kebab-case, nada alem dessas chaves, ate 1 kB).",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "5abb8f741d80d959",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "kit_identity_is_valid",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "site_private",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "immutable"
+      },
+      {
+        "args": "p_items jsonb",
+        "callers": {
+          "code": [
+            {
+              "file": "site-supabase/supabase/migrations/20261216140000_add_account_kit_rpcs.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.save_my_kit"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Z-248: valida o snapshot do kit (array de 1 a 50 referencias com id publico, quantidade e unidades por kit, ate 16 kB, sem chave fora do contrato de selecao).",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "a13ae295e4c719c2",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "kit_items_are_valid",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "site_private",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "immutable"
+      },
+      {
         "args": "",
         "callers": {
           "code": [
@@ -11685,6 +12271,43 @@
         "volatility": "immutable"
       },
       {
+        "args": "p_area jsonb",
+        "callers": {
+          "code": [
+            {
+              "file": "site-supabase/supabase/migrations/20261216160000_add_customer_mockup_rpcs.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.save_my_mockup"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "386bb7ff2c742215",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "mockup_area_is_valid",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "site_private",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "immutable"
+      },
+      {
         "args": "p_digits text",
         "callers": {
           "code": [
@@ -11716,6 +12339,43 @@
         "name": "mod11_check_digit",
         "owner": "postgres",
         "returns": "text",
+        "schema": "site_private",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "immutable"
+      },
+      {
+        "args": "p_titulo text",
+        "callers": {
+          "code": [
+            {
+              "file": "site-supabase/supabase/migrations/20261216170000_add_customer_moment_rpcs.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.save_my_moment"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Z-225: titulo do momento entre 1 e 100 caracteres, sem caractere de controle.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "63d8648d806058ac",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "moment_title_is_valid",
+        "owner": "postgres",
+        "returns": "boolean",
         "schema": "site_private",
         "security_definer": false,
         "strict": false,
@@ -12890,6 +13550,24 @@
         }
       ],
       "tables": [
+        {
+          "grantee": "anon",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "v_site_demand_by_sector"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "v_site_demand_by_sector"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "v_site_demand_by_sector"
+        },
         {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
@@ -15385,6 +16063,42 @@
         "statements": 4,
         "statements_sha": "b483a340aa6e7999",
         "version": "20261216130000"
+      },
+      {
+        "name": "add_account_kit_rpcs",
+        "statements": 26,
+        "statements_sha": "a846f8f2081e8724",
+        "version": "20261216140000"
+      },
+      {
+        "name": "add_customer_mockup_rpcs",
+        "statements": 14,
+        "statements_sha": "ff536094c859f09d",
+        "version": "20261216160000"
+      },
+      {
+        "name": "add_customer_moment_rpcs",
+        "statements": 14,
+        "statements_sha": "f9253b53bf2c242d",
+        "version": "20261216170000"
+      },
+      {
+        "name": "magazine_open_days_to_customer_magazines",
+        "statements": 6,
+        "statements_sha": "1e5b7c0978ecc848",
+        "version": "20261217100000"
+      },
+      {
+        "name": "list_my_magazines_open_days",
+        "statements": 4,
+        "statements_sha": "532a69c26a8b8d6b",
+        "version": "20261217110000"
+      },
+      {
+        "name": "add_v_site_demand_by_sector",
+        "statements": 5,
+        "statements_sha": "586cb764bc82afb1",
+        "version": "20261217120000"
       }
     ],
     "policies": [
@@ -16925,7 +17639,25 @@
     ],
     "types": [],
     "vault": [],
-    "views": [],
+    "views": [
+      {
+        "comment": "Z-288: contagem de pedidos por setor informado e categoria de SKU nos ultimos 90 dias. Sem dado de cliente; linhas com menos de 5 pedidos ficam fora.",
+        "definition": " WITH demand AS (\n         SELECT translate(lower(btrim(q.request_metadata #>> '{sector}'::text[])), 'áàâãäéèêëíìîïóòôõöúùûüçñ'::text, 'aaaaaeeeeiiiiooooouuuucn'::text) AS sector,\n            i.product_slug AS category,\n            q.id\n           FROM site_private.quote_requests q\n             JOIN site_private.quote_items i ON i.quote_request_id = q.id\n          WHERE q.status <> 'spam'::text AND q.client_submitted_at >= (now() - '90 days'::interval) AND length(btrim(q.request_metadata #>> '{sector}'::text[])) >= 2 AND length(btrim(q.request_metadata #>> '{sector}'::text[])) <= 120\n        )\n SELECT sector,\n    category,\n    count(DISTINCT id)::integer AS orders,\n    90 AS window_days\n   FROM demand\n  GROUP BY sector, category\n HAVING count(DISTINCT id) >= 5;",
+        "depends_on": [
+          "site_private.quote_items",
+          "site_private.quote_requests"
+        ],
+        "kind": "view",
+        "name": "v_site_demand_by_sector",
+        "options": [
+          "security_invoker=true"
+        ],
+        "owner": "postgres",
+        "populated": null,
+        "schema": "public",
+        "security_invoker": true
+      }
+    ],
     "webhooks": []
   },
   "errors": [],

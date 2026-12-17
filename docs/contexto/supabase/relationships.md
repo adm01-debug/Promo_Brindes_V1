@@ -158,6 +158,7 @@ erDiagram
         timestamp_with_time_zone created_at
         timestamp_with_time_zone updated_at
         timestamp_with_time_zone last_open_at
+        jsonb open_days
     }
     site_private_customer_mockups {
         uuid id PK

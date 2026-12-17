@@ -2,6 +2,15 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-17 19:22 UTC
+
+- **colunas** adicionado (5): `public.v_site_demand_by_sector.category`, `public.v_site_demand_by_sector.orders`, `public.v_site_demand_by_sector.sector`, `public.v_site_demand_by_sector.window_days`, `site_private.customer_magazines.open_days`
+- **functions** adicionado (15): `public.delete_my_kit(p_id uuid)`, `public.delete_my_mockup(p_id uuid)`, `public.delete_my_moment(p_id uuid)`, `public.duplicate_my_kit(p_id uuid)`, `public.list_my_kits(p_include_archived boolean)`, `public.list_my_mockups()`, `public.list_my_moments()`, `public.save_my_kit(p_nome text, p_items jsonb, p_identity jsonb, p_box text, p_mensagem text)`, `public.save_my_mockup(p_sku text, p_area jsonb, p_image_asset_id uuid, p_logo_asset_id uuid, p_id uuid)`, `public.save_my_moment(p_titulo text, p_data date, p_remind_at timestamp with time zone, p_origem text)`, `public.set_my_kit_archived(p_id uuid, p_archived boolean)`, `site_private.kit_identity_is_valid(p_identity jsonb)`, `site_private.kit_items_are_valid(p_items jsonb)`, `site_private.mockup_area_is_valid(p_area jsonb)`, `site_private.moment_title_is_valid(p_titulo text)`
+- **functions** alterado (4): `public.check_site_rate_limit(p_key text, p_window interval, p_limit integer)`, `public.increment_magazine_open(p_token text)`, `public.list_my_magazines(p_include_archived boolean)`, `site_private.current_titular_verified_email()`
+- **grants** adicionado (3): `public.v_site_demand_by_sector:anon`, `public.v_site_demand_by_sector:authenticated`, `public.v_site_demand_by_sector:service_role`
+- **migrations** adicionado (6): `20261216140000_add_account_kit_rpcs`, `20261216160000_add_customer_mockup_rpcs`, `20261216170000_add_customer_moment_rpcs`, `20261217100000_magazine_open_days_to_customer_magazines`, `20261217110000_list_my_magazines_open_days`, `20261217120000_add_v_site_demand_by_sector`
+- **views** adicionado (1): `public.v_site_demand_by_sector`
+
 ## 2026-12-15 23:31 UTC
 
 - **functions** alterado (2): `public.get_site_shared_selection(p_token uuid, p_identifier_hash text)`, `site_private.consume_shared_selection_action_limit(p_identifier_hash text, p_limit integer)`

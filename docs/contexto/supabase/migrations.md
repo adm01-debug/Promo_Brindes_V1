@@ -108,3 +108,9 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261214190000 | [add_last_open_at_to_customer_magazines](migrations/20261214190000_add_last_open_at_to_customer_magazines.sql) | 6 |
 | 20261216100000 | [return_created_at_from_shared_selection](migrations/20261216100000_return_created_at_from_shared_selection.sql) | 3 |
 | 20261216130000 | [list_my_magazines_last_open_at](migrations/20261216130000_list_my_magazines_last_open_at.sql) | 4 |
+| 20261216140000 | [add_account_kit_rpcs](migrations/20261216140000_add_account_kit_rpcs.sql) | 26 |
+| 20261216160000 | [add_customer_mockup_rpcs](migrations/20261216160000_add_customer_mockup_rpcs.sql) | 14 |
+| 20261216170000 | [add_customer_moment_rpcs](migrations/20261216170000_add_customer_moment_rpcs.sql) | 14 |
+| 20261217100000 | [magazine_open_days_to_customer_magazines](migrations/20261217100000_magazine_open_days_to_customer_magazines.sql) | 6 |
+| 20261217110000 | [list_my_magazines_open_days](migrations/20261217110000_list_my_magazines_open_days.sql) | 4 |
+| 20261217120000 | [add_v_site_demand_by_sector](migrations/20261217120000_add_v_site_demand_by_sector.sql) | 5 |

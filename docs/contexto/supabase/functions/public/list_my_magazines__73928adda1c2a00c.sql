@@ -17,6 +17,7 @@ begin
         'modelo', revista.modelo,
         'openCount', revista.open_count,
         'lastOpenAt', revista.last_open_at,
+        'openDays', coalesce(revista.open_days, '{}'::jsonb),
         'itemCount', jsonb_array_length(revista.items_snapshot),
         'hasLink', revista.selection_token is not null,
         'linkToken', revista.selection_token,

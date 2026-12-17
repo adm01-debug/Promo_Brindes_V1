@@ -7,6 +7,9 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 
 | objeto | role | privilégios |
 |---|---|---|
+| public.v_site_demand_by_sector | anon | SELECT |
+| public.v_site_demand_by_sector | authenticated | SELECT |
+| public.v_site_demand_by_sector | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | site_private.admin_audit_log | service_role | DELETE, INSERT, SELECT, UPDATE |
 | site_private.admin_ddl_log | service_role | DELETE, INSERT, SELECT, UPDATE |
 | site_private.commercial_audit_log | service_role | INSERT, SELECT |

@@ -30,6 +30,7 @@
 | 10 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 11 | `updated_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 12 | `last_open_at` | `timestamp with time zone` | sim |  |  | Instante da abertura mais recente do link da revista; nulo enquanto ninguem abriu. |
+| 13 | `open_days` | `jsonb` | não | `'{}'::jsonb` |  | Aberturas do link por dia (YYYY-MM-DD, America/Sao_Paulo), para medir uso recente; escrito so por increment_magazine_open. |
 
 
 ## Constraints
