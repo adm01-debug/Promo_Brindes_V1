@@ -88,7 +88,24 @@ footer { display: flex; flex-direction: column; gap: 34px; position: relative; }
 </body></html>`;
 }
 
-/** Grava o quadro por 6 s e devolve o arquivo real gravado (o Chromium decide o formato). */
+/**
+ * Grava o quadro por 6 s e devolve o arquivo real gravado.
+ *
+ * O DOM nao tem `captureStream` (so `<canvas>` tem), e o Chromium headless do
+ * Playwright ja pinta CSS em canvas quando o conteudo entra como SVG estrangeiro.
+ * Entao: um canvas recebe o documento inteiro a cada quadro e o `MediaRecorder`
+ * grava o `captureStream` dele. O relogio da animacao e o que garante o efeito
+ * de entrada e a barra de progresso — o desenho e sempre "agora".
+ */
+/**
+ * Grava o quadro por 6 s e devolve o arquivo real gravado.
+ *
+ * Cada quadro vem do `page.screenshot()` do proprio Chromium — o mesmo
+ * renderizador dos cartoes estaticos —, com a animacao parada no instante
+ * pedido (`animacao.currentTime = t`). Depois os quadros entram num canvas que
+ * o `MediaRecorder` grava. Nada aqui depende de rede: as fontes ja estao nos
+ * `data:` do documento e o texto e o proprio cartao.
+ */
 export async function recordFrame(page, card, fonts, target) {
   await page.setContent(videoHtml(card, fonts), { waitUntil: 'load' });
   await page.evaluate(() => document.fonts.ready);
@@ -98,28 +115,54 @@ export async function recordFrame(page, card, fonts, target) {
     return { mainBottom: box('main')?.bottom ?? 0, footerTop: box('footer')?.top ?? 0 };
   });
   if (layout.mainBottom > layout.footerTop) throw new Error(`Textos vazam do video de ${card.id}: encurte a descricao.`);
-  const bytes = await page.evaluate(async ({ seconds, fps, tipo }) => {
-    // Nada de capturar o canvas quadro a quadro: `captureStream` no proprio
-    // documento pega o que o compositor pintou, com as animacoes CSS no tempo
-    // certo, e o `MediaRecorder` monta o container.
-    const stream = document.documentElement.captureStream
-      ? document.documentElement.captureStream(fps)
-      : document.body.captureStream(fps);
-    const gravador = new MediaRecorder(stream, tipo ? { mimeType: tipo, videoBitsPerSecond: 6_000_000 } : undefined);
+  const total = Math.round(VIDEO_SECONDS * VIDEO_FPS);
+  const quadros = [];
+  for (let indice = 0; indice < total; indice += 1) {
+    const ms = (indice / VIDEO_FPS) * 1000;
+    await page.evaluate((t) => {
+      document.getAnimations().forEach((animacao) => {
+        animacao.pause();
+        animacao.currentTime = t;
+      });
+    }, ms);
+    quadros.push((await page.screenshot({ type: 'png', animations: 'disabled' })).toString('base64'));
+  }
+  const resultado = await page.evaluate(async ({ imagens, fps, largura, altura }) => {
+    const tela = document.createElement('canvas');
+    tela.width = largura;
+    tela.height = altura;
+    const ctx = tela.getContext('2d');
+    const stream = tela.captureStream(0);
+    const trilha = stream.getVideoTracks()[0];
+    const tipo = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm']
+      .find((opcao) => MediaRecorder.isTypeSupported(opcao));
+    if (!tipo) throw new Error('Este Chromium nao grava video (MediaRecorder sem WebM).');
+    const gravador = new MediaRecorder(stream, { mimeType: tipo, videoBitsPerSecond: 8_000_000 });
     const pedacos = [];
     gravador.ondataavailable = (evento) => { if (evento.data.size) pedacos.push(evento.data); };
     const fim = new Promise((resolve) => { gravador.onstop = resolve; });
-    gravador.start(250);
-    await new Promise((resolve) => setTimeout(resolve, seconds * 1000));
+    gravador.start();
+    const espera = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+    for (const origem of imagens) {
+      const quadro = new Image();
+      quadro.src = `data:image/png;base64,${origem}`;
+      await quadro.decode();
+      ctx.drawImage(quadro, 0, 0, largura, altura);
+      if (trilha.requestFrame) trilha.requestFrame();
+      await espera(1000 / fps);
+    }
+    // O ultimo quadro precisa ficar na tela por um frame inteiro, senao o fim
+    // do video cai antes da barra de progresso chegar a 100%.
+    await espera(1000 / fps);
     gravador.stop();
-    stream.getTracks().forEach((trilha) => trilha.stop());
     await fim;
-    const blob = new Blob(pedacos, { type: gravador.mimeType || 'video/webm' });
+    trilha.stop();
+    const blob = new Blob(pedacos, { type: tipo });
     const buffer = await blob.arrayBuffer();
-    return { tipo: gravador.mimeType, bytes: Array.from(new Uint8Array(buffer)) };
-  }, { seconds: VIDEO_SECONDS, fps: VIDEO_FPS, tipo: 'video/webm;codecs=vp9' });
-  await writeFile(target, Buffer.from(bytes.bytes));
-  return { path: target, mime: bytes.tipo };
+    return { mime: tipo, bytes: Array.from(new Uint8Array(buffer)) };
+  }, { imagens: quadros, fps: VIDEO_FPS, largura: VIDEO_WIDTH, altura: VIDEO_HEIGHT });
+  await writeFile(target, Buffer.from(resultado.bytes));
+  return { path: target, mime: resultado.mime };
 }
 
 async function main() {
