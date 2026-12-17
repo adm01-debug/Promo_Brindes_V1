@@ -215,8 +215,8 @@ export default function App() {
                     <Route path="/montar-kit" element={<KitBuilderPage />} />
                     <Route path="/datas-comemorativas" element={<CommemorativeDatesPage />} />
                     <Route path="/tendencias" element={<TrendsPage />} />
-                    <Route path="/quiz" element={<QuizPage />} />
-                    <Route path="/escolher" element={<SwipePage />} />
+                    {featureFlagEnabled("quizV2") ? <Route path="/quiz" element={<QuizPage />} /> : null}
+                    {featureFlagEnabled("swipe") ? <Route path="/escolher" element={<SwipePage />} /> : null}
                     {/* Z-093: resultado da campanha compartilhado por link assinado. */}
                     <Route path="/campanha/:token" element={<CampaignResultPage />} />
                     <Route path="/produto/:identifier" element={<ProductPage />} />
@@ -245,7 +245,7 @@ export default function App() {
                     <Route path="/minha-conta" element={<CustomerAccountPage />} />
                     <Route path="/minha-conta/orcamentos/:id" element={<CustomerQuotePage />} />
                     {/* Z-240: estúdio da marca — logo, fundo branco e paleta sem sair do navegador. */}
-                    <Route path="/estudio" element={<StudioPage />} />
+                    {featureFlagEnabled("brandStudio") ? <Route path="/estudio" element={<StudioPage />} /> : null}
                     <Route path="/admin/orcamentos" element={<BackofficePage />} />
                     <Route path="/admin/contatos" element={<ContactBackofficePage />} />
                     <Route path="*" element={<NotFoundPage />} />
