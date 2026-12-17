@@ -1,7 +1,10 @@
-import { LEGACY_PRODUCT_RESOURCE, PUBLIC_PRODUCT_RESOURCE, resolveCatalogApiKey, resolveCatalogResource } from '../../shared/catalogAccess';
+import { LEGACY_PRODUCT_RESOURCE, PUBLIC_PRODUCT_RESOURCE, resolveCatalogApiKey, resolveCatalogBaseUrl, resolveCatalogResource } from '../../shared/catalogAccess';
 import { anyAbortSignal } from './browserCompat';
 
-const API_URL = `${import.meta.env.VITE_SITE_SUPABASE_URL || 'https://doufsxqlfjyuvxuezpln.supabase.co'}/rest/v1`;
+// O catalogo vive no projeto canonico. Ler `VITE_SITE_SUPABASE_URL` mandava a
+// consulta para o projeto isolado do site, que nao tem as views do catalogo:
+// a listagem e a ficha voltavam 401 e o visitante via catalogo vazio.
+const API_URL = `${resolveCatalogBaseUrl(import.meta.env.VITE_SUPABASE_URL)}/rest/v1`;
 const API_KEY = resolveCatalogApiKey(import.meta.env as Record<string, string | undefined>);
 export let activeProductResource = resolveCatalogResource(import.meta.env.VITE_PRODUCT_CATALOG_RESOURCE);
 export const setActiveProductResource = (value: typeof PUBLIC_PRODUCT_RESOURCE | typeof LEGACY_PRODUCT_RESOURCE) => { activeProductResource = value; };
