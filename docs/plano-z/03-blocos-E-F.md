@@ -114,11 +114,11 @@ Origem: V4 `ComparisonDuelView.tsx`, `ComparisonMobileView.tsx` (só a lógica d
 
 ### Z-129 · Duelo: entrada pela comparação atual
 Toca: `CatalogComparisonTray.tsx` · Depende: Z-128 · Gate: C
-- [ ] Com 2 itens na comparação, botão "duelo"; com 3, escolhe os dois primeiros (limite de 3 preservado, D17)
+- [x] Com 2 itens na comparação, botão "duelo"; com 3, escolhe os dois primeiros (limite de 3 preservado, D17) — *entrega: `CatalogComparisonTray.tsx` mostra o link "Abrir o duelo lado a lado" (2 referências) ou "Abrir o duelo dos dois primeiros" (3), em pílula `.compare-tray__duel-link`; tocar leva a `/duelo`, que já corta em `slice(0, 2)` e portanto mantém o limite de 3 no armazenamento. 3 casos em `CatalogComparisonTray.duel.test.tsx` (2 itens, 3 itens, nenhum duelo).*
 
 ### Z-130 · Duelo: eventos e e2e
 Toca: `analytics.ts`, `e2e/duel.mobile.spec.ts` · Depende: Z-128 · Gate: C
-- [ ] `duel_open`, `duel_decide` (`escolha: 'a'|'b'|'ambos'`)
+- [x] `duel_open`, `duel_decide` (`escolha: 'a'|'b'|'ambos'`) — *entrega: os eventos saem da `DuelPage` (`duel_open` no mount, `duel_decide` com `escolha`, `vencedor` e `criterio` na ação); `escolha` entrou na allowlist de propriedades do teste de analytics. Spec `e2e/duel.mobile.spec.ts` com 4 casos no Pixel 7 (bandeja → duelo com veredito, levar os dois + encerrar, estado sem par, empilhamento em coluna): 4/4 verdes.*
 
 ### Z-131 · Verificador cobre swipe, índice e duelo
 Depende: Z-115, Z-121, Z-127 · Gate: T
