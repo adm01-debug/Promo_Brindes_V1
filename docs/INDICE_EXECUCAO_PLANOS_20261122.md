@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-17 11:06 UTC · HEAD em `7f87d939` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-17 12:16 UTC · HEAD em `528f8a2d` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -573,7 +573,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-243` | Kit de marca aplicado em tudo | `api/_lib/sharedSelections.ts:25`<br>`api/_lib/sharedSelections.ts:41`<br>`scripts/check-performance-budget.mjs:24` |
 | `Z-244` | "Ver com minha marca": motor de composição | `e2e/account-a11y.spec.ts:50`<br>`site-supabase/supabase/migrations/20261216160000_add_customer_mockup_rpcs.sql:5`<br>`src/lib/brandKit.ts:118` |
 | `Z-245` | "Ver com minha marca" na página de produto | `scripts/check-performance-budget.mjs:166`<br>`site-supabase/supabase/migrations/20261216160000_add_customer_mockup_rpcs.sql:5`<br>`src/components/product/SeeWithMyBrand.tsx:30` |
-| `Z-246` | Interruptor "com minha marca" no feed e no catálogo | `src/components/feed/renderers/ProductFeedItem.test.tsx:33`<br>`src/components/feed/renderers/ProductFeedItem.tsx:21`<br>`src/components/feed/renderers/ProductFeedItem.tsx:33` |
+| `Z-246` | Interruptor "com minha marca" no feed e no catálogo | `e2e/product-detail.spec.ts:40`<br>`src/components/feed/renderers/ProductFeedItem.test.tsx:33`<br>`src/components/feed/renderers/ProductFeedItem.tsx:21` |
 | `Z-247` | Galeria de mockups na conta | `site-supabase/supabase/migrations/20261216160000_add_customer_mockup_rpcs.sql:1`<br>`site-supabase/supabase/migrations/20261216160000_add_customer_mockup_rpcs.sql:278`<br>`site-supabase/supabase/migrations/20261216160000_add_customer_mockup_rpcs.sql:280` |
 | `Z-248` | Meus kits | `scripts/check-performance-budget.mjs:171`<br>`site-supabase/supabase/migrations/20261216140000_add_account_kit_rpcs.sql:1`<br>`site-supabase/supabase/migrations/20261216140000_add_account_kit_rpcs.sql:65` |
 | `Z-249` | Minhas revistas | `api/_lib/sharedSelections.ts:276`<br>`api/shared-selections.ts:73`<br>`scripts/check-performance-budget.mjs:37` |
