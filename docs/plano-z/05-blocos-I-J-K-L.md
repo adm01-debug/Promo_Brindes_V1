@@ -346,7 +346,7 @@ Toca: `docs/metricas/linha-de-base-2026-12.md` · Depende: Z-085, Z-110, Z-135, 
 
 ### Z-294 · Remover gravação de sessão
 Depende: Z-020 · Gate: C
-- [ ] ZD-04 (02/12) = não gravar: etapa `dispensada por evidência` (Clarity nunca entrou); nada a remover
+- [x] ZD-04 (02/12) = não gravar: etapa `dispensada por evidência` (Clarity nunca entrou); nada a remover — *entrega: `grep -rli clarity --include=*.ts --include=*.tsx --include=*.mjs src api scripts shared` devolve zero arquivo, e `index.html`/`smoke-deployment.mjs` nao citam o script; nao ha nada a remover e o `script-src` segue sem o dominio do Clarity.*
 
 ### Z-295 · Auditoria de acessibilidade completa
 Depende: Z-293 · Gate: C

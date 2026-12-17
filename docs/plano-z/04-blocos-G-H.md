@@ -61,7 +61,7 @@ Toca: `e2e/kit.mobile.spec.ts` · Depende: Z-174..Z-176 · Gate: C
 
 ### Z-183 · Verificador cobre o kit
 Depende: Z-171, Z-178 · Gate: T
-- [ ] `persuasion:check` sobre `src/components/kit/**` e `src/lib/pg4/kit/**`
+- [x] `persuasion:check` sobre `src/components/kit/**` e `src/lib/pg4/kit/**` — *entrega: a varredura ja cobre `src/` inteiro; novo caso em `tests/validate-persuasion-limits.node.mjs` ("componentes do kit entram na varredura (Z-183)") firma `kit/BoxOpening.tsx` e `kit/PresentQr.tsx`. `src/lib/pg4/kit/` nao existe (o kit nasceu direto no site), entao nao ha alvo a declarar.*
 
 ### Z-184 · Teste com os 5 analistas: kit
 Depende: Z-182 · Gate: T
@@ -304,7 +304,7 @@ Depende: Z-230 · Gate: C
 
 ### Z-232 · Verificador cobre o bloco
 Depende: Z-206..Z-226 · Gate: T
-- [ ] `persuasion:check` sobre `src/components/approval/**`, `contact/**`, `whatsappContact.ts`
+- [x] `persuasion:check` sobre `src/components/approval/**`, `contact/**`, `whatsappContact.ts` — *entrega: novo caso em `tests/validate-persuasion-limits.node.mjs` ("aprovacao e contato entram na varredura (Z-232)") firma `approval/ApproveActions.tsx`, `contact/WhoAnswers.tsx` e `lib/whatsappContact.ts`; `test:persuasion` 32/32.*
 
 ### Z-233 · Teste com os 5 analistas: conversa
 Depende: Z-230 · Gate: T

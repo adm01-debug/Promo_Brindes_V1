@@ -185,6 +185,35 @@ test('swipe, indice de uso e duelo entram na varredura (Z-131)', () => {
   }
 });
 
+test('componentes do kit entram na varredura (Z-183)', () => {
+  const files = listInterfaceFiles().map((file) => file.split(path.sep).join('/'));
+  const alvos = [
+    'src/components/kit/BoxOpening.tsx',
+    'src/components/kit/PresentQr.tsx',
+  ];
+  for (const relative of alvos) {
+    assert.ok(
+      files.some((file) => file.endsWith(relative)),
+      `${relative} ficou fora da varredura do persuasion:check`,
+    );
+  }
+});
+
+test('aprovacao e contato entram na varredura (Z-232)', () => {
+  const files = listInterfaceFiles().map((file) => file.split(path.sep).join('/'));
+  const alvos = [
+    'src/components/approval/ApproveActions.tsx',
+    'src/components/contact/WhoAnswers.tsx',
+    'src/lib/whatsappContact.ts',
+  ];
+  for (const relative of alvos) {
+    assert.ok(
+      files.some((file) => file.endsWith(relative)),
+      `${relative} ficou fora da varredura do persuasion:check`,
+    );
+  }
+});
+
 test('interface real do repositorio respeita os seis limites', () => {
   const files = listInterfaceFiles();
   assert.equal(files.length > 50, true, `varredura deveria cobrir a interface toda (${files.length})`);
