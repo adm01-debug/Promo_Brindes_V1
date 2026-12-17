@@ -1,7 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Compass } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { useCustomerAuth } from '../../../context/customerAuth';
 import { loadJourneyIdentity, saveJourneyIdentity, type JourneyIdentity } from '../../../lib/feedJourneyIdentity';
+import { loadKnownIdentity } from '../../../lib/journeyIdentityStore';
 import type { FeedItem, FeedRenderContext } from '../feedItems';
 
 /**
@@ -10,8 +12,19 @@ import type { FeedItem, FeedRenderContext } from '../feedItems';
  * gravar nada, para o feed continuar com ideia e tendência.
  */
 export function QuestionFeedItem({ item, context }: { item: FeedItem; context: FeedRenderContext }) {
+  const { user } = useCustomerAuth();
   const [identity, setIdentity] = useState<JourneyIdentity>(() => loadJourneyIdentity());
+  // Z-250: quem já tem conta não digita de novo — nome e empresa vêm do perfil.
+  useEffect(() => {
+    if (!user) return;
+    let vivo = true;
+    void loadKnownIdentity({ signedIn: true }).then((conhecida) => { if (vivo) setIdentity(conhecida); });
+    return () => { vivo = false; };
+  }, [user]);
   if (item.kind !== 'pergunta') return null;
+  // Com nome e empresa já conhecidos, o pedido some: nada de formulário vazio.
+  const [jaGuardou, setJaGuardou] = useState(false);
+  const pedeIdentidade = !jaGuardou && (!identity.name || !identity.company);
   return (
     <section className="feed-card" aria-label={item.question}>
       <div className="feed-card__body">
@@ -37,12 +50,15 @@ export function QuestionFeedItem({ item, context }: { item: FeedItem; context: F
           ))}
         </ul>
         <Link className="feed-card__skip" to={item.skipHref}>Pular esta pergunta</Link>
-        <details className="feed-card__identity">
+        {pedeIdentidade && <details className="feed-card__identity" open>
           <summary>Chamar a jornada pelo seu nome (opcional)</summary>
           <form
             onSubmit={(event) => {
               event.preventDefault();
-              setIdentity(saveJourneyIdentity(identity));
+              const guardada = saveJourneyIdentity(identity);
+              setIdentity(guardada);
+              // Z-250: guardado no aparelho, o formulário sai de cena.
+              setJaGuardou(Boolean(guardada.name && guardada.company));
             }}
           >
             <label>
@@ -65,7 +81,7 @@ export function QuestionFeedItem({ item, context }: { item: FeedItem; context: F
             </label>
             <button type="submit" className="button button--outline button--compact">Guardar neste aparelho</button>
           </form>
-        </details>
+        </details>}
         <Link className="feed-card__skip" to="/catalogo">Ver o catálogo inteiro</Link>
       </div>
     </section>

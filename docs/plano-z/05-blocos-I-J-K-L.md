@@ -58,7 +58,8 @@ Toca: `src/components/product/SeeWithMyBrand.tsx`, `ProductPage.tsx` · Depende:
 
 ### Z-246 · Interruptor "com minha marca" no feed e no catálogo
 Toca: `FeedShell.tsx`, `ProductFeedItem.tsx`, `CatalogFeedPage.tsx` · Depende: Z-245 · Gate: C
-- [ ] Liga composição ao vivo nos cards dos 40 (cache por SKU em memória); fora dos 40, card normal; desempenho medido (Z-077 refeito)
+- [x] Liga composição ao vivo nos cards dos 40 (cache por SKU em memória); fora dos 40, card normal; desempenho medido (Z-077 refeito)
+  - **Feito (17/12/2026):** interruptor "Ver com a minha marca" no card do feed (`ProductFeedItem`), visível só para quem tem logo na marca ativa; `src/lib/mockupFeed.ts` compõe sob demanda (nada compõe nem baixa com o feed parado) e guarda por SKU + logo + versão da marca, no máximo 40 entradas. O catálogo ainda não entrega `areaLogo` por SKU, então o card usa a área de peito (`MOCKUP_FALLBACK_AREA`); quando o catálogo mandar a área real, basta passá-la. Produto sem logo = card normal.
 
 ### Z-247 · Galeria de mockups na conta
 Toca: `CustomerAccountPage.tsx`, `src/components/account/MockupGallery.tsx`, `api/customer-mockups.ts` (JWT do site) · Depende: Z-239 aplicada, Z-245 · Gate: C
@@ -104,7 +105,8 @@ Origem: V4 `FavoritesEmptyStateSmart.tsx` (padrão) · Toca: `CustomerAccountPag
 
 ### Z-256 · Eventos do estúdio
 Depende: Z-008 · Gate: C
-- [ ] `account_prompt_shown/accepted`, `brandkit_create`, `mockup_create` (`superficie`), `mockup_save`, `kit_save`, `magazine_save`
+- [x] `account_prompt_shown/accepted`, `brandkit_create`, `mockup_create` (`superficie`), `mockup_save`, `kit_save`, `magazine_save`
+  - **Feito (17/12/2026):** `account_prompt_shown/accepted` ligados no convite de conta do feed (superfície `feed`); `mockup_create` passou a levar `superficie` (`produto` na página, `feed` no interruptor, `catalogo` reservado); `brandkit_create`, `mockup_save`, `kit_save` e `magazine_save` já estavam ligados.
 
 ### Z-257 · e2e do estúdio
 Toca: `e2e/brand-studio.mobile.spec.ts` · Depende: Z-236..Z-249 · Gate: C

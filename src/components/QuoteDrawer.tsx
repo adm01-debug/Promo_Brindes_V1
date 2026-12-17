@@ -2,6 +2,9 @@ import {ArrowRight, BookOpen, Check, ChevronDown, ChevronUp, Copy, MessageCircle
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useQuoteCart } from '../context/quoteCart';
+import { useCustomerAuth } from '../context/customerAuth';
+import { loadJourneyIdentity } from '../lib/feedJourneyIdentity';
+import { loadKnownIdentity } from '../lib/journeyIdentityStore';
 import { ClearSelectionConfirm } from './ClearSelectionConfirm';
 import { DownloadPackLink } from './product/DownloadPackLink';
 import { minimumQuantityNotice } from '../lib/quantityAdjustment';
@@ -33,6 +36,17 @@ import { resumirUsoDaSelecao } from '../lib/usageIndexSelection';
 
 export function QuoteDrawer() {
   const cart = useQuoteCart();
+  const { user } = useCustomerAuth();
+  // Z-095: a gaveta é um dos três lugares que usam o nome de quem está aqui.
+  const [primeiroNome, setPrimeiroNome] = useState(() => loadJourneyIdentity().name?.split(' ')[0] ?? '');
+  useEffect(() => {
+    let vivo = true;
+    void loadKnownIdentity({ signedIn: Boolean(user) }).then((conhecida) => {
+      if (vivo) setPrimeiroNome(conhecida.name?.split(' ')[0] ?? '');
+    });
+    return () => { vivo = false; };
+  }, [user]);
+  const saudacao = primeiroNome ? `, ${primeiroNome}` : '';
   const campaignLabels = campaignBriefLabels(cart.campaign);
   const location = useLocation();
   const navigate = useNavigate();
@@ -386,7 +400,7 @@ export function QuoteDrawer() {
         <div className="quote-drawer__header">
           <div>
             <span className="section-kicker">Sua seleção de produtos</span>
-            <h2 id="quote-drawer-title">Minha seleção</h2>
+            <h2 id="quote-drawer-title">{`Minha seleção${saudacao}`}</h2>
           </div>
           <OverlayCloseButton ref={closeRef} className="icon-button" onClick={() => setDrawerOpen(false, 'close_button')} aria-label="Fechar seleção" />
         </div>

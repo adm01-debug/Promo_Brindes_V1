@@ -6,6 +6,8 @@ import type { FeedItem, FeedRenderContext } from '../feedItems';
 import { loadJourneyIdentity } from '../../../lib/feedJourneyIdentity';
 import { removeLocal } from '../../../lib/localStore';
 
+vi.mock('../../../context/customerAuth', () => ({ useCustomerAuth: () => ({ user: null }) }));
+
 const item: FeedItem = {
   kind: 'pergunta',
   id: 'pergunta-campanha',
@@ -48,7 +50,8 @@ describe('QuestionFeedItem (Z-058)', () => {
     render(<MemoryRouter><QuestionFeedItem item={item} context={context} /></MemoryRouter>);
     fireEvent.change(screen.getByLabelText('Seu nome'), { target: { value: 'Ana' } });
     fireEvent.change(screen.getByLabelText('Empresa'), { target: { value: 'Acme' } });
-    fireEvent.click(screen.getByRole('button', { name: 'Guardar neste aparelho' }));
+    const form = screen.getByRole('button', { name: 'Guardar neste aparelho' }).closest('form');
+    if (form) fireEvent.submit(form);
     expect(loadJourneyIdentity()).toEqual({ name: 'Ana', company: 'Acme' });
   });
 });
