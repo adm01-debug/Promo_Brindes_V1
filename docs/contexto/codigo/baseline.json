@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a9f5f9b806f02806bf52474e2eae6a1cab346565",
+  "commit": "84780defbb3514350d2f75df7bc3bede7358dc4b",
   "branch": "main",
-  "data_commit": "2026-12-17T05:36:59Z",
+  "data_commit": "2026-12-17T05:43:24Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "84780de",
+    "data": "2026-12-17",
+    "assunto": "chore: auditoria de orfaos em src/ e varredura reproduzivel (#699)"
+   },
    {
     "sha": "a9f5f9b",
     "data": "2026-12-17",
@@ -126,14 +131,9 @@
     "sha": "72064a7",
     "data": "2026-12-15",
     "assunto": "test(z093): adulterar o primeiro caractere da assinatura, nao o ultimo (#670)"
-   },
-   {
-    "sha": "7171336",
-    "data": "2026-12-15",
-    "assunto": "fix(z197)+feat(z195)+test(z198): revista com acento legivel, atalho Ver como revista e teto de LCP na capa (#664)"
    }
   ],
-  "arquivos_mudados_7d": 616,
+  "arquivos_mudados_7d": 617,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
@@ -318,7 +318,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1593,
+  "arquivos_total": 1594,
   "arquivos_codigo": 852,
   "linhas_codigo": 122190,
   "rotas": 54,
@@ -335,7 +335,7 @@
   "testes": 485,
   "workflows": 22,
   "scripts": 54,
-  "docs_md": 228
+  "docs_md": 229
  },
  "por_pasta": {
   "api/_lib": {

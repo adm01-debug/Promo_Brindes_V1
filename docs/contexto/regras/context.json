@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "a9f5f9b806f02806bf52474e2eae6a1cab346565",
+  "sha": "84780defbb3514350d2f75df7bc3bede7358dc4b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-17 06:14 UTC",
-  "files_total": 1407,
+  "generated_at": "2026-12-17 06:43 UTC",
+  "files_total": 1408,
   "code_files": 1020,
   "code_lines": 150814,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
@@ -71948,10 +71948,19 @@
   }
  },
  "git": {
-  "sha": "a9f5f9b806f02806bf52474e2eae6a1cab346565",
+  "sha": "84780defbb3514350d2f75df7bc3bede7358dc4b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "84780de",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "chore: auditoria de orfaos em src/ e varredura reproduzivel (#699)",
+    "files": [
+     "docs/audits/orfaos-src-20261217/00-inventario.md"
+    ]
+   },
    {
     "sha": "a9f5f9b",
     "date": "2026-12-17",
@@ -72519,38 +72528,16 @@
      "src/lib/magazineFromSelection.ts",
      "src/lib/pg4/magazine/types.ts"
     ]
-   },
-   {
-    "sha": "4aad5df",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "feat(conteudo): nove cartões de tendência e agenda de datas 2026/2027 (Z-282, Z-227) (#656)",
-    "files": [
-     "content/datas/2026.json",
-     "content/datas/2027.json",
-     "content/tendencias/2026-12-14-black-friday.json",
-     "content/tendencias/2026-12-14-dia-da-mulher.json",
-     "content/tendencias/2026-12-14-dia-das-criancas.json",
-     "content/tendencias/2026-12-14-dia-das-maes.json",
-     "content/tendencias/2026-12-14-dia-do-professor.json",
-     "content/tendencias/2026-12-14-dia-dos-pais.json",
-     "content/tendencias/2026-12-14-festa-junina.json",
-     "content/tendencias/2026-12-14-fim-de-ano.json",
-     "content/tendencias/2026-12-14-volta-as-aulas.json",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/execucao/PLANO_Z_PROGRESSO.md",
-     "scripts/check-performance-budget.mjs"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    25
+    24
    ],
    [
     "scripts/check-performance-budget.mjs",
-    13
+    12
    ],
    [
     "docs/plano-z/04-blocos-G-H.md",
@@ -72585,10 +72572,6 @@
     5
    ],
    [
-    "docs/execucao/PLANO_Z_PROGRESSO.md",
-    4
-   ],
-   [
     "src/components/magazine/MagazineSheet.tsx",
     4
    ],
@@ -72606,6 +72589,10 @@
    ],
    [
     "scripts/analytics-contract-baseline.json",
+    3
+   ],
+   [
+    "docs/execucao/PLANO_Z_PROGRESSO.md",
     3
    ],
    [

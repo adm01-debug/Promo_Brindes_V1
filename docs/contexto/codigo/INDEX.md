@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a9f5f9b806f02806bf52474e2eae6a1cab346565` (2026-12-17T05:36:59Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `84780defbb3514350d2f75df7bc3bede7358dc4b` (2026-12-17T05:43:24Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (747), Markdown (228), SQL (166), JavaScript (99), JSON (71), YAML (26), CSS (23), Python (8)
+- linguagens: TypeScript (747), Markdown (229), SQL (166), JavaScript (99), JSON (71), YAML (26), CSS (23), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: vercel-functions
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1593 |
+| arquivos_total | 1594 |
 | arquivos_codigo | 852 |
 | linhas_codigo | 122190 |
 | rotas | 54 |
@@ -51,7 +51,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 485 |
 | workflows | 22 |
 | scripts | 54 |
-| docs_md | 228 |
+| docs_md | 229 |
 
 ## Onde ficam as coisas
 - telas: src/pages (33)
@@ -452,10 +452,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/SITE_SUPABASE_SETUP.md` — Supabase exclusivo do Site Promo Brindes (124 linhas)
 - `docs/UX_STRATEGY.md` — Estratégia de experiência — Site Promo Brindes (154 linhas)
 - `docs/prod-readiness.md` — Prod Readiness — Promo_Brindes_V1 (96 linhas)
-- subpastas de docs/: docs/audits (74), docs/plano-z (10), docs/agentes (9), docs/contexto (6), docs/decisoes (5), docs/pendencias (4), docs/homologacao (3), docs/inventario-afirmacoes (2), docs/voz (2), docs/aprovacoes-visuais (1), docs/arquivo (1), docs/ci (1), docs/execucao (1), docs/metricas (1)
+- subpastas de docs/: docs/audits (75), docs/plano-z (10), docs/agentes (9), docs/contexto (6), docs/decisoes (5), docs/pendencias (4), docs/homologacao (3), docs/inventario-afirmacoes (2), docs/voz (2), docs/aprovacoes-visuais (1), docs/arquivo (1), docs/ci (1), docs/execucao (1), docs/metricas (1)
 
 
 ## Últimos commits
+- 2026-12-17 `84780de` chore: auditoria de orfaos em src/ e varredura reproduzivel (#699)
 - 2026-12-17 `a9f5f9b` fix: selecao compartilhada aceita o mesmo id de produto que o briefing (#701)
 - 2026-12-17 `4338a30` fix: telas passam a consumir os modulos canonicos em vez de recopia-los (#700)
 - 2026-12-16 `4a8e6cc` infra(ci): log do smoke sai em tempo real com tee, sem cat redundante (#696)
@@ -470,7 +471,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-15 `920c2d2` feat(z245): "ver com minha marca" na página de produto (#689)
 - 2026-12-15 `2ec192e` feat(z249): data da última abertura da revista na lista de Minhas revistas (#684)
 - 2026-12-15 `8d3253f` feat(z220): bloco "quem atende você" na página de contato (#688)
-- 2026-12-15 `15ad96f` feat(z226): lembrete por .ics e WhatsApp nas datas comemorativas (#687)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

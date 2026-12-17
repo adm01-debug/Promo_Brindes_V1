@@ -53,11 +53,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore: auditoria de orfaos em src/ e varredura reproduzivel (#699)",
    "fix: selecao compartilhada aceita o mesmo id de produto que o briefing (#701)",
    "fix: telas passam a consumir os modulos canonicos em vez de recopia-los (#700)",
    "infra(ci): log do smoke sai em tempo real com tee, sem cat redundante (#696)",
-   "chore(plano-z): marcar Z-171, Z-172 e Z-173 como entregues (#697)",
-   "docs(plano-z): marca Z-290 como entregue e registra que VITE_MAGAZINE e no-op (#695)"
+   "chore(plano-z): marcar Z-171, Z-172 e Z-173 como entregues (#697)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",
