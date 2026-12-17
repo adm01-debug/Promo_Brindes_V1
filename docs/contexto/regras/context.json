@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "4338a30608399cb4cfb19ef0cdce4916ddd0e422",
+  "sha": "a9f5f9b806f02806bf52474e2eae6a1cab346565",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-17 05:46 UTC",
+  "generated_at": "2026-12-17 06:14 UTC",
   "files_total": 1407,
   "code_files": 1020,
-  "code_lines": 150805,
+  "code_lines": 150814,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "8765dcadb87be07d",
+ "facts_hash": "38cb92f3bf52c8d6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -12776,7 +12776,7 @@
   {
    "module": "src/lib",
    "files": 257,
-   "lines": 24849,
+   "lines": 24858,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, OverlayCloseVia, LoadSurface, LoadFailureReason",
@@ -33772,6 +33772,10 @@
    {
     "file": "src/lib/sharedSelection.test.ts",
     "name": "sharedSelection"
+   },
+   {
+    "file": "src/lib/sharedSelection.test.ts",
+    "name": "aceita no link o mesmo id de produto que o briefing aceita"
    },
    {
     "file": "src/lib/sharedSelection.test.ts",
@@ -63391,7 +63395,7 @@
   },
   "src/lib/customerSelections.ts": {
    "path": "src/lib/customerSelections.ts",
-   "lines": 175,
+   "lines": 174,
    "exports": [
     "interface SavedSelectionReference",
     "interface SavedSelection",
@@ -65950,7 +65954,7 @@
   },
   "src/lib/sharedSelection.test.ts": {
    "path": "src/lib/sharedSelection.test.ts",
-   "lines": 328,
+   "lines": 339,
    "is_test": true,
    "errors": [
     "A criacao com logo nao ocorreu.",
@@ -65963,6 +65967,7 @@
    ],
    "tests": [
     "sharedSelection",
+    "aceita no link o mesmo id de produto que o briefing aceita",
     "preserva prioridade alternativa no link e na seleção reconstruída",
     "preserva cor sem variantId e bloqueia fallback ambíguo ou removido",
     "aceita nomes Unicode e mantém links Latin-1 antigos legíveis",
@@ -65985,7 +65990,7 @@
   },
   "src/lib/sharedSelection.ts": {
    "path": "src/lib/sharedSelection.ts",
-   "lines": 434,
+   "lines": 433,
    "exports": [
     "const MAX_SHARED_SELECTION_ITEMS",
     "interface SharedSelectionItem",
@@ -71943,10 +71948,23 @@
   }
  },
  "git": {
-  "sha": "4338a30608399cb4cfb19ef0cdce4916ddd0e422",
+  "sha": "a9f5f9b806f02806bf52474e2eae6a1cab346565",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "a9f5f9b",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix: selecao compartilhada aceita o mesmo id de produto que o briefing (#701)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "src/lib/customerSelections.ts",
+     "src/lib/quoteItems.ts",
+     "src/lib/sharedSelection.test.ts",
+     "src/lib/sharedSelection.ts"
+    ]
+   },
    {
     "sha": "4338a30",
     "date": "2026-12-17",
@@ -72523,137 +72541,6 @@
      "docs/execucao/PLANO_Z_PROGRESSO.md",
      "scripts/check-performance-budget.mjs"
     ]
-   },
-   {
-    "sha": "ee15f44",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "feat: integra estudio de marca, revista e swipe (16 PRs da cadeia numa so branch) (#655)",
-    "files": [
-     "api/_lib/campaignShareSecret.ts",
-     "api/campaign-token.ts",
-     "api/site-page.ts",
-     "api/sitemap.ts",
-     "content/schema/tendencia.schema.json",
-     "content/tendencias/2026-12-14-dia-do-cliente.json",
-     "content/tendencias/2026-12-14-natal.json",
-     "content/tendencias/2026-12-14-volta-ao-trabalho.json",
-     "docs/DATABASE_DICTIONARY.md",
-     "docs/DATABASE_FUNCTION_CONTRACTS.md",
-     "docs/DATABASE_SCHEMA.md",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/audits/zero-perda/2026-12-13-fechamento.md",
-     "docs/audits/zero-perda/2026-12-14-reavaliacao-descartes.md",
-     "docs/execucao/PLANO_Z_PROGRESSO.md",
-     "docs/inventario-afirmacoes/INVENTARIO.md",
-     "docs/inventario-afirmacoes/afirmacoes.json",
-     "docs/plano-z/02-blocos-C-D.md",
-     "docs/plano-z/03-blocos-E-F.md",
-     "docs/plano-z/05-blocos-I-J-K-L.md",
-     "e2e/magazine.mobile.spec.ts",
-     "e2e/magazine.print.spec.ts",
-     "e2e/swipe-a11y.mobile.spec.ts",
-     "e2e/swipe.mobile.spec.ts",
-     "package-lock.json",
-     "package.json",
-     "public/images/og/campanha-capa.png",
-     "public/images/og/revista-capa.png",
-     "scripts/analytics-contract-baseline.json",
-     "scripts/check-performance-budget.mjs",
-     "scripts/generate-social-cards.mjs",
-     "scripts/graphify.mjs",
-     "scripts/smoke-deployment.mjs",
-     "shared/campaignToken.test.ts",
-     "shared/campaignToken.ts",
-     "shared/pageMeta.ts",
-     "shared/site-database.types.ts",
-     "shared/siteMap.ts",
-     "shared/socialImages.ts",
-     "site-supabase/supabase/migrations/20261214033000_add_brand_kit_account_rpcs.sql",
-     "site-supabase/supabase/migrations/20261214070000_add_account_magazine_rpcs.sql",
-     "site-supabase/supabase/tests/database/account_magazines.test.sql",
-     "site-supabase/supabase/tests/database/brand_kit_account.test.sql",
-     "src/App.tsx",
-     "src/components/Layout.tsx",
-     "src/components/QuoteDrawer.test.tsx",
-     "src/components/QuoteDrawer.tsx",
-     "src/components/QuoteDrawerMagazine.test.tsx",
-     "src/components/account/MyMagazines.test.tsx",
-     "src/components/account/MyMagazines.tsx",
-     "src/components/account/my-magazines.css",
-     "src/components/brand/BrandKitAccount.test.tsx",
-     "src/components/brand/BrandKitAccount.tsx",
-     "src/components/brand/BrandKitCard.test.tsx",
-     "src/components/brand/BrandKitCard.tsx",
-     "src/components/brand/brand-kit-account.css",
-     "src/components/brand/brand-kit-card.css",
-     "src/components/feed/ClosingFeedItem.test.tsx",
-     "src/components/feed/renderers/ClosingFeedItem.tsx",
-     "src/components/feed/useFeedSource.test.tsx",
-     "src/components/feed/useFeedSource.ts",
-     "src/components/gesture/useSwipeCard.test.ts",
-     "src/components/gesture/useSwipeCard.ts",
-     "src/components/magazine/MagazineModelPreview.test.tsx",
-     "src/components/magazine/MagazineModelPreview.tsx",
-     "src/components/magazine/MagazineSheet.test.tsx",
-     "src/components/magazine/MagazineSheet.tsx",
-     "src/components/magazine/magazine.css",
-     "src/components/swipe/SwipeCard.tsx",
-     "src/context/QuoteCartContext.test.ts",
-     "src/context/QuoteCartContext.tsx",
-     "src/context/quoteCart.ts",
-     "src/context/quoteCartReducer.ts",
-     "src/lib/analytics.test.ts",
-     "src/lib/analytics.ts",
-     "src/lib/brandKits.ts",
-     "src/lib/campaignResult.test.ts",
-     "src/lib/campaignResult.ts",
-     "src/lib/contactEmail.ts",
-     "src/lib/magazineFromSelection.test.ts",
-     "src/lib/magazineFromSelection.ts",
-     "src/lib/magazineModelPreference.ts",
-     "src/lib/magazinePages.test.ts",
-     "src/lib/magazines.ts",
-     "src/lib/navigation.ts",
-     "src/lib/pg4/magazine/models.ts",
-     "src/lib/pg4/magazine/pagination.ts",
-     "src/lib/pg4/magazine/types.ts",
-     "src/lib/sharedSelection.ts",
-     "src/lib/storageKeys.ts",
-     "src/lib/swipeDeck.test.ts",
-     "src/lib/swipeDeck.ts",
-     "src/lib/swipeStyle.test.ts",
-     "src/lib/swipeStyle.ts",
-     "src/lib/trends.test.ts",
-     "src/lib/trends.ts",
-     "src/pages/CampaignResultPage.test.tsx",
-     "src/pages/CampaignResultPage.tsx",
-     "src/pages/CustomerAccountPage.test.tsx",
-     "src/pages/CustomerAccountPage.tsx",
-     "src/pages/MagazinePage.test.tsx",
-     "src/pages/MagazinePage.tsx",
-     "src/pages/MagazinePrintPage.test.tsx",
-     "src/pages/MagazinePrintPage.tsx",
-     "src/pages/QuizPage.test.tsx",
-     "src/pages/QuizPage.tsx",
-     "src/pages/SharedSelectionPage.tsx",
-     "src/pages/StudioPage.test.tsx",
-     "src/pages/StudioPage.tsx",
-     "src/pages/SwipePage.tsx",
-     "src/pages/TrendsPage.test.tsx",
-     "src/pages/TrendsPage.tsx",
-     "src/pages/campaign.css",
-     "src/pages/quiz.css",
-     "src/pages/swipe.css",
-     "src/pages/trends.css",
-     "src/styles.css",
-     "tests/api/site-page.test.ts",
-     "tests/api/sitemap.test.ts",
-     "tests/smoke-deployment.node.mjs",
-     "tests/validate-commercial-claims.node.mjs",
-     "tests/validate-persuasion-limits.node.mjs",
-     "vercel.json"
-    ]
    }
   ],
   "hot_files": [
@@ -72663,7 +72550,7 @@
    ],
    [
     "scripts/check-performance-budget.mjs",
-    14
+    13
    ],
    [
     "docs/plano-z/04-blocos-G-H.md",
@@ -72671,26 +72558,18 @@
    ],
    [
     "src/styles.css",
-    8
+    7
    ],
    [
     "docs/plano-z/05-blocos-I-J-K-L.md",
-    7
-   ],
-   [
-    "src/lib/analytics.ts",
-    7
-   ],
-   [
-    "src/components/QuoteDrawer.tsx",
-    7
-   ],
-   [
-    "src/components/account/MyMagazines.test.tsx",
     6
    ],
    [
-    "src/components/account/MyMagazines.tsx",
+    "src/lib/analytics.ts",
+    6
+   ],
+   [
+    "src/components/QuoteDrawer.tsx",
     6
    ],
    [
@@ -72698,35 +72577,23 @@
     5
    ],
    [
-    "docs/execucao/PLANO_Z_PROGRESSO.md",
+    "src/components/account/MyMagazines.test.tsx",
     5
+   ],
+   [
+    "src/components/account/MyMagazines.tsx",
+    5
+   ],
+   [
+    "docs/execucao/PLANO_Z_PROGRESSO.md",
+    4
    ],
    [
     "src/components/magazine/MagazineSheet.tsx",
-    5
-   ],
-   [
-    "src/App.tsx",
     4
    ],
    [
-    "scripts/analytics-contract-baseline.json",
-    4
-   ],
-   [
-    "package.json",
-    3
-   ],
-   [
-    "shared/pageMeta.ts",
-    3
-   ],
-   [
-    "vercel.json",
-    3
-   ],
-   [
-    "api/site-page.ts",
+    "src/lib/sharedSelection.test.ts",
     3
    ],
    [
@@ -72734,8 +72601,28 @@
     3
    ],
    [
-    "src/pages/SharedSelectionPage.tsx",
+    "src/App.tsx",
     3
+   ],
+   [
+    "scripts/analytics-contract-baseline.json",
+    3
+   ],
+   [
+    "src/lib/quoteItems.ts",
+    2
+   ],
+   [
+    ".github/workflows/release.yml",
+    2
+   ],
+   [
+    "package.json",
+    2
+   ],
+   [
+    ".gitleaksignore",
+    2
    ]
   ]
  }

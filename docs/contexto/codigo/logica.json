@@ -3404,7 +3404,7 @@
     "setMySelectionArchived"
    ],
    "export_default": null,
-   "linhas": 175,
+   "linhas": 174,
    "tabelas": [],
    "rpcs": [
     "delete_my_selection",
@@ -5125,7 +5125,7 @@
     "lib",
     "pages"
    ],
-   "coberto_por_testes": 3,
+   "coberto_por_testes": 4,
    "orfao": false
   },
   {
@@ -5624,7 +5624,7 @@
     "sharedSelectionUrl"
    ],
    "export_default": null,
-   "linhas": 434,
+   "linhas": 433,
    "tabelas": [],
    "rpcs": [],
    "edges": [],

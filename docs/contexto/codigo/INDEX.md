@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4338a30608399cb4cfb19ef0cdce4916ddd0e422` (2026-12-17T04:10:23Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a9f5f9b806f02806bf52474e2eae6a1cab346565` (2026-12-17T05:36:59Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1593 |
 | arquivos_codigo | 852 |
-| linhas_codigo | 122181 |
+| linhas_codigo | 122190 |
 | rotas | 54 |
 | rotas_http_backend | 21 |
 | vistas_por_id | 0 |
@@ -201,7 +201,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (155)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (156)
 - scripts/check-performance-budget.mjs (57)
 - src/styles.css (48)
 - e2e/smoke.spec.ts (44)
@@ -456,6 +456,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-17 `a9f5f9b` fix: selecao compartilhada aceita o mesmo id de produto que o briefing (#701)
 - 2026-12-17 `4338a30` fix: telas passam a consumir os modulos canonicos em vez de recopia-los (#700)
 - 2026-12-16 `4a8e6cc` infra(ci): log do smoke sai em tempo real com tee, sem cat redundante (#696)
 - 2026-12-15 `b2fd16e` chore(plano-z): marcar Z-171, Z-172 e Z-173 como entregues (#697)
@@ -470,7 +471,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-15 `2ec192e` feat(z249): data da última abertura da revista na lista de Minhas revistas (#684)
 - 2026-12-15 `8d3253f` feat(z220): bloco "quem atende você" na página de contato (#688)
 - 2026-12-15 `15ad96f` feat(z226): lembrete por .ics e WhatsApp nas datas comemorativas (#687)
-- 2026-12-15 `69a4df4` feat(z-270): tela "Me da uma ideia" ligada ponta a ponta (#683)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

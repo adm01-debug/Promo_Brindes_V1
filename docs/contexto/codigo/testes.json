@@ -2056,12 +2056,13 @@
   {
    "arquivo": "src/lib/sharedSelection.test.ts",
    "tipo": "unit",
-   "linhas": 328,
+   "linhas": 339,
    "testa": [
+    "src/lib/quoteItems.ts",
     "src/lib/sharedSelection.ts",
     "src/types.ts"
    ],
-   "casos": 18
+   "casos": 19
   },
   {
    "arquivo": "src/lib/shareLanding.test.ts",
@@ -4333,7 +4334,7 @@
   "src/lib/quoteCalendar.ts": 2,
   "src/lib/quoteConfirmation.ts": 2,
   "src/lib/quoteDraft.ts": 5,
-  "src/lib/quoteItems.ts": 3,
+  "src/lib/quoteItems.ts": 4,
   "src/lib/quoteOrigin.ts": 1,
   "src/lib/quoteReceipt.ts": 2,
   "src/lib/quoteRepeat.ts": 3,

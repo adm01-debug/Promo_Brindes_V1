@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4338a30608399cb4cfb19ef0cdce4916ddd0e422",
+  "commit": "a9f5f9b806f02806bf52474e2eae6a1cab346565",
   "branch": "main",
-  "data_commit": "2026-12-17T04:10:23Z",
+  "data_commit": "2026-12-17T05:36:59Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "a9f5f9b",
+    "data": "2026-12-17",
+    "assunto": "fix: selecao compartilhada aceita o mesmo id de produto que o briefing (#701)"
+   },
    {
     "sha": "4338a30",
     "data": "2026-12-17",
@@ -126,18 +131,13 @@
     "sha": "7171336",
     "data": "2026-12-15",
     "assunto": "fix(z197)+feat(z195)+test(z198): revista com acento legivel, atalho Ver como revista e teto de LCP na capa (#664)"
-   },
-   {
-    "sha": "c1635a2",
-    "data": "2026-12-14",
-    "assunto": "feat(z-194): logo do link so com consentimento explicito do titular (#659)"
    }
   ],
   "arquivos_mudados_7d": 616,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 155
+    "mudancas": 156
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 155
+    "mudancas": 156
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
@@ -320,7 +320,7 @@
  "contagens": {
   "arquivos_total": 1593,
   "arquivos_codigo": 852,
-  "linhas_codigo": 122181,
+  "linhas_codigo": 122190,
   "rotas": 54,
   "rotas_http_backend": 21,
   "vistas_por_id": 0,
@@ -932,7 +932,7 @@
   },
   "src/lib": {
    "arquivos": 257,
-   "linhas": 24849
+   "linhas": 24858
   },
   "src/main.tsx": {
    "arquivos": 1,
