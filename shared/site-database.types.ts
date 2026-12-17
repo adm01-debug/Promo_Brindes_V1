@@ -12,7 +12,15 @@ export type Database = {
       [_ in never]: never
     }
     Views: {
-      [_ in never]: never
+      v_site_demand_by_sector: {
+        Row: {
+          category: string | null
+          orders: number | null
+          sector: string | null
+          window_days: number | null
+        }
+        Relationships: []
+      }
     }
     Functions: {
       apply_site_notification_provider_event: {
@@ -851,6 +859,7 @@ export type Database = {
           modelo: string
           nome: string
           open_count: number
+          open_days: Json
           owner_id: string
           selection_token: string | null
           updated_at: string
@@ -865,6 +874,7 @@ export type Database = {
           modelo: string
           nome: string
           open_count?: number
+          open_days?: Json
           owner_id: string
           selection_token?: string | null
           updated_at?: string
@@ -879,6 +889,7 @@ export type Database = {
           modelo?: string
           nome?: string
           open_count?: number
+          open_days?: Json
           owner_id?: string
           selection_token?: string | null
           updated_at?: string
