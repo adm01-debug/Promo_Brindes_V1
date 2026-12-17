@@ -146,7 +146,7 @@ select is((
 select is((
   select open_count from site_private.customer_magazines
   where selection_token = 'f1f1f1f1-1111-4111-8111-111111111111'
-), (select sum(value::int) from site_private.customer_magazines, jsonb_each_text(open_days)
+), (select sum(value::int)::bigint from site_private.customer_magazines, jsonb_each_text(open_days)
     where selection_token = 'f1f1f1f1-1111-4111-8111-111111111111'), 'Z-203: open_days fecha com o total de aberturas');
 select ok((
   select jsonb_typeof(open_days) = 'object' from site_private.customer_magazines
