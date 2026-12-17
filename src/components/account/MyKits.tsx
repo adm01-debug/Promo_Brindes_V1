@@ -57,6 +57,7 @@ function OutOfStockNote({ ids, categorias, onClose }: { ids: string[]; categoria
       try {
         const curados = await fetchCatalog({ profile: 'all', skus: CURADOS_SKUS, pageSize: 40 }).catch(() => null);
         if (cancelled) return;
+        rememberKitImages(curados?.products ?? []);
         const substituto = kitSubstitute(curados?.products ?? [], categorias, ids);
         setSugestao(substituto ? { nome: substituto.name, slug: substituto.slug } : null);
       } finally {
@@ -93,6 +94,7 @@ export function MyKits() {
   const [showArchived, setShowArchived] = useState(false);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState<string | null>(null);
+  const busyRef = useRef<string | null>(null);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [retryKey, setRetryKey] = useState(0);
@@ -119,7 +121,8 @@ export function MyKits() {
   }, [showArchived, retryKey, user]);
 
   const run = useCallback(async (action: string, work: () => Promise<void>) => {
-    if (busy) return;
+    if (busyRef.current) return;
+    busyRef.current = action;
     setBusy(action);
     setError('');
     setNotice('');
@@ -128,10 +131,11 @@ export function MyKits() {
     } catch (failure) {
       setError(errorLabel(failure));
     } finally {
+      busyRef.current = null;
       setBusy(null);
       setConfirmingDelete(null);
     }
-  }, [busy]);
+  }, []);
 
   function toggleArchived(kit: SavedKit) {
     void run(`archive:${kit.id}`, async () => {
@@ -268,7 +272,7 @@ export function MyKits() {
                       <PencilRuler aria-hidden="true" size={15} /> Abrir no montador
                     </Link>
                   )}
-                  <button type="button" aria-label={`Duplicar o kit ${nameLabel(kit)}`} onClick={() => duplicate(kit)} disabled={Boolean(busy)}>
+                  <button type="button" aria-label={`Duplicar o kit ${nameLabel(kit)}`} onClick={() => duplicate(kit)} disabled={Boolean(busy)} title={busy ? undefined : (kit.items[0] ? 'Para outra campanha. O original fica como está.' : undefined)}>
                     <Copy aria-hidden="true" size={15} /> Duplicar
                   </button>
                   <button type="button" aria-label={`${kit.archived ? 'Restaurar' : 'Arquivar'} o kit ${nameLabel(kit)}`} onClick={() => toggleArchived(kit)} disabled={Boolean(busy)}>

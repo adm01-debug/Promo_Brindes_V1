@@ -6,6 +6,8 @@
 .my-kits__notice, .my-kits__error { margin: 0; padding: 10px 12px; border-radius: 10px; font-size: 0.85rem; overflow-wrap: anywhere; }
 .my-kits__notice { background: var(--mint); color: var(--green-dark); }
 .my-kits__error { background: var(--cream); color: var(--ink); border: 1px solid var(--ink); }
+.my-kits__out-of-stock { display: grid; gap: 6px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--ink); font-size: 0.85rem; overflow-wrap: anywhere; }
+.my-kits__out-of-stock p { margin: 0; }
 .my-kits__list-header { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; font-size: 0.85rem; }
 .my-kits__filter { display: inline-flex; gap: 8px; align-items: center; font-weight: 400; cursor: pointer; }
 .my-kits__filter input { width: 16px; height: 16px; accent-color: var(--green-dark); }
