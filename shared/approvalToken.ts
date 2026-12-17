@@ -12,7 +12,7 @@ import {
   campaignTokenText,
   type CampaignTokenPayload,
   type VerifyCampaignTokenOptions,
-} from './campaignToken';
+} from './campaignToken.js';
 
 export const APPROVAL_TOKEN_NAME_LIMIT = 40;
 export const APPROVAL_TOKEN_IDEA_LIMIT = 140;
