@@ -506,7 +506,7 @@ describe('Z-093: HTML da campanha compartilhada', () => {
       expect(result.body).not.toContain('Campanha real');
     }
     // A assinatura e a unica prova: nenhuma variacao de texto do token vale.
-    const body = token.split('.')[0];
+    const body = token.split('.')[0] ?? '';
     const forged = `${body}.${'A'.repeat(token.split('.')[1]?.length ?? 43)}`;
     expect((await call({ page: 'campanha', token: forged })).statusCode).toBe(404);
     expect((await call({ page: 'campanha', token: body })).statusCode).toBe(404);
