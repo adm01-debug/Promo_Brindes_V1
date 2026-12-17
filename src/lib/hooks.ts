@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { fetchAllCategories, fetchCatalog, fetchCategories, fetchProduct, type CatalogQuery, type CatalogResult } from './catalog';
+import { rankCatalogProducts } from './catalogRanking';
 import type { CatalogProduct, Category } from '../types';
 
 interface AsyncState<T> {
@@ -62,7 +63,10 @@ export function useCatalog(query: CatalogQuery, refreshKey = 0, enabled = true):
     void fetchCatalog(query, controller.signal)
       .then((data) => {
         rememberCatalog(queryKey, data);
-        setState({ data, loading: false, error: null, queryKey });
+        // Mesma curadoria da lista continua (Z-291), para a busca com IA ordenar
+        // igual nos dois modos de exibicao do catalogo.
+        const ranked = { ...data, products: rankCatalogProducts(data.products, { query: query.search }) };
+        setState({ data: ranked, loading: false, error: null, queryKey });
       })
       .catch((error: unknown) => {
         if (controller.signal.aborted) return;

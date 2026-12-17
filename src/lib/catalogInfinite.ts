@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { fetchCatalog, type CatalogQuery } from './catalog';
-import { appendCatalogPage, catalogCursorOf, type CatalogCursor } from './catalogRanking';
+import { appendCatalogPage, catalogCursorOf, rankCatalogProducts, type CatalogCursor } from './catalogRanking';
 import { errorMessage, peekCatalog, rememberCatalog } from './hooks';
+import { completeSearchIntent } from './searchIntentClient';
 import type { CatalogProduct } from '../types';
 
 export interface CatalogInfiniteOptions {
@@ -36,10 +37,12 @@ interface InfiniteInternalState {
   error: string | null;
   /** Consulta que este estado descreve; alimenta `stale` como no useCatalog. */
   queryKey: string;
+  /** Z-291: a IA já completou a intenção desta consulta (só tenta uma vez). */
+  intentTried: string;
 }
 
 function emptyState(queryKey: string, loading = false): InfiniteInternalState {
-  return { products: [], total: 0, page: 0, loading, loadingMore: false, error: null, queryKey };
+  return { products: [], total: 0, page: 0, loading, loadingMore: false, error: null, queryKey, intentTried: '' };
 }
 
 /**
@@ -62,7 +65,7 @@ export function useCatalogInfinite(query: CatalogQuery = {}, options: CatalogInf
     // que ja estava carregada (o useCatalog faz o mesmo pelo cache).
     const cached = enabled ? peekCatalog(queryKey) : undefined;
     return cached
-      ? { products: cached.products, total: cached.total, page: 1, loading: false, loadingMore: false, error: null, queryKey }
+      ? { products: cached.products, total: cached.total, page: 1, loading: false, loadingMore: false, error: null, queryKey, intentTried: '' }
       : emptyState(queryKey, enabled);
   });
   const stateRef = useRef(state);
@@ -70,23 +73,29 @@ export function useCatalogInfinite(query: CatalogQuery = {}, options: CatalogInf
   const busyRef = useRef(false);
   const loadedQueryKeyRef = useRef('');
 
-  const load = useCallback((nextPage: number, target: { append: boolean }, signal?: AbortSignal) => {
+  const load = useCallback((nextPage: number, target: { append: boolean }, signal?: AbortSignal, override: Partial<CatalogQuery> = {}) => {
     busyRef.current = true;
     setState((current) => (target.append
       ? { ...current, loadingMore: true, error: null }
       : { ...current, loading: true, loadingMore: false, error: null }));
-    void fetchCatalog({ ...query, pageSize, page: nextPage }, signal)
+    void fetchCatalog({ ...query, ...override, pageSize, page: nextPage }, signal)
       .then((data) => {
         busyRef.current = false;
         loadedQueryKeyRef.current = queryKey;
+        // A ordem da IA não chega pronta: ela amplia a intenção, mas quem ordena a
+        // primeira página é a curadoria da casa, como na busca por palavra. A
+        // rolagem só anexa — reordenar a cada página repetiria o que já apareceu.
         setState((current) => ({
-          products: target.append ? appendCatalogPage(current.products, data.products) : data.products,
+          products: target.append
+            ? appendCatalogPage(current.products, data.products)
+            : rankCatalogProducts(data.products, { query: query.search }),
           total: data.total,
           page: nextPage,
           loading: false,
           loadingMore: false,
           error: null,
           queryKey,
+          intentTried: current.intentTried,
         }));
         if (!target.append) rememberCatalog(queryKey, data);
       })
@@ -114,6 +123,29 @@ export function useCatalogInfinite(query: CatalogQuery = {}, options: CatalogInf
     load(1, { append: false }, controller.signal);
     return () => controller.abort();
   }, [enabled, load, queryKey, refreshKey]);
+
+  // Z-291: quando a busca por palavra não achou nada, a frase pode estar só
+  // fora do vocabulário ("aquele que carrega o celular na viagem"). A IA traduz
+  // a intenção, mas só uma vez por consulta — sem laço de chamadas.
+  useEffect(() => {
+    const search = (query.search ?? '').trim();
+    if (!enabled || state.queryKey !== queryKey || state.loading || state.loadingMore || state.error) return;
+    if (!search || state.total > 0 || state.intentTried === queryKey) return;
+    const controller = new AbortController();
+    setState((current) => (current.queryKey === queryKey ? { ...current, intentTried: queryKey } : current));
+    void completeSearchIntent(search, { signal: controller.signal }).then((intent) => {
+      if (controller.signal.aborted || intent.source === 'dictionary' || !intent.groups.length) return;
+      const words = [...new Set(intent.groups.flat())].filter(Boolean);
+      if (!words.length) return;
+      setState((current) => (current.queryKey === queryKey
+        ? { ...current, products: [], total: 0, page: 0, loading: true, loadingMore: false, error: null, intentTried: queryKey }
+        : current));
+      load(1, { append: false }, controller.signal, { search: words.slice(0, 6).join(' ') });
+    });
+    return () => controller.abort();
+    // `load` já carrega a chave estável da consulta e a consulta entra por closure.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [enabled, queryKey, state.queryKey, state.loading, state.loadingMore, state.total, state.error, state.intentTried]);
 
   const fetchNext = useCallback(() => {
     const current = stateRef.current;
