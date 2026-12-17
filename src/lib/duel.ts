@@ -2,12 +2,14 @@ import type { CatalogProduct } from '../types';
 
 /**
  * Duelo de brindes (Z-127): compara dois produtos com os atributos que o
- * catálogo publica de verdade — sem preço, sem fornecedor e sem o índice de
- * uso da ASI (Z-121, ainda pendente). O veredito é uma recomendação, nunca um
- * número inventado: cada ponto vem de um campo da view pública.
+ * catálogo publica de verdade — sem preço e sem fornecedor. O índice de uso
+ * (Z-121) entra quando os dois lados o declaram, e pesa mais porque é a tese
+ * do site. O veredito é uma recomendação, nunca um número inventado: cada
+ * ponto vem de um campo da view pública ou da ficha do SKU.
  */
 
 export type DuelCriterionId =
+  | 'usage'
   | 'minimum'
   | 'customization'
   | 'engraving'
@@ -38,6 +40,8 @@ export interface DuelResult {
 export interface DuelOptions {
   /** Volume da campanha; sem ele o critério de quantidade mínima não pontua. */
   quantity?: number;
+  /** Índice de uso (1-5) declarado na ficha de cada lado (Z-121). */
+  usage?: { a?: number | null; b?: number | null };
 }
 
 const MAX_COLOR_POINTS = 4;
@@ -60,7 +64,13 @@ function quantityLabel(value: number): string {
 
 export function duelProducts(a: CatalogProduct, b: CatalogProduct, options: DuelOptions = {}): DuelResult {
   const quantity = options.quantity;
+  // Só entra quando os dois lados declaram: meio dado não compara.
+  const usoA = options.usage?.a ?? null;
+  const usoB = options.usage?.b ?? null;
   const criteria: DuelCriterion[] = [
+    ...(usoA !== null && usoB !== null
+      ? [{ id: 'usage' as const, label: 'Vida na rotina', weight: 3, a: usoA, b: usoB }]
+      : []),
     { id: 'minimum', label: 'Quantidade mínima', weight: 3, a: minimumPoints(a, quantity), b: minimumPoints(b, quantity) },
     { id: 'customization', label: 'Personalização', weight: 3, a: a.allowsPersonalization ? 1 : 0, b: b.allowsPersonalization ? 1 : 0 },
     { id: 'engraving', label: 'Técnica de gravação', weight: 2, a: a.engravingType ? 1 : 0, b: b.engravingType ? 1 : 0 },
@@ -84,6 +94,9 @@ export function duelProducts(a: CatalogProduct, b: CatalogProduct, options: Duel
     const diff = winner === a ? criterion.a - criterion.b : criterion.b - criterion.a;
     if (diff <= 0) continue;
     switch (criterion.id) {
+      case 'usage':
+        push(`vive mais na rotina de quem recebe (${Math.max(usoA!, usoB!)} de 5 contra ${Math.min(usoA!, usoB!)} de 5)`);
+        break;
       case 'minimum':
         push(quantity ? `aceita ${quantityLabel(quantity)} sem pedir mínimo maior` : `pede mínimo menor (${quantityLabel(winner!.minQuantity)})`);
         break;

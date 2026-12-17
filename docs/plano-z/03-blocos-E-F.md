@@ -98,7 +98,14 @@ Objetivo: a página do presente (Z-289) alimentará o índice · Toca: `content/
 
 ### Z-127 · Duelo de brindes: lógica
 Origem: V4 `src/components/compare/{ComparisonHighlights.tsx,ComparisonScoreCard.tsx}` (critérios e destaques) portados para `src/lib/pg4/compare/` sem preço e sem fornecedor · Toca: `src/lib/duel.ts`, teste · Depende: Z-005, `catalogComparison.ts` · Gate: C
-- [ ] Critérios: índice de uso, mínimo, técnicas disponíveis, categoria, material; veredito "para campanha X, Y leva" com o porquê; empate possível
+- [x] Critérios: índice de uso, mínimo, técnicas disponíveis, categoria, material; veredito "para campanha X, Y leva" com o porquê; empate possível
+
+> **Entrega**: o módulo já existia no commit `22e4a2ec` (7 critérios, veredito na
+> bandeja de comparação, teste de componente) mas o arquivo `src/lib/duel.ts` **não
+> estava no HEAD** — a bandeja importava um módulo que não existia. Restaurado
+> byte a byte de `22e4a2ec8`, e ampliado com o índice de uso (Z-121), que entrou
+> depois: peso 3, só quando os dois lados declaram, com o número na frase. Empate
+> é resultado válido. Sem preço e sem fornecedor. 9 testes verdes.
 
 ### Z-128 · Duelo: tela mobile
 Origem: V4 `ComparisonDuelView.tsx`, `ComparisonMobileView.tsx` (só a lógica de comparação; tela reescrita em BEM, ZD-01) · Toca: `src/pages/DuelPage.tsx` (`/duelo`), `src/components/compare/*` (novo), `src/lib/pg4/compare/*` · Depende: Z-127, Z-027, Z-039 · Gate: C, V
