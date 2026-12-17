@@ -1,5 +1,6 @@
 import { BookOpen, Share2 } from 'lucide-react';
 import { useCallback, useRef, useState } from 'react';
+import { useBrandKit } from '../../context/brandKit';
 import { trackFunnelEvent } from '../../lib/analytics';
 import { CAMPAIGN_NAME_LIMIT, cleanCampaignName } from '../../lib/campaignResult';
 import { withShareOrigin } from '../../lib/shareLanding';
@@ -27,6 +28,8 @@ interface ShareResultProps {
 type ShareStatus = 'idle' | 'busy' | 'ready' | 'error';
 
 export function ShareResult({ name, suggestedName, labels, skus, deadline, onNameChange }: ShareResultProps) {
+  // Z-243: com conta e kit, a campanha sai assinada com o nome e a cor da marca.
+  const { active: marca } = useBrandKit();
   const [status, setStatus] = useState<ShareStatus>('idle');
   const [url, setUrl] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
@@ -49,6 +52,8 @@ export function ShareResult({ name, suggestedName, labels, skus, deadline, onNam
           k: skus.slice(0, 3).map((sku) => sku.toUpperCase()).filter(Boolean),
           t: Math.floor(Date.now() / 1000),
           ...(deadline ? { d: deadline } : {}),
+          ...(marca?.nome ? { m: marca.nome } : {}),
+          ...(marca?.acento ? { c: marca.acento } : {}),
         }),
       });
       if (!response.ok) throw new Error(`campaign_token_${response.status}`);
@@ -63,7 +68,7 @@ export function ShareResult({ name, suggestedName, labels, skus, deadline, onNam
       setStatus('error');
       return null;
     }
-  }, [deadline, displayName, labels, skus, url]);
+  }, [deadline, displayName, labels, marca?.acento, marca?.nome, skus, url]);
 
   const copyLink = useCallback(async (known?: string, mode: 'copy' | 'native' = 'copy') => {
     const link = known ?? (await requestLink());

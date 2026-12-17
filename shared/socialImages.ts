@@ -42,6 +42,15 @@ export const magazineSocialImage = '/images/og/revista-capa.png';
 // O arquivo sai de scripts/generate-social-cards.mjs (lista `campaigns`).
 export const campaignSocialImage = '/images/og/campanha-capa.png';
 
+/**
+ * Z-243: cartao da campanha desenhado na hora (`api/og-card.ts`) para o link
+ * que leva a marca da conta. Sem token valido o cartao responde 404; nesse caso
+ * `campaignCardImage` devolve a capa padrao.
+ */
+export function campaignCardImage(token: string | null | undefined): string {
+  return token ? `/api/og-card?token=${encodeURIComponent(token)}` : campaignSocialImage;
+}
+
 // Z-176: capa social do link de selecao compartilhada com kit. O card e a caixa
 // fechada — o mesmo desenho que o visitante ve antes de tocar — e o nome do kit
 // chega no <title>, lido do token pelo shell. O arquivo sai de

@@ -40,6 +40,12 @@ export const sitePageQuerySchema = z.looseObject({
    * de dentro dele para o preview; o limite e o mesmo do cliente.
    */
   s: z.string().trim().min(1).max(8000).regex(/^[A-Za-z0-9_-]+$/).optional(),
+  /**
+   * Z-243: token da campanha em `/api/og-card?token=`. Mesmo formato base64url
+   * do link (`corpo.assinatura`, duas partes); o tamanho acompanha
+   * `CAMPAIGN_TOKEN_MAX_LENGTH`.
+   */
+  token: z.string().trim().min(1).max(2000).regex(/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/).optional(),
 });
 
 export type SitePageQuery = z.infer<typeof sitePageQuerySchema>;
