@@ -107,8 +107,12 @@ select ok(public.set_my_magazine_archived((select (result ->> 'id')::uuid from r
 select is(jsonb_array_length(public.list_my_magazines()), 1, 'revista arquivada sai da lista ativa');
 select is(jsonb_array_length(public.list_my_magazines(true)), 2, 'lista com arquivadas traz as duas');
 
--- Revista arquivada nao conta abertura; desarquivada conta
+-- Revista arquivada nao conta abertura; desarquivada conta.
+-- Issue #703: quem grava a abertura e o servidor, entao o bloco desce para o papel
+-- de servidor antes de chamar o RPC (anon/authenticated perderam o EXECUTE).
+set local role service_role;
 select public.increment_magazine_open('f1f1f1f1-1111-4111-8111-111111111111');
+reset role;
 select is((
   select open_count from site_private.customer_magazines
   where selection_token = 'f1f1f1f1-1111-4111-8111-111111111111'
@@ -119,8 +123,10 @@ select is((
 ), null::timestamptz, 'revista arquivada nao grava a data da abertura');
 select ok(public.set_my_magazine_archived((select (result ->> 'id')::uuid from revista_link), false) is true,
   'desarquivar devolve a revista para a lista');
+set local role service_role;
 select public.increment_magazine_open('f1f1f1f1-1111-4111-8111-111111111111');
 select public.increment_magazine_open('f1f1f1f1-1111-4111-8111-111111111111');
+reset role;
 select is((
   select open_count from site_private.customer_magazines
   where selection_token = 'f1f1f1f1-1111-4111-8111-111111111111'
