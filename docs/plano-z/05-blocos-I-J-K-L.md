@@ -127,7 +127,7 @@ Depende: Z-252, D7 · Gate: C, D
 
 ### Z-261 · Verificador cobre o estúdio
 Depende: Z-236..Z-255 · Gate: T
-- [ ] `persuasion:check` sobre `src/components/account/**`, `brand/**`, `product/SeeWithMyBrand.tsx`
+- [x] `persuasion:check` sobre `src/components/account/**`, `brand/**`, `product/SeeWithMyBrand.tsx` — **Feito (17/12/2026):** `scripts/validate-persuasion-limits.mjs` varre `src/`, `api/` e `content/` inteiros; `npm run persuasion:check` verde em 397 arquivos de interface, incluindo os 16 do estúdio (`CompanyCalendar`, `MockupGallery`, `MyKits`, `MyMagazines`, `brand/*`, `product/SeeWithMyBrand.tsx`, `context/brandKit.ts`) — sem exceção a declarar.
 
 ### Z-262 · Teste com os 5 analistas: estúdio
 Depende: Z-257 · Gate: T
