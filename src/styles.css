@@ -797,6 +797,15 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 .product-life__steps { display: grid; gap: 6px; margin: 0; }
 .product-life__steps dt { color: var(--muted); font-size: 0.68rem; font-weight: 650; }
 .product-life__steps dd { margin: 2px 0 0; color: #505752; font-size: 0.8rem; line-height: 1.55; }
+.usage-check { margin-top: 14px; font-size: 0.8rem; }
+.usage-check summary { color: var(--green-dark); cursor: pointer; font-weight: 700; }
+.usage-check__corpo { display: grid; gap: 12px; margin-top: 12px; }
+.usage-check__pergunta { margin: 0; padding: 0; border: 0; }
+.usage-check__pergunta legend { margin-bottom: 6px; color: var(--muted); font-size: 0.68rem; font-weight: 650; }
+.usage-check__opcoes { display: flex; flex-wrap: wrap; gap: 6px; }
+.usage-check__opcoes button { padding: 6px 10px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: #3f4540; cursor: pointer; font: inherit; font-size: 0.76rem; }
+.usage-check__opcoes button.is-on { border-color: var(--green-dark); background: var(--green-dark); color: #fff; }
+.usage-check__frase { margin: 0; color: #505752; line-height: 1.6; }
 
 .product-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; }
 

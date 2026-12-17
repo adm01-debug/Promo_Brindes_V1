@@ -32,6 +32,7 @@ const CommemorativeDatesPage = lazy(() => import('./pages/CommemorativeDatesPage
 const TrendsPage = lazy(() => import('./pages/TrendsPage'));
 const QuizPage = lazy(() => import('./pages/QuizPage'));
 const SwipePage = lazy(() => import('./pages/SwipePage'));
+const DuelPage = lazy(() => import('./pages/DuelPage'));
 const CampaignResultPage = lazy(() => import('./pages/CampaignResultPage'));
 const ProductPage = lazy(() => import('./pages/ProductPage'));
 const QuotePage = lazy(() => import('./pages/QuotePage'));
@@ -219,6 +220,7 @@ export default function App() {
                     {featureFlagEnabled("swipe") ? <Route path="/escolher" element={<SwipePage />} /> : null}
                     {/* Z-093: resultado da campanha compartilhado por link assinado. */}
                     <Route path="/campanha/:token" element={<CampaignResultPage />} />
+                    <Route path="/duelo" element={<DuelPage />} />
                     <Route path="/produto/:identifier" element={<ProductPage />} />
                     <Route path="/orcamento" element={<QuotePage />} />
                     {/* N-014: confirmação do briefing com endereço próprio. */}

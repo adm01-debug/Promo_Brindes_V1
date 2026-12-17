@@ -81,7 +81,15 @@ Depende: Z-121, Z-057, Z-113 · Gate: C
 
 ### Z-125 · Pergunta rápida "onde ele vai viver?" (opcional, 20 s)
 Origem: Experiência 8 reduzida · Toca: `src/components/product/UsageQuickCheck.tsx` · Depende: Z-123 · Gate: C, T
-- [ ] Três toques (onde, com que frequência, visível para outros) só refinam a frase, não o índice; sem resultado "ruim" (limite 8)
+- [x] Três toques (onde, com que frequência, visível para outros) só refinam a frase, não o índice; sem resultado "ruim" (limite 8)
+
+> **Entrega**: `src/lib/usageQuickCheck.ts` (3 perguntas, até 4 opções cada) monta a
+> frase "Aqui, ele fica na mesa e volta todo dia." O índice **não** muda: número
+> que a pessoa ajustou não é prova, e o índice continua vindo da ficha (Z-121).
+> Não existe veredito ruim, e a frase nunca fala de nota nem de gaveta (D09).
+> `UsageQuickCheck` entra dentro de "Vida do brinde" na ficha, `<details>` fechado
+> para não empurrar o conteúdo. Verificado no navegador com a ficha real do 05045:
+> índice 4 de 5 antes e depois das três respostas; frase final montada corretamente.
 
 ### Z-126 · Dados próprios de uso (preparação)
 Objetivo: a página do presente (Z-289) alimentará o índice · Toca: `content/schema/produto.schema.json` (`indiceDeUso.fonte: 'asi'|'propria'`) · Depende: Z-121 · Gate: C
@@ -90,7 +98,14 @@ Objetivo: a página do presente (Z-289) alimentará o índice · Toca: `content/
 
 ### Z-127 · Duelo de brindes: lógica
 Origem: V4 `src/components/compare/{ComparisonHighlights.tsx,ComparisonScoreCard.tsx}` (critérios e destaques) portados para `src/lib/pg4/compare/` sem preço e sem fornecedor · Toca: `src/lib/duel.ts`, teste · Depende: Z-005, `catalogComparison.ts` · Gate: C
-- [ ] Critérios: índice de uso, mínimo, técnicas disponíveis, categoria, material; veredito "para campanha X, Y leva" com o porquê; empate possível
+- [x] Critérios: índice de uso, mínimo, técnicas disponíveis, categoria, material; veredito "para campanha X, Y leva" com o porquê; empate possível
+
+> **Entrega**: o módulo já existia no commit `22e4a2ec` (7 critérios, veredito na
+> bandeja de comparação, teste de componente) mas o arquivo `src/lib/duel.ts` **não
+> estava no HEAD** — a bandeja importava um módulo que não existia. Restaurado
+> byte a byte de `22e4a2ec8`, e ampliado com o índice de uso (Z-121), que entrou
+> depois: peso 3, só quando os dois lados declaram, com o número na frase. Empate
+> é resultado válido. Sem preço e sem fornecedor. 9 testes verdes.
 
 ### Z-128 · Duelo: tela mobile
 Origem: V4 `ComparisonDuelView.tsx`, `ComparisonMobileView.tsx` (só a lógica de comparação; tela reescrita em BEM, ZD-01) · Toca: `src/pages/DuelPage.tsx` (`/duelo`), `src/components/compare/*` (novo), `src/lib/pg4/compare/*` · Depende: Z-127, Z-027, Z-039 · Gate: C, V
