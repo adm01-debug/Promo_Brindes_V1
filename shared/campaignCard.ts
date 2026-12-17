@@ -6,6 +6,7 @@
  * `api/og-card.ts` devolve este SVG no lugar — mesma medida 1200x630, sem
  * imagem externa e sem texto que o token nao tenha passado pelas mesmas regras.
  */
+import { FALLBACK_SITE_ORIGIN } from './siteOrigin.js';
 
 export const CAMPAIGN_CARD_WIDTH = 1200;
 export const CAMPAIGN_CARD_HEIGHT = 630;
@@ -44,7 +45,8 @@ export interface CampaignCardInput {
   c?: string;
 }
 
-const SITE = 'promo-brindes-v1.vercel.app';
+// E-167: o rodape mostra o endereco do site; o literal vive so em siteOrigin.ts.
+const SITE = FALLBACK_SITE_ORIGIN.replace(/^https?:\/\//, '');
 
 export function campaignCardSvg(payload: CampaignCardInput): string {
   const accent = highlight(payload.c);
