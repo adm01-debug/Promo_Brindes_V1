@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c7131cc878` · branch `main` · 2026-12-17 13:29 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5d36d263c1` · branch `main` · 2026-12-17 16:48 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -812,11 +812,11 @@ Transições declaradas no banco — linhas que as migrations inserem em tabela 
 | Campo | Valor | Uso | Onde |
 |---|---|---|---|
 | `status` | `attached` | compara, escreve | `src/lib/quoteReceipt.ts`<br>`src/pages/QuotePage.tsx`<br>`src/pages/QuoteSentPage.tsx` |
-| `status` | `busy` | compara, escreve | `src/pages/SwipePage.tsx` |
+| `status` | `busy` | compara, escreve | `src/components/quiz/ShareResult.tsx`<br>`src/pages/SwipePage.tsx` |
 | `status` | `closed` | compara, escreve | `src/lib/customerAccount.ts`<br>`src/pages/CustomerQuotePage.tsx` |
 | `status` | `delivered` | compara | `api/notification-events-whatsapp.ts` |
 | `status` | `done` | compara | `src/pages/IdeaAiPage.tsx` |
-| `status` | `error` | compara, escreve | `src/pages/SwipePage.tsx` |
+| `status` | `error` | compara, escreve | `src/components/quiz/ShareResult.tsx`<br>`src/pages/SwipePage.tsx` |
 | `status` | `failed` | compara | `api/notification-events-whatsapp.ts` |
 | `status` | `failing` | compara | `api/cron-watchdog.ts` |
 | `status` | `idle` | escreve | `src/pages/SwipePage.tsx` |
@@ -831,7 +831,7 @@ Transições declaradas no banco — linhas que as migrations inserem em tabela 
 | `status` | `pending` | compara, escreve | `src/lib/quoteConfirmation.ts`<br>`src/lib/quoteReceipt.ts`<br>`src/pages/QuotePage.tsx`<br>`src/pages/QuoteSentPage.tsx` |
 | `status` | `published` | compara, escreve | `shared/catalogEditorial.ts` |
 | `status` | `quoted` | compara | `src/lib/customerAccount.ts`<br>`src/pages/BackofficePage.tsx` |
-| `status` | `ready` | compara, escreve | `src/pages/SwipePage.tsx` |
+| `status` | `ready` | compara, escreve | `src/components/quiz/ShareResult.tsx`<br>`src/pages/SwipePage.tsx` |
 | `status` | `sent` | compara, escreve | `api/_lib/commercialTeamAlerts.ts`<br>`api/notifications.ts`<br>`src/lib/quoteConfirmation.ts`<br>`src/pages/QuoteSentPage.tsx` |
 | `status` | `triaged` | compara, escreve | `src/lib/commercialBackoffice.ts`<br>`src/lib/customerAccount.ts`<br>`src/pages/BackofficePage.tsx`<br>`src/pages/ContactBackofficePage.tsx` |
 | `status` | `unavailable` | compara | `src/lib/quoteConfirmation.ts` |
@@ -1057,6 +1057,7 @@ _nenhum item encontrado_
 | `conversation-phone` | type=tel, max | `src/components/ConversationForm.tsx` |
 | `conversation-message` | max | `src/components/ConversationForm.tsx` |
 | `brand-account-name` | max | `src/components/brand/BrandKitAccount.tsx` |
+| `quiz-share-name` | max | `src/components/quiz/ShareResult.tsx` |
 | `proposal-valid` | type=date | `src/pages/BackofficePage.tsx` |
 | `dates-search` | max | `src/pages/CommemorativeDatesPage.tsx` |
 | `customer-email` | type=email, required | `src/pages/CustomerLoginPage.tsx` |
@@ -1493,6 +1494,8 @@ _nenhum item encontrado_
 | `MINUTE_MS` | `60_000` | `shared/businessHours.ts` |
 | `HOUR_MS` | `3_600_000` | `shared/businessHours.ts` |
 | `MAX_DAYS` | `1_200` | `shared/businessHours.ts` |
+| `CAMPAIGN_CARD_WIDTH` | `1200` | `shared/campaignCard.ts` |
+| `CAMPAIGN_CARD_HEIGHT` | `630` | `shared/campaignCard.ts` |
 | `CAMPAIGN_TIME_ZONE` | `'America/Sao_Paulo'` | `shared/campaignYears.ts` |
 | `LEGACY_PRODUCT_RESOURCE` | `'v_products_public'` | `shared/catalogAccess.ts` |
 | `PUBLIC_PRODUCT_RESOURCE` | `'v_site_products_public'` | `shared/catalogAccess.ts` |
@@ -2061,14 +2064,14 @@ _nenhum item encontrado_
 | Não conseguimos excluir esta revista agora. | `src/components/account/MyMagazines.tsx` |
 | produto indisponivel | `src/components/product/DownloadPackLink.tsx` |
 | carrossel vazio | `src/components/product/ShareProductSheet.tsx` |
+| campaign_token_${response.status} | `src/components/quiz/ShareResult.tsx` |
+| campaign_token_empty | `src/components/quiz/ShareResult.tsx` |
 | Site Supabase client unavailable during auth initialization | `src/context/CustomerAuthContext.tsx` |
 | useCustomerAuth must be used inside CustomerAuthProvider | `src/context/customerAuth.ts` |
 | useQuoteCart precisa estar dentro de QuoteCartProvider. | `src/context/quoteCart.ts` |
 | Canvas 2D não disponível | `src/lib/brandKit.ts` |
 | A marca não voltou com um identificador válido. | `src/lib/brandKits.ts` |
-| Entre na sua conta para guardar a marca. | `src/lib/brandKits.ts` |
-| Entre na sua conta para enviar arquivos. | `src/lib/briefingAssets.ts` |
-| … +63 linhas — lista completa em `context.json` | |
+| … +65 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2078,7 +2081,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (4865 testes em 469 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4882 testes em 472 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2296,6 +2299,7 @@ _nenhum item encontrado_
 | `src/pages/PrivacyPage.test.tsx` | 7 | PrivacyPage · declara que a entrega pode estar indisponível em vez de prometer envio · não promete que a cópia por WhatsApp sempre será entregue · declara a transferência internacional de dados e a salvaguarda adotada (E-187) … |
 | `tests/catalog-select.test.ts` | 7 | consulta do catálogo × colunas reais de v_site_products_public · só pede colunas que existem na view do site · os filtros da listagem só usam colunas da view · as outras listas de colunas do canônico × contrato oficial … |
 | `tests/api/cron-watchdog.test.ts` | 7 | vigia dos crons (F-87) · recusa chamadas sem o segredo da tarefa agendada · recusa métodos que não são GET · responde 200 quando todos os crons estão saudáveis … |
+| `tests/api/og-card.test.ts` | 7 | Z-243: /api/og-card desenha o cartão com a marca do link · usa o nome e a cor da marca enviados no token · sem marca no token cai no fundo padrão do site · escapa o texto do token: nada de HTML nem script no SVG … |
 | `tests/api/present-page.test.ts` | 7 | Z-290: rota do presente · devolve o envelope so pelo JSON, com noindex e sem cache · explica o 404 em JSON quando o token nao abre · recusa metodo que nao seja GET ou HEAD … |
 | `tests/api/validatedHandler.test.ts` | 7 | validatedHandler · chama fn com body válido · retorna 422 quando body inválido · retorna 422 com fields quando campo ausente … |
 | `tests/ui/menu-celular-modal.test.ts` | 7 | N-125 · menu de celular como diálogo de verdade · o diálogo é nomeado pelo título visível · o fechar fica dentro do painel, antes do resto da navegação · o cabeçalho do painel tem estilo próprio … |
@@ -2306,6 +2310,7 @@ _nenhum item encontrado_
 | `src/components/feed/feedItems.test.tsx` | 6 | registro do feed (Z-052) · todo tipo da união tem renderizador · tipo desconhecido não quebra: devolve undefined em vez de renderizador · todo tipo vira um dos três tipos do funil … |
 | `src/components/magazine/MagazineSheet.test.tsx` | 6 | MagazineSheet — capa e aprovação (Z-190) · anuncia o destinatário na capa quando a edição informa · não mostra o aviso de exclusividade quando não há destinatário · resume o que a pessoa aprova: itens, peças, prazo e contato … |
 | `src/components/product/DownloadPackLink.test.tsx` | 6 | DownloadPackLink · busca o produto so no clique e monta o pack com a cor da selecao · usa o slug quando o item salvo nao tem id do catalogo · produto fora do catalogo vira tentativa de novo, sem baixar arquivo … |
+| `src/components/quiz/ShareResult.test.tsx` | 6 | Z-094: compartilhar o resultado do quiz · pede o token ao servidor com nome, rotulos e ate tres SKUs · copia o link do resultado com a origem do quiz e conta quiz_share · com Web Share o menu do sistema e usado e o evento sai como native … |
 | `src/lib/campaignBrief.test.ts` | 6 | contexto de campanha · transforma uma data comemorativa em URL de catálogo sem perder o contexto · recusa dados de ocasião manipulados antes de gravá-los na seleção · contexto de publico e intencao da data especial (CA 030) … |
 | `src/lib/catalogFilters.test.ts` | 6 | estado do superfiltro público · apresenta o perfil de novidades como Novidades (D2: sem claim de curadoria/tendência) · aceita apenas IDs conhecidos e remove repetições da URL · traduz IDs amigáveis para as grafias existentes no catálogo … |
 | `src/lib/catalogInfinite.test.tsx` | 6 | Z-061: useCatalogInfinite · carrega 12 no primeiro recorte e anexa o próximo sem repetir item · o primeiro render já se declara carregando e o estado não herda o recorte anterior · troca de recorte marca o estado anterior como desatualizado até a resposta nova … |
@@ -2380,9 +2385,7 @@ _nenhum item encontrado_
 | `tests/api/product-page-alert.test.ts` | 5 | alerta de queda do catálogo público · avisa o canal operacional quando o catálogo cai, em vez de só mostrar 503 ao visitante · entrega que falha não compra os cinco minutos de silêncio · duas visitas simultâneas na mesma instância geram um único alerta … |
 | `tests/ui/alvos-e-rodape.test.ts` | 5 | N-111 · alvo de adicionar no cartão · sobe para 44px só na tela pequena · N-112 · rodapé com alvo e página atual · links do rodapé têm 44px de altura … |
 | `tests/ui/chaves-armazenamento.test.ts` | 5 | E-171: chaves de armazenamento em um só lugar · a limpeza alcança toda chave marcada como pessoal · as chaves que escapavam da limpeza estão na lista de pessoais · a seleção de produtos continua preservada de propósito … |
-| `tests/ui/etapas-do-orcamento-contraste.test.ts` | 5 | rótulos das etapas do orçamento · o rótulo textual não herda a cor nem o círculo da etapa · cada tipo de etapa mantém o texto branco sobre o cabeçalho azul · a legenda não usa o cinza de apoio mais claro … |
-| `tests/ui/menu-ativo-secao.test.tsx` | 5 | N-052: menu ativo por seção, não por igualdade de rota · deriva a seção pelo prefixo da rota · a ficha de produto conta como Produtos · os dois menus usam a marcação por seção … |
-| … +169 linhas — lista completa em `context.json` | | |
+| … +172 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

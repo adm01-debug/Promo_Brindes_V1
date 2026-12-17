@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c7131cc878a58cbb1605da9b933c27ed60a6c3ca",
+  "commit": "5d36d263c118e56a44e8f4e7902cdc7577e2aa63",
   "branch": "main",
-  "data_commit": "2026-12-17T13:28:42Z",
+  "data_commit": "2026-12-17T16:47:50Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "5d36d26",
+    "data": "2026-12-17",
+    "assunto": "feat(campanha): marca da conta no link, no cartão social e no resultado do quiz (#707)"
+   },
    {
     "sha": "c7131cc",
     "data": "2026-12-17",
@@ -126,34 +131,17 @@
     "sha": "230084c",
     "data": "2026-12-15",
     "assunto": "chore(plano-z): marca oito etapas ja entregues e registra a evidencia (#678)"
-   },
-   {
-    "sha": "060b459",
-    "data": "2026-12-15",
-    "assunto": "feat(z255): secao vazia de revistas sugere o proximo passo (#676)"
    }
   ],
-  "arquivos_mudados_7d": 619,
+  "arquivos_mudados_7d": 626,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 156
-   },
-   {
-    "pasta": "site-supabase/supabase/migrations",
-    "mudancas": 107
-   },
-   {
-    "pasta": "docs/audits/marketing-20260909",
-    "mudancas": 100
+    "mudancas": 157
    },
    {
     "pasta": "src/components/feed",
     "mudancas": 86
-   },
-   {
-    "pasta": "site-supabase/supabase/tests",
-    "mudancas": 78
    },
    {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
@@ -164,8 +152,12 @@
     "mudancas": 57
    },
    {
+    "pasta": "site-supabase/supabase/tests",
+    "mudancas": 49
+   },
+   {
     "pasta": "src/styles.css",
-    "mudancas": 48
+    "mudancas": 47
    },
    {
     "pasta": "public/images/og",
@@ -173,15 +165,19 @@
    },
    {
     "pasta": "e2e/smoke.spec.ts",
-    "mudancas": 44
+    "mudancas": 43
+   },
+   {
+    "pasta": "site-supabase/supabase/migrations",
+    "mudancas": 38
    },
    {
     "pasta": "tests/check-performance-budget.node.mjs",
-    "mudancas": 39
+    "mudancas": 38
    },
    {
     "pasta": "src/pages/QuotePage.tsx",
-    "mudancas": 34
+    "mudancas": 33
    },
    {
     "pasta": "tests/api/contracts",
@@ -189,21 +185,25 @@
    },
    {
     "pasta": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 29
+    "mudancas": 30
+   },
+   {
+    "pasta": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
+    "mudancas": 28
    },
    {
     "pasta": "package.json",
-    "mudancas": 29
+    "mudancas": 28
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 156
+    "mudancas": 157
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
-    "mudancas": 57
+    "mudancas": 58
    },
    {
     "arquivo": "src/styles.css",
@@ -223,7 +223,7 @@
    },
    {
     "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 29
+    "mudancas": 30
    },
    {
     "arquivo": "package.json",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 326
+    "commits": 323
    },
    {
     "autor": "Claude",
@@ -318,21 +318,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1594,
-  "arquivos_codigo": 852,
-  "linhas_codigo": 122229,
-  "rotas": 54,
-  "rotas_http_backend": 21,
+  "arquivos_total": 1600,
+  "arquivos_codigo": 858,
+  "linhas_codigo": 122812,
+  "rotas": 55,
+  "rotas_http_backend": 22,
   "vistas_por_id": 0,
   "itens_menu": 11,
-  "modulos": 22,
-  "componentes": 112,
+  "modulos": 23,
+  "componentes": 113,
   "hooks": 20,
   "edge_functions": 0,
   "tabelas": 34,
   "migrations": 104,
   "cron_jobs": 0,
-  "testes": 485,
+  "testes": 488,
   "workflows": 22,
   "scripts": 54,
   "docs_md": 229
@@ -340,7 +340,7 @@
  "por_pasta": {
   "api/_lib": {
    "arquivos": 42,
-   "linhas": 4949
+   "linhas": 4955
   },
   "api/briefing-assets.ts": {
    "arquivos": 1,
@@ -394,6 +394,10 @@
    "arquivos": 1,
    "linhas": 543
   },
+  "api/og-card.ts": {
+   "arquivos": 1,
+   "linhas": 49
+  },
   "api/present-page.ts": {
    "arquivos": 1,
    "linhas": 114
@@ -420,7 +424,7 @@
   },
   "api/site-page.ts": {
    "arquivos": 1,
-   "linhas": 352
+   "linhas": 353
   },
   "api/sitemap.ts": {
    "arquivos": 1,
@@ -624,7 +628,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "arquivos": 1,
-   "linhas": 797
+   "linhas": 803
   },
   "scripts/ci": {
    "arquivos": 1,
@@ -790,13 +794,21 @@
    "arquivos": 1,
    "linhas": 110
   },
+  "shared/campaignCard.test.ts": {
+   "arquivos": 1,
+   "linhas": 24
+  },
+  "shared/campaignCard.ts": {
+   "arquivos": 1,
+   "linhas": 79
+  },
   "shared/campaignToken.test.ts": {
    "arquivos": 1,
    "linhas": 117
   },
   "shared/campaignToken.ts": {
    "arquivos": 1,
-   "linhas": 203
+   "linhas": 218
   },
   "shared/campaignYears.ts": {
    "arquivos": 1,
@@ -904,11 +916,11 @@
   },
   "shared/socialImages.ts": {
    "arquivos": 1,
-   "linhas": 50
+   "linhas": 59
   },
   "shared/socialMeta.ts": {
    "arquivos": 1,
-   "linhas": 42
+   "linhas": 44
   },
   "shared/structuredData.ts": {
    "arquivos": 1,
@@ -923,8 +935,8 @@
    "linhas": 254
   },
   "src/components": {
-   "arquivos": 140,
-   "linhas": 14063
+   "arquivos": 142,
+   "linhas": 14326
   },
   "src/context": {
    "arquivos": 13,
@@ -940,7 +952,7 @@
   },
   "src/pages": {
    "arquivos": 67,
-   "linhas": 12579
+   "linhas": 12591
   },
   "src/repZ287.test.tsx": {
    "arquivos": 1,
@@ -955,8 +967,8 @@
    "linhas": 192
   },
   "tests/api": {
-   "arquivos": 54,
-   "linhas": 9753
+   "arquivos": 55,
+   "linhas": 9870
   },
   "tests/catalog-public-contract.node.mjs": {
    "arquivos": 1,
@@ -1198,7 +1210,7 @@
   },
   {
    "arquivo": "scripts/check-performance-budget.mjs",
-   "linhas": 797
+   "linhas": 803
   },
   {
    "arquivo": "api/_lib/contracts.ts",
@@ -1254,7 +1266,7 @@
   }
  ],
  "qualidade": {
-  "any": 3,
+  "any": 4,
   "console_log": 123,
   "ts_ignore": 0,
   "eslint_disable": 1,

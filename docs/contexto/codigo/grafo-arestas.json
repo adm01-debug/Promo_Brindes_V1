@@ -221,6 +221,13 @@
    "api/_lib/siteDatabase.ts",
    "api/_lib/siteRpcContract.ts"
   ],
+  "api/og-card.ts": [
+   "api/_lib/apiTypes.ts",
+   "api/_lib/campaignShareSecret.ts",
+   "api/_lib/schemas/pages.ts",
+   "shared/campaignCard.ts",
+   "shared/campaignToken.ts"
+  ],
   "api/present-page.ts": [
    "api/_lib/apiTypes.ts",
    "api/_lib/pageShell.ts",
@@ -352,6 +359,9 @@
   ],
   "shared/businessHours.ts": [
    "shared/holidays.ts"
+  ],
+  "shared/campaignCard.ts": [
+   "shared/siteOrigin.ts"
   ],
   "shared/ideaResult.ts": [
    "shared/ideaBands.ts"
@@ -830,6 +840,13 @@
    "src/lib/productShareCard.ts",
    "src/lib/siteOrigin.ts",
    "src/types.ts"
+  ],
+  "src/components/quiz/ShareResult.tsx": [
+   "src/context/brandKit.ts",
+   "src/lib/analytics.ts",
+   "src/lib/campaignResult.ts",
+   "src/lib/shareLanding.ts",
+   "src/lib/siteOrigin.ts"
   ],
   "src/components/swipe/SwipeCard.tsx": [
    "src/components/gesture/useSwipeCard.ts",
@@ -1624,6 +1641,7 @@
    "shared/pageMeta.ts",
    "src/components/InternalBreadcrumbs.tsx",
    "src/components/Seo.tsx",
+   "src/components/quiz/ShareResult.tsx",
    "src/context/quoteCart.ts",
    "src/lib/analytics.ts",
    "src/lib/campaignPresets.ts",

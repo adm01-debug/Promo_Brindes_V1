@@ -131,7 +131,7 @@
   {
    "arquivo": "scripts/check-performance-budget.mjs",
    "descricao": "Fonte unica dos tetos: os asserts abaixo e tests/check-performance-budget.node.mjs leem daqui. Recalibrado em 13/12/2026 pela cadeia Z-071..Z-080: JS 1266/1273 e",
-   "linhas": 797,
+   "linhas": 803,
    "env": [
     "PERFORMANCE_BUDGET_PROFILE"
    ],

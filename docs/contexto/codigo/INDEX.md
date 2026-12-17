@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c7131cc878a58cbb1605da9b933c27ed60a6c3ca` (2026-12-17T13:28:42Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5d36d263c118e56a44e8f4e7902cdc7577e2aa63` (2026-12-17T16:47:50Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (747), Markdown (229), SQL (166), JavaScript (99), JSON (71), YAML (26), CSS (23), Python (8)
+- linguagens: TypeScript (753), Markdown (229), SQL (166), JavaScript (99), JSON (71), YAML (26), CSS (23), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: vercel-functions
@@ -34,42 +34,42 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1594 |
-| arquivos_codigo | 852 |
-| linhas_codigo | 122229 |
-| rotas | 54 |
-| rotas_http_backend | 21 |
+| arquivos_total | 1600 |
+| arquivos_codigo | 858 |
+| linhas_codigo | 122812 |
+| rotas | 55 |
+| rotas_http_backend | 22 |
 | vistas_por_id | 0 |
 | itens_menu | 11 |
-| modulos | 22 |
-| componentes | 112 |
+| modulos | 23 |
+| componentes | 113 |
 | hooks | 20 |
 | edge_functions | 0 |
 | tabelas | 34 |
 | migrations | 104 |
 | cron_jobs | 0 |
-| testes | 485 |
+| testes | 488 |
 | workflows | 22 |
 | scripts | 54 |
 | docs_md | 229 |
 
 ## Onde ficam as coisas
 - telas: src/pages (33)
-- componentes: src/components (75), src/pages (33), src/context (3)
+- componentes: src/components (76), src/pages (33), src/context (3)
 - hooks: src/lib (14), src/components (3), src/context (3)
 - servicos_logica: src/lib (140), api/_lib (42), src/context (4)
-- testes: co-localizado (*.test) (223), tests/ (157), e2e/ (42)
+- testes: co-localizado (*.test) (225), tests/ (158), e2e/ (42)
 - edge_functions: n/d
 - migrations: site-supabase/supabase/migrations
 - scripts: scripts/maintenance (4), scripts/inventario (3), scripts/regras_negocio (3)
 - docs: docs (82), (raiz) (9), .github (1)
-- nomenclatura: {"componentes":"PascalCase (100%)","hooks":"use + PascalCase","servicos":"camelCase (93%)","edge_functions":null,"tabelas":"snake_case (97%)"}
+- nomenclatura: {"componentes":"PascalCase (100%)","hooks":"use + PascalCase","servicos":"camelCase (92%)","edge_functions":null,"tabelas":"snake_case (97%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
 
 ## Módulos (menu → domínio)
 | módulo | itens de menu | telas/rotas | arquivos | hooks locais | edges | tabelas |
 |---|---|---|---|---|---|---|
-| api | 0 | 21 | 21 | 0 | 1 | 0 |
+| api | 0 | 22 | 22 | 0 | 1 | 0 |
 | api/_lib | 0 | 0 | 42 | 0 | 1 | 0 |
 | components | 0 | 0 | 40 | 20 | 0 | 0 |
 | components/feed | 0 | 0 | 19 | 9 | 0 | 0 |
@@ -77,7 +77,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | context | 0 | 0 | 7 | 3 | 0 | 0 |
 | lib | 0 | 0 | 134 | 17 | 0 | 0 |
 | pages | 11 | 33 | 33 | 21 | 0 | 0 |
-| shared | 0 | 0 | 28 | 0 | 0 | 0 |
+| shared | 0 | 0 | 29 | 0 | 0 | 0 |
 
 ## Rotas (url → arquivo)
 - `/` [tela] → src/pages/HomePage.tsx
@@ -97,6 +97,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `/api/notification-events-resend` [api] → api/notification-events-resend.ts
 - `/api/notification-events-whatsapp` [api] → api/notification-events-whatsapp.ts
 - `/api/notifications` [api] → api/notifications.ts
+- `/api/og-card` [api] → api/og-card.ts
 - `/api/present-page` [api] → api/present-page.ts
 - `/api/product-page` [api] → api/product-page.ts
 - `/api/quote-requests` [api] → api/quote-requests.ts
@@ -149,6 +150,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `POST /api/notification-events-resend` → api/notification-events-resend.ts
 - `GET,POST /api/notification-events-whatsapp` → api/notification-events-whatsapp.ts
 - `GET /api/notifications` → api/notifications.ts (cron 0 4 * * *)
+- `GET,HEAD /api/og-card` → api/og-card.ts (rewrites: /og/campanha/:token.svg)
 - `GET,HEAD /api/present-page` → api/present-page.ts (rewrites: /presente/:token)
 - `GET,HEAD /api/product-page` → api/product-page.ts (rewrites: /produto/:identifier)
 - `POST /api/quote-requests` → api/quote-requests.ts
@@ -201,13 +203,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (156)
-- scripts/check-performance-budget.mjs (57)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (157)
+- scripts/check-performance-budget.mjs (58)
 - src/styles.css (48)
 - e2e/smoke.spec.ts (44)
 - tests/check-performance-budget.node.mjs (39)
 - src/pages/QuotePage.tsx (34)
-- docs/execucao/PLANO_Z_PROGRESSO.md (29)
+- docs/execucao/PLANO_Z_PROGRESSO.md (30)
 - package.json (29)
 - docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (28)
 - src/components/QuoteDrawer.tsx (27)
@@ -456,6 +458,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-17 `5d36d26` feat(campanha): marca da conta no link, no cartão social e no resultado do quiz (#707)
 - 2026-12-17 `c7131cc` fix: catalogo volta a consultar o projeto canonico (#704)
 - 2026-12-17 `84780de` chore: auditoria de orfaos em src/ e varredura reproduzivel (#699)
 - 2026-12-17 `a9f5f9b` fix: selecao compartilhada aceita o mesmo id de produto que o briefing (#701)
@@ -470,7 +473,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-15 `18f235c` feat(z292): ligar VITE_TRENDS_FEED no feed e contar origem reels/tiktok (#691)
 - 2026-12-15 `c2e5b2a` feat(z287): bloco "chegou esta semana" no feed (#690)
 - 2026-12-15 `920c2d2` feat(z245): "ver com minha marca" na página de produto (#689)
-- 2026-12-15 `2ec192e` feat(z249): data da última abertura da revista na lista de Minhas revistas (#684)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

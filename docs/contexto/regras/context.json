@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "c7131cc878a58cbb1605da9b933c27ed60a6c3ca",
+  "sha": "5d36d263c118e56a44e8f4e7902cdc7577e2aa63",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-17 13:29 UTC",
-  "files_total": 1408,
-  "code_files": 1020,
-  "code_lines": 150853,
+  "generated_at": "2026-12-17 16:48 UTC",
+  "files_total": 1414,
+  "code_files": 1026,
+  "code_lines": 151436,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "3c59fd32145fadc3",
+ "facts_hash": "46f6e7d7c59295fb",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -366,8 +366,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 511,
-   ".tsx": 236,
+   ".ts": 515,
+   ".tsx": 238,
    ".sql": 166,
    ".mjs": 98,
    ".py": 8,
@@ -10736,13 +10736,17 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [
+     "delete_my_brand_kit",
      "delete_my_magazine",
      "duplicate_my_magazine",
+     "list_my_brand_kits",
      "list_my_magazines",
+     "revoke_my_brand_kit_consent",
+     "save_my_brand_kit",
      "save_my_magazine",
      "set_my_magazine_archived"
     ],
-    "deps_count": 41
+    "deps_count": 45
    },
    {
     "path": "",
@@ -11189,13 +11193,21 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [
+     "attach_my_briefing_assets_to_quote",
+     "create_my_briefing_asset",
+     "delete_my_brand_kit",
+     "delete_my_briefing_asset",
      "delete_my_magazine",
      "duplicate_my_magazine",
+     "list_my_brand_kits",
+     "list_my_briefing_assets",
      "list_my_magazines",
+     "revoke_my_brand_kit_consent",
+     "save_my_brand_kit",
      "save_my_magazine",
      "set_my_magazine_archived"
     ],
-    "deps_count": 43
+    "deps_count": 50
    },
    {
     "path": "/revista/:token",
@@ -11628,7 +11640,7 @@
     "file": ".github/workflows/stale-branches.yml"
    }
   ],
-  "components_count": 150,
+  "components_count": 152,
   "hooks": [
    {
     "name": "useFeedPosition",
@@ -11828,6 +11840,15 @@
     ]
    },
    {
+    "route": "/api/og-card",
+    "file": "api/og-card.ts",
+    "cron": "",
+    "methods": [
+     "GET",
+     "HEAD"
+    ]
+   },
+   {
     "route": "/api/present-page",
     "file": "api/present-page.ts",
     "cron": "",
@@ -11928,8 +11949,8 @@
   },
   {
    "module": "api",
-   "files": 63,
-   "lines": 8295,
+   "files": 64,
+   "lines": 8351,
    "tables": [],
    "exports": [
     "briefing-assets.ts: REQUEST_TIMEOUT_MS, handler, async",
@@ -11945,6 +11966,7 @@
     "notification-events-resend.ts: REQUEST_TIMEOUT_MS, MAX_WEBHOOK_BODY_BYTES",
     "notification-events-whatsapp.ts: REQUEST_TIMEOUT_MS, MAX_WEBHOOK_BODY_BYTES, MAX_STATUSES_PER_WEBHOOK, MAX_CONCURRENT_STATUS_RPCS",
     "notifications.ts: OVERALL_TIME_BUDGET_MS, MIN_TIME_PER_JOB_MS, QUEUE_HEALTH_TIMEOUT_MS, ALERTABLE_CHANNELS, CRON_TAIL_MS, TOTAL_TIME_BUDGET_MS",
+    "og-card.ts: handler, async",
     "present-page.ts: handler, async",
     "product-page.ts: CATALOG_ALERT_SILENCE_MS, CATALOG_ALERT_RETRY_MS, handler, async",
     "quote-requests.ts: handler, async",
@@ -11970,8 +11992,7 @@
     "ideasPrompt.ts: IdeaCandidate, IdeaPromptInput, IDEA_PERSONA, buildIdeaMessage",
     "identifiers.ts: UUID_PATTERN",
     "imageMetadata.ts: StripResult, exifOrientation, minimalOrientationApp1, stripImageMetadata",
-    "knowledgeIndex.ts: KNOWLEDGE_INDEX_RELATIVE, readKnowledgeIndex",
-    "leadHandler.ts: LEAD_TOTAL_TIME_BUDGET_MS, MIN_CONFIRMATION_WINDOW_MS, handleLeadRequest"
+    "knowledgeIndex.ts: KNOWLEDGE_INDEX_RELATIVE, readKnowledgeIndex"
    ],
    "docs": [
     "notification-events-resend.ts: Etapa 30 (R07): webhook de entrega/devolução do Resend. Este arquivo usa o estilo Request/Response (Web API) da Vercel, diferente dos outros endpoints em api/ (estilo clássico (request, response), com request.body já parseado). Verificação de assinatura HMAC exige os bytes BRUTOS do corpo — reserial …",
@@ -12004,6 +12025,7 @@
     "api/notification-events-resend.ts",
     "api/notification-events-whatsapp.ts",
     "api/notifications.ts",
+    "api/og-card.ts",
     "api/present-page.ts",
     "api/product-page.ts",
     "api/quote-requests.ts",
@@ -12186,7 +12208,7 @@
   {
    "module": "scripts",
    "files": 60,
-   "lines": 26008,
+   "lines": 26014,
    "tables": [
     "a",
     "contacts",
@@ -12361,12 +12383,13 @@
   },
   {
    "module": "shared",
-   "files": 34,
-   "lines": 4259,
+   "files": 36,
+   "lines": 4388,
    "tables": [],
    "exports": [
     "businessHours.ts: BUSINESS_OPEN_HOUR, BUSINESS_CLOSE_HOUR, BUSINESS_TIME_ZONE, isBusinessDay, businessMinutesElapsed, businessHoursElapsed",
-    "campaignToken.ts: CampaignTokenPayload, CAMPAIGN_TOKEN_MAX_SKUS, CAMPAIGN_TOKEN_MAX_LABELS, CAMPAIGN_TOKEN_MAX_TEXT, CAMPAIGN_TOKEN_MAX_MOTIVE, CAMPAIGN_TOKEN_TTL_SECONDS",
+    "campaignCard.ts: CAMPAIGN_CARD_WIDTH, CAMPAIGN_CARD_HEIGHT, campaignCardColor, CampaignCardInput, campaignCardSvg",
+    "campaignToken.ts: CampaignTokenPayload, CAMPAIGN_TOKEN_MAX_BRAND, CAMPAIGN_TOKEN_MAX_SKUS, CAMPAIGN_TOKEN_MAX_LABELS, CAMPAIGN_TOKEN_MAX_TEXT, CAMPAIGN_TOKEN_MAX_MOTIVE",
     "campaignYears.ts: currentCampaignYear, supportedCampaignYears, normalizeCampaignYear",
     "catalogAccess.ts: CANONICAL_PROJECT_ID, CANONICAL_CATALOG_URL, LEGACY_PRODUCT_RESOURCE, PUBLIC_PRODUCT_RESOURCE, CatalogEnv, resolveCatalogApiKey",
     "catalogEditorial.ts: CatalogEditorialStatus, CatalogEditorialEntry, CatalogEditorialId, catalogEditorialEntries, resolveCatalogEditorialId, isCatalogEditorialEntryPublic",
@@ -12389,18 +12412,18 @@
     "siteMap.ts: SITE_MAP_PATH, siteMapFixedLinks",
     "siteName.ts: SITE_NAME",
     "siteOrigin.ts: FALLBACK_SITE_ORIGIN",
-    "socialImages.ts: catalogSocialImages, catalogSocialImage, occasionSocialImage, magazineSocialImage, campaignSocialImage, kitBoxSocialImage",
+    "socialImages.ts: catalogSocialImages, catalogSocialImage, occasionSocialImage, magazineSocialImage, campaignSocialImage, campaignCardImage",
     "socialMeta.ts: DEFAULT_SOCIAL_IMAGE, SocialImageSize, socialImageSize, ogTypeForPath",
     "structuredData.ts: META_DESCRIPTION_MAX_LENGTH, PRODUCT_DESCRIPTION_FALLBACK, metaDescription, productMetaDescription, BreadcrumbItem, breadcrumbJsonLd",
     "supplierText.ts: cleanSupplierText"
    ],
    "docs": [
+    "campaignCard.ts: Z-243: cartao social da campanha desenhado com as cores do kit de marca. A capa estatica (`/images/og/campanha-capa.png`, Z-092) continua sendo o padrao do site. Quando o link da campanha chega com marca (`m`) e cor (`c`), `api/og-card.ts` devolve este SVG no lugar — mesma medida 1200x630, sem image …",
     "campaignToken.ts: Z-093: o resultado da campanha viaja num token assinado, sem banco. Quem assina e o servidor (`api/campaign-token.ts`); o navegador so envia o JSON e recebe o token. Saem do mesmo par: `signCampaignToken` e `verifyCampaignToken` usam a mesma Web Crypto nos dois lados (Node 20 e navegador), sem `node …",
     "catalogAccess.ts: E-169: a chave, o recurso e a origem do catálogo público tinham três ordens de precedência — a validação de orçamento lia `CATALOG_SUPABASE_PUBLISHABLE_KEY` primeiro, o sitemap e a página de produto liam só `VITE_SUPABASE_PUBLISHABLE_KEY`, e o cliente repetia a mesma regra no bundle. Resultado: um a …",
     "catalogIndexing.ts: N-177: quarentena de indexação do catálogo com parâmetros. A política de E-143 (consolidar todo recorte em `/catalogo`) continua valendo para busca, perfil, preço, ocasião e demais filtros. A exceção é a combinação validada para tráfego — um único momento de campanha, sem outro parâmetro — que ganha …",
     "catalogMeta.ts: Metadados de /catalogos em uma unica fonte: o shell pre-renderizado (api/site-page.ts) e a hidratacao (src/pages/CatalogsPage.tsx via Seo) precisam entregar o mesmo par titulo/descricao para a mesma URL.",
-    "contactRules.ts: E-166: a validação de contato estava copiada entre o front e as funções, e as cópias já divergiam (o front exigia telefone sempre; a função aceitava vazio). A regra fica aqui, compartilhada pelas duas camadas.",
-    "dates.ts: Z-281 (Y04): as datas AAAA-MM-DD do conteudo sao dias do calendario local. `new Date('2026-12-15')` seria meia-noite UTC e, a oeste de Greenwich, apareceria como 14/12 — por isso a conversao passa por aqui, sempre ao meio-dia local, longe das bordas de fuso."
+    "contactRules.ts: E-166: a validação de contato estava copiada entre o front e as funções, e as cópias já divergiam (o front exigia telefone sempre; a função aceitava vazio). A regra fica aqui, compartilhada pelas duas camadas."
    ],
    "deps": [
     "vitest"
@@ -12409,6 +12432,8 @@
    "file_list": [
     "shared/businessHours.test.ts",
     "shared/businessHours.ts",
+    "shared/campaignCard.test.ts",
+    "shared/campaignCard.ts",
     "shared/campaignToken.test.ts",
     "shared/campaignToken.ts",
     "shared/campaignYears.ts",
@@ -12575,8 +12600,8 @@
   },
   {
    "module": "src/components",
-   "files": 140,
-   "lines": 14063,
+   "files": 142,
+   "lines": 14326,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -12932,7 +12957,7 @@
   {
    "module": "src/pages",
    "files": 67,
-   "lines": 12579,
+   "lines": 12591,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -13089,8 +13114,8 @@
   },
   {
    "module": "tests",
-   "files": 157,
-   "lines": 22323,
+   "files": 158,
+   "lines": 22440,
    "tables": [
     "constructor",
     "quote_requests",
@@ -13205,6 +13230,7 @@
     "tests/api/notification-events-resend.test.ts",
     "tests/api/notification-events-whatsapp.test.ts",
     "tests/api/notifications.test.ts",
+    "tests/api/og-card.test.ts",
     "tests/api/operationalAlerts.test.ts",
     "tests/api/page-shell-preload.test.ts",
     "tests/api/present-page.test.ts",
@@ -13215,8 +13241,7 @@
     "tests/api/product-page-shell-alert.test.ts",
     "tests/api/product-page.test.ts",
     "tests/api/rateLimit.test.ts",
-    "tests/api/retention.test.ts",
-    "tests/api/robots.test.ts"
+    "tests/api/retention.test.ts"
    ]
   }
  ],
@@ -14326,6 +14351,11 @@
    {
     "file": "src/components/brand/BrandKitAccount.tsx",
     "field": "brand-account-name",
+    "rules": "max"
+   },
+   {
+    "file": "src/components/quiz/ShareResult.tsx",
+    "field": "quiz-share-name",
     "rules": "max"
    },
    {
@@ -16053,6 +16083,14 @@
    {
     "file": "src/components/product/ShareProductSheet.tsx",
     "msg": "carrossel vazio"
+   },
+   {
+    "file": "src/components/quiz/ShareResult.tsx",
+    "msg": "campaign_token_${response.status}"
+   },
+   {
+    "file": "src/components/quiz/ShareResult.tsx",
+    "msg": "campaign_token_empty"
    },
    {
     "file": "src/context/CustomerAuthContext.tsx",
@@ -19393,6 +19431,16 @@
     "value": "1_200"
    },
    {
+    "file": "shared/campaignCard.ts",
+    "name": "CAMPAIGN_CARD_WIDTH",
+    "value": "1200"
+   },
+   {
+    "file": "shared/campaignCard.ts",
+    "name": "CAMPAIGN_CARD_HEIGHT",
+    "value": "630"
+   },
+   {
     "file": "shared/campaignYears.ts",
     "name": "CAMPAIGN_TIME_ZONE",
     "value": "'America/Sao_Paulo'"
@@ -20639,6 +20687,36 @@
     "file": "src/components/product/SeeWithMyBrand.tsx",
     "field": "estado",
     "value": "erro",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/quiz/ShareResult.tsx",
+    "field": "status",
+    "value": "busy",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/quiz/ShareResult.tsx",
+    "field": "status",
+    "value": "busy",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/quiz/ShareResult.tsx",
+    "field": "status",
+    "value": "busy",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/quiz/ShareResult.tsx",
+    "field": "status",
+    "value": "ready",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/quiz/ShareResult.tsx",
+    "field": "status",
+    "value": "error",
     "kind": "compara"
    },
    {
@@ -23216,6 +23294,22 @@
    {
     "file": "shared/businessHours.test.ts",
     "name": "não conta nada antes do início ou com data inválida"
+   },
+   {
+    "file": "shared/campaignCard.test.ts",
+    "name": "Z-243: cartão da campanha"
+   },
+   {
+    "file": "shared/campaignCard.test.ts",
+    "name": "mantém a medida 1200x630 de todas as capas sociais"
+   },
+   {
+    "file": "shared/campaignCard.test.ts",
+    "name": "só aceita cor hex no estilo"
+   },
+   {
+    "file": "shared/campaignCard.test.ts",
+    "name": "corta texto longo sem quebrar o desenho"
    },
    {
     "file": "shared/campaignToken.test.ts",
@@ -30448,6 +30542,30 @@
    {
     "file": "src/components/product/PairsWith.test.tsx",
     "name": "SKU fora do catálogo some e, sobrando um, o bloco inteiro desaparece"
+   },
+   {
+    "file": "src/components/quiz/ShareResult.test.tsx",
+    "name": "Z-094: compartilhar o resultado do quiz"
+   },
+   {
+    "file": "src/components/quiz/ShareResult.test.tsx",
+    "name": "pede o token ao servidor com nome, rotulos e ate tres SKUs"
+   },
+   {
+    "file": "src/components/quiz/ShareResult.test.tsx",
+    "name": "copia o link do resultado com a origem do quiz e conta quiz_share"
+   },
+   {
+    "file": "src/components/quiz/ShareResult.test.tsx",
+    "name": "com Web Share o menu do sistema e usado e o evento sai como native"
+   },
+   {
+    "file": "src/components/quiz/ShareResult.test.tsx",
+    "name": "trocar o nome invalida o link anterior"
+   },
+   {
+    "file": "src/components/quiz/ShareResult.test.tsx",
+    "name": "falha do servidor mostra recado sem esconder o resultado"
    },
    {
     "file": "src/context/BrandKitContext.test.tsx",
@@ -39282,6 +39400,34 @@
     "name": "nao anuncia e-mail registrado para envio quando nao existe provedor (PF-14)"
    },
    {
+    "file": "tests/api/og-card.test.ts",
+    "name": "Z-243: /api/og-card desenha o cartão com a marca do link"
+   },
+   {
+    "file": "tests/api/og-card.test.ts",
+    "name": "usa o nome e a cor da marca enviados no token"
+   },
+   {
+    "file": "tests/api/og-card.test.ts",
+    "name": "sem marca no token cai no fundo padrão do site"
+   },
+   {
+    "file": "tests/api/og-card.test.ts",
+    "name": "escapa o texto do token: nada de HTML nem script no SVG"
+   },
+   {
+    "file": "tests/api/og-card.test.ts",
+    "name": "cor fora de #rrggbb não entra no SVG"
+   },
+   {
+    "file": "tests/api/og-card.test.ts",
+    "name": "recusa token inválido, ausente e método que não é GET"
+   },
+   {
+    "file": "tests/api/og-card.test.ts",
+    "name": "declara 1200x630 nas tags do shell e o maxDuration no vercel.json"
+   },
+   {
     "file": "tests/api/operationalAlerts.test.ts",
     "name": "alertas operacionais"
    },
@@ -45347,6 +45493,21 @@
       "compara:shared/catalogEditorial.ts",
       "escreve:shared/catalogEditorial.ts"
      ],
+     "busy": [
+      "compara:src/components/quiz/ShareResult.tsx",
+      "compara:src/pages/SwipePage.tsx",
+      "escreve:src/pages/SwipePage.tsx"
+     ],
+     "ready": [
+      "compara:src/components/quiz/ShareResult.tsx",
+      "compara:src/pages/SwipePage.tsx",
+      "escreve:src/pages/SwipePage.tsx"
+     ],
+     "error": [
+      "compara:src/components/quiz/ShareResult.tsx",
+      "compara:src/pages/SwipePage.tsx",
+      "escreve:src/pages/SwipePage.tsx"
+     ],
      "triaged": [
       "compara:src/lib/customerAccount.ts",
       "compara:src/pages/BackofficePage.tsx",
@@ -45395,18 +45556,6 @@
       "compara:src/pages/IdeaAiPage.tsx"
      ],
      "idle": [
-      "escreve:src/pages/SwipePage.tsx"
-     ],
-     "busy": [
-      "compara:src/pages/SwipePage.tsx",
-      "escreve:src/pages/SwipePage.tsx"
-     ],
-     "ready": [
-      "compara:src/pages/SwipePage.tsx",
-      "escreve:src/pages/SwipePage.tsx"
-     ],
-     "error": [
-      "compara:src/pages/SwipePage.tsx",
       "escreve:src/pages/SwipePage.tsx"
      ]
     },
@@ -45996,6 +46145,15 @@
     "cron": "0 4 * * *",
     "methods": [
      "GET"
+    ]
+   },
+   {
+    "route": "/api/og-card",
+    "file": "api/og-card.ts",
+    "cron": "",
+    "methods": [
+     "GET",
+     "HEAD"
     ]
    },
    {
@@ -49990,6 +50148,33 @@
    },
    {
     "kind": "status",
+    "msg": "valor `busy` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/components/quiz/ShareResult.tsx",
+     "compara:src/pages/SwipePage.tsx",
+     "escreve:src/pages/SwipePage.tsx"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `ready` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/components/quiz/ShareResult.tsx",
+     "compara:src/pages/SwipePage.tsx",
+     "escreve:src/pages/SwipePage.tsx"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `error` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/components/quiz/ShareResult.tsx",
+     "compara:src/pages/SwipePage.tsx",
+     "escreve:src/pages/SwipePage.tsx"
+    ]
+   },
+   {
+    "kind": "status",
     "msg": "valor `attached` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/lib/quoteReceipt.ts",
@@ -50023,30 +50208,6 @@
     "kind": "status",
     "msg": "valor `idle` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
-     "escreve:src/pages/SwipePage.tsx"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `busy` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/pages/SwipePage.tsx",
-     "escreve:src/pages/SwipePage.tsx"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `ready` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/pages/SwipePage.tsx",
-     "escreve:src/pages/SwipePage.tsx"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `error` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/pages/SwipePage.tsx",
      "escreve:src/pages/SwipePage.tsx"
     ]
    },
@@ -50729,6 +50890,14 @@
     "sendWhatsApp"
    ]
   },
+  "api/og-card.ts": {
+   "path": "api/og-card.ts",
+   "lines": 49,
+   "exports": [
+    "function handler",
+    "default async"
+   ]
+  },
   "api/present-page.ts": {
    "path": "api/present-page.ts",
    "lines": 114,
@@ -50883,7 +51052,7 @@
   },
   "api/site-page.ts": {
    "path": "api/site-page.ts",
-   "lines": 352,
+   "lines": 353,
    "exports": [
     "function handler",
     "default async"
@@ -52003,7 +52172,7 @@
   },
   "api/_lib/schemas/pages.ts": {
    "path": "api/_lib/schemas/pages.ts",
-   "lines": 65,
+   "lines": 71,
    "exports": [
     "const pageIdentifierSchema",
     "const staticPageSchema",
@@ -53052,7 +53221,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "path": "scripts/check-performance-budget.mjs",
-   "lines": 797,
+   "lines": 803,
    "env": [
     "PERFORMANCE_BUDGET_PROFILE"
    ],
@@ -55395,6 +55564,39 @@
     "* Minutos úteis decorridos entre dois instantes, contando apenas o expediente"
    ]
   },
+  "shared/campaignCard.test.ts": {
+   "path": "shared/campaignCard.test.ts",
+   "lines": 24,
+   "is_test": true,
+   "tests": [
+    "Z-243: cartão da campanha",
+    "mantém a medida 1200x630 de todas as capas sociais",
+    "só aceita cor hex no estilo",
+    "corta texto longo sem quebrar o desenho"
+   ]
+  },
+  "shared/campaignCard.ts": {
+   "path": "shared/campaignCard.ts",
+   "lines": 79,
+   "exports": [
+    "const CAMPAIGN_CARD_WIDTH",
+    "const CAMPAIGN_CARD_HEIGHT",
+    "function campaignCardColor",
+    "interface CampaignCardInput",
+    "function campaignCardSvg"
+   ],
+   "params": [
+    {
+     "name": "CAMPAIGN_CARD_WIDTH",
+     "value": "1200"
+    },
+    {
+     "name": "CAMPAIGN_CARD_HEIGHT",
+     "value": "630"
+    }
+   ],
+   "doc": "Z-243: cartao social da campanha desenhado com as cores do kit de marca. A capa estatica (`/images/og/campanha-capa.png`, Z-092) continua sendo o padrao do site. Quando o link da campanha chega com marca (`m`) e cor (`c`), `api/og-card.ts` devolve este SVG no lugar — mesma medida 1200x630, sem image …"
+  },
   "shared/campaignToken.test.ts": {
    "path": "shared/campaignToken.test.ts",
    "lines": 117,
@@ -55416,9 +55618,10 @@
   },
   "shared/campaignToken.ts": {
    "path": "shared/campaignToken.ts",
-   "lines": 203,
+   "lines": 218,
    "exports": [
     "interface CampaignTokenPayload",
+    "const CAMPAIGN_TOKEN_MAX_BRAND",
     "const CAMPAIGN_TOKEN_MAX_SKUS",
     "const CAMPAIGN_TOKEN_MAX_LABELS",
     "const CAMPAIGN_TOKEN_MAX_TEXT",
@@ -56030,19 +56233,20 @@
   },
   "shared/socialImages.ts": {
    "path": "shared/socialImages.ts",
-   "lines": 50,
+   "lines": 59,
    "exports": [
     "const catalogSocialImages",
     "function catalogSocialImage",
     "function occasionSocialImage",
     "const magazineSocialImage",
     "const campaignSocialImage",
+    "function campaignCardImage",
     "const kitBoxSocialImage"
    ]
   },
   "shared/socialMeta.ts": {
    "path": "shared/socialMeta.ts",
-   "lines": 42,
+   "lines": 44,
    "exports": [
     "const DEFAULT_SOCIAL_IMAGE",
     "interface SocialImageSize",
@@ -61014,6 +61218,63 @@
     "* Mesma regra do arquivo único, agora para o carrossel: tudo de uma vez ou um a um. */"
    ],
    "doc": "Z-027: \"compartilhar\" sai com o MESMO pack de Z-020 pronto para mandar — PDF no WhatsApp, imagem 1080x1350/1080x1920 no Instagram e o link com a cor escolhida. Tudo gerado no aparelho: sem funcao serverless e sem custo."
+  },
+  "src/components/quiz/ShareResult.test.tsx": {
+   "path": "src/components/quiz/ShareResult.test.tsx",
+   "lines": 105,
+   "is_test": true,
+   "tests": [
+    "Z-094: compartilhar o resultado do quiz",
+    "pede o token ao servidor com nome, rotulos e ate tres SKUs",
+    "copia o link do resultado com a origem do quiz e conta quiz_share",
+    "com Web Share o menu do sistema e usado e o evento sai como native",
+    "trocar o nome invalida o link anterior",
+    "falha do servidor mostra recado sem esconder o resultado"
+   ]
+  },
+  "src/components/quiz/ShareResult.tsx": {
+   "path": "src/components/quiz/ShareResult.tsx",
+   "lines": 158,
+   "exports": [
+    "function ShareResult"
+   ],
+   "errors": [
+    "campaign_token_${response.status}",
+    "campaign_token_empty"
+   ],
+   "html_constraints": [
+    {
+     "field": "quiz-share-name",
+     "rules": "max"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "busy",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "busy",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "busy",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "ready",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "error",
+     "kind": "compara"
+    }
+   ]
   },
   "src/components/swipe/SwipeCard.tsx": {
    "path": "src/components/swipe/SwipeCard.tsx",
@@ -67135,7 +67396,7 @@
   },
   "src/pages/CampaignResultPage.tsx": {
    "path": "src/pages/CampaignResultPage.tsx",
-   "lines": 124,
+   "lines": 130,
    "exports": [
     "function CampaignResultPage"
    ],
@@ -68032,7 +68293,7 @@
   },
   "src/pages/QuizPage.tsx": {
    "path": "src/pages/QuizPage.tsx",
-   "lines": 387,
+   "lines": 393,
    "exports": [
     "function QuizPage"
    ],
@@ -70427,6 +70688,20 @@
     "nao anuncia e-mail registrado para envio quando nao existe provedor (PF-14)"
    ]
   },
+  "tests/api/og-card.test.ts": {
+   "path": "tests/api/og-card.test.ts",
+   "lines": 116,
+   "is_test": true,
+   "tests": [
+    "Z-243: /api/og-card desenha o cartão com a marca do link",
+    "usa o nome e a cor da marca enviados no token",
+    "sem marca no token cai no fundo padrão do site",
+    "escapa o texto do token: nada de HTML nem script no SVG",
+    "cor fora de #rrggbb não entra no SVG",
+    "recusa token inválido, ausente e método que não é GET",
+    "declara 1200x630 nas tags do shell e o maxDuration no vercel.json"
+   ]
+  },
   "tests/api/operationalAlerts.test.ts": {
    "path": "tests/api/operationalAlerts.test.ts",
    "lines": 29,
@@ -70697,7 +70972,7 @@
   },
   "tests/api/site-page.test.ts": {
    "path": "tests/api/site-page.test.ts",
-   "lines": 488,
+   "lines": 489,
    "is_test": true,
    "navigates": [
     "/catalogo?momento=evento&amp;publico=publico-evento"
@@ -71963,10 +72238,39 @@
   }
  },
  "git": {
-  "sha": "c7131cc878a58cbb1605da9b933c27ed60a6c3ca",
+  "sha": "5d36d263c118e56a44e8f4e7902cdc7577e2aa63",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "5d36d26",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "feat(campanha): marca da conta no link, no cartão social e no resultado do quiz (#707)",
+    "files": [
+     "api/_lib/schemas/pages.ts",
+     "api/og-card.ts",
+     "api/site-page.ts",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/execucao/PLANO_Z_PROGRESSO.md",
+     "scripts/analytics-contract-baseline.json",
+     "scripts/check-performance-budget.mjs",
+     "shared/campaignCard.test.ts",
+     "shared/campaignCard.ts",
+     "shared/campaignToken.ts",
+     "shared/socialImages.ts",
+     "shared/socialMeta.ts",
+     "src/components/quiz/ShareResult.test.tsx",
+     "src/components/quiz/ShareResult.tsx",
+     "src/pages/CampaignResultPage.tsx",
+     "src/pages/QuizPage.tsx",
+     "src/pages/campaign.css",
+     "src/pages/quiz.css",
+     "tests/api/og-card.test.ts",
+     "tests/api/site-page.test.ts",
+     "vercel.json"
+    ]
+   },
    {
     "sha": "c7131cc",
     "date": "2026-12-17",
@@ -72509,26 +72813,6 @@
      ".github/workflows/inventario-estado-semanal.yml",
      ".github/workflows/release.yml"
     ]
-   },
-   {
-    "sha": "e3a8bb8",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "feat(z193): reordenar e ocultar brindes so na revista, sem mexer na selecao (#661)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/plano-z/04-blocos-G-H.md",
-     "scripts/check-performance-budget.mjs",
-     "src/components/QuoteDrawer.tsx",
-     "src/components/account/MyMagazines.test.tsx",
-     "src/components/account/MyMagazines.tsx",
-     "src/components/magazine/MagazineItemTuning.test.tsx",
-     "src/components/magazine/MagazineItemTuning.tsx",
-     "src/components/magazine/MagazineSheet.tsx",
-     "src/components/magazine/magazine.css",
-     "src/lib/magazineItemTuning.test.ts",
-     "src/lib/magazineItemTuning.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -72537,12 +72821,12 @@
     23
    ],
    [
-    "docs/plano-z/04-blocos-G-H.md",
+    "scripts/check-performance-budget.mjs",
     11
    ],
    [
-    "scripts/check-performance-budget.mjs",
-    11
+    "docs/plano-z/04-blocos-G-H.md",
+    10
    ],
    [
     "src/styles.css",
@@ -72561,16 +72845,32 @@
     5
    ],
    [
+    "scripts/analytics-contract-baseline.json",
+    4
+   ],
+   [
     "src/components/QuoteDrawer.tsx",
-    5
-   ],
-   [
-    "src/components/account/MyMagazines.test.tsx",
     4
    ],
    [
-    "src/components/account/MyMagazines.tsx",
-    4
+    "api/site-page.ts",
+    3
+   ],
+   [
+    "docs/execucao/PLANO_Z_PROGRESSO.md",
+    3
+   ],
+   [
+    "src/pages/QuizPage.tsx",
+    3
+   ],
+   [
+    "tests/api/site-page.test.ts",
+    3
+   ],
+   [
+    "vercel.json",
+    3
    ],
    [
     "src/lib/sharedSelection.test.ts",
@@ -72581,35 +72881,19 @@
     3
    ],
    [
-    "scripts/analytics-contract-baseline.json",
+    "src/components/account/MyMagazines.test.tsx",
     3
    ],
    [
-    "src/components/magazine/MagazineSheet.tsx",
+    "src/components/account/MyMagazines.tsx",
     3
    ],
    [
-    "src/lib/quoteItems.ts",
+    "api/_lib/schemas/pages.ts",
     2
    ],
    [
-    ".github/workflows/release.yml",
-    2
-   ],
-   [
-    "package.json",
-    2
-   ],
-   [
-    ".gitleaksignore",
-    2
-   ],
-   [
-    ".env.example",
-    2
-   ],
-   [
-    "api/shared-selections.ts",
+    "shared/campaignToken.ts",
     2
    ]
   ]

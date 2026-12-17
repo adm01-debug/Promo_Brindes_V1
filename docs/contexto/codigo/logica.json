@@ -1,9 +1,9 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 210,
+ "total": 211,
  "por_camada": {
-  "api": 63,
+  "api": 64,
   "context": 4,
   "lib": 140,
   "python": 3
@@ -92,7 +92,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 14,
+   "usado_por": 15,
    "usado_por_modulos": [
     "api",
     "api/_lib"
@@ -116,7 +116,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_modulos": [
     "api"
    ],
@@ -954,7 +954,7 @@
     "yearParam"
    ],
    "export_default": null,
-   "linhas": 65,
+   "linhas": 71,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -965,7 +965,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_modulos": [
     "api"
    ],
@@ -1600,6 +1600,27 @@
    "orfao": false
   },
   {
+   "arquivo": "api/og-card.ts",
+   "camada": "api",
+   "exports": [
+    "handler"
+   ],
+   "export_default": "handler",
+   "linhas": 49,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "api/present-page.ts",
    "camada": "api",
    "exports": [
@@ -1756,7 +1777,7 @@
     "handler"
    ],
    "export_default": "handler",
-   "linhas": 352,
+   "linhas": 353,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2061,11 +2082,12 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "usado_por_modulos": [
     "components",
     "components/account",
     "components/product",
+    "components/quiz",
     "context"
    ],
    "coberto_por_testes": 1,
@@ -2220,7 +2242,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 49,
+   "usado_por": 50,
    "usado_por_modulos": [
     "components",
     "components/account",
@@ -2228,6 +2250,7 @@
     "components/feed",
     "components/media",
     "components/product",
+    "components/quiz",
     "context",
     "lib",
     "pages"
@@ -2555,8 +2578,9 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_modulos": [
+    "components/quiz",
     "pages"
    ],
    "coberto_por_testes": 1,
@@ -5664,9 +5688,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_modulos": [
     "components/feed",
+    "components/quiz",
     "pages"
    ],
    "coberto_por_testes": 1,
@@ -5725,11 +5750,12 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 13,
+   "usado_por": 14,
    "usado_por_modulos": [
     "components",
     "components/feed",
     "components/product",
+    "components/quiz",
     "lib",
     "pages"
    ],

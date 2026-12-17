@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 112,
+ "total": 113,
  "orfaos": 0,
  "nomes_duplicados": {},
  "componentes": [
@@ -998,6 +998,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/quiz/ShareResult.tsx",
+   "exports": [
+    "ShareResult"
+   ],
+   "export_default": null,
+   "linhas": 158,
+   "dominio": "components/quiz",
+   "hooks_locais": [
+    "useBrandKit"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/QuoteDrawer.tsx",
    "exports": [
     "QuoteDrawer"
@@ -1243,7 +1259,7 @@
     "CampaignResultPage"
    ],
    "export_default": "CampaignResultPage",
-   "linhas": 124,
+   "linhas": 130,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],
@@ -1576,7 +1592,7 @@
     "QuizPage"
    ],
    "export_default": "QuizPage",
-   "linhas": 387,
+   "linhas": 393,
    "dominio": "pages",
    "hooks_locais": [
     "useCatalog",

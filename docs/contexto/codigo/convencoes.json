@@ -6,7 +6,7 @@
    "src/pages (33)"
   ],
   "componentes": [
-   "src/components (75)",
+   "src/components (76)",
    "src/pages (33)",
    "src/context (3)"
   ],
@@ -21,8 +21,8 @@
    "src/context (4)"
   ],
   "testes": [
-   "co-localizado (*.test) (223)",
-   "tests/ (157)",
+   "co-localizado (*.test) (225)",
+   "tests/ (158)",
    "e2e/ (42)"
   ],
   "edge_functions": null,
@@ -41,23 +41,23 @@
  "nomenclatura": {
   "componentes": "PascalCase (100%)",
   "hooks": "use + PascalCase",
-  "servicos": "camelCase (93%)",
+  "servicos": "camelCase (92%)",
   "edge_functions": null,
   "tabelas": "snake_case (97%)"
  },
  "barrels_index": 0,
  "extensao_componentes": [
-  ".tsx (112)"
+  ".tsx (113)"
  ],
  "alias_imports": {},
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(campanha): marca da conta no link, no cartão social e no resultado do quiz (#707)",
    "fix: catalogo volta a consultar o projeto canonico (#704)",
    "chore: auditoria de orfaos em src/ e varredura reproduzivel (#699)",
    "fix: selecao compartilhada aceita o mesmo id de produto que o briefing (#701)",
-   "fix: telas passam a consumir os modulos canonicos em vez de recopia-los (#700)",
-   "infra(ci): log do smoke sai em tempo real com tee, sem cat redundante (#696)"
+   "fix: telas passam a consumir os modulos canonicos em vez de recopia-los (#700)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

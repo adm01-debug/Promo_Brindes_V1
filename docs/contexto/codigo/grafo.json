@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 421,
- "arestas": 1214,
+ "nos": 424,
+ "arestas": 1226,
  "hubs": [
   {
    "arquivo": "src/types.ts",
@@ -10,7 +10,7 @@
   },
   {
    "arquivo": "src/lib/analytics.ts",
-   "importado_por": 69
+   "importado_por": 70
   },
   {
    "arquivo": "src/components/Seo.tsx",
@@ -54,7 +54,7 @@
   },
   {
    "arquivo": "api/_lib/apiTypes.ts",
-   "importado_por": 16
+   "importado_por": 17
   },
   {
    "arquivo": "api/_lib/siteDatabase.ts",
@@ -101,11 +101,11 @@
    "importado_por": 14
   },
   {
-   "arquivo": "src/lib/siteFeatureFlags.ts",
-   "importado_por": 13
+   "arquivo": "src/lib/siteOrigin.ts",
+   "importado_por": 14
   },
   {
-   "arquivo": "src/lib/siteOrigin.ts",
+   "arquivo": "src/lib/siteFeatureFlags.ts",
    "importado_por": 13
   },
   {
@@ -161,7 +161,7 @@
    "importado_por": 9
   },
   {
-   "arquivo": "shared/catalogEditorial.ts",
+   "arquivo": "shared/campaignToken.ts",
    "importado_por": 9
   }
  ],
@@ -222,13 +222,13 @@
  "modulos_mais_acoplados": [
   {
    "modulo": "pages",
-   "depende_de": 17,
+   "depende_de": 18,
    "importado_por": 2
   },
   {
    "modulo": "lib",
    "depende_de": 6,
-   "importado_por": 11
+   "importado_por": 12
   },
   {
    "modulo": "components",
@@ -238,7 +238,7 @@
   {
    "modulo": "context",
    "depende_de": 1,
-   "importado_por": 7
+   "importado_por": 8
   },
   {
    "modulo": "components/feed",
@@ -291,6 +291,11 @@
    "importado_por": 1
   },
   {
+   "modulo": "components/quiz",
+   "depende_de": 2,
+   "importado_por": 1
+  },
+  {
    "modulo": "components/swipe",
    "depende_de": 2,
    "importado_por": 1
@@ -314,11 +319,6 @@
    "modulo": "lib/image",
    "depende_de": 0,
    "importado_por": 2
-  },
-  {
-   "modulo": "components/kit",
-   "depende_de": 0,
-   "importado_por": 1
   }
  ],
  "arestas_em": "docs/contexto/codigo/grafo-arestas.json"

@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c7131cc878` · branch `main` · 2026-12-17 13:29 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5d36d263c1` · branch `main` · 2026-12-17 16:48 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -141,14 +141,14 @@ _nenhum item encontrado_
 | status | valor `missing` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:api/briefing-assets.ts`<br>`escreve:api/briefing-assets.ts` |
 | status | valor `invalid` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:api/briefing-assets.ts`<br>`escreve:api/briefing-assets.ts` |
 | status | valor `failing` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:api/cron-watchdog.ts` |
+| status | valor `busy` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/quiz/ShareResult.tsx`<br>`compara:src/pages/SwipePage.tsx`<br>`escreve:src/pages/SwipePage.tsx` |
+| status | valor `ready` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/quiz/ShareResult.tsx`<br>`compara:src/pages/SwipePage.tsx`<br>`escreve:src/pages/SwipePage.tsx` |
+| status | valor `error` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/quiz/ShareResult.tsx`<br>`compara:src/pages/SwipePage.tsx`<br>`escreve:src/pages/SwipePage.tsx` |
 | status | valor `attached` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/quoteReceipt.ts`<br>`compara:src/pages/QuoteSentPage.tsx`<br>`escreve:src/lib/quoteReceipt.ts`<br>`escreve:src/pages/QuotePage.tsx` |
 | status | valor `past` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/CommemorativeDatesPage.tsx` |
 | status | valor `loading` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/IdeaAiPage.tsx` |
 | status | valor `done` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/IdeaAiPage.tsx` |
 | status | valor `idle` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/SwipePage.tsx` |
-| status | valor `busy` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/SwipePage.tsx`<br>`escreve:src/pages/SwipePage.tsx` |
-| status | valor `ready` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/SwipePage.tsx`<br>`escreve:src/pages/SwipePage.tsx` |
-| status | valor `error` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/SwipePage.tsx`<br>`escreve:src/pages/SwipePage.tsx` |
 | status | valor `copied` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/QuoteDrawer.tsx` |
 | status | valor `shared` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/QuoteDrawer.tsx` |
 | status | valor `limited` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/QuoteDrawer.tsx` |

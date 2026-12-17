@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c7131cc878` · branch `main` · 2026-12-17 13:29 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5d36d263c1` · branch `main` · 2026-12-17 16:48 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -161,7 +161,7 @@
 
 _nenhuma declarada em config.toml_
 
-## Funções serverless HTTP (Vercel `api/`) — 21
+## Funções serverless HTTP (Vercel `api/`) — 22
 
 > Toda função em `api/` é alcançável pela internet. A exigência de segredo, JWT ou assinatura fica no código de cada arquivo e NÃO é inferida aqui — leia o arquivo antes de assumir que a rota é protegida.
 
@@ -180,6 +180,7 @@ _nenhuma declarada em config.toml_
 | /api/notification-events-resend | `api/notification-events-resend.ts` | POST |  |
 | /api/notification-events-whatsapp | `api/notification-events-whatsapp.ts` | GET, POST |  |
 | /api/notifications | `api/notifications.ts` | GET | `0 4 * * *` |
+| /api/og-card | `api/og-card.ts` | GET, HEAD |  |
 | /api/present-page | `api/present-page.ts` | HEAD |  |
 | /api/product-page | `api/product-page.ts` | HEAD |  |
 | /api/quote-requests | `api/quote-requests.ts` |  |  |

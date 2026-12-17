@@ -2,8 +2,8 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "resumo": {
-  "urls": 54,
-  "rotas_http_backend": 21,
+  "urls": 55,
+  "rotas_http_backend": 22,
   "vistas_por_id": 0,
   "itens_menu": 11,
   "lazy": 33
@@ -621,6 +621,27 @@
     "anon"
    ],
    "arquivos_puxados": 21
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "api",
+   "caminho": "/api/og-card",
+   "componente": "og-card",
+   "arquivo": "api/og-card.ts",
+   "definida_em": "vercel/api",
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 6
   },
   {
    "protegida": false,
@@ -1897,6 +1918,7 @@
    "redireciona": null,
    "hooks": [
     "useAllCategories",
+    "useBrandKit",
     "useCallback",
     "useCatalog",
     "useCategories",
@@ -1910,6 +1932,7 @@
    ],
    "hooks_locais": [
     "useAllCategories",
+    "useBrandKit",
     "useCatalog",
     "useCategories",
     "useProduct",
@@ -1917,9 +1940,17 @@
    ],
    "tabelas": [],
    "rpcs": [
+    "attach_my_briefing_assets_to_quote",
+    "create_my_briefing_asset",
+    "delete_my_brand_kit",
+    "delete_my_briefing_asset",
     "delete_my_magazine",
     "duplicate_my_magazine",
+    "list_my_brand_kits",
+    "list_my_briefing_assets",
     "list_my_magazines",
+    "revoke_my_brand_kit_consent",
+    "save_my_brand_kit",
     "save_my_magazine",
     "set_my_magazine_archived"
    ],
@@ -1934,7 +1965,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 46
+   "arquivos_puxados": 55
   },
   {
    "protegida": false,
@@ -2208,6 +2239,7 @@
    "max_duration": 10,
    "chamada_por": [
     "src/components/QuoteDrawer.tsx",
+    "src/components/quiz/ShareResult.tsx",
     "src/pages/SwipePage.tsx"
    ]
   },
@@ -2799,6 +2831,29 @@
    "cron": "0 4 * * *",
    "max_duration": 30,
    "chamada_por": []
+  },
+  {
+   "metodo": "GET,HEAD",
+   "caminho": "/api/og-card",
+   "arquivo": "api/og-card.ts",
+   "tabelas": [],
+   "env": [],
+   "rpcs": [],
+   "diretos": {
+    "tabelas": [],
+    "rpcs": [],
+    "env": []
+   },
+   "origem": "vercel/api",
+   "rewrites_de": [
+    "/og/campanha/:token.svg"
+   ],
+   "cron": null,
+   "max_duration": 10,
+   "chamada_por": [
+    "shared/socialImages.ts",
+    "shared/socialMeta.ts"
+   ]
   },
   {
    "metodo": "GET,HEAD",

@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (747)",
+   "TypeScript (753)",
    "Markdown (229)",
    "SQL (166)",
    "JavaScript (99)",
@@ -1535,7 +1535,7 @@
   "vercel": {
    "framework": null,
    "build": null,
-   "rewrites": 34,
+   "rewrites": 35,
    "redirects": 0,
    "headers": 18,
    "ignore_command": null,
