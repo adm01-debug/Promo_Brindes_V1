@@ -67,8 +67,17 @@ Toca: `ProductPage.tsx` · Depende: Z-121 · Gate: C, T
 
 ### Z-124 · Índice de uso no card e na carta
 Depende: Z-121, Z-057, Z-113 · Gate: C
-- [ ] Badge só quando índice ≥ 4 (respeita badge única: tem prioridade menor que "chegou esta semana")
-- [ ] Ícone + texto, nunca só cor (daltonismo, D10)
+- [x] Badge só quando índice ≥ 4 (respeita badge única: tem prioridade menor que "chegou esta semana")
+- [x] Ícone + texto, nunca só cor (daltonismo, D10)
+
+> **Entrega**: `resolveProductBadge` ganhou o terceiro argumento de uso e a ordem
+> é novidade → uso → kit → personalização; `USAGE_BADGE_MINIMO = 4` é o degrau
+> que já significa "vive na rotina". O card carrega só o JSON do próprio SKU
+> (`loadProductContent`, import dinâmico — os ~40 outros não entram no bundle) e
+> mostra o rótulo do índice com ícone (`Repeat2`), em verde de prova reaproveitado.
+> Sem ficha, a badge some como qualquer outra prova ausente. Teste em
+> `productBadges.test.ts`, com prova negativa: removida a linha da regra, o teste
+> falha (`expected 'personalizable' to be 'usage'`).
 
 ### Z-125 · Pergunta rápida "onde ele vai viver?" (opcional, 20 s)
 Origem: Experiência 8 reduzida · Toca: `src/components/product/UsageQuickCheck.tsx` · Depende: Z-123 · Gate: C, T

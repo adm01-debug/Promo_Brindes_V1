@@ -27,17 +27,24 @@ export function isCatalogKit(
   return KIT_TOKEN.test(normalized(categoryName)) || /^kits?(\s|$|[-_/|])/i.test(normalized(product.name));
 }
 
-export type ProductBadgeKind = 'new' | 'kit' | 'personalizable';
+export type ProductBadgeKind = 'new' | 'usage' | 'kit' | 'personalizable';
+
+/** Z-124: o índice de uso só vira badge do degrau que já significa "vive na rotina". */
+export const USAGE_BADGE_MINIMO = 4;
 
 /**
  * Mantém um único sinal visual por card. A ordem favorece descoberta
- * (novidade), depois composição do produto (kit) e, por fim, personalização.
+ * (novidade), depois a prova de uso (Z-124), depois a composição do produto
+ * (kit) e, por fim, personalização — novidade continua em primeiro porque é
+ * dado temporal, que some sozinho; o índice de uso não tem prazo.
  */
 export function resolveProductBadge(
   product: { isNew: boolean; isKit: boolean; name: string; allowsPersonalization: boolean },
   categoryName?: string | null,
+  uso: { valor: number } | null = null,
 ): ProductBadgeKind | null {
   if (product.isNew) return 'new';
+  if (uso && uso.valor >= USAGE_BADGE_MINIMO) return 'usage';
   if (isCatalogKit(product, categoryName)) return 'kit';
   if (product.allowsPersonalization) return 'personalizable';
   return null;
