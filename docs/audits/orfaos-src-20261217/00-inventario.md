@@ -45,12 +45,12 @@ Por pasta: `src/lib` 92 · `src/components/feed` 10 · `src` 6 · `src/component
 
 | Arquivo:linha | Símbolo | Categoria | Evidência | Destino |
 | --- | --- | --- | --- | --- |
-| `src/lib/navigation.ts:48` | `navItems` | B | copia local viva em src/components/Layout.tsx:26; este export nao e consumido | LIGAR — `Layout.tsx` passa a importar `navItems` |
-| `src/lib/productPackDownload.ts:9` | `colorSlug` | B | copia local viva em src/components/product/ShareProductSheet.tsx:27; este export nao e consumido | LIGAR — `ShareProductSheet.tsx` passa a importar `colorSlug` |
-| `src/lib/scrollBehavior.ts:3` | `prefersReducedMotion` | B | copia local viva em src/components/feed/useFeedPosition.ts:44; este export nao e consumido | LIGAR — `useFeedPosition.ts` passa a importar `prefersReducedMotion` |
+| `src/lib/navigation.ts:48` | `navItems` | B | copia local viva em src/components/Layout.tsx:26; este export nao e consumido | LIGADO — PR #700 |
+| `src/lib/productPackDownload.ts:9` | `colorSlug` | B | copia local viva em src/components/product/ShareProductSheet.tsx:27; este export nao e consumido | NÃO LIGAR — `productPackDownload` só entra por `import()` (`DownloadPackButton.tsx:17`, `DownloadPackLink.tsx:33`) para o motor do pack não pesar na ficha (`productPackDownload.ts:4-7`); importá-lo estaticamente levaria o módulo para o chunk da ficha de produto |
+| `src/lib/scrollBehavior.ts:3` | `prefersReducedMotion` | B | copia local viva em src/components/feed/useFeedPosition.ts:44; este export nao e consumido | LIGADO — PR #700 |
 | `src/lib/catalogRanking.ts:144` | `compareCatalogCursor` | C | nenhuma referencia em src/api/shared, nem em teste | Sem destino — C, nada a ligar |
 | `src/lib/catalogTransport.ts:7` | `setActiveProductResource` | C | nenhuma referencia em src/api/shared, nem em teste | Sem destino — C, nada a ligar |
-| `src/lib/catalogTransport.ts:8` | `isPublicProductResource` | C | nenhuma referencia em src/api/shared, nem em teste | LIGAR — `catalogTransport.ts:92` passa a usar o helper |
+| `src/lib/catalogTransport.ts:8` | `isPublicProductResource` | C | nenhuma referencia em src/api/shared, nem em teste | Sem destino — C: o helper é superfície para outro módulo, e nenhum chegou |
 | `src/lib/ics.ts:101` | `icsFileName` | C | nenhuma referencia em src/api/shared, nem em teste | EM PR ABERTA #698 (`src/pages/CommemorativeDatesPage.tsx`) |
 | `src/lib/image/whiteToAlpha.ts:100` | `whiteToAlphaFromUrl` | C | nenhuma referencia em src/api/shared, nem em teste | Sem destino — C, nada a ligar |
 | `src/lib/kitDraft.ts:159` | `markKitDraftNoticeSeen` | C | nenhuma referencia em src/api/shared, nem em teste | EM PR ABERTA #698 (`src/pages/KitBuilderPage.tsx`) |
@@ -179,9 +179,9 @@ O knip só vê o export sem consumidor. Estas três cópias locais consomem um n
 
 | Cópia local | Módulo canônico | Categoria | Consequência | Destino |
 | --- | --- | --- | --- | --- |
-| `src/pages/SwipePage.tsx:31` `const CAMPAIGN_NAME_LIMIT = 40` | `src/lib/campaignResult.ts:32` (importado por `src/pages/QuizPage.tsx:19`) | B | Mudar o limite na biblioteca corta o nome em `cleanCampaignName` (`campaignResult.ts:117`) mas deixa o `maxLength` do campo do swipe em 40. | LIGAR |
-| `src/lib/customerSelections.ts:11` `UUID_PATTERN` | `src/lib/quoteItems.ts:7` (importado por `src/lib/customerQuoteContract.ts:2`) | B | Cópia idêntica; divergirá na próxima alteração. | LIGAR |
-| `src/lib/sharedSelection.ts:13` `UUID_PATTERN` | `src/lib/quoteItems.ts:7` | B | **Já divergiu**: a cópia aceita só `[1-5]` (UUID v1–v5) e a canônica aceita `[1-8]`. Um id de produto v6/v7/v8 passaria no briefing e seria recusado na seleção compartilhada (`sharedSelection.ts:109`). | LIGAR |
+| `src/pages/SwipePage.tsx:31` `const CAMPAIGN_NAME_LIMIT = 40` | `src/lib/campaignResult.ts:32` (importado por `src/pages/QuizPage.tsx:19`) | B | Mudar o limite na biblioteca corta o nome em `cleanCampaignName` (`campaignResult.ts:117`) mas deixa o `maxLength` do campo do swipe em 40. | LIGADO — PR #700 |
+| `src/lib/customerSelections.ts:11` `UUID_PATTERN` | `src/lib/quoteItems.ts:7` (importado por `src/lib/customerQuoteContract.ts:2`) | B | Cópia idêntica; divergirá na próxima alteração. | LIGADO — PR #701 |
+| `src/lib/sharedSelection.ts:13` `UUID_PATTERN` | `src/lib/quoteItems.ts:7` | B | **Já divergiu**: a cópia aceita só `[1-5]` (UUID v1–v5) e a canônica aceita `[1-8]`. Um id de produto v6/v7/v8 passaria no briefing e seria recusado na seleção compartilhada (`sharedSelection.ts:109`). | LIGADO — PR #701 |
 
 ## 6. Rotas registradas sem link
 
@@ -209,3 +209,15 @@ Nenhuma. As 33 rotas de `src/App.tsx:205-242` têm pelo menos um caminho de entr
 
 - Uso dos exports por fora de `src/`, `api/` e `shared/` (por exemplo um script de `scripts/` que importe de `src/`): não varrido — a missão delimita `src/`.
 - Divergência do `UUID_PATTERN` em produção: nenhum id de produto v6/v7/v8 foi observado no catálogo; a divergência é de contrato, não um defeito reproduzido.
+
+## 9. Destino de cada item tratado
+
+| Item | Categoria | PR | Estado |
+| --- | --- | --- | --- |
+| `navItems`, `prefersReducedMotion`, `CAMPAIGN_NAME_LIMIT` — tela recopiava o módulo canônico | B | #700 | LIGADO |
+| `UUID_PATTERN` — duas cópias, uma já divergente | B | #701 | LIGADO |
+| Aviso de retomada do rascunho do kit (`markKitDraftNoticeSeen`/`hasSeenKitDraftNotice`) | A | — | EM PR ABERTA #698 (`src/pages/KitBuilderPage.tsx`) |
+| `icsFileName` — nome do arquivo montado inline na tela | B | — | EM PR ABERTA #698 (`src/pages/CommemorativeDatesPage.tsx`) |
+| `colorSlug` — cópia local em `ShareProductSheet.tsx` | B | — | NÃO LIGAR, justificado: o módulo canônico é carregado só por `import()` de propósito |
+| `compareCatalogCursor`, `setActiveProductResource`, `isPublicProductResource`, `whiteToAlphaFromUrl`, `catalogOriginParam` | C | — | Sem destino: nada a ligar |
+| Flags `quizV2`, `swipe`, `magazine`, `brandStudio` sem porta | C | — | Decisão do dono: remover da lista ou ligar as portas |
