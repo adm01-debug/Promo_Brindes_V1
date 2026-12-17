@@ -160,7 +160,7 @@ export function MyKits() {
           for (const grupo of [produto.mainCategoryId, produto.categoryId]) if (grupo) categorias.add(grupo);
         }
       } catch {
-        faltando = [];
+        // Catálogo fora do ar não impede duplicar: só não há o que avisar.
       }
       const copia = await duplicateMyKit(kit.id);
       if (!copia) throw new Error('Não conseguimos duplicar este kit agora.');

@@ -3,8 +3,8 @@ import type { CatalogProduct } from '../types';
 import { checkKitCopy, kitSubstitute } from './kitCopy';
 import { CURADOS_SKUS } from './feedCurados';
 
-const curado = CURADOS_SKUS[0];
-const outroCurado = CURADOS_SKUS[1];
+const curado = String(CURADOS_SKUS[0]);
+const outroCurado = String(CURADOS_SKUS[1]);
 
 function produto(id: string, sku: string, grupo: string | null): CatalogProduct {
   return { id, sku, name: 'Produto ' + sku, slug: 'produto-' + sku, categoryId: null, mainCategoryId: grupo } as unknown as CatalogProduct;

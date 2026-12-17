@@ -69,8 +69,8 @@ Toca: `CustomerAccountPage.tsx`, `src/components/account/MockupGallery.tsx`, `ap
 
 ### Z-248 · Meus kits
 Toca: `CustomerAccountPage.tsx`, `src/components/account/MyKits.tsx`, `api/customer-kits.ts` · Depende: Z-239, Z-174, Z-178 · Gate: C
-- [ ] Salvar, nomear, duplicar ("kit de fim de ano 2026 → 2027"), abrir no montador, compartilhar com abertura
-- [ ] Duplicar um kit com item fora de linha marca o item como indisponível e sugere substituto da mesma categoria entre os 40 (`content/curados.json`), sem apagar o original (S07)
+- [x] Salvar, nomear, duplicar ("kit de fim de ano 2026 → 2027"), abrir no montador, compartilhar com abertura — **Feito (17/12/2026):** `src/lib/customerKits.ts` + RPCs `list_my_kits`/`save_my_kit`/`duplicate_my_kit`/`set_my_kit_archived`/`delete_my_kit` (migration `20261216140000_add_account_kit_rpcs.sql`), `src/components/account/MyKits.tsx` e restauração por `?kit=<id>` no montador.
+- [x] Duplicar um kit com item fora de linha marca o item como indisponível e sugere substituto da mesma categoria entre os 40 (`content/curados.json`), sem apagar o original (S07) — **Feito (17/12/2026):** `src/lib/kitCopy.ts` (`checkKitCopy`/`kitSubstitute`); `MyKits` revalida as referências por `fetchProductsByIds` antes de duplicar, avisa quantos saíram de linha (`OutOfStockNote`) e sugere curado da mesma categoria; o original nunca é alterado.
 
 ### Z-249 · Minhas revistas
 Toca: `src/components/account/MyMagazines.tsx`, `api/customer-magazines.ts` · Depende: Z-239, Z-189 · Gate: C

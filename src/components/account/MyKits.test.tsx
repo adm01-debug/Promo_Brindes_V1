@@ -62,7 +62,6 @@ const produtoId = (n: number) => `00000000-0000-4000-8000-00000000000${n}`;
 function produtoVivo(id: string, grupo: string) {
   return { id, sku: 'VIVO', name: 'Caneca viva', slug: 'caneca-viva', categoryId: null, mainCategoryId: grupo } as never;
 }
-
 function outroProduto(id: string, sku: string, grupo: string) {
   return { id, sku, name: 'Caneca parecida', slug: 'caneca-parecida', categoryId: null, mainCategoryId: grupo } as never;
 }
@@ -131,10 +130,11 @@ describe('MyKits', () => {
 
   it('duplica o kit e recarrega a lista', async () => {
     vi.mocked(listMyKits).mockResolvedValue([kitSalvo]);
-    vi.mocked(fetchProductsByIds).mockResolvedValue([
-      produtoVivo(kitSalvo.items[0].id, 'Canecas'),
-      produtoVivo(kitSalvo.items[1].id, 'Canecas'),
-    ]);
+    const vivas = [
+      produtoVivo(produtoId(1), 'Canecas'),
+      produtoVivo(produtoId(2), 'Canecas'),
+    ];
+    vi.mocked(fetchProductsByIds).mockResolvedValue(vivas);
     renderKits();
     fireEvent.click(await screen.findByRole('button', { name: /duplicar o kit "onboarding"/i }));
     await waitFor(() => expect(duplicateMyKit).toHaveBeenCalledWith(kitSalvo.id));
@@ -145,9 +145,9 @@ describe('MyKits', () => {
 
   it('avisa quando um produto da cópia saiu de linha sem apagar o original (Z-248)', async () => {
     vi.mocked(listMyKits).mockResolvedValue([{ ...kitSalvo, itemCount: 1, items: [{ id: 'cccccccc-cccc-4ccc-8ccc-cccccccccccc', q: 2 }] }]);
-    vi.mocked(fetchProductsByIds).mockResolvedValue([produtoVivo(kitSalvo.items[0].id, 'Canecas')]);
+    vi.mocked(fetchProductsByIds).mockResolvedValue([produtoVivo('dddddddd-dddd-4ddd-8ddd-dddddddddddd', 'Canecas')]);
     vi.mocked(fetchCatalog).mockResolvedValue({
-      products: [outroProduto('bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb', CURADOS_SKUS[3], 'Canecas')],
+      products: [outroProduto('bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb', String(CURADOS_SKUS[3]), 'Canecas')],
       total: 1,
     } as never);
     renderKits();
