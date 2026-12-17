@@ -3131,6 +3131,13 @@ form.catalog-search > .search-suggestions { display: none; pointer-events: none;
 .see-brand__compare img { width: 100%; aspect-ratio: 1; object-fit: contain; background: #f4f2ec; border-radius: 10px; }
 .see-brand__compare figcaption { margin-top: 6px; color: var(--muted); font-size: 0.7rem; text-align: center; }
 .see-brand__note { margin: 0; color: var(--muted); font-size: 0.7rem; }
+
+/* Z-258: ajuste do logo sem mouse — os botões têm área de toque de 44px */
+.see-brand__adjust { display: grid; gap: 8px; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+.see-brand__adjust-label { font-size: 0.8rem; font-weight: 600; }
+.see-brand__adjust-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+.see-brand__adjust-buttons button { min-width: 44px; min-height: 44px; border: 1px solid var(--line); border-radius: 10px; background: transparent; font: inherit; cursor: pointer; }
+.see-brand__adjust-buttons button:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
 @media (max-width: 35em) { .see-brand__compare { grid-template-columns: 1fr; } }
 
 .product-share-actions .product-pack { margin-top: 0; }

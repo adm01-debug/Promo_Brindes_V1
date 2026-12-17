@@ -9,6 +9,7 @@ import { trackFunnelEvent, type MockupSurface } from '../../lib/analytics';
 import { uploadMyBriefingAsset } from '../../lib/briefingAssets';
 import { saveMyMockup } from '../../lib/customerMockups';
 import { composeMockup, composeUnavailable, downloadMockup, fitBitmap, mockupFileName } from '../../lib/mockup/compose';
+import { LOGO_STEP, directionFromKey, nudgeLogoArea, placementLabel, resizeLogoArea } from '../../lib/mockup/logoPlacement';
 import { techniqueGroup } from '../../lib/mockup/techniqueGroup';
 import type { LogoArea } from '../../lib/mockup/compose';
 
@@ -43,6 +44,9 @@ export function SeeWithMyBrand({ photoUrl, area, sku, productName, techniqueId, 
   const [salvo, setSalvo] = useState('');
   const [erroSalvar, setErroSalvar] = useState('');
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  // Z-258: posição ajustável por teclado; nasce na área da ficha do produto.
+  const [posicao, setPosicao] = useState<LogoArea | null>(area);
+  const [ajuste, setAjuste] = useState('');
   const indisponivel = composeUnavailable(area);
   const marcaAtiva = active?.id ?? null;
   const logoLocal = active?.logoDataUrl ?? null;
@@ -53,12 +57,12 @@ export function SeeWithMyBrand({ photoUrl, area, sku, productName, techniqueId, 
     setMensagem('');
     setSalvo('');
     setErroSalvar('');
-  }, [photoUrl, marcaAtiva, logoLocal]);
+    setPosicao(area);
+    setAjuste('');
+  }, [photoUrl, marcaAtiva, logoLocal, area]);
 
-  const compor = useCallback(async () => {
-    if (!area || !photoUrl) return;
-    setEstado('gerando');
-    setMensagem('');
+  const desenhar = useCallback(async (rect: LogoArea, anunciar: boolean) => {
+    if (!photoUrl) return;
     const logoSrc = await brandLogoSource(active);
     if (!logoSrc) {
       setEstado('erro');
@@ -73,18 +77,39 @@ export function SeeWithMyBrand({ photoUrl, area, sku, productName, techniqueId, 
     }
     try {
       const fotoFinal = 'close' in foto ? await fitBitmap(foto as ImageBitmap) : foto;
-      const canvas = composeMockup({ photo: fotoFinal, logo, area });
+      const canvas = composeMockup({ photo: fotoFinal, logo, area: rect });
       canvasRef.current = canvas;
       setResultado(canvas.toDataURL('image/png'));
       setEstado('pronto');
       // Z-256: prévia composta de fato — o evento mede o uso real, dizendo de
-      // onde veio a prévia (página do produto hoje).
-      trackFunnelEvent('mockup_create', { superficie: superficie });
+      // onde veio a prévia (página do produto hoje). O ajuste de posição (Z-258)
+      // refaz só a imagem, sem contar outra criação.
+      if (anunciar) trackFunnelEvent('mockup_create', { superficie: superficie });
     } catch {
       setEstado('erro');
       setMensagem('A foto deste produto não permite gerar o arquivo no navegador. Baixe o pack para mostrar sua marca ao time.');
     }
-  }, [area, photoUrl, active, superficie]);
+  }, [photoUrl, active, superficie]);
+
+  const compor = useCallback(async () => {
+    if (!posicao) return;
+    setEstado('gerando');
+    setMensagem('');
+    await desenhar(posicao, true);
+  }, [desenhar, posicao]);
+
+  /**
+   * Z-258: aplica o ajuste e redesenha na mesma área. Sem o `await` aqui, dois
+   * cliques seguidos disputam o canvas e a última imagem pode vencer com a
+   * posição antiga (`SeeWithMyBrand.save.test.tsx` cobre a regravação).
+   */
+  const ajustar = async (patch: (current: LogoArea) => LogoArea) => {
+    if (!posicao) return;
+    const proxima = patch(posicao);
+    setPosicao(proxima);
+    setAjuste(placementLabel(proxima));
+    await desenhar(proxima, false);
+  };
 
   /**
    * Z-247: guarda a prévia na conta. A imagem composta entra no bucket privado de
@@ -92,7 +117,7 @@ export function SeeWithMyBrand({ photoUrl, area, sku, productName, techniqueId, 
    * Regravar o mesmo produto atualiza o registro do próprio cliente (I16).
    */
   const salvarNaConta = useCallback(async () => {
-    if (!area || !canvasRef.current || salvando) return;
+    if (!posicao || !canvasRef.current || salvando) return;
     setSalvando(true);
     setErroSalvar('');
     setSalvo('');
@@ -101,7 +126,7 @@ export function SeeWithMyBrand({ photoUrl, area, sku, productName, techniqueId, 
       const upload = await uploadMyBriefingAsset(await canvasToPngFile(canvasRef.current, sku), 'reference');
       await saveMyMockup({
         sku,
-        area,
+        area: posicao,
         imageAssetId: upload.id,
         logoAssetId: active?.logoAssetId ?? null,
       });
@@ -112,7 +137,7 @@ export function SeeWithMyBrand({ photoUrl, area, sku, productName, techniqueId, 
     } finally {
       setSalvando(false);
     }
-  }, [active?.logoAssetId, area, salvando, sku, techniqueId]);
+  }, [active?.logoAssetId, posicao, salvando, sku, techniqueId]);
 
   if (indisponivel) return null;
 
@@ -134,6 +159,34 @@ export function SeeWithMyBrand({ photoUrl, area, sku, productName, techniqueId, 
             <div className="see-brand__compare">
               <figure><img src={photoUrl} alt={`${productName} sem marca`} loading="lazy" /><figcaption>Sem marca</figcaption></figure>
               <figure><img src={resultado} alt={`${productName} com a sua marca`} /><figcaption>Com a sua marca</figcaption></figure>
+            </div>
+          )}
+          {resultado && posicao && (
+            // eslint-disable-next-line jsx-a11y-x/no-noninteractive-element-interactions -- grupo de botões: a tecla chega pelos botões focados e move o logo (Z-258)
+            <div
+              className="see-brand__adjust"
+              role="group"
+              aria-label="Ajustar a posição do logo"
+              onKeyDown={(evento) => {
+                const direcao = directionFromKey(evento.key);
+                if (!direcao) return;
+                evento.preventDefault();
+                void ajustar((current) => nudgeLogoArea(current, direcao, evento.shiftKey));
+              }}
+            >
+              <span className="see-brand__adjust-label" id="see-brand-adjust-label">Posição do logo</span>
+              <div className="see-brand__adjust-buttons" role="group" aria-labelledby="see-brand-adjust-label">
+                <button type="button" aria-label="Mover o logo para a esquerda" onClick={() => void ajustar((current) => nudgeLogoArea(current, 'left'))}>←</button>
+                <button type="button" aria-label="Mover o logo para cima" onClick={() => void ajustar((current) => nudgeLogoArea(current, 'up'))}>↑</button>
+                <button type="button" aria-label="Mover o logo para baixo" onClick={() => void ajustar((current) => nudgeLogoArea(current, 'down'))}>↓</button>
+                <button type="button" aria-label="Mover o logo para a direita" onClick={() => void ajustar((current) => nudgeLogoArea(current, 'right'))}>→</button>
+              </div>
+              <div className="see-brand__adjust-buttons">
+                <button type="button" onClick={() => void ajustar((current) => resizeLogoArea(current, -LOGO_STEP))}>Logo menor</button>
+                <button type="button" onClick={() => void ajustar((current) => resizeLogoArea(current, LOGO_STEP))}>Logo maior</button>
+              </div>
+              <p className="see-brand__note">Use as setas do teclado para mover 1% (com Shift, 5%). O ajuste entra na imagem que você salva.</p>
+              <span className="see-brand__status" role="status" aria-live="polite">{ajuste}</span>
             </div>
           )}
           {resultado && (

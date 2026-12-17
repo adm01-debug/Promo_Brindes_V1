@@ -18,6 +18,7 @@ import { ProductApplications } from '../components/ProductApplications';
 import { ProductCard } from '../components/ProductCard';
 import { ProductDescription } from '../components/ProductDescription';
 import { DownloadPackButton } from '../components/product/DownloadPackButton';
+import { MOCKUP_FALLBACK_AREA } from '../lib/mockupFeed';
 import { SeeWithMyBrand } from '../components/product/SeeWithMyBrand';
 import { PairsWith } from '../components/product/PairsWith';
 import { ShareProductButton } from '../components/product/ShareProductSheet';
@@ -249,7 +250,9 @@ export default function ProductPage() {
             <div className="product-share-actions">
               <SeeWithMyBrand
                 photoUrl={selectedColor?.imageUrl ?? product.imageUrl ?? productImages[0] ?? null}
-                area={content?.areaLogo ?? null}
+                // Z-244/Z-258: sem `areaLogo` na ficha, a prévia usa a área de peito — o mesmo padrão
+                // do card do feed (`MOCKUP_FALLBACK_AREA`) — em vez de sumir com o botão.
+                area={content?.areaLogo ?? MOCKUP_FALLBACK_AREA}
                 sku={product.sku}
                 productName={product.name}
                 techniqueId={content?.tecnicas?.[0]?.id ?? null}

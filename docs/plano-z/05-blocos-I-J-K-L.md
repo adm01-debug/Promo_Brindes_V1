@@ -115,7 +115,8 @@ Toca: `e2e/brand-studio.mobile.spec.ts` · Depende: Z-236..Z-249 · Gate: C
 
 ### Z-258 · Acessibilidade do estúdio
 Depende: Z-257 · Gate: C
-- [ ] `axe` em `/minha-conta` e no fluxo de mockup; editor de posição operável por teclado (setas movem 1%)
+- [x] `axe` em `/minha-conta` e no fluxo de mockup; editor de posição operável por teclado (setas movem 1%)
+  - **Feito (18/12/2026):** `e2e/account-a11y.spec.ts` roda `axe` em `/minha-conta` (zero violação séria/crítica) e exercita o ajuste só com teclado na prévia do produto (Tab + Enter abrem, seta move 1%, Shift 5%, botões com rótulo próprio). Regra pura em `src/lib/mockup/logoPlacement.ts` (`nudgeLogoArea`, `resizeLogoArea`, limites de 0–100%) com 5 testes; `SeeWithMyBrand` ganhou o grupo "Ajustar a posição do logo" e o resumo `aria-live`. A ficha que não declara `areaLogo` passou a usar a área de peito (`MOCKUP_FALLBACK_AREA`, mesmo padrão do card do feed) em vez de esconder o botão. 2/2 verdes.
 
 ### Z-259 · Desempenho do estúdio
 Depende: Z-258 · Gate: C
@@ -127,7 +128,7 @@ Depende: Z-252, D7 · Gate: C, D
 
 ### Z-261 · Verificador cobre o estúdio
 Depende: Z-236..Z-255 · Gate: T
-- [ ] `persuasion:check` sobre `src/components/account/**`, `brand/**`, `product/SeeWithMyBrand.tsx`
+- [x] `persuasion:check` sobre `src/components/account/**`, `brand/**`, `product/SeeWithMyBrand.tsx` — **Feito (17/12/2026):** `scripts/validate-persuasion-limits.mjs` varre `src/`, `api/` e `content/` inteiros; `npm run persuasion:check` verde em 397 arquivos de interface, incluindo os 16 do estúdio (`CompanyCalendar`, `MockupGallery`, `MyKits`, `MyMagazines`, `brand/*`, `product/SeeWithMyBrand.tsx`, `context/brandKit.ts`) — sem exceção a declarar.
 
 ### Z-262 · Teste com os 5 analistas: estúdio
 Depende: Z-257 · Gate: T
@@ -183,7 +184,7 @@ Depende: Z-270, Z-224, Z-219 · Gate: C
 
 ### Z-272 · Entrada de voz (Web Speech API, sem serviço)
 Toca: `src/components/ideas/VoiceInput.tsx` · Depende: Z-270 · Gate: C
-- [ ] Só onde o navegador suporta; transcrição fica no campo editável; nada enviado além do texto final; fallback silencioso
+- [x] Só onde o navegador suporta; transcrição fica no campo editável; nada enviado além do texto final; fallback silencioso — **Feito:** `src/components/ideas/VoiceInput.tsx` (Web Speech do navegador, `voiceInputSupported()` esconde o botão em Firefox/Safari, transcrição cai no campo editável) ligado em `IdeaAiPage.tsx`.
 
 ### Z-273 · Ideia a partir do quiz e do swipe
 Depende: Z-090, Z-115, Z-270 · Gate: C
