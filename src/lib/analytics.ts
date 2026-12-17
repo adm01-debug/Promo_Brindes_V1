@@ -42,6 +42,9 @@ export type ExperienceOrigin = 'feed' | 'catalogo' | 'quiz' | 'swipe' | 'duelo' 
 /** Z-072: de onde veio o link compartilhado que abriu a pagina. */
 export type ShareLandingOrigin = 'feed' | 'quiz' | 'swipe' | 'revista' | 'aprovacao' | 'presente' | 'reels' | 'tiktok';
 /** Superfície que pediu criação de conta. */
+/** Z-256: onde a pessoa pediu a prévia com a marca. */
+export type MockupSurface = 'produto' | 'feed' | 'catalogo';
+
 export type ExperienceSurface = 'feed' | 'quiz' | 'kit' | 'revista' | 'ideias' | 'tendencias' | 'combinacao';
 /** Modo de compartilhamento, igual ao dos eventos que já existiam. */
 export type ShareMode = 'native' | 'copy';
@@ -189,7 +192,7 @@ export interface FunnelEventMap {
   account_prompt_shown: { surface: ExperienceSurface };
   account_prompt_accepted: { surface: ExperienceSurface };
   brandkit_create: { colors: number };
-  mockup_create: { tecnica_grupo: TechniqueGroup };
+  mockup_create: { superficie: MockupSurface };
   mockup_save: { tecnica_grupo: TechniqueGroup };
   kit_save: { item_count: number };
   magazine_save: { template: number };
@@ -320,7 +323,7 @@ export const ALLOWED_PROPERTIES: { [Name in FunnelEventName]: ReadonlyArray<keyo
   account_prompt_shown: ['surface'],
   account_prompt_accepted: ['surface'],
   brandkit_create: ['colors'],
-  mockup_create: ['tecnica_grupo'],
+  mockup_create: ['superficie'],
   mockup_save: ['tecnica_grupo'],
   kit_save: ['item_count'],
   magazine_save: ['template'],

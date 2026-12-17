@@ -1,8 +1,11 @@
-import { Check, Plus } from 'lucide-react';
+import { Check, Plus, Sparkles } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { useBrandKit } from '../../../context/brandKit';
 import { useQuoteCart } from '../../../context/quoteCart';
 import { trackFunnelEvent } from '../../../lib/analytics';
 import { productLinkState } from '../../../lib/catalogReturn';
+import { productMockup } from '../../../lib/mockupFeed';
 import { resolveProductBadge } from '../../../lib/productBadges';
 import { BlurImage } from '../../media/BlurImage';
 import type { FeedItem, FeedRenderContext } from '../feedItems';
@@ -11,13 +14,40 @@ import type { FeedItem, FeedRenderContext } from '../feedItems';
 export function ProductFeedItem({ item }: { item: FeedItem; context: FeedRenderContext }) {
   const cart = useQuoteCart();
   const location = useLocation();
-  if (item.kind !== 'produto') return null;
-  const { product, categoryName } = item;
+  const produto = item.kind === 'produto' ? item : null;
+  const product = produto?.product;
+  const categoryName = produto?.categoryName;
+  const { active } = useBrandKit();
+  // Z-246: o interruptor só aparece para quem já tem marca; a composição roda
+  // sob demanda e fica em memória por SKU (Z-077 refeito: nada por padrão).
+  const [comMinhaMarca, setComMinhaMarca] = useState(false);
+  const [composicao, setComposicao] = useState<string | null>(null);
+  const [compondo, setCompondo] = useState(false);
+  const foto = product?.imageUrl ?? null;
+  const logoAtivo = active?.logoDataUrl || active?.logoAssetId ? active : null;
   const linkState = productLinkState(location.pathname, location.search);
-  const selected = cart.items.some((entry) => entry.productId === product.id);
-  const badge = resolveProductBadge(product, categoryName);
+  const selected = product ? cart.items.some((entry) => entry.productId === product.id) : false;
+  const badge = product ? resolveProductBadge(product, categoryName) : null;
+  const temMarca = Boolean(logoAtivo);
+
+  // Z-246: `active` é o objeto do contexto; a comparação é pela versão da marca,
+  // não pelo objeto, para o efeito não rodar a cada render do feed.
+  const marcaChave = `${logoAtivo?.id ?? ''}|${logoAtivo?.logoAssetId ?? ''}|${logoAtivo?.logoDataUrl ?? ''}`;
+  useEffect(() => {
+    if (!comMinhaMarca || !foto) return;
+    let vivo = true;
+    setCompondo(true);
+    void productMockup(foto, active?.logoDataUrl || active?.logoAssetId ? active : null)
+      .then((url) => { if (vivo) setComposicao(url); })
+      .finally(() => { if (vivo) setCompondo(false); });
+    return () => { vivo = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- a marca entra pela chave acima
+  }, [comMinhaMarca, foto, marcaChave]);
+
+  if (!product) return null;
 
   function save() {
+    if (!product) return;
     if (selected) {
       cart.setDrawerOpen(true, 'product');
       return;
@@ -30,7 +60,7 @@ export function ProductFeedItem({ item }: { item: FeedItem; context: FeedRenderC
     <article className="feed-product">
       <Link className="feed-product__media" to={`/produto/${product.slug}`} state={linkState} aria-label={`Ver ${product.name}`}>
         <BlurImage
-          src={product.imageUrl}
+          src={(comMinhaMarca && composicao) || product.imageUrl}
           alt={product.name}
           width={560}
           height={560}
@@ -52,6 +82,22 @@ export function ProductFeedItem({ item }: { item: FeedItem; context: FeedRenderC
         <p className="feed-product__description">
           <span>{product.shortDescription || 'Personalize este produto para sua próxima ação de marca.'}</span>
         </p>
+        {temMarca && (
+          <button
+            type="button"
+            className="feed-product__brand-toggle"
+            aria-pressed={comMinhaMarca}
+            disabled={compondo}
+            onClick={() => {
+              const ligando = !comMinhaMarca;
+              setComMinhaMarca(ligando);
+              if (ligando) trackFunnelEvent('mockup_create', { superficie: 'feed' });
+            }}
+          >
+            <Sparkles size={15} aria-hidden="true" />
+            <span>{compondo ? 'Montando com a sua marca…' : comMinhaMarca ? 'Vendo com a sua marca' : 'Ver com a minha marca'}</span>
+          </button>
+        )}
         <button
           type="button"
           className={`button ${selected ? 'button--selected' : 'button--primary'}`}

@@ -5,7 +5,7 @@ import { useBrandKit } from '../../context/brandKit';
 import { useCustomerAuth } from '../../context/customerAuth';
 import { brandLogoSource } from '../../lib/brandKit';
 import { siteSupabase } from '../../lib/siteSupabase';
-import { trackFunnelEvent } from '../../lib/analytics';
+import { trackFunnelEvent, type MockupSurface } from '../../lib/analytics';
 import { uploadMyBriefingAsset } from '../../lib/briefingAssets';
 import { saveMyMockup } from '../../lib/customerMockups';
 import { composeMockup, composeUnavailable, downloadMockup, fitBitmap, mockupFileName } from '../../lib/mockup/compose';
@@ -32,7 +32,7 @@ function canvasToPngFile(canvas: HTMLCanvasElement, sku: string): Promise<File> 
  * download do PNG — a composição inteira acontece no navegador.
  * Z-247: logado também guarda a prévia na conta ("Salvar na conta").
  */
-export function SeeWithMyBrand({ photoUrl, area, sku, productName, techniqueId }: { photoUrl: string | null; area: LogoArea | null; sku: string; productName: string; techniqueId?: string | null }) {
+export function SeeWithMyBrand({ photoUrl, area, sku, productName, techniqueId, superficie = 'produto' }: { photoUrl: string | null; area: LogoArea | null; sku: string; productName: string; techniqueId?: string | null; superficie?: MockupSurface }) {
   const { active } = useBrandKit();
   const { user } = useCustomerAuth();
   const [aberto, setAberto] = useState(false);
@@ -77,13 +77,14 @@ export function SeeWithMyBrand({ photoUrl, area, sku, productName, techniqueId }
       canvasRef.current = canvas;
       setResultado(canvas.toDataURL('image/png'));
       setEstado('pronto');
-      // Z-256: prévia composta de fato — o evento mede o uso real do estúdio.
-      trackFunnelEvent('mockup_create', { tecnica_grupo: techniqueGroup(techniqueId) });
+      // Z-256: prévia composta de fato — o evento mede o uso real, dizendo de
+      // onde veio a prévia (página do produto hoje).
+      trackFunnelEvent('mockup_create', { superficie: superficie });
     } catch {
       setEstado('erro');
       setMensagem('A foto deste produto não permite gerar o arquivo no navegador. Baixe o pack para mostrar sua marca ao time.');
     }
-  }, [area, photoUrl, active, techniqueId]);
+  }, [area, photoUrl, active, superficie]);
 
   /**
    * Z-247: guarda a prévia na conta. A imagem composta entra no bucket privado de
