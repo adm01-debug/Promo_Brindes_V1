@@ -21,6 +21,7 @@ import { fetchPersistentSharedSelection, hydrateSharedSelectionDetails, isPersis
 import { persistentSharedSelectionsEnabled } from '../lib/siteFeatureFlags';
 import { usageIndex } from '../lib/usageIndex';
 import { approvalUsageLine, approvalUsageSummary, type ApprovalUsageLine } from '../lib/approvalUsage';
+import { approvalLeadTime, approvalLeadTimeSentence } from '../lib/approvalLeadTime';
 import type { QuoteItem } from '../types';
 import { approvalSocialImage, kitBoxSocialImage } from '../../shared/socialImages';
 import ApprovalPresentation from '../components/ApprovalPresentation';
@@ -45,6 +46,8 @@ export default function ApprovalPage() {
   const cover = useMemo(() => readApprovalCover(coverToken), [coverToken]);
   const [phase, setPhase] = useState<Phase>('carregando');
   const [items, setItems] = useState<QuoteItem[]>([]);
+  // Z-211: prazo publicado vem do produto hidratado, junto do item.
+  const [leadTimes, setLeadTimes] = useState<(number | null)[]>([]);
   const [unavailable, setUnavailable] = useState(0);
   // Z-210: motivo da cunhagem + indice de uso com fonte, por SKU.
   const [reasons, setReasons] = useState<Record<string, ApprovalUsageLine>>({});
@@ -74,6 +77,7 @@ export default function ApprovalPage() {
         if (!active || controller.signal.aborted) return;
         const hydration = hydrateSharedSelectionDetails(selection.items, products);
         setItems(hydration.items);
+        setLeadTimes(products.map((product) => product.leadTimeDays));
         setUnavailable(hydration.unavailableProductReferences.length + hydration.unavailableVariantReferences.length);
         setPhase('pronto');
       })
@@ -119,6 +123,12 @@ export default function ApprovalPage() {
   const summary = approvalSummary(items, cover);
   // Z-210: uma frase sobre uso com a fonte, sem elogio automatico.
   const usageFrase = approvalUsageSummary(Object.values(reasons).map((line) => line.valor));
+  // Z-211: prazo só existe quando a seleção publica lead_time_days.
+  const lead = useMemo(
+    () => approvalLeadTime(leadTimes.map((leadTimeDays) => ({ leadTimeDays })), cover.deadline),
+    [leadTimes, cover.deadline],
+  );
+  const leadFrase = approvalLeadTimeSentence(lead);
 
   async function copyApprovalLink() {
     const url = new URL(approvalUrl(token, coverToken), window.location.origin).toString();
@@ -197,6 +207,7 @@ export default function ApprovalPage() {
             <li><strong>{summary.units.toLocaleString('pt-BR')}</strong> {summary.units === 1 ? 'peça' : 'peças'} em {summary.items} {summary.items === 1 ? 'item' : 'itens'}</li>
             {summary.kits ? <li><strong>{summary.kits}</strong> {summary.kits === 1 ? 'kit montado' : 'kits montados'}</li> : null}
             {summary.deadlineLabel ? <li>Prazo pretendido: <strong>{summary.deadlineLabel}</strong></li> : null}
+            {leadFrase ? <li className={lead?.apertado ? 'approval-hero__lead approval-hero__lead--tight' : 'approval-hero__lead'}>{leadFrase}</li> : null}
             {cover.author ? <li>Montado por <strong>{cover.author}</strong></li> : null}
             {localVersion ? (
               <li>
