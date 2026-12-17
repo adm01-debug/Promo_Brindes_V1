@@ -32,6 +32,8 @@ export function socialImageSize(imageUrl: string): SocialImageSize | null {
   const path = pathOf(imageUrl);
   if (path === DEFAULT_SOCIAL_IMAGE) return DEFAULT_SOCIAL_IMAGE_SIZE;
   if (/^\/images\/og\/[a-z0-9-]+\.png$/.test(path)) return SOCIAL_CARD_SIZE;
+  // Z-243: o cartao da campanha (`api/og-card.ts`) e SVG na mesma medida dos PNG.
+  if (path === '/api/og-card') return SOCIAL_CARD_SIZE;
   return null;
 }
 

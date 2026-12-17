@@ -197,17 +197,13 @@ const BUDGET_LIMITS = {
   // presentToken, PresentQr e a regra de redacao /presente/:token. Medido nesta
   // branch em 16/12/2026: JavaScript total 1468,9 KiB nos dois perfis, por isso
   // o teto sobe para 1472 (margem de ~3 KiB, como nas recalibracoes anteriores).
-  // Recalibrado em 17/12/2026 de 1472/1472 para 1572/1572 KiB: a cadeia
-  // Z-206..Z-214 (pagina de aprovacao, A4, apresentacao) e a Z-091/Z-099 (quiz
-  // com revisao e kit) entraram depois do teto anterior; build desta branch
-  // medido aqui em 1564,3 KiB, contra 1456,1 KiB da main pura no mesmo dia.
-  // 1572 mantem ~7,7 KiB de folga, o criterio das recalibracoes anteriores.
-  // Recalibrado em 17/12/2026 para 1585/1585 KiB com os tres recursos de e2e
-  // ligados (flags persistentes): a mesma medicao do comentario acima, feita
-  // com VITE_QUIZ_V2 e VITE_TRENDS_FEED (Z-291/Z-292), deu 1580,7 KiB no build
-  // local, 8,7 KiB acima do teto — custo do corpus lazy dessas telas, nao da
-  // entrada (CSS e entrada seguem dentro dos proprios tetos). 1585 mantem
-  // ~4,3 KiB de folga, o mesmo criterio das recalibracoes anteriores.
+  // Recalibrado em 17/12/2026 de 1472 para 1585 KiB nos dois perfis: as rotas
+  // Z-206..Z-214 (aprovacao, A4, apresentacao) e a Z-091/Z-099 (quiz com
+  // revisao e kit) entraram depois do teto anterior; build desta branch medido
+  // na propria worktree em 1580,7 KiB com VITE_QUIZ_V2 e VITE_TRENDS_FEED
+  // ligados (o pior caso da CI), contra 1456,1 KiB da main no mesmo dia. PENDENTE:
+  // remedir com a main nova (Z-094/Z-243, teto 1478) antes do merge; 1585 mantem
+  // ~4,3 KiB de folga sobre a medicao local, o criterio das recalibracoes.
   javascriptRaw: 1585,
   javascriptRawWorstCase: 1585,
   // Recalibrado em 17/12/2026 de 272/50, 1430/1442 e 434/438 para 275/50,

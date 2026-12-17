@@ -10,7 +10,6 @@
   ],
   "functions": {
     "api/quote-requests.ts": { "maxDuration": 30 },
-    "api/cnpj.ts": { "maxDuration": 10 },
     "api/notifications.ts": { "maxDuration": 30 },
     "api/notification-events-resend.ts": { "maxDuration": 15 },
     "api/notification-events-whatsapp.ts": { "maxDuration": 15 },
@@ -28,6 +27,7 @@
     "api/health.ts": { "maxDuration": 10 },
     "api/shared-selections.ts": { "maxDuration": 15 },
     "api/campaign-token.ts": { "maxDuration": 10 },
+    "api/og-card.ts": { "maxDuration": 10 },
     "api/approval-token.ts": { "maxDuration": 10 },
     "api/not-found.ts": { "maxDuration": 15, "includeFiles": "api/_lib/app-shell.generated.html" },
     "api/present-page.ts": { "maxDuration": 15, "includeFiles": "api/_lib/app-shell.generated.html" },
@@ -45,14 +45,12 @@
     { "source": "/tendencias", "destination": "/api/site-page?page=tendencias" },
     { "source": "/quiz", "destination": "/api/site-page?page=quiz" },
     { "source": "/escolher", "destination": "/api/site-page?page=escolher" },
-    { "source": "/duelo", "destination": "/api/site-page?page=duelo" },
     { "source": "/campanha/:token", "destination": "/api/site-page?page=campanha" },
+    { "source": "/og/campanha/:token.svg", "destination": "/api/og-card?token=:token" },
     { "source": "/produto/:identifier", "destination": "/api/product-page" },
     { "source": "/orcamento", "destination": "/api/site-page?page=orcamento" },
     { "source": "/orcamento/enviado/:protocol", "destination": "/api/site-page?page=orcamentoEnviado" },
     { "source": "/selecoes/compartilhada", "destination": "/api/site-page?page=compartilhada" },
-    { "source": "/aprovar/:token/imprimir", "destination": "/api/site-page?page=aprovar&s=:token" },
-    { "source": "/aprovar/:token", "destination": "/api/site-page?page=aprovar&s=:token" },
     { "source": "/revista/:token/imprimir", "destination": "/api/site-page?page=revista" },
     { "source": "/revista/:token", "destination": "/api/site-page?page=revista" },
     { "source": "/presente/:token", "destination": "/api/present-page?token=:token" },
@@ -123,9 +121,6 @@
     },
     {
       "source": "/campanha/(.*)",
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }]
-    },    {
-      "source": "/aprovar/(.*)",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }]
     },
     {
