@@ -2729,6 +2729,7 @@ form.catalog-search > .search-suggestions { display: none; pointer-events: none;
 /* Kit builder — composição sem preço/estoque inventados */
 .kit-builder-hero { overflow: hidden; padding: clamp(100px, 13vw, 175px) 0 75px; color: var(--white); background: var(--ink); }
 .kit-builder-hero h1 { max-width: 980px; margin: 12px 0 24px; font-size: clamp(4.2rem, 9vw, 9.5rem); letter-spacing: -.085em; line-height: .78; }
+.kit-builder-hero__saudacao { margin: -8px 0 20px; font-size: 1rem; letter-spacing: .01em; opacity: .8; }
 .kit-builder-hero p { max-width: 690px; margin: 0; color: #c8cbc7; font-size: 1rem; line-height: 1.7; }
 .kit-builder { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(360px, .72fr); gap: 56px; padding-block: 70px 150px; }
 .kit-builder__config { grid-column: 1; grid-row: 1; }

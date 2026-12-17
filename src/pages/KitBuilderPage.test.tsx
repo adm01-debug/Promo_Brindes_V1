@@ -35,6 +35,7 @@ vi.mock('../lib/hooks', () => ({
 
 import KitBuilderPage from './KitBuilderPage';
 import { clearKitDraft } from '../lib/kitDraft';
+import { removeLocal, setLocal } from '../lib/localStore';
 import { componentesEmConflito, componentesRepetidos } from '../lib/quoteItems';
 import type { KitComponent } from '../lib/kitBuilder';
 import type { CatalogProduct, QuoteItem } from '../types';
@@ -284,5 +285,24 @@ describe('pré-composição vinda de "combina com" (Z-160)', () => {
     render(<MemoryRouter initialEntries={['/kit?itens=MORTO-9']}><KitBuilderPage /></MemoryRouter>);
     await waitFor(() => expect(fetchProductMock).toHaveBeenCalled());
     expect(screen.getByText(/0 componentes/)).toBeInTheDocument();
+  });
+});
+
+describe('nome de quem monta o kit (Z-095)', () => {
+  afterEach(() => {
+    removeLocal('feed:jornada-nome');
+  });
+
+  it('chama pelo primeiro nome quando o aparelho já sabe quem está aqui', async () => {
+    setLocal('feed:jornada-nome', 'Ana Beatriz');
+    renderPage();
+    expect(await screen.findByText(/Sua vez, Ana:/)).toBeInTheDocument();
+    // Z-095: o nome não entra no título da página.
+    expect(screen.getByRole('heading', { level: 1 }).textContent).not.toMatch(/Ana/);
+  });
+
+  it('sem nome guardado, o kit segue sem saudação', () => {
+    renderPage();
+    expect(screen.queryByText(/Sua vez/)).not.toBeInTheDocument();
   });
 });

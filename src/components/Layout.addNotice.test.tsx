@@ -13,6 +13,9 @@ import { QuoteCartProvider } from '../context/QuoteCartContext';
 import { useQuoteCart } from '../context/quoteCart';
 import type { CatalogProduct } from '../types';
 
+// Z-250: a gaveta e o feed leem a sessao para saber o nome de quem esta aqui.
+vi.mock('../context/customerAuth', () => ({ useCustomerAuth: () => ({ user: null }) }));
+
 let api: ReturnType<typeof useQuoteCart> | null = null;
 function Probe() {
   const cart = useQuoteCart();
