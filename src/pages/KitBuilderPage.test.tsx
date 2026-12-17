@@ -3,9 +3,12 @@ import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('../components/Seo', () => ({ Seo: () => null }));
+// Z-091: o briefing do quiz decide a estrutura inicial; o mock precisa da alça.
+const cartMock = vi.hoisted(() => ({ campaign: undefined as import('../types').CampaignBrief | undefined }));
 vi.mock('../context/quoteCart', () => ({
   useQuoteCart: () => ({
     items: [], addKit: vi.fn(), setDrawerOpen: vi.fn(), setSelectionTitle: vi.fn(), replaceItems: vi.fn(),
+    campaign: cartMock.campaign,
   }),
 }));
 // Z-248: o resumo oferece "Guardar na conta"; sem sessao o botao vira link de login.
@@ -221,6 +224,23 @@ describe('modelo escolhido pela URL (Z-059)', () => {
   it('modelo desconhecido cai no padrao da tela', () => {
     clearKitDraft();
     render(<MemoryRouter initialEntries={['/kit?modelo=inexistente']}><KitBuilderPage /></MemoryRouter>);
+    expect(screen.getByRole('button', { name: /Trio de experiência/ }).getAttribute('aria-pressed')).toBe('true');
+  });
+});
+// Z-091: o momento respondido no quiz abre o kit no modelo que combina.
+describe('estrutura sugerida pelo briefing (Z-091)', () => {
+  afterEach(() => { cleanup(); clearKitDraft(); cartMock.campaign = undefined; });
+
+  it('momento de boas-vindas abre o trio de experiência', () => {
+    clearKitDraft();
+    cartMock.campaign = { source: 'finder', moment: 'onboarding' };
+    render(<MemoryRouter initialEntries={['/kit']}><KitBuilderPage /></MemoryRouter>);
+    expect(screen.getByRole('button', { name: /Trio de experiência/ }).getAttribute('aria-pressed')).toBe('true');
+  });
+
+  it('sem briefing, continua no modelo padrão da tela', () => {
+    clearKitDraft();
+    render(<MemoryRouter initialEntries={['/kit']}><KitBuilderPage /></MemoryRouter>);
     expect(screen.getByRole('button', { name: /Trio de experiência/ }).getAttribute('aria-pressed')).toBe('true');
   });
 });

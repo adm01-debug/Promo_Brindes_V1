@@ -161,11 +161,15 @@ export default function QuizPage() {
   function finish() {
     const brief = campaignBriefFromSelection(state.selection);
     if (brief) cart.setCampaign(brief);
-    if (state.deadline) {
+    if (state.deadline || state.campaignName) {
       const draft = loadQuoteDraft();
       saveQuoteDraft({
         ...draft,
-        briefing: { ...draft.briefing, eventDate: state.deadline, deadlineFlexibility: 'data-fixa' },
+        briefing: {
+          ...draft.briefing,
+          ...(state.deadline ? { eventDate: state.deadline, deadlineFlexibility: 'data-fixa' as const } : {}),
+          ...(state.campaignName ? { actionName: state.campaignName } : {}),
+        },
       });
     }
     trackFunnelEvent('quiz_finish', {
