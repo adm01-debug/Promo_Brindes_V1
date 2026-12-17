@@ -43,6 +43,11 @@ grant execute on function public.reprocess_site_notification_deliveries(uuid[], 
 grant execute on function public.cancel_site_notification_backlog(text) to authenticated, service_role;
 grant execute on function public.update_site_quote_status(uuid, text) to authenticated, service_role;
 
+-- claim_my_quote_requests nunca deveria ter perdido o acesso do cliente: a Area do
+-- Cliente o chama no login. Restaurado aqui de forma idempotente para que uma
+-- reaplicacao da migration sobre um banco que ja a recebeu nao deixe buraco.
+grant execute on function public.claim_my_quote_requests() to authenticated, service_role;
+
 -- === 2. Documentar por que as concessoes a authenticated sao intencionais =======
 
 comment on function public.get_site_notification_delivery_report(integer) is
