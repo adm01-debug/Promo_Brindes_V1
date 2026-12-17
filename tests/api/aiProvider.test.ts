@@ -23,6 +23,15 @@ describe('readAiConfig', () => {
     expect(isAiConfigured({ FATORX_URL: CONFIG.url, FATORX_API_KEY: CONFIG.apiKey, FATORX_AGENT_IDEIAS: 'a', FATORX_AGENT_KIT: 'b', FATORX_AGENT_COPY: 'c' })).toBe(true);
   });
 
+  it('no preview usa a chave propria e nunca a de producao (Z-275)', () => {
+    const base = { FATORX_URL: CONFIG.url, FATORX_AGENT_IDEIAS: 'a', FATORX_AGENT_KIT: 'b', FATORX_AGENT_COPY: 'c' };
+    const preview = readAiConfig({ ...base, VERCEL_ENV: 'preview', FATORX_API_KEY: 'producao', FATORX_API_KEY_PREVIEW: 'teste' });
+    expect(preview?.apiKey).toBe('teste');
+    expect(readAiConfig({ ...base, VERCEL_ENV: 'preview', FATORX_API_KEY: 'producao' })).toBeNull();
+    const production = readAiConfig({ ...base, VERCEL_ENV: 'production', FATORX_API_KEY: 'producao', FATORX_API_KEY_PREVIEW: 'teste' });
+    expect(production?.apiKey).toBe('producao');
+  });
+
   it('remove a barra final da URL para nao duplicar o caminho', () => {
     const config = readAiConfig({ FATORX_URL: 'https://fatorx.test//', FATORX_API_KEY: 'k', FATORX_AGENT_IDEIAS: 'a', FATORX_AGENT_KIT: 'b', FATORX_AGENT_COPY: 'c' });
     expect(config?.url).toBe('https://fatorx.test');
