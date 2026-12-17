@@ -204,8 +204,14 @@ const BUDGET_LIMITS = {
   // mesclada, pior caso (VITE_QUIZ_V2 e VITE_TRENDS_FEED ligados, o que a CI
   // mede): JS 1567,9 KiB raw / 462,1 Brotli. 1572 mantem ~4,1 KiB de folga, o
   // criterio das recalibracoes anteriores.
-  javascriptRaw: 1572,
-  javascriptRawWorstCase: 1572,
+  // Recalibrado em 17/12/2026 de 1572 para 1587 KiB nos dois perfis: o merge da
+  // main na #698 somou o editor de kit e o detalhe do pedido ao bundle que a CI
+  // mede no pior caso (1582,1 KiB no runner). O teto fica logo acima do medido
+  // no runner, o mesmo criterio de margem das recalibracoes anteriores; sem
+  // feature nova nesta mudanca (so a consolidacao do compartilhamento do quiz,
+  // que remove codigo).
+  javascriptRaw: 1587,
+  javascriptRawWorstCase: 1587,
   // Recalibrado em 17/12/2026 de 272/50, 1430/1442 e 434/438 para 275/50,
   // 1441/1455 e 434/438 KiB: a Z-220 (bloco "quem atende voce" na pagina de
   // contato) somou o componente WhoAnswers e o modulo src/lib/atendimento.ts
