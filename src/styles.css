@@ -1798,6 +1798,10 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 
 .badge--kit { color: var(--ink); background: var(--lavender); border-color: var(--ink); }
 
+/* Z-124: prova de uso. Reaproveita o verde de "sua marca aqui" (--acid) em vez de
+   inventar cor; o texto e o icone carregam o significado, nunca so a cor (D10). */
+.badge--usage { color: var(--ink); background: var(--acid); border-color: var(--ink); }
+
 .consult-label { max-width: 80px; color: var(--green-dark); line-height: 1.1; }
 
 .campaign-lab { color: var(--ink); background: var(--green); border-block: 2px solid var(--ink); }
