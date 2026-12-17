@@ -365,6 +365,9 @@ const PUBLIC_ANALYTICS_PATHS = new Set([
   // Z-283: a pagina de tendencias e publica e tem endereco proprio no painel.
   '/tendencias', '/quiz', '/escolher', '/ideia',
   '/entrar', '/auth/confirm', '/definir-senha', '/minha-conta', '/feed',
+  // Z-128: o duelo e publico e efemero; sem estado proprio no caminho,
+  // entra no painel com o proprio nome como o resto das telas publicas.
+  '/duelo',
 ]);
 
 // Rotas que existem no roteador mas não entram no painel com o próprio nome.

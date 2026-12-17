@@ -78,6 +78,10 @@ export function CatalogComparisonTray({ comparison, expanded, notice, onToggleEx
               <p className="compare-tray__duel-headline">{duel.headline}</p>
               {duel.reasons.length > 0 && <ul>{duel.reasons.map((reason) => <li key={reason}>{reason}</li>)}</ul>}
               <p className="compare-tray__duel-note">Recomendação a partir do que o catálogo publica. Preço, prazo e amostra são confirmados no briefing.</p>
+              {/* Z-129: com três referências, o duelo usa as duas primeiras (limite de 3 preservado). */}
+              <Link className="compare-tray__duel-link" to="/duelo">
+                Abrir o duelo {comparison.length > 2 ? 'dos dois primeiros' : 'lado a lado'}
+              </Link>
             </div>
           )}
         </div>

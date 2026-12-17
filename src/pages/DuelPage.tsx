@@ -36,10 +36,10 @@ export default function DuelPage() {
     setPar(escolhidos);
     if (escolhidos.length === 2) trackFunnelEvent('duel_open', { origem: 'catalogo' });
     let ativo = true;
-    Promise.all(escolhidos.map((item) => loadProductContent(item.sku))).then((fichas) => {
+    void Promise.all(escolhidos.map((item) => loadProductContent(item.sku))).then((fichas) => {
       if (!ativo) return;
       setUso({ a: usageIndex(fichas[0])?.valor ?? null, b: usageIndex(fichas[1])?.valor ?? null });
-    });
+    }).catch(() => { if (ativo) setUso({ a: null, b: null }); });
     return () => { ativo = false; };
   }, []);
 
