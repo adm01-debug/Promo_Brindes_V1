@@ -77,11 +77,13 @@ export function SeeWithMyBrand({ photoUrl, area, sku, productName, techniqueId }
       canvasRef.current = canvas;
       setResultado(canvas.toDataURL('image/png'));
       setEstado('pronto');
+      // Z-256: prévia composta de fato — o evento mede o uso real do estúdio.
+      trackFunnelEvent('mockup_create', { tecnica_grupo: techniqueGroup(techniqueId) });
     } catch {
       setEstado('erro');
       setMensagem('A foto deste produto não permite gerar o arquivo no navegador. Baixe o pack para mostrar sua marca ao time.');
     }
-  }, [area, photoUrl, active]);
+  }, [area, photoUrl, active, techniqueId]);
 
   /**
    * Z-247: guarda a prévia na conta. A imagem composta entra no bucket privado de
