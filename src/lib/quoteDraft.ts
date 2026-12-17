@@ -76,6 +76,8 @@ function isQuoteContact(value: unknown): value is QuoteContact {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
   const contact = value as Partial<QuoteContact>;
   return ['name', 'company', 'email', 'phone', 'city', 'deadline', 'notes'].every((key) => typeof contact[key as keyof QuoteContact] === 'string')
+    && (contact.cnpj === undefined || typeof contact.cnpj === 'string')
+    && (contact.sector === undefined || typeof contact.sector === 'string')
     && typeof contact.privacyAccepted === 'boolean'
     && (contact.whatsappCopyAccepted === undefined || typeof contact.whatsappCopyAccepted === 'boolean');
 }
@@ -91,6 +93,9 @@ function normalizeContact(contact: QuoteContact): QuoteContact {
     notes: contact.notes.slice(0, 800),
     privacyAccepted: contact.privacyAccepted,
     whatsappCopyAccepted: Boolean(contact.whatsappCopyAccepted),
+    // Z-251: CNPJ e setor são opcionais; rascunho antigo não os tem e continua válido.
+    ...(contact.cnpj ? { cnpj: contact.cnpj.slice(0, 14) } : {}),
+    ...(contact.sector ? { sector: contact.sector.slice(0, 120) } : {}),
   };
 }
 

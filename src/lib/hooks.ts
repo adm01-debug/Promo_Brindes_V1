@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { fetchAllCategories, fetchCatalog, fetchCategories, fetchProduct, type CatalogQuery, type CatalogResult } from './catalog';
+import { rankCatalogProducts } from './catalogRanking';
 import type { CatalogProduct, Category } from '../types';
 
 interface AsyncState<T> {
@@ -61,8 +62,14 @@ export function useCatalog(query: CatalogQuery, refreshKey = 0, enabled = true):
       : { ...current, loading: true, error: null }));
     void fetchCatalog(query, controller.signal)
       .then((data) => {
-        rememberCatalog(queryKey, data);
-        setState({ data, loading: false, error: null, queryKey });
+        // A curadoria da lista continua (Z-291) so mexe em busca textual com
+        // pagina cheia; sem termo o resultado ja vem na ordem da API.
+        const ranked = query.search?.trim() && data.products.every((item) => item.materials)
+          ? { ...data, products: rankCatalogProducts(data.products, { query: query.search }) }
+          : data;
+        // O cache guarda a resposta da API como veio; a curadoria e so de exibicao.
+        rememberCatalog(queryKey, ranked);
+        setState({ data: ranked, loading: false, error: null, queryKey });
       })
       .catch((error: unknown) => {
         if (controller.signal.aborted) return;

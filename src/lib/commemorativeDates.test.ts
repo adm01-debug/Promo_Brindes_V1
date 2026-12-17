@@ -145,7 +145,10 @@ describe('commemorativeDates', () => {
     expect(leadWeeksWindow(occasion)).toBe('3 a 8 semanas');
     expect(leadWeeksWindow({ leadWeeks: [4, 4] })).toBe('4 semanas');
 
-    const descricao = occasionCalendarFile(occasion, 'https://example.com/datas', true)
+    // Z-226: a descricao passa de 75 octetos e o RFC 5545 a quebra em varias
+    // linhas; desdobrar antes de comparar e o que o cliente de e-mail faz.
+    const descricao = occasionCalendarFile(occasion, 'https://example.com/datas', true) // Z-226
+      .replace(/\r\n[ \t]/g, '')
       .split('\r\n')
       .find((linha) => linha.startsWith('DESCRIPTION:')) as string;
     expect(descricao).toContain('Anteced\u00eancia editorial: 3 a 8 semanas');

@@ -6,6 +6,7 @@ vi.mock('../lib/analytics', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../lib/analytics')>()),
   trackFunnelEvent: trackMock,
 }));
+vi.mock('../context/customerAuth', () => ({ useCustomerAuth: () => ({ user: null }) }));
 vi.mock('../lib/siteFeatureFlags', () => ({
   persistentSharedSelectionsEnabled: false,
   quoteDecisionGroupsEnabled: true,

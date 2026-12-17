@@ -87,7 +87,10 @@ describe('FeedShell (Z-051)', () => {
   it('só conta a visualização depois de 1 s com o item na tela', () => {
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
     render(<MemoryRouter><FeedShell items={items} label="Feed de brindes" /></MemoryRouter>);
-    expect(mocks.track).not.toHaveBeenCalled();
+    // Z-256: o convite de conta avisa que apareceu, sem esperar os 1 s do item.
+    expect(mocks.track).toHaveBeenCalledTimes(1);
+    expect(mocks.track).toHaveBeenCalledWith('account_prompt_shown', { surface: 'feed' });
+    mocks.track.mockClear();
     act(() => { vi.advanceTimersByTime(999); });
     expect(mocks.track).not.toHaveBeenCalled();
     act(() => { vi.advanceTimersByTime(1); });
@@ -125,7 +128,8 @@ describe('FeedShell (Z-051)', () => {
     act(() => { vi.advanceTimersByTime(300); });
     fireEvent.keyDown(viewport, { key: 'ArrowDown' });
     act(() => { vi.advanceTimersByTime(300); });
-    expect(mocks.track).not.toHaveBeenCalled();
+    // Z-256: o convite de conta se anuncia ao aparecer; o item visto é que não conta.
+    expect(mocks.track.mock.calls.filter(([event]) => event === 'feed_item_view')).toHaveLength(0);
   });
 
   it('não quebra com tipo de item desconhecido e reporta o erro', () => {

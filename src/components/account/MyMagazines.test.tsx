@@ -3,6 +3,7 @@ import type { User } from '@supabase/supabase-js';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { MemoryRouter } from 'react-router-dom';
 import { MyMagazines } from './MyMagazines';
+import { magazineOpenDay } from '../../lib/magazineOpenDays';
 import { BrandKitProvider } from '../../context/BrandKitContext';
 import { CustomerAuthContext, type CustomerAuthValue } from '../../context/customerAuth';
 import { trackFunnelEvent } from '../../lib/analytics';
@@ -96,6 +97,7 @@ const revista: SavedMagazine = {
   modelo: 'editorial',
   openCount: 3,
   lastOpenAt: '2026-12-15T12:00:00.000Z',
+  openDays: { '2026-12-15': 3 },
   itemCount: 2,
   hasLink: true,
   linkToken: '11111111-1111-4111-8111-111111111111',
@@ -143,6 +145,14 @@ describe('MyMagazines', () => {
     expect(screen.getByText(/Editorial .* 3 abertura/i)).toBeInTheDocument();
     // Z-249: a data da abertura mais recente separa uso real do link de updated_at.
     expect(screen.getByText(/última abertura em/i)).toBeInTheDocument();
+  });
+
+  it('diz quantas aberturas o link teve nos últimos 7 dias', async () => {
+    vi.mocked(listMyMagazines).mockResolvedValue([
+      { ...revista, openDays: { [magazineOpenDay()]: 4 } },
+    ]);
+    renderList();
+    expect(await screen.findByText(/4 aberturas nos últimos 7 dias/)).toBeInTheDocument();
     expect(screen.getByText(/com link p.blico/i)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /copiar link/i })).toBeInTheDocument();
   });

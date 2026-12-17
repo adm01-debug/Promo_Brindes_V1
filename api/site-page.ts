@@ -5,7 +5,7 @@ import { currentCampaignYear, normalizeCampaignYear } from '../shared/campaignYe
 import { resolveCatalogEditorialId } from '../shared/catalogEditorial.js';
 import { ideaLandingContent, ideaLandingIds, ideaLandingMeta, IDEA_INDEX_PATH } from '../shared/ideaLandingPages.js';
 import { CATALOGS_INDEX_DESCRIPTION, CATALOGS_INDEX_TITLE, catalogCollectionTitle } from '../shared/catalogMeta.js';
-import { campaignCardImage, catalogSocialImage, kitBoxSocialImage, magazineSocialImage, occasionSocialImage } from '../shared/socialImages.js';
+import { approvalSocialImage, campaignCardImage, catalogSocialImage, kitBoxSocialImage, magazineSocialImage, occasionSocialImage } from '../shared/socialImages.js';
 import { sharedSelectionDescription, sharedSelectionHeadline, sharedSelectionPreview } from '../shared/sharedSelectionPreview.js';
 import { SITE_NAME } from '../shared/siteName.js';
 import { publicPageMeta, type PageMeta } from '../shared/pageMeta.js';
@@ -15,6 +15,7 @@ import { SITE_MAP_PATH, siteMapFixedLinks } from '../shared/siteMap.js';
 import { pageParam, yearParam, type SitePageQuery } from './_lib/schemas/pages.js';
 import { CAMPAIGN_TOKEN_MAX_LENGTH, campaignTokenText, verifyCampaignToken } from '../shared/campaignToken.js';
 import { campaignShareSecret } from './_lib/campaignShareSecret.js';
+import { decodeApprovalToken } from '../shared/approvalToken.js';
 
 interface VercelRequest {
   method?: string;
@@ -44,6 +45,11 @@ interface StaticPage {
    */
   serverCopy?: ServerContent;
   preview?: { search?: string; featured?: boolean; limit: number };
+  /**
+   * Z-092: valor de `Cache-Control` proprio da rota. Sem ele vale o cache curto
+   * das paginas indexaveis; `noIndex` ainda devolve `no-store`.
+   */
+  cacheControl?: string;
 }
 
 // E-128: título e descrição vêm da mesma fonte que a página React grava.
@@ -89,6 +95,9 @@ const pages: Record<string, StaticPage> = {
   // N-014: confirmação do briefing. O recibo vive no armazenamento da sessão do
   // visitante, então o shell só entrega o documento e os metadados da rota.
   orcamentoEnviado: { path: '/orcamento/enviado', title: 'Briefing enviado | Promo Brindes', description: 'Confirmação do envio do seu briefing para a Promo Brindes.', noIndex: true },
+  // Z-206: a pagina de aprovacao vive no token da selecao compartilhada; o
+  // link e pessoal e temporario, entao o buscador recebe noindex.
+  aprovar: { path: '/aprovar', title: 'Aprovação de campanha | Promo Brindes', description: 'Confira e aprove a campanha montada para o seu time.', noIndex: true },
   compartilhada: { path: '/selecoes/compartilhada', title: 'Seleção compartilhada | Promo Brindes', description: 'Referências compartilhadas para começar uma conversa sobre a próxima campanha.', noIndex: true },
   // Z-189: o shell do leitor publico da revista; o conteudo chega pelo SPA e o
   // buscador recebe noindex porque o link e pessoal e temporario.
@@ -194,6 +203,9 @@ seleção e mande para o time.`,
     noIndex: true,
     // Z-243: o cartao usa a cor da marca quando o link traz uma.
     image: campaignCardImage(token),
+    // Z-092: um dia por token na CDN, sem `stale-while-revalidate` — link de
+    // uma pessoa aberto por outra nao deve aparecer para quem nao tem o token.
+    cacheControl: 'public, max-age=0, s-maxage=86400',
     serverCopy: {
       heading: payload.n,
       summary: style || 'Uma campanha montada no Modo escolha da Promo Brindes.',
@@ -211,10 +223,47 @@ seleção e mande para o time.`,
   };
 }
 
+/**
+ * Z-206: o shell da pagina de aprovacao. O token da selecao e o mesmo da
+ * selecao compartilhada (sem DDL); a capa assinada (`?c=`) so acrescenta o que
+ * a pessoa escreveu. Sem capa valida, o kit do token legado ainda vira titulo.
+ */
+function approvalPage(request: VercelRequest): StaticPage | null {
+  const staticPage = own(pages, 'aprovar');
+  if (!staticPage) return null;
+  const selection = sharedSelectionPreview(queryValue(request, 's'));
+  const cover = decodeApprovalToken(queryValue(request, 'c'));
+  const name = cover?.n || (selection?.kitName ? `Kit ${selection.kitName}` : '');
+  const idea = cover ? campaignTokenText(cover.s, 140) : '';
+  const author = campaignTokenText(cover?.a, 24);
+  if (!name) return staticPage;
+  return {
+    ...staticPage,
+    title: `${name} | Aprovação | ${SITE_NAME}`,
+    description: idea || (selection?.kitMessage ? `${selection.kitMessage} — campanha montada na ${SITE_NAME} para você aprovar.` : `Confira e aprove a campanha "${name}" montada na ${SITE_NAME}.`),
+    // Z-212: capa propria da aprovacao — o card nao leva nome de pessoa.
+    image: approvalSocialImage,
+    serverCopy: {
+      heading: name,
+      summary: idea || (selection?.kitMessage ?? 'Uma campanha montada na Promo Brindes para você aprovar.'),
+      facts: [
+        ...(author ? [{ label: 'Montado por', value: author }] : []),
+        ...(cover?.v ? [{ label: 'Versão', value: String(cover.v) }] : []),
+        ...(selection?.itemCount ? [{ label: 'Itens', value: String(selection.itemCount) }] : []),
+        ...(cover?.d ? [{ label: 'Prazo pretendido', value: new Date(`${cover.d}T12:00:00`).toLocaleDateString('pt-BR') }] : []),
+      ],
+      links: [{ label: 'Montar a minha campanha', href: '/escolher' }],
+    },
+  };
+}
 async function pageFrom(request: VercelRequest): Promise<StaticPage | null> {
   // E-013: `page` também vem do contrato; chave fora dele nem chega ao mapa.
   const page = pageParam(request.query, 'page');
   if (!page) return null;
+  // Z-206: /aprovar/:token?c=capa. O token abre os itens (selecao compartilhada)
+  // e a capa assinada (`?c=`) entrega nome, ideia e autor. Sem capa, a pagina
+  // continua abrindo: os itens sao o conteudo, a capa e o resumo.
+  if (page === 'aprovar') return approvalPage(request);
   if (page === 'campanha') return campaignPage(request);
   if (page === 'ideia') return own(ideas, queryValue(request, 'topic')) || null;
   if (page === 'ideias') return ideaIndexPage;
@@ -340,7 +389,13 @@ export default async function handler(request: VercelRequest, response: VercelRe
   try {
     const shell = await loadAppShell();
     response.setHeader('Content-Type', 'text/html; charset=utf-8');
-    response.setHeader('Cache-Control', page && !page.noIndex ? 'public, s-maxage=300, stale-while-revalidate=3600' : 'no-store');
+    // Z-092: a capa da campanha e imutavel por token (nome, rotulos e pecas vem
+    // do token assinado), entao pode ficar um dia na CDN; o `noindex` do HTML
+    // continua valendo e o navegador nao guarda.
+    // A pagina indexavel usa o cache curto padrao; a rota que declara cache
+    // proprio (campanha) manda, mesmo com `noindex` no HTML.
+    const cacheControl = !page ? null : page.cacheControl ?? (page.noIndex ? null : 'public, s-maxage=300, stale-while-revalidate=3600');
+    response.setHeader('Cache-Control', cacheControl ?? 'no-store');
     if (!page || page.noIndex) response.setHeader('X-Robots-Tag', 'noindex, nofollow, noarchive');
     response.status(status).send(request.method === 'HEAD' ? '' : renderPageShell(shell, resolvedMetadata));
   } catch {

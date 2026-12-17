@@ -12,12 +12,16 @@ import {
 } from 'lucide-react';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
+import { SectorDemand } from '../components/social/SectorDemand';
+import { rememberedSector } from '../lib/sectorMemory';
 import { CatalogError, ProductDetailSkeleton, ProductGridSkeleton } from '../components/CatalogFeedback';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { ProductApplications } from '../components/ProductApplications';
 import { ProductCard } from '../components/ProductCard';
 import { ProductDescription } from '../components/ProductDescription';
 import { DownloadPackButton } from '../components/product/DownloadPackButton';
+import { UsageQuickCheck } from '../components/product/UsageQuickCheck';
+import { MOCKUP_FALLBACK_AREA } from '../lib/mockupFeed';
 import { SeeWithMyBrand } from '../components/product/SeeWithMyBrand';
 import { PairsWith } from '../components/product/PairsWith';
 import { ShareProductButton } from '../components/product/ShareProductSheet';
@@ -249,9 +253,12 @@ export default function ProductPage() {
             <div className="product-share-actions">
               <SeeWithMyBrand
                 photoUrl={selectedColor?.imageUrl ?? product.imageUrl ?? productImages[0] ?? null}
-                area={content?.areaLogo ?? null}
+                // Z-244/Z-258: sem `areaLogo` na ficha, a prévia usa a área de peito — o mesmo padrão
+                // do card do feed (`MOCKUP_FALLBACK_AREA`) — em vez de sumir com o botão.
+                area={content?.areaLogo ?? MOCKUP_FALLBACK_AREA}
                 sku={product.sku}
                 productName={product.name}
+                techniqueId={content?.tecnicas?.[0]?.id ?? null}
               />
               <DownloadPackButton product={product} color={selectedColor} />
               <ShareProductButton
@@ -285,6 +292,7 @@ export default function ProductPage() {
                     </p>
                   )}
                   {vidaBrinde?.resumo && <p className="product-life__resumo">{vidaBrinde.resumo}</p>}
+                  {uso && <UsageQuickCheck />}
                   {degrausVida.length > 0 && (
                     <dl className="product-life__steps">
                       {degrausVida.map(([chave, rotulo]) => (
@@ -312,6 +320,9 @@ export default function ProductPage() {
             </div>
           </section>
         </div>
+
+        {/* Z-289: só aparece para quem já informou o setor no "Me dá uma ideia". */}
+        <SectorDemand sector={rememberedSector()} />
 
         {videoUso?.mp4 && (
           <section className="product-video section" aria-labelledby="product-video-title">

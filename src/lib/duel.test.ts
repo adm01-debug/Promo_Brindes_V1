@@ -80,3 +80,26 @@ describe('duelo de brindes', () => {
     expect(result.reasons.length).toBeLessThanOrEqual(3);
   });
 });
+describe('índice de uso no duelo (Z-121)', () => {
+  const base = (over: Partial<CatalogProduct>): CatalogProduct => ({
+    id: 'x', name: 'X', sku: 'X', slug: 'x', description: '', shortDescription: '',
+    imageUrl: '/x.svg', images: [], categoryId: null, mainCategoryId: null, brand: null,
+    minQuantity: 50, isNew: false, isFeatured: false, isBestseller: false, isKit: false,
+    allowsPersonalization: true, hasCommercialPackaging: false, engravingType: null,
+    engravingDescription: null, packagingInfo: null, leadTimeDays: null, colors: [], materials: [],
+    dimensions: {}, ...over,
+  } as CatalogProduct);
+
+  it('não opina quando só um lado declara o índice', () => {
+    const duelo = duelProducts(base({ id: 'a', name: 'A' }), base({ id: 'b', name: 'B' }), { usage: { a: 5 } });
+    expect(duelo.criteria.some((item) => item.id === 'usage')).toBe(false);
+  });
+
+  it('usa o índice com peso maior e explica o número', () => {
+    const duelo = duelProducts(base({ id: 'b', name: 'B' }), base({ id: 'a', name: 'A' }), { usage: { a: 2, b: 5 } });
+    const uso = duelo.criteria.find((item) => item.id === 'usage')!;
+    expect(uso.weight).toBe(3);
+    expect(duelo.winner?.name).toBe('A');
+    expect(duelo.reasons[0]).toContain('5 de 5 contra 2 de 5');
+  });
+});

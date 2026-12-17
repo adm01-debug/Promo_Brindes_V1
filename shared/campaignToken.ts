@@ -84,9 +84,28 @@ function compare(a: Uint8Array, b: Uint8Array): boolean {
 }
 
 /** Corta texto do cartao: sem URL, sem quebra de linha e no limite do cartao. */
+// Z-092: a capa social e o <title> saem do mesmo texto. Emoji vira espaco
+// porque o card publicado nao tem a fonte colorida e mostraria quadrado, e a
+// sigla de termos fora de uso (ver `BLOCKED_TERMS`) nao vira vitrine.
+// ZWJ e seletor de variacao ficam fora da classe (lint de caractere combinado):
+// depois de trocar as figuras por espaco, eles nao tem mais o que unir.
+const EMOJI = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}]|[\u{FE0F}\u{200D}]/gu;
+const BLOCKED_TERMS = [
+  'gratis', 'gratuito', 'promocao imperdivel', 'ultima chance',
+  'melhor do mercado', 'numero 1 do brasil', 'o melhor do brasil',
+];
+
 export function campaignTokenText(value: unknown, limit = CAMPAIGN_TOKEN_MAX_TEXT): string {
   if (typeof value !== 'string') return '';
-  return value.replace(/https?:\/\/\S+/gi, ' ').replace(/\s+/g, ' ').trim().slice(0, limit);
+  const limpo = value
+    .replace(/https?:\/\/\S+/gi, ' ')
+    .replace(EMOJI, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  // Compara sem acento: "grátis" e "gratis" sao a mesma promessa.
+  const semAcento = limpo.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const proibido = BLOCKED_TERMS.some((termo) => semAcento.includes(termo));
+  return (proibido ? '' : limpo).slice(0, limit);
 }
 
 function sanitizePayload(input: unknown): CampaignTokenPayload | null {

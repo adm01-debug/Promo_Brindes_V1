@@ -42,6 +42,9 @@ export type ExperienceOrigin = 'feed' | 'catalogo' | 'quiz' | 'swipe' | 'duelo' 
 /** Z-072: de onde veio o link compartilhado que abriu a pagina. */
 export type ShareLandingOrigin = 'feed' | 'quiz' | 'swipe' | 'revista' | 'aprovacao' | 'presente' | 'reels' | 'tiktok';
 /** Superfície que pediu criação de conta. */
+/** Z-256: onde a pessoa pediu a prévia com a marca. */
+export type MockupSurface = 'produto' | 'feed' | 'catalogo';
+
 export type ExperienceSurface = 'feed' | 'quiz' | 'kit' | 'revista' | 'ideias' | 'tendencias' | 'combinacao';
 /** Modo de compartilhamento, igual ao dos eventos que já existiam. */
 export type ShareMode = 'native' | 'copy';
@@ -78,6 +81,8 @@ export interface FunnelEventMap {
   kit_composition_added: { component_count: number; kit_quantity: number };
   briefing_started: { item_count: number };
   quote_submitted: { item_count: number; has_deadline: boolean };
+  // Z-214: quem recebeu o link de aprovacao tambem pode virar quem pede preco.
+  quote_started: { item_count: number; via: 'aprovacao' };
   // N-191: caminho de reserva. Abrir o rascunho de e-mail não é pedido enviado —
   // o visitante pode fechar o cliente de e-mail — e por isso tem evento próprio,
   // etapa intermediária do funil. O número de pedidos recebidos vem do banco.
@@ -165,7 +170,8 @@ export interface FunnelEventMap {
   /** Z-094/Z-093: o link assinado da campanha foi gerado e o destino usado. */
   swipe_campaign_link: { mode: ShareMode };
   duel_open: { origem: ExperienceOrigin };
-  duel_decide: { posicao_faixa: PositionBand };
+  // Z-130: decisão do duelo — os dois, ou o empate quando a tela não elege.
+  duel_decide: { posicao_faixa: PositionBand; escolha?: 'a' | 'b' | 'ambos' | 'empate' };
   product_video_play: { product_id: string };
   product_pack_download: { product_id: string; cor: string };
   kit_template_pick: { posicao_faixa: PositionBand };
@@ -178,18 +184,22 @@ export interface FunnelEventMap {
   magazine_share: { mode: ShareMode };
   magazine_print: { pages: number };
   approval_open: { item_count: number };
-  approval_marked: { item_count: number };
+  approval_marked: { item_count: number; acao: 'aprovo' | 'ajuste' };
   approval_present: { item_count: number };
+  approval_print: { item_count: number };
   contact_whatsapp_prefilled: { origem: ExperienceOrigin };
   calendar_ics: { moments: number };
   calendar_whatsapp: { moments: number };
   account_prompt_shown: { surface: ExperienceSurface };
   account_prompt_accepted: { surface: ExperienceSurface };
   brandkit_create: { colors: number };
-  mockup_create: { tecnica_grupo: TechniqueGroup };
+  mockup_create: { superficie: MockupSurface };
   mockup_save: { tecnica_grupo: TechniqueGroup };
   kit_save: { item_count: number };
   magazine_save: { template: number };
+  moment_save: { origem: string; account: boolean };
+  moment_ics: { total: number; account: boolean };
+  approval_share: { acao: 'copiar' | 'imprimir' };
   idea_request: { origem: ExperienceOrigin };
   idea_result: { result_count: number };
   idea_combine: { item_count: number };
@@ -226,6 +236,7 @@ export const ALLOWED_PROPERTIES: { [Name in FunnelEventName]: ReadonlyArray<keyo
   kit_composition_added: ['component_count', 'kit_quantity'],
   briefing_started: ['item_count'],
   quote_submitted: ['item_count', 'has_deadline'],
+  quote_started: ['item_count', 'via'],
   quote_submission_failed: ['item_count', 'reason'],
   selection_printed: ['item_count'],
   selection_shared: ['item_count', 'mode'],
@@ -291,7 +302,7 @@ export const ALLOWED_PROPERTIES: { [Name in FunnelEventName]: ReadonlyArray<keyo
   swipe_share: ['mode'],
   swipe_campaign_link: ['mode'],
   duel_open: ['origem'],
-  duel_decide: ['posicao_faixa'],
+  duel_decide: ['posicao_faixa', 'escolha'],
   product_video_play: ['product_id'],
   product_pack_download: ['product_id', 'cor'],
   kit_template_pick: ['posicao_faixa'],
@@ -304,18 +315,22 @@ export const ALLOWED_PROPERTIES: { [Name in FunnelEventName]: ReadonlyArray<keyo
   magazine_share: ['mode'],
   magazine_print: ['pages'],
   approval_open: ['item_count'],
-  approval_marked: ['item_count'],
+  approval_marked: ['item_count', 'acao'],
   approval_present: ['item_count'],
+  approval_print: ['item_count'],
   contact_whatsapp_prefilled: ['origem'],
   calendar_ics: ['moments'],
   calendar_whatsapp: ['moments'],
   account_prompt_shown: ['surface'],
   account_prompt_accepted: ['surface'],
   brandkit_create: ['colors'],
-  mockup_create: ['tecnica_grupo'],
+  mockup_create: ['superficie'],
   mockup_save: ['tecnica_grupo'],
   kit_save: ['item_count'],
   magazine_save: ['template'],
+  moment_save: ['origem', 'account'],
+  moment_ics: ['total', 'account'],
+  approval_share: ['acao'],
   idea_request: ['origem'],
   idea_result: ['result_count'],
   idea_combine: ['item_count'],
@@ -350,6 +365,9 @@ const PUBLIC_ANALYTICS_PATHS = new Set([
   // Z-283: a pagina de tendencias e publica e tem endereco proprio no painel.
   '/tendencias', '/quiz', '/escolher', '/ideia',
   '/entrar', '/auth/confirm', '/definir-senha', '/minha-conta', '/feed',
+  // Z-128: o duelo e publico e efemero; sem estado proprio no caminho,
+  // entra no painel com o proprio nome como o resto das telas publicas.
+  '/duelo',
 ]);
 
 // Rotas que existem no roteador mas não entram no painel com o próprio nome.
@@ -373,6 +391,8 @@ export function redactAnalyticsPathname(pathname: string): string {
   // Z-290: o QR do kit abre a pagina do presente por token; o token nao vai para
   // o painel pelo mesmo motivo das outras rotas com segredo no caminho.
   if (/^\/presente\/[^/]+\/?$/i.test(pathname)) return '/presente/:token';
+  // Z-206: a aprovacao abre no token da selecao; a impressao usa o mesmo rotulo.
+  if (/^\/aprovar\/[^/]+(\/imprimir)?\/?$/i.test(pathname)) return '/aprovar/:token';
   if (UNLISTED_APP_PATHS.has(normalized)) return '/rota-nao-listada';
   // N-196: qualquer outro caminho cai na página 404 do roteador (`path="*"`);
   // separado para revelar link interno quebrado em vez de sumir no agregado.
@@ -464,10 +484,10 @@ export const Z_FUNNEL_EVENTS = [
   'product_video_play',
   'kit_template_pick', 'kit_box_pick', 'kit_open_box', 'kit_ai_request', 'kit_share',
   'magazine_create', 'magazine_open', 'magazine_share', 'magazine_print',
-  'approval_open', 'approval_marked', 'approval_present',
+  'approval_open', 'approval_marked', 'approval_present', 'approval_print',
   'contact_whatsapp_prefilled', 'calendar_ics', 'calendar_whatsapp',
   'account_prompt_shown', 'account_prompt_accepted',
-  'brandkit_create', 'mockup_create', 'mockup_save', 'kit_save', 'magazine_save',
+  'brandkit_create', 'mockup_create', 'mockup_save', 'kit_save', 'magazine_save', 'moment_save', 'moment_ics', 'approval_share',
   'idea_request', 'idea_result', 'idea_combine', 'idea_to_briefing', 'idea_to_contact', 'idea_error',
   'trend_view', 'trend_save',
   'present_page_open',

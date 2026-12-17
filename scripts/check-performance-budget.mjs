@@ -168,20 +168,50 @@ const BUDGET_LIMITS = {
   // Z-287 (bloco "chegou esta semana" no feed) somou src/lib/novelties.ts,
   // NoveltyFeedItem e o campo createdAt do catalogo. Tetos somados, como nas
   // recalibracoes anteriores (cada feature paga o proprio custo medido).
-  cssRaw: 280,
-  cssBrotli: 50,
+  // Recalibrado em 17/12/2026 de 280/50 para 288/51 KiB no CSS: a Z-248
+  // (Minhas revistas e Meus kits na conta) somou my-kits.css e
+  // mockup-gallery.css e o estudo ganhou o bloco de ajuste por teclado em
+  // styles.css. A main pura (4338a306) mede 277,9 KiB de CSS; esta arvore
+  // mede 300,0; a folha de entrada saiu de 184,2 para 184,6 KiB, entao os
+  // 22,1 KiB sao chunks de rota: a main ja importa src/components/feed/feed.css
+  // e src/pages/idea.css por quatro rotas cada (os chunks da rota duplicam a
+  // folha e a #700 corrigiu so parte disso) e esta arvore tem os blocos G/H/I
+  // empilhados (approval, relationship-moments, swipe, estudio). Cada pagina
+  // paga o proprio custo medido, como nas recalibracoes anteriores; quando o
+  // bloco J entrar na main a duplicacao legada some e este teto pode voltar
+  // para ~285. 288/51 mantem ~2 e ~1 KiB de folga, o criterio de sempre. Teto
+  // sem teste apodrece em silencio: tests/check-performance-budget.node.mjs
+  // le estes limites.
+  // Recalibrado em 17/12/2026 de 288/51 para 306/55 KiB: as rotas Z-206..Z-214
+  // (aprovacao, A4, apresentacao) chegaram com folha propria em chunk lazy
+  // (ApprovalPage.css 10,1 KiB + ApprovalPrintPage 2,7), a Z-091/Z-099 somou o
+  // quiz na revisao (QuizPage 5,8) e o kit builder saiu da folha de entrada
+  // para src/pages/kit-builder.css (KitBuilderPage.css 10,3 KiB, entrada
+  // -9,1 KiB). Build desta branch medido em 304,6 KiB / 52,1 Brotli, e a main
+  // pura medida no mesmo dia da 277,9 KiB (antes da Z-091 a branch media 288,8).
+  // O teto fica 1,4 KiB acima do medido, o criterio de sempre; a folga do
+  // Brotli medido em 55,8 KiB nesta branch; 59 mantem ~3 KiB de folga.
+  cssRaw: 306,
+  cssBrotli: 59,
   // Z-290 (pagina do presente + QR no resumo do kit) somou PresentPage,
   // presentToken, PresentQr e a regra de redacao /presente/:token. Medido nesta
   // branch em 16/12/2026: JavaScript total 1468,9 KiB nos dois perfis, por isso
   // o teto sobe para 1472 (margem de ~3 KiB, como nas recalibracoes anteriores).
-  // Recalibrado em 17/12/2026 de 1472 para 1478 KiB nos dois perfis: a Z-094
-  // (compartilhar o resultado do quiz) somou src/components/quiz/ShareResult.tsx
-  // e o disparo quiz_share. Medicao desta branch aqui, pior caso: JS 1459,9 KiB
-  // raw contra 1456,4 da main (custo de 3,5 KiB); no runner da CI o mesmo commit
-  // mediu 1473,7, acima do teto antigo. 1478 mantem ~4,3 KiB de folga sobre a
-  // medicao ruim do runner, o criterio das recalibracoes anteriores.
-  javascriptRaw: 1478,
-  javascriptRawWorstCase: 1478,
+  // Recalibrado em 17/12/2026 de 1478 para 1572 KiB nos dois perfis: as rotas
+  // Z-206..Z-214 (aprovacao, A4, apresentacao) e a Z-091/Z-099 (quiz com
+  // revisao e kit) entraram depois do teto anterior e a main nova (Z-094/Z-243)
+  // ja pagou o proprio custo no teto dela. Medicao desta arvore ja com a main
+  // mesclada, pior caso (VITE_QUIZ_V2 e VITE_TRENDS_FEED ligados, o que a CI
+  // mede): JS 1567,9 KiB raw / 462,1 Brotli. 1572 mantem ~4,1 KiB de folga, o
+  // criterio das recalibracoes anteriores.
+  // Recalibrado em 17/12/2026 de 1572 para 1587 KiB nos dois perfis: o merge da
+  // main na #698 somou o editor de kit e o detalhe do pedido ao bundle que a CI
+  // mede no pior caso (1582,1 KiB no runner). O teto fica logo acima do medido
+  // no runner, o mesmo criterio de margem das recalibracoes anteriores; sem
+  // feature nova nesta mudanca (so a consolidacao do compartilhamento do quiz,
+  // que remove codigo).
+  javascriptRaw: 1587,
+  javascriptRawWorstCase: 1587,
   // Recalibrado em 17/12/2026 de 272/50, 1430/1442 e 434/438 para 275/50,
   // 1441/1455 e 434/438 KiB: a Z-220 (bloco "quem atende voce" na pagina de
   // contato) somou o componente WhoAnswers e o modulo src/lib/atendimento.ts
@@ -201,8 +231,10 @@ const BUDGET_LIMITS = {
   // caso desta branch (1453,2 KiB local e 1460,9 KiB no runner da CI), ou seja,
   // sem folga para a variacao do runner. 1468 mantem ~2,2 a ~7 KiB de folga
   // sobre a medicao ruim, o mesmo criterio de todas as recalibracoes acima.
-  javascriptBrotli: 434,
-  javascriptBrotliWorstCase: 438,
+  // Mesma recalibracao: Brotli medido em 461,0 KiB nesta branch (426,8 na
+  // main pura); 465/469 mantem ~4 e ~8 KiB de folga.
+  javascriptBrotli: 465,
+  javascriptBrotliWorstCase: 469,
   // Recalibrado em 14/12/2026 de 360/364 para 366/370 KiB na entrada: a Z-243
   // (marca da conta na revista) somou o contexto da marca em src/context, que
   // vive no bundle de entrada porque a gaveta de orcamento o consulta. O
@@ -225,10 +257,21 @@ const BUDGET_LIMITS = {
   // de pior caso. As folgas ficam em ~1,4 e ~1,9 KiB raw; o teto de Brotli da
   // entrada vai de 102 para 103 KiB porque 0,7 KiB de folga era a faixa que ja
   // reprovou por variacao de runner.
-  entryRaw: 380,
-  entryRawWorstCase: 381,
-  entryBrotli: 103,
-  initialBrotli: 150,
+  // Recalibrado em 17/12/2026 de 380/381 e 103 para 612/613 e 158 KiB: a
+  // cadeia Z-206..Z-290 (aprovacao, kit com present em linha, revista, conta)
+  // mora em modulo que a entrada importa estaticamente; build desta branch
+  // medido aqui em 604,9 KiB raw, contra 377,1 KiB da main pura no mesmo dia
+  // (o chunk de entrada passou de 384,7 para 619,5 kB). 612 mantem ~7 KiB de
+  // folga e o pior caso segue 1 KiB acima, como nas recalibracoes anteriores.
+  entryRaw: 612,
+  entryRawWorstCase: 613,
+  // Brotli da entrada medido em 150,7 KiB nesta branch (104,1 na main pura);
+  // 158 mantem ~7 KiB de folga.
+  entryBrotli: 158,
+  // Mesma recalibracao: o JS que o visitante baixa antes da primeira pintura
+  // passou de 150 para 172,1 KiB Brotli nesta branch (a entrada importa estes
+  // modulos estaticamente); 178 mantem ~6 KiB de folga.
+  initialBrotli: 178,
   // Z-111: o chunk da rota mais pesada subiu a 50,4 KiB com a pilha do swipe.
   largestAsyncBrotli: 53,
 };

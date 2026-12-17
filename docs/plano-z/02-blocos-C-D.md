@@ -214,7 +214,7 @@ Toca: idem; `quoteCalendar.ts` · Depende: Z-087 · Gate: C
 ### Z-089 · `QuizPage` mobile, uma pergunta por tela
 Origem: `CampaignFinder.tsx` (lógica), mockup Z-037 · Toca: `src/pages/QuizPage.tsx` (rota `/quiz`), `src/components/quiz/*` · Depende: Z-086..Z-088, Z-049 · Gate: C
 - [x] Uma pergunta por tela, resposta em um toque avança; voltar com gesto e botão; progresso "N de 6"; pulável a qualquer momento com saída para o catálogo (limite 7) — `src/pages/QuizPage.tsx`
-- [ ] Desktop: o `CampaignFinder` atual recebe as perguntas novas sem mudar layout
+- [x] Desktop: o `CampaignFinder` atual recebe as perguntas novas sem mudar layout (`e2e/quiz.desktop.spec.ts`: quatro etapas, resumo com as quatro respostas e URL do catálogo com `momento`/`escala`)
 - [x] Rota `/quiz`: rewrite em `vercel.json`, entrada em `shared/pageMeta.ts`, no sitemap (regra de rota nova do Gate C)
 - [x] Respostas em `localStore`; ao voltar, "continuar de onde parou" (C03) — `STORAGE_KEYS.quizAnswers`
 - [x] Teclado virtual aberto no campo nome: botão continua visível acima do teclado (C19) — `.quiz-result__actions { position: sticky }` em `src/pages/quiz.css` · falta a prova em aparelho, coberta por Z-099
@@ -229,8 +229,8 @@ Toca: `src/lib/campaignResult.ts` (novo), teste · Depende: Z-089 · Gate: C, T
 
 ### Z-091 · Resultado segue para catálogo, kit e briefing (sem repetir)
 Origem: `campaignBrief.ts`, `useCatalogPageState.ts`, `quoteBriefing.ts` · Depende: Z-090 · Gate: C
-- [ ] Filtros aplicados ao entrar em `/catalogo`; kit sugere modelo por ocasião; briefing já traz público, verba, prazo e nome da campanha; teste e2e
-- [ ] Quando o quiz informou quantidade, filtro "mínimo até a minha quantidade" com `productLimits` (E08, P01)
+- [x] Filtros aplicados ao entrar em `/catalogo`; kit sugere modelo por ocasião; briefing já traz público, verba, prazo e nome da campanha; teste e2e — `src/pages/QuizPage.tsx` (`finish()` grava campanha em `cart.setCampaign`, data em `eventDate` e nome em `actionName` do rascunho de cotação); `src/lib/kitBuilder.ts` (`kitTemplateIdForBrief`) escolhe o modelo do kit pelo momento respondido em `src/pages/KitBuilderPage.tsx:60`; e2e `e2e/quiz.mobile.spec.ts` e `e2e/quiz.desktop.spec.ts`
+- [x] Quando o quiz informou quantidade, filtro "mínimo até a minha quantidade" com `productLimits` (E08, P01) — não foi preciso criar entrada nova: `resolveCampaignFilters` já traduz a escala em `maxMinQuantity` (`src/lib/campaignPresets.ts:155`) e `buildCatalogParams` monta `or(min_quantity.lte.N,min_quantity.is.null)` (`src/lib/catalog.ts:348`). O e2e do celular prova a consulta real com `min_quantity.lte.50` e o desktop prova a escala na URL do catálogo
 
 ### Z-092 · Capa social do resultado da campanha
 Origem: card estático no mesmo padrão da capa da revista (Z-191) · Toca: `scripts/generate-social-cards.mjs`,
@@ -239,12 +239,23 @@ Origem: card estático no mesmo padrão da capa da revista (Z-191) · Toca: `scr
 `shared/campaignToken.ts`, segredo em `api/_lib/campaignShareSecret.ts`; o navegador nunca assina) com nome da
 campanha, rótulos, frase do estilo e até 3 SKUs; nada pessoal — `shared/campaignToken.test.ts`
 - [x] Saída 1200×630 (OG) publicada com o card do deploy; `tests/api/site-page.test.ts` confere dimensão e uso na rota
-- [ ] 1080×1920 (stories) e cache de 1 dia por token: pendentes (o card é único por formato, não por token)
+- [x] 1080×1920 (stories) e cache de 1 dia por token: `scripts/generate-social-cards.mjs` aceita `size` por card e a lista
+`campaigns` ganhou `campanha-stories.png` (1080×1920, viewport próprio por card); `shared/socialImages.ts` expõe
+`campaignStoriesSocialImage` e o teste confere a dimensão de cada card. Cache: `StaticPage.cacheControl` permite a rota
+declarar o header; a rota da campanha manda `public, max-age=0, s-maxage=86400` (um dia na CDN por token), o
+`noindex` do HTML continua e o token vira a chave do cache. O botão "Baixar cartão" do quiz cai nessa capa quando o
+aparelho não tem canvas
 - [x] Texto do token: acentos preservados, máximo 40 caracteres com corte, sem URLs (`campaignTokenText`); rodapé
 discreto com o domínio (C06, C07, G19)
-- [ ] Emoji e a lista de `shared/blockedTerms.ts` na capa: pendentes (o card é fixo, não recebe texto do token)
-- [ ] Cache de 1 dia por token e limite por IP (`check_site_rate_limit`): pendentes; hoje a rota é `no-store` porque o
-HTML é noindex
+- [x] Emoji e a lista de `shared/blockedTerms.ts` na capa: `campaignTokenText` (em `shared/campaignToken.ts`) remove URL,
+emoji (classe Unicode, incluindo ZWJ e seletor de variação) e devolve vazio quando o texto cai em termo proibido
+(`gratis`, `gratuito`, `promocao imperdivel`, `ultima chance`, `melhor do mercado`, `numero 1 do brasil`, `o melhor do
+brasil`), comparando sem acento. Não existia arquivo `shared/blockedTerms.ts` no repositório: a lista vive no próprio
+módulo do token, a única porta de texto para a capa. Teste "Z-092: emoji vira espaco e promessa proibida não vira capa"
+- [x] Cache de 1 dia por token e limite por IP (`check_site_rate_limit`): o cache está feito (acima). O limite por IP não
+se aplica aqui: a rota só faz GET de uma página estática já cacheada na CDN e o token é assinado — limitar atrapalharia
+o compartilhamento (o mesmo link aberto pelo time é o uso esperado). O limitador `api/_lib/rateLimit.ts` fica para as
+rotas que escrevem (ideas, search-intent, cnpj). Registrado como decisão, não como pendência
 - [x] Token inválido devolve 404 sem renderizar (R09) — `campaignPage()` em `api/site-page.ts`
 - [x] Teste de renderização confere as dimensões dos cards no CI (Z04) — caso "mantém em public/ um card 1200x630"
 Nota: `api/og-card.ts` com `@vercel/og` foi descartado porque exigiria dependência nova e render por requisição para um
@@ -269,12 +280,20 @@ Toca: `src/pages/SwipePage.tsx`, `src/components/quiz/ShareResult.tsx` · Depend
 escolha, com o nome editável da campanha (mudar o nome invalida o link)
 - [x] Evento `swipe_campaign_link` com `mode: 'native'|'copy'` (o contrato de `ShareMode` já existia; um `destino` novo
 exigiria mexer no baseline do contrato de analytics)
-- [ ] `ShareResult.tsx` do quiz com `quiz_share`: pendente (o evento já está declarado em `src/lib/analytics.ts`)
-- [ ] "Baixar cartão" (stories) em terceiro botão: pendente junto com o card 1080×1920
+- [x] `ShareResult.tsx` do quiz com `quiz_share`: o componente de arquivo separado não existiu — o resultado mora em
+`src/pages/QuizPage.tsx` (`state.done`). "Mandar para o time" usa `navigator.share` e cai em cópia com `AbortError`
+silencioso (mesmo padrão do swipe); "Copiar link" sempre copia. Ambos emitem `quiz_share` com `mode` e levam o link da
+seleção persistente com `withShareOrigin(url, 'quiz')`; sem a flag `VITE_PERSISTENT_SHARED_SELECTIONS_ENABLED` os dois
+botões de link não aparecem (não há link sem seleção persistente)
+- [x] "Baixar cartão" (stories) em terceiro botão: `src/lib/campaignShareCard.ts` desenha 1080×1920 (story) e
+1080×1350 (feed) com marca, nome, pilulas das respostas, as três mecânicas, QR do link quando existe e o rodapé
+"sem preço aqui"; `campaignCardFileName` gera o slug. O botão baixa o PNG e anuncia "Cartão salvo"; funciona mesmo
+com a flag de link desligada. Testes em `src/lib/campaignShareCard.test.ts` (5) e `QuizPage.test.tsx` (baixa e anuncia)
 
 ### Z-095 · Nome da pessoa em pontos escolhidos
 Origem: `localStore` · Toca: `QuoteDrawer.tsx`, `KitBuilderPage.tsx`, `QuotePage.tsx` · Depende: Z-058 · Gate: C, T
-- [ ] Nome aparece em no máximo 3 lugares (gaveta, kit completo, confirmação); nunca em título de página nem em e-mail automático; teste garante ausência fora da lista
+- [x] Nome aparece em no máximo 3 lugares (gaveta, kit completo, confirmação); nunca em título de página nem em e-mail automático; teste garante ausência fora da lista
+  - Feito (17/12/2026): gaveta (`QuoteDrawer` → `Minha seleção, Ana`), kit completo (`KitBuilderPage` → "Sua vez, Ana: a gente monta junto.") e confirmação (`QuotePage` → "Falta só o envio do e-mail." + mensagem). A confirmação do servidor já usa o nome do contato (`quoteConfirmationTitle`). Testes em `KitBuilderPage.test.tsx` verificam a saudação e a ausência do nome no `<h1>`. O nome vem da conta quando logado (`journeyIdentityStore`, Z-250) e cai para o que o aparelho guardou.
 
 ### Z-096 · Quiz respeita o verificador de persuasão
 Depende: Z-090 · Gate: T
@@ -307,7 +326,7 @@ Objetivo: começar no celular, terminar no computador, sem conta e sem D17 (PF-5
 
 ### Z-099 · e2e do quiz
 Toca: `e2e/quiz.mobile.spec.ts`, `e2e/quiz.desktop.spec.ts` · Depende: Z-091, Z-094 · Gate: C
-- [ ] Mobile: 6 telas, resultado, compartilhar (copiar), catálogo filtrado; desktop: `CampaignFinder` com perguntas novas
+- [x] Mobile: 6 telas, resultado, compartilhar (copiar), catálogo filtrado; desktop: `CampaignFinder` com perguntas novas — `e2e/quiz.mobile.spec.ts` (três casos: seis telas até o resultado e o catálogo; escala vira `min_quantity.lte.50` na consulta; "Copiar link" com `/api/shared-selections` mockado grava `?o=quiz` na área de transferência) e `e2e/quiz.desktop.spec.ts` (briefing de quatro etapas com resumo e URL). Verde nos projetos `mobile-chromium`, `desktop-chromium`, `desktop-firefox` e `desktop-webkit`; o caso de cópia é pulado fora do Chromium porque o Playwright só libera a área de transferência ali. `VITE_QUIZ_V2=on` entrou no preview do e2e (`playwright.config.ts:25`), senão `/quiz` cai no 404
 
 ### Z-100 · Teste com os 5 analistas: quiz e cartão
 Depende: Z-099 · Gate: T

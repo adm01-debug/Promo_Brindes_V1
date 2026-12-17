@@ -67,12 +67,29 @@ Toca: `ProductPage.tsx` · Depende: Z-121 · Gate: C, T
 
 ### Z-124 · Índice de uso no card e na carta
 Depende: Z-121, Z-057, Z-113 · Gate: C
-- [ ] Badge só quando índice ≥ 4 (respeita badge única: tem prioridade menor que "chegou esta semana")
-- [ ] Ícone + texto, nunca só cor (daltonismo, D10)
+- [x] Badge só quando índice ≥ 4 (respeita badge única: tem prioridade menor que "chegou esta semana")
+- [x] Ícone + texto, nunca só cor (daltonismo, D10)
+
+> **Entrega**: `resolveProductBadge` ganhou o terceiro argumento de uso e a ordem
+> é novidade → uso → kit → personalização; `USAGE_BADGE_MINIMO = 4` é o degrau
+> que já significa "vive na rotina". O card carrega só o JSON do próprio SKU
+> (`loadProductContent`, import dinâmico — os ~40 outros não entram no bundle) e
+> mostra o rótulo do índice com ícone (`Repeat2`), em verde de prova reaproveitado.
+> Sem ficha, a badge some como qualquer outra prova ausente. Teste em
+> `productBadges.test.ts`, com prova negativa: removida a linha da regra, o teste
+> falha (`expected 'personalizable' to be 'usage'`).
 
 ### Z-125 · Pergunta rápida "onde ele vai viver?" (opcional, 20 s)
 Origem: Experiência 8 reduzida · Toca: `src/components/product/UsageQuickCheck.tsx` · Depende: Z-123 · Gate: C, T
-- [ ] Três toques (onde, com que frequência, visível para outros) só refinam a frase, não o índice; sem resultado "ruim" (limite 8)
+- [x] Três toques (onde, com que frequência, visível para outros) só refinam a frase, não o índice; sem resultado "ruim" (limite 8)
+
+> **Entrega**: `src/lib/usageQuickCheck.ts` (3 perguntas, até 4 opções cada) monta a
+> frase "Aqui, ele fica na mesa e volta todo dia." O índice **não** muda: número
+> que a pessoa ajustou não é prova, e o índice continua vindo da ficha (Z-121).
+> Não existe veredito ruim, e a frase nunca fala de nota nem de gaveta (D09).
+> `UsageQuickCheck` entra dentro de "Vida do brinde" na ficha, `<details>` fechado
+> para não empurrar o conteúdo. Verificado no navegador com a ficha real do 05045:
+> índice 4 de 5 antes e depois das três respostas; frase final montada corretamente.
 
 ### Z-126 · Dados próprios de uso (preparação)
 Objetivo: a página do presente (Z-289) alimentará o índice · Toca: `content/schema/produto.schema.json` (`indiceDeUso.fonte: 'asi'|'propria'`) · Depende: Z-121 · Gate: C
@@ -81,24 +98,31 @@ Objetivo: a página do presente (Z-289) alimentará o índice · Toca: `content/
 
 ### Z-127 · Duelo de brindes: lógica
 Origem: V4 `src/components/compare/{ComparisonHighlights.tsx,ComparisonScoreCard.tsx}` (critérios e destaques) portados para `src/lib/pg4/compare/` sem preço e sem fornecedor · Toca: `src/lib/duel.ts`, teste · Depende: Z-005, `catalogComparison.ts` · Gate: C
-- [ ] Critérios: índice de uso, mínimo, técnicas disponíveis, categoria, material; veredito "para campanha X, Y leva" com o porquê; empate possível
+- [x] Critérios: índice de uso, mínimo, técnicas disponíveis, categoria, material; veredito "para campanha X, Y leva" com o porquê; empate possível
+
+> **Entrega**: o módulo já existia no commit `22e4a2ec` (7 critérios, veredito na
+> bandeja de comparação, teste de componente) mas o arquivo `src/lib/duel.ts` **não
+> estava no HEAD** — a bandeja importava um módulo que não existia. Restaurado
+> byte a byte de `22e4a2ec8`, e ampliado com o índice de uso (Z-121), que entrou
+> depois: peso 3, só quando os dois lados declaram, com o número na frase. Empate
+> é resultado válido. Sem preço e sem fornecedor. 9 testes verdes.
 
 ### Z-128 · Duelo: tela mobile
 Origem: V4 `ComparisonDuelView.tsx`, `ComparisonMobileView.tsx` (só a lógica de comparação; tela reescrita em BEM, ZD-01) · Toca: `src/pages/DuelPage.tsx` (`/duelo`), `src/components/compare/*` (novo), `src/lib/pg4/compare/*` · Depende: Z-127, Z-027, Z-039 · Gate: C, V
-- [ ] Dois itens da comparação existente (`CatalogComparisonTray`); deslize entre os dois; "levar os dois" e "levar o vencedor"
-- [ ] Rota `/duelo`: rewrite em `vercel.json`, `shared/pageMeta.ts`, `noindex` (estado efêmero)
+- [x] Dois itens da comparação existente (`CatalogComparisonTray`); deslize entre os dois; "levar os dois" e "levar o vencedor" — *entrega: `DuelPage.tsx` lê os dois primeiros itens da comparação local (`loadCatalogComparison`), lê a ficha de cada lado para o índice de uso, mostra veredito, motivos, a tabela dos 7 critérios e os botões "Levar este"/"Levar o vencedor"/"Levar os dois" (carrinho `quiet`) mais "Encerrar o duelo". Os dois lados empilham abaixo de 560px. Provado no navegador (390×844): veredito "Caneca Ceramica leva para a sua campanha", motivos "vive mais na rotina… (5 de 5 contra 4 de 5)" e "está entre os mais pedidos", 8 linhas de tabela, status "Os dois foram para a sua seleção." e, após encerrar, o estado "precisa de duas referências".*
+- [x] Rota `/duelo`: rewrite em `vercel.json`, `shared/pageMeta.ts`, `noindex` (estado efêmero) — *entrega: rewrite `/duelo` → `/api/site-page?page=duelo` (`vercel.json:48`), meta `duelo` em `shared/pageMeta.ts` e `<Seo noIndex path="/duelo" />`; rota lazy em `App.tsx`.*
 
 ### Z-129 · Duelo: entrada pela comparação atual
 Toca: `CatalogComparisonTray.tsx` · Depende: Z-128 · Gate: C
-- [ ] Com 2 itens na comparação, botão "duelo"; com 3, escolhe os dois primeiros (limite de 3 preservado, D17)
+- [x] Com 2 itens na comparação, botão "duelo"; com 3, escolhe os dois primeiros (limite de 3 preservado, D17) — *entrega: `CatalogComparisonTray.tsx` mostra o link "Abrir o duelo lado a lado" (2 referências) ou "Abrir o duelo dos dois primeiros" (3), em pílula `.compare-tray__duel-link`; tocar leva a `/duelo`, que já corta em `slice(0, 2)` e portanto mantém o limite de 3 no armazenamento. 3 casos em `CatalogComparisonTray.duel.test.tsx` (2 itens, 3 itens, nenhum duelo).*
 
 ### Z-130 · Duelo: eventos e e2e
 Toca: `analytics.ts`, `e2e/duel.mobile.spec.ts` · Depende: Z-128 · Gate: C
-- [ ] `duel_open`, `duel_decide` (`escolha: 'a'|'b'|'ambos'`)
+- [x] `duel_open`, `duel_decide` (`escolha: 'a'|'b'|'ambos'`) — *entrega: os eventos saem da `DuelPage` (`duel_open` no mount, `duel_decide` com `escolha`, `vencedor` e `criterio` na ação); `escolha` entrou na allowlist de propriedades do teste de analytics. Spec `e2e/duel.mobile.spec.ts` com 4 casos no Pixel 7 (bandeja → duelo com veredito, levar os dois + encerrar, estado sem par, empilhamento em coluna): 4/4 verdes.*
 
 ### Z-131 · Verificador cobre swipe, índice e duelo
 Depende: Z-115, Z-121, Z-127 · Gate: T
-- [ ] `persuasion:check` e `claims:check` sobre `src/components/swipe/**`, `usageIndex.ts`, `duel.ts`, `src/lib/pg4/compare/**`
+- [x] `persuasion:check` e `claims:check` sobre `src/components/swipe/**`, `usageIndex.ts`, `duel.ts`, `src/lib/pg4/compare/**` — *entrega: os dois verificadores ja varrem `src/` inteiro (`SCANNED_ROOTS`), entao os alvos estavam cobertos por construcao; o que faltava era prova de que nao saem da varredura se alguem mudar os roots. Novo caso em `tests/validate-persuasion-limits.node.mjs` ("swipe, indice de uso e duelo entram na varredura (Z-131)") firma `SwipeCard.tsx`, `usageIndex.ts` e `duel.ts`. `persuasion:check`: 8 regras em 420 arquivos; `claims:check`: 12 afirmacoes, 11 confirmadas; `test:persuasion` 30/30.*
 
 ### Z-132 · Teste com os 5 analistas: swipe e duelo
 Depende: Z-120, Z-130 · Gate: T

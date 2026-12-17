@@ -202,7 +202,7 @@ Nenhuma. As 33 rotas de `src/App.tsx:205-242` têm pelo menos um caminho de entr
 
 - **Componentes nunca renderizados**: nenhum. Os 110 componentes exportados de `src/components` e `src/pages` aparecem em JSX; os 12 que um `grep` ingênuo acusa são renderizados dentro do próprio arquivo (`ShareProductSheet` por `ShareProductButton`, `FeedItemActions` por `FeedItemSlot`) ou por registro (`src/components/feed/feedItems.ts:3-12` monta os 10 renderizadores do feed).
 - **CSS órfão**: nenhum dos arquivos `.css` de `src/` está sem importador.
-- **Flags declaradas sem porta**: `quizV2`, `swipe`, `magazine` e `brandStudio` estão em `FEATURE_FLAG_VALUES` (`src/lib/featureFlags.ts:19-30`) e nenhuma chamada de `featureFlagEnabled` as lê — ligar `VITE_QUIZ_V2`, `VITE_SWIPE`, `VITE_MAGAZINE` ou `VITE_BRAND_STUDIO` não muda nada. `VITE_MAGAZINE` já estava registrada como no-op em `docs/plano-z` (#695). As telas correspondentes (`/quiz`, `/escolher`, `/revista/:token`, `/estudio`) estão sempre no ar.
+- **Flags declaradas sem porta**: `quizV2`, `swipe`, `magazine` e `brandStudio` estão em `FEATURE_FLAG_VALUES` (`src/lib/featureFlags.ts:19-30`) e nenhuma chamada de `featureFlagEnabled` as lê — ligar `VITE_QUIZ_V2`, `VITE_SWIPE`, `VITE_MAGAZINE` ou `VITE_BRAND_STUDIO` não muda nada. `VITE_MAGAZINE` já estava registrada como no-op em `docs/plano-z` (#695). As telas correspondentes (`/quiz`, `/escolher`, `/revista/:token`, `/estudio`) estão sempre no ar. **Tratado (Pós-17/12)**: `quizV2`, `swipe` e `brandStudio` ganharam porta (`src/App.tsx:218-219`, `:248`; cartão da marca em `src/pages/CustomerAccountPage.tsx:115`) e o teste `src/lib/featureFlags.test.ts` passa a reprovar qualquer flag sem leitura fora dos testes. `magazine` segue no-op por decisão da #695.
 - **Re-export sem consumidor**: `src/lib/siteSupabase.ts:18` reexporta `hasSiteAuthConfiguration`, `resolveSitePublishableKey` e `resolveSiteSupabaseUrl`; todos os 4 consumidores importam direto de `src/lib/siteSupabaseConfig.ts`.
 
 ## 8. Não verificado
@@ -220,7 +220,7 @@ Nenhuma. As 33 rotas de `src/App.tsx:205-242` têm pelo menos um caminho de entr
 | `icsFileName` — nome do arquivo montado inline na tela | B | — | EM PR ABERTA #698 (`src/pages/CommemorativeDatesPage.tsx`) |
 | `colorSlug` — cópia local em `ShareProductSheet.tsx` | B | — | NÃO LIGAR, justificado: o módulo canônico é carregado só por `import()` de propósito |
 | `compareCatalogCursor`, `setActiveProductResource`, `isPublicProductResource`, `whiteToAlphaFromUrl`, `catalogOriginParam` | C | — | Sem destino: nada a ligar |
-| Flags `quizV2`, `swipe`, `magazine`, `brandStudio` sem porta | C | — | Decisão do dono: remover da lista ou ligar as portas |
+| Flags `quizV2`, `swipe`, `magazine`, `brandStudio` sem porta | B | #698 | `quizV2`, `swipe` e `brandStudio` LIGADOS (rota condicional + cartão da marca); `magazine` mantido no-op pela #695 |
 
 ## Anexo A — a varredura
 

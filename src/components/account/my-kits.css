@@ -1,0 +1,38 @@
+.my-kits { display: grid; gap: 14px; padding: 20px; background: var(--white); border: 1px solid var(--ink); border-radius: 12px; }
+.my-kits > header { display: flex; gap: 12px; align-items: flex-start; }
+.my-kits > header div { display: grid; gap: 3px; }
+.my-kits h3 { margin: 0; font-family: var(--font-display); font-size: 1.05rem; }
+.my-kits > header p { margin: 0; color: var(--muted); font-size: 0.86rem; line-height: 1.45; }
+.my-kits__notice, .my-kits__error { margin: 0; padding: 10px 12px; border-radius: 10px; font-size: 0.85rem; overflow-wrap: anywhere; }
+.my-kits__notice { background: var(--mint); color: var(--green-dark); }
+.my-kits__error { background: var(--cream); color: var(--ink); border: 1px solid var(--ink); }
+.my-kits__out-of-stock { display: grid; gap: 6px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--ink); font-size: 0.85rem; overflow-wrap: anywhere; }
+.my-kits__out-of-stock p { margin: 0; }
+.my-kits__list-header { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; font-size: 0.85rem; }
+.my-kits__filter { display: inline-flex; gap: 8px; align-items: center; font-weight: 400; cursor: pointer; }
+.my-kits__filter input { width: 16px; height: 16px; accent-color: var(--green-dark); }
+.my-kits__empty { display: grid; justify-items: start; gap: 6px; margin: 0; color: var(--muted); font-size: 0.85rem; }
+.my-kits__empty p { margin: 0; }
+.my-kits__empty a { color: var(--accent); font-weight: 600; }
+.my-kits__items { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.my-kits__items > li { display: grid; gap: 10px; padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--white); }
+.my-kits__items > li.is-archived { opacity: 0.7; background: var(--cream); }
+.my-kits__info { display: grid; gap: 3px; }
+.my-kits__info strong { font-family: var(--font-display); font-size: 0.98rem; }
+.my-kits__info span { color: var(--muted); font-size: 0.78rem; }
+.my-kits__briefing { font-style: italic; }
+.my-kits__identity { display: inline-flex; gap: 6px; align-items: center; font-weight: 700; }
+.my-kits__identity i { width: 12px; height: 12px; border-radius: 3px; border: 1px solid var(--line); }
+.my-kits__actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.my-kits__actions button, .my-kits__actions a { display: inline-flex; gap: 6px; align-items: center; font-size: 0.78rem; padding: 6px 10px; }
+.my-kits__actions button.is-danger { border-color: var(--red, #b42318); color: var(--red, #b42318); }
+@media (max-width: 620px) { .my-kits__actions button, .my-kits__actions a { flex: 1 1 auto; justify-content: center; } }
+
+/* Z-252: calendário da empresa na conta */
+.company-calendar__list { display: grid; gap: .5rem; list-style: none; margin: 0 0 1rem; padding: 0; grid-template-columns: repeat(auto-fit, minmax(15em, 1fr)); }
+.company-calendar__list li { border: 1px solid var(--line, #e3ded4); border-radius: .75rem; padding: .75rem 1rem; display: grid; gap: .2rem; }
+.company-calendar__list strong { font-size: .95rem; }
+.company-calendar__list span { color: var(--muted, #6b6558); font-size: .85rem; }
+.company-calendar__actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; }
+.company-calendar__hint { color: var(--muted, #6b6558); font-size: .82rem; max-width: 34em; }
+.company-calendar__note { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; margin: .75rem 0 0; font-size: .9rem; }

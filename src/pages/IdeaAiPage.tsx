@@ -35,11 +35,13 @@ import {
   type IdeaOrigin,
   type IdeaQuantityBand,
 } from '../../shared/ideaBands';
+import { SectorDemand } from '../components/social/SectorDemand';
+import { rememberSector, rememberedSector } from '../lib/sectorMemory';
 import { IDEAS_CLOSED_MESSAGE, IDEA_PRICE_NOTE, ideaRequestError, parseIdeaResponse, type IdeaPath, type IdeaRequest, type IdeaResponse } from '../../shared/ideaResult';
 import { useQuoteCart } from '../context/quoteCart';
 import { trackFunnelEvent, type ExperienceOrigin, type IdeaErrorReason } from '../lib/analytics';
 import { combinedIdeaText, ideaCampaignText, ideaItemCount, IDEA_BRIEFING_PREFIX } from '../lib/ideaCampaign';
-import { buildDefaultWhatsAppHref } from '../lib/whatsappContact';
+import { buildSelectionWhatsAppHref } from '../lib/whatsappContact';
 import { navLabelFor } from '../lib/navigation';
 import { loadQuoteDraft, saveQuoteDraft } from '../lib/quoteDraft';
 import './idea.css';
@@ -70,6 +72,8 @@ export default function IdeaAiPage() {
   const [quantidade, setQuantidade] = useState<IdeaQuantityBand>(() => quantityBandFromScale(params.get('quantidade') ?? undefined));
   const [publico, setPublico] = useState<IdeaAudience>(() => (IDEA_AUDIENCES.find((item) => item.value === params.get('publico'))?.value ?? 'a-definir'));
   const [prazo, setPrazo] = useState<IdeaDeadlineBand | 'a-definir'>('a-definir');
+  // Z-289: o setor é opcional e nunca deduzido; sem ele, a prova social não aparece.
+  const [setor, setSetor] = useState(() => rememberedSector());
   const [status, setStatus] = useState<'idle' | 'loading' | 'done' | 'error'>('idle');
   const [resultado, setResultado] = useState<IdeaResponse | null>(null);
   const [erro, setErro] = useState<string | null>(null);
@@ -171,7 +175,8 @@ export default function IdeaAiPage() {
   const mandarParaAtendimento = () => {
     if (!escolhidos.length) return;
     trackFunnelEvent('idea_to_contact', { item_count: ideaItemCount(caminhoUnico, escolhidos) });
-    window.open(buildDefaultWhatsAppHref(textoSelecionado()), '_blank', 'noopener,noreferrer');
+    // Z-271: a conversa aberta ja leva o nome do caminho, a frase da ideia e os SKUs.
+    window.open(buildSelectionWhatsAppHref({ items: [], idea: textoSelecionado() }), '_blank', 'noopener,noreferrer');
   };
 
   /** Z-271: leva so este caminho para o briefing (notas do rascunho + titulo da selecao). */
@@ -260,6 +265,12 @@ export default function IdeaAiPage() {
             </div>
           </fieldset>
 
+          <label className="idea-ai__bands" htmlFor="idea-setor">
+            <span>Setor da sua empresa (opcional)</span>
+            <input id="idea-setor" name="setor" maxLength={120} placeholder="Ex.: Fabricação de cosméticos" value={setor} onChange={(event) => { setSetor(event.target.value); rememberSector(event.target.value); }} />
+            <span className="idea-ai__hint">Só serve para mostrar o que empresas parecidas pedem; nada é gravado com o seu nome.</span>
+          </label>
+
           <fieldset className="idea-ai__bands">
             <legend>Prazo (opcional)</legend>
             <div className="idea-ai__chips">
@@ -312,7 +323,10 @@ export default function IdeaAiPage() {
                   onLevarParaBriefing={() => levarUm(index, path)}
                   onMandarParaAtendimento={() => {
                     trackFunnelEvent('idea_to_contact', { item_count: ideaItemCount(path, []) });
-                    window.open(buildDefaultWhatsAppHref(ideaCampaignText({ path, nome: nomeDoCaminho(index, path), verba: resultado.faixas.verba || faixas.verba, quantidade: resultado.faixas.quantidade || faixas.quantidade })), '_blank', 'noopener,noreferrer');
+                    window.open(buildSelectionWhatsAppHref({
+                      items: [],
+                      idea: ideaCampaignText({ path, nome: nomeDoCaminho(index, path), verba: resultado.faixas.verba || faixas.verba, quantidade: resultado.faixas.quantidade || faixas.quantidade }),
+                    }), '_blank', 'noopener,noreferrer');
                   }}
                 />
               ))}
@@ -326,6 +340,7 @@ export default function IdeaAiPage() {
             ) : null}
 
             <p className="idea-ai__note">{resultado.semTexto || caminhos.some((path) => path.semTexto) ? IDEA_GUARDED_NOTE : IDEA_AI_LABEL} {IDEA_PRICE_NOTE}</p>
+            <SectorDemand sector={setor} />
             <p className="idea-ai__note"><Link to="/catalogo">Abrir o catálogo completo</Link> · <Link to="/escolher">Escolher produto a produto</Link></p>
           </div>
         ) : null}

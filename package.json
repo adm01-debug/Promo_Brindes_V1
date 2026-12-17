@@ -19,6 +19,7 @@
     "check:performance-budget": "node scripts/check-performance-budget.mjs",
     "smoke:deployment": "node scripts/smoke-deployment.mjs",
     "assets:social-cards": "node scripts/generate-social-cards.mjs",
+    "assets:social-video": "node scripts/generate-social-video.mjs",
     "preview": "vite preview",
     "typecheck": "tsc -b --pretty false",
     "test": "vitest run",

@@ -61,7 +61,7 @@ Toca: `e2e/kit.mobile.spec.ts` · Depende: Z-174..Z-176 · Gate: C
 
 ### Z-183 · Verificador cobre o kit
 Depende: Z-171, Z-178 · Gate: T
-- [ ] `persuasion:check` sobre `src/components/kit/**` e `src/lib/pg4/kit/**`
+- [x] `persuasion:check` sobre `src/components/kit/**` e `src/lib/pg4/kit/**` — *entrega: a varredura ja cobre `src/` inteiro; novo caso em `tests/validate-persuasion-limits.node.mjs` ("componentes do kit entram na varredura (Z-183)") firma `kit/BoxOpening.tsx` e `kit/PresentQr.tsx`. `src/lib/pg4/kit/` nao existe (o kit nasceu direto no site), entao nao ha alvo a declarar.*
 
 ### Z-184 · Teste com os 5 analistas: kit
 Depende: Z-182 · Gate: T
@@ -155,7 +155,8 @@ Depende: Z-190 · Gate: T
 
 ### Z-203 · Ligar `VITE_MAGAZINE`
 Depende: Z-201, Z-202 · Gate: C
-- [ ] Flag em Production (variável + redeploy); 7 dias de `magazine_open` por link (abertura por terceiros) na linha de base
+- [x] Flag em Production (variável + redeploy); 7 dias de `magazine_open` por link (abertura por terceiros) na linha de base
+- **Feito (17/12/2026):** `customer_magazines.open_days jsonb` (migration `20261217100000`) e `increment_magazine_open` passam a registrar a abertura por dia comercial de São Paulo; `list_my_magazines` devolve `openDays` (migration `20261217110000`); `src/lib/magazineOpenDays.ts` soma a janela de 7 dias e a Área do Cliente mostra "N aberturas nos últimos 7 dias". A flag fica sem efeito de propósito — a revista já está no ar desde 16/12.
 - Nota de auditoria (16/12/2026): a flag `VITE_MAGAZINE` está declarada em `src/lib/featureFlags.ts:23`, mas nenhum arquivo de `src/` ou `api/` chama `featureFlagEnabled('magazine')` (0 usos, fora dos testes). A rota `/revista/:token` está registrada sem gate em `src/App.tsx:222` e responde 200 em produção com `X-Robots-Tag: noindex`. Ou seja: o primeiro item desta etapa virou no-op — ligar a flag não muda o que o público vê; o que falta de verdade é só a medição de 7 dias de `magazine_open` por link.
 
 ### Z-204 · Pedido de RPC de importação para o V4 (ZD-10)
@@ -275,8 +276,9 @@ Origem: `CommemorativeDatesPage.tsx`, `commemorativeDates.ts`, `customer_occasio
 
 ### Z-226 · Lembrete por `.ics` e por WhatsApp
 Toca: `src/lib/ics.ts`, `CommemorativeDatesPage.tsx` · Depende: Z-225, Z-158 · Gate: C
-- [ ] "Adicionar ao calendário" gera `.ics` com a data de pedir (prazo honesto) e a data do gesto; "me lembrar no WhatsApp" abre mensagem para si mesmo com as datas; nenhum envio automático sem conta
-- [ ] `.ics` com `TZID=America/Sao_Paulo` explícito e `VTIMEZONE`; teste abre no Google Agenda e no Outlook (Q08)
+- [x] "Adicionar ao calendário" gera `.ics` com a data de pedir (prazo honesto) e a data do gesto; "me lembrar no WhatsApp" abre mensagem para si mesmo com as datas; nenhum envio automático sem conta
+- **Feito (17/12/2026):** `.ics` em `src/lib/ics.ts` (VTIMEZONE de São Paulo, dia inteiro) usado por `RelationshipMoments.tsx`; "Me lembrar no WhatsApp" em `src/lib/momentReminder.ts` abre `wa.me` com os próximos 5 momentos, dispara `calendar_whatsapp` e não envia nada sozinho.
+- [x] `.ics` com `TZID=America/Sao_Paulo` explícito e `VTIMEZONE`; teste abre no Google Agenda e no Outlook (Q08) — *entrega: `src/lib/ics.ts` ganhou dobramento RFC 5545 (75 octetos, corte em fronteira de caractere UTF-8) — linha longa era o que fazia o Outlook descartar `SUMMARY`/`DESCRIPTION`. `src/lib/ics.test.ts` confere octetos por linha, CRLF, `VTIMEZONE` de Sao Paulo, `DTSTART;VALUE=DATE` com `DTEND` exclusivo, `DTSTART;TZID` no evento com hora, escape de texto e nome de arquivo: 5/5.*
 
 ### Z-227 · Datas comemorativas: mesma fonte do V4
 Origem: V4 `supabase/functions/commemorative-dates/index.ts` (fonte dos dados) · Toca: `content/datas/<ano>.json`, `commemorativeDates.ts` · Depende: ZD-09 · Gate: C
@@ -285,7 +287,8 @@ Origem: V4 `supabase/functions/commemorative-dates/index.ts` (fonte dos dados) �
 
 ### Z-228 · Celebração com limite
 Origem: V4 `src/components/effects/{SuccessCelebration,MiniConfetti}.tsx` (ideia) → `canvas-confetti` sob demanda · Toca: `QuotePage.tsx` (confirmação), `ApproveActions.tsx` · Depende: Z-213 · Gate: C
-- [ ] Só em "briefing enviado" e "aprovo"; `prefers-reduced-motion` desliga; nunca em salvar/clicar
+- [x] Só em "briefing enviado" e "aprovo"; `prefers-reduced-motion` desliga; nunca em salvar/clicar
+- **Feito (17/12/2026):** `src/lib/celebration.ts` (canvas próprio, sem dependência nova, 18 peças, 1,6 s, respeita `prefers-reduced-motion` e aba oculta) chamado em `QuotePage.tsx` no envio do endpoint e em `ApproveActions.tsx` no "aprovo"; ajuste, cópia e rascunho de e-mail não celebram.
 
 ### Z-229 · Eventos de aprovação e conversa
 Depende: Z-008 · Gate: C
@@ -301,7 +304,7 @@ Depende: Z-230 · Gate: C
 
 ### Z-232 · Verificador cobre o bloco
 Depende: Z-206..Z-226 · Gate: T
-- [ ] `persuasion:check` sobre `src/components/approval/**`, `contact/**`, `whatsappContact.ts`
+- [x] `persuasion:check` sobre `src/components/approval/**`, `contact/**`, `whatsappContact.ts` — *entrega: novo caso em `tests/validate-persuasion-limits.node.mjs` ("aprovacao e contato entram na varredura (Z-232)") firma `approval/ApproveActions.tsx`, `contact/WhoAnswers.tsx` e `lib/whatsappContact.ts`; `test:persuasion` 32/32.*
 
 ### Z-233 · Teste com os 5 analistas: conversa
 Depende: Z-230 · Gate: T

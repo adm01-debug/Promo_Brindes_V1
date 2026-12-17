@@ -46,6 +46,11 @@ export const sitePageQuerySchema = z.looseObject({
    * `CAMPAIGN_TOKEN_MAX_LENGTH`.
    */
   token: z.string().trim().min(1).max(2000).regex(/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/).optional(),
+  /**
+   * Z-206: capa assinada da pagina de aprovacao (base64url + assinatura, com
+   * ponto no meio). O verbo de leitura e o mesmo do token da campanha.
+   */
+  c: z.string().trim().min(1).max(2000).regex(/^[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+)?$/).optional(),
 });
 
 export type SitePageQuery = z.infer<typeof sitePageQuerySchema>;

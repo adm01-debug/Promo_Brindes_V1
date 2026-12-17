@@ -152,11 +152,15 @@ export default function QuizPage() {
   function finish() {
     const brief = campaignBriefFromSelection(state.selection);
     if (brief) cart.setCampaign(brief);
-    if (state.deadline) {
+    if (state.deadline || state.campaignName) {
       const draft = loadQuoteDraft();
       saveQuoteDraft({
         ...draft,
-        briefing: { ...draft.briefing, eventDate: state.deadline, deadlineFlexibility: 'data-fixa' },
+        briefing: {
+          ...draft.briefing,
+          ...(state.deadline ? { eventDate: state.deadline, deadlineFlexibility: 'data-fixa' as const } : {}),
+          ...(state.campaignName ? { actionName: state.campaignName } : {}),
+        },
       });
     }
     trackFunnelEvent('quiz_finish', {
@@ -253,26 +257,28 @@ export default function QuizPage() {
                 <BookOpen aria-hidden /> {openingMagazine ? 'Preparando a revista…' : 'Ver como revista'}
               </button>
             )}
+            {/* Z-094 + #707: cartão e compartilhamento vivem só no `ShareResult`
+                (o mesmo bloco do Modo escolha) para não duplicar os botões e o
+                anuncio de cópia na mesma tela. */}
+            <ShareResult
+              name={state.campaignName}
+              suggestedName={result.suggestedName}
+              labels={[
+                result.momentLabel,
+                result.audienceLabel,
+                result.scaleLabel && `${result.scaleLabel} pessoas`,
+                result.moodLabel,
+                state.deadline && formatDate(state.deadline),
+              ].filter((label): label is string => Boolean(label))}
+              skus={result.skus}
+              deadline={state.deadline}
+              onNameChange={(value) => update({ campaignName: cleanCampaignName(value) })}
+            />
             <button type="button" className="quiz-actions__link" onClick={reset}>
               <RotateCcw aria-hidden /> Refazer o quiz
             </button>
             <span className="sr-only" role="status" aria-live="polite">{magazineStatus}</span>
           </div>
-
-          <ShareResult
-            name={state.campaignName}
-            suggestedName={result.suggestedName}
-            labels={[
-              result.momentLabel,
-              result.audienceLabel,
-              result.scaleLabel && `${result.scaleLabel} pessoas`,
-              result.moodLabel,
-              state.deadline && formatDate(state.deadline),
-            ].filter((label): label is string => Boolean(label))}
-            skus={result.skus}
-            deadline={state.deadline}
-            onNameChange={(value) => update({ campaignName: cleanCampaignName(value) })}
-          />
 
           <section className="quiz-products" aria-labelledby="quiz-products-title">
             <h2 id="quiz-products-title">Seis produtos que combinam</h2>

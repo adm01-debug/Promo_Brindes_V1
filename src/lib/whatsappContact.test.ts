@@ -92,3 +92,28 @@ describe('mensagem da seleção no WhatsApp (Z-219)', () => {
     expect(decodeURIComponent(href)).toContain('100× Mochila (MO-42)');
   });
 });
+
+describe('ideia no WhatsApp (Z-271)', () => {
+  it('leva nome, frase e SKUs do caminho escolhido', () => {
+    const texto = 'Ideia de campanha: Café & pausa\nIdeia: presente para quem trabalha de casa\nProdutos: Caneca (CAN-01), Café (CAF-02)';
+    const mensagem = buildSelectionWhatsAppMessage({ items: [], idea: texto });
+    expect(mensagem).toContain('Ideia de campanha: Café & pausa');
+    expect(mensagem).toContain('Produtos: Caneca (CAN-01), Café (CAF-02)');
+    expect(mensagem).not.toContain('undefined');
+  });
+
+  it('sem ideia, a mensagem continua a de sempre', () => {
+    const mensagem = buildSelectionWhatsAppMessage({ items: [] });
+    expect(mensagem).not.toContain('Ideia de campanha');
+    expect(mensagem.startsWith('Olá! Vim pelo site')).toBe(true);
+  });
+
+  it('a ideia não quebra a mensagem da seleção que já existia', () => {
+    const mensagem = buildSelectionWhatsAppMessage({
+      items: [{ name: 'Caneca', sku: 'CAN-01', quantity: 100 }],
+      idea: 'Ideia de campanha: time de vendas',
+    });
+    expect(mensagem).toContain('Itens: 100× Caneca (CAN-01)');
+    expect(mensagem).toContain('Ideia de campanha: time de vendas');
+  });
+});

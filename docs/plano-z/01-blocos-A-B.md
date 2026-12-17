@@ -35,7 +35,8 @@ Objetivo: as etapas deste plano aparecem no índice gerado · Origem: `scripts/g
 
 ### Z-007 · Flags de experiência
 Objetivo: ligar cada experiência por ambiente sem redeploy de código · Origem: novo (padrão de `src/lib/siteSupabaseConfig.ts` para env) · Toca: `src/lib/featureFlags.ts` (novo), `.env.example`, `docs/agentes/vercel-deploy.md` · Depende: Z-003 · Gate: C
-- [ ] Flags `VITE_FEED_MOBILE`, `VITE_QUIZ_V2`, `VITE_SWIPE`, `VITE_IDEAS_AI`, `VITE_MAGAZINE`, `VITE_BRAND_STUDIO`, `VITE_TRENDS_FEED`, todas `off` por padrão; leitura tipada; teste unitário
+- [x] Flags `VITE_FEED_MOBILE`, `VITE_QUIZ_V2`, `VITE_SWIPE`, `VITE_IDEAS_AI`, `VITE_MAGAZINE`, `VITE_BRAND_STUDIO`, `VITE_TRENDS_FEED`, todas `off` por padrão; leitura tipada; teste unitário
+- Nota de auditoria (17/12/2026): as flags existiam, mas `quizV2`, `swipe` e `brandStudio` **não tinham porta** — `featureFlagEnabled` só era chamado para `ideasAi`, `trendsFeed`, `feedMobile` e `catalogoContinuo`, então ligar `VITE_QUIZ_V2`/`VITE_SWIPE`/`VITE_BRAND_STUDIO` não mudava nada. As rotas `/quiz`, `/escolher` e `/estudio` passam a ser condicionais (`src/App.tsx:218-219`, `:248`) e o cartão da marca na conta só aparece com a flag ligada (`src/pages/CustomerAccountPage.tsx:115`), porque ele leva a `/estudio`. `src/lib/featureFlags.test.ts` ganhou o teste "nenhuma flag fica sem porta de leitura em src/ ou api/", que reprova nomeando as três sem a correção. `magazine` fica fora do teste por decisão registrada na #695: `/revista/:token` é pública sem gate e a flag só mediria abertura no banco.
 - [ ] `npm run env:example:check` verde
 - [ ] Flag só muda em produção de terça a quinta, de manhã, com alguém acompanhando o smoke e `/api/health` por 60 min; a regra fica no runbook (Z-299) (Q13)
 

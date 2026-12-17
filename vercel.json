@@ -28,6 +28,7 @@
     "api/shared-selections.ts": { "maxDuration": 15 },
     "api/campaign-token.ts": { "maxDuration": 10 },
     "api/og-card.ts": { "maxDuration": 10 },
+    "api/approval-token.ts": { "maxDuration": 10 },
     "api/not-found.ts": { "maxDuration": 15, "includeFiles": "api/_lib/app-shell.generated.html" },
     "api/present-page.ts": { "maxDuration": 15, "includeFiles": "api/_lib/app-shell.generated.html" },
     "api/ideas.ts": { "maxDuration": 30, "includeFiles": "content/conhecimento/index.json" }

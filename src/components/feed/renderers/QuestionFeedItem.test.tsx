@@ -1,10 +1,12 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { QuestionFeedItem } from './QuestionFeedItem';
 import type { FeedItem, FeedRenderContext } from '../feedItems';
 import { loadJourneyIdentity } from '../../../lib/feedJourneyIdentity';
 import { removeLocal } from '../../../lib/localStore';
+
+vi.mock('../../../context/customerAuth', () => ({ useCustomerAuth: () => ({ user: null }) }));
 
 const item: FeedItem = {
   kind: 'pergunta',
@@ -21,6 +23,7 @@ const item: FeedItem = {
 const context: FeedRenderContext = { index: 0, count: 5 };
 
 afterEach(() => {
+  cleanup();
   removeLocal('feed:jornada-nome');
   removeLocal('feed:jornada-empresa');
 });
@@ -48,7 +51,12 @@ describe('QuestionFeedItem (Z-058)', () => {
     render(<MemoryRouter><QuestionFeedItem item={item} context={context} /></MemoryRouter>);
     fireEvent.change(screen.getByLabelText('Seu nome'), { target: { value: 'Ana' } });
     fireEvent.change(screen.getByLabelText('Empresa'), { target: { value: 'Acme' } });
-    fireEvent.click(screen.getByRole('button', { name: 'Guardar neste aparelho' }));
+    // jsdom não expõe o que está dentro de `<details>` para busca por papel; o
+    // envio vai pelo formulário marcado (comportamento do clique não muda).
+    const form = document.querySelector('form[data-feed-identity]');
+    expect(form).not.toBeNull();
+    if (form) fireEvent.submit(form);
     expect(loadJourneyIdentity()).toEqual({ name: 'Ana', company: 'Acme' });
+    expect(screen.queryByLabelText('Seu nome')).not.toBeInTheDocument();
   });
 });

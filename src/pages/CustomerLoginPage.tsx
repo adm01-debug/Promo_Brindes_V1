@@ -6,6 +6,7 @@ import { useCustomerAuth } from '../context/customerAuth';
 import { sanitizeCustomerNextPath } from '../lib/customerAccount';
 import { customerAuthRedirect } from '../lib/customerAuthRedirect';
 import { siteSupabase } from '../lib/siteSupabase';
+import { otpSenderFor, supabaseEmailOtp } from '../lib/auth/providers';
 import { trackFunnelEvent } from '../lib/analytics';
 
 type AccessMode = 'email' | 'password' | 'create' | 'recover';
@@ -27,6 +28,11 @@ function authMessage(message: string): string {
   if (normalized.includes('invalid login')) return 'E-mail ou senha não conferem.';
   if (normalized.includes('email not confirmed')) return 'Confirme seu e-mail antes de entrar.';
   if (normalized.includes('rate limit')) return 'Muitas tentativas. Aguarde alguns minutos e tente novamente.';
+  // R12: o Supabase corta o envio de link mágico por tempo; a pessoa precisa saber
+  // que o link anterior vale, e não ler "email rate limit exceeded".
+  if (normalized.includes('email rate') || normalized.includes('only request this after')) {
+    return 'Já enviamos um link há pouco: procure na caixa de entrada ou no spam. Se não achar em alguns minutos, tente de novo.';
+  }
   if (normalized.includes('already registered')) return 'Este e-mail já possui acesso. Entre com sua senha ou use a recuperação.';
   return 'Não conseguimos concluir o acesso agora. Tente novamente.';
 }
@@ -92,11 +98,11 @@ export default function CustomerLoginPage() {
         return;
       }
       if (mode === 'email') {
-        const result = await siteSupabase.auth.signInWithOtp({
-          email: email.trim().toLowerCase(),
-          options: { emailRedirectTo: customerAuthRedirect(next), shouldCreateUser: true },
-        });
-        if (result.error) throw result.error;
+        // G21: o envio passa pelo provedor registrado; hoje é o Supabase por e-mail.
+        const client = siteSupabase;
+        const sender = otpSenderFor('email') ?? supabaseEmailOtp((args) => client.auth.signInWithOtp(args));
+        const result = await sender.send({ email: email.trim().toLowerCase(), redirectTo: customerAuthRedirect(next) });
+        if (result.error) throw new Error(result.error.message);
         const destination = email.trim().toLowerCase();
         setCodeSent(true);
         setDeliveredTo(destination);
@@ -157,7 +163,7 @@ export default function CustomerLoginPage() {
         {(mode === 'email' || mode === 'password') && <div className="customer-auth-tabs" role="group" aria-label="Forma de acesso"><button type="button" disabled={sending} aria-pressed={mode === 'email'} onClick={() => { setMode('email'); setError(''); }}>Link ou código</button><button type="button" disabled={sending} aria-pressed={mode === 'password'} onClick={() => { setMode('password'); setError(''); }}>Senha</button></div>}
         <form onSubmit={(event) => void submit(event)} noValidate aria-busy={sending}>
           <fieldset className="submission-lock" disabled={sending}>
-          <div className="form-field"><label htmlFor="customer-email">E-mail</label><input ref={emailRef} id="customer-email" name="email" type="email" inputMode="email" autoComplete="email" required aria-invalid={emailInvalid || undefined} aria-describedby={emailInvalid ? 'customer-login-error' : undefined} value={email} onChange={(event) => { setEmail(event.target.value); setEmailInvalid(false); }} /></div>
+          <div className="form-field"><label htmlFor="customer-email">E-mail</label><input ref={emailRef} id="customer-email" name="email" type="email" inputMode="email" autoComplete="email" required aria-invalid={emailInvalid || undefined} aria-describedby={emailInvalid ? 'customer-login-error' : undefined} value={email} onChange={(event) => { setEmail(event.target.value); setEmailInvalid(false); }} /><small>Use o e-mail da empresa para a equipe encontrar depois — pode ser pessoal também.</small></div>
           {(mode === 'password' || mode === 'create') && <div className="form-field"><label htmlFor="customer-password">Senha</label><div className="password-field"><input id="customer-password" name="password" type={passwordVisible ? 'text' : 'password'} autoComplete={mode === 'create' ? 'new-password' : 'current-password'} minLength={8} required value={password} onChange={(event) => setPassword(event.target.value)} /><button type="button" onClick={() => setPasswordVisible((visible) => !visible)} aria-label={passwordVisible ? 'Ocultar senha' : 'Mostrar senha'}>{passwordVisible ? <EyeOff size={18} /> : <Eye size={18} />}</button></div><small>Mínimo de 8 caracteres.</small></div>}
           {mode === 'email' && codeSent && <div className="form-field"><label htmlFor="customer-code">Código recebido <span>opcional se usar o link</span></label><input ref={codeRef} id="customer-code" name="one-time-code" inputMode="numeric" autoComplete="one-time-code" maxLength={8} value={code} onChange={(event) => setCode(event.target.value.replace(/\D/g, ''))} /></div>}
           {error && <div id="customer-login-error" className="submit-error" role="alert">{error}</div>}

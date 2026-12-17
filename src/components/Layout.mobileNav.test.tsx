@@ -10,6 +10,9 @@ vi.mock('../lib/hooks', async (importOriginal) => ({
 import { Layout } from './Layout';
 import { QuoteCartProvider } from '../context/QuoteCartContext';
 
+// Z-250: a gaveta e o feed leem a sessao para saber o nome de quem esta aqui.
+vi.mock('../context/customerAuth', () => ({ useCustomerAuth: () => ({ user: null }) }));
+
 describe('Layout — fundo do menu de celular (N-035)', () => {
   beforeEach(() => {
     vi.spyOn(window, 'requestAnimationFrame').mockImplementation(() => 0);

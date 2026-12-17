@@ -43,6 +43,8 @@ export interface SelectionWhatsAppContext {
   deadline?: string | null;
   /** Chip opcional de amostra; o texto não promete gratuidade nem prazo. */
   sample?: boolean;
+  /** Z-271: texto do caminho de campanha (nome, ideia e SKUs) vindo do "Me dá uma ideia". */
+  idea?: string | null;
 }
 
 export const SELECTION_WHATSAPP_MAX_ITEMS = 8;
@@ -68,6 +70,10 @@ export function buildSelectionWhatsAppMessage(context: SelectionWhatsAppContext)
 
   const prazo = context.deadline?.trim();
   if (prazo) linhas.push(`Prazo: ${prazo}`);
+
+  // Z-271: o caminho escolhido no "Me dá uma ideia" chega inteiro na conversa.
+  const ideia = context.idea?.trim();
+  if (ideia) linhas.push(ideia);
 
   const itens = context.items.filter((item) => item.name.trim().length > 0);
   if (itens.length > 0) {

@@ -1,0 +1,68 @@
+/* Z-206: página de aprovação — mobile first, porque o link chega por WhatsApp. */
+.approval-hero { padding-block: clamp(56px, 8vw, 104px); color: var(--white); background: linear-gradient(124deg, var(--blue), #252195 58%, var(--ink)); }
+.approval-hero h1 { max-width: 900px; margin: 14px 0 10px; font-size: clamp(2.4rem, 6vw, 5.2rem); letter-spacing: -.05em; line-height: .95; }
+.approval-hero__idea { max-width: 680px; margin: 0; color: #fff; font-size: clamp(1rem, 2vw, 1.25rem); line-height: 1.6; }
+.approval-hero__facts { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 26px 0 0; padding: 0; list-style: none; color: #e9e7ff; font-size: .86rem; }
+.approval-hero__facts strong { color: #fff; }
+.approval-hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+/* Z-211: prazo publicado da selecao; apertado ganha o mesmo tom do aviso de prazo curto. */
+.approval-hero__lead { flex-basis: 100%; color: #e9e7ff; }
+.approval-hero__lead--tight { color: #ffd9a6; }
+
+.approval__brief { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 28px; padding: 16px 18px; border: 1px solid #b9b5a8; border-radius: 14px; background: #fffdf7; }
+.approval__brief svg { flex: 0 0 auto; color: var(--green-dark); }
+.approval__brief p { margin: 0; color: var(--muted); font-size: .82rem; line-height: 1.6; }
+.approval__brief--warning { border-color: #cc8a1c; background: #fff3d8; }
+.approval__brief--warning svg { color: #a25d00; }
+
+.approval__builder { display: grid; gap: 12px; margin-bottom: 34px; padding: 22px 24px; border: 1px solid var(--line); border-radius: 16px; background: #f7f2e6; }
+.approval__builder h2 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 1.15rem; }
+.approval__builder p { max-width: 680px; margin: 0; color: var(--muted); font-size: .86rem; line-height: 1.6; }
+.approval__builder form { display: grid; gap: 12px; }
+.approval__builder label { display: grid; gap: 6px; color: var(--ink); font-size: .8rem; font-weight: 600; }
+.approval__builder input { width: 100%; padding: 11px 13px; border: 1px solid #b9b5a8; border-radius: 10px; font: inherit; font-weight: 400; background: #fff; }
+.approval__builder-error { color: #a2231d; font-size: .8rem; }
+
+.approval__list { display: grid; gap: 18px; margin: 0 0 40px; padding: 0; list-style: none; }
+.approval__item { display: grid; grid-template-columns: 1fr; gap: 14px; padding: 18px; border: 1px solid var(--line); border-radius: 18px; background: #fff; }
+.approval__item img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 12px; background: #f4f1e8; }
+.approval__index { color: var(--muted); font-size: .74rem; letter-spacing: .12em; }
+.approval__copy { display: grid; gap: 6px; }
+.approval__sku { margin: 0; color: var(--muted); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; }
+.approval__copy h2 { margin: 0; font-size: 1.1rem; line-height: 1.3; }
+.approval__meta { margin: 0; color: var(--muted); font-size: .78rem; }
+.approval__why { margin: 4px 0 0; color: var(--ink); font-size: .84rem; line-height: 1.55; }
+.approval__link { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; color: var(--blue); font-size: .8rem; font-weight: 600; }
+.approval__quantity { align-self: start; color: var(--ink); font-size: 1.35rem; white-space: nowrap; }
+.approval__quantity small { color: var(--muted); font-size: .7rem; font-weight: 500; }
+
+.approval__cta { display: grid; gap: 16px; padding: 26px; border-radius: 18px; background: var(--ink); color: var(--white); }
+.approval__cta h2 { margin: 0 0 6px; font-size: 1.35rem; }
+.approval__cta p { margin: 0; color: #d8d6cc; font-size: .88rem; line-height: 1.6; }
+.approval__cta-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.approval-state { display: grid; justify-items: center; gap: 14px; padding-block: clamp(70px, 12vw, 140px); text-align: center; }
+.approval-state h1 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.6rem); }
+.approval-state p { max-width: 520px; margin: 0; color: var(--muted); line-height: 1.6; }
+.approval-state span { color: var(--muted); font-size: .74rem; letter-spacing: .14em; }
+
+@media (min-width: 720px) {
+  .approval__item { grid-template-columns: 34px 180px 1fr auto; align-items: start; }
+  .approval__item img { width: 180px; }
+  .approval__cta { grid-template-columns: 1fr auto; align-items: center; }
+  .approval__cta-actions { justify-content: flex-end; }
+}
+
+@media print {
+  .approval-hero__actions, .approval__builder, .approval__cta, .approval__link { display: none !important; }
+  .approval-hero { color: #000; background: none; padding-block: 0; }
+  .approval-hero__idea, .approval-hero__facts { color: #333; }
+  .approval__item { break-inside: avoid; border-color: #999; }
+}
+
+/* Z-210 / Z-213: uso por peca, resumo e as acoes de aprovar. */
+.approval__usage { margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; font-size: .8rem; color: var(--ink); }
+.approval__usage small { color: var(--muted, #6b6b63); font-size: .74rem; }
+.approval__usage-summary { margin: 22px 0 0; padding: 12px 16px; border-radius: 12px; background: var(--paper, #f6f4ee); font-size: .86rem; line-height: 1.55; color: var(--ink); }
+.approval__usage-source { color: var(--muted, #6b6b63); font-size: .78rem; }
+.approval__decide { margin-top: 18px; padding: 20px; border-radius: 16px; background: var(--white); border: 1px solid var(--line, #e2ded2); }

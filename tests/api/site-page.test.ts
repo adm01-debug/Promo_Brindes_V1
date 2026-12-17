@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import handler from '../../api/site-page.js';
 import { CATALOGS_INDEX_DESCRIPTION, CATALOGS_INDEX_TITLE } from '../../shared/catalogMeta.js';
 import { ideaLandingIds, ideaLandingMeta, IDEA_INDEX_PATH } from '../../shared/ideaLandingPages.js';
-import { campaignSocialImage, catalogSocialImages, kitBoxSocialImage, magazineSocialImage, occasionSocialImage } from '../../shared/socialImages.js';
+import { approvalSocialImage, campaignSocialImage, campaignStoriesSocialImage, catalogSocialImages, kitBoxSocialImage, magazineSocialImage, occasionSocialImage } from '../../shared/socialImages.js';
 import { occasionPreviews } from '../../api/_lib/curatedPagePreviews.js';
 import { SITE_NAME } from '../../shared/siteName.js';
 import { publicPageMeta } from '../../shared/pageMeta.js';
@@ -45,6 +45,10 @@ describe('HTML inicial das páginas estáticas', () => {
     vi.stubEnv('VITE_PUBLIC_URL', 'https://promo-brindes-v1.vercel.app');
     vi.stubEnv('CAMPAIGN_SHARE_SECRET', 'segredo-de-teste-da-campanha');
   });
+  // Z-093: o token vale 30 dias e um caso abaixo adianta o relogio 12 horas;
+  // sem restaurar a hora real aqui, qualquer caso seguinte assina no passado e
+  // a assinatura cai por idade, nao por adulteracao (o teste falhava sozinho
+  // em uma execucao a cada duas, conforme a hora do runner).
   afterEach(() => { vi.useRealTimers(); vi.unstubAllEnvs(); vi.unstubAllGlobals(); });
 
   it('Z-022: a home serve os itens do feed no HTML e publica ItemList', async () => {
@@ -320,6 +324,20 @@ describe('HTML inicial das páginas estáticas', () => {
     expect(occasion.result.body).not.toContain('hero-gen-z-v2.webp');
   });
 
+  it('dá à página de aprovação uma capa social própria, sem nome de pessoa', async () => {
+    vi.stubEnv('VITE_PUBLIC_URL', 'https://promo-brindes-v1.vercel.app');
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(appShell, { status: 200 })));
+
+    // Mesmo formato do link assinado no browser; o shell valida a assinatura por conta dele.
+    const cover = `${Buffer.from(JSON.stringify({ n: 'Kit Café da Manhã', s: 'Ideia da Ana', a: 'Ana Souza' }), 'utf-8').toString('base64url')}.assinatura`;
+    const approval = responseDouble();
+    await handler({ method: 'GET', query: { page: 'aprovar', c: cover } }, approval.response);
+    expect(approval.result.statusCode).toBe(200);
+    expect(approval.result.body).toContain('content="https://promo-brindes-v1.vercel.app/images/og/aprovacao-capa.png"');
+    expect(approval.result.body).not.toContain('name="author"');
+    expect(approval.result.body).not.toContain('Ana Souza');
+  });
+
   it('troca a capa social genérica pelo card da coleção compartilhada', async () => {
     vi.stubEnv('VITE_PUBLIC_URL', 'https://promo-brindes-v1.vercel.app');
     vi.stubGlobal('fetch', vi.fn(async () => new Response(appShell, { status: 200 })));
@@ -398,16 +416,22 @@ describe('HTML inicial das páginas estáticas', () => {
       ...Object.keys(occasionPreviews).map((id) => [id, occasionSocialImage(id)!] as const),
       // Z-191: a capa da revista compartilhada também é card social de verdade.
       ['revista', magazineSocialImage] as const,
-      // Z-092: a capa do resultado da campanha também é card social de verdade.
+      // Z-092: a capa do resultado da campanha também é card social de verdade,
+      // e a versão vertical de stories sai do mesmo gerador.
       ['campanha', campaignSocialImage] as const,
+      ['campanha-stories', campaignStoriesSocialImage] as const,
       // Z-176: a caixa fechada do link com kit também é card social de verdade.
       ['kit', kitBoxSocialImage] as const,
+      // Z-212: a página de aprovação também é card social de verdade.
+      ['aprovacao', approvalSocialImage] as const,
     ];
+    // Z-092: stories é o único card vertical; os demais seguem em 1200x630.
+    const verticais = new Set(['campanha-stories']);
     for (const [id, path] of entries) {
       const bytes = readFileSync(join(process.cwd(), 'public', path));
       expect(bytes.subarray(1, 4).toString('ascii'), id).toBe('PNG');
-      expect(bytes.readUInt32BE(16), `${id}: largura`).toBe(1200);
-      expect(bytes.readUInt32BE(20), `${id}: altura`).toBe(630);
+      expect(bytes.readUInt32BE(16), `${id}: largura`).toBe(verticais.has(id) ? 1080 : 1200);
+      expect(bytes.readUInt32BE(20), `${id}: altura`).toBe(verticais.has(id) ? 1920 : 630);
     }
   });
 
@@ -470,7 +494,9 @@ describe('Z-093: HTML da campanha compartilhada', () => {
     // Z-243: o cartao da campanha passa a ser desenhado em /api/og-card.
     expect(result.body).toContain(`content="https://promo-brindes-v1.vercel.app/api/og-card?token=${token}"`);
     expect(result.headers.get('X-Robots-Tag')).toContain('noindex');
-    expect(result.headers.get('Cache-Control')).toBe('no-store');
+    // Z-092: um dia por token na CDN; o navegador nao guarda e o noindex vale.
+    expect(result.headers.get('Cache-Control')).toBe('public, max-age=0, s-maxage=86400');
+    expect(result.body).toContain('noindex');
   });
 
   it('token adulterado ou ausente cai no 404 com noindex', async () => {
@@ -484,5 +510,10 @@ describe('Z-093: HTML da campanha compartilhada', () => {
       expect(result.headers.get('X-Robots-Tag')).toContain('noindex');
       expect(result.body).not.toContain('Campanha real');
     }
+    // A assinatura e a unica prova: nenhuma variacao de texto do token vale.
+    const body = token.split('.')[0] ?? '';
+    const forged = `${body}.${'A'.repeat(token.split('.')[1]?.length ?? 43)}`;
+    expect((await call({ page: 'campanha', token: forged })).statusCode).toBe(404);
+    expect((await call({ page: 'campanha', token: body })).statusCode).toBe(404);
   });
 });

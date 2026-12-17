@@ -1,6 +1,6 @@
 # Dicionário de dados — site_private (Etapa 35)
 
-Gerado por `npm run db:site:dictionary` a partir de `pg_description` no banco local, na versão do schema da migration mais recente (2026-12-16). Não editar à mão — a fonte de verdade é o comentário na migration (`comment on table`/`comment on column`); rode o script de novo depois de qualquer mudança de schema.
+Gerado por `npm run db:site:dictionary` a partir de `pg_description` no banco local, na versão do schema da migration mais recente (2026-12-17). Não editar à mão — a fonte de verdade é o comentário na migration (`comment on table`/`comment on column`); rode o script de novo depois de qualquer mudança de schema.
 
 ## Tabelas
 
@@ -180,6 +180,7 @@ Revista digital gerada pelo titular. Limite 20/conta. open_count incrementado vi
 | `created_at` | `timestamp with time zone` | — |
 | `updated_at` | `timestamp with time zone` | — |
 | `last_open_at` | `timestamp with time zone` | Instante da abertura mais recente do link da revista; nulo enquanto ninguem abriu. |
+| `open_days` | `jsonb` | Aberturas do link por dia (YYYY-MM-DD, America/Sao_Paulo), para medir uso recente; escrito so por increment_magazine_open. |
 
 ### `site_private.customer_mockups`
 
@@ -541,8 +542,12 @@ Trilha do exercicio dos direitos do titular (LGPD art. 18) na Area do Cliente: a
 | `delete_my_brand_kit` | `p_id uuid` | Z-243: remove um kit de marca do auth.uid(). Devolve false quando o id nao pertence a conta (ou ja nao existe). O anexo do logo continua na biblioteca do titular. |
 | `delete_my_briefing_asset` | `p_id uuid` | — |
 | `delete_my_data` | `` | F-30: autoexclusao — entrega o e-mail verificado do titular a erase_customer_data restrita ao auth.uid() (segundo argumento), que anonimiza registros do proprio titular, remove a conta Auth por cascade e grava o tombstone SHA-256 irreversivel. O JSON devolvido e o mesmo de erase_customer_data (contagens e storagePathsToRemove). |
+| `delete_my_kit` | `p_id uuid` | Z-248: apaga definitivamente um kit do auth.uid(). Devolve false quando o id nao pertence a conta. |
 | `delete_my_magazine` | `p_id uuid` | Z-249: exclui uma revista do auth.uid(). Devolve false quando o id nao pertence a conta. O link compartilhado segue a propria retencao. |
+| `delete_my_mockup` | `p_id uuid` | Z-247: apaga um mockup do auth.uid() e enfileira o blob da imagem na storage_deletion_queue. Devolve false quando o id nao pertence a conta. O logo do kit de marca continua na biblioteca. |
+| `delete_my_moment` | `p_id uuid` | Z-225: apaga momento do auth.uid(); devolve false quando o momento nao e da conta. |
 | `delete_my_selection` | `p_id uuid, p_expected_version integer` | — |
+| `duplicate_my_kit` | `p_id uuid` | Z-248: copia um kit do auth.uid() com itens, identidade, caixa e recado, com " (copia)" no nome. Devolve null quando o id nao pertence a conta e respeita o limite de 20 kits ativos. |
 | `duplicate_my_magazine` | `p_id uuid` | Z-249: copia uma revista do auth.uid() com o snapshot, modelo e marca, sem o link compartilhado e comecando em zero aberturas. Devolve null quando o id nao pertence a conta e respeita o limite de 20 revistas ativas. |
 | `erase_customer_data` | `p_email text, p_user_id uuid` | Apagamento idempotente (F-31, F-30, F-05, MG5, D10) — desde 20261212 (Z-239) tambem apaga customer_brand_kits, customer_kits, customer_magazines, customer_mockups, customer_moments e site_rate_limits, devolvendo studioRowsDeleted:  anonimiza registros e texto livre do titular — inclusive as mensagens que a equipe escreveu na linha do tempo e a resposta guardada em commercial_audit_log.detail.response —, faz a limpeza imediata da fila de orcamento, de contato e de ajuste pelo nucleo cancel_ineligible_notification_backlog (com os guardas de envio incerto e trilha em admin_audit_log), registra um evento interno data_erased por pedido anonimizado na chamada, enfileira blobs, registra tombstone SHA-256 e remove Auth por cascade. Com p_user_id restringe ao auth.uid() do chamador (autoexclusao F-30); sem ele (service_role administrativo) reune todas as contas do e-mail. |
 | `export_my_data` | `` | F-30: portabilidade — devolve ao titular autenticado um JSON completo dos registros que o site guarda sobre ele (perfil, orcamentos com itens/eventos/propostas, selecoes, favoritos, contatos, pedidos de ajuste e trilha de direitos). Desde a F-05 cada evento inclui description, o texto visivel na linha do tempo; eventos de audiencia internal continuam fora. O email retornado e o do proprio titular confirmado. |
@@ -562,10 +567,13 @@ Trilha do exercicio dos direitos do titular (LGPD art. 18) na Area do Cliente: a
 | `get_site_quote_request` | `p_request_id uuid` | Detalhe interno do orçamento para o back-office (F-03), com itens, eventos de ambas as audiências, propostas, ajustes, status permitidos pela state machine e trilha de auditoria. |
 | `get_site_shared_selection` | `p_token uuid, p_identifier_hash text` | — |
 | `get_site_shared_selection_logo` | `p_token uuid, p_identifier_hash text` | Z-194: devolve bucket e caminho do logo autorizado de um link, ou nulo quando nao ha consentimento ou o arquivo saiu da retencao. |
-| `increment_magazine_open` | `p_token text` | Incrementa open_count e grava last_open_at na revista via selection_token. Sem JWT; chamada por api/shared-selections.ts. |
+| `increment_magazine_open` | `p_token text` | Contador de aberturas do link da revista: total (open_count), ultima abertura (last_open_at) e aberturas por dia em open_days (America/Sao_Paulo), para a linha de base de 7 dias. |
 | `list_my_brand_kits` | `` | Z-243: kits de marca do auth.uid(), do mais novo para o mais antigo. Devolve [] quando a conta ainda nao guardou nenhum. Exige e-mail confirmado. |
 | `list_my_briefing_assets` | `` | — |
-| `list_my_magazines` | `p_include_archived boolean` | Z-249: revistas digitais do auth.uid(), da mais nova para a mais antiga, com aberturas do link, data da abertura mais recente e contagem de itens. Arquivadas ficam fora por padrao. Exige e-mail confirmado. |
+| `list_my_kits` | `p_include_archived boolean` | Z-248: kits do auth.uid(), do mais novo para o mais antigo, com itens, identidade, caixa e recado. Arquivados ficam fora por padrao. Exige e-mail confirmado. |
+| `list_my_magazines` | `p_include_archived boolean` | Z-249/Z-203: revistas digitais do auth.uid(), da mais nova para a mais antiga, com aberturas do link, data da abertura mais recente, aberturas por dia (openDays) e contagem de itens. Arquivadas ficam fora por padrao. Exige e-mail confirmado. |
+| `list_my_mockups` | `` | Z-247: mockups "ver com minha marca" do auth.uid(), do mais novo para o mais antigo, com o caminho da imagem no bucket privado. imageAvailable false quando a imagem saiu na retencao. Limite 50 por conta. |
+| `list_my_moments` | `` | Z-225: momentos da empresa do auth.uid(), do mais proximo no ano para o mais distante. Exige e-mail confirmado. |
 | `list_my_occasion_favorites` | `` | Lista IDs editoriais do titular autenticado. EXECUTE somente para authenticated. |
 | `list_my_selections` | `p_include_archived boolean` | — |
 | `list_site_contact_requests` | `p_status text, p_search text, p_limit integer, p_offset integer` | MG9: fila paginada dos pedidos de contato para o back-office. Só operador ativo (42501 nos demais); limite 1..100; filtro de status validado; busca por id, nome, e-mail ou telefone. Registra a leitura de PII em pii_read_audit_log. |
@@ -591,8 +599,12 @@ Trilha do exercicio dos direitos do titular (LGPD art. 18) na Area do Cliente: a
 | `revoke_site_shared_selection` | `p_token uuid, p_management_token_hash text, p_identifier_hash text` | — |
 | `rls_auto_enable` | `` | Guarda DDL do banco isolado: novas tabelas no schema public nascem com RLS habilitada. Sem EXECUTE para roles da API. |
 | `save_my_brand_kit` | `p_nome text, p_cores jsonb, p_logo_asset_id uuid` | Z-243: cria ou atualiza o kit de marca do auth.uid() pelo nome (ate 80 caracteres, limite de 5 kits por conta), renovando o consentimento. O logo precisa ser anexo do proprio titular e, quando omitido, o anterior e preservado. |
+| `save_my_kit` | `p_nome text, p_items jsonb, p_identity jsonb, p_box text, p_mensagem text` | Z-248: guarda um kit do auth.uid() (nome ate 100, snapshot de 1 a 50 itens, identidade, caixa e recado), ate 20 kits ativos por conta e 30 gravacoes por hora. |
 | `save_my_magazine` | `p_nome text, p_modelo text, p_items jsonb, p_branding jsonb, p_selection_token text` | Z-249: guarda uma revista digital do auth.uid() (nome ate 100, um dos quatro modelos, snapshot de 1 a 50 itens, marca aplicada e opcionalmente o token do link compartilhado), ate 20 revistas ativas por conta. |
+| `save_my_mockup` | `p_sku text, p_area jsonb, p_image_asset_id uuid, p_logo_asset_id uuid, p_id uuid` | Z-247: cria (p_id nulo) ou regrava um mockup do auth.uid(). A imagem precisa ser anexo verificado do proprio titular; o logo, um anexo kind=logo. Estende expires_at da imagem por 30 dias para o cron de retencao nao apagar. 50 mockups por conta, 60 gravacoes por hora. |
+| `save_my_moment` | `p_titulo text, p_data date, p_remind_at timestamp with time zone, p_origem text` | Z-225: grava momento da empresa (titulo 1..100, data de um ano atras a dez a frente, lembrete opcional). Limite 50 por conta, 30 gravacoes por hora. |
 | `save_my_selection` | `p_title text, p_references jsonb, p_campaign jsonb, p_id uuid, p_expected_version integer` | — |
+| `set_my_kit_archived` | `p_id uuid, p_archived boolean` | Z-248: arquiva ou desarquiva um kit do auth.uid(). Devolve false quando o id nao pertence a conta. |
 | `set_my_magazine_archived` | `p_id uuid, p_archived boolean` | Z-249: arquiva ou desarquiva uma revista do auth.uid(). Devolve false quando o id nao pertence a conta. |
 | `set_my_occasion_favorite` | `p_occasion_id text, p_saved boolean` | Adiciona ou remove data favorita da conta autenticada; rejeita estado ausente. |
 | `set_my_selection_archived` | `p_id uuid, p_expected_version integer, p_archived boolean` | — |

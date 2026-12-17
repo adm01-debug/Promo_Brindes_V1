@@ -165,6 +165,14 @@ describe('página não encontrada separada de rota não listada (N-196)', () => 
     expect(redactAnalyticsPathname('/admin/orcamentos/')).toBe('/rota-nao-listada');
   });
 
+  it('nenhuma rota aparece duas vezes no App.tsx', () => {
+    // Rota repetida e residuo de merge: o React Router fica com a primeira e a
+    // segunda vira codigo morto. Silencioso, por isso o guard fica aqui.
+    const paths = [...appSource.matchAll(/<Route path="([^"]+)"/g)].map((match) => match[1] ?? '');
+    const repetidas = paths.filter((path, index) => paths.indexOf(path) !== index);
+    expect(repetidas).toEqual([]);
+  });
+
   it('toda rota declarada no App.tsx é reconhecida, nunca vira 404', () => {
     const paths = [...appSource.matchAll(/<Route path="([^"]+)"/g)].map((match) => match[1] ?? '').filter((path) => path && path !== '*');
     expect(paths.length).toBeGreaterThan(10);
@@ -250,12 +258,21 @@ describe('eventos das experiências novas (Z-008)', () => {
     'direcao',
     // Z-181: se a pessoa pulou a abertura da caixa, tambem e enum sim/nao.
     'pulou',
+    // Z-225: se o momento foi gravado na conta ou no navegador, enum sim/nao.
+    'account',
+    'total',
+    // Z-206: o que a pessoa fez com a capa de aprovacao (copiar/imprimir).
+    'acao',
+    // Z-128: qual lado do duelo foi para a selecao, enum fechado.
+    'escolha',
+    // Z-256: de onde veio o pedido da previa com a marca (produto/feed/catalogo).
+    'superficie',
   ]);
 
   // Z-094: `swipe_campaign_link` mede o link da campanha do Modo escolha. Ele
   // nasceu nesta sessao, entao nao esta no documento do anexo C; sai da
   // comparacao literal para nao inventar linha no plano.
-  const DEPOIS_DO_ANEXO = new Set(['swipe_campaign_link']);
+  const DEPOIS_DO_ANEXO = new Set(['swipe_campaign_link', 'moment_save', 'moment_ics', 'approval_share', 'approval_print']);
 
   it('os eventos do anexo C estão todos no mapa, sem repetição', () => {
     // A lista do anexo é o contrato: o texto do plano fala em "45 eventos", mas
