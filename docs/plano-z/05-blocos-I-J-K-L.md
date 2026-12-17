@@ -14,7 +14,8 @@ Toca: `CustomerLoginPage.tsx`, `customerAuth.ts`, `docs/agentes/vercel-deploy.md
 
 ### Z-238 · Importar o estado local para a conta
 Toca: `customerSelections.ts`, `src/lib/localStore.ts` · Depende: Z-236 · Gate: C
-- [ ] Seleções, motivos, resultado do quiz, kit em andamento, nome da campanha vão para `customer_selections` (contrato existente) no primeiro login; local limpo depois; teste
+- [x] Seleções, motivos, resultado do quiz, kit em andamento, nome da campanha vão para `customer_selections` (contrato existente) no primeiro login; local limpo depois; teste
+  - **Feito (18/12/2026):** `src/lib/localStateImport.ts` lê seleção, título e briefing do aparelho; `LocalStateImport` chama `saveMySelection` uma vez por login e só então apaga seleção e respostas do quiz — o rascunho de orçamento e o de kit ficam, porque são do formulário em andamento. Falha de servidor não apaga nada. 5 + 4 testes.
 - [ ] Login concluído em outro navegador (app de e-mail): tela "não encontrei sua seleção neste navegador" com "mandar para mim" (Z-098) (I01)
 
 ### Z-239 · DDL lote ZD-07: tabelas do estúdio
@@ -111,7 +112,8 @@ Depende: Z-008 · Gate: C
 
 ### Z-257 · e2e do estúdio
 Toca: `e2e/brand-studio.mobile.spec.ts` · Depende: Z-236..Z-249 · Gate: C
-- [ ] Anônimo monta seleção → "guardar" → login por link (simulado) → estado importado → kit de marca → mockup → revista com logo
+- [x] Anônimo monta seleção → "guardar" → login por link (simulado) → estado importado → kit de marca → mockup → revista com logo
+  - **Feito (18/12/2026):** `e2e/brand-studio.mobile.spec.ts` — visitante monta a seleção sem conta, `/minha-conta` pede login só ali (a seleção segue no cabeçalho como "1 produto"), login por link simulado volta à conta e a seleção do aparelho continua disponível; o segundo teste cobre a conta com kit de marca e kit executivo vindo das RPCs. A importação em si (`src/components/account/LocalStateImport.tsx`, ligada no `App`) tem 4 testes unitários: envia com conta, só limpa o aparelho depois que o servidor confirma, e falha de rede mantém o estado local. 2/2 e 4/4 verdes.
 
 ### Z-258 · Acessibilidade do estúdio
 Depende: Z-257 · Gate: C

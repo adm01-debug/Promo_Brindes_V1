@@ -14,6 +14,7 @@ import { reportChunkFailure } from './lib/chunkFailure';
 import { QuoteCartProvider } from './context/QuoteCartContext';
 import { CustomerAuthProvider } from './context/CustomerAuthContext';
 import { BrandKitProvider } from './context/BrandKitContext';
+import { LocalStateImport } from './components/account/LocalStateImport';
 import { redactAnalyticsUrl, redactSpeedInsightsUrl } from './lib/analytics';
 import { markSessionActivity, trackSessionStartOnce } from './lib/session';
 import { trackShareLandingOnce } from './lib/shareLanding';
@@ -188,6 +189,8 @@ export default function App() {
         <QuoteCartProvider>
           <CustomerAuthProvider>
             <BrandKitProvider>
+            {/* Z-238: estado montado sem conta vira dado da conta no primeiro login. */}
+            <LocalStateImport />
             <SessionStartTracker />
             <Analytics beforeSend={redactAnalyticsUrl} debug={false} />
             <SpeedInsights beforeSend={redactSpeedInsightsUrl} />
