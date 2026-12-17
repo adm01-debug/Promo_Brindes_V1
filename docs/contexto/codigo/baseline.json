@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "84780defbb3514350d2f75df7bc3bede7358dc4b",
+  "commit": "c7131cc878a58cbb1605da9b933c27ed60a6c3ca",
   "branch": "main",
-  "data_commit": "2026-12-17T05:43:24Z",
+  "data_commit": "2026-12-17T13:28:42Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "c7131cc",
+    "data": "2026-12-17",
+    "assunto": "fix: catalogo volta a consultar o projeto canonico (#704)"
+   },
    {
     "sha": "84780de",
     "data": "2026-12-17",
@@ -126,14 +131,9 @@
     "sha": "060b459",
     "data": "2026-12-15",
     "assunto": "feat(z255): secao vazia de revistas sugere o proximo passo (#676)"
-   },
-   {
-    "sha": "72064a7",
-    "data": "2026-12-15",
-    "assunto": "test(z093): adulterar o primeiro caractere da assinatura, nao o ultimo (#670)"
    }
   ],
-  "arquivos_mudados_7d": 617,
+  "arquivos_mudados_7d": 619,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
@@ -320,7 +320,7 @@
  "contagens": {
   "arquivos_total": 1594,
   "arquivos_codigo": 852,
-  "linhas_codigo": 122190,
+  "linhas_codigo": 122229,
   "rotas": 54,
   "rotas_http_backend": 21,
   "vistas_por_id": 0,
@@ -932,7 +932,7 @@
   },
   "src/lib": {
    "arquivos": 257,
-   "linhas": 24858
+   "linhas": 24897
   },
   "src/main.tsx": {
    "arquivos": 1,

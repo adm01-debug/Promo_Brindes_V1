@@ -1309,11 +1309,11 @@
   {
    "arquivo": "src/lib/catalogTransport.test.ts",
    "tipo": "unit",
-   "linhas": 34,
+   "linhas": 70,
    "testa": [
     "src/lib/catalogTransport.ts"
    ],
-   "casos": 4
+   "casos": 6
   },
   {
    "arquivo": "src/lib/chunkFailure.test.ts",

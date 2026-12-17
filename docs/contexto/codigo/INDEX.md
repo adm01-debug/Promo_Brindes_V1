@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `84780defbb3514350d2f75df7bc3bede7358dc4b` (2026-12-17T05:43:24Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c7131cc878a58cbb1605da9b933c27ed60a6c3ca` (2026-12-17T13:28:42Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1594 |
 | arquivos_codigo | 852 |
-| linhas_codigo | 122190 |
+| linhas_codigo | 122229 |
 | rotas | 54 |
 | rotas_http_backend | 21 |
 | vistas_por_id | 0 |
@@ -170,7 +170,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Integrações externas
 - SDKs: Supabase, Vercel Analytics, zod
-- hosts mais citados: wa.me, api.resend.com, cliente.sebraees.com.br, doufsxqlfjyuvxuezpln.supabase.co, www.un.org, br.pinterest.com, facebook.com, graph.facebook.com, instagram.com, promo-brindes-v1.vercel.app, promo-brindes.invalid, vercel.com, www.sitemaps.org, youtube.com
+- hosts mais citados: wa.me, api.resend.com, cliente.sebraees.com.br, www.un.org, br.pinterest.com, doufsxqlfjyuvxuezpln.supabase.co, facebook.com, graph.facebook.com, instagram.com, promo-brindes-v1.vercel.app, promo-brindes.invalid, vercel.com, www.sitemaps.org, youtube.com
 - webhooks recebidos: GET,POST /api/notification-events-whatsapp, POST /api/notification-events-resend
 - env de integração (só nomes): COMMERCIAL_TEAM_WEBHOOK_TOKEN, COMMERCIAL_TEAM_WEBHOOK_URL, CRON_SECRET, OPERATIONS_ALERT_WEBHOOK_TOKEN, OPERATIONS_ALERT_WEBHOOK_URL, PRESENT_TOKEN_SECRET, RESEND_API_KEY, RESEND_WEBHOOK_SECRET, SITE_SUPABASE_SECRET_KEY, VITE_CONTACT_WHATSAPP, WHATSAPP_ACCESS_TOKEN, WHATSAPP_APP_SECRET, WHATSAPP_GRAPH_API_VERSION, WHATSAPP_PHONE_NUMBER_ID, WHATSAPP_QUOTE_TEMPLATE, WHATSAPP_WEBHOOK_VERIFY_TOKEN
 
@@ -456,6 +456,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-17 `c7131cc` fix: catalogo volta a consultar o projeto canonico (#704)
 - 2026-12-17 `84780de` chore: auditoria de orfaos em src/ e varredura reproduzivel (#699)
 - 2026-12-17 `a9f5f9b` fix: selecao compartilhada aceita o mesmo id de produto que o briefing (#701)
 - 2026-12-17 `4338a30` fix: telas passam a consumir os modulos canonicos em vez de recopia-los (#700)
@@ -470,7 +471,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-15 `c2e5b2a` feat(z287): bloco "chegou esta semana" no feed (#690)
 - 2026-12-15 `920c2d2` feat(z245): "ver com minha marca" na página de produto (#689)
 - 2026-12-15 `2ec192e` feat(z249): data da última abertura da revista na lista de Minhas revistas (#684)
-- 2026-12-15 `8d3253f` feat(z220): bloco "quem atende você" na página de contato (#688)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

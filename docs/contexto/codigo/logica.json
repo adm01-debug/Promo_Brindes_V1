@@ -2811,13 +2811,13 @@
     "setActiveProductResource"
    ],
    "export_default": null,
-   "linhas": 102,
+   "linhas": 105,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "env": [
     "VITE_PRODUCT_CATALOG_RESOURCE",
-    "VITE_SITE_SUPABASE_URL"
+    "VITE_SUPABASE_URL"
    ],
    "externos": [],
    "zod_schemas": 0,

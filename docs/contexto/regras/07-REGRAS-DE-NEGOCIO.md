@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `84780defbb` · branch `main` · 2026-12-17 06:43 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c7131cc878` · branch `main` · 2026-12-17 13:29 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2078,7 +2078,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (4862 testes em 469 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4865 testes em 469 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2255,6 +2255,7 @@ _nenhum item encontrado_
 | `src/components/gesture/useSwipeCard.test.ts` | 8 | gesto da carta (Z-111) · direita salva, esquerda descarta e cima abre · soltar antes do limiar não decide nada · trava de eixo: abaixo de 10 px nada arrasta e o vertical para baixo não decide … |
 | `src/context/QuoteCartNotices.test.tsx` | 8 | avisos de desfazer com pausa e piso de 10 s (N-039) · fica pelo menos 10 s (antes eram 8) · não expira enquanto pausado e recomeça a contagem ao sair · aviso da limpeza total (N-129) … |
 | `src/lib/analyticsConsent.test.ts` | 8 | N-200: recusa de medição · reconhece Global Privacy Control · reconhece Do Not Track 1 e  · sem sinal do navegador não bloqueia … |
+| `src/lib/catalogTransport.test.ts` | 8 | catalogTransport (E-176) · expoe o timeout do catalogo em 12s · parseContentRange extrai o total e cai no fallback · repete uma vez quando o status e retentavel … |
 | `src/lib/customerAccount.test.ts` | 8 | contrato da Área do Cliente · traduz somente estados operacionais reais · explica o proximo passo de cada status da solicitacao (PF-29) · aceita retorno apenas para dentro da Área do Cliente … |
 | `src/lib/feedEditorial.test.ts` | 8 | pickIdeaProducts (Z-059) · traz no maximo tres pecas e nunca uma sem imagem · coloca na frente a peca que casa com o termo da ideia · sem termo correspondente mantem a curadoria ja carregada pelo feed … |
 | `src/lib/ideaLandings.test.ts` | 8 | curadoria das landings de ideias · dá a cada tema uma consulta própria, senão a landing vira o catálogo inteiro · resolve o termo de onboarding pelo grupo de sinônimos da intenção, sem exigir kit · contexto de origem no catálogo (N-056) … |
@@ -2352,7 +2353,6 @@ _nenhum item encontrado_
 | `src/lib/blurhash.test.ts` | 5 | blurhash · decodifica um hash conhecido em RGBA opaco do tamanho pedido · recusa hash vazio, curto ou fora do alfabeto base83 · ida e volta preserva a cor média … |
 | `src/lib/campaignResult.test.ts` | 5 | resultado do quiz (Z-090) · percorre todas as combinacoes com nome aprovado, 3 mecanicas e 6 SKUs distintos dos curados · sem respostas entrega o resultado neutro com seis curados variados (C12) · o nome digitado vale sobre o sugerido e cabe em 40 caracteres sem URL (C04) … |
 | `src/lib/catalogReturn.test.ts` | 5 | retorno à lista de origem (N-001/N-002/N-006) · aceita só listas internas conhecidas · o link carrega a origem e a ficha prefere a origem explícita à memória · não grava rota privada e cai em nada sem memória … |
-| `src/lib/catalogTransport.test.ts` | 5 | catalogTransport (E-176) · expoe o timeout do catalogo em 12s · parseContentRange extrai o total e cai no fallback · repete uma vez quando o status e retentavel … |
 | `src/lib/commercialBackoffice.suppression.test.ts` | 5 | consulta de supressão (cliente) · calcula o sha256 hex do e-mail normalizado como o banco (trim + lower) · envia só o hash à RPC e devolve o resultado validado · propaga o erro da RPC para o chamador tratar (42501 etc.) … |
 | `src/lib/commercialSla.test.ts` | 5 | idade do pedido na fila do back-office · não mostra nada fora dos estágios que esperam primeira resposta · conta horas úteis e escala o tom em 3 h e 4 h · pedido criado no fim de semana não nasce atrasado … |
 | `src/lib/experiments.test.ts` | 5 | N-199: experimentos determinísticos · a mesma pessoa cai sempre na mesma faixa · distribui identificadores diferentes nas duas faixas · desligado por padrão: nenhuma variante entra no evento … |

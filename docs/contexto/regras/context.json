@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "84780defbb3514350d2f75df7bc3bede7358dc4b",
+  "sha": "c7131cc878a58cbb1605da9b933c27ed60a6c3ca",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-17 06:43 UTC",
+  "generated_at": "2026-12-17 13:29 UTC",
   "files_total": 1408,
   "code_files": 1020,
-  "code_lines": 150814,
+  "code_lines": 150853,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "38cb92f3bf52c8d6",
+ "facts_hash": "3c59fd32145fadc3",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -12776,7 +12776,7 @@
   {
    "module": "src/lib",
    "files": 257,
-   "lines": 24858,
+   "lines": 24897,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, OverlayCloseVia, LoadSurface, LoadFailureReason",
@@ -13802,7 +13802,6 @@
     "src/lib/siteSupabaseConfig.ts"
    ],
    "VITE_SITE_SUPABASE_URL": [
-    "src/lib/catalogTransport.ts",
     "src/lib/siteSupabaseConfig.ts"
    ],
    "VITE_SUPABASE_PROJECT_ID": [
@@ -13820,6 +13819,7 @@
     "scripts/check-catalog-public-contract.mjs",
     "scripts/maintenance/maintenance.unit.mjs",
     "scripts/validate-product-content.mjs",
+    "src/lib/catalogTransport.ts",
     "tests/catalog-public-contract.node.mjs",
     "tests/validate-product-content-curados.node.mjs",
     "tests/validate-product-content.node.mjs"
@@ -31460,6 +31460,18 @@
    {
     "file": "src/lib/catalogTransport.test.ts",
     "name": "nao repete erro de cliente"
+   },
+   {
+    "file": "src/lib/catalogTransport.test.ts",
+    "name": "catalogTransport: host do catalogo"
+   },
+   {
+    "file": "src/lib/catalogTransport.test.ts",
+    "name": "consulta o projeto canonico mesmo com o projeto isolado configurado"
+   },
+   {
+    "file": "src/lib/catalogTransport.test.ts",
+    "name": "recua para o canonico quando a origem do catalogo nao esta configurada"
    },
    {
     "file": "src/lib/chunkFailure.test.ts",
@@ -62479,19 +62491,22 @@
   },
   "src/lib/catalogTransport.test.ts": {
    "path": "src/lib/catalogTransport.test.ts",
-   "lines": 34,
+   "lines": 70,
    "is_test": true,
    "tests": [
     "catalogTransport (E-176)",
     "expoe o timeout do catalogo em 12s",
     "parseContentRange extrai o total e cai no fallback",
     "repete uma vez quando o status e retentavel",
-    "nao repete erro de cliente"
+    "nao repete erro de cliente",
+    "catalogTransport: host do catalogo",
+    "consulta o projeto canonico mesmo com o projeto isolado configurado",
+    "recua para o canonico quando a origem do catalogo nao esta configurada"
    ]
   },
   "src/lib/catalogTransport.ts": {
    "path": "src/lib/catalogTransport.ts",
-   "lines": 102,
+   "lines": 105,
    "exports": [
     "let activeProductResource",
     "const setActiveProductResource",
@@ -62504,7 +62519,7 @@
    ],
    "env": [
     "VITE_PRODUCT_CATALOG_RESOURCE",
-    "VITE_SITE_SUPABASE_URL"
+    "VITE_SUPABASE_URL"
    ],
    "errors": [
     "Não foi possível consultar o catálogo.",
@@ -71948,10 +71963,20 @@
   }
  },
  "git": {
-  "sha": "84780defbb3514350d2f75df7bc3bede7358dc4b",
+  "sha": "c7131cc878a58cbb1605da9b933c27ed60a6c3ca",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "c7131cc",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix: catalogo volta a consultar o projeto canonico (#704)",
+    "files": [
+     "src/lib/catalogTransport.test.ts",
+     "src/lib/catalogTransport.ts"
+    ]
+   },
    {
     "sha": "84780de",
     "date": "2026-12-17",
@@ -72504,43 +72529,19 @@
      "src/lib/magazineItemTuning.test.ts",
      "src/lib/magazineItemTuning.ts"
     ]
-   },
-   {
-    "sha": "0c4bf53",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "feat(z243): marca da conta no contexto, na previa da revista e na capa (#657)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/execucao/PLANO_Z_PROGRESSO.md",
-     "docs/inventario-afirmacoes/INVENTARIO.md",
-     "docs/inventario-afirmacoes/afirmacoes.json",
-     "scripts/check-performance-budget.mjs",
-     "src/App.tsx",
-     "src/components/QuoteDrawer.tsx",
-     "src/components/account/MyMagazines.test.tsx",
-     "src/components/account/MyMagazines.tsx",
-     "src/components/magazine/MagazineModelPreview.tsx",
-     "src/components/magazine/MagazineSheet.tsx",
-     "src/context/BrandKitContext.test.tsx",
-     "src/context/BrandKitContext.tsx",
-     "src/context/brandKit.ts",
-     "src/lib/magazineFromSelection.ts",
-     "src/lib/pg4/magazine/types.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    24
-   ],
-   [
-    "scripts/check-performance-budget.mjs",
-    12
+    23
    ],
    [
     "docs/plano-z/04-blocos-G-H.md",
+    11
+   ],
+   [
+    "scripts/check-performance-budget.mjs",
     11
    ],
    [
@@ -72556,23 +72557,19 @@
     6
    ],
    [
-    "src/components/QuoteDrawer.tsx",
-    6
-   ],
-   [
     "src/pages/KitBuilderPage.tsx",
     5
    ],
    [
-    "src/components/account/MyMagazines.test.tsx",
+    "src/components/QuoteDrawer.tsx",
     5
+   ],
+   [
+    "src/components/account/MyMagazines.test.tsx",
+    4
    ],
    [
     "src/components/account/MyMagazines.tsx",
-    5
-   ],
-   [
-    "src/components/magazine/MagazineSheet.tsx",
     4
    ],
    [
@@ -72584,15 +72581,11 @@
     3
    ],
    [
-    "src/App.tsx",
-    3
-   ],
-   [
     "scripts/analytics-contract-baseline.json",
     3
    ],
    [
-    "docs/execucao/PLANO_Z_PROGRESSO.md",
+    "src/components/magazine/MagazineSheet.tsx",
     3
    ],
    [
@@ -72609,6 +72602,14 @@
    ],
    [
     ".gitleaksignore",
+    2
+   ],
+   [
+    ".env.example",
+    2
+   ],
+   [
+    "api/shared-selections.ts",
     2
    ]
   ]

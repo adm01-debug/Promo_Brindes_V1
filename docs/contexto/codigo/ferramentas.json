@@ -1483,6 +1483,7 @@
    "VITE_SITE_PREVIEW_PROJECT_REF",
    "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
    "VITE_SITE_SUPABASE_URL",
+   "VITE_SUPABASE_URL",
    "WHATSAPP_ACCESS_TOKEN",
    "WHATSAPP_APP_SECRET",
    "WHATSAPP_GRAPH_API_VERSION",
@@ -1576,15 +1577,15 @@
     "arquivos": 2
    },
    {
-    "host": "doufsxqlfjyuvxuezpln.supabase.co",
-    "arquivos": 2
-   },
-   {
     "host": "www.un.org",
     "arquivos": 2
    },
    {
     "host": "br.pinterest.com",
+    "arquivos": 1
+   },
+   {
+    "host": "doufsxqlfjyuvxuezpln.supabase.co",
     "arquivos": 1
    },
    {
