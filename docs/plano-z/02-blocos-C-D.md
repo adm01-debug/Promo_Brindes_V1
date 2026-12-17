@@ -274,7 +274,7 @@ exigiria mexer no baseline do contrato de analytics)
 
 ### Z-095 · Nome da pessoa em pontos escolhidos
 Origem: `localStore` · Toca: `QuoteDrawer.tsx`, `KitBuilderPage.tsx`, `QuotePage.tsx` · Depende: Z-058 · Gate: C, T
-- [ ] Nome aparece em no máximo 3 lugares (gaveta, kit completo, confirmação); nunca em título de página nem em e-mail automático; teste garante ausência fora da lista
+- [x] Nome aparece em no máximo 3 lugares (gaveta, kit completo, confirmação); nunca em título de página nem em e-mail automático; teste garante ausência fora da lista
   - Feito (17/12/2026): gaveta (`QuoteDrawer` → `Minha seleção, Ana`), kit completo (`KitBuilderPage` → "Sua vez, Ana: a gente monta junto.") e confirmação (`QuotePage` → "Falta só o envio do e-mail." + mensagem). A confirmação do servidor já usa o nome do contato (`quoteConfirmationTitle`). Testes em `KitBuilderPage.test.tsx` verificam a saudação e a ausência do nome no `<h1>`. O nome vem da conta quando logado (`journeyIdentityStore`, Z-250) e cai para o que o aparelho guardou.
 
 ### Z-096 · Quiz respeita o verificador de persuasão
