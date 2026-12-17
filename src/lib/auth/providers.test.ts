@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { availableOtpChannels, otpSenderFor, registerOtpSender, supabaseEmailOtp } from './providers';
+import { availableOtpChannels, otpSenderFor, supabaseEmailOtp } from './providers';
 
 afterEach(() => {
   vi.resetModules();
