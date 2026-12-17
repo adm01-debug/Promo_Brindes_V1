@@ -34,6 +34,8 @@ select ok(
   'índice de titular cobre a FK inclusive quando o status é spam'
 );
 
+-- Issue #703: a Area do Cliente reivindica o historico no login (CustomerAuthContext
+-- -> claimMyQuoteRequests), e a funcao so vincula orfaos do proprio e-mail verificado.
 select ok(pg_catalog.has_function_privilege('authenticated', 'public.claim_my_quote_requests()', 'execute'), 'authenticated pode reivindicar seu histórico');
 select ok(pg_catalog.has_function_privilege('authenticated', 'public.get_my_quote_requests(integer,integer,text,text)', 'execute'), 'authenticated pode listar seu histórico');
 select ok(pg_catalog.has_function_privilege('authenticated', 'public.get_my_quote_request(uuid)', 'execute'), 'authenticated pode abrir seu orçamento');
