@@ -8,7 +8,7 @@
  */
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { createIdeasHandler, IDEA_CLOSED_MESSAGE, IDEA_DAILY_LIMIT, ideaRequestSchema, type IdeaDeps } from '../../api/ideas.js';
+import { createIdeasHandler, IDEA_CLOSED_MESSAGE, IDEA_DAILY_LIMIT, IDEA_GLOBAL_DAILY_LIMIT, ideaRequestSchema, type IdeaDeps } from '../../api/ideas.js';
 import type { ApiRequest, ApiResponse } from '../../api/_lib/apiTypes.js';
 import { ApiError } from '../../api/_lib/apiError.js';
 import type { AiConfig } from '../../api/_lib/aiProvider.js';
@@ -182,6 +182,21 @@ describe('POST /api/ideas', () => {
     await handlerWith({ globalLimit: { check: async () => ({ allowed: false, remaining: 0 }) } })(request(BODY), response);
     expect(result.statusCode).toBe(429);
     expect(result.body).toMatchObject({ error: 'ideas_closed', message: IDEA_CLOSED_MESSAGE });
+  });
+
+  it('teto na faixa de 80% avisa o time e ainda responde', async () => {
+    const alertTeam = vi.fn(async () => true);
+    const { result, response } = responseDouble();
+    await handlerWith({ globalLimit: { check: async () => ({ allowed: true, remaining: 30 }) }, alertTeam })(request(BODY), response);
+    expect(result.statusCode).toBe(200);
+    expect(alertTeam).toHaveBeenCalledWith('ideas_global_budget_near_limit', { remaining: 30, limit: IDEA_GLOBAL_DAILY_LIMIT });
+  });
+
+  it('teto longe de 80% não incomoda o time', async () => {
+    const alertTeam = vi.fn(async () => true);
+    const { response } = responseDouble();
+    await handlerWith({ globalLimit: { check: async () => ({ allowed: true, remaining: 150 }) }, alertTeam })(request(BODY), response);
+    expect(alertTeam).not.toHaveBeenCalled();
   });
 
   it('catálogo sem produto para a faixa responde 404 honesto', async () => {

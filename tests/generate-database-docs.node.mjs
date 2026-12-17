@@ -13,8 +13,11 @@ import { fileURLToPath } from 'node:url';
 // documentos versionados quando o banco devolve as mesmas linhas.
 
 const REPO = fileURLToPath(new URL('..', import.meta.url));
-const DICTIONARY = fs.readFileSync(path.join(REPO, 'docs', 'DATABASE_DICTIONARY.md'), 'utf8');
-const SCHEMA = fs.readFileSync(path.join(REPO, 'docs', 'DATABASE_SCHEMA.md'), 'utf8');
+// A data do cabeçalho vem da migration mais recente e muda a cada branch que
+// acrescenta migration; o ida e volta compara o conteúdo, não a data.
+const semDataDoCabecalho = (texto) => texto.replace(/(migration mais recente \(\d{4}-\d{2}-\d{2}\))/, 'migration mais recente (DATA)');
+const DICTIONARY = semDataDoCabecalho(fs.readFileSync(path.join(REPO, 'docs', 'DATABASE_DICTIONARY.md'), 'utf8'));
+const SCHEMA = semDataDoCabecalho(fs.readFileSync(path.join(REPO, 'docs', 'DATABASE_SCHEMA.md'), 'utf8'));
 
 const FAKE_NPX = `#!/usr/bin/env node
 const fs = require('node:fs');
@@ -120,7 +123,7 @@ test('ida e volta: com as mesmas linhas do banco, o dicionário gerado é idênt
     const ws = workspace(t, { ...fixture, agentMode });
     const result = ws.run('generate-database-dictionary.mjs');
     assert.equal(result.status, 0, result.stderr);
-    assert.equal(ws.doc('DATABASE_DICTIONARY.md'), DICTIONARY);
+    assert.equal(semDataDoCabecalho(ws.doc('DATABASE_DICTIONARY.md')), DICTIONARY);
     assert.match(result.stdout, new RegExp(`^Escrito .*DATABASE_DICTIONARY\\.md \\(${fixture.tables.length} tabelas, ${fixture.functions.length} funções públicas\\)\\.\\n$`));
     const calls = ws.calls();
     assert.equal(calls.length, 3);
@@ -139,7 +142,7 @@ test('ida e volta: com as mesmas linhas do banco, o ERD gerado é idêntico ao v
   const ws = workspace(t, fixture);
   const result = ws.run('generate-database-schema-doc.mjs');
   assert.equal(result.status, 0, result.stderr);
-  assert.equal(ws.doc('DATABASE_SCHEMA.md'), SCHEMA);
+  assert.equal(semDataDoCabecalho(ws.doc('DATABASE_SCHEMA.md')), SCHEMA);
   assert.match(result.stdout, new RegExp(`\\(${fixture.tableNames.length} tabelas, ${fixture.foreignKeys.length} relações\\)\\.\\n$`));
 });
 

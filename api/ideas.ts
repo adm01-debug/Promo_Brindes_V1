@@ -35,6 +35,7 @@ import {
 import { techniquesForMaterial, type KnowledgeEntry } from '../shared/knowledge.js';
 import { readKnowledgeIndex } from './_lib/knowledgeIndex.js';
 import { IDEAS_CLOSED_MESSAGE } from '../shared/ideaResult.js';
+import { sendOperationalAlert } from './_lib/operationalAlerts.js';
 
 /** Z-275: mesmo texto do teto diário que a tela mostra quando a função recusa. */
 export const IDEA_CLOSED_MESSAGE = IDEAS_CLOSED_MESSAGE;
@@ -94,6 +95,8 @@ function offeredTechniques(candidates: readonly IdeaCandidate[], entries: readon
 }
 
 export interface IdeaDeps {
+  /** Alerta ao time; `false` só quando não há canal configurado (Preview, testes). */
+  alertTeam?: (event: 'ideas_global_budget_near_limit', details: Record<string, unknown>) => Promise<boolean>;
   /** Candidatos já filtrados; por padrão, lidos do catálogo público. */
   loadCandidates?: (input: IdeaRequest) => Promise<IdeaCandidate[]>;
   knowledge?: readonly KnowledgeEntry[];
@@ -190,7 +193,14 @@ export function createIdeasHandler(deps: IdeaDeps = {}) {
         const rate = await global.check('all');
         if (!rate.allowed) throw new ApiError(IDEA_CLOSED_MESSAGE, 429, 'ideas_closed');
         const alertFrom = Math.round(IDEA_GLOBAL_DAILY_LIMIT * ((100 - IDEA_GLOBAL_ALERT_PERCENT) / 100));
-        if (rate.remaining <= alertFrom) logServerWarning('ideas_global_budget_alert', { remaining: rate.remaining, limit: IDEA_GLOBAL_DAILY_LIMIT });
+        // Z-275: o time é avisado ao passar dos 80%, não só no log.
+        if (rate.remaining <= alertFrom) {
+          logServerWarning('ideas_global_budget_alert', { remaining: rate.remaining, limit: IDEA_GLOBAL_DAILY_LIMIT });
+          const alert = deps.alertTeam ?? sendOperationalAlert;
+          if (!(await alert('ideas_global_budget_near_limit', { remaining: rate.remaining, limit: IDEA_GLOBAL_DAILY_LIMIT }))) {
+            logServerInfo('ideas_global_budget_alert_undelivered', { reason: 'no_channel' });
+          }
+        }
       }
       const result = await runIdeas(parsed.data, deps);
       // Log sem o texto da pessoa: só faixas, contagem e o que o guard descartou.

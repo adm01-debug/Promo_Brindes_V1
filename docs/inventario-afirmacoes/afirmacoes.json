@@ -13,7 +13,7 @@
         },
         {
           "file": "src/components/QuoteDrawer.tsx",
-          "line": 570,
+          "line": 586,
           "snippet": "analisa sua seleção e prepara uma proposta"
         }
       ],
@@ -32,7 +32,7 @@
       "where": [
         {
           "file": "src/components/QuoteDrawer.tsx",
-          "line": 569,
+          "line": 585,
           "snippet": "Zero checkout. Zero compromisso."
         },
         {
@@ -61,7 +61,7 @@
       "where": [
         {
           "file": "src/pages/ProductPage.tsx",
-          "line": 217,
+          "line": 220,
           "snippet": "Você não paga nada pelo site."
         }
       ],
@@ -109,7 +109,7 @@
       "where": [
         {
           "file": "src/pages/ContactPage.tsx",
-          "line": 22,
+          "line": 28,
           "snippet": "time de especialistas"
         },
         {
@@ -214,7 +214,7 @@
         },
         {
           "file": "src/lib/commemorativeDates.ts",
-          "line": 104,
+          "line": 106,
           "snippet": "Materiais de menor impacto"
         }
       ],
