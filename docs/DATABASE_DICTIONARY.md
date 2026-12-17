@@ -567,7 +567,7 @@ Trilha do exercicio dos direitos do titular (LGPD art. 18) na Area do Cliente: a
 | `get_site_quote_request` | `p_request_id uuid` | Detalhe interno do orçamento para o back-office (F-03), com itens, eventos de ambas as audiências, propostas, ajustes, status permitidos pela state machine e trilha de auditoria. |
 | `get_site_shared_selection` | `p_token uuid, p_identifier_hash text` | — |
 | `get_site_shared_selection_logo` | `p_token uuid, p_identifier_hash text` | Z-194: devolve bucket e caminho do logo autorizado de um link, ou nulo quando nao ha consentimento ou o arquivo saiu da retencao. |
-| `increment_magazine_open` | `p_token text` | Contador de aberturas do link da revista: total (open_count), ultima abertura (last_open_at) e aberturas por dia em open_days (America/Sao_Paulo), para a linha de base de 7 dias. |
+| `increment_magazine_open` | `p_token text` | Incrementa open_count e grava last_open_at na revista via selection_token. So service_role/site_api (api/_lib/sharedSelections.ts); anon e authenticated nao chamam (issue #703). |
 | `list_my_brand_kits` | `` | Z-243: kits de marca do auth.uid(), do mais novo para o mais antigo. Devolve [] quando a conta ainda nao guardou nenhum. Exige e-mail confirmado. |
 | `list_my_briefing_assets` | `` | — |
 | `list_my_kits` | `p_include_archived boolean` | Z-248: kits do auth.uid(), do mais novo para o mais antigo, com itens, identidade, caixa e recado. Arquivados ficam fora por padrao. Exige e-mail confirmado. |
