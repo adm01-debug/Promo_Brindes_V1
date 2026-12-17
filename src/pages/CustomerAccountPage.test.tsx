@@ -19,6 +19,7 @@ vi.mock('../components/SavedSelections', () => ({ SavedSelections: () => null })
 vi.mock('../components/account/MyMagazines', () => ({ MyMagazines: () => null }));
 vi.mock('../components/account/MyKits', () => ({ MyKits: () => null }));
 vi.mock('../components/account/MockupGallery', () => ({ MockupGallery: () => null }));
+vi.mock('../components/account/CompanyCalendar', () => ({ CompanyCalendar: () => null }));
 vi.mock('../context/customerAuth', () => ({ useCustomerAuth: () => auth }));
 vi.mock('../lib/analytics', () => ({ trackFunnelEvent: mocks.track }));
 vi.mock('../lib/customerAccount', async (importOriginal) => ({

@@ -7,6 +7,7 @@ import { BrandKitCard } from '../components/brand/BrandKitCard';
 import { MyMagazines } from '../components/account/MyMagazines';
 import { MyKits } from '../components/account/MyKits';
 import { MockupGallery } from '../components/account/MockupGallery';
+import { CompanyCalendar } from '../components/account/CompanyCalendar';
 import { Seo } from '../components/Seo';
 import { useCustomerAuth } from '../context/customerAuth';
 import { correctMyData, customerAreaErrorMessage, customerStatusLabel, customerStatusOptions, customerStatusTone, deleteMyData, downloadMyData, fetchMyDataAccess, fetchMyQuoteRequests, normalizeCustomerHistoryPage, withdrawMyWhatsappConsent, type CustomerAccessReport, type CustomerQuotePage, type CustomerQuoteStatus } from '../lib/customerAccount';
@@ -117,6 +118,8 @@ function AccountContent() {
       {/* Z-248: as composições que a pessoa guardou no montador, para reabrir e compartilhar. */}
       <MyKits key={`kits:${auth.user?.id || ''}:${auth.identityEpoch}`} />
       <MockupGallery key={`mockups:${auth.user?.id || ''}:${auth.identityEpoch}`} />
+      {/* Z-252: as datas guardadas no calendario de campanhas saem como arquivo de agenda. */}
+      <CompanyCalendar key={`calendar:${auth.user?.id || ''}:${auth.identityEpoch}`} />
       <CustomerPrivacySection key={`privacy:${auth.user?.id || ''}:${auth.identityEpoch}`} />
       <CustomerDataSection key={`data:${auth.user?.id || ''}:${auth.identityEpoch}`} />
       {params.get('senha') === 'alterada' && (

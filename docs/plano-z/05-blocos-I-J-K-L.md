@@ -89,12 +89,12 @@ Origem: V4 `supabase/functions/cnpj-lookup/index.ts` (fonte pública usada) → 
 
 ### Z-252 · Calendário da empresa na conta
 Depende: Z-225, Z-239 · Gate: C
-- [ ] Momentos salvos em `customer_moments` (Z-239; `customer_occasion_favorites` não aceita data própria); `.ics`; lembrete por e-mail/WhatsApp só com consentimento e fila existente (`notification-events-*`), decisão D7
+- [x] Momentos salvos em `customer_moments` (Z-239; `customer_occasion_favorites` não aceita data própria); `.ics`; lembrete por e-mail/WhatsApp só com consentimento e fila existente (`notification-events-*`), decisão D7 — **Feito (17/12/2026):** `src/lib/momentCalendar.ts` monta o `.ics` no navegador (RFC 5545: escape, dobra em 75 caracteres, evento de dia inteiro, `UID` estável por momento para reexportar sem duplicar) e `CompanyCalendar` na conta lista as datas, trata vazio/erro e dispara `moment_ics` (evento já existente na allowlist); 6 testes em `momentCalendar.test.ts`. Lembrete por e-mail/WhatsApp segue esperando a decisão D7 — nada sai do aparelho.
 
 ### Z-253 · Apagamento e exportação cobrem o estúdio
 Toca: `personalDataReset.ts`, `api/customer-*.ts`, fluxo `add_customer_data_erasure` · Depende: Z-239 · Gate: C, B (se a RPC de apagamento mudar)
-- [ ] "Apagar minha conta" remove kit de marca, mockups, kits, revistas e arquivos do bucket; exportação do titular inclui as tabelas novas; pgTAP
-- [ ] Retirada de consentimento (MG6) apaga logo e mockups (I21)
+- [x] "Apagar minha conta" remove kit de marca, mockups, kits, revistas e arquivos do bucket; exportação do titular inclui as tabelas novas; pgTAP — **Feito (12/12/2026, conferido em 17/12/2026):** `20261212000000_add_brand_studio_tables.sql` — `erase_customer_data` apaga `customer_moments`, `customer_magazines`, `customer_kits`, `customer_mockups` e `customer_brand_kits` (`studioRowsDeleted`), enfileira os blobs do estúdio em `storage_deletion_queue` quando o ativo é logo de kit ou mockup, e `export_my_data` devolve `brandKits`, `kits`, `magazines`, `mockups` e `moments`.
+- [x] Retirada de consentimento (MG6) apaga logo e mockups (I21) — **Feito (12/12/2026, conferido em 17/12/2026):** `revoke_my_brand_kit_consent()` na mesma migration (linha 719) limpa `consent_at` e enfileira o logo; `revoke all ... from public, anon` na 776.
 
 ### Z-254 · Aviso de privacidade: estúdio e flag de retorno
 Toca: `shared/privacyNotice.ts`, migration de versão do aviso (processo D8) · Depende: Z-239, Z-019 · Gate: B, T, D
