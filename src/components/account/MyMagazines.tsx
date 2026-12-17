@@ -5,6 +5,7 @@ import { useCustomerAuth } from '../../context/customerAuth';
 import { trackFunnelEvent } from '../../lib/analytics';
 import { useBrandKit } from '../../context/brandKit';
 import { listMySelections, type SavedSelection } from '../../lib/customerSelections';
+import { magazineOpenDay, magazineRecentOpensLabel } from '../../lib/magazineOpenDays';
 import {
   MAGAZINE_LINK_ITEMS_MAX,
   MAGAZINE_MODELS,
@@ -30,6 +31,11 @@ import { brandingWithLogoConsent, canConsentLogo } from '../../lib/magazineLogo'
 import './my-magazines.css';
 
 const VAZIO: MagazineBranding = { marca: null, paleta: [], principal: null, secundaria: null };
+
+/** Z-203: aberturas dos últimos 7 dias; a janela é fechada uma vez por render. */
+function recentOpenLabel(revista: SavedMagazine): string {
+  return magazineRecentOpensLabel(revista.openDays, 7, magazineOpenDay());
+}
 
 function dateLabel(value: string): string {
   const date = new Date(value);
@@ -299,10 +305,10 @@ export function MyMagazines() {
       {!loading && user && magazines.length > 0 ? (
         <ul className="my-magazines__items">
           {magazines.map((revista) => (
-            <li key={revista.id} className={revista.archived ? 'is-archived' : undefined}>
+            <li key={revista.id} className={revista.archived ? 'is-archived' : undefined}>{(() => { const recentes = recentOpenLabel(revista); return (<>
               <div className="my-magazines__info">
                 <strong>{revista.nome}</strong>
-                <span>{magazineModel(revista.modelo).label} · {dateLabel(revista.createdAt)} · {revista.itemCount} produto(s) · {revista.openCount} abertura(s){revista.lastOpenAt ? ` · última abertura em ${dateLabel(revista.lastOpenAt)}` : ''}</span>
+                <span>{magazineModel(revista.modelo).label} · {dateLabel(revista.createdAt)} · {revista.itemCount} produto(s) · {revista.openCount} abertura(s){revista.lastOpenAt ? ` · última abertura em ${dateLabel(revista.lastOpenAt)}` : ''}{recentes ? ` · ${recentes}` : ''}</span>
                 {revista.hasLink ? <span className="my-magazines__link">Com link público</span> : <span className="my-magazines__link is-private">Só na conta</span>}
               </div>
               <div className="my-magazines__actions">
@@ -341,6 +347,7 @@ export function MyMagazines() {
                   </button>
                 )}
               </div>
+              </>); })()}
             </li>
           ))}
         </ul>

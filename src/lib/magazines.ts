@@ -47,6 +47,8 @@ export interface SavedMagazine {
   openCount: number;
   /** Z-249: instante da abertura mais recente do link; nulo enquanto ninguém abriu. */
   lastOpenAt: string | null;
+  /** Z-203: aberturas do link por dia (`YYYY-MM-DD`, America/Sao_Paulo). */
+  openDays: Record<string, number>;
   itemCount: number;
   hasLink: boolean;
   linkToken: string | null;
@@ -120,6 +122,17 @@ function brandingFrom(value: unknown): MagazineBranding {
   };
 }
 
+/** Z-203: só dias válidos e contagem inteira positiva; o resto é descartado. */
+function normalizeOpenDays(value: unknown): Record<string, number> {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return {};
+  const dias: Record<string, number> = {};
+  for (const [dia, total] of Object.entries(value as Record<string, unknown>)) {
+    const quantidade = Number(total);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(dia) && Number.isFinite(quantidade) && quantidade > 0) dias[dia] = Math.trunc(quantidade);
+  }
+  return dias;
+}
+
 function normalizeMagazine(value: unknown): SavedMagazine | null {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
   const item = value as Record<string, unknown>;
@@ -130,6 +143,7 @@ function normalizeMagazine(value: unknown): SavedMagazine | null {
     modelo: item.modelo,
     openCount: Number(item.openCount ?? 0) || 0,
     lastOpenAt: typeof item.lastOpenAt === 'string' && item.lastOpenAt ? item.lastOpenAt : null,
+    openDays: normalizeOpenDays(item.openDays),
     itemCount: Number(item.itemCount ?? 0) || 0,
     hasLink: item.hasLink === true,
     linkToken: typeof item.linkToken === 'string' && UUID.test(item.linkToken) ? item.linkToken : null,
