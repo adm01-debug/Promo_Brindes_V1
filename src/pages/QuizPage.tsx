@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, BookOpen, Check, Download, RotateCcw, Share2, Sparkles } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, Check, RotateCcw, Sparkles } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { publicPageMeta } from '../../shared/pageMeta';
@@ -18,10 +18,6 @@ import {
   type CampaignSelection,
 } from '../lib/campaignPresets';
 import { CAMPAIGN_NAME_LIMIT, campaignResult, cleanCampaignName } from '../lib/campaignResult';
-import { buildCampaignCard, campaignCardFileName } from '../lib/campaignShareCard';
-import { publicSiteOrigin } from '../lib/siteOrigin';
-import { withShareOrigin } from '../lib/shareLanding';
-import { campaignStoriesSocialImage } from '../../shared/socialImages';
 import { ideaPathFromCampaign } from '../lib/ideaCampaign';
 import { useCatalog } from '../lib/hooks';
 import { STORAGE_KEYS } from '../lib/storageKeys';
@@ -105,12 +101,6 @@ export default function QuizPage() {
   });
   const [openingMagazine, setOpeningMagazine] = useState(false);
   const [magazineStatus, setMagazineStatus] = useState('');
-  // Z-094: link do resultado (seleção persistente), cartão e aviso de cópia.
-  const [shareUrl, setShareUrl] = useState<string | null>(null);
-  const [sharing, setSharing] = useState(false);
-  const [savingCard, setSavingCard] = useState(false);
-  const [linkCopied, setLinkCopied] = useState(false);
-  const [shareStatus, setShareStatus] = useState('');
   const step = STEPS[state.step] ?? STEPS[0]!;
   const result = useMemo(() => campaignResult(state.selection, state.campaignName), [state.selection, state.campaignName]);
   const products = useCatalog(
@@ -182,117 +172,6 @@ export default function QuizPage() {
   function reset() {
     setResumed(false);
     update({ ...EMPTY_STATE });
-  }
-
-  // Z-094: o link do resultado e a mesma selecao persistente da revista; o
-  // cache evita criar link novo a cada clique.
-  async function ensureShareUrl(): Promise<string | null> {
-    if (shareUrl) return shareUrl;
-    const suggested = products.data.products;
-    if (!suggested.length) {
-      setShareStatus('Sem produtos para montar o link agora. Tente de novo em instantes.');
-      return null;
-    }
-    if (suggested.length > MAX_SHARED_SELECTION_ITEMS) {
-      setShareStatus(`O link aceita até ${MAX_SHARED_SELECTION_ITEMS} itens.`);
-      return null;
-    }
-    try {
-      const persistent = await createPersistentSharedSelection(previewItemsFromProducts(suggested));
-      setShareUrl(persistent.url);
-      return persistent.url;
-    } catch {
-      setShareStatus('Não foi possível gerar o link agora. Tente de novo.');
-      return null;
-    }
-  }
-
-  async function shareResult() {
-    if (sharing) return;
-    setSharing(true);
-    setShareStatus('Preparando o link.');
-    try {
-      const url = await ensureShareUrl();
-      if (!url) return;
-      const tracked = withShareOrigin(url, 'quiz');
-      const title = result.name;
-      const text = `Montei "${title}" no quiz da Promo Brindes. Dá uma olhada:`;
-      if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
-        try {
-          await navigator.share({ title, text, url: tracked });
-          trackFunnelEvent('quiz_share', { mode: 'native' });
-          setShareStatus('Link enviado.');
-          return;
-        } catch (error) {
-          // Cancelou: nada aconteceu, e o link já existe para copiar depois.
-          if ((error as { name?: string }).name === 'AbortError') {
-            setShareStatus('');
-            return;
-          }
-        }
-      }
-      await navigator.clipboard.writeText(tracked);
-      trackFunnelEvent('quiz_share', { mode: 'copy' });
-      setLinkCopied(true);
-      setShareStatus('Link copiado — cole no WhatsApp ou no e-mail do time.');
-    } catch {
-      setShareStatus('Não consegui copiar. O link pode ser aberto pelo botão ao lado.');
-    } finally {
-      setSharing(false);
-    }
-  }
-
-  // Z-094: cartao do resultado em 1080x1920 (story), sem preco (D16).
-  async function downloadCard() {
-    if (savingCard) return;
-    setSavingCard(true);
-    setShareStatus('Preparando o cartão.');
-    try {
-      const url = shareUrl;
-      const blob = await buildCampaignCard({
-        name: result.name,
-        chips: [
-          result.momentLabel,
-          result.audienceLabel,
-          result.scaleLabel ? `${result.scaleLabel} pessoas` : undefined,
-          result.moodLabel,
-          state.deadline ? `Data: ${formatDate(state.deadline)}` : '',
-        ],
-        mechanics: [...result.mechanics],
-        url,
-        siteOrigin: publicSiteOrigin(),
-      }, 'story');
-      const href = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = href;
-      link.download = campaignCardFileName(result.name, 'story');
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      URL.revokeObjectURL(href);
-      setShareStatus('Cartão salvo — pronto para o story.');
-    } catch {
-      // Z-092: sem canvas (WebView antigo, memoria curta) abre a capa vertical
-      // publicada em vez de deixar a pessoa sem cartao.
-      setShareStatus('Abrindo a capa em tamanho de story.');
-      window.open(campaignStoriesSocialImage, '_blank', 'noopener');
-    } finally {
-      setSavingCard(false);
-    }
-  }
-
-  // Z-094: copiar o link que o aparelho nao conseguiu abrir no menu nativo.
-  async function copyResultLink() {
-    const url = await ensureShareUrl();
-    if (!url) return;
-    try {
-      await navigator.clipboard.writeText(withShareOrigin(url, 'quiz'));
-      trackFunnelEvent('quiz_share', { mode: 'copy' });
-      setLinkCopied(true);
-      setShareStatus('Link copiado — cole no WhatsApp ou no e-mail do time.');
-    } catch {
-      setShareStatus('Não consegui copiar. O link está no botão "Abrir o link do resultado".');
-    }
   }
 
   // Z-195: o resultado do quiz também é uma seleção — a revista mostra os seis
@@ -378,56 +257,28 @@ export default function QuizPage() {
                 <BookOpen aria-hidden /> {openingMagazine ? 'Preparando a revista…' : 'Ver como revista'}
               </button>
             )}
-            {/* Z-094: o cartão sai sempre; o link depende da seleção persistente. */}
-            <button
-              type="button"
-              className="quiz-actions__secondary"
-              onClick={() => void downloadCard()}
-              disabled={savingCard}
-            >
-              <Download aria-hidden /> {savingCard ? 'Gerando o cartão…' : 'Baixar cartão'}
-            </button>
-            {persistentSharedSelectionsEnabled && products.data.products.length > 0 && (
-              <>
-                <button
-                  type="button"
-                  className="quiz-actions__secondary"
-                  onClick={() => void shareResult()}
-                  disabled={sharing}
-                >
-                  <Share2 aria-hidden /> {sharing ? 'Preparando o link…' : 'Mandar para o time'}
-                </button>
-                <button type="button" className="quiz-actions__secondary" onClick={() => void copyResultLink()}>
-                  {linkCopied ? 'Link copiado' : 'Copiar link'}
-                </button>
-              </>
-            )}
-            {shareUrl && (
-              <a className="quiz-actions__secondary" href={shareUrl} target="_blank" rel="noreferrer">
-                Abrir o link do resultado
-              </a>
-            )}
+            {/* Z-094 + #707: cartão e compartilhamento vivem só no `ShareResult`
+                (o mesmo bloco do Modo escolha) para não duplicar os botões e o
+                anuncio de cópia na mesma tela. */}
+            <ShareResult
+              name={state.campaignName}
+              suggestedName={result.suggestedName}
+              labels={[
+                result.momentLabel,
+                result.audienceLabel,
+                result.scaleLabel && `${result.scaleLabel} pessoas`,
+                result.moodLabel,
+                state.deadline && formatDate(state.deadline),
+              ].filter((label): label is string => Boolean(label))}
+              skus={result.skus}
+              deadline={state.deadline}
+              onNameChange={(value) => update({ campaignName: cleanCampaignName(value) })}
+            />
             <button type="button" className="quiz-actions__link" onClick={reset}>
               <RotateCcw aria-hidden /> Refazer o quiz
             </button>
             <span className="sr-only" role="status" aria-live="polite">{magazineStatus}</span>
-            <span className="sr-only" role="status" aria-live="polite">{shareStatus}</span>
           </div>
-
-          <ShareResult
-            name={state.campaignName}
-            suggestedName={result.suggestedName}
-            labels={[
-              result.momentLabel,
-              result.audienceLabel,
-              result.scaleLabel && `${result.scaleLabel} pessoas`,
-              result.moodLabel,
-              state.deadline && formatDate(state.deadline),
-            ].filter((label): label is string => Boolean(label))}
-            skus={result.skus}
-            deadline={state.deadline}
-            onNameChange={(value) => update({ campaignName: cleanCampaignName(value) })}
-          />
 
           <section className="quiz-products" aria-labelledby="quiz-products-title">
             <h2 id="quiz-products-title">Seis produtos que combinam</h2>
