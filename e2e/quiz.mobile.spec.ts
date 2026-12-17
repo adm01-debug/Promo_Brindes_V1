@@ -72,19 +72,30 @@ test.describe('quiz de campanha no celular (Z-091)', () => {
       contentType: 'application/json',
       body: JSON.stringify({ token: '11111111-2222-4333-8444-555555555555', managementToken: '66666666-7777-4888-8999-aaaaaaaaaaaa', expiresAt: '2027-01-31T00:00:00.000Z' }),
     }));
+    // Z-094: o link do resultado sai por /api/campaign-token, que o dev server
+    // do e2e nao serve; o mock devolve o mesmo formato da rota de producao.
+    await page.route('**/api/campaign-token', (route) => route.fulfill({
+      contentType: 'application/json',
+      body: JSON.stringify({ token: 'tok-e2e-120' }),
+    }));
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
 
     await page.goto('/quiz');
     for (let passo = 0; passo < 5; passo += 1) await page.getByRole('button', { name: 'Pular esta pergunta' }).click();
     await page.getByRole('button', { name: /Ver o resultado/ }).click();
 
+    // Z-094: o cartao sai mesmo antes do link existir e nao depende da selecao.
+    await expect(page.getByRole('button', { name: 'Baixar cartão' })).toBeVisible();
     await page.getByRole('button', { name: 'Copiar link' }).click();
-    await expect(page.getByRole('button', { name: 'Link copiado' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Abrir o link do resultado' }))
-      .toHaveAttribute('href', /\/selecoes\/compartilhada\?s=11111111-2222-4333-8444-555555555555/);
+    // A confirmacao vem depois do token e da area de transferencia; o `poll`
+    // espera o botao virar "Link copiado" sem depender do ciclo de rede.
+    await expect.poll(() => page.getByRole('button', { name: 'Link copiado' }).count()).toBe(1);
+    // O rotulo acessivel do link e "Abrir o link"; o token do mock vai para a URL assinada.
+    await expect(page.getByRole('link', { name: 'Abrir o link' }))
+      .toHaveAttribute('href', /\/campanha\/tok-e2e-120/);
     // O que foi para a área de transferência leva a origem do quiz (compartilhamento medido).
     const copiado = await page.evaluate(() => navigator.clipboard.readText());
-    expect(copiado).toContain('selecoes/compartilhada?s=11111111-2222-4333-8444-555555555555');
+    expect(copiado).toContain('campanha/tok-e2e-120');
     expect(copiado).toContain('o=quiz');
   });
 });

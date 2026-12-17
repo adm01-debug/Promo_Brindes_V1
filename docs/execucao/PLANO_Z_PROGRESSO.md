@@ -319,7 +319,7 @@ Formato: `Z-NNN | estado | PR | SHA | evidência`. Estado inicial de todas as
 | Z-292 | Ligar `VITE_TRENDS_FEED` e relatório do bloco K | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-293 | Comparação com a linha de base (30 dias com tudo ligado) | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-294 | Remover gravação de sessão | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
-| Z-295 | Auditoria de acessibilidade completa | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-295 | Auditoria de acessibilidade completa | entregue | — | — | `e2e/rotas-novas-a11y.spec.ts` (tendencias, aprovacao, presente, catalogo com comparacao, revista, duelo; desktop + mobile) |
 | Z-296 | Auditoria de desempenho | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-297 | Auditoria de GEO e SEO | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-298 | Auditoria de persuasão e LGPD | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |

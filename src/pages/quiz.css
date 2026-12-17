@@ -111,6 +111,12 @@ button.quiz-actions__secondary { gap: .35rem; background: none; font: inherit; c
   border: 1px solid var(--color-border); border-radius: .75rem; background: var(--color-surface);
 }
 .quiz-share__actions { display: grid; gap: .6rem; margin-top: .3rem; }
+.quiz-share__card {
+  min-height: 2.9rem; display: inline-flex; align-items: center; justify-content: center; gap: .35rem;
+  border: 1px solid var(--color-border); border-radius: 999px; background: none;
+  font: inherit; color: inherit; cursor: pointer;
+}
+.quiz-share__card:disabled { cursor: progress; opacity: .7; }
 .quiz-share__error { margin: 0; font-size: .8125rem; }
 
 .quiz-products__hint { margin: 0 0 1rem; font-size: .875rem; opacity: .75; }

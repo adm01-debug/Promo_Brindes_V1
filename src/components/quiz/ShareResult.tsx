@@ -1,10 +1,12 @@
-import { BookOpen, Share2 } from 'lucide-react';
+import { BookOpen, Download, Share2 } from 'lucide-react';
 import { useCallback, useRef, useState } from 'react';
 import { useBrandKit } from '../../context/brandKit';
 import { trackFunnelEvent } from '../../lib/analytics';
 import { CAMPAIGN_NAME_LIMIT, cleanCampaignName } from '../../lib/campaignResult';
 import { withShareOrigin } from '../../lib/shareLanding';
+import { buildCampaignCard, campaignCardFileName } from '../../lib/campaignShareCard';
 import { publicSiteOrigin } from '../../lib/siteOrigin';
+import { campaignStoriesSocialImage } from '../../../shared/socialImages';
 
 /**
  * Z-094 (parte 2): o resultado do quiz tambem vai para o time.
@@ -34,6 +36,7 @@ export function ShareResult({ name, suggestedName, labels, skus, deadline, onNam
   const [url, setUrl] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [announcement, setAnnouncement] = useState('');
+  const [savingCard, setSavingCard] = useState(false);
   const cachedUrl = useRef<string | null>(null);
 
   const displayName = cleanCampaignName(name) || suggestedName;
@@ -86,6 +89,38 @@ export function ShareResult({ name, suggestedName, labels, skus, deadline, onNam
     }
   }, [requestLink]);
 
+  // Z-094: cartao do resultado em 1080x1920 (story), sem preco (D16).
+  const downloadCard = useCallback(async () => {
+    if (savingCard) return;
+    setSavingCard(true);
+    setAnnouncement('Preparando o cartão.');
+    try {
+      const blob = await buildCampaignCard({
+        name: displayName,
+        chips: labels,
+        mechanics: [],
+        url,
+        siteOrigin: publicSiteOrigin(),
+      }, 'story');
+      const href = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = href;
+      link.download = campaignCardFileName(displayName, 'story');
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(href);
+      setAnnouncement('Cartão salvo — pronto para o story.');
+    } catch {
+      // Z-092: sem canvas (WebView antigo, memoria curta) abre a capa vertical
+      // publicada em vez de deixar a pessoa sem cartao.
+      setAnnouncement('Abrindo a capa em tamanho de story.');
+      window.open(campaignStoriesSocialImage, '_blank', 'noopener');
+    } finally {
+      setSavingCard(false);
+    }
+  }, [displayName, labels, savingCard, url]);
+
   const shareResult = useCallback(async () => {
     const url = await requestLink();
     if (!url) {
@@ -135,6 +170,11 @@ export function ShareResult({ name, suggestedName, labels, skus, deadline, onNam
         aria-describedby="quiz-share-help"
       />
       <div className="quiz-share__actions">
+        {/* Z-094: o cartão sai sempre, mesmo sem seleção persistente; sem canvas
+            (WebView antigo) abre a capa publicada em vez de deixar sem cartão. */}
+        <button type="button" className="quiz-share__card" onClick={() => { void downloadCard(); }} disabled={savingCard}>
+          <Download size={16} aria-hidden /> {savingCard ? 'Gerando o cartão…' : 'Baixar cartão'}
+        </button>
         <button type="button" className="quiz-actions__primary" onClick={() => { void shareResult(); }} disabled={status === 'busy'}>
           <Share2 size={16} aria-hidden /> {status === 'busy' ? 'Preparando o link…' : 'Mandar para o time'}
         </button>

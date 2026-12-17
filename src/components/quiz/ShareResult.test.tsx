@@ -93,6 +93,18 @@ describe('Z-094: compartilhar o resultado do quiz', () => {
     expect(screen.queryByRole('link', { name: /Abrir o link/ })).not.toBeInTheDocument();
   });
 
+  it('sem canvas o cartao abre a capa publicada em vez de ficar sem nada', async () => {
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
+    const open = vi.spyOn(window, 'open').mockImplementation(() => null);
+    renderShare();
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: /Baixar cartão/ }));
+    });
+    expect(open).toHaveBeenCalledWith('/images/og/campanha-stories.png', '_blank', 'noopener');
+    expect(screen.getByRole('status')).toHaveTextContent(/Abrindo a capa/);
+    open.mockRestore();
+  });
+
   it('falha do servidor mostra recado sem esconder o resultado', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status: 500, json: async () => ({}) }));
     renderShare();
