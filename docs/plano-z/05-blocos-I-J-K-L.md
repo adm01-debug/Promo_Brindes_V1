@@ -81,6 +81,7 @@ Toca: `src/components/account/MyMagazines.tsx`, `api/customer-magazines.ts` · D
 ### Z-250 · Identidade de quem está logado no feed e no quiz
 Depende: Z-058, Z-243 · Gate: C
 - [ ] Item "pergunta" pula nome/empresa quando a conta já tem; nome nos 3 pontos de Z-095 vem da conta
+  - Feito (17/12/2026): `src/lib/journeyIdentityStore.ts` lê o perfil da conta (`get_my_data_access`) uma vez por aba, guarda em `sessionStorage` e o perfil tem precedência sobre o aparelho; falha de rede cai para o aparelho. `QuestionFeedItem` só mostra nome/empresa quando falta, e `QuoteDrawer`/`KitBuilderPage` usam o primeiro nome da conta.
 
 ### Z-251 · CNPJ preenche empresa e setor
 Origem: V4 `supabase/functions/cnpj-lookup/index.ts` (fonte pública usada) → `api/cnpj.ts` com limite de uso · Toca: `api/cnpj.ts`, `QuotePage.tsx`, `SaveToAccountPrompt.tsx` · Depende: Z-029, Z-239 (rate limit) · Gate: C, S

@@ -17,6 +17,7 @@ import { InternalBreadcrumbs } from '../components/InternalBreadcrumbs';
 import { BackLink } from '../components/BackLink';
 import { randomUuid } from '../lib/browserCompat';
 import { navLabelFor } from '../lib/navigation';
+import { loadKnownIdentity } from '../lib/journeyIdentityStore';
 import { kitDraftFromState, loadKitDraft, saveKitDraft } from '../lib/kitDraft';
 import { readMagazineModel } from '../lib/magazineModelPreference';
 import { createPersistentSharedSelection, MAX_SHARED_SELECTION_ITEMS } from '../lib/sharedSelection';
@@ -37,6 +38,15 @@ export default function KitBuilderPage() {
   const cart = useQuoteCart();
   const navigate = useNavigate();
   const { user } = useCustomerAuth();
+  // Z-095: o kit completo chama pelo primeiro nome (um dos três pontos).
+  const [primeiroNome, setPrimeiroNome] = useState('');
+  useEffect(() => {
+    let vivo = true;
+    void loadKnownIdentity({ signedIn: Boolean(user) }).then((conhecida) => {
+      if (vivo) setPrimeiroNome(conhecida.name?.split(' ')[0] ?? '');
+    });
+    return () => { vivo = false; };
+  }, [user]);
   // Z-059: o item "kit" do feed chega com `?modelo=`; o rascunho da sessão
   // manda mais, porque trocar a estrutura apagaria o que já foi escolhido.
   const [searchParams] = useSearchParams();
@@ -453,7 +463,8 @@ export default function KitBuilderPage() {
     <>
       <Seo title={publicPageMeta.montarKit.title} description={publicPageMeta.montarKit.description} path="/montar-kit" />
       <div className="container"><InternalBreadcrumbs steps={[{ label: "Catálogo", to: "/catalogo" }, { label: "Montar kit" }]} /></div>
-      <header className="kit-builder-hero"><div className="container">{/* N-023 */}<BackLink to="/catalogo?origem=home" label="Voltar ao catálogo" /><span className="section-kicker">{navLabelFor('/montar-kit')} · mix &amp; match</span><h1>Monte um kit que<br /><em>faça sentido.</em></h1><p>Escolha a estrutura, substitua cada componente e veja a conta completa antes de pedir uma proposta. Sem preço ou estoque fictício.</p></div></header>
+      <header className="kit-builder-hero"><div className="container">{/* N-023 */}<BackLink to="/catalogo?origem=home" label="Voltar ao catálogo" /><span className="section-kicker">{navLabelFor('/montar-kit')} · mix &amp; match</span><h1>Monte um kit que<br /><em>faça sentido.</em></h1>
+        {primeiroNome ? <p className="kit-builder-hero__saudacao" role="status">Sua vez, {primeiroNome}: a gente monta junto.</p> : null}<p>Escolha a estrutura, substitua cada componente e veja a conta completa antes de pedir uma proposta. Sem preço ou estoque fictício.</p></div></header>
       <div className="container kit-builder">
         <section className="kit-builder__config" aria-labelledby="kit-config-title">
           <div className="section-heading"><span className="section-kicker"><Check aria-hidden="true" size={13} /> 01 · Estrutura <small className="kit-step-state">{template.name}</small></span><h2 id="kit-config-title">Comece pelo tamanho da experiência.</h2></div>
