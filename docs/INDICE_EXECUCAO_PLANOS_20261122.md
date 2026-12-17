@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-17 07:23 UTC · HEAD em `cc10a75a` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-17 07:53 UTC · HEAD em `0d1eeffc` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -14,8 +14,8 @@ anexos 11 e 12 da auditoria de 20/11 congelaram um placar de 29/11.
 |---|---:|---:|---:|
 | Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 190 | 0 |
 | Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 200 | 0 |
-| Plano Z — `docs/plano-z/` | 300 | 165 | 135 |
-| **Total** | **690** | **555** | **135** |
+| Plano Z — `docs/plano-z/` | 300 | 166 | 134 |
+| **Total** | **690** | **556** | **134** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -505,7 +505,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-118` | Eventos do swipe | `src/lib/analytics.test.ts:249`<br>`src/lib/analytics.ts:51`<br>`src/pages/SwipePage.tsx:192` |
 | `Z-119` | Acessibilidade e movimento reduzido no swipe | `e2e/swipe-a11y.mobile.spec.ts:5`<br>`src/components/swipe/SwipeCard.tsx:19`<br>`src/pages/SwipePage.tsx:251` |
 | `Z-120` | e2e do swipe | `e2e/swipe.mobile.spec.ts:4` |
-| `Z-121` | Índice de uso: regra com fonte | `scripts/check-performance-budget.mjs:104`<br>`src/lib/duel.ts:6`<br>`src/lib/usageIndex.test.ts:4` |
+| `Z-121` | Índice de uso: regra com fonte | `scripts/check-performance-budget.mjs:104`<br>`scripts/generate-social-video.mjs:167`<br>`scripts/generate-social-video.mjs:174` |
 | `Z-122` | Índice de uso na seleção | `scripts/check-performance-budget.mjs:104`<br>`src/components/QuoteDrawer.tsx:112`<br>`src/components/QuoteDrawer.uso.test.tsx:45` |
 | `Z-123` | Índice de uso na página de produto | `scripts/check-performance-budget.mjs:104`<br>`src/pages/ProductPage.tsx:132`<br>`src/pages/ProductPage.tsx:146` |
 | `Z-127` | Duelo de brindes: lógica | `e2e/smoke.spec.ts:1571`<br>`scripts/check-performance-budget.mjs:566`<br>`scripts/check-performance-budget.mjs:570` |
@@ -589,9 +589,10 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-275` | Custo e teto | `api/_lib/aiProvider.ts:56`<br>`api/ideas.ts:10`<br>`api/ideas.ts:40` |
 | `Z-277` | e2e e testes adversários | `e2e/ideas.mobile.spec.ts:4`<br>`tests/api/ideas.adversarial.test.ts:2` |
 | `Z-281` | Esquema e verificador dos cartões de tendência | `scripts/check-performance-budget.mjs:570`<br>`scripts/check-performance-budget.mjs:751`<br>`scripts/validate-product-content.mjs:231` |
-| `Z-282` | Lote inicial: 12 cartões | `scripts/check-performance-budget.mjs:114`<br>`scripts/generate-social-video.mjs:47` |
+| `Z-282` | Lote inicial: 12 cartões | `scripts/check-performance-budget.mjs:114`<br>`scripts/generate-social-video.mjs:50`<br>`scripts/generate-social-video.mjs:240` |
 | `Z-283` | Item tendência no feed e página `/tendencias` | `scripts/check-performance-budget.mjs:77`<br>`scripts/check-performance-budget.mjs:83`<br>`shared/pageMeta.ts:49` |
 | `Z-285` | Exportar cartão como vídeo vertical para Reels/TikTok | `scripts/generate-social-cards.mjs:21`<br>`scripts/generate-social-video.mjs:1` |
+| `Z-286` | Série "esse brinde vai pra gaveta?" | `scripts/generate-social-video.mjs:163`<br>`scripts/generate-social-video.mjs:277` |
 | `Z-287` | Novidades: "chegou esta semana" | `scripts/check-performance-budget.mjs:168`<br>`src/components/feed/feedItems.ts:62`<br>`src/components/feed/renderers/NoveltyFeedItem.tsx:7` |
 | `Z-288` | Prova social agregada: pedido de view (ZD-09) | `api/_lib/siteDatabase.ts:262`<br>`api/sector-demand.ts:4`<br>`site-supabase/supabase/migrations/20261217120000_add_v_site_demand_by_sector.sql:1` |
 | `Z-289` | "Empresas do seu setor pedem…" | `api/_lib/siteDatabase.ts:262`<br>`api/sector-demand.ts:2`<br>`site-supabase/supabase/migrations/20261217120000_add_v_site_demand_by_sector.sql:44` |

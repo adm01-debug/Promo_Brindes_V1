@@ -264,7 +264,16 @@ Origem: `scripts/generate-social-cards.mjs` (já gera imagens sociais) · Toca: 
 
 ### Z-286 · Série "esse brinde vai pra gaveta?"
 Toca: `docs/conteudo/SERIE_GAVETA.md`, `scripts/generate-social-video.mjs` (modo "índice") · Depende: Z-121, Z-285 · Gate: T
-- [ ] Roteiro de 15 s por produto com índice de uso e fonte; 10 vídeos do lote 1
+- [x] Roteiro de 15 s por produto com índice de uso e fonte; 10 vídeos do lote 1
+
+> **Entrega**: `npm run assets:social-video -- serie` gera as 10 peças em
+> `public/videos/social/serie/` (medido no Chromium: 15,061 s, 1080×1920). O
+> índice de cada peça sai de `src/lib/usageIndex.ts` sobre a ficha do SKU — não
+> há número digitado no roteiro. As dez fichas `content/produtos/<SKU>.json`
+> nasceram nesta entrega com a vida do brinde que a peça permite (`content:check`
+> aprova 10 produtos), porque antes nenhuma existia. Lote em
+> `docs/conteudo/SERIE_GAVETA_LOTE_1.json`; regra, estrutura dos 15 s e legenda
+> de publicação em `docs/conteudo/SERIE_GAVETA.md`.
 
 ### Z-287 · Novidades: "chegou esta semana"
 Origem: V4 `src/components/novelties/*` (ideia), `created_at` da view (D16: `updated_at` ainda pendente) · Toca: `src/lib/novelties.ts`, badge em `productBadges.ts` · Depende: D16 · Gate: C

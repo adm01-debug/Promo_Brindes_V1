@@ -19,6 +19,8 @@ import { mkdir, readFile, stat, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
+import { resolveCatalogApiKey, resolveCatalogBaseUrl, PUBLIC_PRODUCT_RESOURCE } from '../shared/catalogAccess.ts';
+import { usageIndex } from '../src/lib/usageIndex.ts';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const outDir = join(root, 'public', 'videos', 'social');
@@ -47,7 +49,7 @@ function escapeHtml(value) {
  * quebrando em mais linhas, barra de progresso no rodape (da ao dedo uma razao
  * para ficar ate o fim) e a mesma paleta aprovada — nenhuma cor nova (Z-282).
  */
-export function videoHtml(card, fonts) {
+export function videoHtml(card, fonts, seconds = VIDEO_SECONDS) {
   const { background, accent, ink } = card.palette;
   return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8" /><style>
 @font-face { font-family: 'Space Grotesk'; font-weight: 700; src: ${fonts.display}; }
@@ -61,8 +63,8 @@ body { width: ${VIDEO_WIDTH}px; height: ${VIDEO_HEIGHT}px; overflow: hidden; pos
   font-family: 'Inter', system-ui, sans-serif; }
 .blob { position: absolute; border-radius: 50%; background: ${accent}; opacity: 0.18;
   transform: translate3d(0, 0, 0); }
-.blob-a { width: 760px; height: 760px; top: -300px; right: -220px; animation: drift-a ${VIDEO_SECONDS}s ease-in-out infinite alternate; }
-.blob-b { width: 520px; height: 520px; bottom: -180px; left: -140px; opacity: 0.12; animation: drift-b ${VIDEO_SECONDS}s ease-in-out infinite alternate; }
+.blob-a { width: 760px; height: 760px; top: -300px; right: -220px; animation: drift-a ${seconds}s ease-in-out infinite alternate; }
+.blob-b { width: 520px; height: 520px; bottom: -180px; left: -140px; opacity: 0.12; animation: drift-b ${seconds}s ease-in-out infinite alternate; }
 @keyframes drift-a { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-90px, 120px, 0); } }
 @keyframes drift-b { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(80px, -110px, 0); } }
 .top { display: flex; flex-direction: column; gap: 34px; position: relative; animation: rise 0.9s ease-out both; }
@@ -78,7 +80,7 @@ footer { display: flex; flex-direction: column; gap: 34px; position: relative; }
 .site { font-size: 30px; letter-spacing: 3px; text-transform: uppercase; opacity: 0.72; }
 .track { width: 100%; height: 12px; border-radius: 999px; background: ${ink}; opacity: 0.16; overflow: hidden; }
 .bar { width: 100%; height: 100%; border-radius: 999px; background: ${accent}; transform-origin: left center;
-  animation: progress ${VIDEO_SECONDS}s linear both; }
+  animation: progress ${seconds}s linear both; }
 @keyframes rise { from { opacity: 0; transform: translate3d(0, 46px, 0); } to { opacity: 1; transform: none; } }
 @keyframes progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 </style></head><body>
@@ -92,23 +94,14 @@ footer { display: flex; flex-direction: column; gap: 34px; position: relative; }
 /**
  * Grava o quadro por 6 s e devolve o arquivo real gravado.
  *
- * O DOM nao tem `captureStream` (so `<canvas>` tem), e o Chromium headless do
- * Playwright ja pinta CSS em canvas quando o conteudo entra como SVG estrangeiro.
- * Entao: um canvas recebe o documento inteiro a cada quadro e o `MediaRecorder`
- * grava o `captureStream` dele. O relogio da animacao e o que garante o efeito
- * de entrada e a barra de progresso — o desenho e sempre "agora".
- */
-/**
- * Grava o quadro por 6 s e devolve o arquivo real gravado.
- *
  * Cada quadro vem do `page.screenshot()` do proprio Chromium — o mesmo
  * renderizador dos cartoes estaticos —, com a animacao parada no instante
  * pedido (`animacao.currentTime = t`). Depois os quadros entram num canvas que
  * o `MediaRecorder` grava. Nada aqui depende de rede: as fontes ja estao nos
  * `data:` do documento e o texto e o proprio cartao.
  */
-export async function recordFrame(page, card, fonts, target) {
-  await page.setContent(videoHtml(card, fonts), { waitUntil: 'load' });
+export async function recordFrame(page, card, fonts, target, { seconds = VIDEO_SECONDS, html = videoHtml } = {}) {
+  await page.setContent(html(card, fonts, seconds), { waitUntil: 'load' });
   await page.evaluate(() => document.fonts.ready);
   // O texto nao pode encostar no rodape: mesmo guarda do cartao 1200x630.
   const layout = await page.evaluate(() => {
@@ -116,7 +109,7 @@ export async function recordFrame(page, card, fonts, target) {
     return { mainBottom: box('main')?.bottom ?? 0, footerTop: box('footer')?.top ?? 0 };
   });
   if (layout.mainBottom > layout.footerTop) throw new Error(`Textos vazam do video de ${card.id}: encurte a descricao.`);
-  const total = Math.round(VIDEO_SECONDS * VIDEO_FPS);
+  const total = Math.round(seconds * VIDEO_FPS);
   const quadros = [];
   for (let indice = 0; indice < total; indice += 1) {
     const ms = (indice / VIDEO_FPS) * 1000;
@@ -166,8 +159,172 @@ export async function recordFrame(page, card, fonts, target) {
   return { path: target, mime: resultado.mime };
 }
 
+/**
+ * Z-286: a serie "esse brinde vai pra gaveta?" — 15 s por produto.
+ *
+ * O video de colecao (6 s) vende uma ideia; este responde a pergunta do
+ * comprador com o que existe de prova no repositorio: o indice de uso que o
+ * proprio SKU declara (Z-121) e a vida do brinde escrita pela curadoria. Nada
+ * de numero inventado e nada de "vai pra gaveta" na frente de quem recebe —
+ * o vocabulario e o da selecao (D09): "vive na rotina" ou "precisa de contexto".
+ */
+export const SERIE_SECONDS = 15;
+export const SERIE_PERGUNTA = 'Esse brinde vai pra gaveta?';
+
+/** Fonte citada em todo video da serie: a pesquisa que sustenta a tese (Z-121). */
+export const SERIE_FONTE = 'ASI 2026: 78% guardam o brinde util';
+
+export function serieHtml(card, fonts, seconds = SERIE_SECONDS) {
+  const { background, accent, ink } = card.palette;
+  return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8" /><style>
+@font-face { font-family: 'Space Grotesk'; font-weight: 700; src: ${fonts.display}; }
+@font-face { font-family: 'Space Grotesk'; font-weight: 500; src: ${fonts.displayMedium}; }
+@font-face { font-family: 'Inter'; font-weight: 400; src: ${fonts.body}; }
+@font-face { font-family: 'Inter'; font-weight: 600; src: ${fonts.bodySemi}; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { width: ${VIDEO_WIDTH}px; height: ${VIDEO_HEIGHT}px; overflow: hidden; position: relative;
+  background: ${background}; color: ${ink}; padding: 150px 96px 140px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  font-family: 'Inter', system-ui, sans-serif; }
+.blob { position: absolute; border-radius: 50%; background: ${accent}; opacity: 0.18; }
+.blob-a { width: 760px; height: 760px; top: -300px; right: -220px;
+  animation: drift-a ${seconds}s ease-in-out infinite alternate; }
+.blob-b { width: 520px; height: 520px; bottom: -180px; left: -140px; opacity: 0.12;
+  animation: drift-b ${seconds}s ease-in-out infinite alternate; }
+@keyframes drift-a { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-90px, 120px, 0); } }
+@keyframes drift-b { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(80px, -110px, 0); } }
+.top { display: flex; flex-direction: column; gap: 34px; position: relative; animation: rise 0.8s ease-out both; }
+.wordmark { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 38px;
+  letter-spacing: 9px; text-transform: uppercase; }
+.pergunta { font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 62px;
+  line-height: 1.1; opacity: 0.78; animation: rise 0.9s 0.2s ease-out both; }
+main { position: relative; animation: rise 1s 0.5s ease-out both; }
+h1 { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 96px;
+  line-height: 1; letter-spacing: -2px; }
+.indice { display: inline-flex; align-items: baseline; gap: 26px; margin-top: 52px;
+  border: 4px solid ${accent}; border-radius: 999px; padding: 24px 44px; }
+.nota { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 84px; }
+.rotulo { font-size: 38px; font-weight: 600; }
+p { margin-top: 48px; font-size: 40px; line-height: 1.32; opacity: 0.86; }
+footer { display: flex; flex-direction: column; gap: 28px; position: relative; }
+.fonte { font-size: 28px; letter-spacing: 2px; text-transform: uppercase; opacity: 0.7; }
+.site { font-size: 30px; letter-spacing: 3px; text-transform: uppercase; opacity: 0.72; }
+.track { width: 100%; height: 12px; border-radius: 999px; background: ${ink}; opacity: 0.16; overflow: hidden; }
+.bar { width: 100%; height: 100%; border-radius: 999px; background: ${accent}; transform-origin: left center;
+  animation: progress ${seconds}s linear both; }
+@keyframes rise { from { opacity: 0; transform: translate3d(0, 40px, 0); } to { opacity: 1; transform: none; } }
+@keyframes progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+</style></head><body>
+<div class="blob blob-a"></div><div class="blob blob-b"></div>
+<div class="top"><span class="wordmark">Promo Brindes</span><span class="pergunta">${escapeHtml(SERIE_PERGUNTA)}</span></div>
+<main><h1>${escapeHtml(card.title)}</h1>
+<div class="indice"><span class="nota">${escapeHtml(card.nota)}</span><span class="rotulo">${escapeHtml(card.rotulo)}</span></div>
+<p>${escapeHtml(card.description)}</p></main>
+<footer><span class="fonte">${escapeHtml(SERIE_FONTE)}</span><div class="track"><div class="bar"></div></div>
+<span class="site">${siteLabel}</span></footer>
+</body></html>`;
+}
+
+/** Uma peca da serie sai de uma ficha de `content/produtos/<sku>.json` + o nome da view. */
+export function serieCard(ficha, nome, indice) {
+  return {
+    id: ficha.sku,
+    title: nome,
+    nota: `${indice.valor} de 5`,
+    rotulo: indice.rotulo,
+    description: indice.porque,
+    palette: SERIE_PALETAS[ficha.sku] ?? SERIE_PALETAS.padrao,
+  };
+}
+
+// Paleta da serie: as mesmas cores aprovadas dos cartoes (Z-282), alternadas
+// para o feed nao repetir o mesmo fundo em pecas seguidas.
+export const SERIE_PALETAS = {
+  '00708P': { background: '#d9ff3f', accent: '#4844ff', ink: '#121511' },
+  '02505': { background: '#f4f1e8', accent: '#e4572e', ink: '#1b1b18' },
+  '03006': { background: '#cfe9d4', accent: '#1c6b4c', ink: '#12211a' },
+  '05045': { background: '#e9d8ff', accent: '#5b21b6', ink: '#1c1226' },
+  '05048': { background: '#ffe8b8', accent: '#b45309', ink: '#241a08' },
+  '05068': { background: '#d8e9ff', accent: '#1d4ed8', ink: '#0f172a' },
+  '06070M': { background: '#ffe1ea', accent: '#be123c', ink: '#2a0d14' },
+  '08004': { background: '#121511', accent: '#d9ff3f', ink: '#f4f1e8' },
+  '14809': { background: '#e6f0f4', accent: '#0f766e', ink: '#0f1e21' },
+  '13404': { background: '#f1e7d8', accent: '#7c4a03', ink: '#22190c' },
+  padrao: { background: '#d9ff3f', accent: '#4844ff', ink: '#121511' },
+};
+
+async function carregarFontes() {
+  return {
+    display: await fontFace('space-grotesk/files/space-grotesk-latin-700-normal.woff2'),
+    displayMedium: await fontFace('space-grotesk/files/space-grotesk-latin-500-normal.woff2'),
+    body: await fontFace('inter/files/inter-latin-400-normal.woff2'),
+    bodySemi: await fontFace('inter/files/inter-latin-600-normal.woff2'),
+  };
+}
+
+async function mainSerie(alvo) {
+  const fonts = await carregarFontes();
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage({ viewport: { width: VIDEO_WIDTH, height: VIDEO_HEIGHT }, deviceScaleFactor: 1 });
+    await serie(outDir, alvo, fonts, page);
+  } finally {
+    await browser.close();
+  }
+}
+
+/**
+ * Z-286: monta uma peca da serie. O indice vem da regra que o site usa
+ * (`src/lib/usageIndex.ts`) sobre a ficha do SKU — nada e digitado aqui. O nome
+ * do produto vem do `v_site_products_public` quando ha chave publica; sem rede,
+ * o video sai com o SKU e o roteiro avisa.
+ */
+async function serieCardDe(sku, nomes) {
+  const ficha = JSON.parse(await readFile(join(root, 'content', 'produtos', `${sku}.json`), 'utf8'));
+  const indice = usageIndex(ficha);
+  if (!indice) throw new Error(`${sku}: ficha sem vidaDoBrinde nem indiceDeUso — a serie nao inventa numero.`);
+  return serieCard(ficha, nomes.get(sku) ?? ficha.sku, indice);
+}
+
+async function nomesDoCatalogo(skus) {
+  const chave = resolveCatalogApiKey(process.env);
+  if (!chave) return new Map();
+  const url = new URL(`${resolveCatalogBaseUrl(process.env.VITE_SUPABASE_URL)}/rest/v1/${PUBLIC_PRODUCT_RESOURCE}`);
+  url.searchParams.set('select', 'sku,name');
+  url.searchParams.set('sku', `in.(${skus.map((sku) => `"${sku}"`).join(',')})`);
+  try {
+    const resposta = await fetch(url, { headers: { apikey: chave, Authorization: `Bearer ${chave}` } });
+    if (!resposta.ok) return new Map();
+    return new Map((await resposta.json()).map((linha) => [linha.sku, linha.name]));
+  } catch {
+    return new Map();
+  }
+}
+
+async function serie(outDir, alvo, fonts, page) {
+  const lote = JSON.parse(await readFile(join(root, 'docs', 'conteudo', 'SERIE_GAVETA_LOTE_1.json'), 'utf8'));
+  const skus = lote.pecas.map((peca) => peca.sku).filter((sku) => !alvo || sku === alvo);
+  if (!skus.length) throw new Error(`Nenhuma peca da serie com o SKU "${alvo}".`);
+  const nomes = await nomesDoCatalogo(skus);
+  const pasta = join(outDir, 'serie');
+  await mkdir(pasta, { recursive: true });
+  for (const sku of skus) {
+    const card = await serieCardDe(sku, nomes);
+    const destino = join(pasta, `${sku}.webm`);
+    await recordFrame(page, card, fonts, destino, { seconds: SERIE_SECONDS, html: serieHtml });
+    const info = await stat(destino);
+    console.log(`serie/${sku}.webm ${(info.size / 1024).toFixed(1)}kB`);
+  }
+  if (nomes.size < skus.length) {
+    console.log(`aviso: ${skus.length - nomes.size} peca(s) sairam com o SKU no lugar do nome (sem chave publica ou SKU fora da view).`);
+  }
+}
+
 async function main() {
   const alvo = process.argv[2];
+  if (alvo === 'serie' || (process.argv[2] === '--serie')) {
+    return mainSerie(process.argv[3]);
+  }
   const cartoes = JSON.parse(await readFile(join(root, 'scripts', 'social-cards.json'), 'utf8'));
   const collections = cartoes.collections;
   const occasions = cartoes.occasions;
@@ -177,12 +334,7 @@ async function main() {
   ].filter((card) => !alvo || `${card.prefix}-${card.id}` === alvo || card.id === alvo);
   if (!lista.length) throw new Error(`Nenhum cartao com o id "${alvo}".`);
   await mkdir(outDir, { recursive: true });
-  const fonts = {
-    display: await fontFace('space-grotesk/files/space-grotesk-latin-700-normal.woff2'),
-    displayMedium: await fontFace('space-grotesk/files/space-grotesk-latin-500-normal.woff2'),
-    body: await fontFace('inter/files/inter-latin-400-normal.woff2'),
-    bodySemi: await fontFace('inter/files/inter-latin-600-normal.woff2'),
-  };
+  const fonts = await carregarFontes();
   const browser = await chromium.launch();
   try {
     const page = await browser.newPage({ viewport: { width: VIDEO_WIDTH, height: VIDEO_HEIGHT }, deviceScaleFactor: 1 });
