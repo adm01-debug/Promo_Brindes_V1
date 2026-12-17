@@ -14,6 +14,7 @@ import { correctMyData, customerAreaErrorMessage, customerStatusLabel, customerS
 import { trackFunnelEvent } from '../lib/analytics';
 import { replaceBrokenProductImage } from '../lib/images';
 import { SiteRpcError } from '../lib/visitorErrors';
+import { featureFlagEnabled } from '../lib/featureFlags';
 
 const PAGE_SIZE = 12;
 
@@ -111,8 +112,9 @@ function AccountContent() {
       </div>
       {/* Chaves distintas entre irmãos: repetidas, a troca de titular deixava a seção de A montada ao lado da de B (NOVO-UX-03). */}
       <SavedSelections key={`selections:${auth.user?.id || ''}:${auth.identityEpoch}`} />
-      {/* Z-240: estúdio da marca na entrada da conta — a marca é do navegador, não da conta ainda. */}
-      <BrandKitCard />
+      {/* Z-240: estúdio da marca na entrada da conta — a marca é do navegador, não da conta ainda.
+          Z-007: só aparece com `VITE_BRAND_STUDIO=on`, senão o cartão levaria a uma rota desligada. */}
+      {featureFlagEnabled('brandStudio') ? <BrandKitCard /> : null}
       {/* Z-249: revistas guardadas na conta, com link publico e contagem de aberturas. */}
       <MyMagazines key={`magazines:${auth.user?.id || ''}:${auth.identityEpoch}`} />
       {/* Z-248: as composições que a pessoa guardou no montador, para reabrir e compartilhar. */}
