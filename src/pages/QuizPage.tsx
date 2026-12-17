@@ -4,6 +4,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { publicPageMeta } from '../../shared/pageMeta';
 import { InternalBreadcrumbs } from '../components/InternalBreadcrumbs';
 import { Seo } from '../components/Seo';
+import { ShareResult } from '../components/quiz/ShareResult';
 import { useQuoteCart } from '../context/quoteCart';
 import { positionBand, trackFunnelEvent } from '../lib/analytics';
 import { loadQuoteDraft, saveQuoteDraft } from '../lib/quoteDraft';
@@ -347,16 +348,6 @@ export default function QuizPage() {
           </div>
 
           <div className="quiz-actions">
-            <label className="quiz-actions__name">
-              <span>Nome da campanha (sugestão: {result.suggestedName})</span>
-              <input
-                type="text"
-                value={state.campaignName}
-                maxLength={CAMPAIGN_NAME_LIMIT}
-                onChange={(event) => update({ campaignName: cleanCampaignName(event.target.value) })}
-              />
-            </label>
-            <p className="quiz-actions__hint">O nome acima é seu: aparece no cartão e pode ser trocado quantas vezes quiser.</p>
             <button
               type="button"
               className="quiz-actions__primary"
@@ -422,6 +413,21 @@ export default function QuizPage() {
             <span className="sr-only" role="status" aria-live="polite">{magazineStatus}</span>
             <span className="sr-only" role="status" aria-live="polite">{shareStatus}</span>
           </div>
+
+          <ShareResult
+            name={state.campaignName}
+            suggestedName={result.suggestedName}
+            labels={[
+              result.momentLabel,
+              result.audienceLabel,
+              result.scaleLabel && `${result.scaleLabel} pessoas`,
+              result.moodLabel,
+              state.deadline && formatDate(state.deadline),
+            ].filter((label): label is string => Boolean(label))}
+            skus={result.skus}
+            deadline={state.deadline}
+            onNameChange={(value) => update({ campaignName: cleanCampaignName(value) })}
+          />
 
           <section className="quiz-products" aria-labelledby="quiz-products-title">
             <h2 id="quiz-products-title">Seis produtos que combinam</h2>

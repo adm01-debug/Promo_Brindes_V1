@@ -92,6 +92,8 @@ describe('quiz de campanha (Z-089/Z-090)', () => {
     expect(within(card).getByText(/^promobrindes\.com\.br/)).toBeInTheDocument();
     expect(setCampaign).toHaveBeenCalledWith(expect.objectContaining({ source: 'finder', moment: 'onboarding' }));
     await waitFor(() => expect(loadQuoteDraft().briefing.eventDate).toBe('2027-03-10'));
+    // Z-091: o nome dado no quiz vira o nome da acao no briefing do pedido.
+    expect(loadQuoteDraft().briefing.actionName).toBe('Kickoff 2027');
     expect(trackMock).toHaveBeenCalledWith('quiz_finish', expect.anything());
   });
 

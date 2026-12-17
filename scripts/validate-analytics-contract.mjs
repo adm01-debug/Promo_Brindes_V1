@@ -13,10 +13,21 @@ export function declaredEvents(source) {
   return [...body.matchAll(/^\s{2}([a-z_]+):\s*\{/gm)].map((match) => match[1]).sort();
 }
 
+/**
+ * Disparos do contrato. Vale o nome em literal, em aspa simples ou dupla, e o
+ * nome vindo de `constante` declarada no mesmo arquivo: comparar so com o
+ * literal dava falso alarme em todo disparo escrito via constante.
+ */
 export function emittedEvents(source) {
   const names = new Set();
-  for (const match of source.matchAll(/trackFunnelEvent\(\s*'([a-z_]+)'/g)) names.add(match[1]);
-  for (const match of source.matchAll(/trackFunnelEvent\(\s*"([a-z_]+)"/g)) names.add(match[1]);
+  for (const match of source.matchAll(/trackFunnelEvent\(\s*(?:'([a-z_]+)'|"([a-z_]+)")/g)) {
+    names.add(match[1] ?? match[2]);
+  }
+  for (const match of source.matchAll(/trackFunnelEvent\(\s*([A-Za-z_$][\w$]*)\s*[,)]/g)) {
+    const constante = new RegExp(`(?:const|let|var)\\s+${match[1]}\\s*(?::[^=]+)?=\\s*(?:'([a-z_]+)'|"([a-z_]+)")`).exec(source);
+    const nome = constante?.[1] ?? constante?.[2];
+    if (nome) names.add(nome);
+  }
   return [...names].sort();
 }
 

@@ -787,6 +787,21 @@
       "reason": "Renderiza os cards og de public/images/og com Playwright/Chromium fora do build; referências literais: package.json:scripts (assets:social-cards). O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-generate-social-video",
+      "kind": "legacy",
+      "files": [
+        "scripts/generate-social-video.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/generate-social-video.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Z-285 do plano Z: monta o cartao social aprovado como video vertical 1080x1920 de 6 s no Chromium do Playwright (MediaRecorder), fora do build; referencias literais: package.json:scripts (assets:social-video). O dispatcher nao executa esta operacao."
+    },
+    {
       "id": "legacy-00c7a1f0e5d34b28",
       "kind": "legacy",
       "files": [

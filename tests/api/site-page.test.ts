@@ -45,6 +45,10 @@ describe('HTML inicial das páginas estáticas', () => {
     vi.stubEnv('VITE_PUBLIC_URL', 'https://promo-brindes-v1.vercel.app');
     vi.stubEnv('CAMPAIGN_SHARE_SECRET', 'segredo-de-teste-da-campanha');
   });
+  // Z-093: o token vale 30 dias e um caso abaixo adianta o relogio 12 horas;
+  // sem restaurar a hora real aqui, qualquer caso seguinte assina no passado e
+  // a assinatura cai por idade, nao por adulteracao (o teste falhava sozinho
+  // em uma execucao a cada duas, conforme a hora do runner).
   afterEach(() => { vi.useRealTimers(); vi.unstubAllEnvs(); vi.unstubAllGlobals(); });
 
   it('Z-022: a home serve os itens do feed no HTML e publica ItemList', async () => {
@@ -487,7 +491,8 @@ describe('Z-093: HTML da campanha compartilhada', () => {
     const result = await call({ page: 'campanha', token });
     expect(result.statusCode).toBe(200);
     expect(result.body).toContain('Boas-vindas de janeiro');
-    expect(result.body).toContain('content="https://promo-brindes-v1.vercel.app/images/og/campanha-capa.png"');
+    // Z-243: o cartao da campanha passa a ser desenhado em /api/og-card.
+    expect(result.body).toContain(`content="https://promo-brindes-v1.vercel.app/api/og-card?token=${token}"`);
     expect(result.headers.get('X-Robots-Tag')).toContain('noindex');
     // Z-092: um dia por token na CDN; o navegador nao guarda e o noindex vale.
     expect(result.headers.get('Cache-Control')).toBe('public, max-age=0, s-maxage=86400');
@@ -505,5 +510,10 @@ describe('Z-093: HTML da campanha compartilhada', () => {
       expect(result.headers.get('X-Robots-Tag')).toContain('noindex');
       expect(result.body).not.toContain('Campanha real');
     }
+    // A assinatura e a unica prova: nenhuma variacao de texto do token vale.
+    const body = token.split('.')[0] ?? '';
+    const forged = `${body}.${'A'.repeat(token.split('.')[1]?.length ?? 43)}`;
+    expect((await call({ page: 'campanha', token: forged })).statusCode).toBe(404);
+    expect((await call({ page: 'campanha', token: body })).statusCode).toBe(404);
   });
 });

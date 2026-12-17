@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { CatalogProduct } from '../types';
-import { buildKitQuoteItems, kitBoxEstimate, kitPackagingAdvice, kitTemplates, kitTotalUnits, mergeKitIntoSelection, minimumKitQuantity, missingRequiredKitSlots, type KitComponent } from './kitBuilder';
+import { buildKitQuoteItems, kitBoxEstimate, kitPackagingAdvice, kitTemplates, kitTemplateIdForBrief, kitTotalUnits, mergeKitIntoSelection, minimumKitQuantity, missingRequiredKitSlots, type KitComponent } from './kitBuilder';
 
 function product(id: string, name: string, minimum: number): CatalogProduct {
   return { id, name, sku: name, slug: name.toLowerCase(), description: '', shortDescription: '', imageUrl: '/x.png', images: [], categoryId: null, mainCategoryId: null, brand: null, minQuantity: minimum, isNew: false, isFeatured: false, isBestseller: false, isKit: false, allowsPersonalization: true, hasCommercialPackaging: false, engravingType: null, engravingDescription: null, packagingInfo: null, leadTimeDays: null, colors: [], materials: [], dimensions: {} };
@@ -182,5 +182,31 @@ describe('modelos de kit por ocasiao (Z-171)', () => {
   it('os tres modelos continuam com id, nome e descricao unicos', () => {
     expect(new Set(kitTemplates.map((template) => template.id)).size).toBe(kitTemplates.length);
     expect(kitTemplates.every((template) => template.name.length > 0 && template.description.length > 0)).toBe(true);
+  });
+});
+
+// Z-091: o momento respondido no quiz escolhe a estrutura do kit.
+describe('kitTemplateIdForBrief', () => {
+  it('boas-vindas e evento pedem o trio de experiencia', () => {
+    expect(kitTemplateIdForBrief({ source: 'finder', moment: 'onboarding' })).toBe('experiencia');
+    expect(kitTemplateIdForBrief({ source: 'finder', moment: 'evento' })).toBe('experiencia');
+  });
+
+  it('reconhecimento e data especial pedem a composicao flexivel', () => {
+    expect(kitTemplateIdForBrief({ source: 'finder', moment: 'reconhecimento' })).toBe('completo');
+    expect(kitTemplateIdForBrief({ source: 'finder', moment: 'sazonal' })).toBe('completo');
+  });
+
+  it('relacionamento fica na dupla essencial e sem briefing nao sugere nada', () => {
+    expect(kitTemplateIdForBrief({ source: 'finder', moment: 'relacionamento' })).toBe('essencial');
+    expect(kitTemplateIdForBrief(undefined)).toBeUndefined();
+    expect(kitTemplateIdForBrief({ source: 'finder', audience: 'clientes' })).toBeUndefined();
+  });
+
+  it('todo id sugerido existe na lista de modelos', () => {
+    const ids = kitTemplates.map((template) => template.id);
+    for (const moment of ['onboarding', 'evento', 'relacionamento', 'reconhecimento', 'sazonal'] as const) {
+      expect(ids).toContain(kitTemplateIdForBrief({ source: 'finder', moment }));
+    }
   });
 });

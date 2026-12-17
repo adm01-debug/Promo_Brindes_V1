@@ -214,7 +214,7 @@ Toca: idem; `quoteCalendar.ts` · Depende: Z-087 · Gate: C
 ### Z-089 · `QuizPage` mobile, uma pergunta por tela
 Origem: `CampaignFinder.tsx` (lógica), mockup Z-037 · Toca: `src/pages/QuizPage.tsx` (rota `/quiz`), `src/components/quiz/*` · Depende: Z-086..Z-088, Z-049 · Gate: C
 - [x] Uma pergunta por tela, resposta em um toque avança; voltar com gesto e botão; progresso "N de 6"; pulável a qualquer momento com saída para o catálogo (limite 7) — `src/pages/QuizPage.tsx`
-- [ ] Desktop: o `CampaignFinder` atual recebe as perguntas novas sem mudar layout
+- [x] Desktop: o `CampaignFinder` atual recebe as perguntas novas sem mudar layout (`e2e/quiz.desktop.spec.ts`: quatro etapas, resumo com as quatro respostas e URL do catálogo com `momento`/`escala`)
 - [x] Rota `/quiz`: rewrite em `vercel.json`, entrada em `shared/pageMeta.ts`, no sitemap (regra de rota nova do Gate C)
 - [x] Respostas em `localStore`; ao voltar, "continuar de onde parou" (C03) — `STORAGE_KEYS.quizAnswers`
 - [x] Teclado virtual aberto no campo nome: botão continua visível acima do teclado (C19) — `.quiz-result__actions { position: sticky }` em `src/pages/quiz.css` · falta a prova em aparelho, coberta por Z-099
@@ -229,8 +229,8 @@ Toca: `src/lib/campaignResult.ts` (novo), teste · Depende: Z-089 · Gate: C, T
 
 ### Z-091 · Resultado segue para catálogo, kit e briefing (sem repetir)
 Origem: `campaignBrief.ts`, `useCatalogPageState.ts`, `quoteBriefing.ts` · Depende: Z-090 · Gate: C
-- [ ] Filtros aplicados ao entrar em `/catalogo`; kit sugere modelo por ocasião; briefing já traz público, verba, prazo e nome da campanha; teste e2e
-- [ ] Quando o quiz informou quantidade, filtro "mínimo até a minha quantidade" com `productLimits` (E08, P01)
+- [x] Filtros aplicados ao entrar em `/catalogo`; kit sugere modelo por ocasião; briefing já traz público, verba, prazo e nome da campanha; teste e2e — `src/pages/QuizPage.tsx` (`finish()` grava campanha em `cart.setCampaign`, data em `eventDate` e nome em `actionName` do rascunho de cotação); `src/lib/kitBuilder.ts` (`kitTemplateIdForBrief`) escolhe o modelo do kit pelo momento respondido em `src/pages/KitBuilderPage.tsx:60`; e2e `e2e/quiz.mobile.spec.ts` e `e2e/quiz.desktop.spec.ts`
+- [x] Quando o quiz informou quantidade, filtro "mínimo até a minha quantidade" com `productLimits` (E08, P01) — não foi preciso criar entrada nova: `resolveCampaignFilters` já traduz a escala em `maxMinQuantity` (`src/lib/campaignPresets.ts:155`) e `buildCatalogParams` monta `or(min_quantity.lte.N,min_quantity.is.null)` (`src/lib/catalog.ts:348`). O e2e do celular prova a consulta real com `min_quantity.lte.50` e o desktop prova a escala na URL do catálogo
 
 ### Z-092 · Capa social do resultado da campanha
 Origem: card estático no mesmo padrão da capa da revista (Z-191) · Toca: `scripts/generate-social-cards.mjs`,
@@ -326,7 +326,7 @@ Objetivo: começar no celular, terminar no computador, sem conta e sem D17 (PF-5
 
 ### Z-099 · e2e do quiz
 Toca: `e2e/quiz.mobile.spec.ts`, `e2e/quiz.desktop.spec.ts` · Depende: Z-091, Z-094 · Gate: C
-- [ ] Mobile: 6 telas, resultado, compartilhar (copiar), catálogo filtrado; desktop: `CampaignFinder` com perguntas novas
+- [x] Mobile: 6 telas, resultado, compartilhar (copiar), catálogo filtrado; desktop: `CampaignFinder` com perguntas novas — `e2e/quiz.mobile.spec.ts` (três casos: seis telas até o resultado e o catálogo; escala vira `min_quantity.lte.50` na consulta; "Copiar link" com `/api/shared-selections` mockado grava `?o=quiz` na área de transferência) e `e2e/quiz.desktop.spec.ts` (briefing de quatro etapas com resumo e URL). Verde nos projetos `mobile-chromium`, `desktop-chromium`, `desktop-firefox` e `desktop-webkit`; o caso de cópia é pulado fora do Chromium porque o Playwright só libera a área de transferência ali. `VITE_QUIZ_V2=on` entrou no preview do e2e (`playwright.config.ts:25`), senão `/quiz` cai no 404
 
 ### Z-100 · Teste com os 5 analistas: quiz e cartão
 Depende: Z-099 · Gate: T

@@ -63,4 +63,28 @@ test.describe('quiz de campanha no celular (Z-091)', () => {
     await expect(page).toHaveURL(/escala=ate-50/);
     await expect.poll(() => consultas.some((url) => /min_quantity\.lte\.50/.test(url))).toBe(true);
   });
+
+  // A area de transferencia so e liberada pelo Playwright no Chromium.
+  test('copia o link do resultado e mostra o caminho para abrir (Z-099)', async ({ page, context, browserName }) => {
+    test.skip(browserName !== 'chromium', 'clipboard do Playwright so abre no Chromium');
+    await mockCatalog(page, [catalogProduct]);
+    await page.route('**/api/shared-selections', (route) => route.fulfill({
+      contentType: 'application/json',
+      body: JSON.stringify({ token: '11111111-2222-4333-8444-555555555555', managementToken: '66666666-7777-4888-8999-aaaaaaaaaaaa', expiresAt: '2027-01-31T00:00:00.000Z' }),
+    }));
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+
+    await page.goto('/quiz');
+    for (let passo = 0; passo < 5; passo += 1) await page.getByRole('button', { name: 'Pular esta pergunta' }).click();
+    await page.getByRole('button', { name: /Ver o resultado/ }).click();
+
+    await page.getByRole('button', { name: 'Copiar link' }).click();
+    await expect(page.getByRole('button', { name: 'Link copiado' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Abrir o link do resultado' }))
+      .toHaveAttribute('href', /\/selecoes\/compartilhada\?s=11111111-2222-4333-8444-555555555555/);
+    // O que foi para a área de transferência leva a origem do quiz (compartilhamento medido).
+    const copiado = await page.evaluate(() => navigator.clipboard.readText());
+    expect(copiado).toContain('selecoes/compartilhada?s=11111111-2222-4333-8444-555555555555');
+    expect(copiado).toContain('o=quiz');
+  });
 });
