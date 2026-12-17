@@ -55,6 +55,8 @@ const QUOTE_DRAFT_SAVE_DELAY_MS = 400;
 function validate(contact: QuoteContact) {
   const errors: Partial<Record<keyof QuoteContact, string>> = {};
   if (contact.name.trim().length < 2) errors.name = 'Precisamos do seu nome para responder pelo nome certo.';
+  // Z-251: CNPJ, quando preenchido, precisa ser válido — vazio passa.
+  if (contact.cnpj && !isValidCnpj(contact.cnpj)) errors.cnpj = 'Esse CNPJ não confere; confira os números.';
   if (contact.company.trim().length < 2) errors.company = 'Conte o nome da empresa para o orçamento sair no nome dela.';
   if (!emailIsValid(contact.email)) errors.email = 'Confira o e-mail: é por ele que enviamos o orçamento e o protocolo.';
   if (!phoneIsValid(contact.phone)) errors.phone = 'Inclua o DDD: é por WhatsApp ou telefone que alinhamos os detalhes.';
@@ -84,6 +86,8 @@ const QUOTE_BRIEFING_LABELS: Partial<Record<keyof QuoteBriefingForm, string>> = 
 const QUOTE_CONTACT_LABELS: Record<keyof QuoteContact, string> = {
   name: 'Seu nome',
   company: 'Empresa',
+  cnpj: 'CNPJ',
+  sector: 'Setor',
   email: 'Seu e-mail',
   phone: 'Telefone / WhatsApp',
   city: 'Cidade / UF',

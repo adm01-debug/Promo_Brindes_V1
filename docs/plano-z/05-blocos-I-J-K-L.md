@@ -85,7 +85,7 @@ Depende: Z-058, Z-243 · Gate: C
 
 ### Z-251 · CNPJ preenche empresa e setor
 Origem: V4 `supabase/functions/cnpj-lookup/index.ts` (fonte pública usada) → `api/cnpj.ts` com limite de uso · Toca: `api/cnpj.ts`, `QuotePage.tsx`, `SaveToAccountPrompt.tsx` · Depende: Z-029, Z-239 (rate limit) · Gate: C, S
-- [ ] Digita CNPJ → razão social e CNAE preenchidos, editáveis; setor alimenta sugestões (Z-291) e o briefing; nada salvo sem envio
+- [x] Digita CNPJ → razão social e CNAE preenchidos, editáveis; setor alimenta sugestões (Z-291) e o briefing; nada salvo sem envio — **Feito (17/12/2026):** `api/cnpj.ts` (validação dos dígitos, 20 consultas/dia por visitante no `check_site_rate_limit`, 6 s de teto, cache `no-store`), `src/lib/cnpjLookup.ts` no formulário (`QuotePage` ganha campo CNPJ com máscara + botão "Buscar dados" e campo Setor editável), `QuoteContact.cnpj`/`sector` no rascunho de 7 dias e no contrato (`api/_lib/contracts.ts`); CNPJ e setor seguem no e-mail de fallback. Sugestões da Z-291 ainda não consomem o setor (bloco aberto).
 
 ### Z-252 · Calendário da empresa na conta
 Depende: Z-225, Z-239 · Gate: C

@@ -95,7 +95,7 @@ export function cnpjCompanyFromSource(payload: unknown, digits: string): CnpjCom
     cnpj: digits,
     company: company.slice(0, 150),
     tradeName: String(source.nome_fantasia ?? '').trim().slice(0, 150),
-    cnae: formatCnae(activity.code ?? source.cnae_fiscal ?? source.cnae_fiscal_principal),
+    cnae: formatCnae((activity.code ?? source.cnae_fiscal ?? source.cnae_fiscal_principal) as string | number | undefined),
     sector: String(activity.text ?? source.cnae_fiscal_descricao ?? '').trim().slice(0, 120),
     city: String(source.municipio ?? '').trim().slice(0, 100),
     state: String(source.uf ?? '').trim().slice(0, 2),

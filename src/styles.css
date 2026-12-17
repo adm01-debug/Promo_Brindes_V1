@@ -3170,3 +3170,15 @@ form.catalog-search > .search-suggestions { display: none; pointer-events: none;
 @media (min-width: 1080px) {
   .pairs-with__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+
+/* Z-251: CNPJ consulta a base pública e preenche empresa/setor; o campo e o
+   botão caminham juntos no desktop e empilham no celular. */
+.cnpj-field { display: flex; gap: 8px; align-items: stretch; }
+.cnpj-field input { flex: 1 1 auto; min-width: 0; }
+.cnpj-field__button { flex: 0 0 auto; padding: 0 14px; border-radius: 8px; border: 1px solid var(--line, #d9d9d9); background: #fff; font-weight: 600; cursor: pointer; }
+.cnpj-field__button:disabled { opacity: 0.55; cursor: default; }
+.cnpj-field__note { display: block; margin-top: 4px; font-size: 0.82rem; color: var(--ink-soft, #555); }
+@media (max-width: 35em) {
+  .cnpj-field { flex-direction: column; }
+  .cnpj-field__button { padding: 10px 14px; }
+}
