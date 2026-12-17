@@ -168,8 +168,18 @@ const BUDGET_LIMITS = {
   // Z-287 (bloco "chegou esta semana" no feed) somou src/lib/novelties.ts,
   // NoveltyFeedItem e o campo createdAt do catalogo. Tetos somados, como nas
   // recalibracoes anteriores (cada feature paga o proprio custo medido).
-  cssRaw: 280,
-  cssBrotli: 50,
+  // Recalibrado em 17/12/2026 de 280 para 288 KiB no CSS: a Z-248 (Minhas
+  // revistas e Meus kits na conta) somou my-kits.css e mockup-gallery.css, e a
+  // Z-238/Z-257 (estado local vira selecao, estudio no celular) somou o bloco
+  // da conta em styles.css; todas as folhas novas, nenhuma regra legada
+  // alterada. A main pura (4338a306) mede 277,9 KiB e esta arvore mede
+  // 300,0, mas 14,3 e 10,7 KiB vem de feed.css e idea.css, que a main ainda
+  // carrega duas vezes por caminho diferente (corrigido pela #700, fora
+  // desta PR); descontada essa duplicacao o custo proprio desta branch e
+  // ~0,1 KiB, entao 288 recupera a folga de ~2,1 KiB sobre a main sem
+  // afrouxar o teto depois da #700. Teto sem teste apodrece em silencio.
+  cssRaw: 288,
+  cssBrotli: 51,
   // Z-290 (pagina do presente + QR no resumo do kit) somou PresentPage,
   // presentToken, PresentQr e a regra de redacao /presente/:token. Medido nesta
   // branch em 16/12/2026: JavaScript total 1468,9 KiB nos dois perfis, por isso

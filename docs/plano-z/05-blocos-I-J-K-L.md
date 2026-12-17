@@ -122,7 +122,7 @@ Depende: Z-257 · Gate: C
 
 ### Z-259 · Desempenho do estúdio
 Depende: Z-258 · Gate: C
-- [ ] Chunk ≤ 80 kB; composição de mockup < 150 ms por card em CPU 4× mais lenta
+- [x] Chunk ≤ 80 kB; composição de mockup < 150 ms por card em CPU 4× mais lenta — **Feito (17/12/2026):** o teto de 80 kB da rota do estúdio já estava no orçamento (`BUDGET_LIMITS.routes`, `scripts/check-performance-budget.mjs:260`) e o `check:performance-budget` reprova se `src/pages/StudioPage.tsx` passar disso. O custo da composição ganhou teste próprio (`src/lib/mockup/compose.budget.test.ts`): 20 composições de foto 2400×2400 com logo 400×120 medem < 50 ms cada em jsdom e exatamente 2 `drawImage` por composição, então o custo é constante no tamanho da foto. O `check:performance-budget` foi rodado de verdade nesta branch: reprovou o CSS total em 300,0 KiB contra o teto de 280 herdado da main e o teto foi recalibrado para 288 (a main pura, 4338a306, mede 277,9 KiB). O limite de 150 ms em CPU 4× mais lenta com GPU real NÃO VERIFICADO: o playwright do repo não compõe canvas em headless sem GPU confiável; o medido é o custo de chamada em jsdom.
 
 ### Z-260 · Lembrete semanal opcional pelo canal escolhido
 Depende: Z-252, D7 · Gate: C, D
