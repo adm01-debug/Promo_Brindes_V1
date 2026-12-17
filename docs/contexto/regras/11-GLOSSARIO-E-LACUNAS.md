@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5d36d263c1` · branch `main` · 2026-12-17 16:48 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `593ae7642c` · branch `main` · 2026-12-17 18:49 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -17,7 +17,7 @@
 | `site_private.customer_brand_kits` | Identidade visual da empresa do titular: logotipo e cores. Limite 5/conta.  | 8 colunas | migration |
 | `site_private.customer_briefing_assets` | Logos e referências privadas em PNG, JPEG ou WebP. PDFs ficam bloqueados até existir análise estrutural/CDR isolada e antimalware. | 12 colunas | migration |
 | `site_private.customer_kits` | Kit de brindes montado pelo titular. Limite 20/conta.  | 10 colunas | migration |
-| `site_private.customer_magazines` | Revista digital gerada pelo titular. Limite 20/conta.  | 12 colunas | migration |
+| `site_private.customer_magazines` | Revista digital gerada pelo titular. Limite 20/conta.  | 13 colunas | migration |
 | `site_private.customer_mockups` | Mockup "ver com minha marca" salvo. Limite 50/conta.  | 7 colunas | migration |
 | `site_private.customer_moments` | Datas da empresa salvas pelo titular. Limite 50/conta.  | 8 colunas | migration |
 | `site_private.customer_occasion_favorites` | IDs de datas comemorativas escolhidas pelo titular. A lista editorial fica no frontend; a conta guarda somente o ID e o vínculo é apagado com auth.users. | 4 colunas | migration |
@@ -47,7 +47,7 @@
 | `ContractVersion` (TS) | v1 \| v2 |  | `api/_lib/contractVersion.ts` |
 | `LeadKind` (TS) | quote \| contact |  | `api/_lib/contracts.ts` |
 | `CronName` (TS) | retention \| notifications \| commercial-alerts |  | `api/_lib/cronHeartbeats.ts` |
-| `OperationalAlertEvent` (TS) | notification_queue_alert \| notification_cron_failed \| retention_cron_failed \| commercial_alerts_cron_failed \| public_catalog_unavailable \| retention_backlog_saturated \| cron_watchdog_unhealthy \| cron_watchdog_failed |  | `api/_lib/operationalAlerts.ts` |
+| `OperationalAlertEvent` (TS) | notification_queue_alert \| notification_cron_failed \| retention_cron_failed \| commercial_alerts_cron_failed \| public_catalog_unavailable \| retention_backlog_saturated \| cron_watchdog_unhealthy \| cron_watchdog_failed \| ideas_global_budget_near_limit |  | `api/_lib/operationalAlerts.ts` |
 | `ProviderEventApplyReason` (TS) | duplicate \| delivery_not_found \| delivery_state_already_set |  | `api/_lib/siteDatabase.ts` |
 | `CatalogEditorialStatus` (TS) | published \| draft \| retired |  | `shared/catalogEditorial.ts` |
 | `IDEA_BUDGET_BANDS` (TS) | { value: 'ate-2-mil', label: 'Até R$ 2 mil' }, { value: '2-a-10-mil', label: 'R$ 2 mil a 10 mil' }, { value: '10-a-30-mil', label: 'R$ 10 mil a 30 mil' }, { value: 'acima-30-mil', label: 'Acima de R$ 30 mil' }, { value: 'a-definir', label: 'Ainda não sei' }, |  | `shared/ideaBands.ts` |
@@ -84,6 +84,7 @@
 | `PositionBand` (TS) | 1-5 \| 6-20 \| 21+ |  | `src/lib/analytics.ts` |
 | `ExperienceOrigin` (TS) | feed \| catalogo \| quiz \| swipe \| duelo \| kit \| revista \| ideias \| tendencias \| produto |  | `src/lib/analytics.ts` |
 | `ShareLandingOrigin` (TS) | feed \| quiz \| swipe \| revista \| aprovacao \| presente \| reels \| tiktok |  | `src/lib/analytics.ts` |
+| `MockupSurface` (TS) | produto \| feed \| catalogo |  | `src/lib/analytics.ts` |
 | `ExperienceSurface` (TS) | feed \| quiz \| kit \| revista \| ideias \| tendencias \| combinacao |  | `src/lib/analytics.ts` |
 | `ShareMode` (TS) | native \| copy |  | `src/lib/analytics.ts` |
 | `SwipeCardDirection` (TS) | guardar \| descartar |  | `src/lib/analytics.ts` |
@@ -93,11 +94,13 @@
 | `ProductShareFormat` (TS) | whatsapp_pdf \| whatsapp_link \| instagram_feed \| instagram_story \| instagram_carrossel \| copiar_link |  | `src/lib/analytics.ts` |
 | `SessionReturn` (TS) | sim \| nao |  | `src/lib/analytics.ts` |
 | `ReturnDayBand` (TS) | 1-7 \| 8-30 \| 31+ |  | `src/lib/analytics.ts` |
+| `ApprovalMarkAction` (TS) | aprovo \| ajuste |  | `src/lib/approvalMark.ts` |
 | `LogoRejection` (TS) | tipo \| tamanho \| consentimento \| direitos |  | `src/lib/brandKit.ts` |
 | `LOGO_ACCEPTED_TYPES` (TS) | 'image/png', 'image/jpeg', 'image/svg+xml' |  | `src/lib/brandKit.ts` |
 | `BriefingAssetKind` (TS) | logo \| reference |  | `src/lib/briefingAssets.ts` |
 | `BRIEFING_ASSET_MIME_TYPES` (TS) | 'image/png', 'image/jpeg', 'image/webp' |  | `src/lib/briefingAssets.ts` |
 | `RESULT_NAMES` (TS) | 'Rotina que fica', 'Evento que rende conversa', 'Boas-vindas com a cara da cultura', 'Reconhecimento com acabamento', 'Data especial sem clichê', 'Relação que continua', 'Presença que representa', 'Kit que abre assunto', |  | `src/lib/campaignResult.ts` |
+| `CampaignCardFormat` (TS) | story \| feed |  | `src/lib/campaignShareCard.ts` |
 | `ProfileParam` (TS) | todos \| destaques \| novos \| kits |  | `src/lib/catalogFilters.ts` |
 | `CatalogCollectionFormat` (TS) | online \| pdf \| digital |  | `src/lib/catalogLibrary.ts` |
 | `CatalogCollectionTheme` (TS) | people \| events \| impact \| products |  | `src/lib/catalogLibrary.ts` |
@@ -109,12 +112,12 @@
 | `SITE_CONTACT_STATUSES` (TS) | 'new', 'triaged', 'in_progress', 'closed', 'spam' |  | `src/lib/contactBackofficeContract.ts` |
 | `SITE_CONTACT_CHANNELS` (TS) | 'email', 'telefone', 'whatsapp' |  | `src/lib/contactBackofficeContract.ts` |
 | `CustomerQuoteStatus` (TS) | new \| triaged \| in_progress \| quoted \| closed |  | `src/lib/customerQuoteContract.ts` |
-| `DuelCriterionId` (TS) | minimum \| customization \| engraving \| bestseller \| colors \| materials \| novelty |  | `src/lib/duel.ts` |
+| `DuelCriterionId` (TS) | usage \| minimum \| customization \| engraving \| bestseller \| colors \| materials \| novelty |  | `src/lib/duel.ts` |
 | `ExperimentCohort` (TS) | a \| b |  | `src/lib/experiments.ts` |
 | `FeatureFlag` (TS) | feedMobile \| quizV2 \| swipe \| ideasAi \| magazine \| brandStudio \| trendsFeed \| catalogoContinuo |  | `src/lib/featureFlags.ts` |
 | `KitBoxFit` (TS) | cabe \| apertado \| nao-cabe \| sem-medida |  | `src/lib/kitBuilder.ts` |
 | `MAGAZINE_MODELS` (TS) | { id: 'editorial', label: 'Editorial', template: 0 }, { id: 'grade', label: 'Grade de catalogo', template: 1 }, { id: 'conjunto', label: 'Conjunto de presentes', template: 2 }, { id: 'corporativo', label: 'Corporativo', template: 3 }, |  | `src/lib/magazines.ts` |
-| `ProductBadgeKind` (TS) | new \| kit \| personalizable |  | `src/lib/productBadges.ts` |
+| `ProductBadgeKind` (TS) | new \| usage \| kit \| personalizable |  | `src/lib/productBadges.ts` |
 | `PhotoMime` (TS) | image/png \| image/jpeg |  | `src/lib/productPackMedia.ts` |
 | `ShareFormat` (TS) | feed \| story |  | `src/lib/productShareCard.ts` |
 | `TrailStage` (TS) | ideia \| selecao \| kit \| briefing |  | `src/lib/progressTrail.ts` |
@@ -124,8 +127,14 @@
 | `SwipeStyleKey` (TS) | util \| premium \| origem \| tech \| afetivo \| divertido \| rotina \| abertura |  | `src/lib/swipeStyle.ts` |
 | `SwipeStyleBasis` (TS) | estilo \| uso |  | `src/lib/swipeStyle.ts` |
 | `UsageIndexFonte` (TS) | asi \| cliente \| interno \| propria |  | `src/lib/usageIndex.ts` |
+| `Onde` (TS) | mesa \| bolso \| casa \| evento |  | `src/lib/usageQuickCheck.ts` |
+| `Frequencia` (TS) | todo-dia \| toda-semana \| as-vezes |  | `src/lib/usageQuickCheck.ts` |
+| `Visivel` (TS) | sim \| so-quem-usa |  | `src/lib/usageQuickCheck.ts` |
+| `PERGUNTAS_USO` (TS) | PERGUNTA_ONDE, PERGUNTA_FREQUENCIA, PERGUNTA_VISIVEL |  | `src/lib/usageQuickCheck.ts` |
 | `CatalogHistoryPolicy` (TS) | push \| replace |  | `src/lib/useCatalogPageState.ts` |
 | `VisitorErrorContext` (TS) | quote \| contact |  | `src/lib/visitorErrors.ts` |
+| `OtpChannel` (TS) | email \| whatsapp |  | `src/lib/auth/providers.ts` |
+| `LogoDirection` (TS) | left \| right \| up \| down |  | `src/lib/mockup/logoPlacement.ts` |
 | `MagazinePageKind` (TS) | capa \| secao \| itens \| fecho |  | `src/lib/pg4/magazine/types.ts` |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
@@ -157,10 +166,10 @@ _nenhum item encontrado_
 | status | valor `idle` para `estado` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/product/SeeWithMyBrand.tsx` |
 | status | valor `gerando` para `estado` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/product/SeeWithMyBrand.tsx` |
 | status | valor `erro` para `estado` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/product/SeeWithMyBrand.tsx` |
-| status | valor `pronto` para `phase` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/MagazinePage.tsx`<br>`compara:src/pages/MagazinePrintPage.tsx`<br>`compara:src/pages/PresentPage.tsx` |
-| status | valor `carregando` para `phase` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/MagazinePage.tsx`<br>`compara:src/pages/MagazinePrintPage.tsx`<br>`compara:src/pages/PresentPage.tsx` |
-| status | valor `indisponivel` para `phase` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/MagazinePage.tsx`<br>`compara:src/pages/MagazinePrintPage.tsx`<br>`compara:src/pages/PresentPage.tsx` |
-| status | valor `erro` para `phase` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/MagazinePage.tsx`<br>`compara:src/pages/MagazinePrintPage.tsx`<br>`compara:src/pages/PresentPage.tsx` |
+| status | valor `pronto` para `phase` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/ApprovalPage.tsx`<br>`compara:src/pages/ApprovalPrintPage.tsx`<br>`compara:src/pages/MagazinePage.tsx`<br>`compara:src/pages/MagazinePrintPage.tsx` |
+| status | valor `carregando` para `phase` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/ApprovalPage.tsx`<br>`compara:src/pages/ApprovalPrintPage.tsx`<br>`compara:src/pages/MagazinePage.tsx`<br>`compara:src/pages/MagazinePrintPage.tsx` |
+| status | valor `indisponivel` para `phase` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/ApprovalPage.tsx`<br>`compara:src/pages/ApprovalPrintPage.tsx`<br>`compara:src/pages/MagazinePage.tsx`<br>`compara:src/pages/MagazinePrintPage.tsx` |
+| status | valor `erro` para `phase` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/ApprovalPage.tsx`<br>`compara:src/pages/ApprovalPrintPage.tsx`<br>`compara:src/pages/MagazinePage.tsx`<br>`compara:src/pages/MagazinePrintPage.tsx` |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 

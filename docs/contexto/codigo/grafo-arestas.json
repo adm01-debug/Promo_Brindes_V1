@@ -27,6 +27,7 @@
    "api/_lib/apiError.ts",
    "api/_lib/schemas/lead.ts",
    "api/_lib/siteOrigin.ts",
+   "api/cnpj.ts",
    "shared/privacyNotice.ts"
   ],
   "api/_lib/cronHeartbeats.ts": [
@@ -35,6 +36,9 @@
   ],
   "api/_lib/curatedPagePreviews.ts": [
    "shared/catalogEditorial.ts"
+  ],
+  "api/_lib/fatorxAgents.ts": [
+   "api/_lib/aiProvider.ts"
   ],
   "api/_lib/ideaCatalog.ts": [
    "api/_lib/apiError.ts",
@@ -122,6 +126,14 @@
   "api/_lib/webhookVersion.ts": [
    "api/_lib/observability.ts"
   ],
+  "api/approval-token.ts": [
+   "api/_lib/apiTypes.ts",
+   "api/_lib/campaignShareSecret.ts",
+   "api/_lib/observability.ts",
+   "api/_lib/siteOrigin.ts",
+   "shared/approvalToken.ts",
+   "shared/campaignToken.ts"
+  ],
   "api/briefing-assets.ts": [
    "api/_lib/apiTypes.ts",
    "api/_lib/fileSignatures.ts",
@@ -138,6 +150,14 @@
    "api/_lib/observability.ts",
    "api/_lib/siteOrigin.ts",
    "shared/campaignToken.ts"
+  ],
+  "api/cnpj.ts": [
+   "api/_lib/apiError.ts",
+   "api/_lib/apiTypes.ts",
+   "api/_lib/contractVersion.ts",
+   "api/_lib/observability.ts",
+   "api/_lib/rateLimit.ts",
+   "api/_lib/siteOrigin.ts"
   ],
   "api/commercial-alerts.ts": [
    "api/_lib/apiTypes.ts",
@@ -178,6 +198,7 @@
    "api/_lib/ideasPrompt.ts",
    "api/_lib/knowledgeIndex.ts",
    "api/_lib/observability.ts",
+   "api/_lib/operationalAlerts.ts",
    "api/_lib/rateLimit.ts",
    "api/_lib/siteOrigin.ts",
    "shared/ideaBands.ts",
@@ -259,6 +280,24 @@
   "api/robots.ts": [
    "api/_lib/publicProductPage.ts"
   ],
+  "api/search-intent.ts": [
+   "api/_lib/aiProvider.ts",
+   "api/_lib/apiError.ts",
+   "api/_lib/apiTypes.ts",
+   "api/_lib/fatorxAgents.ts",
+   "api/_lib/observability.ts",
+   "api/_lib/rateLimit.ts",
+   "api/_lib/siteOrigin.ts",
+   "shared/searchIntent.ts",
+   "shared/searchLexicon.ts"
+  ],
+  "api/sector-demand.ts": [
+   "api/_lib/apiError.ts",
+   "api/_lib/apiTypes.ts",
+   "api/_lib/observability.ts",
+   "api/_lib/siteDatabase.ts",
+   "api/_lib/siteOrigin.ts"
+  ],
   "api/shared-selections.ts": [
    "api/_lib/apiTypes.ts",
    "api/_lib/observability.ts",
@@ -274,6 +313,7 @@
    "api/_lib/pageShell.ts",
    "api/_lib/publicProductPage.ts",
    "api/_lib/schemas/pages.ts",
+   "shared/approvalToken.ts",
    "shared/campaignToken.ts",
    "shared/campaignYears.ts",
    "shared/catalogEditorial.ts",
@@ -331,6 +371,10 @@
   "scripts/generate-database-schema-doc.mjs": [
    "scripts/_lib/supabaseDbQuery.mjs"
   ],
+  "scripts/generate-social-video.mjs": [
+   "shared/catalogAccess.ts",
+   "src/lib/usageIndex.ts"
+  ],
   "scripts/graphify.mjs": [
    "scripts/graphify-quality.mjs"
   ],
@@ -357,6 +401,9 @@
   "scripts/validate-voice.mjs": [
    "scripts/validate-persuasion-limits.mjs"
   ],
+  "shared/approvalToken.ts": [
+   "shared/campaignToken.ts"
+  ],
   "shared/businessHours.ts": [
    "shared/holidays.ts"
   ],
@@ -365,6 +412,9 @@
   ],
   "shared/ideaResult.ts": [
    "shared/ideaBands.ts"
+  ],
+  "shared/searchIntent.ts": [
+   "shared/searchLexicon.ts"
   ],
   "shared/siteMap.ts": [
    "shared/ideaLandingPages.ts"
@@ -385,6 +435,7 @@
    "src/components/RouteProgress.tsx",
    "src/components/RouteSkeleton.tsx",
    "src/components/RouteTransition.tsx",
+   "src/components/account/LocalStateImport.tsx",
    "src/context/BrandKitContext.tsx",
    "src/context/CustomerAuthContext.tsx",
    "src/context/QuoteCartContext.tsx",
@@ -395,6 +446,8 @@
    "src/lib/session.ts",
    "src/lib/shareLanding.ts",
    "src/pages/AboutPage.tsx",
+   "src/pages/ApprovalPage.tsx",
+   "src/pages/ApprovalPrintPage.tsx",
    "src/pages/AuthConfirmPage.tsx",
    "src/pages/BackofficePage.tsx",
    "src/pages/CampaignResultPage.tsx",
@@ -406,6 +459,7 @@
    "src/pages/CustomerAccountPage.tsx",
    "src/pages/CustomerLoginPage.tsx",
    "src/pages/CustomerQuotePage.tsx",
+   "src/pages/DuelPage.tsx",
    "src/pages/FeedPage.tsx",
    "src/pages/HomePage.tsx",
    "src/pages/IdeaAiPage.tsx",
@@ -430,6 +484,13 @@
   ],
   "src/components/AppErrorBoundary.tsx": [
    "src/lib/clientObservability.ts"
+  ],
+  "src/components/ApprovalPresentation.tsx": [
+   "src/components/approval-presentation.css",
+   "src/lib/approval.ts",
+   "src/lib/approvalUsage.ts",
+   "src/lib/images.ts",
+   "src/types.ts"
   ],
   "src/components/BackLink.tsx": [
    "src/lib/analytics.ts"
@@ -547,6 +608,8 @@
    "src/lib/catalogReturn.ts",
    "src/lib/images.ts",
    "src/lib/productBadges.ts",
+   "src/lib/productContent.ts",
+   "src/lib/usageIndex.ts",
    "src/types.ts"
   ],
   "src/components/ProductGallery.tsx": [
@@ -573,12 +636,15 @@
    "src/components/magazine/MagazineModelPreview.tsx",
    "src/components/product/DownloadPackLink.tsx",
    "src/context/brandKit.ts",
+   "src/context/customerAuth.ts",
    "src/context/quoteCart.ts",
    "src/lib/analytics.ts",
    "src/lib/campaignBrief.ts",
    "src/lib/dialogLayer.ts",
+   "src/lib/feedJourneyIdentity.ts",
    "src/lib/handoffLink.ts",
    "src/lib/images.ts",
+   "src/lib/journeyIdentityStore.ts",
    "src/lib/magazineFromSelection.ts",
    "src/lib/magazineItemTuning.ts",
    "src/lib/magazineLogo.ts",
@@ -597,6 +663,14 @@
   ],
   "src/components/QuoteReasonPicker.tsx": [
    "src/lib/quoteItems.ts"
+  ],
+  "src/components/RelationshipMoments.tsx": [
+   "src/components/OverlayCloseButton.tsx",
+   "src/components/relationship-moments.css",
+   "src/lib/analytics.ts",
+   "src/lib/ics.ts",
+   "src/lib/momentReminder.ts",
+   "src/lib/relationshipMoments.ts"
   ],
   "src/components/ReturnActions.tsx": [
    "src/lib/analytics.ts"
@@ -626,6 +700,36 @@
    "src/lib/routeAnnouncement.ts",
    "src/lib/siteOrigin.ts"
   ],
+  "src/components/account/CompanyCalendar.tsx": [
+   "src/context/customerAuth.ts",
+   "src/lib/analytics.ts",
+   "src/lib/momentCalendar.ts",
+   "src/lib/relationshipMoments.ts"
+  ],
+  "src/components/account/LocalStateImport.tsx": [
+   "src/context/customerAuth.ts",
+   "src/context/quoteCart.ts",
+   "src/lib/customerSelections.ts",
+   "src/lib/localStateImport.ts"
+  ],
+  "src/components/account/MockupGallery.tsx": [
+   "src/components/account/mockup-gallery.css",
+   "src/context/customerAuth.ts",
+   "src/lib/catalog.ts",
+   "src/lib/customerMockups.ts"
+  ],
+  "src/components/account/MyKits.tsx": [
+   "src/components/account/my-kits.css",
+   "src/context/customerAuth.ts",
+   "src/lib/analytics.ts",
+   "src/lib/catalog.ts",
+   "src/lib/customerKits.ts",
+   "src/lib/feedCurados.ts",
+   "src/lib/kitCopy.ts",
+   "src/lib/kitImage.ts",
+   "src/lib/kitRoutes.ts",
+   "src/lib/sharedSelection.ts"
+  ],
   "src/components/account/MyMagazines.tsx": [
    "src/components/account/my-magazines.css",
    "src/components/magazine/LogoConsentField.tsx",
@@ -636,8 +740,18 @@
    "src/lib/customerSelections.ts",
    "src/lib/magazineItemTuning.ts",
    "src/lib/magazineLogo.ts",
+   "src/lib/magazineOpenDays.ts",
    "src/lib/magazines.ts",
    "src/lib/sharedSelection.ts"
+  ],
+  "src/components/approval/ApproveActions.tsx": [
+   "src/context/quoteCart.ts",
+   "src/lib/analytics.ts",
+   "src/lib/approvalMark.ts",
+   "src/lib/approvalRequest.ts",
+   "src/lib/celebration.ts",
+   "src/lib/handoffLink.ts",
+   "src/types.ts"
   ],
   "src/components/brand/BrandKitAccount.tsx": [
    "src/components/brand/brand-kit-account.css",
@@ -721,7 +835,8 @@
    "src/components/feed/feedItems.ts"
   ],
   "src/components/feed/renderers/AccountFeedItem.tsx": [
-   "src/components/feed/feedItems.ts"
+   "src/components/feed/feedItems.ts",
+   "src/lib/analytics.ts"
   ],
   "src/components/feed/renderers/BehindTheScenesFeedItem.tsx": [
    "src/components/feed/feedItems.ts"
@@ -751,14 +866,18 @@
   "src/components/feed/renderers/ProductFeedItem.tsx": [
    "src/components/feed/feedItems.ts",
    "src/components/media/BlurImage.tsx",
+   "src/context/brandKit.ts",
    "src/context/quoteCart.ts",
    "src/lib/analytics.ts",
    "src/lib/catalogReturn.ts",
+   "src/lib/mockupFeed.ts",
    "src/lib/productBadges.ts"
   ],
   "src/components/feed/renderers/QuestionFeedItem.tsx": [
    "src/components/feed/feedItems.ts",
-   "src/lib/feedJourneyIdentity.ts"
+   "src/context/customerAuth.ts",
+   "src/lib/feedJourneyIdentity.ts",
+   "src/lib/journeyIdentityStore.ts"
   ],
   "src/components/feed/renderers/TrendFeedItem.tsx": [
    "src/components/feed/feedItems.ts"
@@ -825,8 +944,15 @@
   ],
   "src/components/product/SeeWithMyBrand.tsx": [
    "src/context/brandKit.ts",
+   "src/context/customerAuth.ts",
+   "src/lib/analytics.ts",
    "src/lib/brandKit.ts",
-   "src/lib/mockup/compose.ts"
+   "src/lib/briefingAssets.ts",
+   "src/lib/customerMockups.ts",
+   "src/lib/mockup/compose.ts",
+   "src/lib/mockup/logoPlacement.ts",
+   "src/lib/mockup/techniqueGroup.ts",
+   "src/lib/siteSupabase.ts"
   ],
   "src/components/product/ShareProductSheet.tsx": [
    "src/components/OverlayCloseButton.tsx",
@@ -841,12 +967,21 @@
    "src/lib/siteOrigin.ts",
    "src/types.ts"
   ],
+  "src/components/product/UsageQuickCheck.tsx": [
+   "src/lib/usageQuickCheck.ts"
+  ],
   "src/components/quiz/ShareResult.tsx": [
+   "shared/socialImages.ts",
    "src/context/brandKit.ts",
    "src/lib/analytics.ts",
    "src/lib/campaignResult.ts",
+   "src/lib/campaignShareCard.ts",
    "src/lib/shareLanding.ts",
    "src/lib/siteOrigin.ts"
+  ],
+  "src/components/social/SectorDemand.tsx": [
+   "src/components/social/sectorDemand.css",
+   "src/lib/sectorDemand.ts"
   ],
   "src/components/swipe/SwipeCard.tsx": [
    "src/components/gesture/useSwipeCard.ts",
@@ -898,6 +1033,23 @@
   ],
   "src/lib/analyticsConsent.ts": [
    "src/lib/storageKeys.ts"
+  ],
+  "src/lib/approval.ts": [
+   "shared/approvalToken.ts",
+   "shared/campaignToken.ts",
+   "src/lib/localStore.ts"
+  ],
+  "src/lib/approvalLeadTime.ts": [
+   "src/lib/quoteBriefing.ts"
+  ],
+  "src/lib/approvalMark.ts": [
+   "src/lib/whatsappContact.ts"
+  ],
+  "src/lib/approvalRequest.ts": [
+   "src/lib/whatsappContact.ts"
+  ],
+  "src/lib/approvalUsage.ts": [
+   "src/lib/usageIndex.ts"
   ],
   "src/lib/atendimento.ts": [
    "content/atendimento.json",
@@ -955,6 +1107,7 @@
    "src/lib/catalog.ts",
    "src/lib/catalogRanking.ts",
    "src/lib/hooks.ts",
+   "src/lib/searchIntentClient.ts",
    "src/types.ts"
   ],
   "src/lib/catalogLibrary.ts": [
@@ -1027,6 +1180,17 @@
   "src/lib/customerAuthRedirect.ts": [
    "shared/siteOrigin.ts"
   ],
+  "src/lib/customerKits.ts": [
+   "src/lib/sharedSelection.ts",
+   "src/lib/siteRpc.ts",
+   "src/lib/siteSupabase.ts"
+  ],
+  "src/lib/customerMockups.ts": [
+   "src/lib/briefingAssets.ts",
+   "src/lib/mockup/compose.ts",
+   "src/lib/siteRpc.ts",
+   "src/lib/siteSupabase.ts"
+  ],
   "src/lib/customerOccasionFavorites.ts": [
    "src/lib/siteRpc.ts",
    "src/lib/siteSupabase.ts",
@@ -1089,6 +1253,7 @@
   ],
   "src/lib/hooks.ts": [
    "src/lib/catalog.ts",
+   "src/lib/catalogRanking.ts",
    "src/types.ts"
   ],
   "src/lib/http.ts": [
@@ -1102,6 +1267,10 @@
    "shared/ideaLandingPages.ts",
    "src/lib/catalog.ts"
   ],
+  "src/lib/journeyIdentityStore.ts": [
+   "src/lib/customerAccount.ts",
+   "src/lib/feedJourneyIdentity.ts"
+  ],
   "src/lib/journeyName.ts": [
    "src/types.ts"
   ],
@@ -1109,10 +1278,22 @@
    "src/lib/quoteItems.ts",
    "src/types.ts"
   ],
+  "src/lib/kitCopy.ts": [
+   "src/lib/feedCurados.ts",
+   "src/types.ts"
+  ],
   "src/lib/kitDraft.ts": [
    "src/lib/kitBuilder.ts",
    "src/lib/storageKeys.ts",
    "src/types.ts"
+  ],
+  "src/lib/kitImage.ts": [
+   "src/types.ts"
+  ],
+  "src/lib/localStateImport.ts": [
+   "src/lib/campaignBrief.ts",
+   "src/lib/localStore.ts",
+   "src/lib/storageKeys.ts"
   ],
   "src/lib/magazineFromSelection.ts": [
    "src/lib/magazineAccent.ts",
@@ -1136,6 +1317,23 @@
    "src/lib/sharedSelection.ts",
    "src/lib/siteRpc.ts",
    "src/lib/siteSupabase.ts"
+  ],
+  "src/lib/mockup/logoPlacement.ts": [
+   "src/lib/mockup/compose.ts"
+  ],
+  "src/lib/mockup/techniqueGroup.ts": [
+   "src/lib/analytics.ts"
+  ],
+  "src/lib/mockupFeed.ts": [
+   "src/context/brandKit.ts",
+   "src/lib/brandKit.ts",
+   "src/lib/mockup/compose.ts"
+  ],
+  "src/lib/momentCalendar.ts": [
+   "src/lib/relationshipMoments.ts"
+  ],
+  "src/lib/momentReminder.ts": [
+   "src/lib/whatsappContact.ts"
   ],
   "src/lib/novelties.ts": [
    "src/components/feed/feedItems.ts",
@@ -1228,6 +1426,11 @@
   "src/lib/recentSearches.ts": [
    "src/lib/storageKeys.ts"
   ],
+  "src/lib/relationshipMoments.ts": [
+   "src/lib/localStore.ts",
+   "src/lib/siteRpc.ts",
+   "src/lib/siteSupabase.ts"
+  ],
   "src/lib/routePrefetch.ts": [
    "src/pages/AboutPage.tsx",
    "src/pages/CatalogPage.tsx",
@@ -1250,8 +1453,17 @@
    "src/lib/campaignPresets.ts",
    "src/lib/search.ts"
   ],
+  "src/lib/searchIntentClient.ts": [
+   "shared/searchIntent.ts",
+   "src/lib/searchRelevance.ts"
+  ],
   "src/lib/searchRelevance.ts": [
+   "shared/searchIntent.ts",
+   "shared/searchLexicon.ts",
    "src/lib/search.ts"
+  ],
+  "src/lib/sectorMemory.ts": [
+   "src/lib/localStore.ts"
   ],
   "src/lib/serverFieldErrors.ts": [
    "src/lib/http.ts"
@@ -1329,6 +1541,39 @@
    "src/lib/navigation.ts",
    "src/pages/about.css"
   ],
+  "src/pages/ApprovalPage.tsx": [
+   "shared/socialImages.ts",
+   "src/components/ApprovalPresentation.tsx",
+   "src/components/ReturnActions.tsx",
+   "src/components/Seo.tsx",
+   "src/components/approval/ApproveActions.tsx",
+   "src/components/approval/approve-actions.css",
+   "src/lib/analytics.ts",
+   "src/lib/approval.ts",
+   "src/lib/approvalLeadTime.ts",
+   "src/lib/approvalUsage.ts",
+   "src/lib/catalog.ts",
+   "src/lib/images.ts",
+   "src/lib/productContent.ts",
+   "src/lib/sharedSelection.ts",
+   "src/lib/siteFeatureFlags.ts",
+   "src/lib/usageIndex.ts",
+   "src/pages/approval.css",
+   "src/types.ts"
+  ],
+  "src/pages/ApprovalPrintPage.tsx": [
+   "src/components/Seo.tsx",
+   "src/lib/analytics.ts",
+   "src/lib/approval.ts",
+   "src/lib/catalog.ts",
+   "src/lib/images.ts",
+   "src/lib/productContent.ts",
+   "src/lib/sharedSelection.ts",
+   "src/lib/siteFeatureFlags.ts",
+   "src/lib/usageIndex.ts",
+   "src/pages/approval-print.css",
+   "src/types.ts"
+  ],
   "src/pages/AuthConfirmPage.tsx": [
    "src/components/Seo.tsx",
    "src/context/customerAuth.ts",
@@ -1397,6 +1642,7 @@
    "shared/socialImages.ts",
    "src/components/InternalBreadcrumbs.tsx",
    "src/components/OverlayCloseButton.tsx",
+   "src/components/RelationshipMoments.tsx",
    "src/components/Seo.tsx",
    "src/context/customerAuth.ts",
    "src/lib/analytics.ts",
@@ -1433,11 +1679,15 @@
    "src/components/CustomerRoute.tsx",
    "src/components/SavedSelections.tsx",
    "src/components/Seo.tsx",
+   "src/components/account/CompanyCalendar.tsx",
+   "src/components/account/MockupGallery.tsx",
+   "src/components/account/MyKits.tsx",
    "src/components/account/MyMagazines.tsx",
    "src/components/brand/BrandKitCard.tsx",
    "src/context/customerAuth.ts",
    "src/lib/analytics.ts",
    "src/lib/customerAccount.ts",
+   "src/lib/featureFlags.ts",
    "src/lib/images.ts",
    "src/lib/visitorErrors.ts"
   ],
@@ -1445,6 +1695,7 @@
    "src/components/Seo.tsx",
    "src/context/customerAuth.ts",
    "src/lib/analytics.ts",
+   "src/lib/auth/providers.ts",
    "src/lib/customerAccount.ts",
    "src/lib/customerAuthRedirect.ts",
    "src/lib/siteSupabase.ts"
@@ -1470,6 +1721,19 @@
    "src/lib/siteFeatureFlags.ts",
    "src/lib/siteSupabase.ts",
    "src/lib/visitorErrors.ts"
+  ],
+  "src/pages/DuelPage.tsx": [
+   "src/components/ReturnActions.tsx",
+   "src/components/Seo.tsx",
+   "src/context/quoteCart.ts",
+   "src/lib/analytics.ts",
+   "src/lib/catalogComparison.ts",
+   "src/lib/duel.ts",
+   "src/lib/images.ts",
+   "src/lib/productContent.ts",
+   "src/lib/usageIndex.ts",
+   "src/pages/duel.css",
+   "src/types.ts"
   ],
   "src/pages/FeedPage.tsx": [
    "src/components/Seo.tsx",
@@ -1502,11 +1766,13 @@
    "src/components/Seo.tsx",
    "src/components/ideas/IdeaCard.tsx",
    "src/components/ideas/VoiceInput.tsx",
+   "src/components/social/SectorDemand.tsx",
    "src/context/quoteCart.ts",
    "src/lib/analytics.ts",
    "src/lib/ideaCampaign.ts",
    "src/lib/navigation.ts",
    "src/lib/quoteDraft.ts",
+   "src/lib/sectorMemory.ts",
    "src/lib/whatsappContact.ts",
    "src/pages/idea.css"
   ],
@@ -1543,12 +1809,15 @@
    "src/components/InternalBreadcrumbs.tsx",
    "src/components/Seo.tsx",
    "src/components/kit/PresentQr.tsx",
+   "src/context/customerAuth.ts",
    "src/context/quoteCart.ts",
    "src/lib/analytics.ts",
    "src/lib/browserCompat.ts",
    "src/lib/catalog.ts",
+   "src/lib/customerKits.ts",
    "src/lib/hooks.ts",
    "src/lib/images.ts",
+   "src/lib/journeyIdentityStore.ts",
    "src/lib/kitBuilder.ts",
    "src/lib/kitDraft.ts",
    "src/lib/magazineModelPreference.ts",
@@ -1557,6 +1826,7 @@
    "src/lib/quoteItems.ts",
    "src/lib/sharedSelection.ts",
    "src/lib/siteFeatureFlags.ts",
+   "src/pages/kit-builder.css",
    "src/types.ts"
   ],
   "src/pages/MagazinePage.tsx": [
@@ -1624,6 +1894,8 @@
    "src/components/product/PairsWith.tsx",
    "src/components/product/SeeWithMyBrand.tsx",
    "src/components/product/ShareProductSheet.tsx",
+   "src/components/product/UsageQuickCheck.tsx",
+   "src/components/social/SectorDemand.tsx",
    "src/context/quoteCart.ts",
    "src/lib/analytics.ts",
    "src/lib/campaignPresets.ts",
@@ -1631,8 +1903,10 @@
    "src/lib/catalogRanking.ts",
    "src/lib/catalogReturn.ts",
    "src/lib/hooks.ts",
+   "src/lib/mockupFeed.ts",
    "src/lib/productContent.ts",
    "src/lib/productSeo.ts",
+   "src/lib/sectorMemory.ts",
    "src/lib/usageIndex.ts",
    "src/lib/useNearViewport.ts",
    "src/types.ts"
@@ -1670,6 +1944,8 @@
    "src/lib/campaignBrief.ts",
    "src/lib/campaignPresets.ts",
    "src/lib/catalog.ts",
+   "src/lib/celebration.ts",
+   "src/lib/cnpjLookup.ts",
    "src/lib/http.ts",
    "src/lib/images.ts",
    "src/lib/navigation.ts",

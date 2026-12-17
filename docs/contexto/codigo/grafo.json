@@ -1,47 +1,55 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 424,
- "arestas": 1226,
+ "nos": 472,
+ "arestas": 1424,
  "hubs": [
   {
    "arquivo": "src/types.ts",
-   "importado_por": 113
+   "importado_por": 123
   },
   {
    "arquivo": "src/lib/analytics.ts",
-   "importado_por": 70
+   "importado_por": 84
   },
   {
    "arquivo": "src/components/Seo.tsx",
-   "importado_por": 38
+   "importado_por": 41
   },
   {
    "arquivo": "src/lib/storageKeys.ts",
-   "importado_por": 36
+   "importado_por": 38
   },
   {
    "arquivo": "src/lib/catalog.ts",
-   "importado_por": 29
+   "importado_por": 35
+  },
+  {
+   "arquivo": "src/context/customerAuth.ts",
+   "importado_por": 33
   },
   {
    "arquivo": "src/context/quoteCart.ts",
-   "importado_por": 27
+   "importado_por": 30
+  },
+  {
+   "arquivo": "src/lib/sharedSelection.ts",
+   "importado_por": 29
   },
   {
    "arquivo": "src/components/feed/feedItems.ts",
    "importado_por": 25
   },
   {
-   "arquivo": "src/context/customerAuth.ts",
-   "importado_por": 22
-  },
-  {
-   "arquivo": "src/lib/sharedSelection.ts",
-   "importado_por": 22
+   "arquivo": "api/_lib/apiTypes.ts",
+   "importado_por": 24
   },
   {
    "arquivo": "api/_lib/observability.ts",
+   "importado_por": 24
+  },
+  {
+   "arquivo": "src/lib/localStore.ts",
    "importado_por": 20
   },
   {
@@ -49,16 +57,24 @@
    "importado_por": 19
   },
   {
+   "arquivo": "src/context/QuoteCartContext.tsx",
+   "importado_por": 18
+  },
+  {
+   "arquivo": "src/lib/images.ts",
+   "importado_por": 18
+  },
+  {
    "arquivo": "src/lib/quoteItems.ts",
    "importado_por": 18
   },
   {
-   "arquivo": "api/_lib/apiTypes.ts",
+   "arquivo": "api/_lib/siteDatabase.ts",
    "importado_por": 17
   },
   {
-   "arquivo": "api/_lib/siteDatabase.ts",
-   "importado_por": 16
+   "arquivo": "src/lib/siteFeatureFlags.ts",
+   "importado_por": 17
   },
   {
    "arquivo": "shared/pageMeta.ts",
@@ -69,11 +85,11 @@
    "importado_por": 16
   },
   {
-   "arquivo": "src/context/QuoteCartContext.tsx",
+   "arquivo": "src/lib/navigation.ts",
    "importado_por": 16
   },
   {
-   "arquivo": "src/lib/navigation.ts",
+   "arquivo": "src/lib/siteSupabase.ts",
    "importado_por": 16
   },
   {
@@ -86,18 +102,10 @@
   },
   {
    "arquivo": "src/lib/campaignBrief.ts",
-   "importado_por": 14
+   "importado_por": 15
   },
   {
    "arquivo": "src/lib/campaignPresets.ts",
-   "importado_por": 14
-  },
-  {
-   "arquivo": "src/lib/images.ts",
-   "importado_por": 14
-  },
-  {
-   "arquivo": "src/lib/localStore.ts",
    "importado_por": 14
   },
   {
@@ -105,19 +113,23 @@
    "importado_por": 14
   },
   {
-   "arquivo": "src/lib/siteFeatureFlags.ts",
+   "arquivo": "api/_lib/siteOrigin.ts",
    "importado_por": 13
   },
   {
-   "arquivo": "shared/ideaLandingPages.ts",
-   "importado_por": 12
-  },
-  {
    "arquivo": "src/lib/brandKit.ts",
-   "importado_por": 12
+   "importado_por": 13
   },
   {
    "arquivo": "src/lib/customerAccount.ts",
+   "importado_por": 13
+  },
+  {
+   "arquivo": "shared/campaignToken.ts",
+   "importado_por": 12
+  },
+  {
+   "arquivo": "shared/ideaLandingPages.ts",
    "importado_por": 12
   },
   {
@@ -125,8 +137,16 @@
    "importado_por": 12
   },
   {
-   "arquivo": "src/lib/siteSupabase.ts",
+   "arquivo": "src/lib/productContent.ts",
    "importado_por": 12
+  },
+  {
+   "arquivo": "src/lib/whatsappContact.ts",
+   "importado_por": 12
+  },
+  {
+   "arquivo": "api/_lib/apiError.ts",
+   "importado_por": 11
   },
   {
    "arquivo": "api/_lib/publicProductPage.ts",
@@ -143,26 +163,6 @@
   {
    "arquivo": "src/lib/pg4/magazine/types.ts",
    "importado_por": 11
-  },
-  {
-   "arquivo": "src/lib/search.ts",
-   "importado_por": 11
-  },
-  {
-   "arquivo": "src/lib/dialogLayer.ts",
-   "importado_por": 10
-  },
-  {
-   "arquivo": "src/lib/quoteDraft.ts",
-   "importado_por": 10
-  },
-  {
-   "arquivo": "api/_lib/siteOrigin.ts",
-   "importado_por": 9
-  },
-  {
-   "arquivo": "shared/campaignToken.ts",
-   "importado_por": 9
   }
  ],
  "ciclos": {
@@ -186,7 +186,7 @@
     ]
    },
    {
-    "tamanho": 9,
+    "tamanho": 10,
     "arquivos": [
      "api/_lib/apiError.ts",
      "api/_lib/catalogValidation.ts",
@@ -196,6 +196,7 @@
      "api/_lib/cronHeartbeats.ts",
      "api/_lib/leadHandler.ts",
      "api/_lib/siteDatabase.ts",
+     "api/cnpj.ts",
      "api/notifications.ts"
     ]
    },
@@ -216,19 +217,23 @@
   ]
  },
  "orfaos": [
-  "api/_lib/validatedHandler.ts",
-  "src/lib/searchRelevance.ts"
+  "api/_lib/validatedHandler.ts"
  ],
  "modulos_mais_acoplados": [
   {
    "modulo": "pages",
-   "depende_de": 18,
+   "depende_de": 21,
    "importado_por": 2
   },
   {
    "modulo": "lib",
-   "depende_de": 6,
-   "importado_por": 12
+   "depende_de": 7,
+   "importado_por": 15
+  },
+  {
+   "modulo": "context",
+   "depende_de": 1,
+   "importado_por": 9
   },
   {
    "modulo": "components",
@@ -236,19 +241,14 @@
    "importado_por": 3
   },
   {
-   "modulo": "context",
-   "depende_de": 1,
+   "modulo": "shared",
+   "depende_de": 0,
    "importado_por": 8
   },
   {
    "modulo": "components/feed",
    "depende_de": 5,
    "importado_por": 2
-  },
-  {
-   "modulo": "shared",
-   "depende_de": 0,
-   "importado_por": 7
   },
   {
    "modulo": "components/product",
@@ -281,6 +281,11 @@
    "importado_por": 3
   },
   {
+   "modulo": "components/quiz",
+   "depende_de": 3,
+   "importado_por": 1
+  },
+  {
    "modulo": "lib/pg4",
    "depende_de": 1,
    "importado_por": 3
@@ -291,7 +296,7 @@
    "importado_por": 1
   },
   {
-   "modulo": "components/quiz",
+   "modulo": "components/approval",
    "depende_de": 2,
    "importado_por": 1
   },
@@ -301,22 +306,17 @@
    "importado_por": 1
   },
   {
+   "modulo": "lib/mockup",
+   "depende_de": 1,
+   "importado_por": 2
+  },
+  {
    "modulo": "components/contact",
    "depende_de": 1,
    "importado_por": 1
   },
   {
    "modulo": "components/gesture",
-   "depende_de": 0,
-   "importado_por": 2
-  },
-  {
-   "modulo": "components/ideas",
-   "depende_de": 1,
-   "importado_por": 1
-  },
-  {
-   "modulo": "lib/image",
    "depende_de": 0,
    "importado_por": 2
   }

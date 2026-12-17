@@ -86,13 +86,15 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 5,
+   "usado_por": 7,
    "usado_por_arquivos": [
     "src/components/QuoteDrawer.tsx",
     "src/components/account/MyMagazines.tsx",
+    "src/components/feed/renderers/ProductFeedItem.tsx",
     "src/components/product/SeeWithMyBrand.tsx",
     "src/components/quiz/ShareResult.tsx",
-    "src/context/BrandKitContext.tsx"
+    "src/context/BrandKitContext.tsx",
+    "src/lib/mockupFeed.ts"
    ],
    "coberto_por_testes": 1
   },
@@ -110,15 +112,22 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 16,
+   "usado_por": 24,
    "usado_por_arquivos": [
     "src/components/BriefingAssetUploader.tsx",
     "src/components/CustomerRoute.tsx",
+    "src/components/QuoteDrawer.tsx",
+    "src/components/account/CompanyCalendar.tsx",
+    "src/components/account/LocalStateImport.tsx",
+    "src/components/account/MockupGallery.tsx",
+    "src/components/account/MyKits.tsx",
     "src/components/account/MyMagazines.tsx",
     "src/components/brand/BrandKitAccount.tsx",
     "src/components/brand/BrandKitCard.tsx",
     "src/components/feed/FeedBar.tsx",
+    "src/components/feed/renderers/QuestionFeedItem.tsx",
     "src/components/feed/useFeedSource.ts",
+    "src/components/product/SeeWithMyBrand.tsx",
     "src/context/BrandKitContext.tsx",
     "src/context/CustomerAuthContext.tsx",
     "src/pages/AuthConfirmPage.tsx",
@@ -126,10 +135,11 @@
     "src/pages/CustomerAccountPage.tsx",
     "src/pages/CustomerLoginPage.tsx",
     "src/pages/CustomerQuotePage.tsx",
+    "src/pages/KitBuilderPage.tsx",
     "src/pages/QuotePage.tsx",
     "src/pages/SetPasswordPage.tsx"
    ],
-   "coberto_por_testes": 6
+   "coberto_por_testes": 9
   },
   {
    "arquivo": "src/context/quoteCart.ts",
@@ -145,12 +155,14 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 20,
+   "usado_por": 23,
    "usado_por_arquivos": [
     "src/components/Layout.tsx",
     "src/components/ProductCard.tsx",
     "src/components/QuoteDrawer.tsx",
     "src/components/SavedSelections.tsx",
+    "src/components/account/LocalStateImport.tsx",
+    "src/components/approval/ApproveActions.tsx",
     "src/components/feed/FeedBar.tsx",
     "src/components/feed/FeedItemActions.tsx",
     "src/components/feed/renderers/ClosingFeedItem.tsx",
@@ -159,6 +171,7 @@
     "src/context/QuoteCartContext.tsx",
     "src/lib/useCatalogPageState.ts",
     "src/pages/CustomerQuotePage.tsx",
+    "src/pages/DuelPage.tsx",
     "src/pages/FeedPage.tsx",
     "src/pages/IdeaAiPage.tsx",
     "src/pages/KitBuilderPage.tsx",
@@ -175,7 +188,7 @@
    "hooks_exportados": [
     "useCatalogInfinite"
    ],
-   "linhas": 154,
+   "linhas": 186,
    "dominio": "lib",
    "tabelas": [],
    "rpcs": [],
@@ -231,7 +244,7 @@
     "useCategories",
     "useProduct"
    ],
-   "linhas": 133,
+   "linhas": 140,
    "dominio": "lib",
    "tabelas": [],
    "rpcs": [],

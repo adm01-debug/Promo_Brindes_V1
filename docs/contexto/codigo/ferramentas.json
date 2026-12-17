@@ -3,13 +3,13 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (753)",
-   "Markdown (229)",
-   "SQL (166)",
-   "JavaScript (99)",
-   "JSON (71)",
+   "TypeScript (844)",
+   "Markdown (231)",
+   "SQL (176)",
+   "JavaScript (100)",
+   "JSON (83)",
+   "CSS (33)",
    "YAML (26)",
-   "CSS (23)",
    "Python (8)"
   ],
   "linguagem_principal": "TypeScript",
@@ -48,6 +48,7 @@
    "analytics:contract:check": "node scripts/validate-analytics-contract.mjs",
    "approvals:visual:check": "node scripts/validate-visual-approvals.mjs",
    "assets:social-cards": "node scripts/generate-social-cards.mjs",
+   "assets:social-video": "node scripts/generate-social-video.mjs",
    "automation:check": "node scripts/automation.mjs check --ref HEAD",
    "automation:doctor": "node scripts/automation.mjs doctor",
    "automation:graph": "node scripts/automation.mjs graph",
@@ -956,7 +957,7 @@
   {
    "arquivo": "docs/AUTOMACAO_LOCAL.md",
    "titulo": "Automação local — Promo_Brindes_V1",
-   "linhas": 143
+   "linhas": 144
   },
   {
    "arquivo": "docs/CONTRATOS_API.md",
@@ -971,12 +972,12 @@
   {
    "arquivo": "docs/DATABASE_DICTIONARY.md",
    "titulo": "Dicionário de dados — site_private (Etapa 35)",
-   "linhas": 604
+   "linhas": 616
   },
   {
    "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
    "titulo": "Contratos das funções do banco do site (Etapas 22 e 23)",
-   "linhas": 348
+   "linhas": 369
   },
   {
    "arquivo": "docs/DATABASE_INVENTORY_PRINCIPAL.md",
@@ -1076,7 +1077,7 @@
   {
    "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
    "titulo": "Índice de execução dos planos de 22/11/2026",
-   "linhas": 575
+   "linhas": 613
   },
   {
    "arquivo": "docs/LUKKA_BENCHMARK_PLANO_50_ETAPAS_20260909.md",
@@ -1353,7 +1354,7 @@
   },
   {
    "pasta": "docs/decisoes",
-   "arquivos_md": 5
+   "arquivos_md": 6
   },
   {
    "pasta": "docs/pendencias",
@@ -1384,6 +1385,10 @@
    "arquivos_md": 1
   },
   {
+   "pasta": "docs/conteudo",
+   "arquivos_md": 1
+  },
+  {
    "pasta": "docs/execucao",
    "arquivos_md": 1
   },
@@ -1401,6 +1406,12 @@
    "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
    "COMMERCIAL_TEAM_WEBHOOK_URL",
    "CRON_SECRET",
+   "FATORX_AGENT_COPY",
+   "FATORX_AGENT_IDEIAS",
+   "FATORX_AGENT_KIT",
+   "FATORX_API_KEY",
+   "FATORX_API_KEY_PREVIEW",
+   "FATORX_URL",
    "LEAD_SCHEMA_STRICT",
    "OPERATIONS_ALERT_WEBHOOK_TOKEN",
    "OPERATIONS_ALERT_WEBHOOK_URL",
@@ -1585,6 +1596,10 @@
     "arquivos": 1
    },
    {
+    "host": "brasilapi.com.br",
+    "arquivos": 1
+   },
+   {
     "host": "doufsxqlfjyuvxuezpln.supabase.co",
     "arquivos": 1
    },
@@ -1625,6 +1640,8 @@
    "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
    "COMMERCIAL_TEAM_WEBHOOK_URL",
    "CRON_SECRET",
+   "FATORX_API_KEY",
+   "FATORX_API_KEY_PREVIEW",
    "OPERATIONS_ALERT_WEBHOOK_TOKEN",
    "OPERATIONS_ALERT_WEBHOOK_URL",
    "PRESENT_TOKEN_SECRET",
@@ -1667,6 +1684,8 @@
    "/*",
    "/admin/contatos",
    "/admin/orcamentos",
+   "/aprovar/:token",
+   "/aprovar/:token/imprimir",
    "/auth/confirm",
    "/campanha/:token",
    "/catalogo",
@@ -1674,6 +1693,7 @@
    "/contato",
    "/datas-comemorativas",
    "/definir-senha",
+   "/duelo",
    "/entrar",
    "/escolher",
    "/estudio",
