@@ -1,5 +1,5 @@
 import type { CatalogProduct, QuoteItem } from '../types';
-import { clampQuoteQuantity, normalizePublicLabel, normalizeQuoteItems, normalizeQuoteItemsForTransmission } from './quoteItems';
+import { clampQuoteQuantity, normalizePublicLabel, normalizeQuoteItems, normalizeQuoteItemsForTransmission, UUID_PATTERN } from './quoteItems';
 import { publicSiteOrigin } from './siteOrigin';
 import { SiteRpcError } from './visitorErrors';
 
@@ -10,7 +10,6 @@ export const MAX_SHARED_SELECTION_ITEMS = 50;
 // Links legados levam as referências na URL. O formato persistente usa token
 // opaco e não pode herdar essa limitação de transporte.
 const MAX_LEGACY_SHARED_SELECTION_PAYLOAD_LENGTH = 8_000;
-const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const VARIANT_PATTERN = /^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,99}$/;
 const MANAGED_LINK_PREFIX = 'promo-brindes:shared-selection-management:';
 const ephemeralManagementTokens = new Map<string, StoredManagementToken>();
