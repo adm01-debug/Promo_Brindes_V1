@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { CatalogProduct } from '../types';
 import { createPersistentSharedSelection, createPersistentSharedSelectionFromReferences, decodeSharedSelection, encodeSharedSelection, fetchPersistentSharedSelection, hydrateSharedSelectionDetails, managedSharedSelectionToken, managedSharedSelectionTokens, MAX_SHARED_SELECTION_ITEMS, normalizeSharedSelectionBranding, revokePersistentSharedSelection, SHARED_SELECTION_TIMEOUT_MS, sharedSelectionUrl } from './sharedSelection';
+import { normalizeQuoteItems } from './quoteItems';
 
 const item = {
   key: '11111111-1111-4111-8111-111111111111::variante-azul',
@@ -10,6 +11,16 @@ const item = {
 };
 
 describe('sharedSelection', () => {
+  it('aceita no link o mesmo id de produto que o briefing aceita', () => {
+    // O briefing valida o id com `UUID_PATTERN` (versões 1 a 8). Enquanto este
+    // módulo tinha uma cópia própria limitada à versão 5, um id de produto v7
+    // entrava na seleção e `encodeSharedSelection` lançava na hora de compartilhar.
+    const v7 = '01931f7a-1111-7111-8111-111111111111';
+    const v7Item = { ...item, key: `${v7}::variante-azul`, productId: v7 };
+    expect(normalizeQuoteItems([v7Item])).toHaveLength(1);
+    expect(decodeSharedSelection(encodeSharedSelection([v7Item]))).toEqual([{ id: v7, q: 25, v: 'azul' }]);
+  });
+
   it('preserva prioridade alternativa no link e na seleção reconstruída', () => {
     const references = decodeSharedSelection(encodeSharedSelection([{ ...item, decisionGroup: 'alternative' }]));
     expect(references).toEqual([{ id: item.productId, q: 25, v: 'azul', d: 'alternative' }]);
