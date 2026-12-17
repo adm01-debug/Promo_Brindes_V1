@@ -12,7 +12,8 @@ export const CAMPAIGN_CARD_SIZES: Record<CampaignCardFormat, { width: number; he
 
 export interface CampaignCardData {
   name: string;
-  chips: string[];
+  /** Vazios/indefinidos são descartados: o resultado nem sempre tem escala ou data. */
+  chips: readonly (string | undefined)[];
   mechanics: string[];
   /** Link da campanha, quando ja existe: vira QR no rodape. */
   url?: string | null;
@@ -111,7 +112,8 @@ export async function buildCampaignCard(data: CampaignCardData, format: Campaign
   // Resumo das respostas em pilulas de uma linha.
   ctx.font = '600 34px Inter, system-ui, sans-serif';
   let chipX = PADDING;
-  for (const chip of data.chips.slice(0, format === 'feed' ? 4 : 6)) {
+  const chips = data.chips.filter((chip): chip is string => Boolean(chip && chip.trim()));
+  for (const chip of chips.slice(0, format === 'feed' ? 4 : 6)) {
     const largura = ctx.measureText(chip).width + 52;
     if (chipX + largura > width - PADDING) {
       chipX = PADDING;

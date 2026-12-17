@@ -248,10 +248,10 @@ export default function QuizPage() {
         chips: [
           result.momentLabel,
           result.audienceLabel,
-          result.scaleLabel ? `${result.scaleLabel} pessoas` : '',
+          result.scaleLabel ? `${result.scaleLabel} pessoas` : undefined,
           result.moodLabel,
           state.deadline ? `Data: ${formatDate(state.deadline)}` : '',
-        ].filter((chip): chip is string => Boolean(chip)),
+        ],
         mechanics: [...result.mechanics],
         url,
         siteOrigin: publicSiteOrigin(),
@@ -269,6 +269,20 @@ export default function QuizPage() {
       setShareStatus('Não foi possível gerar o cartão agora. Tente de novo.');
     } finally {
       setSavingCard(false);
+    }
+  }
+
+  // Z-094: copiar o link que o aparelho nao conseguiu abrir no menu nativo.
+  async function copyResultLink() {
+    const url = await ensureShareUrl();
+    if (!url) return;
+    try {
+      await navigator.clipboard.writeText(withShareOrigin(url, 'quiz'));
+      trackFunnelEvent('quiz_share', { mode: 'copy' });
+      setLinkCopied(true);
+      setShareStatus('Link copiado — cole no WhatsApp ou no e-mail do time.');
+    } catch {
+      setShareStatus('Não consegui copiar. O link está no botão "Abrir o link do resultado".');
     }
   }
 
@@ -365,10 +379,40 @@ export default function QuizPage() {
                 <BookOpen aria-hidden /> {openingMagazine ? 'Preparando a revista…' : 'Ver como revista'}
               </button>
             )}
+            {/* Z-094: o cartão sai sempre; o link depende da seleção persistente. */}
+            <button
+              type="button"
+              className="quiz-actions__secondary"
+              onClick={() => void downloadCard()}
+              disabled={savingCard}
+            >
+              <Download aria-hidden /> {savingCard ? 'Gerando o cartão…' : 'Baixar cartão'}
+            </button>
+            {persistentSharedSelectionsEnabled && products.data.products.length > 0 && (
+              <>
+                <button
+                  type="button"
+                  className="quiz-actions__secondary"
+                  onClick={() => void shareResult()}
+                  disabled={sharing}
+                >
+                  <Share2 aria-hidden /> {sharing ? 'Preparando o link…' : 'Mandar para o time'}
+                </button>
+                <button type="button" className="quiz-actions__secondary" onClick={() => void copyResultLink()}>
+                  {linkCopied ? 'Link copiado' : 'Copiar link'}
+                </button>
+              </>
+            )}
+            {shareUrl && (
+              <a className="quiz-actions__secondary" href={shareUrl} target="_blank" rel="noreferrer">
+                Abrir o link do resultado
+              </a>
+            )}
             <button type="button" className="quiz-actions__link" onClick={reset}>
               <RotateCcw aria-hidden /> Refazer o quiz
             </button>
             <span className="sr-only" role="status" aria-live="polite">{magazineStatus}</span>
+            <span className="sr-only" role="status" aria-live="polite">{shareStatus}</span>
           </div>
 
           <section className="quiz-products" aria-labelledby="quiz-products-title">

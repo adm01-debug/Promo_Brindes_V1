@@ -269,8 +269,15 @@ Toca: `src/pages/SwipePage.tsx`, `src/components/quiz/ShareResult.tsx` · Depend
 escolha, com o nome editável da campanha (mudar o nome invalida o link)
 - [x] Evento `swipe_campaign_link` com `mode: 'native'|'copy'` (o contrato de `ShareMode` já existia; um `destino` novo
 exigiria mexer no baseline do contrato de analytics)
-- [ ] `ShareResult.tsx` do quiz com `quiz_share`: pendente (o evento já está declarado em `src/lib/analytics.ts`)
-- [ ] "Baixar cartão" (stories) em terceiro botão: pendente junto com o card 1080×1920
+- [x] `ShareResult.tsx` do quiz com `quiz_share`: o componente de arquivo separado não existiu — o resultado mora em
+`src/pages/QuizPage.tsx` (`state.done`). "Mandar para o time" usa `navigator.share` e cai em cópia com `AbortError`
+silencioso (mesmo padrão do swipe); "Copiar link" sempre copia. Ambos emitem `quiz_share` com `mode` e levam o link da
+seleção persistente com `withShareOrigin(url, 'quiz')`; sem a flag `VITE_PERSISTENT_SHARED_SELECTIONS_ENABLED` os dois
+botões de link não aparecem (não há link sem seleção persistente)
+- [x] "Baixar cartão" (stories) em terceiro botão: `src/lib/campaignShareCard.ts` desenha 1080×1920 (story) e
+1080×1350 (feed) com marca, nome, pilulas das respostas, as três mecânicas, QR do link quando existe e o rodapé
+"sem preço aqui"; `campaignCardFileName` gera o slug. O botão baixa o PNG e anuncia "Cartão salvo"; funciona mesmo
+com a flag de link desligada. Testes em `src/lib/campaignShareCard.test.ts` (5) e `QuizPage.test.tsx` (baixa e anuncia)
 
 ### Z-095 · Nome da pessoa em pontos escolhidos
 Origem: `localStore` · Toca: `QuoteDrawer.tsx`, `KitBuilderPage.tsx`, `QuotePage.tsx` · Depende: Z-058 · Gate: C, T

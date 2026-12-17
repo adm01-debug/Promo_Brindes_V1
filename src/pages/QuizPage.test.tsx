@@ -109,4 +109,36 @@ describe('quiz de campanha (Z-089/Z-090)', () => {
     expect(card.querySelectorAll('.quiz-result__mechanics li')).toHaveLength(3);
     expect(setCampaign).not.toHaveBeenCalled();
   });
+
+  it('baixa o cartao do resultado e anuncia quando termina (Z-094)', async () => {
+    const toBlob = vi.fn((callback: BlobCallback) => callback(new Blob(['png'], { type: 'image/png' })));
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({
+      fillRect: vi.fn(),
+      fillText: vi.fn(),
+      measureText: (text: string) => ({ width: text.length * 20 }),
+      fillStyle: '',
+      font: '',
+    } as unknown as CanvasRenderingContext2D);
+    vi.spyOn(HTMLCanvasElement.prototype, 'toBlob').mockImplementation(toBlob);
+    const createObjectURL = vi.fn(() => 'blob:cartao');
+    const revokeObjectURL = vi.fn();
+    Object.assign(URL, { createObjectURL, revokeObjectURL });
+    const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => undefined);
+
+    renderPage();
+    for (const step of [1, 2, 3, 4]) {
+      await userEvent.click(screen.getByRole('button', { name: /Pular esta pergunta/ }));
+      expect(screen.getByRole('status')).toHaveTextContent(`${step + 1} de 6`);
+    }
+    await userEvent.click(screen.getByRole('button', { name: /Sem data/ }));
+    await userEvent.click(screen.getByRole('button', { name: /Ver o resultado/ }));
+
+    await userEvent.click(screen.getByRole('button', { name: /Baixar cartão/ }));
+    await waitFor(() => expect(click).toHaveBeenCalled());
+    expect(toBlob).toHaveBeenCalledWith(expect.any(Function), 'image/png');
+    const link = click.mock.instances[0] as unknown as HTMLAnchorElement;
+    expect(link.download).toMatch(/^promo-brindes-.*-story\.png$/);
+    expect(revokeObjectURL).toHaveBeenCalledWith('blob:cartao');
+    await waitFor(() => expect(screen.getByText(/Cartão salvo/)).toBeInTheDocument());
+  });
 });
