@@ -115,7 +115,8 @@ Toca: `e2e/brand-studio.mobile.spec.ts` · Depende: Z-236..Z-249 · Gate: C
 
 ### Z-258 · Acessibilidade do estúdio
 Depende: Z-257 · Gate: C
-- [ ] `axe` em `/minha-conta` e no fluxo de mockup; editor de posição operável por teclado (setas movem 1%)
+- [x] `axe` em `/minha-conta` e no fluxo de mockup; editor de posição operável por teclado (setas movem 1%)
+  - **Feito (18/12/2026):** `e2e/account-a11y.spec.ts` roda `axe` em `/minha-conta` (zero violação séria/crítica) e exercita o ajuste só com teclado na prévia do produto (Tab + Enter abrem, seta move 1%, Shift 5%, botões com rótulo próprio). Regra pura em `src/lib/mockup/logoPlacement.ts` (`nudgeLogoArea`, `resizeLogoArea`, limites de 0–100%) com 5 testes; `SeeWithMyBrand` ganhou o grupo "Ajustar a posição do logo" e o resumo `aria-live`. A ficha que não declara `areaLogo` passou a usar a área de peito (`MOCKUP_FALLBACK_AREA`, mesmo padrão do card do feed) em vez de esconder o botão. 2/2 verdes.
 
 ### Z-259 · Desempenho do estúdio
 Depende: Z-258 · Gate: C

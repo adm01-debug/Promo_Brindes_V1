@@ -12,7 +12,7 @@ import { json, mockCatalog, novoTitular, signInByStorage } from './helpers/custo
 const A11Y_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 const titular = novoTitular('a1b2c3d4-0000-4000-8000-00000000a258', 'estudio@empresa.com');
 
-async function violacoesGraves(page: import('@playwright/test').Page, rota: string) {
+async function violacoesGraves(page: import('@playwright/test').Page) {
   const resultado = await new AxeBuilder({ page }).withTags(A11Y_TAGS).analyze();
   return resultado.violations
     .filter((item) => item.impact === 'serious' || item.impact === 'critical')
@@ -41,7 +41,7 @@ test('a area do cliente nao tem violacao seria de acessibilidade', async ({ page
   await page.goto('/minha-conta');
   await page.waitForLoadState('networkidle');
   await expect(page.getByRole('heading', { name: 'Calendário' }).or(page.getByText('O calendário da sua empresa'))).toBeVisible();
-  expect(await violacoesGraves(page, '/minha-conta'), 'Violacoes serias em /minha-conta').toEqual([]);
+  expect(await violacoesGraves(page), 'Violacoes serias em /minha-conta').toEqual([]);
 });
 
 test('o ajuste do logo na previa do produto funciona so com teclado', async ({ page }) => {
@@ -49,9 +49,13 @@ test('o ajuste do logo na previa do produto funciona so com teclado', async ({ p
   // O mock do catalogo entrega a mochila de `catalogProduct`; sem `areaLogo` na
   // ficha a previa usa a area de peito (Z-244), entao o botao nunca some.
   await mockCatalog(page);
+  // O placeholder de produto é SVG e o canvas não aceita SVG desenhado: serve
+  // um PNG 2x2 real para a composição ter foto.
+  const fotoPng = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAEUlEQVR4nGM4IaCHFTEMLQkAvr9BgQuV42AAAAAASUVORK5CYII=', 'base64');
+  await page.route('**/images/product-placeholder.svg', (route) => route.fulfill({ contentType: 'image/png', body: fotoPng }));
   // Rascunho de marca neste aparelho: 2x2 PNG vermelho, o mesmo caminho que a
   // pessoa sem conta usa na página de marca.
-  const png = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0cAAAAEUlEQVR4nGP8z8DAwMDAwAAABC0A/U0X7sQAAAAASUVORK5CYII=';
+  const png = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAEUlEQVR4nGM4IaCHFTEMLQkAvr9BgQuV42AAAAAASUVORK5CYII=';
   await page.addInitScript((logo) => {
     // localStore guarda em envelope `{ v, e }` (valor + expiração).
     window.localStorage.setItem('pb:brand-kit-draft', JSON.stringify({ e: Date.now() + 86400000, v: JSON.stringify({
@@ -77,5 +81,5 @@ test('o ajuste do logo na previa do produto funciona so com teclado', async ({ p
   await expect(page.getByText(/Use as setas do teclado/)).toBeVisible();
   await ajuste.getByRole('button', { name: 'Mover o logo para a direita' }).focus();
   await page.keyboard.press('ArrowRight');
-  await expect(page.getByText(/Logo em 41/)).toBeVisible();
+  await expect(page.getByRole('status').filter({ hasText: 'Logo em 31.0% da largura' })).toBeVisible();
 });
