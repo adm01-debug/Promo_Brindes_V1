@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, ChevronsLeft, Grid3X3, Maximize, Minimize, X } from 'lucide-react';
 import type { QuoteItem } from '../types';
 import type { ApprovalSummary } from '../lib/approval';
+import type { ApprovalUsageLine } from '../lib/approvalUsage';
 import { replaceBrokenProductImage } from '../lib/images';
 import './approval-presentation.css';
 
@@ -11,7 +12,7 @@ interface ApprovalPresentationProps {
   author: string;
   version: number;
   items: QuoteItem[];
-  reasons: Record<string, string>;
+  reasons: Record<string, ApprovalUsageLine>;
   summary: ApprovalSummary;
   onClose: () => void;
 }
@@ -192,7 +193,7 @@ export default function ApprovalPresentation({ title, idea, author, version, ite
                 <h2>{item.name}</h2>
                 {item.colorName ? <p className="presentation__meta">Cor: {item.colorName}</p> : null}
                 {item.kitGroupId ? <p className="presentation__meta">{item.kitName} Â· {item.kitQuantity} kits Ã— {item.unitsPerKit} un.</p> : null}
-                {reasons[item.sku] ? <p className="presentation__why">{reasons[item.sku]}</p> : null}
+                {reasons[item.sku]?.motivo ? <p className="presentation__why">{reasons[item.sku]?.motivo}</p> : null}
                 <p className="presentation__quantity">{item.quantity.toLocaleString('pt-BR')} un.</p>
               </div>
             </>

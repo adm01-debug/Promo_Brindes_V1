@@ -178,7 +178,7 @@ export interface FunnelEventMap {
   magazine_share: { mode: ShareMode };
   magazine_print: { pages: number };
   approval_open: { item_count: number };
-  approval_marked: { item_count: number };
+  approval_marked: { item_count: number; acao: 'aprovo' | 'ajuste' };
   approval_present: { item_count: number };
   approval_print: { item_count: number };
   contact_whatsapp_prefilled: { origem: ExperienceOrigin };
@@ -308,7 +308,7 @@ export const ALLOWED_PROPERTIES: { [Name in FunnelEventName]: ReadonlyArray<keyo
   magazine_share: ['mode'],
   magazine_print: ['pages'],
   approval_open: ['item_count'],
-  approval_marked: ['item_count'],
+  approval_marked: ['item_count', 'acao'],
   approval_present: ['item_count'],
   approval_print: ['item_count'],
   contact_whatsapp_prefilled: ['origem'],
