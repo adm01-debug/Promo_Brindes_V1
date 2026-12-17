@@ -179,11 +179,11 @@ Toca: `src/pages/IdeaPage.tsx`, `src/components/ideas/*` · Depende: Z-267, Z-04
 
 ### Z-271 · Ideia no briefing e no WhatsApp
 Depende: Z-270, Z-224, Z-219 · Gate: C
-- [ ] Caminho escolhido (nome + frase + SKUs) vai no campo livre do briefing e na mensagem pré-preenchida
+- [x] Caminho escolhido (nome + frase + SKUs) vai no campo livre do briefing e na mensagem pré-preenchida — **Feito (17/12/2026):** o briefing já recebia nome/frase/SKUs em `ideaCampaignText` (`IdeaAiPage.tsx:157` e `:186`); o WhatsApp passava só o texto padrão (`buildDefaultWhatsAppHref`) e agora usa `buildSelectionWhatsAppHref({ items: [], idea })` com o campo novo `SelectionWhatsAppContext.idea` (`whatsappContact.ts:57`), tanto no envio combinado (`IdeaAiPage.tsx:175`) quanto no card individual (`:314`); 3 testes em `whatsappContact.test.ts`.
 
 ### Z-272 · Entrada de voz (Web Speech API, sem serviço)
 Toca: `src/components/ideas/VoiceInput.tsx` · Depende: Z-270 · Gate: C
-- [ ] Só onde o navegador suporta; transcrição fica no campo editável; nada enviado além do texto final; fallback silencioso
+- [x] Só onde o navegador suporta; transcrição fica no campo editável; nada enviado além do texto final; fallback silencioso — **Feito:** `src/components/ideas/VoiceInput.tsx` (Web Speech do navegador, `voiceInputSupported()` esconde o botão em Firefox/Safari, transcrição cai no campo editável) ligado em `IdeaAiPage.tsx`.
 
 ### Z-273 · Ideia a partir do quiz e do swipe
 Depende: Z-090, Z-115, Z-270 · Gate: C
