@@ -47,3 +47,9 @@ export const campaignSocialImage = '/images/og/campanha-capa.png';
 // chega no <title>, lido do token pelo shell. O arquivo sai de
 // scripts/generate-social-cards.mjs (lista `kits`).
 export const kitBoxSocialImage = '/images/og/kit-caixa.png';
+
+// Z-212: capa social da pagina de aprovacao (/aprovar/:token). Mesmo motivo da
+// revista e da campanha — o link guarda so o token —, mas sem nome de pessoa: o
+// card conta o formato, e o nome da campanha vaij no <title> do shell.
+// O arquivo sai de scripts/generate-social-cards.mjs (lista `approvals`).
+export const approvalSocialImage = '/images/og/aprovacao-capa.png';

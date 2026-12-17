@@ -22,7 +22,7 @@ import { persistentSharedSelectionsEnabled } from '../lib/siteFeatureFlags';
 import { usageIndex } from '../lib/usageIndex';
 import { approvalUsageLine, approvalUsageSummary, type ApprovalUsageLine } from '../lib/approvalUsage';
 import type { QuoteItem } from '../types';
-import { kitBoxSocialImage } from '../../shared/socialImages';
+import { approvalSocialImage, kitBoxSocialImage } from '../../shared/socialImages';
 import ApprovalPresentation from '../components/ApprovalPresentation';
 import ApproveActions from '../components/approval/ApproveActions';
 import '../components/approval/approve-actions.css';
@@ -184,7 +184,7 @@ export default function ApprovalPage() {
       <Seo
         title={cover.name ? `${cover.name} | Aprovação` : 'Aprovação de campanha'}
         description={cover.idea || 'Confira e aprove a campanha montada para o seu time.'}
-        image={items.length ? kitBoxSocialImage : undefined}
+        image={items.length ? kitBoxSocialImage : approvalSocialImage}
         path="/aprovar"
         noIndex
       />

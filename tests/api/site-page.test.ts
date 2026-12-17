@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import handler from '../../api/site-page.js';
 import { CATALOGS_INDEX_DESCRIPTION, CATALOGS_INDEX_TITLE } from '../../shared/catalogMeta.js';
 import { ideaLandingIds, ideaLandingMeta, IDEA_INDEX_PATH } from '../../shared/ideaLandingPages.js';
-import { campaignSocialImage, catalogSocialImages, kitBoxSocialImage, magazineSocialImage, occasionSocialImage } from '../../shared/socialImages.js';
+import { approvalSocialImage, campaignSocialImage, catalogSocialImages, kitBoxSocialImage, magazineSocialImage, occasionSocialImage } from '../../shared/socialImages.js';
 import { occasionPreviews } from '../../api/_lib/curatedPagePreviews.js';
 import { SITE_NAME } from '../../shared/siteName.js';
 import { publicPageMeta } from '../../shared/pageMeta.js';
@@ -320,6 +320,20 @@ describe('HTML inicial das páginas estáticas', () => {
     expect(occasion.result.body).not.toContain('hero-gen-z-v2.webp');
   });
 
+  it('dá à página de aprovação uma capa social própria, sem nome de pessoa', async () => {
+    vi.stubEnv('VITE_PUBLIC_URL', 'https://promo-brindes-v1.vercel.app');
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(appShell, { status: 200 })));
+
+    // Mesmo formato do link assinado no browser; o shell valida a assinatura por conta dele.
+    const cover = `${Buffer.from(JSON.stringify({ n: 'Kit Café da Manhã', s: 'Ideia da Ana', a: 'Ana Souza' }), 'utf-8').toString('base64url')}.assinatura`;
+    const approval = responseDouble();
+    await handler({ method: 'GET', query: { page: 'aprovar', c: cover } }, approval.response);
+    expect(approval.result.statusCode).toBe(200);
+    expect(approval.result.body).toContain('content="https://promo-brindes-v1.vercel.app/images/og/aprovacao-capa.png"');
+    expect(approval.result.body).not.toContain('name="author"');
+    expect(approval.result.body).not.toContain('Ana Souza');
+  });
+
   it('troca a capa social genérica pelo card da coleção compartilhada', async () => {
     vi.stubEnv('VITE_PUBLIC_URL', 'https://promo-brindes-v1.vercel.app');
     vi.stubGlobal('fetch', vi.fn(async () => new Response(appShell, { status: 200 })));
@@ -402,6 +416,8 @@ describe('HTML inicial das páginas estáticas', () => {
       ['campanha', campaignSocialImage] as const,
       // Z-176: a caixa fechada do link com kit também é card social de verdade.
       ['kit', kitBoxSocialImage] as const,
+      // Z-212: a página de aprovação também é card social de verdade.
+      ['aprovacao', approvalSocialImage] as const,
     ];
     for (const [id, path] of entries) {
       const bytes = readFileSync(join(process.cwd(), 'public', path));
