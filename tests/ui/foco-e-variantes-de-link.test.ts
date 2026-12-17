@@ -13,7 +13,11 @@ const ownRule = (selector: string) => css.split('\n')
 /** N-119: a busca do menu e o campo de quantidade anulavam o contorno e deixavam o teclado sem referência. */
 describe('N-119 · foco visível nas caixas de texto', () => {
   it('o contêiner de cada campo devolve o anel ao receber foco', () => {
-    expect(css).toMatch(/\n\.mobile-search:focus-within,[^}]*\.kit-builder-search:focus-within \{ outline: var\(--focus-ring\); outline-offset: 2px; \}/);
+    expect(css).toMatch(/\n\.mobile-search:focus-within,[^}]*\{ outline: var\(--focus-ring\); outline-offset: 2px; \}/);
+    // O montador de kit tem folha própria (rota lazy), então o anel dele mora lá.
+    expect(read('src/pages/kit-builder.css')).toMatch(
+      /\.kit-builder-search:focus-within \{ outline: var\(--focus-ring\); outline-offset: 2px; \}/,
+    );
     expect(ownRule('.quantity-control:focus-within')).toContain('outline: var(--focus-ring)');
   });
 

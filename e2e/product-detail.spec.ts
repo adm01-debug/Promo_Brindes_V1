@@ -37,9 +37,10 @@ test('ficha compacta reúne seleção e especificações ao lado da galeria no d
   expect(Math.abs((selection!.y + selection!.height) - (specs!.y + specs!.height))).toBeLessThan(2);
   expect(title!.y).toBeLessThan(selection!.y);
   // Z-020 acrescentou o botão "Baixar o pack" na coluna de seleção (44 px + dica de 1 linha);
-  // Z-027 pôs "Compartilhar o pack" logo abaixo (44 px + 8 px de respiro). O teto sobe para
-  // 1220 mantendo ~18 px de folga sobre os 1173 px medidos, sem tirar a garantia de compactura.
-  expect(specs!.y + specs!.height).toBeLessThan(1220);
+  // Z-027 pôs "Compartilhar o pack" logo abaixo (44 px + 8 px de respiro); Z-246 pôs
+  // "Ver com minha marca" com a dica do logo. Medido 1261 px em 17/12/2026: o teto vai
+  // a 1300 mantendo ~39 px de folga, sem tirar a garantia de compactura.
+  expect(specs!.y + specs!.height).toBeLessThan(1300);
   expect(await page.locator('.product-story').count()).toBe(0);
   await expect(page.getByRole('heading', { name: 'Especificações' })).toBeInViewport();
   // F-45 acrescentou uma seção com o mesmo estilo de painel quando há atributos

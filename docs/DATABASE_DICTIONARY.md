@@ -1,6 +1,6 @@
 # Dicionário de dados — site_private (Etapa 35)
 
-Gerado por `npm run db:site:dictionary` a partir de `pg_description` no banco local, na versão do schema da migration mais recente (2026-12-16). Não editar à mão — a fonte de verdade é o comentário na migration (`comment on table`/`comment on column`); rode o script de novo depois de qualquer mudança de schema.
+Gerado por `npm run db:site:dictionary` a partir de `pg_description` no banco local, na versão do schema da migration mais recente (2026-12-17). Não editar à mão — a fonte de verdade é o comentário na migration (`comment on table`/`comment on column`); rode o script de novo depois de qualquer mudança de schema.
 
 ## Tabelas
 
@@ -180,6 +180,7 @@ Revista digital gerada pelo titular. Limite 20/conta. open_count incrementado vi
 | `created_at` | `timestamp with time zone` | — |
 | `updated_at` | `timestamp with time zone` | — |
 | `last_open_at` | `timestamp with time zone` | Instante da abertura mais recente do link da revista; nulo enquanto ninguem abriu. |
+| `open_days` | `jsonb` | Aberturas do link por dia (YYYY-MM-DD, America/Sao_Paulo), para medir uso recente; escrito so por increment_magazine_open. |
 
 ### `site_private.customer_mockups`
 
@@ -566,11 +567,11 @@ Trilha do exercicio dos direitos do titular (LGPD art. 18) na Area do Cliente: a
 | `get_site_quote_request` | `p_request_id uuid` | Detalhe interno do orçamento para o back-office (F-03), com itens, eventos de ambas as audiências, propostas, ajustes, status permitidos pela state machine e trilha de auditoria. |
 | `get_site_shared_selection` | `p_token uuid, p_identifier_hash text` | — |
 | `get_site_shared_selection_logo` | `p_token uuid, p_identifier_hash text` | Z-194: devolve bucket e caminho do logo autorizado de um link, ou nulo quando nao ha consentimento ou o arquivo saiu da retencao. |
-| `increment_magazine_open` | `p_token text` | Incrementa open_count e grava last_open_at na revista via selection_token. Sem JWT; chamada por api/shared-selections.ts. |
+| `increment_magazine_open` | `p_token text` | Contador de aberturas do link da revista: total (open_count), ultima abertura (last_open_at) e aberturas por dia em open_days (America/Sao_Paulo), para a linha de base de 7 dias. |
 | `list_my_brand_kits` | `` | Z-243: kits de marca do auth.uid(), do mais novo para o mais antigo. Devolve [] quando a conta ainda nao guardou nenhum. Exige e-mail confirmado. |
 | `list_my_briefing_assets` | `` | — |
 | `list_my_kits` | `p_include_archived boolean` | Z-248: kits do auth.uid(), do mais novo para o mais antigo, com itens, identidade, caixa e recado. Arquivados ficam fora por padrao. Exige e-mail confirmado. |
-| `list_my_magazines` | `p_include_archived boolean` | Z-249: revistas digitais do auth.uid(), da mais nova para a mais antiga, com aberturas do link, data da abertura mais recente e contagem de itens. Arquivadas ficam fora por padrao. Exige e-mail confirmado. |
+| `list_my_magazines` | `p_include_archived boolean` | Z-249/Z-203: revistas digitais do auth.uid(), da mais nova para a mais antiga, com aberturas do link, data da abertura mais recente, aberturas por dia (openDays) e contagem de itens. Arquivadas ficam fora por padrao. Exige e-mail confirmado. |
 | `list_my_mockups` | `` | Z-247: mockups "ver com minha marca" do auth.uid(), do mais novo para o mais antigo, com o caminho da imagem no bucket privado. imageAvailable false quando a imagem saiu na retencao. Limite 50 por conta. |
 | `list_my_moments` | `` | Z-225: momentos da empresa do auth.uid(), do mais proximo no ano para o mais distante. Exige e-mail confirmado. |
 | `list_my_occasion_favorites` | `` | Lista IDs editoriais do titular autenticado. EXECUTE somente para authenticated. |

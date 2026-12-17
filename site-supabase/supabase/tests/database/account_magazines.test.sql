@@ -139,15 +139,15 @@ select ok((
   where (revista ->> 'id')::uuid = (select (result ->> 'id')::uuid from revista_link)
 ), 'list_my_magazines expoe a data da ultima abertura');
 select is((
-  select (open_days ->> to_char(timezone('America/Sao_Paulo', now()), 'YYYY-MM-DD'))::int
+  select (open_days ->> to_char(timezone('America/Sao_Paulo', now()), 'YYYY-MM-DD'))::bigint
   from site_private.customer_magazines
   where selection_token = 'f1f1f1f1-1111-4111-8111-111111111111'
-), 2, 'Z-203: aberturas do mesmo dia somam no open_days');
+), 2::bigint, 'Z-203: aberturas do mesmo dia somam no open_days');
 select is((
-  select open_count from site_private.customer_magazines
+  select open_count::bigint from site_private.customer_magazines
   where selection_token = 'f1f1f1f1-1111-4111-8111-111111111111'
-), (select sum(value::int) from site_private.customer_magazines, jsonb_each_text(open_days)
-    where selection_token = 'f1f1f1f1-1111-4111-8111-111111111111'), 'Z-203: open_days fecha com o total de aberturas');
+), (select coalesce(sum(value::bigint), 0::bigint) from site_private.customer_magazines, jsonb_each_text(open_days)
+    where selection_token = 'f1f1f1f1-1111-4111-8111-111111111111')::bigint, 'Z-203: open_days fecha com o total de aberturas');
 select ok((
   select jsonb_typeof(open_days) = 'object' from site_private.customer_magazines
   where selection_token = 'f1f1f1f1-1111-4111-8111-111111111111'
