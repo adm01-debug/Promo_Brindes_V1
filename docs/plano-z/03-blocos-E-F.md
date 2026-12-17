@@ -109,8 +109,8 @@ Origem: V4 `src/components/compare/{ComparisonHighlights.tsx,ComparisonScoreCard
 
 ### Z-128 · Duelo: tela mobile
 Origem: V4 `ComparisonDuelView.tsx`, `ComparisonMobileView.tsx` (só a lógica de comparação; tela reescrita em BEM, ZD-01) · Toca: `src/pages/DuelPage.tsx` (`/duelo`), `src/components/compare/*` (novo), `src/lib/pg4/compare/*` · Depende: Z-127, Z-027, Z-039 · Gate: C, V
-- [ ] Dois itens da comparação existente (`CatalogComparisonTray`); deslize entre os dois; "levar os dois" e "levar o vencedor"
-- [ ] Rota `/duelo`: rewrite em `vercel.json`, `shared/pageMeta.ts`, `noindex` (estado efêmero)
+- [x] Dois itens da comparação existente (`CatalogComparisonTray`); deslize entre os dois; "levar os dois" e "levar o vencedor" — *entrega: `DuelPage.tsx` lê os dois primeiros itens da comparação local (`loadCatalogComparison`), lê a ficha de cada lado para o índice de uso, mostra veredito, motivos, a tabela dos 7 critérios e os botões "Levar este"/"Levar o vencedor"/"Levar os dois" (carrinho `quiet`) mais "Encerrar o duelo". Os dois lados empilham abaixo de 560px. Provado no navegador (390×844): veredito "Caneca Ceramica leva para a sua campanha", motivos "vive mais na rotina… (5 de 5 contra 4 de 5)" e "está entre os mais pedidos", 8 linhas de tabela, status "Os dois foram para a sua seleção." e, após encerrar, o estado "precisa de duas referências".*
+- [x] Rota `/duelo`: rewrite em `vercel.json`, `shared/pageMeta.ts`, `noindex` (estado efêmero) — *entrega: rewrite `/duelo` → `/api/site-page?page=duelo` (`vercel.json:48`), meta `duelo` em `shared/pageMeta.ts` e `<Seo noIndex path="/duelo" />`; rota lazy em `App.tsx`.*
 
 ### Z-129 · Duelo: entrada pela comparação atual
 Toca: `CatalogComparisonTray.tsx` · Depende: Z-128 · Gate: C

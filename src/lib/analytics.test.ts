@@ -255,6 +255,8 @@ describe('eventos das experiências novas (Z-008)', () => {
     'total',
     // Z-206: o que a pessoa fez com a capa de aprovacao (copiar/imprimir).
     'acao',
+    // Z-128: qual lado do duelo foi para a selecao, enum fechado.
+    'escolha',
     // Z-256: de onde veio o pedido da previa com a marca (produto/feed/catalogo).
     'superficie',
   ]);

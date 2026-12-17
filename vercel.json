@@ -45,6 +45,7 @@
     { "source": "/tendencias", "destination": "/api/site-page?page=tendencias" },
     { "source": "/quiz", "destination": "/api/site-page?page=quiz" },
     { "source": "/escolher", "destination": "/api/site-page?page=escolher" },
+    { "source": "/duelo", "destination": "/api/site-page?page=duelo" },
     { "source": "/campanha/:token", "destination": "/api/site-page?page=campanha" },
     { "source": "/produto/:identifier", "destination": "/api/product-page" },
     { "source": "/orcamento", "destination": "/api/site-page?page=orcamento" },

@@ -170,7 +170,8 @@ export interface FunnelEventMap {
   /** Z-094/Z-093: o link assinado da campanha foi gerado e o destino usado. */
   swipe_campaign_link: { mode: ShareMode };
   duel_open: { origem: ExperienceOrigin };
-  duel_decide: { posicao_faixa: PositionBand };
+  // Z-130: decisão do duelo — os dois, ou o empate quando a tela não elege.
+  duel_decide: { posicao_faixa: PositionBand; escolha?: 'a' | 'b' | 'ambos' | 'empate' };
   product_video_play: { product_id: string };
   product_pack_download: { product_id: string; cor: string };
   kit_template_pick: { posicao_faixa: PositionBand };
@@ -301,7 +302,7 @@ export const ALLOWED_PROPERTIES: { [Name in FunnelEventName]: ReadonlyArray<keyo
   swipe_share: ['mode'],
   swipe_campaign_link: ['mode'],
   duel_open: ['origem'],
-  duel_decide: ['posicao_faixa'],
+  duel_decide: ['posicao_faixa', 'escolha'],
   product_video_play: ['product_id'],
   product_pack_download: ['product_id', 'cor'],
   kit_template_pick: ['posicao_faixa'],
@@ -364,6 +365,9 @@ const PUBLIC_ANALYTICS_PATHS = new Set([
   // Z-283: a pagina de tendencias e publica e tem endereco proprio no painel.
   '/tendencias', '/quiz', '/escolher', '/ideia',
   '/entrar', '/auth/confirm', '/definir-senha', '/minha-conta', '/feed',
+  // Z-128: o duelo e publico e efemero; sem estado proprio no caminho,
+  // entra no painel com o proprio nome como o resto das telas publicas.
+  '/duelo',
 ]);
 
 // Rotas que existem no roteador mas não entram no painel com o próprio nome.
