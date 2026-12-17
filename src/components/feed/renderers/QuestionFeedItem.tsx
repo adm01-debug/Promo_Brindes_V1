@@ -14,6 +14,7 @@ import type { FeedItem, FeedRenderContext } from '../feedItems';
 export function QuestionFeedItem({ item, context }: { item: FeedItem; context: FeedRenderContext }) {
   const { user } = useCustomerAuth();
   const [identity, setIdentity] = useState<JourneyIdentity>(() => loadJourneyIdentity());
+  const [rascunho, setRascunho] = useState<JourneyIdentity>({});
   // Z-250: quem já tem conta não digita de novo — nome e empresa vêm do perfil.
   useEffect(() => {
     if (!user) return;
@@ -25,6 +26,9 @@ export function QuestionFeedItem({ item, context }: { item: FeedItem; context: F
   const [jaGuardou, setJaGuardou] = useState(false);
   if (item.kind !== 'pergunta') return null;
   const pedeIdentidade = !jaGuardou && (!identity.name || !identity.company);
+  // O rascunho sobrevive à identidade da conta chegar em cima do que foi digitado.
+  const nome = rascunho.name ?? identity.name ?? '';
+  const empresa = rascunho.company ?? identity.company ?? '';
   return (
     <section className="feed-card" aria-label={item.question}>
       <div className="feed-card__body">
@@ -56,7 +60,7 @@ export function QuestionFeedItem({ item, context }: { item: FeedItem; context: F
             data-feed-identity=""
             onSubmit={(event) => {
               event.preventDefault();
-              const guardada = saveJourneyIdentity(identity);
+              const guardada = saveJourneyIdentity({ name: nome, company: empresa });
               setIdentity(guardada);
               // Z-250: guardado no aparelho, o formulário sai de cena.
               setJaGuardou(Boolean(guardada.name && guardada.company));
@@ -65,19 +69,19 @@ export function QuestionFeedItem({ item, context }: { item: FeedItem; context: F
             <label>
               <span>Seu nome</span>
               <input
-                value={identity.name ?? ''}
+                value={nome}
                 maxLength={80}
                 autoComplete="name"
-                onChange={(event) => setIdentity((current) => ({ ...current, name: event.target.value }))}
+                onChange={(event) => setRascunho((current) => ({ ...current, name: event.target.value }))}
               />
             </label>
             <label>
               <span>Empresa</span>
               <input
-                value={identity.company ?? ''}
+                value={empresa}
                 maxLength={80}
                 autoComplete="organization"
-                onChange={(event) => setIdentity((current) => ({ ...current, company: event.target.value }))}
+                onChange={(event) => setRascunho((current) => ({ ...current, company: event.target.value }))}
               />
             </label>
             <button type="submit" className="button button--outline button--compact">Guardar neste aparelho</button>
