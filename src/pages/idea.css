@@ -100,3 +100,5 @@
   .idea-ai__actions .button { width: 100%; justify-content: center; }
   .idea-ai__path-actions button { flex: 1 1 auto; }
 }
+.idea-ai__bands input { width: 100%; min-height: 40px; padding: 0 14px; color: var(--ink); font: inherit; font-size: .85rem; background: var(--white); border: 1.5px solid #d9d5c8; border-radius: 12px; }
+.idea-ai__bands input:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }

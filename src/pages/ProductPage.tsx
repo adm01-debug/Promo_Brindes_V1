@@ -12,6 +12,8 @@ import {
 } from 'lucide-react';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
+import { SectorDemand } from '../components/social/SectorDemand';
+import { rememberedSector } from '../lib/sectorMemory';
 import { CatalogError, ProductDetailSkeleton, ProductGridSkeleton } from '../components/CatalogFeedback';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { ProductApplications } from '../components/ProductApplications';
@@ -316,6 +318,9 @@ export default function ProductPage() {
             </div>
           </section>
         </div>
+
+        {/* Z-289: só aparece para quem já informou o setor no "Me dá uma ideia". */}
+        <SectorDemand sector={rememberedSector()} />
 
         {videoUso?.mp4 && (
           <section className="product-video section" aria-labelledby="product-video-title">
