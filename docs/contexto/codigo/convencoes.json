@@ -53,11 +53,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(docs): regera dicionario e schema apos a issue #703",
+   "fix(db): retira de anon o execute de increment_magazine_open (issue #703)",
    "feat(conta): meus kits, mockups, momentos e aprovacao da campanha (Z-248 + Z-247 + Z-225 + Z-206) (#698)",
    "feat(campanha): marca da conta no link, no cartão social e no resultado do quiz (#707)",
-   "fix: catalogo volta a consultar o projeto canonico (#704)",
-   "chore: auditoria de orfaos em src/ e varredura reproduzivel (#699)",
-   "fix: selecao compartilhada aceita o mesmo id de produto que o briefing (#701)"
+   "fix: catalogo volta a consultar o projeto canonico (#704)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

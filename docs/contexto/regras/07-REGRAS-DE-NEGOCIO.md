@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `593ae7642c` · branch `main` · 2026-12-17 18:49 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5227046e91` · branch `main` · 2026-12-17 19:35 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2203,7 +2203,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (5303 testes em 520 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5304 testes em 520 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2216,9 +2216,9 @@ _nenhum item encontrado_
 | `src/pages/QuotePage.context.test.tsx` | 61 | data mínima do briefing · usa o calendário comercial brasileiro em vez de converter o instante para UTC · permanece no dia de São Paulo durante a virada UTC · editor do contexto da campanha no orçamento (PF-41) … |
 | `site-supabase/supabase/tests/database/briefing_assets.test.sql` | 59 | metadados privados de arquivos existem · assinatura binária possui recibo de verificação · fila de exclusão de Storage existe · bucket é privado e limitado a 10 MB … |
 | `site-supabase/supabase/tests/database/commercial_backoffice_flow.test.sql` | 54 | pedido de teste recebeu protocolo persistido no insert · operador ativo lista a fila · fila identifica o operador que esta consultando · fila informa a quantidade de itens do pedido … |
+| `site-supabase/supabase/tests/database/brand_studio.test.sql` | 53 | customer_brand_kits existe · customer_kits existe · customer_magazines existe · customer_mockups existe … |
 | `site-supabase/supabase/tests/database/notification_backlog_cutoff.test.sql` | 53 | politica da fila publica a janela maxima de 30 dias · politica da fila preserva max_attempts (contrato anterior intacto) · entrega de pedido normal dentro da janela e elegivel · entrega de pedido marcado como spam nao e elegivel … |
 | `site-supabase/supabase/tests/database/account_magazines.test.sql` | 52 | list_my_magazines existe · save_my_magazine existe · duplicate_my_magazine existe · set_my_magazine_archived existe … |
-| `site-supabase/supabase/tests/database/brand_studio.test.sql` | 52 | customer_brand_kits existe · customer_kits existe · customer_magazines existe · customer_mockups existe … |
 | `src/lib/analytics.test.ts` | 51 | instrumentação segura · remove query string e fragmento antes de enviar pageview · normaliza identificadores da área privada antes do pageview · aplica a mesma minimização de URL aos eventos de desempenho … |
 | `site-supabase/supabase/tests/database/account_kits.test.sql` | 49 | list_my_kits existe · save_my_kit existe · duplicate_my_kit existe · set_my_kit_archived existe … |
 | `site-supabase/supabase/tests/database/pii_read_audit.test.sql` | 48 | anon não lê a trilha de leitura de PII · authenticated não lê a trilha de leitura de PII · site_api não lê a trilha de leitura de PII (só grava via RPC) · service_role lê a trilha de leitura de PII … |

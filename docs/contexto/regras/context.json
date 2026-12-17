@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "593ae7642cc072809b876b3eec0c9681e4092fe0",
+  "sha": "5227046e915bf842b9947044aacdb0a6d8f45135",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-17 18:49 UTC",
-  "files_total": 1540,
-  "code_files": 1128,
-  "code_lines": 162822,
+  "generated_at": "2026-12-17 19:35 UTC",
+  "files_total": 1541,
+  "code_files": 1129,
+  "code_lines": 162847,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "a77bf295dcaac3ad",
+ "facts_hash": "f1a18f5793b09358",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -369,7 +369,7 @@
   "languages": {
    ".ts": 584,
    ".tsx": 260,
-   ".sql": 176,
+   ".sql": 177,
    ".mjs": 99,
    ".py": 8,
    ".js": 1
@@ -5839,7 +5839,8 @@
    "site-supabase/supabase/migrations/20261216170000_add_customer_moment_rpcs.sql",
    "site-supabase/supabase/migrations/20261217100000_magazine_open_days_to_customer_magazines.sql",
    "site-supabase/supabase/migrations/20261217110000_list_my_magazines_open_days.sql",
-   "site-supabase/supabase/migrations/20261217120000_add_v_site_demand_by_sector.sql"
+   "site-supabase/supabase/migrations/20261217120000_add_v_site_demand_by_sector.sql",
+   "site-supabase/supabase/migrations/20261217130000_revoke_anon_increment_magazine_open.sql"
   ],
   "rls": {
    "site_private.quote_requests": "forced",
@@ -9788,6 +9789,14 @@
     "objkind": "table",
     "roles": "anon, authenticated, service_role",
     "src": "site-supabase/supabase/migrations/20261217120000_add_v_site_demand_by_sector.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "increment_magazine_open",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261217130000_revoke_anon_increment_magazine_open.sql"
    }
   ],
   "raises": [
@@ -13373,8 +13382,8 @@
   },
   {
    "module": "site-supabase",
-   "files": 168,
-   "lines": 29375,
+   "files": 169,
+   "lines": 29400,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -26310,11 +26319,15 @@
    },
    {
     "file": "site-supabase/supabase/tests/database/brand_studio.test.sql",
-    "name": "anon pode chamar increment_magazine_open"
+    "name": "anon nao chama increment_magazine_open"
    },
    {
     "file": "site-supabase/supabase/tests/database/brand_studio.test.sql",
-    "name": "authenticated pode chamar increment_magazine_open"
+    "name": "authenticated nao chama increment_magazine_open"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/brand_studio.test.sql",
+    "name": "service_role grava a abertura da revista"
    },
    {
     "file": "site-supabase/supabase/tests/database/brand_studio.test.sql",
@@ -54011,6 +54024,14 @@
     "objkind": "table",
     "roles": "anon, authenticated, service_role",
     "src": "site-supabase/supabase/migrations/20261217120000_add_v_site_demand_by_sector.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "increment_magazine_open",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261217130000_revoke_anon_increment_magazine_open.sql"
    }
   ],
   "guards": [],
@@ -61444,6 +61465,11 @@
    ],
    "uses_service_role": true
   },
+  "site-supabase/supabase/migrations/20261217130000_revoke_anon_increment_magazine_open.sql": {
+   "path": "site-supabase/supabase/migrations/20261217130000_revoke_anon_increment_magazine_open.sql",
+   "lines": 15,
+   "uses_service_role": true
+  },
   "site-supabase/supabase/tests/database/account_kits.test.sql": {
    "path": "site-supabase/supabase/tests/database/account_kits.test.sql",
    "lines": 171,
@@ -61502,7 +61528,7 @@
   },
   "site-supabase/supabase/tests/database/account_magazines.test.sql": {
    "path": "site-supabase/supabase/tests/database/account_magazines.test.sql",
-   "lines": 217,
+   "lines": 223,
    "is_test": true,
    "tests": [
     "list_my_magazines existe",
@@ -61557,7 +61583,8 @@
     "21a revista ativa e recusada",
     "31a gravacao na mesma hora e recusada",
     "consulta sem sessao exige autenticacao"
-   ]
+   ],
+   "uses_service_role": true
   },
   "site-supabase/supabase/tests/database/account_mockups.test.sql": {
    "path": "site-supabase/supabase/tests/database/account_mockups.test.sql",
@@ -61750,7 +61777,7 @@
   },
   "site-supabase/supabase/tests/database/brand_studio.test.sql": {
    "path": "site-supabase/supabase/tests/database/brand_studio.test.sql",
-   "lines": 259,
+   "lines": 263,
    "is_test": true,
    "temporal": [
     "$$ select public.check_site_rate_limit('', interval '1 hour', 3) $$,",
@@ -61784,8 +61811,9 @@
     "anon nao revoga consentimento",
     "service_role pode chamar check_site_rate_limit",
     "authenticated nao pode chamar check_site_rate_limit",
-    "anon pode chamar increment_magazine_open",
-    "authenticated pode chamar increment_magazine_open",
+    "anon nao chama increment_magazine_open",
+    "authenticated nao chama increment_magazine_open",
+    "service_role grava a abertura da revista",
     "constraint do bucket inclui customer-brand-assets",
     "primeira chamada dentro do limite retorna true (usado=1)",
     "segunda chamada retorna true (usado=2)",
@@ -78338,10 +78366,30 @@
   }
  },
  "git": {
-  "sha": "593ae7642cc072809b876b3eec0c9681e4092fe0",
+  "sha": "5227046e915bf842b9947044aacdb0a6d8f45135",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "5227046",
+    "date": "2026-12-17",
+    "author": "claude",
+    "subject": "chore(docs): regera dicionario e schema apos a issue #703",
+    "files": [
+     "docs/DATABASE_DICTIONARY.md"
+    ]
+   },
+   {
+    "sha": "1dc45c7",
+    "date": "2026-12-17",
+    "author": "claude",
+    "subject": "fix(db): retira de anon o execute de increment_magazine_open (issue #703)",
+    "files": [
+     "site-supabase/supabase/migrations/20261217130000_revoke_anon_increment_magazine_open.sql",
+     "site-supabase/supabase/tests/database/account_magazines.test.sql",
+     "site-supabase/supabase/tests/database/brand_studio.test.sql"
+    ]
+   },
    {
     "sha": "593ae76",
     "date": "2026-12-17",
@@ -79086,84 +79134,20 @@
     "files": [
      "shared/campaignToken.test.ts"
     ]
-   },
-   {
-    "sha": "7171336",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(z197)+feat(z195)+test(z198): revista com acento legivel, atalho Ver como revista e teto de LCP na capa (#664)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/plano-z/04-blocos-G-H.md",
-     "e2e/web-vitals.spec.ts",
-     "src/components/magazine/MagazineSheet.tsx",
-     "src/lib/magazineAccent.test.ts",
-     "src/lib/magazineAccent.ts",
-     "src/lib/magazineFromSelection.ts",
-     "src/lib/magazinePreview.test.ts",
-     "src/lib/magazinePreview.ts",
-     "src/pages/KitBuilderPage.tsx",
-     "src/pages/KitBuilderPageMagazine.test.tsx",
-     "src/pages/QuizPage.tsx",
-     "src/pages/QuizPageMagazine.test.tsx",
-     "src/pages/quiz.css"
-    ]
-   },
-   {
-    "sha": "c1635a2",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "feat(z-194): logo do link so com consentimento explicito do titular (#659)",
-    "files": [
-     "api/_lib/sharedSelections.ts",
-     "api/shared-selections.ts",
-     "docs/DATABASE_DICTIONARY.md",
-     "docs/DATABASE_FUNCTION_CONTRACTS.md",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/plano-z/04-blocos-G-H.md",
-     "scripts/check-performance-budget.mjs",
-     "shared/site-database.types.ts",
-     "site-supabase/supabase/migrations/20261214161000_add_logo_consent_to_shared_selection.sql",
-     "site-supabase/supabase/migrations/20261214183000_add_branding_to_shared_selection.sql",
-     "site-supabase/supabase/tests/database/lead_storage.test.sql",
-     "site-supabase/supabase/tests/database/shared_selection_branding.test.sql",
-     "site-supabase/supabase/tests/database/shared_selection_logo_consent.test.sql",
-     "src/components/QuoteDrawer.tsx",
-     "src/components/account/MyMagazines.test.tsx",
-     "src/components/account/MyMagazines.tsx",
-     "src/components/magazine/LogoConsentField.test.tsx",
-     "src/components/magazine/LogoConsentField.tsx",
-     "src/components/magazine/MagazineSheet.logo.test.tsx",
-     "src/components/magazine/MagazineSheet.tsx",
-     "src/components/magazine/magazine.css",
-     "src/lib/magazineLogo.test.ts",
-     "src/lib/magazineLogo.ts",
-     "src/lib/sharedSelection.test.ts",
-     "src/lib/sharedSelection.ts",
-     "src/pages/MagazinePage.tsx",
-     "src/pages/MagazinePrintPage.tsx",
-     "src/styles.css",
-     "tests/api/contracts/validation-matrix.contract.test.ts",
-     "tests/api/shared-selections.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    24
+    22
    ],
    [
     "scripts/check-performance-budget.mjs",
-    12
-   ],
-   [
-    "docs/plano-z/04-blocos-G-H.md",
     11
    ],
    [
-    "src/styles.css",
-    8
+    "docs/plano-z/04-blocos-G-H.md",
+    9
    ],
    [
     "docs/plano-z/05-blocos-I-J-K-L.md",
@@ -79174,15 +79158,15 @@
     7
    ],
    [
-    "src/pages/KitBuilderPage.tsx",
-    6
+    "src/styles.css",
+    7
    ],
    [
     "scripts/analytics-contract-baseline.json",
     5
    ],
    [
-    "src/components/QuoteDrawer.tsx",
+    "src/pages/KitBuilderPage.tsx",
     5
    ],
    [
@@ -79194,15 +79178,7 @@
     4
    ],
    [
-    "src/components/account/MyMagazines.test.tsx",
-    4
-   ],
-   [
-    "src/components/account/MyMagazines.tsx",
-    4
-   ],
-   [
-    "src/pages/QuizPage.tsx",
+    "src/components/QuoteDrawer.tsx",
     4
    ],
    [
@@ -79214,6 +79190,14 @@
     4
    ],
    [
+    "docs/DATABASE_DICTIONARY.md",
+    3
+   ],
+   [
+    "site-supabase/supabase/tests/database/account_magazines.test.sql",
+    3
+   ],
+   [
     ".env.example",
     3
    ],
@@ -79222,11 +79206,15 @@
     3
    ],
    [
-    "docs/DATABASE_DICTIONARY.md",
+    "docs/plano-z/02-blocos-C-D.md",
     3
    ],
    [
-    "docs/plano-z/02-blocos-C-D.md",
+    "docs/plano-z/03-blocos-E-F.md",
+    3
+   ],
+   [
+    "package.json",
     3
    ]
   ]

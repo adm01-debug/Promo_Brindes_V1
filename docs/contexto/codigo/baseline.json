@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "593ae7642cc072809b876b3eec0c9681e4092fe0",
+  "commit": "5227046e915bf842b9947044aacdb0a6d8f45135",
   "branch": "main",
-  "data_commit": "2026-12-17T18:48:50Z",
+  "data_commit": "2026-12-17T19:17:26Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "5227046",
+    "data": "2026-12-17",
+    "assunto": "chore(docs): regera dicionario e schema apos a issue #703"
+   },
+   {
+    "sha": "1dc45c7",
+    "data": "2026-12-17",
+    "assunto": "fix(db): retira de anon o execute de increment_magazine_open (issue #703)"
+   },
    {
     "sha": "593ae76",
     "data": "2026-12-17",
@@ -121,19 +131,9 @@
     "sha": "8bd8912",
     "data": "2026-12-15",
     "assunto": "feat(z219): conversa no WhatsApp leva o contexto da selecao (Z-219) (#675)"
-   },
-   {
-    "sha": "8f15822",
-    "data": "2026-12-15",
-    "assunto": "feat(z181): kit_template_pick quando a estrutura do kit muda (#665)"
-   },
-   {
-    "sha": "9039eab",
-    "data": "2026-12-15",
-    "assunto": "feat(z098): link de retorno pelo WhatsApp com capa assinada (#679)"
    }
   ],
-  "arquivos_mudados_7d": 768,
+  "arquivos_mudados_7d": 769,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "site-supabase/supabase/tests",
-    "mudancas": 54
+    "mudancas": 56
    },
    {
     "pasta": "public/images/og",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "site-supabase/supabase/migrations",
-    "mudancas": 44
+    "mudancas": 45
    },
    {
     "pasta": "e2e/smoke.spec.ts",
@@ -230,16 +230,16 @@
     "mudancas": 30
    },
    {
+    "arquivo": "docs/DATABASE_DICTIONARY.md",
+    "mudancas": 28
+   },
+   {
     "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
     "mudancas": 28
    },
    {
     "arquivo": "src/components/QuoteDrawer.tsx",
     "mudancas": 28
-   },
-   {
-    "arquivo": "docs/DATABASE_DICTIONARY.md",
-    "mudancas": 27
    },
    {
     "arquivo": "src/lib/analytics.ts",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 323
+    "commits": 322
    },
    {
     "autor": "Claude",
@@ -313,12 +313,12 @@
    },
    {
     "autor": "claude",
-    "commits": 1
+    "commits": 3
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 1728,
+  "arquivos_total": 1729,
   "arquivos_codigo": 950,
   "linhas_codigo": 132670,
   "rotas": 62,
@@ -330,7 +330,7 @@
   "hooks": 20,
   "edge_functions": 0,
   "tabelas": 34,
-  "migrations": 110,
+  "migrations": 111,
   "cron_jobs": 0,
   "testes": 536,
   "workflows": 22,
