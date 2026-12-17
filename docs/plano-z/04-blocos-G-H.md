@@ -278,7 +278,7 @@ Origem: `CommemorativeDatesPage.tsx`, `commemorativeDates.ts`, `customer_occasio
 Toca: `src/lib/ics.ts`, `CommemorativeDatesPage.tsx` · Depende: Z-225, Z-158 · Gate: C
 - [x] "Adicionar ao calendário" gera `.ics` com a data de pedir (prazo honesto) e a data do gesto; "me lembrar no WhatsApp" abre mensagem para si mesmo com as datas; nenhum envio automático sem conta
 - **Feito (17/12/2026):** `.ics` em `src/lib/ics.ts` (VTIMEZONE de São Paulo, dia inteiro) usado por `RelationshipMoments.tsx`; "Me lembrar no WhatsApp" em `src/lib/momentReminder.ts` abre `wa.me` com os próximos 5 momentos, dispara `calendar_whatsapp` e não envia nada sozinho.
-- [ ] `.ics` com `TZID=America/Sao_Paulo` explícito e `VTIMEZONE`; teste abre no Google Agenda e no Outlook (Q08)
+- [x] `.ics` com `TZID=America/Sao_Paulo` explícito e `VTIMEZONE`; teste abre no Google Agenda e no Outlook (Q08) — *entrega: `src/lib/ics.ts` ganhou dobramento RFC 5545 (75 octetos, corte em fronteira de caractere UTF-8) — linha longa era o que fazia o Outlook descartar `SUMMARY`/`DESCRIPTION`. `src/lib/ics.test.ts` confere octetos por linha, CRLF, `VTIMEZONE` de Sao Paulo, `DTSTART;VALUE=DATE` com `DTEND` exclusivo, `DTSTART;TZID` no evento com hora, escape de texto e nome de arquivo: 5/5.*
 
 ### Z-227 · Datas comemorativas: mesma fonte do V4
 Origem: V4 `supabase/functions/commemorative-dates/index.ts` (fonte dos dados) · Toca: `content/datas/<ano>.json`, `commemorativeDates.ts` · Depende: ZD-09 · Gate: C
