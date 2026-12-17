@@ -17,6 +17,10 @@ import {
 } from '../../lib/customerKits';
 import { createPersistentSharedSelectionFromReferences } from '../../lib/sharedSelection';
 import { kitBuilderUrl } from '../../lib/kitRoutes';
+import { fetchCatalog, fetchProductsByIds } from '../../lib/catalog';
+import { CURADOS_SKUS } from '../../lib/feedCurados';
+import { checkKitCopy, kitSubstitute } from '../../lib/kitCopy';
+import { rememberKitImages } from '../../lib/kitImage';
 import './my-kits.css';
 
 function dateLabel(value: string): string {
@@ -39,16 +43,64 @@ function nameLabel(kit: SavedKit): string {
   return `"${kit.nome}"`;
 }
 
+/**
+ * Z-248: a cópia avisa o que ficou de fora e sugere substituto da mesma
+ * categoria entre os 40 curados. O kit original nunca é alterado.
+ */
+function OutOfStockNote({ ids, categorias, onClose }: { ids: string[]; categorias: string[]; onClose: () => void }) {
+  const [sugestao, setSugestao] = useState<{ nome: string; slug: string } | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let cancelled = false;
+    const carregar = async () => {
+      try {
+        const curados = await fetchCatalog({ profile: 'all', skus: CURADOS_SKUS, pageSize: 40 }).catch(() => null);
+        if (cancelled) return;
+        rememberKitImages(curados?.products ?? []);
+        const substituto = kitSubstitute(curados?.products ?? [], categorias, ids);
+        setSugestao(substituto ? { nome: substituto.name, slug: substituto.slug } : null);
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    };
+    void carregar();
+    return () => {
+      cancelled = true;
+    };
+  }, [ids, categorias]);
+
+  return (
+    <div className="my-kits__out-of-stock" role="status">
+      <p>
+        {ids.length === 1 ? '1 produto da cópia saiu de linha.' : `${ids.length} produtos da cópia saíram de linha.`}{' '}
+        Eles continuam no kit original.
+      </p>
+      {loading ? null : sugestao ? (
+        <p>
+          Sugestão no lugar: <Link to={`/produto/${sugestao.slug}`}>{sugestao.nome}</Link>.
+        </p>
+      ) : (
+        <p>Não achei substituto da mesma categoria entre os curados. O montador abre a cópia para você escolher outro.</p>
+      )}
+      <button type="button" className="text-button" onClick={onClose}>Entendi</button>
+    </div>
+  );
+}
+
 export function MyKits() {
   const { user } = useCustomerAuth();
   const [kits, setKits] = useState<SavedKit[]>([]);
   const [showArchived, setShowArchived] = useState(false);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState<string | null>(null);
+  const busyRef = useRef<string | null>(null);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [retryKey, setRetryKey] = useState(0);
   const [confirmingDelete, setConfirmingDelete] = useState<string | null>(null);
+  // Z-248: o que a cópia não conseguiu levar (produto saiu de linha).
+  const [outOfStock, setOutOfStock] = useState<{ ids: string[]; categorias: string[] } | null>(null);
   // Recarregar depois de arquivar/duplicar nao pode trocar a lista por "carregando".
   const loadedRef = useRef(false);
 
@@ -69,7 +121,8 @@ export function MyKits() {
   }, [showArchived, retryKey, user]);
 
   const run = useCallback(async (action: string, work: () => Promise<void>) => {
-    if (busy) return;
+    if (busyRef.current) return;
+    busyRef.current = action;
     setBusy(action);
     setError('');
     setNotice('');
@@ -78,10 +131,11 @@ export function MyKits() {
     } catch (failure) {
       setError(errorLabel(failure));
     } finally {
+      busyRef.current = null;
       setBusy(null);
       setConfirmingDelete(null);
     }
-  }, [busy]);
+  }, []);
 
   function toggleArchived(kit: SavedKit) {
     void run(`archive:${kit.id}`, async () => {
@@ -94,10 +148,29 @@ export function MyKits() {
 
   function duplicate(kit: SavedKit) {
     void run(`duplicate:${kit.id}`, async () => {
+      // Z-248: confere o que ainda existe antes de copiar — o original não muda.
+      const ids = kitItemsFrom(kit.items).map((item) => item.id);
+      let faltando: string[] = [];
+      const categorias = new Set<string>();
+      try {
+        const encontrados = ids.length ? await fetchProductsByIds(ids, undefined, 50) : [];
+        rememberKitImages(encontrados);
+        faltando = checkKitCopy(ids, encontrados).foraDeLinha;
+        for (const produto of encontrados) {
+          for (const grupo of [produto.mainCategoryId, produto.categoryId]) if (grupo) categorias.add(grupo);
+        }
+      } catch {
+        // Catálogo fora do ar não impede duplicar: só não há o que avisar.
+      }
       const copia = await duplicateMyKit(kit.id);
       if (!copia) throw new Error('Não conseguimos duplicar este kit agora.');
       trackFunnelEvent('kit_save', { item_count: copia.itemCount });
-      setNotice('Cópia criada na sua conta.');
+      setOutOfStock(faltando.length ? { ids: faltando, categorias: [...categorias] } : null);
+      setNotice(
+        faltando.length
+          ? `Cópia criada com ${copia.itemCount - faltando.length} de ${ids.length} produto(s). O kit original continua completo.`
+          : 'Cópia criada na sua conta.',
+      );
       setRetryKey((key) => key + 1);
     });
   }
@@ -141,6 +214,10 @@ export function MyKits() {
 
       {notice ? <p className="my-kits__notice" role="status">{notice}</p> : null}
       {error ? <p className="my-kits__error" role="alert">{error}</p> : null}
+
+      {outOfStock ? (
+        <OutOfStockNote ids={outOfStock.ids} categorias={outOfStock.categorias} onClose={() => setOutOfStock(null)} />
+      ) : null}
 
       {loading ? <p role="status">Carregando seus kits.</p> : null}
 
@@ -195,7 +272,7 @@ export function MyKits() {
                       <PencilRuler aria-hidden="true" size={15} /> Abrir no montador
                     </Link>
                   )}
-                  <button type="button" aria-label={`Duplicar o kit ${nameLabel(kit)}`} onClick={() => duplicate(kit)} disabled={Boolean(busy)}>
+                  <button type="button" aria-label={`Duplicar o kit ${nameLabel(kit)}`} onClick={() => duplicate(kit)} disabled={Boolean(busy)} title={busy ? undefined : (kit.items[0] ? 'Para outra campanha. O original fica como está.' : undefined)}>
                     <Copy aria-hidden="true" size={15} /> Duplicar
                   </button>
                   <button type="button" aria-label={`${kit.archived ? 'Restaurar' : 'Arquivar'} o kit ${nameLabel(kit)}`} onClick={() => toggleArchived(kit)} disabled={Boolean(busy)}>
