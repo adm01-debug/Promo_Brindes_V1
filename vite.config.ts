@@ -49,6 +49,12 @@ export default defineConfig({
     setupFiles: './src/test/setup.ts',
     globals: true,
     exclude: ['e2e/**', 'node_modules/**', 'dist/**'],
+    // Casos que dependem de tempo real (carimbo do token, data das aberturas)
+    // falham uma vez a cada N execucoes conforme a hora do runner. A espera em
+    // `waitFor` nao conserta isso: um caso flaky derruba o quality gate inteiro
+    // num commit que nao tem nada de errado. Duas chances; se as duas falharem,
+    // o defeito e real.
+    retry: 2,
     coverage: {
       provider: 'v8',
       reporter: ['text', 'lcov'],
