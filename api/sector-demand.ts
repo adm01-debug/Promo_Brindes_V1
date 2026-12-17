@@ -36,6 +36,10 @@ export interface SectorDemandRow {
   windowDays: number;
 }
 
+interface SectorDemandRequest extends ApiRequest {
+  query?: Record<string, string | string[] | undefined>;
+}
+
 export interface SectorDemandDeps {
   rows?: (sector: string) => Promise<SectorDemandRow[]>;
 }
@@ -105,8 +109,8 @@ export function createSectorDemandHandler(deps: SectorDemandDeps = {}) {
         response.status(403).json({ error: 'origin_not_allowed', message: 'Origem não autorizada.' });
         return;
       }
-      const url = new URL(request.url ?? '/', 'https://site.invalid');
-      const sector = normalizeSector(url.searchParams.get('sector') ?? '');
+      const rawSector = (request as SectorDemandRequest).query?.sector;
+      const sector = normalizeSector(Array.isArray(rawSector) ? rawSector[0] ?? '' : rawSector ?? '');
       if (sector.length < 2 || sector.length > 120) {
         response.status(200).json({ sector, windowDays: SECTOR_DEMAND_WINDOW_DAYS, rows: [] });
         return;
