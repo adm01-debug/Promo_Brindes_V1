@@ -1,7 +1,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(52);
+select plan(53);
 
 -- Tabelas existem
 select has_table('site_private', 'customer_brand_kits', 'customer_brand_kits existe');
@@ -71,12 +71,16 @@ select ok(pg_catalog.has_function_privilege('service_role',
 select ok(not pg_catalog.has_function_privilege('authenticated',
   'public.check_site_rate_limit(text,interval,integer)', 'execute'),
   'authenticated nao pode chamar check_site_rate_limit');
-select ok(pg_catalog.has_function_privilege('anon',
+-- Issue #703: a abertura e gravada pelo servidor (service_role), nunca pelo navegador.
+select ok(not pg_catalog.has_function_privilege('anon',
   'public.increment_magazine_open(text)', 'execute'),
-  'anon pode chamar increment_magazine_open');
-select ok(pg_catalog.has_function_privilege('authenticated',
+  'anon nao chama increment_magazine_open');
+select ok(not pg_catalog.has_function_privilege('authenticated',
   'public.increment_magazine_open(text)', 'execute'),
-  'authenticated pode chamar increment_magazine_open');
+  'authenticated nao chama increment_magazine_open');
+select ok(pg_catalog.has_function_privilege('service_role',
+  'public.increment_magazine_open(text)', 'execute'),
+  'service_role grava a abertura da revista');
 
 -- Constraint do storage_deletion_queue ampliada para customer-brand-assets
 select ok(exists(
