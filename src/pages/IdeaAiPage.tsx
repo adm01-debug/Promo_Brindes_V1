@@ -39,7 +39,7 @@ import { IDEAS_CLOSED_MESSAGE, IDEA_PRICE_NOTE, ideaRequestError, parseIdeaRespo
 import { useQuoteCart } from '../context/quoteCart';
 import { trackFunnelEvent, type ExperienceOrigin, type IdeaErrorReason } from '../lib/analytics';
 import { combinedIdeaText, ideaCampaignText, ideaItemCount, IDEA_BRIEFING_PREFIX } from '../lib/ideaCampaign';
-import { buildDefaultWhatsAppHref } from '../lib/whatsappContact';
+import { buildSelectionWhatsAppHref } from '../lib/whatsappContact';
 import { navLabelFor } from '../lib/navigation';
 import { loadQuoteDraft, saveQuoteDraft } from '../lib/quoteDraft';
 import './idea.css';
@@ -171,7 +171,8 @@ export default function IdeaAiPage() {
   const mandarParaAtendimento = () => {
     if (!escolhidos.length) return;
     trackFunnelEvent('idea_to_contact', { item_count: ideaItemCount(caminhoUnico, escolhidos) });
-    window.open(buildDefaultWhatsAppHref(textoSelecionado()), '_blank', 'noopener,noreferrer');
+    // Z-271: a conversa aberta ja leva o nome do caminho, a frase da ideia e os SKUs.
+    window.open(buildSelectionWhatsAppHref({ items: [], idea: textoSelecionado() }), '_blank', 'noopener,noreferrer');
   };
 
   /** Z-271: leva so este caminho para o briefing (notas do rascunho + titulo da selecao). */
@@ -312,7 +313,10 @@ export default function IdeaAiPage() {
                   onLevarParaBriefing={() => levarUm(index, path)}
                   onMandarParaAtendimento={() => {
                     trackFunnelEvent('idea_to_contact', { item_count: ideaItemCount(path, []) });
-                    window.open(buildDefaultWhatsAppHref(ideaCampaignText({ path, nome: nomeDoCaminho(index, path), verba: resultado.faixas.verba || faixas.verba, quantidade: resultado.faixas.quantidade || faixas.quantidade })), '_blank', 'noopener,noreferrer');
+                    window.open(buildSelectionWhatsAppHref({
+                      items: [],
+                      idea: ideaCampaignText({ path, nome: nomeDoCaminho(index, path), verba: resultado.faixas.verba || faixas.verba, quantidade: resultado.faixas.quantidade || faixas.quantidade }),
+                    }), '_blank', 'noopener,noreferrer');
                   }}
                 />
               ))}
