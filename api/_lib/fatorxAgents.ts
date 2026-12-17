@@ -1,4 +1,4 @@
-import type { AiAgentKey } from './aiProvider.js';
+import type { AiAgentName } from './aiProvider.js';
 
 /**
  * Z-291 · O agente de busca não é um agente novo no Fator X
@@ -8,6 +8,6 @@ import type { AiAgentKey } from './aiProvider.js';
  * instrução da busca manda responder em JSON curto, que é o formato que o
  * site espera. Trocar depois é configurar `FATORX_AGENT_BUSCA` e apontar aqui.
  */
-export function searchIntentAgent(env: Record<string, string | undefined> = process.env): AiAgentKey {
-  return ((env.FATORX_AGENT_BUSCA ?? '').trim() ? 'busca' : 'ideias') as AiAgentKey;
+export function searchIntentAgent(env: Record<string, string | undefined> = process.env): AiAgentName {
+  return (env.FATORX_AGENT_BUSCA ?? '').trim() ? 'busca' : 'ideias';
 }

@@ -15,7 +15,7 @@
 import { z } from 'zod';
 import type { ApiRequest, ApiResponse } from './_lib/apiTypes.js';
 import { ApiError, sendApiError } from './_lib/apiError.js';
-import { AI_REQUEST_TIMEOUT_MS, isAiConfigured, readAiConfig, requestJson, type AiAgentKey, type AiConfig } from './_lib/aiProvider.js';
+import { AI_REQUEST_TIMEOUT_MS, isAiConfigured, readAiConfig, requestJson, type AiAgentName, type AiConfig } from './_lib/aiProvider.js';
 import { searchIntentAgent } from './_lib/fatorxAgents.js';
 import { createRateLimiter } from './_lib/rateLimit.js';
 import { errorClass, logServerWarning } from './_lib/observability.js';
@@ -50,7 +50,7 @@ export const searchIntentSchema = z.object({
 });
 
 export interface SearchIntentDeps {
-  askModel?: (input: { schema: typeof searchIntentSchema; agent: AiAgentKey; message: string; signal?: AbortSignal; config?: AiConfig }) => Promise<z.infer<typeof searchIntentSchema>>;
+  askModel?: (input: { schema: typeof searchIntentSchema; agent: AiAgentName; message: string; signal?: AbortSignal; config?: AiConfig }) => Promise<z.infer<typeof searchIntentSchema>>;
   aiConfig?: AiConfig | null;
   rateLimit?: { check(key: string): Promise<{ allowed: boolean; remaining: number }> };
   siteLimit?: { check(key: string): Promise<{ allowed: boolean; remaining: number }> } | null;
@@ -78,7 +78,9 @@ export function planFromRequest(raw: { query?: unknown; knownGroups?: unknown })
 
 export function createSearchIntentHandler(deps: SearchIntentDeps = {}) {
   const ask = deps.askModel ?? requestJson;
-  const config = deps.aiConfig === undefined ? readAiConfig() : deps.aiConfig;
+  // O ambiente é lido por requisição: o teste troca segredos depois de importar
+  // e a configuração não pode ficar congelada na importação do módulo.
+  const readConfig = () => (deps.aiConfig === undefined ? readAiConfig() : deps.aiConfig);
   const limiter = deps.rateLimit ?? createRateLimiter(null, 'search-intent', 86_400, SEARCH_INTENT_DAILY_LIMIT);
   // `null` desliga o teto global (testes); não configurado, ele existe.
   const siteLimiter = deps.siteLimit === undefined
@@ -107,6 +109,7 @@ export function createSearchIntentHandler(deps: SearchIntentDeps = {}) {
       }
       // Sem palavra sobrando ou sem IA configurada não há o que pedir: devolve o
       // que o dicionário achou, para a busca por palavra seguir como hoje.
+      const config = readConfig();
       if (!parsed.plan.unknown.length || !isAiConfigured() || !config) {
         response.status(200).json(applySearchIntent(parsed.plan, null));
         return;
@@ -119,16 +122,22 @@ export function createSearchIntentHandler(deps: SearchIntentDeps = {}) {
         return;
       }
       let answer: SearchIntentAnswer | null = null;
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), AI_REQUEST_TIMEOUT_MS);
       try {
         answer = await ask({
           schema: searchIntentSchema,
           agent: searchIntentAgent(),
           message: buildSearchIntentMessage(parsed.query, parsed.plan.unknown),
-          signal: AbortSignal.timeout(AI_REQUEST_TIMEOUT_MS),
+          // `requestJson` já limita a chamada; aqui só garantimos o corte caso
+          // a implementação injetada ignore o sinal.
+          signal: controller.signal,
           config,
         }) as SearchIntentAnswer;
       } catch (error) {
         logServerWarning('search_intent_model_failed', { errorClass: errorClass(error) });
+      } finally {
+        clearTimeout(timeout);
       }
       const result = applySearchIntent(parsed.plan, answer);
       if (result.rejected.length) logServerWarning('search_intent_rejected', { count: result.rejected.length });
