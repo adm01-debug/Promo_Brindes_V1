@@ -18,46 +18,44 @@
 --     update_site_quote_status porque o grant e `authenticated` — o guard esta dentro,
 --     entao a concessao fica como esta.
 --
--- Ficam expostas sem guard nenhum a qualquer conta logada (qualquer pessoa cria conta
--- no site), e por isso perdem o EXECUTE de authenticated e passam a ser como as outras
--- portas de operador (concedidas a service_role, que o back-office nunca usa):
+-- Quatro portas de operador alcancavam qualquer conta logada (qualquer pessoa cria
+-- conta no site) so para chegar ao assert_site_operator() e receber 42501. O
+-- back-office roda no navegador com o JWT do operador, e o guard e o que autoriza —
+-- entao a concessao a authenticated continua necessaria, mas o Advisor segue apontando
+-- a funcao. Nao ha o que revogar sem quebrar o painel: o tratamento e o comentario
+-- abaixo, que registra a decisao. As funcoes NAO sao reescritas.
 --
---   public.claim_my_quote_requests()                  -- reivindica orfaos pelo e-mail do JWT
---   public.get_site_notification_delivery_report(int) -- relatorio ja exige operador
---   public.reprocess_site_notification_deliveries()   -- ja exige operador
---   public.cancel_site_notification_backlog(text)     -- ja exige operador
---   public.update_site_quote_status(uuid, text)       -- ja exige operador
---
--- As tres de notificacao e o update_site_quote_status nao precisam de authenticated:
--- quem chama e o back-office, que fala com o banco pelo site_api/service_role do
--- servidor (mesma via de list_site_quote_requests apos a decisao de 20261209120000).
--- claim_my_quote_requests so tem sentido para o dono do pedido, e o claim roda no
--- fluxo de servidor (claim_orfaos em site_private), nunca no navegador.
+-- Diferente de claim_my_quote_requests, que NAO entra na lista: ele e do cliente, roda
+-- no navegador (src/lib/customerAccount.ts, CustomerAuthContext.claimHistory) e so
+-- vincula pedidos de orfaos do proprio e-mail verificado.
 
--- === 1. Portas de operador: sem EXECUTE para authenticated ======================
+-- === 1. anon nao alcanca nenhuma porta de operador ==============================
 
-revoke execute on function public.claim_my_quote_requests() from public, anon, authenticated;
-revoke execute on function public.get_site_notification_delivery_report(integer) from public, anon, authenticated;
-revoke execute on function public.reprocess_site_notification_deliveries(uuid[], text) from public, anon, authenticated;
-revoke execute on function public.cancel_site_notification_backlog(text) from public, anon, authenticated;
-revoke execute on function public.update_site_quote_status(uuid, text) from public, anon, authenticated;
+-- Revogar de anon sozinho derrubaria authenticated junto: authenticated herda anon
+-- neste banco. O grant explicito logo depois devolve o acesso do painel.
+revoke execute on function public.get_site_notification_delivery_report(integer) from public, anon;
+revoke execute on function public.reprocess_site_notification_deliveries(uuid[], text) from public, anon;
+revoke execute on function public.cancel_site_notification_backlog(text) from public, anon;
+revoke execute on function public.update_site_quote_status(uuid, text) from public, anon;
 
--- === 2. Documentar por que as demais concessoes sao intencionais ================
+grant execute on function public.get_site_notification_delivery_report(integer) to authenticated, service_role;
+grant execute on function public.reprocess_site_notification_deliveries(uuid[], text) to authenticated, service_role;
+grant execute on function public.cancel_site_notification_backlog(text) to authenticated, service_role;
+grant execute on function public.update_site_quote_status(uuid, text) to authenticated, service_role;
 
-comment on function public.claim_my_quote_requests() is
-  'Reivindica pedidos orfaos pelo e-mail do JWT. Porta de servidor: sem EXECUTE para anon/authenticated desde a issue #703.';
+-- === 2. Documentar por que as concessoes a authenticated sao intencionais =======
 
 comment on function public.get_site_notification_delivery_report(integer) is
-  'Back-office: relatorio de entregas esgotadas. Exige assert_site_operator() no corpo; sem EXECUTE para anon/authenticated desde a issue #703.';
+  'Back-office: relatorio de entregas esgotadas. Exige assert_site_operator() no corpo; anon bloqueado na issue #703.';
 
 comment on function public.reprocess_site_notification_deliveries(uuid[], text) is
-  'Back-office: reprocessa entregas esgotadas com motivo auditado. Exige assert_site_operator() no corpo; sem EXECUTE para anon/authenticated desde a issue #703.';
+  'Back-office: reprocessa entregas esgotadas com motivo auditado. Exige assert_site_operator() no corpo; anon bloqueado na issue #703.';
 
 comment on function public.cancel_site_notification_backlog(text) is
-  'Back-office: corta backlog inelegivel com motivo auditado. Exige assert_site_operator() no corpo; sem EXECUTE para anon/authenticated desde a issue #703.';
+  'Back-office: corta backlog inelegivel com motivo auditado. Exige assert_site_operator() no corpo; anon bloqueado na issue #703.';
 
 comment on function public.update_site_quote_status(uuid, text) is
-  'Back-office: transicao de status do pedido. Exige assert_site_operator() no corpo; sem EXECUTE para anon/authenticated desde a issue #703.';
+  'Back-office: transicao de status do pedido. Exige assert_site_operator() no corpo; anon bloqueado na issue #703.';
 
 comment on function public.owns_my_briefing_asset_path(text) is
   'Guard da policy de SELECT do bucket customer-briefing-assets: chamada pelo Storage com o JWT do cliente; filtra por auth.uid(). Concessao a authenticated e intencional (issue #703).';
