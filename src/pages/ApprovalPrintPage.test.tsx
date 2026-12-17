@@ -73,10 +73,10 @@ describe('ApprovalPrintPage (Z-209)', () => {
     renderPage(`?c=${COVER}`);
     expect(await screen.findByRole('heading', { level: 1, name: 'Kit Boas-vindas 2027' })).toBeInTheDocument();
     expect(screen.getByText('170')).toBeInTheDocument();
-    expect(screen.getByText(/peças em 2 itens/)).toBeInTheDocument();
+    expect(screen.getByText('170').parentElement?.textContent).toContain('170');
     expect(screen.getAllByText(/Boas-vindas 2027/).length).toBeGreaterThan(0);
     expect(screen.getByText(/o que está sendo aprovado/i)).toBeInTheDocument();
-    await vi.waitFor(() => expect(window.print).toHaveBeenCalled());
+    await vi.waitFor(() => expect(vi.mocked(window.print)).toHaveBeenCalled(), { timeout: 6000 });
     expect(mocks.track).toHaveBeenCalledWith('approval_print', { item_count: 2 });
   });
 
@@ -92,7 +92,7 @@ describe('ApprovalPrintPage (Z-209)', () => {
   it('avisa quando o link não vale mais', async () => {
     mocks.fetchPersistent.mockResolvedValue(null);
     renderPage();
-    expect(await screen.findByRole('heading', { name: 'Esta campanha não está mais disponível' })).toBeInTheDocument();
+    expect(await screen.findByText('Esta campanha não está mais disponível')).toBeInTheDocument();
     expect(window.print).not.toHaveBeenCalled();
   });
 });

@@ -1,4 +1,4 @@
-/* Z-209: a aprovaÃ§Ã£o em A4 â€” capa, itens e o "por que" de cada escolha. */
+/* Z-209: a aprovação em A4 — capa, itens e o "por que" de cada escolha. */
 .approval-sheet { --sheet-line: #cfccc0; padding: 0 0 48px; color: var(--ink); background: #fff; }
 .approval-sheet__bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding: 12px 4vw; border-bottom: 1px solid var(--sheet-line); }
 .approval-sheet__bar p { margin: 0; font-weight: 600; }

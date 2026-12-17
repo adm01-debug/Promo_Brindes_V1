@@ -41,8 +41,8 @@ async function waitForImages(root: HTMLElement | null) {
  * Z-209: a aprovação em papel.
  *
  * Quem leva a campanha para a diretoria imprime ou salva em PDF. A4, capa com
- * os mesmos fatos da pÃ¡gina, um item por bloco com a foto e o "por que da
- * curadoria". Sem preÃ§o, sem botÃ£o de aÃ§Ã£o â€” o papel pede a decisÃ£o.
+ * os mesmos fatos da página, um item por bloco com a foto e o "por que da
+ * curadoria". Sem preço, sem botão de ação — o papel pede a decisão.
  */
 export default function ApprovalPrintPage() {
   const { token = '' } = useParams<{ token: string }>();
@@ -58,7 +58,7 @@ export default function ApprovalPrintPage() {
   const summary = approvalSummary(items, cover);
 
   useEffect(() => {
-    if (!persistentSharedSelectionsEnabled || !isPersistentSharedSelectionToken(token)) {
+    if (!persistentSharedSelectionsEnabled) {
       setPhase('indisponivel');
       return;
     }
@@ -113,8 +113,8 @@ export default function ApprovalPrintPage() {
     window.print();
   }, [items.length]);
 
-  // A pÃ¡gina existe para virar papel: assim que as fotos chegam, abre a caixa
-  // de impressÃ£o. O toque de botÃ£o continua ali para reimprimir ou salvar.
+  // A página existe para virar papel: assim que as fotos chegam, abre a caixa
+  // de impressão. O toque de botão continua ali para reimprimir ou salvar.
   useEffect(() => {
     if (phase !== 'pronto' || !items.length || autoPrinted) return;
     setAutoPrinted(true);
@@ -126,8 +126,8 @@ export default function ApprovalPrintPage() {
   return (
     <main className="approval-sheet" ref={sheetsRef}>
       <Seo
-        title={`${title} | AprovaÃ§Ã£o em PDF`}
-        description={cover.idea || 'Campanha para aprovaÃ§Ã£o, pronta para imprimir.'}
+        title={`${title} | Aprovação em PDF`}
+        description={cover.idea || 'Campanha para aprovação, pronta para imprimir.'}
         path={`/aprovar/${token}/imprimir`}
         noIndex
       />
@@ -139,34 +139,34 @@ export default function ApprovalPrintPage() {
       </div>
 
       {phase === 'carregando' ? (
-        <div className="approval-sheet__state" role="status" aria-label="Preparando a campanha para impressÃ£o">
-          Preparando a campanha para impressÃ£oâ€¦
+        <div className="approval-sheet__state" role="status" aria-label="Preparando a campanha para impressão">
+          Preparando a campanha para impressãoâ€¦
         </div>
       ) : null}
 
       {phase === 'indisponivel' ? (
         <div className="approval-sheet__state" role="status">
-          <h1>Esta campanha nÃ£o estÃ¡ mais disponÃ­vel</h1>
+          <h1>Esta campanha não está mais disponível</h1>
           <p>O link expirou ou foi revogado por quem compartilhou.</p>
         </div>
       ) : null}
 
       {phase === 'erro' ? (
         <div className="approval-sheet__state" role="alert">
-          <h1>NÃ£o conseguimos preparar a campanha agora</h1>
-          <p>A conexÃ£o falhou. Tente de novo em instantes.</p>
+          <h1>Não conseguimos preparar a campanha agora</h1>
+          <p>A conexão falhou. Tente de novo em instantes.</p>
         </div>
       ) : null}
 
       {phase === 'pronto' && items.length ? (
         <>
           <section className="approval-sheet__cover">
-            <p className="approval-sheet__kicker">Promo Brindes Â· Para aprovar</p>
+            <p className="approval-sheet__kicker">Promo Brindes · Para aprovar</p>
             <h1>{title}</h1>
-            {cover.idea ? <p className="approval-sheet__idea">â€œ{cover.idea}â€</p> : null}
+            {cover.idea ? <p className="approval-sheet__idea">“{cover.idea}â€</p> : null}
             <ul className="approval-sheet__facts">
               <li>
-                <strong>{summary.units.toLocaleString('pt-BR')}</strong> {summary.units === 1 ? 'peÃ§a' : 'peÃ§as'} em {summary.items}{' '}
+                <strong>{summary.units.toLocaleString('pt-BR')}</strong> {summary.units === 1 ? 'peça' : 'peças'} em {summary.items}{' '}
                 {summary.items === 1 ? 'item' : 'itens'}
               </li>
               {summary.kits ? (
@@ -186,20 +186,20 @@ export default function ApprovalPrintPage() {
               ) : null}
               {cover.version ? (
                 <li>
-                  VersÃ£o <strong>{cover.version}</strong>
-                  {summary.issuedLabel ? ` Â· gerada em ${summary.issuedLabel}` : ''}
+                  Versão <strong>{cover.version}</strong>
+                  {summary.issuedLabel ? ` · gerada em ${summary.issuedLabel}` : ''}
                 </li>
               ) : null}
             </ul>
             {unavailable > 0 ? (
               <p className="approval-sheet__note">
-                {unavailable === 1 ? 'Uma referÃªncia nÃ£o estÃ¡ mais publicada' : `${unavailable} referÃªncias nÃ£o estÃ£o mais publicadas`}
-                . A aprovaÃ§Ã£o vale para o que aparece neste documento.
+                {unavailable === 1 ? 'Uma referência não está mais publicada' : `${unavailable} referências não estão mais publicadas`}
+                . A aprovação vale para o que aparece neste documento.
               </p>
             ) : null}
             <p className="approval-sheet__note">
-              O que estÃ¡ sendo aprovado: as referÃªncias e as quantidades desta campanha. PreÃ§o, prazo de produÃ§Ã£o e personalizaÃ§Ã£o
-              sÃ£o confirmados no briefing.
+              O que está sendo aprovado: as referências e as quantidades desta campanha. Preço, prazo de produção e personalização
+              são confirmados no briefing.
             </p>
           </section>
 
@@ -221,7 +221,7 @@ export default function ApprovalPrintPage() {
                   {item.colorName ? <p className="approval-sheet__meta">Cor: {item.colorName}</p> : null}
                   {item.kitGroupId ? (
                     <p className="approval-sheet__meta">
-                      {item.kitName} Â· {item.kitQuantity} kits Ã— {item.unitsPerKit} un.
+                      {item.kitName} · {item.kitQuantity} kits × {item.unitsPerKit} un.
                     </p>
                   ) : null}
                   {reasons[item.sku] ? (
@@ -239,7 +239,7 @@ export default function ApprovalPrintPage() {
           </ol>
 
           <p className="approval-sheet__counter" aria-live="polite">
-            {items.length} {items.length === 1 ? 'item' : 'itens'} Â· Promo Brindes
+            {items.length} {items.length === 1 ? 'item' : 'itens'} · Promo Brindes
           </p>
         </>
       ) : null}
