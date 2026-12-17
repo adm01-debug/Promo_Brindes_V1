@@ -255,6 +255,8 @@ describe('eventos das experiências novas (Z-008)', () => {
     'total',
     // Z-206: o que a pessoa fez com a capa de aprovacao (copiar/imprimir).
     'acao',
+    // Z-256: de onde veio o pedido da previa com a marca (produto/feed/catalogo).
+    'superficie',
   ]);
 
   // Z-094: `swipe_campaign_link` mede o link da campanha do Modo escolha. Ele
