@@ -45,10 +45,24 @@ function envValue(source: Record<string, string | undefined>, name: string): str
   return (source[name] ?? '').trim();
 }
 
+/**
+ * Z-275: chave própria do Preview. Em `VERCEL_ENV=preview`, `FATORX_API_KEY_PREVIEW`
+ * tem precedência — a chave de produção nunca é usada para testar mudança.
+ */
+function isPreview(source: Record<string, string | undefined>): boolean {
+  return envValue(source, 'VERCEL_ENV') === 'preview';
+}
+
+function aiApiKey(source: Record<string, string | undefined>): string {
+  return isPreview(source)
+    ? envValue(source, 'FATORX_API_KEY_PREVIEW')
+    : envValue(source, 'FATORX_API_KEY');
+}
+
 /** Lê a configuração do ambiente; devolve null quando falta qualquer segredo. */
 export function readAiConfig(source: Record<string, string | undefined> = process.env): AiConfig | null {
   const url = envValue(source, 'FATORX_URL').replace(/\/+$/, '');
-  const apiKey = envValue(source, 'FATORX_API_KEY');
+  const apiKey = aiApiKey(source);
   const agents = { ideias: '', kit: '', copy: '' } as Record<AiAgentKey, string>;
   for (const key of Object.keys(AGENT_ENV) as AiAgentKey[]) agents[key] = envValue(source, AGENT_ENV[key]);
   if (!url || !apiKey || !agents.ideias || !agents.kit || !agents.copy) return null;

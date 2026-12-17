@@ -198,8 +198,8 @@ Depende: Z-008 · Gate: C
 
 ### Z-275 · Custo e teto
 Toca: `api/ideas.ts`, `docs/agentes/vercel-deploy.md`, alerta em `api/commercial-alerts.ts` · Depende: ZD-02 · Gate: C, D
-- [ ] Contador diário em `site_rate_limits`; ao atingir 80% do teto, alerta ao time; ao atingir 100%, função responde "hoje acabou, amanhã volta" (texto aprovado)
-- [ ] Limite por IP + sessão; chave de IA separada para Preview com teto baixo (J14, J17); Turnstile (Cloudflare) só se houver abuso, como decisão (CSP)
+- [x] Contador diário em `site_rate_limits`; ao atingir 80% do teto, alerta ao time; ao atingir 100%, função responde "hoje acabou, amanhã volta" (texto aprovado) — `api/ideas.ts:190` fecha em `429 ideas_closed` com `IDEAS_CLOSED_MESSAGE` (`shared/ideaResult.ts:58`, a mesma frase que `IdeaAiPage.tsx:339` mostra) sobre `createRateLimiter(null, 'ideas-global', 86_400, IDEA_GLOBAL_DAILY_LIMIT)` (teto 200); a partir de 80% o time recebe `ideas_global_budget_near_limit` por `sendOperationalAlert` (`api/_lib/operationalAlerts.ts:18`), com teste do disparo e do silêncio em `tests/api/ideas.test.ts`
+- [x] Limite por IP + sessão; chave de IA separada para Preview com teto baixo (J14, J17); Turnstile (Cloudflare) só se houver abuso, como decisão (CSP) — limite por visitante de 10/dia antes do global (`const key = visitorKey(request)`); em `VERCEL_ENV=preview` a chave é só `FATORX_API_KEY_PREVIEW`, sem ela o Preview fica sem IA em vez de gastar a de produção (`api/_lib/aiProvider.ts:56`, teste em `tests/api/aiProvider.test.ts`); segredos da IA documentados no `.env.example`. Turnstile segue como decisão, sem abuso registrado
 
 ### Z-276 · Qualidade: revisão semanal de 20 saídas
 Toca: `docs/metricas/revisao-ideias-<semana>.md` · Depende: Z-267 · Gate: T

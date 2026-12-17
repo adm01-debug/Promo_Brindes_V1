@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-17 05:09 UTC · HEAD em `a435fc95` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-17 05:18 UTC · HEAD em `22c8b8fa` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -586,7 +586,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-271` | Ideia no briefing e no WhatsApp | `src/lib/ideaCampaign.ts:2`<br>`src/lib/whatsappContact.test.ts:96`<br>`src/lib/whatsappContact.ts:46` |
 | `Z-272` | Entrada de voz (Web Speech API, sem serviço) | `src/components/ideas/VoiceInput.tsx:2` |
 | `Z-273` | Ideia a partir do quiz e do swipe | `src/lib/ideaCampaign.ts:13`<br>`src/pages/IdeaAiPage.tsx:66`<br>`src/pages/QuizPage.tsx:246` |
-| `Z-275` | Custo e teto | `api/ideas.ts:10`<br>`api/ideas.ts:39`<br>`api/ideas.ts:44` |
+| `Z-275` | Custo e teto | `api/_lib/aiProvider.ts:49`<br>`api/ideas.ts:10`<br>`api/ideas.ts:40` |
 | `Z-277` | e2e e testes adversários | `e2e/ideas.mobile.spec.ts:4`<br>`tests/api/ideas.adversarial.test.ts:2` |
 | `Z-281` | Esquema e verificador dos cartões de tendência | `scripts/check-performance-budget.mjs:570`<br>`scripts/check-performance-budget.mjs:751`<br>`scripts/validate-product-content.mjs:231` |
 | `Z-282` | Lote inicial: 12 cartões | `scripts/check-performance-budget.mjs:114` |
