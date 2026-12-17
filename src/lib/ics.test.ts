@@ -48,7 +48,13 @@ describe('ics (Z-226)', () => {
   it('o titulo volta inteiro depois de desdobrar, mesmo com acento na quebra', () => {
     const ics = buildIcs({ events: [evento], now: new Date('2026-12-01T12:00:00Z') });
     const summary = desdobrar(ics).find((linha) => linha.startsWith('SUMMARY:')) ?? '';
-    expect(summary).toBe(`SUMMARY:${evento.title.replace(/,/g, '\\,')}`);
+    // O escape do ICS tambem dobra barra invertida, quebra de linha e ponto e virgula.
+    const esperado = evento.title
+      .replace(/\\/g, '\\\\')
+      .replace(/\n/g, '\\n')
+      .replace(/,/g, '\\,')
+      .replace(/;/g, '\\;');
+    expect(summary).toBe(`SUMMARY:${esperado}`);
   });
 
   it('evento com hora usa TZID explicito no DTSTART', () => {
