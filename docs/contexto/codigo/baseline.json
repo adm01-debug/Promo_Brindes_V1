@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5227046e915bf842b9947044aacdb0a6d8f45135",
+  "commit": "406c44f98ab09084644583a4022360a67b951ab8",
   "branch": "main",
-  "data_commit": "2026-12-17T19:17:26Z",
+  "data_commit": "2026-12-17T21:55:53Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "406c44f",
+    "data": "2026-12-17",
+    "assunto": "fix: import ESM com extensão derrubava site-page em produção (#709)"
+   },
    {
     "sha": "5227046",
     "data": "2026-12-17",
@@ -126,11 +131,6 @@
     "sha": "4a9f5ac",
     "data": "2026-12-15",
     "assunto": "chore(plano-z): marcar etapas da revista ja entregues (Z-189, Z-192, Z-196, Z-199) (#662)"
-   },
-   {
-    "sha": "8bd8912",
-    "data": "2026-12-15",
-    "assunto": "feat(z219): conversa no WhatsApp leva o contexto da selecao (Z-219) (#675)"
    }
   ],
   "arquivos_mudados_7d": 769,
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "e2e/smoke.spec.ts",
-    "mudancas": 43
+    "mudancas": 42
    },
    {
     "pasta": "tests/check-performance-budget.node.mjs",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/pages/QuotePage.tsx",
-    "mudancas": 34
+    "mudancas": 33
    },
    {
     "pasta": "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -188,11 +188,11 @@
     "mudancas": 31
    },
    {
-    "pasta": "package.json",
-    "mudancas": 29
+    "pasta": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
+    "mudancas": 28
    },
    {
-    "pasta": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
+    "pasta": "package.json",
     "mudancas": 28
    }
   ],
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 322
+    "commits": 314
    },
    {
     "autor": "Claude",
@@ -320,7 +320,7 @@
  "contagens": {
   "arquivos_total": 1729,
   "arquivos_codigo": 950,
-  "linhas_codigo": 132670,
+  "linhas_codigo": 132705,
   "rotas": 62,
   "rotas_http_backend": 26,
   "vistas_por_id": 0,
@@ -832,7 +832,7 @@
   },
   "scripts/verify-vercel-artifact.mjs": {
    "arquivos": 1,
-   "linhas": 102
+   "linhas": 137
   },
   "shared/approvalToken.ts": {
    "arquivos": 1,

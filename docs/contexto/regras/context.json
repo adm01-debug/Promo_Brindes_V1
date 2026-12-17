@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "5227046e915bf842b9947044aacdb0a6d8f45135",
+  "sha": "406c44f98ab09084644583a4022360a67b951ab8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-17 19:35 UTC",
+  "generated_at": "2026-12-17 21:57 UTC",
   "files_total": 1541,
   "code_files": 1129,
-  "code_lines": 162847,
+  "code_lines": 162882,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "f1a18f5793b09358",
+ "facts_hash": "14f4498e62bed803",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -13111,7 +13111,7 @@
   {
    "module": "scripts",
    "files": 61,
-   "lines": 26393,
+   "lines": 26428,
    "tables": [
     "a",
     "contacts",
@@ -16878,6 +16878,10 @@
    {
     "file": "scripts/verify-vercel-artifact.mjs",
     "msg": "Diretório ${functionsRoot}/ ausente no artefato. ${buildHint}"
+   },
+   {
+    "file": "scripts/verify-vercel-artifact.mjs",
+    "msg": "Import relativo sem arquivo no artefato (o runtime responde 500 em producao):\\n  "
    },
    {
     "file": "scripts/verify-vercel-artifact.mjs",
@@ -58524,11 +58528,12 @@
   },
   "scripts/verify-vercel-artifact.mjs": {
    "path": "scripts/verify-vercel-artifact.mjs",
-   "lines": 102,
+   "lines": 137,
    "errors": [
     "${relativePath} não é um JSON válido: ${error.message}",
     "A função ${name}, que exige o app shell, não foi encontrada no artefato Vercel.",
     "Diretório ${functionsRoot}/ ausente no artefato. ${buildHint}",
+    "Import relativo sem arquivo no artefato (o runtime responde 500 em producao):\\n  ",
     "Nenhuma função declarou ${expected} em vercel.json.",
     "Nenhuma função encontrada em .vercel/output/functions/api/",
     "Não foi possível ler ${relativePath} (${error.code ?? error.message}). ${hint}",
@@ -78366,10 +78371,21 @@
   }
  },
  "git": {
-  "sha": "5227046e915bf842b9947044aacdb0a6d8f45135",
+  "sha": "406c44f98ab09084644583a4022360a67b951ab8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "406c44f",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix: import ESM com extensão derrubava site-page em produção (#709)",
+    "files": [
+     "scripts/verify-vercel-artifact.mjs",
+     "shared/approvalToken.ts",
+     "shared/businessHours.ts"
+    ]
+   },
    {
     "sha": "5227046",
     "date": "2026-12-17",
@@ -79124,15 +79140,6 @@
      "src/components/account/MyMagazines.test.tsx",
      "src/components/account/MyMagazines.tsx",
      "src/components/account/my-magazines.css"
-    ]
-   },
-   {
-    "sha": "72064a7",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "test(z093): adulterar o primeiro caractere da assinatura, nao o ultimo (#670)",
-    "files": [
-     "shared/campaignToken.test.ts"
     ]
    }
   ],

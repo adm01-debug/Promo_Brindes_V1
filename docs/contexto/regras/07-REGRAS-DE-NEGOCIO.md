@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5227046e91` · branch `main` · 2026-12-17 19:35 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `406c44f98a` · branch `main` · 2026-12-17 21:57 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2121,6 +2121,7 @@ _nenhum item encontrado_
 | ${relativePath} não é um JSON válido: ${error.message} | `scripts/verify-vercel-artifact.mjs` |
 | A função ${name}, que exige o app shell, não foi encontrada no artefato Vercel. | `scripts/verify-vercel-artifact.mjs` |
 | Diretório ${functionsRoot}/ ausente no artefato. ${buildHint} | `scripts/verify-vercel-artifact.mjs` |
+| Import relativo sem arquivo no artefato (o runtime responde 500 em producao):\n   | `scripts/verify-vercel-artifact.mjs` |
 | Nenhuma função declarou ${expected} em vercel.json. | `scripts/verify-vercel-artifact.mjs` |
 | Nenhuma função encontrada em .vercel/output/functions/api/ | `scripts/verify-vercel-artifact.mjs` |
 | Não foi possível ler ${relativePath} (${error.code ?? error.message}). ${hint} | `scripts/verify-vercel-artifact.mjs` |
@@ -2192,8 +2193,7 @@ _nenhum item encontrado_
 | view sem permissão na fixture | `scripts/supabase_snapshot/test_snapshot.py` |
 | Web Crypto indisponivel neste runtime. | `shared/campaignToken.ts` |
 | Web Crypto indisponivel neste runtime. | `shared/presentToken.ts` |
-| Elemento #root não encontrado. | `src/main.tsx` |
-| … +99 linhas — lista completa em `context.json` | |
+| … +100 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 

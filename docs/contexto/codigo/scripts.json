@@ -704,7 +704,7 @@
   {
    "arquivo": "scripts/verify-vercel-artifact.mjs",
    "descricao": null,
-   "linhas": 102,
+   "linhas": 137,
    "env": [],
    "npm_scripts": [],
    "workflows": [
