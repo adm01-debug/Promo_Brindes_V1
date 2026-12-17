@@ -1,6 +1,7 @@
 import { ApiError, type FieldIssue, type FieldIssueCode } from './apiError.js';
 import { checkLeadShape } from './schemas/lead.js';
 import { allowedSiteOrigins } from './siteOrigin.js';
+import { isValidCnpj } from '../cnpj.js';
 import {
   PRIVACY_NOTICE_VERSION, PREVIOUS_PRIVACY_NOTICE_VERSION, PREVIOUS_PRIVACY_NOTICE_VERSION_ACCEPTED_UNTIL,
   type AcceptedPrivacyNoticeVersion,
@@ -70,7 +71,7 @@ export interface NormalizedQuoteBriefing {
 
 export interface NormalizedQuotePayload extends NormalizedCommon {
   source: 'site-promo-brindes';
-  contact: { name: string; company: string; email: string; phone: string; city: string; deadline: string; notes: string };
+  contact: { name: string; company: string; cnpj?: string; sector?: string; email: string; phone: string; city: string; deadline: string; notes: string };
   items: NormalizedQuoteItem[];
   campaign?: NormalizedCampaignBrief;
   briefing?: NormalizedQuoteBriefing;
@@ -130,8 +131,17 @@ function text(value: unknown, field: string, min: number, max: number, optional 
   return normalized;
 }
 
-function boolean(value: unknown, field: string): boolean {
-  if (typeof value !== 'boolean') throw fieldError(field, missing(value) ? 'required' : 'invalid_type', `O campo ${field} é inválido.`);
+/** Z-251: CNPJ opcional — vazio passa, preenchido precisa ter 14 dígitos válidos. */
+function optionalCnpj(value: unknown): string {
+  if (value == null) return '';
+  if (typeof value !== 'string') throw fieldError('cnpj', 'invalid_type', 'O campo cnpj é inválido.');
+  const digits = value.replace(/\D/g, '');
+  if (!digits) return '';
+  if (!isValidCnpj(digits)) throw fieldError('cnpj', 'invalid_format', 'Esse CNPJ não confere; confira os números.');
+  return digits;
+}
+
+function boolean(value: unknown, field: string): boolean {  if (typeof value !== 'boolean') throw fieldError(field, missing(value) ? 'required' : 'invalid_type', `O campo ${field} é inválido.`);
   return value;
 }
 
@@ -560,6 +570,9 @@ export function normalizeLeadPayload(kind: LeadKind, body: unknown): NormalizedL
   }
   const name = issues.run(() => text(contact.name, 'nome', 2, 100));
   const company = issues.run(() => text(contact.company, 'empresa', 2, 150));
+  // Z-251: CNPJ e setor são opcionais; CNPJ válido guarda só os dígitos.
+  const cnpj = issues.run(() => optionalCnpj(contact.cnpj));
+  const sector = issues.run(() => text(contact.sector, 'setor', 0, 120, true));
   const normalizedEmail = issues.run(() => email(contact.email));
   const normalizedPhone = issues.run(() => phone(contact.phone, true));
   const city = issues.run(() => text(contact.city, 'cidade', 0, 100, true));
@@ -576,6 +589,8 @@ export function normalizeLeadPayload(kind: LeadKind, body: unknown): NormalizedL
     contact: {
       name: name!,
       company: company!,
+      ...(cnpj ? { cnpj } : {}),
+      ...(sector ? { sector } : {}),
       email: normalizedEmail!,
       phone: normalizedPhone!,
       city: city!,
