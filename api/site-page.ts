@@ -5,7 +5,7 @@ import { currentCampaignYear, normalizeCampaignYear } from '../shared/campaignYe
 import { resolveCatalogEditorialId } from '../shared/catalogEditorial.js';
 import { ideaLandingContent, ideaLandingIds, ideaLandingMeta, IDEA_INDEX_PATH } from '../shared/ideaLandingPages.js';
 import { CATALOGS_INDEX_DESCRIPTION, CATALOGS_INDEX_TITLE, catalogCollectionTitle } from '../shared/catalogMeta.js';
-import { campaignSocialImage, catalogSocialImage, kitBoxSocialImage, magazineSocialImage, occasionSocialImage } from '../shared/socialImages.js';
+import { approvalSocialImage, campaignSocialImage, catalogSocialImage, kitBoxSocialImage, magazineSocialImage, occasionSocialImage } from '../shared/socialImages.js';
 import { sharedSelectionDescription, sharedSelectionHeadline, sharedSelectionPreview } from '../shared/sharedSelectionPreview.js';
 import { SITE_NAME } from '../shared/siteName.js';
 import { publicPageMeta, type PageMeta } from '../shared/pageMeta.js';
@@ -232,7 +232,8 @@ function approvalPage(request: VercelRequest): StaticPage | null {
     ...staticPage,
     title: `${name} | Aprovação | ${SITE_NAME}`,
     description: idea || (selection?.kitMessage ? `${selection.kitMessage} — campanha montada na ${SITE_NAME} para você aprovar.` : `Confira e aprove a campanha "${name}" montada na ${SITE_NAME}.`),
-    image: selection?.kitName || cover?.k?.length ? kitBoxSocialImage : campaignSocialImage,
+    // Z-212: capa propria da aprovacao — o card nao leva nome de pessoa.
+    image: approvalSocialImage,
     serverCopy: {
       heading: name,
       summary: idea || (selection?.kitMessage ?? 'Uma campanha montada na Promo Brindes para você aprovar.'),

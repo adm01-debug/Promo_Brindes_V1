@@ -25,7 +25,7 @@ function setup(overrides: Partial<React.ComponentProps<typeof ApprovalPresentati
       author="Marina"
       version={2}
       items={items}
-      reasons={{ 'SK-A': 'Fica na mesa o ano todo.' }}
+      reasons={{ 'SK-A': { motivo: 'Fica na mesa o ano todo.', rotulo: '', fonte: '', valor: null } }}
       summary={{ items: 2, kinds: 2, units: 160, kits: 0, deadlineLabel: '', issuedLabel: '' }}
       onClose={onClose}
       {...overrides}

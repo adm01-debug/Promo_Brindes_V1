@@ -16,6 +16,7 @@ const occasionsSiteLabel = 'promo-brindes-v1.vercel.app/datas-comemorativas';
 const magazinesSiteLabel = 'promo-brindes-v1.vercel.app/revista';
 const campaignsSiteLabel = 'promo-brindes-v1.vercel.app/campanha';
 const kitsSiteLabel = 'promo-brindes-v1.vercel.app/selecoes/compartilhada';
+const approvalsSiteLabel = 'promo-brindes-v1.vercel.app/aprovar';
 
 const collections = [
   { id: 'onboarding-com-cultura', eyebrow: 'People experience', title: 'Onboarding com cultura', description: 'Boas-vindas que apresentam a empresa antes mesmo da primeira reunião.', palette: { background: '#d9ff3f', accent: '#4844ff', ink: '#121511' } },
@@ -88,6 +89,13 @@ const campaigns = [
 // runtime e shared/socialImages.ts.
 const kits = [
   { id: 'caixa', eyebrow: 'Kit da campanha', title: 'A caixa do seu kit', description: 'Uma caixa fechada com o nome do kit e o recado de quem montou. Toque para abrir.', palette: { background: '#d9ff3f', accent: '#4844ff', ink: '#121511' } },
+];
+
+// Z-212: capa social da pagina de aprovacao (/aprovar/:token). Card unico pelo
+// mesmo motivo da revista: o token carrega a selecao, o card e fixo e nao leva
+// nome de pessoa. O mapa de runtime e shared/socialImages.ts.
+const approvals = [
+  { id: 'capa', eyebrow: 'Para aprovar', title: 'Uma campanha pronta para decidir', description: 'O que é a campanha, quanto cada peça rende na rotina e quantas peças são — sem preço até o briefing.', palette: { background: '#111411', accent: '#ff8d80', ink: '#f7f4ea' } },
 ];
 
 async function fontFace(family, file) {
@@ -168,6 +176,7 @@ async function main() {
     await renderCards(page, magazines, 'revista', magazinesSiteLabel, fonts);
     await renderCards(page, campaigns, 'campanha', campaignsSiteLabel, fonts);
     await renderCards(page, kits, 'kit', kitsSiteLabel, fonts);
+    await renderCards(page, approvals, 'aprovacao', approvalsSiteLabel, fonts);
   } finally {
     await browser.close();
   }

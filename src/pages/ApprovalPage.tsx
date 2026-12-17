@@ -20,9 +20,12 @@ import { loadProductContent } from '../lib/productContent';
 import { fetchPersistentSharedSelection, hydrateSharedSelectionDetails, isPersistentSharedSelectionToken } from '../lib/sharedSelection';
 import { persistentSharedSelectionsEnabled } from '../lib/siteFeatureFlags';
 import { usageIndex } from '../lib/usageIndex';
+import { approvalUsageLine, approvalUsageSummary, type ApprovalUsageLine } from '../lib/approvalUsage';
 import type { QuoteItem } from '../types';
-import { kitBoxSocialImage } from '../../shared/socialImages';
+import { approvalSocialImage, kitBoxSocialImage } from '../../shared/socialImages';
 import ApprovalPresentation from '../components/ApprovalPresentation';
+import ApproveActions from '../components/approval/ApproveActions';
+import '../components/approval/approve-actions.css';
 import './approval.css';
 
 type Phase = 'carregando' | 'pronto' | 'indisponivel' | 'erro';
@@ -43,7 +46,8 @@ export default function ApprovalPage() {
   const [phase, setPhase] = useState<Phase>('carregando');
   const [items, setItems] = useState<QuoteItem[]>([]);
   const [unavailable, setUnavailable] = useState(0);
-  const [reasons, setReasons] = useState<Record<string, string>>({});
+  // Z-210: motivo da cunhagem + indice de uso com fonte, por SKU.
+  const [reasons, setReasons] = useState<Record<string, ApprovalUsageLine>>({});
   const [copyState, setCopyState] = useState<'idle' | 'copied' | 'error'>('idle');
   // Z-208: quem monta a campanha vai mostrar na sala (ou na TV via celular).
   const [presenting, setPresenting] = useState(false);
@@ -84,10 +88,11 @@ export default function ApprovalPage() {
     void Promise.all(skus.map(async (sku) => [sku, await loadProductContent(sku)] as const))
       .then((entries) => {
         if (!active) return;
-        const next: Record<string, string> = {};
+        const next: Record<string, ApprovalUsageLine> = {};
         for (const [sku, content] of entries) {
-          const reason = approvalReason(usageIndex(content)?.porque);
-          if (reason) next[sku] = reason;
+          const indice = usageIndex(content);
+          const line = approvalUsageLine(indice, approvalReason(indice?.porque));
+          if (line) next[sku] = line;
         }
         setReasons(next);
       })
@@ -112,6 +117,8 @@ export default function ApprovalPage() {
   }, [items.length, presenting]);
 
   const summary = approvalSummary(items, cover);
+  // Z-210: uma frase sobre uso com a fonte, sem elogio automatico.
+  const usageFrase = approvalUsageSummary(Object.values(reasons).map((line) => line.valor));
 
   async function copyApprovalLink() {
     const url = new URL(approvalUrl(token, coverToken), window.location.origin).toString();
@@ -177,7 +184,7 @@ export default function ApprovalPage() {
       <Seo
         title={cover.name ? `${cover.name} | Aprovação` : 'Aprovação de campanha'}
         description={cover.idea || 'Confira e aprove a campanha montada para o seu time.'}
-        image={items.length ? kitBoxSocialImage : undefined}
+        image={items.length ? kitBoxSocialImage : approvalSocialImage}
         path="/aprovar"
         noIndex
       />
@@ -258,13 +265,32 @@ export default function ApprovalPage() {
                   <h2>{item.name}</h2>
                   {item.colorName && <p className="approval__meta">Cor: {item.colorName}</p>}
                   {item.kitGroupId && <p className="approval__meta">{item.kitName} · {item.kitQuantity} kits × {item.unitsPerKit} un.</p>}
-                  {reasons[item.sku] ? <p className="approval__why"><strong>Por que:</strong> {reasons[item.sku]}</p> : null}
+                  {reasons[item.sku]?.motivo ? <p className="approval__why"><strong>Por que:</strong> {reasons[item.sku]?.motivo}</p> : null}
+                  {reasons[item.sku]?.rotulo ? (
+                    <p className="approval__usage">
+                      <span>{reasons[item.sku]?.rotulo}</span>
+                      <small>{reasons[item.sku]?.fonte}</small>
+                    </p>
+                  ) : null}
                   <Link to={`/produto/${item.slug}`} className="approval__link">Ver o produto <ArrowRight size={15} /></Link>
                 </div>
                 <strong className="approval__quantity">{item.quantity.toLocaleString('pt-BR')}<small> un.</small></strong>
               </li>
             ))}
           </ol>
+          {usageFrase ? (
+            <p className="approval__usage-summary">
+              {usageFrase} <span className="approval__usage-source">— índice de uso: como o conteúdo de cada peça declara o tempo de uso</span>
+            </p>
+          ) : null}
+          {hasApprovalCover(cover) && items.length ? (
+            <ApproveActions
+              className="approval__decide"
+              campaignName={cover.name || 'a campanha'}
+              items={items.map((item) => ({ name: item.name, quantity: item.quantity }))}
+              link={typeof window !== 'undefined' ? window.location.href : null}
+            />
+          ) : null}
           <aside className="approval__cta">
             <div>
               <h2>Gostou do caminho?</h2>

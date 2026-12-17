@@ -56,3 +56,10 @@
   .approval-hero__idea, .approval-hero__facts { color: #333; }
   .approval__item { break-inside: avoid; border-color: #999; }
 }
+
+/* Z-210 / Z-213: uso por peca, resumo e as acoes de aprovar. */
+.approval__usage { margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; font-size: .8rem; color: var(--ink); }
+.approval__usage small { color: var(--muted, #6b6b63); font-size: .74rem; }
+.approval__usage-summary { margin: 22px 0 0; padding: 12px 16px; border-radius: 12px; background: var(--paper, #f6f4ee); font-size: .86rem; line-height: 1.55; color: var(--ink); }
+.approval__usage-source { color: var(--muted, #6b6b63); font-size: .78rem; }
+.approval__decide { margin-top: 18px; padding: 20px; border-radius: 16px; background: var(--white); border: 1px solid var(--line, #e2ded2); }
