@@ -26,7 +26,7 @@ function searchableProductText(product: CatalogProduct): string {
     product.shortDescription,
     product.description,
     product.brand || '',
-    ...product.materials,
+    ...(product.materials ?? []),
   ].join(' '));
 }
 
@@ -107,7 +107,7 @@ function rankProducts(products: CatalogProduct[], context: CatalogRankingContext
     product,
     score: scoreProduct(product, context) + adjustment(product),
     categoryKey: product.mainCategoryId || product.categoryId || 'sem-categoria',
-    materialKey: normalizeSearchText(product.materials[0] || 'sem-material') || 'sem-material',
+    materialKey: normalizeSearchText(product.materials?.[0] || 'sem-material') || 'sem-material',
   }));
   return diversify(ranked);
 }

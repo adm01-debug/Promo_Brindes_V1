@@ -1,4 +1,6 @@
 import { buildCatalogSearchGroups, normalizeSearchText } from './search';
+import type { SearchIntentPlan } from '../../shared/searchIntent';
+import { isSearchIntentNumber, isSearchLexiconTerm, stripSearchIntentFillers } from '../../shared/searchLexicon';
 
 export interface SearchRelevanceJudgment {
   id: string;
@@ -53,6 +55,29 @@ export const searchRelevanceJudgments: SearchRelevanceJudgment[] = [
   { id: 'preco-02', query: 'squeezes baratos', expectedConcepts: ['squeeze'], forbiddenConcepts: ['baratos'], rationale: 'Adjetivo de preço no plural também é descartado.' },
   { id: 'bebida-03', query: 'garrafas recicladas', expectedConcepts: ['garrafa'], rationale: 'Objeto deve ser recuperado mesmo acompanhado de atributo ambiental.' },
 ];
+
+/**
+ * Z-291: só a parte da frase que o dicionário não explicou pede IA. Devolve os
+ * grupos do dicionário e as palavras sobrando, ignorando o que não é produto
+ * (número, preço, verbo de pedido) — sem sobra, a IA nem é chamada.
+ */
+export function searchIntentPlan(query: string): SearchIntentPlan {
+  const normalized = normalizeSearchText(query);
+  // O dicionário devolve cada palavra solta como grupo próprio ("aquele",
+  // "que", "celular"). Palavra conhecida continua valendo como busca por
+  // palavra; o que sobra — palavra que o léxico não tem — forma a intenção.
+  const groups = buildCatalogSearchGroups(query).filter((group) => group.length > 1 || isSearchLexiconTerm(group[0] ?? ''));
+  const known = new Set(groups.flat().map(normalizeSearchText));
+  const words = normalized.split(' ').filter(Boolean);
+  const unknown = stripSearchIntentFillers(words)
+    .filter((token) => !(known.has(token) && isSearchLexiconTerm(token)) && !isSearchIntentNumber(token));
+  // Frase sem nada fora do vocabulário: a IA não tem o que traduzir.
+  if (words.every((token) => known.has(token) || isSearchLexiconTerm(token) || isSearchIntentNumber(token)
+    || stripSearchIntentFillers([token]).length === 0)) {
+    return { groups, unknown: [] };
+  }
+  return { groups, unknown: [...new Set(unknown.length ? unknown : words)] };
+}
 
 export function evaluateSearchRelevance(judgments = searchRelevanceJudgments) {
   const results = judgments.map((judgment) => {
