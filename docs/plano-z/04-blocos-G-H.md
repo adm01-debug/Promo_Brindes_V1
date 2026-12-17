@@ -276,7 +276,8 @@ Origem: `CommemorativeDatesPage.tsx`, `commemorativeDates.ts`, `customer_occasio
 
 ### Z-226 · Lembrete por `.ics` e por WhatsApp
 Toca: `src/lib/ics.ts`, `CommemorativeDatesPage.tsx` · Depende: Z-225, Z-158 · Gate: C
-- [ ] "Adicionar ao calendário" gera `.ics` com a data de pedir (prazo honesto) e a data do gesto; "me lembrar no WhatsApp" abre mensagem para si mesmo com as datas; nenhum envio automático sem conta
+- [x] "Adicionar ao calendário" gera `.ics` com a data de pedir (prazo honesto) e a data do gesto; "me lembrar no WhatsApp" abre mensagem para si mesmo com as datas; nenhum envio automático sem conta
+- **Feito (17/12/2026):** `.ics` em `src/lib/ics.ts` (VTIMEZONE de São Paulo, dia inteiro) usado por `RelationshipMoments.tsx`; "Me lembrar no WhatsApp" em `src/lib/momentReminder.ts` abre `wa.me` com os próximos 5 momentos, dispara `calendar_whatsapp` e não envia nada sozinho.
 - [ ] `.ics` com `TZID=America/Sao_Paulo` explícito e `VTIMEZONE`; teste abre no Google Agenda e no Outlook (Q08)
 
 ### Z-227 · Datas comemorativas: mesma fonte do V4
@@ -286,7 +287,8 @@ Origem: V4 `supabase/functions/commemorative-dates/index.ts` (fonte dos dados) �
 
 ### Z-228 · Celebração com limite
 Origem: V4 `src/components/effects/{SuccessCelebration,MiniConfetti}.tsx` (ideia) → `canvas-confetti` sob demanda · Toca: `QuotePage.tsx` (confirmação), `ApproveActions.tsx` · Depende: Z-213 · Gate: C
-- [ ] Só em "briefing enviado" e "aprovo"; `prefers-reduced-motion` desliga; nunca em salvar/clicar
+- [x] Só em "briefing enviado" e "aprovo"; `prefers-reduced-motion` desliga; nunca em salvar/clicar
+- **Feito (17/12/2026):** `src/lib/celebration.ts` (canvas próprio, sem dependência nova, 18 peças, 1,6 s, respeita `prefers-reduced-motion` e aba oculta) chamado em `QuotePage.tsx` no envio do endpoint e em `ApproveActions.tsx` no "aprovo"; ajuste, cópia e rascunho de e-mail não celebram.
 
 ### Z-229 · Eventos de aprovação e conversa
 Depende: Z-008 · Gate: C

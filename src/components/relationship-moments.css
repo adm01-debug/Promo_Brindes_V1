@@ -33,6 +33,7 @@
 }
 
 .relationship-moments__actions button,
+.relationship-moments__actions a,
 .relationship-moments__list button,
 .relationship-moments__form-actions button {
   display: inline-flex;
@@ -46,6 +47,21 @@
   color: inherit;
   font: inherit;
   cursor: pointer;
+  text-decoration: none;
+}
+
+/* Z-226: lembrete é link (abre a conversa), com o mesmo desenho dos botões. */
+.relationship-moments__whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid rgba(15, 32, 26, 0.2);
+  border-radius: 999px;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
 }
 
 .relationship-moments__list button {

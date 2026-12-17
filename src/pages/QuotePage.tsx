@@ -41,6 +41,7 @@ import { quoteDecisionGroupsEnabled } from '../lib/siteFeatureFlags';
 import { localDateInputValue } from '../lib/quoteCalendar';
 import { attachMyBriefingAssetsToQuote } from '../lib/briefingAssets';
 
+import { celebrate } from '../lib/celebration';
 import { receiptPath, saveQuoteReceipt, updateQuoteReceipt } from '../lib/quoteReceipt';
 import { remainingItemsAfterSubmission, sameQuoteSelection, sameQuoteSelectionContext } from '../lib/quoteSubmission';
 import { useUnsavedExitGuard } from '../lib/useUnsavedExitGuard';
@@ -599,6 +600,8 @@ export default function QuotePage() {
       if (operationIsStale()) return;
       if (result.mode === 'endpoint') {
         trackFunnelEvent('quote_submitted', { item_count: submittedSelection.items.length, has_deadline: Boolean(contact.deadline) });
+        // Z-228: comemoração só no envio de verdade (o modo rascunho de e-mail fica de fora).
+        celebrate();
         const shouldAttachAssets = Boolean(result.requestId && briefingAssetIds.length && auth.user);
         const pendingAssets = shouldAttachAssets
           ? { status: 'pending' as const, count: briefingAssetIds.length }

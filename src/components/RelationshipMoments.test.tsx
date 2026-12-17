@@ -64,6 +64,22 @@ describe('RelationshipMoments (Z-225)', () => {
     expect(trackFunnelEvent).toHaveBeenCalledWith('moment_save', { origem: 'contrato', account: false });
   });
 
+  it('oferece levar os momentos para o WhatsApp depois do primeiro', async () => {
+    const user = userEvent.setup();
+    renderComponent();
+    expect(screen.queryByRole('link', { name: /me lembrar no whatsapp/i })).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /Novo momento/ }));
+    await user.type(screen.getByLabelText(/Nome do momento/), 'Aniversário de contrato');
+    await user.type(screen.getByLabelText(/Quando foi ou quando será/), futureDate(30));
+    await user.click(screen.getByRole('button', { name: /Guardar momento/ }));
+
+    const link = await screen.findByRole('link', { name: /me lembrar no whatsapp/i });
+    expect(link.getAttribute('href')).toContain('https://wa.me/');
+    expect(decodeURIComponent(link.getAttribute('href') ?? '')).toContain('Aniversário de contrato');
+    await user.click(link);
+    expect(trackFunnelEvent).toHaveBeenCalledWith('calendar_whatsapp', { moments: 1 });
+  });
+
   it('recusa data fora da janela de um ano atrás a dez à frente', async () => {
     const user = userEvent.setup();
     renderComponent();

@@ -8,6 +8,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useQuoteCart } from '../../context/quoteCart';
 import { trackFunnelEvent } from '../../lib/analytics';
+import { celebrate } from '../../lib/celebration';
 import { APPROVAL_MERGE_LABEL, APPROVAL_REQUEST_LABEL } from '../../lib/approvalRequest';
 import { approvalMarkMessage, approvalWhatsAppHref, type ApprovalMarkAction } from '../../lib/approvalMark';
 import { mergeSelectionItems } from '../../lib/handoffLink';
@@ -33,6 +34,8 @@ export default function ApproveActions({ campaignName, items, link, selection, c
 
   function mark(action: ApprovalMarkAction) {
     trackFunnelEvent('approval_marked', { item_count: items.length, acao: action });
+    // Z-228: só o "aprovo" celebra; ajuste e cópia são registros sem festa.
+    if (action === 'aprovo') celebrate();
   }
 
   const base = { campaignName, items, link };

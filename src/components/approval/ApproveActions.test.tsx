@@ -7,6 +7,9 @@ import { QuoteCartProvider } from '../../context/QuoteCartContext';
 const track = vi.fn();
 vi.mock('../../lib/analytics', () => ({ trackFunnelEvent: (...args: unknown[]) => track(...args) }));
 
+const celebrate = vi.fn();
+vi.mock('../../lib/celebration', () => ({ celebrate: () => celebrate() }));
+
 const items = [
   { name: 'Caneca cerâmica', quantity: 40 },
   { name: 'Garrafa inox', quantity: 30 },
@@ -40,6 +43,8 @@ describe('ApproveActions (Z-213)', () => {
     expect(decodeURIComponent(aprovo.getAttribute('href') ?? '')).toContain('Aprovei a campanha Kit Boas-vindas 2027');
     fireEvent.click(aprovo);
     expect(track).toHaveBeenCalledWith('approval_marked', { item_count: 2, acao: 'aprovo' });
+    // Z-228: a comemoração acompanha o "aprovo", nunca um clique qualquer.
+    expect(celebrate).toHaveBeenCalledTimes(1);
   });
 
   it('pede o ajuste antes de abrir o WhatsApp', () => {

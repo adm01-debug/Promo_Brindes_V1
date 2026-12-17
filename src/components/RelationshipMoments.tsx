@@ -1,8 +1,9 @@
-import { CalendarHeart, CalendarPlus, Loader2, Plus, Trash2, X } from 'lucide-react';
+import { CalendarHeart, CalendarPlus, Loader2, MessageCircle, Plus, Trash2, X } from 'lucide-react';
 import { type FormEvent, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { trackFunnelEvent } from '../lib/analytics';
 import { buildIcs } from '../lib/ics';
+import { momentReminderHref } from '../lib/momentReminder';
 import {
   MOMENT_LIMIT,
   MOMENT_TITLE_MAX,
@@ -181,6 +182,17 @@ export function RelationshipMoments({ userId, authLoading, nextPath }: Relations
             <button type="button" onClick={exportMoments}>
               <CalendarPlus size={16} /> Levar para a agenda
             </button>
+          )}
+          {moments.length > 0 && (
+            <a
+              className="relationship-moments__whatsapp"
+              href={momentReminderHref(moments)}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackFunnelEvent('calendar_whatsapp', { moments: moments.length })}
+            >
+              <MessageCircle size={16} /> Me lembrar no WhatsApp
+            </a>
           )}
           <button type="button" className="button button--dark" onClick={() => { setOpen(true); resetForm(); }}>
             <Plus size={16} /> Novo momento
