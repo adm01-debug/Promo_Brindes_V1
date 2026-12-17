@@ -26,11 +26,14 @@ function readJson(relativePath, hint) {
 
 const buildHint = 'Rode `vercel build --prod` na raiz do repositório antes deste verificador.';
 const staticHtml = read(staticIndex, buildHint);
+// Cópia local: o verificador apaga o `index.html` estático do artefato logo
+// abaixo, e reler o arquivo depois disso quebraria em vez de conferir.
+const staticBytes = Buffer.from(staticHtml);
 const functionHtml = read(expected, 'O arquivo é gerado por scripts/stage-app-shell.mjs no fim de `npm run build`.');
 const vercelConfig = readJson('vercel.json', 'Execute o verificador na raiz do repositório.');
 
 // Comparação por bytes: decodificar como UTF-8 igualaria sequências inválidas distintas.
-if (!functionHtml.equals(staticHtml)) {
+if (!functionHtml.equals(staticBytes)) {
   throw new Error('O app shell das funções diverge do HTML publicado estaticamente.');
 }
 
@@ -95,6 +98,38 @@ for (const name of appShellFunctions) {
   if (config?.filePathMap?.[expected] !== expected) {
     throw new Error(`O app shell não foi incluído no artefato da função ${name}.`);
   }
+}
+
+// O `vercel build` transpila `shared/` sem reescrever os imports: um
+// `from './x'` vira um import sem extensão, que o runtime ESM da Vercel não
+// resolve e derruba a função inteira com 500 (FUNCTION_INVOCATION_FAILED).
+const importPattern = /from\s*(['"])(\.{1,2}\/[^'"]+)\1/g;
+/** So o codigo do projeto: dependencia empacotada tem import sem extensao de proposito. */
+function arquivosJs(dir, found = []) {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name === 'node_modules') continue;
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) arquivosJs(full, found);
+    else if (entry.name.endsWith('.js')) found.push(full);
+  }
+  return found;
+}
+const quebrados = [];
+for (const func of readdirSync(functionsDir, { withFileTypes: true })) {
+  if (!func.isDirectory() || !func.name.endsWith('.func')) continue;
+  for (const file of arquivosJs(join(root, functionsRoot, func.name))) {
+    const codigo = readFileSync(file, 'utf8');
+    for (const match of codigo.matchAll(importPattern)) {
+      const alvo = match[2];
+      const destino = join(file, '..', alvo);
+      if (statSync(destino, { throwIfNoEntry: false })?.isFile()) continue;
+      quebrados.push(file.slice(root.length + 1) + ' -> ' + alvo);
+    }
+  }
+}
+if (quebrados.length) {
+  throw new Error('Import relativo sem arquivo no artefato (o runtime responde 500 em producao):\n  '
+    + [...new Set(quebrados)].join('\n  ') + '\nUse a extensao .js, como o resto de api/ e shared/.');
 }
 
 const rootNote = servidosPelaFuncao.length ? ` Entregues por função, estático removido do artefato: ${servidosPelaFuncao.join(', ')}.` : '';
