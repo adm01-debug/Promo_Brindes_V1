@@ -307,7 +307,15 @@ Origem: V4 `semantic-search/index.ts` (expansão + fallback), `product-visual-se
 
 ### Z-292 · Ligar `VITE_TRENDS_FEED` e relatório do bloco K
 Depende: Z-283, Z-287 · Gate: C
-- [ ] Flag em Production (variável + redeploy); 7 dias de `trend_view`/`trend_save`; visitas vindas de Reels/TikTok contadas pelo evento `share_landing` (`origem: 'reels'|'tiktok'`), não pelo painel de UTM
+- [~] Flag em Production (variável + redeploy); 7 dias de `trend_view`/`trend_save`; visitas vindas de Reels/TikTok contadas pelo evento `share_landing` (`origem: 'reels'|'tiktok'`), não pelo painel de UTM
+
+Estado (17/12/2026, `claude/feat-z248-meus-kits-261216-1300`): o lado do código está
+pronto e verificado — a flag `trendsFeed` (`VITE_TRENDS_FEED`) liga o item `tendencia`
+no feed (`src/components/feed/useFeedSource.ts:130`), `trend_view`/`trend_save` são
+emitidos pela `/tendencias` (`src/pages/TrendsPage.tsx:53,133`) e `?o=reels`/`?o=tiktok`
+já entram em `share_landing` (`src/lib/shareLanding.ts:9`). Faltam as duas atividades que
+só existem depois do deploy: ligar `VITE_TRENDS_FEED=on` no projeto de Production da
+Vercel (redeploy) e esperar os 7 dias de coleta antes do relatório.
 
 ## Bloco L — Verificação final e encerramento (Z-293..Z-300)
 
