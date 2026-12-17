@@ -86,7 +86,7 @@ export function useCatalogInfinite(query: CatalogQuery = {}, options: CatalogInf
         // primeira página é a curadoria da casa, como na busca por palavra. A
         // rolagem só anexa — reordenar a cada página repetiria o que já apareceu.
         setState((current) => ({
-          products: target.append
+          products: target.append || !query.search?.trim()
             ? appendCatalogPage(current.products, data.products)
             : rankCatalogProducts(data.products, { query: query.search }),
           total: data.total,

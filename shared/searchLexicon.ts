@@ -21,6 +21,7 @@ export const SEARCH_INTENT_FILLERS: readonly string[] = [
   'colaborador', 'colaboradores', 'funcionario', 'funcionarios', 'profissional', 'profissionais',
   'personalizado', 'personalizada', 'personalizados', 'personalizadas', 'sob medida',
   'bonito', 'bonita', 'legal', 'bacana', 'diferente', 'criativo', 'criativa',
+  'aquele', 'aquela', 'aquilo', 'algo', 'coisa', 'negocio', 'negócio', 'tipo', 'assim', 'tambem',
   'tech', 'tecnologia', 'onboarding', 'congresso', 'feira', 'convencao', 'confraternizacao',
   'treinamento', 'aniversario', 'natal', 'copa', 'gincana', 'home', 'office', 'viagem',
   'gen', 'z', 'y', 'baby', 'boomer', 'jovem', 'jovens', 'executivo', 'executivos',
@@ -36,6 +37,7 @@ export const SEARCH_LEXICON: readonly string[] = [
   'powerbank', 'carregador', 'cabo', 'fone', 'caixa de som', 'mousepad', 'pen drive', 'usb',
   'guarda chuva', 'sombrinha', 'toalha', 'necessaire de viagem', 'kit', 'kit corporativo',
   'garrafinha', 'lancheira', 'marmita', 'petisqueira', 'tábua', 'taça', 'abridor',
+  'celular', 'telefone', 'notebook', 'computador', 'tomada', 'pilha', 'carregador portatil',
   'relogio', 'oculos', 'leque', 'ventilador', 'lanterna', 'kit de costura', 'espelho',
 ];
 

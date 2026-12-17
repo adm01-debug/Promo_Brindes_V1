@@ -62,11 +62,21 @@ export const searchRelevanceJudgments: SearchRelevanceJudgment[] = [
  * (número, preço, verbo de pedido) — sem sobra, a IA nem é chamada.
  */
 export function searchIntentPlan(query: string): SearchIntentPlan {
-  const groups = buildCatalogSearchGroups(query);
-  const covered = new Set(groups.flat().map(normalizeSearchText));
-  const unknown = stripSearchIntentFillers(normalizeSearchText(query).split(' ').filter(Boolean))
-    .filter((token) => !covered.has(token) && !isSearchIntentNumber(token) && !isSearchLexiconTerm(token));
-  return { groups, unknown: [...new Set(unknown)] };
+  const normalized = normalizeSearchText(query);
+  // O dicionário devolve cada palavra solta como grupo próprio ("aquele",
+  // "que", "celular"). Palavra conhecida continua valendo como busca por
+  // palavra; o que sobra — palavra que o léxico não tem — forma a intenção.
+  const groups = buildCatalogSearchGroups(query).filter((group) => group.length > 1 || isSearchLexiconTerm(group[0] ?? ''));
+  const known = new Set(groups.flat().map(normalizeSearchText));
+  const words = normalized.split(' ').filter(Boolean);
+  const unknown = stripSearchIntentFillers(words)
+    .filter((token) => !(known.has(token) && isSearchLexiconTerm(token)) && !isSearchIntentNumber(token));
+  // Frase sem nada fora do vocabulário: a IA não tem o que traduzir.
+  if (words.every((token) => known.has(token) || isSearchLexiconTerm(token) || isSearchIntentNumber(token)
+    || stripSearchIntentFillers([token]).length === 0)) {
+    return { groups, unknown: [] };
+  }
+  return { groups, unknown: [...new Set(unknown.length ? unknown : words)] };
 }
 
 export function evaluateSearchRelevance(judgments = searchRelevanceJudgments) {
