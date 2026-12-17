@@ -141,4 +141,21 @@ describe('quiz de campanha (Z-089/Z-090)', () => {
     expect(revokeObjectURL).toHaveBeenCalledWith('blob:cartao');
     await waitFor(() => expect(screen.getByText(/Cartão salvo/)).toBeInTheDocument());
   });
+
+  it('sem canvas abre a capa publicada em tamanho de story (Z-092)', async () => {
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
+    const open = vi.spyOn(window, 'open').mockImplementation(() => null);
+
+    renderPage();
+    for (const step of [1, 2, 3, 4]) {
+      await userEvent.click(screen.getByRole('button', { name: /Pular esta pergunta/ }));
+      expect(screen.getByRole('status')).toHaveTextContent(`${step + 1} de 6`);
+    }
+    await userEvent.click(screen.getByRole('button', { name: /Sem data/ }));
+    await userEvent.click(screen.getByRole('button', { name: /Ver o resultado/ }));
+
+    await userEvent.click(screen.getByRole('button', { name: /Baixar cartão/ }));
+    await waitFor(() => expect(open).toHaveBeenCalledWith('/images/og/campanha-stories.png', '_blank', 'noopener'));
+    await waitFor(() => expect(screen.getByText(/Abrindo a capa/)).toBeInTheDocument());
+  });
 });

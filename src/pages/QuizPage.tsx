@@ -20,6 +20,7 @@ import { CAMPAIGN_NAME_LIMIT, campaignResult, cleanCampaignName } from '../lib/c
 import { buildCampaignCard, campaignCardFileName } from '../lib/campaignShareCard';
 import { publicSiteOrigin } from '../lib/siteOrigin';
 import { withShareOrigin } from '../lib/shareLanding';
+import { campaignStoriesSocialImage } from '../../shared/socialImages';
 import { ideaPathFromCampaign } from '../lib/ideaCampaign';
 import { useCatalog } from '../lib/hooks';
 import { STORAGE_KEYS } from '../lib/storageKeys';
@@ -266,7 +267,10 @@ export default function QuizPage() {
       URL.revokeObjectURL(href);
       setShareStatus('Cartão salvo — pronto para o story.');
     } catch {
-      setShareStatus('Não foi possível gerar o cartão agora. Tente de novo.');
+      // Z-092: sem canvas (WebView antigo, memoria curta) abre a capa vertical
+      // publicada em vez de deixar a pessoa sem cartao.
+      setShareStatus('Abrindo a capa em tamanho de story.');
+      window.open(campaignStoriesSocialImage, '_blank', 'noopener');
     } finally {
       setSavingCard(false);
     }

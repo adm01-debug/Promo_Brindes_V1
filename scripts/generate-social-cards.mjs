@@ -34,6 +34,8 @@ const magazines = [
 // shared/socialImages.ts.
 const campaigns = [
   { id: 'capa', eyebrow: 'Modo escolha', title: 'Uma seleção para o time', description: 'Produtos escolhidos a dedo no Modo escolha, com estilo definido e próximos passos para orçar.', palette: { background: '#d9ff3f', accent: '#4844ff', ink: '#121511' } },
+  // Z-092: versao vertical para stories e status (1080x1920), a mesma capa.
+  { id: 'stories', size: { width: 1080, height: 1920 }, eyebrow: 'Modo escolha', title: 'Uma seleção para o time', description: 'Produtos escolhidos a dedo no Modo escolha, com estilo definido e próximos passos para orçar.', palette: { background: '#d9ff3f', accent: '#4844ff', ink: '#121511' } },
 ];
 
 // Z-176: capa social do link de selecao compartilhada com kit. Card unico pelo
@@ -61,14 +63,19 @@ function escapeHtml(value) {
 
 function cardHtml(card, fonts, siteLabel) {
   const { background, accent, ink } = card.palette;
+  const size = card.size ?? { width: 1200, height: 630 };
+  // O vertical (Z-092) tem mais altura: o texto cresce para ocupar a tela do
+  // telefone sem encostar no rodape.
+  const vertical = size.height > size.width;
+  const scale = vertical ? 1.35 : 1;
   return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8" /><style>
 @font-face { font-family: 'Space Grotesk'; font-weight: 700; src: ${fonts.display}; }
 @font-face { font-family: 'Space Grotesk'; font-weight: 500; src: ${fonts.displayMedium}; }
 @font-face { font-family: 'Inter'; font-weight: 400; src: ${fonts.body}; }
 @font-face { font-family: 'Inter'; font-weight: 600; src: ${fonts.bodySemi}; }
 * { margin: 0; padding: 0; box-sizing: border-box; }
-body { width: 1200px; height: 630px; overflow: hidden; position: relative;
-  background: ${background}; color: ${ink}; padding: 60px 72px 56px;
+body { width: ${size.width}px; height: ${size.height}px; overflow: hidden; position: relative;
+  background: ${background}; color: ${ink}; padding: ${vertical ? '96px 84px 88px' : '60px 72px 56px'};
   display: flex; flex-direction: column; justify-content: space-between;
   font-family: 'Inter', system-ui, sans-serif; }
 .blob { position: absolute; border-radius: 50%; background: ${accent}; opacity: 0.18; }
@@ -80,9 +87,9 @@ body { width: 1200px; height: 630px; overflow: hidden; position: relative;
 .eyebrow { font-size: 17px; font-weight: 600; letter-spacing: 2.6px; text-transform: uppercase;
   border: 2px solid ${accent}; border-radius: 999px; padding: 10px 22px; }
 main { position: relative; }
-h1 { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 82px;
-  line-height: 1.02; letter-spacing: -1.6px; max-width: 1000px; }
-p { margin-top: 26px; font-size: 27px; line-height: 1.38; max-width: 880px; opacity: 0.86; }
+h1 { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: ${Math.round(82 * scale)}px;
+  line-height: 1.02; letter-spacing: -1.6px; max-width: ${vertical ? '920px' : '1000px'}; }
+p { margin-top: 26px; font-size: ${Math.round(27 * scale)}px; line-height: 1.38; max-width: 880px; opacity: 0.86; }
 footer { display: flex; align-items: center; justify-content: space-between; position: relative; }
 .rule { width: 132px; height: 8px; background: ${accent}; border-radius: 999px; }
 .site { font-size: 18px; letter-spacing: 1.6px; text-transform: uppercase; opacity: 0.72; }
@@ -94,8 +101,11 @@ footer { display: flex; align-items: center; justify-content: space-between; pos
 </body></html>`;
 }
 
-async function renderCards(page, list, prefix, siteLabel, fonts) {
+async function renderCards(context, list, prefix, siteLabel, fonts) {
   for (const card of list) {
+    const size = card.size ?? { width: 1200, height: 630 };
+    const page = await context.newPage();
+    await page.setViewportSize(size);
     await page.setContent(cardHtml(card, fonts, siteLabel), { waitUntil: 'load' });
     await page.evaluate(() => document.fonts.ready);
     // Os blobs decorativos são absolutos e passam da caixa de propósito; o que
@@ -107,8 +117,9 @@ async function renderCards(page, list, prefix, siteLabel, fonts) {
     if (layout.mainBottom > layout.footerTop) throw new Error(`Textos vazam do card de ${card.id}: revise o tamanho da fonte.`);
     const target = join(outDir, `${prefix}-${card.id}.png`);
     await page.screenshot({ path: target, type: 'png' });
-    const { size } = await stat(target);
-    console.log(`${prefix}-${card.id}.png ${(size / 1024).toFixed(1)}kB`);
+    await page.close();
+    const { size: bytes } = await stat(target);
+    console.log(`${prefix}-${card.id}.png ${(bytes / 1024).toFixed(1)}kB`);
   }
 }
 
@@ -122,13 +133,13 @@ async function main() {
   };
   const browser = await chromium.launch();
   try {
-    const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
-    await renderCards(page, collections, 'colecao', catalogsSiteLabel, fonts);
-    await renderCards(page, occasions, 'data', occasionsSiteLabel, fonts);
-    await renderCards(page, magazines, 'revista', magazinesSiteLabel, fonts);
-    await renderCards(page, campaigns, 'campanha', campaignsSiteLabel, fonts);
-    await renderCards(page, kits, 'kit', kitsSiteLabel, fonts);
-    await renderCards(page, approvals, 'aprovacao', approvalsSiteLabel, fonts);
+    const context = await browser.newContext({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
+    await renderCards(context, collections, 'colecao', catalogsSiteLabel, fonts);
+    await renderCards(context, occasions, 'data', occasionsSiteLabel, fonts);
+    await renderCards(context, magazines, 'revista', magazinesSiteLabel, fonts);
+    await renderCards(context, campaigns, 'campanha', campaignsSiteLabel, fonts);
+    await renderCards(context, kits, 'kit', kitsSiteLabel, fonts);
+    await renderCards(context, approvals, 'aprovacao', approvalsSiteLabel, fonts);
   } finally {
     await browser.close();
   }
