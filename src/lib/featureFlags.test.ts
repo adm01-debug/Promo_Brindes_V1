@@ -53,6 +53,8 @@ describe('flags de experiência (Z-007)', () => {
       .filter(([arquivo]) => !/\.test\.(ts|tsx)$/.test(arquivo) && !arquivo.endsWith('/featureFlags.ts'))
       .map(([, texto]) => texto)
       .join('\n');
+    const semPorta = (Object.keys(FEATURE_FLAG_VALUES) as FeatureFlag[])
+      .filter((flag) => !new RegExp(`featureFlagEnabled\\(\\s*['"\`]${flag}['"\`]\\s*\\)`).test(usos));
     expect(semPorta.filter((flag) => flag !== 'magazine')).toEqual([]);
   });
 });
