@@ -197,15 +197,15 @@ const BUDGET_LIMITS = {
   // presentToken, PresentQr e a regra de redacao /presente/:token. Medido nesta
   // branch em 16/12/2026: JavaScript total 1468,9 KiB nos dois perfis, por isso
   // o teto sobe para 1472 (margem de ~3 KiB, como nas recalibracoes anteriores).
-  // Recalibrado em 17/12/2026 de 1472 para 1585 KiB nos dois perfis: as rotas
+  // Recalibrado em 17/12/2026 de 1478 para 1572 KiB nos dois perfis: as rotas
   // Z-206..Z-214 (aprovacao, A4, apresentacao) e a Z-091/Z-099 (quiz com
-  // revisao e kit) entraram depois do teto anterior; build desta branch medido
-  // na propria worktree em 1580,7 KiB com VITE_QUIZ_V2 e VITE_TRENDS_FEED
-  // ligados (o pior caso da CI), contra 1456,1 KiB da main no mesmo dia. PENDENTE:
-  // remedir com a main nova (Z-094/Z-243, teto 1478) antes do merge; 1585 mantem
-  // ~4,3 KiB de folga sobre a medicao local, o criterio das recalibracoes.
-  javascriptRaw: 1585,
-  javascriptRawWorstCase: 1585,
+  // revisao e kit) entraram depois do teto anterior e a main nova (Z-094/Z-243)
+  // ja pagou o proprio custo no teto dela. Medicao desta arvore ja com a main
+  // mesclada, pior caso (VITE_QUIZ_V2 e VITE_TRENDS_FEED ligados, o que a CI
+  // mede): JS 1567,9 KiB raw / 462,1 Brotli. 1572 mantem ~4,1 KiB de folga, o
+  // criterio das recalibracoes anteriores.
+  javascriptRaw: 1572,
+  javascriptRawWorstCase: 1572,
   // Recalibrado em 17/12/2026 de 272/50, 1430/1442 e 434/438 para 275/50,
   // 1441/1455 e 434/438 KiB: a Z-220 (bloco "quem atende voce" na pagina de
   // contato) somou o componente WhoAnswers e o modulo src/lib/atendimento.ts

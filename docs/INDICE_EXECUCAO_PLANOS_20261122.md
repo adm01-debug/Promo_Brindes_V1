@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-17 17:09 UTC · HEAD em `99f0eee0` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-17 17:10 UTC · HEAD em `b16fad89` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -492,7 +492,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-091` | Resultado segue para catálogo, kit e briefing (sem repetir) | `e2e/quiz.desktop.spec.ts:4`<br>`e2e/quiz.desktop.spec.ts:8`<br>`e2e/quiz.mobile.spec.ts:4` |
 | `Z-092` | Capa social do resultado da campanha | `api/_lib/campaignShareSecret.ts:2`<br>`api/campaign-token.ts:12`<br>`api/site-page.ts:49` |
 | `Z-093` | Página pública do resultado (`/campanha/:token`) | `api/_lib/campaignShareSecret.ts:2`<br>`api/campaign-token.ts:8`<br>`api/site-page.ts:182` |
-| `Z-094` | Compartilhar no WhatsApp e no time | `e2e/swipe.mobile.spec.ts:5`<br>`scripts/check-performance-budget.mjs:205`<br>`src/components/quiz/ShareResult.test.tsx:42` |
+| `Z-094` | Compartilhar no WhatsApp e no time | `e2e/swipe.mobile.spec.ts:5`<br>`scripts/check-performance-budget.mjs:202`<br>`src/components/quiz/ShareResult.test.tsx:42` |
 | `Z-095` | Nome da pessoa em pontos escolhidos | `src/components/QuoteDrawer.tsx:40`<br>`src/pages/KitBuilderPage.test.tsx:311`<br>`src/pages/KitBuilderPage.test.tsx:320` |
 | `Z-097` | Eventos do quiz | `src/pages/QuizPage.tsx:122` |
 | `Z-098` | Link de retorno pelo WhatsApp ("continuar em outro aparelho") | `scripts/check-performance-budget.mjs:130`<br>`scripts/check-performance-budget.mjs:151`<br>`scripts/check-performance-budget.mjs:247` |
