@@ -170,6 +170,21 @@ test('a revista entra na varredura do verificador (Z-202)', () => {
   }
 });
 
+test('swipe, indice de uso e duelo entram na varredura (Z-131)', () => {
+  const files = listInterfaceFiles().map((file) => file.split(path.sep).join('/'));
+  const alvos = [
+    'src/components/swipe/SwipeCard.tsx',
+    'src/lib/usageIndex.ts',
+    'src/lib/duel.ts',
+  ];
+  for (const relative of alvos) {
+    assert.ok(
+      files.some((file) => file.endsWith(relative)),
+      `${relative} ficou fora da varredura do persuasion:check`,
+    );
+  }
+});
+
 test('interface real do repositorio respeita os seis limites', () => {
   const files = listInterfaceFiles();
   assert.equal(files.length > 50, true, `varredura deveria cobrir a interface toda (${files.length})`);

@@ -122,7 +122,7 @@ Toca: `analytics.ts`, `e2e/duel.mobile.spec.ts` · Depende: Z-128 · Gate: C
 
 ### Z-131 · Verificador cobre swipe, índice e duelo
 Depende: Z-115, Z-121, Z-127 · Gate: T
-- [ ] `persuasion:check` e `claims:check` sobre `src/components/swipe/**`, `usageIndex.ts`, `duel.ts`, `src/lib/pg4/compare/**`
+- [x] `persuasion:check` e `claims:check` sobre `src/components/swipe/**`, `usageIndex.ts`, `duel.ts`, `src/lib/pg4/compare/**` — *entrega: os dois verificadores ja varrem `src/` inteiro (`SCANNED_ROOTS`), entao os alvos estavam cobertos por construcao; o que faltava era prova de que nao saem da varredura se alguem mudar os roots. Novo caso em `tests/validate-persuasion-limits.node.mjs` ("swipe, indice de uso e duelo entram na varredura (Z-131)") firma `SwipeCard.tsx`, `usageIndex.ts` e `duel.ts`. `persuasion:check`: 8 regras em 420 arquivos; `claims:check`: 12 afirmacoes, 11 confirmadas; `test:persuasion` 30/30.*
 
 ### Z-132 · Teste com os 5 analistas: swipe e duelo
 Depende: Z-120, Z-130 · Gate: T
