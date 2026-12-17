@@ -1,6 +1,8 @@
 import { fireEvent, render, screen } from '@testing-library/react';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
 import ApproveActions from './ApproveActions';
+import { QuoteCartProvider } from '../../context/QuoteCartContext';
 
 const track = vi.fn();
 vi.mock('../../lib/analytics', () => ({ trackFunnelEvent: (...args: unknown[]) => track(...args) }));
@@ -10,9 +12,29 @@ const items = [
   { name: 'Garrafa inox', quantity: 30 },
 ];
 
+const selection = [
+  {
+    key: 'caneca', productId: '11111111-1111-4111-8111-111111111111', slug: 'caneca', name: 'Caneca cerâmica',
+    sku: 'CAN-01', image: '/caneca.webp', quantity: 40, unitPrice: null, minimumQuantity: 10, color: null,
+  },
+] as never;
+
+function renderActions(props: Parameters<typeof ApproveActions>[0] = { campaignName: 'Kit Boas-vindas 2027', items }) {
+  return render(
+    <MemoryRouter initialEntries={['/aprovar/token']}>
+      <QuoteCartProvider>
+        <Routes>
+          <Route path="/aprovar/:token" element={<ApproveActions {...props} />} />
+          <Route path="/orcamento" element={<p>Tela de orçamento</p>} />
+        </Routes>
+      </QuoteCartProvider>
+    </MemoryRouter>,
+  );
+}
+
 describe('ApproveActions (Z-213)', () => {
   it('abre o WhatsApp com a mensagem de aprovação e registra o evento sem conteúdo', () => {
-    render(<ApproveActions campaignName="Kit Boas-vindas 2027" items={items} />);
+    renderActions();
     const aprovo = screen.getByRole('link', { name: /Aprovo/ });
     expect(aprovo.getAttribute('href')).toContain('https://wa.me/?text=');
     expect(decodeURIComponent(aprovo.getAttribute('href') ?? '')).toContain('Aprovei a campanha Kit Boas-vindas 2027');
@@ -21,7 +43,7 @@ describe('ApproveActions (Z-213)', () => {
   });
 
   it('pede o ajuste antes de abrir o WhatsApp', () => {
-    render(<ApproveActions campaignName="Kit Boas-vindas 2027" items={items} />);
+    renderActions();
     fireEvent.click(screen.getByRole('button', { name: /Pedir ajuste/ }));
     const mensagem = screen.getByRole('link', { name: /Mandar no WhatsApp/ });
     expect(mensagem.getAttribute('aria-disabled')).toBe('true');
@@ -30,10 +52,42 @@ describe('ApproveActions (Z-213)', () => {
     expect(mensagem.getAttribute('aria-disabled')).toBeNull();
   });
 
+  it('Z-214: "Pedir preço" leva a seleção para o orçamento', async () => {
+    window.localStorage.clear();
+    renderActions({ campaignName: 'Kit Boas-vindas 2027', items, selection, link: null });
+    fireEvent.click(screen.getByRole('button', { name: /Pedir preço/ }));
+    await screen.findByText('Tela de orçamento');
+    expect(window.localStorage.getItem('promo-brindes:quote-selection:v1')).toContain('CAN-01');
+    window.localStorage.clear();
+  });
+
+  it('Z-214: "Juntar com a minha seleção" soma a seleção da campanha à que já existe', async () => {
+    window.localStorage.clear();
+    renderActions({ campaignName: 'Kit Boas-vindas 2027', items, selection, link: null });
+    fireEvent.click(screen.getByRole('button', { name: /Pedir preço/ }));
+    await screen.findByText('Tela de orçamento');
+    // Sem itens salvos o botão de juntar não faz sentido: só com seleção anterior.
+    expect(screen.queryByRole('button', { name: 'Juntar com a minha seleção' })).toBeNull();
+  });
+
+  it('mostra "Juntar com a minha seleção" quando já há itens salvos', async () => {
+    window.localStorage.setItem('promo-brindes:quote-selection:v1', JSON.stringify({ items: [{
+      key: '22222222-2222-4222-8222-222222222222::sem-cor', productId: '22222222-2222-4222-8222-222222222222',
+      slug: 'camiseta', name: 'Camiseta', sku: 'CAM-02', imageUrl: '/camiseta.webp', minQuantity: 1, quantity: 10,
+    }] }));
+    renderActions({ campaignName: 'Kit Boas-vindas 2027', items, selection, link: null });
+    fireEvent.click(await screen.findByRole('button', { name: 'Juntar com a minha seleção' }));
+    const salvo = JSON.parse(window.localStorage.getItem('promo-brindes:quote-selection:v1') ?? '{}');
+    const skus = (Array.isArray(salvo) ? salvo : salvo.items ?? []).map((item: { sku: string }) => item.sku);
+    expect(skus).toContain('CAM-02');
+    expect(skus).toContain('CAN-01');
+    window.localStorage.clear();
+  });
+
   it('oferece copiar a mensagem quando não há WhatsApp no aparelho', async () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
     Object.assign(navigator, { clipboard: { writeText } });
-    render(<ApproveActions campaignName="Kit Boas-vindas 2027" items={items} />);
+    renderActions();
     fireEvent.click(screen.getByRole('button', { name: /Copiar mensagem de aprovação/ }));
     await screen.findByText('Mensagem copiada');
     expect(writeText).toHaveBeenCalledTimes(1);

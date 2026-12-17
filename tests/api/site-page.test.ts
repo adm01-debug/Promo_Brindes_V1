@@ -324,7 +324,8 @@ describe('HTML inicial das páginas estáticas', () => {
     vi.stubEnv('VITE_PUBLIC_URL', 'https://promo-brindes-v1.vercel.app');
     vi.stubGlobal('fetch', vi.fn(async () => new Response(appShell, { status: 200 })));
 
-    const cover = encodeApprovalToken({ n: 'Kit Café da Manhã', s: 'Ideia da Ana', a: 'Ana Souza' });
+    // Mesmo formato do link assinado no browser; o shell valida a assinatura por conta dele.
+    const cover = `${Buffer.from(JSON.stringify({ n: 'Kit Café da Manhã', s: 'Ideia da Ana', a: 'Ana Souza' }), 'utf-8').toString('base64url')}.assinatura`;
     const approval = responseDouble();
     await handler({ method: 'GET', query: { page: 'aprovar', c: cover } }, approval.response);
     expect(approval.result.statusCode).toBe(200);

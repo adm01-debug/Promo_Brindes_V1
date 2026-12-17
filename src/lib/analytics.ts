@@ -78,6 +78,8 @@ export interface FunnelEventMap {
   kit_composition_added: { component_count: number; kit_quantity: number };
   briefing_started: { item_count: number };
   quote_submitted: { item_count: number; has_deadline: boolean };
+  // Z-214: quem recebeu o link de aprovacao tambem pode virar quem pede preco.
+  quote_started: { item_count: number; via: 'aprovacao' };
   // N-191: caminho de reserva. Abrir o rascunho de e-mail não é pedido enviado —
   // o visitante pode fechar o cliente de e-mail — e por isso tem evento próprio,
   // etapa intermediária do funil. O número de pedidos recebidos vem do banco.
@@ -230,6 +232,7 @@ export const ALLOWED_PROPERTIES: { [Name in FunnelEventName]: ReadonlyArray<keyo
   kit_composition_added: ['component_count', 'kit_quantity'],
   briefing_started: ['item_count'],
   quote_submitted: ['item_count', 'has_deadline'],
+  quote_started: ['item_count', 'via'],
   quote_submission_failed: ['item_count', 'reason'],
   selection_printed: ['item_count'],
   selection_shared: ['item_count', 'mode'],

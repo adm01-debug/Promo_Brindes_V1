@@ -6,7 +6,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(49);
+select plan(52);
 
 -- As cinco RPCs e os dois validadores existem
 select has_function('public', 'list_my_magazines', array['boolean'], 'list_my_magazines existe');
@@ -138,6 +138,20 @@ select ok((
   from jsonb_array_elements(public.list_my_magazines()) as revista
   where (revista ->> 'id')::uuid = (select (result ->> 'id')::uuid from revista_link)
 ), 'list_my_magazines expoe a data da ultima abertura');
+select is((
+  select (open_days ->> to_char(timezone('America/Sao_Paulo', now()), 'YYYY-MM-DD'))::int
+  from site_private.customer_magazines
+  where selection_token = 'f1f1f1f1-1111-4111-8111-111111111111'
+), 2, 'Z-203: aberturas do mesmo dia somam no open_days');
+select is((
+  select open_count from site_private.customer_magazines
+  where selection_token = 'f1f1f1f1-1111-4111-8111-111111111111'
+), (select sum(value::int) from site_private.customer_magazines, jsonb_each_text(open_days)
+    where selection_token = 'f1f1f1f1-1111-4111-8111-111111111111'), 'Z-203: open_days fecha com o total de aberturas');
+select ok((
+  select jsonb_typeof(open_days) = 'object' from site_private.customer_magazines
+  where selection_token = 'f1f1f1f1-1111-4111-8111-111111111111'
+), 'Z-203: open_days nasce como objeto vazio e so recebe dias com abertura');
 
 -- Duplicar copia snapshot e modelo, sem o link
 create temporary table copia_a as

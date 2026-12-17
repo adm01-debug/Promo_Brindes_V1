@@ -5,6 +5,9 @@
 .approval-hero__facts { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 26px 0 0; padding: 0; list-style: none; color: #e9e7ff; font-size: .86rem; }
 .approval-hero__facts strong { color: #fff; }
 .approval-hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+/* Z-211: prazo publicado da selecao; apertado ganha o mesmo tom do aviso de prazo curto. */
+.approval-hero__lead { flex-basis: 100%; color: #e9e7ff; }
+.approval-hero__lead--tight { color: #ffd9a6; }
 
 .approval__brief { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 28px; padding: 16px 18px; border: 1px solid #b9b5a8; border-radius: 14px; background: #fffdf7; }
 .approval__brief svg { flex: 0 0 auto; color: var(--green-dark); }

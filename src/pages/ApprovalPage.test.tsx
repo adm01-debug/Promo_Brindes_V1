@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import ApprovalPage from './ApprovalPage';
+import { QuoteCartProvider } from '../context/QuoteCartContext';
 
 const mocks = vi.hoisted(() => ({ track: vi.fn(), fetchProductsByIds: vi.fn(), fetchPersistent: vi.fn(), loadProductContent: vi.fn() }));
 
@@ -42,9 +43,11 @@ vi.mock('../lib/approval', async (importOriginal) => {
 function renderPage(search = '') {
   return render(
     <MemoryRouter initialEntries={[`/aprovar/${token}${search}`]}>
-      <Routes>
-        <Route path="/aprovar/:token" element={<ApprovalPage />} />
-      </Routes>
+      <QuoteCartProvider>
+        <Routes>
+          <Route path="/aprovar/:token" element={<ApprovalPage />} />
+        </Routes>
+      </QuoteCartProvider>
     </MemoryRouter>,
   );
 }
@@ -98,9 +101,11 @@ describe('ApprovalPage (Z-206)', () => {
   it('link revogado ou fora do formato explica a saída', async () => {
     render(
       <MemoryRouter initialEntries={['/aprovar/nao-e-token']}>
-        <Routes>
-          <Route path="/aprovar/:token" element={<ApprovalPage />} />
-        </Routes>
+        <QuoteCartProvider>
+          <Routes>
+            <Route path="/aprovar/:token" element={<ApprovalPage />} />
+          </Routes>
+        </QuoteCartProvider>
       </MemoryRouter>,
     );
     expect(await screen.findByText(/não está mais disponível/)).toBeInTheDocument();
