@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-17 09:33 UTC · HEAD em `e94a4c70` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-17 09:37 UTC · HEAD em `e94a4c70` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -559,7 +559,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-220` | Quem atende: rosto, nome, horário, prazo de resposta | `scripts/check-performance-budget.mjs:164`<br>`scripts/check-performance-budget.mjs:194`<br>`src/components/contact/WhoAnswers.tsx:5` |
 | `Z-222` | SLA visível no back-office | `scripts/check-performance-budget.mjs:566`<br>`scripts/check-performance-budget.mjs:570`<br>`scripts/check-performance-budget.mjs:751` |
 | `Z-225` | Calendário de momentos da relação (CA030) | `site-supabase/supabase/migrations/20261216170000_add_customer_moment_rpcs.sql:1`<br>`site-supabase/supabase/migrations/20261216170000_add_customer_moment_rpcs.sql:37`<br>`site-supabase/supabase/migrations/20261216170000_add_customer_moment_rpcs.sql:70` |
-| `Z-226` | Lembrete por `.ics` e por WhatsApp | `scripts/check-performance-budget.mjs:196`<br>`src/lib/commemorativeDates.test.ts:66`<br>`src/lib/commemorativeDates.test.ts:156` |
+| `Z-226` | Lembrete por `.ics` e por WhatsApp | `scripts/check-performance-budget.mjs:196`<br>`src/lib/commemorativeDates.test.ts:66`<br>`src/lib/commemorativeDates.test.ts:148` |
 | `Z-227` | Datas comemorativas: mesma fonte do V4 | `content/datas/README.md:1`<br>`scripts/check-performance-budget.mjs:570`<br>`scripts/check-performance-budget.mjs:751` |
 | `Z-228` | Celebração com limite | `src/components/approval/ApproveActions.test.tsx:46`<br>`src/components/approval/ApproveActions.tsx:37`<br>`src/lib/celebration.test.ts:17` |
 | `Z-232` | Verificador cobre o bloco | `tests/validate-persuasion-limits.node.mjs:202` |
