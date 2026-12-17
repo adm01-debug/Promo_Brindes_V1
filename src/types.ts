@@ -137,6 +137,10 @@ export interface QuoteBriefingForm {
 export interface QuoteContact {
   name: string;
   company: string;
+  /** Z-251: CNPJ da empresa, só dígitos; opcional — o formulário não exige. */
+  cnpj?: string;
+  /** Z-251: setor (descrição do CNAE principal), editável; alimenta o briefing. */
+  sector?: string;
   email: string;
   phone: string;
   city: string;

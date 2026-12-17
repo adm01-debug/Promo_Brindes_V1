@@ -25,6 +25,7 @@ import { replaceBrokenProductImage } from '../lib/images';
 import { QUOTE_PAGE_LABEL } from '../lib/navigation';
 import { clearQuoteDraft, EMPTY_QUOTE_CONTACT, loadQuoteDraft, QUOTE_DRAFT_RETENTION_LABEL, saveQuoteDraft, type QuoteDraft } from '../lib/quoteDraft';
 import { clearPersonalQuoteStorage } from '../lib/personalDataReset';
+import { formatCnpj, isValidCnpj, lookupCnpj } from '../lib/cnpjLookup';
 import { campaignBriefLabels } from '../lib/campaignBrief';
 import {
   CAMPAIGN_AUDIENCES,
@@ -128,6 +129,9 @@ export default function QuotePage() {
   const [briefingErrors, setBriefingErrors] = useState<Partial<Record<keyof QuoteBriefingForm, string>>>({});
   // N-147: o campo só mostra erro depois que a pessoa tentou sair dele (ou tentou enviar).
   const [touchedFields, setTouchedFields] = useState<Partial<Record<keyof QuoteContact, boolean>>>({});
+  // Z-251: estado da consulta de CNPJ (enquanto consulta e o aviso do resultado).
+  const [cnpjBusy, setCnpjBusy] = useState(false);
+  const [cnpjNote, setCnpjNote] = useState('');
   const [sending, setSending] = useState(false);
   // N-092: envio demorado ganha explicação em vez de silêncio.
   const slowSending = useSlowLoadingNotice(sending);
@@ -397,6 +401,30 @@ export default function QuotePage() {
       flush();
     };
   }, []);
+
+  // Z-251: consulta o CNPJ e preenche empresa/setor (CNAE) prontos e editáveis.
+  async function fillFromCnpj() {
+    if (!isValidCnpj(contact.cnpj || '')) {
+      setCnpjNote('Esse CNPJ não confere; confira os números ou preencha à mão.');
+      return;
+    }
+    setCnpjBusy(true);
+    setCnpjNote('');
+    const result = await lookupCnpj(contact.cnpj || '');
+    setCnpjBusy(false);
+    if (!result.ok) {
+      setCnpjNote(result.message);
+      return;
+    }
+    const { company } = result;
+    setContact((current) => ({
+      ...current,
+      company: company.company || current.company,
+      ...(company.sector ? { sector: company.sector } : {}),
+    }));
+    setErrors((current) => ({ ...current, company: undefined }));
+    setCnpjNote(company.sector ? `Preenchido: ${company.company} · ${company.sector}` : `Preenchido: ${company.company}`);
+  }
 
   function updateField<Key extends keyof QuoteContact>(key: Key, value: QuoteContact[Key]) {
     setContact((current) => ({ ...current, [key]: value }));
@@ -875,7 +903,9 @@ export default function QuotePage() {
             })()}
             <div className="form-grid">
               <div className="form-field"><label htmlFor="name">Seu nome *</label><input id="name" name="name" autoComplete="name" maxLength={100} value={contact.name} onChange={(event) => updateField('name', event.target.value)} onBlur={() => validateField('name', contact)} aria-invalid={Boolean(touchedFields.name && errors.name)} aria-describedby={touchedFields.name && errors.name ? 'name-error' : undefined} />{touchedFields.name && errors.name && <span id="name-error" className="field-error">{errors.name}</span>}</div>
+              <div className="form-field form-field--wide"><label htmlFor="cnpj">CNPJ <span>opcional</span></label><div className="cnpj-field"><input id="cnpj" name="cnpj" inputMode="numeric" autoComplete="off" maxLength={18} placeholder="00.000.000/0000-00" value={contact.cnpj ? formatCnpj(contact.cnpj) : formatCnpj('')} onChange={(event) => { updateField('cnpj', event.target.value.replace(/\D/g, '')); setCnpjNote(''); }} onBlur={() => { if ((contact.cnpj || '').replace(/\D/g, '').length === 14) void fillFromCnpj(); }} /><button type="button" className="cnpj-field__button" onClick={() => void fillFromCnpj()} disabled={cnpjBusy || !(contact.cnpj || '').replace(/\D/g, '').length}>{cnpjBusy ? 'Consultando…' : 'Buscar dados'}</button></div><small>Com o CNPJ preenchemos a razão social e o setor — você pode corrigir o que quiser.</small>{cnpjNote && <span className="cnpj-field__note" role="status">{cnpjNote}</span>}</div>
               <div className="form-field"><label htmlFor="company">Empresa *</label><input id="company" name="company" autoComplete="organization" maxLength={150} value={contact.company} onChange={(event) => updateField('company', event.target.value)} onBlur={() => validateField('company', contact)} aria-invalid={Boolean(touchedFields.company && errors.company)} aria-describedby={touchedFields.company && errors.company ? 'company-error' : undefined} />{touchedFields.company && errors.company && <span id="company-error" className="field-error">{errors.company}</span>}</div>
+              <div className="form-field"><label htmlFor="sector">Setor <span>opcional</span></label><input id="sector" name="sector" maxLength={120} placeholder="Ex.: Fabricação de cosméticos" value={contact.sector || ''} onChange={(event) => updateField('sector', event.target.value)} /></div>
               <div className="form-field"><label htmlFor="email">Seu e-mail *</label><input id="email" name="email" type="email" inputMode="email" autoComplete="email" maxLength={160} value={contact.email} onChange={(event) => updateField('email', event.target.value)} onBlur={() => validateField('email', contact)} aria-invalid={Boolean(touchedFields.email && errors.email)} aria-describedby={touchedFields.email && errors.email ? 'email-error' : undefined} />{touchedFields.email && errors.email && <span id="email-error" className="field-error">{errors.email}</span>}</div>
               <div className="form-field"><label htmlFor="phone">Telefone / WhatsApp *</label><input id="phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" maxLength={16} placeholder="(11) 99999-9999" value={contact.phone} onChange={(event) => updateField('phone', formatPhone(event.target.value))} onBlur={() => validateField('phone', contact)} aria-invalid={Boolean(touchedFields.phone && errors.phone)} aria-describedby={touchedFields.phone && errors.phone ? 'phone-error' : undefined} />{touchedFields.phone && errors.phone && <span id="phone-error" className="field-error">{errors.phone}</span>}</div>
               <div className="form-field"><label htmlFor="city">Cidade / UF <span>opcional</span></label><input id="city" name="city" autoComplete="address-level2" maxLength={100} placeholder="Ex.: São Paulo / SP" value={contact.city} onChange={(event) => updateField('city', event.target.value)} /></div>
