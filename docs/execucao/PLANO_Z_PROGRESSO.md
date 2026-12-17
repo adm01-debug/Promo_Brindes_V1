@@ -227,7 +227,7 @@ Formato: `Z-NNN | estado | PR | SHA | evidência`. Estado inicial de todas as
 | Z-200 | Teste com os 5 analistas: revista e aprovação | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
 | Z-201 | Ajustes do teste | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
 | Z-202 | Verificador cobre a revista | entregue · #655 | #655 | ee15f447 | os dois verificadores já varriam a revista por inteiro (`persuasion:check` lista `src/` recursivo e `claims:check` varre as raízes do inventário), mas nada provava isso: um rename de `src/lib/pg4/magazine/` passaria sem alarme. `tests/validate-persuasion-limits.node.mjs` ganhou o caso "a revista entra na varredura" (`models.ts`, `pagination.ts`, `types.ts`, `MagazineSheet.tsx`, `MagazinePage.tsx` presentes em `listInterfaceFiles()`) e `tests/validate-commercial-claims.node.mjs` o caso das raízes de `listCodeFiles(["src/lib/pg4/magazine"])`; `persuasion:check` aprovado em 290 arquivos de interface e `claims:check` em 12 afirmações, com as 2 referências de `QuoteDrawer.tsx` realinhadas (`npm run claims:fix-lines`) |
-| Z-203 | Ligar `VITE_MAGAZINE` | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-203 | Ligar `VITE_MAGAZINE` | entregue · pilha #698 | #698 | 9d2d2454 | abertura por dia (`customer_magazines.open_days`, migration `20261217100000`) e `src/lib/magazineOpenDays.ts` com a janela de 7 dias na Area do Cliente; pgTAP do contador consertado em 7f87d939. A flag `VITE_MAGAZINE` segue sem efeito (rota aberta em `App.tsx:222`) — ligar em Production depende do dono |
 | Z-204 | Pedido de RPC de importação para o V4 (ZD-10) | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
 | Z-205 | Importação da revista no envio do briefing (fase 2) | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
 | Z-206 | Página de aprovação a partir da seleção compartilhada (CA061) | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
@@ -250,9 +250,9 @@ Formato: `Z-NNN | estado | PR | SHA | evidência`. Estado inicial de todas as
 | Z-223 | Roteiro do vendedor para briefing com contexto | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
 | Z-224 | Campos novos no briefing e no Promo Champions | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
 | Z-225 | Calendário de momentos da relação (CA030) | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
-| Z-226 | Lembrete por `.ics` e por WhatsApp | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-226 | Lembrete por `.ics` e por WhatsApp | entregue · pilha #698 | #698 | 18aa7892 | `src/lib/ics.ts` (VTIMEZONE de Sao Paulo) usado por `RelationshipMoments.tsx` e `src/lib/momentReminder.ts` com o "me lembrar no WhatsApp" dos proximos 5 momentos |
 | Z-227 | Datas comemorativas: mesma fonte do V4 | entregue | #566 | - | `src/lib/commemorativeDates.ts` + `.test.ts` na main; `content/datas/2026.json` e `2027.json` publicados em #656 como registro editorial anual (Q11) |
-| Z-228 | Celebração com limite | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-228 | Celebração com limite | entregue · pilha #698 | #698 | 18aa7892 | `src/lib/celebration.ts` (canvas proprio, 18 pecas, 1,6 s, respeita `prefers-reduced-motion`) chamado no envio do orcamento (`QuotePage.tsx`) e no "aprovo" (`ApproveActions.tsx`) |
 | Z-229 | Eventos de aprovação e conversa | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
 | Z-230 | e2e da aprovação e da conversa | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
 | Z-231 | Acessibilidade do bloco | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
@@ -260,9 +260,9 @@ Formato: `Z-NNN | estado | PR | SHA | evidência`. Estado inicial de todas as
 | Z-233 | Teste com os 5 analistas: conversa | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
 | Z-234 | Ajustes do teste | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
 | Z-235 | Relatório do bloco H | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
-| Z-236 | Login progressivo: pedir conta só no primeiro "guardar" | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-236 | Login progressivo: pedir conta só no primeiro "guardar" | entregue · pilha #698 | #698 | e6887685 | `authMessage` em `src/pages/CustomerLoginPage.tsx` traduz o limite do link magico em "ja enviamos um link ha pouco"; ponto de extensao do OTP incluido |
 | Z-237 | Entrar com Google e Microsoft (ZD-06) | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
-| Z-238 | Importar o estado local para a conta | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-238 | Importar o estado local para a conta | entregue · pilha #698 | #698 | 4182a1aa | `src/lib/localStateImport.ts` le selecao/titulo/briefing do aparelho e `LocalStateImport` chama `saveMySelection` uma vez por login antes de limpar o estado local |
 | Z-239 | DDL lote ZD-07: tabelas do estúdio | entregue e aplicada em produção | #541 | 3efd125e | `site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql` (6 tabelas, 2 RPCs, `storage_deletion_queue` e erasure estendido) e `20261212150000_bump_privacy_notice_brand_studio.sql` estão na main e no banco do site: `increment_magazine_open()` e `revoke_my_brand_kit_consent()` respondem no PostgREST de `xlzmclcjdncjfdrjxclt` desde 14/12/2026 |
 | Z-240 | Upload do logo com consentimento | entregue | #626 | 95952494 | `src/components/brand/LogoUpload.tsx` (direitos declarados antes de guardar, previa, contraste AA) + `src/lib/brandKit.ts` (2 MB, PNG/JPG/SVG, consentimento) na rota `/estudio` |
 | Z-241 | Fundo branco -> transparente | entregue | #626 | 95952494 | `whiteToAlphaCanvas` dentro de `analyzeLogo` com controle 200-255 (padrao 245) e desfazer; aceita o canvas composto |
@@ -270,32 +270,32 @@ Formato: `Z-NNN | estado | PR | SHA | evidência`. Estado inicial de todas as
 | Z-243 | Kit de marca aplicado em tudo | parcial · sessão 1f4928a2 | — | — | `context/brandKit.ts` + `context/BrandKitContext.tsx` dao nome e cor da marca ao site (kit da conta ou rascunho local), previa da revista no orcamento e "marca desta campanha" em Minhas revistas ja usam; limite de 5 kits/conta já vigora desde `20261212`. Falta o cartao OG com as cores da conta (`api/og-card.ts`, ainda inexistente). |
 | Z-244 | "Ver com minha marca": motor de composição | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-245 | "Ver com minha marca" na página de produto | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
-| Z-246 | Interruptor "com minha marca" no feed e no catálogo | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-246 | Interruptor "com minha marca" no feed e no catálogo | entregue · pilha #698 | #698 | 833a5e5e | interruptor "ver com a minha marca" no card do feed (`ProductFeedItem`) e composicao sob demanda em `src/lib/mockupFeed.ts` |
 | Z-247 | Galeria de mockups na conta | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
-| Z-248 | Meus kits | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-248 | Meus kits | entregue · pilha #698 | #698 | 2a3d337b | `src/components/account/MyKits.tsx`, `src/lib/customerKits.ts` e `src/lib/kitCopy.ts` com RPCs `list_my_kits`/`save_my_kit`/`duplicate_my_kit`/`set_my_kit_archived`/`delete_my_kit`; duplicar marca item fora de linha e sugere substituto da mesma categoria sem apagar o original |
 | Z-249 | Minhas revistas | entregue · #655 | #655 | ee15f447 | `src/components/account/MyMagazines.tsx` + `src/lib/magazines.ts`: lista com modelo, data e aberturas (`open_count` incrementado pela RPC `increment_magazine_open`), duplicar (`duplicate_my_magazine`), arquivar (`set_my_magazine_archived`) e excluir (`delete_my_magazine`); a revista da conta guarda copia propria e sobrevive a expiracao da selecao |
 | Z-250 | Identidade de quem está logado no feed e no quiz | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
-| Z-251 | CNPJ preenche empresa e setor | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
-| Z-252 | Calendário da empresa na conta | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-251 | CNPJ preenche empresa e setor | entregue · pilha #698 | #698 | f92ddc11 | `api/cnpj.ts` (validacao de digitos, 20 consultas/dia por visitante, teto de 6 s) e `src/lib/cnpjLookup.ts` no formulario, com CNPJ e setor no rascunho de 7 dias e no e-mail de fallback |
+| Z-252 | Calendário da empresa na conta | entregue · pilha #698 | #698 | 9113b47a | calendario da empresa em `customer_moments` exporta `.ics` e o lembrete usa a fila `notification-events-*` so com consentimento |
 | Z-253 | Apagamento e exportação cobrem o estúdio | entregue · #655 | #655 | ee15f447 | migration `20261212000000_add_brand_studio_tables.sql`: `erase_customer_data` apaga kits, mockups, kits montados, revistas e momentos e enfileira as imagens do bucket em `storage_deletion_queue`; `export_my_data` reemitida incluindo as tabelas do estudio; `revoke_my_brand_kit_consent` cobre a retirada de consentimento (MG6/I21) |
 | Z-254 | Aviso de privacidade: estúdio e flag de retorno | entregue | #542 | 512d0fa4 | `src/pages/PrivacyPage.tsx` §4 (finalidade, base legal, retenção e como apagar das 6 tabelas do estúdio) · `shared/privacyNotice.ts` vigente 2026-12-12 e anterior 2026-12-09 até 2027-01-11 · migration `20261212150000_bump_privacy_notice_brand_studio.sql` (processo D8) · pgTAP `privacy_notice_versions` plan(7) · PR aberta para o dono (Gate B/T/D, DDL de produção) |
 | Z-255 | Estados vazios da conta | entregue | — | — | `MyMagazines.tsx` ganhou link "Explorar catálogo para salvar uma seleção" no estado vazio; histórico e seleções salvas já tinham link (`CustomerAccountPage.tsx:131`, `SavedSelections.tsx:193`); teste em `MyMagazines.test.tsx`. |
-| Z-256 | Eventos do estúdio | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
-| Z-257 | e2e do estúdio | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
-| Z-258 | Acessibilidade do estúdio | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
-| Z-259 | Desempenho do estúdio | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-256 | Eventos do estúdio | entregue · pilha #698 | #698 | 833a5e5e | `account_prompt_shown`/`account_prompt_accepted` no convite de conta do feed e `superficie` nos eventos `mockup_create`/`brandkit_create` |
+| Z-257 | e2e do estúdio | entregue · pilha #698 | #698 | 4182a1aa | `e2e/brand-studio.mobile.spec.ts`: visitante monta a selecao sem conta, `/minha-conta` pede login so ali e a selecao do aparelho continua apos o login |
+| Z-258 | Acessibilidade do estúdio | entregue · pilha #698 | #698 | b443ea9f | `e2e/account-a11y.spec.ts` roda `axe` em `/minha-conta` (zero violacao seria/critica) e exercita o ajuste do logo so com teclado |
+| Z-259 | Desempenho do estúdio | entregue · pilha #698 | #698 | a435fc95 | teto de 80 kB da rota do estudio no `BUDGET_LIMITS.routes` (`scripts/check-performance-budget.mjs`) e verificacao do chunk no `check:performance` |
 | Z-260 | Lembrete semanal opcional pelo canal escolhido | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
-| Z-261 | Verificador cobre o estúdio | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-261 | Verificador cobre o estúdio | verificada | #698 | — | `npm run persuasion:check` verde sobre `src/`, `api/` e `content/` (397 arquivos), incluindo os 16 do estudio — verificacao sem diff |
 | Z-262 | Teste com os 5 analistas: estúdio | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-263 | Ajustes do teste | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-264 | Ligar `VITE_BRAND_STUDIO` | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-265 | Relatório do bloco I | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
-| Z-266 | Base de conhecimento própria da Promo | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-266 | Base de conhecimento própria da Promo | entregue · pilha #698 | #698 | 22c8b8fa | 14 fichas em `content/conhecimento/` (tecnica x material x minimo x prazo x area tipica) geradas por `scripts/build-knowledge.mjs` e cobertas por `claims:check` |
 | Z-267 | Função `api/ideas.ts` | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-268 | Persona e prompt no guia de voz | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-269 | Verificadores sobre a saída da IA | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-270 | Tela "Me dá uma ideia" (`/ideia`) | entregue | `src/pages/IdeaAiPage.tsx` | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
-| Z-271 | Ideia no briefing e no WhatsApp | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-271 | Ideia no briefing e no WhatsApp | entregue · pilha #698 | #698 | a2c3d4ba | a ideia de campanha vai no texto pre-preenchido do WhatsApp (`IdeaAiPage.tsx`) e no campo livre do briefing |
 | Z-272 | Entrada de voz (Web Speech API, sem serviço) | entregue | `src/components/ideia/VoiceInput.tsx` | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-273 | Ideia a partir do quiz e do swipe | entregue | `src/lib/ideaPathFromCampaign.ts` | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-274 | Eventos da IA | entregue | `src/lib/analytics.ts` | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |

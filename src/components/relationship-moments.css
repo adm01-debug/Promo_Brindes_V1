@@ -20,10 +20,12 @@
   font-size: 1.25rem;
 }
 
+/* O bloco vive sobre o painel azul de "Minhas datas": herdar a cor do contexto
+   mantém o contraste AA (texto escuro sobre #4844ff dava 1.8:1). */
 .relationship-moments__header p {
   margin: 0;
   max-width: 46ch;
-  color: rgba(15, 32, 26, 0.72);
+  color: inherit;
 }
 
 .relationship-moments__actions {
@@ -144,7 +146,8 @@
 .relationship-moments__limit {
   margin: 0;
   font-size: 0.78rem;
-  color: rgba(15, 32, 26, 0.5);
+  color: inherit;
+  opacity: 0.9;
 }
 
 .relationship-moments__backdrop {
