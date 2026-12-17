@@ -62,9 +62,9 @@ export function useCatalog(query: CatalogQuery, refreshKey = 0, enabled = true):
       : { ...current, loading: true, error: null }));
     void fetchCatalog(query, controller.signal)
       .then((data) => {
-        // Mesma curadoria da lista continua (Z-291): so a busca textual e
-        // reordenada, porque sem termo o resultado ja vem na ordem da API.
-        const ranked = query.search?.trim()
+        // A curadoria da lista continua (Z-291) so mexe em busca textual com
+        // pagina cheia; sem termo o resultado ja vem na ordem da API.
+        const ranked = query.search?.trim() && data.products.every((item) => item.materials)
           ? { ...data, products: rankCatalogProducts(data.products, { query: query.search }) }
           : data;
         // O cache guarda a resposta da API como veio; a curadoria e so de exibicao.
