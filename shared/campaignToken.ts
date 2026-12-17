@@ -76,7 +76,9 @@ function compare(a: Uint8Array, b: Uint8Array): boolean {
 // Z-092: a capa social e o <title> saem do mesmo texto. Emoji vira espaco
 // porque o card publicado nao tem a fonte colorida e mostraria quadrado, e a
 // sigla de termos fora de uso (ver `BLOCKED_TERMS`) nao vira vitrine.
-const EMOJI = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]/gu;
+// ZWJ e seletor de variacao ficam fora da classe (lint de caractere combinado):
+// depois de trocar as figuras por espaco, eles nao tem mais o que unir.
+const EMOJI = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}]|[\u{FE0F}\u{200D}]/gu;
 const BLOCKED_TERMS = [
   'gratis', 'gratuito', 'promocao imperdivel', 'ultima chance',
   'melhor do mercado', 'numero 1 do brasil', 'o melhor do brasil',

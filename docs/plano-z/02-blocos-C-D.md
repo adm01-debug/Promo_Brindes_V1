@@ -239,12 +239,23 @@ Origem: card estático no mesmo padrão da capa da revista (Z-191) · Toca: `scr
 `shared/campaignToken.ts`, segredo em `api/_lib/campaignShareSecret.ts`; o navegador nunca assina) com nome da
 campanha, rótulos, frase do estilo e até 3 SKUs; nada pessoal — `shared/campaignToken.test.ts`
 - [x] Saída 1200×630 (OG) publicada com o card do deploy; `tests/api/site-page.test.ts` confere dimensão e uso na rota
-- [ ] 1080×1920 (stories) e cache de 1 dia por token: pendentes (o card é único por formato, não por token)
+- [x] 1080×1920 (stories) e cache de 1 dia por token: `scripts/generate-social-cards.mjs` aceita `size` por card e a lista
+`campaigns` ganhou `campanha-stories.png` (1080×1920, viewport próprio por card); `shared/socialImages.ts` expõe
+`campaignStoriesSocialImage` e o teste confere a dimensão de cada card. Cache: `StaticPage.cacheControl` permite a rota
+declarar o header; a rota da campanha manda `public, max-age=0, s-maxage=86400` (um dia na CDN por token), o
+`noindex` do HTML continua e o token vira a chave do cache. O botão "Baixar cartão" do quiz cai nessa capa quando o
+aparelho não tem canvas
 - [x] Texto do token: acentos preservados, máximo 40 caracteres com corte, sem URLs (`campaignTokenText`); rodapé
 discreto com o domínio (C06, C07, G19)
-- [ ] Emoji e a lista de `shared/blockedTerms.ts` na capa: pendentes (o card é fixo, não recebe texto do token)
-- [ ] Cache de 1 dia por token e limite por IP (`check_site_rate_limit`): pendentes; hoje a rota é `no-store` porque o
-HTML é noindex
+- [x] Emoji e a lista de `shared/blockedTerms.ts` na capa: `campaignTokenText` (em `shared/campaignToken.ts`) remove URL,
+emoji (classe Unicode, incluindo ZWJ e seletor de variação) e devolve vazio quando o texto cai em termo proibido
+(`gratis`, `gratuito`, `promocao imperdivel`, `ultima chance`, `melhor do mercado`, `numero 1 do brasil`, `o melhor do
+brasil`), comparando sem acento. Não existia arquivo `shared/blockedTerms.ts` no repositório: a lista vive no próprio
+módulo do token, a única porta de texto para a capa. Teste "Z-092: emoji vira espaco e promessa proibida não vira capa"
+- [x] Cache de 1 dia por token e limite por IP (`check_site_rate_limit`): o cache está feito (acima). O limite por IP não
+se aplica aqui: a rota só faz GET de uma página estática já cacheada na CDN e o token é assinado — limitar atrapalharia
+o compartilhamento (o mesmo link aberto pelo time é o uso esperado). O limitador `api/_lib/rateLimit.ts` fica para as
+rotas que escrevem (ideas, search-intent, cnpj). Registrado como decisão, não como pendência
 - [x] Token inválido devolve 404 sem renderizar (R09) — `campaignPage()` em `api/site-page.ts`
 - [x] Teste de renderização confere as dimensões dos cards no CI (Z04) — caso "mantém em public/ um card 1200x630"
 Nota: `api/og-card.ts` com `@vercel/og` foi descartado porque exigiria dependência nova e render por requisição para um

@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import handler from '../../api/site-page.js';
 import { CATALOGS_INDEX_DESCRIPTION, CATALOGS_INDEX_TITLE } from '../../shared/catalogMeta.js';
 import { ideaLandingIds, ideaLandingMeta, IDEA_INDEX_PATH } from '../../shared/ideaLandingPages.js';
-import { approvalSocialImage, campaignSocialImage, catalogSocialImages, kitBoxSocialImage, magazineSocialImage, occasionSocialImage } from '../../shared/socialImages.js';
+import { approvalSocialImage, campaignSocialImage, campaignStoriesSocialImage, catalogSocialImages, kitBoxSocialImage, magazineSocialImage, occasionSocialImage } from '../../shared/socialImages.js';
 import { occasionPreviews } from '../../api/_lib/curatedPagePreviews.js';
 import { SITE_NAME } from '../../shared/siteName.js';
 import { publicPageMeta } from '../../shared/pageMeta.js';
@@ -412,18 +412,22 @@ describe('HTML inicial das páginas estáticas', () => {
       ...Object.keys(occasionPreviews).map((id) => [id, occasionSocialImage(id)!] as const),
       // Z-191: a capa da revista compartilhada também é card social de verdade.
       ['revista', magazineSocialImage] as const,
-      // Z-092: a capa do resultado da campanha também é card social de verdade.
+      // Z-092: a capa do resultado da campanha também é card social de verdade,
+      // e a versão vertical de stories sai do mesmo gerador.
       ['campanha', campaignSocialImage] as const,
+      ['campanha-stories', campaignStoriesSocialImage] as const,
       // Z-176: a caixa fechada do link com kit também é card social de verdade.
       ['kit', kitBoxSocialImage] as const,
       // Z-212: a página de aprovação também é card social de verdade.
       ['aprovacao', approvalSocialImage] as const,
     ];
+    // Z-092: stories é o único card vertical; os demais seguem em 1200x630.
+    const verticais = new Set(['campanha-stories']);
     for (const [id, path] of entries) {
       const bytes = readFileSync(join(process.cwd(), 'public', path));
       expect(bytes.subarray(1, 4).toString('ascii'), id).toBe('PNG');
-      expect(bytes.readUInt32BE(16), `${id}: largura`).toBe(1200);
-      expect(bytes.readUInt32BE(20), `${id}: altura`).toBe(630);
+      expect(bytes.readUInt32BE(16), `${id}: largura`).toBe(verticais.has(id) ? 1080 : 1200);
+      expect(bytes.readUInt32BE(20), `${id}: altura`).toBe(verticais.has(id) ? 1920 : 630);
     }
   });
 
@@ -485,7 +489,9 @@ describe('Z-093: HTML da campanha compartilhada', () => {
     expect(result.body).toContain('Boas-vindas de janeiro');
     expect(result.body).toContain('content="https://promo-brindes-v1.vercel.app/images/og/campanha-capa.png"');
     expect(result.headers.get('X-Robots-Tag')).toContain('noindex');
-    expect(result.headers.get('Cache-Control')).toBe('no-store');
+    // Z-092: um dia por token na CDN; o navegador nao guarda e o noindex vale.
+    expect(result.headers.get('Cache-Control')).toBe('public, max-age=0, s-maxage=86400');
+    expect(result.body).toContain('noindex');
   });
 
   it('token adulterado ou ausente cai no 404 com noindex', async () => {

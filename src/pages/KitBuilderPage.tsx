@@ -10,7 +10,7 @@ import { listMyKits, kitNameError, saveMyKit, type SavedKit, type SavedKitItem }
 import { useCustomerAuth } from '../context/customerAuth';
 import { useCatalog } from '../lib/hooks';
 import { replaceBrokenProductImage } from '../lib/images';
-import { buildKitQuoteItems, kitBoxes, kitBoxEstimate, kitPackagingAdvice, kitTemplates, kitTotalUnits, mergeKitIntoSelection, minimumKitQuantity, missingRequiredKitSlots } from '../lib/kitBuilder';
+import { buildKitQuoteItems, kitBoxes, kitBoxEstimate, kitPackagingAdvice, kitTemplates, kitTemplateIdForBrief, kitTotalUnits, mergeKitIntoSelection, minimumKitQuantity, missingRequiredKitSlots } from '../lib/kitBuilder';
 import { componentesEmConflito, componentesRepetidos, MAX_QUOTE_ITEMS } from '../lib/quoteItems';
 import type { CatalogProduct } from '../types';
 import { InternalBreadcrumbs } from '../components/InternalBreadcrumbs';
@@ -56,9 +56,11 @@ export default function KitBuilderPage() {
   // de estrutura nao se perderem entre lotes de eventos.
   // N-142: a composição volta do rascunho de sessão quando existe e ainda cabe na estrutura.
   const [restoredDraft] = useState(loadKitDraft);
+  // Z-091: chegando do quiz, o momento respondido escolhe a estrutura do kit.
+  const briefTemplate = kitTemplates.find((item) => item.id === kitTemplateIdForBrief(cart.campaign));
   const [{ templateId, activeSlotId, selected }, setKitState] = useState(() => ({
-    templateId: restoredDraft?.templateId ?? requestedTemplate?.id ?? kitTemplates[1]!.id,
-    activeSlotId: restoredDraft?.activeSlotId ?? requestedTemplate?.slots[0]?.id ?? kitTemplates[1]!.slots[0]!.id,
+    templateId: restoredDraft?.templateId ?? requestedTemplate?.id ?? briefTemplate?.id ?? kitTemplates[1]!.id,
+    activeSlotId: restoredDraft?.activeSlotId ?? requestedTemplate?.slots[0]?.id ?? briefTemplate?.slots[0]?.id ?? kitTemplates[1]!.slots[0]!.id,
     selected: {} as Record<string, SelectedComponent>,
   }));
   const template = kitTemplates.find((item) => item.id === templateId) || kitTemplates[1]!;

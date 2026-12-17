@@ -1,4 +1,4 @@
-import type { CatalogProduct, QuoteItem } from '../types';
+import type { CampaignBrief, CatalogProduct, QuoteItem } from '../types';
 import { MAX_QUOTE_ITEMS, normalizeQuoteItems } from './quoteItems';
 
 export interface KitSlotDefinition { id: string; label: string; optional?: boolean; }
@@ -42,6 +42,22 @@ export const kitTemplates: KitTemplate[] = [
     suggests: { principal: ['mochilas', 'garrafas'], rotina: ['cadernos'], apoio: ['acessorios'], surpresa: ['doces', 'eletronicos'] },
   },
 ];
+
+/** Z-091: quando o quiz ja disse o momento, o kit abre no modelo que combina. */
+export function kitTemplateIdForBrief(brief?: CampaignBrief): string | undefined {
+  switch (brief?.moment) {
+    case 'onboarding':
+    case 'evento':
+      return 'experiencia';
+    case 'reconhecimento':
+    case 'sazonal':
+      return 'completo';
+    case 'relacionamento':
+      return 'essencial';
+    default:
+      return undefined;
+  }
+}
 
 export function missingRequiredKitSlots(template: KitTemplate, components: KitComponent[]): KitSlotDefinition[] {
   const filledSlots = new Set(components.map((component) => component.slotId));

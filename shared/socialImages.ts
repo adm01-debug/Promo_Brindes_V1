@@ -42,6 +42,11 @@ export const magazineSocialImage = '/images/og/revista-capa.png';
 // O arquivo sai de scripts/generate-social-cards.mjs (lista `campaigns`).
 export const campaignSocialImage = '/images/og/campanha-capa.png';
 
+// Z-092: a mesma capa na vertical (1080x1920) para stories e status; e a
+// imagem que o cartao "Baixar cartao" do quiz espelha no navegador.
+// O arquivo sai de scripts/generate-social-cards.mjs (lista `campaigns`).
+export const campaignStoriesSocialImage = '/images/og/campanha-stories.png';
+
 // Z-176: capa social do link de selecao compartilhada com kit. O card e a caixa
 // fechada — o mesmo desenho que o visitante ve antes de tocar — e o nome do kit
 // chega no <title>, lido do token pelo shell. O arquivo sai de

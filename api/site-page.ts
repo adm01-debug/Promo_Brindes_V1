@@ -45,6 +45,11 @@ interface StaticPage {
    */
   serverCopy?: ServerContent;
   preview?: { search?: string; featured?: boolean; limit: number };
+  /**
+   * Z-092: valor de `Cache-Control` proprio da rota. Sem ele vale o cache curto
+   * das paginas indexaveis; `noIndex` ainda devolve `no-store`.
+   */
+  cacheControl?: string;
 }
 
 // E-128: título e descrição vêm da mesma fonte que a página React grava.
@@ -197,6 +202,9 @@ seleção e mande para o time.`,
     // A12: resultado de uma pessoa aberto por outra — o link circula, o indice nao ve.
     noIndex: true,
     image: campaignSocialImage,
+    // Z-092: um dia por token na CDN, sem `stale-while-revalidate` — link de
+    // uma pessoa aberto por outra nao deve aparecer para quem nao tem o token.
+    cacheControl: 'public, max-age=0, s-maxage=86400',
     serverCopy: {
       heading: payload.n,
       summary: style || 'Uma campanha montada no Modo escolha da Promo Brindes.',
@@ -380,7 +388,13 @@ export default async function handler(request: VercelRequest, response: VercelRe
   try {
     const shell = await loadAppShell();
     response.setHeader('Content-Type', 'text/html; charset=utf-8');
-    response.setHeader('Cache-Control', page && !page.noIndex ? 'public, s-maxage=300, stale-while-revalidate=3600' : 'no-store');
+    // Z-092: a capa da campanha e imutavel por token (nome, rotulos e pecas vem
+    // do token assinado), entao pode ficar um dia na CDN; o `noindex` do HTML
+    // continua valendo e o navegador nao guarda.
+    // A pagina indexavel usa o cache curto padrao; a rota que declara cache
+    // proprio (campanha) manda, mesmo com `noindex` no HTML.
+    const cacheControl = !page ? null : page.cacheControl ?? (page.noIndex ? null : 'public, s-maxage=300, stale-while-revalidate=3600');
+    response.setHeader('Cache-Control', cacheControl ?? 'no-store');
     if (!page || page.noIndex) response.setHeader('X-Robots-Tag', 'noindex, nofollow, noarchive');
     response.status(status).send(request.method === 'HEAD' ? '' : renderPageShell(shell, resolvedMetadata));
   } catch {

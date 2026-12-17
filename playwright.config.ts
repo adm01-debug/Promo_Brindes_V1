@@ -22,7 +22,9 @@ export default defineConfig({
     // ser exercitado; no desktop a paginacao numerada continua igual.
     // Z-277: `VITE_IDEAS_AI` entra para o e2e da tela "Me dá uma ideia" provar
     // o caminho do formulário até o resultado; sem a flag a rota cai no 404.
-    command: `VITE_SITE_SUPABASE_URL=https://xlzmclcjdncjfdrjxclt.supabase.co VITE_SITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_playwright_test VITE_CUSTOMER_ADJUSTMENTS_ENABLED=true VITE_QUOTE_DECISION_GROUPS_ENABLED=true VITE_PERSISTENT_SHARED_SELECTIONS_ENABLED=true VITE_QUOTE_REQUEST_ENDPOINT=/api/quote-requests VITE_CATALOGO_CONTINUO=on VITE_IDEAS_AI=true VITE_TRENDS_FEED=true npm run build && npm run preview -- --host 127.0.0.1 --port ${port}`,
+    // Z-091: idem para `VITE_QUIZ_V2` — o e2e do quiz percorre as seis telas e
+    // prova que a escala respondida vira filtro de quantidade mínima no catálogo.
+    command: `VITE_SITE_SUPABASE_URL=https://xlzmclcjdncjfdrjxclt.supabase.co VITE_SITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_playwright_test VITE_CUSTOMER_ADJUSTMENTS_ENABLED=true VITE_QUOTE_DECISION_GROUPS_ENABLED=true VITE_PERSISTENT_SHARED_SELECTIONS_ENABLED=true VITE_QUOTE_REQUEST_ENDPOINT=/api/quote-requests VITE_CATALOGO_CONTINUO=on VITE_IDEAS_AI=true VITE_QUIZ_V2=on VITE_TRENDS_FEED=true npm run build && npm run preview -- --host 127.0.0.1 --port ${port}`,
     url: baseURL,
     // Em paralelo, use PLAYWRIGHT_PORT=4176 (ou outro valor) para isolar cada
     // execução. Reaproveitar um preview desconhecido mascara o build testado.
