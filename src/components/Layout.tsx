@@ -4,7 +4,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useQuoteCart } from '../context/quoteCart';
 import { trackFunnelEvent, trackNavigationUsed, type OverlayCloseVia } from '../lib/analytics';
 import { useCategories } from '../lib/hooks';
-import { CUSTOMER_AREA_LABEL, QUOTE_PAGE_LABEL, isCurrentNavPath, navSections } from '../lib/navigation';
+import { CUSTOMER_AREA_LABEL, QUOTE_PAGE_LABEL, isCurrentNavPath, navItems, navSections } from '../lib/navigation';
 import { hasSiteAuthConfiguration } from '../lib/siteSupabaseConfig';
 import { BackToTop } from './BackToTop';
 import { GiftLoversSignature } from './GiftLoversSignature';
@@ -22,8 +22,6 @@ import { useDialogLayer } from '../lib/dialogLayer';
 import { useBackgroundInert } from '../lib/useBackgroundInert';
 import { quoteLinkState } from '../lib/quoteOrigin';
 import { SITE_MAP_PATH } from '../../shared/siteMap';
-
-const navItems = navSections.filter((section) => section.inMenu);
 
 const socialLinks = [
   { network: 'instagram', label: 'Instagram', href: 'https://instagram.com/promobrindesBR' },
