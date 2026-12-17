@@ -299,6 +299,7 @@ export default function ApprovalPage() {
               className="approval__decide"
               campaignName={cover.name || 'a campanha'}
               items={items.map((item) => ({ name: item.name, quantity: item.quantity }))}
+              selection={items}
               link={typeof window !== 'undefined' ? window.location.href : null}
             />
           ) : null}

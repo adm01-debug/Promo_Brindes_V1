@@ -8,3 +8,7 @@
 .approve-actions__fallback { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: .8rem; color: var(--muted, #6b6b63); }
 .approve-actions__fallback button { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
 .approve-actions__error { margin: 0; font-size: .8rem; color: #a33322; }
+.approve-actions__row--request { padding-top: 2px; }
+.approve-actions .button--ghost-dark { color: var(--ink, #1f2a1d); border: 1px solid var(--line, #e2ded2); background: transparent; }
+.approve-actions .button--ghost-dark:hover { background: var(--paper, #f6f4ee); }
+.approve-actions__merged { margin: 0; font-size: .8rem; color: var(--green-dark, #2f6b34); }

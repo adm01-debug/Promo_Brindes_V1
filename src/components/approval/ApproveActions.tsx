@@ -3,19 +3,29 @@
  * conta e sem gravar nada (D17). Sem WhatsApp no aparelho, a mesma mensagem vai
  * para a area de transferencia (G23).
  */
-import { Check, Copy, MessageCircle, PencilLine } from 'lucide-react';
+import { Check, Copy, MessageCircle, PencilLine, ShoppingBag } from 'lucide-react';
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useQuoteCart } from '../../context/quoteCart';
 import { trackFunnelEvent } from '../../lib/analytics';
+import { APPROVAL_MERGE_LABEL, APPROVAL_REQUEST_LABEL } from '../../lib/approvalRequest';
 import { approvalMarkMessage, approvalWhatsAppHref, type ApprovalMarkAction } from '../../lib/approvalMark';
+import { mergeSelectionItems } from '../../lib/handoffLink';
+import type { QuoteItem } from '../../types';
 
 interface ApproveActionsProps {
   campaignName: string;
   items: ReadonlyArray<{ name: string; quantity: number }>;
   link?: string | null;
+  /** Itens completos: "Pedir preço" e "Juntar" precisam da seleção inteira. */
+  selection?: readonly QuoteItem[];
   className?: string;
 }
 
-export default function ApproveActions({ campaignName, items, link, className }: ApproveActionsProps) {
+export default function ApproveActions({ campaignName, items, link, selection, className }: ApproveActionsProps) {
+  const cart = useQuoteCart();
+  const navigate = useNavigate();
+  const [mergeStatus, setMergeStatus] = useState('');
   const [adjusting, setAdjusting] = useState(false);
   const [adjustment, setAdjustment] = useState('');
   const [copied, setCopied] = useState<ApprovalMarkAction | null>(null);
@@ -28,6 +38,25 @@ export default function ApproveActions({ campaignName, items, link, className }:
   const base = { campaignName, items, link };
   const approveMessage = approvalMarkMessage('aprovo', base);
   const adjustMessage = approvalMarkMessage('ajuste', { ...base, adjustment });
+
+  // Z-214: "Pedir preço" leva à seleção; sem seleção completa, o link ainda abre o orçamento.
+  function requestQuote() {
+    if (selection?.length) {
+      cart.replaceItems([...selection]);
+      trackFunnelEvent('quote_started', { item_count: selection.length, via: 'aprovacao' });
+    }
+    void navigate('/orcamento');
+  }
+
+  // Z-214/S08: união sem duplicar SKU, como no link compartilhado (Z-098).
+  function mergeIntoSaved() {
+    if (!selection?.length) return;
+    const { items: merged, somados, descartados } = mergeSelectionItems(cart.items, [...selection]);
+    cart.replaceItems(merged);
+    const partes = [`${somados} ${somados === 1 ? 'referência somada' : 'referências somadas'} à sua seleção`];
+    if (descartados) partes.push(`${descartados} ${descartados === 1 ? 'ficou de fora' : 'ficaram de fora'} pelo limite de itens`);
+    setMergeStatus(`${partes.join('; ')}.`);
+  }
 
   async function copy(action: ApprovalMarkAction) {
     const message = action === 'ajuste' ? adjustMessage : approveMessage;
@@ -52,6 +81,16 @@ export default function ApproveActions({ campaignName, items, link, className }:
           <PencilLine size={17} /> Pedir ajuste
         </button>
       </div>
+      <div className="approve-actions__row approve-actions__row--request">
+        <button className="button button--light" type="button" onClick={requestQuote}>
+          <ShoppingBag size={17} /> {APPROVAL_REQUEST_LABEL}
+        </button>
+        {selection?.length && cart.itemCount > 0 ? (
+          <button className="button button--ghost-dark" type="button" onClick={mergeIntoSaved}>
+            {APPROVAL_MERGE_LABEL}
+          </button>
+        ) : null}
+      </div>
       {adjusting && (
         <div className="approve-actions__adjust">
           <label htmlFor="approval-adjustment">O que precisa mudar?</label>
@@ -75,6 +114,7 @@ export default function ApproveActions({ campaignName, items, link, className }:
           </a>
         </div>
       )}
+      {mergeStatus ? <p className="approve-actions__merged" role="status">{mergeStatus}</p> : null}
       <p className="approve-actions__fallback">
         Sem WhatsApp aqui?
         <button type="button" onClick={() => void copy(adjusting ? 'ajuste' : 'aprovo')}>
