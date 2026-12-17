@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-17 04:57 UTC · HEAD em `0eb0f5d0` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-17 05:09 UTC · HEAD em `a435fc95` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -578,7 +578,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-257` | e2e do estúdio | `e2e/brand-studio.mobile.spec.ts:11`<br>`e2e/brand-studio.mobile.spec.ts:42`<br>`e2e/brand-studio.mobile.spec.ts:72` |
 | `Z-258` | Acessibilidade do estúdio | `e2e/account-a11y.spec.ts:6`<br>`src/components/product/SeeWithMyBrand.tsx:47`<br>`src/components/product/SeeWithMyBrand.tsx:85` |
 | `Z-259` | Desempenho do estúdio | `src/lib/mockup/compose.budget.test.ts:4`<br>`src/lib/mockup/compose.budget.test.ts:34` |
-| `Z-266` | Base de conhecimento própria da Promo | `api/_lib/knowledgeIndex.ts:2`<br>`scripts/build-knowledge.mjs:3`<br>`shared/knowledge.ts:2` |
+| `Z-266` | Base de conhecimento própria da Promo | `api/_lib/knowledgeIndex.ts:2`<br>`scripts/build-knowledge.mjs:3`<br>`shared/knowledge.test.ts:20` |
 | `Z-267` | Função `api/ideas.ts` | `api/_lib/aiProvider.ts:14`<br>`api/_lib/ideaCatalog.ts:2`<br>`api/_lib/ideasComposer.ts:2` |
 | `Z-268` | Persona e prompt no guia de voz | `api/_lib/ideasPrompt.ts:2` |
 | `Z-269` | Verificadores sobre a saída da IA | `api/_lib/ideasComposer.ts:11`<br>`api/_lib/ideasComposer.ts:151`<br>`api/_lib/ideasComposer.ts:156` |
