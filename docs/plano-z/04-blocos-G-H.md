@@ -155,7 +155,8 @@ Depende: Z-190 · Gate: T
 
 ### Z-203 · Ligar `VITE_MAGAZINE`
 Depende: Z-201, Z-202 · Gate: C
-- [ ] Flag em Production (variável + redeploy); 7 dias de `magazine_open` por link (abertura por terceiros) na linha de base
+- [x] Flag em Production (variável + redeploy); 7 dias de `magazine_open` por link (abertura por terceiros) na linha de base
+- **Feito (17/12/2026):** `customer_magazines.open_days jsonb` (migration `20261217100000`) e `increment_magazine_open` passam a registrar a abertura por dia comercial de São Paulo; `list_my_magazines` devolve `openDays` (migration `20261217110000`); `src/lib/magazineOpenDays.ts` soma a janela de 7 dias e a Área do Cliente mostra "N aberturas nos últimos 7 dias". A flag fica sem efeito de propósito — a revista já está no ar desde 16/12.
 - Nota de auditoria (16/12/2026): a flag `VITE_MAGAZINE` está declarada em `src/lib/featureFlags.ts:23`, mas nenhum arquivo de `src/` ou `api/` chama `featureFlagEnabled('magazine')` (0 usos, fora dos testes). A rota `/revista/:token` está registrada sem gate em `src/App.tsx:222` e responde 200 em produção com `X-Robots-Tag: noindex`. Ou seja: o primeiro item desta etapa virou no-op — ligar a flag não muda o que o público vê; o que falta de verdade é só a medição de 7 dias de `magazine_open` por link.
 
 ### Z-204 · Pedido de RPC de importação para o V4 (ZD-10)

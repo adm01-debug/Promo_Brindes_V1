@@ -1,5 +1,4 @@
 import { describe, expect, it, vi } from 'vitest';
-import { listMyMagazines } from './magazines';
 import { magazineOpenDay, magazineOpensInDays, magazineRecentOpensLabel } from './magazineOpenDays';
 
 describe('magazineOpenDays (Z-203)', () => {
