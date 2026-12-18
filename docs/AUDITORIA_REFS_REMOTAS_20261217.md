@@ -117,3 +117,51 @@ por uma solução equivalente e testada (`useOnlineStatus.test.ts`), não perdid
 O índice de progresso marca `Z-290` (página do presente, QR no kit) como "planejada", mas a
 implementação está na `main`: `api/present-page.ts` e `src/pages/PresentPage.tsx` existem. A
 divergência é do índice, não de código.
+
+## Complemento — 18/12/2026: `refs/arquivo`, `refs/backup` e tags, por conteúdo
+
+A varredura de 17/12 cobriu as famílias acima. Faltava conferir por **conteúdo de arquivo**
+(não por blob) as três famílias restantes, que são justamente onde trabalho descartado se
+esconderia: `refs/arquivo/*` (resgates do vigia diário e de discos antigos), `refs/backup/*`
+e as tags. Feito em 18/12, contra a `main` em `4d66acfc`.
+
+### Método
+
+Para cada ref, em vez de comparar blobs, comparar **caminhos**: arquivos que a ref
+**adiciona** em relação ao seu `merge-base` com a `main`
+(`git diff --diff-filter=A <base> <ref> -- src api shared e2e scripts site-supabase tests content`)
+e que **não existem em nenhum lugar da árvore atual** (`git ls-tree -r origin/main`). Caminho
+ausente da árvore inteira é o sinal mais forte de trabalho perdido, porque sobrevive ao
+squash-merge, que reescreve o histórico e invalida tanto ancestralidade quanto hash de blob.
+
+### Cobertura
+
+| Família | Refs varridas |
+| --- | --- |
+| `refs/arquivo/*` | 380 |
+| tags | 543 |
+| `refs/backup/*` | 1 |
+| **Total deste complemento** | **924** |
+
+Somado às 254 refs `autosave` e 698 `refs/pull/*/head` conferidas pelo mesmo método, são
+**1.876 refs remotas** verificadas por conteúdo.
+
+### Achados: 9 caminhos, nenhum trabalho perdido
+
+| Caminho ausente da `main` | Veredito |
+| --- | --- |
+| `src/components/OfflineBanner.tsx` / `.css` / `.test.tsx`, `src/lib/connection.ts` | substituídos por `src/lib/useOnlineStatus.ts` (consumido em `Layout.tsx`), já documentado acima |
+| `src/lib/useCatalogContinuity.ts` / `.test.tsx` | substituídos por `src/lib/catalogInfinite.ts` + `src/lib/useCatalogPageState.ts` |
+| `api/_lib/app-shell.generated.html` | arquivo gerado no build (`vercel.json`, `includeFiles`), não versionado de propósito |
+| `tests/commercial-team-alerts.test.ts` | movido para `tests/api/commercial-team-alerts.test.ts`, que é **superconjunto estrito**: os 9 casos do arquivo antigo estão lá, mais 14 |
+| `src/pages/QuotePage.test.tsx` | renomeado para `src/pages/QuotePage.context.test.tsx`, também superconjunto: os 4 casos (calendário comercial × 2, PF-41 ajustar e remover contexto) estão lá, e o de remover virou "sem abrir o editor (CA 040)" |
+
+Os dois últimos não haviam aparecido em nenhuma auditoria anterior. Ambos conferidos caso a
+caso, não por nome de arquivo: a funcionalidade da PF-41 (botões "Ajustar contexto" e
+"Remover contexto") está no ar em `src/pages/QuotePage.tsx:869`.
+
+**Conclusão:** nenhuma das 1.876 refs guarda trabalho de agente que não esteja na `main` ou
+que não tenha sido substituído por versão equivalente ou melhor. O único trabalho realmente
+perdido encontrado nesta rodada foi o commit órfão `15a161b4`
+(`e2e/errors-progress.mobile.spec.ts` + a persistência de `categoryId` da Z-109), restaurado
+na PR #713.
