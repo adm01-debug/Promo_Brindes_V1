@@ -232,8 +232,6 @@ const BUDGET_LIMITS = {
   // no runner, o mesmo criterio de margem das recalibracoes anteriores; sem
   // feature nova nesta mudanca (so a consolidacao do compartilhamento do quiz,
   // que remove codigo).
-  javascriptRaw: 1587,
-  javascriptRawWorstCase: 1593,
   // Recalibrado em 17/12/2026 de 272/50, 1430/1442 e 434/438 para 275/50,
   // 1441/1455 e 434/438 KiB: a Z-220 (bloco "quem atende voce" na pagina de
   // contato) somou o componente WhoAnswers e o modulo src/lib/atendimento.ts
@@ -264,8 +262,15 @@ const BUDGET_LIMITS = {
   // somaram `Techniques`, `LeadTime` e as duas libs; medido nesta branch
   // 468,1 KiB no perfil normal. Mantem ~2,9 e ~6,9 KiB de folga, o criterio
   // das recalibracoes acima.
-  javascriptBrotli: 471,
-  javascriptBrotliWorstCase: 475,
+  // Recalibrado em 18/12/2026 de 1587/1593 para 1590/1596 KiB de JS raw e de
+  // 471/475 para 474/478 KiB de Brotli: a Z-162 (ferramenta interna
+  // /admin/marcar-area, `AreaMarkerPage` e `logoArea`) entra no grafo de rotas
+  // do app; medido nesta branch 1589,8 KiB raw e 473,1 KiB no perfil normal.
+  // Mantem ~0,2 e ~2,3 KiB de folga, o criterio das recalibracoes acima.
+  javascriptRaw: 1590,
+  javascriptRawWorstCase: 1596,
+  javascriptBrotli: 474,
+  javascriptBrotliWorstCase: 478,
   // Recalibrado em 14/12/2026 de 360/364 para 366/370 KiB na entrada: a Z-243
   // (marca da conta na revista) somou o contexto da marca em src/context, que
   // vive no bundle de entrada porque a gaveta de orcamento o consulta. O

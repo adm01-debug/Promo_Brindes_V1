@@ -116,7 +116,7 @@ function MarkerContent() {
       <h1>Marcar a area do logo</h1>
       <p>Busque o SKU, arraste sobre a foto para desenhar o retangulo e copie o JSON para a ficha em <code>content/produtos/&lt;SKU&gt;.json</code>. A ficha entra por PR; nada e gravado aqui.</p>
 
-      <form className="area-marker__search" onSubmit={buscar} role="search">
+      <form className="area-marker__search" onSubmit={(event) => void buscar(event)} role="search">
         <label htmlFor="area-sku">SKU do produto</label>
         <div>
           <input id="area-sku" value={sku} onChange={(event) => setSku(event.target.value)} placeholder="03006" inputMode="text" />
@@ -163,7 +163,7 @@ function MarkerContent() {
           <details className="area-marker__json">
             <summary>JSON para a ficha</summary>
             <pre>{json}</pre>
-            <button type="button" className="button button--compact" onClick={copiar}>
+            <button type="button" className="button button--compact" onClick={() => void copiar()}>
               <Copy size={16} aria-hidden="true" /> {copiado ? 'Copiado' : 'Copiar JSON'}
             </button>
           </details>
