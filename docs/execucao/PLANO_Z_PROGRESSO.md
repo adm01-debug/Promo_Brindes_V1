@@ -173,7 +173,7 @@ Formato: `Z-NNN | estado | PR | SHA | evidência`. Estado inicial de todas as
 | Z-146 | Camada "tamanho na mão" | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
 | Z-147 | Camada "textura" | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
 | Z-148 | Técnicas por produto: view no BD Gold criada pelo agente (ZD-09 autorizada) | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
-| Z-149 | Camada "técnica lado a lado" | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-149 | Camada "técnica lado a lado" | entregue | — | — | cartoes lado a lado em `src/components/product/Techniques.tsx`, dados em `src/lib/techniques.ts`, na pagina em `src/pages/ProductPage.tsx:336`; tipo e schema aceitam `nomeAmigavel`/`servePara`/`prazoDias`/`jargao`; tecnicas reais nos SKUs 03006, 08004 e 13404 |
 | Z-150 | Fotos de amostra por técnica | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
 | Z-151 | Camada "vida do brinde": rascunho com o pipeline do V4 | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
 | Z-152 | Camada "vida do brinde" na página | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
