@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { clearQuoteDraft, EMPTY_QUOTE_CONTACT, loadQuoteDraft, saveQuoteDraft } from './quoteDraft';
+import { PHONE_MAX_CHARS } from '../../shared/contactRules';
 import { EMPTY_QUOTE_BRIEFING } from './quoteBriefing';
 
 const contact = {
@@ -82,5 +83,10 @@ describe('rascunho do briefing', () => {
   it('N-152: rascunho só com anexo continua válido', () => {
     expect(saveQuoteDraft({ contact: EMPTY_QUOTE_CONTACT, briefing: EMPTY_QUOTE_BRIEFING, assetIds: ['a1'] })).toBe(true);
     expect(loadQuoteDraft().assetIds).toEqual(['a1']);
+  });
+
+  it('E-166: corta o telefone no teto da regra compartilhada, não num número copiado', () => {
+    saveQuoteDraft({ contact: { ...contact, phone: '1'.repeat(PHONE_MAX_CHARS + 6) }, briefing: EMPTY_QUOTE_BRIEFING });
+    expect(loadQuoteDraft().contact.phone).toHaveLength(PHONE_MAX_CHARS);
   });
 });
