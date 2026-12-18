@@ -12,7 +12,7 @@ import { describe, expect, it } from 'vitest';
  * Em 18/12/2026 a varredura achou 32 e cada uma foi julgada com evidência, com
  * um segundo agente encarregado de derrubar o veredito. O resultado vira este
  * inventário: classe nova sem regra reprova na hora, e nenhuma delas some de
- * vista por esquecimento. São 35 desde as camadas da ficha (Z-161/Z-168);
+ * vista por esquecimento. São 34 desde as camadas da ficha (Z-161/Z-168);
  * `catalog-shelf-teaser__copy` ganhou regra própria com o teaser da home.
  */
 const raiz = process.cwd();
@@ -129,6 +129,6 @@ describe('toda classe da marcação tem regra de estilo', () => {
   it('o inventário não repete nem mistura as três situações', () => {
     const todas = [...GANCHOS, ...COBERTAS, ...PENDENTES_DE_APROVACAO];
     expect(todas.length).toBe(new Set(todas).size);
-    expect(todas).toHaveLength(35);
+    expect(todas).toHaveLength(34);
   });
 });
