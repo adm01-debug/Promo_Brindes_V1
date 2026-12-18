@@ -3,5 +3,21 @@
   "atualizadoEm": "2026-12-17",
   "vidaDoBrinde": {
     "umMes": "Caixa de som TWS fica na mesa ou na cozinha e toca sempre que ha alguem em casa."
-  }
+  },
+  "tecnicas": [
+    {
+      "id": "uv",
+      "servePara": "Cor viva e cheia em fundo escuro",
+      "prazoDias": 6,
+      "jargao": "Impressao UV cura a tinta com luz ultravioleta, sem precisar esquentar a peca.",
+      "serveParaLogoPequeno": true
+    },
+    {
+      "id": "laser",
+      "servePara": "Desenho permanente no metal ou plastico rigido",
+      "prazoDias": 5,
+      "jargao": "Gravação a laser queima a camada superficial e deixa o desenho definitivo.",
+      "serveParaLogoPequeno": true
+    }
+  ]
 }
