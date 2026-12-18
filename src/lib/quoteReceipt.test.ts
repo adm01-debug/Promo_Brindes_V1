@@ -26,6 +26,20 @@ describe('recibo do envio do briefing (N-014)', () => {
     expect(loadQuoteReceipt()).toMatchObject({ protocol: 'PRM-123', itemCount: 3, hasCampaign: true });
   });
 
+  it('valida os ids do anexo, que viram argumento de RPC na nova tentativa (NV-099)', () => {
+    const parsed = parseQuoteReceipt({ ...receipt, assets: { status: 'pending', count: 2, ids: ['a1', 'b2'] } });
+    expect(parsed?.assets?.ids).toEqual(['a1', 'b2']);
+  });
+
+  it('descarta id que não é texto, vazio ou longo demais, e limita a dez', () => {
+    const sujo = ['ok', '', '   ', 7, null, { id: 'x' }, 'z'.repeat(65)];
+    expect(parseQuoteReceipt({ ...receipt, assets: { status: 'pending', count: 2, ids: sujo } })?.assets?.ids).toEqual(['ok']);
+    const muitos = Array.from({ length: 14 }, (_, i) => `id-${i}`);
+    expect(parseQuoteReceipt({ ...receipt, assets: { status: 'pending', count: 14, ids: muitos } })?.assets?.ids).toHaveLength(10);
+    expect(parseQuoteReceipt({ ...receipt, assets: { status: 'pending', count: 1, ids: 'nao-e-lista' } })?.assets?.ids).toBeUndefined();
+    expect(parseQuoteReceipt({ ...receipt, assets: { status: 'pending', count: 1, ids: [] } })?.assets?.ids).toBeUndefined();
+  });
+
   it('recusa recibo sem protocolo, com campo inválido ou que já venceu', () => {
     expect(parseQuoteReceipt({ createdAt: receipt.createdAt })).toBeNull();
     expect(parseQuoteReceipt({ protocol: 'X', createdAt: 'não é data' })).toBeNull();
