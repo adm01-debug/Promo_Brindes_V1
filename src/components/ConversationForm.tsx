@@ -204,7 +204,7 @@ export function ConversationForm() {
             <span>Li o <Link to="/privacidade" target="_blank" rel="noreferrer">aviso de privacidade</Link> e autorizo o contato da Promo Brindes. *</span>
           </label>
           {errors.privacyAccepted && <span id="conversation-privacy-error" className="conversation-field__error conversation-consent__error">{errors.privacyAccepted}</span>}
-          {submitError && <div className="conversation-form__message is-error" role="alert"><span>{submitError}</span>{!/whatsapp|telefone/i.test(submitError) && <> <a href={buildDefaultWhatsAppHref()} target="_blank" rel="noopener noreferrer">Se preferir, fale com a gente pelo WhatsApp</a>.</>}</div>}
+          {submitError && <div className="conversation-form__message is-error" role="alert"><span>{submitError}</span><span className="conversation-form__recovery">O que você escreveu continua salvo neste navegador. Tente de novo quando quiser.</span>{!/whatsapp|telefone/i.test(submitError) && <> <a href={buildDefaultWhatsAppHref()} target="_blank" rel="noopener noreferrer">Se preferir, fale com a gente pelo WhatsApp</a>.</>}</div>}
           {success && <div className="conversation-form__message" role="status"><CheckCircle2 size={18} /> {success}</div>}
           <button type="button" className="text-button conversation-form__discard" disabled={sending} onClick={discardDraft}>Apagar rascunho</button>
           {discardedLead && (
