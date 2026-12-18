@@ -1,4 +1,4 @@
-import { decodeApprovalToken } from '../../shared/approvalToken';
+import { decodeApprovalToken, signApprovalToken } from '../../shared/approvalToken';
 import { describe, expect, it, vi } from 'vitest';
 import {
   approvalIssuedLabel,
@@ -74,4 +74,14 @@ describe('Z-206 approval', () => {
     expect(approvalReason('Fica na mesa.\nVeja https://x.test e mais')).toBe('Fica na mesa. Veja e mais');
     expect(approvalReason(undefined)).toBe('');
   });
+  it('Z-207: preserva a ideia de 140 caracteres assinada na capa', async () => {
+    const idea = 'Ideia '.repeat(23).trim();
+    expect(idea.length).toBeLessThanOrEqual(140);
+    const token = await signApprovalToken({ n: 'Campanha', s: idea, v: 1 }, 'segredo-de-teste');
+    expect(token).toContain('.');
+    const decoded = decodeApprovalToken(token);
+    expect(decoded?.s).toBe(idea);
+    expect(decoded?.n).toBe('Campanha');
+  });
+
 });

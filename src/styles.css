@@ -948,7 +948,8 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
    empurrava o botao de abrir a revista para fora da tela em viewport baixo. */
 .quote-drawer__magazine { display: grid; gap: 8px; min-height: 0; max-height: 44%; overflow-y: auto; overscroll-behavior: contain; padding: 10px 24px 4px; border-bottom: 1px solid var(--line); }
 
-.quote-drawer__items { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 6px 24px; }
+.quote-drawer__body { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; overscroll-behavior: contain; }
+.quote-drawer__items { flex: 0 0 auto; padding: 6px 24px; }
 
 .drawer-item { display: grid; grid-template-columns: 82px minmax(0, 1fr) 42px; gap: 13px; align-items: start; padding-block: 18px; border-bottom: 1px solid var(--line); }
 

@@ -2,8 +2,7 @@ import type { ApiRequest, ApiResponse } from './_lib/apiTypes.js';
 import { errorClass, logServerError } from './_lib/observability.js';
 import { allowedSiteOrigins } from './_lib/siteOrigin.js';
 import { campaignShareSecret } from './_lib/campaignShareSecret.js';
-import { signCampaignToken } from '../shared/campaignToken.js';
-import { approvalTokenPayload } from '../shared/approvalToken.js';
+import { signApprovalToken } from '../shared/approvalToken.js';
 
 /**
  * Z-206: assina a capa da página de aprovação (`/aprovar/:token?c=...`).
@@ -56,10 +55,10 @@ export default async function handler(request: ApiRequest, response: ApiResponse
       });
       return;
     }
-    const payload = approvalTokenPayload(JSON.parse(serialized));
-    const token = payload
-      ? await signCampaignToken({ ...payload, t: Math.floor(Date.now() / 1000) }, campaignShareSecret())
-      : null;
+    const token = await signApprovalToken(
+      { ...(JSON.parse(serialized) as Record<string, unknown>), t: Math.floor(Date.now() / 1000) },
+      campaignShareSecret(),
+    );
     if (!token) {
       response.status(400).json({ error: 'invalid_approval', message: 'A capa precisa do nome da campanha.' });
       return;

@@ -121,4 +121,13 @@ describe('token da campanha compartilhada (Z-093)', () => {
     expect(campaignTokenText('O melhor do Brasil em brindes')).toBe('');
     expect(campaignTokenText('Kit de boas-vindas')).toBe('Kit de boas-vindas');
   });
+  it('Z-207: a capa da campanha aceita ideia de ate 140 caracteres', async () => {
+    const idea = 'i'.repeat(140);
+    const token = await signCampaignToken({ n: 'Campanha', s: idea }, SECRET);
+    expect(token).not.toBeNull();
+    const body = token!.split('.')[0]!.replace(/-/g, '+').replace(/_/g, '/');
+    const decoded = JSON.parse(atob(body)) as { s?: string };
+    expect(decoded.s).toBe(idea);
+  });
+
 });

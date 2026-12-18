@@ -42,6 +42,8 @@ function hexColor(value: unknown): string {
 export const CAMPAIGN_TOKEN_MAX_SKUS = 3;
 export const CAMPAIGN_TOKEN_MAX_LABELS = 4;
 export const CAMPAIGN_TOKEN_MAX_TEXT = 120;
+/** Z-207: a ideia da campanha em uma frase acompanha a capa com ate 140 caracteres. */
+export const CAMPAIGN_TOKEN_MAX_IDEA = 140;
 /** O motivo cabe numa linha da capa: acima disso nao e etiqueta, e texto. */
 export const CAMPAIGN_TOKEN_MAX_MOTIVE = 60;
 /** O link vale 30 dias: uma campanha planejada em um mes ainda abre no outro. */
@@ -116,7 +118,7 @@ function sanitizePayload(input: unknown): CampaignTokenPayload | null {
   const labels = Array.isArray(raw.r)
     ? raw.r.map((label) => campaignTokenText(label, 40)).filter(Boolean).slice(0, CAMPAIGN_TOKEN_MAX_LABELS)
     : [];
-  const style = campaignTokenText(raw.s);
+  const style = campaignTokenText(raw.s, CAMPAIGN_TOKEN_MAX_IDEA);
   const skus = Array.isArray(raw.k)
     ? raw.k
       .filter((sku): sku is string => typeof sku === 'string')
@@ -155,15 +157,21 @@ function sanitizePayload(input: unknown): CampaignTokenPayload | null {
   };
 }
 
-function bodyOf(payload: CampaignTokenPayload): string {
+function bodyOf(payload: unknown): string {
   return base64UrlEncode(new TextEncoder().encode(JSON.stringify(payload)));
+}
+
+/** Assina um payload ja normalizado pelo contrato de quem o criou (Z-207). */
+export async function signTokenPayload(payload: unknown, secret: string): Promise<string | null> {
+  if (!payload || typeof payload !== 'object' || !secret) return null;
+  const body = bodyOf(payload);
+  return `${body}.${base64UrlEncode(await hmac(secret, body))}`;
 }
 
 export async function signCampaignToken(input: unknown, secret: string): Promise<string | null> {
   const payload = sanitizePayload(input);
   if (!payload || !secret) return null;
-  const body = bodyOf(payload);
-  return `${body}.${base64UrlEncode(await hmac(secret, body))}`;
+  return signTokenPayload(payload, secret);
 }
 
 export interface VerifyCampaignTokenOptions {

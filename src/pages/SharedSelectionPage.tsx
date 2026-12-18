@@ -13,6 +13,7 @@ import type { QuoteItem } from '../types';
 import { replaceBrokenProductImage } from '../lib/images';
 import { mergeSelectionItems } from '../lib/handoffLink';
 import { decodeCampaignToken } from '../../shared/campaignToken';
+import { approvalUrl } from '../lib/approval';
 import { readMagazineModel } from '../lib/magazineModelPreference';
 import { backdropDismissProps, restoreFocus } from '../lib/overlayDismiss';
 import { useDialogLayer } from '../lib/dialogLayer';
@@ -41,8 +42,9 @@ export default function SharedSelectionPage() {
   const legacyPayload = useMemo(() => decodeSharedSelection(rawToken), [rawToken]);
   const persistentToken = persistentSharedSelectionsEnabled && isPersistentSharedSelectionToken(rawToken) ? rawToken : null;
   const selectionKey = rawToken || '';
-  // Z-206: a mesma selecao vira pedido de aprovacao; a capa entra depois, na pagina.
-  const approvalLink = `/aprovar/${rawToken}`;
+  // Z-206/Z-207: a mesma selecao vira pedido de aprovacao levando a capa assinada junto.
+  const coverToken = params.get('c');
+  const approvalLink = approvalUrl(rawToken || '', coverToken);
   const [payload, setPayload] = useState(legacyPayload);
   const [contentKey, setContentKey] = useState(selectionKey);
   const [itemsKey, setItemsKey] = useState(legacyPayload.length ? '' : selectionKey);
@@ -61,7 +63,7 @@ export default function SharedSelectionPage() {
   const [snapshotAt, setSnapshotAt] = useState<string | null>(null);
   const [duplicateConfirmationOpen, setDuplicateConfirmationOpen] = useState(false);
   // Z-098: capa assinada (`?c=`) que veio junto com o link de retorno.
-  const cover = useMemo(() => decodeCampaignToken(params.get('c')), [params]);
+  const cover = useMemo(() => decodeCampaignToken(coverToken), [coverToken]);
   const [mergeStatus, setMergeStatus] = useState('');
   const duplicateDialogRef = useRef<HTMLElement>(null);
   const duplicateCancelRef = useRef<HTMLButtonElement>(null);
@@ -186,6 +188,9 @@ export default function SharedSelectionPage() {
   function applyDuplicate() {
     if (visibleLoading || visibleError || !visibleItems.length || requiresSelectionReview) return;
     cart.replaceSelection(visibleItems);
+    // Z-207: quem duplica herda o nome e a ideia da campanha que veio na capa.
+    if (cover?.n && cover.n !== 'Selecao de brindes') cart.setSelectionTitle(cover.n);
+    if (cover?.s) cart.setSelectionIdea(cover.s);
     setDuplicateConfirmationOpen(false);
     cart.setDrawerOpen(true, 'auto');
   }

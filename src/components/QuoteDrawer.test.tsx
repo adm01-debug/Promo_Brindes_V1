@@ -292,4 +292,34 @@ describe('QuoteDrawer', () => {
     expect(nomes()).toEqual(['Caneca', 'Mochila']);
     expect(screen.getByRole('button', { name: 'Mover Caneca para cima' })).toBeDisabled();
   });
+  it('Z-207: grava a ideia da campanha e leva nome e ideia na capa do link compartilhado', async () => {
+    const fetchMock = vi.fn(async (_input: RequestInfo | URL, init?: RequestInit) => {
+      expect(JSON.parse(String(init?.body || '{}'))).toMatchObject({ n: 'Boas-vindas', s: 'Algo util no primeiro dia' });
+      return { ok: true, json: async () => ({ token: `tok-${'capa'}` }) } as Response;
+    });
+    const writeText = vi.fn(async () => undefined);
+    vi.stubGlobal('fetch', fetchMock);
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      items: [{
+        key: '11111111-1111-4111-8111-111111111111::sem-cor',
+        productId: '11111111-1111-4111-8111-111111111111', slug: 'mochila', name: 'Mochila', sku: 'MO-42',
+        imageUrl: '/images/product-placeholder.svg', minQuantity: 50, quantity: 100,
+      }],
+      selectionTitle: 'Boas-vindas',
+    }));
+    render(<MemoryRouter><QuoteCartProvider><DrawerHarness /></QuoteCartProvider></MemoryRouter>);
+
+    const ideaInput = screen.getByPlaceholderText(/Algo .til no primeiro dia/);
+    fireEvent.change(ideaInput, { target: { value: 'Algo util no primeiro dia' } });
+    expect(JSON.parse(window.localStorage.getItem(STORAGE_KEY) || '{}').selectionIdea).toBe('Algo util no primeiro dia');
+
+    fireEvent.click(screen.getByRole('button', { name: /^Compartilhar$/ }));
+    await waitFor(() => expect(writeText).toHaveBeenCalled());
+    const copied = String((writeText.mock.calls[0] as unknown[] | undefined)?.[0] ?? '');
+    expect(copied).toContain('c=');
+    expect(fetchMock).toHaveBeenCalledWith('/api/campaign-token', expect.objectContaining({ method: 'POST' }));
+    vi.unstubAllGlobals();
+  });
+
 });
