@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-18 04:16 UTC · HEAD em `ecab8d0e` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-18 04:16 UTC · HEAD em `e97dbf55` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -532,8 +532,8 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-176` | Link compartilhado do kit mostra a abertura | `api/_lib/schemas/pages.ts:39`<br>`api/_lib/sharedSelections.ts:264`<br>`api/site-page.ts:298` |
 | `Z-177` | Kit por uma frase: função `api/kit-ai.ts` | `api/_lib/kitCatalog.ts:2`<br>`api/_lib/kitPrompt.ts:2`<br>`api/_lib/kitPrompt.ts:6` |
 | `Z-178` | Identidade do kit (nome, cor, ícone) | `api/_lib/kitPrompt.ts:2`<br>`api/kit-ai.ts:2`<br>`api/kit-ai.ts:13` |
-| `Z-179` | Tela "monte seu kit em uma frase" | `scripts/check-performance-budget.mjs:194`<br>`src/components/kit/KitPrompt.test.tsx:2`<br>`src/components/kit/KitPrompt.test.tsx:24` |
-| `Z-181` | Eventos do kit | `src/components/QuoteDrawer.tsx:287`<br>`src/components/kit/BoxOpening.tsx:11`<br>`src/lib/analytics.test.ts:259` |
+| `Z-179` | Tela "monte seu kit em uma frase" | `scripts/check-performance-budget.mjs:194`<br>`src/components/kit/KitPrompt.test.tsx:2`<br>`src/components/kit/KitPrompt.test.tsx:31` |
+| `Z-181` | Eventos do kit | `src/components/QuoteDrawer.tsx:287`<br>`src/components/kit/BoxOpening.tsx:11`<br>`src/components/kit/KitPrompt.test.tsx:50` |
 | `Z-182` | e2e do kit | `e2e/kit.mobile.spec.ts:4`<br>`e2e/kit.mobile.spec.ts:46`<br>`e2e/kit.mobile.spec.ts:65` |
 | `Z-183` | Verificador cobre o kit | `tests/validate-persuasion-limits.node.mjs:188` |
 | `Z-187` | Porte dos modelos de revista | `scripts/check-performance-budget.mjs:44`<br>`scripts/check-performance-budget.mjs:52`<br>`site-supabase/supabase/migrations/20261214070000_add_account_magazine_rpcs.sql:168` |
