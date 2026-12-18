@@ -4,6 +4,7 @@ import { MAGAZINE_MODEL_IDS } from '../../lib/magazineModelPreference';
 import { paginateMagazine } from '../../lib/pg4/magazine/pagination';
 import type { MagazineEdition, MagazineItem, MagazinePage } from '../../lib/pg4/magazine/types';
 import MagazineSheet from './MagazineSheet';
+import './magazine.css';
 
 interface MagazineModelPreviewProps {
   items: MagazineItem[];
