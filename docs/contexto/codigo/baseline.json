@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ea84db8d2bba042b21c9ea6416ee8980f8199b9b",
+  "commit": "f735187a2baa93e9c0891e301b939be096b334e5",
   "branch": "main",
-  "data_commit": "2026-12-18T15:55:55Z",
+  "data_commit": "2026-12-18T16:17:56Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "f735187",
+    "data": "2026-12-18",
+    "assunto": "fix(aprovacao): o cliente via texto quebrado na tela de aprovar a campanha (#741)"
+   },
+   {
+    "sha": "36fb019",
+    "data": "2026-12-18",
+    "assunto": "docs(planos): marca Z-230 entregue na #749 e regera o indice (#750)"
+   },
    {
     "sha": "ea84db8",
     "data": "2026-12-18",
@@ -121,23 +131,13 @@
     "sha": "8f77082",
     "data": "2026-12-18",
     "assunto": "docs: completar a auditoria de refs com arquivo, backup e tags (por conteúdo) (#715)"
-   },
-   {
-    "sha": "95c8cdc",
-    "data": "2026-12-18",
-    "assunto": "fix(orcamento): categoria da seleção não sobrevive ao recarregar a página (Z-109) (#713)"
-   },
-   {
-    "sha": "fff9915",
-    "data": "2026-12-18",
-    "assunto": "docs(plano-z): corrigir 41 etapas que o tracker dava como nunca iniciadas (#714)"
    }
   ],
-  "arquivos_mudados_7d": 746,
+  "arquivos_mudados_7d": 748,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 180
+    "mudancas": 181
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -172,12 +172,12 @@
     "mudancas": 48
    },
    {
-    "pasta": "e2e/smoke.spec.ts",
+    "pasta": "docs/execucao/PLANO_Z_PROGRESSO.md",
     "mudancas": 45
    },
    {
-    "pasta": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 44
+    "pasta": "e2e/smoke.spec.ts",
+    "mudancas": 45
    },
    {
     "pasta": "tests/check-performance-budget.node.mjs",
@@ -188,18 +188,18 @@
     "mudancas": 38
    },
    {
-    "pasta": "tests/api/contracts",
+    "pasta": "package.json",
     "mudancas": 31
    },
    {
-    "pasta": "package.json",
-    "mudancas": 30
+    "pasta": "tests/api/contracts",
+    "mudancas": 31
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 180
+    "mudancas": 181
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
@@ -210,12 +210,12 @@
     "mudancas": 52
    },
    {
-    "arquivo": "e2e/smoke.spec.ts",
+    "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
     "mudancas": 45
    },
    {
-    "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 44
+    "arquivo": "e2e/smoke.spec.ts",
+    "mudancas": 45
    },
    {
     "arquivo": "tests/check-performance-budget.node.mjs",
@@ -227,7 +227,7 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 30
+    "mudancas": 31
    },
    {
     "arquivo": "src/components/QuoteDrawer.tsx",
@@ -247,7 +247,7 @@
    },
    {
     "arquivo": "src/lib/analytics.ts",
-    "mudancas": 28
+    "mudancas": 27
    },
    {
     "arquivo": "src/pages/ProductPage.tsx",
@@ -318,9 +318,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1789,
-  "arquivos_codigo": 999,
-  "linhas_codigo": 138196,
+  "arquivos_total": 1791,
+  "arquivos_codigo": 1001,
+  "linhas_codigo": 138418,
   "rotas": 64,
   "rotas_http_backend": 27,
   "vistas_por_id": 0,
@@ -332,9 +332,9 @@
   "tabelas": 34,
   "migrations": 112,
   "cron_jobs": 0,
-  "testes": 565,
+  "testes": 566,
   "workflows": 22,
-  "scripts": 59,
+  "scripts": 60,
   "docs_md": 236
  },
  "por_pasta": {
@@ -838,6 +838,10 @@
    "arquivos": 1,
    "linhas": 229
   },
+  "scripts/validate-encoding.mjs": {
+   "arquivos": 1,
+   "linhas": 131
+  },
   "scripts/validate-env-example.mjs": {
    "arquivos": 1,
    "linhas": 234
@@ -1242,6 +1246,10 @@
    "arquivos": 1,
    "linhas": 217
   },
+  "tests/validate-encoding.node.mjs": {
+   "arquivos": 1,
+   "linhas": 91
+  },
   "tests/validate-env-example.node.mjs": {
    "arquivos": 1,
    "linhas": 260
@@ -1399,7 +1407,7 @@
  ],
  "qualidade": {
   "any": 4,
-  "console_log": 135,
+  "console_log": 136,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 3,

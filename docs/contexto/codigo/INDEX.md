@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ea84db8d2bba042b21c9ea6416ee8980f8199b9b` (2026-12-18T15:55:55Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f735187a2baa93e9c0891e301b939be096b334e5` (2026-12-18T16:17:56Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (885), Markdown (236), SQL (179), JavaScript (108), JSON (83), CSS (37), YAML (26), Python (8)
+- linguagens: TypeScript (885), Markdown (236), SQL (179), JavaScript (110), JSON (83), CSS (37), YAML (26), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: vercel-functions
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1789 |
-| arquivos_codigo | 999 |
-| linhas_codigo | 138196 |
+| arquivos_total | 1791 |
+| arquivos_codigo | 1001 |
+| linhas_codigo | 138418 |
 | rotas | 64 |
 | rotas_http_backend | 27 |
 | vistas_por_id | 0 |
@@ -48,9 +48,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 34 |
 | migrations | 112 |
 | cron_jobs | 0 |
-| testes | 565 |
+| testes | 566 |
 | workflows | 22 |
-| scripts | 59 |
+| scripts | 60 |
 | docs_md | 236 |
 
 ## Onde ficam as coisas
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (89), src/pages (37), src/context (3)
 - hooks: src/lib (14), src/components (3), src/context (3)
 - servicos_logica: src/lib (173), api/_lib (45), src/context (4)
-- testes: co-localizado (*.test) (274), tests/ (170), e2e/ (53)
+- testes: co-localizado (*.test) (274), tests/ (171), e2e/ (53)
 - edge_functions: n/d
 - migrations: site-supabase/supabase/migrations
 - scripts: scripts/maintenance (4), scripts/inventario (3), scripts/regras_negocio (3)
@@ -219,19 +219,19 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (180)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (181)
 - scripts/check-performance-budget.mjs (63)
 - src/styles.css (52)
+- docs/execucao/PLANO_Z_PROGRESSO.md (45)
 - e2e/smoke.spec.ts (45)
-- docs/execucao/PLANO_Z_PROGRESSO.md (44)
 - tests/check-performance-budget.node.mjs (39)
 - src/pages/QuotePage.tsx (38)
-- package.json (30)
+- package.json (31)
 - src/components/QuoteDrawer.tsx (30)
 - docs/DATABASE_DICTIONARY.md (29)
 - docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (28)
 - docs/inventario-afirmacoes/afirmacoes.json (28)
-- src/lib/analytics.ts (28)
+- src/lib/analytics.ts (27)
 - src/pages/ProductPage.tsx (25)
 - docs/inventario-afirmacoes/INVENTARIO.md (24)
 
@@ -286,6 +286,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `db:site:error-catalog:check`: `node scripts/validate-error-catalog.mjs`
 - `test:error-catalog`: `node --test tests/validate-error-catalog.node.mjs`
 - `env:example:check`: `node scripts/validate-env-example.mjs`
+- `encoding:check`: `node scripts/validate-encoding.mjs`
 - `test:env-example`: `node --test tests/validate-env-example.node.mjs`
 - `test:site-api-jwt`: `node --test tests/generate-site-api-jwt.node.mjs`
 - `test:timing-safe-secrets`: `node --test tests/timing-safe-secret-comparisons.node.mjs`
@@ -400,7 +401,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/AUDITORIA_REFS_AUTOSAVE_20261118.md` — Auditoria do namespace `refs/autosave/*` — 18/11/2026 (90 linhas)
 - `docs/AUDITORIA_REFS_REMOTAS_20261217.md` — Auditoria de refs remotas — 17/12/2026 (329 linhas)
 - `docs/AUDIT_REPORT_20260908.md` — Auditoria técnica consolidada — 08–09/09/2026 (75 linhas)
-- `docs/AUTOMACAO_LOCAL.md` — Automação local — Promo_Brindes_V1 (148 linhas)
+- `docs/AUTOMACAO_LOCAL.md` — Automação local — Promo_Brindes_V1 (149 linhas)
 - `docs/CONTRATOS_API.md` — Contratos da API do site — versões e envelope de erro (99 linhas)
 - `docs/CUSTOMER_PORTAL_IMPLEMENTATION_20260909.md` — Área do Cliente — implementação e critérios de aceite (92 linhas)
 - `docs/DATABASE_DICTIONARY.md` — Dicionário de dados — site_private (Etapa 35) (616 linhas)
@@ -481,6 +482,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-18 `f735187` fix(aprovacao): o cliente via texto quebrado na tela de aprovar a campanha (#741)
+- 2026-12-18 `36fb019` docs(planos): marca Z-230 entregue na #749 e regera o indice (#750)
 - 2026-12-18 `ea84db8` test(e2e): aprovacao e conversa no celular (Z-230) e quantidade e verba no quiz (Z-087) (#749)
 - 2026-12-18 `4a62edd` feat(analytics): eventos de aprovacao e conversa com origem (Z-229) (#747)
 - 2026-12-18 `d959bae` test(e2e): axe na aprovacao, no contato e nas datas comemorativas (Z-231) (#748)
@@ -494,8 +497,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-18 `cd61716` fix(config): duas variáveis lidas pelo site ficavam fora do .env.example (#735)
 - 2026-12-18 `548e76f` fix(css): quatro blocos de estilo nao chegavam na tela que os usa (#729)
 - 2026-12-18 `b6cb34d` fix(home): devolve o estilo do teaser de catálogos, perdido há 13 dias (#728)
-- 2026-12-18 `11dce08` chore(estilo): inventário das 32 classes de marcação sem regra, com guarda (#727)
-- 2026-12-18 `60d4e70` chore(estilo): remover as cinco regras de estilo sem elemento e travar a volta delas (#725)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

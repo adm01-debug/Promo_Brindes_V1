@@ -6,7 +6,7 @@
    "TypeScript (885)",
    "Markdown (236)",
    "SQL (179)",
-   "JavaScript (108)",
+   "JavaScript (110)",
    "JSON (83)",
    "CSS (37)",
    "YAML (26)",
@@ -92,6 +92,7 @@
    "db:site:test": "SUPABASE_WORKDIR=site-supabase supabase test db",
    "db:site:types": "SUPABASE_WORKDIR=site-supabase supabase gen types typescript --local --schema public,site_private > shared/site-database.types.ts",
    "dev": "vite",
+   "encoding:check": "node scripts/validate-encoding.mjs",
    "env:example:check": "node scripts/validate-env-example.mjs",
    "google:rating": "node scripts/google-rating.mjs",
    "graph:benchmark": "node scripts/graphify.mjs benchmark",
@@ -966,7 +967,7 @@
   {
    "arquivo": "docs/AUTOMACAO_LOCAL.md",
    "titulo": "Automação local — Promo_Brindes_V1",
-   "linhas": 148
+   "linhas": 149
   },
   {
    "arquivo": "docs/CONTRATOS_API.md",

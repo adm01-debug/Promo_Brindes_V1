@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "ea84db8d2bba042b21c9ea6416ee8980f8199b9b",
+  "sha": "f735187a2baa93e9c0891e301b939be096b334e5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-18 15:56 UTC",
-  "files_total": 1601,
-  "code_files": 1180,
-  "code_lines": 168531,
+  "generated_at": "2026-12-18 16:18 UTC",
+  "files_total": 1603,
+  "code_files": 1182,
+  "code_lines": 168753,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "9f5571e58682cc94",
+ "facts_hash": "874c613d88123d26",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -85,6 +85,7 @@
    "db:site:error-catalog:check": "node scripts/validate-error-catalog.mjs",
    "test:error-catalog": "node --test tests/validate-error-catalog.node.mjs",
    "env:example:check": "node scripts/validate-env-example.mjs",
+   "encoding:check": "node scripts/validate-encoding.mjs",
    "test:env-example": "node --test tests/validate-env-example.node.mjs",
    "test:site-api-jwt": "node --test tests/generate-site-api-jwt.node.mjs",
    "test:timing-safe-secrets": "node --test tests/timing-safe-secret-comparisons.node.mjs",
@@ -374,7 +375,7 @@
    ".ts": 612,
    ".tsx": 273,
    ".sql": 179,
-   ".mjs": 107,
+   ".mjs": 109,
    ".py": 8,
    ".js": 1
   },
@@ -13229,8 +13230,8 @@
   },
   {
    "module": "scripts",
-   "files": 65,
-   "lines": 27014,
+   "files": 66,
+   "lines": 27145,
    "tables": [
     "a",
     "contacts",
@@ -13274,6 +13275,7 @@
     "validate-analytics-contract.mjs: declaredEvents, emittedEvents, auditContract, readAnalyticsBaseline",
     "validate-closure-ledger.mjs: parseCsv, validateLedger",
     "validate-commercial-claims.mjs: INVENTORY_PATH, listCodeFiles, validateClaims, findLineDrift, fixLineDrift, readInventoryFromDisk",
+    "validate-encoding.mjs: findMojibake, scanTree",
     "validate-env-example.mjs: extractEnvNames, extractViteConfigEnv, findUndocumentedConfigEnvVars, findUndocumentedWorkflowSecrets, findUndocumentedEnvVars",
     "validate-error-catalog.mjs: extractErrorMessagesFromSql, findUndocumentedErrorMessages",
     "validate-migration-names.mjs: MIGRATION_DIRS, isValidCalendarTimestamp, validateMigrationFileNames, validateMigrationDirsOnDisk, validateMigrationDirsNotEmpty, validateNoTopLevelSupabaseMigrationsDir",
@@ -13289,8 +13291,7 @@
     "mudou-conteudo.mjs: PADRAO, semCarimbos, mudou",
     "lib.mjs: MaintenanceError, fail, digest, exists, safeEnv, stopChildren",
     "run.mjs: parseArgs, networkPrefix, allowedSourceFiles, prettierCandidates, main",
-    "weekly.mjs: METRICS_DIR, API_BASE, BLOCK_START, BLOCK_END, FUNNEL_STEPS, isoWeekBounds",
-    "generate.py: is_app_code, is_rule_source, log, read_text, redact, rel"
+    "weekly.mjs: METRICS_DIR, API_BASE, BLOCK_START, BLOCK_END, FUNNEL_STEPS, isoWeekBounds"
    ],
    "docs": [
     "automation.mjs: !/usr/bin/env node",
@@ -13375,6 +13376,7 @@
     "scripts/validate-analytics-contract.mjs",
     "scripts/validate-closure-ledger.mjs",
     "scripts/validate-commercial-claims.mjs",
+    "scripts/validate-encoding.mjs",
     "scripts/validate-env-example.mjs",
     "scripts/validate-error-catalog.mjs",
     "scripts/validate-migration-names.mjs",
@@ -13450,7 +13452,7 @@
     "supplierText.ts: cleanSupplierText"
    ],
    "docs": [
-    "approvalToken.ts: Z-206: a capa da página de aprovação, assinada no mesmo molde do token da campanha (Z-093) e com o mesmo segredo. O token da seleção continua sendo o que abre os itens â€” esta capa é complemento, como o `?c=` de `withCoverToken`. Nome, ideia e autor são escritos por quem montou a campanha, então o …",
+    "approvalToken.ts: Z-206: a capa da página de aprovação, assinada no mesmo molde do token da campanha (Z-093) e com o mesmo segredo. O token da seleção continua sendo o que abre os itens — esta capa é complemento, como o `?c=` de `withCoverToken`. Nome, ideia e autor são escritos por quem montou a campanha, então o co …",
     "campaignCard.ts: Z-243: cartao social da campanha desenhado com as cores do kit de marca. A capa estatica (`/images/og/campanha-capa.png`, Z-092) continua sendo o padrao do site. Quando o link da campanha chega com marca (`m`) e cor (`c`), `api/og-card.ts` devolve este SVG no lugar — mesma medida 1200x630, sem image …",
     "campaignToken.ts: Z-093: o resultado da campanha viaja num token assinado, sem banco. Quem assina e o servidor (`api/campaign-token.ts`); o navegador so envia o JSON e recebe o token. Saem do mesmo par: `signCampaignToken` e `verifyCampaignToken` usam a mesma Web Crypto nos dois lados (Node 20 e navegador), sem `node …",
     "catalogAccess.ts: E-169: a chave, o recurso e a origem do catálogo público tinham três ordens de precedência — a validação de orçamento lia `CATALOG_SUPABASE_PUBLISHABLE_KEY` primeiro, o sitemap e a página de produto liam só `VITE_SUPABASE_PUBLISHABLE_KEY`, e o cliente repetia a mesma regra no bundle. Resultado: um a …",
@@ -14165,8 +14167,8 @@
   },
   {
    "module": "tests",
-   "files": 170,
-   "lines": 23944,
+   "files": 171,
+   "lines": 24035,
    "tables": [
     "constructor",
     "quote_requests",
@@ -14251,6 +14253,7 @@
     "tests/validate-agent-instructions.node.mjs",
     "tests/validate-analytics-contract.node.mjs",
     "tests/validate-commercial-claims.node.mjs",
+    "tests/validate-encoding.node.mjs",
     "tests/validate-env-example.node.mjs",
     "tests/validate-error-catalog.node.mjs",
     "tests/validate-migration-names.node.mjs",
@@ -14292,8 +14295,7 @@
     "tests/api/page-shell-preload.test.ts",
     "tests/api/present-page.test.ts",
     "tests/api/privacy-notice-version.test.ts",
-    "tests/api/product-content-metadata.test.ts",
-    "tests/api/product-content.test.ts"
+    "tests/api/product-content-metadata.test.ts"
    ]
   }
  ],
@@ -17079,6 +17081,10 @@
    {
     "file": "scripts/validate-commercial-claims.mjs",
     "msg": "inventario de afirmacoes nao encontrado: ${INVENTORY_PATH}"
+   },
+   {
+    "file": "scripts/validate-encoding.mjs",
+    "msg": "Nenhum arquivo de código encontrado em ${[...raizes, ...arquivosSoltos].join("
    },
    {
     "file": "scripts/validate-env-example.mjs",
@@ -32019,15 +32025,15 @@
    },
    {
     "file": "src/components/ApprovalPresentation.test.tsx",
-    "name": "abre na capa com o resumo, sem preÃ§o"
+    "name": "abre na capa com o resumo, sem preço"
    },
    {
     "file": "src/components/ApprovalPresentation.test.tsx",
-    "name": "passa um item por slide com seta do teclado e mostra o porquÃª"
+    "name": "passa um item por slide com seta do teclado e mostra o porquê"
    },
    {
     "file": "src/components/ApprovalPresentation.test.tsx",
-    "name": "volta e para no Ãºltimo item"
+    "name": "volta e para no último item"
    },
    {
     "file": "src/components/ApprovalPresentation.test.tsx",
@@ -32035,7 +32041,7 @@
    },
    {
     "file": "src/components/ApprovalPresentation.test.tsx",
-    "name": "sai com Esc e com o botÃ£o de fechar"
+    "name": "sai com Esc e com o botão de fechar"
    },
    {
     "file": "src/components/ApprovalPresentation.test.tsx",
@@ -36719,7 +36725,7 @@
    },
    {
     "file": "src/lib/magazinePages.test.ts",
-    "name": "capricha a revista com um Ãºnico item"
+    "name": "capricha a revista com um único item"
    },
    {
     "file": "src/lib/magazinePages.test.ts",
@@ -36739,7 +36745,7 @@
    },
    {
     "file": "src/lib/magazinePages.test.ts",
-    "name": "no modelo de grade cada categoria abre uma seÃ§Ã£o prÃ³pria"
+    "name": "no modelo de grade cada categoria abre uma seção própria"
    },
    {
     "file": "src/lib/magazinePages.test.ts",
@@ -36747,7 +36753,7 @@
    },
    {
     "file": "src/lib/magazinePages.test.ts",
-    "name": "numera as pÃ¡ginas na ordem de leitura"
+    "name": "numera as páginas na ordem de leitura"
    },
    {
     "file": "src/lib/magazinePreview.test.ts",
@@ -41752,6 +41758,50 @@
    {
     "file": "tests/validate-commercial-claims.node.mjs",
     "name": "inventario real do repositorio esta integro"
+   },
+   {
+    "file": "tests/validate-encoding.node.mjs",
+    "name": "acusa cedilha gravada como dois caracteres e diz qual era o certo"
+   },
+   {
+    "file": "tests/validate-encoding.node.mjs",
+    "name": "acusa as aspas curvas quebradas, abertura e fecho"
+   },
+   {
+    "file": "tests/validate-encoding.node.mjs",
+    "name": "acusa o ponto medial e o sinal de vezes do resumo do kit"
+   },
+   {
+    "file": "tests/validate-encoding.node.mjs",
+    "name": "acusa as reticências e o travessão"
+   },
+   {
+    "file": "tests/validate-encoding.node.mjs",
+    "name": "NÃO e SALMÃO não são texto quebrado"
+   },
+   {
+    "file": "tests/validate-encoding.node.mjs",
+    "name": "texto correto com acento, cedilha e aspas curvas passa"
+   },
+   {
+    "file": "tests/validate-encoding.node.mjs",
+    "name": "aponta a linha certa em arquivo de várias linhas"
+   },
+   {
+    "file": "tests/validate-encoding.node.mjs",
+    "name": "varredura devolve arquivo, linha e sugestão"
+   },
+   {
+    "file": "tests/validate-encoding.node.mjs",
+    "name": "pasta sem arquivo de código falha em vez de aprovar silenciosamente"
+   },
+   {
+    "file": "tests/validate-encoding.node.mjs",
+    "name": "CLI: código 0 no repositório atual"
+   },
+   {
+    "file": "tests/validate-encoding.node.mjs",
+    "name": "CLI: arquivo quebrado sai com código 1 e cita arquivo, linha e correção"
    },
    {
     "file": "tests/validate-env-example.node.mjs",
@@ -59980,6 +60030,28 @@
     }
    ]
   },
+  "scripts/validate-encoding.mjs": {
+   "path": "scripts/validate-encoding.mjs",
+   "lines": 131,
+   "exports": [
+    "function findMojibake",
+    "function scanTree"
+   ],
+   "errors": [
+    "Nenhum arquivo de código encontrado em ${[...raizes, ...arquivosSoltos].join("
+   ],
+   "rule_comments": [
+    "Falha quando nenhum arquivo é encontrado: pasta errada não pode passar por"
+   ],
+   "doc": "!/usr/bin/env node",
+   "calc_fns": [
+    {
+     "name": "scanTree",
+     "params": "raizes, arquivosSoltos = [], listFiles = listarArquivos, readFile = (caminho",
+     "body": "fs.readFileSync(caminho, 'utf8'), exists = fs.existsSync) {"
+    }
+   ]
+  },
   "scripts/validate-env-example.mjs": {
    "path": "scripts/validate-env-example.mjs",
    "lines": 234,
@@ -61572,7 +61644,7 @@
     "function decodeApprovalToken",
     "function signApprovalToken"
    ],
-   "doc": "Z-206: a capa da página de aprovação, assinada no mesmo molde do token da campanha (Z-093) e com o mesmo segredo. O token da seleção continua sendo o que abre os itens â€” esta capa é complemento, como o `?c=` de `withCoverToken`. Nome, ideia e autor são escritos por quem montou a campanha, então o …"
+   "doc": "Z-206: a capa da página de aprovação, assinada no mesmo molde do token da campanha (Z-093) e com o mesmo segredo. O token da seleção continua sendo o que abre os itens — esta capa é complemento, como o `?c=` de `withCoverToken`. Nome, ideia e autor são escritos por quem montou a campanha, então o co …"
   },
   "shared/businessHours.test.ts": {
    "path": "shared/businessHours.test.ts",
@@ -65753,11 +65825,11 @@
    "is_test": true,
    "tests": [
     "ApprovalPresentation (Z-208)",
-    "abre na capa com o resumo, sem preÃ§o",
-    "passa um item por slide com seta do teclado e mostra o porquÃª",
-    "volta e para no Ãºltimo item",
+    "abre na capa com o resumo, sem preço",
+    "passa um item por slide com seta do teclado e mostra o porquê",
+    "volta e para no último item",
     "troca de slide no toque (celular espelhado na TV)",
-    "sai com Esc e com o botÃ£o de fechar",
+    "sai com Esc e com o botão de fechar",
     "mostra a grade de itens e volta direto para o escolhido"
    ]
   },
@@ -72326,14 +72398,14 @@
    "is_test": true,
    "tests": [
     "paginateMagazine (Z-187/Z-189, G07)",
-    "capricha a revista com um Ãºnico item",
+    "capricha a revista com um único item",
     "dois itens cabem numa folha do modelo editorial",
     "sete itens viram duas folhas com cinco e dois",
     "quarenta itens viram oito folhas e nunca perdem item",
     "respeita a capacidade de cada modelo",
-    "no modelo de grade cada categoria abre uma seÃ§Ã£o prÃ³pria",
+    "no modelo de grade cada categoria abre uma seção própria",
     "lista vazia ainda entrega capa e fecho",
-    "numera as pÃ¡ginas na ordem de leitura"
+    "numera as páginas na ordem de leitura"
    ]
   },
   "src/lib/magazinePreview.test.ts": {
@@ -78124,6 +78196,27 @@
     "asaas"
    ]
   },
+  "tests/validate-encoding.node.mjs": {
+   "path": "tests/validate-encoding.node.mjs",
+   "lines": 91,
+   "is_test": true,
+   "rule_comments": [
+    "Ã seguido de ASCII é português correto: a guarda não pode reprovar o site"
+   ],
+   "tests": [
+    "acusa cedilha gravada como dois caracteres e diz qual era o certo",
+    "acusa as aspas curvas quebradas, abertura e fecho",
+    "acusa o ponto medial e o sinal de vezes do resumo do kit",
+    "acusa as reticências e o travessão",
+    "NÃO e SALMÃO não são texto quebrado",
+    "texto correto com acento, cedilha e aspas curvas passa",
+    "aponta a linha certa em arquivo de várias linhas",
+    "varredura devolve arquivo, linha e sugestão",
+    "pasta sem arquivo de código falha em vez de aprovar silenciosamente",
+    "CLI: código 0 no repositório atual",
+    "CLI: arquivo quebrado sai com código 1 e cita arquivo, linha e correção"
+   ]
+  },
   "tests/validate-env-example.node.mjs": {
    "path": "tests/validate-env-example.node.mjs",
    "lines": 260,
@@ -80842,10 +80935,39 @@
   }
  },
  "git": {
-  "sha": "ea84db8d2bba042b21c9ea6416ee8980f8199b9b",
+  "sha": "f735187a2baa93e9c0891e301b939be096b334e5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "f735187",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "fix(aprovacao): o cliente via texto quebrado na tela de aprovar a campanha (#741)",
+    "files": [
+     "docs/AUTOMACAO_LOCAL.md",
+     "package.json",
+     "scripts/automation.config.json",
+     "scripts/validate-encoding.mjs",
+     "shared/approvalToken.ts",
+     "src/components/ApprovalPresentation.test.tsx",
+     "src/components/ApprovalPresentation.tsx",
+     "src/components/approval-presentation.css",
+     "src/lib/magazinePages.test.ts",
+     "src/pages/ApprovalPrintPage.tsx",
+     "tests/validate-encoding.node.mjs"
+    ]
+   },
+   {
+    "sha": "36fb019",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "docs(planos): marca Z-230 entregue na #749 e regera o indice (#750)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/execucao/PLANO_Z_PROGRESSO.md"
+    ]
+   },
    {
     "sha": "ea84db8",
     "date": "2026-12-18",
@@ -81346,36 +81468,16 @@
     "files": [
      "shared/presentToken.ts"
     ]
-   },
-   {
-    "sha": "406c44f",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix: import ESM com extensão derrubava site-page em produção (#709)",
-    "files": [
-     "scripts/verify-vercel-artifact.mjs",
-     "shared/approvalToken.ts",
-     "shared/businessHours.ts"
-    ]
-   },
-   {
-    "sha": "5227046",
-    "date": "2026-12-17",
-    "author": "claude",
-    "subject": "chore(docs): regera dicionario e schema apos a issue #703",
-    "files": [
-     "docs/DATABASE_DICTIONARY.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    22
+    23
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
-    13
+    14
    ],
    [
     "docs/plano-z/04-blocos-G-H.md",
@@ -81388,6 +81490,18 @@
    [
     "src/pages/QuotePage.tsx",
     4
+   ],
+   [
+    "docs/AUTOMACAO_LOCAL.md",
+    3
+   ],
+   [
+    "package.json",
+    3
+   ],
+   [
+    "scripts/automation.config.json",
+    3
    ],
    [
     "docs/plano-z/02-blocos-C-D.md",
@@ -81422,31 +81536,19 @@
     3
    ],
    [
+    "shared/approvalToken.ts",
+    2
+   ],
+   [
+    "src/pages/ApprovalPrintPage.tsx",
+    2
+   ],
+   [
     "e2e/quiz.mobile.spec.ts",
     2
    ],
    [
     "src/lib/campaignPresets.ts",
-    2
-   ],
-   [
-    "src/pages/QuizPage.test.tsx",
-    2
-   ],
-   [
-    "src/pages/QuizPage.tsx",
-    2
-   ],
-   [
-    "src/pages/quiz.css",
-    2
-   ],
-   [
-    "scripts/analytics-contract-baseline.json",
-    2
-   ],
-   [
-    "src/components/QuoteDrawer.test.tsx",
     2
    ]
   ]

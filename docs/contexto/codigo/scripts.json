@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 59,
+ "total": 60,
  "scripts": [
   {
    "arquivo": "scripts/_lib/supabaseDbQuery.mjs",
@@ -649,6 +649,17 @@
    "npm_scripts": [
     "claims:check",
     "claims:fix-lines"
+   ],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/validate-encoding.mjs",
+   "descricao": "* Guarda de texto quebrado (mojibake): acusa arquivo gravado com UTF-8 lido",
+   "linhas": 131,
+   "env": [],
+   "npm_scripts": [
+    "encoding:check"
    ],
    "workflows": [],
    "orfao": false
