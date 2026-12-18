@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-18 01:34 UTC · HEAD em `292fde1b` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-18 02:36 UTC · HEAD em `a765f415` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -14,8 +14,8 @@ anexos 11 e 12 da auditoria de 20/11 congelaram um placar de 29/11.
 |---|---:|---:|---:|
 | Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 190 | 0 |
 | Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 200 | 0 |
-| Plano Z — `docs/plano-z/` | 300 | 177 | 123 |
-| **Total** | **690** | **567** | **123** |
+| Plano Z — `docs/plano-z/` | 300 | 178 | 122 |
+| **Total** | **690** | **568** | **122** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -441,7 +441,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-009` | Dois limites novos no verificador de persuasão | `api/_lib/persuasionGuard.ts:4`<br>`scripts/validate-persuasion-limits.mjs:21`<br>`scripts/validate-persuasion-limits.mjs:42` |
 | `Z-010` | Guia de voz de uma página | `scripts/validate-voice.mjs:3` |
 | `Z-011` | CSP: `media-src` e fontes próprias | `scripts/smoke-deployment.mjs:136` |
-| `Z-012` | Detecção de viewport mobile sem user-agent | `docs/agentes/mapa-repo.md:32`<br>`scripts/check-performance-budget.mjs:670`<br>`src/components/MobileHomeGate.tsx:11` |
+| `Z-012` | Detecção de viewport mobile sem user-agent | `docs/agentes/mapa-repo.md:33`<br>`scripts/check-performance-budget.mjs:670`<br>`src/components/MobileHomeGate.tsx:11` |
 | `Z-013` | Armazenamento local com prefixo e expiração | `src/lib/feedJourneyIdentity.ts:17`<br>`src/lib/feedViews.ts:57`<br>`src/lib/localStore.test.ts:4` |
 | `Z-014` | Documento de linha de base | `scripts/metrics/weekly.mjs:3` |
 | `Z-019` | Flag de retorno sem identificador | `scripts/check-performance-budget.mjs:588`<br>`scripts/check-performance-budget.mjs:655`<br>`src/App.tsx:159` |
@@ -470,7 +470,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-063` | Busca por intenção no mobile (fase 1: sugestões locais) | `scripts/check-performance-budget.mjs:633`<br>`scripts/check-performance-budget.mjs:804`<br>`src/components/SearchAutocomplete.tsx:19` |
 | `Z-064` | Estado vazio inteligente | `scripts/check-performance-budget.mjs:634`<br>`scripts/check-performance-budget.mjs:804`<br>`src/components/CatalogFeedback.test.tsx:54` |
 | `Z-065` | Fim do feed com saída | `src/components/feed/feedItems.ts:131`<br>`src/components/feed/useFeedSource.test.tsx:116`<br>`src/components/feed/useFeedSource.ts:140` |
-| `Z-066` | Os 40 curados primeiro | `scripts/check-performance-budget.mjs:18`<br>`scripts/check-performance-budget.mjs:22`<br>`scripts/validate-product-content.mjs:353` |
+| `Z-066` | Os 40 curados primeiro | `scripts/check-content-orphans.mjs:13`<br>`scripts/check-performance-budget.mjs:18`<br>`scripts/check-performance-budget.mjs:22` |
 | `Z-067` | Componente de vídeo curto | `scripts/check-performance-budget.mjs:605`<br>`scripts/check-performance-budget.mjs:786`<br>`src/components/feed/renderers/BehindTheScenesFeedItem.tsx:5` |
 | `Z-068` | Proxy de mídia e cache | `src/components/media/BlurImage.tsx:16` |
 | `Z-069` | Blurhash nas fotos do feed | `scripts/check-performance-budget.mjs:460`<br>`scripts/check-performance-budget.mjs:808`<br>`scripts/generate-blurhashes.mjs:2` |
@@ -521,7 +521,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-137` | Verificador de conteúdo de produto | `content/README.md:20`<br>`scripts/content/import-sheet.mjs:12`<br>`scripts/validate-product-content.mjs:2` |
 | `Z-138` | Leitura da camada no cliente e no servidor | `api/_lib/productContent.ts:1`<br>`api/_lib/publicProductPage.ts:167`<br>`shared/productContentTypes.ts:1` |
 | `Z-139` | Índice gerado no build | `api/_lib/productContent.ts:2`<br>`scripts/stage-content.mjs:2`<br>`tests/api/maxDuration.test.ts:153` |
-| `Z-141` | Produto retirado do catálogo some com a camada | `api/_lib/publicProductPage.ts:167`<br>`content/README.md:42`<br>`scripts/stage-content.mjs:22` |
+| `Z-141` | Produto retirado do catálogo some com a camada | `api/_lib/publicProductPage.ts:167`<br>`content/README.md:42`<br>`scripts/check-content-orphans.mjs:8` |
 | `Z-144` | Lote 1 de conteúdo: 10 produtos | `src/lib/feedCurados.ts:3` |
 | `Z-160` | Camada "combina com" | `scripts/check-performance-budget.mjs:148`<br>`scripts/validate-product-content.mjs:201`<br>`src/components/product/PairsWith.tsx:1` |
 | `Z-171` | Modelos de kit por ocasião | `scripts/check-performance-budget.mjs:225`<br>`src/lib/kitBuilder.test.ts:165`<br>`src/lib/kitBuilder.test.ts:166` |
@@ -601,6 +601,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-281` | Esquema e verificador dos cartões de tendência | `scripts/check-performance-budget.mjs:605`<br>`scripts/check-performance-budget.mjs:786`<br>`scripts/validate-product-content.mjs:231` |
 | `Z-282` | Lote inicial: 12 cartões | `scripts/check-performance-budget.mjs:114`<br>`scripts/generate-social-video.mjs:50`<br>`scripts/generate-social-video.mjs:240` |
 | `Z-283` | Item tendência no feed e página `/tendencias` | `scripts/check-performance-budget.mjs:77`<br>`scripts/check-performance-budget.mjs:83`<br>`shared/pageMeta.ts:49` |
+| `Z-284` | Rotina semanal de um cartão | `scripts/check-content-orphans.mjs:3`<br>`scripts/check-content-orphans.mjs:163`<br>`scripts/check-content-orphans.mjs:183` |
 | `Z-285` | Exportar cartão como vídeo vertical para Reels/TikTok | `scripts/generate-social-cards.mjs:21`<br>`scripts/generate-social-video.mjs:1` |
 | `Z-286` | Série "esse brinde vai pra gaveta?" | `scripts/generate-social-video.mjs:163`<br>`scripts/generate-social-video.mjs:277` |
 | `Z-287` | Novidades: "chegou esta semana" | `scripts/check-performance-budget.mjs:168`<br>`src/components/feed/feedItems.ts:62`<br>`src/components/feed/renderers/NoveltyFeedItem.tsx:7` |

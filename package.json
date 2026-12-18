@@ -52,6 +52,7 @@
     "analytics:contract:check": "node scripts/validate-analytics-contract.mjs",
     "test:analytics-contract": "node --test tests/validate-analytics-contract.node.mjs",
     "test:orphan-refs": "node --test tests/orphan-refs.node.mjs",
+    "content:orphans": "node scripts/check-content-orphans.mjs",
     "refs:orfaos": "node scripts/check-orphan-refs.mjs",
     "check:catalog-contract": "node scripts/check-catalog-public-contract.mjs",
     "agents:instructions:check": "node scripts/validate-agent-instructions.mjs",
