@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-18 00:49 UTC · HEAD em `abd02b2c` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-18 01:46 UTC · HEAD em `d75b819d` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -14,8 +14,8 @@ anexos 11 e 12 da auditoria de 20/11 congelaram um placar de 29/11.
 |---|---:|---:|---:|
 | Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 190 | 0 |
 | Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 200 | 0 |
-| Plano Z — `docs/plano-z/` | 300 | 176 | 124 |
-| **Total** | **690** | **566** | **124** |
+| Plano Z — `docs/plano-z/` | 300 | 178 | 122 |
+| **Total** | **690** | **568** | **122** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -108,7 +108,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-062` | Canonical do 404 de produto não reflete a entrada | `api/product-page.ts:85`<br>`tests/api/product-page.test.ts:108` |
 | `E-063` | Sitemap passa a usar a origem validada | `api/sitemap.ts:150`<br>`tests/api/sitemap.test.ts:92` |
 | `E-064` | Campo "Nome da campanha" descarta o espaço digitado | `src/context/QuoteCartContext.test.ts:66`<br>`src/context/quoteCartReducer.ts:120` |
-| `E-065` | Quantidade de kits não aceita apagar nem valor intermediário | `src/pages/KitBuilderPage.test.tsx:108`<br>`src/pages/KitBuilderPage.tsx:191`<br>`src/pages/QuotePage.tsx:481` |
+| `E-065` | Quantidade de kits não aceita apagar nem valor intermediário | `src/pages/KitBuilderPage.test.tsx:108`<br>`src/pages/KitBuilderPage.tsx:195`<br>`src/pages/QuotePage.tsx:481` |
 | `E-066` | Sucesso do pedido de ajuste é apagado no mesmo instante | `src/pages/CustomerQuotePage.adjustment.test.tsx:48`<br>`src/pages/CustomerQuotePage.tsx:287` |
 | `E-067` | Mensagem técnica da RPC chega crua ao cliente | `src/lib/customerAccount.rpc.test.ts:67`<br>`src/lib/customerAccount.ts:115`<br>`src/lib/customerAccount.ts:136` |
 | `E-068` | Validação local do ajuste mostra erro de rede | `src/pages/CustomerQuotePage.adjustment.test.tsx:39`<br>`src/pages/CustomerQuotePage.tsx:266` |
@@ -256,7 +256,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-020` | [médio · S] · Testes de retorno no fluxo principal | `e2e/smoke.spec.ts:1417` |
 | `N-021` | [médio · S] · Retorno visível no cabeçalho das landings de ideias | `src/pages/IdeaLandingPage.tsx:44` |
 | `N-022` | [médio · S] · Retorno no cabeçalho das coleções e das datas | `src/pages/CatalogsPage.tsx:201` |
-| `N-023` | [baixo · S] · Retorno no montar kit | `src/pages/KitBuilderPage.tsx:469` |
+| `N-023` | [baixo · S] · Retorno no montar kit | `src/pages/KitBuilderPage.tsx:482` |
 | `N-024` | [baixo · S] · Rótulo de retorno que nomeia o destino | `src/components/BackLink.tsx:18`<br>`src/components/ReturnActions.tsx:9`<br>`src/components/ReturnActions.tsx:18` |
 | `N-025` | [baixo · S] · Área de toque e espaçamento do retorno no celular | `src/components/BackLink.tsx:18` |
 | `N-026` | [baixo · S] · Ordem de tabulação do retorno | `src/components/BackLink.tsx:17` |
@@ -379,7 +379,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-143` | [alto · S] · Desfazer ao apagar o rascunho | `src/components/ConversationForm.test.tsx:107`<br>`src/components/ConversationForm.tsx:77`<br>`src/pages/QuotePage.context.test.tsx:743` |
 | `N-144` | [alto · M] · Tornar o reenvio do acesso visível, com contagem e foco | `src/pages/CustomerLoginPage.tsx:19` |
 | `N-145` | [alto · M] · Diagnóstico correto do link expirado ✔ feito em 2026-11-29 | `src/pages/AuthConfirmPage.tsx:8` |
-| `N-146` | [médio · M] · Aviso ao trocar a estrutura do kit | `src/pages/KitBuilderPage.test.tsx:49`<br>`src/pages/KitBuilderPage.tsx:31`<br>`src/pages/KitBuilderPage.tsx:56` |
+| `N-146` | [médio · M] · Aviso ao trocar a estrutura do kit | `src/pages/KitBuilderPage.test.tsx:49`<br>`src/pages/KitBuilderPage.tsx:33`<br>`src/pages/KitBuilderPage.tsx:58` |
 | `N-147` | [médio · M] · Validação por campo no momento de sair do campo | `src/pages/QuotePage.tsx:134`<br>`src/pages/QuotePage.tsx:441` |
 | `N-148` | [médio · S] · Erro por campo e medidor de força ao definir senha | `src/pages/SetPasswordPage.test.tsx:28`<br>`src/pages/SetPasswordPage.tsx:10` |
 | `N-149` | [médio · S] · Recibo visível da senha alterada | `src/pages/SetPasswordPage.tsx:84` |
@@ -388,8 +388,8 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-152` | [médio · S] · Anexos no rascunho do briefing | `src/lib/briefingAssets.prune.test.ts:8`<br>`src/lib/briefingAssets.ts:92`<br>`src/lib/quoteDraft.test.ts:74` |
 | `N-153` | [médio · S] · Nomear o que veio do orçamento repetido | `src/lib/quoteRepeat.test.ts:48`<br>`src/lib/quoteRepeat.ts:83`<br>`src/lib/quoteRepeat.ts:95` |
 | `N-154` | [médio · S] · Desfazer ao recomeçar o questionário de campanha | `src/components/CampaignFinder.test.tsx:59`<br>`src/components/CampaignFinder.tsx:36` |
-| `N-155` | [médio · S] · Desfazer ao remover componente do kit | `src/pages/KitBuilderPage.test.tsx:182`<br>`src/pages/KitBuilderPage.test.tsx:183`<br>`src/pages/KitBuilderPage.tsx:207` |
-| `N-156` | [médio · S] · Etapas reais no montar kit | `src/pages/KitBuilderPage.test.tsx:165`<br>`src/pages/KitBuilderPage.test.tsx:166`<br>`src/pages/KitBuilderPage.tsx:230` |
+| `N-155` | [médio · S] · Desfazer ao remover componente do kit | `src/pages/KitBuilderPage.test.tsx:182`<br>`src/pages/KitBuilderPage.test.tsx:183`<br>`src/pages/KitBuilderPage.tsx:211` |
+| `N-156` | [médio · S] · Etapas reais no montar kit | `src/pages/KitBuilderPage.test.tsx:165`<br>`src/pages/KitBuilderPage.test.tsx:166`<br>`src/pages/KitBuilderPage.tsx:234` |
 | `N-157` | [médio · S] · Separar as três causas do erro de saída do kit | `src/lib/quoteItems.ts:234`<br>`src/pages/KitBuilderPage.test.tsx:196`<br>`src/pages/KitBuilderPage.test.tsx:198` |
 | `N-158` | [baixo · S] · Gravação do rascunho com atraso curto | `src/pages/QuotePage.tsx:51`<br>`src/pages/QuotePage.tsx:374` |
 | `N-159` | [baixo · S] · Explicar a diferença entre seleção e rascunho na retenção | `src/pages/QuotePage.context.test.tsx:143` |
@@ -524,12 +524,14 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-144` | Lote 1 de conteúdo: 10 produtos | `src/lib/feedCurados.ts:3` |
 | `Z-160` | Camada "combina com" | `scripts/check-performance-budget.mjs:148`<br>`scripts/validate-product-content.mjs:201`<br>`src/components/product/PairsWith.tsx:1` |
 | `Z-171` | Modelos de kit por ocasião | `scripts/check-performance-budget.mjs:225`<br>`src/lib/kitBuilder.test.ts:165`<br>`src/lib/kitBuilder.test.ts:166` |
-| `Z-172` | Seletor de caixa | `src/lib/kitBuilder.test.ts:117`<br>`src/lib/kitBuilder.ts:106`<br>`src/pages/KitBuilderPage.tsx:233` |
-| `Z-173` | Caixa isométrica: cabe ou não cabe | `src/lib/kitBuilder.test.ts:117`<br>`src/lib/kitBuilder.ts:144`<br>`src/pages/KitBuilderPage.tsx:233` |
+| `Z-172` | Seletor de caixa | `src/lib/kitBuilder.test.ts:117`<br>`src/lib/kitBuilder.ts:106`<br>`src/pages/KitBuilderPage.tsx:237` |
+| `Z-173` | Caixa isométrica: cabe ou não cabe | `src/lib/kitBuilder.test.ts:117`<br>`src/lib/kitBuilder.ts:144`<br>`src/pages/KitBuilderPage.tsx:237` |
 | `Z-174` | Embalagem e mensagem no kit (CA067) | `api/_lib/contracts.ts:29`<br>`api/_lib/contracts.ts:397`<br>`api/_lib/notificationProviders.ts:73` |
 | `Z-175` | Abertura da caixa (animação) | `src/components/kit/BoxOpening.tsx:16` |
 | `Z-176` | Link compartilhado do kit mostra a abertura | `api/_lib/schemas/pages.ts:39`<br>`api/_lib/sharedSelections.ts:264`<br>`api/site-page.ts:298` |
-| `Z-178` | Identidade do kit (nome, cor, ícone) | `site-supabase/supabase/migrations/20261216140000_add_account_kit_rpcs.sql:69` |
+| `Z-177` | Kit por uma frase: função `api/kit-ai.ts` | `api/_lib/kitCatalog.ts:2`<br>`api/_lib/kitPrompt.ts:2`<br>`api/_lib/kitPrompt.ts:6` |
+| `Z-178` | Identidade do kit (nome, cor, ícone) | `api/_lib/kitPrompt.ts:2`<br>`api/kit-ai.ts:2`<br>`api/kit-ai.ts:13` |
+| `Z-179` | Tela "monte seu kit em uma frase" | `src/components/kit/KitPrompt.test.tsx:2`<br>`src/components/kit/KitPrompt.test.tsx:24`<br>`src/components/kit/KitPrompt.tsx:2` |
 | `Z-181` | Eventos do kit | `src/components/QuoteDrawer.tsx:287`<br>`src/components/kit/BoxOpening.tsx:11`<br>`src/lib/analytics.test.ts:259` |
 | `Z-182` | e2e do kit | `e2e/kit.mobile.spec.ts:4`<br>`e2e/kit.mobile.spec.ts:46`<br>`e2e/kit.mobile.spec.ts:65` |
 | `Z-183` | Verificador cobre o kit | `tests/validate-persuasion-limits.node.mjs:188` |
