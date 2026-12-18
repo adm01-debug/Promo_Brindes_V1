@@ -30,7 +30,7 @@ Gerado automaticamente de hora em hora (minuto 7) pelo workflow `contexto` (job 
 | extensões | 5 |
 | cron jobs | 0 |
 | filas pgmq | 0 |
-| migrations | 111 |
+| migrations | 112 |
 | buckets | 2 |
 | edge functions | n/d |
 | webhooks | 0 |

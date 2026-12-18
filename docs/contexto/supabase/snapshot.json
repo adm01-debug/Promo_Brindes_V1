@@ -7403,7 +7403,7 @@
           "triggers": [],
           "views": []
         },
-        "comment": "Permite limpeza direta somente antes da verificação; depois dela a exclusão ocorre pela fila server-side.",
+        "comment": "Permite limpeza direta somente antes da verificação; depois dela a exclusão ocorre pela fila server-side. Guard da policy de DELETE do bucket customer-briefing-assets; concessão a authenticated é intencional (issue #703).",
         "config": [
           "search_path=\"\""
         ],
@@ -7442,7 +7442,7 @@
           "triggers": [],
           "views": []
         },
-        "comment": "F-11: porta do back-office para cortar o backlog inelegível da fila de notificações. Exige operador ativo (assert_site_operator) e motivo de 3 a 200 caracteres, que vai para admin_audit_log junto com o nome do operador. Devolve cancelled/scanned/cancelledIds.",
+        "comment": "F-11: porta do back-office para cortar o backlog inelegível da fila de notificações. Exige operador ativo (assert_site_operator) e motivo de 3 a 200 caracteres, que vai para admin_audit_log junto com o nome do operador. Devolve cancelled/scanned/cancelledIds; anon sem EXECUTE desde a issue #703.",
         "config": [
           "search_path=\"\""
         ],
@@ -7585,7 +7585,7 @@
           "triggers": [],
           "views": []
         },
-        "comment": "Associa solicitações sem titular somente após confirmação do e-mail da identidade autenticada.",
+        "comment": "Associa solicitações sem titular somente após confirmação do e-mail da identidade autenticada. Chamada pelo navegador no login (CustomerAuthContext.claimHistory); concessão a authenticated é intencional (issue #703).",
         "config": [
           "search_path=\"\""
         ],
@@ -8845,7 +8845,7 @@
           "triggers": [],
           "views": []
         },
-        "comment": "F-12/F-11: visão operacional da fila para o back-office — entregas esgotadas com pseudônimo do e-mail (12 hex), se o endereço está suprimido/anonimizado e `reopenable`, que é o mesmo critério do reprocessamento, inclusive ao separar por audiência: a supressão do titular não bloqueia o alerta comercial do mesmo pedido. A lista prioriza o que o operador pode reabrir antes de aplicar o limite. Exige operador ativo.",
+        "comment": "F-12/F-11: visão operacional da fila para o back-office — entregas esgotadas com pseudônimo do e-mail (12 hex), se o endereço está suprimido/anonimizado e `reopenable`, que é o mesmo critério do reprocessamento, inclusive ao separar por audiência: a supressão do titular não bloqueia o alerta comercial do mesmo pedido. A lista prioriza o que o operador pode reabrir antes de aplicar o limite. Exige operador ativo; anon sem EXECUTE desde a issue #703.",
         "config": [
           "search_path=\"\""
         ],
@@ -9457,7 +9457,7 @@
           "triggers": [],
           "views": []
         },
-        "comment": "Autoriza apenas o primeiro upload de uma reserva ainda não verificada; conteúdo validado não pode ser substituído pelo titular.",
+        "comment": "Autoriza apenas o primeiro upload de uma reserva ainda não verificada; conteúdo validado não pode ser substituído pelo titular. Guard da policy de INSERT do bucket customer-briefing-assets; anon sem EXECUTE desde a issue #703.",
         "config": [
           "search_path=\"\""
         ],
@@ -9492,7 +9492,7 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "Filtra por auth.uid() o caminho do briefing; guard da policy de SELECT do bucket customer-briefing-assets, chamada pelo Storage com o JWT do cliente. Concessão a authenticated é intencional (issue #703).",
         "config": [
           "search_path=\"\""
         ],
@@ -9930,7 +9930,7 @@
           "triggers": [],
           "views": []
         },
-        "comment": "F-12: porta do back-office para reprocessar entregas esgotadas. Exige operador ativo (assert_site_operator) e motivo de 3 a 200 caracteres; o motivo vai para admin_audit_log junto com o nome do operador. Só aceita entregas de fato esgotadas — as demais voltam em \"skipped\" sem abortar o lote.",
+        "comment": "F-12: porta do back-office para reprocessar entregas esgotadas. Exige operador ativo (assert_site_operator) e motivo de 3 a 200 caracteres; o motivo vai para admin_audit_log junto com o nome do operador. Só aceita entregas de fato esgotadas — as demais voltam em \"skipped\" sem abortar o lote; anon sem EXECUTE desde a issue #703.",
         "config": [
           "search_path=\"\""
         ],
@@ -10561,7 +10561,7 @@
           "triggers": [],
           "views": []
         },
-        "comment": "F-03/F-11: muda o status do orçamento respeitando status_transitions. Ao entrar em spam, cancela as entregas pendentes do pedido (o trigger de enfileiramento é AFTER INSERT, então sem isso o job ficaria órfão na fila).",
+        "comment": "F-03/F-11: muda o status do orçamento respeitando status_transitions. Ao entrar em spam, cancela as entregas pendentes do pedido (o trigger de enfileiramento é AFTER INSERT, então sem isso o job ficaria órfão na fila); anon sem EXECUTE desde a issue #703.",
         "config": [
           "search_path=\"\""
         ],
@@ -10696,11 +10696,15 @@
               "hits": 1
             },
             {
+              "file": "site-supabase/supabase/migrations/20261217140000_review_security_advisor_warnings.sql",
+              "hits": 2
+            },
+            {
               "file": "src/lib/commercialBackoffice.ts",
               "hits": 1
             }
           ],
-          "code_total_files": 9,
+          "code_total_files": 10,
           "cron": [],
           "db": [
             "public.cancel_site_notification_backlog",
@@ -16099,6 +16103,12 @@
         "statements": 2,
         "statements_sha": "024574df371f6553",
         "version": "20261217130000"
+      },
+      {
+        "name": "review_security_advisor_warnings",
+        "statements": 17,
+        "statements_sha": "3ce4d4c97bfacbdf",
+        "version": "20261217140000"
       }
     ],
     "policies": [
