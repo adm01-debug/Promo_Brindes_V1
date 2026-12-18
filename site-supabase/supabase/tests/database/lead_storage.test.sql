@@ -3,7 +3,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
 
-select plan(69);
+select plan(73);
 
 select is(
   (select count(*) from pg_catalog.pg_tables where schemaname = 'site_private'),
@@ -434,6 +434,35 @@ select is(
   (select count(*) from site_private.shared_selection_rate_limits where identifier_hash = repeat('8', 64)),
   0::bigint,
   'retenção remove limites de links compartilhados vencidos'
+);
+
+-- Z-239: `site_rate_limits` tem a mesma forma dos dois baldes acima e ficava de
+-- fora da limpeza noturna. Como `/api/ideas` e `/api/cnpj` usam o hash salgado do
+-- IP do visitante como chave, a linha vencida precisa sair igual às outras.
+insert into site_private.site_rate_limits (key, window_start, used, updated_at)
+values
+  ('ideas:' || repeat('a', 32), now() - interval '31 days', 3, now() - interval '31 days'),
+  ('cnpj:' || repeat('b', 32), now() - interval '2 hours', 5, now() - interval '2 hours');
+
+select is(
+  (public.finalize_site_data_retention('{}'::uuid[], '{}'::text[], 1) ->> 'siteRateLimitsDeleted')::integer,
+  1,
+  'retenção remove o contador de limite vencido do estúdio'
+);
+select is(
+  (select count(*) from site_private.site_rate_limits where key = 'ideas:' || repeat('a', 32)),
+  0::bigint,
+  'chave derivada de IP com 31 dias sem uso não permanece'
+);
+select is(
+  (select count(*) from site_private.site_rate_limits where key = 'cnpj:' || repeat('b', 32)),
+  1::bigint,
+  'chave usada há 2 horas continua valendo: a limpeza não zera limite em vigor'
+);
+select matches(
+  pg_catalog.obj_description('site_private.site_rate_limits'::pg_catalog.regclass),
+  'apagada 30 dias',
+  'comentário da tabela declara o prazo de retenção'
 );
 
 select * from finish();
