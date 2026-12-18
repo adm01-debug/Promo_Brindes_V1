@@ -36,3 +36,9 @@
 .company-calendar__actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; }
 .company-calendar__hint { color: var(--muted, #6b6558); font-size: .82rem; max-width: 34em; }
 .company-calendar__note { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; margin: .75rem 0 0; font-size: .9rem; }
+
+/* Z-248: a foto de cada item ja vinha do catalogo por `rememberKitImages`, mas
+   nada lia `kitImageFor`: o cartao do kit guardado mostrava so texto. */
+.my-kits__thumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; }
+.my-kits__thumbs img { width: 44px; height: 44px; object-fit: cover; border: 1px solid var(--line); border-radius: 6px; background: var(--cream); }
+.my-kits__thumbs span { font-size: 0.78rem; font-weight: 700; color: var(--muted); }
