@@ -83,6 +83,8 @@ export function coletarFontes({ produtosDir = PRODUTOS_DIR, tendenciasDir = TEND
   }
   for (const nome of listarJson(tendenciasDir)) {
     const cartao = lerJson(path.join(tendenciasDir, nome));
+    // O schema da tendencia usa `fonte` (objeto unico); `fontes` fica aceito por compatibilidade.
+    if (cartao?.fonte && typeof cartao.fonte === 'object') anotar(cartao.fonte.url, `content/tendencias/${nome}`);
     for (const fonte of Array.isArray(cartao?.fontes) ? cartao.fontes : []) anotar(fonte?.url, `content/tendencias/${nome}`);
   }
   return urls;

@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-18 08:33 UTC · HEAD em `389d582a` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-18 08:49 UTC · HEAD em `54ef94ca` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -571,7 +571,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-213` | "Aprovo" v1: sem persistência (respeita D17) | `src/components/approval/ApproveActions.test.tsx:38`<br>`src/components/approval/ApproveActions.tsx:2`<br>`src/lib/approvalMark.test.ts:9` |
 | `Z-214` | "Pedir orçamento oficial" para quem recebe o link | `scripts/check-performance-budget.mjs:185`<br>`scripts/check-performance-budget.mjs:226`<br>`scripts/validate-voice.mjs:8` |
 | `Z-219` | Conversa com contexto: mensagem pré-preenchida (CA088) | `scripts/check-performance-budget.mjs:140`<br>`scripts/check-performance-budget.mjs:148`<br>`src/components/QuoteDrawer.test.tsx:147` |
-| `Z-220` | Quem atende: rosto, nome, horário, prazo de resposta | `scripts/check-performance-budget.mjs:164`<br>`scripts/check-performance-budget.mjs:239`<br>`src/components/contact/WhoAnswers.tsx:5` |
+| `Z-220` | Quem atende: rosto, nome, horário, prazo de resposta | `scripts/check-performance-budget.mjs:164`<br>`scripts/check-performance-budget.mjs:239`<br>`scripts/google-rating.mjs:3` |
 | `Z-222` | SLA visível no back-office | `scripts/check-performance-budget.mjs:640`<br>`scripts/check-performance-budget.mjs:644`<br>`scripts/check-performance-budget.mjs:825` |
 | `Z-225` | Calendário de momentos da relação (CA030) | `site-supabase/supabase/migrations/20261216170000_add_customer_moment_rpcs.sql:1`<br>`site-supabase/supabase/migrations/20261216170000_add_customer_moment_rpcs.sql:37`<br>`site-supabase/supabase/migrations/20261216170000_add_customer_moment_rpcs.sql:70` |
 | `Z-226` | Lembrete por `.ics` e por WhatsApp | `scripts/check-performance-budget.mjs:241`<br>`src/lib/commemorativeDates.test.ts:66`<br>`src/lib/commemorativeDates.test.ts:148` |
@@ -614,7 +614,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-281` | Esquema e verificador dos cartões de tendência | `scripts/check-performance-budget.mjs:644`<br>`scripts/check-performance-budget.mjs:825`<br>`scripts/validate-product-content.mjs:273` |
 | `Z-282` | Lote inicial: 12 cartões | `scripts/check-performance-budget.mjs:114`<br>`scripts/generate-social-video.mjs:50`<br>`scripts/generate-social-video.mjs:240` |
 | `Z-283` | Item tendência no feed e página `/tendencias` | `scripts/check-performance-budget.mjs:77`<br>`scripts/check-performance-budget.mjs:83`<br>`shared/pageMeta.ts:49` |
-| `Z-284` | Rotina semanal de um cartão | `scripts/check-content-orphans.mjs:3`<br>`scripts/check-content-orphans.mjs:163`<br>`scripts/check-content-orphans.mjs:183` |
+| `Z-284` | Rotina semanal de um cartão | `scripts/check-content-orphans.mjs:3`<br>`scripts/check-content-orphans.mjs:165`<br>`scripts/check-content-orphans.mjs:185` |
 | `Z-285` | Exportar cartão como vídeo vertical para Reels/TikTok | `scripts/generate-social-cards.mjs:21`<br>`scripts/generate-social-video.mjs:1` |
 | `Z-286` | Série "esse brinde vai pra gaveta?" | `scripts/generate-social-video.mjs:163`<br>`scripts/generate-social-video.mjs:277` |
 | `Z-287` | Novidades: "chegou esta semana" | `scripts/check-performance-budget.mjs:168`<br>`src/components/feed/feedItems.ts:62`<br>`src/components/feed/renderers/NoveltyFeedItem.tsx:7` |

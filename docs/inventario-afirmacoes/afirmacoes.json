@@ -61,7 +61,7 @@
       "where": [
         {
           "file": "src/pages/ProductPage.tsx",
-          "line": 223,
+          "line": 227,
           "snippet": "Você não paga nada pelo site."
         }
       ],
@@ -90,7 +90,7 @@
         },
         {
           "file": "src/pages/CatalogPage.tsx",
-          "line": 191,
+          "line": 203,
           "snippet": "Explore sem login"
         }
       ],
@@ -233,7 +233,7 @@
       "where": [
         {
           "file": "src/pages/QuoteSentPage.tsx",
-          "line": 70,
+          "line": 109,
           "snippet": "Preparamos seu orçamento"
         },
         {
