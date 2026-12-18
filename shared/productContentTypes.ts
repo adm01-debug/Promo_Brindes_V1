@@ -34,7 +34,9 @@ export interface ProductContent {
   indiceDeUso?: { valor: number; fonte: 'asi' | 'cliente' | 'interno' | 'propria' };
   combinaCom?: string[];
   naVidaReal?: Array<{ foto: string; origem: 'promo' | 'cliente-autorizado'; legenda: string; autorizacao: { arquivo: string; data: string } }>;
-  areaLogo?: { x: number; y: number; w: number; h: number; rotacao?: number; superficie?: 'plana' | 'curva' | 'tecido' | 'irregular' };
+  // Z-162: `fotoHash` amarra a area a uma foto. Foto trocada sem remarcar
+  // desliga o mockup daquele SKU em vez de pintar o logo no lugar errado.
+  areaLogo?: { x: number; y: number; w: number; h: number; rotacao?: number; superficie?: 'plana' | 'curva' | 'tecido' | 'irregular'; fotoHash?: string };
   giro360?: string | null;
   fontes?: Array<{ afirmacao: string; url: string; data: string }>;
 }

@@ -3,5 +3,12 @@
   "atualizadoEm": "2026-12-17",
   "vidaDoBrinde": {
     "umaSemana": "Bolsa esportiva de 30L acompanha o treino e a academia; nas semanas sem treino ela fica guardada."
+  },
+  "areaLogo": {
+    "x": 30,
+    "y": 33,
+    "w": 40,
+    "h": 20,
+    "superficie": "plana"
   }
 }

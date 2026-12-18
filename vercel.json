@@ -69,6 +69,7 @@
     { "source": "/minha-conta/orcamentos/:id", "destination": "/api/site-page?page=detalheOrcamento" },
     { "source": "/admin/orcamentos", "destination": "/api/site-page?page=backoffice" },
     { "source": "/admin/contatos", "destination": "/api/site-page?page=contatos" },
+    { "source": "/admin/marcar-area", "destination": "/api/site-page?page=marcarArea" },
     { "source": "/aprovar/:token/imprimir", "destination": "/api/site-page?page=aprovar&s=:token" },
     { "source": "/aprovar/:token", "destination": "/api/site-page?page=aprovar&s=:token" },
     { "source": "/duelo", "destination": "/api/site-page?page=duelo" },
@@ -90,6 +91,10 @@
     },
     {
       "source": "/admin/contatos",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }]
+    },
+    {
+      "source": "/admin/marcar-area",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }]
     },
     {
