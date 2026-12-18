@@ -132,3 +132,44 @@
 
   .kit-template-grid button:hover { color: var(--white); background: var(--blue); box-shadow: 5px 5px 0 var(--ink); transform: translate(-2px, -2px); }
   .kit-product-grid > button:hover:not(:disabled) { box-shadow: 5px 5px 0 var(--acid); transform: translate(-2px, -2px); }
+
+/* Z-179 · "Monte seu kit em uma frase". O resultado e sugestao, entao o bloco
+   usa a mesma borda de papel dos cards e nunca parece um formulario obrigatorio. */
+.kit-prompt { display: grid; gap: 8px; margin-bottom: 18px; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-deep); }
+.kit-prompt > label { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.kit-prompt__row { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: end; }
+.kit-prompt__row textarea { width: 100%; resize: vertical; min-height: 62px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); color: var(--ink); font: inherit; }
+.kit-prompt__row button { display: inline-flex; gap: 6px; align-items: center; white-space: nowrap; }
+.kit-prompt__hint { margin: 0; font-size: 0.78rem; color: var(--muted); }
+.kit-prompt__erro { margin: 0; font-size: 0.85rem; color: var(--coral); }
+.kit-prompt__resultado { padding: 12px 14px; border-left: 4px solid var(--green); border-radius: 10px; background: var(--white); }
+.kit-prompt__resultado p { margin: 0 0 6px; }
+.kit-prompt__resultado ul { margin: 0 0 6px; padding-left: 18px; }
+.kit-prompt__resultado small { color: var(--muted); }
+
+/* Z-178 · Identidade do kit: cores e icones como botoes de selecao, nao select. */
+.kit-identity { display: grid; gap: 10px; margin-bottom: 18px; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+.kit-identity__titulo { display: inline-flex; gap: 6px; align-items: center; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.kit-identity__campos { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: end; }
+.kit-identity__campos label { display: grid; gap: 4px; font-size: 0.8rem; color: var(--muted); }
+.kit-identity__campos input { padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; font: inherit; color: var(--ink); }
+.kit-identity__cores, .kit-identity__icones { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; border: 0; }
+.kit-identity__cores legend, .kit-identity__icones legend { padding: 0 0 4px; font-size: 0.75rem; color: var(--muted); }
+.kit-identity__cores button { width: 26px; height: 26px; border: 2px solid var(--line); border-radius: 50%; }
+.kit-identity__cores button.is-active { border-color: var(--ink); box-shadow: 0 0 0 2px var(--acid); }
+.kit-identity__icones button { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 9px; background: var(--white); color: var(--ink); }
+.kit-identity__icones button.is-active { border-color: var(--ink); background: var(--acid); }
+.kit-identity__mensagem { margin: 0; font-size: 0.8rem; color: var(--muted); }
+.kit-identity__cores [data-cor="amarelo"] { background: var(--yellow); }
+.kit-identity__cores [data-cor="azul"] { background: var(--blue); }
+.kit-identity__cores [data-cor="verde"] { background: var(--green); }
+.kit-identity__cores [data-cor="laranja"] { background: var(--coral); }
+.kit-identity__cores [data-cor="rosa"] { background: #ff9ec4; }
+.kit-identity__cores [data-cor="roxo"] { background: var(--lavender); }
+.kit-identity__cores [data-cor="turquesa"] { background: #4fd8d0; }
+.kit-identity__cores [data-cor="grafite"] { background: var(--line-dark); }
+
+@media (max-width: 720px) {
+  .kit-prompt__row, .kit-identity__campos { grid-template-columns: 1fr; }
+  .kit-prompt__row button, .kit-identity__campos button { justify-content: center; }
+}

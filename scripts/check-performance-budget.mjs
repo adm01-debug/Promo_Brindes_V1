@@ -191,7 +191,18 @@ const BUDGET_LIMITS = {
   // pura medida no mesmo dia da 277,9 KiB (antes da Z-091 a branch media 288,8).
   // O teto fica 1,4 KiB acima do medido, o criterio de sempre; a folga do
   // Brotli medido em 55,8 KiB nesta branch; 59 mantem ~3 KiB de folga.
-  cssRaw: 306,
+  // Recalibrado em 18/12/2026 de 306 para 312 KiB no CSS e de 465/469 para
+  // 467/471 KiB Brotli na JS: o agente de kit (Z-177/Z-178/Z-179) somou
+  // `src/components/kit/KitPrompt.tsx`, `KitIdentity.tsx`, as regras de
+  // `src/pages/kit-builder.css` e `shared/kitAi.ts`, tudo carregado junto da
+  // propria tela do kit; nenhum modulo legado foi substituido. Build de
+  // producao desta branch medida aqui: CSS 308,5 KiB raw / 56,4 Brotli, JS
+  // 1574,9 / 464,6 e entrada 605,1 / 150,6; inicial 172,0 e maior chunk
+  // assincrono 24,1 Brotli. A JS passava por 0,4 KiB, folga abaixo da
+  // variacao de runner que este mesmo arquivo ja registrou; 467/471 devolve
+  // ~2,4 KiB, e 312 deixa ~3,5 KiB no CSS — o criterio das recalibracoes
+  // anteriores. Teto sem teste apodrece em silencio.
+  cssRaw: 312,
   cssBrotli: 59,
   // Z-290 (pagina do presente + QR no resumo do kit) somou PresentPage,
   // presentToken, PresentQr e a regra de redacao /presente/:token. Medido nesta
@@ -233,8 +244,8 @@ const BUDGET_LIMITS = {
   // sobre a medicao ruim, o mesmo criterio de todas as recalibracoes acima.
   // Mesma recalibracao: Brotli medido em 461,0 KiB nesta branch (426,8 na
   // main pura); 465/469 mantem ~4 e ~8 KiB de folga.
-  javascriptBrotli: 465,
-  javascriptBrotliWorstCase: 469,
+  javascriptBrotli: 467,
+  javascriptBrotliWorstCase: 471,
   // Recalibrado em 14/12/2026 de 360/364 para 366/370 KiB na entrada: a Z-243
   // (marca da conta na revista) somou o contexto da marca em src/context, que
   // vive no bundle de entrada porque a gaveta de orcamento o consulta. O
