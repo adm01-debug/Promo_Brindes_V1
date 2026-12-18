@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-18 07:34 UTC · HEAD em `3af08414` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-18 07:45 UTC · HEAD em `dd9addeb` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -14,8 +14,8 @@ anexos 11 e 12 da auditoria de 20/11 congelaram um placar de 29/11.
 |---|---:|---:|---:|
 | Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 190 | 0 |
 | Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 200 | 0 |
-| Plano Z — `docs/plano-z/` | 300 | 188 | 112 |
-| **Total** | **690** | **578** | **112** |
+| Plano Z — `docs/plano-z/` | 300 | 189 | 111 |
+| **Total** | **690** | **579** | **111** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -531,6 +531,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-159` | Prazo honesto na página, na seleção e na aprovação | `scripts/check-performance-budget.mjs:261`<br>`src/components/product/LeadTime.test.tsx:5`<br>`src/components/product/LeadTime.tsx:1` |
 | `Z-160` | Camada "combina com" | `scripts/check-performance-budget.mjs:148`<br>`scripts/validate-product-content.mjs:201`<br>`src/components/product/PairsWith.tsx:1` |
 | `Z-162` | Área do logo marcada nos 40 (preparação do mockup) | `scripts/check-performance-budget.mjs:266`<br>`scripts/validate-product-content.mjs:223`<br>`shared/productContentTypes.ts:37` |
+| `Z-165` | SEO específico dos 40 no HTML do servidor | `tests/api/product-content-metadata.test.ts:51` |
 | `Z-171` | Modelos de kit por ocasião | `scripts/check-performance-budget.mjs:245`<br>`src/lib/kitBuilder.test.ts:165`<br>`src/lib/kitBuilder.test.ts:166` |
 | `Z-172` | Seletor de caixa | `src/lib/kitBuilder.test.ts:117`<br>`src/lib/kitBuilder.ts:106`<br>`src/pages/KitBuilderPage.tsx:237` |
 | `Z-173` | Caixa isométrica: cabe ou não cabe | `src/lib/kitBuilder.test.ts:117`<br>`src/lib/kitBuilder.ts:144`<br>`src/pages/KitBuilderPage.tsx:237` |
