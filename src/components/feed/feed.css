@@ -506,6 +506,12 @@
   line-height: 1.2;
 }
 
+.feed-journey-chip__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
 .feed-journey-chip__change {
   display: inline-flex;
   align-items: center;

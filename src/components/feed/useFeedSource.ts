@@ -5,7 +5,7 @@ import { rankCatalogProducts } from '../../lib/catalogRanking';
 import { useAllCategories, useCatalog } from '../../lib/hooks';
 import { ideaLandings } from '../../lib/ideaLandings';
 import { kitTemplateIdForBrief, kitTemplates, type KitTemplate } from '../../lib/kitBuilder';
-import type { CampaignSelection } from '../../lib/campaignPresets';
+import { CAMPAIGN_FIRST_QUESTION, type CampaignSelection } from '../../lib/campaignPresets';
 import { feedDeadline } from '../../lib/feedDeadline';
 import { CURADOS_SKUS, orderByCurados } from '../../lib/feedCurados';
 import { ideaFeedItem, kitFeedItem } from '../../lib/feedEditorial';
@@ -28,19 +28,19 @@ const CLOSING_ITEM = {
   ] as Array<{ label: string; href: string; icon?: 'selecao' }>,
 };
 /**
- * Z-058/CA016: a primeira pergunta é "para quem é a sua campanha?" — quatro
- * respostas de um toque, "pular" visível e nenhuma delas bloqueia o feed.
- * "Ainda não sei" não grava público: leva ao item de ideia/tendência seguinte.
+ * Z-058/CA016 + Z-102: a primeira pergunta do feed é a mesma do quiz, com as
+ * opções de público compartilhadas em `CAMPAIGN_FIRST_QUESTION`; "pular" segue
+ * visível e nenhuma resposta bloqueia o feed.
  */
 const QUESTION_ITEM = {
-  question: 'Para quem é a sua campanha?',
-  options: [
-    { id: 'time', label: 'Time', audience: 'colaboradores' as const },
-    { id: 'clientes', label: 'Clientes', audience: 'clientes' as const },
-    { id: 'evento', label: 'Evento', audience: 'publico-evento' as const },
-    { id: 'ainda-nao-sei', label: 'Ainda não sei', href: '/catalogo' },
-  ],
+  question: CAMPAIGN_FIRST_QUESTION.title,
+  options: CAMPAIGN_FIRST_QUESTION.options.map((option) => ({
+    id: option.value,
+    label: option.label,
+    audience: option.value,
+  })),
   skipHref: '/catalogo',
+  quizHref: '/quiz',
 };
 /** Z-052: o feed não é só produto — ideia e kit entram no meio da lista. */
 const EDITORIAL_IDEA = ideaLandings[0];

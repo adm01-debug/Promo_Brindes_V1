@@ -4,10 +4,11 @@ import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const setCampaign = vi.fn();
+const cartState = vi.hoisted(() => ({ campaign: undefined as { source: string; audience?: string } | undefined }));
 
 vi.mock('../components/Seo', () => ({ Seo: () => null }));
 vi.mock('../context/quoteCart', () => ({
-  useQuoteCart: () => ({ items: [], setCampaign, addKit: vi.fn(), setDrawerOpen: vi.fn() }),
+  useQuoteCart: () => ({ items: [], campaign: cartState.campaign, setCampaign, addKit: vi.fn(), setDrawerOpen: vi.fn() }),
 }));
 const trackMock = vi.hoisted(() => vi.fn());
 vi.mock('../lib/analytics', async (importOriginal) => ({
@@ -47,12 +48,13 @@ describe('quiz de campanha (Z-089/Z-090)', () => {
     window.sessionStorage.clear();
     setCampaign.mockClear();
     trackMock.mockClear();
+    cartState.campaign = undefined;
   });
   afterEach(() => vi.clearAllMocks());
 
   it('mostra uma pergunta por tela com progresso e aceita pular para o catálogo', () => {
     renderPage();
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('O que está acontecendo?');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Para quem é a sua campanha?');
     expect(screen.getByRole('status')).toHaveTextContent('1 de 6');
     expect(screen.getByRole('link', { name: /Ver o catálogo/ })).toHaveAttribute('href', '/catalogo');
     expect(screen.getByRole('button', { name: /Pular esta pergunta/ })).toBeInTheDocument();
@@ -62,12 +64,27 @@ describe('quiz de campanha (Z-089/Z-090)', () => {
   it('uma resposta avanca, guarda no navegador e o botao volta preserva a escolha', async () => {
     renderPage();
     await responderate(1);
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Quem precisa ser encantado?');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('O que está acontecendo?');
     const saved = JSON.parse(window.localStorage.getItem(ANSWERS_KEY) ?? '{}');
-    expect(saved.selection.moment).toBe('onboarding');
+    expect(saved.selection.audience).toBe('clientes');
+    await responderate(2);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Quantas pessoas, aproximadamente?');
+    expect(JSON.parse(window.localStorage.getItem(ANSWERS_KEY) ?? '{}').selection.moment).toBe('onboarding');
     await userEvent.click(screen.getByRole('button', { name: /Voltar/ }));
     const onboarding = screen.getByRole('button', { name: /Onboarding/ });
     expect(onboarding).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  // Z-102: a resposta do feed já é a pergunta 1; o quiz não repete o público.
+  it('abre na pergunta 2 quando o público já veio do feed', async () => {
+    cartState.campaign = { source: 'feed', audience: 'colaboradores' };
+    renderPage();
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('O que está acontecendo?');
+    expect(screen.getByRole('status')).toHaveTextContent('2 de 6');
+    expect(screen.queryByRole('button', { name: 'Colaboradores' })).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: /Voltar/ }));
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Para quem é a sua campanha?');
+    expect(screen.getByRole('button', { name: /Colaboradores/ })).toHaveAttribute('aria-pressed', 'true');
   });
 
   it('termina no resultado imprimivel e leva as respostas e o prazo ao briefing', async () => {
