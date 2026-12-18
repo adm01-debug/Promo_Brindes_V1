@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-18 01:34 UTC · HEAD em `292fde1b` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-18 02:21 UTC · HEAD em `8f770827` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -441,7 +441,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-009` | Dois limites novos no verificador de persuasão | `api/_lib/persuasionGuard.ts:4`<br>`scripts/validate-persuasion-limits.mjs:21`<br>`scripts/validate-persuasion-limits.mjs:42` |
 | `Z-010` | Guia de voz de uma página | `scripts/validate-voice.mjs:3` |
 | `Z-011` | CSP: `media-src` e fontes próprias | `scripts/smoke-deployment.mjs:136` |
-| `Z-012` | Detecção de viewport mobile sem user-agent | `docs/agentes/mapa-repo.md:32`<br>`scripts/check-performance-budget.mjs:670`<br>`src/components/MobileHomeGate.tsx:11` |
+| `Z-012` | Detecção de viewport mobile sem user-agent | `docs/agentes/mapa-repo.md:33`<br>`scripts/check-performance-budget.mjs:670`<br>`src/components/MobileHomeGate.tsx:11` |
 | `Z-013` | Armazenamento local com prefixo e expiração | `src/lib/feedJourneyIdentity.ts:17`<br>`src/lib/feedViews.ts:57`<br>`src/lib/localStore.test.ts:4` |
 | `Z-014` | Documento de linha de base | `scripts/metrics/weekly.mjs:3` |
 | `Z-019` | Flag de retorno sem identificador | `scripts/check-performance-budget.mjs:588`<br>`scripts/check-performance-budget.mjs:655`<br>`src/App.tsx:159` |

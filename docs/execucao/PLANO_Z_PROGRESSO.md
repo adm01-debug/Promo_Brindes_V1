@@ -323,7 +323,7 @@ Formato: `Z-NNN | estado | PR | SHA | evidência`. Estado inicial de todas as
 | Z-296 | Auditoria de desempenho | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-297 | Auditoria de GEO e SEO | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-298 | Auditoria de persuasão e LGPD | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
-| Z-299 | Documentação para quem opera | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-299 | Documentação para quem opera | entregue | — | — | `docs/RUNBOOK_FEED_E_ESTUDIO.md`: como entrar na lista de curados e criar a ficha editorial do SKU, como abrir cartão de tendência, como acrescentar caixa de kit, as 8 flags com a variável de cada uma e a janela de terça a quinta de manhã (Q13), a regra de desligamento em 30 dias (Q12), o contexto confirmado da campanha que viaja no pedido (`quoteRequest.ts:78`), os dois tetos da IA com o alerta em 80% e o que fazer, e as rotinas com data: revisão anual das fontes em 01/12/2027 (Q19, `usageIndex.ts`) e exportação mensal das métricas (Z-014). Citado em `docs/agentes/mapa-repo.md`. O relatório mensal de conteúdo órfão (Z-284/Q18) está registrado como pendente no próprio runbook, com o motivo: `npm run content:orphans` não existe e o campo `midia.fotoHash` de que dependeria não está no esquema |
 | Z-300 | Encerramento do plano | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 
 ## Bloco A — o que ainda depende do dono (relatório Z-030)

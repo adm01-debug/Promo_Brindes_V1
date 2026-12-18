@@ -366,8 +366,9 @@ Depende: Z-293 · Gate: T
 
 ### Z-299 · Documentação para quem opera
 Toca: `docs/RUNBOOK_FEED_E_ESTUDIO.md`, `docs/agentes/mapa-repo.md`, `README.md` · Depende: Z-293..Z-298 · Gate: C
-- [ ] Como adicionar um produto curado, um cartão de tendência, uma caixa; como ligar/desligar cada flag; como responder um briefing com contexto; o que fazer quando a IA estoura o teto
-- [ ] Runbook inclui: janela de flags (ter–qui, manhã), revisão anual das fontes (Z-121), exportação mensal de métricas (Z-014), relatório de conteúdo órfão (Z-284) (Q13, Q19)
+- [x] Como adicionar um produto curado, um cartão de tendência, uma caixa; como ligar/desligar cada flag; como responder um briefing com contexto; o que fazer quando a IA estoura o teto
+- [x] Runbook inclui: janela de flags (ter–qui, manhã), revisão anual das fontes (Z-121), exportação mensal de métricas (Z-014), relatório de conteúdo órfão (Z-284) (Q13, Q19)
+- Entrega: `docs/RUNBOOK_FEED_E_ESTUDIO.md` (8 seções) + linha em `docs/agentes/mapa-repo.md`. O relatório mensal de conteúdo órfão (Z-284) fica registrado como pendente no runbook, com o motivo, em vez de descrito como se existisse.
 
 ### Z-300 · Encerramento do plano
 Toca: `docs/execucao/PLANO_Z_PROGRESSO.md`, `docs/MATRIZ_INDEX.md` · Depende: Z-299 · Gate: D
