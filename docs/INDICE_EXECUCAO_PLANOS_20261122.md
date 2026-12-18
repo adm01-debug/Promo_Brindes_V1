@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-18 12:52 UTC · HEAD em `7a36d240` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-18 13:27 UTC · HEAD em `b35a320a` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -564,10 +564,10 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-203` | Ligar `VITE_MAGAZINE` | `site-supabase/supabase/migrations/20261217100000_magazine_open_days_to_customer_magazines.sql:1`<br>`site-supabase/supabase/migrations/20261217110000_list_my_magazines_open_days.sql:1`<br>`site-supabase/supabase/migrations/20261217110000_list_my_magazines_open_days.sql:47` |
 | `Z-206` | Página de aprovação a partir da seleção compartilhada (CA061) | `api/_lib/schemas/pages.ts:50`<br>`api/approval-token.ts:8`<br>`api/site-page.ts:103` |
 | `Z-207` | Nome da campanha e ideia como campos da seleção | `shared/approvalToken.ts:97`<br>`shared/campaignToken.test.ts:124`<br>`shared/campaignToken.ts:45` |
-| `Z-208` | Modo apresentação | `src/components/ApprovalPresentation.test.tsx:37`<br>`src/components/ApprovalPresentation.tsx:21`<br>`src/pages/ApprovalPage.tsx:56` |
-| `Z-209` | PDF da aprovação | `src/pages/ApprovalPrintPage.test.tsx:71`<br>`src/pages/ApprovalPrintPage.tsx:41` |
+| `Z-208` | Modo apresentação | `src/components/ApprovalPresentation.test.tsx:37`<br>`src/components/ApprovalPresentation.tsx:21`<br>`src/pages/ApprovalPage.tsx:66` |
+| `Z-209` | PDF da aprovação | `src/pages/ApprovalPrintPage.test.tsx:71`<br>`src/pages/ApprovalPrintPage.tsx:43` |
 | `Z-210` | Motivos e índice de uso na aprovação | `src/lib/approvalUsage.test.ts:11`<br>`src/lib/approvalUsage.test.ts:38`<br>`src/lib/approvalUsage.ts:2` |
-| `Z-211` | Prazo honesto na aprovação | `src/lib/approvalLeadTime.test.ts:4`<br>`src/lib/approvalLeadTime.ts:2`<br>`src/pages/ApprovalPage.tsx:50` |
+| `Z-211` | Prazo honesto na aprovação | `src/lib/approvalLeadTime.test.ts:4`<br>`src/lib/approvalLeadTime.ts:2`<br>`src/pages/ApprovalPage.tsx:57` |
 | `Z-212` | OG da página de aprovação | `api/site-page.ts:250`<br>`scripts/generate-social-cards.mjs:48`<br>`shared/socialImages.ts:59` |
 | `Z-213` | "Aprovo" v1: sem persistência (respeita D17) | `src/components/approval/ApproveActions.test.tsx:38`<br>`src/components/approval/ApproveActions.tsx:2`<br>`src/lib/approvalMark.test.ts:9` |
 | `Z-214` | "Pedir orçamento oficial" para quem recebe o link | `scripts/check-performance-budget.mjs:185`<br>`scripts/check-performance-budget.mjs:227`<br>`scripts/validate-voice.mjs:8` |

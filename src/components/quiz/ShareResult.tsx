@@ -1,6 +1,7 @@
 import { BookOpen, Download, Share2 } from 'lucide-react';
 import { useCallback, useRef, useState } from 'react';
 import { useBrandKit } from '../../context/brandKit';
+import { brandLogoSource } from '../../lib/brandKit';
 import { trackFunnelEvent } from '../../lib/analytics';
 import { CAMPAIGN_NAME_LIMIT, cleanCampaignName } from '../../lib/campaignResult';
 import { withShareOrigin } from '../../lib/shareLanding';
@@ -95,12 +96,22 @@ export function ShareResult({ name, suggestedName, labels, skus, deadline, onNam
     setSavingCard(true);
     setAnnouncement('Preparando o cartão.');
     try {
+      // Z-243: o cartão baixado no aparelho leva nome, cor e logo da marca ativa.
+      let logo: string | null = null;
+      if (marca) {
+        try {
+          logo = await brandLogoSource(marca);
+        } catch {
+          logo = null;
+        }
+      }
       const blob = await buildCampaignCard({
         name: displayName,
         chips: labels,
         mechanics: [],
         url,
         siteOrigin: publicSiteOrigin(),
+        brand: marca ? { name: marca.nome, accent: marca.acento, logo } : null,
       }, 'story');
       const href = URL.createObjectURL(blob);
       const link = document.createElement('a');
@@ -119,7 +130,7 @@ export function ShareResult({ name, suggestedName, labels, skus, deadline, onNam
     } finally {
       setSavingCard(false);
     }
-  }, [displayName, labels, savingCard, url]);
+  }, [displayName, labels, marca, savingCard, url]);
 
   const shareResult = useCallback(async () => {
     const url = await requestLink();
