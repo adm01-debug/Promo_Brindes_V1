@@ -18,11 +18,11 @@ interface ApprovalPresentationProps {
 }
 
 /**
- * Z-208: modo apresentaÃ§Ã£o da aprovaÃ§Ã£o.
+ * Z-208: modo apresentação da aprovação.
  *
  * Quem monta a campanha mostra a tela para a diretoria, ou manda o celular
- * espelhado na TV. Um item por slide, setas e toque, sem menu e sem preÃ§o
- * (ZD-03). Nada de transiÃ§Ã£o automÃ¡tica: quem apresenta decide quando virar.
+ * espelhado na TV. Um item por slide, setas e toque, sem menu e sem preço
+ * (ZD-03). Nada de transição automática: quem apresenta decide quando virar.
  */
 export default function ApprovalPresentation({ title, idea, author, version, items, reasons, summary, onClose }: ApprovalPresentationProps) {
   const [current, setCurrent] = useState(0);
@@ -137,7 +137,7 @@ export default function ApprovalPresentation({ title, idea, author, version, ite
 
   const item = current === 0 ? null : items[current - 1];
   const facts = useMemo(() => [
-    summary.units ? `${summary.units.toLocaleString('pt-BR')} ${summary.units === 1 ? 'peÃ§a' : 'peÃ§as'}` : '',
+    summary.units ? `${summary.units.toLocaleString('pt-BR')} ${summary.units === 1 ? 'peça' : 'peças'}` : '',
     summary.items ? `${summary.kinds} ${summary.kinds === 1 ? 'item' : 'tipos de item'}` : '',
     summary.kits ? `${summary.kits} ${summary.kits === 1 ? 'kit' : 'kits'}` : '',
     summary.deadlineLabel ? `Prazo pretendido: ${summary.deadlineLabel}` : '',
@@ -149,7 +149,7 @@ export default function ApprovalPresentation({ title, idea, author, version, ite
       className={`presentation${cursorHidden ? ' presentation--quiet' : ''}`}
       role="dialog"
       aria-modal="true"
-      aria-label="Modo apresentaÃ§Ã£o da campanha"
+      aria-label="Modo apresentação da campanha"
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
     >
@@ -162,7 +162,7 @@ export default function ApprovalPresentation({ title, idea, author, version, ite
           <button type="button" onClick={toggleFullscreen} title={isFullscreen ? 'Sair da tela cheia (F)' : 'Tela cheia (F)'}>
             {isFullscreen ? <Minimize size={19} /> : <Maximize size={19} />}
           </button>
-          <button ref={closeRef} type="button" onClick={onClose} title="Sair (Esc)" aria-label="Sair do modo apresentaÃ§Ã£o">
+          <button ref={closeRef} type="button" onClick={onClose} title="Sair (Esc)" aria-label="Sair do modo apresentação">
             <X size={20} />
           </button>
         </div>
@@ -192,7 +192,7 @@ export default function ApprovalPresentation({ title, idea, author, version, ite
                 <span className="presentation__step">{current} de {items.length}</span>
                 <h2>{item.name}</h2>
                 {item.colorName ? <p className="presentation__meta">Cor: {item.colorName}</p> : null}
-                {item.kitGroupId ? <p className="presentation__meta">{item.kitName} Â· {item.kitQuantity} kits Ã— {item.unitsPerKit} un.</p> : null}
+                {item.kitGroupId ? <p className="presentation__meta">{item.kitName} · {item.kitQuantity} kits × {item.unitsPerKit} un.</p> : null}
                 {reasons[item.sku]?.motivo ? <p className="presentation__why">{reasons[item.sku]?.motivo}</p> : null}
                 <p className="presentation__quantity">{item.quantity.toLocaleString('pt-BR')} un.</p>
               </div>
@@ -200,13 +200,13 @@ export default function ApprovalPresentation({ title, idea, author, version, ite
           ) : (
             <div className="presentation__cover">
               <h2>{title}</h2>
-              {idea ? <p className="presentation__idea">â€œ{idea}â€</p> : null}
+              {idea ? <p className="presentation__idea">“{idea}”</p> : null}
               <ul>
                 {facts.map((fact) => <li key={fact}>{fact}</li>)}
               </ul>
               {author || version ? (
                 <p className="presentation__signature">
-                  {author ? `Montado por ${author}` : ''}{author && version ? ' Â· ' : ''}{version ? `versÃ£o ${version}` : ''}
+                  {author ? `Montado por ${author}` : ''}{author && version ? ' · ' : ''}{version ? `versão ${version}` : ''}
                 </p>
               ) : null}
             </div>
@@ -219,7 +219,7 @@ export default function ApprovalPresentation({ title, idea, author, version, ite
           <button className="presentation__nav presentation__nav--prev" type="button" onClick={goPrev} disabled={current === 0} aria-label="Item anterior">
             <ArrowLeft size={26} />
           </button>
-          <button className="presentation__nav presentation__nav--next" type="button" onClick={goNext} disabled={current >= total - 1} aria-label="PrÃ³ximo item">
+          <button className="presentation__nav presentation__nav--next" type="button" onClick={goNext} disabled={current >= total - 1} aria-label="Próximo item">
             <ArrowRight size={26} />
           </button>
           <div className="presentation__dots" aria-hidden="true">
@@ -227,7 +227,7 @@ export default function ApprovalPresentation({ title, idea, author, version, ite
               <span key={index} className={index === current ? 'is-current' : ''} />
             ))}
           </div>
-          <p className="presentation__hint"><ChevronsLeft size={14} /> setas ou toque Â· G para ver todos Â· Esc para sair</p>
+          <p className="presentation__hint"><ChevronsLeft size={14} /> setas ou toque · G para ver todos · Esc para sair</p>
         </>
       )}
       <span className="sr-only" role="status" aria-live="polite">{item ? `${item.name}, item ${current} de ${items.length}` : `Capa: ${title}`}</span>

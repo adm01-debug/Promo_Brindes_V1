@@ -667,6 +667,21 @@
       "reason": "Guarda do .env.example no mesmo padrão de validate-error-catalog.mjs; referências literais: package.json:scripts. O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-validate-encoding",
+      "kind": "legacy",
+      "files": [
+        "scripts/validate-encoding.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/validate-encoding.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Guarda de texto quebrado (mojibake) no mesmo padrão de validate-env-example.mjs; referências literais: package.json:scripts. O dispatcher não executa esta operação."
+    },
+    {
       "id": "legacy-validate-visual-approvals",
       "kind": "legacy",
       "files": [

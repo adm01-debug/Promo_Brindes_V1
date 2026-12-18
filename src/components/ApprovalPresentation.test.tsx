@@ -6,13 +6,13 @@ import type { QuoteItem } from '../types';
 
 function item(overrides: Partial<QuoteItem>): QuoteItem {
   return {
-    key: overrides.sku ?? 'k', productId: overrides.sku ?? 'p', sku: 'SK-1', name: 'Caneca tÃ©rmica',
+    key: overrides.sku ?? 'k', productId: overrides.sku ?? 'p', sku: 'SK-1', name: 'Caneca térmica',
     slug: 'caneca', imageUrl: '/foto.webp', quantity: 120, ...overrides,
   } as QuoteItem;
 }
 
 const items = [
-  item({ key: 'a', productId: 'a', sku: 'SK-A', name: 'Caneca tÃ©rmica', quantity: 120 }),
+  item({ key: 'a', productId: 'a', sku: 'SK-A', name: 'Caneca térmica', quantity: 120 }),
   item({ key: 'b', productId: 'b', sku: 'SK-B', name: 'Caderno', quantity: 40, colorName: 'Verde' }),
 ];
 
@@ -35,33 +35,33 @@ function setup(overrides: Partial<React.ComponentProps<typeof ApprovalPresentati
 }
 
 describe('ApprovalPresentation (Z-208)', () => {
-  it('abre na capa com o resumo, sem preÃ§o', () => {
+  it('abre na capa com o resumo, sem preço', () => {
     setup();
     expect(screen.getByRole('dialog', { name: /Modo apresenta/ })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Kit Boas-vindas 2027' })).toBeInTheDocument();
     expect(screen.getByText('Util no primeiro dia.', { exact: false })).toBeInTheDocument();
-    expect(screen.getByText(/160 peÃ§as/)).toBeInTheDocument();
-    expect(screen.getByText(/Montado por Marina Â· versÃ£o 2/)).toBeInTheDocument();
+    expect(screen.getByText(/160 peças/)).toBeInTheDocument();
+    expect(screen.getByText(/Montado por Marina · versão 2/)).toBeInTheDocument();
     expect(screen.queryByText(/R\$/)).not.toBeInTheDocument();
   });
 
-  it('passa um item por slide com seta do teclado e mostra o porquÃª', async () => {
+  it('passa um item por slide com seta do teclado e mostra o porquê', async () => {
     setup();
     fireEvent.keyDown(window, { key: 'ArrowRight' });
-    expect(await screen.findByRole('heading', { name: 'Caneca tÃ©rmica' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Caneca térmica' })).toBeInTheDocument();
     expect(screen.getByText('Fica na mesa o ano todo.')).toBeInTheDocument();
     expect(screen.getByText('120 un.')).toBeInTheDocument();
   });
 
-  it('volta e para no Ãºltimo item', async () => {
+  it('volta e para no último item', async () => {
     const user = userEvent.setup();
     setup();
-    await user.click(screen.getByRole('button', { name: 'PrÃ³ximo item' }));
-    await user.click(screen.getByRole('button', { name: 'PrÃ³ximo item' }));
+    await user.click(screen.getByRole('button', { name: 'Próximo item' }));
+    await user.click(screen.getByRole('button', { name: 'Próximo item' }));
     expect(await screen.findByRole('heading', { name: 'Caderno' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'PrÃ³ximo item' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Próximo item' })).toBeDisabled();
     await user.click(screen.getByRole('button', { name: 'Item anterior' }));
-    expect(await screen.findByRole('heading', { name: 'Caneca tÃ©rmica' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Caneca térmica' })).toBeInTheDocument();
   });
 
   it('troca de slide no toque (celular espelhado na TV)', async () => {
@@ -69,15 +69,15 @@ describe('ApprovalPresentation (Z-208)', () => {
     const dialog = screen.getByRole('dialog');
     fireEvent.touchStart(dialog, { touches: [{ clientX: 300, clientY: 400 }] });
     fireEvent.touchEnd(dialog, { changedTouches: [{ clientX: 120, clientY: 405 }] });
-    expect(await screen.findByRole('heading', { name: 'Caneca tÃ©rmica' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Caneca térmica' })).toBeInTheDocument();
   });
 
-  it('sai com Esc e com o botÃ£o de fechar', async () => {
+  it('sai com Esc e com o botão de fechar', async () => {
     const user = userEvent.setup();
     const { onClose } = setup();
     fireEvent.keyDown(window, { key: 'Escape' });
     expect(onClose).toHaveBeenCalledTimes(1);
-    await user.click(screen.getByRole('button', { name: 'Sair do modo apresentaÃ§Ã£o' }));
+    await user.click(screen.getByRole('button', { name: 'Sair do modo apresentação' }));
     expect(onClose).toHaveBeenCalledTimes(2);
   });
 

@@ -1,7 +1,7 @@
 /**
  * Z-206: a capa da página de aprovação, assinada no mesmo molde do token da
  * campanha (Z-093) e com o mesmo segredo. O token da seleção continua sendo o
- * que abre os itens â€” esta capa é complemento, como o `?c=` de
+ * que abre os itens — esta capa é complemento, como o `?c=` de
  * `withCoverToken`.
  *
  * Nome, ideia e autor são escritos por quem montou a campanha, então o
