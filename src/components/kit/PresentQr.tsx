@@ -1,3 +1,4 @@
+import './present-qr.css';
 import QRCode from 'qrcode/lib/core/qrcode.js';
 import { useMemo } from 'react';
 

@@ -1,3 +1,4 @@
+import './saved-selections.css';
 import { Archive, ArrowRight, BookmarkPlus, RotateCcw, Trash2 } from 'lucide-react';
 import { type FormEvent, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';

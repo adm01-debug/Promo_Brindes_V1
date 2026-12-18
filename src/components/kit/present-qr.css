@@ -1,0 +1,23 @@
+/* Regras do QR do presente. Viviam em src/pages/present.css, importado so
+   por PresentPage, mas quem renderiza <PresentQr> e KitBuilderPage: o bloco
+   ia para o chunk de uma rota que nao mostra o elemento. Agora o proprio
+   componente carrega a sua folha. */
+.present-qr {
+  margin: 0;
+  display: grid;
+  gap: 0.5rem;
+  justify-items: center;
+}
+
+.present-qr svg {
+  background: #fff;
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+  border: 1px solid var(--color-line, #dcdad2);
+}
+
+.present-qr figcaption {
+  font-size: 0.8125rem;
+  color: var(--color-muted, #5d665f);
+  text-align: center;
+}

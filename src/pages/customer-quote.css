@@ -1,0 +1,6 @@
+/* Faixa 'Conectado como / Sair' do detalhe do orcamento na area do cliente.
+   Vivia em src/pages/kit-builder.css, importado so por KitBuilderPage, que
+   nao tem esse elemento. Quem o renderiza e CustomerQuotePage, que nao
+   importava CSS algum: a faixa ia para a tela sem alinhamento nem fonte. */
+.customer-quote-session { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px 14px; margin-top: 18px; font-size: .74rem; color: #454a47; }
+.customer-quote-session button { border: 0; background: none; padding: 4px 0; font: inherit; font-weight: 700; color: var(--green-dark); cursor: pointer; text-decoration: underline; }
