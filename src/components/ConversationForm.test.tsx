@@ -57,6 +57,23 @@ describe('formulário de conversa', () => {
     expect(mocks.track).toHaveBeenCalledTimes(1);
   });
 
+  // Z-106: falha de envio tem que dizer o que houve, que o texto continua salvo
+  // e qual o proximo passo ? sem isso o visitante reescreve tudo por achar que perdeu.
+  it('quando o envio falha, avisa que o rascunho continua salvo e oferece o WhatsApp (Z-106)', async () => {
+    mocks.submit.mockRejectedValue(new ClientRequestError('falha de rede', 0));
+    render(<MemoryRouter><ConversationForm /></MemoryRouter>);
+
+    fireEvent.change(screen.getByLabelText('Seu nome *'), { target: { value: 'Ana Souza' } });
+    fireEvent.change(screen.getByLabelText('E-mail *'), { target: { value: 'ana@example.test' } });
+    fireEvent.click(screen.getByLabelText(/Li o aviso de privacidade/));
+    fireEvent.click(screen.getByRole('button', { name: /Falar com a Promo/ }));
+
+    const alerta = await screen.findByRole('alert');
+    expect(alerta).toHaveTextContent(/continua salvo neste navegador/i);
+    expect(alerta).toHaveTextContent(/WhatsApp/i);
+    expect(loadContactDraft()?.name).toBe('Ana Souza');
+  });
+
   it('registra rascunho de e-mail, e não contato enviado, quando o envio cai no fallback', async () => {
     mocks.submit.mockResolvedValue({ mode: 'email', href: 'mailto:contato@promo.test' });
     render(<MemoryRouter><ConversationForm /></MemoryRouter>);
