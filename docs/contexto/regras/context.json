@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "95c8cdc7bc4d4d2793c538986400d75518a35431",
+  "sha": "8f77082784ff6debe91d2c23e77748eecbc953ff",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-18 02:47 UTC",
+  "generated_at": "2026-12-18 03:17 UTC",
   "files_total": 1545,
   "code_files": 1132,
   "code_lines": 163216,
@@ -78660,10 +78660,19 @@
   }
  },
  "git": {
-  "sha": "95c8cdc7bc4d4d2793c538986400d75518a35431",
+  "sha": "8f77082784ff6debe91d2c23e77748eecbc953ff",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "8f77082",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "docs: completar a auditoria de refs com arquivo, backup e tags (por conteúdo) (#715)",
+    "files": [
+     "docs/AUDITORIA_REFS_REMOTAS_20261217.md"
+    ]
+   },
    {
     "sha": "95c8cdc",
     "date": "2026-12-17",
@@ -79397,22 +79406,12 @@
      "src/styles.css",
      "tests/validate-product-content.node.mjs"
     ]
-   },
-   {
-    "sha": "4a9f5ac",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "chore(plano-z): marcar etapas da revista ja entregues (Z-189, Z-192, Z-196, Z-199) (#662)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/plano-z/04-blocos-G-H.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    19
+    18
    ],
    [
     "scripts/check-performance-budget.mjs",
@@ -79423,12 +79422,12 @@
     6
    ],
    [
-    "docs/plano-z/04-blocos-G-H.md",
+    "docs/plano-z/05-blocos-I-J-K-L.md",
     6
    ],
    [
-    "docs/plano-z/05-blocos-I-J-K-L.md",
-    6
+    "docs/plano-z/04-blocos-G-H.md",
+    5
    ],
    [
     "src/lib/analytics.ts",

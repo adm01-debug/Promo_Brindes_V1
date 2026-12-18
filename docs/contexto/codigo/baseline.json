@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "95c8cdc7bc4d4d2793c538986400d75518a35431",
+  "commit": "8f77082784ff6debe91d2c23e77748eecbc953ff",
   "branch": "main",
-  "data_commit": "2026-12-18T02:05:20Z",
+  "data_commit": "2026-12-18T02:09:03Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "8f77082",
+    "data": "2026-12-18",
+    "assunto": "docs: completar a auditoria de refs com arquivo, backup e tags (por conteúdo) (#715)"
+   },
    {
     "sha": "95c8cdc",
     "data": "2026-12-18",
@@ -126,11 +131,6 @@
     "sha": "920c2d2",
     "data": "2026-12-15",
     "assunto": "feat(z245): \"ver com minha marca\" na página de produto (#689)"
-   },
-   {
-    "sha": "2ec192e",
-    "data": "2026-12-15",
-    "assunto": "feat(z249): data da última abertura da revista na lista de Minhas revistas (#684)"
    }
   ],
   "arquivos_mudados_7d": 748,
@@ -226,11 +226,11 @@
     "mudancas": 34
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 30
+    "arquivo": "docs/DATABASE_DICTIONARY.md",
+    "mudancas": 29
    },
    {
-    "arquivo": "docs/DATABASE_DICTIONARY.md",
+    "arquivo": "package.json",
     "mudancas": 29
    },
    {
@@ -290,18 +290,18 @@
     "mudancas": 19
    },
    {
-    "arquivo": "scripts/automation.config.json",
+    "arquivo": "vercel.json",
     "mudancas": 18
    },
    {
-    "arquivo": "vercel.json",
-    "mudancas": 18
+    "arquivo": "api/site-page.ts",
+    "mudancas": 17
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 313
+    "commits": 314
    },
    {
     "autor": "Claude",
