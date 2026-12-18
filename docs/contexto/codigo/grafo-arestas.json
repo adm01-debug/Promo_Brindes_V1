@@ -1342,6 +1342,12 @@
   "src/lib/kitImage.ts": [
    "src/types.ts"
   ],
+  "src/lib/leadNotes.ts": [
+   "src/lib/analytics.ts",
+   "src/lib/campaignBrief.ts",
+   "src/lib/quoteBriefing.ts",
+   "src/types.ts"
+  ],
   "src/lib/leadTime.ts": [
    "src/lib/quoteBriefing.ts"
   ],
@@ -1448,6 +1454,13 @@
    "src/lib/storageKeys.ts",
    "src/types.ts"
   ],
+  "src/lib/quizResult.ts": [
+   "src/lib/campaignBrief.ts",
+   "src/lib/campaignPresets.ts",
+   "src/lib/campaignResult.ts",
+   "src/lib/storageKeys.ts",
+   "src/types.ts"
+  ],
   "src/lib/quoteBriefing.ts": [
    "src/types.ts"
   ],
@@ -1533,7 +1546,8 @@
    "src/lib/localStore.ts"
   ],
   "src/lib/shareLanding.ts": [
-   "src/lib/analytics.ts"
+   "src/lib/analytics.ts",
+   "src/lib/storageKeys.ts"
   ],
   "src/lib/sharedBrand.ts": [
    "src/lib/sharedSelection.ts"
@@ -1542,6 +1556,12 @@
    "src/lib/quoteItems.ts",
    "src/lib/siteOrigin.ts",
    "src/lib/visitorErrors.ts",
+   "src/types.ts"
+  ],
+  "src/lib/similarBriefing.ts": [
+   "src/lib/campaignBrief.ts",
+   "src/lib/quoteBriefing.ts",
+   "src/lib/storageKeys.ts",
    "src/types.ts"
   ],
   "src/lib/siteOrigin.ts": [
@@ -2034,10 +2054,13 @@
    "src/lib/celebration.ts",
    "src/lib/cnpjLookup.ts",
    "src/lib/http.ts",
+   "src/lib/ideaCampaign.ts",
    "src/lib/images.ts",
+   "src/lib/leadNotes.ts",
    "src/lib/navigation.ts",
    "src/lib/personalDataReset.ts",
    "src/lib/quantityAdjustment.ts",
+   "src/lib/quizResult.ts",
    "src/lib/quoteBriefing.ts",
    "src/lib/quoteCalendar.ts",
    "src/lib/quoteDraft.ts",
@@ -2047,8 +2070,11 @@
    "src/lib/quoteRequest.ts",
    "src/lib/quoteSubmission.ts",
    "src/lib/serverFieldErrors.ts",
+   "src/lib/shareLanding.ts",
    "src/lib/sharedSelection.ts",
+   "src/lib/similarBriefing.ts",
    "src/lib/siteFeatureFlags.ts",
+   "src/lib/siteOrigin.ts",
    "src/lib/storageKeys.ts",
    "src/lib/useSlowLoadingNotice.ts",
    "src/lib/useUnsavedExitGuard.ts",

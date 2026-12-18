@@ -5,21 +5,21 @@
   "vitest",
   "playwright"
  ],
- "total": 567,
+ "total": 571,
  "por_tipo": {
-  "contrato": 12,
+  "contrato": 13,
   "e2e": 53,
   "pytest": 4,
-  "unit": 439
+  "unit": 442
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 275
+   "arquivos": 278
   },
   {
    "padrao": "tests/",
-   "arquivos": 171
+   "arquivos": 172
   },
   {
    "padrao": "e2e/",
@@ -2076,6 +2076,15 @@
    "casos": 5
   },
   {
+   "arquivo": "src/lib/leadNotes.test.ts",
+   "tipo": "unit",
+   "linhas": 87,
+   "testa": [
+    "src/lib/leadNotes.ts"
+   ],
+   "casos": 8
+  },
+  {
    "arquivo": "src/lib/leadTime.test.ts",
    "tipo": "unit",
    "linhas": 24,
@@ -2354,6 +2363,18 @@
    "casos": 3
   },
   {
+   "arquivo": "src/lib/quizResult.test.ts",
+   "tipo": "unit",
+   "linhas": 43,
+   "testa": [
+    "src/lib/campaignPresets.ts",
+    "src/lib/campaignResult.ts",
+    "src/lib/quizResult.ts",
+    "src/lib/storageKeys.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/lib/quoteBriefing.test.ts",
    "tipo": "unit",
    "linhas": 101,
@@ -2583,9 +2604,20 @@
   {
    "arquivo": "src/lib/shareLanding.test.ts",
    "tipo": "unit",
-   "linhas": 54,
+   "linhas": 84,
    "testa": [
     "src/lib/shareLanding.ts"
+   ],
+   "casos": 8
+  },
+  {
+   "arquivo": "src/lib/similarBriefing.test.ts",
+   "tipo": "unit",
+   "linhas": 72,
+   "testa": [
+    "src/lib/similarBriefing.ts",
+    "src/lib/storageKeys.ts",
+    "src/types.ts"
    ],
    "casos": 5
   },
@@ -3378,6 +3410,16 @@
     "api/shared-selections.ts"
    ],
    "casos": 0
+  },
+  {
+   "arquivo": "tests/api/contracts/quote-lead-notes.contract.test.ts",
+   "tipo": "contrato",
+   "linhas": 73,
+   "testa": [
+    "api/_lib/contracts.ts",
+    "api/_lib/schemas/lead.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "tests/api/contracts/response-shapes.contract.test.ts",
@@ -4817,7 +4859,7 @@
   "api/_lib/campaignShareSecret.ts": 1,
   "api/_lib/catalogValidation.ts": 3,
   "api/_lib/commercialTeamAlerts.ts": 3,
-  "api/_lib/contracts.ts": 4,
+  "api/_lib/contracts.ts": 5,
   "api/_lib/cronHeartbeats.ts": 3,
   "api/_lib/curatedPagePreviews.ts": 3,
   "api/_lib/fileSignatures.ts": 2,
@@ -4834,7 +4876,7 @@
   "api/_lib/productContent.ts": 1,
   "api/_lib/publicProductPage.ts": 4,
   "api/_lib/rateLimit.ts": 1,
-  "api/_lib/schemas/lead.ts": 3,
+  "api/_lib/schemas/lead.ts": 4,
   "api/_lib/schemas/whatsappEvent.ts": 1,
   "api/_lib/sharedSelections.ts": 2,
   "api/_lib/siteDatabase.ts": 3,
@@ -5022,8 +5064,8 @@
   "src/lib/briefingAssets.ts": 4,
   "src/lib/browserCompat.ts": 1,
   "src/lib/campaignBrief.ts": 3,
-  "src/lib/campaignPresets.ts": 2,
-  "src/lib/campaignResult.ts": 1,
+  "src/lib/campaignPresets.ts": 3,
+  "src/lib/campaignResult.ts": 2,
   "src/lib/campaignShareCard.ts": 1,
   "src/lib/catalog.ts": 12,
   "src/lib/catalogComparison.ts": 1,
@@ -5077,6 +5119,7 @@
   "src/lib/kitDraft.ts": 3,
   "src/lib/kitRoutes.ts": 1,
   "src/lib/kitShare.ts": 1,
+  "src/lib/leadNotes.ts": 1,
   "src/lib/leadTime.ts": 1,
   "src/lib/localStateImport.ts": 1,
   "src/lib/localStore.ts": 11,
@@ -5111,6 +5154,7 @@
   "src/lib/productSeo.ts": 1,
   "src/lib/quantityAdjustment.ts": 1,
   "src/lib/quizProgress.ts": 1,
+  "src/lib/quizResult.ts": 1,
   "src/lib/quoteBriefing.ts": 3,
   "src/lib/quoteCalendar.ts": 2,
   "src/lib/quoteConfirmation.ts": 2,
@@ -5140,11 +5184,12 @@
   "src/lib/session.ts": 1,
   "src/lib/shareLanding.ts": 1,
   "src/lib/sharedSelection.ts": 13,
+  "src/lib/similarBriefing.ts": 1,
   "src/lib/siteFeatureFlags.ts": 6,
   "src/lib/siteRpc.ts": 1,
   "src/lib/siteSupabaseConfig.ts": 1,
   "src/lib/soundSession.ts": 2,
-  "src/lib/storageKeys.ts": 12,
+  "src/lib/storageKeys.ts": 14,
   "src/lib/swipeDeck.ts": 1,
   "src/lib/swipeGesture.ts": 1,
   "src/lib/swipeStyle.ts": 1,
@@ -5193,7 +5238,7 @@
   "src/pages/SiteMapPage.tsx": 1,
   "src/pages/StudioPage.tsx": 1,
   "src/pages/TrendsPage.tsx": 1,
-  "src/types.ts": 45
+  "src/types.ts": 46
  },
  "sem_teste": {
   "telas": [

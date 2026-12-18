@@ -12,7 +12,7 @@
     "RouteFallback"
    ],
    "export_default": "App",
-   "linhas": 268,
+   "linhas": 270,
    "dominio": null,
    "hooks_locais": [],
    "tabelas": [],
@@ -1867,7 +1867,7 @@
     "QuotePage"
    ],
    "export_default": "QuotePage",
-   "linhas": 949,
+   "linhas": 1023,
    "dominio": "pages",
    "hooks_locais": [
     "useCustomerAuth",

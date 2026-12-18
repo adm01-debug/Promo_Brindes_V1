@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a940e8b500e512739d6e7c523e1e11a68eaff0f7",
+  "commit": "a4be0420449d6535eeb8b0371cb6b8c86a7e7e0c",
   "branch": "main",
-  "data_commit": "2026-12-18T16:52:54Z",
+  "data_commit": "2026-12-18T17:15:55Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "a4be042",
+    "data": "2026-12-18",
+    "assunto": "feat(briefing): contexto da campanha, ideia, quiz e aviso de repetição na nota (Z-224) (#751)"
+   },
    {
     "sha": "a940e8b",
     "data": "2026-12-18",
@@ -126,18 +131,13 @@
     "sha": "4b747c1",
     "data": "2026-12-18",
     "assunto": "fix(rotas): 4 rotas públicas respondiam 404 por falta de rewrite (#722)"
-   },
-   {
-    "sha": "d687df6",
-    "data": "2026-12-18",
-    "assunto": "fix(briefing): refazer a nova tentativa de vincular arquivo, que a tela prometia sem entregar (#720)"
    }
   ],
-  "arquivos_mudados_7d": 751,
+  "arquivos_mudados_7d": 757,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 182
+    "mudancas": 183
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "scripts/check-performance-budget.mjs",
-    "mudancas": 63
+    "mudancas": 64
    },
    {
     "pasta": "src/styles.css",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 45
+    "mudancas": 46
    },
    {
     "pasta": "e2e/smoke.spec.ts",
@@ -185,25 +185,25 @@
    },
    {
     "pasta": "src/pages/QuotePage.tsx",
-    "mudancas": 36
-   },
-   {
-    "pasta": "package.json",
-    "mudancas": 31
+    "mudancas": 37
    },
    {
     "pasta": "tests/api/contracts",
+    "mudancas": 32
+   },
+   {
+    "pasta": "package.json",
     "mudancas": 31
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 182
+    "mudancas": 183
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
-    "mudancas": 63
+    "mudancas": 64
    },
    {
     "arquivo": "src/styles.css",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 45
+    "mudancas": 46
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
@@ -223,7 +223,7 @@
    },
    {
     "arquivo": "src/pages/QuotePage.tsx",
-    "mudancas": 36
+    "mudancas": 37
    },
    {
     "arquivo": "package.json",
@@ -275,6 +275,10 @@
    },
    {
     "arquivo": "src/App.tsx",
+    "mudancas": 21
+   },
+   {
+    "arquivo": "docs/plano-z/04-blocos-G-H.md",
     "mudancas": 20
    },
    {
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
-    "mudancas": 19
-   },
-   {
-    "arquivo": "docs/plano-z/04-blocos-G-H.md",
     "mudancas": 19
    }
   ],
@@ -318,9 +318,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1793,
-  "arquivos_codigo": 1002,
-  "linhas_codigo": 138523,
+  "arquivos_total": 1801,
+  "arquivos_codigo": 1009,
+  "linhas_codigo": 139292,
   "rotas": 64,
   "rotas_http_backend": 27,
   "vistas_por_id": 0,
@@ -332,10 +332,10 @@
   "tabelas": 34,
   "migrations": 113,
   "cron_jobs": 0,
-  "testes": 567,
+  "testes": 571,
   "workflows": 22,
   "scripts": 60,
-  "docs_md": 236
+  "docs_md": 237
  },
  "por_pasta": {
   "api/_lib": {
@@ -708,7 +708,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "arquivos": 1,
-   "linhas": 904
+   "linhas": 916
   },
   "scripts/ci": {
    "arquivos": 1,
@@ -1052,7 +1052,7 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 268
+   "linhas": 270
   },
   "src/components": {
    "arquivos": 169,
@@ -1063,8 +1063,8 @@
    "linhas": 1462
   },
   "src/lib": {
-   "arquivos": 320,
-   "linhas": 29205
+   "arquivos": 326,
+   "linhas": 29813
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -1072,7 +1072,7 @@
   },
   "src/pages": {
    "arquivos": 75,
-   "linhas": 14705
+   "linhas": 14779
   },
   "src/repZ287.test.tsx": {
    "arquivos": 1,
@@ -1087,8 +1087,8 @@
    "linhas": 199
   },
   "tests/api": {
-   "arquivos": 59,
-   "linhas": 10598
+   "arquivos": 60,
+   "linhas": 10671
   },
   "tests/catalog-public-contract.node.mjs": {
    "arquivos": 1,
@@ -1325,6 +1325,10 @@
    "linhas": 1174
   },
   {
+   "arquivo": "src/pages/QuotePage.tsx",
+   "linhas": 1023
+  },
+  {
    "arquivo": "scripts/ai-context/gerar.mjs",
    "linhas": 1016
   },
@@ -1341,12 +1345,8 @@
    "linhas": 954
   },
   {
-   "arquivo": "src/pages/QuotePage.tsx",
-   "linhas": 949
-  },
-  {
    "arquivo": "scripts/check-performance-budget.mjs",
-   "linhas": 904
+   "linhas": 916
   },
   {
    "arquivo": "scripts/maintenance/run.mjs",

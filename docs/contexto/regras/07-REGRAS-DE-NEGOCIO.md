@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a940e8b500` · branch `main` · 2026-12-18 16:53 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a4be042044` · branch `main` · 2026-12-18 17:16 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1733,6 +1733,7 @@ _nenhum item encontrado_
 | `SAO_PAULO_TIMEZONE` | `'America/Sao_Paulo'` | `src/lib/ics.ts` |
 | `PRODUCT_PLACEHOLDER` | `'/images/product-placeholder.svg'` | `src/lib/images.ts` |
 | `MAX_AGE_MS` | `24 * 60 * 60 * 1_000` | `src/lib/kitDraft.ts` |
+| `LEAD_NOTES_MAX_LENGTH` | `800` | `src/lib/leadNotes.ts` |
 | `LEAD_TIME_SOURCE` | `'Prazo de produção publicado no catálogo deste item.'` | `src/lib/leadTime.ts` |
 | `TTL_MS` | `30 * 24 * 60 * 60 * 1000` | `src/lib/localStore.ts` |
 | `AA_CONTRAST` | `4.5` | `src/lib/magazineAccent.ts` |
@@ -1804,6 +1805,7 @@ _nenhum item encontrado_
 | `MAX_SHARED_SELECTION_ITEMS` | `50` | `src/lib/sharedSelection.ts` |
 | `MAX_LEGACY_SHARED_SELECTION_PAYLOAD_LENGTH` | `8_000` | `src/lib/sharedSelection.ts` |
 | `SHARED_SELECTION_TIMEOUT_MS` | `15_000` | `src/lib/sharedSelection.ts` |
+| `SIMILAR_BRIEFING_WINDOW_MS` | `60 * 60 * 1_000` | `src/lib/similarBriefing.ts` |
 | `SITE_RPC_TIMEOUT_MS` | `12_000` | `src/lib/siteRpc.ts` |
 | `SWIPE_MIN_CARDS` | `8` | `src/lib/swipeDeck.ts` |
 | `SWIPE_MAX_CARDS` | `24` | `src/lib/swipeDeck.ts` |
@@ -1822,9 +1824,7 @@ _nenhum item encontrado_
 | `MAX_ITEM_PAGES` | `52` | `src/lib/pg4/magazine/pagination.ts` |
 | `PAGE_SIZE` | `25` | `src/pages/BackofficePage.tsx` |
 | `PAGE_SIZE` | `25` | `src/pages/ContactBackofficePage.tsx` |
-| `PAGE_SIZE` | `12` | `src/pages/CustomerAccountPage.tsx` |
-| `RESEND_COOLDOWN_SECONDS` | `30` | `src/pages/CustomerLoginPage.tsx` |
-| … +3 linhas — lista completa em `context.json` | | |
+| … +5 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -2247,7 +2247,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (5552 testes em 551 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5580 testes em 555 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2413,6 +2413,7 @@ _nenhum item encontrado_
 | `src/lib/kitDraft.test.ts` | 10 | rascunho da composição do kit (N-142) · guarda a composição e devolve com idade · composição vazia não vira rascunho · expira em 24 horas … |
 | `src/lib/quoteReceipt.test.ts` | 10 | recibo do envio do briefing (N-014) · grava e lê o recibo da sessão · valida os ids do anexo, que viram argumento de RPC na nova tentativa (NV-099) · descarta id que não é texto, vazio ou longo demais, e limita a dez … |
 | `src/lib/quoteRequest.test.ts` | 10 | solicitação de orçamento · separa o consentimento do contato e registra versão e instante · gera um e-mail com produtos, quantidade, cor e contato · E-190: o prazo sai por extenso em português no e-mail, não em AAAA-MM-DD … |
+| `src/lib/shareLanding.test.ts` | 10 | shareLanding (Z-072) · le so as origens conhecidas · aceita as origens de video vertical · acrescenta a origem no link sem quebrar a query existente … |
 | `src/pages/SharedSelectionPage.test.tsx` | 10 | SharedSelectionPage telemetria · registra a abertura do link compartilhado com a contagem de itens · nao registra a abertura quando a consulta falha · link expirado oferece o catálogo, sem repetir e sem copiar … |
 | `tests/check-content-orphans.node.mjs` | 10 | coleta SKU da ficha editorial e da curadoria, dizendo onde cada um aparece · sem chave do catalogo a conferencia e pulada com aviso, nunca dada por aprovada · SKU ausente da view vira orfao; SKU presente nao · alias mais novo e consultado no lugar do SKU antigo … |
 | `tests/generate-site-api-jwt.node.mjs` | 10 | falha com mensagem clara quando SITE_SUPABASE_JWT_SECRET não está definido · gera um JWT HS256 válido com role:site_api, verificável com o mesmo segredo (nunca um segredo real: fixture de teste) · permite TTL explícito apenas dentro do teto operacional de 90 dias · segredos diferentes produzem assinaturas diferentes para o mesmo payload (não é uma constante disfarçada) … |
@@ -2430,6 +2431,7 @@ _nenhum item encontrado_
 | `src/lib/catalogLibrary.test.ts` | 9 | biblioteca de catálogos · combina tema e busca sem depender de acentos · não inventa resultados quando os termos não aparecem juntos · usa o nome atual em links novos e mantém links antigos da coleção … |
 | `src/lib/duel.test.ts` | 9 | duelo de brindes · prefere quem aceita o volume da campanha · desempata por personalização e técnica publicadas · admite empate … |
 | `src/lib/feedClassic.test.ts` | 9 | versao classica no celular (Z-080) · a janela da escolha e de 7 dias · ?classico=1 liga e ?classico=0 desliga; sem o parametro nada decide · grava a escolha e le de volta dentro dos 7 dias … |
+| `src/lib/leadNotes.test.ts` | 9 | leadNotes (Z-224) · monta a nota compacta na ordem de utilidade para o vendedor · sem contexto devolve so o texto livre, sem cabecalho inventado · mapeia o canal de resposta e ignora briefing invalido … |
 | `src/lib/magazinePages.test.ts` | 9 | paginateMagazine (Z-187/Z-189, G07) · capricha a revista com um único item · dois itens cabem numa folha do modelo editorial · sete itens viram duas folhas com cinco e dois … |
 | `src/lib/novelties.test.ts` | 9 | recentNovelties (Z-287) · a janela e a da semana, nao a dos 30 dias da badge · pega o limite exato da janela e recusa o instante seguinte · ordena da mais nova para a mais antiga e para em seis … |
 | `src/lib/searchIntent.test.ts` | 9 | buildIntentSuggestions (Z-063) · traduz o pedido falado no recorte de campanha · encontra o publico pelo nome · mantem codigo de produto como codigo e ignora texto curto … |
@@ -2530,7 +2532,7 @@ _nenhum item encontrado_
 | `src/lib/quoteOrigin.test.ts` | 6 | origem do retorno do briefing (N-007) · devolve caminho e rótulo para a origem conhecida · ignora caminho fora da allowlist, inclusive o de outra página do site · sem estado ou sem objeto de origem não há retorno preferido … |
 | `src/lib/searchIntentClient.test.ts` | 6 | Z-291: completeSearchIntent · frase que o dicionário entende sem sobra não chama a IA · frase fora do vocabulário recebe o termo que a IA devolveu · mesma frase não pede a IA duas vezes … |
 | `src/lib/sectorDemand.test.ts` | 6 | demandSentence · monta a frase com setor, categoria e fonte · abaixo do piso de pedidos não gera frase · sem linha não gera frase … |
-| `src/lib/shareLanding.test.ts` | 6 | shareLanding (Z-072) · le so as origens conhecidas · aceita as origens de video vertical · acrescenta a origem no link sem quebrar a query existente … |
+| `src/lib/similarBriefing.test.ts` | 6 | similarBriefing (Z-224/H08) · gera a mesma impressao digital para o mesmo conteudo, em qualquer ordem de itens · muda a impressao digital quando muda item, quantidade, briefing ou texto · avisa em minutos so para o mesmo envio dentro de uma hora … |
 | `src/lib/swipeDeck.test.ts` | 6 | baralho do modo escolha (Z-112) · usa o resultado filtrado quando ele já passa do mínimo · completa com curados sem filtro, sem repetir carta, e avisa (D03) · respeita o teto do baralho … |
 | `src/lib/techniques.test.ts` | 6 | techniqueCards (Z-149) · sem conteudo nao inventa cartao · nome amigavel do conteudo vence o id · sem nome amigavel o id vira nome legivel … |
 | `src/lib/usageIndexSelection.test.ts` | 6 | resumo de uso da selecao (Z-122) · conta quantos vivem na rotina e quantos precisam de contexto · so fala de contexto quando nenhum item vive na rotina · singular e plural corretos quando todos vivem na rotina … |
@@ -2549,9 +2551,7 @@ _nenhum item encontrado_
 | `tests/api/product-content.test.ts` | 6 | readProductContent (Z-138) · retorna null quando o indice nao existe · retorna null quando o SKU nao esta no indice · retorna o conteudo do SKU quando presente … |
 | `tests/api/contracts/lead-schema-parity.contract.test.ts` | 6 | paridade entre o schema Zod e o normalizador do fluxo de lead · aceita os payloads válidos dos dois formulários · schema aceita o que o normalizador aceita em %s · schema rejeita o que o normalizador rejeita em %s … |
 | `tests/scripts/manifesto-aplicativo.test.ts` | 6 | manifesto de aplicativo (N-183) · o documento referencia o manifesto e o ícone de toque · declara a cor de tema por esquema de cor, não uma só clara · tem nome, início, modo de exibição e cores … |
-| `tests/scripts/release-workflow.test.ts` | 6 | workflow de release Vercel · valida Web Analytics no candidato sem chamar endpoint privado de configuração · faz smoke do candidato antes de promover e mantém rollback pós-promoção · sincroniza, verifica e testa o alias git-main depois da promoção … |
-| `tests/ui/foco-e-variantes-de-link.test.ts` | 6 | N-119 · foco visível nas caixas de texto · o contêiner de cada campo devolve o anel ao receber foco · o anel do contêiner é declarado depois da regra que zera o input · N-117 · variante de link em fundo escuro … |
-| … +251 linhas — lista completa em `context.json` | | |
+| … +255 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -2823,6 +2823,8 @@ _nenhum item encontrado_
 | nenhuma caixa e declarada "cabe" no limite exato. Nao ha foto nem SKU aqui: | `src/lib/kitBuilder.ts` |
 | Um mesmo produto/variante não pode representar simultaneamente um item | `src/lib/kitBuilder.ts` |
 | * Z-248: duplicar para outra campanha não pode perder nenhum item. | `src/lib/kitCopy.ts` |
+| * `contact.deadline` (AAAA-MM-DD): quando a pessoa precisa receber. */ | `src/lib/leadNotes.ts` |
+| verba, prazo, ideia, estilo, resultado do quiz, canal de resposta, link e, | `src/lib/leadNotes.ts` |
 | * Z-159: prazo dito como data, com a fonte ao lado. Sem `leadTimeDays` no | `src/lib/leadTime.ts` |
 | catálogo não existe promessa: inventar prazo seria pior que omitir. | `src/lib/leadTime.ts` |
 | * Prazo impossível: informa e deixa pedir (P02). */ | `src/lib/leadTime.ts` |
@@ -2873,6 +2875,4 @@ _nenhum item encontrado_
 | porque inventar promessa de prazo ou de acabamento seria pior que omitir. | `src/lib/techniques.ts` |
 | cartoes recorrentes — a pagina \`/tendencias\` nao guarda regra propria. | `src/lib/trends.ts` |
 | * A regra nao inventa numero: quando o conteudo do SKU traz `indiceDeUso` | `src/lib/usageIndex.ts` |
-| * O que o repositorio tem de medicao de uso hoje, e o limite dela. */ | `src/lib/usageIndex.ts` |
-| a lista acompanha apenas os sinais calculados. | `src/lib/useCatalogPageState.ts` |
-| … +62 linhas — lista completa em `context.json` | |
+| … +65 linhas — lista completa em `context.json` | |

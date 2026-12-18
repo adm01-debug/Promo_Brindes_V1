@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (886)",
-   "Markdown (236)",
+   "TypeScript (893)",
+   "Markdown (237)",
    "SQL (180)",
    "JavaScript (110)",
    "JSON (83)",
@@ -1087,7 +1087,7 @@
   {
    "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
    "titulo": "Índice de execução dos planos de 22/11/2026",
-   "linhas": 634
+   "linhas": 635
   },
   {
    "arquivo": "docs/LUKKA_BENCHMARK_PLANO_50_ETAPAS_20260909.md",
@@ -1364,11 +1364,11 @@
    "arquivos_md": 9
   },
   {
-   "pasta": "docs/contexto",
-   "arquivos_md": 6
+   "pasta": "docs/decisoes",
+   "arquivos_md": 7
   },
   {
-   "pasta": "docs/decisoes",
+   "pasta": "docs/contexto",
    "arquivos_md": 6
   },
   {

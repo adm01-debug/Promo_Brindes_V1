@@ -1,24 +1,24 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 494,
- "arestas": 1487,
+ "nos": 497,
+ "arestas": 1507,
  "hubs": [
   {
    "arquivo": "src/types.ts",
-   "importado_por": 126
+   "importado_por": 130
   },
   {
    "arquivo": "src/lib/analytics.ts",
-   "importado_por": 87
+   "importado_por": 88
+  },
+  {
+   "arquivo": "src/lib/storageKeys.ts",
+   "importado_por": 45
   },
   {
    "arquivo": "src/components/Seo.tsx",
    "importado_por": 42
-  },
-  {
-   "arquivo": "src/lib/storageKeys.ts",
-   "importado_por": 40
   },
   {
    "arquivo": "src/lib/catalog.ts",
@@ -65,6 +65,10 @@
    "importado_por": 18
   },
   {
+   "arquivo": "src/lib/campaignBrief.ts",
+   "importado_por": 18
+  },
+  {
    "arquivo": "src/lib/images.ts",
    "importado_por": 18
   },
@@ -85,6 +89,10 @@
    "importado_por": 16
   },
   {
+   "arquivo": "src/lib/campaignPresets.ts",
+   "importado_por": 16
+  },
+  {
    "arquivo": "src/lib/navigation.ts",
    "importado_por": 16
   },
@@ -101,7 +109,7 @@
    "importado_por": 15
   },
   {
-   "arquivo": "src/lib/campaignBrief.ts",
+   "arquivo": "src/lib/siteOrigin.ts",
    "importado_por": 15
   },
   {
@@ -113,15 +121,11 @@
    "importado_por": 14
   },
   {
-   "arquivo": "src/lib/campaignPresets.ts",
-   "importado_por": 14
-  },
-  {
-   "arquivo": "src/lib/siteOrigin.ts",
-   "importado_por": 14
-  },
-  {
    "arquivo": "src/lib/customerAccount.ts",
+   "importado_por": 13
+  },
+  {
+   "arquivo": "src/lib/quoteBriefing.ts",
    "importado_por": 13
   },
   {
@@ -158,10 +162,6 @@
   },
   {
    "arquivo": "src/lib/http.ts",
-   "importado_por": 11
-  },
-  {
-   "arquivo": "src/lib/ideaLandings.ts",
    "importado_por": 11
   }
  ],

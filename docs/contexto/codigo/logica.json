@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 252,
+ "total": 255,
  "por_camada": {
   "api": 72,
   "context": 4,
-  "lib": 173,
+  "lib": 176,
   "python": 3
  },
  "arquivos": [
@@ -226,7 +226,7 @@
    "usado_por_modulos": [
     "api/_lib"
    ],
-   "coberto_por_testes": 4,
+   "coberto_por_testes": 5,
    "orfao": false
   },
   {
@@ -1015,7 +1015,7 @@
    "usado_por_modulos": [
     "api/_lib"
    ],
-   "coberto_por_testes": 3,
+   "coberto_por_testes": 4,
    "orfao": false
   },
   {
@@ -2469,7 +2469,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 62,
+   "usado_por": 63,
    "usado_por_modulos": [
     "components",
     "components/account",
@@ -2892,13 +2892,14 @@
    "arquivo": "src/lib/campaignBrief.ts",
    "camada": "lib",
    "exports": [
+    "campaignBriefFieldLabels",
     "campaignBriefLabels",
     "normalizeCampaignBrief",
     "occasionAudienceContext",
     "occasionCatalogUrl"
    ],
    "export_default": null,
-   "linhas": 97,
+   "linhas": 100,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2907,7 +2908,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 12,
+   "usado_por": 15,
    "usado_por_modulos": [
     "components",
     "context",
@@ -2950,14 +2951,14 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 12,
+   "usado_por": 13,
    "usado_por_modulos": [
     "components",
     "components/feed",
     "lib",
     "pages"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {
@@ -2983,12 +2984,13 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_modulos": [
     "components/quiz",
+    "lib",
     "pages"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -4520,7 +4522,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_modulos": [
     "pages"
    ],
@@ -4843,6 +4845,33 @@
    ],
    "export_default": null,
    "linhas": 26,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/leadNotes.ts",
+   "camada": "lib",
+   "exports": [
+    "LEAD_NOTES_MAX_LENGTH",
+    "LEAD_ORIGIN_LABELS",
+    "LeadNotesInput",
+    "LeadOrigin",
+    "buildLeadNotes"
+   ],
+   "export_default": null,
+   "linhas": 157,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -5944,6 +5973,30 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/quizResult.ts",
+   "camada": "lib",
+   "exports": [
+    "loadQuizResult",
+    "quizResultForCampaign"
+   ],
+   "export_default": null,
+   "linhas": 62,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/quoteBriefing.ts",
    "camada": "lib",
    "exports": [
@@ -5973,7 +6026,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 8,
+   "usado_por": 10,
    "usado_por_modulos": [
     "lib",
     "pages"
@@ -6798,14 +6851,17 @@
    "arquivo": "src/lib/shareLanding.ts",
    "camada": "lib",
    "exports": [
+    "RememberedShareLanding",
     "SHARE_ORIGIN_PARAM",
     "forgetShareLanding",
+    "rememberShareOrigin",
+    "rememberedShareLanding",
     "shareOriginFromSearch",
     "trackShareLandingOnce",
     "withShareOrigin"
    ],
    "export_default": null,
-   "linhas": 39,
+   "linhas": 85,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -6814,10 +6870,39 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "usado_por_modulos": [
     "components/feed",
     "components/quiz",
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/similarBriefing.ts",
+   "camada": "lib",
+   "exports": [
+    "QuoteBriefingFingerprintInput",
+    "SIMILAR_BRIEFING_WINDOW_MS",
+    "quoteBriefingFingerprint",
+    "readLastSentBriefing",
+    "rememberSentBriefing",
+    "similarBriefingNotice",
+    "similarSentBriefingMinutes"
+   ],
+   "export_default": null,
+   "linhas": 104,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
     "pages"
    ],
    "coberto_por_testes": 1,
@@ -6876,7 +6961,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 14,
+   "usado_por": 15,
    "usado_por_modulos": [
     "components",
     "components/feed",
@@ -7015,7 +7100,7 @@
     "StorageKey"
    ],
    "export_default": null,
-   "linhas": 68,
+   "linhas": 72,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -7024,7 +7109,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 28,
+   "usado_por": 31,
    "usado_por_modulos": [
     "components",
     "components/feed",
@@ -7032,7 +7117,7 @@
     "lib",
     "pages"
    ],
-   "coberto_por_testes": 12,
+   "coberto_por_testes": 14,
    "orfao": false
   },
   {
