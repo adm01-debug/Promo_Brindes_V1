@@ -314,7 +314,7 @@ Formato: `Z-NNN | estado | PR | SHA | evidência`. Estado inicial de todas as
 | Z-287 | Novidades: "chegou esta semana" | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-288 | Prova social agregada: pedido de view (ZD-09) | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-289 | "Empresas do seu setor pedem…" | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
-| Z-290 | Página do presente (QR no kit) | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-290 | Página do presente (QR no kit) | entregue · sessão 1f4928a2 | — | — | `api/present-page.ts` + `api/_lib/presentTokenSecret.ts` (token assinado por `PRESENT_TOKEN_SECRET`) + `src/pages/PresentPage.tsx`; link montado a partir da seleção em `api/shared-selections.ts:85` e rota registrada em `vercel.json` |
 | Z-291 | Busca semântica e por foto (fase 3) | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-292 | Ligar `VITE_TRENDS_FEED` e relatório do bloco K | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-293 | Comparação com a linha de base (30 dias com tudo ligado) | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
