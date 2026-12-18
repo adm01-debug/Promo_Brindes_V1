@@ -3,5 +3,9 @@
   "atualizadoEm": "2026-12-17",
   "vidaDoBrinde": {
     "umMes": "Carregador por inducao fica na mesa de trabalho; o celular volta a ele a cada sessao de uso."
-  }
+  },
+  "combinaCom": [
+    "05048",
+    "08004"
+  ]
 }
