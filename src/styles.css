@@ -3080,6 +3080,11 @@ form.catalog-search > .search-suggestions { display: none; pointer-events: none;
 .lead-time__impossible { margin: 6px 0 0; font-size: .8rem; line-height: 1.45; }
 .lead-time__source { margin: 6px 0 0; color: var(--muted); font-size: .7rem; }
 
+.real-life__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; list-style: none; margin: 0; padding: 0; }
+.real-life__item { border-radius: 16px; overflow: hidden; border: 1px solid var(--border); background: var(--surface); }
+.real-life__item img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.real-life__caption { display: flex; align-items: center; gap: 8px; margin: 0; padding: 12px 14px; font-size: 0.85rem; color: var(--muted); }
+
 .area-marker { max-width: 860px; }
 .area-marker h1 { margin: 6px 0 8px; }
 .area-marker p { color: var(--muted); }

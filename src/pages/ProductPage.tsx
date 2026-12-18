@@ -26,6 +26,7 @@ import { SeeWithMyBrand } from '../components/product/SeeWithMyBrand';
 import { PairsWith } from '../components/product/PairsWith';
 import { LeadTime } from '../components/product/LeadTime';
 import { Techniques } from '../components/product/Techniques';
+import { RealLife } from '../components/product/RealLife';
 import { techniqueCards } from '../lib/techniques';
 import { ShareProductButton } from '../components/product/ShareProductSheet';
 import { ProductLimits } from '../components/ProductLimits';
@@ -339,6 +340,7 @@ export default function ProductPage() {
         <Techniques cards={techniqueCards(content)} />
 
         <LeadTime leadTimeDays={product.leadTimeDays} />
+        <RealLife fotos={content?.naVidaReal} />
 
         <ProductApplications product={product} campaign={cart.campaign} />
 
