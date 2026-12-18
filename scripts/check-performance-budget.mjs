@@ -191,13 +191,12 @@ const BUDGET_LIMITS = {
   // pura medida no mesmo dia da 277,9 KiB (antes da Z-091 a branch media 288,8).
   // O teto fica 1,4 KiB acima do medido, o criterio de sempre; a folga do
   // Brotli medido em 55,8 KiB nesta branch; 59 mantem ~3 KiB de folga.
-  // Recalibrado em 18/12/2026 de 306 para 309 KiB: as dez regras-base do
-  // teaser de catalogos da home voltaram (src/pages/home.css). E-113 as
-  // apagou ao mover o bloco de rota, e baixou o teto no mesmo commit, entao
-  // o limite de 306 estava calibrado sobre um site com a secao sem estilo.
-  // Build desta branch medido em 307,0 KiB; 309 mantem ~2 KiB de folga.
-  cssRaw: 309,
-  cssBrotli: 59,
+  // Recalibrado em 18/12/2026 juntando as duas mudancas: o teaser de catalogos
+  // da home (main, #728) devolveu 10 regras-base de home.css (+3 KiB raw) e a
+  // Z-178/Z-179 somou `.kit-prompt*` e `.kit-identity*` em kit-builder.css.
+  // Medido depois do rebase (build deste HEAD) e ajustado ao criterio de sempre.
+  cssRaw: 313,
+  cssBrotli: 61,
   // Z-290 (pagina do presente + QR no resumo do kit) somou PresentPage,
   // presentToken, PresentQr e a regra de redacao /presente/:token. Medido nesta
   // branch em 16/12/2026: JavaScript total 1468,9 KiB nos dois perfis, por isso
