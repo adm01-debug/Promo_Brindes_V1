@@ -259,8 +259,13 @@ const BUDGET_LIMITS = {
   // nova (Z-284/Z-299 da #716) e a Z-177/Z-178/Z-179 do kit por frase somaram
   // codigo no bundle; medido nesta branch 465,2 KiB no perfil normal. Mantem
   // ~2,8 e ~6,8 KiB de folga, o mesmo criterio das recalibracoes acima.
-  javascriptBrotli: 468,
-  javascriptBrotliWorstCase: 472,
+  // Recalibrado em 18/12/2026 de 468/472 para 471/475 KiB de Brotli: a Z-149
+  // (tecnicas lado a lado na ficha) e a Z-159 (prazo em data com fonte)
+  // somaram `Techniques`, `LeadTime` e as duas libs; medido nesta branch
+  // 468,1 KiB no perfil normal. Mantem ~2,9 e ~6,9 KiB de folga, o criterio
+  // das recalibracoes acima.
+  javascriptBrotli: 471,
+  javascriptBrotliWorstCase: 475,
   // Recalibrado em 14/12/2026 de 360/364 para 366/370 KiB na entrada: a Z-243
   // (marca da conta na revista) somou o contexto da marca em src/context, que
   // vive no bundle de entrada porque a gaveta de orcamento o consulta. O
