@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a4be0420449d6535eeb8b0371cb6b8c86a7e7e0c",
+  "commit": "831409002922c44172cd2ed7e290334ef190e885",
   "branch": "main",
-  "data_commit": "2026-12-18T17:15:55Z",
+  "data_commit": "2026-12-18T17:16:11Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "8314090",
+    "data": "2026-12-18",
+    "assunto": "test(banco): trava os grants das RPCs de kit, mockup e momento (issue #726) (#753)"
+   },
    {
     "sha": "a4be042",
     "data": "2026-12-18",
@@ -126,11 +131,6 @@
     "sha": "569674d",
     "data": "2026-12-18",
     "assunto": "fix(contato): o teto do telefone passa a vir de um lugar só (E-166) (#723)"
-   },
-   {
-    "sha": "4b747c1",
-    "data": "2026-12-18",
-    "assunto": "fix(rotas): 4 rotas públicas respondiam 404 por falta de rewrite (#722)"
    }
   ],
   "arquivos_mudados_7d": 757,
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "site-supabase/supabase/tests",
-    "mudancas": 89
+    "mudancas": 90
    },
    {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
@@ -263,7 +263,7 @@
    },
    {
     "arquivo": "analise-prs/funcionalidades.csv",
-    "mudancas": 23
+    "mudancas": 22
    },
    {
     "arquivo": "src/pages/KitBuilderPage.tsx",

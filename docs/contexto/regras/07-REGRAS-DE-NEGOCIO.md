@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a4be042044` · branch `main` · 2026-12-18 17:16 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8314090029` · branch `main` · 2026-12-18 17:17 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2247,7 +2247,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (5580 testes em 555 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5602 testes em 555 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2271,6 +2271,7 @@ _nenhum item encontrado_
 | `site-supabase/supabase/tests/database/contact_backoffice.test.sql` | 43 | trilha comercial tem contact_request_id · contact_request_id é opcional · quote_request_id deixa de ser NOT NULL · contact_request_id referencia contact_requests … |
 | `site-supabase/supabase/tests/database/storage_authenticated_rls.test.sql` | 43 | bucket privado tem exatamente 3 policies próprias (leitura, upload, exclusão) · as 3 policies valem só para authenticated (nem anon, nem service_role) · RLS está habilitada em storage.objects · authenticated não tem BYPASSRLS — o papel testado aqui é o que roda em produção … |
 | `site-supabase/supabase/tests/database/customer_portal.test.sql` | 41 | orçamento possui titular autenticado opcional · perfil do cliente existe no schema privado · linha do tempo existe no schema privado · metadados de propostas existem no schema privado … |
+| `site-supabase/supabase/tests/database/security_definer_grants.test.sql` | 41 | anon nao muda status de orcamento · anon nao le o relatorio de entregas · anon nao reprocessa entregas · anon nao corta o backlog de notificacoes … |
 | `site-supabase/supabase/tests/database/notification_delivery_status_machine.test.sql` | 40 | pending -> pending (no-op) · pending -> processing · pending -> sent (rejeitado: pula processing) · pending -> failed (rejeitado: pula processing) … |
 | `tests/graphify-tools.node.mjs` | 37 | path encontra menor caminho, identidade e nós desconectados sem inventar relações · explain preserva fonte e confiança e identifica conexões de entrada · nomes ambíguos e símbolos ausentes não escolhem um resultado arbitrário · fingerprint muda ao mudar conteúdo e preserva ordem determinística … |
 | `site-supabase/supabase/tests/database/account_mockups.test.sql` | 35 | list_my_mockups existe · save_my_mockup existe · delete_my_mockup existe · validador da area existe … |
@@ -2317,7 +2318,6 @@ _nenhum item encontrado_
 | `tests/api/image-metadata.test.ts` | 20 | D11: remoção de metadados de imagem nos bytes · JPEG · tira GPS, autor e câmera e preserva a Orientation em um APP1 mínimo · segunda passada sobre o arquivo já limpo responde  … |
 | `tests/api/contracts/response-shapes.contract.test.ts` | 20 | shape golden das respostas dos POST públicos (E-032) · sucesso · quote-requests 201: protocolo, confirmações e alerta comercial · quote-requests 200 em repetição idempotente: sem alerta comercial … |
 | `tests/scripts/scheduled-watchers.test.ts` | 20 | vigias agendados (R9, D22) · cron-external-check: de hora em hora, só main, environment automacao-main, segredo só no passo · monthly-database-review: dia 1 às 12:23 UTC, só issues: write, github-script com o SHA do lembrete de segredos · stale-branches: vigia semanal só leitura, sem fetch manual e sem apagar nada … |
-| `site-supabase/supabase/tests/database/security_definer_grants.test.sql` | 19 | anon nao muda status de orcamento · anon nao le o relatorio de entregas · anon nao reprocessa entregas · anon nao corta o backlog de notificacoes … |
 | `site-supabase/supabase/tests/database/status_state_machine.test.sql` | 19 | eventos têm coluna de ordem monotônica · sequence é única (identity) · sequence preserva a ordem de inserção independentemente de created_at · tabela de transições existe … |
 | `tests/database-drift-diff.node.mjs` | 19 | a allowlist versionada é válida e começa só relatório, sem itens · células respeitam pipe escapado e normalizam espaços · só public e site_private entram; cabeçalho e separador ficam de fora · banner de seção NÃO VERIFICADO marca o arquivo como incompleto … |
 | `tests/api/maxDuration.test.ts` | 19 | Etapa 24: maxDuration em vercel.json cobre o pior caso real de cada rota · api/quote-requests.ts: catalogValidation + siteDatabase + confirmação (canais em paralelo) · api/contact-requests.ts: preflight + siteDatabase + alerta comercial (sem catalogValidation nem confirmação) · api/notification-events-resend.ts (Etapa 30): apenas uma chamada de RPC (callSiteRpc) … |

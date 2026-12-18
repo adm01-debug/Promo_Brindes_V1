@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a4be0420449d6535eeb8b0371cb6b8c86a7e7e0c` (2026-12-18T17:15:55Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `831409002922c44172cd2ed7e290334ef190e885` (2026-12-18T17:16:11Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -482,6 +482,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-18 `8314090` test(banco): trava os grants das RPCs de kit, mockup e momento (issue #726) (#753)
 - 2026-12-18 `a4be042` feat(briefing): contexto da campanha, ideia, quiz e aviso de repetição na nota (Z-224) (#751)
 - 2026-12-18 `a940e8b` fix(link): o logo do link compartilhado nunca aparecia, em silencio (#739)
 - 2026-12-18 `3eb7315` fix(kit): o aviso de composição retomada parava de sair só apagando o trabalho (#737)
@@ -496,7 +497,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-18 `b35a320` feat(z-094): o resultado do swipe também sai como cartão de story (#744)
 - 2026-12-18 `0cf960b` docs: Z-194 ja entregue e hash da Z-207 no tracker (#743)
 - 2026-12-18 `9c45b63` feat(z-207): nome e ideia da campanha viajam no link compartilhado (#742)
-- 2026-12-18 `3be7c9b` feat(kit): monte o kit por uma frase e escolha a identidade (Z-177, Z-178, Z-179) (#717)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

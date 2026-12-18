@@ -53,11 +53,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "test(banco): trava os grants das RPCs de kit, mockup e momento (issue #726) (#753)",
    "feat(briefing): contexto da campanha, ideia, quiz e aviso de repetição na nota (Z-224) (#751)",
    "fix(link): o logo do link compartilhado nunca aparecia, em silencio (#739)",
    "fix(kit): o aviso de composição retomada parava de sair só apagando o trabalho (#737)",
-   "feat(presente): a pagina aberta pelo QR da caixa passa a avisar o funil (Z-290) (#740)",
-   "fix(aprovacao): o cliente via texto quebrado na tela de aprovar a campanha (#741)"
+   "feat(presente): a pagina aberta pelo QR da caixa passa a avisar o funil (Z-290) (#740)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",
