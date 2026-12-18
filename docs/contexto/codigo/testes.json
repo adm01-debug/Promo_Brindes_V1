@@ -4267,9 +4267,9 @@
   {
    "arquivo": "tests/ui/aviso-de-rascunho.test.ts",
    "tipo": "unit",
-   "linhas": 47,
+   "linhas": 75,
    "testa": [],
-   "casos": 7
+   "casos": 11
   },
   {
    "arquivo": "tests/ui/aviso-privacidade.test.tsx",

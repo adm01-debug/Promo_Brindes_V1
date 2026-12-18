@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "337b1d9559c37c2e03e074c5c86fe319433e4a67",
+  "sha": "3eb7315fdbf5e00b39d73c444bd494055c6f93d2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-18 16:49 UTC",
+  "generated_at": "2026-12-18 16:50 UTC",
   "files_total": 1604,
   "code_files": 1183,
-  "code_lines": 168820,
+  "code_lines": 168858,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "7642c418043c6e97",
+ "facts_hash": "156989e67e962d1e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -14007,7 +14007,7 @@
   {
    "module": "src/pages",
    "files": 75,
-   "lines": 14695,
+   "lines": 14705,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -14178,7 +14178,7 @@
   {
    "module": "tests",
    "files": 171,
-   "lines": 24035,
+   "lines": 24063,
    "tables": [
     "constructor",
     "quote_requests",
@@ -45878,6 +45878,26 @@
     "name": "o rótulo extra não herda o círculo numerado"
    },
    {
+    "file": "tests/ui/aviso-de-rascunho.test.ts",
+    "name": "N-142 · aviso de composição retomada no montador de kit"
+   },
+   {
+    "file": "tests/ui/aviso-de-rascunho.test.ts",
+    "name": "importa e usa os dois ajudantes do aviso"
+   },
+   {
+    "file": "tests/ui/aviso-de-rascunho.test.ts",
+    "name": "não mostra o recado já visto nesta sessão"
+   },
+   {
+    "file": "tests/ui/aviso-de-rascunho.test.ts",
+    "name": "marca como visto na mesma condição em que o recado aparece"
+   },
+   {
+    "file": "tests/ui/aviso-de-rascunho.test.ts",
+    "name": "dá uma saída que não apaga a composição, como no orçamento"
+   },
+   {
     "file": "tests/ui/aviso-privacidade.test.tsx",
     "name": "E-186: aviso de privacidade nomeia quem trata os dados"
    },
@@ -76276,7 +76296,7 @@
   },
   "src/pages/KitBuilderPage.tsx": {
    "path": "src/pages/KitBuilderPage.tsx",
-   "lines": 644,
+   "lines": 654,
    "exports": [
     "function KitBuilderPage"
    ],
@@ -80358,7 +80378,7 @@
   },
   "tests/ui/aviso-de-rascunho.test.ts": {
    "path": "tests/ui/aviso-de-rascunho.test.ts",
-   "lines": 47,
+   "lines": 75,
    "is_test": true,
    "tests": [
     "N-139 · aviso de rascunho recuperado com data e saída",
@@ -80369,7 +80389,12 @@
     "N-140 · progresso textual e etapa atual",
     "diz o passo em texto antes da lista",
     "marca a etapa corrente e trata os ícones como decoração",
-    "o rótulo extra não herda o círculo numerado"
+    "o rótulo extra não herda o círculo numerado",
+    "N-142 · aviso de composição retomada no montador de kit",
+    "importa e usa os dois ajudantes do aviso",
+    "não mostra o recado já visto nesta sessão",
+    "marca como visto na mesma condição em que o recado aparece",
+    "dá uma saída que não apaga a composição, como no orçamento"
    ]
   },
   "tests/ui/aviso-privacidade.test.tsx": {
@@ -80980,10 +81005,21 @@
   }
  },
  "git": {
-  "sha": "337b1d9559c37c2e03e074c5c86fe319433e4a67",
+  "sha": "3eb7315fdbf5e00b39d73c444bd494055c6f93d2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "3eb7315",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "fix(kit): o aviso de composição retomada parava de sair só apagando o trabalho (#737)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "src/pages/KitBuilderPage.tsx",
+     "tests/ui/aviso-de-rascunho.test.ts"
+    ]
+   },
    {
     "sha": "337b1d9",
     "date": "2026-12-18",
@@ -81502,25 +81538,12 @@
      "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
      "docs/execucao/PLANO_Z_PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "cba5430",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix(db): fecha as concessoes do Security Advisor com decisao por funcao (#703) (#711)",
-    "files": [
-     "docs/DATABASE_DICTIONARY.md",
-     "site-supabase/supabase/migrations/20261217140000_review_security_advisor_warnings.sql",
-     "site-supabase/supabase/tests/database/customer_portal.test.sql",
-     "site-supabase/supabase/tests/database/notification_backlog_cutoff.test.sql",
-     "site-supabase/supabase/tests/database/security_definer_grants.test.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    23
+    24
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -81587,15 +81610,15 @@
     3
    ],
    [
+    "src/pages/KitBuilderPage.tsx",
+    2
+   ],
+   [
     "shared/approvalToken.ts",
     2
    ],
    [
     "src/pages/ApprovalPrintPage.tsx",
-    2
-   ],
-   [
-    "e2e/quiz.mobile.spec.ts",
     2
    ]
   ]

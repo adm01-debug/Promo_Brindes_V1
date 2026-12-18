@@ -1743,7 +1743,7 @@
     "KitBuilderPage"
    ],
    "export_default": "KitBuilderPage",
-   "linhas": 644,
+   "linhas": 654,
    "dominio": "pages",
    "hooks_locais": [
     "useCatalog",

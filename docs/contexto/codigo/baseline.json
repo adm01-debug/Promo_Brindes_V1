@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "337b1d9559c37c2e03e074c5c86fe319433e4a67",
+  "commit": "3eb7315fdbf5e00b39d73c444bd494055c6f93d2",
   "branch": "main",
-  "data_commit": "2026-12-18T16:48:40Z",
+  "data_commit": "2026-12-18T16:48:45Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "3eb7315",
+    "data": "2026-12-18",
+    "assunto": "fix(kit): o aviso de composição retomada parava de sair só apagando o trabalho (#737)"
+   },
    {
     "sha": "337b1d9",
     "data": "2026-12-18",
@@ -126,18 +131,13 @@
     "sha": "cb933b9",
     "data": "2026-12-18",
     "assunto": "test(radar): repor as 9 guardas de histórico, campanha e origem da busca que se perderam (#719)"
-   },
-   {
-    "sha": "c1935ec",
-    "data": "2026-12-18",
-    "assunto": "feat: relatório de conteúdo órfão (Z-284), runbook de feed e estúdio (Z-299) e três etapas relidas (#716)"
    }
   ],
-  "arquivos_mudados_7d": 749,
+  "arquivos_mudados_7d": 750,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 181
+    "mudancas": 182
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/pages/QuotePage.tsx",
-    "mudancas": 38
+    "mudancas": 37
    },
    {
     "pasta": "package.json",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 181
+    "mudancas": 182
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
@@ -223,7 +223,7 @@
    },
    {
     "arquivo": "src/pages/QuotePage.tsx",
-    "mudancas": 38
+    "mudancas": 37
    },
    {
     "arquivo": "package.json",
@@ -267,7 +267,7 @@
    },
    {
     "arquivo": "src/pages/KitBuilderPage.tsx",
-    "mudancas": 21
+    "mudancas": 22
    },
    {
     "arquivo": "docs/DATABASE_SCHEMA.md",
@@ -320,7 +320,7 @@
  "contagens": {
   "arquivos_total": 1792,
   "arquivos_codigo": 1002,
-  "linhas_codigo": 138485,
+  "linhas_codigo": 138523,
   "rotas": 64,
   "rotas_http_backend": 27,
   "vistas_por_id": 0,
@@ -1072,7 +1072,7 @@
   },
   "src/pages": {
    "arquivos": 75,
-   "linhas": 14695
+   "linhas": 14705
   },
   "src/repZ287.test.tsx": {
    "arquivos": 1,
@@ -1232,7 +1232,7 @@
   },
   "tests/ui": {
    "arquivos": 48,
-   "linhas": 2708
+   "linhas": 2736
   },
   "tests/validate-agent-instructions.node.mjs": {
    "arquivos": 1,
@@ -1354,7 +1354,7 @@
   },
   {
    "arquivo": "src/pages/KitBuilderPage.tsx",
-   "linhas": 644
+   "linhas": 654
   },
   {
    "arquivo": "src/pages/SwipePage.tsx",
