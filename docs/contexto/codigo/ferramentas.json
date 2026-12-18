@@ -3,12 +3,12 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (853)",
+   "TypeScript (854)",
    "Markdown (233)",
    "SQL (179)",
    "JavaScript (102)",
    "JSON (83)",
-   "CSS (34)",
+   "CSS (37)",
    "YAML (26)",
    "Python (8)"
   ],
@@ -1441,6 +1441,7 @@
    "VITE_CONTACT_REQUEST_ENDPOINT",
    "VITE_CONTACT_WHATSAPP",
    "VITE_CUSTOMER_ADJUSTMENTS_ENABLED",
+   "VITE_EXPERIMENTS_ENABLED",
    "VITE_FEED_MOBILE",
    "VITE_IDEAS_AI",
    "VITE_MAGAZINE",
@@ -1452,6 +1453,7 @@
    "VITE_QUOTE_REQUEST_ENDPOINT",
    "VITE_SITE_CONTROLLER_ADDRESS",
    "VITE_SITE_CONTROLLER_LEGAL_NAME",
+   "VITE_SITE_CONTROLLER_NAME",
    "VITE_SITE_CONTROLLER_TAX_ID",
    "VITE_SITE_DEPLOYMENT_ENV",
    "VITE_SITE_DPO_EMAIL",

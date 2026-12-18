@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b6cb34dc09` · branch `main` · 2026-12-18 09:07 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `cd617163e6` · branch `main` · 2026-12-18 10:29 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2114,8 +2114,8 @@ _nenhum item encontrado_
 | Ledger não verificável: git não encontrado no PATH; o validador confere cada fonte no commit auditado. | `scripts/validate-closure-ledger.mjs` |
 | inventario de afirmacoes nao encontrado: ${INVENTORY_PATH} | `scripts/validate-commercial-claims.mjs` |
 | ${path.basename(configFile)} ausente — nada foi verificado nele. | `scripts/validate-env-example.mjs` |
-| Nenhum arquivo .ts encontrado em ${directory} — nada foi verificado. | `scripts/validate-env-example.mjs` |
-| Nenhum arquivo .ts encontrado em ${scanned.join( | `scripts/validate-env-example.mjs` |
+| Nenhum arquivo .ts/.tsx encontrado em ${directory} — nada foi verificado. | `scripts/validate-env-example.mjs` |
+| Nenhum arquivo .ts/.tsx encontrado em ${scanned.join( | `scripts/validate-env-example.mjs` |
 | Nenhum workflow .yml encontrado em ${workflowsDir} — nada foi verificado. | `scripts/validate-env-example.mjs` |
 | Nenhuma migration .sql encontrada em ${migrationsDir} — nada foi verificado. | `scripts/validate-error-catalog.mjs` |
 | schema invalido: $ref desconhecida ${ref} | `scripts/validate-product-content.mjs` |
@@ -2204,7 +2204,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (5392 testes em 531 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5399 testes em 532 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2257,6 +2257,7 @@ _nenhum item encontrado_
 | `site-supabase/supabase/tests/database/customer_message_events.test.sql` | 24 | check de event_type aceita message · operador responde o ajuste · a resposta produziu exatamente um evento de mensagem · o titulo da mensagem e fixo, sem copiar o texto do cliente … |
 | `src/lib/commemorativeDates.test.ts` | 24 | commemorativeDates · calcula datas móveis brasileiras sem depender do fuso do navegador · mantem 29 de fevereiro em ano bissexto e nao desloca o dia seguinte · escapa virgula, ponto e virgula, barra invertida e quebra de linha no ICS … |
 | `tests/validate-commercial-claims.node.mjs` | 24 | inventario valido passa sem erros · inventario sem afirmacoes reprova · afirmacao sem localizacao reprova · campo obrigatorio ausente reprova … |
+| `tests/validate-env-example.node.mjs` | 24 | extrai só nomes em maiúsculas de process.env · acusa variável lida por api/ e ausente do exemplo · variável citada apenas em comentário conta como documentada · prefixo igual não cobre nome mais longo … |
 | `site-supabase/supabase/tests/database/operator_notification_suppression_lookup.test.sql` | 23 | consulta de supressão do operador existe · anon não consulta a supressão pela porta do operador · site_api não usa a porta do operador (ele tem a RPC de backend) · authenticated chama a consulta (a checagem de operador fica dentro) … |
 | `site-supabase/supabase/tests/database/customer_occasion_favorites.test.sql` | 22 | favoritos de datas existem no schema privado · RLS é forçada nos favoritos de datas · cliente não recebe uso do schema privado · cliente não lê a tabela diretamente … |
 | `src/context/QuoteCartContext.test.ts` | 22 | seleção para orçamento · adiciona e mantém uma linha por produto e cor · respeita a quantidade mínima do item · limita quantidades acidentalmente excessivas … |
@@ -2269,7 +2270,6 @@ _nenhum item encontrado_
 | `src/lib/quoteItems.test.ts` | 20 | revalidação de itens históricos · preserva referência removida como bloqueio visível · marca produto removido sem apagá-lo silenciosamente · mantém os marcadores ao normalizar armazenamento local … |
 | `src/lib/sharedSelection.test.ts` | 20 | sharedSelection · aceita no link o mesmo id de produto que o briefing aceita · preserva prioridade alternativa no link e na seleção reconstruída · preserva cor sem variantId e bloqueia fallback ambíguo ou removido … |
 | `tests/supabase-db-query.node.mjs` | 20 | extrai de objeto { · extrai de array top-level sem wrapper (formato observado no CI) · ignora banner de conexão (texto solto) antes do JSON · ignora banner de conexão antes de um array top-level … |
-| `tests/validate-env-example.node.mjs` | 20 | extrai só nomes em maiúsculas de process.env · acusa variável lida por api/ e ausente do exemplo · variável citada apenas em comentário conta como documentada · prefixo igual não cobre nome mais longo … |
 | `tests/api/image-metadata.test.ts` | 20 | D11: remoção de metadados de imagem nos bytes · JPEG · tira GPS, autor e câmera e preserva a Orientation em um APP1 mínimo · segunda passada sobre o arquivo já limpo responde  … |
 | `tests/api/contracts/response-shapes.contract.test.ts` | 20 | shape golden das respostas dos POST públicos (E-032) · sucesso · quote-requests 201: protocolo, confirmações e alerta comercial · quote-requests 200 em repetição idempotente: sem alerta comercial … |
 | `tests/scripts/scheduled-watchers.test.ts` | 20 | vigias agendados (R9, D22) · cron-external-check: de hora em hora, só main, environment automacao-main, segredo só no passo · monthly-database-review: dia 1 às 12:23 UTC, só issues: write, github-script com o SHA do lembrete de segredos · stale-branches: vigia semanal só leitura, sem fetch manual e sem apagar nada … |
@@ -2508,7 +2508,7 @@ _nenhum item encontrado_
 | `src/components/brand/LogoUpload.test.tsx` | 5 | LogoUpload · não guarda sem a declaração de direitos · guarda com direitos e registra o evento do funil · apaga o logo e as cores guardadas … |
 | `src/components/feed/FilterChips.test.tsx` | 5 | FilterChips (Z-062) · mostra o painel completo pelo  · sem filtro aplicado a faixa continua com a entrada do painel · remove um filtro em um toque, sem mexer nos outros … |
 | `src/components/feed/renderers/EditorialFeedItems.test.tsx` | 5 | IdeaFeedItem (Z-059) · mostra as pecas, a ideia inteira e a saida para o catalogo · sem pecas ainda abre a ideia · KitFeedItem (Z-059) … |
-| … +231 linhas — lista completa em `context.json` | | |
+| … +232 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

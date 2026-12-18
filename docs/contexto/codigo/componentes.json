@@ -741,7 +741,7 @@
     "PresentQr"
    ],
    "export_default": "PresentQr",
-   "linhas": 50,
+   "linhas": 51,
    "dominio": "components/kit",
    "hooks_locais": [],
    "tabelas": [],
@@ -804,7 +804,7 @@
     "MagazineItemTuning"
    ],
    "export_default": "MagazineItemTuning",
-   "linhas": 69,
+   "linhas": 71,
    "dominio": "components/magazine",
    "hooks_locais": [],
    "tabelas": [],
@@ -818,7 +818,7 @@
     "MagazineModelPreview"
    ],
    "export_default": "MagazineModelPreview",
-   "linhas": 75,
+   "linhas": 76,
    "dominio": "components/magazine",
    "hooks_locais": [],
    "tabelas": [],
@@ -1235,7 +1235,7 @@
     "SavedSelections"
    ],
    "export_default": null,
-   "linhas": 238,
+   "linhas": 239,
    "dominio": "components",
    "hooks_locais": [
     "useDialogLayer",
@@ -1540,7 +1540,7 @@
     "CustomerQuotePage"
    ],
    "export_default": "CustomerQuotePage",
-   "linhas": 403,
+   "linhas": 404,
    "dominio": "pages",
    "hooks_locais": [
     "useCustomerAuth",

@@ -618,7 +618,7 @@
   {
    "arquivo": "scripts/validate-env-example.mjs",
    "descricao": "PF-112 da auditoria de 11/10/2026: `CATALOG_SUPABASE_PUBLISHABLE_KEY` é lida por api/_lib/catalogValidation.ts e nunca foi citada em .env.example. Como ela tem",
-   "linhas": 214,
+   "linhas": 234,
    "env": [],
    "npm_scripts": [
     "env:example:check"

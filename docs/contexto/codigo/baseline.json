@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b6cb34dc0940b9678a5d4c1066702fe4e36819fd",
+  "commit": "cd617163e65ec98e3d3d8f63194e6282261c8964",
   "branch": "main",
-  "data_commit": "2026-12-18T08:52:12Z",
+  "data_commit": "2026-12-18T10:06:56Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "cd61716",
+    "data": "2026-12-18",
+    "assunto": "fix(config): duas variáveis lidas pelo site ficavam fora do .env.example (#735)"
+   },
+   {
+    "sha": "548e76f",
+    "data": "2026-12-18",
+    "assunto": "fix(css): quatro blocos de estilo nao chegavam na tela que os usa (#729)"
+   },
    {
     "sha": "b6cb34d",
     "data": "2026-12-18",
@@ -121,23 +131,13 @@
     "sha": "84780de",
     "data": "2026-12-17",
     "assunto": "chore: auditoria de orfaos em src/ e varredura reproduzivel (#699)"
-   },
-   {
-    "sha": "a9f5f9b",
-    "data": "2026-12-17",
-    "assunto": "fix: selecao compartilhada aceita o mesmo id de produto que o briefing (#701)"
-   },
-   {
-    "sha": "4338a30",
-    "data": "2026-12-17",
-    "assunto": "fix: telas passam a consumir os modulos canonicos em vez de recopia-los (#700)"
    }
   ],
-  "arquivos_mudados_7d": 759,
+  "arquivos_mudados_7d": 765,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 170
+    "mudancas": 171
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 170
+    "mudancas": 171
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
@@ -318,9 +318,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1745,
-  "arquivos_codigo": 961,
-  "linhas_codigo": 134221,
+  "arquivos_total": 1749,
+  "arquivos_codigo": 962,
+  "linhas_codigo": 134355,
   "rotas": 62,
   "rotas_http_backend": 26,
   "vistas_por_id": 0,
@@ -332,7 +332,7 @@
   "tabelas": 34,
   "migrations": 112,
   "cron_jobs": 0,
-  "testes": 547,
+  "testes": 548,
   "workflows": 22,
   "scripts": 56,
   "docs_md": 233
@@ -812,7 +812,7 @@
   },
   "scripts/validate-env-example.mjs": {
    "arquivos": 1,
-   "linhas": 214
+   "linhas": 234
   },
   "scripts/validate-error-catalog.mjs": {
    "arquivos": 1,
@@ -1016,7 +1016,7 @@
   },
   "src/components": {
    "arquivos": 159,
-   "linhas": 17014
+   "linhas": 17019
   },
   "src/context": {
    "arquivos": 13,
@@ -1032,7 +1032,7 @@
   },
   "src/pages": {
    "arquivos": 73,
-   "linhas": 14036
+   "linhas": 14037
   },
   "src/repZ287.test.tsx": {
    "arquivos": 1,
@@ -1179,8 +1179,8 @@
    "linhas": 65
   },
   "tests/ui": {
-   "arquivos": 47,
-   "linhas": 2592
+   "arquivos": 48,
+   "linhas": 2671
   },
   "tests/validate-agent-instructions.node.mjs": {
    "arquivos": 1,
@@ -1196,7 +1196,7 @@
   },
   "tests/validate-env-example.node.mjs": {
    "arquivos": 1,
-   "linhas": 231
+   "linhas": 260
   },
   "tests/validate-error-catalog.node.mjs": {
    "arquivos": 1,

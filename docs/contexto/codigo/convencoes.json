@@ -22,7 +22,7 @@
   ],
   "testes": [
    "co-localizado (*.test) (264)",
-   "tests/ (165)",
+   "tests/ (166)",
    "e2e/ (50)"
   ],
   "edge_functions": null,
@@ -53,11 +53,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(config): duas variáveis lidas pelo site ficavam fora do .env.example (#735)",
+   "fix(css): quatro blocos de estilo nao chegavam na tela que os usa (#729)",
    "fix(home): devolve o estilo do teaser de catálogos, perdido há 13 dias (#728)",
    "chore(estilo): inventário das 32 classes de marcação sem regra, com guarda (#727)",
-   "chore(estilo): remover as cinco regras de estilo sem elemento e travar a volta delas (#725)",
-   "chore(whatsapp): a rota do webhook passa a usar as funções do schema (E-012) (#724)",
-   "fix(catálogo): visitante via \"Failed to fetch\" quando uma leitura falhava (#721)"
+   "chore(estilo): remover as cinco regras de estilo sem elemento e travar a volta delas (#725)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

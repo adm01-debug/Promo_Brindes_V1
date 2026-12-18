@@ -683,6 +683,7 @@
    "src/lib/routeSkeletonKind.ts"
   ],
   "src/components/SavedSelections.tsx": [
+   "src/components/saved-selections.css",
    "src/context/quoteCart.ts",
    "src/lib/customerSelections.ts",
    "src/lib/dialogLayer.ts",
@@ -905,8 +906,15 @@
   "src/components/ideas/IdeaCard.tsx": [
    "shared/ideaResult.ts"
   ],
+  "src/components/kit/PresentQr.tsx": [
+   "src/components/kit/present-qr.css"
+  ],
+  "src/components/magazine/MagazineItemTuning.tsx": [
+   "src/components/magazine/magazine.css"
+  ],
   "src/components/magazine/MagazineModelPreview.tsx": [
    "src/components/magazine/MagazineSheet.tsx",
+   "src/components/magazine/magazine.css",
    "src/lib/magazineModelPreference.ts",
    "src/lib/pg4/magazine/models.ts",
    "src/lib/pg4/magazine/pagination.ts",
@@ -1723,7 +1731,8 @@
    "src/lib/quoteRepeat.ts",
    "src/lib/siteFeatureFlags.ts",
    "src/lib/siteSupabase.ts",
-   "src/lib/visitorErrors.ts"
+   "src/lib/visitorErrors.ts",
+   "src/pages/customer-quote.css"
   ],
   "src/pages/DuelPage.tsx": [
    "shared/pageMeta.ts",

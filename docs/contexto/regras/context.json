@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "b6cb34dc0940b9678a5d4c1066702fe4e36819fd",
+  "sha": "cd617163e65ec98e3d3d8f63194e6282261c8964",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-18 09:07 UTC",
-  "files_total": 1557,
-  "code_files": 1142,
-  "code_lines": 164556,
+  "generated_at": "2026-12-18 10:29 UTC",
+  "files_total": 1561,
+  "code_files": 1143,
+  "code_lines": 164690,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "f594324e994f4495",
+ "facts_hash": "ba59833cb4af4ac6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,7 +368,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 591,
+   ".ts": 592,
    ".tsx": 262,
    ".sql": 179,
    ".mjs": 101,
@@ -12591,7 +12591,7 @@
     "file": ".github/workflows/stale-branches.yml"
    }
   ],
-  "components_count": 175,
+  "components_count": 177,
   "hooks": [
    {
     "name": "useFeedPosition",
@@ -13206,7 +13206,7 @@
   {
    "module": "scripts",
    "files": 62,
-   "lines": 26644,
+   "lines": 26664,
    "tables": [
     "a",
     "contacts",
@@ -13609,7 +13609,7 @@
   {
    "module": "src/components",
    "files": 159,
-   "lines": 17014,
+   "lines": 17019,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -13965,7 +13965,7 @@
   {
    "module": "src/pages",
    "files": 73,
-   "lines": 14036,
+   "lines": 14037,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -14131,8 +14131,8 @@
   },
   {
    "module": "tests",
-   "files": 165,
-   "lines": 23403,
+   "files": 166,
+   "lines": 23511,
    "tables": [
     "constructor",
     "quote_requests",
@@ -14152,6 +14152,7 @@
     "fatorx-smoke.test.ts: Z-029 · Smoke do Fator X (ZD-02) Depende de credenciais reais: roda so quando FATORX_URL, FATORX_API_KEY e os tres agentes estao no ambiente (local com `vercel env pull` ou job manual com secrets). Na CI sem segredo ele fica pulado — nao e uma falha."
    ],
    "deps": [
+    "${v.folha}",
     "@testing-library/react",
     "node:assert",
     "node:child_process",
@@ -14675,7 +14676,8 @@
    ],
    "SITE_SUPABASE_SECRET_KEY": [
     "api/_lib/siteDatabase.ts",
-    "tests/api/retention.test.ts"
+    "tests/api/retention.test.ts",
+    "tests/validate-env-example.node.mjs"
    ],
    "SITE_SUPABASE_SERVICE_JWT": [
     "api/_lib/siteDatabase.ts"
@@ -14862,6 +14864,9 @@
    ],
    "VITE_SITE_SUPABASE_URL": [
     "src/lib/siteSupabaseConfig.ts"
+   ],
+   "VITE_SO_NO_TSX": [
+    "tests/validate-env-example.node.mjs"
    ],
    "VITE_SUPABASE_PROJECT_ID": [
     "scripts/maintenance/maintenance.unit.mjs"
@@ -16946,11 +16951,11 @@
    },
    {
     "file": "scripts/validate-env-example.mjs",
-    "msg": "Nenhum arquivo .ts encontrado em ${directory} — nada foi verificado."
+    "msg": "Nenhum arquivo .ts/.tsx encontrado em ${directory} — nada foi verificado."
    },
    {
     "file": "scripts/validate-env-example.mjs",
-    "msg": "Nenhum arquivo .ts encontrado em ${scanned.join("
+    "msg": "Nenhum arquivo .ts/.tsx encontrado em ${scanned.join("
    },
    {
     "file": "scripts/validate-env-example.mjs",
@@ -41106,6 +41111,22 @@
     "name": "CLI: exemplo ausente ou api sem .ts saem com código 1 e mensagem de uma linha"
    },
    {
+    "file": "tests/validate-env-example.node.mjs",
+    "name": "ENG-ENV-02: encadeamento opcional (env?.X) conta como leitura"
+   },
+   {
+    "file": "tests/validate-env-example.node.mjs",
+    "name": "ENG-ENV-02: acesso por colchete com literal conta como leitura"
+   },
+   {
+    "file": "tests/validate-env-example.node.mjs",
+    "name": "ENG-ENV-02: nome VITE_* passado como string a um helper conta como leitura"
+   },
+   {
+    "file": "tests/validate-env-example.node.mjs",
+    "name": "ENG-ENV-02: variável lida só em um .tsx é cobrada igual"
+   },
+   {
     "file": "tests/validate-error-catalog.node.mjs",
     "name": "extrai mensagens literais (message = \\"
    },
@@ -45064,6 +45085,18 @@
    {
     "file": "tests/ui/contato-no-celular.test.ts",
     "name": "o bloco tem alvo de 48px"
+   },
+   {
+    "file": "tests/ui/css-chega-na-tela.test.ts",
+    "name": "o CSS chega à tela que usa a classe"
+   },
+   {
+    "file": "tests/ui/css-chega-na-tela.test.ts",
+    "name": "${v.classe}: ${v.componente} importa ${v.folha}"
+   },
+   {
+    "file": "tests/ui/css-chega-na-tela.test.ts",
+    "name": "as regras movidas não ficaram para trás na folha antiga"
    },
    {
     "file": "tests/ui/css-sem-alvo.test.ts",
@@ -58898,7 +58931,7 @@
   },
   "scripts/validate-env-example.mjs": {
    "path": "scripts/validate-env-example.mjs",
-   "lines": 214,
+   "lines": 234,
    "exports": [
     "function extractEnvNames",
     "function extractViteConfigEnv",
@@ -58908,8 +58941,8 @@
    ],
    "errors": [
     "${path.basename(configFile)} ausente — nada foi verificado nele.",
-    "Nenhum arquivo .ts encontrado em ${directory} — nada foi verificado.",
-    "Nenhum arquivo .ts encontrado em ${scanned.join(",
+    "Nenhum arquivo .ts/.tsx encontrado em ${directory} — nada foi verificado.",
+    "Nenhum arquivo .ts/.tsx encontrado em ${scanned.join(",
     "Nenhum workflow .yml encontrado em ${workflowsDir} — nada foi verificado."
    ]
   },
@@ -65472,7 +65505,7 @@
   },
   "src/components/SavedSelections.tsx": {
    "path": "src/components/SavedSelections.tsx",
-   "lines": 238,
+   "lines": 239,
    "exports": [
     "function SavedSelections"
    ],
@@ -66425,7 +66458,7 @@
   },
   "src/components/kit/PresentQr.tsx": {
    "path": "src/components/kit/PresentQr.tsx",
-   "lines": 50,
+   "lines": 51,
    "exports": [
     "const PRESENT_QR_ERROR_CORRECTION_LEVEL",
     "function presentQrPath",
@@ -66470,7 +66503,7 @@
   },
   "src/components/magazine/MagazineItemTuning.tsx": {
    "path": "src/components/magazine/MagazineItemTuning.tsx",
-   "lines": 69,
+   "lines": 71,
    "exports": [
     "function MagazineItemTuning"
    ]
@@ -66491,7 +66524,7 @@
   },
   "src/components/magazine/MagazineModelPreview.tsx": {
    "path": "src/components/magazine/MagazineModelPreview.tsx",
-   "lines": 75
+   "lines": 76
   },
   "src/components/magazine/MagazineSheet.logo.test.tsx": {
    "path": "src/components/magazine/MagazineSheet.logo.test.tsx",
@@ -74419,7 +74452,7 @@
   },
   "src/pages/CustomerQuotePage.tsx": {
    "path": "src/pages/CustomerQuotePage.tsx",
-   "lines": 403,
+   "lines": 404,
    "exports": [
     "function CustomerQuotePage"
    ],
@@ -76531,7 +76564,7 @@
   },
   "tests/validate-env-example.node.mjs": {
    "path": "tests/validate-env-example.node.mjs",
-   "lines": 231,
+   "lines": 260,
    "is_test": true,
    "env": [
     "A1_B2",
@@ -76545,12 +76578,14 @@
     "SEGREDO_NOVO",
     "SEGREDO_UNICO",
     "SITE_PREVIEW_SUPABASE_PROJECT_REF",
+    "SITE_SUPABASE_SECRET_KEY",
     "SITE_SUPABASE_URL",
     "SITE_TEST_APP_SHELL",
     "VERCEL_ENV",
     "VERCEL_URL",
     "VITE_BUILD_SOURCEMAP",
     "VITE_SITE_DEPLOYMENT_ENV",
+    "VITE_SO_NO_TSX",
     "X_Y"
    ],
    "errors": [
@@ -76576,7 +76611,11 @@
     "CLI: variável de build ausente do exemplo sai com código 1 e nome em stderr",
     "CLI: código 0 no repositório atual",
     "CLI: código 0 e stdout quando está documentada; código 1 e nome em stderr quando falta",
-    "CLI: exemplo ausente ou api sem .ts saem com código 1 e mensagem de uma linha"
+    "CLI: exemplo ausente ou api sem .ts saem com código 1 e mensagem de uma linha",
+    "ENG-ENV-02: encadeamento opcional (env?.X) conta como leitura",
+    "ENG-ENV-02: acesso por colchete com literal conta como leitura",
+    "ENG-ENV-02: nome VITE_* passado como string a um helper conta como leitura",
+    "ENG-ENV-02: variável lida só em um .tsx é cobrada igual"
    ]
   },
   "tests/validate-error-catalog.node.mjs": {
@@ -78702,6 +78741,19 @@
     "o bloco tem alvo de 48px"
    ]
   },
+  "tests/ui/css-chega-na-tela.test.ts": {
+   "path": "tests/ui/css-chega-na-tela.test.ts",
+   "lines": 79,
+   "is_test": true,
+   "rule_comments": [
+    "chunk. Quando a regra mora numa folha que a tela não importa, o elemento vai"
+   ],
+   "tests": [
+    "o CSS chega à tela que usa a classe",
+    "${v.classe}: ${v.componente} importa ${v.folha}",
+    "as regras movidas não ficaram para trás na folha antiga"
+   ]
+  },
   "tests/ui/css-sem-alvo.test.ts": {
    "path": "tests/ui/css-sem-alvo.test.ts",
    "lines": 80,
@@ -79178,10 +79230,42 @@
   }
  },
  "git": {
-  "sha": "b6cb34dc0940b9678a5d4c1066702fe4e36819fd",
+  "sha": "cd617163e65ec98e3d3d8f63194e6282261c8964",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "cd61716",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "fix(config): duas variáveis lidas pelo site ficavam fora do .env.example (#735)",
+    "files": [
+     ".env.example",
+     "scripts/validate-env-example.mjs",
+     "tests/validate-env-example.node.mjs"
+    ]
+   },
+   {
+    "sha": "548e76f",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "fix(css): quatro blocos de estilo nao chegavam na tela que os usa (#729)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "src/components/SavedSelections.tsx",
+     "src/components/kit/PresentQr.tsx",
+     "src/components/kit/present-qr.css",
+     "src/components/magazine/MagazineItemTuning.tsx",
+     "src/components/magazine/MagazineModelPreview.tsx",
+     "src/components/saved-selections.css",
+     "src/pages/CustomerQuotePage.tsx",
+     "src/pages/commemorative.css",
+     "src/pages/customer-quote.css",
+     "src/pages/kit-builder.css",
+     "src/pages/present.css",
+     "tests/ui/css-chega-na-tela.test.ts"
+    ]
+   },
    {
     "sha": "b6cb34d",
     "date": "2026-12-18",
@@ -79770,32 +79854,12 @@
      "docs/plano-z/04-blocos-G-H.md",
      "docs/plano-z/05-blocos-I-J-K-L.md"
     ]
-   },
-   {
-    "sha": "6e0d343",
-    "date": "2026-12-16",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): bump the npm-minor-and-patch group across 1 directory with 9 updates (#627)",
-    "files": [
-     "package-lock.json",
-     "package.json"
-    ]
-   },
-   {
-    "sha": "e35230a",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "fix(ci): gate de segredos sobrevive ao squash-merge da pagina do presente (#694)",
-    "files": [
-     ".gitleaks.toml",
-     ".gitleaksignore"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    18
+    19
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -79830,16 +79894,24 @@
     3
    ],
    [
-    "package.json",
-    3
-   ],
-   [
     "docs/DATABASE_DICTIONARY.md",
     3
    ],
    [
     "docs/plano-z/04-blocos-G-H.md",
     3
+   ],
+   [
+    ".env.example",
+    2
+   ],
+   [
+    "src/pages/CustomerQuotePage.tsx",
+    2
+   ],
+   [
+    "src/pages/kit-builder.css",
+    2
    ],
    [
     "tests/ui/marcacao-sem-estilo.test.ts",
@@ -79863,14 +79935,6 @@
    ],
    [
     "src/lib/quoteDraft.ts",
-    2
-   ],
-   [
-    "shared/pageMeta.ts",
-    2
-   ],
-   [
-    "src/pages/DuelPage.tsx",
     2
    ]
   ]
