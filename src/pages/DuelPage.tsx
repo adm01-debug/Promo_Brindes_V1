@@ -10,6 +10,7 @@ import { duelProducts } from '../lib/duel';
 import { loadProductContent } from '../lib/productContent';
 import { replaceBrokenProductImage } from '../lib/images';
 import { usageIndex } from '../lib/usageIndex';
+import { publicPageMeta } from '../../shared/pageMeta';
 import type { CatalogProduct } from '../types';
 import './duel.css';
 
@@ -65,7 +66,7 @@ export default function DuelPage() {
   if (!a || !b) {
     return (
       <div className="container duel-state">
-        <Seo title="Duelo de brindes" path="/duelo" noIndex />
+        <Seo title={publicPageMeta.duelo.title} description={publicPageMeta.duelo.description} path="/duelo" noIndex />
         <Scale size={42} aria-hidden="true" />
         <span>FALTA UM LADO</span>
         <h1>O duelo precisa de duas referências.</h1>
@@ -79,7 +80,7 @@ export default function DuelPage() {
 
   return (
     <div className="container duel">
-      <Seo title="Duelo de brindes" path="/duelo" noIndex />
+      <Seo title={publicPageMeta.duelo.title} description={publicPageMeta.duelo.description} path="/duelo" noIndex />
       <header className="duel__head">
         <span>DUELO</span>
         <h1>{headline}</h1>

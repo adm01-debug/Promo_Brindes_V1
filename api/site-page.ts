@@ -81,6 +81,11 @@ const pages: Record<string, StaticPage> = {
   tendencias: publicPage('/tendencias', publicPageMeta.tendencias),
   quiz: publicPage('/quiz', publicPageMeta.quiz),
   escolher: publicPage('/escolher', publicPageMeta.escolher),
+  // Z-128: o duelo vive do par marcado no catálogo, então o link é efêmero:
+  // serve o mesmo título e texto do React, sem entrar em buscador.
+  duelo: { ...publicPage('/duelo', publicPageMeta.duelo), noIndex: true },
+  // Z-051: o feed de tela cheia é descoberta pessoal; mesmo par, noindex.
+  feed: { ...publicPage('/feed', publicPageMeta.feed), noIndex: true },
   sobre: publicPage('/sobre', publicPageMeta.sobre),
   contato: publicPage('/contato', publicPageMeta.contato),
   privacidade: publicPage('/privacidade', publicPageMeta.privacidade),
