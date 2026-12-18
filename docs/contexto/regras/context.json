@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "a8a9eef67b4a0612b3783bbfdbd41dd5e4ffc570",
+  "sha": "dce032b01a181d4a8ab2bcbed2600df01455fea2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-18 13:37 UTC",
-  "files_total": 1598,
-  "code_files": 1177,
-  "code_lines": 167772,
+  "generated_at": "2026-12-18 14:06 UTC",
+  "files_total": 1599,
+  "code_files": 1178,
+  "code_lines": 168071,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "6b23aea8eaeb0242",
+ "facts_hash": "368ab5d7e5ecdddd",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -371,7 +371,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 609,
+   ".ts": 610,
    ".tsx": 273,
    ".sql": 179,
    ".mjs": 107,
@@ -11104,7 +11104,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 52
+    "deps_count": 54
    },
    {
     "path": "",
@@ -11113,7 +11113,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 35
+    "deps_count": 37
    },
    {
     "path": "",
@@ -11600,7 +11600,7 @@
      "save_my_magazine",
      "set_my_magazine_archived"
     ],
-    "deps_count": 50
+    "deps_count": 55
    },
    {
     "path": "",
@@ -11757,7 +11757,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 48
+    "deps_count": 50
    },
    {
     "path": "/aprovar/:token/imprimir",
@@ -11766,7 +11766,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 34
+    "deps_count": 36
    },
    {
     "path": "/auth/confirm",
@@ -11886,7 +11886,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 42
+    "deps_count": 43
    },
    {
     "path": "/estudio",
@@ -12140,7 +12140,7 @@
      "save_my_magazine",
      "set_my_magazine_archived"
     ],
-    "deps_count": 55
+    "deps_count": 59
    },
    {
     "path": "/revista/:token",
@@ -13228,7 +13228,7 @@
   {
    "module": "scripts",
    "files": 65,
-   "lines": 27001,
+   "lines": 27008,
    "tables": [
     "a",
     "contacts",
@@ -13638,7 +13638,7 @@
   {
    "module": "src/components",
    "files": 169,
-   "lines": 17725,
+   "lines": 17764,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -13837,8 +13837,8 @@
   },
   {
    "module": "src/lib",
-   "files": 319,
-   "lines": 29017,
+   "files": 320,
+   "lines": 29159,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, OverlayCloseVia, LoadSurface, LoadFailureReason",
@@ -13857,7 +13857,7 @@
     "campaignBrief.ts: normalizeCampaignBrief, campaignBriefLabels, occasionAudienceContext, occasionCatalogUrl",
     "campaignPresets.ts: CampaignSelection, campaignBriefFromSelection, CAMPAIGN_MOMENTS, CAMPAIGN_AUDIENCES, CAMPAIGN_FIRST_QUESTION, CAMPAIGN_SCALES",
     "campaignResult.ts: RESULT_NAMES, ResultName, EXPLORED_RESULT_NAME, CAMPAIGN_NAME_LIMIT, CampaignResult, resultSkus",
-    "campaignShareCard.ts: CampaignCardFormat, CAMPAIGN_CARD_SIZES, CampaignCardData, campaignCardFileName, buildCampaignCard",
+    "campaignShareCard.ts: CampaignCardFormat, CAMPAIGN_CARD_SIZES, CampaignCardBrand, CampaignCardData, campaignCardFileName, buildCampaignCard",
     "catalog.ts: resolveSupabaseUrl, resolvePublicApiKey, resolveProductResource, PRODUCT_FIELDS, PREVIEW_PRODUCT_FIELDS, ProductRow",
     "catalogComparison.ts: MAX_COMPARISON_ITEMS, normalizeComparison, loadComparisonIds, loadCatalogComparison, saveCatalogComparison",
     "catalogFilters.ts: ProfileParam, PROFILE_OPTIONS, ColorFilterOption, MaterialFilterOption, COLOR_FILTERS, MATERIAL_FILTERS",
@@ -13994,7 +13994,7 @@
   {
    "module": "src/pages",
    "files": 74,
-   "lines": 14403,
+   "lines": 14514,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -21491,6 +21491,11 @@
     "value": "64"
    },
    {
+    "file": "src/lib/campaignShareCard.ts",
+    "name": "BRAND_FALLBACK",
+    "value": "'PROMO BRINDES'"
+   },
+   {
     "file": "src/lib/catalogComparison.ts",
     "name": "MAX_COMPARISON_ITEMS",
     "value": "3"
@@ -24367,6 +24372,10 @@
    {
     "file": "src/lib/analytics.ts",
     "line": "const hour = 60 * 60 * 1000;"
+   },
+   {
+    "file": "src/lib/campaignShareCard.ts",
+    "line": "const timer = setTimeout(() => finish(null), 1500);"
    },
    {
     "file": "src/lib/contactDraft.ts",
@@ -33817,6 +33826,14 @@
     "name": "falha do servidor mostra recado sem esconder o resultado"
    },
    {
+    "file": "src/components/quiz/ShareResult.test.tsx",
+    "name": "Z-243: marca ativa no cartao baixado"
+   },
+   {
+    "file": "src/components/quiz/ShareResult.test.tsx",
+    "name": "passa nome, cor e logo resolvido do kit para o cartao do story"
+   },
+   {
     "file": "src/context/BrandKitContext.test.tsx",
     "name": "BrandKitProvider"
    },
@@ -34643,6 +34660,22 @@
    {
     "file": "src/lib/campaignShareCard.test.ts",
     "name": "nome do arquivo vira slug com o formato"
+   },
+   {
+    "file": "src/lib/campaignShareCard.test.ts",
+    "name": "marca da conta no cartao do resultado (Z-243)"
+   },
+   {
+    "file": "src/lib/campaignShareCard.test.ts",
+    "name": "usa nome e cor da marca no lugar do padrao do site"
+   },
+   {
+    "file": "src/lib/campaignShareCard.test.ts",
+    "name": "desenha o logo da marca quando ele vem do aparelho"
+   },
+   {
+    "file": "src/lib/campaignShareCard.test.ts",
+    "name": "sem marca valida, fica o padrao do site e logo fora de data/https e ignorado"
    },
    {
     "file": "src/lib/catalog.requests.test.ts",
@@ -38769,6 +38802,14 @@
     "name": "link revogado ou fora do formato explica a saída"
    },
    {
+    "file": "src/pages/ApprovalPage.test.tsx",
+    "name": "Z-243: com marca no link, o hero mostra nome, acento e logo"
+   },
+   {
+    "file": "src/pages/ApprovalPage.test.tsx",
+    "name": "Z-243: sem marca, o hero segue no padrao do site"
+   },
+   {
     "file": "src/pages/ApprovalPrintPage.test.tsx",
     "name": "ApprovalPrintPage (Z-209)"
    },
@@ -38783,6 +38824,14 @@
    {
     "file": "src/pages/ApprovalPrintPage.test.tsx",
     "name": "avisa quando o link não vale mais"
+   },
+   {
+    "file": "src/pages/ApprovalPrintPage.test.tsx",
+    "name": "Z-243: com marca no link, a capa impressa assina com nome, cor e logo"
+   },
+   {
+    "file": "src/pages/ApprovalPrintPage.test.tsx",
+    "name": "Z-243: sem marca, a capa impressa mantem o padrao do site"
    },
    {
     "file": "src/pages/AuthConfirmPage.test.tsx",
@@ -59028,7 +59077,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "path": "scripts/check-performance-budget.mjs",
-   "lines": 891,
+   "lines": 898,
    "env": [
     "PERFORMANCE_BUDGET_PROFILE"
    ],
@@ -67947,7 +67996,7 @@
   },
   "src/components/quiz/ShareResult.test.tsx": {
    "path": "src/components/quiz/ShareResult.test.tsx",
-   "lines": 117,
+   "lines": 145,
    "is_test": true,
    "tests": [
     "Z-094: compartilhar o resultado do quiz",
@@ -67956,12 +68005,14 @@
     "com Web Share o menu do sistema e usado e o evento sai como native",
     "trocar o nome invalida o link anterior",
     "sem canvas o cartao abre a capa publicada em vez de ficar sem nada",
-    "falha do servidor mostra recado sem esconder o resultado"
+    "falha do servidor mostra recado sem esconder o resultado",
+    "Z-243: marca ativa no cartao baixado",
+    "passa nome, cor e logo resolvido do kit para o cartao do story"
    ]
   },
   "src/components/quiz/ShareResult.tsx": {
    "path": "src/components/quiz/ShareResult.tsx",
-   "lines": 198,
+   "lines": 209,
    "exports": [
     "function ShareResult"
    ],
@@ -69380,7 +69431,7 @@
   },
   "src/lib/campaignShareCard.test.ts": {
    "path": "src/lib/campaignShareCard.test.ts",
-   "lines": 75,
+   "lines": 125,
    "is_test": true,
    "tests": [
     "cartao do resultado do quiz (Z-094)",
@@ -69388,15 +69439,20 @@
     "escreve o nome, as pilulas preenchidas e as tres mecanicas",
     "pilula vazia nao vira retangulo solto",
     "devolve PNG e sem link nao desenha QR",
-    "nome do arquivo vira slug com o formato"
+    "nome do arquivo vira slug com o formato",
+    "marca da conta no cartao do resultado (Z-243)",
+    "usa nome e cor da marca no lugar do padrao do site",
+    "desenha o logo da marca quando ele vem do aparelho",
+    "sem marca valida, fica o padrao do site e logo fora de data/https e ignorado"
    ]
   },
   "src/lib/campaignShareCard.ts": {
    "path": "src/lib/campaignShareCard.ts",
-   "lines": 161,
+   "lines": 226,
    "exports": [
     "type CampaignCardFormat",
     "const CAMPAIGN_CARD_SIZES",
+    "interface CampaignCardBrand",
     "interface CampaignCardData",
     "function campaignCardFileName",
     "function buildCampaignCard"
@@ -69431,9 +69487,16 @@
     {
      "name": "PADDING",
      "value": "64"
+    },
+    {
+     "name": "BRAND_FALLBACK",
+     "value": "'PROMO BRINDES'"
     }
    ],
-   "doc": "Z-094: cartão do resultado do quiz no formato de story (1080x1920) e feed (1080x1350), para baixar e postar. Sem preço (D16) e sem foto de produto: o card e do resultado (nome, resumo e mecanicas), nao de um item."
+   "doc": "Z-094: cartão do resultado do quiz no formato de story (1080x1920) e feed (1080x1350), para baixar e postar. Sem preço (D16) e sem foto de produto: o card e do resultado (nome, resumo e mecanicas), nao de um item.",
+   "temporal": [
+    "const timer = setTimeout(() => finish(null), 1500);"
+   ]
   },
   "src/lib/catalog.requests.test.ts": {
    "path": "src/lib/catalog.requests.test.ts",
@@ -73925,6 +73988,14 @@
     }
    ]
   },
+  "src/lib/sharedBrand.ts": {
+   "path": "src/lib/sharedBrand.ts",
+   "lines": 27,
+   "exports": [
+    "interface LinkBrand",
+    "function linkBrand"
+   ]
+  },
   "src/lib/sharedSelection.test.ts": {
    "path": "src/lib/sharedSelection.test.ts",
    "lines": 339,
@@ -75140,7 +75211,7 @@
   },
   "src/pages/ApprovalPage.test.tsx": {
    "path": "src/pages/ApprovalPage.test.tsx",
-   "lines": 114,
+   "lines": 140,
    "is_test": true,
    "routes": [
     {
@@ -75167,12 +75238,14 @@
     "mostra o resumo de 30 s que veio na capa assinada",
     "lista as peças com o motivo da curadoria",
     "sem capa, oferece preparar o resumo em vez de inventar título",
-    "link revogado ou fora do formato explica a saída"
+    "link revogado ou fora do formato explica a saída",
+    "Z-243: com marca no link, o hero mostra nome, acento e logo",
+    "Z-243: sem marca, o hero segue no padrao do site"
    ]
   },
   "src/pages/ApprovalPage.tsx": {
    "path": "src/pages/ApprovalPage.tsx",
-   "lines": 343,
+   "lines": 375,
    "exports": [
     "function ApprovalPage"
    ],
@@ -75218,7 +75291,7 @@
   },
   "src/pages/ApprovalPrintPage.test.tsx": {
    "path": "src/pages/ApprovalPrintPage.test.tsx",
-   "lines": 98,
+   "lines": 124,
    "is_test": true,
    "routes": [
     {
@@ -75241,12 +75314,14 @@
     "ApprovalPrintPage (Z-209)",
     "monta a capa com os fatos da campanha e chama a impressão quando fica pronta",
     "lista cada item com quantidade e por que, sem preço",
-    "avisa quando o link não vale mais"
+    "avisa quando o link não vale mais",
+    "Z-243: com marca no link, a capa impressa assina com nome, cor e logo",
+    "Z-243: sem marca, a capa impressa mantem o padrao do site"
    ]
   },
   "src/pages/ApprovalPrintPage.tsx": {
    "path": "src/pages/ApprovalPrintPage.tsx",
-   "lines": 249,
+   "lines": 276,
    "exports": [
     "function ApprovalPrintPage"
    ],
@@ -80658,10 +80733,33 @@
   }
  },
  "git": {
-  "sha": "a8a9eef67b4a0612b3783bbfdbd41dd5e4ffc570",
+  "sha": "dce032b01a181d4a8ab2bcbed2600df01455fea2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "dce032b",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "feat(marca): logo e cor da conta na aprovacao e no cartao baixado (Z-243) (#746)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/execucao/PLANO_Z_PROGRESSO.md",
+     "docs/plano-z/05-blocos-I-J-K-L.md",
+     "scripts/check-performance-budget.mjs",
+     "src/components/quiz/ShareResult.test.tsx",
+     "src/components/quiz/ShareResult.tsx",
+     "src/lib/campaignShareCard.test.ts",
+     "src/lib/campaignShareCard.ts",
+     "src/lib/sharedBrand.ts",
+     "src/pages/ApprovalPage.test.tsx",
+     "src/pages/ApprovalPage.tsx",
+     "src/pages/ApprovalPrintPage.test.tsx",
+     "src/pages/ApprovalPrintPage.tsx",
+     "src/pages/approval-print.css",
+     "src/pages/approval.css"
+    ]
+   },
    {
     "sha": "a8a9eef",
     "date": "2026-12-18",
@@ -81392,26 +81490,24 @@
      "tests/api/site-page.test.ts",
      "vercel.json"
     ]
-   },
-   {
-    "sha": "c7131cc",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix: catalogo volta a consultar o projeto canonico (#704)",
-    "files": [
-     "src/lib/catalogTransport.test.ts",
-     "src/lib/catalogTransport.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    20
+    21
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
-    11
+    12
+   ],
+   [
+    "scripts/check-performance-budget.mjs",
+    5
+   ],
+   [
+    "docs/plano-z/05-blocos-I-J-K-L.md",
+    4
    ],
    [
     "docs/inventario-afirmacoes/INVENTARIO.md",
@@ -81434,12 +81530,20 @@
     4
    ],
    [
-    "scripts/check-performance-budget.mjs",
+    "vercel.json",
     4
    ],
    [
-    "vercel.json",
-    4
+    "src/components/quiz/ShareResult.test.tsx",
+    3
+   ],
+   [
+    "src/components/quiz/ShareResult.tsx",
+    3
+   ],
+   [
+    "src/pages/ApprovalPage.tsx",
+    3
    ],
    [
     "docs/plano-z/02-blocos-C-D.md",
@@ -81467,22 +81571,6 @@
    ],
    [
     "docs/AUTOMACAO_LOCAL.md",
-    3
-   ],
-   [
-    "docs/plano-z/05-blocos-I-J-K-L.md",
-    3
-   ],
-   [
-    "package.json",
-    3
-   ],
-   [
-    "scripts/analytics-contract-baseline.json",
-    3
-   ],
-   [
-    "scripts/automation.config.json",
     3
    ]
   ]

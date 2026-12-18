@@ -1174,11 +1174,11 @@
   {
    "arquivo": "src/components/quiz/ShareResult.test.tsx",
    "tipo": "unit",
-   "linhas": 117,
+   "linhas": 145,
    "testa": [
     "src/components/quiz/ShareResult.tsx"
    ],
-   "casos": 6
+   "casos": 7
   },
   {
    "arquivo": "src/components/QuoteDrawer.test.tsx",
@@ -1534,11 +1534,11 @@
   {
    "arquivo": "src/lib/campaignShareCard.test.ts",
    "tipo": "unit",
-   "linhas": 75,
+   "linhas": 125,
    "testa": [
     "src/lib/campaignShareCard.ts"
    ],
-   "casos": 5
+   "casos": 8
   },
   {
    "arquivo": "src/lib/catalog.requests.test.ts",
@@ -2777,7 +2777,7 @@
   {
    "arquivo": "src/pages/ApprovalPage.test.tsx",
    "tipo": "unit",
-   "linhas": 114,
+   "linhas": 140,
    "testa": [
     "shared/approvalToken.ts",
     "src/context/QuoteCartContext.tsx",
@@ -2787,12 +2787,12 @@
     "src/lib/siteFeatureFlags.ts",
     "src/pages/ApprovalPage.tsx"
    ],
-   "casos": 4
+   "casos": 6
   },
   {
    "arquivo": "src/pages/ApprovalPrintPage.test.tsx",
    "tipo": "unit",
-   "linhas": 98,
+   "linhas": 124,
    "testa": [
     "shared/approvalToken.ts",
     "src/lib/analytics.ts",
@@ -2801,7 +2801,7 @@
     "src/lib/siteFeatureFlags.ts",
     "src/pages/ApprovalPrintPage.tsx"
    ],
-   "casos": 3
+   "casos": 5
   },
   {
    "arquivo": "src/pages/AuthConfirmPage.test.tsx",

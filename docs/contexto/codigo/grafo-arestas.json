@@ -1021,6 +1021,7 @@
    "shared/socialImages.ts",
    "src/context/brandKit.ts",
    "src/lib/analytics.ts",
+   "src/lib/brandKit.ts",
    "src/lib/campaignResult.ts",
    "src/lib/campaignShareCard.ts",
    "src/lib/shareLanding.ts",
@@ -1133,6 +1134,9 @@
    "src/lib/campaignPresets.ts",
    "src/lib/feedCurados.ts",
    "src/types.ts"
+  ],
+  "src/lib/campaignShareCard.ts": [
+   "src/lib/magazineAccent.ts"
   ],
   "src/lib/catalog.ts": [
    "shared/catalogAccess.ts",
@@ -1531,6 +1535,9 @@
   "src/lib/shareLanding.ts": [
    "src/lib/analytics.ts"
   ],
+  "src/lib/sharedBrand.ts": [
+   "src/lib/sharedSelection.ts"
+  ],
   "src/lib/sharedSelection.ts": [
    "src/lib/quoteItems.ts",
    "src/lib/siteOrigin.ts",
@@ -1615,7 +1622,9 @@
    "src/lib/approvalUsage.ts",
    "src/lib/catalog.ts",
    "src/lib/images.ts",
+   "src/lib/magazineAccent.ts",
    "src/lib/productContent.ts",
+   "src/lib/sharedBrand.ts",
    "src/lib/sharedSelection.ts",
    "src/lib/siteFeatureFlags.ts",
    "src/lib/usageIndex.ts",
@@ -1628,7 +1637,9 @@
    "src/lib/approval.ts",
    "src/lib/catalog.ts",
    "src/lib/images.ts",
+   "src/lib/magazineAccent.ts",
    "src/lib/productContent.ts",
+   "src/lib/sharedBrand.ts",
    "src/lib/sharedSelection.ts",
    "src/lib/siteFeatureFlags.ts",
    "src/lib/usageIndex.ts",

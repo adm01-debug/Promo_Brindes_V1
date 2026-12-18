@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 492,
- "arestas": 1477,
+ "nos": 493,
+ "arestas": 1484,
  "hubs": [
   {
    "arquivo": "src/types.ts",
@@ -34,7 +34,7 @@
   },
   {
    "arquivo": "src/lib/sharedSelection.ts",
-   "importado_por": 29
+   "importado_por": 30
   },
   {
    "arquivo": "api/_lib/apiTypes.ts",
@@ -109,16 +109,16 @@
    "importado_por": 14
   },
   {
+   "arquivo": "src/lib/brandKit.ts",
+   "importado_por": 14
+  },
+  {
    "arquivo": "src/lib/campaignPresets.ts",
    "importado_por": 14
   },
   {
    "arquivo": "src/lib/siteOrigin.ts",
    "importado_por": 14
-  },
-  {
-   "arquivo": "src/lib/brandKit.ts",
-   "importado_por": 13
   },
   {
    "arquivo": "src/lib/customerAccount.ts",

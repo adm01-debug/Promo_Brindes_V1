@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a8a9eef67b4a0612b3783bbfdbd41dd5e4ffc570",
+  "commit": "dce032b01a181d4a8ab2bcbed2600df01455fea2",
   "branch": "main",
-  "data_commit": "2026-12-18T13:37:12Z",
+  "data_commit": "2026-12-18T14:06:10Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "dce032b",
+    "data": "2026-12-18",
+    "assunto": "feat(marca): logo e cor da conta na aprovacao e no cartao baixado (Z-243) (#746)"
+   },
    {
     "sha": "a8a9eef",
     "data": "2026-12-18",
@@ -126,18 +131,13 @@
     "sha": "d7b6782",
     "data": "2026-12-17",
     "assunto": "fix: typecheck de api quebrava o release por BufferSource (#710)"
-   },
-   {
-    "sha": "406c44f",
-    "data": "2026-12-17",
-    "assunto": "fix: import ESM com extensão derrubava site-page em produção (#709)"
    }
   ],
   "arquivos_mudados_7d": 745,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 176
+    "mudancas": 177
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "scripts/check-performance-budget.mjs",
-    "mudancas": 61
+    "mudancas": 62
    },
    {
     "pasta": "src/styles.css",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 40
+    "mudancas": 41
    },
    {
     "pasta": "tests/check-performance-budget.node.mjs",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 176
+    "mudancas": 177
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
-    "mudancas": 61
+    "mudancas": 62
    },
    {
     "arquivo": "src/styles.css",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 40
+    "mudancas": 41
    },
    {
     "arquivo": "tests/check-performance-budget.node.mjs",
@@ -318,9 +318,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1786,
-  "arquivos_codigo": 996,
-  "linhas_codigo": 137437,
+  "arquivos_total": 1787,
+  "arquivos_codigo": 997,
+  "linhas_codigo": 137736,
   "rotas": 64,
   "rotas_http_backend": 27,
   "vistas_por_id": 0,
@@ -700,7 +700,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "arquivos": 1,
-   "linhas": 891
+   "linhas": 898
   },
   "scripts/ci": {
    "arquivos": 1,
@@ -1044,15 +1044,15 @@
   },
   "src/components": {
    "arquivos": 169,
-   "linhas": 17725
+   "linhas": 17764
   },
   "src/context": {
    "arquivos": 13,
    "linhas": 1462
   },
   "src/lib": {
-   "arquivos": 319,
-   "linhas": 29017
+   "arquivos": 320,
+   "linhas": 29159
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -1060,7 +1060,7 @@
   },
   "src/pages": {
    "arquivos": 74,
-   "linhas": 14403
+   "linhas": 14514
   },
   "src/repZ287.test.tsx": {
    "arquivos": 1,
@@ -1334,7 +1334,7 @@
   },
   {
    "arquivo": "scripts/check-performance-budget.mjs",
-   "linhas": 891
+   "linhas": 898
   },
   {
    "arquivo": "src/pages/KitBuilderPage.tsx",

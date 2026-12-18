@@ -1171,7 +1171,7 @@
     "ShareResult"
    ],
    "export_default": null,
-   "linhas": 198,
+   "linhas": 209,
    "dominio": "components/quiz",
    "hooks_locais": [
     "useBrandKit"
@@ -1440,7 +1440,7 @@
     "ApprovalPage"
    ],
    "export_default": "ApprovalPage",
-   "linhas": 343,
+   "linhas": 375,
    "dominio": "pages",
    "hooks_locais": [
     "useQuoteCart"
@@ -1456,7 +1456,7 @@
     "ApprovalPrintPage"
    ],
    "export_default": "ApprovalPrintPage",
-   "linhas": 249,
+   "linhas": 276,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],
