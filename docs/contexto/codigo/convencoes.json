@@ -16,12 +16,12 @@
    "src/context (3)"
   ],
   "servicos_logica": [
-   "src/lib (171)",
+   "src/lib (172)",
    "api/_lib (45)",
    "src/context (4)"
   ],
   "testes": [
-   "co-localizado (*.test) (273)",
+   "co-localizado (*.test) (274)",
    "tests/ (170)",
    "e2e/ (51)"
   ],
@@ -53,11 +53,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(z-102): a pergunta do feed vira a primeira do quiz sem repetir (#745)",
    "feat(z-094): o resultado do swipe também sai como cartão de story (#744)",
    "docs: Z-194 ja entregue e hash da Z-207 no tracker (#743)",
    "feat(z-207): nome e ideia da campanha viajam no link compartilhado (#742)",
-   "feat(kit): monte o kit por uma frase e escolha a identidade (Z-177, Z-178, Z-179) (#717)",
-   "test(kit): devolve as três guardas perdidas com a pilha do Copilot (#666-#674) (#738)"
+   "feat(kit): monte o kit por uma frase e escolha a identidade (Z-177, Z-178, Z-179) (#717)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

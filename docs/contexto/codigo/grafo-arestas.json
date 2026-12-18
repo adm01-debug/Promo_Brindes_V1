@@ -1440,6 +1440,10 @@
   "src/lib/progressTrail.ts": [
    "src/types.ts"
   ],
+  "src/lib/quizProgress.ts": [
+   "src/lib/storageKeys.ts",
+   "src/types.ts"
+  ],
   "src/lib/quoteBriefing.ts": [
    "src/types.ts"
   ],
@@ -1801,7 +1805,8 @@
    "src/components/feed/FeedBar.tsx",
    "src/components/feed/FeedShell.tsx",
    "src/components/feed/useFeedSource.ts",
-   "src/context/quoteCart.ts"
+   "src/context/quoteCart.ts",
+   "src/lib/quizProgress.ts"
   ],
   "src/pages/HomePage.tsx": [
    "src/components/BrandManifesto.tsx",

@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 562,
+ "total": 563,
  "por_tipo": {
   "contrato": 12,
   "e2e": 51,
   "pytest": 4,
-  "unit": 436
+  "unit": 437
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 273
+   "arquivos": 274
   },
   {
    "padrao": "tests/",
@@ -149,7 +149,7 @@
   {
    "arquivo": "e2e/feed-shell.mobile.spec.ts",
    "tipo": "e2e",
-   "linhas": 230,
+   "linhas": 232,
    "testa": [],
    "casos": 24
   },
@@ -324,9 +324,9 @@
   {
    "arquivo": "e2e/quiz.mobile.spec.ts",
    "tipo": "e2e",
-   "linhas": 102,
+   "linhas": 124,
    "testa": [],
-   "casos": 7
+   "casos": 8
   },
   {
    "arquivo": "e2e/rotas-novas-a11y.spec.ts",
@@ -793,11 +793,11 @@
   {
    "arquivo": "src/components/feed/FeedJourneyChip.test.tsx",
    "tipo": "unit",
-   "linhas": 23,
+   "linhas": 29,
    "testa": [
     "src/components/feed/FeedJourneyChip.tsx"
    ],
-   "casos": 3
+   "casos": 4
   },
   {
    "arquivo": "src/components/feed/feedPreload.test.ts",
@@ -856,14 +856,14 @@
   {
    "arquivo": "src/components/feed/renderers/QuestionFeedItem.test.tsx",
    "tipo": "unit",
-   "linhas": 63,
+   "linhas": 69,
    "testa": [
     "src/components/feed/feedItems.ts",
     "src/components/feed/renderers/QuestionFeedItem.tsx",
     "src/lib/feedJourneyIdentity.ts",
     "src/lib/localStore.ts"
    ],
-   "casos": 4
+   "casos": 5
   },
   {
    "arquivo": "src/components/feed/useFeedSource.test.tsx",
@@ -2330,6 +2330,16 @@
    "casos": 2
   },
   {
+   "arquivo": "src/lib/quizProgress.test.ts",
+   "tipo": "unit",
+   "linhas": 42,
+   "testa": [
+    "src/lib/quizProgress.ts",
+    "src/lib/storageKeys.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/lib/quoteBriefing.test.ts",
    "tipo": "unit",
    "linhas": 101,
@@ -3059,14 +3069,14 @@
   {
    "arquivo": "src/pages/QuizPage.test.tsx",
    "tipo": "unit",
-   "linhas": 164,
+   "linhas": 181,
    "testa": [
     "src/lib/analytics.ts",
     "src/lib/quoteDraft.ts",
     "src/lib/storageKeys.ts",
     "src/pages/QuizPage.tsx"
    ],
-   "casos": 6
+   "casos": 7
   },
   {
    "arquivo": "src/pages/QuizPageMagazine.test.tsx",
@@ -5065,6 +5075,7 @@
   "src/lib/productPackData.ts": 1,
   "src/lib/productSeo.ts": 1,
   "src/lib/quantityAdjustment.ts": 1,
+  "src/lib/quizProgress.ts": 1,
   "src/lib/quoteBriefing.ts": 3,
   "src/lib/quoteCalendar.ts": 2,
   "src/lib/quoteConfirmation.ts": 2,
@@ -5098,7 +5109,7 @@
   "src/lib/siteRpc.ts": 1,
   "src/lib/siteSupabaseConfig.ts": 1,
   "src/lib/soundSession.ts": 2,
-  "src/lib/storageKeys.ts": 11,
+  "src/lib/storageKeys.ts": 12,
   "src/lib/swipeDeck.ts": 1,
   "src/lib/swipeGesture.ts": 1,
   "src/lib/swipeStyle.ts": 1,

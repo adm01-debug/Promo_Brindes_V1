@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b35a320a534ff49563c12cbae848979d7a9626ee",
+  "commit": "a8a9eef67b4a0612b3783bbfdbd41dd5e4ffc570",
   "branch": "main",
-  "data_commit": "2026-12-18T13:14:10Z",
+  "data_commit": "2026-12-18T13:37:12Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "a8a9eef",
+    "data": "2026-12-18",
+    "assunto": "feat(z-102): a pergunta do feed vira a primeira do quiz sem repetir (#745)"
+   },
    {
     "sha": "b35a320",
     "data": "2026-12-18",
@@ -126,30 +131,25 @@
     "sha": "406c44f",
     "data": "2026-12-17",
     "assunto": "fix: import ESM com extensão derrubava site-page em produção (#709)"
-   },
-   {
-    "sha": "5227046",
-    "data": "2026-12-17",
-    "assunto": "chore(docs): regera dicionario e schema apos a issue #703"
    }
   ],
-  "arquivos_mudados_7d": 743,
+  "arquivos_mudados_7d": 745,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 175
+    "mudancas": 176
    },
    {
     "pasta": "site-supabase/supabase/migrations",
     "mudancas": 115
    },
    {
-    "pasta": "docs/audits/marketing-20260909",
-    "mudancas": 100
+    "pasta": "src/components/feed",
+    "mudancas": 103
    },
    {
-    "pasta": "src/components/feed",
-    "mudancas": 96
+    "pasta": "docs/audits/marketing-20260909",
+    "mudancas": 100
    },
    {
     "pasta": "site-supabase/supabase/tests",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 39
+    "mudancas": 40
    },
    {
     "pasta": "tests/check-performance-budget.node.mjs",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 175
+    "mudancas": 176
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 39
+    "mudancas": 40
    },
    {
     "arquivo": "tests/check-performance-budget.node.mjs",
@@ -243,7 +243,7 @@
    },
    {
     "arquivo": "docs/inventario-afirmacoes/afirmacoes.json",
-    "mudancas": 27
+    "mudancas": 28
    },
    {
     "arquivo": "src/lib/analytics.ts",
@@ -254,15 +254,15 @@
     "mudancas": 25
    },
    {
+    "arquivo": "docs/inventario-afirmacoes/INVENTARIO.md",
+    "mudancas": 24
+   },
+   {
     "arquivo": "src/components/Layout.tsx",
     "mudancas": 24
    },
    {
     "arquivo": "analise-prs/funcionalidades.csv",
-    "mudancas": 23
-   },
-   {
-    "arquivo": "docs/inventario-afirmacoes/INVENTARIO.md",
     "mudancas": 23
    },
    {
@@ -318,9 +318,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1784,
-  "arquivos_codigo": 994,
-  "linhas_codigo": 137280,
+  "arquivos_total": 1786,
+  "arquivos_codigo": 996,
+  "linhas_codigo": 137437,
   "rotas": 64,
   "rotas_http_backend": 27,
   "vistas_por_id": 0,
@@ -332,7 +332,7 @@
   "tabelas": 34,
   "migrations": 112,
   "cron_jobs": 0,
-  "testes": 562,
+  "testes": 563,
   "workflows": 22,
   "scripts": 59,
   "docs_md": 236
@@ -520,7 +520,7 @@
   },
   "e2e/feed-shell.mobile.spec.ts": {
    "arquivos": 1,
-   "linhas": 230
+   "linhas": 232
   },
   "e2e/feed-to-briefing.mobile.spec.ts": {
    "arquivos": 1,
@@ -612,7 +612,7 @@
   },
   "e2e/quiz.mobile.spec.ts": {
    "arquivos": 1,
-   "linhas": 102
+   "linhas": 124
   },
   "e2e/rotas-novas-a11y.spec.ts": {
    "arquivos": 1,
@@ -1044,15 +1044,15 @@
   },
   "src/components": {
    "arquivos": 169,
-   "linhas": 17701
+   "linhas": 17725
   },
   "src/context": {
    "arquivos": 13,
    "linhas": 1462
   },
   "src/lib": {
-   "arquivos": 317,
-   "linhas": 28935
+   "arquivos": 319,
+   "linhas": 29017
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -1060,7 +1060,7 @@
   },
   "src/pages": {
    "arquivos": 74,
-   "linhas": 14376
+   "linhas": 14403
   },
   "src/repZ287.test.tsx": {
    "arquivos": 1,

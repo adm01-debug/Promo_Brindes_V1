@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "b35a320a534ff49563c12cbae848979d7a9626ee",
+  "sha": "a8a9eef67b4a0612b3783bbfdbd41dd5e4ffc570",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-18 13:14 UTC",
-  "files_total": 1596,
-  "code_files": 1175,
-  "code_lines": 167615,
+  "generated_at": "2026-12-18 13:37 UTC",
+  "files_total": 1598,
+  "code_files": 1177,
+  "code_lines": 167772,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "4aaa7db0656d3bcc",
+ "facts_hash": "6b23aea8eaeb0242",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -371,7 +371,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 607,
+   ".ts": 609,
    ".tsx": 273,
    ".sql": 179,
    ".mjs": 107,
@@ -11913,7 +11913,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 81
+    "deps_count": 82
    },
    {
     "path": "/ideia",
@@ -13152,7 +13152,7 @@
   {
    "module": "e2e",
    "files": 51,
-   "lines": 7728,
+   "lines": 7752,
    "tables": [],
    "exports": [
     "analytics.ts: CapturedAnalyticsEvent, captureAnalytics, readAnalytics, containsInOrder, expectFunnelSequence",
@@ -13638,7 +13638,7 @@
   {
    "module": "src/components",
    "files": 169,
-   "lines": 17701,
+   "lines": 17725,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -13837,8 +13837,8 @@
   },
   {
    "module": "src/lib",
-   "files": 317,
-   "lines": 28935,
+   "files": 319,
+   "lines": 29017,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, OverlayCloseVia, LoadSurface, LoadFailureReason",
@@ -13855,7 +13855,7 @@
     "briefingAssets.ts: BRIEFING_ASSET_BUCKET, MAX_BRIEFING_ASSET_BYTES, MAX_BRIEFING_ASSETS, BRIEFING_ASSET_MIME_TYPES, BriefingAssetKind, BriefingAsset",
     "browserCompat.ts: anyAbortSignal, randomUuid",
     "campaignBrief.ts: normalizeCampaignBrief, campaignBriefLabels, occasionAudienceContext, occasionCatalogUrl",
-    "campaignPresets.ts: CampaignSelection, campaignBriefFromSelection, CAMPAIGN_MOMENTS, CAMPAIGN_AUDIENCES, CAMPAIGN_SCALES, CAMPAIGN_MOODS",
+    "campaignPresets.ts: CampaignSelection, campaignBriefFromSelection, CAMPAIGN_MOMENTS, CAMPAIGN_AUDIENCES, CAMPAIGN_FIRST_QUESTION, CAMPAIGN_SCALES",
     "campaignResult.ts: RESULT_NAMES, ResultName, EXPLORED_RESULT_NAME, CAMPAIGN_NAME_LIMIT, CampaignResult, resultSkus",
     "campaignShareCard.ts: CampaignCardFormat, CAMPAIGN_CARD_SIZES, CampaignCardData, campaignCardFileName, buildCampaignCard",
     "catalog.ts: resolveSupabaseUrl, resolvePublicApiKey, resolveProductResource, PRODUCT_FIELDS, PREVIEW_PRODUCT_FIELDS, ProductRow",
@@ -13994,7 +13994,7 @@
   {
    "module": "src/pages",
    "files": 74,
-   "lines": 14376,
+   "lines": 14403,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -23980,7 +23980,7 @@
     "file": "src/pages/FeedPage.tsx",
     "name": "FeedPage",
     "params": "{ asHome = false }: { asHome?: boolean }",
-    "body": "const source = useFeedSource(); const cart = useQuoteCart(); return ( <> {asHome ? ( <Seo path=\"/\" /> ) : ( <Seo title={publicPageMeta.feed.title} description={publicPageMeta.feed.description} path=\"/feed\" noIndex /> )} <FeedShell items={source.items} label=\"Feed de brindes\" loading={source.loading} failed={Boolean(source.error)} onRetry={source.retry} campaign={cart.campaign} onAnswer={(audience) => cart.setCampaign({ ...cart.campaign, source: 'feed', audience })} onChangeJourney={() => cart.se …"
+    "body": "const source = useFeedSource(); const cart = useQuoteCart(); return ( <> {asHome ? ( <Seo path=\"/\" /> ) : ( <Seo title={publicPageMeta.feed.title} description={publicPageMeta.feed.description} path=\"/feed\" noIndex /> )} <FeedShell items={source.items} label=\"Feed de brindes\" loading={source.loading} failed={Boolean(source.error)} onRetry={source.retry} campaign={cart.campaign} onAnswer={(audience) => { saveFirstQuizAnswer(audience); cart.setCampaign({ ...cart.campaign, source: 'feed', audience } …"
    },
    {
     "file": "src/pages/KitBuilderPage.tsx",
@@ -25075,6 +25075,14 @@
    {
     "file": "e2e/quiz.mobile.spec.ts",
     "name": "copia o link do resultado e mostra o caminho para abrir (Z-099)"
+   },
+   {
+    "file": "e2e/quiz.mobile.spec.ts",
+    "name": "pergunta do feed ligada ao quiz (Z-102)"
+   },
+   {
+    "file": "e2e/quiz.mobile.spec.ts",
+    "name": "responder no feed e continuar o quiz pula a pergunta do público"
    },
    {
     "file": "e2e/rotas-novas-a11y.spec.ts",
@@ -33186,6 +33194,10 @@
    },
    {
     "file": "src/components/feed/FeedJourneyChip.test.tsx",
+    "name": "Z-102: oferece continuar o quiz sem repetir a pergunta do feed"
+   },
+   {
+    "file": "src/components/feed/FeedJourneyChip.test.tsx",
     "name": "trocar devolve a pergunta"
    },
    {
@@ -33395,6 +33407,10 @@
    {
     "file": "src/components/feed/renderers/QuestionFeedItem.test.tsx",
     "name": "oferece pular a pergunta"
+   },
+   {
+    "file": "src/components/feed/renderers/QuestionFeedItem.test.tsx",
+    "name": "Z-102: oferece continuar o quiz a partir da pergunta do feed"
    },
    {
     "file": "src/components/feed/renderers/QuestionFeedItem.test.tsx",
@@ -37037,6 +37053,22 @@
     "name": "não avisa quando o valor respeita o mínimo ou não há mínimo real"
    },
    {
+    "file": "src/lib/quizProgress.test.ts",
+    "name": "saveFirstQuizAnswer (Z-102)"
+   },
+   {
+    "file": "src/lib/quizProgress.test.ts",
+    "name": "grava o público do feed já na pergunta 2"
+   },
+   {
+    "file": "src/lib/quizProgress.test.ts",
+    "name": "preserva o que o quiz já tinha respondido"
+   },
+   {
+    "file": "src/lib/quizProgress.test.ts",
+    "name": "não reabre um resultado já concluído"
+   },
+   {
     "file": "src/lib/quoteBriefing.test.ts",
     "name": "contexto opcional do briefing"
    },
@@ -39407,6 +39439,10 @@
    {
     "file": "src/pages/QuizPage.test.tsx",
     "name": "uma resposta avanca, guarda no navegador e o botao volta preserva a escolha"
+   },
+   {
+    "file": "src/pages/QuizPage.test.tsx",
+    "name": "abre na pergunta 2 quando o público já veio do feed"
    },
    {
     "file": "src/pages/QuizPage.test.tsx",
@@ -58181,7 +58217,7 @@
   },
   "e2e/feed-shell.mobile.spec.ts": {
    "path": "e2e/feed-shell.mobile.spec.ts",
-   "lines": 230,
+   "lines": 232,
    "is_test": true,
    "rule_comments": [
     "Z-051/Z-054: a casca do feed só existe no celular, então este arquivo roda apenas"
@@ -58493,7 +58529,7 @@
   },
   "e2e/quiz.mobile.spec.ts": {
    "path": "e2e/quiz.mobile.spec.ts",
-   "lines": 102,
+   "lines": 124,
    "is_test": true,
    "rule_comments": [
     "\"mínimo até a minha quantidade\" (escala respondida -> min_quantity.lte).",
@@ -58503,7 +58539,9 @@
     "quiz de campanha no celular (Z-091)",
     "percorre as seis telas e leva ao catálogo com as três saídas no resultado",
     "a escala respondida limita o catálogo pela quantidade mínima",
-    "copia o link do resultado e mostra o caminho para abrir (Z-099)"
+    "copia o link do resultado e mostra o caminho para abrir (Z-099)",
+    "pergunta do feed ligada ao quiz (Z-102)",
+    "responder no feed e continuar o quiz pula a pergunta do público"
    ]
   },
   "e2e/rotas-novas-a11y.spec.ts": {
@@ -66925,18 +66963,19 @@
   },
   "src/components/feed/FeedJourneyChip.test.tsx": {
    "path": "src/components/feed/FeedJourneyChip.test.tsx",
-   "lines": 23,
+   "lines": 29,
    "is_test": true,
    "tests": [
     "FeedJourneyChip (Z-058)",
     "nao aparece antes de uma escolha",
     "mostra o nome da jornada escolhida",
+    "Z-102: oferece continuar o quiz sem repetir a pergunta do feed",
     "trocar devolve a pergunta"
    ]
   },
   "src/components/feed/FeedJourneyChip.tsx": {
    "path": "src/components/feed/FeedJourneyChip.tsx",
-   "lines": 22,
+   "lines": 27,
    "exports": [
     "function FeedJourneyChip"
    ],
@@ -67037,7 +67076,7 @@
   },
   "src/components/feed/feedItems.ts": {
    "path": "src/components/feed/feedItems.ts",
-   "lines": 206,
+   "lines": 208,
    "exports": [
     "type FeedItemKind",
     "interface FeedQuestionItem",
@@ -67173,7 +67212,7 @@
   },
   "src/components/feed/useFeedSource.ts": {
    "path": "src/components/feed/useFeedSource.ts",
-   "lines": 173,
+   "lines": 177,
    "exports": [
     "interface FeedSource",
     "function useFeedSource"
@@ -67286,19 +67325,20 @@
   },
   "src/components/feed/renderers/QuestionFeedItem.test.tsx": {
    "path": "src/components/feed/renderers/QuestionFeedItem.test.tsx",
-   "lines": 63,
+   "lines": 69,
    "is_test": true,
    "tests": [
     "QuestionFeedItem (Z-058)",
     "grava o publico escolhido sem sair do feed",
     "opcao sem publico continua sendo link para o catalogo",
     "oferece pular a pergunta",
+    "Z-102: oferece continuar o quiz a partir da pergunta do feed",
     "guarda nome e empresa no aparelho quando a pessoa aceita"
    ]
   },
   "src/components/feed/renderers/QuestionFeedItem.tsx": {
    "path": "src/components/feed/renderers/QuestionFeedItem.tsx",
-   "lines": 95,
+   "lines": 96,
    "exports": [
     "function QuestionFeedItem"
    ]
@@ -69281,12 +69321,13 @@
   },
   "src/lib/campaignPresets.ts": {
    "path": "src/lib/campaignPresets.ts",
-   "lines": 275,
+   "lines": 282,
    "exports": [
     "interface CampaignSelection",
     "function campaignBriefFromSelection",
     "const CAMPAIGN_MOMENTS",
     "const CAMPAIGN_AUDIENCES",
+    "const CAMPAIGN_FIRST_QUESTION",
     "const CAMPAIGN_SCALES",
     "const CAMPAIGN_MOODS",
     "function parseCampaignSelection",
@@ -72866,6 +72907,24 @@
    ],
    "doc": "E-150: quando o visitante digita uma quantidade abaixo do mínimo, o carrinho eleva o valor ao mínimo. Esta frase diz o que aconteceu, em vez de corrigir em silêncio."
   },
+  "src/lib/quizProgress.test.ts": {
+   "path": "src/lib/quizProgress.test.ts",
+   "lines": 42,
+   "is_test": true,
+   "tests": [
+    "saveFirstQuizAnswer (Z-102)",
+    "grava o público do feed já na pergunta 2",
+    "preserva o que o quiz já tinha respondido",
+    "não reabre um resultado já concluído"
+   ]
+  },
+  "src/lib/quizProgress.ts": {
+   "path": "src/lib/quizProgress.ts",
+   "lines": 33,
+   "exports": [
+    "function saveFirstQuizAnswer"
+   ]
+  },
   "src/lib/quoteBriefing.test.ts": {
    "path": "src/lib/quoteBriefing.test.ts",
    "lines": 101,
@@ -75755,7 +75814,7 @@
   },
   "src/pages/FeedPage.tsx": {
    "path": "src/pages/FeedPage.tsx",
-   "lines": 45,
+   "lines": 49,
    "exports": [
     "function FeedPage"
    ],
@@ -75763,7 +75822,7 @@
     {
      "name": "FeedPage",
      "params": "{ asHome = false }: { asHome?: boolean }",
-     "body": "const source = useFeedSource(); const cart = useQuoteCart(); return ( <> {asHome ? ( <Seo path=\"/\" /> ) : ( <Seo title={publicPageMeta.feed.title} description={publicPageMeta.feed.description} path=\"/feed\" noIndex /> )} <FeedShell items={source.items} label=\"Feed de brindes\" loading={source.loading} failed={Boolean(source.error)} onRetry={source.retry} campaign={cart.campaign} onAnswer={(audience) => cart.setCampaign({ ...cart.campaign, source: 'feed', audience })} onChangeJourney={() => cart.se …"
+     "body": "const source = useFeedSource(); const cart = useQuoteCart(); return ( <> {asHome ? ( <Seo path=\"/\" /> ) : ( <Seo title={publicPageMeta.feed.title} description={publicPageMeta.feed.description} path=\"/feed\" noIndex /> )} <FeedShell items={source.items} label=\"Feed de brindes\" loading={source.loading} failed={Boolean(source.error)} onRetry={source.retry} campaign={cart.campaign} onAnswer={(audience) => { saveFirstQuizAnswer(audience); cart.setCampaign({ ...cart.campaign, source: 'feed', audience } …"
     }
    ]
   },
@@ -76303,12 +76362,13 @@
   },
   "src/pages/QuizPage.test.tsx": {
    "path": "src/pages/QuizPage.test.tsx",
-   "lines": 164,
+   "lines": 181,
    "is_test": true,
    "tests": [
     "quiz de campanha (Z-089/Z-090)",
     "mostra uma pergunta por tela com progresso e aceita pular para o catálogo",
     "uma resposta avanca, guarda no navegador e o botao volta preserva a escolha",
+    "abre na pergunta 2 quando o público já veio do feed",
     "termina no resultado imprimivel e leva as respostas e o prazo ao briefing",
     "pular todas as perguntas entrega o resultado neutro e nao grava campanha",
     "baixa o cartao do resultado e anuncia quando termina (Z-094)",
@@ -76317,7 +76377,7 @@
   },
   "src/pages/QuizPage.tsx": {
    "path": "src/pages/QuizPage.tsx",
-   "lines": 399,
+   "lines": 405,
    "exports": [
     "function QuizPage"
    ],
@@ -80598,10 +80658,38 @@
   }
  },
  "git": {
-  "sha": "b35a320a534ff49563c12cbae848979d7a9626ee",
+  "sha": "a8a9eef67b4a0612b3783bbfdbd41dd5e4ffc570",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "a8a9eef",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "feat(z-102): a pergunta do feed vira a primeira do quiz sem repetir (#745)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/execucao/PLANO_Z_PROGRESSO.md",
+     "docs/inventario-afirmacoes/INVENTARIO.md",
+     "docs/inventario-afirmacoes/afirmacoes.json",
+     "docs/plano-z/02-blocos-C-D.md",
+     "e2e/feed-shell.mobile.spec.ts",
+     "e2e/quiz.mobile.spec.ts",
+     "src/components/feed/FeedJourneyChip.test.tsx",
+     "src/components/feed/FeedJourneyChip.tsx",
+     "src/components/feed/feed.css",
+     "src/components/feed/feedItems.ts",
+     "src/components/feed/renderers/QuestionFeedItem.test.tsx",
+     "src/components/feed/renderers/QuestionFeedItem.tsx",
+     "src/components/feed/useFeedSource.ts",
+     "src/lib/campaignPresets.ts",
+     "src/lib/quizProgress.test.ts",
+     "src/lib/quizProgress.ts",
+     "src/pages/FeedPage.tsx",
+     "src/pages/QuizPage.test.tsx",
+     "src/pages/QuizPage.tsx"
+    ]
+   },
    {
     "sha": "b35a320",
     "date": "2026-12-18",
@@ -81314,25 +81402,24 @@
      "src/lib/catalogTransport.test.ts",
      "src/lib/catalogTransport.ts"
     ]
-   },
-   {
-    "sha": "84780de",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "chore: auditoria de orfaos em src/ e varredura reproduzivel (#699)",
-    "files": [
-     "docs/audits/orfaos-src-20261217/00-inventario.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    19
+    20
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
-    10
+    11
+   ],
+   [
+    "docs/inventario-afirmacoes/INVENTARIO.md",
+    4
+   ],
+   [
+    "docs/inventario-afirmacoes/afirmacoes.json",
+    4
    ],
    [
     "src/pages/QuotePage.tsx",
@@ -81355,11 +81442,11 @@
     4
    ],
    [
-    "docs/inventario-afirmacoes/INVENTARIO.md",
+    "docs/plano-z/02-blocos-C-D.md",
     3
    ],
    [
-    "docs/inventario-afirmacoes/afirmacoes.json",
+    "src/pages/QuizPage.tsx",
     3
    ],
    [
@@ -81396,14 +81483,6 @@
    ],
    [
     "scripts/automation.config.json",
-    3
-   ],
-   [
-    "src/pages/kit-builder.css",
-    3
-   ],
-   [
-    "tests/ui/marcacao-sem-estilo.test.ts",
     3
    ]
   ]

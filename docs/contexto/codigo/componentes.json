@@ -443,7 +443,7 @@
     "FeedJourneyChip"
    ],
    "export_default": null,
-   "linhas": 22,
+   "linhas": 27,
    "dominio": "components/feed",
    "hooks_locais": [],
    "tabelas": [],
@@ -607,7 +607,7 @@
     "QuestionFeedItem"
    ],
    "export_default": null,
-   "linhas": 95,
+   "linhas": 96,
    "dominio": "components/feed",
    "hooks_locais": [
     "useCustomerAuth"
@@ -1662,7 +1662,7 @@
     "FeedPage"
    ],
    "export_default": "FeedPage",
-   "linhas": 45,
+   "linhas": 49,
    "dominio": "pages",
    "hooks_locais": [
     "useFeedSource",
@@ -1850,7 +1850,7 @@
     "QuizPage"
    ],
    "export_default": "QuizPage",
-   "linhas": 399,
+   "linhas": 405,
    "dominio": "pages",
    "hooks_locais": [
     "useCatalog",
