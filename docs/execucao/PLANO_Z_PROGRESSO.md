@@ -189,7 +189,7 @@ Formato: `Z-NNN | estado | PR | SHA | evidência`. Estado inicial de todas as
 | Z-162 | área do logo marcada nos 40 (preparação do mockup) | entregue | — | — | `areaLogo` preenchida nas 10 fichas existentes; ferramenta `/admin/marcar-area` em `src/pages/admin/AreaMarkerPage.tsx` exporta o JSON marcado; `checkLogoArea` em `scripts/validate-product-content.mjs` reprova retangulo fora da foto e avisa superficie curva (mockup desligado ate a fase 3); `areaStatus`/`photoHash` em `src/lib/logoArea.ts` apontam foto trocada sem remarcar (E10), 5 testes + 1 node. As 40 fichas dependem de Z-163/Z-164 |
 | Z-163 | Lote 2 de conteúdo: produtos 11–25 | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
 | Z-164 | Lote 3 de conteúdo: produtos 26–40 | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
-| Z-165 | SEO específico dos 40 no HTML do servidor | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-165 | SEO específico dos 40 no HTML do servidor | entregue | — | — | título e descrição já saíam de `content.seo` (`api/_lib/publicProductPage.ts:177`); `seo` preenchido nos 10 produtos e teste novo prova que a descrição chega ao JSON-LD `Product` e que não há `offers`/`price` (`tests/api/product-content-metadata.test.ts`) |
 | Z-166 | Som original nos vídeos (padrão, não camada) | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
 | Z-167 | Girar 360° (só quando o fornecedor já tiver) | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
 | Z-168 | e2e da página de produto com camadas | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
