@@ -48,6 +48,21 @@ describe('productMetadata lê a camada de conteúdo por SKU (Z-138/Z-141)', () =
     rmSync(dir, { recursive: true, force: true });
   });
 
+  test('SEO do conteudo chega ao JSON-LD Product, que segue sem preco (Z-165)', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'content-metadata-'));
+    const indexPath = join(dir, 'indice.json');
+    writeFileSync(indexPath, JSON.stringify({
+      '02469': { sku: '02469', atualizadoEm: '2026-12-15', seo: { titulo: 'Abre com uma mao', descricao: 'Vai para a mesa no primeiro dia.' } },
+    }));
+    const metadata = productMetadata(BASE_ROW, indexPath);
+    const texto = JSON.stringify(metadata.jsonLd);
+    expect(texto).toContain('Abre com uma mao');
+    expect(texto).toContain('Vai para a mesa no primeiro dia.');
+    expect(texto).not.toContain('"offers"');
+    expect(texto).not.toContain('"price"');
+    rmSync(dir, { recursive: true, force: true });
+  });
+
   test('SKU que saiu do catalogo nunca chega aqui: handler responde 404 antes de ler o conteudo (Z-141)', async () => {
     // Guarda de regressão por leitura de código, não de execução: o handler só
     // chama productMetadata() depois de confirmar `product` não nulo
