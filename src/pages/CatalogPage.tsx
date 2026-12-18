@@ -26,6 +26,18 @@ import { featureFlagEnabled } from '../lib/featureFlags';
 import { useIsMobileViewport } from '../lib/useIsMobileViewport';
 
 const quickSearches = ['camiseta', 'kit', 'squeeze', 'carregador', 'reciclado'];
+/**
+ * Z-103: atalhos por objetivo. Cada chip aplica o preset de campanha que o
+ * catalogo ja sabe ler (momento, publico, clima), em vez de um termo solto que
+ * perderia o recorte. "Clientes VIP" e "sustentaveis" sao recorte de publico e
+ * de clima; "onboarding" e "evento" sao de momento.
+ */
+const intentShortcuts: Array<{ label: string; campaign: CampaignSelection }> = [
+  { label: 'Onboarding', campaign: { moment: 'onboarding' } },
+  { label: 'Evento', campaign: { moment: 'evento' } },
+  { label: 'Clientes VIP', campaign: { audience: 'lideranca' } },
+  { label: 'Sustent\u00e1veis', campaign: { mood: 'sustentavel' } },
+];
 
 export default function CatalogPage() {
   // Z-060/Z-061: no celular a grade rola em lista continua atras da flag; o
@@ -202,6 +214,22 @@ export default function CatalogPage() {
           }}
         />
         <div className="catalog-quick-searches" role="group" aria-label="Sugestões rápidas"><span>Sugestões rápidas:</span>{quickSearches.map((term) => <button key={term} type="button" onClick={() => { setSearchInput(term); submitSearch(term); }}>{term}</button>)}</div>
+        {/* Z-103: atalho por objetivo aplica o preset da campanha no catalogo. */}
+        <div className="catalog-quick-searches catalog-intent-shortcuts" role="group" aria-label="Entradas por objetivo">
+          <span>Ir direto ao ponto:</span>
+          {intentShortcuts.map((item) => (
+            <button
+              key={item.label}
+              type="button"
+              onClick={() => {
+                trackFunnelEvent('catalog_intent_shortcut', { objective: item.label });
+                applyCampaign(item.campaign);
+              }}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
         {campaignCount > 0 && <div className="campaign-context"><Sparkles aria-hidden="true" /><p><strong>Filtros sugeridos pelas suas respostas.</strong> Aplicamos só os sinais que o catálogo informa. Você pode remover ou combinar qualquer filtro abaixo.</p>{campaignSignals.length > 0 && <ul className="campaign-signals">{campaignSignals.map((signal) => <li key={`${signal.source}-${signal.target}`}>{signal.source} <span aria-hidden="true">→</span> {signal.target}</li>)}</ul>}</div>}
       </div></div>
 

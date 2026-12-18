@@ -65,6 +65,8 @@ export type ReturnDayBand = '1-7' | '8-30' | '31+';
 
 export interface FunnelEventMap {
   search_started: { source: 'home' | 'catalog' | 'header'; query_length: number; suggestion: boolean };
+  /** Z-103: atalho por objetivo aplicado no catalogo (onboarding, evento, VIP, sustentavel). */
+  catalog_intent_shortcut: { objective: string };
   campaign_finder_completed: { moment: string; audience: string; scale: string; mood: string; choices: number };
   campaign_finder_skipped: { choices: number };
   catalog_result_viewed: { result_count: number; page: number; active_filters: number; campaign: boolean; has_query: boolean; source?: EditorialSource; collection_id?: string };
@@ -220,6 +222,7 @@ type FunnelEventName = keyof FunnelEventMap;
 
 export const ALLOWED_PROPERTIES: { [Name in FunnelEventName]: ReadonlyArray<keyof FunnelEventMap[Name]> } = {
   search_started: ['source', 'query_length', 'suggestion'],
+  catalog_intent_shortcut: ['objective'],
   campaign_finder_completed: ['moment', 'audience', 'scale', 'mood', 'choices'],
   campaign_finder_skipped: ['choices'],
   catalog_result_viewed: ['result_count', 'page', 'active_filters', 'campaign', 'has_query', 'source', 'collection_id'],
