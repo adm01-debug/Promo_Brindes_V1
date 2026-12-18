@@ -109,3 +109,12 @@ $function$;
 
 comment on table site_private.site_rate_limits is
   'Contadores de uso por chave e janela deslizante. Chave = acao:user_id, acao:global ou acao:<sha256(sal:ip)> nas rotas publicas /api/ideas e /api/cnpj. A chave por IP e pseudonimo de visitante: a linha e apagada 30 dias apos o ultimo uso por site_private.finalize_expired_site_data (cron diario /api/retention). Portada de check_edge_rate_limit do Promo Gifts V4.';
+
+
+-- `site_private.finalize_expired_site_data` e SECURITY INVOKER: quem executa a
+-- limpeza e o papel `site_api` (via public.finalize_site_data_retention, chamada
+-- pelo cron /api/retention). Os dois baldes irmaos ja concedem arwd a site_api;
+-- `site_rate_limits` so concedia a service_role, entao o delete acima falharia com
+-- "permission denied for table site_rate_limits". So select e delete: a escrita
+-- continua exclusiva de public.check_site_rate_limit, que e SECURITY DEFINER.
+grant select, delete on table site_private.site_rate_limits to site_api;
