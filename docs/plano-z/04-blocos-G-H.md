@@ -297,7 +297,8 @@ Depende: Z-008 · Gate: C
 
 ### Z-230 · e2e da aprovação e da conversa
 Toca: `e2e/approval.mobile.spec.ts`, `e2e/contact-context.mobile.spec.ts` · Depende: Z-206..Z-214, Z-219 · Gate: C
-- [ ] Seleção → aprovação → apresentação → PDF → "aprovo" (link do WhatsApp conferido) → "pedir orçamento oficial" → `/orcamento` com itens
+- [x] Seleção → aprovação → apresentação → PDF → "aprovo" (link do WhatsApp conferido) → "pedir orçamento oficial" → `/orcamento` com itens
+- **Feito (18/12/2026):** `e2e/approval.mobile.spec.ts` percorre o caminho inteiro no celular (Pixel 7) com `/rest/v1/` e `/api/shared-selections` interceptados: hero da capa (título, ideia, "150 peças em 2 itens", prazo em 15 de janeiro de 2027, autoria, versão), os 2 itens, "Apresentar" (diálogo, capa, próximo item, Esc fecha), "Versão para imprimir" (h1 e a folha com os 2 itens), o link "Aprovo" (`wa.me` com "Aprovei a campanha… (150 peças)" e o link da campanha) e "Pedir preço" (`/orcamento` com os 2 itens). `e2e/contact-context.mobile.spec.ts` confere a mensagem do WhatsApp nas três portas de conversa: gaveta do catálogo (campanha, briefing, `50× Nome (SKU)`, link da seleção, chip de amostra sem prometer grátis), orçamento (verba "De R$ 51 a R$ 100 no total da ação" e prazo "Evento em 15 de janeiro de 2027") e contato (mensagem padrão + evento `whatsapp_opened` com `placement: contact`). `npx playwright test … --project=mobile-chromium`: 4/4 passed em 10,8 s.
 
 ### Z-231 · Acessibilidade do bloco
 Depende: Z-230 · Gate: C

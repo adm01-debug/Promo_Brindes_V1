@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-18 13:41 UTC · HEAD em `a8a9eef6` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-18 14:10 UTC · HEAD em `dce032b0` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -14,8 +14,8 @@ anexos 11 e 12 da auditoria de 20/11 congelaram um placar de 29/11.
 |---|---:|---:|---:|
 | Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 190 | 0 |
 | Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 200 | 0 |
-| Plano Z — `docs/plano-z/` | 300 | 193 | 107 |
-| **Total** | **690** | **583** | **107** |
+| Plano Z — `docs/plano-z/` | 300 | 194 | 106 |
+| **Total** | **690** | **584** | **106** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -572,13 +572,14 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-212` | OG da página de aprovação | `api/site-page.ts:250`<br>`scripts/generate-social-cards.mjs:48`<br>`shared/socialImages.ts:59` |
 | `Z-213` | "Aprovo" v1: sem persistência (respeita D17) | `src/components/approval/ApproveActions.test.tsx:38`<br>`src/components/approval/ApproveActions.tsx:2`<br>`src/lib/approvalMark.test.ts:9` |
 | `Z-214` | "Pedir orçamento oficial" para quem recebe o link | `scripts/check-performance-budget.mjs:185`<br>`scripts/check-performance-budget.mjs:227`<br>`scripts/validate-voice.mjs:8` |
-| `Z-219` | Conversa com contexto: mensagem pré-preenchida (CA088) | `scripts/check-performance-budget.mjs:140`<br>`scripts/check-performance-budget.mjs:148`<br>`src/components/QuoteDrawer.test.tsx:147` |
+| `Z-219` | Conversa com contexto: mensagem pré-preenchida (CA088) | `e2e/contact-context.mobile.spec.ts:6`<br>`scripts/check-performance-budget.mjs:140`<br>`scripts/check-performance-budget.mjs:148` |
 | `Z-220` | Quem atende: rosto, nome, horário, prazo de resposta | `scripts/check-performance-budget.mjs:164`<br>`scripts/check-performance-budget.mjs:240`<br>`scripts/google-rating.mjs:3` |
 | `Z-222` | SLA visível no back-office | `scripts/check-performance-budget.mjs:653`<br>`scripts/check-performance-budget.mjs:657`<br>`scripts/check-performance-budget.mjs:838` |
 | `Z-225` | Calendário de momentos da relação (CA030) | `site-supabase/supabase/migrations/20261216170000_add_customer_moment_rpcs.sql:1`<br>`site-supabase/supabase/migrations/20261216170000_add_customer_moment_rpcs.sql:37`<br>`site-supabase/supabase/migrations/20261216170000_add_customer_moment_rpcs.sql:70` |
 | `Z-226` | Lembrete por `.ics` e por WhatsApp | `scripts/check-performance-budget.mjs:242`<br>`src/lib/commemorativeDates.test.ts:66`<br>`src/lib/commemorativeDates.test.ts:148` |
 | `Z-227` | Datas comemorativas: mesma fonte do V4 | `content/datas/README.md:1`<br>`scripts/check-performance-budget.mjs:657`<br>`scripts/check-performance-budget.mjs:838` |
 | `Z-228` | Celebração com limite | `src/components/approval/ApproveActions.test.tsx:46`<br>`src/components/approval/ApproveActions.tsx:37`<br>`src/lib/celebration.test.ts:17` |
+| `Z-230` | e2e da aprovação e da conversa | `e2e/approval.mobile.spec.ts:5`<br>`e2e/contact-context.mobile.spec.ts:6` |
 | `Z-232` | Verificador cobre o bloco | `tests/validate-persuasion-limits.node.mjs:202` |
 | `Z-236` | Login progressivo: pedir conta só no primeiro "guardar" | `e2e/brand-studio.mobile.spec.ts:13`<br>`src/lib/brandKit.ts:90` |
 | `Z-238` | Importar o estado local para a conta | `e2e/brand-studio.mobile.spec.ts:13`<br>`e2e/brand-studio.mobile.spec.ts:42`<br>`src/App.tsx:195` |

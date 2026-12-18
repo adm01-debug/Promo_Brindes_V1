@@ -254,7 +254,7 @@ Formato: `Z-NNN | estado | PR | SHA | evidência`. Estado inicial de todas as
 | Z-227 | Datas comemorativas: mesma fonte do V4 | entregue | #566 | - | `src/lib/commemorativeDates.ts` + `.test.ts` na main; `content/datas/2026.json` e `2027.json` publicados em #656 como registro editorial anual (Q11) |
 | Z-228 | Celebração com limite | entregue · pilha #698 | #698 | 18aa7892 | `src/lib/celebration.ts` (canvas proprio, 18 pecas, 1,6 s, respeita `prefers-reduced-motion`) chamado no envio do orcamento (`QuotePage.tsx`) e no "aprovo" (`ApproveActions.tsx`) |
 | Z-229 | Eventos de aprovação e conversa | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
-| Z-230 | e2e da aprovação e da conversa | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-230 | e2e da aprovação e da conversa | entregue na branch, PR aberta | - | - | `e2e/approval.mobile.spec.ts` (capa -> apresentação -> imprimir -> "Aprovo" conferido no `wa.me` -> "Pedir preço" com os itens em `/orcamento`) e `e2e/contact-context.mobile.spec.ts` (gaveta, orçamento com verba e prazo, contato com `whatsapp_opened` de `placement: contact`); Playwright mobile-chromium 4/4 passed em 10,8 s. |
 | Z-231 | Acessibilidade do bloco | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
 | Z-232 | Verificador cobre o bloco | entregue | #698 | 593ae764 | `tests/validate-persuasion-limits.node.mjs:202` fixa `src/components/approval/ApproveActions.tsx`, `src/components/contact/WhoAnswers.tsx` e `src/lib/whatsappContact.ts` como alvos do `persuasion:check` — reconfirmado nesta auditoria (18/12) |
 | Z-233 | Teste com os 5 analistas: conversa | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
