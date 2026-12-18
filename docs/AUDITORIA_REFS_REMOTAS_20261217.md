@@ -84,3 +84,36 @@ deploy na Vercel. Arquivada na tag `arquivo/2026-12-17/contexto-6a743a45` e remo
 Nenhum trabalho de agente de IA ficou fora da `main`. As refs restantes são espelhos de PRs já
 incorporados (squash-merge reescreve o histórico, então os blobs originais nunca aparecem nele),
 autosaves de branches fechadas e as tags de arquivo.
+## Branches locais e stash
+
+O clone principal tinha **89 branches locais**, das quais **85 sem remoto** — trabalho que só
+existiria no disco, contra a regra de "nada pode existir só no disco".
+
+Método de verificação: para cada branch sem remoto, `git merge-base origin/main <branch>` e
+`git diff <merge-base> <branch>`. **As 85 tinham árvore idêntica ao merge-base** — o commit único
+de cada uma era o próprio merge da `main`, sem alteração própria. Nenhuma perdeu conteúdo ao ser
+apagada.
+
+| Grupo | Quantidade | Situação |
+| --- | --- | --- |
+| `claude/feat-z*`, `claude/fix-z*`, `claude/test-*` | 43 | árvore = merge-base; conteúdo na `main` por squash-merge das PRs correspondentes |
+| `copilot/feat-z*`, `copilot/chore-*`, `copilot/fix-*`, `copilot/merge-*`, `copilot/deps-*` | 36 | idem |
+| `heads/prheads/{373,485,490,491,496}` | 5 | idem |
+| `pr704`, `z656t` | 2 | idem |
+| branches com 0 commits próprios | 7 | já apontavam para a `main` |
+
+Apagadas: **79 branches** (as outras estavam presas a worktrees ativas ou com remoto).
+
+`refs/stash` (`cd28dbbd`, 13/12) apontava para um commit raiz sem pai. Comparado com a `main`,
+os 4 arquivos que só existiam nele — `src/components/OfflineBanner.tsx`, `OfflineBanner.css`,
+`OfflineBanner.test.tsx` e `src/lib/connection.ts` — são o aviso de conexão da etapa `NOVO-FE-13`.
+Esse aviso **está na `main`**, reimplementado inline com `useOnlineStatus()`
+(`src/lib/useOnlineStatus.ts`, consumido em `src/components/Layout.tsx:60` e renderizado em
+`Layout.tsx:279-283` com `role="status"` e `aria-live="polite"`). O componente foi substituído
+por uma solução equivalente e testada (`useOnlineStatus.test.ts`), não perdido.
+
+## Z-290 conferida
+
+O índice de progresso marca `Z-290` (página do presente, QR no kit) como "planejada", mas a
+implementação está na `main`: `api/present-page.ts` e `src/pages/PresentPage.tsx` existem. A
+divergência é do índice, não de código.
