@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9c45b6389a7bb0124ab2d619edc57563b4313a26",
+  "commit": "0cf960b3d65cfeb98408225c037874e7aa509949",
   "branch": "main",
-  "data_commit": "2026-12-18T12:28:32Z",
+  "data_commit": "2026-12-18T12:50:18Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "0cf960b",
+    "data": "2026-12-18",
+    "assunto": "docs: Z-194 ja entregue e hash da Z-207 no tracker (#743)"
+   },
    {
     "sha": "9c45b63",
     "data": "2026-12-18",
@@ -126,18 +131,13 @@
     "sha": "1dc45c7",
     "data": "2026-12-17",
     "assunto": "fix(db): retira de anon o execute de increment_magazine_open (issue #703)"
-   },
-   {
-    "sha": "593ae76",
-    "data": "2026-12-17",
-    "assunto": "feat(conta): meus kits, mockups, momentos e aprovacao da campanha (Z-248 + Z-247 + Z-225 + Z-206) (#698)"
    }
   ],
-  "arquivos_mudados_7d": 745,
+  "arquivos_mudados_7d": 743,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 173
+    "mudancas": 174
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -181,25 +181,25 @@
    },
    {
     "pasta": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 37
+    "mudancas": 38
    },
    {
     "pasta": "src/pages/QuotePage.tsx",
     "mudancas": 37
    },
    {
-    "pasta": "package.json",
+    "pasta": "tests/api/contracts",
     "mudancas": 31
    },
    {
-    "pasta": "tests/api/contracts",
-    "mudancas": 31
+    "pasta": "package.json",
+    "mudancas": 30
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 173
+    "mudancas": 174
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 37
+    "mudancas": 38
    },
    {
     "arquivo": "src/pages/QuotePage.tsx",
@@ -227,7 +227,7 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 31
+    "mudancas": 30
    },
    {
     "arquivo": "docs/DATABASE_DICTIONARY.md",
@@ -294,7 +294,7 @@
     "mudancas": 19
    },
    {
-    "arquivo": "scripts/automation.config.json",
+    "arquivo": "src/pages/CommemorativeDatesPage.tsx",
     "mudancas": 19
    }
   ],

@@ -53,11 +53,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs: Z-194 ja entregue e hash da Z-207 no tracker (#743)",
    "feat(z-207): nome e ideia da campanha viajam no link compartilhado (#742)",
    "feat(kit): monte o kit por uma frase e escolha a identidade (Z-177, Z-178, Z-179) (#717)",
    "test(kit): devolve as três guardas perdidas com a pilha do Copilot (#666-#674) (#738)",
-   "fix(config): duas variáveis lidas pelo site ficavam fora do .env.example (#735)",
-   "fix(css): quatro blocos de estilo nao chegavam na tela que os usa (#729)"
+   "fix(config): duas variáveis lidas pelo site ficavam fora do .env.example (#735)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

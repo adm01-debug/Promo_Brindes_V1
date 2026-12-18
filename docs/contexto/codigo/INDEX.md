@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9c45b6389a7bb0124ab2d619edc57563b4313a26` (2026-12-18T12:28:32Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0cf960b3d65cfeb98408225c037874e7aa509949` (2026-12-18T12:50:18Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -219,14 +219,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (173)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (174)
 - scripts/check-performance-budget.mjs (61)
 - src/styles.css (52)
 - e2e/smoke.spec.ts (45)
 - tests/check-performance-budget.node.mjs (39)
-- docs/execucao/PLANO_Z_PROGRESSO.md (37)
+- docs/execucao/PLANO_Z_PROGRESSO.md (38)
 - src/pages/QuotePage.tsx (37)
-- package.json (31)
+- package.json (30)
 - docs/DATABASE_DICTIONARY.md (29)
 - src/components/QuoteDrawer.tsx (29)
 - docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (28)
@@ -481,6 +481,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-18 `0cf960b` docs: Z-194 ja entregue e hash da Z-207 no tracker (#743)
 - 2026-12-18 `9c45b63` feat(z-207): nome e ideia da campanha viajam no link compartilhado (#742)
 - 2026-12-18 `3be7c9b` feat(kit): monte o kit por uma frase e escolha a identidade (Z-177, Z-178, Z-179) (#717)
 - 2026-12-18 `643d794` test(kit): devolve as três guardas perdidas com a pilha do Copilot (#666-#674) (#738)
@@ -495,7 +496,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-18 `4b747c1` fix(rotas): 4 rotas públicas respondiam 404 por falta de rewrite (#722)
 - 2026-12-18 `d687df6` fix(briefing): refazer a nova tentativa de vincular arquivo, que a tela prometia sem entregar (#720)
 - 2026-12-18 `cb933b9` test(radar): repor as 9 guardas de histórico, campanha e origem da busca que se perderam (#719)
-- 2026-12-18 `c1935ec` feat: relatório de conteúdo órfão (Z-284), runbook de feed e estúdio (Z-299) e três etapas relidas (#716)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "9c45b6389a7bb0124ab2d619edc57563b4313a26",
+  "sha": "0cf960b3d65cfeb98408225c037874e7aa509949",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-18 12:29 UTC",
+  "generated_at": "2026-12-18 13:11 UTC",
   "files_total": 1596,
   "code_files": 1175,
   "code_lines": 167538,
@@ -80593,10 +80593,20 @@
   }
  },
  "git": {
-  "sha": "9c45b6389a7bb0124ab2d619edc57563b4313a26",
+  "sha": "0cf960b3d65cfeb98408225c037874e7aa509949",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "0cf960b",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "docs: Z-194 ja entregue e hash da Z-207 no tracker (#743)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/execucao/PLANO_Z_PROGRESSO.md"
+    ]
+   },
    {
     "sha": "9c45b63",
     "date": "2026-12-18",
@@ -81308,18 +81318,6 @@
      "src/lib/sharedSelection.test.ts",
      "src/lib/sharedSelection.ts"
     ]
-   },
-   {
-    "sha": "4338a30",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix: telas passam a consumir os modulos canonicos em vez de recopia-los (#700)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "src/components/Layout.tsx",
-     "src/components/feed/useFeedPosition.ts",
-     "src/pages/SwipePage.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -81329,7 +81327,7 @@
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
-    8
+    9
    ],
    [
     "src/pages/QuotePage.tsx",
