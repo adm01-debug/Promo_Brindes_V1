@@ -5,6 +5,7 @@ import { useCustomerAuth } from '../../context/customerAuth';
 import { trackFunnelEvent } from '../../lib/analytics';
 import {
   KIT_BOX_MAX,
+  KIT_ITEMS_MAX,
   KIT_LINK_ITEMS_MAX,
   KIT_MESSAGE_MAX,
   deleteMyKit,
@@ -20,8 +21,11 @@ import { kitBuilderUrl } from '../../lib/kitRoutes';
 import { fetchCatalog, fetchProductsByIds } from '../../lib/catalog';
 import { CURADOS_SKUS } from '../../lib/feedCurados';
 import { checkKitCopy, kitSubstitute } from '../../lib/kitCopy';
-import { rememberKitImages } from '../../lib/kitImage';
+import { kitImageFor, rememberKitImages } from '../../lib/kitImage';
 import './my-kits.css';
+
+/** Z-248: o cartao e um resumo; cinco fotos ja dizem o que tem dentro, o resto vira contagem. */
+const KIT_THUMBS_VISIVEIS = 5;
 
 function dateLabel(value: string): string {
   const date = new Date(value);
@@ -101,6 +105,8 @@ export function MyKits() {
   const [confirmingDelete, setConfirmingDelete] = useState<string | null>(null);
   // Z-248: o que a cópia não conseguiu levar (produto saiu de linha).
   const [outOfStock, setOutOfStock] = useState<{ ids: string[]; categorias: string[] } | null>(null);
+  // Z-248: foto de cada item, pelo id, vinda do catalogo.
+  const [fotos, setFotos] = useState<Record<string, string>>({});
   // Recarregar depois de arquivar/duplicar nao pode trocar a lista por "carregando".
   const loadedRef = useRef(false);
 
@@ -119,6 +125,31 @@ export function MyKits() {
       .finally(() => { loadedRef.current = true; if (active) setLoading(false); });
     return () => { active = false; };
   }, [showArchived, retryKey, user]);
+
+  // Z-248: `rememberKitImages` so era alimentado ao duplicar um kit, entao na
+  // visita normal a memoria de fotos ficava vazia e `kitImageFor` nunca era
+  // lida: o cartao prometia a foto do catalogo e mostrava so texto. A lista
+  // busca, numa requisicao so, as fotos dos itens que ela mesma esta exibindo.
+  useEffect(() => {
+    const ids = [...new Set(kits.flatMap((kit) => kitItemsFrom(kit.items).map((item) => item.id)))].slice(0, KIT_ITEMS_MAX);
+    if (ids.length === 0) return;
+    let active = true;
+    void fetchProductsByIds(ids, undefined, KIT_ITEMS_MAX)
+      .then((produtos) => {
+        if (!active) return;
+        rememberKitImages(produtos);
+        const encontradas: Record<string, string> = {};
+        for (const id of ids) {
+          const foto = kitImageFor(id);
+          if (foto) encontradas[id] = foto;
+        }
+        setFotos(encontradas);
+      })
+      .catch(() => {
+        // Catalogo fora do ar nao tira o cartao do ar: o kit fica sem foto.
+      });
+    return () => { active = false; };
+  }, [kits]);
 
   const run = useCallback(async (action: string, work: () => Promise<void>) => {
     if (busyRef.current) return;
@@ -245,8 +276,17 @@ export function MyKits() {
           {kits.map((kit) => {
             const itens = kitItemsFrom(kit.items);
             const semProduto = itens.length === 0;
+            const fotosDoKit = itens.map((item) => fotos[item.id]).filter((foto): foto is string => Boolean(foto));
             return (
               <li key={kit.id} className={kit.archived ? 'is-archived' : undefined}>
+                {fotosDoKit.length > 0 ? (
+                  <p className="my-kits__thumbs" aria-hidden="true">
+                    {fotosDoKit.slice(0, KIT_THUMBS_VISIVEIS).map((foto) => (
+                      <img key={foto} src={foto} alt="" loading="lazy" width={44} height={44} />
+                    ))}
+                    {fotosDoKit.length > KIT_THUMBS_VISIVEIS ? <span>+{fotosDoKit.length - KIT_THUMBS_VISIVEIS}</span> : null}
+                  </p>
+                ) : null}
                 <div className="my-kits__info">
                   <strong>{kit.nome}</strong>
                   <span>
