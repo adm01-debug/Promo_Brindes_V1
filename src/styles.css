@@ -278,6 +278,11 @@ p { text-wrap: pretty; }
    distinguem sem depender só do matiz (WCAG 1.4.1). */
 .mobile-nav nav a[aria-current='page'] { color: var(--green-dark); box-shadow: inset 3px 0 0 var(--green); padding-left: 12px; }
 .mobile-nav__header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+
+/* Z-104: o menu do celular agrupa por tarefa; o rotulo do grupo e legenda, nao link. */
+.mobile-nav__task + .mobile-nav__task { margin-top: 12px; }
+
+.mobile-nav__task-label { margin: 0; padding-bottom: 4px; color: var(--muted-strong, var(--muted)); font-size: 0.68rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
 .mobile-nav__header h2 { margin: 0; font-family: var(--font-display); font-size: 1.1rem; letter-spacing: -0.02em; }
 .mobile-nav-contact { display: grid; gap: 8px; margin-top: 18px; }
 .mobile-nav-contact a { min-height: 48px; display: flex; align-items: center; gap: 9px; padding-inline: 12px; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 12px; font-weight: 700; }
