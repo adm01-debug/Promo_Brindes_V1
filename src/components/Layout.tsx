@@ -4,7 +4,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useQuoteCart } from '../context/quoteCart';
 import { trackFunnelEvent, trackNavigationUsed, type OverlayCloseVia } from '../lib/analytics';
 import { useCategories } from '../lib/hooks';
-import { CUSTOMER_AREA_LABEL, QUOTE_PAGE_LABEL, isCurrentNavPath, navItems, navSections } from '../lib/navigation';
+import { CUSTOMER_AREA_LABEL, NAV_TASKS, QUOTE_PAGE_LABEL, isCurrentNavPath, navItems, navSections, navSectionsForTask } from '../lib/navigation';
 import { hasSiteAuthConfiguration } from '../lib/siteSupabaseConfig';
 import { BackToTop } from './BackToTop';
 import { GiftLoversSignature } from './GiftLoversSignature';
@@ -378,22 +378,25 @@ export function Layout({ children }: { children: ReactNode }) {
             <p>Brindes que viram parte da cultura — não mais um item esquecido na gaveta.</p>
             <GiftLoversSignature variant="footer" />
           </div>
+          {/* Z-104: o rodape agrupa por tarefa, nao por estrutura. Todo destino
+              que ja existia continua aqui; muda so o cabecalho que o explica. */}
+          {NAV_TASKS.filter((task) => task.id !== 'falar').map((task) => (
+            <div key={task.id}>
+              <h2>{task.label}</h2>
+              {navSectionsForTask(task.id).map((section) => <Link key={section.to} to={section.to} aria-current={isCurrentNavPath(location.pathname, section.to) ? 'page' : undefined} {...footerNav(section.to)}>{section.label}</Link>)}
+              {task.id === 'apresentar' && <>
+                <Link to="/ideias/onboarding" aria-current={isCurrentNavPath(location.pathname, '/ideias/onboarding') ? 'page' : undefined} {...footerNav('/ideias/onboarding')}>Onboarding</Link>
+                <Link to="/ideias/eventos" aria-current={isCurrentNavPath(location.pathname, '/ideias/eventos') ? 'page' : undefined} {...footerNav('/ideias/eventos')}>Eventos</Link>
+                <Link to="/ideias/clientes-vip" aria-current={isCurrentNavPath(location.pathname, '/ideias/clientes-vip') ? 'page' : undefined} {...footerNav('/ideias/clientes-vip')}>Clientes e parceiros</Link>
+                <Link to="/ideias/sustentaveis" aria-current={isCurrentNavPath(location.pathname, '/ideias/sustentaveis') ? 'page' : undefined} {...footerNav('/ideias/sustentaveis')}>Menor impacto</Link>
+              </>}
+            </div>
+          ))}
           <div>
-            <h2>Explore</h2>
-            {navSections.map((section) => <Link key={section.to} to={section.to} aria-current={isCurrentNavPath(location.pathname, section.to) ? 'page' : undefined} {...footerNav(section.to)}>{section.label}</Link>)}
+            <h2>Falar com a gente</h2>
+            {/* N-106: institucionais vivem so aqui agora que sairam do topo. */}
             <Link to="/orcamento" state={quoteLinkState(location)} aria-current={isCurrentNavPath(location.pathname, '/orcamento') ? 'page' : undefined} {...footerNav('/orcamento')}>{QUOTE_PAGE_LABEL}</Link>
             {customerAreaEnabled && <Link to="/minha-conta" aria-current={isCurrentNavPath(location.pathname, '/minha-conta') ? 'page' : undefined} {...footerNav('/minha-conta')}>{CUSTOMER_AREA_LABEL}</Link>}
-          </div>
-          <div>
-            <h2>Ideias</h2>
-            <Link to="/ideias/onboarding" aria-current={isCurrentNavPath(location.pathname, '/ideias/onboarding') ? 'page' : undefined} {...footerNav('/ideias/onboarding')}>Onboarding</Link>
-            <Link to="/ideias/eventos" aria-current={isCurrentNavPath(location.pathname, '/ideias/eventos') ? 'page' : undefined} {...footerNav('/ideias/eventos')}>Eventos</Link>
-            <Link to="/ideias/clientes-vip" aria-current={isCurrentNavPath(location.pathname, '/ideias/clientes-vip') ? 'page' : undefined} {...footerNav('/ideias/clientes-vip')}>Clientes e parceiros</Link>
-            <Link to="/ideias/sustentaveis" aria-current={isCurrentNavPath(location.pathname, '/ideias/sustentaveis') ? 'page' : undefined} {...footerNav('/ideias/sustentaveis')}>Menor impacto</Link>
-          </div>
-          <div>
-            <h2>Promo Brindes</h2>
-            {/* N-106: institucionais vivem só aqui agora que saíram do topo. */}
             <Link to="/sobre" aria-current={isCurrentNavPath(location.pathname, '/sobre') ? 'page' : undefined} {...footerNav('/sobre')}>Como funciona</Link>
             <Link to="/contato" aria-current={isCurrentNavPath(location.pathname, '/contato') ? 'page' : undefined} {...footerNav('/contato')}>Contato</Link>
             <Link to="/privacidade" aria-current={isCurrentNavPath(location.pathname, '/privacidade') ? 'page' : undefined} {...footerNav('/privacidade')}>Privacidade</Link>
