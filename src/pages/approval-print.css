@@ -25,6 +25,10 @@
 .approval-sheet__quantity { font-size: 1.2rem; white-space: nowrap; }
 .approval-sheet__quantity small { color: var(--muted); font-size: .68rem; font-weight: 500; }
 .approval-sheet__counter { margin: 18px 4vw 0; color: var(--muted); font-size: .74rem; }
+/* Z-243: marca de quem enviou o link na capa; sem marca, a folha não muda. */
+.approval-sheet--brand .approval-sheet__cover { border-top: 6px solid var(--approval-brand); padding-top: 26px; }
+.approval-sheet__brand { margin-bottom: 10px; }
+.approval-sheet__logo { display: block; height: 40px; width: auto; max-width: 200px; object-fit: contain; }
 
 @media (max-width: 640px) {
   .approval-sheet__item { grid-template-columns: 28px 96px 1fr; }

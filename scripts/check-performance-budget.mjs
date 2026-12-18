@@ -276,8 +276,15 @@ const BUDGET_LIMITS = {
   // ajustes) ao bundle; build desta arvore medido aqui: producao 1592,5 KiB e
   // pior caso (estas flags) 1607,3 KiB, o mesmo numero do runner da CI.
   // Mantem ~3,5 e ~3,7 KiB de folga, o criterio das recalibracoes acima.
-  javascriptRaw: 1596,
-  javascriptRawWorstCase: 1611,
+  // Recalibrado em 18/12/2026 de 1596/1611 para 1599/1614 KiB de JS raw: a
+  // Z-243 (marca da conta na aprovacao de link e no cartao baixado do quiz)
+  // somou `src/lib/sharedBrand.ts`, o logo/acento no hero da aprovacao (tela e
+  // papel) e `brand` em `campaignShareCard.ts`; build desta arvore medido aqui:
+  // producao 1597,0 KiB raw / 472,7 Brotli e pior caso (flags do playwright)
+  // 1611,7 KiB raw / 476,7 Brotli. 1599/1614 mantem ~2,0 e ~2,3 KiB de folga,
+  // o criterio das recalibracoes acima; Brotli segue dentro de 474/478.
+  javascriptRaw: 1599,
+  javascriptRawWorstCase: 1614,
   javascriptBrotli: 474,
   javascriptBrotliWorstCase: 478,
   // Recalibrado em 14/12/2026 de 360/364 para 366/370 KiB na entrada: a Z-243
