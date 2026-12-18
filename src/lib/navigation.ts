@@ -47,6 +47,49 @@ export const navSections: NavSection[] = [
 /** Itens que aparecem no menu principal, na ordem. */
 export const navItems = navSections.filter((section) => section.inMenu);
 
+/**
+ * Z-104: a navegação por tarefa, não por estrutura do site.
+ *
+ * O visitante não pensa "catálogo" ou "montar kit": ele quer encontrar,
+ * montar, apresentar ou falar com alguém. Cada destino entra na tarefa que o
+ * explica; as rotas continuam as mesmas, muda só o agrupamento do menu de
+ * celular e do rodapé.
+ */
+export type NavTask = 'encontrar' | 'montar' | 'apresentar' | 'falar';
+
+export const NAV_TASKS: ReadonlyArray<{ id: NavTask; label: string; description: string }> = [
+  { id: 'encontrar', label: 'Encontrar', description: 'Ver o que existe, por categoria, data ou novidade.' },
+  { id: 'montar', label: 'Montar', description: 'Combinar itens em kit ou escolher uma coleção pronta.' },
+  { id: 'apresentar', label: 'Apresentar', description: 'Levar a ideia pronta para a reunião com o time.' },
+  { id: 'falar', label: 'Falar com a gente', description: 'Pedir orçamento, tirar dúvida ou retomar um briefing.' },
+];
+
+/**
+ * Tarefa dona de cada destino. Fica ao lado de `navSections` para que um
+ * destino novo sem tarefa apareça no teste, e não sumido do menu.
+ */
+export const navTaskByPath: Readonly<Record<string, NavTask>> = {
+  '/catalogo': 'encontrar',
+  '/catalogo?perfil=novos': 'encontrar',
+  '/escolher': 'encontrar',
+  '/catalogos': 'montar',
+  '/montar-kit': 'montar',
+  '/datas-comemorativas': 'apresentar',
+  '/ideias': 'apresentar',
+  '/ideia': 'apresentar',
+  '/tendencias': 'apresentar',
+  '/sobre': 'falar',
+  '/contato': 'falar',
+  '/orcamento': 'falar',
+  '/minha-conta': 'falar',
+  '/privacidade': 'falar',
+};
+
+/** Destinos de uma tarefa, na ordem em que `navSections` os declara. */
+export function navSectionsForTask(task: NavTask): NavSection[] {
+  return navSections.filter((section) => navTaskByPath[section.to] === task);
+}
+
 /** Rótulo da seção dona de um caminho, para trilha e título de página. */
 export function navLabelFor(pathname: string): string | null {
   const section = navSections.find((item) => item.to === pathname || (!item.catalogQuery && pathname.startsWith(`${item.to}/`)));

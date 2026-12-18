@@ -24,7 +24,9 @@ describe('N-112 · rodapé com alvo e página atual', () => {
 
   it('a página atual fica marcada no rodapé', () => {
     // N-131: a regra de página atual passou a ser compartilhada (navSectionForPath).
-    expect(layout).toMatch(/navSections\.map\(\(section\) => <Link[^>]*aria-current=\{isCurrentNavPath\(location\.pathname, section\.to\) \? 'page'/);
+    // Z-104: o rodape passou a agrupar por tarefa, entao a fonte e
+    // `navSectionsForTask`; o que importa e o link marcar a pagina atual.
+    expect(layout).toMatch(/navSectionsForTask\(task\.id\)\.map\(\(section\) => <Link[^>]*aria-current=\{isCurrentNavPath\(location\.pathname, section\.to\) \? 'page'/);
     for (const rota of ['/sobre', '/contato', '/privacidade']) {
       expect(layout).toContain(`isCurrentNavPath(location.pathname, '${rota}') ? 'page'`);
     }
