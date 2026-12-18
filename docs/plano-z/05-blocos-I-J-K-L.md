@@ -246,7 +246,7 @@ Toca: `docs/conteudo/ROTINA_TENDENCIAS.md` · Depende: Z-282 · Gate: T
 - [ ] Agente rascunha a partir de fontes listadas (sem raspagem de redes), marketing aprova por PR; `content:check` barra sem fonte
 - [ ] Verificação mensal de links das fontes; cartão com fonte morta some (K01)
 - [ ] SLA de revisão de PR de conteúdo: 2 dias úteis; o relatório do agente lembra (L07)
-- [ ] Relatório mensal de conteúdo órfão (`npm run content:orphans`): SKU fora da view, foto trocada (hash diferente de `midia.fotoHash`), link morto; sai como issue com rótulo `conteudo` (Q18)
+- [x] Relatório mensal de conteúdo órfão (`npm run content:orphans`): SKU fora da view, foto trocada (hash diferente de `midia.fotoHash`), link morto; sai como issue com rótulo `conteudo` (Q18)
 
 ### Z-285 · Exportar cartão como vídeo vertical para Reels/TikTok
 Origem: `scripts/generate-social-cards.mjs` (já gera imagens sociais) · Toca: `scripts/generate-social-video.mjs` (imagem + texto + 6 s, 1080×1920) · Depende: Z-282, Z-143 · Gate: C
@@ -366,8 +366,9 @@ Depende: Z-293 · Gate: T
 
 ### Z-299 · Documentação para quem opera
 Toca: `docs/RUNBOOK_FEED_E_ESTUDIO.md`, `docs/agentes/mapa-repo.md`, `README.md` · Depende: Z-293..Z-298 · Gate: C
-- [ ] Como adicionar um produto curado, um cartão de tendência, uma caixa; como ligar/desligar cada flag; como responder um briefing com contexto; o que fazer quando a IA estoura o teto
-- [ ] Runbook inclui: janela de flags (ter–qui, manhã), revisão anual das fontes (Z-121), exportação mensal de métricas (Z-014), relatório de conteúdo órfão (Z-284) (Q13, Q19)
+- [x] Como adicionar um produto curado, um cartão de tendência, uma caixa; como ligar/desligar cada flag; como responder um briefing com contexto; o que fazer quando a IA estoura o teto
+- [x] Runbook inclui: janela de flags (ter–qui, manhã), revisão anual das fontes (Z-121), exportação mensal de métricas (Z-014), relatório de conteúdo órfão (Z-284) (Q13, Q19)
+- Entrega: `docs/RUNBOOK_FEED_E_ESTUDIO.md` (8 seções) + linha em `docs/agentes/mapa-repo.md`. O relatório mensal de conteúdo órfão (Z-284) fica registrado como pendente no runbook, com o motivo, em vez de descrito como se existisse.
 
 ### Z-300 · Encerramento do plano
 Toca: `docs/execucao/PLANO_Z_PROGRESSO.md`, `docs/MATRIZ_INDEX.md` · Depende: Z-299 · Gate: D

@@ -1,4 +1,11 @@
 {
+  "_origem": {
+    "quem": "proposta de agente de IA, PR #624 (13/12/2026) — NAO e a lista do dono",
+    "comoFoiEscolhida": "um produto por familia de categoria, familias ordenadas por numero de bestsellers, preferindo nao-kit quando havia opcao; 4 kits mantidos de proposito. Medido na view publica: 4.878 SKUs elegiveis, 91 familias.",
+    "pendencia": "ZD-11 (02/12) diz que a lista dos 40 vem do dono e que, ate chegar, o agente so poderia propor em content/curados.proposta.json, sem publicar. Esta lista foi publicada direto aqui e o feed ja a usa. O dono precisa confirmar ou substituir.",
+    "conferido": "os 40 estao em v_site_products_public (conferido em 18/12/2026 pelo MCP do catalogo). npm run content:orphans refaz a conferencia.",
+    "seForSubstituida": "trocar a ordem de skus; lista vazia devolve o feed aos destaques do catalogo, sem quebrar nada (src/lib/feedCurados.ts)"
+  },
   "skus": [
     "AS-00701",
     "PB-00063",
