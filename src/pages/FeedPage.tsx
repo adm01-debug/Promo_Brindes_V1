@@ -3,6 +3,7 @@ import { FeedShell } from '../components/feed/FeedShell';
 import { useFeedSource } from '../components/feed/useFeedSource';
 import { useQuoteCart } from '../context/quoteCart';
 import { Seo } from '../components/Seo';
+import { publicPageMeta } from '../../shared/pageMeta';
 
 /**
  * Z-051/Z-055: feed de tela cheia (brinde por tela). A rota `/feed` é o destino
@@ -20,8 +21,8 @@ export function FeedPage({ asHome = false }: { asHome?: boolean }) {
         <Seo path="/" />
       ) : (
         <Seo
-          title="Feed de brindes — Promo Brindes"
-          description="Um brinde por tela: descubra produtos, ideias e tendências e salve o que combina com a sua campanha."
+          title={publicPageMeta.feed.title}
+          description={publicPageMeta.feed.description}
           path="/feed"
           noIndex
         />
