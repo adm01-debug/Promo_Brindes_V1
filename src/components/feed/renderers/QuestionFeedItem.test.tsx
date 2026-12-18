@@ -18,6 +18,7 @@ const item: FeedItem = {
     { id: 'nao-sei', label: 'Ainda não sei', href: '/catalogo' },
   ],
   skipHref: '/catalogo',
+  quizHref: '/quiz',
 };
 
 const context: FeedRenderContext = { index: 0, count: 5 };
@@ -45,6 +46,11 @@ describe('QuestionFeedItem (Z-058)', () => {
   it('oferece pular a pergunta', () => {
     render(<MemoryRouter><QuestionFeedItem item={item} context={context} /></MemoryRouter>);
     expect(screen.getByRole('link', { name: 'Pular esta pergunta' })).toHaveAttribute('href', '/catalogo');
+  });
+
+  it('Z-102: oferece continuar o quiz a partir da pergunta do feed', () => {
+    render(<MemoryRouter><QuestionFeedItem item={item} context={context} /></MemoryRouter>);
+    expect(screen.getByRole('link', { name: 'Continuar o quiz' })).toHaveAttribute('href', '/quiz');
   });
 
   it('guarda nome e empresa no aparelho quando a pessoa aceita', () => {

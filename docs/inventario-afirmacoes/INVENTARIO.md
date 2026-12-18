@@ -37,7 +37,7 @@ Antes (até 01/12/2026) a linha precisava ser exata, e toda PR que tocava `Quote
 | AC-07 | Disponibilidade, cor e prazo confirmados na proposta | `ContextualFaq.tsx:9` | negócio | confirmada |
 | AC-08 | Contato continua pelo e-mail ou WhatsApp informado | `ContextualFaq.tsx:18` | negócio | confirmada |
 | AC-09 | Amostra, variantes e prazo dependem do produto | `ContextualFaq.tsx:15` | negócio | confirmada |
-| AC-10 | "Materiais de menor impacto" | `campaignPresets.ts:50`, `commemorativeDates.ts:106` | negócio | confirmada |
+| AC-10 | "Materiais de menor impacto" | `campaignPresets.ts:57`, `commemorativeDates.ts:106` | negócio | confirmada |
 | AC-11 | "Proposta sob medida" / "orçamento sob medida" | `QuoteSentPage.tsx:109`, `ProductCard.tsx:64` | negócio | confirmada |
 
 ## Por que cada uma tem lastro

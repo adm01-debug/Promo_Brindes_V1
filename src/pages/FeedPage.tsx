@@ -2,6 +2,7 @@ import { FeedBar } from '../components/feed/FeedBar';
 import { FeedShell } from '../components/feed/FeedShell';
 import { useFeedSource } from '../components/feed/useFeedSource';
 import { useQuoteCart } from '../context/quoteCart';
+import { saveFirstQuizAnswer } from '../lib/quizProgress';
 import { Seo } from '../components/Seo';
 import { publicPageMeta } from '../../shared/pageMeta';
 
@@ -34,7 +35,10 @@ export function FeedPage({ asHome = false }: { asHome?: boolean }) {
         failed={Boolean(source.error)}
         onRetry={source.retry}
         campaign={cart.campaign}
-        onAnswer={(audience) => cart.setCampaign({ ...cart.campaign, source: 'feed', audience })}
+        onAnswer={(audience) => {
+          saveFirstQuizAnswer(audience);
+          cart.setCampaign({ ...cart.campaign, source: 'feed', audience });
+        }}
         onChangeJourney={() => cart.setCampaign(undefined)}
       />
       <FeedBar />
