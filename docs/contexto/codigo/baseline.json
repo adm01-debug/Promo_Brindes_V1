@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "cb933b93b7e7fd4f4a7e57215854b44adef575c6",
+  "commit": "d687df683e11a92a86b791fefea268061137a27c",
   "branch": "main",
-  "data_commit": "2026-12-18T04:02:06Z",
+  "data_commit": "2026-12-18T04:47:36Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "d687df6",
+    "data": "2026-12-18",
+    "assunto": "fix(briefing): refazer a nova tentativa de vincular arquivo, que a tela prometia sem entregar (#720)"
+   },
    {
     "sha": "cb933b9",
     "data": "2026-12-18",
@@ -126,18 +131,13 @@
     "sha": "ea2332b",
     "data": "2026-12-15",
     "assunto": "feat(kit): cadeia Z-171 a Z-176b — caixa, recado e prévia da seleção (#686)"
-   },
-   {
-    "sha": "18f235c",
-    "data": "2026-12-15",
-    "assunto": "feat(z292): ligar VITE_TRENDS_FEED no feed e contar origem reels/tiktok (#691)"
    }
   ],
-  "arquivos_mudados_7d": 744,
+  "arquivos_mudados_7d": 748,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 162
+    "mudancas": 163
    },
    {
     "pasta": "src/components/feed",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "e2e/smoke.spec.ts",
-    "mudancas": 42
+    "mudancas": 43
    },
    {
     "pasta": "tests/check-performance-budget.node.mjs",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/pages/QuotePage.tsx",
-    "mudancas": 33
+    "mudancas": 34
    },
    {
     "pasta": "tests/api/contracts",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 162
+    "mudancas": 163
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
-    "mudancas": 43
+    "mudancas": 44
    },
    {
     "arquivo": "tests/check-performance-budget.node.mjs",
@@ -223,7 +223,7 @@
    },
    {
     "arquivo": "src/pages/QuotePage.tsx",
-    "mudancas": 34
+    "mudancas": 35
    },
    {
     "arquivo": "package.json",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 316
+    "commits": 317
    },
    {
     "autor": "Claude",
@@ -318,9 +318,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1737,
-  "arquivos_codigo": 954,
-  "linhas_codigo": 133380,
+  "arquivos_total": 1738,
+  "arquivos_codigo": 955,
+  "linhas_codigo": 133590,
   "rotas": 62,
   "rotas_http_backend": 26,
   "vistas_por_id": 0,
@@ -332,7 +332,7 @@
   "tabelas": 34,
   "migrations": 112,
   "cron_jobs": 0,
-  "testes": 540,
+  "testes": 541,
   "workflows": 22,
   "scripts": 56,
   "docs_md": 233
@@ -616,7 +616,7 @@
   },
   "e2e/smoke.spec.ts": {
    "arquivos": 1,
-   "linhas": 2404
+   "linhas": 2407
   },
   "e2e/support": {
    "arquivos": 2,
@@ -1020,15 +1020,15 @@
   },
   "src/lib": {
    "arquivos": 308,
-   "linhas": 28508
+   "linhas": 28540
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 12
   },
   "src/pages": {
-   "arquivos": 72,
-   "linhas": 13857
+   "arquivos": 73,
+   "linhas": 14032
   },
   "src/repZ287.test.tsx": {
    "arquivos": 1,
@@ -1282,7 +1282,7 @@
   },
   {
    "arquivo": "src/pages/QuotePage.tsx",
-   "linhas": 944
+   "linhas": 946
   },
   {
    "arquivo": "scripts/maintenance/run.mjs",

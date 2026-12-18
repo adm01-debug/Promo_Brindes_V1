@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `cb933b93b7` · branch `main` · 2026-12-18 04:27 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d687df683e` · branch `main` · 2026-12-18 05:34 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1444,7 +1444,7 @@ _nenhum item encontrado_
   ```
 - **answerFeedback(answer: 'sim' | 'parcial' | 'nao' | 'recusado')** — `src/pages/QuoteSentPage.tsx`
   ```
-  if (!confirmed) return; saveQuoteReceipt({ ...confirmed, feedback: answer }); setStoredFeedback(answer); if (answer === 'recusado') trackFunnelEvent('feedback_declined', { scope: 'envio', has_campaign: confirmed.hasCampaign }); else trackFunnelEvent('feedback_answered', { scope: 'envio', answer, has_campaign: confirmed.hasCampaign }); window.requestAnimationFrame(() => feedbackReplyRef.current?.focus());
+  if (!confirmed) return; // `confirmed` é o retrato do primeiro render: sem reaproveitar o estado // atual do anexo, responder ao feedback desfaria um vínculo recém-feito. saveQuoteReceipt({ ...confirmed, assets, feedback: answer }); setStoredFeedback(answer); if (answer === 'recusado') trackFunnelEvent('feedback_declined', { scope: 'envio', has_campaign: confirmed.hasCampaign }); else trackFunnelEvent('feedback_answered', { scope: 'envio', answer, has_campaign: confirmed.hasCampaign }); window.r …
   ```
 - **totalUnits(items: QuoteItem[])** — `src/pages/SharedSelectionPage.tsx`
   ```
@@ -1734,6 +1734,7 @@ _nenhum item encontrado_
 | `MAX_QUANTITY` | `999_999` | `src/lib/quoteItems.ts` |
 | `QUOTE_REASON_MAX` | `80` | `src/lib/quoteItems.ts` |
 | `MAX_AGE_MS` | `7 * 24 * 60 * 60 * 1000` | `src/lib/quoteReceipt.ts` |
+| `MAX_RECEIPT_ASSET_IDS` | `10` | `src/lib/quoteReceipt.ts` |
 | `MAX_AGE_MS` | `30 * 60 * 1_000` | `src/lib/quoteRepeat.ts` |
 | `MAX_RECENT_SEARCHES` | `5` | `src/lib/recentSearches.ts` |
 | `MAX_LENGTH` | `60` | `src/lib/recentSearches.ts` |
@@ -2203,7 +2204,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (5350 testes em 524 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5360 testes em 525 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2361,6 +2362,7 @@ _nenhum item encontrado_
 | `src/lib/approval.test.ts` | 10 | Z-206 approval · lê a capa assinada sem consultar o servidor · resume peças, tipos e kits sem contar duas vezes o mesmo produto · monta o link de aprovação com e sem capa … |
 | `src/lib/catalog.requests.test.ts` | 10 | E-115: contagem exata só na listagem paginada · pede a contagem na listagem e usa o total do Content-Range · não pede contagem na ficha, na busca por IDs nem na prévia de foto · E-110: prévia de foto pede colunas mínimas … |
 | `src/lib/kitDraft.test.ts` | 10 | rascunho da composição do kit (N-142) · guarda a composição e devolve com idade · composição vazia não vira rascunho · expira em 24 horas … |
+| `src/lib/quoteReceipt.test.ts` | 10 | recibo do envio do briefing (N-014) · grava e lê o recibo da sessão · valida os ids do anexo, que viram argumento de RPC na nova tentativa (NV-099) · descarta id que não é texto, vazio ou longo demais, e limita a dez … |
 | `src/lib/quoteRequest.test.ts` | 10 | solicitação de orçamento · separa o consentimento do contato e registra versão e instante · gera um e-mail com produtos, quantidade, cor e contato · E-190: o prazo sai por extenso em português no e-mail, não em AAAA-MM-DD … |
 | `src/pages/SharedSelectionPage.test.tsx` | 10 | SharedSelectionPage telemetria · registra a abertura do link compartilhado com a contagem de itens · nao registra a abertura quando a consulta falha · link expirado oferece o catálogo, sem repetir e sem copiar … |
 | `tests/check-content-orphans.node.mjs` | 10 | coleta SKU da ficha editorial e da curadoria, dizendo onde cada um aparece · sem chave do catalogo a conferencia e pulada com aviso, nunca dada por aprovada · SKU ausente da view vira orfao; SKU presente nao · alias mais novo e consultado no lugar do SKU antigo … |
@@ -2402,11 +2404,11 @@ _nenhum item encontrado_
 | `src/lib/ideaLandings.test.ts` | 8 | curadoria das landings de ideias · dá a cada tema uma consulta própria, senão a landing vira o catálogo inteiro · resolve o termo de onboarding pelo grupo de sinônimos da intenção, sem exigir kit · contexto de origem no catálogo (N-056) … |
 | `src/lib/productLimits.test.ts` | 8 | productLimits · nao inventa limite quando o catalogo nao informou · so mostra quantidade minima quando ela passa de 1 peca · traduz o tipo de gravacao e mostra onde a marca aparece … |
 | `src/lib/quoteConfirmation.test.ts` | 8 | confirmação honesta do orçamento · usa apenas o primeiro nome informado e flexiona produto no singular · mantém uma mensagem neutra quando não há nome e flexiona no plural · não apresenta uma confirmação pendente ou não solicitada como enviada … |
-| `src/lib/quoteReceipt.test.ts` | 8 | recibo do envio do briefing (N-014) · grava e lê o recibo da sessão · recusa recibo sem protocolo, com campo inválido ou que já venceu · corta o nome para exibição e normaliza os números … |
 | `src/lib/scrollRestoration.test.ts` | 8 | restauração de rolagem · aguarda uma rota assíncrona crescer antes de concluir a posição salva · para no limite de tempo quando a página não alcança a altura anterior · cancela frames pendentes quando a rota muda ou a pessoa interage … |
 | `src/lib/session.test.ts` | 8 | memória de retorno sem identificador (Z-019) · primeira visita grava só a data e não inventa faixa de dias · mesmo dia ainda é primeira visita; dias seguintes viram faixa · agrupa os dias em faixas fechadas nas bordas … |
 | `src/lib/useInitialSuccessScroll.test.tsx` | 8 | rolagem inicial da confirmação · reposiciona apenas na entrada do sucesso, não em atualizações posteriores · respeita a interação %s antes das tentativas atrasadas · useInitialSuccessScroll (N-095) … |
 | `src/pages/BackofficePage.test.tsx` | 8 | formulário de publicação de proposta no back-office · não reaproveita caminho e validade da versão publicada quando o pedido volta para curadoria · mantém o rascunho da proposta quando outra ação recarrega o mesmo pedido (E-073) · back-office comercial … |
+| `src/pages/QuoteSentPage.test.tsx` | 8 | nova tentativa de vincular o arquivo do briefing (NV-099) · vincula o arquivo sem reenviar o briefing e troca o aviso por confirmação · grava o vínculo no recibo, então recarregar não volta para pendente · responder ao feedback depois do vínculo não desfaz o vínculo gravado … |
 | `tests/inventario-banco-sql.node.mjs` | 8 | banco.sql roda inteiro em transação somente leitura e passa na prova de origem · banco.sql: a transação somente leitura barra escrita, e a consulta não muda nada no banco · banco.sql: fila travada conta só o que ainda vai ser tentado; erro sai como código, nunca como texto · banco.sql: pg_cron sai com nome estável, só o nome das funções chamadas e as contas certas … |
 | `tests/validate-site-supabase-target.node.mjs` | 8 | aprova somente o projeto isolado do site, com código 0 e o ref em stdout · independe do diretório de onde é chamado · bloqueia o catálogo canônico e diz como refazer o vínculo · bloqueia qualquer conteúdo que não seja exatamente o ref do site … |
 | `tests/api/page-shell-preload.test.ts` | 8 | documento inicial (index.html) · E-111: pré-carrega a imagem da home sem script síncrono · E-112: pré-carrega os pesos 500 e 700 dos títulos com o mesmo endereço do @font-face · E-119: abre conexão antecipada com o host do catálogo liberado na CSP … |
@@ -2506,8 +2508,7 @@ _nenhum item encontrado_
 | `src/components/feed/FilterChips.test.tsx` | 5 | FilterChips (Z-062) · mostra o painel completo pelo  · sem filtro aplicado a faixa continua com a entrada do painel · remove um filtro em um toque, sem mexer nos outros … |
 | `src/components/feed/renderers/EditorialFeedItems.test.tsx` | 5 | IdeaFeedItem (Z-059) · mostra as pecas, a ideia inteira e a saida para o catalogo · sem pecas ainda abre a ideia · KitFeedItem (Z-059) … |
 | `src/components/feed/renderers/QuestionFeedItem.test.tsx` | 5 | QuestionFeedItem (Z-058) · grava o publico escolhido sem sair do feed · opcao sem publico continua sendo link para o catalogo · oferece pular a pergunta … |
-| `src/components/magazine/MagazineItemTuning.test.tsx` | 5 | MagazineItemTuning · pede a troca de ordem com as setas · desabilita as setas nas bordas · alterna item oculto e nomeia o botao pelo estado … |
-| … +224 linhas — lista completa em `context.json` | | |
+| … +225 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -2831,4 +2832,4 @@ _nenhum item encontrado_
 | * Monta o texto da conversa apenas com o que a pessoa informou no site: nome da | `src/lib/whatsappContact.ts` |
 | * Tamanho máximo do lado maior do resultado, em px. */ | `src/lib/mockup/compose.ts` |
 | * Prazo pretendido da campanha, em ISO (`AAAA-MM-DD`); vai para a pagina de aprovacao. */ | `src/lib/pg4/magazine/types.ts` |
-| … +42 linhas — lista completa em `context.json` | |
+| … +43 linhas — lista completa em `context.json` | |

@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 473,
- "arestas": 1424,
+ "arestas": 1426,
  "hubs": [
   {
    "arquivo": "src/types.ts",
@@ -26,7 +26,7 @@
   },
   {
    "arquivo": "src/context/customerAuth.ts",
-   "importado_por": 33
+   "importado_por": 34
   },
   {
    "arquivo": "src/context/quoteCart.ts",
@@ -153,15 +153,15 @@
    "importado_por": 11
   },
   {
+   "arquivo": "src/lib/briefingAssets.ts",
+   "importado_por": 11
+  },
+  {
    "arquivo": "src/lib/http.ts",
    "importado_por": 11
   },
   {
    "arquivo": "src/lib/ideaLandings.ts",
-   "importado_por": 11
-  },
-  {
-   "arquivo": "src/lib/pg4/magazine/types.ts",
    "importado_por": 11
   }
  ],

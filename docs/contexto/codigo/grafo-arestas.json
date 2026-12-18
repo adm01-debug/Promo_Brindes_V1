@@ -1971,7 +1971,9 @@
   ],
   "src/pages/QuoteSentPage.tsx": [
    "src/components/Seo.tsx",
+   "src/context/customerAuth.ts",
    "src/lib/analytics.ts",
+   "src/lib/briefingAssets.ts",
    "src/lib/quoteConfirmation.ts",
    "src/lib/quoteReceipt.ts",
    "src/lib/useInitialSuccessScroll.ts"

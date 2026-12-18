@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "cb933b93b7e7fd4f4a7e57215854b44adef575c6",
+  "sha": "d687df683e11a92a86b791fefea268061137a27c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-18 04:27 UTC",
-  "files_total": 1549,
-  "code_files": 1135,
-  "code_lines": 163715,
+  "generated_at": "2026-12-18 05:34 UTC",
+  "files_total": 1550,
+  "code_files": 1136,
+  "code_lines": 163925,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "b0f3f73f65330824",
+ "facts_hash": "857fe193ce0b2f47",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -369,7 +369,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 585,
-   ".tsx": 261,
+   ".tsx": 262,
    ".sql": 179,
    ".mjs": 101,
    ".py": 8,
@@ -11624,6 +11624,20 @@
    },
    {
     "path": "",
+    "file": "src/pages/QuoteSentPage.test.tsx",
+    "component": "QuoteSentPage.test",
+    "tables_transitive": [],
+    "invokes_transitive": [],
+    "rpc_transitive": [
+     "attach_my_briefing_assets_to_quote",
+     "create_my_briefing_asset",
+     "delete_my_briefing_asset",
+     "list_my_briefing_assets"
+    ],
+    "deps_count": 23
+   },
+   {
+    "path": "",
     "file": "src/pages/SetPasswordPage.test.tsx",
     "component": "SetPasswordPage.test",
     "tables_transitive": [],
@@ -12055,8 +12069,13 @@
     "component": "QuoteSentPage",
     "tables_transitive": [],
     "invokes_transitive": [],
-    "rpc_transitive": [],
-    "deps_count": 15
+    "rpc_transitive": [
+     "attach_my_briefing_assets_to_quote",
+     "create_my_briefing_asset",
+     "delete_my_briefing_asset",
+     "list_my_briefing_assets"
+    ],
+    "deps_count": 22
    },
    {
     "path": "/presente/:token",
@@ -13112,7 +13131,7 @@
   {
    "module": "e2e",
    "files": 49,
-   "lines": 7582,
+   "lines": 7585,
    "tables": [],
    "exports": [
     "analytics.ts: CapturedAnalyticsEvent, captureAnalytics, readAnalytics, containsInOrder, expectFunnelSequence",
@@ -13789,7 +13808,7 @@
   {
    "module": "src/lib",
    "files": 308,
-   "lines": 28508,
+   "lines": 28540,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, OverlayCloseVia, LoadSurface, LoadFailureReason",
@@ -13944,8 +13963,8 @@
   },
   {
    "module": "src/pages",
-   "files": 72,
-   "lines": 13857,
+   "files": 73,
+   "lines": 14032,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -14066,6 +14085,7 @@
     "src/pages/QuotePage.context.test.tsx",
     "src/pages/QuotePage.test.ts",
     "src/pages/QuotePage.tsx",
+    "src/pages/QuoteSentPage.test.tsx",
     "src/pages/QuoteSentPage.tsx",
     "src/pages/SetPasswordPage.test.tsx",
     "src/pages/SetPasswordPage.tsx",
@@ -18993,6 +19013,10 @@
    },
    {
     "file": "src/pages/QuoteSentPage.tsx",
+    "text": "reenviar o briefing — o orçamento já existe e não pode ser duplicado. */"
+   },
+   {
+    "file": "src/pages/QuoteSentPage.tsx",
     "text": "Estas linhas espelham apenas o estado devolvido pela API; não"
    },
    {
@@ -21647,6 +21671,11 @@
     "value": "7 * 24 * 60 * 60 * 1000"
    },
    {
+    "file": "src/lib/quoteReceipt.ts",
+    "name": "MAX_RECEIPT_ASSET_IDS",
+    "value": "10"
+   },
+   {
     "file": "src/lib/quoteRepeat.ts",
     "name": "MAX_AGE_MS",
     "value": "30 * 60 * 1_000"
@@ -23092,6 +23121,12 @@
    {
     "file": "src/pages/QuoteSentPage.tsx",
     "field": "status",
+    "value": "attached",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/pages/QuoteSentPage.tsx",
+    "field": "status",
     "value": "sent",
     "kind": "compara"
    },
@@ -23116,6 +23151,12 @@
    {
     "file": "src/pages/QuoteSentPage.tsx",
     "field": "status",
+    "value": "pending",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/QuoteSentPage.tsx",
+    "field": "status",
     "value": "attached",
     "kind": "compara"
    },
@@ -23123,6 +23164,12 @@
     "file": "src/pages/QuoteSentPage.tsx",
     "field": "status",
     "value": "attached",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/QuoteSentPage.tsx",
+    "field": "status",
+    "value": "pending",
     "kind": "compara"
    },
    {
@@ -23659,7 +23706,7 @@
     "file": "src/pages/QuoteSentPage.tsx",
     "name": "answerFeedback",
     "params": "answer: 'sim' | 'parcial' | 'nao' | 'recusado'",
-    "body": "if (!confirmed) return; saveQuoteReceipt({ ...confirmed, feedback: answer }); setStoredFeedback(answer); if (answer === 'recusado') trackFunnelEvent('feedback_declined', { scope: 'envio', has_campaign: confirmed.hasCampaign }); else trackFunnelEvent('feedback_answered', { scope: 'envio', answer, has_campaign: confirmed.hasCampaign }); window.requestAnimationFrame(() => feedbackReplyRef.current?.focus());"
+    "body": "if (!confirmed) return; // `confirmed` é o retrato do primeiro render: sem reaproveitar o estado // atual do anexo, responder ao feedback desfaria um vínculo recém-feito. saveQuoteReceipt({ ...confirmed, assets, feedback: answer }); setStoredFeedback(answer); if (answer === 'recusado') trackFunnelEvent('feedback_declined', { scope: 'envio', has_campaign: confirmed.hasCampaign }); else trackFunnelEvent('feedback_answered', { scope: 'envio', answer, has_campaign: confirmed.hasCampaign }); window.r …"
    },
    {
     "file": "src/pages/SharedSelectionPage.tsx",
@@ -36715,6 +36762,14 @@
    },
    {
     "file": "src/lib/quoteReceipt.test.ts",
+    "name": "valida os ids do anexo, que viram argumento de RPC na nova tentativa (NV-099)"
+   },
+   {
+    "file": "src/lib/quoteReceipt.test.ts",
+    "name": "descarta id que não é texto, vazio ou longo demais, e limita a dez"
+   },
+   {
+    "file": "src/lib/quoteReceipt.test.ts",
     "name": "recusa recibo sem protocolo, com campo inválido ou que já venceu"
    },
    {
@@ -39048,6 +39103,38 @@
    {
     "file": "src/pages/QuotePage.test.ts",
     "name": "permanece no dia de São Paulo durante a virada UTC"
+   },
+   {
+    "file": "src/pages/QuoteSentPage.test.tsx",
+    "name": "nova tentativa de vincular o arquivo do briefing (NV-099)"
+   },
+   {
+    "file": "src/pages/QuoteSentPage.test.tsx",
+    "name": "vincula o arquivo sem reenviar o briefing e troca o aviso por confirmação"
+   },
+   {
+    "file": "src/pages/QuoteSentPage.test.tsx",
+    "name": "grava o vínculo no recibo, então recarregar não volta para pendente"
+   },
+   {
+    "file": "src/pages/QuoteSentPage.test.tsx",
+    "name": "responder ao feedback depois do vínculo não desfaz o vínculo gravado"
+   },
+   {
+    "file": "src/pages/QuoteSentPage.test.tsx",
+    "name": "na falha fala em linguagem comum, sem termo técnico, e deixa tentar de novo"
+   },
+   {
+    "file": "src/pages/QuoteSentPage.test.tsx",
+    "name": "sem sessão não oferece o botão e manda entrar, que é o que a tela entrega"
+   },
+   {
+    "file": "src/pages/QuoteSentPage.test.tsx",
+    "name": "sem os ids no recibo o aviso não promete ação nenhuma"
+   },
+   {
+    "file": "src/pages/QuoteSentPage.test.tsx",
+    "name": "com o vínculo já feito não mostra botão nem aviso de pendência"
    },
    {
     "file": "src/pages/SetPasswordPage.test.tsx",
@@ -49552,7 +49639,8 @@
       "compara:src/lib/quoteReceipt.ts",
       "compara:src/pages/QuoteSentPage.tsx",
       "escreve:src/lib/quoteReceipt.ts",
-      "escreve:src/pages/QuotePage.tsx"
+      "escreve:src/pages/QuotePage.tsx",
+      "escreve:src/pages/QuoteSentPage.tsx"
      ],
      "new": [
       "compara:src/pages/BackofficePage.tsx",
@@ -57473,7 +57561,7 @@
   },
   "e2e/smoke.spec.ts": {
    "path": "e2e/smoke.spec.ts",
-   "lines": 2404,
+   "lines": 2407,
    "is_test": true,
    "navigates": [
     "/catalogo?perfil=novos"
@@ -71647,7 +71735,7 @@
   },
   "src/lib/quoteReceipt.test.ts": {
    "path": "src/lib/quoteReceipt.test.ts",
-   "lines": 63,
+   "lines": 77,
    "is_test": true,
    "rule_comments": [
     "validado, ter prazo e nunca quebrar a tela quando estiver corrompido."
@@ -71655,6 +71743,8 @@
    "tests": [
     "recibo do envio do briefing (N-014)",
     "grava e lê o recibo da sessão",
+    "valida os ids do anexo, que viram argumento de RPC na nova tentativa (NV-099)",
+    "descarta id que não é texto, vazio ou longo demais, e limita a dez",
     "recusa recibo sem protocolo, com campo inválido ou que já venceu",
     "corta o nome para exibição e normaliza os números",
     "ignora estado de anexo e feedback desconhecidos em vez de propagá-los",
@@ -71665,7 +71755,7 @@
   },
   "src/lib/quoteReceipt.ts": {
    "path": "src/lib/quoteReceipt.ts",
-   "lines": 110,
+   "lines": 128,
    "exports": [
     "interface QuoteReceipt",
     "function receiptPath",
@@ -71679,6 +71769,10 @@
     {
      "name": "MAX_AGE_MS",
      "value": "7 * 24 * 60 * 60 * 1000"
+    },
+    {
+     "name": "MAX_RECEIPT_ASSET_IDS",
+     "value": "10"
     }
    ],
    "status_values": [
@@ -74908,7 +75002,7 @@
   },
   "src/pages/QuotePage.tsx": {
    "path": "src/pages/QuotePage.tsx",
-   "lines": 944,
+   "lines": 946,
    "exports": [
     "function QuotePage"
    ],
@@ -75009,9 +75103,38 @@
     }
    ]
   },
+  "src/pages/QuoteSentPage.test.tsx": {
+   "path": "src/pages/QuoteSentPage.test.tsx",
+   "lines": 123,
+   "is_test": true,
+   "routes": [
+    {
+     "path": "/orcamento/enviado/:protocol",
+     "component": "QuoteSentPage",
+     "guard": "",
+     "roles": []
+    }
+   ],
+   "errors": [
+    "rpc 500 attach_my_briefing_assets_to_quote"
+   ],
+   "rule_comments": [
+    "O aviso do anexo não pode mandar a pessoa a um lugar sem a ação: era"
+   ],
+   "tests": [
+    "nova tentativa de vincular o arquivo do briefing (NV-099)",
+    "vincula o arquivo sem reenviar o briefing e troca o aviso por confirmação",
+    "grava o vínculo no recibo, então recarregar não volta para pendente",
+    "responder ao feedback depois do vínculo não desfaz o vínculo gravado",
+    "na falha fala em linguagem comum, sem termo técnico, e deixa tentar de novo",
+    "sem sessão não oferece o botão e manda entrar, que é o que a tela entrega",
+    "sem os ids no recibo o aviso não promete ação nenhuma",
+    "com o vínculo já feito não mostra botão nem aviso de pendência"
+   ]
+  },
   "src/pages/QuoteSentPage.tsx": {
    "path": "src/pages/QuoteSentPage.tsx",
-   "lines": 116,
+   "lines": 166,
    "exports": [
     "function QuoteSentPage"
    ],
@@ -75019,6 +75142,11 @@
     "/orcamento"
    ],
    "status_values": [
+    {
+     "field": "status",
+     "value": "attached",
+     "kind": "escreve"
+    },
     {
      "field": "status",
      "value": "sent",
@@ -75041,6 +75169,11 @@
     },
     {
      "field": "status",
+     "value": "pending",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
      "value": "attached",
      "kind": "compara"
     },
@@ -75048,16 +75181,22 @@
      "field": "status",
      "value": "attached",
      "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "pending",
+     "kind": "compara"
     }
    ],
    "rule_comments": [
+    "reenviar o briefing — o orçamento já existe e não pode ser duplicado. */",
     "Estas linhas espelham apenas o estado devolvido pela API; não"
    ],
    "calc_fns": [
     {
      "name": "answerFeedback",
      "params": "answer: 'sim' | 'parcial' | 'nao' | 'recusado'",
-     "body": "if (!confirmed) return; saveQuoteReceipt({ ...confirmed, feedback: answer }); setStoredFeedback(answer); if (answer === 'recusado') trackFunnelEvent('feedback_declined', { scope: 'envio', has_campaign: confirmed.hasCampaign }); else trackFunnelEvent('feedback_answered', { scope: 'envio', answer, has_campaign: confirmed.hasCampaign }); window.requestAnimationFrame(() => feedbackReplyRef.current?.focus());"
+     "body": "if (!confirmed) return; // `confirmed` é o retrato do primeiro render: sem reaproveitar o estado // atual do anexo, responder ao feedback desfaria um vínculo recém-feito. saveQuoteReceipt({ ...confirmed, assets, feedback: answer }); setStoredFeedback(answer); if (answer === 'recusado') trackFunnelEvent('feedback_declined', { scope: 'envio', has_campaign: confirmed.hasCampaign }); else trackFunnelEvent('feedback_answered', { scope: 'envio', answer, has_campaign: confirmed.hasCampaign }); window.r …"
     }
    ]
   },
@@ -78813,10 +78952,25 @@
   }
  },
  "git": {
-  "sha": "cb933b93b7e7fd4f4a7e57215854b44adef575c6",
+  "sha": "d687df683e11a92a86b791fefea268061137a27c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "d687df6",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "fix(briefing): refazer a nova tentativa de vincular arquivo, que a tela prometia sem entregar (#720)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "e2e/smoke.spec.ts",
+     "src/lib/quoteReceipt.test.ts",
+     "src/lib/quoteReceipt.ts",
+     "src/pages/QuotePage.tsx",
+     "src/pages/QuoteSentPage.test.tsx",
+     "src/pages/QuoteSentPage.tsx"
+    ]
+   },
    {
     "sha": "cb933b9",
     "date": "2026-12-18",
@@ -79489,20 +79643,6 @@
      "src/pages/ContactPage.tsx",
      "src/pages/contact.css"
     ]
-   },
-   {
-    "sha": "15ad96f",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "feat(z226): lembrete por .ics e WhatsApp nas datas comemorativas (#687)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "src/lib/commemorativeDates.test.ts",
-     "src/lib/commemorativeDates.ts",
-     "src/lib/ics.ts",
-     "src/pages/CommemorativeDatesPage.tsx",
-     "src/pages/commemorative.css"
-    ]
    }
   ],
   "hot_files": [
@@ -79537,6 +79677,10 @@
    [
     "src/styles.css",
     4
+   ],
+   [
+    "src/pages/QuotePage.tsx",
+    3
    ],
    [
     "docs/AUDITORIA_REFS_REMOTAS_20261217.md",
@@ -79580,10 +79724,6 @@
    ],
    [
     "tests/api/site-page.test.ts",
-    3
-   ],
-   [
-    "vercel.json",
     3
    ]
   ]

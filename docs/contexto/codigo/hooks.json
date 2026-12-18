@@ -112,7 +112,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 24,
+   "usado_por": 25,
    "usado_por_arquivos": [
     "src/components/BriefingAssetUploader.tsx",
     "src/components/CustomerRoute.tsx",
@@ -137,6 +137,7 @@
     "src/pages/CustomerQuotePage.tsx",
     "src/pages/KitBuilderPage.tsx",
     "src/pages/QuotePage.tsx",
+    "src/pages/QuoteSentPage.tsx",
     "src/pages/SetPasswordPage.tsx"
    ],
    "coberto_por_testes": 9

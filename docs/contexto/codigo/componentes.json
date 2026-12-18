@@ -1779,7 +1779,7 @@
     "QuotePage"
    ],
    "export_default": "QuotePage",
-   "linhas": 944,
+   "linhas": 946,
    "dominio": "pages",
    "hooks_locais": [
     "useCustomerAuth",
@@ -1798,9 +1798,10 @@
     "QuoteSentPage"
    ],
    "export_default": "QuoteSentPage",
-   "linhas": 116,
+   "linhas": 166,
    "dominio": "pages",
    "hooks_locais": [
+    "useCustomerAuth",
     "useInitialSuccessScroll"
    ],
    "tabelas": [],

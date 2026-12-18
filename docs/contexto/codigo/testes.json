@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 540,
+ "total": 541,
  "por_tipo": {
   "contrato": 12,
   "e2e": 49,
   "pytest": 4,
-  "unit": 416
+  "unit": 417
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 262
+   "arquivos": 263
   },
   {
    "padrao": "tests/",
@@ -338,7 +338,7 @@
   {
    "arquivo": "e2e/smoke.spec.ts",
    "tipo": "e2e",
-   "linhas": 2404,
+   "linhas": 2407,
    "testa": [],
    "casos": 109
   },
@@ -2291,11 +2291,11 @@
   {
    "arquivo": "src/lib/quoteReceipt.test.ts",
    "tipo": "unit",
-   "linhas": 63,
+   "linhas": 77,
    "testa": [
     "src/lib/quoteReceipt.ts"
    ],
-   "casos": 7
+   "casos": 9
   },
   {
    "arquivo": "src/lib/quoteRepeat.test.ts",
@@ -2998,6 +2998,16 @@
     "src/lib/quoteCalendar.ts"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "src/pages/QuoteSentPage.test.tsx",
+   "tipo": "unit",
+   "linhas": 123,
+   "testa": [
+    "src/lib/quoteReceipt.ts",
+    "src/pages/QuoteSentPage.tsx"
+   ],
+   "casos": 7
   },
   {
    "arquivo": "src/pages/SetPasswordPage.test.tsx",
@@ -4867,7 +4877,7 @@
   "src/lib/quoteDraft.ts": 5,
   "src/lib/quoteItems.ts": 4,
   "src/lib/quoteOrigin.ts": 1,
-  "src/lib/quoteReceipt.ts": 2,
+  "src/lib/quoteReceipt.ts": 3,
   "src/lib/quoteRepeat.ts": 3,
   "src/lib/quoteRequest.ts": 2,
   "src/lib/quoteSubmission.ts": 1,
@@ -4934,7 +4944,7 @@
   "src/pages/ProductPage.tsx": 3,
   "src/pages/QuizPage.tsx": 2,
   "src/pages/QuotePage.tsx": 1,
-  "src/pages/QuoteSentPage.tsx": 1,
+  "src/pages/QuoteSentPage.tsx": 2,
   "src/pages/SetPasswordPage.tsx": 1,
   "src/pages/SharedSelectionPage.tsx": 1,
   "src/pages/SiteMapPage.tsx": 1,
