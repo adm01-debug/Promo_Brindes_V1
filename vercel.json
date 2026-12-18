@@ -31,7 +31,8 @@
     "api/approval-token.ts": { "maxDuration": 10 },
     "api/not-found.ts": { "maxDuration": 15, "includeFiles": "api/_lib/app-shell.generated.html" },
     "api/present-page.ts": { "maxDuration": 15, "includeFiles": "api/_lib/app-shell.generated.html" },
-    "api/ideas.ts": { "maxDuration": 30, "includeFiles": "content/conhecimento/index.json" }
+    "api/ideas.ts": { "maxDuration": 30, "includeFiles": "content/conhecimento/index.json" },
+    "api/kit-ai.ts": { "maxDuration": 30 }
   },
   "rewrites": [
     { "source": "/sitemap.xml", "destination": "/api/sitemap" },

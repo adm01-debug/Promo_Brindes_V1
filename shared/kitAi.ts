@@ -113,7 +113,8 @@ export function applyKitSuggestion(
   const rejected: string[] = [];
   const categoriesAllowed = new Set(input.allowedCategories.map(normalize));
   const categoriesByNormalized = new Map(input.allowedCategories.map((category) => [normalize(category), category]));
-  const boxesByNormalized = new Map(input.boxes.map((box) => [normalize(box.id), box.id]).concat(input.boxes.map((box) => [normalize(box.name), box.id]) as [string, string][]));
+  const boxEntries: [string, string][] = input.boxes.flatMap((box) => [[normalize(box.id), box.id], [normalize(box.name), box.id]] as [string, string][]);
+  const boxesByNormalized = new Map<string, string>(boxEntries);
 
   let templateId: string | null = null;
   const wanted = normalize(raw?.kitType);
@@ -129,7 +130,7 @@ export function applyKitSuggestion(
         if (score > 0 && (!best || score > best.score)) best = { id: template.id, score };
       }
       if (best) templateId = best.id;
-      else rejected.push(`kitType:${String(raw?.kitType).slice(0, 40)}`);
+      else rejected.push(`kitType:${typeof raw?.kitType === 'string' ? raw.kitType.slice(0, 40) : 'invalid'}`);
     }
   }
 
