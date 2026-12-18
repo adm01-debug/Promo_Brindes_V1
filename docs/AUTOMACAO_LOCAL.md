@@ -108,6 +108,7 @@ Os registros `legacy` abaixo preservam ferramentas anteriores e seus chamadores;
 | `scripts/validate-closure-ledger.mjs`         | `node scripts/validate-closure-ledger.mjs`           | package.json:scripts                                                                 |
 | `scripts/validate-commercial-claims.mjs`      | `node scripts/validate-commercial-claims.mjs`        | package.json:scripts (`npm run claims:check`)                                        |
 | `scripts/validate-env-example.mjs`            | `node scripts/validate-env-example.mjs`              | package.json:scripts (`npm run env:example:check`)                                   |
+| `scripts/validate-encoding.mjs`               | `node scripts/validate-encoding.mjs`                 | package.json:scripts (`npm run encoding:check`)                                       |
 | `scripts/validate-error-catalog.mjs`          | `node scripts/validate-error-catalog.mjs`            | package.json:scripts, .github/workflows/database.yml                                 |
 | `scripts/validate-migration-names.mjs`        | `node scripts/validate-migration-names.mjs`          | package.json:scripts, .github/workflows/database.yml                                 |
 | `scripts/validate-persuasion-limits.mjs`      | `node scripts/validate-persuasion-limits.mjs`        | package.json:scripts (`npm run persuasion:check`)                                    |
