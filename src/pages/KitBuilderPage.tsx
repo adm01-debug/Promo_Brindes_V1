@@ -23,6 +23,8 @@ import { kitDraftFromState, loadKitDraft, saveKitDraft } from '../lib/kitDraft';
 import { readMagazineModel } from '../lib/magazineModelPreference';
 import { createPersistentSharedSelection, MAX_SHARED_SELECTION_ITEMS } from '../lib/sharedSelection';
 import { persistentSharedSelectionsEnabled } from '../lib/siteFeatureFlags';
+import KitPrompt, { type KitPromptResult } from '../components/kit/KitPrompt';
+import KitIdentity, { type KitIdentityValue } from '../components/kit/KitIdentity';
 import PresentQr from '../components/kit/PresentQr';
 import { createPresentLink } from '../lib/presentLink';
 
@@ -65,6 +67,8 @@ export default function KitBuilderPage() {
     selected: {} as Record<string, SelectedComponent>,
   }));
   const template = kitTemplates.find((item) => item.id === templateId) || kitTemplates[1]!;
+  // Z-178: identidade do kit (nome, cor, icone). Editavel; a sugestao so preenche.
+  const [identidade, setIdentidade] = useState<KitIdentityValue>({ nome: '', cor: null, icone: null });
   const selectedRef = useRef(selected);
   selectedRef.current = selected;
   const templateRef = useRef(templateId);
@@ -462,6 +466,15 @@ export default function KitBuilderPage() {
   }
 
 
+  // Z-179: aplica a sugestao que passou pelo filtro do servidor. Troca a estrutura
+  // pela mesma regra do clique (avisa o que se perde); a caixa e as categorias
+  // viram o foco do catalogo, nunca uma escolha de SKU.
+  function aplicarSugestao(result: KitPromptResult) {
+    if (result.templateId && result.templateId !== templateId) selectTemplate(result.templateId);
+    if (result.categorias.length) setQuery(result.categorias[0]!);
+    if (result.caixa) setKitBoxId(result.caixa);
+  }
+
   return (
     <>
       <Seo title={publicPageMeta.montarKit.title} description={publicPageMeta.montarKit.description} path="/montar-kit" />
@@ -471,6 +484,8 @@ export default function KitBuilderPage() {
       <div className="container kit-builder">
         <section className="kit-builder__config" aria-labelledby="kit-config-title">
           <div className="section-heading"><span className="section-kicker"><Check aria-hidden="true" size={13} /> 01 · Estrutura <small className="kit-step-state">{template.name}</small></span><h2 id="kit-config-title">Comece pelo tamanho da experiência.</h2></div>
+          <KitPrompt onSuggest={aplicarSugestao} />
+          <KitIdentity value={identidade} onChange={setIdentidade} nomeComposicao={kitName} />
           <div className="kit-template-grid">
             {pendingTemplate && (() => {
               const next = kitTemplates.find((item) => item.id === pendingTemplate.id);

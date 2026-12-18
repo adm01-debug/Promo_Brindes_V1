@@ -1,7 +1,22 @@
 {
   "sku": "05048",
   "atualizadoEm": "2026-12-17",
+  "seo": {
+    "titulo": "Garrafa personalizada de agua",
+    "descricao": "Garrafa de agua personalizada com a sua marca: acompanha treino, carro e mesa de trabalho todos os dias."
+  },
   "vidaDoBrinde": {
     "umaSemana": "Fone bluetooth fica carregando ate a necessidade: entra em uso nas chamadas e no caminho, nao na mao o tempo todo."
+  },
+  "combinaCom": [
+    "14809",
+    "00708P"
+  ],
+  "areaLogo": {
+    "x": 30,
+    "y": 33,
+    "w": 40,
+    "h": 20,
+    "superficie": "plana"
   }
 }

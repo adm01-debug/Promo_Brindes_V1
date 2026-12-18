@@ -31,7 +31,8 @@
     "api/approval-token.ts": { "maxDuration": 10 },
     "api/not-found.ts": { "maxDuration": 15, "includeFiles": "api/_lib/app-shell.generated.html" },
     "api/present-page.ts": { "maxDuration": 15, "includeFiles": "api/_lib/app-shell.generated.html" },
-    "api/ideas.ts": { "maxDuration": 30, "includeFiles": "content/conhecimento/index.json" }
+    "api/ideas.ts": { "maxDuration": 30, "includeFiles": "content/conhecimento/index.json" },
+    "api/kit-ai.ts": { "maxDuration": 30 }
   },
   "rewrites": [
     { "source": "/sitemap.xml", "destination": "/api/sitemap" },
@@ -68,6 +69,7 @@
     { "source": "/minha-conta/orcamentos/:id", "destination": "/api/site-page?page=detalheOrcamento" },
     { "source": "/admin/orcamentos", "destination": "/api/site-page?page=backoffice" },
     { "source": "/admin/contatos", "destination": "/api/site-page?page=contatos" },
+    { "source": "/admin/marcar-area", "destination": "/api/site-page?page=marcarArea" },
     { "source": "/aprovar/:token/imprimir", "destination": "/api/site-page?page=aprovar&s=:token" },
     { "source": "/aprovar/:token", "destination": "/api/site-page?page=aprovar&s=:token" },
     { "source": "/duelo", "destination": "/api/site-page?page=duelo" },
@@ -89,6 +91,10 @@
     },
     {
       "source": "/admin/contatos",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }]
+    },
+    {
+      "source": "/admin/marcar-area",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }]
     },
     {

@@ -278,6 +278,11 @@ p { text-wrap: pretty; }
    distinguem sem depender só do matiz (WCAG 1.4.1). */
 .mobile-nav nav a[aria-current='page'] { color: var(--green-dark); box-shadow: inset 3px 0 0 var(--green); padding-left: 12px; }
 .mobile-nav__header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+
+/* Z-104: o menu do celular agrupa por tarefa; o rotulo do grupo e legenda, nao link. */
+.mobile-nav__task + .mobile-nav__task { margin-top: 12px; }
+
+.mobile-nav__task-label { margin: 0; padding-bottom: 4px; color: var(--muted-strong, var(--muted)); font-size: 0.68rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
 .mobile-nav__header h2 { margin: 0; font-family: var(--font-display); font-size: 1.1rem; letter-spacing: -0.02em; }
 .mobile-nav-contact { display: grid; gap: 8px; margin-top: 18px; }
 .mobile-nav-contact a { min-height: 48px; display: flex; align-items: center; gap: 9px; padding-inline: 12px; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 12px; font-weight: 700; }
@@ -1971,6 +1976,10 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 
 .catalog-quick-searches { display: flex; align-items:center; flex-wrap: wrap; gap: 7px; margin-top: 16px; color: #fff; font-size: 0.7rem; }
 
+.catalog-intent-shortcuts { margin-top: 10px; }
+
+.catalog-intent-shortcuts button { font-weight: 800; letter-spacing: 0.02em; }
+
 .catalog-quick-searches button { min-height: 34px; padding-inline: 11px; color: #fff; background: rgb(17 20 16 / 0.18); border: 1px solid rgb(255 255 255 / 0.7); border-radius: 999px; font-size: 0.7rem; cursor: pointer; }
 
 .catalog-filters__title { border-bottom-color: var(--blue); }
@@ -3053,6 +3062,47 @@ form.catalog-search > .search-suggestions { display: none; pointer-events: none;
 }
 
 /* Z-160: "combina com" — curadoria por SKU; o bloco só aparece com dois produtos vivos. */
+.techniques__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 22px 0 0; padding: 0; list-style: none; }
+.techniques__card { min-width: 0; padding: 14px; background: var(--white); border: 1.5px solid var(--ink); border-radius: 18px; box-shadow: 4px 4px 0 #d4d0c4; }
+.techniques__card h3 { margin: 12px 0 6px; font-size: .95rem; }
+.techniques__sample { display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; overflow: hidden; background: linear-gradient(145deg, #f8f7f2 0%, #eeece5 100%); border-bottom: 1.5px solid var(--ink); border-radius: 12px; }
+.techniques__sample img { width: 100%; height: 100%; object-fit: cover; }
+.techniques__no-sample { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: .72rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.techniques__serve { margin: 0 0 8px; color: var(--muted); font-size: .82rem; line-height: 1.45; }
+.techniques__facts { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: .78rem; font-weight: 600; }
+.techniques__facts li { display: flex; align-items: center; gap: 6px; }
+.techniques__jargon { display: flex; gap: 6px; margin: 10px 0 0; padding-top: 8px; border-top: 1px dashed #d4d0c4; color: var(--muted); font-size: .74rem; line-height: 1.45; }
+.techniques__jargon svg { flex: 0 0 auto; margin-top: 2px; }
+
+.lead-time { display: flex; gap: 10px; margin: 18px 0; padding: 14px 16px; background: #f8f7f2; border: 1.5px solid var(--ink); border-radius: 14px; }
+.lead-time svg { flex: 0 0 auto; margin-top: 2px; }
+.lead-time__text { margin: 0; font-size: .88rem; font-weight: 600; line-height: 1.45; }
+.lead-time__impossible { margin: 6px 0 0; font-size: .8rem; line-height: 1.45; }
+.lead-time__source { margin: 6px 0 0; color: var(--muted); font-size: .7rem; }
+
+.real-life__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; list-style: none; margin: 0; padding: 0; }
+.real-life__item { border-radius: 16px; overflow: hidden; border: 1px solid var(--border); background: var(--surface); }
+.real-life__item img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.real-life__caption { display: flex; align-items: center; gap: 8px; margin: 0; padding: 12px 14px; font-size: 0.85rem; color: var(--muted); }
+
+.area-marker { max-width: 860px; }
+.area-marker h1 { margin: 6px 0 8px; }
+.area-marker p { color: var(--muted); }
+.area-marker__search { margin: 18px 0; }
+.area-marker__search label, .area-marker__surface label { display: block; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 6px; }
+.area-marker__search div { display: flex; gap: 10px; }
+.area-marker__search input, .area-marker__surface select { min-height: 44px; padding: 0 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: inherit; font: inherit; }
+.area-marker__search input { flex: 1 1 auto; min-width: 0; }
+.area-marker__surface { margin-bottom: 14px; max-width: 260px; }
+.area-marker__surface select { width: 100%; }
+.area-marker__canvas { position: relative; display: inline-block; max-width: 100%; cursor: crosshair; touch-action: none; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); }
+.area-marker__canvas img { display: block; max-width: 100%; height: auto; user-select: none; }
+.area-marker__rect { position: absolute; border: 2px dashed #ff6a3d; background: rgba(255, 106, 61, 0.18); pointer-events: none; }
+.area-marker__status { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; }
+.area-marker__json { margin-top: 18px; }
+.area-marker__json pre { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; overflow-x: auto; font-size: 0.8rem; }
+.area-marker__json button { margin-top: 10px; }
+
 .pairs-with__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
 .pairs-with__card { min-width: 0; padding: 12px; background: var(--white); border: 1.5px solid var(--ink); border-radius: 17px; box-shadow: 4px 4px 0 #d4d0c4; }
 .pairs-with__image { display: block; aspect-ratio: 1 / 1; overflow: hidden; background: linear-gradient(145deg, #f8f7f2 0%, #eeece5 100%); border-bottom: 1.5px solid var(--ink); border-radius: 12px; }

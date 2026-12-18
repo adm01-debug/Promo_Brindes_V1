@@ -72,6 +72,8 @@ Os registros `legacy` abaixo preservam ferramentas anteriores e seus chamadores;
 | `scripts/ai-context/gerar.unit.mjs`           | `node --test scripts/ai-context/gerar.unit.mjs`      | package.json:scripts, .github/workflows/contexto.yml                                 |
 | `scripts/check-catalog-public-contract.mjs`   | `node scripts/check-catalog-public-contract.mjs`     | package.json:scripts, .github/workflows/catalog-contract.yml                         |
 | `scripts/check-content-orphans.mjs`           | `node scripts/check-content-orphans.mjs`             | package.json:scripts (`npm run content:orphans`); teste em `tests/check-content-orphans.node.mjs` (Z-284/Q18) |
+| `scripts/google-rating.mjs`                   | `node scripts/google-rating.mjs`                     | package.json:scripts (`npm run google:rating`); teste em `tests/google-rating.node.mjs` (Z-220) |
+| `scripts/check-content-pr-sla.mjs`            | `node scripts/check-content-pr-sla.mjs`              | package.json:scripts (`npm run conteudo:pendencias`); teste em `tests/check-content-pr-sla.node.mjs` (Z-284/L07) |
 | `scripts/check-orphan-refs.mjs`               | `node scripts/check-orphan-refs.mjs`                 | package.json:scripts (`npm run refs:orfaos`)                                         |
 | `scripts/check-performance-budget.mjs`        | `node scripts/check-performance-budget.mjs`          | package.json:scripts                                                                 |
 | `scripts/ci-health-metrics.mjs`               | `node scripts/ci-health-metrics.mjs`                 | .github/workflows/ci-health.yml                                                      |
@@ -112,6 +114,7 @@ Os registros `legacy` abaixo preservam ferramentas anteriores e seus chamadores;
 | `scripts/validate-migration-names.mjs`        | `node scripts/validate-migration-names.mjs`          | package.json:scripts, .github/workflows/database.yml                                 |
 | `scripts/validate-persuasion-limits.mjs`      | `node scripts/validate-persuasion-limits.mjs`        | package.json:scripts (`npm run persuasion:check`)                                    |
 | `scripts/validate-product-content.mjs`        | `node scripts/validate-product-content.mjs`          | package.json:scripts (`npm run content:check`), importado por scripts/stage-content.mjs |
+| `scripts/check-kit-ai-catalog.mjs`            | `node scripts/check-kit-ai-catalog.mjs`              | package.json:scripts (`npm run kit:check`, dentro de `npm run check`); garante que as estruturas e caixas que o agente de kit pode sugerir existem na tela (Z-177/Z-179) |
 | `scripts/validate-site-supabase-target.mjs`   | `node scripts/validate-site-supabase-target.mjs`     | package.json:scripts                                                                 |
 | `scripts/validate-visual-approvals.mjs`       | `node scripts/validate-visual-approvals.mjs`         | package.json:scripts (`npm run approvals:visual:check`)                              |
 | `scripts/verify-vercel-artifact.mjs`          | `node scripts/verify-vercel-artifact.mjs`            | .github/workflows/release.yml                                                        |

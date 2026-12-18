@@ -56,6 +56,8 @@ const SiteMapPage = lazy(() => import('./pages/SiteMapPage'));
 const KitBuilderPage = lazy(() => import('./pages/KitBuilderPage'));
 const BackofficePage = lazy(() => import('./pages/BackofficePage'));
 const ContactBackofficePage = lazy(() => import('./pages/ContactBackofficePage'));
+// Z-162: ferramenta interna de marcacao da area do logo, protegida por login.
+const AreaMarkerPage = lazy(() => import('./pages/admin/AreaMarkerPage'));
 // Z-189: leitor público e versão de impressão da revista compartilhada.
 const MagazinePage = lazy(() => import('./pages/MagazinePage'));
 const ApprovalPage = lazy(() => import('./pages/ApprovalPage'));
@@ -249,6 +251,8 @@ export default function App() {
                     {featureFlagEnabled("brandStudio") ? <Route path="/estudio" element={<StudioPage />} /> : null}
                     <Route path="/admin/orcamentos" element={<BackofficePage />} />
                     <Route path="/admin/contatos" element={<ContactBackofficePage />} />
+                    {/* Z-162: marca a area do logo sobre a foto; noindex + login de cliente (mesma guarda do backoffice). */}
+                    <Route path="/admin/marcar-area" element={<AreaMarkerPage />} />
                     <Route path="*" element={<NotFoundPage />} />
                   </Routes>
                 </RouteBoundary>

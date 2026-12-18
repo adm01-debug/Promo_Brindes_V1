@@ -149,6 +149,26 @@
           },
           "serveParaLogoPequeno": {
             "type": "boolean"
+          },
+          "nomeAmigavel": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 60
+          },
+          "servePara": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 160
+          },
+          "prazoDias": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 120
+          },
+          "jargao": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 240
           }
         }
       }
@@ -293,6 +313,10 @@
             "tecido",
             "irregular"
           ]
+        },
+        "fotoHash": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{4,64}$"
         }
       }
     },

@@ -1,7 +1,18 @@
 {
   "sku": "06070M",
   "atualizadoEm": "2026-12-17",
+  "seo": {
+    "titulo": "Bolsa de brinde personalizada",
+    "descricao": "Bolsa de brinde personalizada com a sua marca, usada no mercado, no trabalho e na viagem do fim de semana."
+  },
   "vidaDoBrinde": {
     "umaSemana": "Mala de 47 litros so sai de casa em viagem; entre uma e outra, ocupa espaco guardada."
+  },
+  "areaLogo": {
+    "x": 30,
+    "y": 33,
+    "w": 40,
+    "h": 20,
+    "superficie": "plana"
   }
 }

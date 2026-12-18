@@ -12,8 +12,8 @@ import { describe, expect, it } from 'vitest';
  * Em 18/12/2026 a varredura achou 32 e cada uma foi julgada com evidência, com
  * um segundo agente encarregado de derrubar o veredito. O resultado vira este
  * inventário: classe nova sem regra reprova na hora, e nenhuma delas some de
- * vista por esquecimento. São 31 desde que `catalog-shelf-teaser__copy` ganhou
- * regra própria com o teaser da home (PR do mesmo dia).
+ * vista por esquecimento. São 34 desde as camadas da ficha (Z-161/Z-168);
+ * `catalog-shelf-teaser__copy` ganhou regra própria com o teaser da home.
  */
 const raiz = process.cwd();
 
@@ -52,6 +52,7 @@ const COBERTAS = [
   'button--paper',
   'company-calendar',
   'conversation-field--wide',
+  'conversation-form__recovery',
   'feed-actions__action--quiet',
   'feed-closing',
   'feed-deadline',
@@ -59,8 +60,10 @@ const COBERTAS = [
   'pairs-with',
   'quote-campaign-context__actions',
   'quote-campaign-context__editor',
+  'real-life',
   'site-map',
   'swipe-style--empty',
+  'techniques',
 ];
 
 /**
@@ -126,6 +129,6 @@ describe('toda classe da marcação tem regra de estilo', () => {
   it('o inventário não repete nem mistura as três situações', () => {
     const todas = [...GANCHOS, ...COBERTAS, ...PENDENTES_DE_APROVACAO];
     expect(todas.length).toBe(new Set(todas).size);
-    expect(todas).toHaveLength(31);
+    expect(todas).toHaveLength(34);
   });
 });
