@@ -593,10 +593,6 @@
   transform-origin: top left;
 }
 
-.magazine-model-card__sheet .magazine-sheet__item img {
-  max-height: 96px;
-}
-
 .magazine-model-card__label {
   font-size: 0.8rem;
   font-weight: 600;
