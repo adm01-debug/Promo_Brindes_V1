@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { clearContactDraft, EMPTY_CONTACT_LEAD, loadContactDraft, saveContactDraft } from './contactDraft';
+import { PHONE_MAX_CHARS } from '../../shared/contactRules';
 
 describe('rascunho do contato', () => {
   beforeEach(() => window.sessionStorage.clear());
@@ -38,5 +39,10 @@ describe('rascunho do contato', () => {
     saveContactDraft({ ...EMPTY_CONTACT_LEAD, email: 'a@b.co' });
     clearContactDraft();
     expect(window.sessionStorage.getItem('promo-brindes:contact-draft:v1')).toBeNull();
+  });
+
+  it('E-166: corta o telefone no teto da regra compartilhada, não num número copiado', () => {
+    saveContactDraft({ ...EMPTY_CONTACT_LEAD, name: 'Marina', phone: '1'.repeat(PHONE_MAX_CHARS + 6) });
+    expect(loadContactDraft().phone).toHaveLength(PHONE_MAX_CHARS);
   });
 });

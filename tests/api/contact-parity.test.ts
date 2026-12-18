@@ -1,5 +1,7 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
-import { emailIsValid, formatPhone, phoneIsValid } from '../../shared/contactRules';
+import { emailIsValid, formatPhone, phoneIsValid, PHONE_MAX_CHARS } from '../../shared/contactRules';
 import { contactPayloadSchema } from '../../api/_lib/schemas/lead';
 
 // O schema valida a origem da página contra as origens públicas configuradas.
@@ -62,5 +64,52 @@ describe('E-166: validação de contato igual nas duas camadas', () => {
     expect(formatPhone('87999999999')).toBe('(87) 99999-9999');
     expect(formatPhone('879999999999')).toBe('(87) 99999-9999');
     expect(formatPhone('87')).toBe('87');
+  });
+
+  // Comportamento: a função corta no teto. Não prova de onde o teto vem — isso
+  // é o caso estrutural abaixo que prova.
+  it('E-166: a função recusa telefone acima do teto e aceita no teto', () => {
+    const noTeto = '1'.repeat(PHONE_MAX_CHARS);
+    const acimaDoTeto = '1'.repeat(PHONE_MAX_CHARS + 1);
+    expect(contactPayloadSchema.safeParse(envelope('cliente@empresa.com.br', noTeto)).success).toBe(true);
+    expect(contactPayloadSchema.safeParse(envelope('cliente@empresa.com.br', acimaDoTeto)).success).toBe(false);
+  });
+});
+
+/**
+ * E-166 (fecho): o teto do telefone vinha copiado à mão em quatro lugares — o
+ * schema da função, os dois rascunhos do navegador e o campo da área do
+ * cliente — enquanto `PHONE_MAX_CHARS`, em `shared/contactRules.ts`, não era
+ * lido por ninguém. Os valores coincidiam, então nada quebrava: mudar a
+ * constante simplesmente não mudava nada, que é a falha silenciosa que o E-166
+ * foi criado para impedir.
+ *
+ * Um caso de comportamento não pega isso: se o teste lê a mesma constante que o
+ * código, mudar a constante move os dois lados juntos e o teste passa sempre.
+ * Por isso este caso é estrutural: ele exige que cada ponto leia a constante e
+ * que o teto não volte a aparecer cravado.
+ */
+describe('E-166: o teto do telefone vem de um lugar só', () => {
+  const PONTOS = [
+    'api/_lib/schemas/lead.ts',
+    'src/lib/quoteDraft.ts',
+    'src/lib/contactDraft.ts',
+    'src/pages/CustomerQuotePage.tsx',
+  ];
+  const raiz = process.cwd();
+  const ler = (caminho: string) => readFileSync(join(raiz, caminho), 'utf8');
+
+  it.each(PONTOS)('%s lê PHONE_MAX_CHARS em vez de repetir o número', (caminho) => {
+    expect(ler(caminho)).toContain('PHONE_MAX_CHARS');
+  });
+
+  it('nenhum ponto do telefone traz o teto cravado', () => {
+    const cravado = PONTOS.filter((caminho) => {
+      const fonte = ler(caminho);
+      return /phoneChars:\s*\d/.test(fonte)
+        || /phone\.slice\(0,\s*\d/.test(fonte)
+        || /customer-phone-input[^>]*maxLength=\{\d/.test(fonte);
+    });
+    expect(cravado).toEqual([]);
   });
 });
