@@ -243,9 +243,9 @@ Toca: `renderers/TrendFeedItem.tsx`, `src/pages/TrendsPage.tsx`, `IdeaLandingPag
 
 ### Z-284 · Rotina semanal de um cartão
 Toca: `docs/conteudo/ROTINA_TENDENCIAS.md` · Depende: Z-282 · Gate: T
-- [ ] Agente rascunha a partir de fontes listadas (sem raspagem de redes), marketing aprova por PR; `content:check` barra sem fonte
-- [ ] Verificação mensal de links das fontes; cartão com fonte morta some (K01)
-- [ ] SLA de revisão de PR de conteúdo: 2 dias úteis; o relatório do agente lembra (L07)
+- [x] Agente rascunha a partir de fontes listadas (sem raspagem de redes), marketing aprova por PR; `content:check` barra sem fonte Entrega (18/12/2026): `docs/conteudo/ROTINA_TENDENCIAS.md`, coleta da `fonte` unica dos cartoes em `scripts/check-content-orphans.mjs` e `npm run conteudo:pendencias` (`scripts/check-content-pr-sla.mjs`, teste `tests/check-content-pr-sla.node.mjs`).
+- [x] Verificação mensal de links das fontes; cartão com fonte morta some (K01) Entrega (18/12/2026): `docs/conteudo/ROTINA_TENDENCIAS.md`, coleta da `fonte` unica dos cartoes em `scripts/check-content-orphans.mjs` e `npm run conteudo:pendencias` (`scripts/check-content-pr-sla.mjs`, teste `tests/check-content-pr-sla.node.mjs`).
+- [x] SLA de revisão de PR de conteúdo: 2 dias úteis; o relatório do agente lembra (L07) Entrega (18/12/2026): `docs/conteudo/ROTINA_TENDENCIAS.md`, coleta da `fonte` unica dos cartoes em `scripts/check-content-orphans.mjs` e `npm run conteudo:pendencias` (`scripts/check-content-pr-sla.mjs`, teste `tests/check-content-pr-sla.node.mjs`).
 - [x] Relatório mensal de conteúdo órfão (`npm run content:orphans`): SKU fora da view, foto trocada (hash diferente de `midia.fotoHash`), link morto; sai como issue com rótulo `conteudo` (Q18)
 
 ### Z-285 · Exportar cartão como vídeo vertical para Reels/TikTok
