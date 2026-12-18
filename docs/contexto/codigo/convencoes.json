@@ -53,11 +53,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(analytics): eventos de aprovacao e conversa com origem (Z-229) (#747)",
    "test(e2e): axe na aprovacao, no contato e nas datas comemorativas (Z-231) (#748)",
    "feat(marca): logo e cor da conta na aprovacao e no cartao baixado (Z-243) (#746)",
    "feat(z-102): a pergunta do feed vira a primeira do quiz sem repetir (#745)",
-   "feat(z-094): o resultado do swipe também sai como cartão de story (#744)",
-   "docs: Z-194 ja entregue e hash da Z-207 no tracker (#743)"
+   "feat(z-094): o resultado do swipe também sai como cartão de story (#744)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

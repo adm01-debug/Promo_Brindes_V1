@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "d959baed3b34d5fff41e1b1212e903e74d7e11d8",
+  "sha": "4a62edd0708aaf720dbe49758ed9721391a2c388",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-18 15:11 UTC",
+  "generated_at": "2026-12-18 15:29 UTC",
   "files_total": 1599,
   "code_files": 1178,
-  "code_lines": 168097,
+  "code_lines": 168153,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "a73af2885099dcbc",
+ "facts_hash": "511784e2880f4a4a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -13638,7 +13638,7 @@
   {
    "module": "src/components",
    "files": 169,
-   "lines": 17764,
+   "lines": 17791,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -13838,7 +13838,7 @@
   {
    "module": "src/lib",
    "files": 320,
-   "lines": 29159,
+   "lines": 29162,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, OverlayCloseVia, LoadSurface, LoadFailureReason",
@@ -13994,7 +13994,7 @@
   {
    "module": "src/pages",
    "files": 74,
-   "lines": 14514,
+   "lines": 14540,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -32711,6 +32711,10 @@
    },
    {
     "file": "src/components/RelationshipMoments.test.tsx",
+    "name": "mede o mesmo gesto com o nome do anexo C (Z-229)"
+   },
+   {
+    "file": "src/components/RelationshipMoments.test.tsx",
     "name": "recusa data fora da janela de um ano atrás a dez à frente"
    },
    {
@@ -38803,6 +38807,10 @@
    },
    {
     "file": "src/pages/ApprovalPage.test.tsx",
+    "name": "abre sem o token da capa como a própria pessoa que montou (Z-229)"
+   },
+   {
+    "file": "src/pages/ApprovalPage.test.tsx",
     "name": "lista as peças com o motivo da curadoria"
    },
    {
@@ -39772,6 +39780,14 @@
    {
     "file": "src/pages/QuotePage.context.test.tsx",
     "name": "devolve o que foi digitado e regrava o rascunho"
+   },
+   {
+    "file": "src/pages/QuotePage.context.test.tsx",
+    "name": "conversa com contexto no orçamento (Z-229)"
+   },
+   {
+    "file": "src/pages/QuotePage.context.test.tsx",
+    "name": "mede o clique no WhatsApp pré-preenchido com o nome do anexo C"
    },
    {
     "file": "src/pages/QuotePage.test.ts",
@@ -66339,7 +66355,7 @@
   },
   "src/components/QuoteDrawer.test.tsx": {
    "path": "src/components/QuoteDrawer.test.tsx",
-   "lines": 326,
+   "lines": 331,
    "is_test": true,
    "rule_comments": [
     "O orçamento chama esse campo de \"Como considerar\"; o drawer não pode"
@@ -66366,7 +66382,7 @@
   },
   "src/components/QuoteDrawer.tsx": {
    "path": "src/components/QuoteDrawer.tsx",
-   "lines": 614,
+   "lines": 617,
    "exports": [
     "function QuoteDrawer"
    ],
@@ -66432,13 +66448,14 @@
   },
   "src/components/RelationshipMoments.test.tsx": {
    "path": "src/components/RelationshipMoments.test.tsx",
-   "lines": 144,
+   "lines": 161,
    "is_test": true,
    "tests": [
     "RelationshipMoments (Z-225)",
     "mostra o estado vazio com convite para cadastrar o primeiro momento",
     "grava no navegador quem não está logado",
     "oferece levar os momentos para o WhatsApp depois do primeiro",
+    "mede o mesmo gesto com o nome do anexo C (Z-229)",
     "recusa data fora da janela de um ano atrás a dez à frente",
     "carrega da conta e grava pela RPC quem está logado",
     "apaga só depois da confirmação em dois toques",
@@ -66447,7 +66464,7 @@
   },
   "src/components/RelationshipMoments.tsx": {
    "path": "src/components/RelationshipMoments.tsx",
-   "lines": 273,
+   "lines": 275,
    "exports": [
     "function RelationshipMoments"
    ],
@@ -68674,7 +68691,7 @@
   },
   "src/lib/analytics.ts": {
    "path": "src/lib/analytics.ts",
-   "lines": 526,
+   "lines": 529,
    "exports": [
     "type NavigationSurface",
     "type OverlayName",
@@ -75226,7 +75243,7 @@
   },
   "src/pages/ApprovalPage.test.tsx": {
    "path": "src/pages/ApprovalPage.test.tsx",
-   "lines": 140,
+   "lines": 146,
    "is_test": true,
    "routes": [
     {
@@ -75251,6 +75268,7 @@
    "tests": [
     "ApprovalPage (Z-206)",
     "mostra o resumo de 30 s que veio na capa assinada",
+    "abre sem o token da capa como a própria pessoa que montou (Z-229)",
     "lista as peças com o motivo da curadoria",
     "sem capa, oferece preparar o resumo em vez de inventar título",
     "link revogado ou fora do formato explica a saída",
@@ -75260,7 +75278,7 @@
   },
   "src/pages/ApprovalPage.tsx": {
    "path": "src/pages/ApprovalPage.tsx",
-   "lines": 375,
+   "lines": 376,
    "exports": [
     "function ApprovalPage"
    ],
@@ -76514,7 +76532,7 @@
   },
   "src/pages/QuotePage.context.test.tsx": {
    "path": "src/pages/QuotePage.context.test.tsx",
-   "lines": 766,
+   "lines": 782,
    "is_test": true,
    "routes": [
     {
@@ -76593,7 +76611,9 @@
     "sem rascunho recuperado n\\u00e3o h\\u00e1 retomada: a aus\\u00eancia de idade \\u00e9 a guarda",
     "descartar o rascunho a pedido do visitante anuncia a faixa",
     "desfazer ao apagar o rascunho (N-143)",
-    "devolve o que foi digitado e regrava o rascunho"
+    "devolve o que foi digitado e regrava o rascunho",
+    "conversa com contexto no orçamento (Z-229)",
+    "mede o clique no WhatsApp pré-preenchido com o nome do anexo C"
    ]
   },
   "src/pages/QuotePage.test.ts": {
@@ -76608,7 +76628,7 @@
   },
   "src/pages/QuotePage.tsx": {
    "path": "src/pages/QuotePage.tsx",
-   "lines": 946,
+   "lines": 949,
    "exports": [
     "function QuotePage"
    ],
@@ -80748,10 +80768,31 @@
   }
  },
  "git": {
-  "sha": "d959baed3b34d5fff41e1b1212e903e74d7e11d8",
+  "sha": "4a62edd0708aaf720dbe49758ed9721391a2c388",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "4a62edd",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "feat(analytics): eventos de aprovacao e conversa com origem (Z-229) (#747)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/execucao/PLANO_Z_PROGRESSO.md",
+     "docs/plano-z/04-blocos-G-H.md",
+     "scripts/analytics-contract-baseline.json",
+     "src/components/QuoteDrawer.test.tsx",
+     "src/components/QuoteDrawer.tsx",
+     "src/components/RelationshipMoments.test.tsx",
+     "src/components/RelationshipMoments.tsx",
+     "src/lib/analytics.ts",
+     "src/pages/ApprovalPage.test.tsx",
+     "src/pages/ApprovalPage.tsx",
+     "src/pages/QuotePage.context.test.tsx",
+     "src/pages/QuotePage.tsx"
+    ]
+   },
    {
     "sha": "d959bae",
     "date": "2026-12-18",
@@ -81238,256 +81279,6 @@
      "site-supabase/supabase/tests/database/account_magazines.test.sql",
      "site-supabase/supabase/tests/database/brand_studio.test.sql"
     ]
-   },
-   {
-    "sha": "593ae76",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "feat(conta): meus kits, mockups, momentos e aprovacao da campanha (Z-248 + Z-247 + Z-225 + Z-206) (#698)",
-    "files": [
-     ".env.example",
-     ".gitignore",
-     "api/_lib/aiProvider.ts",
-     "api/_lib/contracts.ts",
-     "api/_lib/fatorxAgents.ts",
-     "api/_lib/operationalAlerts.ts",
-     "api/_lib/schemas/pages.ts",
-     "api/_lib/siteDatabase.ts",
-     "api/approval-token.ts",
-     "api/cnpj.test.ts",
-     "api/cnpj.ts",
-     "api/ideas.ts",
-     "api/search-intent.ts",
-     "api/sector-demand.ts",
-     "api/site-page.ts",
-     "content/produtos/00708P.json",
-     "content/produtos/02505.json",
-     "content/produtos/03006.json",
-     "content/produtos/05045.json",
-     "content/produtos/05048.json",
-     "content/produtos/05068.json",
-     "content/produtos/06070M.json",
-     "content/produtos/08004.json",
-     "content/produtos/13404.json",
-     "content/produtos/14809.json",
-     "docs/AUTOMACAO_LOCAL.md",
-     "docs/DATABASE_DICTIONARY.md",
-     "docs/DATABASE_FUNCTION_CONTRACTS.md",
-     "docs/DATABASE_SCHEMA.md",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/audits/orfaos-src-20261217/00-inventario.md",
-     "docs/conteudo/SERIE_GAVETA.md",
-     "docs/conteudo/SERIE_GAVETA_LOTE_1.json",
-     "docs/decisoes/2026-12-17-zd-09-view-prova-social.md",
-     "docs/execucao/PLANO_Z_PROGRESSO.md",
-     "docs/inventario-afirmacoes/INVENTARIO.md",
-     "docs/inventario-afirmacoes/afirmacoes.json",
-     "docs/plano-z/01-blocos-A-B.md",
-     "docs/plano-z/02-blocos-C-D.md",
-     "docs/plano-z/03-blocos-E-F.md",
-     "docs/plano-z/04-blocos-G-H.md",
-     "docs/plano-z/05-blocos-I-J-K-L.md",
-     "e2e/account-a11y.spec.ts",
-     "e2e/brand-studio.mobile.spec.ts",
-     "e2e/duel.mobile.spec.ts",
-     "e2e/product-detail.spec.ts",
-     "e2e/quiz.desktop.spec.ts",
-     "e2e/quiz.mobile.spec.ts",
-     "e2e/rotas-novas-a11y.spec.ts",
-     "package.json",
-     "playwright.config.ts",
-     "public/images/og/aprovacao-capa.png",
-     "public/images/og/campanha-stories.png",
-     "scripts/analytics-contract-baseline.json",
-     "scripts/automation.config.json",
-     "scripts/check-performance-budget.mjs",
-     "scripts/generate-social-cards.mjs",
-     "scripts/generate-social-video.mjs",
-     "scripts/social-cards.json",
-     "scripts/validate-analytics-contract.mjs",
-     "shared/approvalToken.ts",
-     "shared/campaignToken.test.ts",
-     "shared/campaignToken.ts",
-     "shared/knowledge.test.ts",
-     "shared/knowledge.ts",
-     "shared/pageMeta.ts",
-     "shared/searchIntent.test.ts",
-     "shared/searchIntent.ts",
-     "shared/searchLexicon.ts",
-     "shared/site-database.types.ts",
-     "shared/socialImages.ts",
-     "site-supabase/supabase/migrations/20261216140000_add_account_kit_rpcs.sql",
-     "site-supabase/supabase/migrations/20261216160000_add_customer_mockup_rpcs.sql",
-     "site-supabase/supabase/migrations/20261216170000_add_customer_moment_rpcs.sql",
-     "site-supabase/supabase/migrations/20261217100000_magazine_open_days_to_customer_magazines.sql",
-     "site-supabase/supabase/migrations/20261217110000_list_my_magazines_open_days.sql",
-     "site-supabase/supabase/migrations/20261217120000_add_v_site_demand_by_sector.sql",
-     "site-supabase/supabase/tests/database/account_kits.test.sql",
-     "site-supabase/supabase/tests/database/account_magazines.test.sql",
-     "site-supabase/supabase/tests/database/account_mockups.test.sql",
-     "site-supabase/supabase/tests/database/account_moments.test.sql",
-     "site-supabase/supabase/tests/database/demand_by_sector.test.sql",
-     "src/App.tsx",
-     "src/components/ApprovalPresentation.test.tsx",
-     "src/components/ApprovalPresentation.tsx",
-     "src/components/CatalogComparisonTray.duel.test.tsx",
-     "src/components/CatalogComparisonTray.tsx",
-     "src/components/Layout.addNotice.test.tsx",
-     "src/components/Layout.mobileNav.test.tsx",
-     "src/components/Layout.scrollLock.test.tsx",
-     "src/components/Layout.viewportHeight.test.tsx",
-     "src/components/ProductCard.tsx",
-     "src/components/QuoteDrawer.test.tsx",
-     "src/components/QuoteDrawer.tsx",
-     "src/components/QuoteDrawer.uso.test.tsx",
-     "src/components/QuoteDrawerMagazine.test.tsx",
-     "src/components/RelationshipMoments.test.tsx",
-     "src/components/RelationshipMoments.tsx",
-     "src/components/account/CompanyCalendar.tsx",
-     "src/components/account/LocalStateImport.test.tsx",
-     "src/components/account/LocalStateImport.tsx",
-     "src/components/account/MockupGallery.test.tsx",
-     "src/components/account/MockupGallery.tsx",
-     "src/components/account/MyKits.test.tsx",
-     "src/components/account/MyKits.tsx",
-     "src/components/account/MyMagazines.test.tsx",
-     "src/components/account/MyMagazines.tsx",
-     "src/components/account/mockup-gallery.css",
-     "src/components/account/my-kits.css",
-     "src/components/approval-presentation.css",
-     "src/components/approval/ApproveActions.test.tsx",
-     "src/components/approval/ApproveActions.tsx",
-     "src/components/approval/approve-actions.css",
-     "src/components/feed/FeedShell.test.tsx",
-     "src/components/feed/feed.css",
-     "src/components/feed/feedItems.test.tsx",
-     "src/components/feed/renderers/AccountFeedItem.tsx",
-     "src/components/feed/renderers/ProductFeedItem.test.tsx",
-     "src/components/feed/renderers/ProductFeedItem.tsx",
-     "src/components/feed/renderers/QuestionFeedItem.test.tsx",
-     "src/components/feed/renderers/QuestionFeedItem.tsx",
-     "src/components/product/SeeWithMyBrand.save.test.tsx",
-     "src/components/product/SeeWithMyBrand.tsx",
-     "src/components/product/UsageQuickCheck.tsx",
-     "src/components/quiz/ShareResult.test.tsx",
-     "src/components/quiz/ShareResult.tsx",
-     "src/components/relationship-moments.css",
-     "src/components/social/SectorDemand.tsx",
-     "src/components/social/sectorDemand.css",
-     "src/lib/analytics.test.ts",
-     "src/lib/analytics.ts",
-     "src/lib/approval.test.ts",
-     "src/lib/approval.ts",
-     "src/lib/approvalLeadTime.test.ts",
-     "src/lib/approvalLeadTime.ts",
-     "src/lib/approvalMark.test.ts",
-     "src/lib/approvalMark.ts",
-     "src/lib/approvalRequest.test.ts",
-     "src/lib/approvalRequest.ts",
-     "src/lib/approvalUsage.test.ts",
-     "src/lib/approvalUsage.ts",
-     "src/lib/auth/providers.test.ts",
-     "src/lib/auth/providers.ts",
-     "src/lib/campaignShareCard.test.ts",
-     "src/lib/campaignShareCard.ts",
-     "src/lib/catalog.ts",
-     "src/lib/catalogInfinite.test.tsx",
-     "src/lib/catalogInfinite.ts",
-     "src/lib/catalogRanking.ts",
-     "src/lib/celebration.test.ts",
-     "src/lib/celebration.ts",
-     "src/lib/cnpjLookup.test.ts",
-     "src/lib/cnpjLookup.ts",
-     "src/lib/commemorativeDates.test.ts",
-     "src/lib/customerKits.ts",
-     "src/lib/customerMockups.ts",
-     "src/lib/duel.test.ts",
-     "src/lib/duel.ts",
-     "src/lib/featureFlags.test.ts",
-     "src/lib/hooks.ts",
-     "src/lib/ics.test.ts",
-     "src/lib/ics.ts",
-     "src/lib/journeyIdentityStore.test.ts",
-     "src/lib/journeyIdentityStore.ts",
-     "src/lib/kitBuilder.test.ts",
-     "src/lib/kitBuilder.ts",
-     "src/lib/kitCopy.test.ts",
-     "src/lib/kitCopy.ts",
-     "src/lib/kitImage.ts",
-     "src/lib/kitRoutes.ts",
-     "src/lib/localStateImport.test.ts",
-     "src/lib/localStateImport.ts",
-     "src/lib/magazineOpenDays.test.ts",
-     "src/lib/magazineOpenDays.ts",
-     "src/lib/magazines.ts",
-     "src/lib/mockup/compose.budget.test.ts",
-     "src/lib/mockup/logoPlacement.test.ts",
-     "src/lib/mockup/logoPlacement.ts",
-     "src/lib/mockup/techniqueGroup.ts",
-     "src/lib/mockupFeed.test.ts",
-     "src/lib/mockupFeed.ts",
-     "src/lib/momentCalendar.test.ts",
-     "src/lib/momentCalendar.ts",
-     "src/lib/momentReminder.test.ts",
-     "src/lib/momentReminder.ts",
-     "src/lib/productBadges.test.ts",
-     "src/lib/productBadges.ts",
-     "src/lib/quoteDraft.ts",
-     "src/lib/quoteRequest.ts",
-     "src/lib/relationshipMoments.ts",
-     "src/lib/searchIntentClient.test.ts",
-     "src/lib/searchIntentClient.ts",
-     "src/lib/searchRelevance.ts",
-     "src/lib/sectorDemand.test.ts",
-     "src/lib/sectorDemand.ts",
-     "src/lib/sectorMemory.test.ts",
-     "src/lib/sectorMemory.ts",
-     "src/lib/usageQuickCheck.test.ts",
-     "src/lib/usageQuickCheck.ts",
-     "src/lib/whatsappContact.test.ts",
-     "src/lib/whatsappContact.ts",
-     "src/pages/ApprovalPage.test.tsx",
-     "src/pages/ApprovalPage.tsx",
-     "src/pages/ApprovalPrintPage.test.tsx",
-     "src/pages/ApprovalPrintPage.tsx",
-     "src/pages/CommemorativeDatesPage.tsx",
-     "src/pages/CustomerAccountPage.test.tsx",
-     "src/pages/CustomerAccountPage.tsx",
-     "src/pages/CustomerLoginPage.tsx",
-     "src/pages/DuelPage.tsx",
-     "src/pages/IdeaAiPage.tsx",
-     "src/pages/KitBuilderPage.e089.test.tsx",
-     "src/pages/KitBuilderPage.test.tsx",
-     "src/pages/KitBuilderPage.tsx",
-     "src/pages/KitBuilderPageMagazine.test.tsx",
-     "src/pages/ProductPage.quantity.test.tsx",
-     "src/pages/ProductPage.tsx",
-     "src/pages/ProductPage.vida.test.tsx",
-     "src/pages/ProductPage.video.test.tsx",
-     "src/pages/QuizPage.test.tsx",
-     "src/pages/QuizPage.tsx",
-     "src/pages/QuotePage.tsx",
-     "src/pages/SharedSelectionPage.tsx",
-     "src/pages/approval-print.css",
-     "src/pages/approval.css",
-     "src/pages/duel.css",
-     "src/pages/idea.css",
-     "src/pages/kit-builder.css",
-     "src/pages/quiz.css",
-     "src/styles.css",
-     "src/types.ts",
-     "tests/api/aiProvider.test.ts",
-     "tests/api/ideas.test.ts",
-     "tests/api/present-page.test.ts",
-     "tests/api/searchIntent.test.ts",
-     "tests/api/sectorDemand.test.ts",
-     "tests/api/site-page.test.ts",
-     "tests/generate-database-docs.node.mjs",
-     "tests/ui/foco-e-variantes-de-link.test.ts",
-     "tests/validate-persuasion-limits.node.mjs",
-     "vercel.json",
-     "vite.config.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -81504,27 +81295,7 @@
     4
    ],
    [
-    "docs/plano-z/05-blocos-I-J-K-L.md",
-    4
-   ],
-   [
-    "scripts/check-performance-budget.mjs",
-    4
-   ],
-   [
-    "docs/inventario-afirmacoes/INVENTARIO.md",
-    4
-   ],
-   [
-    "docs/inventario-afirmacoes/afirmacoes.json",
-    4
-   ],
-   [
     "src/pages/QuotePage.tsx",
-    4
-   ],
-   [
-    "src/styles.css",
     4
    ],
    [
@@ -81532,35 +81303,23 @@
     3
    ],
    [
-    "docs/plano-z/02-blocos-C-D.md",
+    "docs/plano-z/05-blocos-I-J-K-L.md",
     3
    ],
    [
-    "shared/approvalToken.ts",
+    "scripts/check-performance-budget.mjs",
     3
    ],
    [
-    ".env.example",
+    "docs/inventario-afirmacoes/INVENTARIO.md",
     3
    ],
    [
-    "api/site-page.ts",
+    "docs/inventario-afirmacoes/afirmacoes.json",
     3
    ],
    [
-    "docs/AUTOMACAO_LOCAL.md",
-    3
-   ],
-   [
-    "package.json",
-    3
-   ],
-   [
-    "scripts/automation.config.json",
-    3
-   ],
-   [
-    "src/pages/kit-builder.css",
+    "src/styles.css",
     3
    ],
    [
@@ -81568,8 +81327,40 @@
     3
    ],
    [
-    "vercel.json",
+    "docs/AUDITORIA_REFS_REMOTAS_20261217.md",
     3
+   ],
+   [
+    "scripts/analytics-contract-baseline.json",
+    2
+   ],
+   [
+    "src/components/QuoteDrawer.test.tsx",
+    2
+   ],
+   [
+    "src/components/QuoteDrawer.tsx",
+    2
+   ],
+   [
+    "src/lib/analytics.ts",
+    2
+   ],
+   [
+    "src/pages/ApprovalPage.test.tsx",
+    2
+   ],
+   [
+    "docs/plano-z/02-blocos-C-D.md",
+    2
+   ],
+   [
+    "src/components/feed/useFeedSource.ts",
+    2
+   ],
+   [
+    "src/pages/FeedPage.tsx",
+    2
    ]
   ]
  }

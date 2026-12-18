@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d959baed3b34d5fff41e1b1212e903e74d7e11d8",
+  "commit": "4a62edd0708aaf720dbe49758ed9721391a2c388",
   "branch": "main",
-  "data_commit": "2026-12-18T14:55:35Z",
+  "data_commit": "2026-12-18T15:28:34Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "4a62edd",
+    "data": "2026-12-18",
+    "assunto": "feat(analytics): eventos de aprovacao e conversa com origem (Z-229) (#747)"
+   },
    {
     "sha": "d959bae",
     "data": "2026-12-18",
@@ -126,18 +131,13 @@
     "sha": "4d66acf",
     "data": "2026-12-17",
     "assunto": "docs: auditoria das 936 refs remotas contra a main (17/12) (#712)"
-   },
-   {
-    "sha": "cba5430",
-    "data": "2026-12-17",
-    "assunto": "fix(db): fecha as concessoes do Security Advisor com decisao por funcao (#703) (#711)"
    }
   ],
-  "arquivos_mudados_7d": 745,
+  "arquivos_mudados_7d": 744,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 178
+    "mudancas": 179
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 42
+    "mudancas": 43
    },
    {
     "pasta": "tests/check-performance-budget.node.mjs",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/pages/QuotePage.tsx",
-    "mudancas": 37
+    "mudancas": 38
    },
    {
     "pasta": "tests/api/contracts",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 178
+    "mudancas": 179
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 42
+    "mudancas": 43
    },
    {
     "arquivo": "tests/check-performance-budget.node.mjs",
@@ -223,18 +223,18 @@
    },
    {
     "arquivo": "src/pages/QuotePage.tsx",
-    "mudancas": 37
+    "mudancas": 38
    },
    {
     "arquivo": "package.json",
     "mudancas": 30
    },
    {
-    "arquivo": "docs/DATABASE_DICTIONARY.md",
-    "mudancas": 29
+    "arquivo": "src/components/QuoteDrawer.tsx",
+    "mudancas": 30
    },
    {
-    "arquivo": "src/components/QuoteDrawer.tsx",
+    "arquivo": "docs/DATABASE_DICTIONARY.md",
     "mudancas": 29
    },
    {
@@ -247,7 +247,7 @@
    },
    {
     "arquivo": "src/lib/analytics.ts",
-    "mudancas": 27
+    "mudancas": 28
    },
    {
     "arquivo": "src/pages/ProductPage.tsx",
@@ -320,7 +320,7 @@
  "contagens": {
   "arquivos_total": 1787,
   "arquivos_codigo": 997,
-  "linhas_codigo": 137762,
+  "linhas_codigo": 137818,
   "rotas": 64,
   "rotas_http_backend": 27,
   "vistas_por_id": 0,
@@ -1044,7 +1044,7 @@
   },
   "src/components": {
    "arquivos": 169,
-   "linhas": 17764
+   "linhas": 17791
   },
   "src/context": {
    "arquivos": 13,
@@ -1052,7 +1052,7 @@
   },
   "src/lib": {
    "arquivos": 320,
-   "linhas": 29159
+   "linhas": 29162
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -1060,7 +1060,7 @@
   },
   "src/pages": {
    "arquivos": 74,
-   "linhas": 14514
+   "linhas": 14540
   },
   "src/repZ287.test.tsx": {
    "arquivos": 1,
@@ -1326,7 +1326,7 @@
   },
   {
    "arquivo": "src/pages/QuotePage.tsx",
-   "linhas": 946
+   "linhas": 949
   },
   {
    "arquivo": "scripts/maintenance/run.mjs",
@@ -1346,7 +1346,7 @@
   },
   {
    "arquivo": "src/components/QuoteDrawer.tsx",
-   "linhas": 614
+   "linhas": 617
   },
   {
    "arquivo": "api/_lib/contracts.ts",
@@ -1374,7 +1374,7 @@
   },
   {
    "arquivo": "src/lib/analytics.ts",
-   "linhas": 526
+   "linhas": 529
   },
   {
    "arquivo": "src/lib/catalog.ts",
