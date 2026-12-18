@@ -467,7 +467,10 @@ export function QuoteDrawer() {
                   href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() => trackFunnelEvent('whatsapp_opened', { placement: 'drawer' })}
+                  onClick={() => {
+                    trackFunnelEvent('whatsapp_opened', { placement: 'drawer' });
+                    trackFunnelEvent('contact_whatsapp_prefilled', { origem: 'catalogo' });
+                  }}
                 >
                   Abrir WhatsApp com este contexto <ArrowRight size={16} />
                 </a>

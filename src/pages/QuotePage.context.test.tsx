@@ -762,4 +762,20 @@ describe('desfazer ao apagar o rascunho (N-143)', () => {
     );
   });
 });
+
+describe('conversa com contexto no orçamento (Z-229)', () => {
+  beforeEach(() => {
+    mocks.resetCampaign();
+    mocks.track.mockClear();
+  });
+  afterEach(() => { cleanup(); mocks.track.mockClear(); });
+
+  it('mede o clique no WhatsApp pré-preenchido com o nome do anexo C', () => {
+    renderPage();
+    const link = screen.getByRole('link', { name: /Prefere falar direto\? Abrir no WhatsApp com este contexto/ });
+    fireEvent.click(link);
+    expect(mocks.track).toHaveBeenCalledWith('whatsapp_opened', { placement: 'utility' });
+    expect(mocks.track).toHaveBeenCalledWith('contact_whatsapp_prefilled', { origem: 'catalogo' });
+  });
+});
 });

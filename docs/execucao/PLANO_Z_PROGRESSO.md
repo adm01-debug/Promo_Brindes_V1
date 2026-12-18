@@ -1,4 +1,4 @@
-﻿# Progresso do plano Z (300 etapas)
+# Progresso do plano Z (300 etapas)
 
 > Arquivo de rastreabilidade da etapa Z-002 do plano `docs/plano-z/`. **Regra:**
 > atualizado a cada PR mergeada do plano. Antes de abrir a branch de um lote,
@@ -253,7 +253,7 @@ Formato: `Z-NNN | estado | PR | SHA | evidência`. Estado inicial de todas as
 | Z-226 | Lembrete por `.ics` e por WhatsApp | entregue · pilha #698 | #698 | 18aa7892 | `src/lib/ics.ts` (VTIMEZONE de Sao Paulo) usado por `RelationshipMoments.tsx` e `src/lib/momentReminder.ts` com o "me lembrar no WhatsApp" dos proximos 5 momentos |
 | Z-227 | Datas comemorativas: mesma fonte do V4 | entregue | #566 | - | `src/lib/commemorativeDates.ts` + `.test.ts` na main; `content/datas/2026.json` e `2027.json` publicados em #656 como registro editorial anual (Q11) |
 | Z-228 | Celebração com limite | entregue · pilha #698 | #698 | 18aa7892 | `src/lib/celebration.ts` (canvas proprio, 18 pecas, 1,6 s, respeita `prefers-reduced-motion`) chamado no envio do orcamento (`QuotePage.tsx`) e no "aprovo" (`ApproveActions.tsx`) |
-| Z-229 | Eventos de aprovação e conversa | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-229 | Eventos de aprovação e conversa | entregue na branch | PR aberta | — | `approval_open` leva `origem` (`link` com o token da capa, `propria` sem ele) em `src/pages/ApprovalPage.tsx:127`; `contact_whatsapp_prefilled { origem: 'catalogo' }` dispara no link do WhatsApp com contexto de `QuoteDrawer.tsx:472` e no link direto de `QuotePage.tsx`; `calendar_ics { moments }` dispara junto do `moment_ics` em `RelationshipMoments.tsx:167`; `approval_marked`, `approval_present`, `approval_print` e `calendar_whatsapp` reconferidos ligados. Testes: 115/115 em `analytics`, `ApprovalPage`, `QuoteDrawer`, `RelationshipMoments` e `QuotePage.context`; `tsc -b` e `eslint` limpos. |
 | Z-230 | e2e da aprovação e da conversa | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
 | Z-231 | Acessibilidade do bloco | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
 | Z-232 | Verificador cobre o bloco | entregue | #698 | 593ae764 | `tests/validate-persuasion-limits.node.mjs:202` fixa `src/components/approval/ApproveActions.tsx`, `src/components/contact/WhoAnswers.tsx` e `src/lib/whatsappContact.ts` como alvos do `persuasion:check` — reconfirmado nesta auditoria (18/12) |
