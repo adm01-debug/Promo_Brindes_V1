@@ -1670,11 +1670,12 @@
   {
    "arquivo": "src/lib/contactDraft.test.ts",
    "tipo": "unit",
-   "linhas": 43,
+   "linhas": 49,
    "testa": [
+    "shared/contactRules.ts",
     "src/lib/contactDraft.ts"
    ],
-   "casos": 6
+   "casos": 7
   },
   {
    "arquivo": "src/lib/contactRequest.test.ts",
@@ -2262,12 +2263,13 @@
   {
    "arquivo": "src/lib/quoteDraft.test.ts",
    "tipo": "unit",
-   "linhas": 87,
+   "linhas": 93,
    "testa": [
+    "shared/contactRules.ts",
     "src/lib/quoteBriefing.ts",
     "src/lib/quoteDraft.ts"
    ],
-   "casos": 10
+   "casos": 11
   },
   {
    "arquivo": "src/lib/quoteItems.test.ts",
@@ -3163,12 +3165,12 @@
   {
    "arquivo": "tests/api/contact-parity.test.ts",
    "tipo": "unit",
-   "linhas": 67,
+   "linhas": 116,
    "testa": [
     "api/_lib/schemas/lead.ts",
     "shared/contactRules.ts"
    ],
-   "casos": 4
+   "casos": 10
   },
   {
    "arquivo": "tests/api/contracts/backward-compatibility.contract.test.ts",
@@ -4682,7 +4684,7 @@
   "shared/catalogEditorial.ts": 3,
   "shared/catalogIndexing.ts": 2,
   "shared/catalogMeta.ts": 2,
-  "shared/contactRules.ts": 1,
+  "shared/contactRules.ts": 3,
   "shared/dates.ts": 1,
   "shared/holidays.ts": 1,
   "shared/ideaLandingPages.ts": 5,

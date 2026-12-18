@@ -1153,6 +1153,7 @@
    "src/lib/commercialBackofficeContract.ts"
   ],
   "src/lib/contactDraft.ts": [
+   "shared/contactRules.ts",
    "src/lib/storageKeys.ts",
    "src/types.ts"
   ],
@@ -1393,6 +1394,7 @@
    "src/types.ts"
   ],
   "src/lib/quoteDraft.ts": [
+   "shared/contactRules.ts",
    "src/lib/quoteBriefing.ts",
    "src/lib/storageKeys.ts",
    "src/types.ts"
@@ -1701,6 +1703,7 @@
    "src/lib/siteSupabase.ts"
   ],
   "src/pages/CustomerQuotePage.tsx": [
+   "shared/contactRules.ts",
    "src/components/BackLink.tsx",
    "src/components/CustomerRoute.tsx",
    "src/components/InternalBreadcrumbs.tsx",

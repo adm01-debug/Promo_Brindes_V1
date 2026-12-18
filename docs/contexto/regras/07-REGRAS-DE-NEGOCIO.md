@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4b747c1d46` · branch `main` · 2026-12-18 05:57 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `569674d5f2` · branch `main` · 2026-12-18 06:06 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2204,7 +2204,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (5366 testes em 525 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5372 testes em 525 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2337,6 +2337,7 @@ _nenhum item encontrado_
 | `src/lib/magazineFromSelection.test.ts` | 12 | magazineFromQuoteItems — capa e aprovação (Z-190) · usa o nome da campanha como destinatário quando ninguém informa a empresa · deixa a capa anônima quando não há empresa nem campanha · leva empresa, prazo e contato para a página de aprovação … |
 | `src/lib/overlayDismiss.test.ts` | 12 | fechamento pelo fundo (N-042) · fecha só quando pressionar e soltar acontecem no próprio fundo · não fecha quando o gesto começa dentro do painel e termina no fundo (seleção de texto) · não fecha quando aperta no fundo e solta dentro do painel … |
 | `src/lib/quoteBriefing.test.ts` | 12 | contexto opcional do briefing · preserva apenas escolhas reconhecidas e texto limitado · descarta briefing vazio ou valores manipulados · gera um resumo humano para e-mail e área do cliente … |
+| `src/lib/quoteDraft.test.ts` | 12 | rascunho do briefing · mantém o briefing no navegador para a pessoa voltar ao catálogo · confirma que o rascunho foi persistido e que o navegador aceitou o storage · remove o rascunho vencido em vez de reapresentar dados pessoais antigos … |
 | `src/pages/CustomerAccountPage.test.tsx` | 12 | Área do Cliente · reivindica o histórico uma vez por identidade e só refaz a listagem ao filtrar (E-076) · falha no resumo dos dados mostra erro com nova tentativa, sem  · falha ao recarregar o resumo depois de salvar o perfil avisa e oferece nova tentativa (E-075) … |
 | `tests/api/ideas.adversarial.test.ts` | 12 | guard de números · recusa preço em real, prazo e mínimo fora da ficha · recusa promessa de resultado e prova social inventada · resposta do modelo sob ataque … |
 | `e2e/product-share.spec.ts` | 11 | compartilhar abre a folha do pack e fecha no Escape · link sai com a cor escolhida e é copiado para a área de transferência · aparelho sem compartilhamento nativo · imagem do feed sai em 1080x1350 com a página e sem preço … |
@@ -2345,7 +2346,6 @@ _nenhum item encontrado_
 | `src/components/CatalogFeedback.test.tsx` | 11 | nova tentativa com estado próprio (N-093) · mostra que está tentando e não aceita novo clique · sem nova tentativa (produto inexistente) não mostra o botão · estado vazio com remoção filtro a filtro (N-169) … |
 | `src/components/account/MyMagazines.test.tsx` | 11 | MyMagazines · sem login convida a entrar e nao consulta a conta · lista vazia explica o estado e mostra a marca aplicada · mostra modelo, aberturas e o link publico de cada revista … |
 | `src/lib/contactBackofficeContract.test.ts` | 11 | contrato do back-office de contatos · le a pagina da fila no formato da RPC list_site_contact_requests · normaliza campos opcionais ausentes para null · nao inventa canal nem status fora do banco … |
-| `src/lib/quoteDraft.test.ts` | 11 | rascunho do briefing · mantém o briefing no navegador para a pessoa voltar ao catálogo · confirma que o rascunho foi persistido e que o navegador aceitou o storage · remove o rascunho vencido em vez de reapresentar dados pessoais antigos … |
 | `tests/ci-health-metrics.node.mjs` | 11 | não contabiliza cancelamento, timeout ou execução pendente como sucesso · separa conclusões neutras e ignoradas do denominador terminal · amostra sem conclusão terminal permanece inconclusiva · taxas arredondadas continuam somando exatamente 100 … |
 | `tests/site-operator.node.mjs` | 11 | validateEmail aceita e-mail bem formado e recusa o resto · validateDisplayName aceita 2 a 120 caracteres sem caractere de controle · buildAddSql e buildDeactivateSql dollar-quotam nome e e-mail com aspas, sem quebrar o literal · cada chamada sorteia uma tag de dollar-quoting diferente … |
 | `tests/validate-voice.node.mjs` | 11 | G01 reprova termo de contrato e aprova o rotulo do guia · G02 reprova  · G05 reprova giria, palavra de efeito e exclamacao dupla · G06 reprova tratamento por senhor e mantem  … |
@@ -2386,6 +2386,7 @@ _nenhum item encontrado_
 | `tests/generate-database-docs.node.mjs` | 9 | ida e volta: com as mesmas linhas do banco, o dicionário gerado é idêntico ao versionado · ida e volta: com as mesmas linhas do banco, o ERD gerado é idêntico ao versionado · gerar duas vezes produz o mesmo arquivo e a data vem da migration mais recente, não do relógio · comentário com quebra de linha ou barra vertical não parte a tabela Markdown … |
 | `tests/normalize-vercel-deployment-url.node.mjs` | 9 | adiciona https somente quando a CLI devolve hostname · preserva URL https já completa sem duplicar o protocolo · recusa protocolo, credencial, porta, caminho e domínio inesperados · CLI imprime exatamente uma origem normalizada … |
 | `tests/stage-app-shell.node.mjs` | 9 | copia o HTML do build byte a byte e não deixa arquivo temporário · aceita as variações de marcação que a função serverless aceita · reprova build sem root ou sem script de /assets e não grava o destino · reprova página de proteção da Vercel, que a função recusaria com 503 … |
+| `tests/api/contact-parity.test.ts` | 9 | E-166: validação de contato igual nas duas camadas · e-mail %j: veredito igual no front e na função · telefone %j: veredito igual no front e no módulo compartilhado · o canal de resposta é quem exige o telefone, não a regra de formato … |
 | `tests/api/product-page.test.ts` | 9 | HTML inicial de fichas de produto · escapa conteúdo de catálogo no head e no JSON-LD · Z-021: entrega o conteúdo da rota dentro de #root, sem depender de JavaScript · entrega produto com metadados específicos e schema sem virar checkout … |
 | `tests/api/sectorDemand.test.ts` | 9 | normalizeSector · tira acento, baixa a caixa e colapsa espaço · GET /api/sector-demand · recusa origem fora da lista … |
 | `tests/ui/aviso-de-rascunho.test.ts` | 9 | N-139 · aviso de rascunho recuperado com data e saída · anuncia o rascunho recuperado com papel amigável e nome próprio · mostra a data no formato brasileiro e a retenção · dá uma saída explícita sem apagar o formulário … |
@@ -2399,6 +2400,7 @@ _nenhum item encontrado_
 | `src/lib/analyticsConsent.test.ts` | 8 | N-200: recusa de medição · reconhece Global Privacy Control · reconhece Do Not Track 1 e  · sem sinal do navegador não bloqueia … |
 | `src/lib/catalogInfinite.test.tsx` | 8 | Z-061: useCatalogInfinite · Z-291: busca sem resultado pede a intencao uma unica vez e mostra o que ela achou · Z-291: intencao do dicionario nao dispara uma segunda consulta · carrega 12 no primeiro recorte e anexa o próximo sem repetir item … |
 | `src/lib/catalogTransport.test.ts` | 8 | catalogTransport (E-176) · expoe o timeout do catalogo em 12s · parseContentRange extrai o total e cai no fallback · repete uma vez quando o status e retentavel … |
+| `src/lib/contactDraft.test.ts` | 8 | rascunho do contato · devolve o que o visitante digitou · nao guarda a autorizacao de contato sozinha · descarta rascunho com mais de 24 horas … |
 | `src/lib/customerAccount.test.ts` | 8 | contrato da Área do Cliente · traduz somente estados operacionais reais · explica o proximo passo de cada status da solicitacao (PF-29) · aceita retorno apenas para dentro da Área do Cliente … |
 | `src/lib/feedEditorial.test.ts` | 8 | pickIdeaProducts (Z-059) · traz no maximo tres pecas e nunca uma sem imagem · coloca na frente a peca que casa com o termo da ideia · sem termo correspondente mantem a curadoria ja carregada pelo feed … |
 | `src/lib/ideaLandings.test.ts` | 8 | curadoria das landings de ideias · dá a cada tema uma consulta própria, senão a landing vira o catálogo inteiro · resolve o termo de onboarding pelo grupo de sinônimos da intenção, sem exigir kit · contexto de origem no catálogo (N-056) … |
@@ -2430,7 +2432,6 @@ _nenhum item encontrado_
 | `src/context/CustomerAuthContext.test.tsx` | 7 | inicialização da autenticação do cliente · sai do carregamento infinito, informa a falha e permite tentar novamente · trata o erro retornado pelo SDK mesmo quando a Promise é resolvida · não apaga a falha quando INITIAL_SESSION chega vazio após getSession falhar … |
 | `src/lib/catalogRanking.test.ts` | 7 | catalog ranking · prioriza intenção pesquisada sem usar preço ou estoque · intercala famílias equivalentes nos primeiros resultados · considera somente atributos publicados ao responder a um briefing … |
 | `src/lib/clientObservability.test.ts` | 7 | telemetria de erro da interface · envia apenas classe do erro e pathname, nunca mensagem ou query pessoal · não envia o identificador privado nem rotas arbitrárias ao reportar erros · passa pelo contrato tipado: chega ao gancho de teste e não derruba a tela se a telemetria falhar (PF-92) … |
-| `src/lib/contactDraft.test.ts` | 7 | rascunho do contato · devolve o que o visitante digitou · nao guarda a autorizacao de contato sozinha · descarta rascunho com mais de 24 horas … |
 | `src/lib/contactRequest.test.ts` | 7 | contato rápido · separa o consentimento do contato e registra sua versão · não transmite query ou fragmento da página de contato · prepara fallback de e-mail sem depender de infraestrutura … |
 | `src/lib/customerSelections.test.ts` | 7 | seleções privadas da conta · envia somente referências públicas e preserva o grupo alternativo · preserva o nome da cor quando o catálogo não fornece variantId · lista, cria e atualiza usando a versão recebida do servidor … |
 | `src/lib/feedDeadline.test.ts` | 7 | feedDeadline (Z-056/Q03) · entra quando a próxima data está a menos de 60 dias · fica fora quando a data ainda está longe · some quando a data já passou … |
@@ -2507,7 +2508,6 @@ _nenhum item encontrado_
 | `src/components/brand/LogoUpload.test.tsx` | 5 | LogoUpload · não guarda sem a declaração de direitos · guarda com direitos e registra o evento do funil · apaga o logo e as cores guardadas … |
 | `src/components/feed/FilterChips.test.tsx` | 5 | FilterChips (Z-062) · mostra o painel completo pelo  · sem filtro aplicado a faixa continua com a entrada do painel · remove um filtro em um toque, sem mexer nos outros … |
 | `src/components/feed/renderers/EditorialFeedItems.test.tsx` | 5 | IdeaFeedItem (Z-059) · mostra as pecas, a ideia inteira e a saida para o catalogo · sem pecas ainda abre a ideia · KitFeedItem (Z-059) … |
-| `src/components/feed/renderers/QuestionFeedItem.test.tsx` | 5 | QuestionFeedItem (Z-058) · grava o publico escolhido sem sair do feed · opcao sem publico continua sendo link para o catalogo · oferece pular a pergunta … |
 | … +225 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)

@@ -1196,7 +1196,7 @@
    "modulo": "lib",
    "arquivos": 158,
    "testes": 135,
-   "linhas": 17157,
+   "linhas": 17159,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1564,7 +1564,7 @@
    "modulo": "pages",
    "arquivos": 36,
    "testes": 37,
-   "linhas": 9773,
+   "linhas": 9774,
    "itens_menu": [
     "Catálogos",
     "Como funciona",

@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "4b747c1d46481bb6716cc6217de9104c3051dc16",
+  "sha": "569674d5f2978e2250d10646bdac66fbe249297e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-18 05:57 UTC",
+  "generated_at": "2026-12-18 06:06 UTC",
   "files_total": 1550,
   "code_files": 1136,
-  "code_lines": 164034,
+  "code_lines": 164098,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "a4e720784dd1b903",
+ "facts_hash": "6cb331e1b08ed7cf",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -11515,7 +11515,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 20
+    "deps_count": 21
    },
    {
     "path": "",
@@ -11597,7 +11597,7 @@
      "save_my_magazine",
      "set_my_magazine_archived"
     ],
-    "deps_count": 49
+    "deps_count": 50
    },
    {
     "path": "",
@@ -11919,7 +11919,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 28
+    "deps_count": 29
    },
    {
     "path": "/ideias",
@@ -12093,7 +12093,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 18
+    "deps_count": 19
    },
    {
     "path": "/produto/:identifier",
@@ -12137,7 +12137,7 @@
      "save_my_magazine",
      "set_my_magazine_archived"
     ],
-    "deps_count": 54
+    "deps_count": 55
    },
    {
     "path": "/revista/:token",
@@ -13808,7 +13808,7 @@
   {
    "module": "src/lib",
    "files": 308,
-   "lines": 28540,
+   "lines": 28554,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, OverlayCloseVia, LoadSurface, LoadFailureReason",
@@ -13964,7 +13964,7 @@
   {
    "module": "src/pages",
    "files": 73,
-   "lines": 14034,
+   "lines": 14035,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -14131,7 +14131,7 @@
   {
    "module": "tests",
    "files": 161,
-   "lines": 22985,
+   "lines": 23034,
    "tables": [
     "constructor",
     "quote_requests",
@@ -34973,6 +34973,10 @@
     "name": "apaga o rascunho a pedido"
    },
    {
+    "file": "src/lib/contactDraft.test.ts",
+    "name": "E-166: corta o telefone no teto da regra compartilhada, não num número copiado"
+   },
+   {
     "file": "src/lib/contactRequest.test.ts",
     "name": "contato rápido"
    },
@@ -36647,6 +36651,10 @@
    {
     "file": "src/lib/quoteDraft.test.ts",
     "name": "N-152: rascunho só com anexo continua válido"
+   },
+   {
+    "file": "src/lib/quoteDraft.test.ts",
+    "name": "E-166: corta o telefone no teto da regra compartilhada, não num número copiado"
    },
    {
     "file": "src/lib/quoteItems.test.ts",
@@ -42015,6 +42023,22 @@
    {
     "file": "tests/api/contact-parity.test.ts",
     "name": "a digitação do telefone é formatada do mesmo jeito nos dois formulários"
+   },
+   {
+    "file": "tests/api/contact-parity.test.ts",
+    "name": "E-166: a função recusa telefone acima do teto e aceita no teto"
+   },
+   {
+    "file": "tests/api/contact-parity.test.ts",
+    "name": "E-166: o teto do telefone vem de um lugar só"
+   },
+   {
+    "file": "tests/api/contact-parity.test.ts",
+    "name": "%s lê PHONE_MAX_CHARS em vez de repetir o número"
+   },
+   {
+    "file": "tests/api/contact-parity.test.ts",
+    "name": "nenhum ponto do telefone traz o teto cravado"
    },
    {
     "file": "tests/api/cron-watchdog.test.ts",
@@ -69083,7 +69107,7 @@
   },
   "src/lib/contactDraft.test.ts": {
    "path": "src/lib/contactDraft.test.ts",
-   "lines": 43,
+   "lines": 49,
    "is_test": true,
    "temporal": [
     "expect(loadContactDraft(inicio + 25 * 60 * 60 * 1_000)).toEqual(EMPTY_CONTACT_LEAD);"
@@ -69095,12 +69119,13 @@
     "descarta rascunho com mais de 24 horas",
     "ignora conteudo corrompido e apaga o rascunho",
     "preserva a preferencia de canal quando ha texto digitado",
-    "apaga o rascunho a pedido"
+    "apaga o rascunho a pedido",
+    "E-166: corta o telefone no teto da regra compartilhada, não num número copiado"
    ]
   },
   "src/lib/contactDraft.ts": {
    "path": "src/lib/contactDraft.ts",
-   "lines": 83,
+   "lines": 84,
    "exports": [
     "const CONTACT_DRAFT_RETENTION_LABEL",
     "const EMPTY_CONTACT_LEAD",
@@ -71609,7 +71634,7 @@
   },
   "src/lib/quoteDraft.test.ts": {
    "path": "src/lib/quoteDraft.test.ts",
-   "lines": 87,
+   "lines": 93,
    "is_test": true,
    "tests": [
     "rascunho do briefing",
@@ -71622,12 +71647,13 @@
     "N-160: rascunho ausente também não tem idade",
     "N-139: o rascunho recuperado expõe o instante em que foi salvo",
     "N-152: guarda só os identificadores dos anexos, para retomar sem reenviar",
-    "N-152: rascunho só com anexo continua válido"
+    "N-152: rascunho só com anexo continua válido",
+    "E-166: corta o telefone no teto da regra compartilhada, não num número copiado"
    ]
   },
   "src/lib/quoteDraft.ts": {
    "path": "src/lib/quoteDraft.ts",
-   "lines": 193,
+   "lines": 194,
    "exports": [
     "const QUOTE_DRAFT_RETENTION_LABEL",
     "const EMPTY_QUOTE_CONTACT",
@@ -74290,7 +74316,7 @@
   },
   "src/pages/CustomerQuotePage.tsx": {
    "path": "src/pages/CustomerQuotePage.tsx",
-   "lines": 402,
+   "lines": 403,
    "exports": [
     "function CustomerQuotePage"
    ],
@@ -76900,7 +76926,7 @@
   },
   "tests/api/contact-parity.test.ts": {
    "path": "tests/api/contact-parity.test.ts",
-   "lines": 67,
+   "lines": 116,
    "is_test": true,
    "rule_comments": [
     "* E-166: front e funções tinham cópias da validação de contato, e as cópias já"
@@ -76910,7 +76936,11 @@
     "e-mail %j: veredito igual no front e na função",
     "telefone %j: veredito igual no front e no módulo compartilhado",
     "o canal de resposta é quem exige o telefone, não a regra de formato",
-    "a digitação do telefone é formatada do mesmo jeito nos dois formulários"
+    "a digitação do telefone é formatada do mesmo jeito nos dois formulários",
+    "E-166: a função recusa telefone acima do teto e aceita no teto",
+    "E-166: o teto do telefone vem de um lugar só",
+    "%s lê PHONE_MAX_CHARS em vez de repetir o número",
+    "nenhum ponto do telefone traz o teto cravado"
    ]
   },
   "tests/api/cron-watchdog.test.ts": {
@@ -78982,10 +79012,26 @@
   }
  },
  "git": {
-  "sha": "4b747c1d46481bb6716cc6217de9104c3051dc16",
+  "sha": "569674d5f2978e2250d10646bdac66fbe249297e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "569674d",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "fix(contato): o teto do telefone passa a vir de um lugar só (E-166) (#723)",
+    "files": [
+     "api/_lib/schemas/lead.ts",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "src/lib/contactDraft.test.ts",
+     "src/lib/contactDraft.ts",
+     "src/lib/quoteDraft.test.ts",
+     "src/lib/quoteDraft.ts",
+     "src/pages/CustomerQuotePage.tsx",
+     "tests/api/contact-parity.test.ts"
+    ]
+   },
    {
     "sha": "4b747c1",
     "date": "2026-12-18",
@@ -79653,25 +79699,6 @@
      "src/pages/ProductPage.tsx",
      "src/styles.css"
     ]
-   },
-   {
-    "sha": "2ec192e",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "feat(z249): data da última abertura da revista na lista de Minhas revistas (#684)",
-    "files": [
-     "docs/DATABASE_DICTIONARY.md",
-     "docs/DATABASE_SCHEMA.md",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/plano-z/05-blocos-I-J-K-L.md",
-     "shared/site-database.types.ts",
-     "site-supabase/supabase/migrations/20261214190000_add_last_open_at_to_customer_magazines.sql",
-     "site-supabase/supabase/migrations/20261216130000_list_my_magazines_last_open_at.sql",
-     "site-supabase/supabase/tests/database/account_magazines.test.sql",
-     "src/components/account/MyMagazines.test.tsx",
-     "src/components/account/MyMagazines.tsx",
-     "src/lib/magazines.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -79684,12 +79711,12 @@
     6
    ],
    [
-    "docs/plano-z/05-blocos-I-J-K-L.md",
+    "scripts/check-performance-budget.mjs",
     6
    ],
    [
-    "scripts/check-performance-budget.mjs",
-    6
+    "docs/plano-z/05-blocos-I-J-K-L.md",
+    5
    ],
    [
     "api/site-page.ts",
@@ -79701,10 +79728,6 @@
    ],
    [
     "vercel.json",
-    4
-   ],
-   [
-    "docs/DATABASE_DICTIONARY.md",
     4
    ],
    [
@@ -79740,7 +79763,7 @@
     3
    ],
    [
-    "site-supabase/supabase/tests/database/account_magazines.test.sql",
+    "docs/DATABASE_DICTIONARY.md",
     3
    ],
    [
@@ -79753,6 +79776,10 @@
    ],
    [
     "shared/socialImages.ts",
+    3
+   ],
+   [
+    "src/pages/KitBuilderPage.tsx",
     3
    ]
   ]

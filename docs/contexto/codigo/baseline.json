@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4b747c1d46481bb6716cc6217de9104c3051dc16",
+  "commit": "569674d5f2978e2250d10646bdac66fbe249297e",
   "branch": "main",
-  "data_commit": "2026-12-18T05:32:50Z",
+  "data_commit": "2026-12-18T06:02:14Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "569674d",
+    "data": "2026-12-18",
+    "assunto": "fix(contato): o teto do telefone passa a vir de um lugar só (E-166) (#723)"
+   },
    {
     "sha": "4b747c1",
     "data": "2026-12-18",
@@ -126,18 +131,13 @@
     "sha": "e35230a",
     "data": "2026-12-15",
     "assunto": "fix(ci): gate de segredos sobrevive ao squash-merge da pagina do presente (#694)"
-   },
-   {
-    "sha": "8b79b50",
-    "data": "2026-12-15",
-    "assunto": "feat(z290): pagina do presente com QR cifrado no kit (#692)"
    }
   ],
-  "arquivos_mudados_7d": 749,
+  "arquivos_mudados_7d": 751,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 164
+    "mudancas": 165
    },
    {
     "pasta": "src/components/feed",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 164
+    "mudancas": 165
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 318
+    "commits": 319
    },
    {
     "autor": "Claude",
@@ -320,7 +320,7 @@
  "contagens": {
   "arquivos_total": 1738,
   "arquivos_codigo": 955,
-  "linhas_codigo": 133699,
+  "linhas_codigo": 133763,
   "rotas": 62,
   "rotas_http_backend": 26,
   "vistas_por_id": 0,
@@ -1020,7 +1020,7 @@
   },
   "src/lib": {
    "arquivos": 308,
-   "linhas": 28540
+   "linhas": 28554
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -1028,7 +1028,7 @@
   },
   "src/pages": {
    "arquivos": 73,
-   "linhas": 14034
+   "linhas": 14035
   },
   "src/repZ287.test.tsx": {
    "arquivos": 1,
@@ -1044,7 +1044,7 @@
   },
   "tests/api": {
    "arquivos": 57,
-   "linhas": 10217
+   "linhas": 10266
   },
   "tests/catalog-public-contract.node.mjs": {
    "arquivos": 1,

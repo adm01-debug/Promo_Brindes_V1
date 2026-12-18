@@ -3566,7 +3566,7 @@
     "saveContactDraft"
    ],
    "export_default": null,
-   "linhas": 83,
+   "linhas": 84,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -5870,7 +5870,7 @@
     "saveQuoteDraft"
    ],
    "export_default": null,
-   "linhas": 193,
+   "linhas": 194,
    "tabelas": [],
    "rpcs": [],
    "edges": [],

@@ -1540,7 +1540,7 @@
     "CustomerQuotePage"
    ],
    "export_default": "CustomerQuotePage",
-   "linhas": 402,
+   "linhas": 403,
    "dominio": "pages",
    "hooks_locais": [
     "useCustomerAuth",
