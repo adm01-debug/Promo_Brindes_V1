@@ -122,7 +122,7 @@ Formato: `Z-NNN | estado | PR | SHA | evidência`. Estado inicial de todas as
 | Z-095 | Nome da pessoa em pontos escolhidos | entregue | — | — | `src/components/QuoteDrawer.tsx`, `src/pages/KitBuilderPage.tsx` e teste |
 | Z-096 | Quiz respeita o verificador de persuasão | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
 | Z-097 | Eventos do quiz | entregue · sessão 1f4928a2 | #651 | — | `src/pages/QuizPage.tsx` emite `quiz_start`, `quiz_step` (com `posicao_faixa`), `quiz_finish` e `quiz_to_catalog` pelo contrato que a Z-008 já declarou em `src/lib/analytics.ts` (`origem: 'quiz'`, `positionBand`, `result_count`); nenhum valor de resposta vai para o painel. `quiz_share` nasce com a Z-094 (componente de compartilhar) |
-| Z-098 | Link de retorno pelo WhatsApp ("continuar em outro aparelho") | entregue | — | — | `src/lib/handoffLink.ts` + uso em `QuoteDrawer.tsx`, `approval/ApproveActions.tsx` e `SharedSelectionPage.tsx` (teste em `SharedSelectionPage.test.tsx`) |
+| Z-098 | Link de retorno pelo WhatsApp ("continuar em outro aparelho") | entregue | #679 | 9039eab2 | `src/lib/handoffLink.ts` (link `?c=` com capa assinada e "Juntar com a minha seleção"); `src/components/QuoteDrawer.tsx:80` cria o link; `shared/campaignToken.ts` leva motivo por SKU; `src/pages/SharedSelectionPage.tsx:193` faz a união sem duplicar SKU — reconfirmado nesta auditoria (18/12) |
 | Z-099 | e2e do quiz | entregue | — | — | `e2e/quiz.desktop.spec.ts` e `e2e/quiz.mobile.spec.ts` |
 | Z-100 | Teste com os 5 analistas: quiz e cartão | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
 | Z-101 | Ajustes do teste do quiz | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
@@ -184,7 +184,7 @@ Formato: `Z-NNN | estado | PR | SHA | evidência`. Estado inicial de todas as
 | Z-157 | Preço na página de aprovação e na revista | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
 | Z-158 | Prazo de produção: view criada pelo agente (ZD-09 autorizada) e regra | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
 | Z-159 | Prazo honesto na página, na seleção e na aprovação | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
-| Z-160 | Camada "combina com" | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-160 | Camada "combina com" | entregue | #686 | ea2332bb | `src/components/product/PairsWith.tsx` (curadoria manual por SKU em `content/produtos/<SKU>.json`); `src/pages/KitBuilderPage.tsx:76` recebe pré-composição por `?itens=SKU,SKU`; validação em `scripts/validate-product-content.mjs` + `tests/validate-product-content.node.mjs` — reconfirmado nesta auditoria (18/12) |
 | Z-161 | Camada "na vida real" (D15) | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
 | Z-162 | Área do logo marcada nos 40 (preparação do mockup) | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
 | Z-163 | Lote 2 de conteúdo: produtos 11–25 | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
@@ -195,18 +195,18 @@ Formato: `Z-NNN | estado | PR | SHA | evidência`. Estado inicial de todas as
 | Z-168 | e2e da página de produto com camadas | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
 | Z-169 | Métrica "o produto convence?" sem viés | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
 | Z-170 | Relatório do bloco F | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
-| Z-171 | Modelos de kit por ocasião | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
-| Z-172 | Seletor de caixa | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
-| Z-173 | Caixa isométrica: cabe ou não cabe | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
-| Z-174 | Embalagem e mensagem no kit (CA067) | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
-| Z-175 | Abertura da caixa (animação) | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
-| Z-176 | Link compartilhado do kit mostra a abertura | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-171 | Modelos de kit por ocasião | entregue | #697 | b2fd16ea | `src/lib/kitBuilder.ts` (`occasion` por modelo, sugere CATEGORIA nunca SKU); `src/pages/KitBuilderPage.tsx:236`; `KitBuilderPage.test.tsx` cobre (Z-171) — reconfirmado nesta auditoria (18/12) |
+| Z-172 | Seletor de caixa | entregue | #697 | b2fd16ea | `src/lib/kitBuilder.ts:106` (caixas reais da Promo, volume útil = produto das medidas); `src/pages/KitBuilderPage.tsx:233` — reconfirmado nesta auditoria (18/12) |
+| Z-173 | Caixa isométrica: cabe ou não cabe | entregue | #697 | b2fd16ea | `src/lib/kitBuilder.ts:144` ("cabe" com ≥15% de sobra, "apertado" abaixo disso); `KitBuilderPage.tsx:233` — reconfirmado nesta auditoria (18/12) |
+| Z-174 | Embalagem e mensagem no kit (CA067) | entregue | #686 | ea2332bb | `src/types.ts:80-84` (`kitBoxName`/`kitMessage`/`kitCustomPackaging`); `api/_lib/contracts.ts:29,397`; `src/lib/kitDraft.ts:27` sobrevive à troca de aba; `tests/api/kit-packaging.test.ts` + `kitBuilder.test.ts` + `kitDraft.test.ts` — reconfirmado nesta auditoria (18/12) |
+| Z-175 | Abertura da caixa (animação) | entregue | #665 | 8f158225 | `src/components/kit/BoxOpening.tsx` (abertura em 4s: fechada → tampa → itens → mensagem) — reconfirmado nesta auditoria (18/12) |
+| Z-176 | Link compartilhado do kit mostra a abertura | entregue | #686 | ea2332bb | `src/pages/SharedSelectionPage.tsx:78` (link com kit abre como caixa); `src/lib/kitShare.ts`; migration `20261216100000_return_created_at_from_shared_selection.sql` (Z-176b) + pgTAP; `tests/api/site-page.test.ts` — reconfirmado nesta auditoria (18/12) |
 | Z-177 | Kit por uma frase: função `api/kit-ai.ts` | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
 | Z-178 | Identidade do kit (nome, cor, ícone) | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
 | Z-179 | Tela "monte seu kit em uma frase" | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
 | Z-180 | Kit no feed e no quiz | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
-| Z-181 | Eventos do kit | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
-| Z-182 | e2e do kit | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-181 | Eventos do kit | entregue | #665 | 8f158225 | `src/pages/KitBuilderPage.tsx:270` emite `kit_template_pick`; `src/components/kit/BoxOpening.tsx:11` emite com "pulou" quando a animação não roda; `src/components/QuoteDrawer.tsx:287`; `analytics.test.ts` — reconfirmado nesta auditoria (18/12) |
+| Z-182 | e2e do kit | entregue | #686 | ea2332bb | `e2e/kit.mobile.spec.ts` (fluxo completo no celular: modelo, itens, caixa, recado, link compartilhado) — reconfirmado nesta auditoria (18/12) |
 | Z-183 | Verificador cobre o kit | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
 | Z-184 | Teste com os 5 analistas: kit | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
 | Z-185 | Ajustes do teste do kit | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
@@ -243,8 +243,8 @@ Formato: `Z-NNN | estado | PR | SHA | evidência`. Estado inicial de todas as
 | Z-216 | DDL: eventos de aprovação (lote ZD-07) | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
 | Z-217 | "Aprovo" persistido e reação por item | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
 | Z-218 | Aprovação chega ao vendedor | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
-| Z-219 | Conversa com contexto: mensagem pré-preenchida (CA088) | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
-| Z-220 | Quem atende: rosto, nome, horário, prazo de resposta | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-219 | Conversa com contexto: mensagem pré-preenchida (CA088) | entregue | #686 | ea2332bb | `src/lib/whatsappContact.ts` (conversa carrega nome, briefing, itens, link); `src/components/QuoteDrawer.tsx:65`; `whatsappContact.test.ts` + `QuoteDrawer.test.tsx:147` — reconfirmado nesta auditoria (18/12) |
+| Z-220 | Quem atende: rosto, nome, horário, prazo de resposta | entregue | #688 | 8d3253f8 | `src/components/contact/WhoAnswers.tsx` + `src/lib/atendimento.ts` (fonte única do bloco, sem foto/nome sem autorização por escrito); `atendimento.test.ts` — reconfirmado nesta auditoria (18/12) |
 | Z-221 | Confirmação automática no WhatsApp | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
 | Z-222 | SLA visível no back-office | entregue | #562 | 78999707 | `src/lib/commercialSla.ts` (`FIRST_REPLY_SLA_BUSINESS_HOURS = 4`, aviso em 3 h úteis) mostra a idade em horas úteis com prazo na lista (`BackofficePage.tsx:57` `QueueWaitBadge`, usado em `:229`) e conta com `shared/businessHours.ts` — fim de semana e feriado nacional de `shared/holidays.ts` não acumulam (Q07); `src/lib/commercialSla.test.ts` e `shared/businessHours.test.ts` |
 | Z-223 | Roteiro do vendedor para briefing com contexto | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
@@ -269,7 +269,7 @@ Formato: `Z-NNN | estado | PR | SHA | evidência`. Estado inicial de todas as
 | Z-242 | Cores do logo sem IA | entregue | #626 | 95952494 | `extractPalette` le a paleta do canvas e a UI mostra as 5 cores com a primaria e a secundaria escolhidas a mao |
 | Z-243 | Kit de marca aplicado em tudo | parcial · sessão 1f4928a2 | — | — | `context/brandKit.ts` + `context/BrandKitContext.tsx` dao nome e cor da marca ao site (kit da conta ou rascunho local), previa da revista no orcamento e "marca desta campanha" em Minhas revistas ja usam; limite de 5 kits/conta já vigora desde `20261212`. O cartao OG da campanha (`api/og-card.ts` + `shared/campaignCard.ts`) desenha nome e cor da marca do link, e o `ShareResult` do quiz envia a marca no token (`m`/`c`). Falta a capa do video curto e o logo no cartao (o logo nunca entra no link). |
 | Z-244 | "Ver com minha marca": motor de composição | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
-| Z-245 | "Ver com minha marca" na página de produto | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-245 | "Ver com minha marca" na página de produto | entregue | #689 | 920c2d2d | `src/components/product/SeeWithMyBrand.tsx` (só nos produtos que permitem); `src/lib/mockup/compose.ts` (motor de composição no navegador); migration `20261216160000_add_customer_mockup_rpcs.sql`; `compose.test.ts` — reconfirmado nesta auditoria (18/12) |
 | Z-246 | Interruptor "com minha marca" no feed e no catálogo | entregue · pilha #698 | #698 | 833a5e5e | interruptor "ver com a minha marca" no card do feed (`ProductFeedItem`) e composicao sob demanda em `src/lib/mockupFeed.ts` |
 | Z-247 | Galeria de mockups na conta | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-248 | Meus kits | entregue · pilha #698 | #698 | 2a3d337b | `src/components/account/MyKits.tsx`, `src/lib/customerKits.ts` e `src/lib/kitCopy.ts` com RPCs `list_my_kits`/`save_my_kit`/`duplicate_my_kit`/`set_my_kit_archived`/`delete_my_kit`; duplicar marca item fora de linha e sugere substituto da mesma categoria sem apagar o original |
@@ -311,12 +311,12 @@ Formato: `Z-NNN | estado | PR | SHA | evidência`. Estado inicial de todas as
 | Z-284 | Rotina semanal de um cartão | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-285 | Exportar cartão como vídeo vertical para Reels/TikTok | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-286 | Série "esse brinde vai pra gaveta?" | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
-| Z-287 | Novidades: "chegou esta semana" | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-287 | Novidades: "chegou esta semana" | entregue | #690 | c2e5b2a3 | `src/lib/novelties.ts` (janela de 7 dias, até 6 peças, some sem novidade — nunca cartão vazio); `src/components/feed/renderers/NoveltyFeedItem.tsx`; `useFeedSource.ts:125`; `novelties.test.ts` — reconfirmado nesta auditoria (18/12) |
 | Z-288 | Prova social agregada: pedido de view (ZD-09) | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-289 | "Empresas do seu setor pedem…" | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
-| Z-290 | Página do presente (QR no kit) | entregue · sessão 1f4928a2 | — | — | `api/present-page.ts` + `api/_lib/presentTokenSecret.ts` (token assinado por `PRESENT_TOKEN_SECRET`) + `src/pages/PresentPage.tsx`; link montado a partir da seleção em `api/shared-selections.ts:85` e rota registrada em `vercel.json` |
+| Z-290 | Página do presente (QR no kit) | entregue | #698 | 593ae764 | `src/pages/PresentPage.tsx` + `api/present-page.ts` (rota `/presente/:token` em `src/App.tsx:235`); `shared/presentToken.ts` (envelope próprio, não o token da seleção); `src/components/kit/PresentQr.tsx`; `tests/api/present-page.test.ts` — reconfirmado nesta auditoria (18/12) |
 | Z-291 | Busca semântica e por foto (fase 3) | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
-| Z-292 | Ligar `VITE_TRENDS_FEED` e relatório do bloco K | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-292 | Ligar `VITE_TRENDS_FEED` e relatório do bloco K | entregue | #698 | 593ae764 | `VITE_TRENDS_FEED` liga o item de tendência no feed (`useFeedSource.test.tsx:93`); `src/lib/shareLanding.ts` cobre link de Reels/TikTok sem UTM — reconfirmado nesta auditoria (18/12) |
 | Z-293 | Comparação com a linha de base (30 dias com tudo ligado) | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-294 | Remover gravação de sessão | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-295 | Auditoria de acessibilidade completa | entregue | — | — | `e2e/rotas-novas-a11y.spec.ts` (tendencias, aprovacao, presente, catalogo com comparacao, revista, duelo; desktop + mobile) |
