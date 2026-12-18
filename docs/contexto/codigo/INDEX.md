@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `60d4e709eba764a0150c252a82165ab6cbcbd0da` (2026-12-18T07:49:29Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b6cb34dc0940b9678a5d4c1066702fe4e36819fd` (2026-12-18T08:52:12Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (851), Markdown (233), SQL (179), JavaScript (102), JSON (83), CSS (33), YAML (26), Python (8)
+- linguagens: TypeScript (853), Markdown (233), SQL (179), JavaScript (102), JSON (83), CSS (34), YAML (26), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: vercel-functions
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1742 |
-| arquivos_codigo | 959 |
-| linhas_codigo | 133990 |
+| arquivos_total | 1745 |
+| arquivos_codigo | 961 |
+| linhas_codigo | 134221 |
 | rotas | 62 |
 | rotas_http_backend | 26 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 34 |
 | migrations | 112 |
 | cron_jobs | 0 |
-| testes | 545 |
+| testes | 547 |
 | workflows | 22 |
 | scripts | 56 |
 | docs_md | 233 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (84), src/pages (36), src/context (3)
 - hooks: src/lib (14), src/components (3), src/context (3)
 - servicos_logica: src/lib (167), api/_lib (43), src/context (4)
-- testes: co-localizado (*.test) (264), tests/ (163), e2e/ (50)
+- testes: co-localizado (*.test) (264), tests/ (165), e2e/ (50)
 - edge_functions: n/d
 - migrations: site-supabase/supabase/migrations
 - scripts: scripts/maintenance (4), scripts/inventario (3), scripts/regras_negocio (3)
@@ -215,8 +215,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (168)
-- scripts/check-performance-budget.mjs (59)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (170)
+- scripts/check-performance-budget.mjs (60)
 - src/styles.css (50)
 - e2e/smoke.spec.ts (45)
 - tests/check-performance-budget.node.mjs (39)
@@ -474,6 +474,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-18 `b6cb34d` fix(home): devolve o estilo do teaser de catálogos, perdido há 13 dias (#728)
+- 2026-12-18 `11dce08` chore(estilo): inventário das 32 classes de marcação sem regra, com guarda (#727)
 - 2026-12-18 `60d4e70` chore(estilo): remover as cinco regras de estilo sem elemento e travar a volta delas (#725)
 - 2026-12-18 `7c24db0` chore(whatsapp): a rota do webhook passa a usar as funções do schema (E-012) (#724)
 - 2026-12-18 `af7ae9f` fix(catálogo): visitante via "Failed to fetch" quando uma leitura falhava (#721)
@@ -487,8 +489,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-18 `fff9915` docs(plano-z): corrigir 41 etapas que o tracker dava como nunca iniciadas (#714)
 - 2026-12-17 `4d66acf` docs: auditoria das 936 refs remotas contra a main (17/12) (#712)
 - 2026-12-17 `cba5430` fix(db): fecha as concessoes do Security Advisor com decisao por funcao (#703) (#711)
-- 2026-12-17 `d7b6782` fix: typecheck de api quebrava o release por BufferSource (#710)
-- 2026-12-17 `406c44f` fix: import ESM com extensão derrubava site-page em produção (#709)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

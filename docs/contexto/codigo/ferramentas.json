@@ -3,12 +3,12 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (851)",
+   "TypeScript (853)",
    "Markdown (233)",
    "SQL (179)",
    "JavaScript (102)",
    "JSON (83)",
-   "CSS (33)",
+   "CSS (34)",
    "YAML (26)",
    "Python (8)"
   ],

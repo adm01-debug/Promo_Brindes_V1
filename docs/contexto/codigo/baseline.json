@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "60d4e709eba764a0150c252a82165ab6cbcbd0da",
+  "commit": "b6cb34dc0940b9678a5d4c1066702fe4e36819fd",
   "branch": "main",
-  "data_commit": "2026-12-18T07:49:29Z",
+  "data_commit": "2026-12-18T08:52:12Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "b6cb34d",
+    "data": "2026-12-18",
+    "assunto": "fix(home): devolve o estilo do teaser de catálogos, perdido há 13 dias (#728)"
+   },
+   {
+    "sha": "11dce08",
+    "data": "2026-12-18",
+    "assunto": "chore(estilo): inventário das 32 classes de marcação sem regra, com guarda (#727)"
+   },
    {
     "sha": "60d4e70",
     "data": "2026-12-18",
@@ -121,59 +131,53 @@
     "sha": "4338a30",
     "data": "2026-12-17",
     "assunto": "fix: telas passam a consumir os modulos canonicos em vez de recopia-los (#700)"
-   },
-   {
-    "sha": "4a8e6cc",
-    "data": "2026-12-16",
-    "assunto": "infra(ci): log do smoke sai em tempo real com tee, sem cat redundante (#696)"
-   },
-   {
-    "sha": "b2fd16e",
-    "data": "2026-12-15",
-    "assunto": "chore(plano-z): marcar Z-171, Z-172 e Z-173 como entregues (#697)"
    }
   ],
-  "arquivos_mudados_7d": 755,
+  "arquivos_mudados_7d": 759,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 168
+    "mudancas": 170
+   },
+   {
+    "pasta": "site-supabase/supabase/migrations",
+    "mudancas": 115
+   },
+   {
+    "pasta": "docs/audits/marketing-20260909",
+    "mudancas": 100
    },
    {
     "pasta": "src/components/feed",
     "mudancas": 94
    },
    {
+    "pasta": "site-supabase/supabase/tests",
+    "mudancas": 88
+   },
+   {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
     "mudancas": 68
    },
    {
-    "pasta": "site-supabase/supabase/tests",
-    "mudancas": 59
-   },
-   {
     "pasta": "scripts/check-performance-budget.mjs",
-    "mudancas": 58
+    "mudancas": 60
    },
    {
     "pasta": "src/styles.css",
-    "mudancas": 49
+    "mudancas": 50
    },
    {
     "pasta": "public/images/og",
     "mudancas": 48
    },
    {
-    "pasta": "site-supabase/supabase/migrations",
-    "mudancas": 46
-   },
-   {
     "pasta": "e2e/smoke.spec.ts",
-    "mudancas": 44
+    "mudancas": 45
    },
    {
     "pasta": "tests/check-performance-budget.node.mjs",
-    "mudancas": 38
+    "mudancas": 39
    },
    {
     "pasta": "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -181,7 +185,7 @@
    },
    {
     "pasta": "src/pages/QuotePage.tsx",
-    "mudancas": 34
+    "mudancas": 35
    },
    {
     "pasta": "tests/api/contracts",
@@ -189,21 +193,17 @@
    },
    {
     "pasta": "package.json",
-    "mudancas": 29
-   },
-   {
-    "pasta": "docs/DATABASE_DICTIONARY.md",
-    "mudancas": 28
+    "mudancas": 30
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 168
+    "mudancas": 170
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
-    "mudancas": 59
+    "mudancas": 60
    },
    {
     "arquivo": "src/styles.css",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 322
+    "commits": 324
    },
    {
     "autor": "Claude",
@@ -318,9 +318,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1742,
-  "arquivos_codigo": 959,
-  "linhas_codigo": 133990,
+  "arquivos_total": 1745,
+  "arquivos_codigo": 961,
+  "linhas_codigo": 134221,
   "rotas": 62,
   "rotas_http_backend": 26,
   "vistas_por_id": 0,
@@ -332,7 +332,7 @@
   "tabelas": 34,
   "migrations": 112,
   "cron_jobs": 0,
-  "testes": 545,
+  "testes": 547,
   "workflows": 22,
   "scripts": 56,
   "docs_md": 233
@@ -684,7 +684,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "arquivos": 1,
-   "linhas": 846
+   "linhas": 851
   },
   "scripts/ci": {
    "arquivos": 1,
@@ -1032,7 +1032,7 @@
   },
   "src/pages": {
    "arquivos": 73,
-   "linhas": 14035
+   "linhas": 14036
   },
   "src/repZ287.test.tsx": {
    "arquivos": 1,
@@ -1179,8 +1179,8 @@
    "linhas": 65
   },
   "tests/ui": {
-   "arquivos": 45,
-   "linhas": 2367
+   "arquivos": 47,
+   "linhas": 2592
   },
   "tests/validate-agent-instructions.node.mjs": {
    "arquivos": 1,
@@ -1294,7 +1294,7 @@
   },
   {
    "arquivo": "scripts/check-performance-budget.mjs",
-   "linhas": 846
+   "linhas": 851
   },
   {
    "arquivo": "src/pages/KitBuilderPage.tsx",

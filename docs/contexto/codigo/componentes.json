@@ -1591,7 +1591,7 @@
     "HomePage"
    ],
    "export_default": "HomePage",
-   "linhas": 346,
+   "linhas": 347,
    "dominio": "pages",
    "hooks_locais": [
     "useAllCategories",

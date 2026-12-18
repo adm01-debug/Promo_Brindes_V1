@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "60d4e709eba764a0150c252a82165ab6cbcbd0da",
+  "sha": "b6cb34dc0940b9678a5d4c1066702fe4e36819fd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-18 07:59 UTC",
-  "files_total": 1554,
-  "code_files": 1140,
-  "code_lines": 164325,
+  "generated_at": "2026-12-18 09:07 UTC",
+  "files_total": 1557,
+  "code_files": 1142,
+  "code_lines": 164556,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "661ac2ce6dd558a7",
+ "facts_hash": "f594324e994f4495",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,7 +368,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 589,
+   ".ts": 591,
    ".tsx": 262,
    ".sql": 179,
    ".mjs": 101,
@@ -13206,7 +13206,7 @@
   {
    "module": "scripts",
    "files": 62,
-   "lines": 26639,
+   "lines": 26644,
    "tables": [
     "a",
     "contacts",
@@ -13965,7 +13965,7 @@
   {
    "module": "src/pages",
    "files": 73,
-   "lines": 14035,
+   "lines": 14036,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -14131,8 +14131,8 @@
   },
   {
    "module": "tests",
-   "files": 163,
-   "lines": 23178,
+   "files": 165,
+   "lines": 23403,
    "tables": [
     "constructor",
     "quote_requests",
@@ -45042,6 +45042,18 @@
     "name": "nenhuma família redeclara altura ou borda própria"
    },
    {
+    "file": "tests/ui/classe-so-dentro-de-media.test.ts",
+    "name": "nenhuma classe pode existir so dentro de @media"
+   },
+   {
+    "file": "tests/ui/classe-so-dentro-de-media.test.ts",
+    "name": "toda classe com regra responsiva tem tambem regra-base"
+   },
+   {
+    "file": "tests/ui/classe-so-dentro-de-media.test.ts",
+    "name": "o teaser da home tem as regras-base, no CSS que a HomePage carrega"
+   },
+   {
     "file": "tests/ui/contato-no-celular.test.ts",
     "name": "N-113 · contato acessível no celular"
    },
@@ -45256,6 +45268,22 @@
    {
     "file": "tests/ui/indice-ideias.test.tsx",
     "name": "lista as quatro ideias com o título de cada landing"
+   },
+   {
+    "file": "tests/ui/marcacao-sem-estilo.test.ts",
+    "name": "toda classe da marcação tem regra de estilo"
+   },
+   {
+    "file": "tests/ui/marcacao-sem-estilo.test.ts",
+    "name": "o repositório tem folha de estilo e marcação para comparar"
+   },
+   {
+    "file": "tests/ui/marcacao-sem-estilo.test.ts",
+    "name": "nenhuma classe escrita no TSX fica sem regra em nenhum CSS"
+   },
+   {
+    "file": "tests/ui/marcacao-sem-estilo.test.ts",
+    "name": "o inventário não repete nem mistura as três situações"
    },
    {
     "file": "tests/ui/menu-ativo-secao.test.tsx",
@@ -58090,7 +58118,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "path": "scripts/check-performance-budget.mjs",
-   "lines": 846,
+   "lines": 851,
    "env": [
     "PERFORMANCE_BUDGET_PROFILE"
    ],
@@ -58109,6 +58137,7 @@
     "componentes novos, nenhuma regra ou modulo legado alterado.",
     "mediu CSS 245,0 KiB raw / 42,9 Brotli. So ha classes novas, nenhuma regra",
     "6,3 KiB de conteudo editorial novo e nenhuma regra de codigo. Build de",
+    "o limite de 306 estava calibrado sobre um site com a secao sem estilo.",
     "presentToken, PresentQr e a regra de redacao /presente/:token. Medido nesta",
     "entrada. Rota cujo modulo ainda nao existe no manifest e ignorada: o limite",
     "quality gate passou a reprovar qualquer PR que apenas rodasse no HEAD",
@@ -58117,8 +58146,7 @@
     "regra duplicada entre chunks nem seletor orfao em quantidade (26 candidatos,",
     "customer-privacy*, suppression*), nenhuma regra legada alterada. 209 KiB",
     "nenhuma regra legada alterada; 214 KiB mantem ~1,1 KiB de folga e o gate de",
-    "mediu 216,6 KiB. So ha prefixos novos, nenhuma regra legada alterada; 218",
-    "feed) somou o bloco .feed-slot/.feed-actions/.feed-sheet/.feed-limit/"
+    "mediu 216,6 KiB. So ha prefixos novos, nenhuma regra legada alterada; 218"
    ]
   },
   "scripts/ci-health-metrics.mjs": {
@@ -74460,7 +74488,7 @@
   },
   "src/pages/HomePage.tsx": {
    "path": "src/pages/HomePage.tsx",
-   "lines": 346,
+   "lines": 347,
    "exports": [
     "function HomePage"
    ]
@@ -78650,6 +78678,20 @@
     "nenhuma família redeclara altura ou borda própria"
    ]
   },
+  "tests/ui/classe-so-dentro-de-media.test.ts": {
+   "path": "tests/ui/classe-so-dentro-de-media.test.ts",
+   "lines": 93,
+   "is_test": true,
+   "rule_comments": [
+    "regras-base para tras — e ainda anunciou \"Nenhuma regra removida\" no commit.",
+    "a regra-base aparece antes da primeira @media do arquivo"
+   ],
+   "tests": [
+    "nenhuma classe pode existir so dentro de @media",
+    "toda classe com regra responsiva tem tambem regra-base",
+    "o teaser da home tem as regras-base, no CSS que a HomePage carrega"
+   ]
+  },
   "tests/ui/contato-no-celular.test.ts": {
    "path": "tests/ui/contato-no-celular.test.ts",
    "lines": 25,
@@ -78813,6 +78855,25 @@
     "índice de ideias (N-065)",
     "o item do menu leva ao índice e a seção tem rótulo único",
     "lista as quatro ideias com o título de cada landing"
+   ]
+  },
+  "tests/ui/marcacao-sem-estilo.test.ts": {
+   "path": "tests/ui/marcacao-sem-estilo.test.ts",
+   "lines": 132,
+   "is_test": true,
+   "rule_comments": [
+    "não tem regra em nenhum CSS. É a assinatura de trabalho pela metade — alguém",
+    "montou o elemento e nunca escreveu o estilo, ou a regra foi renomeada e a",
+    "inventário: classe nova sem regra reprova na hora, e nenhuma delas some de",
+    "regra própria com o teaser da home (PR do mesmo dia).",
+    "carregam a regra.",
+    "aprovado pelo dono antes de tocar no código (regra de `AGENTS.md`). Ficam"
+   ],
+   "tests": [
+    "toda classe da marcação tem regra de estilo",
+    "o repositório tem folha de estilo e marcação para comparar",
+    "nenhuma classe escrita no TSX fica sem regra em nenhum CSS",
+    "o inventário não repete nem mistura as três situações"
    ]
   },
   "tests/ui/menu-ativo-secao.test.tsx": {
@@ -79117,10 +79178,35 @@
   }
  },
  "git": {
-  "sha": "60d4e709eba764a0150c252a82165ab6cbcbd0da",
+  "sha": "b6cb34dc0940b9678a5d4c1066702fe4e36819fd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "b6cb34d",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "fix(home): devolve o estilo do teaser de catálogos, perdido há 13 dias (#728)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "scripts/check-performance-budget.mjs",
+     "src/pages/HomePage.tsx",
+     "src/pages/catalogs.css",
+     "src/pages/home.css",
+     "tests/ui/classe-so-dentro-de-media.test.ts",
+     "tests/ui/marcacao-sem-estilo.test.ts"
+    ]
+   },
+   {
+    "sha": "11dce08",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "chore(estilo): inventário das 32 classes de marcação sem regra, com guarda (#727)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "tests/ui/marcacao-sem-estilo.test.ts"
+    ]
+   },
    {
     "sha": "60d4e70",
     "date": "2026-12-18",
@@ -79704,90 +79790,6 @@
      ".gitleaks.toml",
      ".gitleaksignore"
     ]
-   },
-   {
-    "sha": "8b79b50",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "feat(z290): pagina do presente com QR cifrado no kit (#692)",
-    "files": [
-     ".env.example",
-     ".gitleaksignore",
-     "api/_lib/presentTokenSecret.ts",
-     "api/present-page.ts",
-     "api/shared-selections.ts",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "scripts/check-performance-budget.mjs",
-     "shared/pageMeta.ts",
-     "shared/presentToken.test.ts",
-     "shared/presentToken.ts",
-     "src/App.tsx",
-     "src/components/kit/PresentQr.test.ts",
-     "src/components/kit/PresentQr.tsx",
-     "src/lib/analytics.ts",
-     "src/lib/presentLink.ts",
-     "src/pages/KitBuilderPage.tsx",
-     "src/pages/PresentPage.tsx",
-     "src/pages/present.css",
-     "src/styles.css",
-     "tests/api/present-page.test.ts",
-     "vercel.json"
-    ]
-   },
-   {
-    "sha": "ea2332b",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "feat(kit): cadeia Z-171 a Z-176b — caixa, recado e prévia da seleção (#686)",
-    "files": [
-     "api/_lib/commercialTeamAlerts.ts",
-     "api/_lib/contracts.ts",
-     "api/_lib/notificationProviders.ts",
-     "api/_lib/notificationTypes.ts",
-     "api/_lib/schemas/lead.ts",
-     "api/_lib/schemas/pages.ts",
-     "api/_lib/sharedSelections.ts",
-     "api/notifications.ts",
-     "api/site-page.ts",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/plano-z/04-blocos-G-H.md",
-     "e2e/kit.mobile.spec.ts",
-     "public/images/og/kit-caixa.png",
-     "scripts/analytics-contract-baseline.json",
-     "scripts/check-performance-budget.mjs",
-     "scripts/generate-social-cards.mjs",
-     "shared/sharedSelectionPreview.test.ts",
-     "shared/sharedSelectionPreview.ts",
-     "shared/socialImages.ts",
-     "site-supabase/supabase/migrations/20261216100000_return_created_at_from_shared_selection.sql",
-     "site-supabase/supabase/tests/database/shared_selection_created_at.test.sql",
-     "src/components/QuoteDrawer.tsx",
-     "src/components/kit/BoxOpening.tsx",
-     "src/context/quoteCartReducer.ts",
-     "src/lib/analytics.test.ts",
-     "src/lib/analytics.ts",
-     "src/lib/kitBuilder.test.ts",
-     "src/lib/kitBuilder.ts",
-     "src/lib/kitDraft.test.ts",
-     "src/lib/kitDraft.ts",
-     "src/lib/kitShare.test.ts",
-     "src/lib/kitShare.ts",
-     "src/lib/quoteItems.test.ts",
-     "src/lib/quoteItems.ts",
-     "src/lib/quoteRequest.ts",
-     "src/lib/sharedSelection.test.ts",
-     "src/lib/sharedSelection.ts",
-     "src/pages/KitBuilderPage.tsx",
-     "src/pages/QuotePage.tsx",
-     "src/pages/SharedSelectionPage.test.tsx",
-     "src/pages/SharedSelectionPage.tsx",
-     "src/pages/sharedselection.css",
-     "src/styles.css",
-     "src/types.ts",
-     "tests/api/kit-packaging.test.ts",
-     "tests/api/shared-selections.test.ts",
-     "tests/api/site-page.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -79800,39 +79802,23 @@
     6
    ],
    [
-    "src/styles.css",
-    4
-   ],
-   [
-    "api/site-page.ts",
-    4
-   ],
-   [
-    "tests/api/site-page.test.ts",
-    4
-   ],
-   [
-    "vercel.json",
-    4
-   ],
-   [
-    "docs/plano-z/04-blocos-G-H.md",
-    4
-   ],
-   [
     "scripts/check-performance-budget.mjs",
-    4
+    3
    ],
    [
     "src/pages/quiz.css",
     3
    ],
    [
-    "shared/pageMeta.ts",
+    "api/site-page.ts",
     3
    ],
    [
-    "src/pages/QuotePage.tsx",
+    "tests/api/site-page.test.ts",
+    3
+   ],
+   [
+    "vercel.json",
     3
    ],
    [
@@ -79848,28 +79834,44 @@
     3
    ],
    [
-    "src/lib/quoteItems.ts",
-    3
-   ],
-   [
     "docs/DATABASE_DICTIONARY.md",
     3
    ],
    [
-    "api/_lib/schemas/pages.ts",
+    "docs/plano-z/04-blocos-G-H.md",
     3
    ],
    [
-    "scripts/analytics-contract-baseline.json",
-    3
+    "tests/ui/marcacao-sem-estilo.test.ts",
+    2
    ],
    [
-    "shared/socialImages.ts",
-    3
+    "src/pages/idea.css",
+    2
    ],
    [
-    "src/lib/analytics.ts",
-    3
+    "src/styles.css",
+    2
+   ],
+   [
+    "e2e/smoke.spec.ts",
+    2
+   ],
+   [
+    "src/lib/hooks.ts",
+    2
+   ],
+   [
+    "src/lib/quoteDraft.ts",
+    2
+   ],
+   [
+    "shared/pageMeta.ts",
+    2
+   ],
+   [
+    "src/pages/DuelPage.tsx",
+    2
    ]
   ]
  }

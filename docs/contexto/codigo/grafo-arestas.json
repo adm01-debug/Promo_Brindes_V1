@@ -1761,6 +1761,7 @@
    "src/lib/catalogFilters.ts",
    "src/lib/hooks.ts",
    "src/lib/useNearViewport.ts",
+   "src/pages/home.css",
    "src/types.ts"
   ],
   "src/pages/IdeaAiPage.tsx": [
