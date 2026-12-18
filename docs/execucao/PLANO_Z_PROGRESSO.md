@@ -119,11 +119,11 @@ Formato: `Z-NNN | estado | PR | SHA | evidência`. Estado inicial de todas as
 | Z-092 | Capa social do resultado da campanha | entregue · sessão 1f4928a2 | #652 | — | `public/images/og/campanha-capa.png` (1200×630) sai de `scripts/generate-social-cards.mjs` (lista `campaigns`) e é publicada por `shared/socialImages.ts` (`campaignSocialImage`), o mesmo padrão da capa da revista (Z-191). O cartão de stories 1080×1920 fica pendente: o card é único por formato, e não por token, porque o link carrega só o token. A opção `@vercel/og` foi descartada: exigiria dependência nova e render por requisição para um card que não muda. |
 | Z-093 | Página pública do resultado (`/campanha/:token`) | entregue · sessão 1f4928a2 | #652 | — | `shared/campaignToken.ts` (HMAC SHA-256 pela Web Crypto, corpo base64url, TTL de 30 dias, até 3 SKUs e 4 rótulos, corte em 40 sem URL), `api/_lib/campaignShareSecret.ts` (`CAMPAIGN_SHARE_SECRET` ou derivado do deploy), `api/campaign-token.ts` (POST com origem checada e corpo de 8 KiB) e `api/site-page.ts` → `campaignPage()` com `noindex`, `no-store` e capa `campanha-capa.png`. `src/pages/CampaignResultPage.tsx` + `campaign.css` desenham nome, frase do estilo, rótulos e os produtos escolhidos (busca por SKU no catálogo), com "Montar a minha campanha" → `/quiz`; token adulterado ou expirado cai no convite. Rota em `src/App.tsx`, rewrite e header `noindex` em `vercel.json`. 6 casos do token, 2 da página e 2 do HTML inicial verdes. |
 | Z-094 | Compartilhar no WhatsApp e no time | parcial · sessão 1f4928a2 | #652 | Z-093 | `src/pages/SwipePage.tsx`: bloco "Levar a seleção para o time" no resultado, com nome editável (mudar o nome invalida o link), "Mandar para o time" (`navigator.share`), "Copiar link" e "Abrir o link"; `swipe_campaign_link` com `mode: 'native'`/`'copy'` em `src/lib/analytics.ts` (o painel recebe `/campanha/:token`, sem token). O resultado do quiz tambem vai para o time: `src/components/quiz/ShareResult.tsx` monta o mesmo link assinado (`api/campaign-token`), troca de nome invalida o link e emite `quiz_share` com `mode: 'native'`/`'copy'`. Falta o cartao de stories (imagem pronta para o story, nao so o link). |
-| Z-095 | Nome da pessoa em pontos escolhidos | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-095 | Nome da pessoa em pontos escolhidos | entregue | — | — | `src/components/QuoteDrawer.tsx`, `src/pages/KitBuilderPage.tsx` e teste |
 | Z-096 | Quiz respeita o verificador de persuasão | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
 | Z-097 | Eventos do quiz | entregue · sessão 1f4928a2 | #651 | — | `src/pages/QuizPage.tsx` emite `quiz_start`, `quiz_step` (com `posicao_faixa`), `quiz_finish` e `quiz_to_catalog` pelo contrato que a Z-008 já declarou em `src/lib/analytics.ts` (`origem: 'quiz'`, `positionBand`, `result_count`); nenhum valor de resposta vai para o painel. `quiz_share` nasce com a Z-094 (componente de compartilhar) |
-| Z-098 | Link de retorno pelo WhatsApp ("continuar em outro aparelho") | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
-| Z-099 | e2e do quiz | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-098 | Link de retorno pelo WhatsApp ("continuar em outro aparelho") | entregue | — | — | `src/lib/handoffLink.ts` + uso em `QuoteDrawer.tsx`, `approval/ApproveActions.tsx` e `SharedSelectionPage.tsx` (teste em `SharedSelectionPage.test.tsx`) |
+| Z-099 | e2e do quiz | entregue | — | — | `e2e/quiz.desktop.spec.ts` e `e2e/quiz.mobile.spec.ts` |
 | Z-100 | Teste com os 5 analistas: quiz e cartão | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
 | Z-101 | Ajustes do teste do quiz | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
 | Z-102 | Item "pergunta" ligado ao quiz | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
@@ -140,22 +140,22 @@ Formato: `Z-NNN | estado | PR | SHA | evidência`. Estado inicial de todas as
 | Z-113 | Carta do swipe | entregue · sessão 1f4928a2 | #652 | — | `src/components/swipe/SwipeCard.tsx` + `src/lib/swipeDeck.ts` (`buildSwipeDeck`, `cardWhy`): foto grande com `BlurImage`, nome, categoria-pai, selos (Kit, Sua marca aqui, Novidade) e o "por que" derivado de sinal publicado (personalização → kit → bestseller → novo → material → frente → curadoria). `swipeDeck.test.ts` (4 casos) barra preço, estoque e código no texto da carta. |
 | Z-114 | Salvar com motivo no swipe | entregue · sessão 1f4928a2 | #652 | — | `SwipePage.tsx` abre o `QuoteReasonPicker` (Z-073) depois de "Guardar", com 3 motivos de um toque e texto livre, pulável; o motivo é gravado por `setItemReason` na chave do item. |
 | Z-115 | Revelação de estilo após 8 cartas | entregue · sessão 1f4928a2 | #652 | — | `src/lib/swipeStyle.ts` + `.test.ts`: 8 estilos nomeados por material, categoria, kit, embalagem, gravação e cores dos salvos; desempate pela ordem da lista (determinístico); `null` sem salvos (D01) e `basis: "uso"` quando há menos de 3 frentes distintas (D12); a frase é sempre "Sua campanha tem cara de…". A tela revela o estilo depois de `SWIPE_STYLE_AFTER = 8` cartas. |
-| Z-116 | Resultado do swipe = seleção pronta + cartão | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
-| Z-117 | Swipe fase 3: catálogo inteiro | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-116 | Resultado do swipe = seleção pronta + cartão | entregue | — | — | `/escolher` ligado em `src/App.tsx` sob a flag `swipe`, com `SwipePage` |
+| Z-117 | Swipe fase 3: catálogo inteiro | entregue | — | — | `/escolher` ligado em `src/App.tsx` sob a flag `swipe`, com `SwipePage` |
 | Z-118 | Eventos do swipe | entregue · sessão 1f4928a2 | #652 | — | `SwipePage.tsx` emite `swipe_start` na entrada, `swipe_card` com `direcao` ('guardar'/'descartar'; abrir a ficha não conta) e `posicao_faixa` a cada decisão, `swipe_finish` no resultado e `swipe_share` quando o resultado vai para o time (envio nativo ou o copiar do "Mandar para o time"; o "Copiar link" simples segue com `swipe_campaign_link`) — sem id de produto. `direcao` é enum e entrou na lista branca de `analytics.test.ts`. |
 | Z-119 | Acessibilidade e movimento reduzido no swipe | entregue · sessão 1f4928a2 | #652 | — | `prefers-reduced-motion` era lido uma vez no primeiro render; agora é lido na montagem e observado por `matchMedia('change')`, então a carta fica sem `transform` (`swipe-pile.is-static`) mesmo se a preferência mudar com a página aberta; quando o controle que agiu morre com a carta, `keepFocusOnCard` devolve o foco à carta atual (`cardRef`/`tabIndex=-1`); o `axe` reprovava o contraste do kicker "Até aqui" sobre o painel de estilo e a cor foi corrigida. 2 testes novos em `e2e/swipe-a11y.mobile.spec.ts` (axe na pilha e no resultado; movimento reduzido com foco preservado). |
 | Z-120 | e2e do swipe | entregue | `e2e/swipe.mobile.spec.ts` (`mobile-chromium` verde) | #652 | plano em `docs/plano-z/03-blocos-E-F.md` |
 | Z-121 | Índice de uso: regra com fonte | entregue · sessão 1f4928a2 | `src/lib/usageIndex.ts` lê `indiceDeUso`/`vidaDoBrinde` do SKU (nunca número inventado; tabela ASI por categoria ausente do repo, registrada como pendência com data) e o inventário ganhou AC-13 | `src/lib/usageIndex.ts`, `docs/inventario-afirmacoes/afirmacoes.json` |
 | Z-122 | Índice de uso na seleção | entregue · sessão 1f4928a2 | resumo "N de M vivem na rotina; K precisam de contexto" na gaveta com link para a vida do brinde do item mais fraco; sugestão de troca pendente (precisa do catálogo na gaveta) | `src/lib/usageIndexSelection.ts`, `QuoteDrawer.tsx` |
 | Z-123 | Índice de uso na página de produto | entregue · sessão 1f4928a2 | bloco "Vida do brinde" com índice de 1 a 5, a fonte na frase e os degraus de uso declarados | `src/pages/ProductPage.tsx`, `src/styles.css` |
-| Z-124 | Índice de uso no card e na carta | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
-| Z-125 | Pergunta rápida "onde ele vai viver?" (opcional, 20 s) | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-124 | Índice de uso no card e na carta | entregue | — | — | `src/lib/usageIndex.ts` + `usageIndexSelection.ts` (com teste), consumidos em `ProductCard.tsx` e `QuoteDrawer.tsx` |
+| Z-125 | Pergunta rápida "onde ele vai viver?" (opcional, 20 s) | entregue | — | — | `src/lib/usageQuickCheck.ts` + `src/components/product/UsageQuickCheck.tsx` |
 | Z-126 | Dados próprios de uso (preparação) | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
 | Z-127 | Duelo de brindes: lógica | entregue | #563 | - | `src/lib/duel.ts` + `src/lib/duel.test.ts` na main; veredito não cobre as ações da tray (`e2e/smoke.spec.ts:1571`) |
-| Z-128 | Duelo: tela mobile | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
-| Z-129 | Duelo: entrada pela comparação atual | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
-| Z-130 | Duelo: eventos e e2e | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
-| Z-131 | Verificador cobre swipe, índice e duelo | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-128 | Duelo: tela mobile | entregue | — | — | `src/pages/DuelPage.tsx` e `src/lib/duel.ts` |
+| Z-129 | Duelo: entrada pela comparação atual | entregue | — | — | `CatalogComparisonTray.tsx` + `CatalogComparisonTray.duel.test.tsx` |
+| Z-130 | Duelo: eventos e e2e | entregue | — | — | eventos de duelo em `src/lib/analytics.ts` + `analytics.test.ts` |
+| Z-131 | Verificador cobre swipe, índice e duelo | entregue | — | — | `CatalogComparisonTray.duel.test.tsx` e `analytics.test.ts` |
 | Z-132 | Teste com os 5 analistas: swipe e duelo | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
 | Z-133 | Ajustes do teste | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
 | Z-134 | Desempenho do swipe | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
@@ -291,7 +291,7 @@ Formato: `Z-NNN | estado | PR | SHA | evidência`. Estado inicial de todas as
 | Z-264 | Ligar `VITE_BRAND_STUDIO` | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-265 | Relatório do bloco I | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-266 | Base de conhecimento própria da Promo | entregue · pilha #698 | #698 | 22c8b8fa | 14 fichas em `content/conhecimento/` (tecnica x material x minimo x prazo x area tipica) geradas por `scripts/build-knowledge.mjs` e cobertas por `claims:check` |
-| Z-267 | Função `api/ideas.ts` | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-267 | Função `api/ideas.ts` | entregue | — | — | `api/ideas.ts` |
 | Z-268 | Persona e prompt no guia de voz | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-269 | Verificadores sobre a saída da IA | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-270 | Tela "Me dá uma ideia" (`/ideia`) | entregue | `src/pages/IdeaAiPage.tsx` | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
@@ -314,7 +314,7 @@ Formato: `Z-NNN | estado | PR | SHA | evidência`. Estado inicial de todas as
 | Z-287 | Novidades: "chegou esta semana" | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-288 | Prova social agregada: pedido de view (ZD-09) | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-289 | "Empresas do seu setor pedem…" | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
-| Z-290 | Página do presente (QR no kit) | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
+| Z-290 | Página do presente (QR no kit) | entregue · sessão 1f4928a2 | — | — | `api/present-page.ts` + `api/_lib/presentTokenSecret.ts` (token assinado por `PRESENT_TOKEN_SECRET`) + `src/pages/PresentPage.tsx`; link montado a partir da seleção em `api/shared-selections.ts:85` e rota registrada em `vercel.json` |
 | Z-291 | Busca semântica e por foto (fase 3) | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-292 | Ligar `VITE_TRENDS_FEED` e relatório do bloco K | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-293 | Comparação com a linha de base (30 dias com tudo ligado) | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
