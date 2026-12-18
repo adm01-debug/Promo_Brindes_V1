@@ -217,6 +217,37 @@ describe('HTML inicial das páginas estáticas', () => {
     }
   });
 
+  /**
+   * `/duelo` e `/feed` tinham tela no `App.tsx` e nenhum rewrite, então o
+   * apanha-tudo do `vercel.json` as mandava para `/api/not-found`: 404 com o
+   * título "Página não encontrada". A entrada `publicPageMeta.duelo` existia
+   * desde o Z-128 sem ninguém que a lesse. Aqui o shell serve as duas com o
+   * mesmo par que `src/components/Seo.tsx` grava depois da hidratação.
+   */
+  it('serve /duelo e /feed com o mesmo par do React, em 200 e sem indexar', async () => {
+    vi.stubEnv('VITE_PUBLIC_URL', 'https://promo-brindes-v1.vercel.app');
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(appShell, { status: 200 })));
+    for (const [page, rota, meta] of [
+      ['duelo', '/duelo', publicPageMeta.duelo],
+      ['feed', '/feed', publicPageMeta.feed],
+    ] as const) {
+      const { result, response } = responseDouble();
+      await handler({ method: 'GET', query: { page } }, response);
+      expect(result.statusCode).toBe(200);
+      // Mesma composição de src/components/Seo.tsx:45, pela mesma constante.
+      expect(result.body).toContain(`<title>${escapeHtml(`${meta.title} | ${SITE_NAME}`)}</title>`);
+      expect(result.body).toContain(`content="${escapeHtml(meta.description)}"`);
+      // O par continua fora do buscador, como a própria tela já pedia (noIndex),
+      // e com isso o E-141 tira canonical e og:url, que não apontam para si.
+      expect(result.body).toContain('content="noindex,nofollow"');
+      expect(result.body).not.toContain('rel="canonical"');
+      expect(result.body).not.toContain('og:url');
+      expect(rota.startsWith('/')).toBe(true);
+      // E nada do 404 que o apanha-tudo servia antes do rewrite.
+      expect(result.body).not.toContain('Página não encontrada');
+    }
+  });
+
   it('publica o índice de ideias com rewrite, título próprio e trilha de três níveis (N-065)', async () => {
     vi.stubEnv('VITE_PUBLIC_URL', 'https://promo-brindes-v1.vercel.app');
     vi.stubGlobal('fetch', vi.fn(async () => new Response(appShell, { status: 200 })));

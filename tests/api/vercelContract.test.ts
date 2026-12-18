@@ -5,6 +5,7 @@ import { join } from 'node:path';
 type VercelConfig = {
   crons?: Array<{ path: string; schedule: string }>;
   headers?: Array<{ source: string; headers: Array<{ key: string; value: string }> }>;
+  rewrites?: Array<{ source: string; destination: string }>;
 };
 
 const repoRoot = process.cwd();
@@ -124,5 +125,70 @@ describe('contrato estático de funções da Vercel (E-182)', () => {
     expect(citedFunctions.length).toBeGreaterThan(0);
     expect(citedFunctions.filter((source) => !existsSync(join(repoRoot, source)))).toEqual([]);
     expect(citedFunctions.filter((source) => typeof functions[source]?.maxDuration !== 'number')).toEqual([]);
+  });
+});
+
+/**
+ * O último rewrite do `vercel.json` é um apanha-tudo que manda qualquer caminho
+ * não declarado para `/api/not-found`, que responde **404** com o título
+ * "Página não encontrada" e `noindex` (api/not-found.ts). Uma rota pública sem
+ * rewrite continua abrindo (o shell carrega e o React roteia), mas o status é
+ * 404 e a prévia do link — no WhatsApp, no e-mail — diz que o endereço não
+ * existe. Foi o que aconteceu com `/feed` (#581), `/estudio` (#630) e
+ * `/aprovar/:token` (#698): três entregas, cada uma com a tela no `App.tsx` e
+ * nenhuma com o rewrite. Esta guarda cruza as duas listas.
+ */
+describe('toda rota pública tem rewrite (sem cair no 404 do apanha-tudo)', () => {
+  const rewrites = config.rewrites ?? [];
+  const apanhaTudo = rewrites.at(-1);
+
+  /** Rota atrás de feature flag não é pública: desligada, o 404 é a resposta certa. */
+  const rotasDoApp = readFileSync(join(repoRoot, 'src/App.tsx'), 'utf8')
+    .split('\n')
+    .filter((linha) => !linha.includes('featureFlagEnabled('))
+    .flatMap((linha) => [...linha.matchAll(/path="([^"]+)"/g)].map((m) => m[1]))
+    .filter((rota): rota is string => Boolean(rota) && rota !== '*');
+
+  /** Compara segmento a segmento; `:param` casa com qualquer segmento. */
+  function temRewrite(rota: string): boolean {
+    const alvo = rota.replace(/^\//, '').split('/');
+    return rewrites.slice(0, -1).some(({ source }) => {
+      const origem = source.replace(/^\//, '').split('/');
+      if (origem.length !== alvo.length) return false;
+      return origem.every((seg, i) => seg.startsWith(':') || alvo[i]?.startsWith(':') || seg === alvo[i]);
+    });
+  }
+
+  it('o apanha-tudo continua sendo o último rewrite, mandando o resto para o 404', () => {
+    expect(apanhaTudo?.destination).toBe('/api/not-found');
+    expect(apanhaTudo?.source.startsWith('/:path')).toBe(true);
+  });
+
+  it('nenhuma rota pública do App.tsx fica sem rewrite', () => {
+    expect(rotasDoApp.length).toBeGreaterThan(30);
+    expect(rotasDoApp.filter((rota) => !temRewrite(rota))).toEqual([]);
+  });
+
+  /**
+   * Z-206: `approvalPage` lê o token da seleção em `s` (api/site-page.ts), e é
+   * dele que saem o nome da campanha, o resumo e a capa própria da aprovação
+   * (Z-212). Um rewrite que levasse o token com outro nome passaria nas duas
+   * guardas acima e ainda assim entregaria a prévia genérica no link que o
+   * cliente recebe para aprovar.
+   */
+  it('o rewrite de /aprovar entrega o token no parâmetro que approvalPage lê', () => {
+    const aprovar = rewrites.filter(({ source }) => source.startsWith('/aprovar/'));
+    expect(aprovar.length).toBeGreaterThan(0);
+    expect(aprovar.filter(({ destination }) => !destination.includes('s=:token'))).toEqual([]);
+    expect(readFileSync(join(repoRoot, 'api/site-page.ts'), 'utf8')).toContain("sharedSelectionPreview(queryValue(request, 's'))");
+  });
+
+  it('todo rewrite que serve o shell aponta para uma página que site-page conhece', () => {
+    const paginas = readFileSync(join(repoRoot, 'api/site-page.ts'), 'utf8');
+    const semPagina = rewrites
+      .map(({ destination }) => /page=(\w+)/.exec(destination)?.[1])
+      .filter((pagina): pagina is string => Boolean(pagina))
+      .filter((pagina) => !new RegExp(`^\\s{2}${pagina}:`, 'm').test(paginas) && !paginas.includes(`=== '${pagina}'`));
+    expect(semPagina).toEqual([]);
   });
 });
