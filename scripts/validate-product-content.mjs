@@ -219,6 +219,25 @@ export function checkPairsWith(product, { conhecidos = [] } = {}) {
   return { errors, warnings };
 }
 
+/**
+ * Z-162/E10: a area do logo e desenhada sobre uma foto. Se a foto da ficha
+ * mudar sem remarcar, o mockup pintaria o logo no lugar errado; o aviso pede
+ * que alguem remarque (ou que a ficha tire a area, o que desliga o mockup).
+ */
+export function checkLogoArea(product) {
+  const errors = [];
+  const warnings = [];
+  const area = product.areaLogo;
+  if (!area) return { errors, warnings };
+  if (area.x + area.w > 100 || area.y + area.h > 100) {
+    errors.push('"areaLogo": o retangulo passa da borda da foto (x+w ou y+h acima de 100)');
+  }
+  if (area.superficie === 'curva') {
+    warnings.push('"areaLogo": superficie curva ? a previa com marca fica desligada ate a fase 3 (Z-244)');
+  }
+  return { errors, warnings };
+}
+
 function loadJson(filePath) {
   return JSON.parse(readFileSync(filePath, 'utf8'));
 }
@@ -483,6 +502,9 @@ export async function validateAll({ skipNetwork = false, fetchImpl = fetch, dir 
     const pares = checkPairsWith(product, { conhecidos: [...conhecidos] });
     errors.push(...pares.errors.map((message) => `${file}: ${message}`));
     warnings.push(...pares.warnings.map((message) => `${file}: ${message}`));
+    const areaLogo = checkLogoArea(product);
+    errors.push(...areaLogo.errors.map((message) => `${file}: ${message}`));
+    warnings.push(...areaLogo.warnings.map((message) => `${file}: ${message}`));
     for (const sku of product.combinaCom ?? []) paresSkus.push(sku);
     if (product.sku && file !== `${product.sku}.json`) {
       errors.push(`${file}: nome do arquivo nao bate com o sku ("${product.sku}")`);

@@ -3082,6 +3082,24 @@ form.catalog-search > .search-suggestions { display: none; pointer-events: none;
 .lead-time__impossible { margin: 6px 0 0; font-size: .8rem; line-height: 1.45; }
 .lead-time__source { margin: 6px 0 0; color: var(--muted); font-size: .7rem; }
 
+.area-marker { max-width: 860px; }
+.area-marker h1 { margin: 6px 0 8px; }
+.area-marker p { color: var(--muted); }
+.area-marker__search { margin: 18px 0; }
+.area-marker__search label, .area-marker__surface label { display: block; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 6px; }
+.area-marker__search div { display: flex; gap: 10px; }
+.area-marker__search input, .area-marker__surface select { min-height: 44px; padding: 0 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: inherit; font: inherit; }
+.area-marker__search input { flex: 1 1 auto; min-width: 0; }
+.area-marker__surface { margin-bottom: 14px; max-width: 260px; }
+.area-marker__surface select { width: 100%; }
+.area-marker__canvas { position: relative; display: inline-block; max-width: 100%; cursor: crosshair; touch-action: none; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); }
+.area-marker__canvas img { display: block; max-width: 100%; height: auto; user-select: none; }
+.area-marker__rect { position: absolute; border: 2px dashed #ff6a3d; background: rgba(255, 106, 61, 0.18); pointer-events: none; }
+.area-marker__status { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; }
+.area-marker__json { margin-top: 18px; }
+.area-marker__json pre { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; overflow-x: auto; font-size: 0.8rem; }
+.area-marker__json button { margin-top: 10px; }
+
 .pairs-with__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
 .pairs-with__card { min-width: 0; padding: 12px; background: var(--white); border: 1.5px solid var(--ink); border-radius: 17px; box-shadow: 4px 4px 0 #d4d0c4; }
 .pairs-with__image { display: block; aspect-ratio: 1 / 1; overflow: hidden; background: linear-gradient(145deg, #f8f7f2 0%, #eeece5 100%); border-bottom: 1.5px solid var(--ink); border-radius: 12px; }
