@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d687df683e11a92a86b791fefea268061137a27c",
+  "commit": "4b747c1d46481bb6716cc6217de9104c3051dc16",
   "branch": "main",
-  "data_commit": "2026-12-18T04:47:36Z",
+  "data_commit": "2026-12-18T05:32:50Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "4b747c1",
+    "data": "2026-12-18",
+    "assunto": "fix(rotas): 4 rotas públicas respondiam 404 por falta de rewrite (#722)"
+   },
    {
     "sha": "d687df6",
     "data": "2026-12-18",
@@ -126,18 +131,13 @@
     "sha": "8b79b50",
     "data": "2026-12-15",
     "assunto": "feat(z290): pagina do presente com QR cifrado no kit (#692)"
-   },
-   {
-    "sha": "ea2332b",
-    "data": "2026-12-15",
-    "assunto": "feat(kit): cadeia Z-171 a Z-176b — caixa, recado e prévia da seleção (#686)"
    }
   ],
-  "arquivos_mudados_7d": 748,
+  "arquivos_mudados_7d": 749,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 163
+    "mudancas": 164
    },
    {
     "pasta": "src/components/feed",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 163
+    "mudancas": 164
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
@@ -290,18 +290,18 @@
     "mudancas": 19
    },
    {
-    "arquivo": "scripts/automation.config.json",
-    "mudancas": 18
+    "arquivo": "vercel.json",
+    "mudancas": 19
    },
    {
-    "arquivo": "vercel.json",
+    "arquivo": "api/site-page.ts",
     "mudancas": 18
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 317
+    "commits": 318
    },
    {
     "autor": "Claude",
@@ -320,7 +320,7 @@
  "contagens": {
   "arquivos_total": 1738,
   "arquivos_codigo": 955,
-  "linhas_codigo": 133590,
+  "linhas_codigo": 133699,
   "rotas": 62,
   "rotas_http_backend": 26,
   "vistas_por_id": 0,
@@ -444,7 +444,7 @@
   },
   "api/site-page.ts": {
    "arquivos": 1,
-   "linhas": 408
+   "linhas": 413
   },
   "api/sitemap.ts": {
    "arquivos": 1,
@@ -932,7 +932,7 @@
   },
   "shared/pageMeta.ts": {
    "arquivos": 1,
-   "linhas": 76
+   "linhas": 81
   },
   "shared/persuasionLimits.ts": {
    "arquivos": 1,
@@ -1028,7 +1028,7 @@
   },
   "src/pages": {
    "arquivos": 73,
-   "linhas": 14032
+   "linhas": 14034
   },
   "src/repZ287.test.tsx": {
    "arquivos": 1,
@@ -1044,7 +1044,7 @@
   },
   "tests/api": {
    "arquivos": 57,
-   "linhas": 10120
+   "linhas": 10217
   },
   "tests/catalog-public-contract.node.mjs": {
    "arquivos": 1,

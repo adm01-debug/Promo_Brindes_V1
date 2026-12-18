@@ -53,11 +53,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(rotas): 4 rotas públicas respondiam 404 por falta de rewrite (#722)",
    "fix(briefing): refazer a nova tentativa de vincular arquivo, que a tela prometia sem entregar (#720)",
    "test(radar): repor as 9 guardas de histórico, campanha e origem da busca que se perderam (#719)",
    "feat: relatório de conteúdo órfão (Z-284), runbook de feed e estúdio (Z-299) e três etapas relidas (#716)",
-   "docs: completar a auditoria de refs com arquivo, backup e tags (por conteúdo) (#715)",
-   "fix(orcamento): categoria da seleção não sobrevive ao recarregar a página (Z-109) (#713)"
+   "docs: completar a auditoria de refs com arquivo, backup e tags (por conteúdo) (#715)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

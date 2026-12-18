@@ -1422,7 +1422,7 @@
     "EXPERIMENTS_ENABLED"
    ],
    "papeis": [],
-   "arquivos_puxados": 21
+   "arquivos_puxados": 22
   },
   {
    "protegida": false,
@@ -1646,7 +1646,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 101
+   "arquivos_puxados": 102
   },
   {
    "protegida": false,
@@ -3729,7 +3729,11 @@
     "/minha-conta",
     "/minha-conta/orcamentos/:id",
     "/admin/orcamentos",
-    "/admin/contatos"
+    "/admin/contatos",
+    "/aprovar/:token/imprimir",
+    "/aprovar/:token",
+    "/duelo",
+    "/feed"
    ],
    "cron": null,
    "max_duration": 15,

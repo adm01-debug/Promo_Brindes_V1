@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 473,
- "arestas": 1426,
+ "arestas": 1428,
  "hubs": [
   {
    "arquivo": "src/types.ts",
@@ -61,6 +61,10 @@
    "importado_por": 19
   },
   {
+   "arquivo": "shared/pageMeta.ts",
+   "importado_por": 18
+  },
+  {
    "arquivo": "src/lib/images.ts",
    "importado_por": 18
   },
@@ -75,10 +79,6 @@
   {
    "arquivo": "src/lib/siteFeatureFlags.ts",
    "importado_por": 17
-  },
-  {
-   "arquivo": "shared/pageMeta.ts",
-   "importado_por": 16
   },
   {
    "arquivo": "src/components/InternalBreadcrumbs.tsx",

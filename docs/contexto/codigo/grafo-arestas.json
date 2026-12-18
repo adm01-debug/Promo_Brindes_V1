@@ -1723,6 +1723,7 @@
    "src/lib/visitorErrors.ts"
   ],
   "src/pages/DuelPage.tsx": [
+   "shared/pageMeta.ts",
    "src/components/ReturnActions.tsx",
    "src/components/Seo.tsx",
    "src/context/quoteCart.ts",
@@ -1736,6 +1737,7 @@
    "src/types.ts"
   ],
   "src/pages/FeedPage.tsx": [
+   "shared/pageMeta.ts",
    "src/components/Seo.tsx",
    "src/components/feed/FeedBar.tsx",
    "src/components/feed/FeedShell.tsx",

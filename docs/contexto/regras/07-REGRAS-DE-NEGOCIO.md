@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d687df683e` · branch `main` · 2026-12-18 05:34 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4b747c1d46` · branch `main` · 2026-12-18 05:57 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1428,7 +1428,7 @@ _nenhum item encontrado_
   ```
 - **FeedPage({ asHome = false }: { asHome?: boolean })** — `src/pages/FeedPage.tsx`
   ```
-  const source = useFeedSource(); const cart = useQuoteCart(); return ( <> {asHome ? ( <Seo path="/" /> ) : ( <Seo title="Feed de brindes — Promo Brindes" description="Um brinde por tela: descubra produtos, ideias e tendências e salve o que combina com a sua campanha." path="/feed" noIndex /> )} <FeedShell items={source.items} label="Feed de brindes" loading={source.loading} failed={Boolean(source.error)} onRetry={source.retry} campaign={cart.campaign} onAnswer={(audience) => cart.setCampaign({ .. …
+  const source = useFeedSource(); const cart = useQuoteCart(); return ( <> {asHome ? ( <Seo path="/" /> ) : ( <Seo title={publicPageMeta.feed.title} description={publicPageMeta.feed.description} path="/feed" noIndex /> )} <FeedShell items={source.items} label="Feed de brindes" loading={source.loading} failed={Boolean(source.error)} onRetry={source.retry} campaign={cart.campaign} onAnswer={(audience) => cart.setCampaign({ ...cart.campaign, source: 'feed', audience })} onChangeJourney={() => cart.se …
   ```
 - **applyPending(id: string)** — `src/pages/KitBuilderPage.tsx`
   ```
@@ -2204,7 +2204,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (5360 testes em 525 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5366 testes em 525 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2248,10 +2248,10 @@ _nenhum item encontrado_
 | `site-supabase/supabase/tests/database/cron_heartbeat.test.sql` | 28 | tabela de heartbeat existe · RPC de registro existe · RPC de verificacao existe · a tabela nasce com os tres crons agendados em vercel.json … |
 | `tests/validate-agent-instructions.node.mjs` | 28 | aceita AGENTS.md com todas as seções obrigatórias · acusa seção obrigatória apagada por outra sessão · ${CLAUDE_FILE} precisa ser exatamente o import do ${AGENTS_FILE} · acusa referência quebrada e referência órfã em docs/agentes … |
 | `tests/api/notification-events-resend.test.ts` | 27 | api/notification-events-resend (Etapa 30) · rejeita método diferente de POST · responde 503 quando o segredo do webhook não está configurado · rejeita assinatura ausente ou inválida sem chamar o banco … |
+| `tests/api/site-page.test.ts` | 27 | HTML inicial das páginas estáticas · Z-022: a home serve os itens do feed no HTML e publica ItemList · Z-022: curadoria serve título, texto e checkpoints e continua 200 sem catálogo · entrega metadados específicos para catálogo e não indexa o detalhe privado … |
 | `site-supabase/supabase/tests/database/customer_selections.test.sql` | 26 | seleções privadas por titular existem · RLS é forçada na tabela · cliente não acessa o schema privado · cliente não consulta tabela diretamente … |
 | `src/lib/commercialBackofficeContract.test.ts` | 26 | contrato do back-office comercial · lê a fila paginada com totais e itens · trata payload que não é objeto como indisponibilidade, não como fila vazia · rejeita item de fila que não é objeto … |
 | `src/lib/useOccasionFavorites.test.tsx` | 26 | useOccasionFavorites · preserva uma adição confirmada quando uma leitura iniciada antes dela retorna vazia · preserva uma remoção enquanto uma leitura antiga ainda contém o favorito · não deixa uma leitura antiga apagar a escrita anterior quando a intenção seguinte falha … |
-| `tests/api/site-page.test.ts` | 26 | HTML inicial das páginas estáticas · Z-022: a home serve os itens do feed no HTML e publica ItemList · Z-022: curadoria serve título, texto e checkpoints e continua 200 sem catálogo · entrega metadados específicos para catálogo e não indexa o detalhe privado … |
 | `site-supabase/supabase/tests/database/account_moments.test.sql` | 25 | list_my_moments existe · save_my_moment existe · delete_my_moment existe · validador do titulo existe … |
 | `tests/api/shared-selections.test.ts` | 25 | links persistentes de seleção · cria link opaco, sem dados de produto ou contato no banco público · preserva a composição do kit e rejeita aritmética adulterada · preserva alternativas no envio e na leitura, sem incluir campos privados … |
 | `site-supabase/supabase/tests/database/customer_message_events.test.sql` | 24 | check de event_type aceita message · operador responde o ajuste · a resposta produziu exatamente um evento de mensagem · o titulo da mensagem e fixo, sem copiar o texto do cliente … |
@@ -2290,6 +2290,7 @@ _nenhum item encontrado_
 | `site-supabase/supabase/tests/database/site_api_privileges.test.sql` | 17 | anon continua sem create_site_quote_request · authenticated continua sem create_site_quote_request · site_api não tem acesso a customer_profiles (fora do escopo das 13 RPCs) · site_api não insere proposal_documents (isso é fluxo administrativo) … |
 | `site-supabase/supabase/tests/database/storage_retention_finalize.test.sql` | 17 | finalize_site_storage_retention e SECURITY DEFINER · search_path fixo e vazio (sem resolucao por nome de schema) · anon nao executa · authenticated nao executa … |
 | `tests/api/briefing-assets.test.ts` | 17 | inspeção server-side de anexos privados · estouro do limite devolve 429, não  · sessão que expira entre o upload e a verificação devolve 401, não  · confirma um PNG somente depois de ler a assinatura no Storage privado … |
+| `tests/api/vercelContract.test.ts` | 17 | contrato de crons da Vercel (FE 089) · declara pelo menos um cron e nunca duplica o mesmo caminho · %s existe no repositorio e mantem a cadencia esperada · %s mantem a cadencia curta no workflow %s … |
 | `tests/ui/seo-route-parity.test.tsx` | 17 | E-128: título e descrição das rotas fixas iguais no shell e na hidratação · $path · E-130: datas comemorativas com o mesmo título e descrição nos dois lados · compara título e descrição por identificador, para todas as datas publicadas … |
 | `tests/ui/seo-shell-infra.test.tsx` | 17 | E-135: barra final redireciona em vez de cair no 404 · vercel.json declara trailingSlash: false · E-137: robots bloqueia o caminho das funções · exige Disallow: /api/ e mantém as rotas públicas liberadas … |
 | `site-supabase/supabase/tests/database/contact_commercial_alert.test.sql` | 16 | novo contato alimenta a fila do alerta comercial na mesma transação · contato enfileira exatamente uma entrega · a entrega é o alerta comercial pendente do contato · o envelope identifica o tipo do lead (a API não renderiza texto de orçamento) … |
@@ -2338,7 +2339,6 @@ _nenhum item encontrado_
 | `src/lib/quoteBriefing.test.ts` | 12 | contexto opcional do briefing · preserva apenas escolhas reconhecidas e texto limitado · descarta briefing vazio ou valores manipulados · gera um resumo humano para e-mail e área do cliente … |
 | `src/pages/CustomerAccountPage.test.tsx` | 12 | Área do Cliente · reivindica o histórico uma vez por identidade e só refaz a listagem ao filtrar (E-076) · falha no resumo dos dados mostra erro com nova tentativa, sem  · falha ao recarregar o resumo depois de salvar o perfil avisa e oferece nova tentativa (E-075) … |
 | `tests/api/ideas.adversarial.test.ts` | 12 | guard de números · recusa preço em real, prazo e mínimo fora da ficha · recusa promessa de resultado e prova social inventada · resposta do modelo sob ataque … |
-| `tests/api/vercelContract.test.ts` | 12 | contrato de crons da Vercel (FE 089) · declara pelo menos um cron e nunca duplica o mesmo caminho · %s existe no repositorio e mantem a cadencia esperada · %s mantem a cadencia curta no workflow %s … |
 | `e2e/product-share.spec.ts` | 11 | compartilhar abre a folha do pack e fecha no Escape · link sai com a cor escolhida e é copiado para a área de transferência · aparelho sem compartilhamento nativo · imagem do feed sai em 1080x1350 com a página e sem preço … |
 | `site-supabase/supabase/tests/database/adjustment_limits.test.sql` | 11 | limite de pendências serializa transações concorrentes no mesmo orçamento · primeiro pedido é criado · replay idempotente devolve o mesmo pedido · replay não duplica a linha … |
 | `site-supabase/supabase/tests/database/query_plans.test.sql` | 11 | consulta de reivindicação da fila não usa Seq Scan em notification_deliveries com distribuição de regime permanente (Etapa 17) · recuperação de leases expiradas usa acesso indexado · reconciliação de webhook pelo identificador do provedor usa acesso indexado · histórico do cliente usa acesso indexado por titular e data … |

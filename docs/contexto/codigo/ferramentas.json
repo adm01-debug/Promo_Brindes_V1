@@ -1557,7 +1557,7 @@
   "vercel": {
    "framework": null,
    "build": null,
-   "rewrites": 35,
+   "rewrites": 39,
    "redirects": 0,
    "headers": 18,
    "ignore_command": null,

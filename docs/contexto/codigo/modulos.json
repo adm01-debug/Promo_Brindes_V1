@@ -7,7 +7,7 @@
    "modulo": "api",
    "arquivos": 26,
    "testes": 1,
-   "linhas": 4014,
+   "linhas": 4019,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [
@@ -1564,7 +1564,7 @@
    "modulo": "pages",
    "arquivos": 36,
    "testes": 37,
-   "linhas": 9771,
+   "linhas": 9773,
    "itens_menu": [
     "Catálogos",
     "Como funciona",
@@ -1768,7 +1768,7 @@
    "modulo": "shared",
    "arquivos": 32,
    "testes": 9,
-   "linhas": 4372,
+   "linhas": 4377,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

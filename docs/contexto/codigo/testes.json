@@ -3604,7 +3604,7 @@
   {
    "arquivo": "tests/api/site-page.test.ts",
    "tipo": "unit",
-   "linhas": 520,
+   "linhas": 551,
    "testa": [
     "api/_lib/campaignShareSecret.ts",
     "api/_lib/curatedPagePreviews.ts",
@@ -3618,7 +3618,7 @@
     "shared/siteName.ts",
     "shared/socialImages.ts"
    ],
-   "casos": 25
+   "casos": 26
   },
   {
    "arquivo": "tests/api/sitemap-idea-landings.test.ts",
@@ -3652,9 +3652,9 @@
   {
    "arquivo": "tests/api/vercelContract.test.ts",
    "tipo": "unit",
-   "linhas": 129,
+   "linhas": 195,
    "testa": [],
-   "casos": 10
+   "casos": 15
   },
   {
    "arquivo": "tests/api/webhookSignature.test.ts",

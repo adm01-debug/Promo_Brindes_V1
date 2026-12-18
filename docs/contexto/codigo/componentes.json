@@ -1558,7 +1558,7 @@
     "DuelPage"
    ],
    "export_default": "DuelPage",
-   "linhas": 143,
+   "linhas": 144,
    "dominio": "pages",
    "hooks_locais": [
     "useQuoteCart"
@@ -1574,7 +1574,7 @@
     "FeedPage"
    ],
    "export_default": "FeedPage",
-   "linhas": 44,
+   "linhas": 45,
    "dominio": "pages",
    "hooks_locais": [
     "useFeedSource",
