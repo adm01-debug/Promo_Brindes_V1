@@ -55,6 +55,10 @@ export const STORAGE_KEYS = {
   quizAnswers: { name: 'promo-brindes:quiz-answers:v1', storage: 'local', personal: true },
   // Z-283: ids dos cartoes de tendencia que a pessoa salvou; so etiquetas curtas.
   trendIdeas: { name: 'promo-brindes:trend-ideas:v1', storage: 'local', personal: false },
+  // Z-224/H08: hash do último briefing enviado e o instante, só na aba; nenhum dado pessoal.
+  lastSentBriefing: { name: 'promo-brindes:last-sent-briefing:v1', storage: 'session', personal: false },
+  // Z-224: origem (`?o=`) e caminho do link que abriu a sessão, para a nota "veio de:".
+  shareLandingOrigin: { name: 'promo-brindes:share-landing-origin:v1', storage: 'session', personal: false },
 } as const satisfies Record<string, StorageKey>;
 
 /** Prefixos com sufixo variável (por conta ou por produto). */
