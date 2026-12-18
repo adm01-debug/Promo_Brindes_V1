@@ -1,6 +1,6 @@
 # Dicionário de dados — site_private (Etapa 35)
 
-Gerado por `npm run db:site:dictionary` a partir de `pg_description` no banco local, na versão do schema da migration mais recente (2026-12-17). Não editar à mão — a fonte de verdade é o comentário na migration (`comment on table`/`comment on column`); rode o script de novo depois de qualquer mudança de schema.
+Gerado por `npm run db:site:dictionary` a partir de `pg_description` no banco local, na versão do schema da migration mais recente (2026-12-18). Não editar à mão — a fonte de verdade é o comentário na migration (`comment on table`/`comment on column`); rode o script de novo depois de qualquer mudança de schema.
 
 ## Tabelas
 
@@ -391,6 +391,9 @@ Snapshot do produto no instante do briefing; sem FK entre projetos Supabase.
 | `kit_name_snapshot` | `text` | — |
 | `kit_quantity_snapshot` | `integer` | Quantidade de kits usada na aritmética do componente. |
 | `units_per_kit_snapshot` | `integer` | Unidades deste componente por kit; quantity deve ser o produto dos dois campos. |
+| `kit_box_name_snapshot` | `text` | Z-174: nome da caixa escolhida no montador de kit, como o catalogo de caixas a publicou. Nulo em item avulso. |
+| `kit_message_snapshot` | `text` | Z-174: recado que o cliente escreveu para ir dentro da caixa. Texto livre do titular: o apagamento LGPD o anonimiza. |
+| `kit_custom_packaging_snapshot` | `boolean` | Z-174: o cliente pediu embalagem personalizada a combinar com o comercial. |
 
 ### `site_private.quote_request_events`
 
