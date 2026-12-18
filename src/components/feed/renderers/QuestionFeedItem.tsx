@@ -54,6 +54,7 @@ export function QuestionFeedItem({ item, context }: { item: FeedItem; context: F
           ))}
         </ul>
         <Link className="feed-card__skip" to={item.skipHref}>Pular esta pergunta</Link>
+        {item.quizHref && <Link className="feed-card__skip" to={item.quizHref}>Continuar o quiz</Link>}
         {pedeIdentidade && <details className="feed-card__identity" open>
           <summary>Chamar a jornada pelo seu nome (opcional)</summary>
           <form

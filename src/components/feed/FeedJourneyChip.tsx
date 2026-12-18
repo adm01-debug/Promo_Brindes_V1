@@ -1,4 +1,5 @@
 import { X } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import type { CampaignBrief } from '../../types';
 import { hasChosenJourney, journeyName } from '../../lib/journeyName';
 
@@ -12,10 +13,14 @@ export function FeedJourneyChip({ campaign, onChange }: { campaign?: CampaignBri
   return (
     <p className="feed-journey-chip">
       <span>{journeyName(campaign)}</span>
-      <button type="button" className="feed-journey-chip__change" onClick={onChange}>
-        <X size={14} aria-hidden="true" />
-        <span>Trocar</span>
-      </button>
+      <span className="feed-journey-chip__actions">
+        {/* Z-102: a resposta do feed já é a pergunta 1; o quiz abre na pergunta 2. */}
+        <Link className="feed-journey-chip__change" to="/quiz">Continuar o quiz</Link>
+        <button type="button" className="feed-journey-chip__change" onClick={onChange}>
+          <X size={14} aria-hidden="true" />
+          <span>Trocar</span>
+        </button>
+      </span>
     </p>
   );
 }

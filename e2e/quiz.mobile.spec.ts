@@ -47,9 +47,10 @@ test.describe('quiz de campanha no celular (Z-091)', () => {
     });
 
     await page.goto('/quiz');
-    await page.locator('.quiz-step__options button', { hasText: 'Onboarding' }).click();
-    await expect(page.locator('.quiz-step__progress')).toHaveText('2 de 6');
+    // Z-102: a 1ª pergunta é o público (a mesma do feed); a 2ª é o momento.
     await page.getByRole('button', { name: 'Pular esta pergunta' }).click();
+    await page.locator('.quiz-step__options button', { hasText: 'Onboarding' }).click();
+    await expect(page.locator('.quiz-step__progress')).toHaveText('3 de 6');
     // Escala pequena: nenhuma peça com mínimo acima de 50 pode aparecer.
     await page.locator('.quiz-step__options button', { hasText: 'Até 50' }).click();
     await expect(page.locator('.quiz-step__progress')).toHaveText('4 de 6');
@@ -97,5 +98,26 @@ test.describe('quiz de campanha no celular (Z-091)', () => {
     const copiado = await page.evaluate(() => navigator.clipboard.readText());
     expect(copiado).toContain('campanha/tok-e2e-120');
     expect(copiado).toContain('o=quiz');
+  });
+});
+
+// Z-102: a resposta dada no feed é a pergunta 1 do quiz; "continuar o quiz"
+// abre na pergunta 2, sem repetir o público.
+test.describe('pergunta do feed ligada ao quiz (Z-102)', () => {
+  test('responder no feed e continuar o quiz pula a pergunta do público', async ({ page }) => {
+    await mockCatalog(page, [catalogProduct]);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/feed');
+    await page.getByRole('button', { name: 'Time' }).click();
+    await page.locator('.feed-journey-chip').getByRole('link', { name: 'Continuar o quiz' }).click();
+
+    await expect(page).toHaveURL(/\/quiz$/);
+    await expect(page.locator('.quiz-step__progress')).toHaveText('2 de 6');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('O que está acontecendo?');
+    await expect(page.getByRole('button', { name: 'Colaboradores' })).toHaveCount(0);
+    // Voltar mostra a resposta que veio do feed, já marcada.
+    await page.getByRole('button', { name: /Voltar/ }).click();
+    await expect(page.locator('.quiz-step__progress')).toHaveText('1 de 6');
+    await expect(page.getByRole('button', { name: 'Colaboradores' })).toHaveAttribute('aria-pressed', 'true');
   });
 });

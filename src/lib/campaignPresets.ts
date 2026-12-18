@@ -37,6 +37,13 @@ export const CAMPAIGN_AUDIENCES: CampaignOption<CampaignAudience>[] = [
   { value: 'publico-evento', label: 'Público de evento', description: 'Utilidade com alcance e memória.' },
 ];
 
+/** Z-102: a pergunta do feed é a 1ª do quiz; texto e opções vivem aqui para não divergirem. */
+export const CAMPAIGN_FIRST_QUESTION = {
+  title: 'Para quem é a sua campanha?',
+  help: 'Escolha quem vai receber; o resto a gente ajusta junto.',
+  options: CAMPAIGN_AUDIENCES,
+} as const;
+
 export const CAMPAIGN_SCALES: CampaignOption<CampaignScale>[] = [
   { value: 'ate-50', label: 'Até 50', description: 'Seleções menores e mais pessoais.' },
   { value: '51-200', label: '51–200', description: 'Times, encontros e ações direcionadas.' },
