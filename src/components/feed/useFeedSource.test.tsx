@@ -30,6 +30,14 @@ const products = [
   { id: 'sem-imagem', materials: [] },
 ];
 
+const catalogoLongo = Array.from({ length: 18 }, (_, index) => ({
+  id: `p${index}`,
+  imageUrl: `/p${index}.png`,
+  mainCategoryId: 'papelaria',
+  materials: [],
+  name: `Peca ${index}`,
+}));
+
 describe('useFeedSource (Z-052/Z-058)', () => {
   afterEach(() => {
     vi.unstubAllEnvs();
@@ -125,5 +133,27 @@ describe('useFeedSource (Z-052/Z-058)', () => {
     const comSelecao = renderHook(() => useFeedSource()).result.current.items.at(-1);
     expect(comSelecao?.kind === 'fecho' && comSelecao.links[0]).toMatchObject({ href: '/orcamento', icon: 'selecao' });
     expect(comSelecao?.kind === 'fecho' && comSelecao.links.map((link) => link.label)).toContain('Quero ajuda para fechar');
+  });
+
+  // Z-180: o item de kit do feed acompanha o briefing da campanha em vez de ser
+  // sempre o mesmo modelo editorial.
+  it('Z-180: o briefing escolhe o modelo de kit do feed', () => {
+    // o item de kit entra depois de 13 itens ? o feed do teste precisa passar disso.
+    mocks.products = catalogoLongo;
+    mocks.campaign = { source: 'feed', audience: 'colaboradores', moment: 'reconhecimento' };
+    const doReconhecimento = renderHook(() => useFeedSource()).result.current.items.find((item) => item.kind === 'kit');
+    expect(doReconhecimento?.kind === 'kit' && doReconhecimento.id).toBe('kit-completo');
+
+    mocks.campaign = { source: 'feed', audience: 'colaboradores', moment: 'relacionamento' };
+    const doRelacionamento = renderHook(() => useFeedSource()).result.current.items.find((item) => item.kind === 'kit');
+    expect(doRelacionamento?.kind === 'kit' && doRelacionamento.id).toBe('kit-essencial');
+  });
+
+  it('Z-180: sem briefing o feed continua com o modelo editorial', () => {
+    mocks.campaign = undefined;
+    mocks.products = catalogoLongo;
+    const { result } = renderHook(() => useFeedSource());
+    const kit = result.current.items.find((item) => item.kind === 'kit');
+    expect(kit?.kind === 'kit' && kit.id).toBe('kit-experiencia');
   });
 });
