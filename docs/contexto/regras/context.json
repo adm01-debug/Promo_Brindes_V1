@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "d7b6782a727e8c955af6ca40b8d7694d82302997",
+  "sha": "cba54309cd11c8672b5d345b8ce8e35a8555e087",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-17 23:16 UTC",
-  "files_total": 1541,
-  "code_files": 1129,
-  "code_lines": 162885,
+  "generated_at": "2026-12-18 00:37 UTC",
+  "files_total": 1543,
+  "code_files": 1131,
+  "code_lines": 163043,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "f65197e36410bbcb",
+ "facts_hash": "3ddf5ca3cf0b1971",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -369,7 +369,7 @@
   "languages": {
    ".ts": 584,
    ".tsx": 260,
-   ".sql": 177,
+   ".sql": 179,
    ".mjs": 99,
    ".py": 8,
    ".js": 1
@@ -5840,7 +5840,8 @@
    "site-supabase/supabase/migrations/20261217100000_magazine_open_days_to_customer_magazines.sql",
    "site-supabase/supabase/migrations/20261217110000_list_my_magazines_open_days.sql",
    "site-supabase/supabase/migrations/20261217120000_add_v_site_demand_by_sector.sql",
-   "site-supabase/supabase/migrations/20261217130000_revoke_anon_increment_magazine_open.sql"
+   "site-supabase/supabase/migrations/20261217130000_revoke_anon_increment_magazine_open.sql",
+   "site-supabase/supabase/migrations/20261217140000_review_security_advisor_warnings.sql"
   ],
   "rls": {
    "site_private.quote_requests": "forced",
@@ -9797,6 +9798,78 @@
     "objkind": "function",
     "roles": "public, anon, authenticated",
     "src": "site-supabase/supabase/migrations/20261217130000_revoke_anon_increment_magazine_open.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "get_site_notification_delivery_report",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "site-supabase/supabase/migrations/20261217140000_review_security_advisor_warnings.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "reprocess_site_notification_deliveries",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "site-supabase/supabase/migrations/20261217140000_review_security_advisor_warnings.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "cancel_site_notification_backlog",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "site-supabase/supabase/migrations/20261217140000_review_security_advisor_warnings.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "update_site_quote_status",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "site-supabase/supabase/migrations/20261217140000_review_security_advisor_warnings.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_site_notification_delivery_report",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "site-supabase/supabase/migrations/20261217140000_review_security_advisor_warnings.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "reprocess_site_notification_deliveries",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "site-supabase/supabase/migrations/20261217140000_review_security_advisor_warnings.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "cancel_site_notification_backlog",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "site-supabase/supabase/migrations/20261217140000_review_security_advisor_warnings.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "update_site_quote_status",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "site-supabase/supabase/migrations/20261217140000_review_security_advisor_warnings.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "claim_my_quote_requests",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "site-supabase/supabase/migrations/20261217140000_review_security_advisor_warnings.sql"
    }
   ],
   "raises": [
@@ -13382,8 +13455,8 @@
   },
   {
    "module": "site-supabase",
-   "files": 169,
-   "lines": 29400,
+   "files": 171,
+   "lines": 29558,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -29119,6 +29192,10 @@
    },
    {
     "file": "site-supabase/supabase/tests/database/notification_backlog_cutoff.test.sql",
+    "name": "anon nao alcanca a porta do back-office"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/notification_backlog_cutoff.test.sql",
     "name": "cliente autenticado nao executa o criterio interno"
    },
    {
@@ -30456,6 +30533,82 @@
    {
     "file": "site-supabase/supabase/tests/database/quote_protocol.test.sql",
     "name": "protocol é not null"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/security_definer_grants.test.sql",
+    "name": "anon nao muda status de orcamento"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/security_definer_grants.test.sql",
+    "name": "anon nao le o relatorio de entregas"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/security_definer_grants.test.sql",
+    "name": "anon nao reprocessa entregas"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/security_definer_grants.test.sql",
+    "name": "anon nao corta o backlog de notificacoes"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/security_definer_grants.test.sql",
+    "name": "anon nao incrementa abertura de revista"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/security_definer_grants.test.sql",
+    "name": "anon nao valida upload"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/security_definer_grants.test.sql",
+    "name": "painel alcanca update_site_quote_status (assert_site_operator decide)"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/security_definer_grants.test.sql",
+    "name": "painel alcanca o relatorio de entregas (assert_site_operator decide)"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/security_definer_grants.test.sql",
+    "name": "painel alcanca o reprocessamento (assert_site_operator decide)"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/security_definer_grants.test.sql",
+    "name": "painel alcanca o corte de backlog (assert_site_operator decide)"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/security_definer_grants.test.sql",
+    "name": "cliente reivindica o proprio historico no login"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/security_definer_grants.test.sql",
+    "name": "anon nao reivindica historico"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/security_definer_grants.test.sql",
+    "name": "authenticated continua validando o proprio asset no download"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/security_definer_grants.test.sql",
+    "name": "authenticated continua validando o proprio upload"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/security_definer_grants.test.sql",
+    "name": "authenticated continua validando a exclusao do proprio asset"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/security_definer_grants.test.sql",
+    "name": "service_role continua lendo o relatorio de entregas"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/security_definer_grants.test.sql",
+    "name": "service_role continua mudando status de orcamento"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/security_definer_grants.test.sql",
+    "name": "asset que nao existe no nome do usuario nao autoriza o Storage"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/security_definer_grants.test.sql",
+    "name": "caminho fora do proprio asset nao pode ser apagado"
    },
    {
     "file": "site-supabase/supabase/tests/database/selection_asset_integrity.test.sql",
@@ -54036,6 +54189,78 @@
     "objkind": "function",
     "roles": "public, anon, authenticated",
     "src": "site-supabase/supabase/migrations/20261217130000_revoke_anon_increment_magazine_open.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "get_site_notification_delivery_report",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "site-supabase/supabase/migrations/20261217140000_review_security_advisor_warnings.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "reprocess_site_notification_deliveries",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "site-supabase/supabase/migrations/20261217140000_review_security_advisor_warnings.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "cancel_site_notification_backlog",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "site-supabase/supabase/migrations/20261217140000_review_security_advisor_warnings.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "update_site_quote_status",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "site-supabase/supabase/migrations/20261217140000_review_security_advisor_warnings.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_site_notification_delivery_report",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "site-supabase/supabase/migrations/20261217140000_review_security_advisor_warnings.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "reprocess_site_notification_deliveries",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "site-supabase/supabase/migrations/20261217140000_review_security_advisor_warnings.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "cancel_site_notification_backlog",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "site-supabase/supabase/migrations/20261217140000_review_security_advisor_warnings.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "update_site_quote_status",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "site-supabase/supabase/migrations/20261217140000_review_security_advisor_warnings.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "claim_my_quote_requests",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "site-supabase/supabase/migrations/20261217140000_review_security_advisor_warnings.sql"
    }
   ],
   "guards": [],
@@ -61475,6 +61700,11 @@
    "lines": 15,
    "uses_service_role": true
   },
+  "site-supabase/supabase/migrations/20261217140000_review_security_advisor_warnings.sql": {
+   "path": "site-supabase/supabase/migrations/20261217140000_review_security_advisor_warnings.sql",
+   "lines": 75,
+   "uses_service_role": true
+  },
   "site-supabase/supabase/tests/database/account_kits.test.sql": {
    "path": "site-supabase/supabase/tests/database/account_kits.test.sql",
    "lines": 171,
@@ -62357,7 +62587,7 @@
   },
   "site-supabase/supabase/tests/database/customer_portal.test.sql": {
    "path": "site-supabase/supabase/tests/database/customer_portal.test.sql",
-   "lines": 143,
+   "lines": 145,
    "is_test": true,
    "rule_comments": [
     ">> '{campaign,moment}', 'onboarding', 'cliente recebe somente o contexto de campanha do próprio briefing');"
@@ -62705,7 +62935,7 @@
   },
   "site-supabase/supabase/tests/database/notification_backlog_cutoff.test.sql": {
    "path": "site-supabase/supabase/tests/database/notification_backlog_cutoff.test.sql",
-   "lines": 591,
+   "lines": 598,
    "is_test": true,
    "temporal": [
     "'quote', 'c0000000-0000-4000-8000-000000000002', 'teste', 'limpeza pontual', interval '0 days')",
@@ -62781,6 +63011,7 @@
     "marcador do envio incerto sobrevive ao lote",
     "anon nao corta o backlog",
     "authenticated pode chamar a porta (a checagem real e a allowlist)",
+    "anon nao alcanca a porta do back-office",
     "cliente autenticado nao executa o criterio interno",
     "funcoes do corte fixam search_path vazio"
    ]
@@ -63240,6 +63471,33 @@
     "protocol tem constraint de unicidade",
     "protocol é not null"
    ]
+  },
+  "site-supabase/supabase/tests/database/security_definer_grants.test.sql": {
+   "path": "site-supabase/supabase/tests/database/security_definer_grants.test.sql",
+   "lines": 74,
+   "is_test": true,
+   "tests": [
+    "anon nao muda status de orcamento",
+    "anon nao le o relatorio de entregas",
+    "anon nao reprocessa entregas",
+    "anon nao corta o backlog de notificacoes",
+    "anon nao incrementa abertura de revista",
+    "anon nao valida upload",
+    "painel alcanca update_site_quote_status (assert_site_operator decide)",
+    "painel alcanca o relatorio de entregas (assert_site_operator decide)",
+    "painel alcanca o reprocessamento (assert_site_operator decide)",
+    "painel alcanca o corte de backlog (assert_site_operator decide)",
+    "cliente reivindica o proprio historico no login",
+    "anon nao reivindica historico",
+    "authenticated continua validando o proprio asset no download",
+    "authenticated continua validando o proprio upload",
+    "authenticated continua validando a exclusao do proprio asset",
+    "service_role continua lendo o relatorio de entregas",
+    "service_role continua mudando status de orcamento",
+    "asset que nao existe no nome do usuario nao autoriza o Storage",
+    "caminho fora do proprio asset nao pode ser apagado"
+   ],
+   "uses_service_role": true
   },
   "site-supabase/supabase/tests/database/selection_asset_integrity.test.sql": {
    "path": "site-supabase/supabase/tests/database/selection_asset_integrity.test.sql",
@@ -78371,10 +78629,23 @@
   }
  },
  "git": {
-  "sha": "d7b6782a727e8c955af6ca40b8d7694d82302997",
+  "sha": "cba54309cd11c8672b5d345b8ce8e35a8555e087",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "cba5430",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix(db): fecha as concessoes do Security Advisor com decisao por funcao (#703) (#711)",
+    "files": [
+     "docs/DATABASE_DICTIONARY.md",
+     "site-supabase/supabase/migrations/20261217140000_review_security_advisor_warnings.sql",
+     "site-supabase/supabase/tests/database/customer_portal.test.sql",
+     "site-supabase/supabase/tests/database/notification_backlog_cutoff.test.sql",
+     "site-supabase/supabase/tests/database/security_definer_grants.test.sql"
+    ]
+   },
    {
     "sha": "d7b6782",
     "date": "2026-12-17",
@@ -79124,24 +79395,12 @@
      "src/pages/sharedselection.css",
      "src/styles.css"
     ]
-   },
-   {
-    "sha": "230084c",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "chore(plano-z): marca oito etapas ja entregues e registra a evidencia (#678)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/plano-z/02-blocos-C-D.md",
-     "docs/plano-z/03-blocos-E-F.md",
-     "docs/plano-z/04-blocos-G-H.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    21
+    20
    ],
    [
     "scripts/check-performance-budget.mjs",
@@ -79149,7 +79408,7 @@
    ],
    [
     "docs/plano-z/04-blocos-G-H.md",
-    9
+    8
    ],
    [
     "src/lib/analytics.ts",
@@ -79172,6 +79431,10 @@
     5
    ],
    [
+    "docs/DATABASE_DICTIONARY.md",
+    4
+   ],
+   [
     "api/site-page.ts",
     4
    ],
@@ -79186,10 +79449,6 @@
    [
     "vercel.json",
     4
-   ],
-   [
-    "docs/DATABASE_DICTIONARY.md",
-    3
    ],
    [
     "site-supabase/supabase/tests/database/account_magazines.test.sql",
@@ -79208,15 +79467,15 @@
     3
    ],
    [
-    "docs/plano-z/02-blocos-C-D.md",
-    3
-   ],
-   [
-    "docs/plano-z/03-blocos-E-F.md",
-    3
-   ],
-   [
     "package.json",
+    3
+   ],
+   [
+    "playwright.config.ts",
+    3
+   ],
+   [
+    "shared/campaignToken.ts",
     3
    ]
   ]

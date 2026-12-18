@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d7b6782a727e8c955af6ca40b8d7694d82302997` (2026-12-17T22:38:39Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `cba54309cd11c8672b5d345b8ce8e35a8555e087` (2026-12-18T00:34:58Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (844), Markdown (231), SQL (177), JavaScript (100), JSON (83), CSS (33), YAML (26), Python (8)
+- linguagens: TypeScript (844), Markdown (231), SQL (179), JavaScript (100), JSON (83), CSS (33), YAML (26), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: vercel-functions
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1729 |
+| arquivos_total | 1731 |
 | arquivos_codigo | 950 |
 | linhas_codigo | 132708 |
 | rotas | 62 |
@@ -46,9 +46,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 20 |
 | edge_functions | 0 |
 | tabelas | 34 |
-| migrations | 111 |
+| migrations | 112 |
 | cron_jobs | 0 |
-| testes | 536 |
+| testes | 537 |
 | workflows | 22 |
 | scripts | 55 |
 | docs_md | 231 |
@@ -223,7 +223,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/pages/QuotePage.tsx (34)
 - docs/execucao/PLANO_Z_PROGRESSO.md (31)
 - package.json (30)
-- docs/DATABASE_DICTIONARY.md (28)
+- docs/DATABASE_DICTIONARY.md (29)
 - docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (28)
 - src/components/QuoteDrawer.tsx (28)
 - src/lib/analytics.ts (26)
@@ -471,6 +471,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-17 `cba5430` fix(db): fecha as concessoes do Security Advisor com decisao por funcao (#703) (#711)
 - 2026-12-17 `d7b6782` fix: typecheck de api quebrava o release por BufferSource (#710)
 - 2026-12-17 `406c44f` fix: import ESM com extensão derrubava site-page em produção (#709)
 - 2026-12-17 `5227046` chore(docs): regera dicionario e schema apos a issue #703
@@ -485,7 +486,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-15 `b2fd16e` chore(plano-z): marcar Z-171, Z-172 e Z-173 como entregues (#697)
 - 2026-12-15 `f9b353f` docs(plano-z): marca Z-290 como entregue e registra que VITE_MAGAZINE e no-op (#695)
 - 2026-12-16 `6e0d343` chore(deps): bump the npm-minor-and-patch group across 1 directory with 9 updates (#627)
-- 2026-12-15 `e35230a` fix(ci): gate de segredos sobrevive ao squash-merge da pagina do presente (#694)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

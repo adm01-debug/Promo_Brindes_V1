@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d7b6782a72` · branch `main` · 2026-12-17 23:16 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `cba54309cd` · branch `main` · 2026-12-18 00:37 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2203,7 +2203,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (5304 testes em 520 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5324 testes em 521 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2216,8 +2216,8 @@ _nenhum item encontrado_
 | `src/pages/QuotePage.context.test.tsx` | 61 | data mínima do briefing · usa o calendário comercial brasileiro em vez de converter o instante para UTC · permanece no dia de São Paulo durante a virada UTC · editor do contexto da campanha no orçamento (PF-41) … |
 | `site-supabase/supabase/tests/database/briefing_assets.test.sql` | 59 | metadados privados de arquivos existem · assinatura binária possui recibo de verificação · fila de exclusão de Storage existe · bucket é privado e limitado a 10 MB … |
 | `site-supabase/supabase/tests/database/commercial_backoffice_flow.test.sql` | 54 | pedido de teste recebeu protocolo persistido no insert · operador ativo lista a fila · fila identifica o operador que esta consultando · fila informa a quantidade de itens do pedido … |
+| `site-supabase/supabase/tests/database/notification_backlog_cutoff.test.sql` | 54 | politica da fila publica a janela maxima de 30 dias · politica da fila preserva max_attempts (contrato anterior intacto) · entrega de pedido normal dentro da janela e elegivel · entrega de pedido marcado como spam nao e elegivel … |
 | `site-supabase/supabase/tests/database/brand_studio.test.sql` | 53 | customer_brand_kits existe · customer_kits existe · customer_magazines existe · customer_mockups existe … |
-| `site-supabase/supabase/tests/database/notification_backlog_cutoff.test.sql` | 53 | politica da fila publica a janela maxima de 30 dias · politica da fila preserva max_attempts (contrato anterior intacto) · entrega de pedido normal dentro da janela e elegivel · entrega de pedido marcado como spam nao e elegivel … |
 | `site-supabase/supabase/tests/database/account_magazines.test.sql` | 52 | list_my_magazines existe · save_my_magazine existe · duplicate_my_magazine existe · set_my_magazine_archived existe … |
 | `src/lib/analytics.test.ts` | 51 | instrumentação segura · remove query string e fragmento antes de enviar pageview · normaliza identificadores da área privada antes do pageview · aplica a mesma minimização de URL aos eventos de desempenho … |
 | `site-supabase/supabase/tests/database/account_kits.test.sql` | 49 | list_my_kits existe · save_my_kit existe · duplicate_my_kit existe · set_my_kit_archived existe … |
@@ -2271,6 +2271,7 @@ _nenhum item encontrado_
 | `tests/api/image-metadata.test.ts` | 20 | D11: remoção de metadados de imagem nos bytes · JPEG · tira GPS, autor e câmera e preserva a Orientation em um APP1 mínimo · segunda passada sobre o arquivo já limpo responde  … |
 | `tests/api/contracts/response-shapes.contract.test.ts` | 20 | shape golden das respostas dos POST públicos (E-032) · sucesso · quote-requests 201: protocolo, confirmações e alerta comercial · quote-requests 200 em repetição idempotente: sem alerta comercial … |
 | `tests/scripts/scheduled-watchers.test.ts` | 20 | vigias agendados (R9, D22) · cron-external-check: de hora em hora, só main, environment automacao-main, segredo só no passo · monthly-database-review: dia 1 às 12:23 UTC, só issues: write, github-script com o SHA do lembrete de segredos · stale-branches: vigia semanal só leitura, sem fetch manual e sem apagar nada … |
+| `site-supabase/supabase/tests/database/security_definer_grants.test.sql` | 19 | anon nao muda status de orcamento · anon nao le o relatorio de entregas · anon nao reprocessa entregas · anon nao corta o backlog de notificacoes … |
 | `site-supabase/supabase/tests/database/status_state_machine.test.sql` | 19 | eventos têm coluna de ordem monotônica · sequence é única (identity) · sequence preserva a ordem de inserção independentemente de created_at · tabela de transições existe … |
 | `tests/database-drift-diff.node.mjs` | 19 | a allowlist versionada é válida e começa só relatório, sem itens · células respeitam pipe escapado e normalizam espaços · só public e site_private entram; cabeçalho e separador ficam de fora · banner de seção NÃO VERIFICADO marca o arquivo como incompleto … |
 | `tests/api/maxDuration.test.ts` | 19 | Etapa 24: maxDuration em vercel.json cobre o pior caso real de cada rota · api/quote-requests.ts: catalogValidation + siteDatabase + confirmação (canais em paralelo) · api/contact-requests.ts: preflight + siteDatabase + alerta comercial (sem catalogValidation nem confirmação) · api/notification-events-resend.ts (Etapa 30): apenas uma chamada de RPC (callSiteRpc) … |
@@ -2506,8 +2507,7 @@ _nenhum item encontrado_
 | `src/components/feed/renderers/QuestionFeedItem.test.tsx` | 5 | QuestionFeedItem (Z-058) · grava o publico escolhido sem sair do feed · opcao sem publico continua sendo link para o catalogo · oferece pular a pergunta … |
 | `src/components/magazine/MagazineItemTuning.test.tsx` | 5 | MagazineItemTuning · pede a troca de ordem com as setas · desabilita as setas nas bordas · alterna item oculto e nomeia o botao pelo estado … |
 | `src/components/product/SeeWithMyBrand.save.test.tsx` | 5 | SeeWithMyBrand — salvar na conta (Z-247) · classifica o grupo da técnica sem expor a técnica exata · envia a prévia como anexo, salva o mockup e emite mockup_save · mostra o erro do banco sem fingir que salvou … |
-| `src/context/BrandKitContext.test.tsx` | 5 | BrandKitProvider · sem conta usa o rascunho local e nao consulta a conta · com conta usa o primeiro kit quando ninguem escolheu · a marca escolhida vale para a proxima visita … |
-| … +220 linhas — lista completa em `context.json` | | |
+| … +221 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

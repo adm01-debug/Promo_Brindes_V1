@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d7b6782a727e8c955af6ca40b8d7694d82302997",
+  "commit": "cba54309cd11c8672b5d345b8ce8e35a8555e087",
   "branch": "main",
-  "data_commit": "2026-12-17T22:38:39Z",
+  "data_commit": "2026-12-18T00:34:58Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "cba5430",
+    "data": "2026-12-17",
+    "assunto": "fix(db): fecha as concessoes do Security Advisor com decisao por funcao (#703) (#711)"
+   },
    {
     "sha": "d7b6782",
     "data": "2026-12-17",
@@ -126,14 +131,9 @@
     "sha": "69a4df4",
     "data": "2026-12-15",
     "assunto": "feat(z-270): tela \"Me da uma ideia\" ligada ponta a ponta (#683)"
-   },
-   {
-    "sha": "8c81cdb",
-    "data": "2026-12-15",
-    "assunto": "feat(z160): \"combina com\" mistura a curadoria por SKU no kit (#685)"
    }
   ],
-  "arquivos_mudados_7d": 769,
+  "arquivos_mudados_7d": 773,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
@@ -148,12 +148,12 @@
     "mudancas": 68
    },
    {
-    "pasta": "scripts/check-performance-budget.mjs",
-    "mudancas": 58
+    "pasta": "site-supabase/supabase/tests",
+    "mudancas": 59
    },
    {
-    "pasta": "site-supabase/supabase/tests",
-    "mudancas": 56
+    "pasta": "scripts/check-performance-budget.mjs",
+    "mudancas": 58
    },
    {
     "pasta": "public/images/og",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "site-supabase/supabase/migrations",
-    "mudancas": 45
+    "mudancas": 46
    },
    {
     "pasta": "e2e/smoke.spec.ts",
@@ -188,11 +188,11 @@
     "mudancas": 31
    },
    {
-    "pasta": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
+    "pasta": "docs/DATABASE_DICTIONARY.md",
     "mudancas": 28
    },
    {
-    "pasta": "package.json",
+    "pasta": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
     "mudancas": 28
    }
   ],
@@ -231,7 +231,7 @@
    },
    {
     "arquivo": "docs/DATABASE_DICTIONARY.md",
-    "mudancas": 28
+    "mudancas": 29
    },
    {
     "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 312
+    "commits": 310
    },
    {
     "autor": "Claude",
@@ -318,7 +318,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1729,
+  "arquivos_total": 1731,
   "arquivos_codigo": 950,
   "linhas_codigo": 132708,
   "rotas": 62,
@@ -330,9 +330,9 @@
   "hooks": 20,
   "edge_functions": 0,
   "tabelas": 34,
-  "migrations": 111,
+  "migrations": 112,
   "cron_jobs": 0,
-  "testes": 536,
+  "testes": 537,
   "workflows": 22,
   "scripts": 55,
   "docs_md": 231
