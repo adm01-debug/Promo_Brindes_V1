@@ -9,6 +9,7 @@ import {
   checkSustainabilityClaim,
   checkPairsWith,
   checkLogoArea,
+  checkRealLife,
   checkViewPresence,
   listProductFiles,
   validateAll,
@@ -274,4 +275,16 @@ test('area do logo (Z-162/E10)', () => {
   const curva = checkLogoArea({ sku: '03006', areaLogo: { x: 10, y: 10, w: 20, h: 20, superficie: 'curva' } });
   assert.deepEqual(curva.errors, []);
   assert.match(curva.warnings[0], /curva/);
+});
+
+test('foto na vida real exige autorizacao e legenda anonima (Z-161/D15)', () => {
+  assert.deepEqual(checkRealLife({ sku: '03006' }), { errors: [], warnings: [] });
+  const ok = checkRealLife({ sku: '03006', naVidaReal: [{ foto: 'vida.jpg', origem: 'cliente-autorizado', legenda: 'empresa de tecnologia, 300 pessoas', autorizacao: { arquivo: 'aut.pdf', data: '2026-11-30' } }] });
+  assert.deepEqual(ok, { errors: [], warnings: [] });
+  const semAutorizacao = checkRealLife({ sku: '03006', naVidaReal: [{ foto: 'vida.jpg', origem: 'cliente-autorizado', legenda: 'empresa de tecnologia', autorizacao: { arquivo: '', data: '' } }] });
+  assert.equal(semAutorizacao.errors.length, 1);
+  assert.match(semAutorizacao.errors[0], /autorizacao escrita/);
+  const comNome = checkRealLife({ sku: '03006', naVidaReal: [{ foto: 'vida.jpg', origem: 'promo', legenda: 'Equipe da Acme no escritorio', autorizacao: { arquivo: 'aut.pdf', data: '2026-11-30' } }] });
+  assert.deepEqual(comNome.errors, []);
+  assert.match(comNome.warnings[0], /ZD-11/);
 });
