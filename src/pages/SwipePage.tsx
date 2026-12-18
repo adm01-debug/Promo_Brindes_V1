@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, ArrowUp, RotateCcw, Share2, Undo2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUp, Download, RotateCcw, Share2, Undo2 } from 'lucide-react';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { publicPageMeta } from '../../shared/pageMeta';
@@ -17,6 +17,7 @@ import { swipeStyle } from '../lib/swipeStyle';
 import { STORAGE_KEYS } from '../lib/storageKeys';
 import { campaignBriefLabels } from '../lib/campaignBrief';
 import { CAMPAIGN_NAME_LIMIT, cleanCampaignName } from '../lib/campaignResult';
+import { buildCampaignCard, campaignCardFileName } from '../lib/campaignShareCard';
 import { withShareOrigin } from '../lib/shareLanding';
 import { publicSiteOrigin } from '../lib/siteOrigin';
 import type { CatalogProduct } from '../types';
@@ -136,6 +137,8 @@ export default function SwipePage() {
   const [share, setShare] = useState<{ status: 'idle' | 'busy' | 'ready' | 'error'; url?: string }>({ status: 'idle' });
   const [linkCopied, setLinkCopied] = useState(false);
   const [campaignName, setCampaignName] = useState('');
+  // Z-094: mesma imagem de story do resultado do quiz (1080x1920), sem pre?o.
+  const [savingCard, setSavingCard] = useState(false);
 
   const savedProducts = useMemo(() => {
     const byId = new Map(deck.cards.map((product) => [product.id, product]));
@@ -220,6 +223,40 @@ export default function SwipePage() {
     }
     await copyCampaignLink(url, 'share');
   }, [campaignName, copyCampaignLink, requestCampaignLink, style]);
+
+  const styleName = cleanCampaignName(campaignName) || style?.name || 'Minha campanha';
+  /**
+   * Z-094: o link sozinho nao vira story. O cartao leva nome, recorte da campanha
+   * e o estilo escolhido; o link entra depois em "Mandar para o time".
+   */
+  const downloadCard = useCallback(async () => {
+    if (savingCard) return;
+    setSavingCard(true);
+    setAnnouncement('Preparando o cart?o.');
+    try {
+      const blob = await buildCampaignCard({
+        name: styleName,
+        chips: [...campaignBriefLabels(campaign), style?.name].filter((chip): chip is string => Boolean(chip)),
+        mechanics: savedProducts.slice(0, 3).map((product) => product.name).filter(Boolean),
+        url: share.url ?? null,
+        siteOrigin: publicSiteOrigin(),
+      }, 'story');
+      const href = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = href;
+      link.download = campaignCardFileName(styleName, 'story');
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(href);
+      trackFunnelEvent('swipe_campaign_link', { mode: 'copy' });
+      setAnnouncement('Cart?o salvo ? pronto para o story.');
+    } catch {
+      setAnnouncement('N?o consegui montar o cart?o agora. Use o link.');
+    } finally {
+      setSavingCard(false);
+    }
+  }, [campaign, savedProducts, savingCard, share.url, style?.name, styleName]);
 
   const styleVisible = progress.decisions.length >= SWIPE_STYLE_AFTER || done;
 
@@ -536,6 +573,15 @@ export default function SwipePage() {
                 aria-describedby="swipe-team-help"
               />
               <div className="swipe-actions">
+                <button
+                  type="button"
+                  className="swipe-actions__side"
+                  onClick={() => { void downloadCard(); }}
+                  disabled={savingCard}
+                >
+                  <Download size={16} aria-hidden="true" />
+                  {savingCard ? 'Gerando o cart?o...' : 'Baixar cart?o'}
+                </button>
                 <button
                   type="button"
                   className="swipe-actions__primary"
