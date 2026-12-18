@@ -175,6 +175,29 @@ export function checkMediaAndOrigin(product, errors) {
   }
 }
 
+/**
+ * Z-161/D15 + ZD-11: foto "na vida real" so entra com autorizacao escrita
+ * registrada (arquivo e data) e, enquanto a autorizacao nao chegar, a legenda
+ * fica anonima: nada de nome de empresa ou pessoa.
+ */
+export function checkRealLife(product) {
+  const errors = [];
+  const warnings = [];
+  for (const [index, foto] of (product.naVidaReal ?? []).entries()) {
+    const rotulo = `produto.naVidaReal[${index}]`;
+    if (!foto.autorizacao?.arquivo || !foto.autorizacao?.data) {
+      errors.push(`${rotulo}: foto sem autorizacao escrita registrada (arquivo e data) ? D15`);
+    }
+    if (/\b[A-Z][a-z]{2,}\b/.test(String(foto.legenda ?? '').trim())) {
+      warnings.push(`${rotulo}: legenda nomeia empresa ou pessoa ? ZD-11 pede legenda anonima ate a autorizacao chegar`);
+    }
+    if (foto.origem === 'cliente-autorizado' && !foto.autorizacao?.arquivo) {
+      warnings.push(`${rotulo}: origem "cliente-autorizado" sem arquivo de autorizacao ? G10`);
+    }
+  }
+  return { errors, warnings };
+}
+
 function collectProductTexts(product) {
   const texts = [];
   if (product.seo?.titulo) texts.push(product.seo.titulo);
@@ -505,6 +528,9 @@ export async function validateAll({ skipNetwork = false, fetchImpl = fetch, dir 
     const areaLogo = checkLogoArea(product);
     errors.push(...areaLogo.errors.map((message) => `${file}: ${message}`));
     warnings.push(...areaLogo.warnings.map((message) => `${file}: ${message}`));
+    const vidaReal = checkRealLife(product);
+    errors.push(...vidaReal.errors.map((message) => `${file}: ${message}`));
+    warnings.push(...vidaReal.warnings.map((message) => `${file}: ${message}`));
     for (const sku of product.combinaCom ?? []) paresSkus.push(sku);
     if (product.sku && file !== `${product.sku}.json`) {
       errors.push(`${file}: nome do arquivo nao bate com o sku ("${product.sku}")`);
