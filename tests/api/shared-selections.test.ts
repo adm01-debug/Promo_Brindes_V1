@@ -145,6 +145,10 @@ describe('links persistentes de seleção', () => {
     ['quantidade divergente', [kitItem, { ...secondKitItem, q: 30, kq: 30 }]],
     ['colisão avulso-kit', [kitItem, secondKitItem, { id: kitItem.id, q: 20 }]],
     ['alternativa inválida', [{ ...item, d: 'urgent' }]],
+    // Z-174: o recado da caixa só anda junto da composição e respeita 140.
+    ['recado sem composição', [{ ...item, km: 'recado sem kit' }]],
+    ['recado longo demais', [{ ...kitItem, km: 'x'.repeat(141) }, { ...secondKitItem, km: 'x'.repeat(141) }]],
+    ['recado com tipo errado', [{ ...kitItem, km: 7 }, secondKitItem]],
   ])('recusa %s antes de consultar o banco', async (_label, items) => {
     configure();
     const fetchMock = vi.fn();
@@ -153,6 +157,24 @@ describe('links persistentes de seleção', () => {
     await handler(request({ action: 'create', items }), invalid.response);
     expect(invalid.result.statusCode).toBe(422); // E-008: referência inválida é erro de campo (422), não de forma (400)
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('Z-174: o recado da caixa chega ao banco junto da composição', async () => {
+    configure();
+    const fetchMock = vi.fn().mockResolvedValueOnce(new Response(JSON.stringify({ token, managementToken: manager, expiresAt: '2026-10-11T12:00:00.000Z' }), { status: 200 }));
+    vi.stubGlobal('fetch', fetchMock);
+    const created = responseDouble();
+    await handler(request({ action: 'create', items: [
+      { ...kitItem, km: '  Obrigado por 2026, equipe!  ' },
+      { ...secondKitItem, km: '  Obrigado por 2026, equipe!  ' },
+    ] }), created.response);
+
+    expect(created.result.statusCode).toBe(201);
+    const sent = JSON.parse(String((fetchMock.mock.calls[0]?.[1] as RequestInit).body)) as { p_items: Array<Record<string, unknown>> };
+    expect(sent.p_items.map((reference) => reference.km)).toEqual([
+      'Obrigado por 2026, equipe!',
+      'Obrigado por 2026, equipe!',
+    ]);
   });
 
   it('lê somente referências públicas e trata ausência como 404', async () => {
