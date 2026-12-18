@@ -37,6 +37,12 @@ import { EMPTY_QUOTE_BRIEFING, getQuoteBriefingValidationError, localizedDate, n
 import { fetchProductsByIds } from '../lib/catalog';
 import { readQuoteOrigin } from '../lib/quoteOrigin';
 import { clearQuoteRepeat, loadQuoteRepeat, repeatBriefingFields } from '../lib/quoteRepeat';
+import { buildLeadNotes, type LeadOrigin } from '../lib/leadNotes';
+import { quoteBriefingFingerprint, rememberSentBriefing, similarBriefingNotice, similarSentBriefingMinutes } from '../lib/similarBriefing';
+import { quizResultForCampaign } from '../lib/quizResult';
+import { rememberedShareLanding, shareOriginFromSearch, withShareOrigin } from '../lib/shareLanding';
+import { IDEA_BRIEFING_PREFIX } from '../lib/ideaCampaign';
+import { publicSiteOrigin } from '../lib/siteOrigin';
 import type { CampaignBrief, QuoteBriefingForm, QuoteContact } from '../types';
 import { quoteDecisionGroupsEnabled } from '../lib/siteFeatureFlags';
 import { localDateInputValue } from '../lib/quoteCalendar';
@@ -117,8 +123,9 @@ export default function QuotePage() {
   const auth = useCustomerAuth();
   const identityKey = `${auth.user?.id || 'anonymous'}:${auth.identityEpoch}`;
   const [params] = useSearchParams();
+  const location = useLocation();
   // N-007: origem informada pela página que abriu o orçamento (montar kit).
-  const quoteOrigin = readQuoteOrigin(useLocation().state);
+  const quoteOrigin = readQuoteOrigin(location.state);
   const [savedDraft] = useState(loadQuoteDraft);
   const [repeatContext] = useState(() => loadQuoteRepeat(params.get('repetir')));
   const [repeatQuantityChanges] = useState(() => repeatContext?.quantityChanges || []);
@@ -218,6 +225,44 @@ export default function QuotePage() {
   // currentIdentityRef, impede que uma resposta veja o snapshot anterior
   // enquanto aguarda o useEffect passivo da seleção recém-editada.
   latestSelectionRef.current = { items: cart.items, campaign: cart.campaign, selectionTitle: cart.selectionTitle, selectionIdea: cart.selectionIdea };
+  // Z-224: a nota compacta leva origem, campanha, ideia e link junto ao texto
+  // digitado; o mesmo texto que vai no payload alimenta o aviso de repetição (H08).
+  const quizResult = quizResultForCampaign(cart.campaign);
+  const ideaFromAi = Boolean(cart.selectionTitle?.startsWith(IDEA_BRIEFING_PREFIX) || contact.notes.includes(IDEA_BRIEFING_PREFIX));
+  const rememberedLanding = rememberedShareLanding();
+  const shareOriginInUrl = shareOriginFromSearch(location.search);
+  const leadOrigin: LeadOrigin | null = shareOriginInUrl
+    ?? (quizResult ? 'quiz' : null)
+    ?? (ideaFromAi ? 'ideia-ia' : null)
+    ?? rememberedLanding?.origin
+    ?? null;
+  const magazinePath = shareOriginInUrl === 'revista'
+    ? location.pathname
+    : rememberedLanding?.origin === 'revista' ? rememberedLanding.path : '';
+  const leadLink = magazinePath.startsWith('/revista/')
+    ? withShareOrigin(new URL(magazinePath, publicSiteOrigin()).href, 'revista')
+    : sharedSelectionUrl(cart.items, publicSiteOrigin());
+  const normalizedBriefing = normalizeQuoteBriefing(briefing);
+  const leadNotes = buildLeadNotes({
+    origin: leadOrigin,
+    campaign: cart.campaign,
+    briefing: normalizedBriefing,
+    deadline: contact.deadline,
+    campaignName: briefing.actionName || cart.selectionTitle,
+    idea: cart.selectionIdea,
+    quizResult,
+    selectionUrl: leadLink,
+    freeNotes: contact.notes,
+  });
+  const briefingFingerprint = quoteBriefingFingerprint({
+    email: contact.email,
+    notes: leadNotes,
+    items: cart.items,
+    campaign: cart.campaign,
+    briefing: normalizedBriefing,
+  });
+  const similarMinuteCount = cart.items.length ? similarSentBriefingMinutes(briefingFingerprint) : null;
+  const similarNotice = similarMinuteCount === null ? null : similarBriefingNotice(similarMinuteCount);
   const totalUnits = useMemo(() => cart.items.reduce((sum, item) => sum + item.quantity, 0), [cart.items]);
   // Z-219: o contexto que a pessoa preencheu aqui — itens, campanha, verba e
   // prazo — tambem abre a conversa no WhatsApp, para quem prefere falar antes.
@@ -623,7 +668,21 @@ export default function QuotePage() {
     try {
       const attempt = requestAttemptRef.current || getOrCreateSubmissionAttempt(STORAGE_KEYS.quoteAttempt.name);
       requestAttemptRef.current = attempt;
-      const payload = buildQuotePayload(contact, submittedSelection.items, undefined, attempt.submittedAt, attempt.id, submittedSelection.campaign, normalizeQuoteBriefing(briefing));
+      // Z-224: o texto digitado segue intocado; a nota compacta viaja no mesmo
+      // `contact.notes`, já dentro do limite de 800 do contrato.
+      const submittedBriefing = normalizeQuoteBriefing(briefing);
+      const submittedNotes = buildLeadNotes({
+        origin: leadOrigin,
+        campaign: submittedSelection.campaign,
+        briefing: submittedBriefing,
+        deadline: contact.deadline,
+        campaignName: briefing.actionName || submittedSelection.selectionTitle,
+        idea: submittedSelection.selectionIdea,
+        quizResult,
+        selectionUrl: leadLink,
+        freeNotes: contact.notes,
+      });
+      const payload = buildQuotePayload({ ...contact, notes: submittedNotes }, submittedSelection.items, undefined, attempt.submittedAt, attempt.id, submittedSelection.campaign, submittedBriefing);
       const result = await submitQuoteRequest(payload, controller.signal);
       // Alguns intermediários de rede/testes podem concluir uma resposta que
       // já estava em trânsito quando AbortController recebeu abort(). Não
@@ -631,6 +690,15 @@ export default function QuotePage() {
       // transformar o briefing do próximo titular em confirmação de sucesso.
       if (operationIsStale()) return;
       if (result.mode === 'endpoint') {
+        // Z-224/H08: grava a impressão digital do que acabou de ser aceito
+        // para avisar se a pessoa reenviar o mesmo briefing em minutos.
+        rememberSentBriefing(quoteBriefingFingerprint({
+          email: payload.contact.email,
+          notes: payload.contact.notes,
+          items: submittedSelection.items,
+          campaign: submittedSelection.campaign,
+          briefing: submittedBriefing,
+        }));
         trackFunnelEvent('quote_submitted', { item_count: submittedSelection.items.length, has_deadline: Boolean(contact.deadline) });
         // Z-228: comemoração só no envio de verdade (o modo rascunho de e-mail fica de fora).
         celebrate();
@@ -838,6 +906,12 @@ export default function QuotePage() {
                 ))}
               </ul>
               <span>Confira as quantidades antes de enviar; você pode ajustar cada item na seleção.</span>
+            </aside>
+          )}
+          {similarNotice && (
+            <aside className="quote-repeat-notice" role="status" aria-label="Briefing parecido enviado há pouco">
+              <strong>{similarNotice}</strong>
+              <p>Se precisar complementar, pode enviar de novo; o envio não é bloqueado.</p>
             </aside>
           )}
           {showDraftResume && (
