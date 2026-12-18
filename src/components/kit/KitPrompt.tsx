@@ -13,6 +13,7 @@
 import { Sparkles } from 'lucide-react';
 import { useState } from 'react';
 import { KIT_AI_TEXT_LIMIT, type KitSuggestion } from '../../../shared/kitAi';
+import { trackFunnelEvent } from '../../lib/analytics';
 
 export interface KitPromptResult extends KitSuggestion { mode: 'kit' }
 
@@ -53,6 +54,7 @@ export default function KitPrompt({ onSuggest, example }: KitPromptProps) {
         return;
       }
       const body = (await response.json()) as KitPromptResult;
+      trackFunnelEvent('kit_ai_request', { item_count: body.categorias.length });
       setResultado(body);
       if (body.source === 'model') onSuggest(body);
       else setErro('Não deu para sugerir com segurança desta vez. Escolha a estrutura abaixo; você continua no controle.');
