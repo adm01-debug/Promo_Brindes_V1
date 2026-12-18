@@ -4,6 +4,7 @@ import { Seo } from '../components/Seo';
 import { publicPageMeta } from '../../shared/pageMeta';
 import { contactEmailHref } from '../lib/contactEmail';
 import { replaceBrokenProductImage } from '../lib/images';
+import { trackFunnelEvent } from '../lib/analytics';
 import { fetchPresentLink, type PresentLink } from '../lib/presentLink';
 import { buildWhatsAppHref } from '../lib/whatsappContact';
 import './present.css';
@@ -39,6 +40,9 @@ export default function PresentPage() {
         }
         setPresent(result);
         setPhase('pronto');
+        // Z-290: a abertura do presente e o unico sinal de que o QR da caixa foi
+        // lido. Sem ela nao da para saber se alguem escaneou.
+        trackFunnelEvent('present_page_open', { slide_count: result.i.length });
       } catch {
         if (!controller.signal.aborted) setPhase('erro');
       }
@@ -106,6 +110,7 @@ export default function PresentPage() {
               href={buildWhatsAppHref(`Olá! Recebi um kit da campanha ${present.c} e quero mandar uma foto.`)}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackFunnelEvent('contact_whatsapp_prefilled', { origem: 'kit' })}
             >
               Mandar uma foto no WhatsApp
             </a>
