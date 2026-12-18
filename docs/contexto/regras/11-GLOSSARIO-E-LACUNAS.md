@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4a62edd070` · branch `main` · 2026-12-18 15:29 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ea84db8d2b` · branch `main` · 2026-12-18 15:56 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -65,6 +65,7 @@
 | `CampaignAudience` (TS) | clientes \| colaboradores \| lideranca \| parceiros \| publico-evento |  | `src/types.ts` |
 | `CampaignScale` (TS) | ate-50 \| 51-200 \| 201-500 \| 500-mais |  | `src/types.ts` |
 | `CampaignMood` (TS) | util \| premium \| sustentavel \| tech \| afetivo \| divertido |  | `src/types.ts` |
+| `CampaignQuantity` (TS) | ate-50 \| 50-200 \| 200-1000 \| 1000-mais |  | `src/types.ts` |
 | `QuoteBudgetRange` (TS) | ate-25 \| 26-50 \| 51-100 \| 101-200 \| acima-200 \| a-definir |  | `src/types.ts` |
 | `QuoteBudgetScope` (TS) | por-pessoa \| total |  | `src/types.ts` |
 | `QuoteResponseChannel` (TS) | whatsapp \| email \| telefone \| sem-preferencia |  | `src/types.ts` |
@@ -126,6 +127,7 @@
 | `PhotoMime` (TS) | image/png \| image/jpeg |  | `src/lib/productPackMedia.ts` |
 | `ShareFormat` (TS) | feed \| story |  | `src/lib/productShareCard.ts` |
 | `TrailStage` (TS) | ideia \| selecao \| kit \| briefing |  | `src/lib/progressTrail.ts` |
+| `BUDGET_SCOPE_OPTIONS` (TS) | { value: 'por-pessoa', label: 'Por pessoa' }, { value: 'total', label: 'Total da ação' }, |  | `src/lib/quoteBriefing.ts` |
 | `ConfirmationDeliveryStatus` (TS) | sent \| pending \| not_requested \| unavailable |  | `src/lib/quoteConfirmation.ts` |
 | `QUOTE_REASON_CHOICES` (TS) | { id: 'util', label: 'Útil no dia a dia' }, { id: 'bonito', label: 'Bonito de dar' }, { id: 'verba', label: 'Cabe na verba' }, |  | `src/lib/quoteItems.ts` |
 | `RouteSkeletonKind` (TS) | grid \| detail \| form \| list |  | `src/lib/routeSkeletonKind.ts` |

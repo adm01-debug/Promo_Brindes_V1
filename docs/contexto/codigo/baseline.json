@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4a62edd0708aaf720dbe49758ed9721391a2c388",
+  "commit": "ea84db8d2bba042b21c9ea6416ee8980f8199b9b",
   "branch": "main",
-  "data_commit": "2026-12-18T15:28:34Z",
+  "data_commit": "2026-12-18T15:55:55Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "ea84db8",
+    "data": "2026-12-18",
+    "assunto": "test(e2e): aprovacao e conversa no celular (Z-230) e quantidade e verba no quiz (Z-087) (#749)"
+   },
    {
     "sha": "4a62edd",
     "data": "2026-12-18",
@@ -126,18 +131,13 @@
     "sha": "fff9915",
     "data": "2026-12-18",
     "assunto": "docs(plano-z): corrigir 41 etapas que o tracker dava como nunca iniciadas (#714)"
-   },
-   {
-    "sha": "4d66acf",
-    "data": "2026-12-17",
-    "assunto": "docs: auditoria das 936 refs remotas contra a main (17/12) (#712)"
    }
   ],
-  "arquivos_mudados_7d": 744,
+  "arquivos_mudados_7d": 746,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 179
+    "mudancas": 180
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "scripts/check-performance-budget.mjs",
-    "mudancas": 62
+    "mudancas": 63
    },
    {
     "pasta": "src/styles.css",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 43
+    "mudancas": 44
    },
    {
     "pasta": "tests/check-performance-budget.node.mjs",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 179
+    "mudancas": 180
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
-    "mudancas": 62
+    "mudancas": 63
    },
    {
     "arquivo": "src/styles.css",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 43
+    "mudancas": 44
    },
    {
     "arquivo": "tests/check-performance-budget.node.mjs",
@@ -294,7 +294,7 @@
     "mudancas": 19
    },
    {
-    "arquivo": "src/pages/CommemorativeDatesPage.tsx",
+    "arquivo": "docs/plano-z/04-blocos-G-H.md",
     "mudancas": 19
    }
   ],
@@ -318,9 +318,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1787,
-  "arquivos_codigo": 997,
-  "linhas_codigo": 137818,
+  "arquivos_total": 1789,
+  "arquivos_codigo": 999,
+  "linhas_codigo": 138196,
   "rotas": 64,
   "rotas_http_backend": 27,
   "vistas_por_id": 0,
@@ -332,7 +332,7 @@
   "tabelas": 34,
   "migrations": 112,
   "cron_jobs": 0,
-  "testes": 563,
+  "testes": 565,
   "workflows": 22,
   "scripts": 59,
   "docs_md": 236
@@ -470,6 +470,10 @@
    "arquivos": 1,
    "linhas": 161
   },
+  "e2e/approval.mobile.spec.ts": {
+   "arquivos": 1,
+   "linhas": 130
+  },
   "e2e/backoffice.spec.ts": {
    "arquivos": 1,
    "linhas": 100
@@ -489,6 +493,10 @@
   "e2e/concurrency.spec.ts": {
    "arquivos": 1,
    "linhas": 119
+  },
+  "e2e/contact-context.mobile.spec.ts": {
+   "arquivos": 1,
+   "linhas": 107
   },
   "e2e/customer-adjustment.spec.ts": {
    "arquivos": 1,
@@ -612,7 +620,7 @@
   },
   "e2e/quiz.mobile.spec.ts": {
    "arquivos": 1,
-   "linhas": 124
+   "linhas": 125
   },
   "e2e/rotas-novas-a11y.spec.ts": {
    "arquivos": 1,
@@ -700,7 +708,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "arquivos": 1,
-   "linhas": 898
+   "linhas": 904
   },
   "scripts/ci": {
    "arquivos": 1,
@@ -1052,7 +1060,7 @@
   },
   "src/lib": {
    "arquivos": 320,
-   "linhas": 29162
+   "linhas": 29205
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -1060,7 +1068,7 @@
   },
   "src/pages": {
    "arquivos": 74,
-   "linhas": 14540
+   "linhas": 14628
   },
   "src/repZ287.test.tsx": {
    "arquivos": 1,
@@ -1072,7 +1080,7 @@
   },
   "src/types.ts": {
    "arquivos": 1,
-   "linhas": 196
+   "linhas": 199
   },
   "tests/api": {
    "arquivos": 59,
@@ -1329,12 +1337,12 @@
    "linhas": 949
   },
   {
-   "arquivo": "scripts/maintenance/run.mjs",
-   "linhas": 899
+   "arquivo": "scripts/check-performance-budget.mjs",
+   "linhas": 904
   },
   {
-   "arquivo": "scripts/check-performance-budget.mjs",
-   "linhas": 898
+   "arquivo": "scripts/maintenance/run.mjs",
+   "linhas": 899
   },
   {
    "arquivo": "src/pages/KitBuilderPage.tsx",
@@ -1381,12 +1389,12 @@
    "linhas": 505
   },
   {
-   "arquivo": "src/components/Layout.tsx",
-   "linhas": 474
+   "arquivo": "src/pages/QuizPage.tsx",
+   "linhas": 477
   },
   {
-   "arquivo": "scripts/check-catalog-public-contract.mjs",
-   "linhas": 472
+   "arquivo": "src/components/Layout.tsx",
+   "linhas": 474
   }
  ],
  "qualidade": {

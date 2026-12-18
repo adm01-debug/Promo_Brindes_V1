@@ -2008,11 +2008,13 @@
    "src/lib/ideaCampaign.ts",
    "src/lib/magazineModelPreference.ts",
    "src/lib/magazinePreview.ts",
+   "src/lib/quoteBriefing.ts",
    "src/lib/quoteDraft.ts",
    "src/lib/sharedSelection.ts",
    "src/lib/siteFeatureFlags.ts",
    "src/lib/storageKeys.ts",
-   "src/pages/quiz.css"
+   "src/pages/quiz.css",
+   "src/types.ts"
   ],
   "src/pages/QuotePage.tsx": [
    "shared/contactRules.ts",

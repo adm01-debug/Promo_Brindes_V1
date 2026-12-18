@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "4a62edd0708aaf720dbe49758ed9721391a2c388",
+  "sha": "ea84db8d2bba042b21c9ea6416ee8980f8199b9b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-18 15:29 UTC",
-  "files_total": 1599,
-  "code_files": 1178,
-  "code_lines": 168153,
+  "generated_at": "2026-12-18 15:56 UTC",
+  "files_total": 1601,
+  "code_files": 1180,
+  "code_lines": 168531,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "511784e2880f4a4a",
+ "facts_hash": "9f5571e58682cc94",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -371,7 +371,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 610,
+   ".ts": 612,
    ".tsx": 273,
    ".sql": 179,
    ".mjs": 107,
@@ -13151,8 +13151,8 @@
   },
   {
    "module": "e2e",
-   "files": 51,
-   "lines": 7778,
+   "files": 53,
+   "lines": 8016,
    "tables": [],
    "exports": [
     "analytics.ts: CapturedAnalyticsEvent, captureAnalytics, readAnalytics, containsInOrder, expectFunnelSequence",
@@ -13175,11 +13175,13 @@
     "e2e/account-a11y.spec.ts",
     "e2e/account-journeys.spec.ts",
     "e2e/account-switch.spec.ts",
+    "e2e/approval.mobile.spec.ts",
     "e2e/backoffice.spec.ts",
     "e2e/brand-studio.mobile.spec.ts",
     "e2e/briefing-upload.spec.ts",
     "e2e/catalog-continuo.spec.ts",
     "e2e/concurrency.spec.ts",
+    "e2e/contact-context.mobile.spec.ts",
     "e2e/customer-adjustment.spec.ts",
     "e2e/desktop-inalterado.spec.ts",
     "e2e/duel.mobile.spec.ts",
@@ -13228,7 +13230,7 @@
   {
    "module": "scripts",
    "files": 65,
-   "lines": 27008,
+   "lines": 27014,
    "tables": [
     "a",
     "contacts",
@@ -13600,7 +13602,7 @@
   {
    "module": "src",
    "files": 5,
-   "lines": 529,
+   "lines": 532,
    "tables": [],
    "exports": [
     "App.tsx: RouteFallback, App",
@@ -13838,7 +13840,7 @@
   {
    "module": "src/lib",
    "files": 320,
-   "lines": 29162,
+   "lines": 29205,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, OverlayCloseVia, LoadSurface, LoadFailureReason",
@@ -13994,7 +13996,7 @@
   {
    "module": "src/pages",
    "files": 74,
-   "lines": 14540,
+   "lines": 14628,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -15780,6 +15782,11 @@
    },
    {
     "file": "src/types.ts",
+    "name": "CampaignQuantity",
+    "values": "ate-50 | 50-200 | 200-1000 | 1000-mais"
+   },
+   {
+    "file": "src/types.ts",
     "name": "QuoteBudgetRange",
     "values": "ate-25 | 26-50 | 51-100 | 101-200 | acima-200 | a-definir"
    },
@@ -16082,6 +16089,11 @@
     "file": "src/lib/progressTrail.ts",
     "name": "TrailStage",
     "values": "ideia | selecao | kit | briefing"
+   },
+   {
+    "file": "src/lib/quoteBriefing.ts",
+    "name": "BUDGET_SCOPE_OPTIONS",
+    "values": "{ value: 'por-pessoa', label: 'Por pessoa' }, { value: 'total', label: 'Total da ação' },"
    },
    {
     "file": "src/lib/quoteConfirmation.ts",
@@ -19158,7 +19170,7 @@
    },
    {
     "file": "src/pages/QuizPage.tsx",
-    "text": "* Z-089: seis perguntas, uma por tela; as quatro do briefing mais prazo e nome (Z-088, C04). */"
+    "text": "(Z-087), verba (Z-087), prazo (Z-088) e nome (C04). */"
    },
    {
     "file": "src/pages/QuizPage.tsx",
@@ -24594,6 +24606,14 @@
     "name": "troca direta de A para B sem sair: o link de acesso de B aberto no navegador de A troca a aba de A inteira (NOVO-UX-03)"
    },
    {
+    "file": "e2e/approval.mobile.spec.ts",
+    "name": "aprovação de campanha no celular"
+   },
+   {
+    "file": "e2e/approval.mobile.spec.ts",
+    "name": "seleção → aprovação → apresentação → PDF → aprovo → orçamento com itens"
+   },
+   {
     "file": "e2e/backoffice.spec.ts",
     "name": "sem sessão, o back-office manda para o login guardando o endereço de volta"
    },
@@ -24644,6 +24664,22 @@
    {
     "file": "e2e/concurrency.spec.ts",
     "name": "o mesmo produto escolhido nos dois dispositivos ao mesmo tempo não duplica a seleção"
+   },
+   {
+    "file": "e2e/contact-context.mobile.spec.ts",
+    "name": "conversa com contexto no celular"
+   },
+   {
+    "file": "e2e/contact-context.mobile.spec.ts",
+    "name": "a gaveta abre o WhatsApp com campanha, briefing, itens e link da seleção"
+   },
+   {
+    "file": "e2e/contact-context.mobile.spec.ts",
+    "name": "o orçamento leva verba e prazo preenchidos para a mensagem do WhatsApp"
+   },
+   {
+    "file": "e2e/contact-context.mobile.spec.ts",
+    "name": "o contato abre o WhatsApp com a mensagem padrão e registra a origem"
    },
    {
     "file": "e2e/customer-adjustment.spec.ts",
@@ -25075,7 +25111,7 @@
    },
    {
     "file": "e2e/quiz.mobile.spec.ts",
-    "name": "percorre as seis telas e leva ao catálogo com as três saídas no resultado"
+    "name": "percorre as oito telas e leva ao catálogo com as três saídas no resultado"
    },
    {
     "file": "e2e/quiz.mobile.spec.ts",
@@ -58104,6 +58140,15 @@
     "troca direta de A para B sem sair: o link de acesso de B aberto no navegador de A troca a aba de A inteira (NOVO-UX-03)"
    ]
   },
+  "e2e/approval.mobile.spec.ts": {
+   "path": "e2e/approval.mobile.spec.ts",
+   "lines": 130,
+   "is_test": true,
+   "tests": [
+    "aprovação de campanha no celular",
+    "seleção → aprovação → apresentação → PDF → aprovo → orçamento com itens"
+   ]
+  },
   "e2e/backoffice.spec.ts": {
    "path": "e2e/backoffice.spec.ts",
    "lines": 100,
@@ -58190,6 +58235,20 @@
    "tests": [
     "seleção feita num dispositivo aparece no outro, e limpar num deles esvazia o outro",
     "o mesmo produto escolhido nos dois dispositivos ao mesmo tempo não duplica a seleção"
+   ]
+  },
+  "e2e/contact-context.mobile.spec.ts": {
+   "path": "e2e/contact-context.mobile.spec.ts",
+   "lines": 107,
+   "is_test": true,
+   "tests": [
+    "conversa com contexto no celular",
+    "a gaveta abre o WhatsApp com campanha, briefing, itens e link da seleção",
+    "o orçamento leva verba e prazo preenchidos para a mensagem do WhatsApp",
+    "o contato abre o WhatsApp com a mensagem padrão e registra a origem"
+   ],
+   "webhook_events": [
+    "whatsapp_opened"
    ]
   },
   "e2e/customer-adjustment.spec.ts": {
@@ -58606,15 +58665,16 @@
   },
   "e2e/quiz.mobile.spec.ts": {
    "path": "e2e/quiz.mobile.spec.ts",
-   "lines": 124,
+   "lines": 125,
    "is_test": true,
    "rule_comments": [
     "\"mínimo até a minha quantidade\" (escala respondida -> min_quantity.lte).",
+    "Z-102: 1 público, 2 momento; Z-087: 5 quantidade, 6 verba; Z-088: 7 prazo, 8 nome.",
     "Escala pequena: nenhuma peça com mínimo acima de 50 pode aparecer."
    ],
    "tests": [
     "quiz de campanha no celular (Z-091)",
-    "percorre as seis telas e leva ao catálogo com as três saídas no resultado",
+    "percorre as oito telas e leva ao catálogo com as três saídas no resultado",
     "a escala respondida limita o catálogo pela quantidade mínima",
     "copia o link do resultado e mostra o caminho para abrir (Z-099)",
     "pergunta do feed ligada ao quiz (Z-102)",
@@ -59108,7 +59168,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "path": "scripts/check-performance-budget.mjs",
-   "lines": 898,
+   "lines": 904,
    "env": [
     "PERFORMANCE_BUDGET_PROFILE"
    ],
@@ -65582,7 +65642,7 @@
   },
   "src/types.ts": {
    "path": "src/types.ts",
-   "lines": 196,
+   "lines": 199,
    "exports": [
     "interface ProductColor",
     "interface CatalogProduct",
@@ -65592,6 +65652,7 @@
     "type CampaignAudience",
     "type CampaignScale",
     "type CampaignMood",
+    "type CampaignQuantity",
     "interface CampaignBrief",
     "type QuoteBudgetRange",
     "type QuoteBudgetScope",
@@ -65623,6 +65684,10 @@
     {
      "name": "CampaignMood",
      "values": "util | premium | sustentavel | tech | afetivo | divertido"
+    },
+    {
+     "name": "CampaignQuantity",
+     "values": "ate-50 | 50-200 | 200-1000 | 1000-mais"
     },
     {
      "name": "QuoteBudgetRange",
@@ -69373,7 +69438,7 @@
   },
   "src/lib/campaignBrief.ts": {
    "path": "src/lib/campaignBrief.ts",
-   "lines": 93,
+   "lines": 97,
    "exports": [
     "function normalizeCampaignBrief",
     "function campaignBriefLabels",
@@ -69404,7 +69469,7 @@
   },
   "src/lib/campaignPresets.ts": {
    "path": "src/lib/campaignPresets.ts",
-   "lines": 282,
+   "lines": 298,
    "exports": [
     "interface CampaignSelection",
     "function campaignBriefFromSelection",
@@ -69412,6 +69477,7 @@
     "const CAMPAIGN_AUDIENCES",
     "const CAMPAIGN_FIRST_QUESTION",
     "const CAMPAIGN_SCALES",
+    "const CAMPAIGN_QUANTITIES",
     "const CAMPAIGN_MOODS",
     "function parseCampaignSelection",
     "function parseCampaignSelectionFromPath",
@@ -69443,7 +69509,7 @@
   },
   "src/lib/campaignResult.ts": {
    "path": "src/lib/campaignResult.ts",
-   "lines": 147,
+   "lines": 151,
    "exports": [
     "const RESULT_NAMES",
     "type ResultName",
@@ -73052,10 +73118,12 @@
   },
   "src/lib/quoteBriefing.ts": {
    "path": "src/lib/quoteBriefing.ts",
-   "lines": 212,
+   "lines": 231,
    "exports": [
     "const EMPTY_QUOTE_BRIEFING",
     "const quoteBriefingLabels",
+    "const BUDGET_RANGE_OPTIONS",
+    "const BUDGET_SCOPE_OPTIONS",
     "interface QuoteBriefingValidationError",
     "function businessDay",
     "function addBusinessDays",
@@ -73067,6 +73135,12 @@
     "function quoteBriefingForm",
     "function quoteBriefingChannelNotice",
     "function quoteBriefingSummary"
+   ],
+   "enums": [
+    {
+     "name": "BUDGET_SCOPE_OPTIONS",
+     "values": "{ value: 'por-pessoa', label: 'Por pessoa' }, { value: 'total', label: 'Total da ação' },"
+    }
    ],
    "rule_comments": [
     "* Data em São Paulo (YYYY-MM-DD) — o prazo é comercial, não depende do fuso do navegador. */",
@@ -76470,7 +76544,7 @@
   },
   "src/pages/QuizPage.test.tsx": {
    "path": "src/pages/QuizPage.test.tsx",
-   "lines": 181,
+   "lines": 197,
    "is_test": true,
    "tests": [
     "quiz de campanha (Z-089/Z-090)",
@@ -76485,7 +76559,7 @@
   },
   "src/pages/QuizPage.tsx": {
    "path": "src/pages/QuizPage.tsx",
-   "lines": 405,
+   "lines": 477,
    "exports": [
     "function QuizPage"
    ],
@@ -76503,7 +76577,7 @@
     }
    ],
    "rule_comments": [
-    "* Z-089: seis perguntas, uma por tela; as quatro do briefing mais prazo e nome (Z-088, C04). */",
+    "(Z-087), verba (Z-087), prazo (Z-088) e nome (C04). */",
     "paralelo. O prazo so e gravado quando a pessoa informou uma data."
    ]
   },
@@ -80768,10 +80842,34 @@
   }
  },
  "git": {
-  "sha": "4a62edd0708aaf720dbe49758ed9721391a2c388",
+  "sha": "ea84db8d2bba042b21c9ea6416ee8980f8199b9b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "ea84db8",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "test(e2e): aprovacao e conversa no celular (Z-230) e quantidade e verba no quiz (Z-087) (#749)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/execucao/PLANO_Z_PROGRESSO.md",
+     "docs/plano-z/02-blocos-C-D.md",
+     "docs/plano-z/04-blocos-G-H.md",
+     "e2e/approval.mobile.spec.ts",
+     "e2e/contact-context.mobile.spec.ts",
+     "e2e/quiz.mobile.spec.ts",
+     "scripts/check-performance-budget.mjs",
+     "src/lib/campaignBrief.ts",
+     "src/lib/campaignPresets.ts",
+     "src/lib/campaignResult.ts",
+     "src/lib/quoteBriefing.ts",
+     "src/pages/QuizPage.test.tsx",
+     "src/pages/QuizPage.tsx",
+     "src/pages/quiz.css",
+     "src/types.ts"
+    ]
+   },
    {
     "sha": "4a62edd",
     "date": "2026-12-18",
@@ -81268,30 +81366,23 @@
     "files": [
      "docs/DATABASE_DICTIONARY.md"
     ]
-   },
-   {
-    "sha": "1dc45c7",
-    "date": "2026-12-17",
-    "author": "claude",
-    "subject": "fix(db): retira de anon o execute de increment_magazine_open (issue #703)",
-    "files": [
-     "site-supabase/supabase/migrations/20261217130000_revoke_anon_increment_magazine_open.sql",
-     "site-supabase/supabase/tests/database/account_magazines.test.sql",
-     "site-supabase/supabase/tests/database/brand_studio.test.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    21
+    22
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
-    12
+    13
    ],
    [
     "docs/plano-z/04-blocos-G-H.md",
+    5
+   ],
+   [
+    "scripts/check-performance-budget.mjs",
     4
    ],
    [
@@ -81299,15 +81390,15 @@
     4
    ],
    [
+    "docs/plano-z/02-blocos-C-D.md",
+    3
+   ],
+   [
     "src/pages/ApprovalPage.tsx",
     3
    ],
    [
     "docs/plano-z/05-blocos-I-J-K-L.md",
-    3
-   ],
-   [
-    "scripts/check-performance-budget.mjs",
     3
    ],
    [
@@ -81331,35 +81422,31 @@
     3
    ],
    [
+    "e2e/quiz.mobile.spec.ts",
+    2
+   ],
+   [
+    "src/lib/campaignPresets.ts",
+    2
+   ],
+   [
+    "src/pages/QuizPage.test.tsx",
+    2
+   ],
+   [
+    "src/pages/QuizPage.tsx",
+    2
+   ],
+   [
+    "src/pages/quiz.css",
+    2
+   ],
+   [
     "scripts/analytics-contract-baseline.json",
     2
    ],
    [
     "src/components/QuoteDrawer.test.tsx",
-    2
-   ],
-   [
-    "src/components/QuoteDrawer.tsx",
-    2
-   ],
-   [
-    "src/lib/analytics.ts",
-    2
-   ],
-   [
-    "src/pages/ApprovalPage.test.tsx",
-    2
-   ],
-   [
-    "docs/plano-z/02-blocos-C-D.md",
-    2
-   ],
-   [
-    "src/components/feed/useFeedSource.ts",
-    2
-   ],
-   [
-    "src/pages/FeedPage.tsx",
     2
    ]
   ]

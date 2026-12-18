@@ -5,10 +5,10 @@
   "vitest",
   "playwright"
  ],
- "total": 563,
+ "total": 565,
  "por_tipo": {
   "contrato": 12,
-  "e2e": 51,
+  "e2e": 53,
   "pytest": 4,
   "unit": 437
  },
@@ -23,7 +23,7 @@
   },
   {
    "padrao": "e2e/",
-   "arquivos": 51
+   "arquivos": 53
   },
   {
    "padrao": "outro",
@@ -63,6 +63,13 @@
    "casos": 2
   },
   {
+   "arquivo": "e2e/approval.mobile.spec.ts",
+   "tipo": "e2e",
+   "linhas": 130,
+   "testa": [],
+   "casos": 1
+  },
+  {
    "arquivo": "e2e/backoffice.spec.ts",
    "tipo": "e2e",
    "linhas": 100,
@@ -96,6 +103,13 @@
    "linhas": 119,
    "testa": [],
    "casos": 2
+  },
+  {
+   "arquivo": "e2e/contact-context.mobile.spec.ts",
+   "tipo": "e2e",
+   "linhas": 107,
+   "testa": [],
+   "casos": 3
   },
   {
    "arquivo": "e2e/customer-adjustment.spec.ts",
@@ -324,7 +338,7 @@
   {
    "arquivo": "e2e/quiz.mobile.spec.ts",
    "tipo": "e2e",
-   "linhas": 124,
+   "linhas": 125,
    "testa": [],
    "casos": 8
   },
@@ -3069,7 +3083,7 @@
   {
    "arquivo": "src/pages/QuizPage.test.tsx",
    "tipo": "unit",
-   "linhas": 181,
+   "linhas": 197,
    "testa": [
     "src/lib/analytics.ts",
     "src/lib/quoteDraft.ts",

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4a62edd070` · branch `main` · 2026-12-18 15:29 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ea84db8d2b` · branch `main` · 2026-12-18 15:56 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -949,6 +949,7 @@ Transições declaradas no banco — linhas que as migrations inserem em tabela 
 | CampaignAudience | clientes \| colaboradores \| lideranca \| parceiros \| publico-evento | `src/types.ts` |
 | CampaignScale | ate-50 \| 51-200 \| 201-500 \| 500-mais | `src/types.ts` |
 | CampaignMood | util \| premium \| sustentavel \| tech \| afetivo \| divertido | `src/types.ts` |
+| CampaignQuantity | ate-50 \| 50-200 \| 200-1000 \| 1000-mais | `src/types.ts` |
 | QuoteBudgetRange | ate-25 \| 26-50 \| 51-100 \| 101-200 \| acima-200 \| a-definir | `src/types.ts` |
 | QuoteBudgetScope | por-pessoa \| total | `src/types.ts` |
 | QuoteResponseChannel | whatsapp \| email \| telefone \| sem-preferencia | `src/types.ts` |
@@ -1010,6 +1011,7 @@ Transições declaradas no banco — linhas que as migrations inserem em tabela 
 | PhotoMime | image/png \| image/jpeg | `src/lib/productPackMedia.ts` |
 | ShareFormat | feed \| story | `src/lib/productShareCard.ts` |
 | TrailStage | ideia \| selecao \| kit \| briefing | `src/lib/progressTrail.ts` |
+| BUDGET_SCOPE_OPTIONS | { value: 'por-pessoa', label: 'Por pessoa' }, { value: 'total', label: 'Total da ação' }, | `src/lib/quoteBriefing.ts` |
 | ConfirmationDeliveryStatus | sent \| pending \| not_requested \| unavailable | `src/lib/quoteConfirmation.ts` |
 | QUOTE_REASON_CHOICES | { id: 'util', label: 'Útil no dia a dia' }, { id: 'bonito', label: 'Bonito de dar' }, { id: 'verba', label: 'Cabe na verba' }, | `src/lib/quoteItems.ts` |
 | RouteSkeletonKind | grid \| detail \| form \| list | `src/lib/routeSkeletonKind.ts` |
@@ -2245,7 +2247,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (5524 testes em 547 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5530 testes em 549 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2501,7 +2503,7 @@ _nenhum item encontrado_
 | `tests/ui/menu-celular-modal.test.ts` | 7 | N-125 · menu de celular como diálogo de verdade · o diálogo é nomeado pelo título visível · o fechar fica dentro do painel, antes do resto da navegação · o cabeçalho do painel tem estilo próprio … |
 | `e2e/feed-a11y.mobile.spec.ts` | 6 | acessibilidade do feed · a home e o catalogo mobile nao tem violacao seria de acessibilidade · o foco atravessa as acoes do item na ordem em que elas aparecem · com texto a 200% o item nao corta o texto nem cria rolagem horizontal … |
 | `e2e/journey.spec.ts` | 6 | jornada completa: home, catálogos, catálogo, produto, briefing enviado · retorno do briefing para a seleção não perde o que foi escrito (N-015) · falha do catálogo e nova tentativa entram no funil com a rota redigida · jornada sobrevive a rede lenta: o visitante vê o progresso e a seleção chega ao briefing … |
-| `e2e/quiz.mobile.spec.ts` | 6 | quiz de campanha no celular (Z-091) · percorre as seis telas e leva ao catálogo com as três saídas no resultado · a escala respondida limita o catálogo pela quantidade mínima · copia o link do resultado e mostra o caminho para abrir (Z-099) … |
+| `e2e/quiz.mobile.spec.ts` | 6 | quiz de campanha no celular (Z-091) · percorre as oito telas e leva ao catálogo com as três saídas no resultado · a escala respondida limita o catálogo pela quantidade mínima · copia o link do resultado e mostra o caminho para abrir (Z-099) … |
 | `shared/knowledge.test.ts` | 6 | Z-266: base de conhecimento própria da Promo · reconhece o material do catálogo sem acento e sem caixa · técnica vem do material e da aplicação, nunca do modelo de IA · mínimo de personalização sai da ficha da técnica e falta quando ela não declara … |
 | `shared/sharedSelectionPreview.test.ts` | 6 | preview do link de selecao compartilhada (Z-176) · le o nome do kit e o recado do token v2 · le o token v1 em Latin-1 · ignora token vazio, de versao desconhecida ou quebrado … |
 | `src/components/CatalogComparisonTray.duel.test.tsx` | 6 | duelo de brindes no painel de comparação (Z-127) · anuncia quem leva quando há duas referências · não anuncia duelo com uma referência só · com duas referências abre a tela do duelo (Z-129) … |
@@ -2549,7 +2551,7 @@ _nenhum item encontrado_
 | `tests/scripts/release-workflow.test.ts` | 6 | workflow de release Vercel · valida Web Analytics no candidato sem chamar endpoint privado de configuração · faz smoke do candidato antes de promover e mantém rollback pós-promoção · sincroniza, verifica e testa o alias git-main depois da promoção … |
 | `tests/ui/foco-e-variantes-de-link.test.ts` | 6 | N-119 · foco visível nas caixas de texto · o contêiner de cada campo devolve o anel ao receber foco · o anel do contêiner é declarado depois da regra que zera o input · N-117 · variante de link em fundo escuro … |
 | `tests/ui/tokens-e-botoes-unicos.test.ts` | 6 | N-103 · camada de design sem duplicata · cada token de cor é declarado em um único bloco :root · a chamada final é definida uma vez · N-102 · quatro papéis de botão … |
-| … +247 linhas — lista completa em `context.json` | | |
+| … +249 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
