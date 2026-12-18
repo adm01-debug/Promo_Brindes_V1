@@ -62,4 +62,35 @@ test.describe('escolha no olho', () => {
     await expect(page.getByRole('link', { name: 'Abrir o link' }))
       .toHaveAttribute('href', /\/campanha\/tok-e2e-120\?o=swipe$/);
   });
+
+  // Z-094: o link sozinho nao vira story; o cartao sai pronto para baixar.
+  test('o resultado do swipe gera o cartao de story para baixar', async ({ page }, testInfo) => {
+    test.skip(!testInfo.project.name.includes('mobile'), 'o swipe ? a experi?ncia de celular');
+    await page.addInitScript(() => {
+      // O navegador do teste baixa o PNG para uma pasta real; aqui basta provar
+      // que o cartao foi montado e entregue com nome de arquivo.
+      (window as unknown as { __cartoes: string[] }).__cartoes = [];
+      const click = HTMLAnchorElement.prototype.click;
+      HTMLAnchorElement.prototype.click = function patched(this: HTMLAnchorElement) {
+        if (this.download) {
+          (window as unknown as { __cartoes: string[] }).__cartoes.push(this.download);
+          return;
+        }
+        click.call(this);
+      };
+    });
+    await abrirEscolha(page);
+
+    await decidir(page, 'Guardar', 3);
+    await decidir(page, 'Descartar', 5);
+    await page.getByLabel('Nome da campanha').fill('Boas-vindas de janeiro');
+
+    const botao = page.getByRole('button', { name: /Baixar cart/ });
+    await expect(botao).toBeVisible();
+    await botao.click();
+
+    await expect(page.getByText('Cart?o salvo ? pronto para o story.')).toBeVisible();
+    const baixados = await page.evaluate(() => (window as unknown as { __cartoes: string[] }).__cartoes);
+    expect(baixados).toContain('promo-brindes-boas-vindas-de-janeiro-story.png');
+  });
 });
