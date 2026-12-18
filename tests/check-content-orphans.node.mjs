@@ -96,8 +96,12 @@ test('coleta fonte de produto e de tendencia, so https', () => {
     fontes: [{ url: 'https://exemplo.org/b' }],
   }));
 
+  writeFileSync(path.join(tendencias, '2026-01-02-y.json'), JSON.stringify({
+    fonte: { url: 'https://exemplo.org/c', nome: 'Fonte unica', data: '2026-01-02' },
+  }));
+
   const urls = coletarFontes({ produtosDir: produtos, tendenciasDir: tendencias });
-  assert.deepEqual([...urls.keys()].sort(), ['https://exemplo.org/a', 'https://exemplo.org/b']);
+  assert.deepEqual([...urls.keys()].sort(), ['https://exemplo.org/a', 'https://exemplo.org/b', 'https://exemplo.org/c']);
 });
 
 test('link com 404 e orfao; 405 cai para GET antes de condenar', async () => {

@@ -242,7 +242,7 @@ Origem: `src/lib/whatsappContact.ts`, `quoteBriefing.ts` · Toca: `whatsappConta
 Toca: `ContactPage.tsx`, `src/components/contact/WhoAnswers.tsx`, `content/atendimento.json` · Depende: D12, D4, Z-043 · Gate: C, T, D
 - [x] Foto real e nome (autorização por escrito no `content`), horário oficial (D12), "respondemos em até 4 horas úteis" (D4 respondida em 02/12); sem as decisões, bloco mostra só "nosso time de especialistas"
 - [x] Texto "quem atende você" no lugar de "nosso time de especialistas" onde a regra herdada não exigir a frase aprovada (G03)
-- [ ] (`src/lib/atendimento.ts` + `WhoAnswers.tsx` prontos e ligados; falta o leitor semanal) Nota e contagem de avaliações do perfil do Google da Promo lidas por `scripts/google-rating.mjs` (Places API, semanal, grava `content/atendimento.json → google`), com link para o perfil; nunca digitada à mão; se a leitura falhar ou a nota tiver mais de 30 dias, o bloco some (G19)
+- [x] (`src/lib/atendimento.ts` + `WhoAnswers.tsx` prontos e ligados; leitor semanal entregue em `scripts/google-rating.mjs`) Nota e contagem de avaliações do perfil do Google da Promo lidas por `scripts/google-rating.mjs` (Places API, semanal, grava `content/atendimento.json → google`), com link para o perfil; nunca digitada à mão; se a leitura falhar ou a nota tiver mais de 30 dias, o bloco some (G19)
 
 ### Z-221 · Confirmação automática no WhatsApp
 Origem: `api/notification-events-whatsapp.ts`, fila `add_quote_notification_outbox` · Toca: `api/notification-events-whatsapp.ts`, texto da confirmação (D5) · Depende: D7 (função ligada), D5, Z-219 · Gate: C, T, D

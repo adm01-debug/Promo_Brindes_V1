@@ -53,6 +53,8 @@
     "test:analytics-contract": "node --test tests/validate-analytics-contract.node.mjs",
     "test:orphan-refs": "node --test tests/orphan-refs.node.mjs",
     "content:orphans": "node scripts/check-content-orphans.mjs",
+    "google:rating": "node scripts/google-rating.mjs",
+    "conteudo:pendencias": "node scripts/check-content-pr-sla.mjs",
     "refs:orfaos": "node scripts/check-orphan-refs.mjs",
     "check:catalog-contract": "node scripts/check-catalog-public-contract.mjs",
     "agents:instructions:check": "node scripts/validate-agent-instructions.mjs",
