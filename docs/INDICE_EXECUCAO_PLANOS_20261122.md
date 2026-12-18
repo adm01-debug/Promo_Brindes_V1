@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-18 08:01 UTC · HEAD em `5f348463` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-18 08:14 UTC · HEAD em `776c72f1` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -14,8 +14,8 @@ anexos 11 e 12 da auditoria de 20/11 congelaram um placar de 29/11.
 |---|---:|---:|---:|
 | Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 190 | 0 |
 | Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 200 | 0 |
-| Plano Z — `docs/plano-z/` | 300 | 190 | 110 |
-| **Total** | **690** | **580** | **110** |
+| Plano Z — `docs/plano-z/` | 300 | 191 | 109 |
+| **Total** | **690** | **581** | **109** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -522,9 +522,9 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-131` | Verificador cobre swipe, índice e duelo | `tests/validate-persuasion-limits.node.mjs:173` |
 | `Z-136` | Esquema final de `content/produtos/<SKU>.json` | `scripts/validate-product-content.mjs:3`<br>`shared/productContentTypes.ts:1` |
 | `Z-137` | Verificador de conteúdo de produto | `content/README.md:20`<br>`scripts/content/import-sheet.mjs:12`<br>`scripts/validate-product-content.mjs:2` |
-| `Z-138` | Leitura da camada no cliente e no servidor | `api/_lib/productContent.ts:1`<br>`api/_lib/publicProductPage.ts:167`<br>`shared/productContentTypes.ts:1` |
+| `Z-138` | Leitura da camada no cliente e no servidor | `api/_lib/productContent.ts:1`<br>`api/_lib/publicProductPage.ts:185`<br>`shared/productContentTypes.ts:1` |
 | `Z-139` | Índice gerado no build | `api/_lib/productContent.ts:2`<br>`scripts/stage-content.mjs:2`<br>`tests/api/maxDuration.test.ts:153` |
-| `Z-141` | Produto retirado do catálogo some com a camada | `api/_lib/publicProductPage.ts:167`<br>`content/README.md:42`<br>`scripts/check-content-orphans.mjs:8` |
+| `Z-141` | Produto retirado do catálogo some com a camada | `api/_lib/publicProductPage.ts:185`<br>`content/README.md:42`<br>`scripts/check-content-orphans.mjs:8` |
 | `Z-144` | Lote 1 de conteúdo: 10 produtos | `src/lib/feedCurados.ts:3` |
 | `Z-149` | Camada "técnica lado a lado" | `scripts/check-performance-budget.mjs:263`<br>`shared/productContentTypes.ts:26`<br>`src/components/product/Techniques.test.tsx:5` |
 | `Z-158` | Prazo de produção: view criada pelo agente (ZD-09 autorizada) e regra | `src/lib/techniques.ts:11` |
@@ -533,6 +533,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-161` | Camada "na vida real" (D15) | `scripts/check-performance-budget.mjs:216`<br>`scripts/validate-product-content.mjs:179`<br>`src/components/product/RealLife.test.tsx:12` |
 | `Z-162` | Área do logo marcada nos 40 (preparação do mockup) | `scripts/check-performance-budget.mjs:269`<br>`scripts/validate-product-content.mjs:246`<br>`shared/productContentTypes.ts:37` |
 | `Z-165` | SEO específico dos 40 no HTML do servidor | `tests/api/product-content-metadata.test.ts:51` |
+| `Z-168` | e2e da página de produto com camadas | `api/_lib/publicProductPage.ts:164`<br>`e2e/product-layers.mobile.spec.ts:4`<br>`e2e/product-layers.mobile.spec.ts:35` |
 | `Z-171` | Modelos de kit por ocasião | `scripts/check-performance-budget.mjs:248`<br>`src/lib/kitBuilder.test.ts:165`<br>`src/lib/kitBuilder.test.ts:166` |
 | `Z-172` | Seletor de caixa | `src/lib/kitBuilder.test.ts:117`<br>`src/lib/kitBuilder.ts:106`<br>`src/pages/KitBuilderPage.tsx:237` |
 | `Z-173` | Caixa isométrica: cabe ou não cabe | `src/lib/kitBuilder.test.ts:117`<br>`src/lib/kitBuilder.ts:144`<br>`src/pages/KitBuilderPage.tsx:237` |

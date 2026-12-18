@@ -3,9 +3,9 @@ import { CANONICAL_CATALOG_URL, LEGACY_PRODUCT_RESOURCE, resolveCatalogApiKey, r
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { UUID_PATTERN } from './identifiers.js';
-import { fallbackPageShell, renderPageShell, type PublicPageMetadata } from './pageShell.js';
+import { fallbackPageShell, renderPageShell, type PublicPageMetadata, type ServerContentSection } from './pageShell.js';
 import { productJsonLd, productMetaDescription } from '../../shared/structuredData.js';
-import { readProductContent } from './productContent.js';
+import { readProductContent, type ProductContent } from './productContent.js';
 
 // E-169: chave, recurso e origem resolvidos em shared/catalogAccess.ts.
 const CATALOG_URL = CANONICAL_CATALOG_URL;
@@ -161,6 +161,24 @@ export async function loadAppShell(): Promise<string> {
   }
 }
 
+// Z-168: as camadas da ficha (tecnicas, combina com, na vida real) tambem vao
+// no HTML do servidor, para rastreador e IA lerem o que o visitante com JS ve.
+function contentLayers(content: ProductContent | null): ServerContentSection[] {
+  if (!content) return [];
+  const sections: ServerContentSection[] = [];
+  const tecnicas = (content.tecnicas ?? [])
+    .filter((tecnica) => Boolean(tecnica?.id))
+    .map((tecnica) => tecnica.nomeAmigavel?.trim() || tecnica.id);
+  if (tecnicas.length) sections.push({ heading: 'Tecnicas de personalizacao', text: tecnicas.join(', ') });
+  const combina = (content.combinaCom ?? []).map((sku) => sku.trim()).filter(Boolean);
+  if (combina.length >= 2) sections.push({ heading: 'Combina com', text: combina.join(', ') });
+  const vida = (content.naVidaReal ?? [])
+    .filter((foto) => Boolean(foto?.autorizacao?.arquivo && foto?.autorizacao?.data && foto.legenda?.trim()))
+    .map((foto) => foto.legenda.trim());
+  if (vida.length) sections.push({ heading: 'Na vida real', text: vida.join(' ') });
+  return sections;
+}
+
 export function productMetadata(row: PublicProductRow, contentIndexPath?: string): PublicPageMetadata {
   const siteOrigin = configuredSiteOrigin();
   const slug = row.slug?.trim() || row.id;
@@ -186,6 +204,7 @@ export function productMetadata(row: PublicProductRow, contentIndexPath?: string
       heading: row.name.trim(),
       summary: description,
       facts: [{ label: 'Código', value: row.sku.trim() }],
+      sections: contentLayers(content),
       links: [
         { label: 'Ver no catálogo', href: `${siteOrigin}/catalogo` },
         { label: 'Pedir preço', href: `${siteOrigin}/orcamento` },

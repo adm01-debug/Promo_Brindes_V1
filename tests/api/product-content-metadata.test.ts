@@ -64,6 +64,31 @@ describe('productMetadata lê a camada de conteúdo por SKU (Z-138/Z-141)', () =
     rmSync(dir, { recursive: true, force: true });
   });
 
+  test('camadas da ficha vao no HTML do servidor, so foto autorizada e combina com 2+ (Z-168)', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'content-metadata-'));
+    const indexPath = join(dir, 'indice.json');
+    writeFileSync(indexPath, JSON.stringify({
+      '02469': {
+        sku: '02469',
+        atualizadoEm: '2026-12-15',
+        tecnicas: [{ id: 'hot_stamping', nomeAmigavel: 'Hot stamping' }],
+        combinaCom: ['03006', '08004'],
+        naVidaReal: [
+          { foto: '/f1.jpg', origem: 'cliente-autorizado', legenda: 'Mesa de uma empresa de tecnologia', autorizacao: { arquivo: 'aut-1.pdf', data: '2026-12-10' } },
+          { foto: '/f2.jpg', origem: 'cliente-autorizado', legenda: 'Sem autorizacao registrada', autorizacao: { arquivo: '', data: '' } },
+        ],
+      },
+    }));
+    const metadata = productMetadata(BASE_ROW, indexPath);
+    const sections = metadata.serverContent?.sections ?? [];
+    expect(sections).toContainEqual({ heading: 'Tecnicas de personalizacao', text: 'Hot stamping' });
+    expect(sections).toContainEqual({ heading: 'Combina com', text: '03006, 08004' });
+    expect(sections).toContainEqual({ heading: 'Na vida real', text: 'Mesa de uma empresa de tecnologia' });
+    const texto = JSON.stringify(sections);
+    expect(texto).not.toContain('Sem autorizacao registrada');
+    rmSync(dir, { recursive: true, force: true });
+  });
+
   test('SKU que saiu do catalogo nunca chega aqui: handler responde 404 antes de ler o conteudo (Z-141)', async () => {
     // Guarda de regressão por leitura de código, não de execução: o handler só
     // chama productMetadata() depois de confirmar `product` não nulo
