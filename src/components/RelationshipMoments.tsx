@@ -163,6 +163,8 @@ export function RelationshipMoments({ userId, authLoading, nextPath }: Relations
     });
     download(content, `momentos-da-empresa-${year}.ics`);
     trackFunnelEvent('moment_ics', { total: moments.length, account: logged });
+    // Z-229: o anexo C mede o mesmo gesto com o nome `calendar_ics`.
+    trackFunnelEvent('calendar_ics', { moments: moments.length });
   }
 
   return (
