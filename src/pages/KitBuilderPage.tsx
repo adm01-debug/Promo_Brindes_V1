@@ -19,7 +19,7 @@ import { randomUuid } from '../lib/browserCompat';
 import { navLabelFor } from '../lib/navigation';
 import { loadKnownIdentity } from '../lib/journeyIdentityStore';
 import './kit-builder.css';
-import { kitDraftFromState, loadKitDraft, saveKitDraft } from '../lib/kitDraft';
+import { hasSeenKitDraftNotice, kitDraftFromState, loadKitDraft, markKitDraftNoticeSeen, saveKitDraft } from '../lib/kitDraft';
 import { readMagazineModel } from '../lib/magazineModelPreference';
 import { createPersistentSharedSelection, MAX_SHARED_SELECTION_ITEMS } from '../lib/sharedSelection';
 import { persistentSharedSelectionsEnabled } from '../lib/siteFeatureFlags';
@@ -218,7 +218,10 @@ export default function KitBuilderPage() {
   const catalog = useCatalog({ search: query || undefined, pageSize: resultadosVisiveis, sort: 'curated' });
   // N-142: o rascunho já entra no estado inicial (acima); o catálogo atual completa
   // os campos do produto e o que saiu de linha é descartado no carregamento.
-  const [draftRestoredAt, setDraftRestoredAt] = useState(restoredDraft?.updatedAt);
+  // N-142: o aviso de retomada é por sessão, não por montagem da tela. Sem isto
+  // ele voltava a cada visita ao montador e a única saída era "Começar do zero",
+  // que apaga justamente a composição que o aviso acabou de anunciar.
+  const [draftRestoredAt, setDraftRestoredAt] = useState(hasSeenKitDraftNotice() ? undefined : restoredDraft?.updatedAt);
   useEffect(() => {
     const draft = kitDraftFromState({
       templateId, activeSlotId, selected, kitName, kitQuantity, kitBoxId, kitMessage, kitCustomPackaging,
@@ -226,6 +229,12 @@ export default function KitBuilderPage() {
     // Apagar a composição também apaga o rascunho e o aviso de retomada.
     if (saveKitDraft(draft) && Object.keys(draft.selected).length === 0) setDraftRestoredAt(undefined);
   }, [templateId, activeSlotId, selected, kitName, kitQuantity, kitBoxId, kitMessage, kitCustomPackaging]);
+  // Marca como visto exatamente quando o recado aparece: a condição é a mesma do
+  // parágrafo lá embaixo, para não queimar o aviso de uma composição que nem
+  // chegou a ser mostrada.
+  useEffect(() => {
+    if (draftRestoredAt && Object.keys(selected).length > 0) markKitDraftNoticeSeen();
+  }, [draftRestoredAt, selected]);
   const minimum = minimumKitQuantity(components);
   const maximum = components.reduce((value, component) => Math.min(value, Math.floor(999_999 / Math.max(1, component.unitsPerKit))), 999_999);
   const missingSlots = missingRequiredKitSlots(template, components);
@@ -578,7 +587,8 @@ export default function KitBuilderPage() {
           {draftRestoredAt && Object.keys(selected).length > 0 && (
             <p className="kit-builder-summary__draft" role="status">
               Retomamos a composição que você deixou em {new Date(draftRestoredAt).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}.{' '}
-              <button type="button" className="text-button" onClick={() => patchKit({ selected: {} })}>Começar do zero</button>
+              <button type="button" className="text-button" onClick={() => patchKit({ selected: {} })}>Começar do zero</button>{' '}
+              <button type="button" className="text-button" onClick={() => { markKitDraftNoticeSeen(); setDraftRestoredAt(undefined); }}>Descartar aviso</button>
             </p>
           )}
           <div><Sparkles aria-hidden="true" /><span><strong>{complete ? 'Composição pronta para revisar' : `${missingSlots.length} espaços obrigatórios para completar`}</strong><small>{components.length} componentes · mínimo calculado: {minimum.toLocaleString('pt-BR')} kits</small></span></div>
