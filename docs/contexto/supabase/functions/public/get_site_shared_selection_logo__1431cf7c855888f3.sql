@@ -1,6 +1,7 @@
 CREATE OR REPLACE FUNCTION public.get_site_shared_selection_logo(p_token uuid, p_identifier_hash text)
  RETURNS jsonb
  LANGUAGE plpgsql
+ SECURITY DEFINER
  SET search_path TO ''
 AS $function$
 declare

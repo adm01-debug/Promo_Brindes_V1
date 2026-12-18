@@ -8991,7 +8991,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "4aa79ef2a728cc44",
+        "definition_sha": "6e9efcd01afc45d0",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -9002,7 +9002,7 @@
         "owner": "postgres",
         "returns": "jsonb",
         "schema": "public",
-        "security_definer": false,
+        "security_definer": true,
         "strict": false,
         "volatility": "volatile"
       },
@@ -16113,6 +16113,12 @@
         "statements": 17,
         "statements_sha": "3ce4d4c97bfacbdf",
         "version": "20261217140000"
+      },
+      {
+        "name": "logo_do_link_security_definer",
+        "statements": 1,
+        "statements_sha": "4306e8a423024133",
+        "version": "20261218110000"
       }
     ],
     "policies": [

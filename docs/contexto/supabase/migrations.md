@@ -116,3 +116,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261217120000 | [add_v_site_demand_by_sector](migrations/20261217120000_add_v_site_demand_by_sector.sql) | 5 |
 | 20261217130000 | [revoke_anon_increment_magazine_open](migrations/20261217130000_revoke_anon_increment_magazine_open.sql) | 2 |
 | 20261217140000 | [review_security_advisor_warnings](migrations/20261217140000_review_security_advisor_warnings.sql) | 17 |
+| 20261218110000 | [logo_do_link_security_definer](migrations/20261218110000_logo_do_link_security_definer.sql) | 1 |

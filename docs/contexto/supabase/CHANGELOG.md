@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-18 18:15 UTC
+
+- **functions** alterado (1): `public.get_site_shared_selection_logo(p_token uuid, p_identifier_hash text)`
+- **migrations** adicionado (1): `20261218110000_logo_do_link_security_definer`
+
 ## 2026-12-18 17:11 UTC
 
 - **functions** alterado (1): `site_private.consume_shared_selection_action_limit(p_identifier_hash text, p_limit integer)`
