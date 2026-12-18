@@ -71,6 +71,7 @@ Os registros `legacy` abaixo preservam ferramentas anteriores e seus chamadores;
 | `scripts/ai-context/gerar.mjs`                | `node scripts/ai-context/gerar.mjs`                  | package.json:scripts, .github/workflows/contexto.yml                                 |
 | `scripts/ai-context/gerar.unit.mjs`           | `node --test scripts/ai-context/gerar.unit.mjs`      | package.json:scripts, .github/workflows/contexto.yml                                 |
 | `scripts/check-catalog-public-contract.mjs`   | `node scripts/check-catalog-public-contract.mjs`     | package.json:scripts, .github/workflows/catalog-contract.yml                         |
+| `scripts/check-content-orphans.mjs`           | `node scripts/check-content-orphans.mjs`             | package.json:scripts (`npm run content:orphans`); teste em `tests/check-content-orphans.node.mjs` (Z-284/Q18) |
 | `scripts/check-orphan-refs.mjs`               | `node scripts/check-orphan-refs.mjs`                 | package.json:scripts (`npm run refs:orfaos`)                                         |
 | `scripts/check-performance-budget.mjs`        | `node scripts/check-performance-budget.mjs`          | package.json:scripts                                                                 |
 | `scripts/ci-health-metrics.mjs`               | `node scripts/ci-health-metrics.mjs`                 | .github/workflows/ci-health.yml                                                      |

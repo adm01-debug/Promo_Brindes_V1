@@ -60,12 +60,17 @@ de `2026-12-14-black-friday.json` a `2026-12-14-volta-as-aulas.json`).
 Os cartões aparecem em `/tendencias` e, quando a flag `trendsFeed` está ligada,
 também como item dentro do feed (`src/lib/trends.ts`).
 
-**Pendente, não finja que existe:** a rotina semanal completa da etapa Z-284 —
-verificação mensal de links das fontes, SLA de 2 dias úteis para PR de conteúdo
-e o relatório `npm run content:orphans` — **ainda não foi construída**. O
-comando `content:orphans` não existe no `package.json`, e o campo
-`midia.fotoHash` de que ele dependeria não existe no esquema. Até lá, a
-conferência de link morto é manual.
+**Relatório de conteúdo órfão:** `npm run content:orphans` lista SKU com ficha ou
+na curadoria que saiu de `v_site_products_public`. Com `npm run content:orphans --
+--links` ele também confere, um por um, se os links de fonte dos produtos e dos
+cartões de tendência ainda respondem (precisa de rede; um link que não dá para
+conferir vira **aviso**, nunca acusação de link morto). Sem a chave do catálogo a
+conferência de SKU é **pulada com aviso**, nunca dada por aprovada.
+
+Duas partes da etapa Z-284 seguem **sem existir**, e é melhor saber: a conferência
+de "foto trocada" exige um campo de hash de mídia que o esquema não tem (e a mídia
+é servida por Worker externo), e o SLA de 2 dias úteis para PR de conteúdo é
+combinação entre pessoas, não código.
 
 ---
 
@@ -168,7 +173,7 @@ Desligar a IA por completo é a flag `VITE_IDEAS_AI` em `off`.
 | --- | --- | --- |
 | **Revisão anual das fontes do índice de uso** (Q19) | até **01/12/2027** | `USAGE_INDEX_SOURCE` em `src/lib/usageIndex.ts` declara `publicadoEm: '2026'` e `revisarEm: '2027-12-01'`. Na data, conferir se a pesquisa ASI saiu em versão nova; se saiu, atualizar a fonte e a data. Pesquisa velha sustentando número no site é o risco. |
 | **Exportação mensal das métricas** (Z-014) | todo início de mês | `npm run metrics:weekly` grava a tabela em `docs/metricas/<ano>-S<semana>.md`. **Por que não dá para pular:** o plano Hobby da Vercel guarda cerca de **um mês** de analytics; sem a exportação, a linha de base de dezembro desaparece e a comparação "antes × depois" de cada experiência deixa de existir. Precisa do segredo `VERCEL_ANALYTICS_TOKEN`. Rodar duas vezes na mesma semana troca o bloco, nunca duplica. |
-| **Relatório de conteúdo órfão** (Z-284, Q18) | mensal, **quando existir** | ainda não construído — ver a ressalva na seção 2. |
+| **Relatório de conteúdo órfão** (Z-284, Q18) | mensal | `npm run content:orphans -- --links`. Em 18/12/2026 os 40 curados e as 10 fichas estavam todos na view: zero órfão. |
 | **Janela de flags** (Q13) | terça a quinta, de manhã | seção 4. |
 
 ---

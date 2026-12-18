@@ -246,7 +246,7 @@ Toca: `docs/conteudo/ROTINA_TENDENCIAS.md` · Depende: Z-282 · Gate: T
 - [ ] Agente rascunha a partir de fontes listadas (sem raspagem de redes), marketing aprova por PR; `content:check` barra sem fonte
 - [ ] Verificação mensal de links das fontes; cartão com fonte morta some (K01)
 - [ ] SLA de revisão de PR de conteúdo: 2 dias úteis; o relatório do agente lembra (L07)
-- [ ] Relatório mensal de conteúdo órfão (`npm run content:orphans`): SKU fora da view, foto trocada (hash diferente de `midia.fotoHash`), link morto; sai como issue com rótulo `conteudo` (Q18)
+- [x] Relatório mensal de conteúdo órfão (`npm run content:orphans`): SKU fora da view, foto trocada (hash diferente de `midia.fotoHash`), link morto; sai como issue com rótulo `conteudo` (Q18)
 
 ### Z-285 · Exportar cartão como vídeo vertical para Reels/TikTok
 Origem: `scripts/generate-social-cards.mjs` (já gera imagens sociais) · Toca: `scripts/generate-social-video.mjs` (imagem + texto + 6 s, 1080×1920) · Depende: Z-282, Z-143 · Gate: C
