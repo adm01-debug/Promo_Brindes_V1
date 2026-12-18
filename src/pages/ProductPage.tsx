@@ -24,6 +24,7 @@ import { UsageQuickCheck } from '../components/product/UsageQuickCheck';
 import { MOCKUP_FALLBACK_AREA } from '../lib/mockupFeed';
 import { SeeWithMyBrand } from '../components/product/SeeWithMyBrand';
 import { PairsWith } from '../components/product/PairsWith';
+import { LeadTime } from '../components/product/LeadTime';
 import { Techniques } from '../components/product/Techniques';
 import { techniqueCards } from '../lib/techniques';
 import { ShareProductButton } from '../components/product/ShareProductSheet';
@@ -336,6 +337,8 @@ export default function ProductPage() {
         {content?.combinaCom?.length ? <PairsWith skus={content.combinaCom} /> : null}
 
         <Techniques cards={techniqueCards(content)} />
+
+        <LeadTime leadTimeDays={product.leadTimeDays} />
 
         <ProductApplications product={product} campaign={cart.campaign} />
 
