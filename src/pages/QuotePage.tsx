@@ -636,7 +636,7 @@ export default function QuotePage() {
         celebrate();
         const shouldAttachAssets = Boolean(result.requestId && briefingAssetIds.length && auth.user);
         const pendingAssets = shouldAttachAssets
-          ? { status: 'pending' as const, count: briefingAssetIds.length }
+          ? { status: 'pending' as const, count: briefingAssetIds.length, ids: briefingAssetIds }
           : undefined;
 
         // O 201 significa que o orçamento já existe. Finalizamos o estado
@@ -681,7 +681,9 @@ export default function QuotePage() {
             if (operationIsStale()) return;
             // O orçamento já foi persistido. Uma falha de vínculo de arquivo não
             // pode transformar sucesso em retry e criar uma tentativa duplicada.
-            updateQuoteReceipt({ assets: { status: 'pending', count: briefingAssetIds.length } });
+            // Os ids ficam no recibo para a confirmação oferecer nova tentativa
+            // de vínculo — só do arquivo, nunca do briefing.
+            updateQuoteReceipt({ assets: { status: 'pending', count: briefingAssetIds.length, ids: briefingAssetIds } });
           }
         }
       } else {

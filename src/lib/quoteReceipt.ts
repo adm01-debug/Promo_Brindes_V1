@@ -6,7 +6,9 @@ export interface QuoteReceipt {
   contactName: string;
   itemCount: number;
   confirmations?: { email: 'sent' | 'pending' | 'unavailable'; whatsapp: ConfirmationDeliveryStatus };
-  assets?: { status: 'attached' | 'pending'; count: number };
+  /** `ids` só acompanha o estado `pending`: é o que permite a nova tentativa de
+   * vínculo na tela de confirmação sem reenviar o briefing (NV-099). */
+  assets?: { status: 'attached' | 'pending'; count: number; ids?: string[] };
   feedback?: 'sim' | 'parcial' | 'nao' | 'recusado' | null;
   hasCampaign: boolean;
   createdAt: string;
@@ -31,6 +33,18 @@ function asStatus(value: unknown): 'sent' | 'pending' | 'unavailable' {
   return value === 'sent' || value === 'unavailable' ? value : 'pending';
 }
 
+/** Teto local do mesmo valor de `MAX_BRIEFING_ASSETS` em `briefingAssets.ts`;
+ * repetido aqui para o recibo não puxar o cliente do banco. */
+const MAX_RECEIPT_ASSET_IDS = 10;
+
+/** Os ids viram argumento de RPC na nova tentativa de vínculo, então o que vem
+ * do armazenamento passa por forma e tamanho antes de ser aceito. */
+function parseAssetIds(value: unknown): string[] | undefined {
+  if (!Array.isArray(value)) return undefined;
+  const ids = value.filter((id): id is string => typeof id === 'string' && id.trim().length > 0 && id.length <= 64).slice(0, MAX_RECEIPT_ASSET_IDS);
+  return ids.length ? ids : undefined;
+}
+
 /** Só aceita o formato que este módulo grava: o conteúdo do armazenamento é
  * entrada não confiável e o recibo é renderizado na tela. */
 export function parseQuoteReceipt(value: unknown): QuoteReceipt | null {
@@ -48,7 +62,11 @@ export function parseQuoteReceipt(value: unknown): QuoteReceipt | null {
     : undefined;
   const assetsRaw = raw.assets as Record<string, unknown> | undefined;
   const assets = assetsRaw && typeof assetsRaw === 'object' && (assetsRaw.status === 'attached' || assetsRaw.status === 'pending')
-    ? { status: assetsRaw.status as 'attached' | 'pending', count: typeof assetsRaw.count === 'number' && Number.isFinite(assetsRaw.count) ? Math.max(0, Math.trunc(assetsRaw.count)) : 0 }
+    ? {
+      status: assetsRaw.status as 'attached' | 'pending',
+      count: typeof assetsRaw.count === 'number' && Number.isFinite(assetsRaw.count) ? Math.max(0, Math.trunc(assetsRaw.count)) : 0,
+      ids: parseAssetIds(assetsRaw.ids),
+    }
     : undefined;
   const feedback = raw.feedback === 'sim' || raw.feedback === 'parcial' || raw.feedback === 'nao' || raw.feedback === 'recusado' ? raw.feedback : null;
   return {
