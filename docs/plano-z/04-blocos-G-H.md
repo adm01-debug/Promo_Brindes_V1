@@ -301,7 +301,8 @@ Toca: `e2e/approval.mobile.spec.ts`, `e2e/contact-context.mobile.spec.ts` · Dep
 
 ### Z-231 · Acessibilidade do bloco
 Depende: Z-230 · Gate: C
-- [ ] `axe` sem violações sérias em `/aprovar/:token`, `/contato`, `/datas-comemorativas`
+- [x] `axe` sem violações sérias em `/aprovar/:token`, `/contato`, `/datas-comemorativas`
+- **Feito (18/12/2026):** `e2e/rotas-novas-a11y.spec.ts` ganhou a aprovação pronta (`/aprovar/:token` com a seleção vinda do mock de `/api/shared-selections`), `/contato` e `/datas-comemorativas`; 18/18 em desktop e mobile. A sonda nas duas rotas novas não achou nenhuma violação (nem leves) com as tags WCAG 2.0/2.1/2.2 AA.
 
 ### Z-232 · Verificador cobre o bloco
 Depende: Z-206..Z-226 · Gate: T

@@ -1,4 +1,4 @@
-﻿# Progresso do plano Z (300 etapas)
+# Progresso do plano Z (300 etapas)
 
 > Arquivo de rastreabilidade da etapa Z-002 do plano `docs/plano-z/`. **Regra:**
 > atualizado a cada PR mergeada do plano. Antes de abrir a branch de um lote,
@@ -255,7 +255,7 @@ Formato: `Z-NNN | estado | PR | SHA | evidência`. Estado inicial de todas as
 | Z-228 | Celebração com limite | entregue · pilha #698 | #698 | 18aa7892 | `src/lib/celebration.ts` (canvas proprio, 18 pecas, 1,6 s, respeita `prefers-reduced-motion`) chamado no envio do orcamento (`QuotePage.tsx`) e no "aprovo" (`ApproveActions.tsx`) |
 | Z-229 | Eventos de aprovação e conversa | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
 | Z-230 | e2e da aprovação e da conversa | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
-| Z-231 | Acessibilidade do bloco | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-231 | Acessibilidade do bloco | entregue na branch | PR aberta | — | `e2e/rotas-novas-a11y.spec.ts` cobre `/aprovar/:token` pronta (mock de `/api/shared-selections`), `/contato` e `/datas-comemorativas` com `axe` (WCAG 2.0/2.1/2.2 AA, só séria/crítica reprova); 18/18 em desktop e mobile. A sonda nas duas rotas novas não achou violação nenhuma. |
 | Z-232 | Verificador cobre o bloco | entregue | #698 | 593ae764 | `tests/validate-persuasion-limits.node.mjs:202` fixa `src/components/approval/ApproveActions.tsx`, `src/components/contact/WhoAnswers.tsx` e `src/lib/whatsappContact.ts` como alvos do `persuasion:check` — reconfirmado nesta auditoria (18/12) |
 | Z-233 | Teste com os 5 analistas: conversa | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
 | Z-234 | Ajustes do teste | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
