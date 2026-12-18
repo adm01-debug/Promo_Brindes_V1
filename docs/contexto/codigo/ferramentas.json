@@ -4,9 +4,9 @@
  "stack": {
   "linguagens": [
    "TypeScript (845)",
-   "Markdown (232)",
+   "Markdown (233)",
    "SQL (179)",
-   "JavaScript (100)",
+   "JavaScript (102)",
    "JSON (83)",
    "CSS (33)",
    "YAML (26)",
@@ -68,6 +68,7 @@
    "claims:fix-lines": "node scripts/validate-commercial-claims.mjs --fix-lines",
    "content:check": "node scripts/validate-product-content.mjs --skip-network && node scripts/build-knowledge.mjs --check",
    "content:knowledge": "node scripts/build-knowledge.mjs",
+   "content:orphans": "node scripts/check-content-orphans.mjs",
    "contexto:banco:test": "python3 scripts/supabase_snapshot/test_snapshot.py",
    "contexto:ia": "node scripts/ai-context/gerar.mjs --out docs/contexto/codigo",
    "contexto:ia:cenarios": "node scripts/ai-context/cenarios.mjs",
@@ -962,7 +963,7 @@
   {
    "arquivo": "docs/AUTOMACAO_LOCAL.md",
    "titulo": "Automação local — Promo_Brindes_V1",
-   "linhas": 144
+   "linhas": 145
   },
   {
    "arquivo": "docs/CONTRATOS_API.md",
@@ -1082,7 +1083,7 @@
   {
    "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
    "titulo": "Índice de execução dos planos de 22/11/2026",
-   "linhas": 614
+   "linhas": 615
   },
   {
    "arquivo": "docs/LUKKA_BENCHMARK_PLANO_50_ETAPAS_20260909.md",
@@ -1268,6 +1269,11 @@
    "arquivo": "docs/RUNBOOK_BANCO_PRINCIPAL.md",
    "titulo": "Runbook — banco principal (`doufsxqlfjyuvxuezpln`)",
    "linhas": 99
+  },
+  {
+   "arquivo": "docs/RUNBOOK_FEED_E_ESTUDIO.md",
+   "titulo": "Runbook — feed, conteúdo e estúdio (Z-299)",
+   "linhas": 197
   },
   {
    "arquivo": "docs/RUNBOOK_INCIDENTES.md",

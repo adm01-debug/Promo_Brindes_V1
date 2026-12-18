@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8f77082784ff6debe91d2c23e77748eecbc953ff",
+  "commit": "c1935ec8c7e8288f6ad20a5aff81ab7f92fd3f10",
   "branch": "main",
-  "data_commit": "2026-12-18T02:09:03Z",
+  "data_commit": "2026-12-18T03:25:13Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "c1935ec",
+    "data": "2026-12-18",
+    "assunto": "feat: relatório de conteúdo órfão (Z-284), runbook de feed e estúdio (Z-299) e três etapas relidas (#716)"
+   },
    {
     "sha": "8f77082",
     "data": "2026-12-18",
@@ -126,18 +131,13 @@
     "sha": "c2e5b2a",
     "data": "2026-12-15",
     "assunto": "feat(z287): bloco \"chegou esta semana\" no feed (#690)"
-   },
-   {
-    "sha": "920c2d2",
-    "data": "2026-12-15",
-    "assunto": "feat(z245): \"ver com minha marca\" na página de produto (#689)"
    }
   ],
-  "arquivos_mudados_7d": 748,
+  "arquivos_mudados_7d": 752,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 160
+    "mudancas": 161
    },
    {
     "pasta": "src/components/feed",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 34
+    "mudancas": 35
    },
    {
     "pasta": "src/pages/QuotePage.tsx",
@@ -188,18 +188,18 @@
     "mudancas": 31
    },
    {
-    "pasta": "docs/DATABASE_DICTIONARY.md",
-    "mudancas": 28
+    "pasta": "package.json",
+    "mudancas": 29
    },
    {
-    "pasta": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
+    "pasta": "docs/DATABASE_DICTIONARY.md",
     "mudancas": 28
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 160
+    "mudancas": 161
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
@@ -219,18 +219,18 @@
    },
    {
     "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 34
+    "mudancas": 35
    },
    {
     "arquivo": "src/pages/QuotePage.tsx",
     "mudancas": 34
    },
    {
-    "arquivo": "docs/DATABASE_DICTIONARY.md",
-    "mudancas": 29
+    "arquivo": "package.json",
+    "mudancas": 30
    },
    {
-    "arquivo": "package.json",
+    "arquivo": "docs/DATABASE_DICTIONARY.md",
     "mudancas": 29
    },
    {
@@ -290,18 +290,18 @@
     "mudancas": 19
    },
    {
-    "arquivo": "vercel.json",
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 18
    },
    {
-    "arquivo": "api/site-page.ts",
-    "mudancas": 17
+    "arquivo": "vercel.json",
+    "mudancas": 18
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 314
+    "commits": 315
    },
    {
     "autor": "Claude",
@@ -318,9 +318,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1733,
-  "arquivos_codigo": 951,
-  "linhas_codigo": 132881,
+  "arquivos_total": 1736,
+  "arquivos_codigo": 953,
+  "linhas_codigo": 133239,
   "rotas": 62,
   "rotas_http_backend": 26,
   "vistas_por_id": 0,
@@ -332,10 +332,10 @@
   "tabelas": 34,
   "migrations": 112,
   "cron_jobs": 0,
-  "testes": 538,
+  "testes": 539,
   "workflows": 22,
-  "scripts": 55,
-  "docs_md": 232
+  "scripts": 56,
+  "docs_md": 233
  },
  "por_pasta": {
   "api/_lib": {
@@ -669,6 +669,10 @@
   "scripts/check-catalog-public-contract.mjs": {
    "arquivos": 1,
    "linhas": 472
+  },
+  "scripts/check-content-orphans.mjs": {
+   "arquivos": 1,
+   "linhas": 211
   },
   "scripts/check-orphan-refs.mjs": {
    "arquivos": 1,
@@ -1050,6 +1054,10 @@
    "arquivos": 1,
    "linhas": 79
   },
+  "tests/check-content-orphans.node.mjs": {
+   "arquivos": 1,
+   "linhas": 147
+  },
   "tests/check-performance-budget.node.mjs": {
    "arquivos": 1,
    "linhas": 297
@@ -1339,7 +1347,7 @@
  ],
  "qualidade": {
   "any": 4,
-  "console_log": 127,
+  "console_log": 128,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 3,

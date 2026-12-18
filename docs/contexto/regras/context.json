@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "8f77082784ff6debe91d2c23e77748eecbc953ff",
+  "sha": "c1935ec8c7e8288f6ad20a5aff81ab7f92fd3f10",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-18 03:17 UTC",
-  "files_total": 1545,
-  "code_files": 1132,
-  "code_lines": 163216,
+  "generated_at": "2026-12-18 03:49 UTC",
+  "files_total": 1548,
+  "code_files": 1134,
+  "code_lines": 163574,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "dcbbaec74d2d1f21",
+ "facts_hash": "1801e7ca96b5a6ed",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -102,6 +102,7 @@
    "analytics:contract:check": "node scripts/validate-analytics-contract.mjs",
    "test:analytics-contract": "node --test tests/validate-analytics-contract.node.mjs",
    "test:orphan-refs": "node --test tests/orphan-refs.node.mjs",
+   "content:orphans": "node scripts/check-content-orphans.mjs",
    "refs:orfaos": "node scripts/check-orphan-refs.mjs",
    "check:catalog-contract": "node scripts/check-catalog-public-contract.mjs",
    "agents:instructions:check": "node scripts/validate-agent-instructions.mjs",
@@ -370,7 +371,7 @@
    ".ts": 585,
    ".tsx": 260,
    ".sql": 179,
-   ".mjs": 99,
+   ".mjs": 101,
    ".py": 8,
    ".js": 1
   },
@@ -13184,8 +13185,8 @@
   },
   {
    "module": "scripts",
-   "files": 61,
-   "lines": 26428,
+   "files": 62,
+   "lines": 26639,
    "tables": [
     "a",
     "contacts",
@@ -13209,6 +13210,7 @@
     "automation.mjs: parseArgs, validateConfig, execute, appendExclude, removeExclude, main",
     "build-knowledge.mjs: buildKnowledge, checkKnowledge",
     "check-catalog-public-contract.mjs: EXPECTED_CATALOG_COLUMNS, EXPECTED_CATEGORY_COLUMNS, validateCatalogPublicContract, validateCategoriesContract, checkCatalogPublicContract, checkCatalogCategoriesContract",
+    "check-content-orphans.mjs: coletarSkus, coletarFontes, conferirSkusNaView, conferirLinks, formatarRelatorio, run",
     "check-orphan-refs.mjs: BASELINE_PATH, WATCHED_NAMESPACES, readBaseline, objectsOf, blobsOfRef, findOrphans",
     "ci-health-metrics.mjs: calculateCiHealthMetrics, isDirectExecution",
     "database-drift-diff.mjs: ARQUIVOS, SCHEMAS, OBJETOS_EXTRA, COLUNAS, MODOS, PRODUCAO_VELHA_HORAS",
@@ -13244,16 +13246,15 @@
     "weekly.mjs: METRICS_DIR, API_BASE, BLOCK_START, BLOCK_END, FUNNEL_STEPS, isoWeekBounds",
     "generate.py: is_app_code, is_rule_source, log, read_text, redact, rel",
     "indice.py: git, parse_dt, read_manifest, producer_health, entry_file, fail",
-    "test_generate.py: CurrentSqlSourcesTests, SqlFixture, SqlFinalStateTests, CodeHeuristicsTests, CliTests, load_tests",
-    "test_indice.py: stamp, IndexTests"
+    "test_generate.py: CurrentSqlSourcesTests, SqlFixture, SqlFinalStateTests, CodeHeuristicsTests, CliTests, load_tests"
    ],
    "docs": [
     "automation.mjs: !/usr/bin/env node",
     "build-knowledge.mjs: !/usr/bin/env node",
+    "check-content-orphans.mjs: !/usr/bin/env node",
     "check-orphan-refs.mjs: !/usr/bin/env node Trabalho de agente estacionado fora de `refs/heads` e `refs/pull` não aparece em nenhuma PR e não é revisado por ninguém. Foi assim que a correção de repetição de 401 na sonda do contrato ficou quatro dias só em `refs/autosave/claude/fix-contract-401-retry-261114-1605` — ver docs/ …",
     "database-drift-diff.mjs: !/usr/bin/env node R8-b (database-drift.yml, job 2): compara grants.md, policies.md e functions.md do banco LOCAL (só migrations da main) com os mesmos arquivos da branch contexto (produção), filtrados para public e site_private, mais as policies de storage.objects/realtime.messages (as do briefing …",
-    "generate-blurhashes.mjs: !/usr/bin/env node Z-069 ? gera `blurhash` de cada textura em `content/produtos/<SKU>.json`. Roda local (Node >= 24, strip de tipos nativo importa src/lib/blurhash.ts). `--check` valida, sem rede e sem dependência: toda textura publicada precisa de hash; o modo de geração precisa de `sharp` para dec …",
-    "generate-social-cards.mjs: Gera as capas sociais 1200x630 das colecoes de /catalogos e das datas da agenda. A lista abaixo espelha src/lib/catalogLibrary.ts (id, eyebrow, titulo, descricao e paleta). O mapa de runtime e shared/socialImages.ts; o teste tests/api/site-page.test.ts falha se um id ficar sem arquivo em public/imag …"
+    "generate-blurhashes.mjs: !/usr/bin/env node Z-069 ? gera `blurhash` de cada textura em `content/produtos/<SKU>.json`. Roda local (Node >= 24, strip de tipos nativo importa src/lib/blurhash.ts). `--check` valida, sem rede e sem dependência: toda textura publicada precisa de hash; o modo de geração precisa de `sharp` para dec …"
    ],
    "deps": [
     "#",
@@ -13300,6 +13301,7 @@
     "scripts/automation.unit.mjs",
     "scripts/build-knowledge.mjs",
     "scripts/check-catalog-public-contract.mjs",
+    "scripts/check-content-orphans.mjs",
     "scripts/check-orphan-refs.mjs",
     "scripts/check-performance-budget.mjs",
     "scripts/ci-health-metrics.mjs",
@@ -14108,8 +14110,8 @@
   },
   {
    "module": "tests",
-   "files": 160,
-   "lines": 22741,
+   "files": 161,
+   "lines": 22888,
    "tables": [
     "constructor",
     "quote_requests",
@@ -14158,6 +14160,7 @@
    "file_list": [
     "tests/catalog-public-contract.node.mjs",
     "tests/catalog-select.test.ts",
+    "tests/check-content-orphans.node.mjs",
     "tests/check-performance-budget.node.mjs",
     "tests/ci-health-metrics.node.mjs",
     "tests/closure-ledger.node.mjs",
@@ -14234,8 +14237,7 @@
     "tests/api/product-page-alert.test.ts",
     "tests/api/product-page-shell-alert.test.ts",
     "tests/api/product-page.test.ts",
-    "tests/api/rateLimit.test.ts",
-    "tests/api/retention.test.ts"
+    "tests/api/rateLimit.test.ts"
    ]
   }
  ],
@@ -39268,6 +39270,46 @@
     "name": "o menu de categorias só pede e filtra colunas que a sonda confere em categories"
    },
    {
+    "file": "tests/check-content-orphans.node.mjs",
+    "name": "coleta SKU da ficha editorial e da curadoria, dizendo onde cada um aparece"
+   },
+   {
+    "file": "tests/check-content-orphans.node.mjs",
+    "name": "sem chave do catalogo a conferencia e pulada com aviso, nunca dada por aprovada"
+   },
+   {
+    "file": "tests/check-content-orphans.node.mjs",
+    "name": "SKU ausente da view vira orfao; SKU presente nao"
+   },
+   {
+    "file": "tests/check-content-orphans.node.mjs",
+    "name": "alias mais novo e consultado no lugar do SKU antigo"
+   },
+   {
+    "file": "tests/check-content-orphans.node.mjs",
+    "name": "HTTP de erro na view vira aviso, nao lista de orfaos falsa"
+   },
+   {
+    "file": "tests/check-content-orphans.node.mjs",
+    "name": "coleta fonte de produto e de tendencia, so https"
+   },
+   {
+    "file": "tests/check-content-orphans.node.mjs",
+    "name": "link com 404 e orfao; 405 cai para GET antes de condenar"
+   },
+   {
+    "file": "tests/check-content-orphans.node.mjs",
+    "name": "rede recusada ao conferir link vira aviso, nunca orfao"
+   },
+   {
+    "file": "tests/check-content-orphans.node.mjs",
+    "name": "o relatorio diz o que nao foi conferido, em vez de sugerir que esta tudo certo"
+   },
+   {
+    "file": "tests/check-content-orphans.node.mjs",
+    "name": "o repositorio real passa: sem chave o relatorio sai com aviso e sem orfao"
+   },
+   {
     "file": "tests/check-performance-budget.node.mjs",
     "name": "aprova um dist coerente e imprime o resumo em uma linha de stdout"
    },
@@ -57759,6 +57801,25 @@
     }
    ]
   },
+  "scripts/check-content-orphans.mjs": {
+   "path": "scripts/check-content-orphans.mjs",
+   "lines": 211,
+   "exports": [
+    "function coletarSkus",
+    "function coletarFontes",
+    "function conferirSkusNaView",
+    "function conferirLinks",
+    "function formatarRelatorio",
+    "function run"
+   ],
+   "params": [
+    {
+     "name": "PUBLIC_PRODUCT_RESOURCE",
+     "value": "'v_site_products_public'"
+    }
+   ],
+   "doc": "!/usr/bin/env node"
+  },
   "scripts/check-orphan-refs.mjs": {
    "path": "scripts/check-orphan-refs.mjs",
    "lines": 112,
@@ -75284,6 +75345,27 @@
     "o menu de categorias só pede e filtra colunas que a sonda confere em categories"
    ]
   },
+  "tests/check-content-orphans.node.mjs": {
+   "path": "tests/check-content-orphans.node.mjs",
+   "lines": 147,
+   "is_test": true,
+   "errors": [
+    "nao devia chamar",
+    "proxy recusou"
+   ],
+   "tests": [
+    "coleta SKU da ficha editorial e da curadoria, dizendo onde cada um aparece",
+    "sem chave do catalogo a conferencia e pulada com aviso, nunca dada por aprovada",
+    "SKU ausente da view vira orfao; SKU presente nao",
+    "alias mais novo e consultado no lugar do SKU antigo",
+    "HTTP de erro na view vira aviso, nao lista de orfaos falsa",
+    "coleta fonte de produto e de tendencia, so https",
+    "link com 404 e orfao; 405 cai para GET antes de condenar",
+    "rede recusada ao conferir link vira aviso, nunca orfao",
+    "o relatorio diz o que nao foi conferido, em vez de sugerir que esta tudo certo",
+    "o repositorio real passa: sem chave o relatorio sai com aviso e sem orfao"
+   ]
+  },
   "tests/check-performance-budget.node.mjs": {
    "path": "tests/check-performance-budget.node.mjs",
    "lines": 297,
@@ -78660,10 +78742,29 @@
   }
  },
  "git": {
-  "sha": "8f77082784ff6debe91d2c23e77748eecbc953ff",
+  "sha": "c1935ec8c7e8288f6ad20a5aff81ab7f92fd3f10",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "c1935ec",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "feat: relatório de conteúdo órfão (Z-284), runbook de feed e estúdio (Z-299) e três etapas relidas (#716)",
+    "files": [
+     "content/curados.json",
+     "docs/AUTOMACAO_LOCAL.md",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/RUNBOOK_FEED_E_ESTUDIO.md",
+     "docs/agentes/mapa-repo.md",
+     "docs/execucao/PLANO_Z_PROGRESSO.md",
+     "docs/plano-z/05-blocos-I-J-K-L.md",
+     "package.json",
+     "scripts/automation.config.json",
+     "scripts/check-content-orphans.mjs",
+     "tests/check-content-orphans.node.mjs"
+    ]
+   },
    {
     "sha": "8f77082",
     "date": "2026-12-17",
@@ -79387,25 +79488,6 @@
      "tests/check-performance-budget.node.mjs",
      "vercel.json"
     ]
-   },
-   {
-    "sha": "8c81cdb",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "feat(z160): \"combina com\" mistura a curadoria por SKU no kit (#685)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/plano-z/03-blocos-E-F.md",
-     "scripts/check-performance-budget.mjs",
-     "scripts/validate-product-content.mjs",
-     "src/components/product/PairsWith.test.tsx",
-     "src/components/product/PairsWith.tsx",
-     "src/pages/KitBuilderPage.test.tsx",
-     "src/pages/KitBuilderPage.tsx",
-     "src/pages/ProductPage.tsx",
-     "src/styles.css",
-     "tests/validate-product-content.node.mjs"
-    ]
    }
   ],
   "hot_files": [
@@ -79415,15 +79497,15 @@
    ],
    [
     "scripts/check-performance-budget.mjs",
-    9
+    8
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
-    6
+    7
    ],
    [
     "docs/plano-z/05-blocos-I-J-K-L.md",
-    6
+    7
    ],
    [
     "docs/plano-z/04-blocos-G-H.md",
@@ -79434,8 +79516,8 @@
     5
    ],
    [
-    "src/styles.css",
-    5
+    "package.json",
+    4
    ],
    [
     "docs/DATABASE_DICTIONARY.md",
@@ -79450,7 +79532,7 @@
     4
    ],
    [
-    "src/pages/KitBuilderPage.tsx",
+    "src/styles.css",
     4
    ],
    [
@@ -79460,6 +79542,14 @@
    [
     "vercel.json",
     4
+   ],
+   [
+    "docs/AUTOMACAO_LOCAL.md",
+    3
+   ],
+   [
+    "scripts/automation.config.json",
+    3
    ],
    [
     "src/lib/quoteItems.ts",
@@ -79478,15 +79568,7 @@
     3
    ],
    [
-    "package.json",
-    3
-   ],
-   [
     "playwright.config.ts",
-    3
-   ],
-   [
-    "shared/pageMeta.ts",
     3
    ]
   ]

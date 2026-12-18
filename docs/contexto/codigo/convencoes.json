@@ -22,7 +22,7 @@
   ],
   "testes": [
    "co-localizado (*.test) (261)",
-   "tests/ (160)",
+   "tests/ (161)",
    "e2e/ (49)"
   ],
   "edge_functions": null,
@@ -33,7 +33,7 @@
    "scripts/regras_negocio (3)"
   ],
   "docs": [
-   "docs (83)",
+   "docs (84)",
    "(raiz) (9)",
    ".github (1)"
   ]
@@ -53,11 +53,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: relatório de conteúdo órfão (Z-284), runbook de feed e estúdio (Z-299) e três etapas relidas (#716)",
    "docs: completar a auditoria de refs com arquivo, backup e tags (por conteúdo) (#715)",
    "fix(orcamento): categoria da seleção não sobrevive ao recarregar a página (Z-109) (#713)",
    "docs(plano-z): corrigir 41 etapas que o tracker dava como nunca iniciadas (#714)",
-   "docs: auditoria das 936 refs remotas contra a main (17/12) (#712)",
-   "fix(db): fecha as concessoes do Security Advisor com decisao por funcao (#703) (#711)"
+   "docs: auditoria das 936 refs remotas contra a main (17/12) (#712)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

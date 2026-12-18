@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8f77082784ff6debe91d2c23e77748eecbc953ff` (2026-12-18T02:09:03Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c1935ec8c7e8288f6ad20a5aff81ab7f92fd3f10` (2026-12-18T03:25:13Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (845), Markdown (232), SQL (179), JavaScript (100), JSON (83), CSS (33), YAML (26), Python (8)
+- linguagens: TypeScript (845), Markdown (233), SQL (179), JavaScript (102), JSON (83), CSS (33), YAML (26), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: vercel-functions
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1733 |
-| arquivos_codigo | 951 |
-| linhas_codigo | 132881 |
+| arquivos_total | 1736 |
+| arquivos_codigo | 953 |
+| linhas_codigo | 133239 |
 | rotas | 62 |
 | rotas_http_backend | 26 |
 | vistas_por_id | 0 |
@@ -48,21 +48,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 34 |
 | migrations | 112 |
 | cron_jobs | 0 |
-| testes | 538 |
+| testes | 539 |
 | workflows | 22 |
-| scripts | 55 |
-| docs_md | 232 |
+| scripts | 56 |
+| docs_md | 233 |
 
 ## Onde ficam as coisas
 - telas: src/pages (36)
 - componentes: src/components (84), src/pages (36), src/context (3)
 - hooks: src/lib (14), src/components (3), src/context (3)
 - servicos_logica: src/lib (167), api/_lib (43), src/context (4)
-- testes: co-localizado (*.test) (261), tests/ (160), e2e/ (49)
+- testes: co-localizado (*.test) (261), tests/ (161), e2e/ (49)
 - edge_functions: n/d
 - migrations: site-supabase/supabase/migrations
 - scripts: scripts/maintenance (4), scripts/inventario (3), scripts/regras_negocio (3)
-- docs: docs (83), (raiz) (9), .github (1)
+- docs: docs (84), (raiz) (9), .github (1)
 - nomenclatura: {"componentes":"PascalCase (100%)","hooks":"use + PascalCase","servicos":"camelCase (92%)","edge_functions":null,"tabelas":"snake_case (97%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
 
@@ -215,15 +215,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (160)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (161)
 - scripts/check-performance-budget.mjs (59)
 - src/styles.css (49)
 - e2e/smoke.spec.ts (43)
 - tests/check-performance-budget.node.mjs (39)
-- docs/execucao/PLANO_Z_PROGRESSO.md (34)
+- docs/execucao/PLANO_Z_PROGRESSO.md (35)
 - src/pages/QuotePage.tsx (34)
+- package.json (30)
 - docs/DATABASE_DICTIONARY.md (29)
-- package.json (29)
 - docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (28)
 - src/components/QuoteDrawer.tsx (28)
 - src/lib/analytics.ts (26)
@@ -299,6 +299,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `analytics:contract:check`: `node scripts/validate-analytics-contract.mjs`
 - `test:analytics-contract`: `node --test tests/validate-analytics-contract.node.mjs`
 - `test:orphan-refs`: `node --test tests/orphan-refs.node.mjs`
+- `content:orphans`: `node scripts/check-content-orphans.mjs`
 - `refs:orfaos`: `node scripts/check-orphan-refs.mjs`
 - `check:catalog-contract`: `node scripts/check-catalog-public-contract.mjs`
 - `agents:instructions:check`: `node scripts/validate-agent-instructions.mjs`
@@ -392,7 +393,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/AUDITORIA_REFS_AUTOSAVE_20261118.md` — Auditoria do namespace `refs/autosave/*` — 18/11/2026 (90 linhas)
 - `docs/AUDITORIA_REFS_REMOTAS_20261217.md` — Auditoria de refs remotas — 17/12/2026 (168 linhas)
 - `docs/AUDIT_REPORT_20260908.md` — Auditoria técnica consolidada — 08–09/09/2026 (75 linhas)
-- `docs/AUTOMACAO_LOCAL.md` — Automação local — Promo_Brindes_V1 (144 linhas)
+- `docs/AUTOMACAO_LOCAL.md` — Automação local — Promo_Brindes_V1 (145 linhas)
 - `docs/CONTRATOS_API.md` — Contratos da API do site — versões e envelope de erro (99 linhas)
 - `docs/CUSTOMER_PORTAL_IMPLEMENTATION_20260909.md` — Área do Cliente — implementação e critérios de aceite (92 linhas)
 - `docs/DATABASE_DICTIONARY.md` — Dicionário de dados — site_private (Etapa 35) (616 linhas)
@@ -416,7 +417,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/GRAPHIFY_0994_EVALUATION_20261027.md` — Avaliação isolada do Graphify 0.9.94 — 27/10/2026 (21 linhas)
 - `docs/GRAPHIFY_IMPLEMENTATION_20260911.md` — Execução da integração Graphify — 11/09/2026 (32 linhas)
 - `docs/GUIA_DE_VOZ.md` — Guia de voz da Promo Brindes (74 linhas)
-- `docs/INDICE_EXECUCAO_PLANOS_20261122.md` — Índice de execução dos planos de 22/11/2026 (614 linhas)
+- `docs/INDICE_EXECUCAO_PLANOS_20261122.md` — Índice de execução dos planos de 22/11/2026 (615 linhas)
 - `docs/LUKKA_BENCHMARK_PLANO_50_ETAPAS_20260909.md` — Promo Brindes: análise da Lukka e plano de melhorias em 50 etapas (335 linhas)
 - `docs/MATRIZ_INDEX.md` — Índice de planos e aceites (79 linhas)
 - `docs/MATRIZ_RISCO_CAMADA_TESTE.md` — Matriz risco → camada de teste — 18/11/2026, revista em 01/12/2026 (65 linhas)
@@ -454,6 +455,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/REVISAO_WORKFLOWS_100_20260928.md` — Revisão das 100 etapas de workflows — 28/09/2026 (111 linhas)
 - `docs/RUNBOOK_AUTH_EMAIL_REAL.md` — Runbook — login da Área do Cliente com e-mail real (51 linhas)
 - `docs/RUNBOOK_BANCO_PRINCIPAL.md` — Runbook — banco principal (`doufsxqlfjyuvxuezpln`) (99 linhas)
+- `docs/RUNBOOK_FEED_E_ESTUDIO.md` — Runbook — feed, conteúdo e estúdio (Z-299) (197 linhas)
 - `docs/RUNBOOK_INCIDENTES.md` — Runbooks de incidente (Etapa 49) (206 linhas)
 - `docs/RUNBOOK_PEDIDO_TITULAR.md` — Runbook — pedido de apagamento do titular (LGPD art. 18, Etapa 32) (130 linhas)
 - `docs/RUNBOOK_PREVIEW_ISOLADO.md` — Preview isolado do Site Promo Brindes (19 linhas)
@@ -472,6 +474,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-18 `c1935ec` feat: relatório de conteúdo órfão (Z-284), runbook de feed e estúdio (Z-299) e três etapas relidas (#716)
 - 2026-12-18 `8f77082` docs: completar a auditoria de refs com arquivo, backup e tags (por conteúdo) (#715)
 - 2026-12-18 `95c8cdc` fix(orcamento): categoria da seleção não sobrevive ao recarregar a página (Z-109) (#713)
 - 2026-12-18 `fff9915` docs(plano-z): corrigir 41 etapas que o tracker dava como nunca iniciadas (#714)
@@ -486,7 +489,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-17 `c7131cc` fix: catalogo volta a consultar o projeto canonico (#704)
 - 2026-12-17 `84780de` chore: auditoria de orfaos em src/ e varredura reproduzivel (#699)
 - 2026-12-17 `a9f5f9b` fix: selecao compartilhada aceita o mesmo id de produto que o briefing (#701)
-- 2026-12-17 `4338a30` fix: telas passam a consumir os modulos canonicos em vez de recopia-los (#700)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

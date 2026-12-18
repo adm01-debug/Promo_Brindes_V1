@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8f77082784` · branch `main` · 2026-12-18 03:17 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c1935ec8c7` · branch `main` · 2026-12-18 03:49 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2203,7 +2203,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (5328 testes em 522 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5338 testes em 523 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2363,6 +2363,7 @@ _nenhum item encontrado_
 | `src/lib/kitDraft.test.ts` | 10 | rascunho da composição do kit (N-142) · guarda a composição e devolve com idade · composição vazia não vira rascunho · expira em 24 horas … |
 | `src/lib/quoteRequest.test.ts` | 10 | solicitação de orçamento · separa o consentimento do contato e registra versão e instante · gera um e-mail com produtos, quantidade, cor e contato · E-190: o prazo sai por extenso em português no e-mail, não em AAAA-MM-DD … |
 | `src/pages/SharedSelectionPage.test.tsx` | 10 | SharedSelectionPage telemetria · registra a abertura do link compartilhado com a contagem de itens · nao registra a abertura quando a consulta falha · link expirado oferece o catálogo, sem repetir e sem copiar … |
+| `tests/check-content-orphans.node.mjs` | 10 | coleta SKU da ficha editorial e da curadoria, dizendo onde cada um aparece · sem chave do catalogo a conferencia e pulada com aviso, nunca dada por aprovada · SKU ausente da view vira orfao; SKU presente nao · alias mais novo e consultado no lugar do SKU antigo … |
 | `tests/generate-site-api-jwt.node.mjs` | 10 | falha com mensagem clara quando SITE_SUPABASE_JWT_SECRET não está definido · gera um JWT HS256 válido com role:site_api, verificável com o mesmo segredo (nunca um segredo real: fixture de teste) · permite TTL explícito apenas dentro do teto operacional de 90 dias · segredos diferentes produzem assinaturas diferentes para o mesmo payload (não é uma constante disfarçada) … |
 | `tests/scripts/reduced-motion-feedback.test.ts` | 10 | feedback preservado com movimento reduzido (N-079) · o indicador de rota troca o pulo por pulso de opacidade · a barra de progresso da rota também ganha animação só de opacidade · estado pressionado da camada de ação (N-080) … |
 | `tests/ui/estilos-legibilidade.test.ts` | 10 | legibilidade do texto de apoio (E-154) · nenhuma regra declara fonte abaixo de 0,625rem · mede o piso de verdade (fonte encontrada, nao arquivo vazio) · alvo de toque (E-153) … |
@@ -2506,8 +2507,7 @@ _nenhum item encontrado_
 | `src/components/feed/renderers/EditorialFeedItems.test.tsx` | 5 | IdeaFeedItem (Z-059) · mostra as pecas, a ideia inteira e a saida para o catalogo · sem pecas ainda abre a ideia · KitFeedItem (Z-059) … |
 | `src/components/feed/renderers/QuestionFeedItem.test.tsx` | 5 | QuestionFeedItem (Z-058) · grava o publico escolhido sem sair do feed · opcao sem publico continua sendo link para o catalogo · oferece pular a pergunta … |
 | `src/components/magazine/MagazineItemTuning.test.tsx` | 5 | MagazineItemTuning · pede a troca de ordem com as setas · desabilita as setas nas bordas · alterna item oculto e nomeia o botao pelo estado … |
-| `src/components/product/SeeWithMyBrand.save.test.tsx` | 5 | SeeWithMyBrand — salvar na conta (Z-247) · classifica o grupo da técnica sem expor a técnica exata · envia a prévia como anexo, salva o mockup e emite mockup_save · mostra o erro do banco sem fingir que salvou … |
-| … +222 linhas — lista completa em `context.json` | | |
+| … +223 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

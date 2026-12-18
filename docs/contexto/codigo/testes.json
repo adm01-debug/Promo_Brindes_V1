@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 538,
+ "total": 539,
  "por_tipo": {
   "contrato": 12,
   "e2e": 49,
   "pytest": 4,
-  "unit": 414
+  "unit": 415
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "tests/",
-   "arquivos": 160
+   "arquivos": 161
   },
   {
    "padrao": "e2e/",
@@ -3665,6 +3665,15 @@
    "casos": 5
   },
   {
+   "arquivo": "tests/check-content-orphans.node.mjs",
+   "tipo": "unit",
+   "linhas": 147,
+   "testa": [
+    "scripts/check-content-orphans.mjs"
+   ],
+   "casos": 11
+  },
+  {
    "arquivo": "tests/check-performance-budget.node.mjs",
    "tipo": "unit",
    "linhas": 297,
@@ -4612,6 +4621,7 @@
   "scripts/_lib/supabaseDbQuery.mjs": 1,
   "scripts/automation.mjs": 1,
   "scripts/check-catalog-public-contract.mjs": 2,
+  "scripts/check-content-orphans.mjs": 1,
   "scripts/check-orphan-refs.mjs": 1,
   "scripts/ci-health-metrics.mjs": 1,
   "scripts/ci/render-workflow-docs.mjs": 1,

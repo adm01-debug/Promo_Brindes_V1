@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 55,
+ "total": 56,
  "scripts": [
   {
    "arquivo": "scripts/_lib/supabaseDbQuery.mjs",
@@ -113,6 +113,17 @@
    "workflows": [
     "catalog-contract.yml"
    ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/check-content-orphans.mjs",
+   "descricao": "* Z-284 (Q18): relatorio de conteudo orfao.",
+   "linhas": 211,
+   "env": [],
+   "npm_scripts": [
+    "content:orphans"
+   ],
+   "workflows": [],
    "orfao": false
   },
   {
