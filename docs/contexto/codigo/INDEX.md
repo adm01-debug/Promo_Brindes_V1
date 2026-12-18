@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `831409002922c44172cd2ed7e290334ef190e885` (2026-12-18T17:16:11Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `85dd4c5ff3643569aa9ed65d88e4b93889373ef0` (2026-12-18T17:59:28Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1801 |
 | arquivos_codigo | 1009 |
-| linhas_codigo | 139292 |
+| linhas_codigo | 139373 |
 | rotas | 64 |
 | rotas_http_backend | 27 |
 | vistas_por_id | 0 |
@@ -219,16 +219,16 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (183)
-- scripts/check-performance-budget.mjs (64)
-- src/styles.css (52)
-- docs/execucao/PLANO_Z_PROGRESSO.md (46)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (185)
+- scripts/check-performance-budget.mjs (63)
+- src/styles.css (51)
+- docs/execucao/PLANO_Z_PROGRESSO.md (47)
 - e2e/smoke.spec.ts (45)
-- tests/check-performance-budget.node.mjs (39)
+- tests/check-performance-budget.node.mjs (38)
 - src/pages/QuotePage.tsx (37)
 - package.json (31)
-- docs/DATABASE_DICTIONARY.md (30)
 - src/components/QuoteDrawer.tsx (30)
+- docs/DATABASE_DICTIONARY.md (29)
 - docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (28)
 - docs/inventario-afirmacoes/afirmacoes.json (28)
 - src/lib/analytics.ts (27)
@@ -482,6 +482,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-18 `85dd4c5` feat(conta): o kit guardado mostra a foto dos itens (Z-248) (#754)
+- 2026-12-18 `8ff85bb` docs(planos): remove as linhas velhas duplicadas do feed (Z-055 a Z-065) (#755)
 - 2026-12-18 `8314090` test(banco): trava os grants das RPCs de kit, mockup e momento (issue #726) (#753)
 - 2026-12-18 `a4be042` feat(briefing): contexto da campanha, ideia, quiz e aviso de repetição na nota (Z-224) (#751)
 - 2026-12-18 `a940e8b` fix(link): o logo do link compartilhado nunca aparecia, em silencio (#739)
@@ -495,8 +497,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-18 `dce032b` feat(marca): logo e cor da conta na aprovacao e no cartao baixado (Z-243) (#746)
 - 2026-12-18 `a8a9eef` feat(z-102): a pergunta do feed vira a primeira do quiz sem repetir (#745)
 - 2026-12-18 `b35a320` feat(z-094): o resultado do swipe também sai como cartão de story (#744)
-- 2026-12-18 `0cf960b` docs: Z-194 ja entregue e hash da Z-207 no tracker (#743)
-- 2026-12-18 `9c45b63` feat(z-207): nome e ideia da campanha viajam no link compartilhado (#742)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "831409002922c44172cd2ed7e290334ef190e885",
+  "sha": "85dd4c5ff3643569aa9ed65d88e4b93889373ef0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-18 17:17 UTC",
+  "generated_at": "2026-12-18 18:00 UTC",
   "files_total": 1613,
   "code_files": 1191,
-  "code_lines": 169768,
+  "code_lines": 169849,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "9d32cc6048b54493",
+ "facts_hash": "c23366d116c741d5",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -13652,7 +13652,7 @@
   {
    "module": "src/components",
    "files": 169,
-   "lines": 17791,
+   "lines": 17872,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -21325,6 +21325,11 @@
     "file": "src/components/SearchAutocomplete.tsx",
     "name": "SUGGESTION_LIMIT",
     "value": "6"
+   },
+   {
+    "file": "src/components/account/MyKits.tsx",
+    "name": "KIT_THUMBS_VISIVEIS",
+    "value": "5"
    },
    {
     "file": "src/components/brand/LogoUpload.tsx",
@@ -33095,6 +33100,22 @@
    {
     "file": "src/components/account/MockupGallery.test.tsx",
     "name": "pede login quando ninguém está logado"
+   },
+   {
+    "file": "src/components/account/MyKits.test.tsx",
+    "name": "Z-248 · foto dos itens no kit guardado"
+   },
+   {
+    "file": "src/components/account/MyKits.test.tsx",
+    "name": "pede ao catalogo as fotos dos itens que a lista exibe"
+   },
+   {
+    "file": "src/components/account/MyKits.test.tsx",
+    "name": "mostra a foto de cada item no cartao"
+   },
+   {
+    "file": "src/components/account/MyKits.test.tsx",
+    "name": "catalogo fora do ar deixa o cartao sem foto, nunca sem kit"
    },
    {
     "file": "src/components/account/MyKits.test.tsx",
@@ -67175,9 +67196,13 @@
   },
   "src/components/account/MyKits.test.tsx": {
    "path": "src/components/account/MyKits.test.tsx",
-   "lines": 223,
+   "lines": 264,
    "is_test": true,
    "tests": [
+    "Z-248 · foto dos itens no kit guardado",
+    "pede ao catalogo as fotos dos itens que a lista exibe",
+    "mostra a foto de cada item no cartao",
+    "catalogo fora do ar deixa o cartao sem foto, nunca sem kit",
     "MyKits",
     "sem login convida a entrar e nao consulta a conta",
     "lista vazia explica o estado e leva ao montador",
@@ -67195,7 +67220,7 @@
   },
   "src/components/account/MyKits.tsx": {
    "path": "src/components/account/MyKits.tsx",
-   "lines": 310,
+   "lines": 350,
    "exports": [
     "function MyKits"
    ],
@@ -67205,6 +67230,12 @@
     "Não conseguimos duplicar este kit agora.",
     "Não conseguimos excluir este kit agora.",
     "O link compartilhado aceita até ${KIT_LINK_ITEMS_MAX} produtos. Este kit tem ${itens.length}."
+   ],
+   "params": [
+    {
+     "name": "KIT_THUMBS_VISIVEIS",
+     "value": "5"
+    }
    ],
    "rule_comments": [
     "Recarregar depois de arquivar/duplicar nao pode trocar a lista por \"carregando\"."
@@ -81377,10 +81408,32 @@
   }
  },
  "git": {
-  "sha": "831409002922c44172cd2ed7e290334ef190e885",
+  "sha": "85dd4c5ff3643569aa9ed65d88e4b93889373ef0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "85dd4c5",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "feat(conta): o kit guardado mostra a foto dos itens (Z-248) (#754)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "src/components/account/MyKits.test.tsx",
+     "src/components/account/MyKits.tsx",
+     "src/components/account/my-kits.css"
+    ]
+   },
+   {
+    "sha": "8ff85bb",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "docs(planos): remove as linhas velhas duplicadas do feed (Z-055 a Z-065) (#755)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/execucao/PLANO_Z_PROGRESSO.md"
+    ]
+   },
    {
     "sha": "8314090",
     "date": "2026-12-18",
@@ -81896,40 +81949,12 @@
      "src/lib/useCatalogPageState.analytics.test.tsx",
      "src/lib/useCatalogPageState.test.tsx"
     ]
-   },
-   {
-    "sha": "c1935ec",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "feat: relatório de conteúdo órfão (Z-284), runbook de feed e estúdio (Z-299) e três etapas relidas (#716)",
-    "files": [
-     "content/curados.json",
-     "docs/AUTOMACAO_LOCAL.md",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/RUNBOOK_FEED_E_ESTUDIO.md",
-     "docs/agentes/mapa-repo.md",
-     "docs/execucao/PLANO_Z_PROGRESSO.md",
-     "docs/plano-z/05-blocos-I-J-K-L.md",
-     "package.json",
-     "scripts/automation.config.json",
-     "scripts/check-content-orphans.mjs",
-     "tests/check-content-orphans.node.mjs"
-    ]
-   },
-   {
-    "sha": "8f77082",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "docs: completar a auditoria de refs com arquivo, backup e tags (por conteúdo) (#715)",
-    "files": [
-     "docs/AUDITORIA_REFS_REMOTAS_20261217.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    23
+    24
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -81952,27 +81977,11 @@
     3
    ],
    [
-    "docs/AUTOMACAO_LOCAL.md",
-    3
-   ],
-   [
-    "package.json",
-    3
-   ],
-   [
-    "scripts/automation.config.json",
-    3
-   ],
-   [
     "docs/plano-z/02-blocos-C-D.md",
     3
    ],
    [
     "src/pages/ApprovalPage.tsx",
-    3
-   ],
-   [
-    "docs/plano-z/05-blocos-I-J-K-L.md",
     3
    ],
    [
@@ -82004,7 +82013,23 @@
     2
    ],
    [
+    "docs/AUTOMACAO_LOCAL.md",
+    2
+   ],
+   [
+    "package.json",
+    2
+   ],
+   [
+    "scripts/automation.config.json",
+    2
+   ],
+   [
     "shared/approvalToken.ts",
+    2
+   ],
+   [
+    "src/pages/ApprovalPrintPage.tsx",
     2
    ]
   ]

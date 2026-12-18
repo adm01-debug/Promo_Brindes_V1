@@ -58,7 +58,7 @@
     "MyKits"
    ],
    "export_default": "MyKits",
-   "linhas": 310,
+   "linhas": 350,
    "dominio": "components/account",
    "hooks_locais": [
     "useCustomerAuth"

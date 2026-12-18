@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8314090029` · branch `main` · 2026-12-18 17:17 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `85dd4c5ff3` · branch `main` · 2026-12-18 18:00 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1650,6 +1650,7 @@ _nenhum item encontrado_
 | `MAX_RESULTS` | `5` | `src/components/BackofficeSuppressionLookup.tsx` |
 | `CONFIRMATION_MS` | `2_000` | `src/components/BriefingAssetUploader.tsx` |
 | `SUGGESTION_LIMIT` | `6` | `src/components/SearchAutocomplete.tsx` |
+| `KIT_THUMBS_VISIVEIS` | `5` | `src/components/account/MyKits.tsx` |
 | `DEFAULT_THRESHOLD` | `245` | `src/components/brand/LogoUpload.tsx` |
 | `THRESHOLD_MIN` | `200` | `src/components/brand/LogoUpload.tsx` |
 | `THRESHOLD_MAX` | `255` | `src/components/brand/LogoUpload.tsx` |
@@ -1823,8 +1824,7 @@ _nenhum item encontrado_
 | `LOGO_STEP_LARGE` | `5` | `src/lib/mockup/logoPlacement.ts` |
 | `MAX_ITEM_PAGES` | `52` | `src/lib/pg4/magazine/pagination.ts` |
 | `PAGE_SIZE` | `25` | `src/pages/BackofficePage.tsx` |
-| `PAGE_SIZE` | `25` | `src/pages/ContactBackofficePage.tsx` |
-| … +5 linhas — lista completa em `context.json` | | |
+| … +6 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -2247,7 +2247,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (5602 testes em 555 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5606 testes em 555 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2335,6 +2335,7 @@ _nenhum item encontrado_
 | `site-supabase/supabase/tests/database/site_api_privileges.test.sql` | 17 | anon continua sem create_site_quote_request · authenticated continua sem create_site_quote_request · site_api não tem acesso a customer_profiles (fora do escopo das 13 RPCs) · site_api não insere proposal_documents (isso é fluxo administrativo) … |
 | `site-supabase/supabase/tests/database/storage_retention_finalize.test.sql` | 17 | finalize_site_storage_retention e SECURITY DEFINER · search_path fixo e vazio (sem resolucao por nome de schema) · anon nao executa · authenticated nao executa … |
 | `src/components/QuoteDrawer.test.tsx` | 17 | QuoteDrawer · registra a remoção de um item com a contagem restante · registra a limpeza da seleção somente depois da confirmação · usa o mesmo rótulo de decisão do orçamento e grava a escolha (UX54) … |
+| `src/components/account/MyKits.test.tsx` | 17 | Z-248 · foto dos itens no kit guardado · pede ao catalogo as fotos dos itens que a lista exibe · mostra a foto de cada item no cartao · catalogo fora do ar deixa o cartao sem foto, nunca sem kit … |
 | `tests/api/briefing-assets.test.ts` | 17 | inspeção server-side de anexos privados · estouro do limite devolve 429, não  · sessão que expira entre o upload e a verificação devolve 401, não  · confirma um PNG somente depois de ler a assinatura no Storage privado … |
 | `tests/api/vercelContract.test.ts` | 17 | contrato de crons da Vercel (FE 089) · declara pelo menos um cron e nunca duplica o mesmo caminho · %s existe no repositorio e mantem a cadencia esperada · %s mantem a cadencia curta no workflow %s … |
 | `tests/ui/seo-route-parity.test.tsx` | 17 | E-128: título e descrição das rotas fixas iguais no shell e na hidratação · $path · E-130: datas comemorativas com o mesmo título e descrição nos dois lados · compara título e descrição por identificador, para todas as datas publicadas … |
@@ -2359,7 +2360,6 @@ _nenhum item encontrado_
 | `tests/ui/aviso-de-rascunho.test.ts` | 14 | N-139 · aviso de rascunho recuperado com data e saída · anuncia o rascunho recuperado com papel amigável e nome próprio · mostra a data no formato brasileiro e a retenção · dá uma saída explícita sem apagar o formulário … |
 | `e2e/feed-shell.mobile.spec.ts` | 13 | feed de tela cheia · mostra um item por tela, anuncia a posição e avança pelas setas · a barra inferior tem as cinco saídas e o contador da seleção · o feed não rola na horizontal no celular … |
 | `site-supabase/supabase/tests/database/kit_composition.test.sql` | 13 | item preserva o grupo do kit · item preserva o nome do kit · item preserva a quantidade de kits · item preserva unidades por kit … |
-| `src/components/account/MyKits.test.tsx` | 13 | MyKits · sem login convida a entrar e nao consulta a conta · lista vazia explica o estado e leva ao montador · mostra pecas, caixa, recado e identidade de cada kit guardado … |
 | `src/lib/customerAccount.rpc.test.ts` | 13 | RPCs da Área do Cliente · aceita somente o contrato de leitura esperado para o histórico · não mascara JSON malformado como um histórico vazio · rejeita detalhe e confirmação de ajuste com identificadores ou datas inválidas … |
 | `src/lib/search.test.ts` | 13 | busca assistida · normaliza acentos, caixa e espaços sem transportar operadores · expande sinônimos como alternativas da mesma dimensão · descarta linguagem de preço e contexto quando há um objeto pesquisável … |
 | `src/pages/CustomerQuotePage.dados.test.tsx` | 13 | Seus dados neste pedido (Área do Cliente) · mostra a seção com o pedido em aberto (%s) · esconde a seção quando o pedido está encerrado · telefone inválido mostra a frase do contrato e a página não recarrega … |

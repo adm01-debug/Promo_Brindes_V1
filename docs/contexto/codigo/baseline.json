@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "831409002922c44172cd2ed7e290334ef190e885",
+  "commit": "85dd4c5ff3643569aa9ed65d88e4b93889373ef0",
   "branch": "main",
-  "data_commit": "2026-12-18T17:16:11Z",
+  "data_commit": "2026-12-18T17:59:28Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "85dd4c5",
+    "data": "2026-12-18",
+    "assunto": "feat(conta): o kit guardado mostra a foto dos itens (Z-248) (#754)"
+   },
+   {
+    "sha": "8ff85bb",
+    "data": "2026-12-18",
+    "assunto": "docs(planos): remove as linhas velhas duplicadas do feed (Z-055 a Z-065) (#755)"
+   },
    {
     "sha": "8314090",
     "data": "2026-12-18",
@@ -121,23 +131,13 @@
     "sha": "7c24db0",
     "data": "2026-12-18",
     "assunto": "chore(whatsapp): a rota do webhook passa a usar as funções do schema (E-012) (#724)"
-   },
-   {
-    "sha": "af7ae9f",
-    "data": "2026-12-18",
-    "assunto": "fix(catálogo): visitante via \"Failed to fetch\" quando uma leitura falhava (#721)"
-   },
-   {
-    "sha": "569674d",
-    "data": "2026-12-18",
-    "assunto": "fix(contato): o teto do telefone passa a vir de um lugar só (E-166) (#723)"
    }
   ],
   "arquivos_mudados_7d": 757,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 183
+    "mudancas": 185
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "site-supabase/supabase/tests",
-    "mudancas": 90
+    "mudancas": 88
    },
    {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
@@ -161,11 +161,11 @@
    },
    {
     "pasta": "scripts/check-performance-budget.mjs",
-    "mudancas": 64
+    "mudancas": 63
    },
    {
     "pasta": "src/styles.css",
-    "mudancas": 52
+    "mudancas": 51
    },
    {
     "pasta": "public/images/og",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 46
+    "mudancas": 47
    },
    {
     "pasta": "e2e/smoke.spec.ts",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "tests/check-performance-budget.node.mjs",
-    "mudancas": 39
+    "mudancas": 38
    },
    {
     "pasta": "src/pages/QuotePage.tsx",
@@ -199,19 +199,19 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 183
+    "mudancas": 185
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
-    "mudancas": 64
+    "mudancas": 63
    },
    {
     "arquivo": "src/styles.css",
-    "mudancas": 52
+    "mudancas": 51
    },
    {
     "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 46
+    "mudancas": 47
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "tests/check-performance-budget.node.mjs",
-    "mudancas": 39
+    "mudancas": 38
    },
    {
     "arquivo": "src/pages/QuotePage.tsx",
@@ -230,12 +230,12 @@
     "mudancas": 31
    },
    {
-    "arquivo": "docs/DATABASE_DICTIONARY.md",
+    "arquivo": "src/components/QuoteDrawer.tsx",
     "mudancas": 30
    },
    {
-    "arquivo": "src/components/QuoteDrawer.tsx",
-    "mudancas": 30
+    "arquivo": "docs/DATABASE_DICTIONARY.md",
+    "mudancas": 29
    },
    {
     "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
@@ -262,20 +262,20 @@
     "mudancas": 24
    },
    {
-    "arquivo": "analise-prs/funcionalidades.csv",
-    "mudancas": 22
-   },
-   {
     "arquivo": "src/pages/KitBuilderPage.tsx",
     "mudancas": 22
    },
    {
-    "arquivo": "docs/DATABASE_SCHEMA.md",
+    "arquivo": "analise-prs/funcionalidades.csv",
     "mudancas": 21
    },
    {
     "arquivo": "src/App.tsx",
     "mudancas": 21
+   },
+   {
+    "arquivo": "docs/DATABASE_SCHEMA.md",
+    "mudancas": 20
    },
    {
     "arquivo": "docs/plano-z/04-blocos-G-H.md",
@@ -294,7 +294,7 @@
     "mudancas": 19
    },
    {
-    "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 19
    }
   ],
@@ -320,7 +320,7 @@
  "contagens": {
   "arquivos_total": 1801,
   "arquivos_codigo": 1009,
-  "linhas_codigo": 139292,
+  "linhas_codigo": 139373,
   "rotas": 64,
   "rotas_http_backend": 27,
   "vistas_por_id": 0,
@@ -1056,7 +1056,7 @@
   },
   "src/components": {
    "arquivos": 169,
-   "linhas": 17791
+   "linhas": 17872
   },
   "src/context": {
    "arquivos": 13,

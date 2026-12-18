@@ -581,7 +581,7 @@
   {
    "arquivo": "src/components/account/MyKits.test.tsx",
    "tipo": "unit",
-   "linhas": 223,
+   "linhas": 264,
    "testa": [
     "src/components/account/MyKits.tsx",
     "src/context/customerAuth.ts",
@@ -592,7 +592,7 @@
     "src/lib/kitRoutes.ts",
     "src/lib/sharedSelection.ts"
    ],
-   "casos": 12
+   "casos": 15
   },
   {
    "arquivo": "src/components/account/MyMagazines.test.tsx",
