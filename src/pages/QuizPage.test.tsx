@@ -37,9 +37,16 @@ function renderPage() {
 
 async function responderate(step: number) {
   // Clica sempre na primeira opcao da etapa, que avanca em um toque.
-  const options = screen.getAllByRole('button').filter((button) => button.hasAttribute('aria-pressed'));
+  const options = screen.getAllByRole('listitem').flatMap((item) => Array.from(item.querySelectorAll('button'))).filter((button) => button.hasAttribute('aria-pressed'));
   await userEvent.click(options[0]!);
-  expect(screen.getByRole('status')).toHaveTextContent(`${step + 1} de 6`);
+  expect(screen.getByRole('status')).toHaveTextContent(`${step + 1} de 8`);
+}
+
+/** Z-087/Z-088: a verba passa pelo botão Continuar; o alcance é opcional. */
+async function avancarVerba(step: number, alcance?: 'Por pessoa' | 'Total da ação') {
+  if (alcance) await userEvent.click(screen.getByRole('button', { name: alcance }));
+  await userEvent.click(screen.getByRole('button', { name: /Continuar/ }));
+  expect(screen.getByRole('status')).toHaveTextContent(`${step + 1} de 8`);
 }
 
 describe('quiz de campanha (Z-089/Z-090)', () => {
@@ -55,7 +62,7 @@ describe('quiz de campanha (Z-089/Z-090)', () => {
   it('mostra uma pergunta por tela com progresso e aceita pular para o catálogo', () => {
     renderPage();
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Para quem é a sua campanha?');
-    expect(screen.getByRole('status')).toHaveTextContent('1 de 6');
+    expect(screen.getByRole('status')).toHaveTextContent('1 de 8');
     expect(screen.getByRole('link', { name: /Ver o catálogo/ })).toHaveAttribute('href', '/catalogo');
     expect(screen.getByRole('button', { name: /Pular esta pergunta/ })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Voltar/ })).toBeDisabled();
@@ -80,7 +87,7 @@ describe('quiz de campanha (Z-089/Z-090)', () => {
     cartState.campaign = { source: 'feed', audience: 'colaboradores' };
     renderPage();
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('O que está acontecendo?');
-    expect(screen.getByRole('status')).toHaveTextContent('2 de 6');
+    expect(screen.getByRole('status')).toHaveTextContent('2 de 8');
     expect(screen.queryByRole('button', { name: 'Colaboradores' })).not.toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: /Voltar/ }));
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Para quem é a sua campanha?');
@@ -93,6 +100,9 @@ describe('quiz de campanha (Z-089/Z-090)', () => {
     await responderate(2);
     await responderate(3);
     await responderate(4);
+    await responderate(5);
+    expect(screen.getByRole('status')).toHaveTextContent('6 de 8');
+    await avancarVerba(6, 'Por pessoa');
     const date = screen.getByLabelText(/Data pretendida/);
     await userEvent.type(date, '2027-03-10');
     await userEvent.click(screen.getByRole('button', { name: /Continuar/ }));
@@ -111,16 +121,20 @@ describe('quiz de campanha (Z-089/Z-090)', () => {
     await waitFor(() => expect(loadQuoteDraft().briefing.eventDate).toBe('2027-03-10'));
     // Z-091: o nome dado no quiz vira o nome da acao no briefing do pedido.
     expect(loadQuoteDraft().briefing.actionName).toBe('Kickoff 2027');
+    // Z-087: a verba e o alcance escolhidos no quiz chegam ao pedido.
+    expect(loadQuoteDraft().briefing.budgetRange).toBe('ate-25');
+    expect(loadQuoteDraft().briefing.budgetScope).toBe('por-pessoa');
     expect(trackMock).toHaveBeenCalledWith('quiz_finish', expect.anything());
   });
 
   it('pular todas as perguntas entrega o resultado neutro e nao grava campanha', async () => {
     renderPage();
     // C12: "ainda não sei" em tudo — cada etapa é pulada, nenhuma é respondida.
-    for (const step of [1, 2, 3, 4]) {
+    for (const step of [1, 2, 3, 4, 5]) {
       await userEvent.click(screen.getByRole('button', { name: /Pular esta pergunta/ }));
-      expect(screen.getByRole('status')).toHaveTextContent(`${step + 1} de 6`);
+      expect(screen.getByRole('status')).toHaveTextContent(`${step + 1} de 8`);
     }
+    await userEvent.click(screen.getByRole('button', { name: 'Pular' }));
     await userEvent.click(screen.getByRole('button', { name: /Sem data/ }));
     await userEvent.click(screen.getByRole('button', { name: /Ver o resultado/ }));
     const card = document.querySelector('.quiz-result__card') as HTMLElement;
@@ -145,10 +159,11 @@ describe('quiz de campanha (Z-089/Z-090)', () => {
     const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => undefined);
 
     renderPage();
-    for (const step of [1, 2, 3, 4]) {
+    for (const step of [1, 2, 3, 4, 5]) {
       await userEvent.click(screen.getByRole('button', { name: /Pular esta pergunta/ }));
-      expect(screen.getByRole('status')).toHaveTextContent(`${step + 1} de 6`);
+      expect(screen.getByRole('status')).toHaveTextContent(`${step + 1} de 8`);
     }
+    await userEvent.click(screen.getByRole('button', { name: 'Pular' }));
     await userEvent.click(screen.getByRole('button', { name: /Sem data/ }));
     await userEvent.click(screen.getByRole('button', { name: /Ver o resultado/ }));
 
@@ -166,10 +181,11 @@ describe('quiz de campanha (Z-089/Z-090)', () => {
     const open = vi.spyOn(window, 'open').mockImplementation(() => null);
 
     renderPage();
-    for (const step of [1, 2, 3, 4]) {
+    for (const step of [1, 2, 3, 4, 5]) {
       await userEvent.click(screen.getByRole('button', { name: /Pular esta pergunta/ }));
-      expect(screen.getByRole('status')).toHaveTextContent(`${step + 1} de 6`);
+      expect(screen.getByRole('status')).toHaveTextContent(`${step + 1} de 8`);
     }
+    await userEvent.click(screen.getByRole('button', { name: 'Pular' }));
     await userEvent.click(screen.getByRole('button', { name: /Sem data/ }));
     await userEvent.click(screen.getByRole('button', { name: /Ver o resultado/ }));
 
