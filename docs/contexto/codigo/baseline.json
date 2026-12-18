@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "dce032b01a181d4a8ab2bcbed2600df01455fea2",
+  "commit": "d959baed3b34d5fff41e1b1212e903e74d7e11d8",
   "branch": "main",
-  "data_commit": "2026-12-18T14:06:10Z",
+  "data_commit": "2026-12-18T14:55:35Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "d959bae",
+    "data": "2026-12-18",
+    "assunto": "test(e2e): axe na aprovacao, no contato e nas datas comemorativas (Z-231) (#748)"
+   },
    {
     "sha": "dce032b",
     "data": "2026-12-18",
@@ -126,18 +131,13 @@
     "sha": "cba5430",
     "data": "2026-12-17",
     "assunto": "fix(db): fecha as concessoes do Security Advisor com decisao por funcao (#703) (#711)"
-   },
-   {
-    "sha": "d7b6782",
-    "data": "2026-12-17",
-    "assunto": "fix: typecheck de api quebrava o release por BufferSource (#710)"
    }
   ],
   "arquivos_mudados_7d": 745,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 177
+    "mudancas": 178
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 41
+    "mudancas": 42
    },
    {
     "pasta": "tests/check-performance-budget.node.mjs",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 177
+    "mudancas": 178
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 41
+    "mudancas": 42
    },
    {
     "arquivo": "tests/check-performance-budget.node.mjs",
@@ -320,7 +320,7 @@
  "contagens": {
   "arquivos_total": 1787,
   "arquivos_codigo": 997,
-  "linhas_codigo": 137736,
+  "linhas_codigo": 137762,
   "rotas": 64,
   "rotas_http_backend": 27,
   "vistas_por_id": 0,
@@ -616,7 +616,7 @@
   },
   "e2e/rotas-novas-a11y.spec.ts": {
    "arquivos": 1,
-   "linhas": 84
+   "linhas": 110
   },
   "e2e/sem-mensagem-tecnica.spec.ts": {
    "arquivos": 1,

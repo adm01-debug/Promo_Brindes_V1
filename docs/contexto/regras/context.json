@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "dce032b01a181d4a8ab2bcbed2600df01455fea2",
+  "sha": "d959baed3b34d5fff41e1b1212e903e74d7e11d8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-18 14:06 UTC",
+  "generated_at": "2026-12-18 15:11 UTC",
   "files_total": 1599,
   "code_files": 1178,
-  "code_lines": 168071,
+  "code_lines": 168097,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "368ab5d7e5ecdddd",
+ "facts_hash": "a73af2885099dcbc",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -13152,7 +13152,7 @@
   {
    "module": "e2e",
    "files": 51,
-   "lines": 7752,
+   "lines": 7778,
    "tables": [],
    "exports": [
     "analytics.ts: CapturedAnalyticsEvent, captureAnalytics, readAnalytics, containsInOrder, expectFunnelSequence",
@@ -25116,6 +25116,18 @@
    {
     "file": "e2e/rotas-novas-a11y.spec.ts",
     "name": "a revista com link desconhecido nao tem violacao seria"
+   },
+   {
+    "file": "e2e/rotas-novas-a11y.spec.ts",
+    "name": "a tela de aprovacao pronta nao tem violacao seria"
+   },
+   {
+    "file": "e2e/rotas-novas-a11y.spec.ts",
+    "name": "a pagina de contato nao tem violacao seria"
+   },
+   {
+    "file": "e2e/rotas-novas-a11y.spec.ts",
+    "name": "as datas comemorativas nao tem violacao seria"
    },
    {
     "file": "e2e/rotas-novas-a11y.spec.ts",
@@ -58595,7 +58607,7 @@
   },
   "e2e/rotas-novas-a11y.spec.ts": {
    "path": "e2e/rotas-novas-a11y.spec.ts",
-   "lines": 84,
+   "lines": 110,
    "is_test": true,
    "tests": [
     "acessibilidade das rotas novas (Z-295)",
@@ -58604,6 +58616,9 @@
     "a tela de QR expirado do presente nao tem violacao seria",
     "o catalogo com a bandeja de comparacao aberta nao tem violacao seria",
     "a revista com link desconhecido nao tem violacao seria",
+    "a tela de aprovacao pronta nao tem violacao seria",
+    "a pagina de contato nao tem violacao seria",
+    "as datas comemorativas nao tem violacao seria",
     "o duelo abre com par na URL e nao tem violacao seria"
    ]
   },
@@ -80733,10 +80748,22 @@
   }
  },
  "git": {
-  "sha": "dce032b01a181d4a8ab2bcbed2600df01455fea2",
+  "sha": "d959baed3b34d5fff41e1b1212e903e74d7e11d8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "d959bae",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "test(e2e): axe na aprovacao, no contato e nas datas comemorativas (Z-231) (#748)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/execucao/PLANO_Z_PROGRESSO.md",
+     "docs/plano-z/04-blocos-G-H.md",
+     "e2e/rotas-novas-a11y.spec.ts"
+    ]
+   },
    {
     "sha": "dce032b",
     "date": "2026-12-18",
@@ -81461,35 +81488,6 @@
      "vercel.json",
      "vite.config.ts"
     ]
-   },
-   {
-    "sha": "5d36d26",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "feat(campanha): marca da conta no link, no cartão social e no resultado do quiz (#707)",
-    "files": [
-     "api/_lib/schemas/pages.ts",
-     "api/og-card.ts",
-     "api/site-page.ts",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/execucao/PLANO_Z_PROGRESSO.md",
-     "scripts/analytics-contract-baseline.json",
-     "scripts/check-performance-budget.mjs",
-     "shared/campaignCard.test.ts",
-     "shared/campaignCard.ts",
-     "shared/campaignToken.ts",
-     "shared/socialImages.ts",
-     "shared/socialMeta.ts",
-     "src/components/quiz/ShareResult.test.tsx",
-     "src/components/quiz/ShareResult.tsx",
-     "src/pages/CampaignResultPage.tsx",
-     "src/pages/QuizPage.tsx",
-     "src/pages/campaign.css",
-     "src/pages/quiz.css",
-     "tests/api/og-card.test.ts",
-     "tests/api/site-page.test.ts",
-     "vercel.json"
-    ]
    }
   ],
   "hot_files": [
@@ -81502,11 +81500,15 @@
     12
    ],
    [
-    "scripts/check-performance-budget.mjs",
-    5
+    "docs/plano-z/04-blocos-G-H.md",
+    4
    ],
    [
     "docs/plano-z/05-blocos-I-J-K-L.md",
+    4
+   ],
+   [
+    "scripts/check-performance-budget.mjs",
     4
    ],
    [
@@ -81526,22 +81528,6 @@
     4
    ],
    [
-    "api/site-page.ts",
-    4
-   ],
-   [
-    "vercel.json",
-    4
-   ],
-   [
-    "src/components/quiz/ShareResult.test.tsx",
-    3
-   ],
-   [
-    "src/components/quiz/ShareResult.tsx",
-    3
-   ],
-   [
     "src/pages/ApprovalPage.tsx",
     3
    ],
@@ -81550,19 +81536,7 @@
     3
    ],
    [
-    "src/pages/QuizPage.tsx",
-    3
-   ],
-   [
-    "docs/plano-z/04-blocos-G-H.md",
-    3
-   ],
-   [
     "shared/approvalToken.ts",
-    3
-   ],
-   [
-    "shared/campaignToken.ts",
     3
    ],
    [
@@ -81570,7 +81544,31 @@
     3
    ],
    [
+    "api/site-page.ts",
+    3
+   ],
+   [
     "docs/AUTOMACAO_LOCAL.md",
+    3
+   ],
+   [
+    "package.json",
+    3
+   ],
+   [
+    "scripts/automation.config.json",
+    3
+   ],
+   [
+    "src/pages/kit-builder.css",
+    3
+   ],
+   [
+    "tests/ui/marcacao-sem-estilo.test.ts",
+    3
+   ],
+   [
+    "vercel.json",
     3
    ]
   ]

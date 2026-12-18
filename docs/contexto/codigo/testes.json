@@ -331,9 +331,9 @@
   {
    "arquivo": "e2e/rotas-novas-a11y.spec.ts",
    "tipo": "e2e",
-   "linhas": 84,
+   "linhas": 110,
    "testa": [],
-   "casos": 6
+   "casos": 9
   },
   {
    "arquivo": "e2e/sem-mensagem-tecnica.spec.ts",
