@@ -237,8 +237,12 @@ const BUDGET_LIMITS = {
   // sobre a medicao ruim, o mesmo criterio de todas as recalibracoes acima.
   // Mesma recalibracao: Brotli medido em 461,0 KiB nesta branch (426,8 na
   // main pura); 465/469 mantem ~4 e ~8 KiB de folga.
-  javascriptBrotli: 465,
-  javascriptBrotliWorstCase: 469,
+  // Recalibrado em 18/12/2026 de 465/469 para 468/472 KiB de Brotli: a main
+  // nova (Z-284/Z-299 da #716) e a Z-177/Z-178/Z-179 do kit por frase somaram
+  // codigo no bundle; medido nesta branch 465,2 KiB no perfil normal. Mantem
+  // ~2,8 e ~6,8 KiB de folga, o mesmo criterio das recalibracoes acima.
+  javascriptBrotli: 468,
+  javascriptBrotliWorstCase: 472,
   // Recalibrado em 14/12/2026 de 360/364 para 366/370 KiB na entrada: a Z-243
   // (marca da conta na revista) somou o contexto da marca em src/context, que
   // vive no bundle de entrada porque a gaveta de orcamento o consulta. O
