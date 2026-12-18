@@ -17,7 +17,7 @@ import { BrandKitProvider } from './context/BrandKitContext';
 import { LocalStateImport } from './components/account/LocalStateImport';
 import { redactAnalyticsUrl, redactSpeedInsightsUrl } from './lib/analytics';
 import { markSessionActivity, trackSessionStartOnce } from './lib/session';
-import { trackShareLandingOnce } from './lib/shareLanding';
+import { rememberShareOrigin, trackShareLandingOnce } from './lib/shareLanding';
 import { browserScrollRestorationAdapter, loadScrollPositions, restoreScrollPosition, saveScrollPositions } from './lib/scrollRestoration';
 
 // Etapa 1 do plano de 20260917: HomePage era a única rota carregada de forma
@@ -178,10 +178,12 @@ function SessionStartTracker() {
 // Z-072: quem chega por link compartilhado conta a origem uma vez por sessão;
 // o painel de UTM do Vercel s? existe no plano add-on.
 function ShareLandingTracker() {
-  const { search } = useLocation();
+  const { search, pathname } = useLocation();
   useEffect(() => {
+    // Z-224: a origem e o caminho do link ficam guardados para a nota do briefing.
+    rememberShareOrigin(search, pathname);
     trackShareLandingOnce(search);
-  }, [search]);
+  }, [search, pathname]);
   return null;
 }
 

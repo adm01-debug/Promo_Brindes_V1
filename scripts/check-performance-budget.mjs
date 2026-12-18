@@ -289,10 +289,19 @@ const BUDGET_LIMITS = {
   // de producao, o mesmo numero do runner da CI, e 1615,5 KiB no pior caso com
   // as cinco flags do playwright. 1603/1618 mantem ~2,2 e ~2,5 KiB de folga, o
   // criterio das recalibracoes acima; Brotli segue dentro de 474/478.
-  javascriptRaw: 1603,
-  javascriptRawWorstCase: 1618,
-  javascriptBrotli: 474,
-  javascriptBrotliWorstCase: 478,
+  // Recalibrado em 18/12/2026 de 1603/1618 e 474/478 para 1611/1626 e
+  // 478/482 KiB de JS: a Z-224 (briefing na nota do orcamento) somou
+  // `src/lib/leadNotes.ts`, `src/lib/similarBriefing.ts` e `src/lib/quizResult.ts`
+  // na QuotePage e `rememberShareOrigin` em `shareLanding.ts`, que vive no
+  // bundle de entrada. Medido aqui nos dois perfis: producao JS 1607,5 raw /
+  // 475,9 Brotli e entrada 609,1 raw / 151,6 Brotli; pior caso (flags do
+  // playwright) JS 1622,2 / 479,8 e entrada 613,0 / 152,6. 1611/1626 e
+  // 478/482 mantem ~3,5/~3,8 KiB raw e ~2,1/~2,2 KiB Brotli de folga, o
+  // criterio das recalibracoes acima.
+  javascriptRaw: 1611,
+  javascriptRawWorstCase: 1626,
+  javascriptBrotli: 478,
+  javascriptBrotliWorstCase: 482,
   // Recalibrado em 14/12/2026 de 360/364 para 366/370 KiB na entrada: a Z-243
   // (marca da conta na revista) somou o contexto da marca em src/context, que
   // vive no bundle de entrada porque a gaveta de orcamento o consulta. O
@@ -321,8 +330,11 @@ const BUDGET_LIMITS = {
   // medido aqui em 604,9 KiB raw, contra 377,1 KiB da main pura no mesmo dia
   // (o chunk de entrada passou de 384,7 para 619,5 kB). 612 mantem ~7 KiB de
   // folga e o pior caso segue 1 KiB acima, como nas recalibracoes anteriores.
-  entryRaw: 612,
-  entryRawWorstCase: 613,
+  // Recalibrado em 18/12/2026 de 612/613 para 616/617 KiB na entrada raw pela
+  // mesma Z-224 (`rememberShareOrigin` no `ShareLandingTracker` do App.tsx):
+  // medido 609,1 produzido e 613,0 no pior caso, ~7 e ~4 KiB de folga.
+  entryRaw: 616,
+  entryRawWorstCase: 617,
   // Brotli da entrada medido em 150,7 KiB nesta branch (104,1 na main pura);
   // 158 mantem ~7 KiB de folga.
   entryBrotli: 158,

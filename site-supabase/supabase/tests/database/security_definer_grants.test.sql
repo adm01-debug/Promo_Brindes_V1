@@ -9,7 +9,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
 
-select plan(19);
+select plan(41);
 
 -- === 1. anon nao alcanca nenhuma porta =========================================
 
@@ -52,6 +52,58 @@ select ok(pg_catalog.has_function_privilege('authenticated', 'public.matches_my_
   'authenticated continua validando o proprio upload');
 select ok(pg_catalog.has_function_privilege('authenticated', 'public.can_delete_my_unverified_briefing_asset_path(text)', 'execute'),
   'authenticated continua validando a exclusao do proprio asset');
+
+-- === 3b. Kits, mockups e momentos da conta (issue #726) =========================
+-- As onze RPCs da conta que o Advisor passou a apontar em 18/12/2026 nascem com
+-- `security definer`, filtram por auth.uid() no corpo e so concedem a
+-- authenticated (revoke all + grant execute na propria migration). A concessao
+-- fica — revogar quebraria Meus kits, Mockups e Momentos — e o teste fixa os
+-- dois lados: anon nao alcanca nenhuma e authenticated alcanca todas.
+
+select ok(not pg_catalog.has_function_privilege('anon', 'public.list_my_kits(boolean)', 'execute'),
+  'anon nao lista kits');
+select ok(not pg_catalog.has_function_privilege('anon', 'public.save_my_kit(text,jsonb,jsonb,text,text)', 'execute'),
+  'anon nao grava kit');
+select ok(not pg_catalog.has_function_privilege('anon', 'public.duplicate_my_kit(uuid)', 'execute'),
+  'anon nao duplica kit');
+select ok(not pg_catalog.has_function_privilege('anon', 'public.set_my_kit_archived(uuid,boolean)', 'execute'),
+  'anon nao arquiva kit');
+select ok(not pg_catalog.has_function_privilege('anon', 'public.delete_my_kit(uuid)', 'execute'),
+  'anon nao apaga kit');
+select ok(not pg_catalog.has_function_privilege('anon', 'public.list_my_mockups()', 'execute'),
+  'anon nao lista mockups');
+select ok(not pg_catalog.has_function_privilege('anon', 'public.save_my_mockup(text,jsonb,uuid,uuid,uuid)', 'execute'),
+  'anon nao grava mockup');
+select ok(not pg_catalog.has_function_privilege('anon', 'public.delete_my_mockup(uuid)', 'execute'),
+  'anon nao apaga mockup');
+select ok(not pg_catalog.has_function_privilege('anon', 'public.list_my_moments()', 'execute'),
+  'anon nao lista momentos');
+select ok(not pg_catalog.has_function_privilege('anon', 'public.save_my_moment(text,date,timestamptz,text)', 'execute'),
+  'anon nao grava momento');
+select ok(not pg_catalog.has_function_privilege('anon', 'public.delete_my_moment(uuid)', 'execute'),
+  'anon nao apaga momento');
+select ok(pg_catalog.has_function_privilege('authenticated', 'public.list_my_kits(boolean)', 'execute'),
+  'cliente alcanca lista kits (auth.uid() decide)');
+select ok(pg_catalog.has_function_privilege('authenticated', 'public.save_my_kit(text,jsonb,jsonb,text,text)', 'execute'),
+  'cliente alcanca grava kit (auth.uid() decide)');
+select ok(pg_catalog.has_function_privilege('authenticated', 'public.duplicate_my_kit(uuid)', 'execute'),
+  'cliente alcanca duplica kit (auth.uid() decide)');
+select ok(pg_catalog.has_function_privilege('authenticated', 'public.set_my_kit_archived(uuid,boolean)', 'execute'),
+  'cliente alcanca arquiva kit (auth.uid() decide)');
+select ok(pg_catalog.has_function_privilege('authenticated', 'public.delete_my_kit(uuid)', 'execute'),
+  'cliente alcanca apaga kit (auth.uid() decide)');
+select ok(pg_catalog.has_function_privilege('authenticated', 'public.list_my_mockups()', 'execute'),
+  'cliente alcanca lista mockups (auth.uid() decide)');
+select ok(pg_catalog.has_function_privilege('authenticated', 'public.save_my_mockup(text,jsonb,uuid,uuid,uuid)', 'execute'),
+  'cliente alcanca grava mockup (auth.uid() decide)');
+select ok(pg_catalog.has_function_privilege('authenticated', 'public.delete_my_mockup(uuid)', 'execute'),
+  'cliente alcanca apaga mockup (auth.uid() decide)');
+select ok(pg_catalog.has_function_privilege('authenticated', 'public.list_my_moments()', 'execute'),
+  'cliente alcanca lista momentos (auth.uid() decide)');
+select ok(pg_catalog.has_function_privilege('authenticated', 'public.save_my_moment(text,date,timestamptz,text)', 'execute'),
+  'cliente alcanca grava momento (auth.uid() decide)');
+select ok(pg_catalog.has_function_privilege('authenticated', 'public.delete_my_moment(uuid)', 'execute'),
+  'cliente alcanca apaga momento (auth.uid() decide)');
 
 -- === 4. service_role continua sendo a via de servidor ==========================
 

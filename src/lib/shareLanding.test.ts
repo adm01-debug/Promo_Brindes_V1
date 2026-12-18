@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { forgetShareLanding, shareOriginFromSearch, trackShareLandingOnce, withShareOrigin } from './shareLanding';
+import { forgetShareLanding, rememberedShareLanding, rememberShareOrigin, shareOriginFromSearch, trackShareLandingOnce, withShareOrigin } from './shareLanding';
 
 type Reported = { name: string; properties: Record<string, unknown> };
 
@@ -49,5 +49,35 @@ describe('shareLanding (Z-072)', () => {
     const events = capture();
     expect(trackShareLandingOnce('?utm_source=x')).toBe(false);
     expect(events).toEqual([]);
+  });
+});
+
+describe('shareLanding (Z-224)', () => {
+  beforeEach(() => {
+    forgetShareLanding();
+    window.sessionStorage.clear();
+  });
+
+  it('guarda origem e caminho do link que abriu a sessao', () => {
+    expect(rememberShareOrigin('?o=revista', '/revista/abc123')).toEqual({ origin: 'revista', path: '/revista/abc123' });
+    expect(rememberedShareLanding()).toEqual({ origin: 'revista', path: '/revista/abc123' });
+  });
+
+  it('mantem a primeira origem da sessao e descarta caminho suspeito', () => {
+    rememberShareOrigin('?o=quiz', '/quiz');
+    expect(rememberShareOrigin('?o=feed', '/feed')).toEqual({ origin: 'feed', path: '/feed' });
+    expect(rememberedShareLanding()).toEqual({ origin: 'quiz', path: '/quiz' });
+    window.sessionStorage.clear();
+    expect(rememberShareOrigin('?o=quiz', '//evil.example')).toEqual({ origin: 'quiz', path: '' });
+    expect(rememberedShareLanding()).toEqual({ origin: 'quiz', path: '' });
+  });
+
+  it('sem origem no link nao guarda nada e le lixo como ausencia', () => {
+    expect(rememberShareOrigin('?utm_source=x', '/quiz')).toBeNull();
+    expect(rememberedShareLanding()).toBeNull();
+    window.sessionStorage.setItem('promo-brindes:share-landing-origin:v1', '{"origin":"forjado","path":"/x"}');
+    expect(rememberedShareLanding()).toBeNull();
+    window.sessionStorage.setItem('promo-brindes:share-landing-origin:v1', '{quebrado');
+    expect(rememberedShareLanding()).toBeNull();
   });
 });

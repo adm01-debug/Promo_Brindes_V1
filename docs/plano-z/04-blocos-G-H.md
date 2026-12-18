@@ -265,12 +265,12 @@ Toca: `docs/atendimento/ROTEIRO_BRIEFING_COM_CONTEXTO.md` · Depende: Z-219 · G
 
 ### Z-224 · Campos novos no briefing e no Promo Champions
 Toca: `api/quote-requests.ts`, `api/_lib/contracts.ts`, `quoteBriefing.ts` · Depende: Z-091 · Gate: C (ou B se precisar de coluna)
-- [ ] Estilo, ideia, resultado do quiz, nome da campanha entram em `contact.notes` (texto livre já aceito por `api/_lib/contracts.ts`, máximo 800 caracteres) num formato compacto com ordem de prioridade (nome da campanha, público, verba, prazo, ideia, estilo) e corte com reticências; `campaign.source` continua `finder`/`commemorative_date` (enum do contrato) até haver decisão de ampliar o contrato; teste de contrato
-- [ ] Pedido ao dono do Promo Champions para exibir o bloco ao vendedor (`docs/decisoes/`)
-- [ ] Aviso "você enviou um briefing parecido há N minutos", sem bloquear (H08)
-- [ ] Link da seleção/revista entra no `contact.notes` para o vendedor abrir (H11)
-- [ ] `contact.notes` começa com "veio de: <quiz | swipe | ideia IA | feed | revista | presente>" (mesmo enum de `share_landing`) (W10)
-- [ ] Campo "como prefere a resposta": WhatsApp (padrão) / e-mail / pode ligar; vai em `contact.notes` como "responder por: <opção>"; o roteiro do vendedor (Z-223) obedece — ligar sem pedido é proibido (G20)
+- [x] Estilo, ideia, resultado do quiz, nome da campanha entram em `contact.notes` (texto livre já aceito por `api/_lib/contracts.ts`, máximo 800 caracteres) num formato compacto com ordem de prioridade (nome da campanha, público, verba, prazo, ideia, estilo) e corte com reticências; `campaign.source` continua `finder`/`commemorative_date` (enum do contrato) até haver decisão de ampliar o contrato; teste de contrato
+- [x] Pedido ao dono do Promo Champions para exibir o bloco ao vendedor (`docs/decisoes/`)
+- [x] Aviso "você enviou um briefing parecido há N minutos", sem bloquear (H08)
+- [x] Link da seleção/revista entra no `contact.notes` para o vendedor abrir (H11)
+- [x] `contact.notes` começa com "veio de: <quiz | swipe | ideia IA | feed | revista | presente>" (mesmo enum de `share_landing`) (W10)
+- [x] Campo "como prefere a resposta": WhatsApp (padrão) / e-mail / pode ligar; vai em `contact.notes` como "responder por: <opção>"; o roteiro do vendedor (Z-223) obedece — ligar sem pedido é proibido (G20)
 
 ### Z-225 · Calendário de momentos da relação (CA030)
 Origem: `CommemorativeDatesPage.tsx`, `commemorativeDates.ts`, `customer_occasion_favorites` · Toca: `CommemorativeDatesPage.tsx`, `src/lib/relationshipMoments.ts` · Depende: Z-049 · Gate: C, T
