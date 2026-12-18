@@ -209,7 +209,7 @@ Toca: `campaignPresets.ts` (`BUDGET_BANDS`), `campaignBrief.ts` · Depende: Z-08
 
 ### Z-088 · Sétima pergunta: prazo pretendido
 Toca: idem; `quoteCalendar.ts` · Depende: Z-087 · Gate: C
-- [ ] Reaproveita `eventDate` e data de recebimento de `quoteBriefing.ts`; data ou "sem data"; alerta de prazo curto só depois do número, conforme D13 (sem D13, sem alerta)
+- [x] Reaproveita `eventDate` e data de recebimento de `quoteBriefing.ts`; data ou "sem data"; alerta de prazo curto só depois do número, conforme D13 (sem D13, sem alerta) — etapa 7 do quiz (`src/pages/QuizPage.tsx:74`): a data vira `eventDate` + `deadlineFlexibility: 'data-fixa'` em `finish()` (`src/pages/QuizPage.tsx:216`) e "Sem data" (`src/pages/QuizPage.tsx:445`) segue sem gravar nada; o alerta continua deliberadamente fora (D13 respondida pela ZD-11: nada genérico). Evidência: caso "termina no resultado imprimivel..." em `src/pages/QuizPage.test.tsx` grava e lê a data; `e2e/quiz.mobile.spec.ts` -> 4 passed
 
 ### Z-089 · `QuizPage` mobile, uma pergunta por tela
 Origem: `CampaignFinder.tsx` (lógica), mockup Z-037 · Toca: `src/pages/QuizPage.tsx` (rota `/quiz`), `src/components/quiz/*` · Depende: Z-086..Z-088, Z-049 · Gate: C
