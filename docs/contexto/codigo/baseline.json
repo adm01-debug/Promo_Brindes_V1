@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7c24db06d8556f3254aacbb7cf88bf214114d793",
+  "commit": "60d4e709eba764a0150c252a82165ab6cbcbd0da",
   "branch": "main",
-  "data_commit": "2026-12-18T07:15:27Z",
+  "data_commit": "2026-12-18T07:49:29Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "60d4e70",
+    "data": "2026-12-18",
+    "assunto": "chore(estilo): remover as cinco regras de estilo sem elemento e travar a volta delas (#725)"
+   },
    {
     "sha": "7c24db0",
     "data": "2026-12-18",
@@ -126,18 +131,13 @@
     "sha": "b2fd16e",
     "data": "2026-12-15",
     "assunto": "chore(plano-z): marcar Z-171, Z-172 e Z-173 como entregues (#697)"
-   },
-   {
-    "sha": "f9b353f",
-    "data": "2026-12-15",
-    "assunto": "docs(plano-z): marca Z-290 como entregue e registra que VITE_MAGAZINE e no-op (#695)"
    }
   ],
-  "arquivos_mudados_7d": 754,
+  "arquivos_mudados_7d": 755,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 167
+    "mudancas": 168
    },
    {
     "pasta": "src/components/feed",
@@ -156,11 +156,11 @@
     "mudancas": 58
    },
    {
-    "pasta": "public/images/og",
-    "mudancas": 48
+    "pasta": "src/styles.css",
+    "mudancas": 49
    },
    {
-    "pasta": "src/styles.css",
+    "pasta": "public/images/og",
     "mudancas": 48
    },
    {
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 167
+    "mudancas": 168
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "src/styles.css",
-    "mudancas": 49
+    "mudancas": 50
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 321
+    "commits": 322
    },
    {
     "autor": "Claude",
@@ -318,9 +318,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1741,
-  "arquivos_codigo": 958,
-  "linhas_codigo": 133910,
+  "arquivos_total": 1742,
+  "arquivos_codigo": 959,
+  "linhas_codigo": 133990,
   "rotas": 62,
   "rotas_http_backend": 26,
   "vistas_por_id": 0,
@@ -332,7 +332,7 @@
   "tabelas": 34,
   "migrations": 112,
   "cron_jobs": 0,
-  "testes": 544,
+  "testes": 545,
   "workflows": 22,
   "scripts": 56,
   "docs_md": 233
@@ -1179,8 +1179,8 @@
    "linhas": 65
   },
   "tests/ui": {
-   "arquivos": 44,
-   "linhas": 2287
+   "arquivos": 45,
+   "linhas": 2367
   },
   "tests/validate-agent-instructions.node.mjs": {
    "arquivos": 1,

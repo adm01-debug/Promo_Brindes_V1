@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 544,
+ "total": 545,
  "por_tipo": {
   "contrato": 12,
   "e2e": 50,
   "pytest": 4,
-  "unit": 419
+  "unit": 420
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "tests/",
-   "arquivos": 162
+   "arquivos": 163
   },
   {
    "padrao": "e2e/",
@@ -4169,6 +4169,13 @@
    "arquivo": "tests/ui/contato-no-celular.test.ts",
    "tipo": "unit",
    "linhas": 25,
+   "testa": [],
+   "casos": 2
+  },
+  {
+   "arquivo": "tests/ui/css-sem-alvo.test.ts",
+   "tipo": "unit",
+   "linhas": 80,
    "testa": [],
    "casos": 2
   },
