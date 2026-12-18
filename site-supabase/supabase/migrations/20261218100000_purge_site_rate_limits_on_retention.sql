@@ -14,6 +14,17 @@
 --      identificador derivado do visitante, guardado por prazo indeterminado,
 --      enquanto todo o resto de dado derivado de visitante tem prazo e limpeza.
 --
+-- Achado que fica registrado e NAO e corrigido aqui, porque mexer em indice e
+-- decisao do dono: o lote criou tambem `site_rate_limits_window_idx`
+-- (`window_start` where `used > 0`), que nenhuma consulta usa. Ele e a digital da
+-- limpeza que nunca foi escrita — e nao serve para esta: o predicado parcial
+-- `used > 0` deixa de fora a linha com `used = 0`, que o proprio default da coluna
+-- permite (`used integer not null default 0`, com check `used >= 0`). Usar o
+-- indice exigiria repetir `used > 0` no delete, e ai a linha zerada nunca sairia.
+-- Por isso o delete abaixo varre por `updated_at`, igual ao irmao
+-- `rate_limit_buckets` (que tem indice casado: `rate_limit_buckets_updated_at_idx`).
+-- Decisao pendente do dono: apagar o indice ou refaze-lo sem o predicado parcial.
+--
 -- Esta migration e aditiva: acrescenta um delete e um contador a funcao da
 -- limpeza noturna (copiada do corpo aplicado, sem remover nada) e corrige o
 -- comentario da tabela, que afirmava "sem dados pessoais" e "chave =
