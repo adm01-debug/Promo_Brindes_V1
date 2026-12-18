@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0cf960b3d6` · branch `main` · 2026-12-18 13:11 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b35a320a53` · branch `main` · 2026-12-18 13:14 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2244,7 +2244,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (5497 testes em 546 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5498 testes em 546 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|

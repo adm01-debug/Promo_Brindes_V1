@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "0cf960b3d65cfeb98408225c037874e7aa509949",
+  "sha": "b35a320a534ff49563c12cbae848979d7a9626ee",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-18 13:11 UTC",
+  "generated_at": "2026-12-18 13:14 UTC",
   "files_total": 1596,
   "code_files": 1175,
-  "code_lines": 167538,
+  "code_lines": 167615,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "668dfad3a2a0aa8c",
+ "facts_hash": "4aaa7db0656d3bcc",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -11886,7 +11886,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 41
+    "deps_count": 42
    },
    {
     "path": "/estudio",
@@ -13152,7 +13152,7 @@
   {
    "module": "e2e",
    "files": 51,
-   "lines": 7697,
+   "lines": 7728,
    "tables": [],
    "exports": [
     "analytics.ts: CapturedAnalyticsEvent, captureAnalytics, readAnalytics, containsInOrder, expectFunnelSequence",
@@ -13994,7 +13994,7 @@
   {
    "module": "src/pages",
    "files": 74,
-   "lines": 14330,
+   "lines": 14376,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -25455,6 +25455,10 @@
    {
     "file": "e2e/swipe.mobile.spec.ts",
     "name": "a selecao vira link assinado para o time"
+   },
+   {
+    "file": "e2e/swipe.mobile.spec.ts",
+    "name": "o resultado do swipe gera o cartao de story para baixar"
    },
    {
     "file": "e2e/viewports.spec.ts",
@@ -58673,12 +58677,13 @@
   },
   "e2e/swipe.mobile.spec.ts": {
    "path": "e2e/swipe.mobile.spec.ts",
-   "lines": 66,
+   "lines": 97,
    "is_test": true,
    "tests": [
     "escolha no olho",
     "oito cartas por botao levam ao resultado com a selecao pronta",
-    "a selecao vira link assinado para o time"
+    "a selecao vira link assinado para o time",
+    "o resultado do swipe gera o cartao de story para baixar"
    ]
   },
   "e2e/viewports.spec.ts": {
@@ -76787,7 +76792,7 @@
   },
   "src/pages/SwipePage.tsx": {
    "path": "src/pages/SwipePage.tsx",
-   "lines": 588,
+   "lines": 634,
    "exports": [
     "const SWIPE_STYLE_AFTER",
     "function SwipePage"
@@ -80593,10 +80598,23 @@
   }
  },
  "git": {
-  "sha": "0cf960b3d65cfeb98408225c037874e7aa509949",
+  "sha": "b35a320a534ff49563c12cbae848979d7a9626ee",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "b35a320",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "feat(z-094): o resultado do swipe também sai como cartão de story (#744)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/execucao/PLANO_Z_PROGRESSO.md",
+     "docs/plano-z/02-blocos-C-D.md",
+     "e2e/swipe.mobile.spec.ts",
+     "src/pages/SwipePage.tsx"
+    ]
+   },
    {
     "sha": "0cf960b",
     "date": "2026-12-18",
@@ -81305,19 +81323,6 @@
     "files": [
      "docs/audits/orfaos-src-20261217/00-inventario.md"
     ]
-   },
-   {
-    "sha": "a9f5f9b",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix: selecao compartilhada aceita o mesmo id de produto que o briefing (#701)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "src/lib/customerSelections.ts",
-     "src/lib/quoteItems.ts",
-     "src/lib/sharedSelection.test.ts",
-     "src/lib/sharedSelection.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -81327,7 +81332,7 @@
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
-    9
+    10
    ],
    [
     "src/pages/QuotePage.tsx",

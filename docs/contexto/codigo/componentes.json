@@ -1965,7 +1965,7 @@
     "SwipePage"
    ],
    "export_default": "SwipePage",
-   "linhas": 588,
+   "linhas": 634,
    "dominio": "pages",
    "hooks_locais": [
     "useAllCategories",

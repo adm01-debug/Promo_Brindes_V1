@@ -380,9 +380,9 @@
   {
    "arquivo": "e2e/swipe.mobile.spec.ts",
    "tipo": "e2e",
-   "linhas": 66,
+   "linhas": 97,
    "testa": [],
-   "casos": 4
+   "casos": 6
   },
   {
    "arquivo": "e2e/viewports.spec.ts",
