@@ -80,6 +80,23 @@ describe('RelationshipMoments (Z-225)', () => {
     expect(trackFunnelEvent).toHaveBeenCalledWith('calendar_whatsapp', { moments: 1 });
   });
 
+  it('mede o mesmo gesto com o nome do anexo C (Z-229)', async () => {
+    const user = userEvent.setup();
+    const createObjectURL = vi.fn(() => 'blob:ics');
+    const revokeObjectURL = vi.fn();
+    Object.defineProperty(URL, 'createObjectURL', { value: createObjectURL, configurable: true });
+    Object.defineProperty(URL, 'revokeObjectURL', { value: revokeObjectURL, configurable: true });
+    renderComponent();
+    await user.click(screen.getByRole('button', { name: /Novo momento/ }));
+    await user.type(screen.getByLabelText(/Nome do momento/), 'Meta batida no trimestre');
+    await user.type(screen.getByLabelText(/Quando foi ou quando será/), futureDate(20));
+    await user.click(screen.getByRole('button', { name: /Guardar momento/ }));
+
+    await user.click(await screen.findByRole('button', { name: /Levar para a agenda/ }));
+    expect(trackFunnelEvent).toHaveBeenCalledWith('moment_ics', { total: 1, account: false });
+    expect(trackFunnelEvent).toHaveBeenCalledWith('calendar_ics', { moments: 1 });
+  });
+
   it('recusa data fora da janela de um ano atrás a dez à frente', async () => {
     const user = userEvent.setup();
     renderComponent();

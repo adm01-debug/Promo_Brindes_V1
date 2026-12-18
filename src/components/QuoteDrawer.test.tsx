@@ -168,6 +168,11 @@ describe('QuoteDrawer', () => {
     fireEvent.click(screen.getByLabelText('Quero avaliar uma amostra'));
     const comAmostra = decodeURIComponent((screen.getByRole('link', { name: /Abrir WhatsApp com este contexto/ }).getAttribute('href') || '').split('text=')[1] || '');
     expect(comAmostra).toContain('Quero avaliar uma amostra');
+
+    // Z-229: o clique na conversa com contexto é medido pelo nome do anexo C.
+    trackMock.mockClear();
+    fireEvent.click(screen.getByRole('link', { name: /Abrir WhatsApp com este contexto/ }));
+    expect(trackMock).toHaveBeenCalledWith('contact_whatsapp_prefilled', { origem: 'catalogo' });
   });
 
   it('nao mostra briefing quando a selecao nao veio de uma campanha', () => {
