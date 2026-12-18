@@ -27,6 +27,11 @@ const ENGRAVING_LABEL: Record<string, string> = {
   flexo: 'Flexografia',
 };
 
+/** Nome amigavel de uma tecnica pelo id (`marca-laser`, `hot_stamping`...). */
+export function techniqueLabel(raw: string): string {
+  return engravingLabel(raw);
+}
+
 function engravingLabel(raw: string): string {
   const key = raw.trim().toLowerCase().replace(/[\s-]+/g, '_');
   return ENGRAVING_LABEL[key] ?? raw.trim();
