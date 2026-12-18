@@ -11199,9 +11199,13 @@
             {
               "file": "site-supabase/supabase/migrations/20261216100000_return_created_at_from_shared_selection.sql",
               "hits": 1
+            },
+            {
+              "file": "site-supabase/supabase/migrations/20261218110000_logo_do_link_security_definer.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.get_site_shared_selection",
