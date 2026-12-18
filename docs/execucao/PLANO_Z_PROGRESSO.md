@@ -127,7 +127,7 @@ Formato: `Z-NNN | estado | PR | SHA | evidência`. Estado inicial de todas as
 | Z-100 | Teste com os 5 analistas: quiz e cartão | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
 | Z-101 | Ajustes do teste do quiz | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
 | Z-102 | Item "pergunta" ligado ao quiz | entregue | — | O item `pergunta` do feed (`src/components/feed/useFeedSource.ts:117`) usa `QUESTION_ITEM` com as quatro opcoes (time, clientes, evento, 'ainda nao sei'), e a resposta grava o publico no cart (`Z-058`, campo `audience` em `src/components/feed/feedItems.ts:150`). O estado 'planejada' estava apodrecido: o codigo ja estava na arvore e so faltava registrar aqui.
-| Z-103 | Entradas por objetivo (CA022) | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
+| Z-103 | Entradas por objetivo (CA022) | entregue | — | — | chips `intentShortcuts` em `src/pages/CatalogPage.tsx:35` aplicam preset via `applyCampaign` (`:135`); evento `catalog_intent_shortcut` em `src/lib/analytics.ts` |
 | Z-104 | Navegação e rodapé por tarefa (CA027) | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
 | Z-105 | Validação do formulário ao digitar (CA075) | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
 | Z-106 | Mensagens de falha que ajudam (CA089, D29) | planejada | — | — | plano em `docs/plano-z/02-blocos-C-D.md` |
