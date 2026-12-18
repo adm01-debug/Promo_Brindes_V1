@@ -205,7 +205,7 @@ Formato: `Z-NNN | estado | PR | SHA | evidência`. Estado inicial de todas as
 | Z-178 | Identidade do kit (nome, cor, ícone) | entregue | — | — | `api/kit-ai.ts` (modo `identity`) + `src/components/kit/KitIdentity.tsx`, ligado em `src/pages/KitBuilderPage.tsx`; cor e ícone só da lista fechada de `shared/kitAi.ts`, nome no teto de 40 e sem rótulo negativo (`tests/api/kit-ai.test.ts`, `KitIdentity.test.tsx`) |
 | Z-179 | Tela "monte seu kit em uma frase" | entregue | — | — | `src/components/kit/KitPrompt.tsx` no topo da estrutura em `KitBuilderPage.tsx`, com exemplo, "é só uma sugestão: mude o que quiser" e saída para o catálogo por categoria; quando a resposta é fallback a tela não aplica nada e explica (`KitPrompt.test.tsx`) |
 | Z-180 | Kit no feed e no quiz | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
-| Z-181 | Eventos do kit | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-181 | Eventos do kit | entregue | — | — | `kit_template_pick` em `src/pages/KitBuilderPage.tsx:276`, `kit_box_pick` em `:532`, `kit_open_box` em `src/pages/SharedSelectionPage.tsx:240` via `BoxOpening`, `kit_share` em `src/components/QuoteDrawer.tsx:288` e `src/components/account/MyKits.tsx:200`; `kit_ai_request` fecha em `src/components/kit/KitPrompt.tsx:57` e sai do `scripts/analytics-contract-baseline.json` |
 | Z-182 | e2e do kit | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
 | Z-183 | Verificador cobre o kit | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
 | Z-184 | Teste com os 5 analistas: kit | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |

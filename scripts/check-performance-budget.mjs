@@ -191,8 +191,14 @@ const BUDGET_LIMITS = {
   // pura medida no mesmo dia da 277,9 KiB (antes da Z-091 a branch media 288,8).
   // O teto fica 1,4 KiB acima do medido, o criterio de sempre; a folga do
   // Brotli medido em 55,8 KiB nesta branch; 59 mantem ~3 KiB de folga.
-  cssRaw: 306,
-  cssBrotli: 59,
+  // Recalibrado em 18/12/2026 de 306/59 para 310/60 KiB: a Z-178/Z-179 (kit
+  // por uma frase e identidade do kit) somou as classes `.kit-prompt*` e
+  // `.kit-identity*` em src/pages/kit-builder.css. Medicao desta arvore: antes
+  // da UI 305,5 KiB raw, depois 308,5 raw / 56,4 Brotli — o CSS e chunk lazy do
+  // kit builder, nenhuma classe legada alterada. 310 deixa 1,5 KiB de folga,
+  // dentro do criterio de ~1 a 4 KiB das recalibracoes anteriores.
+  cssRaw: 310,
+  cssBrotli: 60,
   // Z-290 (pagina do presente + QR no resumo do kit) somou PresentPage,
   // presentToken, PresentQr e a regra de redacao /presente/:token. Medido nesta
   // branch em 16/12/2026: JavaScript total 1468,9 KiB nos dois perfis, por isso
