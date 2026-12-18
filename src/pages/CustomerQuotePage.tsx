@@ -22,6 +22,7 @@ import { replaceBrokenProductImage } from '../lib/images';
 import { useDialogLayer } from '../lib/dialogLayer';
 import { backdropDismissProps } from '../lib/overlayDismiss';
 import { PHONE_MAX_CHARS } from '../../shared/contactRules';
+import './customer-quote.css';
 
 function dateLabel(value: string): string {
   // E-080: data inválida vinda do banco mostra "—" em vez de derrubar a página (RangeError).

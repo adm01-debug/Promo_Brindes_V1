@@ -1,3 +1,5 @@
+import './magazine.css';
+
 interface MagazineItemTuningProps<T> {
   /** Itens na ordem escolhida, incluindo os ocultos. */
   items: T[];
