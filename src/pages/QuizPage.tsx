@@ -11,7 +11,7 @@ import { loadQuoteDraft, saveQuoteDraft } from '../lib/quoteDraft';
 import {
   buildCampaignCatalogUrl,
   campaignBriefFromSelection,
-  CAMPAIGN_AUDIENCES,
+  CAMPAIGN_FIRST_QUESTION,
   CAMPAIGN_MOODS,
   CAMPAIGN_MOMENTS,
   CAMPAIGN_SCALES,
@@ -51,8 +51,8 @@ interface QuizStep {
 
 /** Z-089: seis perguntas, uma por tela; as quatro do briefing mais prazo e nome (Z-088, C04). */
 const STEPS: readonly QuizStep[] = [
-  { key: 'moment', eyebrow: '01 / MOMENTO', title: 'O que está acontecendo?', help: 'Um toque responde. Dá para voltar e trocar depois.', options: CAMPAIGN_MOMENTS },
-  { key: 'audience', eyebrow: '02 / PESSOAS', title: 'Quem precisa ser encantado?', help: 'Escolha quem vai receber; o resto a gente ajusta junto.', options: CAMPAIGN_AUDIENCES },
+  { key: 'audience', eyebrow: '01 / PESSOAS', title: CAMPAIGN_FIRST_QUESTION.title, help: CAMPAIGN_FIRST_QUESTION.help, options: CAMPAIGN_FIRST_QUESTION.options },
+  { key: 'moment', eyebrow: '02 / MOMENTO', title: 'O que está acontecendo?', help: 'Um toque responde. Dá para voltar e trocar depois.', options: CAMPAIGN_MOMENTS },
   { key: 'scale', eyebrow: '03 / ESCALA', title: 'Quantas pessoas, aproximadamente?', help: 'Faixa aproximada basta — não trava nenhum orçamento.', options: CAMPAIGN_SCALES },
   { key: 'mood', eyebrow: '04 / CLIMA', title: 'Que sensação a escolha deve passar?', help: 'O clima guia material, cor e acabamento.', options: CAMPAIGN_MOODS },
   { key: 'deadline', eyebrow: '05 / PRAZO', title: 'Tem data em mente?', help: 'Sem data também vale: o time sugere um caminho com folga.', options: [] },
@@ -94,7 +94,13 @@ function writeState(state: QuizState) {
 export default function QuizPage() {
   const navigate = useNavigate();
   const cart = useQuoteCart();
-  const [state, setState] = useState<QuizState>(readState);
+  // Z-102: se o público já veio do feed, o quiz começa na pergunta 2 sem repetir.
+  const [state, setState] = useState<QuizState>(() => {
+    const saved = readState();
+    const audience = cart.campaign?.audience;
+    if (saved.done || saved.selection.audience || !audience) return saved;
+    return { ...saved, selection: { ...saved.selection, audience }, step: Math.max(saved.step, 1) };
+  });
   const [resumed, setResumed] = useState(() => {
     const saved = readState();
     return !saved.done && (saved.step > 0 || Boolean(saved.deadline) || Boolean(saved.campaignName));
