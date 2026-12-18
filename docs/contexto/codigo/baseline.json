@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f735187a2baa93e9c0891e301b939be096b334e5",
+  "commit": "337b1d9559c37c2e03e074c5c86fe319433e4a67",
   "branch": "main",
-  "data_commit": "2026-12-18T16:17:56Z",
+  "data_commit": "2026-12-18T16:48:40Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "337b1d9",
+    "data": "2026-12-18",
+    "assunto": "feat(presente): a pagina aberta pelo QR da caixa passa a avisar o funil (Z-290) (#740)"
+   },
    {
     "sha": "f735187",
     "data": "2026-12-18",
@@ -126,14 +131,9 @@
     "sha": "c1935ec",
     "data": "2026-12-18",
     "assunto": "feat: relatório de conteúdo órfão (Z-284), runbook de feed e estúdio (Z-299) e três etapas relidas (#716)"
-   },
-   {
-    "sha": "8f77082",
-    "data": "2026-12-18",
-    "assunto": "docs: completar a auditoria de refs com arquivo, backup e tags (por conteúdo) (#715)"
    }
   ],
-  "arquivos_mudados_7d": 748,
+  "arquivos_mudados_7d": 749,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
@@ -318,9 +318,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1791,
-  "arquivos_codigo": 1001,
-  "linhas_codigo": 138418,
+  "arquivos_total": 1792,
+  "arquivos_codigo": 1002,
+  "linhas_codigo": 138485,
   "rotas": 64,
   "rotas_http_backend": 27,
   "vistas_por_id": 0,
@@ -332,7 +332,7 @@
   "tabelas": 34,
   "migrations": 112,
   "cron_jobs": 0,
-  "testes": 566,
+  "testes": 567,
   "workflows": 22,
   "scripts": 60,
   "docs_md": 236
@@ -1071,8 +1071,8 @@
    "linhas": 12
   },
   "src/pages": {
-   "arquivos": 74,
-   "linhas": 14628
+   "arquivos": 75,
+   "linhas": 14695
   },
   "src/repZ287.test.tsx": {
    "arquivos": 1,

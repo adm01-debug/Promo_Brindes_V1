@@ -1572,8 +1572,8 @@
   {
    "modulo": "pages",
    "arquivos": 36,
-   "testes": 37,
-   "linhas": 10034,
+   "testes": 38,
+   "linhas": 10039,
    "itens_menu": [
     "Catálogos",
     "Como funciona",

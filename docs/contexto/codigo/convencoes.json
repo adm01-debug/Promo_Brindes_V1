@@ -21,7 +21,7 @@
    "src/context (4)"
   ],
   "testes": [
-   "co-localizado (*.test) (274)",
+   "co-localizado (*.test) (275)",
    "tests/ (171)",
    "e2e/ (53)"
   ],
@@ -53,11 +53,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(presente): a pagina aberta pelo QR da caixa passa a avisar o funil (Z-290) (#740)",
    "fix(aprovacao): o cliente via texto quebrado na tela de aprovar a campanha (#741)",
    "docs(planos): marca Z-230 entregue na #749 e regera o indice (#750)",
    "test(e2e): aprovacao e conversa no celular (Z-230) e quantidade e verba no quiz (Z-087) (#749)",
-   "feat(analytics): eventos de aprovacao e conversa com origem (Z-229) (#747)",
-   "test(e2e): axe na aprovacao, no contato e nas datas comemorativas (Z-231) (#748)"
+   "feat(analytics): eventos de aprovacao e conversa com origem (Z-229) (#747)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

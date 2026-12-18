@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 566,
+ "total": 567,
  "por_tipo": {
   "contrato": 12,
   "e2e": 53,
   "pytest": 4,
-  "unit": 438
+  "unit": 439
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 274
+   "arquivos": 275
   },
   {
    "padrao": "tests/",
@@ -3035,6 +3035,16 @@
    "casos": 5
   },
   {
+   "arquivo": "src/pages/PresentPage.test.tsx",
+   "tipo": "unit",
+   "linhas": 62,
+   "testa": [
+    "src/lib/presentLink.ts",
+    "src/pages/PresentPage.tsx"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/pages/PrivacyPage.test.tsx",
    "tipo": "unit",
    "linhas": 92,
@@ -5091,6 +5101,7 @@
   "src/lib/personalDataReset.ts": 3,
   "src/lib/pg4/magazine/pagination.ts": 1,
   "src/lib/pg4/magazine/types.ts": 5,
+  "src/lib/presentLink.ts": 1,
   "src/lib/productApplications.ts": 1,
   "src/lib/productBadges.ts": 1,
   "src/lib/productContent.ts": 4,
@@ -5171,6 +5182,7 @@
   "src/pages/MagazinePage.tsx": 2,
   "src/pages/MagazinePrintPage.tsx": 1,
   "src/pages/NotFoundPage.tsx": 1,
+  "src/pages/PresentPage.tsx": 1,
   "src/pages/PrivacyPage.tsx": 2,
   "src/pages/ProductPage.tsx": 3,
   "src/pages/QuizPage.tsx": 2,
@@ -5194,7 +5206,6 @@
    "src/pages/DuelPage.tsx",
    "src/pages/FeedPage.tsx",
    "src/pages/IdeaAiPage.tsx",
-   "src/pages/PresentPage.tsx",
    "src/pages/SwipePage.tsx",
    "src/pages/admin/AreaMarkerPage.tsx"
   ],

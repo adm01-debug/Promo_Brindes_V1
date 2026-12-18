@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f735187a2baa93e9c0891e301b939be096b334e5` (2026-12-18T16:17:56Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `337b1d9559c37c2e03e074c5c86fe319433e4a67` (2026-12-18T16:48:40Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (885), Markdown (236), SQL (179), JavaScript (110), JSON (83), CSS (37), YAML (26), Python (8)
+- linguagens: TypeScript (886), Markdown (236), SQL (179), JavaScript (110), JSON (83), CSS (37), YAML (26), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: vercel-functions
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1791 |
-| arquivos_codigo | 1001 |
-| linhas_codigo | 138418 |
+| arquivos_total | 1792 |
+| arquivos_codigo | 1002 |
+| linhas_codigo | 138485 |
 | rotas | 64 |
 | rotas_http_backend | 27 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 34 |
 | migrations | 112 |
 | cron_jobs | 0 |
-| testes | 566 |
+| testes | 567 |
 | workflows | 22 |
 | scripts | 60 |
 | docs_md | 236 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (89), src/pages (37), src/context (3)
 - hooks: src/lib (14), src/components (3), src/context (3)
 - servicos_logica: src/lib (173), api/_lib (45), src/context (4)
-- testes: co-localizado (*.test) (274), tests/ (171), e2e/ (53)
+- testes: co-localizado (*.test) (275), tests/ (171), e2e/ (53)
 - edge_functions: n/d
 - migrations: site-supabase/supabase/migrations
 - scripts: scripts/maintenance (4), scripts/inventario (3), scripts/regras_negocio (3)
@@ -482,6 +482,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-18 `337b1d9` feat(presente): a pagina aberta pelo QR da caixa passa a avisar o funil (Z-290) (#740)
 - 2026-12-18 `f735187` fix(aprovacao): o cliente via texto quebrado na tela de aprovar a campanha (#741)
 - 2026-12-18 `36fb019` docs(planos): marca Z-230 entregue na #749 e regera o indice (#750)
 - 2026-12-18 `ea84db8` test(e2e): aprovacao e conversa no celular (Z-230) e quantidade e verba no quiz (Z-087) (#749)
@@ -496,7 +497,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-18 `643d794` test(kit): devolve as três guardas perdidas com a pilha do Copilot (#666-#674) (#738)
 - 2026-12-18 `cd61716` fix(config): duas variáveis lidas pelo site ficavam fora do .env.example (#735)
 - 2026-12-18 `548e76f` fix(css): quatro blocos de estilo nao chegavam na tela que os usa (#729)
-- 2026-12-18 `b6cb34d` fix(home): devolve o estilo do teaser de catálogos, perdido há 13 dias (#728)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

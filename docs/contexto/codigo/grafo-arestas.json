@@ -1943,6 +1943,7 @@
   "src/pages/PresentPage.tsx": [
    "shared/pageMeta.ts",
    "src/components/Seo.tsx",
+   "src/lib/analytics.ts",
    "src/lib/contactEmail.ts",
    "src/lib/images.ts",
    "src/lib/presentLink.ts",

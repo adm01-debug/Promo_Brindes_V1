@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "f735187a2baa93e9c0891e301b939be096b334e5",
+  "sha": "337b1d9559c37c2e03e074c5c86fe319433e4a67",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-18 16:18 UTC",
-  "files_total": 1603,
-  "code_files": 1182,
-  "code_lines": 168753,
+  "generated_at": "2026-12-18 16:49 UTC",
+  "files_total": 1604,
+  "code_files": 1183,
+  "code_lines": 168820,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "874c613d88123d26",
+ "facts_hash": "7642c418043c6e97",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -373,7 +373,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 612,
-   ".tsx": 273,
+   ".tsx": 274,
    ".sql": 179,
    ".mjs": 109,
    ".py": 8,
@@ -11514,6 +11514,15 @@
    },
    {
     "path": "",
+    "file": "src/pages/PresentPage.test.tsx",
+    "component": "PresentPage.test",
+    "tables_transitive": [],
+    "invokes_transitive": [],
+    "rpc_transitive": [],
+    "deps_count": 18
+   },
+   {
+    "path": "",
     "file": "src/pages/PrivacyPage.test.tsx",
     "component": "PrivacyPage.test",
     "tables_transitive": [],
@@ -12088,7 +12097,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 11
+    "deps_count": 17
    },
    {
     "path": "/privacidade",
@@ -13997,8 +14006,8 @@
   },
   {
    "module": "src/pages",
-   "files": 74,
-   "lines": 14628,
+   "files": 75,
+   "lines": 14695,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -14108,6 +14117,7 @@
     "src/pages/MagazinePrintPage.tsx",
     "src/pages/NotFoundPage.test.tsx",
     "src/pages/NotFoundPage.tsx",
+    "src/pages/PresentPage.test.tsx",
     "src/pages/PresentPage.tsx",
     "src/pages/PrivacyPage.test.tsx",
     "src/pages/PrivacyPage.tsx",
@@ -39470,6 +39480,22 @@
    {
     "file": "src/pages/NotFoundPage.test.tsx",
     "name": "leva a busca para o catálogo com o termo digitado"
+   },
+   {
+    "file": "src/pages/PresentPage.test.tsx",
+    "name": "Z-290 · o presente aberto pelo QR da caixa avisa o funil"
+   },
+   {
+    "file": "src/pages/PresentPage.test.tsx",
+    "name": "abrir o presente conta quantas peças a caixa tinha"
+   },
+   {
+    "file": "src/pages/PresentPage.test.tsx",
+    "name": "o presente que não existe não vira abertura no funil"
+   },
+   {
+    "file": "src/pages/PresentPage.test.tsx",
+    "name": "mandar a foto no WhatsApp conta como contato com mensagem pronta"
    },
    {
     "file": "src/pages/PrivacyPage.test.tsx",
@@ -76489,9 +76515,28 @@
     "function NotFoundPage"
    ]
   },
+  "src/pages/PresentPage.test.tsx": {
+   "path": "src/pages/PresentPage.test.tsx",
+   "lines": 62,
+   "is_test": true,
+   "routes": [
+    {
+     "path": "/presente/:token",
+     "component": "PresentPage",
+     "guard": "",
+     "roles": []
+    }
+   ],
+   "tests": [
+    "Z-290 · o presente aberto pelo QR da caixa avisa o funil",
+    "abrir o presente conta quantas peças a caixa tinha",
+    "o presente que não existe não vira abertura no funil",
+    "mandar a foto no WhatsApp conta como contato com mensagem pronta"
+   ]
+  },
   "src/pages/PresentPage.tsx": {
    "path": "src/pages/PresentPage.tsx",
-   "lines": 121,
+   "lines": 126,
    "exports": [
     "function PresentPage"
    ],
@@ -80935,10 +80980,21 @@
   }
  },
  "git": {
-  "sha": "f735187a2baa93e9c0891e301b939be096b334e5",
+  "sha": "337b1d9559c37c2e03e074c5c86fe319433e4a67",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "337b1d9",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "feat(presente): a pagina aberta pelo QR da caixa passa a avisar o funil (Z-290) (#740)",
+    "files": [
+     "scripts/analytics-contract-baseline.json",
+     "src/pages/PresentPage.test.tsx",
+     "src/pages/PresentPage.tsx"
+    ]
+   },
    {
     "sha": "f735187",
     "date": "2026-12-18",
@@ -81459,15 +81515,6 @@
      "site-supabase/supabase/tests/database/notification_backlog_cutoff.test.sql",
      "site-supabase/supabase/tests/database/security_definer_grants.test.sql"
     ]
-   },
-   {
-    "sha": "d7b6782",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix: typecheck de api quebrava o release por BufferSource (#710)",
-    "files": [
-     "shared/presentToken.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -81490,6 +81537,10 @@
    [
     "src/pages/QuotePage.tsx",
     4
+   ],
+   [
+    "scripts/analytics-contract-baseline.json",
+    3
    ],
    [
     "docs/AUTOMACAO_LOCAL.md",
@@ -81545,10 +81596,6 @@
    ],
    [
     "e2e/quiz.mobile.spec.ts",
-    2
-   ],
-   [
-    "src/lib/campaignPresets.ts",
     2
    ]
   ]
