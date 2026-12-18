@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "3be7c9bbfc0fac3e1f1cea6a88b59cf02ccae68c",
+  "sha": "9c45b6389a7bb0124ab2d619edc57563b4313a26",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-18 10:47 UTC",
+  "generated_at": "2026-12-18 12:29 UTC",
   "files_total": 1596,
   "code_files": 1175,
-  "code_lines": 167413,
+  "code_lines": 167538,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "34c2bc7b62f352ab",
+ "facts_hash": "668dfad3a2a0aa8c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -11661,7 +11661,7 @@
      "save_my_magazine",
      "set_my_magazine_archived"
     ],
-    "deps_count": 48
+    "deps_count": 51
    },
    {
     "path": "",
@@ -12185,7 +12185,7 @@
      "save_my_magazine",
      "set_my_magazine_archived"
     ],
-    "deps_count": 46
+    "deps_count": 49
    },
    {
     "path": "/sobre",
@@ -12951,7 +12951,7 @@
   {
    "module": "api",
    "files": 73,
-   "lines": 9483,
+   "lines": 9482,
    "tables": [],
    "exports": [
     "approval-token.ts: handler, async",
@@ -13409,13 +13409,13 @@
   {
    "module": "shared",
    "files": 43,
-   "lines": 5156,
+   "lines": 5184,
    "tables": [],
    "exports": [
     "approvalToken.ts: APPROVAL_TOKEN_NAME_LIMIT, APPROVAL_TOKEN_IDEA_LIMIT, APPROVAL_TOKEN_AUTHOR_LIMIT, APPROVAL_TOKEN_TTL_SECONDS, ApprovalTokenPayload, approvalAuthorName",
     "businessHours.ts: BUSINESS_OPEN_HOUR, BUSINESS_CLOSE_HOUR, BUSINESS_TIME_ZONE, isBusinessDay, businessMinutesElapsed, businessHoursElapsed",
     "campaignCard.ts: CAMPAIGN_CARD_WIDTH, CAMPAIGN_CARD_HEIGHT, campaignCardColor, CampaignCardInput, campaignCardSvg",
-    "campaignToken.ts: CampaignTokenPayload, CAMPAIGN_TOKEN_MAX_BRAND, CAMPAIGN_TOKEN_MAX_SKUS, CAMPAIGN_TOKEN_MAX_LABELS, CAMPAIGN_TOKEN_MAX_TEXT, CAMPAIGN_TOKEN_MAX_MOTIVE",
+    "campaignToken.ts: CampaignTokenPayload, CAMPAIGN_TOKEN_MAX_BRAND, CAMPAIGN_TOKEN_MAX_SKUS, CAMPAIGN_TOKEN_MAX_LABELS, CAMPAIGN_TOKEN_MAX_TEXT, CAMPAIGN_TOKEN_MAX_IDEA",
     "campaignYears.ts: currentCampaignYear, supportedCampaignYears, normalizeCampaignYear",
     "catalogAccess.ts: CANONICAL_PROJECT_ID, CANONICAL_CATALOG_URL, LEGACY_PRODUCT_RESOURCE, PUBLIC_PRODUCT_RESOURCE, CatalogEnv, resolveCatalogApiKey",
     "catalogEditorial.ts: CatalogEditorialStatus, CatalogEditorialEntry, CatalogEditorialId, catalogEditorialEntries, resolveCatalogEditorialId, isCatalogEditorialEntryPublic",
@@ -13638,7 +13638,7 @@
   {
    "module": "src/components",
    "files": 169,
-   "lines": 17659,
+   "lines": 17701,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -13794,7 +13794,7 @@
   {
    "module": "src/context",
    "files": 13,
-   "lines": 1433,
+   "lines": 1462,
    "tables": [],
    "exports": [
     "BrandKitContext.tsx: BrandKitProvider",
@@ -13803,7 +13803,7 @@
     "brandKit.ts: ActiveBrand, BrandKitValue, BrandKitContext, useBrandKit",
     "customerAuth.ts: CustomerAuthValue, CustomerAuthContext, useCustomerAuth",
     "quoteCart.ts: QuoteCartValue, QuoteCartContext, useQuoteCart",
-    "quoteCartReducer.ts: CartState, CartAction, loadInitialQuoteCartState, cartReducer"
+    "quoteCartReducer.ts: SELECTION_IDEA_LIMIT, CartState, CartAction, loadInitialQuoteCartState, cartReducer"
    ],
    "docs": [
     "QuoteCartAddNotice.test.tsx: N-031: adicionar produto não abre o painel de seleção a cada clique. O painel interrompe só no primeiro item da seleção e no limite; nos demais casos o visitante recebe uma confirmação discreta no rodapé (`lastAdded`).",
@@ -13838,7 +13838,7 @@
   {
    "module": "src/lib",
    "files": 317,
-   "lines": 28923,
+   "lines": 28935,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, OverlayCloseVia, LoadSurface, LoadFailureReason",
@@ -13994,7 +13994,7 @@
   {
    "module": "src/pages",
    "files": 74,
-   "lines": 14315,
+   "lines": 14330,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -18509,6 +18509,10 @@
     "text": "Private browsing or a full storage quota must not block the quote journey."
    },
    {
+    "file": "src/context/quoteCartReducer.ts",
+    "text": "* Z-207: a ideia da campanha em uma frase cabe no mesmo limite da capa (140). */"
+   },
+   {
     "file": "src/lib/analytics.ts",
     "text": "que nenhum lote posterior volte a editar este arquivo. Regra do contrato:"
    },
@@ -21382,6 +21386,11 @@
     "value": "10_000"
    },
    {
+    "file": "src/context/quoteCartReducer.ts",
+    "name": "SELECTION_IDEA_LIMIT",
+    "value": "140"
+   },
+   {
     "file": "src/lib/analytics.ts",
     "name": "FEED_VIEW_ITEM_LIMIT",
     "value": "20"
@@ -22588,6 +22597,12 @@
    {
     "file": "src/context/QuoteCartContext.tsx",
     "field": "type",
+    "value": "selection-idea",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/context/QuoteCartContext.tsx",
+    "field": "type",
     "value": "add",
     "kind": "escreve"
    },
@@ -22655,6 +22670,12 @@
     "file": "src/context/QuoteCartContext.tsx",
     "field": "type",
     "value": "selection-title",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/context/QuoteCartContext.tsx",
+    "field": "type",
+    "value": "selection-idea",
     "kind": "escreve"
    },
    {
@@ -22762,6 +22783,12 @@
    {
     "file": "src/context/quoteCartReducer.ts",
     "field": "type",
+    "value": "selection-idea",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/context/quoteCartReducer.ts",
+    "field": "type",
     "value": "decision-group",
     "kind": "escreve"
    },
@@ -22859,6 +22886,12 @@
     "file": "src/context/quoteCartReducer.ts",
     "field": "type",
     "value": "selection-title",
+    "kind": "compara"
+   },
+   {
+    "file": "src/context/quoteCartReducer.ts",
+    "field": "type",
+    "value": "selection-idea",
     "kind": "compara"
    },
    {
@@ -23989,7 +24022,7 @@
     "file": "src/pages/SharedSelectionPage.tsx",
     "name": "applyDuplicate",
     "params": "",
-    "body": "if (visibleLoading || visibleError || !visibleItems.length || requiresSelectionReview) return; cart.replaceSelection(visibleItems); setDuplicateConfirmationOpen(false); cart.setDrawerOpen(true, 'auto');"
+    "body": "if (visibleLoading || visibleError || !visibleItems.length || requiresSelectionReview) return; cart.replaceSelection(visibleItems); // Z-207: quem duplica herda o nome e a ideia da campanha que veio na capa. if (cover?.n && cover.n !== 'Selecao de brindes') cart.setSelectionTitle(cover.n); if (cover?.s) cart.setSelectionIdea(cover.s); setDuplicateConfirmationOpen(false); cart.setDrawerOpen(true, 'auto');"
    },
    {
     "file": "src/pages/SwipePage.tsx",
@@ -25542,6 +25575,10 @@
    {
     "file": "shared/campaignToken.test.ts",
     "name": "Z-092: emoji vira espaco e promessa proibida nao vira capa"
+   },
+   {
+    "file": "shared/campaignToken.test.ts",
+    "name": "Z-207: a capa da campanha aceita ideia de ate 140 caracteres"
    },
    {
     "file": "shared/catalogIndexing.test.ts",
@@ -32592,6 +32629,10 @@
     "name": "reordena a seleção com os botões de mover (Z-193)"
    },
    {
+    "file": "src/components/QuoteDrawer.test.tsx",
+    "name": "Z-207: grava a ideia da campanha e leva nome e ideia na capa do link compartilhado"
+   },
+   {
     "file": "src/components/QuoteDrawer.uso.test.tsx",
     "name": "indice de uso na selecao (Z-122)"
    },
@@ -33861,6 +33902,10 @@
    },
    {
     "file": "src/context/QuoteCartContext.test.ts",
+    "name": "Z-207: guarda a ideia da campanha como digitada e descarta ideia so de espacos"
+   },
+   {
+    "file": "src/context/QuoteCartContext.test.ts",
     "name": "separa referência principal de alternativa sem perder o item"
    },
    {
@@ -34234,6 +34279,10 @@
    {
     "file": "src/lib/approval.test.ts",
     "name": "limpa o "
+   },
+   {
+    "file": "src/lib/approval.test.ts",
+    "name": "Z-207: preserva a ideia de 140 caracteres assinada na capa"
    },
    {
     "file": "src/lib/approvalLeadTime.test.ts",
@@ -50532,6 +50581,11 @@
       "escreve:src/context/QuoteCartContext.tsx",
       "escreve:src/context/quoteCartReducer.ts"
      ],
+     "selection-idea": [
+      "compara:src/context/quoteCartReducer.ts",
+      "escreve:src/context/QuoteCartContext.tsx",
+      "escreve:src/context/quoteCartReducer.ts"
+     ],
      "add": [
       "compara:src/context/quoteCartReducer.ts",
       "escreve:src/context/QuoteCartContext.tsx",
@@ -55679,7 +55733,7 @@
   },
   "api/approval-token.ts": {
    "path": "api/approval-token.ts",
-   "lines": 77,
+   "lines": 76,
    "exports": [
     "function handler",
     "default async"
@@ -61323,7 +61377,7 @@
   },
   "shared/approvalToken.ts": {
    "path": "shared/approvalToken.ts",
-   "lines": 96,
+   "lines": 107,
    "exports": [
     "const APPROVAL_TOKEN_NAME_LIMIT",
     "const APPROVAL_TOKEN_IDEA_LIMIT",
@@ -61332,7 +61386,8 @@
     "interface ApprovalTokenPayload",
     "function approvalAuthorName",
     "function approvalTokenPayload",
-    "function decodeApprovalToken"
+    "function decodeApprovalToken",
+    "function signApprovalToken"
    ],
    "doc": "Z-206: a capa da página de aprovação, assinada no mesmo molde do token da campanha (Z-093) e com o mesmo segredo. O token da seleção continua sendo o que abre os itens â€” esta capa é complemento, como o `?c=` de `withCoverToken`. Nome, ideia e autor são escritos por quem montou a campanha, então o …"
   },
@@ -61428,7 +61483,7 @@
   },
   "shared/campaignToken.test.ts": {
    "path": "shared/campaignToken.test.ts",
-   "lines": 125,
+   "lines": 134,
    "is_test": true,
    "rule_comments": [
     "'SKU-4' sobra porque o limite e tres. O valor com espaco nao gasta vaga."
@@ -61443,22 +61498,25 @@
     "Z-098: descarta prazo invalido e motivo acima do limite da capa",
     "sem nome nao existe token",
     "campaignTokenText limpa espaco, URL e tamanho",
-    "Z-092: emoji vira espaco e promessa proibida nao vira capa"
+    "Z-092: emoji vira espaco e promessa proibida nao vira capa",
+    "Z-207: a capa da campanha aceita ideia de ate 140 caracteres"
    ]
   },
   "shared/campaignToken.ts": {
    "path": "shared/campaignToken.ts",
-   "lines": 237,
+   "lines": 245,
    "exports": [
     "interface CampaignTokenPayload",
     "const CAMPAIGN_TOKEN_MAX_BRAND",
     "const CAMPAIGN_TOKEN_MAX_SKUS",
     "const CAMPAIGN_TOKEN_MAX_LABELS",
     "const CAMPAIGN_TOKEN_MAX_TEXT",
+    "const CAMPAIGN_TOKEN_MAX_IDEA",
     "const CAMPAIGN_TOKEN_MAX_MOTIVE",
     "const CAMPAIGN_TOKEN_TTL_SECONDS",
     "const CAMPAIGN_TOKEN_MAX_LENGTH",
     "function campaignTokenText",
+    "function signTokenPayload",
     "function signCampaignToken",
     "interface VerifyCampaignTokenOptions",
     "function verifyCampaignToken",
@@ -66174,7 +66232,7 @@
   },
   "src/components/QuoteDrawer.test.tsx": {
    "path": "src/components/QuoteDrawer.test.tsx",
-   "lines": 296,
+   "lines": 326,
    "is_test": true,
    "rule_comments": [
     "O orçamento chama esse campo de \"Como considerar\"; o drawer não pode"
@@ -66195,12 +66253,13 @@
     "abrir pela URL mostra a seleção sem depender do estado do carrinho",
     "abrir e fechar o painel mantém a URL em sincronia",
     "fechar pelo Esc também tira o parâmetro da URL",
-    "reordena a seleção com os botões de mover (Z-193)"
+    "reordena a seleção com os botões de mover (Z-193)",
+    "Z-207: grava a ideia da campanha e leva nome e ideia na capa do link compartilhado"
    ]
   },
   "src/components/QuoteDrawer.tsx": {
    "path": "src/components/QuoteDrawer.tsx",
-   "lines": 602,
+   "lines": 614,
    "exports": [
     "function QuoteDrawer"
    ],
@@ -67989,7 +68048,7 @@
   },
   "src/context/QuoteCartContext.test.ts": {
    "path": "src/context/QuoteCartContext.test.ts",
-   "lines": 188,
+   "lines": 196,
    "is_test": true,
    "tests": [
     "seleção para orçamento",
@@ -68001,6 +68060,7 @@
     "preserva a direção de campanha ao adicionar, alterar quantidade, remover e restaurar itens",
     "mantém o nome opcional da seleção até o reset definitivo após envio",
     "preserva o espaço digitado no nome da seleção e descarta nome só de espaços (E-064)",
+    "Z-207: guarda a ideia da campanha como digitada e descarta ideia so de espacos",
     "separa referência principal de alternativa sem perder o item",
     "normaliza storage corrompido, remove extras e consolida duplicatas",
     "limita a seleção restaurada para manter o briefing utilizável",
@@ -68018,7 +68078,7 @@
   },
   "src/context/QuoteCartContext.tsx": {
    "path": "src/context/QuoteCartContext.tsx",
-   "lines": 246,
+   "lines": 249,
    "exports": [
     "const NOTICE_MIN_DURATION_MS",
     "function QuoteCartProvider"
@@ -68053,6 +68113,11 @@
     {
      "field": "type",
      "value": "selection-title",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "selection-idea",
      "kind": "escreve"
     },
     {
@@ -68113,6 +68178,11 @@
     {
      "field": "type",
      "value": "selection-title",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "selection-idea",
      "kind": "escreve"
     },
     {
@@ -68205,7 +68275,7 @@
   },
   "src/context/quoteCart.ts": {
    "path": "src/context/quoteCart.ts",
-   "lines": 56,
+   "lines": 59,
    "exports": [
     "interface QuoteCartValue",
     "const QuoteCartContext",
@@ -68220,12 +68290,19 @@
   },
   "src/context/quoteCartReducer.ts": {
    "path": "src/context/quoteCartReducer.ts",
-   "lines": 175,
+   "lines": 190,
    "exports": [
+    "const SELECTION_IDEA_LIMIT",
     "interface CartState",
     "type CartAction",
     "function loadInitialQuoteCartState",
     "function cartReducer"
+   ],
+   "params": [
+    {
+     "name": "SELECTION_IDEA_LIMIT",
+     "value": "140"
+    }
    ],
    "status_values": [
     {
@@ -68295,6 +68372,11 @@
     },
     {
      "field": "type",
+     "value": "selection-idea",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
      "value": "decision-group",
      "kind": "escreve"
     },
@@ -68380,6 +68462,11 @@
     },
     {
      "field": "type",
+     "value": "selection-idea",
+     "kind": "compara"
+    },
+    {
+     "field": "type",
      "value": "reason",
      "kind": "compara"
     },
@@ -68393,6 +68480,9 @@
      "value": "decision-group",
      "kind": "compara"
     }
+   ],
+   "rule_comments": [
+    "* Z-207: a ideia da campanha em uma frase cabe no mesmo limite da capa (140). */"
    ]
   },
   "src/lib/analytics.test.ts": {
@@ -68681,7 +68771,7 @@
   },
   "src/lib/approval.test.ts": {
    "path": "src/lib/approval.test.ts",
-   "lines": 78,
+   "lines": 88,
    "is_test": true,
    "params": [
     {
@@ -68699,7 +68789,8 @@
     "não chama o servidor sem nome",
     "aceita o token devolvido pelo servidor",
     "formata data inválida como texto vazio",
-    "limpa o "
+    "limpa o ",
+    "Z-207: preserva a ideia de 140 caracteres assinada na capa"
    ]
   },
   "src/lib/approval.ts": {
@@ -73185,7 +73276,7 @@
   },
   "src/lib/quoteSubmission.ts": {
    "path": "src/lib/quoteSubmission.ts",
-   "lines": 55,
+   "lines": 57,
    "exports": [
     "interface QuoteSelectionSnapshot",
     "function sameQuoteSelectionContext",
@@ -75017,7 +75108,7 @@
   },
   "src/pages/ApprovalPage.tsx": {
    "path": "src/pages/ApprovalPage.tsx",
-   "lines": 333,
+   "lines": 343,
    "exports": [
     "function ApprovalPage"
    ],
@@ -76639,7 +76730,7 @@
   },
   "src/pages/SharedSelectionPage.tsx": {
    "path": "src/pages/SharedSelectionPage.tsx",
-   "lines": 247,
+   "lines": 252,
    "exports": [
     "function SharedSelectionPage"
    ],
@@ -76652,7 +76743,7 @@
     {
      "name": "applyDuplicate",
      "params": "",
-     "body": "if (visibleLoading || visibleError || !visibleItems.length || requiresSelectionReview) return; cart.replaceSelection(visibleItems); setDuplicateConfirmationOpen(false); cart.setDrawerOpen(true, 'auto');"
+     "body": "if (visibleLoading || visibleError || !visibleItems.length || requiresSelectionReview) return; cart.replaceSelection(visibleItems); // Z-207: quem duplica herda o nome e a ideia da campanha que veio na capa. if (cover?.n && cover.n !== 'Selecao de brindes') cart.setSelectionTitle(cover.n); if (cover?.s) cart.setSelectionIdea(cover.s); setDuplicateConfirmationOpen(false); cart.setDrawerOpen(true, 'auto');"
     }
    ]
   },
@@ -80502,10 +80593,39 @@
   }
  },
  "git": {
-  "sha": "3be7c9bbfc0fac3e1f1cea6a88b59cf02ccae68c",
+  "sha": "9c45b6389a7bb0124ab2d619edc57563b4313a26",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "9c45b63",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "feat(z-207): nome e ideia da campanha viajam no link compartilhado (#742)",
+    "files": [
+     "api/approval-token.ts",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/execucao/PLANO_Z_PROGRESSO.md",
+     "docs/inventario-afirmacoes/INVENTARIO.md",
+     "docs/inventario-afirmacoes/afirmacoes.json",
+     "docs/plano-z/04-blocos-G-H.md",
+     "shared/approvalToken.ts",
+     "shared/campaignToken.test.ts",
+     "shared/campaignToken.ts",
+     "src/components/QuoteDrawer.test.tsx",
+     "src/components/QuoteDrawer.tsx",
+     "src/context/QuoteCartContext.test.ts",
+     "src/context/QuoteCartContext.tsx",
+     "src/context/quoteCart.ts",
+     "src/context/quoteCartReducer.ts",
+     "src/lib/approval.test.ts",
+     "src/lib/quoteSubmission.ts",
+     "src/pages/ApprovalPage.tsx",
+     "src/pages/QuotePage.tsx",
+     "src/pages/SharedSelectionPage.tsx",
+     "src/styles.css"
+    ]
+   },
    {
     "sha": "3be7c9b",
     "date": "2026-12-18",
@@ -81200,25 +81320,24 @@
      "src/components/feed/useFeedPosition.ts",
      "src/pages/SwipePage.tsx"
     ]
-   },
-   {
-    "sha": "4a8e6cc",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "infra(ci): log do smoke sai em tempo real com tee, sem cat redundante (#696)",
-    "files": [
-     ".github/workflows/release.yml"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    18
+    19
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
-    7
+    8
+   ],
+   [
+    "src/pages/QuotePage.tsx",
+    4
+   ],
+   [
+    "src/styles.css",
+    4
    ],
    [
     "api/site-page.ts",
@@ -81231,6 +81350,26 @@
    [
     "vercel.json",
     4
+   ],
+   [
+    "docs/inventario-afirmacoes/INVENTARIO.md",
+    3
+   ],
+   [
+    "docs/inventario-afirmacoes/afirmacoes.json",
+    3
+   ],
+   [
+    "docs/plano-z/04-blocos-G-H.md",
+    3
+   ],
+   [
+    "shared/approvalToken.ts",
+    3
+   ],
+   [
+    "shared/campaignToken.ts",
+    3
    ],
    [
     ".env.example",
@@ -81257,40 +81396,12 @@
     3
    ],
    [
-    "src/pages/QuotePage.tsx",
-    3
-   ],
-   [
     "src/pages/kit-builder.css",
-    3
-   ],
-   [
-    "src/styles.css",
     3
    ],
    [
     "tests/ui/marcacao-sem-estilo.test.ts",
     3
-   ],
-   [
-    "src/pages/quiz.css",
-    3
-   ],
-   [
-    "tests/api/site-page.test.ts",
-    3
-   ],
-   [
-    "docs/AUDITORIA_REFS_REMOTAS_20261217.md",
-    3
-   ],
-   [
-    "docs/DATABASE_DICTIONARY.md",
-    3
-   ],
-   [
-    "content/produtos/00708P.json",
-    2
    ]
   ]
  }

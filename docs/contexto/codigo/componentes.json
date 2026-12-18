@@ -1187,7 +1187,7 @@
     "QuoteDrawer"
    ],
    "export_default": null,
-   "linhas": 602,
+   "linhas": 614,
    "dominio": "components",
    "hooks_locais": [
     "useBrandKit",
@@ -1398,7 +1398,7 @@
     "QuoteCartProvider"
    ],
    "export_default": null,
-   "linhas": 246,
+   "linhas": 249,
    "dominio": "context",
    "hooks_locais": [],
    "tabelas": [],
@@ -1440,9 +1440,11 @@
     "ApprovalPage"
    ],
    "export_default": "ApprovalPage",
-   "linhas": 333,
+   "linhas": 343,
    "dominio": "pages",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useQuoteCart"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -1917,7 +1919,7 @@
     "SharedSelectionPage"
    ],
    "export_default": "SharedSelectionPage",
-   "linhas": 247,
+   "linhas": 252,
    "dominio": "pages",
    "hooks_locais": [
     "useDialogLayer",

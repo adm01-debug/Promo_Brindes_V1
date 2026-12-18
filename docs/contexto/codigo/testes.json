@@ -483,11 +483,11 @@
   {
    "arquivo": "shared/campaignToken.test.ts",
    "tipo": "unit",
-   "linhas": 125,
+   "linhas": 134,
    "testa": [
     "shared/campaignToken.ts"
    ],
-   "casos": 9
+   "casos": 10
   },
   {
    "arquivo": "shared/catalogIndexing.test.ts",
@@ -1183,14 +1183,14 @@
   {
    "arquivo": "src/components/QuoteDrawer.test.tsx",
    "tipo": "unit",
-   "linhas": 296,
+   "linhas": 326,
    "testa": [
     "src/components/QuoteDrawer.tsx",
     "src/context/QuoteCartContext.tsx",
     "src/context/quoteCart.ts",
     "src/lib/analytics.ts"
    ],
-   "casos": 16
+   "casos": 17
   },
   {
    "arquivo": "src/components/QuoteDrawer.uso.test.tsx",
@@ -1341,13 +1341,13 @@
   {
    "arquivo": "src/context/QuoteCartContext.test.ts",
    "tipo": "unit",
-   "linhas": 188,
+   "linhas": 196,
    "testa": [
     "src/context/quoteCartReducer.ts",
     "src/lib/quoteItems.ts",
     "src/types.ts"
    ],
-   "casos": 21
+   "casos": 22
   },
   {
    "arquivo": "src/context/QuoteCartFirstSelection.test.tsx",
@@ -1394,12 +1394,12 @@
   {
    "arquivo": "src/lib/approval.test.ts",
    "tipo": "unit",
-   "linhas": 78,
+   "linhas": 88,
    "testa": [
     "shared/approvalToken.ts",
     "src/lib/approval.ts"
    ],
-   "casos": 9
+   "casos": 10
   },
   {
    "arquivo": "src/lib/approvalLeadTime.test.ts",

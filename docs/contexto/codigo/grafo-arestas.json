@@ -139,8 +139,7 @@
    "api/_lib/campaignShareSecret.ts",
    "api/_lib/observability.ts",
    "api/_lib/siteOrigin.ts",
-   "shared/approvalToken.ts",
-   "shared/campaignToken.ts"
+   "shared/approvalToken.ts"
   ],
   "api/briefing-assets.ts": [
    "api/_lib/apiTypes.ts",
@@ -1605,6 +1604,7 @@
    "src/components/Seo.tsx",
    "src/components/approval/ApproveActions.tsx",
    "src/components/approval/approve-actions.css",
+   "src/context/quoteCart.ts",
    "src/lib/analytics.ts",
    "src/lib/approval.ts",
    "src/lib/approvalLeadTime.ts",
@@ -2062,6 +2062,7 @@
    "src/components/product/DownloadPackLink.tsx",
    "src/context/quoteCart.ts",
    "src/lib/analytics.ts",
+   "src/lib/approval.ts",
    "src/lib/catalog.ts",
    "src/lib/dialogLayer.ts",
    "src/lib/handoffLink.ts",

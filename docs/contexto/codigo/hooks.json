@@ -147,7 +147,7 @@
    "hooks_exportados": [
     "useQuoteCart"
    ],
-   "linhas": 56,
+   "linhas": 59,
    "dominio": "context",
    "tabelas": [],
    "rpcs": [],
@@ -156,7 +156,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 23,
+   "usado_por": 24,
    "usado_por_arquivos": [
     "src/components/Layout.tsx",
     "src/components/ProductCard.tsx",
@@ -171,6 +171,7 @@
     "src/components/feed/useFeedSource.ts",
     "src/context/QuoteCartContext.tsx",
     "src/lib/useCatalogPageState.ts",
+    "src/pages/ApprovalPage.tsx",
     "src/pages/CustomerQuotePage.tsx",
     "src/pages/DuelPage.tsx",
     "src/pages/FeedPage.tsx",

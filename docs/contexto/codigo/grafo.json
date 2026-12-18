@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 491,
- "arestas": 1472,
+ "arestas": 1473,
  "hubs": [
   {
    "arquivo": "src/types.ts",
@@ -30,7 +30,7 @@
   },
   {
    "arquivo": "src/context/quoteCart.ts",
-   "importado_por": 31
+   "importado_por": 32
   },
   {
    "arquivo": "src/lib/sharedSelection.ts",
@@ -129,10 +129,6 @@
    "importado_por": 12
   },
   {
-   "arquivo": "shared/campaignToken.ts",
-   "importado_por": 12
-  },
-  {
    "arquivo": "shared/ideaLandingPages.ts",
    "importado_por": 12
   },
@@ -150,6 +146,10 @@
   },
   {
    "arquivo": "api/_lib/publicProductPage.ts",
+   "importado_por": 11
+  },
+  {
+   "arquivo": "shared/campaignToken.ts",
    "importado_por": 11
   },
   {

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3be7c9bbfc0fac3e1f1cea6a88b59cf02ccae68c",
+  "commit": "9c45b6389a7bb0124ab2d619edc57563b4313a26",
   "branch": "main",
-  "data_commit": "2026-12-18T10:43:20Z",
+  "data_commit": "2026-12-18T12:28:32Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "9c45b63",
+    "data": "2026-12-18",
+    "assunto": "feat(z-207): nome e ideia da campanha viajam no link compartilhado (#742)"
+   },
    {
     "sha": "3be7c9b",
     "data": "2026-12-18",
@@ -126,18 +131,13 @@
     "sha": "593ae76",
     "data": "2026-12-17",
     "assunto": "feat(conta): meus kits, mockups, momentos e aprovacao da campanha (Z-248 + Z-247 + Z-225 + Z-206) (#698)"
-   },
-   {
-    "sha": "5d36d26",
-    "data": "2026-12-17",
-    "assunto": "feat(campanha): marca da conta no link, no cartão social e no resultado do quiz (#707)"
    }
   ],
-  "arquivos_mudados_7d": 803,
+  "arquivos_mudados_7d": 745,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 172
+    "mudancas": 173
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/styles.css",
-    "mudancas": 51
+    "mudancas": 52
    },
    {
     "pasta": "public/images/og",
@@ -181,11 +181,11 @@
    },
    {
     "pasta": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 36
+    "mudancas": 37
    },
    {
     "pasta": "src/pages/QuotePage.tsx",
-    "mudancas": 36
+    "mudancas": 37
    },
    {
     "pasta": "package.json",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 172
+    "mudancas": 173
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "src/styles.css",
-    "mudancas": 51
+    "mudancas": 52
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
@@ -219,11 +219,11 @@
    },
    {
     "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 36
+    "mudancas": 37
    },
    {
     "arquivo": "src/pages/QuotePage.tsx",
-    "mudancas": 36
+    "mudancas": 37
    },
    {
     "arquivo": "package.json",
@@ -234,20 +234,20 @@
     "mudancas": 29
    },
    {
+    "arquivo": "src/components/QuoteDrawer.tsx",
+    "mudancas": 29
+   },
+   {
     "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
     "mudancas": 28
    },
    {
-    "arquivo": "src/components/QuoteDrawer.tsx",
-    "mudancas": 28
+    "arquivo": "docs/inventario-afirmacoes/afirmacoes.json",
+    "mudancas": 27
    },
    {
     "arquivo": "src/lib/analytics.ts",
     "mudancas": 27
-   },
-   {
-    "arquivo": "docs/inventario-afirmacoes/afirmacoes.json",
-    "mudancas": 26
    },
    {
     "arquivo": "src/pages/ProductPage.tsx",
@@ -263,7 +263,7 @@
    },
    {
     "arquivo": "docs/inventario-afirmacoes/INVENTARIO.md",
-    "mudancas": 22
+    "mudancas": 23
    },
    {
     "arquivo": "src/pages/KitBuilderPage.tsx",
@@ -320,7 +320,7 @@
  "contagens": {
   "arquivos_total": 1784,
   "arquivos_codigo": 994,
-  "linhas_codigo": 137078,
+  "linhas_codigo": 137203,
   "rotas": 64,
   "rotas_http_backend": 27,
   "vistas_por_id": 0,
@@ -344,7 +344,7 @@
   },
   "api/approval-token.ts": {
    "arquivos": 1,
-   "linhas": 77
+   "linhas": 76
   },
   "api/briefing-assets.ts": {
    "arquivos": 1,
@@ -868,7 +868,7 @@
   },
   "shared/approvalToken.ts": {
    "arquivos": 1,
-   "linhas": 96
+   "linhas": 107
   },
   "shared/businessHours.test.ts": {
    "arquivos": 1,
@@ -888,11 +888,11 @@
   },
   "shared/campaignToken.test.ts": {
    "arquivos": 1,
-   "linhas": 125
+   "linhas": 134
   },
   "shared/campaignToken.ts": {
    "arquivos": 1,
-   "linhas": 237
+   "linhas": 245
   },
   "shared/campaignYears.ts": {
    "arquivos": 1,
@@ -1044,15 +1044,15 @@
   },
   "src/components": {
    "arquivos": 169,
-   "linhas": 17659
+   "linhas": 17701
   },
   "src/context": {
    "arquivos": 13,
-   "linhas": 1433
+   "linhas": 1462
   },
   "src/lib": {
    "arquivos": 317,
-   "linhas": 28923
+   "linhas": 28935
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -1060,7 +1060,7 @@
   },
   "src/pages": {
    "arquivos": 74,
-   "linhas": 14315
+   "linhas": 14330
   },
   "src/repZ287.test.tsx": {
    "arquivos": 1,
@@ -1341,12 +1341,12 @@
    "linhas": 644
   },
   {
-   "arquivo": "api/_lib/contracts.ts",
-   "linhas": 606
+   "arquivo": "src/components/QuoteDrawer.tsx",
+   "linhas": 614
   },
   {
-   "arquivo": "src/components/QuoteDrawer.tsx",
-   "linhas": 602
+   "arquivo": "api/_lib/contracts.ts",
+   "linhas": 606
   },
   {
    "arquivo": "scripts/validate-product-content.mjs",
