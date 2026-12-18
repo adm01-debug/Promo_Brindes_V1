@@ -10,7 +10,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
 
-select plan(53);
+select plan(54);
 
 -- === Fixtures ====================================================================
 
@@ -567,9 +567,16 @@ select ok(
   not pg_catalog.has_function_privilege('anon', 'public.cancel_site_notification_backlog(text)', 'execute'),
   'anon nao corta o backlog'
 );
+-- Issue #703: o back-office roda no navegador com o JWT do operador; o guard e
+-- assert_site_operator() dentro da funcao, entao a concessao a authenticated fica e
+-- so anon e barrado. Fixado aqui para ninguem revogar "para zerar o Advisor".
 select ok(
   pg_catalog.has_function_privilege('authenticated', 'public.cancel_site_notification_backlog(text)', 'execute'),
   'authenticated pode chamar a porta (a checagem real e a allowlist)'
+);
+select ok(
+  not pg_catalog.has_function_privilege('anon', 'public.cancel_site_notification_backlog(text)', 'execute'),
+  'anon nao alcanca a porta do back-office'
 );
 select ok(
   not pg_catalog.has_function_privilege('authenticated', 'site_private.notification_delivery_is_eligible(text,uuid,timestamp with time zone,interval)', 'execute'),
