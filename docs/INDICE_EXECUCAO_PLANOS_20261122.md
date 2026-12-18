@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-18 06:50 UTC · HEAD em `fc53cc0a` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-18 07:18 UTC · HEAD em `455603ef` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -335,7 +335,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-099` | [médio · S] · Testes de feedback de navegação | `e2e/smoke.spec.ts:2365`<br>`e2e/smoke.spec.ts:2368`<br>`e2e/smoke.spec.ts:2387` |
 | `N-100` | [médio · S] · Orçamento de deslocamento de layout nas rotas principais | `e2e/web-vitals.spec.ts:4` |
 | `N-101` | [alto · S] · Botões do back-office sem estilo nenhum | `tests/ui/botoes-backoffice.test.ts:9`<br>`tests/ui/botoes-backoffice.test.ts:12` |
-| `N-102` | [alto · M] · Reduzir as variantes de botão a quatro papéis declarados | `tests/ui/tokens-e-botoes-unicos.test.ts:40`<br>`tests/ui/tokens-e-botoes-unicos.test.ts:43` |
+| `N-102` | [alto · M] · Reduzir as variantes de botão a quatro papéis declarados | `tests/ui/css-sem-alvo.test.ts:39`<br>`tests/ui/css-sem-alvo.test.ts:75`<br>`tests/ui/tokens-e-botoes-unicos.test.ts:40` |
 | `N-103` | [alto · M] · Eliminar a camada de design duplicada | `tests/ui/tokens-e-botoes-unicos.test.ts:16`<br>`tests/ui/tokens-e-botoes-unicos.test.ts:19` |
 | `N-104` | [alto · S] · Indicador de seção atual no menu de celular | `src/components/Layout.tsx:350`<br>`tests/ui/menu-celular-ativo.test.ts:9`<br>`tests/ui/menu-celular-ativo.test.ts:12` |
 | `N-105` | [alto · S] · Glossário de rótulos em um só arquivo | `src/lib/navigation.ts:56` |
