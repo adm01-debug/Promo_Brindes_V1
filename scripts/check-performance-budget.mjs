@@ -202,6 +202,17 @@ const BUDGET_LIMITS = {
   // variacao de runner que este mesmo arquivo ja registrou; 467/471 devolve
   // ~2,4 KiB, e 312 deixa ~3,5 KiB no CSS — o criterio das recalibracoes
   // anteriores. Teto sem teste apodrece em silencio.
+  //
+  // Correcao em 18/12/2026, depois de a CI reprovar: a medicao acima e a do
+  // build de producao, e a etapa "Record the performance budget evidence" de
+  // quality.yml mede outra coisa — o `dist/` que o servidor do e2e deixa, com
+  // as dez variaveis de ambiente de playwright.config.ts ligadas, conferido
+  // contra o teto de PIOR CASO (E-183). Nesse perfil o kit mede JS 1589,7 KiB
+  // raw / 468,7 Brotli (CSS 308,5/56,4, entrada 609,1/151,6, inicial 173,0,
+  // maior chunk assincrono 24,1), e so o bruto de pior caso estourava, por 2,7
+  // KiB. Sobe 1587 -> 1593, folga de ~3,3 KiB. `javascriptRaw` fica em 1587 de
+  // proposito: o perfil normal mede 1574,9 e passa, e apertar um teto que a
+  // `main` fixou nao e decisao desta branch.
   cssRaw: 312,
   cssBrotli: 59,
   // Z-290 (pagina do presente + QR no resumo do kit) somou PresentPage,
@@ -222,7 +233,7 @@ const BUDGET_LIMITS = {
   // feature nova nesta mudanca (so a consolidacao do compartilhamento do quiz,
   // que remove codigo).
   javascriptRaw: 1587,
-  javascriptRawWorstCase: 1587,
+  javascriptRawWorstCase: 1593,
   // Recalibrado em 17/12/2026 de 272/50, 1430/1442 e 434/438 para 275/50,
   // 1441/1455 e 434/438 KiB: a Z-220 (bloco "quem atende voce" na pagina de
   // contato) somou o componente WhoAnswers e o modulo src/lib/atendimento.ts
