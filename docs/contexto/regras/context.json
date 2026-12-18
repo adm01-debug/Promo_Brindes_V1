@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "af7ae9feb9073939b5e064d88252a5e09152bfe0",
+  "sha": "7c24db06d8556f3254aacbb7cf88bf214114d793",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-18 06:53 UTC",
-  "files_total": 1552,
-  "code_files": 1138,
-  "code_lines": 164199,
+  "generated_at": "2026-12-18 07:37 UTC",
+  "files_total": 1553,
+  "code_files": 1139,
+  "code_lines": 164245,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "1404bfe7c7e1c4c2",
+ "facts_hash": "13f995142a5405a6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,7 +368,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 587,
+   ".ts": 588,
    ".tsx": 262,
    ".sql": 179,
    ".mjs": 101,
@@ -12933,7 +12933,7 @@
   {
    "module": "api",
    "files": 70,
-   "lines": 9136,
+   "lines": 9118,
    "tables": [],
    "exports": [
     "approval-token.ts: handler, async",
@@ -14131,8 +14131,8 @@
   },
   {
    "module": "tests",
-   "files": 161,
-   "lines": 23034,
+   "files": 162,
+   "lines": 23098,
    "tables": [
     "constructor",
     "quote_requests",
@@ -23292,8 +23292,8 @@
    {
     "file": "api/notification-events-whatsapp.ts",
     "name": "applyWhatsAppEvent",
-    "params": "payload: WhatsAppWebhookPayload, version: WebhookEventVersion",
-    "body": "if (version !== 'v1') return json(400, { error: 'unsupported_webhook_version' }); const statuses = (payload.entry || []) .flatMap((entry) => entry.changes || []) .flatMap((change) => change.value?.statuses || []); if (statuses.length > MAX_STATUSES_PER_WEBHOOK) return json(413, { error: 'too_many_events' }); const outcomes = await applyStatusesWithLimit(statuses, MAX_CONCURRENT_STATUS_RPCS, version); // Só a falha transitória pede reentrega; status recusado pela RPC sai do lote. if (outcomes.inc …"
+    "params": "payload: WhatsAppEvent, version: WebhookEventVersion",
+    "body": "if (version !== 'v1') return json(400, { error: 'unsupported_webhook_version' }); const statuses = whatsappStatuses(payload); if (statuses.length > MAX_STATUSES_PER_WEBHOOK) return json(413, { error: 'too_many_events' }); const outcomes = await applyStatusesWithLimit(statuses, MAX_CONCURRENT_STATUS_RPCS, version); // Só a falha transitória pede reentrega; status recusado pela RPC sai do lote. if (outcomes.includes('failed')) return json(500, { error: 'apply_failed' }); return json(200, { ok: tru …"
    },
    {
     "file": "api/_lib/contracts.ts",
@@ -43958,6 +43958,26 @@
     "name": "rejeita quando o header ou o segredo estão ausentes"
    },
    {
+    "file": "tests/api/whatsappEvent.schema.test.ts",
+    "name": "E-012: motivo da devolução só quando a Meta manda texto"
+   },
+   {
+    "file": "tests/api/whatsappEvent.schema.test.ts",
+    "name": "corta o motivo em 200 caracteres, para não gravar texto sem fim do provedor"
+   },
+   {
+    "file": "tests/api/whatsappEvent.schema.test.ts",
+    "name": "E-012: achatar os status do lote da Meta"
+   },
+   {
+    "file": "tests/api/whatsappEvent.schema.test.ts",
+    "name": "junta os status de todas as entradas e de todas as mudanças"
+   },
+   {
+    "file": "tests/api/whatsappEvent.schema.test.ts",
+    "name": "%s não devolve status nenhum, em vez de quebrar"
+   },
+   {
     "file": "tests/api/contracts/backward-compatibility.contract.test.ts",
     "name": "compatibilidade retroativa da v1 do fluxo de lead"
    },
@@ -55390,7 +55410,7 @@
   },
   "api/notification-events-whatsapp.ts": {
    "path": "api/notification-events-whatsapp.ts",
-   "lines": 213,
+   "lines": 195,
    "exports": [
     "const REQUEST_TIMEOUT_MS",
     "const MAX_WEBHOOK_BODY_BYTES",
@@ -55449,8 +55469,8 @@
     },
     {
      "name": "applyWhatsAppEvent",
-     "params": "payload: WhatsAppWebhookPayload, version: WebhookEventVersion",
-     "body": "if (version !== 'v1') return json(400, { error: 'unsupported_webhook_version' }); const statuses = (payload.entry || []) .flatMap((entry) => entry.changes || []) .flatMap((change) => change.value?.statuses || []); if (statuses.length > MAX_STATUSES_PER_WEBHOOK) return json(413, { error: 'too_many_events' }); const outcomes = await applyStatusesWithLimit(statuses, MAX_CONCURRENT_STATUS_RPCS, version); // Só a falha transitória pede reentrega; status recusado pela RPC sai do lote. if (outcomes.inc …"
+     "params": "payload: WhatsAppEvent, version: WebhookEventVersion",
+     "body": "if (version !== 'v1') return json(400, { error: 'unsupported_webhook_version' }); const statuses = whatsappStatuses(payload); if (statuses.length > MAX_STATUSES_PER_WEBHOOK) return json(413, { error: 'too_many_events' }); const outcomes = await applyStatusesWithLimit(statuses, MAX_CONCURRENT_STATUS_RPCS, version); // Só a falha transitória pede reentrega; status recusado pela RPC sai do lote. if (outcomes.includes('failed')) return json(500, { error: 'apply_failed' }); return json(200, { ok: tru …"
     }
    ]
   },
@@ -77918,6 +77938,23 @@
     "rejeita quando o header ou o segredo estão ausentes"
    ]
   },
+  "tests/api/whatsappEvent.schema.test.ts": {
+   "path": "tests/api/whatsappEvent.schema.test.ts",
+   "lines": 64,
+   "is_test": true,
+   "rule_comments": [
+    "os dois helpers vivem ali \"para os testes conferirem a regra num lugar só\" —",
+    "mas nenhum teste os importava, e a rota mantinha a própria cópia da regra.",
+    "Agora a rota chama os helpers; estes casos cobrem a regra na fonte, com as"
+   ],
+   "tests": [
+    "E-012: motivo da devolução só quando a Meta manda texto",
+    "corta o motivo em 200 caracteres, para não gravar texto sem fim do provedor",
+    "E-012: achatar os status do lote da Meta",
+    "junta os status de todas as entradas e de todas as mudanças",
+    "%s não devolve status nenhum, em vez de quebrar"
+   ]
+  },
   "tests/api/contracts/backward-compatibility.contract.test.ts": {
    "path": "tests/api/contracts/backward-compatibility.contract.test.ts",
    "lines": 70,
@@ -79055,10 +79092,21 @@
   }
  },
  "git": {
-  "sha": "af7ae9feb9073939b5e064d88252a5e09152bfe0",
+  "sha": "7c24db06d8556f3254aacbb7cf88bf214114d793",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "7c24db0",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "chore(whatsapp): a rota do webhook passa a usar as funções do schema (E-012) (#724)",
+    "files": [
+     "api/notification-events-whatsapp.ts",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "tests/api/whatsappEvent.schema.test.ts"
+    ]
+   },
    {
     "sha": "af7ae9f",
     "date": "2026-12-18",
@@ -79718,26 +79766,6 @@
      "src/lib/shareLanding.test.ts",
      "src/lib/shareLanding.ts"
     ]
-   },
-   {
-    "sha": "c2e5b2a",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "feat(z287): bloco \"chegou esta semana\" no feed (#690)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/plano-z/05-blocos-I-J-K-L.md",
-     "scripts/check-performance-budget.mjs",
-     "src/components/feed/feedItems.test.tsx",
-     "src/components/feed/feedItems.ts",
-     "src/components/feed/renderers/NoveltyFeedItem.tsx",
-     "src/components/feed/useFeedSource.ts",
-     "src/lib/catalog.ts",
-     "src/lib/novelties.test.ts",
-     "src/lib/novelties.ts",
-     "src/repZ287.test.tsx",
-     "src/types.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -79748,10 +79776,6 @@
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
     6
-   ],
-   [
-    "scripts/check-performance-budget.mjs",
-    5
    ],
    [
     "api/site-page.ts",
@@ -79766,11 +79790,11 @@
     4
    ],
    [
-    "docs/plano-z/05-blocos-I-J-K-L.md",
+    "docs/plano-z/04-blocos-G-H.md",
     4
    ],
    [
-    "docs/plano-z/04-blocos-G-H.md",
+    "scripts/check-performance-budget.mjs",
     4
    ],
    [
@@ -79787,6 +79811,10 @@
    ],
    [
     "docs/AUDITORIA_REFS_REMOTAS_20261217.md",
+    3
+   ],
+   [
+    "docs/plano-z/05-blocos-I-J-K-L.md",
     3
    ],
    [

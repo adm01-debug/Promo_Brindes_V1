@@ -1048,7 +1048,7 @@
    "usado_por_modulos": [
     "api"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -1614,7 +1614,7 @@
     "REQUEST_TIMEOUT_MS"
    ],
    "export_default": "(anônimo)",
-   "linhas": 213,
+   "linhas": 195,
    "tabelas": [],
    "rpcs": [
     "apply_site_notification_provider_event"

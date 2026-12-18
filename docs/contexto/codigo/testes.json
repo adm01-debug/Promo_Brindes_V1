@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 543,
+ "total": 544,
  "por_tipo": {
   "contrato": 12,
   "e2e": 50,
   "pytest": 4,
-  "unit": 418
+  "unit": 419
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "tests/",
-   "arquivos": 161
+   "arquivos": 162
   },
   {
    "padrao": "e2e/",
@@ -3684,6 +3684,15 @@
    "casos": 11
   },
   {
+   "arquivo": "tests/api/whatsappEvent.schema.test.ts",
+   "tipo": "unit",
+   "linhas": 64,
+   "testa": [
+    "api/_lib/schemas/whatsappEvent.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "tests/catalog-public-contract.node.mjs",
    "tipo": "contrato",
    "linhas": 595,
@@ -4629,6 +4638,7 @@
   "api/_lib/publicProductPage.ts": 4,
   "api/_lib/rateLimit.ts": 1,
   "api/_lib/schemas/lead.ts": 3,
+  "api/_lib/schemas/whatsappEvent.ts": 1,
   "api/_lib/sharedSelections.ts": 2,
   "api/_lib/siteDatabase.ts": 3,
   "api/_lib/siteOrigin.ts": 1,

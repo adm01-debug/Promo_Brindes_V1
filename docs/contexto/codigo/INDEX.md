@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `af7ae9feb9073939b5e064d88252a5e09152bfe0` (2026-12-18T06:47:19Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7c24db06d8556f3254aacbb7cf88bf214114d793` (2026-12-18T07:15:27Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (849), Markdown (233), SQL (179), JavaScript (102), JSON (83), CSS (33), YAML (26), Python (8)
+- linguagens: TypeScript (850), Markdown (233), SQL (179), JavaScript (102), JSON (83), CSS (33), YAML (26), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: vercel-functions
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1740 |
-| arquivos_codigo | 957 |
-| linhas_codigo | 133864 |
+| arquivos_total | 1741 |
+| arquivos_codigo | 958 |
+| linhas_codigo | 133910 |
 | rotas | 62 |
 | rotas_http_backend | 26 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 34 |
 | migrations | 112 |
 | cron_jobs | 0 |
-| testes | 543 |
+| testes | 544 |
 | workflows | 22 |
 | scripts | 56 |
 | docs_md | 233 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (84), src/pages (36), src/context (3)
 - hooks: src/lib (14), src/components (3), src/context (3)
 - servicos_logica: src/lib (167), api/_lib (43), src/context (4)
-- testes: co-localizado (*.test) (264), tests/ (161), e2e/ (50)
+- testes: co-localizado (*.test) (264), tests/ (162), e2e/ (50)
 - edge_functions: n/d
 - migrations: site-supabase/supabase/migrations
 - scripts: scripts/maintenance (4), scripts/inventario (3), scripts/regras_negocio (3)
@@ -215,7 +215,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (166)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (167)
 - scripts/check-performance-budget.mjs (59)
 - src/styles.css (49)
 - e2e/smoke.spec.ts (45)
@@ -474,6 +474,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-18 `7c24db0` chore(whatsapp): a rota do webhook passa a usar as funções do schema (E-012) (#724)
 - 2026-12-18 `af7ae9f` fix(catálogo): visitante via "Failed to fetch" quando uma leitura falhava (#721)
 - 2026-12-18 `569674d` fix(contato): o teto do telefone passa a vir de um lugar só (E-166) (#723)
 - 2026-12-18 `4b747c1` fix(rotas): 4 rotas públicas respondiam 404 por falta de rewrite (#722)
@@ -488,7 +489,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-17 `d7b6782` fix: typecheck de api quebrava o release por BufferSource (#710)
 - 2026-12-17 `406c44f` fix: import ESM com extensão derrubava site-page em produção (#709)
 - 2026-12-17 `5227046` chore(docs): regera dicionario e schema apos a issue #703
-- 2026-12-17 `1dc45c7` fix(db): retira de anon o execute de increment_magazine_open (issue #703)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

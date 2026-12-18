@@ -22,7 +22,7 @@
   ],
   "testes": [
    "co-localizado (*.test) (264)",
-   "tests/ (161)",
+   "tests/ (162)",
    "e2e/ (50)"
   ],
   "edge_functions": null,
@@ -53,11 +53,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(whatsapp): a rota do webhook passa a usar as funções do schema (E-012) (#724)",
    "fix(catálogo): visitante via \"Failed to fetch\" quando uma leitura falhava (#721)",
    "fix(contato): o teto do telefone passa a vir de um lugar só (E-166) (#723)",
    "fix(rotas): 4 rotas públicas respondiam 404 por falta de rewrite (#722)",
-   "fix(briefing): refazer a nova tentativa de vincular arquivo, que a tela prometia sem entregar (#720)",
-   "test(radar): repor as 9 guardas de histórico, campanha e origem da busca que se perderam (#719)"
+   "fix(briefing): refazer a nova tentativa de vincular arquivo, que a tela prometia sem entregar (#720)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

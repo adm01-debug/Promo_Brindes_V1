@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `af7ae9feb9` · branch `main` · 2026-12-18 06:53 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7c24db06d8` · branch `main` · 2026-12-18 07:37 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1166,9 +1166,9 @@ _nenhum item encontrado_
   ```
   const outcomes: StatusOutcome[] = []; for (let start = 0; start < statuses.length; start += limit) { const slice = statuses.slice(start, start + limit); outcomes.push(...await Promise.all(slice.map((status) => applyStatus(status, version)))); } return outcomes;
   ```
-- **applyWhatsAppEvent(payload: WhatsAppWebhookPayload, version: WebhookEventVersion)** — `api/notification-events-whatsapp.ts`
+- **applyWhatsAppEvent(payload: WhatsAppEvent, version: WebhookEventVersion)** — `api/notification-events-whatsapp.ts`
   ```
-  if (version !== 'v1') return json(400, { error: 'unsupported_webhook_version' }); const statuses = (payload.entry || []) .flatMap((entry) => entry.changes || []) .flatMap((change) => change.value?.statuses || []); if (statuses.length > MAX_STATUSES_PER_WEBHOOK) return json(413, { error: 'too_many_events' }); const outcomes = await applyStatusesWithLimit(statuses, MAX_CONCURRENT_STATUS_RPCS, version); // Só a falha transitória pede reentrega; status recusado pela RPC sai do lote. if (outcomes.inc …
+  if (version !== 'v1') return json(400, { error: 'unsupported_webhook_version' }); const statuses = whatsappStatuses(payload); if (statuses.length > MAX_STATUSES_PER_WEBHOOK) return json(413, { error: 'too_many_events' }); const outcomes = await applyStatusesWithLimit(statuses, MAX_CONCURRENT_STATUS_RPCS, version); // Só a falha transitória pede reentrega; status recusado pela RPC sai do lote. if (outcomes.includes('failed')) return json(500, { error: 'apply_failed' }); return json(200, { ok: tru …
   ```
 - **validCalendarDate(value: string, field: string)** — `api/_lib/contracts.ts`
   ```
@@ -2204,7 +2204,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (5377 testes em 527 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5382 testes em 528 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2508,7 +2508,7 @@ _nenhum item encontrado_
 | `src/components/brand/LogoUpload.test.tsx` | 5 | LogoUpload · não guarda sem a declaração de direitos · guarda com direitos e registra o evento do funil · apaga o logo e as cores guardadas … |
 | `src/components/feed/FilterChips.test.tsx` | 5 | FilterChips (Z-062) · mostra o painel completo pelo  · sem filtro aplicado a faixa continua com a entrada do painel · remove um filtro em um toque, sem mexer nos outros … |
 | `src/components/feed/renderers/EditorialFeedItems.test.tsx` | 5 | IdeaFeedItem (Z-059) · mostra as pecas, a ideia inteira e a saida para o catalogo · sem pecas ainda abre a ideia · KitFeedItem (Z-059) … |
-| … +227 linhas — lista completa em `context.json` | | |
+| … +228 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
