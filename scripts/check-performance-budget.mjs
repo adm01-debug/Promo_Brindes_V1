@@ -215,9 +215,10 @@ const BUDGET_LIMITS = {
   // `main` fixou nao e decisao desta branch.
   // Recalibrado em 18/12/2026 somando as duas mudancas: a Z-161 trouxe o bloco
   // `.real-life__*` e a main (#728) devolveu as regras do teaser de catalogos
-  // em home.css (~3 KiB raw). Medido no build deste HEAD; teto provisorio.
-  cssRaw: 318,
-  cssBrotli: 60,
+  // em home.css (~3 KiB raw). Build deste HEAD depois do rebase: CSS 313,2 KiB
+  // raw / 57,3 Brotli; 315/58 mantem ~1,8 KiB de folga, o criterio de sempre.
+  cssRaw: 315,
+  cssBrotli: 58,
   // Z-290 (pagina do presente + QR no resumo do kit) somou PresentPage,
   // presentToken, PresentQr e a regra de redacao /presente/:token. Medido nesta
   // branch em 16/12/2026: JavaScript total 1468,9 KiB nos dois perfis, por isso
