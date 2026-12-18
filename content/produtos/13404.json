@@ -16,5 +16,12 @@
   "combinaCom": [
     "03006",
     "14809"
-  ]
+  ],
+  "areaLogo": {
+    "x": 30,
+    "y": 33,
+    "w": 40,
+    "h": 20,
+    "superficie": "plana"
+  }
 }

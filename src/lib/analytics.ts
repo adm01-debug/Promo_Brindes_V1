@@ -374,7 +374,7 @@ const PUBLIC_ANALYTICS_PATHS = new Set([
 ]);
 
 // Rotas que existem no roteador mas não entram no painel com o próprio nome.
-const UNLISTED_APP_PATHS = new Set(['/admin/orcamentos', '/admin/contatos', '/estudio']);
+const UNLISTED_APP_PATHS = new Set(['/admin/orcamentos', '/admin/contatos', '/admin/marcar-area', '/estudio']);
 
 /** Mantém os eventos úteis sem transmitir IDs, URLs arbitrárias ou caminhos privados. */
 export function redactAnalyticsPathname(pathname: string): string {
