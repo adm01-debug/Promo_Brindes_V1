@@ -1,5 +1,5 @@
 import { ArrowRight, Check, Copy, Link2, PackageOpen, Play, Printer, ShieldCheck, Sparkles } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { Seo } from '../components/Seo';
 import { ReturnActions } from '../components/ReturnActions';
@@ -15,10 +15,17 @@ import {
   requestApprovalCover,
 } from '../lib/approval';
 import { fetchProductsByIds } from '../lib/catalog';
+import { readableMagazineAccent } from '../lib/magazineAccent';
+import { linkBrand } from '../lib/sharedBrand';
 import { useQuoteCart } from '../context/quoteCart';
 import { replaceBrokenProductImage } from '../lib/images';
 import { loadProductContent } from '../lib/productContent';
-import { fetchPersistentSharedSelection, hydrateSharedSelectionDetails, isPersistentSharedSelectionToken } from '../lib/sharedSelection';
+import {
+  fetchPersistentSharedSelection,
+  hydrateSharedSelectionDetails,
+  isPersistentSharedSelectionToken,
+  type SharedSelectionBranding,
+} from '../lib/sharedSelection';
 import { persistentSharedSelectionsEnabled } from '../lib/siteFeatureFlags';
 import { usageIndex } from '../lib/usageIndex';
 import { approvalUsageLine, approvalUsageSummary, type ApprovalUsageLine } from '../lib/approvalUsage';
@@ -50,6 +57,9 @@ export default function ApprovalPage() {
   // Z-211: prazo publicado vem do produto hidratado, junto do item.
   const [leadTimes, setLeadTimes] = useState<(number | null)[]>([]);
   const [unavailable, setUnavailable] = useState(0);
+  // Z-243: marca que viaja no link (nome, acento e logo consentido).
+  const [linkBranding, setLinkBranding] = useState<SharedSelectionBranding | null>(null);
+  const [logoUrl, setLogoUrl] = useState<string | null>(null);
   // Z-210: motivo da cunhagem + indice de uso com fonte, por SKU.
   const [reasons, setReasons] = useState<Record<string, ApprovalUsageLine>>({});
   const [copyState, setCopyState] = useState<'idle' | 'copied' | 'error'>('idle');
@@ -88,6 +98,8 @@ export default function ApprovalPage() {
         const hydration = hydrateSharedSelectionDetails(selection.items, products);
         setItems(hydration.items);
         setLeadTimes(products.map((product) => product.leadTimeDays));
+        setLinkBranding(selection.branding ?? null);
+        setLogoUrl(selection.logoUrl ?? null);
         setUnavailable(hydration.unavailableProductReferences.length + hydration.unavailableVariantReferences.length);
         setPhase('pronto');
       })
@@ -200,6 +212,9 @@ export default function ApprovalPage() {
     );
   }
 
+  const brand = linkBrand(linkBranding, logoUrl);
+  const brandAccent = readableMagazineAccent(brand?.accent);
+
   return (
     <>
       <Seo
@@ -209,8 +224,25 @@ export default function ApprovalPage() {
         path="/aprovar"
         noIndex
       />
-      <header className="approval-hero">
+      <header
+        className={brandAccent ? 'approval-hero approval-hero--brand' : 'approval-hero'}
+        style={brandAccent ? ({ '--approval-brand': brandAccent } as CSSProperties) : undefined}
+      >
         <div className="container">
+          {brand ? (
+            <div className="approval-hero__brand">
+              {brand.logoUrl ? (
+                <img
+                  className="approval-hero__logo"
+                  src={brand.logoUrl}
+                  alt={brand.name ? `Logotipo de ${brand.name}` : 'Logotipo da marca'}
+                  decoding="async"
+                  onError={(event) => { event.currentTarget.style.display = 'none'; }}
+                />
+              ) : null}
+              {brand.name ? <span className="approval-hero__brand-name">{brand.name}</span> : null}
+            </div>
+          ) : null}
           <span className="section-kicker">Para aprovar</span>
           <h1>{cover.name || 'Campanha para o seu time'}</h1>
           {cover.idea ? <p className="approval-hero__idea">“{cover.idea}”</p> : null}

@@ -5,16 +5,24 @@ import { CAMPAIGN_CARD_SIZES, buildCampaignCard, campaignCardFileName } from './
 // escritos e o PNG devolvido.
 function stubCanvas() {
   const fillText = vi.fn();
+  const drawImage = vi.fn();
   const toBlob = vi.fn((callback: BlobCallback) => callback(new Blob(['png'], { type: 'image/png' })));
-  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({
+  const styles: string[] = [];
+  const ctx = {
     fillRect: vi.fn(),
     fillText,
+    drawImage,
     measureText: (text: string) => ({ width: text.length * 20 }),
-    fillStyle: '',
     font: '',
-  } as unknown as CanvasRenderingContext2D);
+  } as unknown as CanvasRenderingContext2D;
+  let fillStyle = '';
+  Object.defineProperty(ctx, 'fillStyle', {
+    get: () => fillStyle,
+    set: (value: string) => { fillStyle = value; styles.push(value); },
+  });
+  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(ctx);
   vi.spyOn(HTMLCanvasElement.prototype, 'toBlob').mockImplementation(toBlob);
-  return { fillText, toBlob };
+  return { fillText, toBlob, drawImage, styles };
 }
 
 const base = {
@@ -70,5 +78,47 @@ describe('cartao do resultado do quiz (Z-094)', () => {
     expect(campaignCardFileName('Kit Aurora — time novo!', 'story'))
       .toBe('promo-brindes-kit-aurora-time-novo-story.png');
     expect(campaignCardFileName('   ', 'feed')).toBe('promo-brindes-campanha-feed.png');
+  });
+});
+
+describe('marca da conta no cartao do resultado (Z-243)', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+  });
+
+  it('usa nome e cor da marca no lugar do padrao do site', async () => {
+    const { fillText, styles } = stubCanvas();
+    await buildCampaignCard({ ...base, brand: { name: 'Grupo Aurora', accent: '#112233' } }, 'story');
+    const textos = fillText.mock.calls.map((call) => String(call[0]));
+    expect(textos).toContain('Grupo Aurora');
+    expect(textos).not.toContain('PROMO BRINDES');
+    expect(styles).toContain('#112233');
+  });
+
+  it('desenha o logo da marca quando ele vem do aparelho', async () => {
+    const { drawImage } = stubCanvas();
+    class FakeImage {
+      crossOrigin = '';
+      onload: (() => void) | null = null;
+      onerror: (() => void) | null = null;
+      naturalWidth = 200;
+      naturalHeight = 80;
+      set src(_value: string) { queueMicrotask(() => this.onload?.()); }
+    }
+    vi.stubGlobal('Image', FakeImage);
+    await buildCampaignCard({ ...base, brand: { name: 'Grupo Aurora', accent: '#112233', logo: 'data:image/png;base64,AAAA' } }, 'story');
+    expect(drawImage).toHaveBeenCalledTimes(1);
+    const [, , , lw, lh] = drawImage.mock.calls[0] as unknown as [unknown, number, number, number, number];
+    expect(lw).toBeLessThanOrEqual(200);
+    expect(lh).toBeLessThanOrEqual(64);
+  });
+
+  it('sem marca valida, fica o padrao do site e logo fora de data/https e ignorado', async () => {
+    const { fillText, drawImage } = stubCanvas();
+    await buildCampaignCard({ ...base, brand: { name: '   ', accent: 'nao-e-cor', logo: 'javascript:alert(1)' } }, 'story');
+    const textos = fillText.mock.calls.map((call) => String(call[0]));
+    expect(textos).toContain('PROMO BRINDES');
+    expect(drawImage).not.toHaveBeenCalled();
   });
 });

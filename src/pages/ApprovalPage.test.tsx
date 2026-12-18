@@ -116,4 +116,30 @@ describe('ApprovalPage (Z-206)', () => {
     );
     expect(await screen.findByText(/não está mais disponível/)).toBeInTheDocument();
   });
+
+  it('Z-243: com marca no link, o hero mostra nome, acento e logo', async () => {
+    mocks.fetchPersistent.mockResolvedValue({
+      items: [
+        { id: '11111111-1111-4111-8111-aaaaaaaaaaaa', q: 120 },
+        { id: '11111111-1111-4111-8111-bbbbbbbbbbbb', q: 40 },
+      ],
+      expiresAt: '2027-01-01T00:00:00.000Z',
+      createdAt: null,
+      branding: { marca: 'Grupo Aurora', principal: '#112233', paleta: ['#112233'] },
+      logoUrl: 'https://proj.supabase.co/storage/v1/object/sign/customer-briefing-assets/logo.png?token=t',
+    });
+    renderPage(`?c=${COVER}`);
+    expect(await screen.findByText('Grupo Aurora')).toBeInTheDocument();
+    expect(screen.getByAltText('Logotipo de Grupo Aurora')).toHaveAttribute('src', expect.stringContaining('customer-briefing-assets'));
+    const hero = document.querySelector('.approval-hero') as HTMLElement;
+    expect(hero).toHaveClass('approval-hero--brand');
+    expect(hero.getAttribute('style')).toContain('--approval-brand');
+  });
+
+  it('Z-243: sem marca, o hero segue no padrao do site', async () => {
+    renderPage(`?c=${COVER}`);
+    expect(await screen.findByRole('heading', { level: 1, name: 'Kit Boas-vindas 2027' })).toBeInTheDocument();
+    expect(document.querySelector('.approval-hero__brand')).toBeNull();
+    expect(document.querySelector('.approval-hero')).not.toHaveClass('approval-hero--brand');
+  });
 });
