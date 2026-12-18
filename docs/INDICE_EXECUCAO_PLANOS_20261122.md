@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-18 05:33 UTC · HEAD em `bffa3232` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-18 06:15 UTC · HEAD em `32ec5b55` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -121,7 +121,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-075` | Área do cliente mostra "Carregando…" e erro ao mesmo tempo | `src/pages/CustomerAccountPage.test.tsx:55`<br>`src/pages/CustomerAccountPage.test.tsx:66`<br>`src/pages/CustomerAccountPage.tsx:242` |
 | `E-076` | Histórico refaz uma RPC de escrita a cada filtro e a cada mudança de sessão | `src/pages/CustomerAccountPage.test.tsx:41`<br>`src/pages/CustomerAccountPage.tsx:52` |
 | `E-077` | Validade da proposta usa o fuso do dispositivo | `src/lib/customerAccount.test.ts:63`<br>`src/lib/customerAccount.ts:56` |
-| `E-078` | Nova tentativa de categorias não volta ao carregamento | `src/lib/hooks.categories.test.tsx:9`<br>`src/lib/hooks.ts:98`<br>`src/lib/hooks.ts:114` |
+| `E-078` | Nova tentativa de categorias não volta ao carregamento | `src/lib/hooks.categories.test.tsx:9`<br>`src/lib/hooks.ts:109`<br>`src/lib/hooks.ts:125` |
 | `E-079` | "Apagar rascunho" não apaga o nome da seleção | `src/pages/QuotePage.tsx:520` |
 | `E-080` | Data inválida derruba a página do cliente | `src/components/SavedSelections.tsx:11`<br>`src/pages/CustomerAccountPage.tsx:22`<br>`src/pages/CustomerQuotePage.tsx:27` |
 | `E-081` | Montar kit usa API de identificador sem alternativa | `src/lib/browserCompat.test.ts:4`<br>`src/lib/browserCompat.ts:4` |
