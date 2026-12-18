@@ -15,6 +15,7 @@ import {
   requestApprovalCover,
 } from '../lib/approval';
 import { fetchProductsByIds } from '../lib/catalog';
+import { useQuoteCart } from '../context/quoteCart';
 import { replaceBrokenProductImage } from '../lib/images';
 import { loadProductContent } from '../lib/productContent';
 import { fetchPersistentSharedSelection, hydrateSharedSelectionDetails, isPersistentSharedSelectionToken } from '../lib/sharedSelection';
@@ -54,7 +55,16 @@ export default function ApprovalPage() {
   const [copyState, setCopyState] = useState<'idle' | 'copied' | 'error'>('idle');
   // Z-208: quem monta a campanha vai mostrar na sala (ou na TV via celular).
   const [presenting, setPresenting] = useState(false);
-  const [builder, setBuilder] = useState({ open: false, name: '', idea: '', author: '', busy: false, error: '' });
+  const cart = useQuoteCart();
+  // Z-207: a capa ou a selecao guardada no carrinho ja preenchem nome e ideia.
+  const [builder, setBuilder] = useState(() => ({
+    open: false,
+    name: (cover.name || cart.selectionTitle?.trim() || '').slice(0, 40),
+    idea: (cover.idea || cart.selectionIdea?.trim() || '').slice(0, 140),
+    author: cover.author || '',
+    busy: false,
+    error: '',
+  }));
   const [localVersion, setLocalVersion] = useState(0);
   const liveRef = useRef<HTMLSpanElement>(null);
 
@@ -222,7 +232,7 @@ export default function ApprovalPage() {
             </button>
             <button className="button button--light" type="button" onClick={() => setPresenting(true)}><Play size={17} /> Apresentar</button>
             <a className="button button--ghost-light" href={coverToken ? `${approvalUrl(token)}/imprimir?c=${encodeURIComponent(coverToken)}` : `${approvalUrl(token)}/imprimir`} target="_blank" rel="noopener noreferrer"><Printer size={17} /> Versão para imprimir</a>
-            <Link className="button button--ghost-light" to={`/selecoes/compartilhada?s=${encodeURIComponent(token)}`}><Link2 size={17} /> Ver a seleção completa</Link>
+            <Link className="button button--ghost-light" to={`/selecoes/compartilhada?s=${encodeURIComponent(token)}${coverToken ? `&c=${encodeURIComponent(coverToken)}` : ''}`}><Link2 size={17} /> Ver a seleção completa</Link>
           </div>
           <span ref={liveRef} className="sr-only" role="status" aria-live="polite">{copyState === 'copied' ? 'Link copiado.' : ''}</span>
         </div>

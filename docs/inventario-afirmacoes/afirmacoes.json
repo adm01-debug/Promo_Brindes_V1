@@ -13,7 +13,7 @@
         },
         {
           "file": "src/components/QuoteDrawer.tsx",
-          "line": 586,
+          "line": 598,
           "snippet": "analisa sua seleção e prepara uma proposta"
         }
       ],
@@ -32,7 +32,7 @@
       "where": [
         {
           "file": "src/components/QuoteDrawer.tsx",
-          "line": 585,
+          "line": 597,
           "snippet": "Zero checkout. Zero compromisso."
         },
         {

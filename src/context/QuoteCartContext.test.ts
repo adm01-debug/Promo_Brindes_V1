@@ -70,6 +70,14 @@ describe('seleção para orçamento', () => {
     expect(cartReducer(typing, { type: 'selection-title', title: '   ' }).selectionTitle).toBeUndefined();
   });
 
+  it('Z-207: guarda a ideia da campanha como digitada e descarta ideia so de espacos', () => {
+    const typed = cartReducer({ items: [item] }, { type: 'selection-idea', idea: 'Algo util no primeiro dia' });
+    expect(typed.selectionIdea).toBe('Algo util no primeiro dia');
+    const long = cartReducer({ items: [item] }, { type: 'selection-idea', idea: 'x'.repeat(200) });
+    expect(long.selectionIdea).toHaveLength(140);
+    expect(cartReducer(typed, { type: 'selection-idea', idea: '   ' }).selectionIdea).toBeUndefined();
+  });
+
   it('separa referência principal de alternativa sem perder o item', () => {
     const alternative = cartReducer({ items: [item] }, { type: 'decision-group', key: item.key, group: 'alternative' });
     expect(alternative.items[0]).toMatchObject({ ...item, decisionGroup: 'alternative' });

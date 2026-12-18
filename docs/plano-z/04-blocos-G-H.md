@@ -181,8 +181,9 @@ Origem: `SharedSelectionPage.tsx`, `api/shared-selections.ts`, mockup Z-041 · T
 
 ### Z-207 · Nome da campanha e ideia como campos da seleção
 Toca: `src/lib/quoteItems.ts` / `customerSelections.ts` (campos `campaignName`, `campaignIdea` ≤ 140 caracteres no JSON já aceito pelo contrato de seleção compartilhada; confirmar em `tests/verify-shared-selection-contract.node.mjs`) · Depende: Z-206 · Gate: C
-- [ ] Se o contrato não aceitar, abrir etapa de DDL no lote ZD-07 e marcar `bloqueada`
-- [ ] Campos da capa não entram em `create_site_shared_selection` (contrato sem campos livres): viajam no token `?c=` (Z-098) e, com conta, ficam em `magazines` (Z-249) (S01, Z15)
+- [x] Se o contrato não aceitar, abrir etapa de DDL no lote ZD-07 e marcar `bloqueada`
+- [x] Campos da capa não entram em `create_site_shared_selection` (contrato sem campos livres): viajam no token `?c=` (Z-098) e, com conta, ficam em `magazines` (Z-249) (S01, Z15)
+  - Nota Z-207: entregue sem DDL. `selectionTitle` e `selectionIdea` (<=140) vivem no carrinho (`quoteCartReducer.ts`), viajam no token `?c=` (`shared/campaignToken.ts`, `CAMPAIGN_TOKEN_MAX_IDEA=140`) e chegam na capa, na aprovação e no link de quem recebe; `approval-token.ts` assina o payload já normalizado para não cortar a ideia em 120.
 
 ### Z-208 · Modo apresentação
 Origem: V4 `src/components/presentation/PresentationMode.tsx`, `hooks/usePresentationMode.ts` → `src/lib/pg4/presentation/` · Toca: `ApprovalPage.tsx` · Depende: Z-206, ZD-01 · Gate: C, V

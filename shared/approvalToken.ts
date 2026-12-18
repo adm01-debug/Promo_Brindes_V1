@@ -10,6 +10,7 @@
 import {
   CAMPAIGN_TOKEN_TTL_SECONDS,
   campaignTokenText,
+  signTokenPayload,
   type CampaignTokenPayload,
   type VerifyCampaignTokenOptions,
 } from './campaignToken.js';
@@ -90,6 +91,16 @@ export function decodeApprovalToken(token: string | null | undefined): ApprovalT
   } catch {
     return null;
   }
+}
+
+/**
+ * Z-207: assina o payload da capa ja normalizado por `approvalTokenPayload`,
+ * preservando a ideia de ate 140 caracteres (o sanitizador da campanha corta em 120).
+ */
+export async function signApprovalToken(input: unknown, secret: string): Promise<string | null> {
+  const payload = approvalTokenPayload(input);
+  if (!payload || !secret) return null;
+  return signTokenPayload(payload, secret);
 }
 
 export type { VerifyCampaignTokenOptions };

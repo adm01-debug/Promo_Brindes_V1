@@ -212,12 +212,12 @@ export default function QuotePage() {
   const submitAbortControllerRef = useRef<AbortController | null>(null);
   const currentIdentityRef = useRef(identityKey);
   currentIdentityRef.current = identityKey;
-  const latestSelectionRef = useRef({ items: cart.items, campaign: cart.campaign, selectionTitle: cart.selectionTitle });
+  const latestSelectionRef = useRef({ items: cart.items, campaign: cart.campaign, selectionTitle: cart.selectionTitle, selectionIdea: cart.selectionIdea });
   // A reconciliação depois do 201 ocorre dentro da mesma janela de commit que
   // pode receber uma edição no drawer. Atualizar no render, como fazemos com
   // currentIdentityRef, impede que uma resposta veja o snapshot anterior
   // enquanto aguarda o useEffect passivo da seleção recém-editada.
-  latestSelectionRef.current = { items: cart.items, campaign: cart.campaign, selectionTitle: cart.selectionTitle };
+  latestSelectionRef.current = { items: cart.items, campaign: cart.campaign, selectionTitle: cart.selectionTitle, selectionIdea: cart.selectionIdea };
   const totalUnits = useMemo(() => cart.items.reduce((sum, item) => sum + item.quantity, 0), [cart.items]);
   // Z-219: o contexto que a pessoa preencheu aqui — itens, campanha, verba e
   // prazo — tambem abre a conversa no WhatsApp, para quem prefere falar antes.
