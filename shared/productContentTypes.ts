@@ -18,7 +18,18 @@ export interface ProductContent {
   videoUso?: { mp4?: string; poster?: string; posterOrigem?: 'promo' | 'cliente-autorizado'; legenda?: string; duracaoS?: number };
   tamanhoNaMao?: ProductContentMedia;
   texturas?: Array<{ foto: string; origem: 'promo' | 'cliente-autorizado'; alt: string; blurhash?: string }>;
-  tecnicas?: Array<{ id: string; amostra?: string; amostraOrigem?: 'promo' | 'cliente-autorizado'; serveParaLogoPequeno?: boolean }>;
+  tecnicas?: Array<{
+    id: string;
+    amostra?: string;
+    amostraOrigem?: 'promo' | 'cliente-autorizado';
+    serveParaLogoPequeno?: boolean;
+    // Z-149: os quatro campos abaixo alimentam a descrição lado a lado; sem eles
+    // o nome vem do id e o resto fica omitido, nunca inventado.
+    nomeAmigavel?: string;
+    servePara?: string;
+    prazoDias?: number;
+    jargao?: string;
+  }>;
   vidaDoBrinde?: { resumo?: string; umDia?: string; umaSemana?: string; umMes?: string };
   indiceDeUso?: { valor: number; fonte: 'asi' | 'cliente' | 'interno' | 'propria' };
   combinaCom?: string[];
