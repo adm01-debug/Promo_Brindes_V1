@@ -3,5 +3,14 @@
   "atualizadoEm": "2026-12-17",
   "vidaDoBrinde": {
     "umMes": "Carteira porta-documento vai para dentro da bolsa ou do bolso e sai de casa sempre que a pessoa sai."
-  }
+  },
+  "tecnicas": [
+    {
+      "id": "hot-stamping",
+      "servePara": "Logo metalico com brilho de acabamento premium",
+      "prazoDias": 6,
+      "jargao": "Hot stamping e uma folha metalica prensada a quente sobre o couro.",
+      "serveParaLogoPequeno": true
+    }
+  ]
 }
