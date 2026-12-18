@@ -2296,7 +2296,7 @@
     "lib",
     "pages"
    ],
-   "coberto_por_testes": 7,
+   "coberto_por_testes": 8,
    "orfao": false
   },
   {
@@ -4344,7 +4344,7 @@
     "lib",
     "pages"
    ],
-   "coberto_por_testes": 8,
+   "coberto_por_testes": 9,
    "orfao": false
   },
   {
@@ -7066,7 +7066,7 @@
    "usado_por_modulos": [
     "pages"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {

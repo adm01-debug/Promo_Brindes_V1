@@ -30,7 +30,7 @@
   },
   {
    "arquivo": "src/context/quoteCart.ts",
-   "importado_por": 30
+   "importado_por": 31
   },
   {
    "arquivo": "src/lib/sharedSelection.ts",
@@ -49,16 +49,16 @@
    "importado_por": 24
   },
   {
+   "arquivo": "src/lib/hooks.ts",
+   "importado_por": 20
+  },
+  {
    "arquivo": "src/lib/localStore.ts",
    "importado_por": 20
   },
   {
-   "arquivo": "src/lib/hooks.ts",
-   "importado_por": 19
-  },
-  {
    "arquivo": "src/context/QuoteCartContext.tsx",
-   "importado_por": 18
+   "importado_por": 19
   },
   {
    "arquivo": "src/lib/images.ts",

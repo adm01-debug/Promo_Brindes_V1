@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c1935ec8c7` · branch `main` · 2026-12-18 03:49 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `cb933b93b7` · branch `main` · 2026-12-18 04:27 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2203,7 +2203,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (5338 testes em 523 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5350 testes em 524 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2232,6 +2232,7 @@ _nenhum item encontrado_
 | `site-supabase/supabase/tests/database/account_mockups.test.sql` | 35 | list_my_mockups existe · save_my_mockup existe · delete_my_mockup existe · validador da area existe … |
 | `src/lib/catalog.test.ts` | 35 | catálogo público · normaliza apenas os dados necessários para a experiência do cliente · marca como novidade um produto dentro da janela canônica mesmo sem flag explícita · não confirma personalização quando o dado público ainda é desconhecido … |
 | `site-supabase/supabase/tests/database/brand_kit_account.test.sql` | 34 | list_my_brand_kits existe · save_my_brand_kit existe · delete_my_brand_kit existe · validador de cores existe … |
+| `src/lib/useCatalogPageState.test.tsx` | 33 | filtro de data comemorativa (N-057) · mostra o nome da data e conta como filtro ativo · remover a data mantém os outros filtros · chips como fonte unica da contagem (N-164) … |
 | `tests/scripts/docs-inventarios.test.ts` | 33 | matriz risco → camada de teste (PF-103, NOVO-DOC-03) · não grava contagem fixa de arquivos na tabela de camadas · linha que cita um spec e2e existente não declara o risco sem e2e nem pendente de PR · cita o e2e do anexo do briefing, que existe desde o PR #206 … |
 | `tests/api/notifications.test.ts` | 31 | worker de comprovantes do orçamento · recusa chamada sem o segredo agendado · não reivindica a fila enquanto nenhum provedor estiver configurado, mas mede o tamanho dela · fila velha sem provedor configurado alerta o canal operacional … |
 | `site-supabase/supabase/tests/database/notification_provider_events.test.sql` | 30 | entrega ganha estado terminal pós-aceite (Etapa 30) · devolução guarda a categoria curta do provedor · reclamação é rastreada independentemente da entrega · deduplicação de eventos de webhook fica em tabela própria … |
@@ -2248,7 +2249,6 @@ _nenhum item encontrado_
 | `tests/api/notification-events-resend.test.ts` | 27 | api/notification-events-resend (Etapa 30) · rejeita método diferente de POST · responde 503 quando o segredo do webhook não está configurado · rejeita assinatura ausente ou inválida sem chamar o banco … |
 | `site-supabase/supabase/tests/database/customer_selections.test.sql` | 26 | seleções privadas por titular existem · RLS é forçada na tabela · cliente não acessa o schema privado · cliente não consulta tabela diretamente … |
 | `src/lib/commercialBackofficeContract.test.ts` | 26 | contrato do back-office comercial · lê a fila paginada com totais e itens · trata payload que não é objeto como indisponibilidade, não como fila vazia · rejeita item de fila que não é objeto … |
-| `src/lib/useCatalogPageState.test.tsx` | 26 | filtro de data comemorativa (N-057) · mostra o nome da data e conta como filtro ativo · remover a data mantém os outros filtros · chips como fonte unica da contagem (N-164) … |
 | `src/lib/useOccasionFavorites.test.tsx` | 26 | useOccasionFavorites · preserva uma adição confirmada quando uma leitura iniciada antes dela retorna vazia · preserva uma remoção enquanto uma leitura antiga ainda contém o favorito · não deixa uma leitura antiga apagar a escrita anterior quando a intenção seguinte falha … |
 | `tests/api/site-page.test.ts` | 26 | HTML inicial das páginas estáticas · Z-022: a home serve os itens do feed no HTML e publica ItemList · Z-022: curadoria serve título, texto e checkpoints e continua 200 sem catálogo · entrega metadados específicos para catálogo e não indexa o detalhe privado … |
 | `site-supabase/supabase/tests/database/account_moments.test.sql` | 25 | list_my_moments existe · save_my_moment existe · delete_my_moment existe · validador do titulo existe … |
@@ -2507,7 +2507,7 @@ _nenhum item encontrado_
 | `src/components/feed/renderers/EditorialFeedItems.test.tsx` | 5 | IdeaFeedItem (Z-059) · mostra as pecas, a ideia inteira e a saida para o catalogo · sem pecas ainda abre a ideia · KitFeedItem (Z-059) … |
 | `src/components/feed/renderers/QuestionFeedItem.test.tsx` | 5 | QuestionFeedItem (Z-058) · grava o publico escolhido sem sair do feed · opcao sem publico continua sendo link para o catalogo · oferece pular a pergunta … |
 | `src/components/magazine/MagazineItemTuning.test.tsx` | 5 | MagazineItemTuning · pede a troca de ordem com as setas · desabilita as setas nas bordas · alterna item oculto e nomeia o botao pelo estado … |
-| … +223 linhas — lista completa em `context.json` | | |
+| … +224 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

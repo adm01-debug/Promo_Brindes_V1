@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c1935ec8c7e8288f6ad20a5aff81ab7f92fd3f10",
+  "commit": "cb933b93b7e7fd4f4a7e57215854b44adef575c6",
   "branch": "main",
-  "data_commit": "2026-12-18T03:25:13Z",
+  "data_commit": "2026-12-18T04:02:06Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "cb933b9",
+    "data": "2026-12-18",
+    "assunto": "test(radar): repor as 9 guardas de histórico, campanha e origem da busca que se perderam (#719)"
+   },
    {
     "sha": "c1935ec",
     "data": "2026-12-18",
@@ -126,18 +131,13 @@
     "sha": "18f235c",
     "data": "2026-12-15",
     "assunto": "feat(z292): ligar VITE_TRENDS_FEED no feed e contar origem reels/tiktok (#691)"
-   },
-   {
-    "sha": "c2e5b2a",
-    "data": "2026-12-15",
-    "assunto": "feat(z287): bloco \"chegou esta semana\" no feed (#690)"
    }
   ],
-  "arquivos_mudados_7d": 752,
+  "arquivos_mudados_7d": 744,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 161
+    "mudancas": 162
    },
    {
     "pasta": "src/components/feed",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 161
+    "mudancas": 162
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
@@ -266,10 +266,6 @@
     "mudancas": 21
    },
    {
-    "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
-    "mudancas": 20
-   },
-   {
     "arquivo": "docs/DATABASE_SCHEMA.md",
     "mudancas": 20
    },
@@ -279,6 +275,10 @@
    },
    {
     "arquivo": "docs/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_20261120.md",
+    "mudancas": 19
+   },
+   {
+    "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
     "mudancas": 19
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 315
+    "commits": 316
    },
    {
     "autor": "Claude",
@@ -318,9 +318,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1736,
-  "arquivos_codigo": 953,
-  "linhas_codigo": 133239,
+  "arquivos_total": 1737,
+  "arquivos_codigo": 954,
+  "linhas_codigo": 133380,
   "rotas": 62,
   "rotas_http_backend": 26,
   "vistas_por_id": 0,
@@ -332,7 +332,7 @@
   "tabelas": 34,
   "migrations": 112,
   "cron_jobs": 0,
-  "testes": 539,
+  "testes": 540,
   "workflows": 22,
   "scripts": 56,
   "docs_md": 233
@@ -1019,8 +1019,8 @@
    "linhas": 1433
   },
   "src/lib": {
-   "arquivos": 307,
-   "linhas": 28367
+   "arquivos": 308,
+   "linhas": 28508
   },
   "src/main.tsx": {
    "arquivos": 1,

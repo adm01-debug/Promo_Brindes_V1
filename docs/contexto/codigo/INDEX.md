@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c1935ec8c7e8288f6ad20a5aff81ab7f92fd3f10` (2026-12-18T03:25:13Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `cb933b93b7e7fd4f4a7e57215854b44adef575c6` (2026-12-18T04:02:06Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (845), Markdown (233), SQL (179), JavaScript (102), JSON (83), CSS (33), YAML (26), Python (8)
+- linguagens: TypeScript (846), Markdown (233), SQL (179), JavaScript (102), JSON (83), CSS (33), YAML (26), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: vercel-functions
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1736 |
-| arquivos_codigo | 953 |
-| linhas_codigo | 133239 |
+| arquivos_total | 1737 |
+| arquivos_codigo | 954 |
+| linhas_codigo | 133380 |
 | rotas | 62 |
 | rotas_http_backend | 26 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 34 |
 | migrations | 112 |
 | cron_jobs | 0 |
-| testes | 539 |
+| testes | 540 |
 | workflows | 22 |
 | scripts | 56 |
 | docs_md | 233 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (84), src/pages (36), src/context (3)
 - hooks: src/lib (14), src/components (3), src/context (3)
 - servicos_logica: src/lib (167), api/_lib (43), src/context (4)
-- testes: co-localizado (*.test) (261), tests/ (161), e2e/ (49)
+- testes: co-localizado (*.test) (262), tests/ (161), e2e/ (49)
 - edge_functions: n/d
 - migrations: site-supabase/supabase/migrations
 - scripts: scripts/maintenance (4), scripts/inventario (3), scripts/regras_negocio (3)
@@ -215,7 +215,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (161)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (162)
 - scripts/check-performance-budget.mjs (59)
 - src/styles.css (49)
 - e2e/smoke.spec.ts (43)
@@ -391,7 +391,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/AUDITORIA_PENDENCIAS_ENG_VERIFICACAO_20261117.md` — Verificação das pendências de engenharia — 17/11/2026 (473 linhas)
 - `docs/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_20261120.md` — Auditoria planejado × implementado — 20/11/2026 (535 linhas)
 - `docs/AUDITORIA_REFS_AUTOSAVE_20261118.md` — Auditoria do namespace `refs/autosave/*` — 18/11/2026 (90 linhas)
-- `docs/AUDITORIA_REFS_REMOTAS_20261217.md` — Auditoria de refs remotas — 17/12/2026 (168 linhas)
+- `docs/AUDITORIA_REFS_REMOTAS_20261217.md` — Auditoria de refs remotas — 17/12/2026 (329 linhas)
 - `docs/AUDIT_REPORT_20260908.md` — Auditoria técnica consolidada — 08–09/09/2026 (75 linhas)
 - `docs/AUTOMACAO_LOCAL.md` — Automação local — Promo_Brindes_V1 (145 linhas)
 - `docs/CONTRATOS_API.md` — Contratos da API do site — versões e envelope de erro (99 linhas)
@@ -474,6 +474,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-18 `cb933b9` test(radar): repor as 9 guardas de histórico, campanha e origem da busca que se perderam (#719)
 - 2026-12-18 `c1935ec` feat: relatório de conteúdo órfão (Z-284), runbook de feed e estúdio (Z-299) e três etapas relidas (#716)
 - 2026-12-18 `8f77082` docs: completar a auditoria de refs com arquivo, backup e tags (por conteúdo) (#715)
 - 2026-12-18 `95c8cdc` fix(orcamento): categoria da seleção não sobrevive ao recarregar a página (Z-109) (#713)
@@ -488,7 +489,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-17 `5d36d26` feat(campanha): marca da conta no link, no cartão social e no resultado do quiz (#707)
 - 2026-12-17 `c7131cc` fix: catalogo volta a consultar o projeto canonico (#704)
 - 2026-12-17 `84780de` chore: auditoria de orfaos em src/ e varredura reproduzivel (#699)
-- 2026-12-17 `a9f5f9b` fix: selecao compartilhada aceita o mesmo id de produto que o briefing (#701)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

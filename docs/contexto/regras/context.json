@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "c1935ec8c7e8288f6ad20a5aff81ab7f92fd3f10",
+  "sha": "cb933b93b7e7fd4f4a7e57215854b44adef575c6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-18 03:49 UTC",
-  "files_total": 1548,
-  "code_files": 1134,
-  "code_lines": 163574,
+  "generated_at": "2026-12-18 04:27 UTC",
+  "files_total": 1549,
+  "code_files": 1135,
+  "code_lines": 163715,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "1801e7ca96b5a6ed",
+ "facts_hash": "b0f3f73f65330824",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -369,7 +369,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 585,
-   ".tsx": 260,
+   ".tsx": 261,
    ".sql": 179,
    ".mjs": 101,
    ".py": 8,
@@ -13788,8 +13788,8 @@
   },
   {
    "module": "src/lib",
-   "files": 307,
-   "lines": 28367,
+   "files": 308,
+   "lines": 28508,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, OverlayCloseVia, LoadSurface, LoadFailureReason",
@@ -37486,6 +37486,26 @@
     "name": "não bloqueia o marco que contém a camada, mas bloqueia o resto do fundo"
    },
    {
+    "file": "src/lib/useCatalogPageState.analytics.test.tsx",
+    "name": "origem da visualização do radar (N-162/NOVO-CA-22)"
+   },
+   {
+    "file": "src/lib/useCatalogPageState.analytics.test.tsx",
+    "name": "marca a visualização como originada de busca quando há termo"
+   },
+   {
+    "file": "src/lib/useCatalogPageState.analytics.test.tsx",
+    "name": "marca a visualização como navegação quando não há termo de busca"
+   },
+   {
+    "file": "src/lib/useCatalogPageState.analytics.test.tsx",
+    "name": "a busca por SKU exato conta como busca, não como navegação"
+   },
+   {
+    "file": "src/lib/useCatalogPageState.analytics.test.tsx",
+    "name": "não registra visualização enquanto a consulta ainda descreve a busca anterior"
+   },
+   {
     "file": "src/lib/useCatalogPageState.test.tsx",
     "name": "filtro de data comemorativa (N-057)"
    },
@@ -37588,6 +37608,34 @@
    {
     "file": "src/lib/useCatalogPageState.test.tsx",
     "name": "explica o limite ao acionar o quarto produto e limpa o aviso ao liberar vaga"
+   },
+   {
+    "file": "src/lib/useCatalogPageState.test.tsx",
+    "name": "histórico do radar (N-016)"
+   },
+   {
+    "file": "src/lib/useCatalogPageState.test.tsx",
+    "name": "mudar de lugar empilha uma entrada no histórico"
+   },
+   {
+    "file": "src/lib/useCatalogPageState.test.tsx",
+    "name": "refinar o que está na tela substitui a entrada"
+   },
+   {
+    "file": "src/lib/useCatalogPageState.test.tsx",
+    "name": "contexto de campanha no carrinho"
+   },
+   {
+    "file": "src/lib/useCatalogPageState.test.tsx",
+    "name": "sincroniza o contexto da campanha a partir da URL"
+   },
+   {
+    "file": "src/lib/useCatalogPageState.test.tsx",
+    "name": "limpa o contexto do carrinho ao remover o último filtro de campanha na sessão"
+   },
+   {
+    "file": "src/lib/useCatalogPageState.test.tsx",
+    "name": "preserva o contexto do carrinho na montagem sem recorte de campanha ativo"
    },
    {
     "file": "src/lib/useInitialSuccessScroll.test.tsx",
@@ -72829,9 +72877,25 @@
     "useBackgroundInert"
    ]
   },
+  "src/lib/useCatalogPageState.analytics.test.tsx": {
+   "path": "src/lib/useCatalogPageState.analytics.test.tsx",
+   "lines": 90,
+   "is_test": true,
+   "rule_comments": [
+    "main: a regra de produção está viva em `useCatalogPageState.ts:450`, mas"
+   ],
+   "doc": "N-162/NOVO-CA-22: o evento de resultado do radar precisa dizer se o visitante chegou buscando ou navegando, inclusive quando a busca é por SKU exato — que troca `q` por `sku` e sairia como navegação sem a guarda `skuQueryActive`. Teste resgatado do commit solto e2d60cd2 (30/11/2026), que nunca chego …",
+   "tests": [
+    "origem da visualização do radar (N-162/NOVO-CA-22)",
+    "marca a visualização como originada de busca quando há termo",
+    "marca a visualização como navegação quando não há termo de busca",
+    "a busca por SKU exato conta como busca, não como navegação",
+    "não registra visualização enquanto a consulta ainda descreve a busca anterior"
+   ]
+  },
   "src/lib/useCatalogPageState.test.tsx": {
    "path": "src/lib/useCatalogPageState.test.tsx",
-   "lines": 191,
+   "lines": 242,
    "is_test": true,
    "doc": "N-057: quem chega do filtro de data comemorativa vê a data como filtro aplicado.",
    "tests": [
@@ -72860,7 +72924,14 @@
     "limpar varios filtros de uma vez vira um evento unico",
     "ordenar nao conta como filtro ativo",
     "limite da comparação (E-099)",
-    "explica o limite ao acionar o quarto produto e limpa o aviso ao liberar vaga"
+    "explica o limite ao acionar o quarto produto e limpa o aviso ao liberar vaga",
+    "histórico do radar (N-016)",
+    "mudar de lugar empilha uma entrada no histórico",
+    "refinar o que está na tela substitui a entrada",
+    "contexto de campanha no carrinho",
+    "sincroniza o contexto da campanha a partir da URL",
+    "limpa o contexto do carrinho ao remover o último filtro de campanha na sessão",
+    "preserva o contexto do carrinho na montagem sem recorte de campanha ativo"
    ]
   },
   "src/lib/useCatalogPageState.ts": {
@@ -78742,10 +78813,22 @@
   }
  },
  "git": {
-  "sha": "c1935ec8c7e8288f6ad20a5aff81ab7f92fd3f10",
+  "sha": "cb933b93b7e7fd4f4a7e57215854b44adef575c6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "cb933b9",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "test(radar): repor as 9 guardas de histórico, campanha e origem da busca que se perderam (#719)",
+    "files": [
+     "docs/AUDITORIA_REFS_REMOTAS_20261217.md",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "src/lib/useCatalogPageState.analytics.test.tsx",
+     "src/lib/useCatalogPageState.test.tsx"
+    ]
+   },
    {
     "sha": "c1935ec",
     "date": "2026-12-18",
@@ -79420,74 +79503,6 @@
      "src/pages/CommemorativeDatesPage.tsx",
      "src/pages/commemorative.css"
     ]
-   },
-   {
-    "sha": "69a4df4",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "feat(z-270): tela \"Me da uma ideia\" ligada ponta a ponta (#683)",
-    "files": [
-     ".env.example",
-     "api/_lib/ideaCatalog.ts",
-     "api/_lib/ideasComposer.ts",
-     "api/_lib/ideasPrompt.ts",
-     "api/_lib/knowledgeIndex.ts",
-     "api/_lib/persuasionGuard.ts",
-     "api/ideas.ts",
-     "api/site-page.ts",
-     "api/sitemap.ts",
-     "content/conhecimento/bordado.json",
-     "content/conhecimento/caixa-individual.json",
-     "content/conhecimento/caixa-kit-abertura.json",
-     "content/conhecimento/hot-stamping.json",
-     "content/conhecimento/index.json",
-     "content/conhecimento/laser-gravacao-material.json",
-     "content/conhecimento/material-metal.json",
-     "content/conhecimento/material-papelao.json",
-     "content/conhecimento/material-tecido.json",
-     "content/conhecimento/material-vidro.json",
-     "content/conhecimento/minimo-por-produto.json",
-     "content/conhecimento/pad-printing.json",
-     "content/conhecimento/prazo-personalizacao.json",
-     "content/conhecimento/silk-screen.json",
-     "content/conhecimento/uv-digital.json",
-     "content/schema/conhecimento.schema.json",
-     "docs/AUTOMACAO_LOCAL.md",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/execucao/PLANO_Z_PROGRESSO.md",
-     "docs/inventario-afirmacoes/INVENTARIO.md",
-     "docs/inventario-afirmacoes/afirmacoes.json",
-     "docs/plano-z/05-blocos-I-J-K-L.md",
-     "docs/plano-z/06-lotes-e-anexos.md",
-     "docs/voz/PROMPT_IDEIAS.md",
-     "e2e/ideas.mobile.spec.ts",
-     "package.json",
-     "playwright.config.ts",
-     "scripts/analytics-contract-baseline.json",
-     "scripts/automation.config.json",
-     "scripts/build-knowledge.mjs",
-     "scripts/check-performance-budget.mjs",
-     "shared/ideaBands.ts",
-     "shared/ideaResult.ts",
-     "shared/knowledge.ts",
-     "shared/pageMeta.ts",
-     "shared/siteMap.ts",
-     "src/App.tsx",
-     "src/components/ideas/IdeaCard.tsx",
-     "src/components/ideas/VoiceInput.tsx",
-     "src/lib/analytics.ts",
-     "src/lib/ideaCampaign.ts",
-     "src/lib/navigation.ts",
-     "src/pages/IdeaAiPage.tsx",
-     "src/pages/QuizPage.tsx",
-     "src/pages/idea.css",
-     "tests/api/ideas.adversarial.test.ts",
-     "tests/api/ideas.test.ts",
-     "tests/api/site-page.test.ts",
-     "tests/api/sitemap.test.ts",
-     "tests/check-performance-budget.node.mjs",
-     "vercel.json"
-    ]
    }
   ],
   "hot_files": [
@@ -79497,38 +79512,26 @@
    ],
    [
     "scripts/check-performance-budget.mjs",
-    8
+    7
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
-    7
+    6
    ],
    [
     "docs/plano-z/05-blocos-I-J-K-L.md",
-    7
+    6
    ],
    [
     "docs/plano-z/04-blocos-G-H.md",
     5
    ],
    [
-    "src/lib/analytics.ts",
-    5
-   ],
-   [
-    "package.json",
-    4
-   ],
-   [
     "docs/DATABASE_DICTIONARY.md",
     4
    ],
    [
-    "api/site-page.ts",
-    4
-   ],
-   [
-    "scripts/analytics-contract-baseline.json",
+    "src/lib/analytics.ts",
     4
    ],
    [
@@ -79536,19 +79539,11 @@
     4
    ],
    [
-    "tests/api/site-page.test.ts",
-    4
-   ],
-   [
-    "vercel.json",
-    4
-   ],
-   [
-    "docs/AUTOMACAO_LOCAL.md",
+    "docs/AUDITORIA_REFS_REMOTAS_20261217.md",
     3
    ],
    [
-    "scripts/automation.config.json",
+    "package.json",
     3
    ],
    [
@@ -79560,15 +79555,35 @@
     3
    ],
    [
-    ".env.example",
-    3
-   ],
-   [
     "api/_lib/schemas/pages.ts",
     3
    ],
    [
-    "playwright.config.ts",
+    "api/site-page.ts",
+    3
+   ],
+   [
+    "scripts/analytics-contract-baseline.json",
+    3
+   ],
+   [
+    "shared/socialImages.ts",
+    3
+   ],
+   [
+    "src/pages/KitBuilderPage.tsx",
+    3
+   ],
+   [
+    "src/types.ts",
+    3
+   ],
+   [
+    "tests/api/site-page.test.ts",
+    3
+   ],
+   [
+    "vercel.json",
     3
    ]
   ]

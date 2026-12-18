@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 539,
+ "total": 540,
  "por_tipo": {
   "contrato": 12,
   "e2e": 49,
   "pytest": 4,
-  "unit": 415
+  "unit": 416
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 261
+   "arquivos": 262
   },
   {
    "padrao": "tests/",
@@ -2561,16 +2561,28 @@
    "casos": 4
   },
   {
-   "arquivo": "src/lib/useCatalogPageState.test.tsx",
+   "arquivo": "src/lib/useCatalogPageState.analytics.test.tsx",
    "tipo": "unit",
-   "linhas": 191,
+   "linhas": 90,
    "testa": [
     "src/context/QuoteCartContext.tsx",
+    "src/lib/hooks.ts",
+    "src/lib/useCatalogPageState.ts"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/lib/useCatalogPageState.test.tsx",
+   "tipo": "unit",
+   "linhas": 242,
+   "testa": [
+    "src/context/QuoteCartContext.tsx",
+    "src/context/quoteCart.ts",
     "src/lib/searchDraft.ts",
     "src/lib/useCatalogPageState.ts",
     "src/types.ts"
    ],
-   "casos": 16
+   "casos": 21
   },
   {
    "arquivo": "src/lib/useInitialSuccessScroll.test.tsx",
@@ -4744,10 +4756,10 @@
   "src/components/quiz/ShareResult.tsx": 1,
   "src/context/BrandKitContext.tsx": 2,
   "src/context/CustomerAuthContext.tsx": 1,
-  "src/context/QuoteCartContext.tsx": 17,
+  "src/context/QuoteCartContext.tsx": 18,
   "src/context/brandKit.ts": 1,
   "src/context/customerAuth.ts": 9,
-  "src/context/quoteCart.ts": 7,
+  "src/context/quoteCart.ts": 8,
   "src/context/quoteCartReducer.ts": 1,
   "src/lib/analytics.ts": 24,
   "src/lib/analyticsConsent.ts": 1,
@@ -4806,7 +4818,7 @@
   "src/lib/feedRanking.ts": 1,
   "src/lib/feedViews.ts": 2,
   "src/lib/handoffLink.ts": 1,
-  "src/lib/hooks.ts": 8,
+  "src/lib/hooks.ts": 9,
   "src/lib/http.ts": 4,
   "src/lib/ics.ts": 1,
   "src/lib/ideaLandings.ts": 4,
@@ -4890,7 +4902,7 @@
   "src/lib/usageIndexSelection.ts": 1,
   "src/lib/usageQuickCheck.ts": 1,
   "src/lib/useBackgroundInert.ts": 1,
-  "src/lib/useCatalogPageState.ts": 2,
+  "src/lib/useCatalogPageState.ts": 3,
   "src/lib/useInitialSuccessScroll.ts": 1,
   "src/lib/useIsMobileViewport.ts": 2,
   "src/lib/useNearViewport.ts": 1,

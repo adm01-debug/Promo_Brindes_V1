@@ -181,7 +181,7 @@
     "src/pages/SharedSelectionPage.tsx",
     "src/pages/SwipePage.tsx"
    ],
-   "coberto_por_testes": 7
+   "coberto_por_testes": 8
   },
   {
    "arquivo": "src/lib/catalogInfinite.ts",
@@ -267,7 +267,7 @@
     "src/pages/QuizPage.tsx",
     "src/pages/SwipePage.tsx"
    ],
-   "coberto_por_testes": 8
+   "coberto_por_testes": 9
   },
   {
    "arquivo": "src/lib/magazineItemTuning.ts",
@@ -341,7 +341,7 @@
     "docs/audits/plan-review-20260923/findings.probe.tsx",
     "src/pages/CatalogPage.tsx"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/lib/useInitialSuccessScroll.ts",
