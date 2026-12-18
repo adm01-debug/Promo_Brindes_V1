@@ -205,11 +205,11 @@ Origem: `src/components/CampaignFinder.tsx`, `src/lib/campaignPresets.ts` · Toc
 
 ### Z-087 · Quinta pergunta: verba e quantidade
 Toca: `campaignPresets.ts` (`BUDGET_BANDS`), `campaignBrief.ts` · Depende: Z-086 · Gate: C, T
-- [ ] Reaproveita `budgetScope`/`budgetRange` que o briefing já tem em `src/lib/quoteBriefing.ts` (faixa por pessoa ou total) em vez de criar `BUDGET_BANDS`; quantidade em faixas ("até 50", "50–200", "200–1.000", "mais de 1.000"); sem valor em reais na tela até ZD-03; chega ao briefing nos campos existentes
+- [x] Reaproveita `budgetScope`/`budgetRange` que o briefing já tem em `src/lib/quoteBriefing.ts` (faixa por pessoa ou total) em vez de criar `BUDGET_BANDS`; quantidade em faixas ("até 50", "50–200", "200–1.000", "mais de 1.000"); sem valor em reais na tela até ZD-03; chega ao briefing nos campos existentes — quiz com oito telas: etapa 5 `CAMPAIGN_QUANTITIES` em `src/lib/campaignPresets.ts:55` (grava `quantity` em `CampaignSelection`, na URL do catálogo como `quantidade` e no rótulo do resultado via `src/lib/campaignResult.ts`), etapa 6 com `BUDGET_RANGE_OPTIONS` + `BUDGET_SCOPE_OPTIONS` (escolha avança em um toque; "Pular esta pergunta" e "Voltar" não inventam faixa) gravando direto em `saveQuoteDraft` (`budgetRange`/`budgetScope`) em `src/pages/QuizPage.tsx:159`; nenhum reais na tela, só faixas. Evidência: `npx vitest run` nos cinco arquivos do quiz -> 38 passed; `npx playwright test e2e/quiz.mobile.spec.ts --project=mobile-chromium` -> 4 passed; `npx tsc -b` e `npx eslint` limpos
 
-### Z-088 · Sexta pergunta: prazo pretendido
+### Z-088 · Sétima pergunta: prazo pretendido
 Toca: idem; `quoteCalendar.ts` · Depende: Z-087 · Gate: C
-- [ ] Reaproveita `eventDate` e data de recebimento de `quoteBriefing.ts`; data ou "sem data"; alerta de prazo curto só depois do número, conforme D13 (sem D13, sem alerta)
+- [x] Reaproveita `eventDate` e data de recebimento de `quoteBriefing.ts`; data ou "sem data"; alerta de prazo curto só depois do número, conforme D13 (sem D13, sem alerta) — etapa 7 do quiz (`src/pages/QuizPage.tsx:74`): a data vira `eventDate` + `deadlineFlexibility: 'data-fixa'` em `finish()` (`src/pages/QuizPage.tsx:216`) e "Sem data" (`src/pages/QuizPage.tsx:445`) segue sem gravar nada; o alerta continua deliberadamente fora (D13 respondida pela ZD-11: nada genérico). Evidência: caso "termina no resultado imprimivel..." em `src/pages/QuizPage.test.tsx` grava e lê a data; `e2e/quiz.mobile.spec.ts` -> 4 passed
 
 ### Z-089 · `QuizPage` mobile, uma pergunta por tela
 Origem: `CampaignFinder.tsx` (lógica), mockup Z-037 · Toca: `src/pages/QuizPage.tsx` (rota `/quiz`), `src/components/quiz/*` · Depende: Z-086..Z-088, Z-049 · Gate: C

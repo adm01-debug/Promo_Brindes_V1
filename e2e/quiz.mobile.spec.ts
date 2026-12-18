@@ -16,13 +16,11 @@ test.describe('quiz de campanha no celular (Z-091)', () => {
     await expect(page.locator('.quiz-step__progress')).toHaveText('1 de 8');
 
     // Z-102: 1 público, 2 momento; Z-087: 5 quantidade, 6 verba; Z-088: 7 prazo, 8 nome.
-    for (const etapa of ['2 de 8', '3 de 8', '4 de 8', '5 de 8', '6 de 8']) {
+    for (const etapa of ['2 de 8', '3 de 8', '4 de 8', '5 de 8', '6 de 8', '7 de 8']) {
       await page.getByRole('button', { name: 'Pular esta pergunta' }).click();
       await expect(page.locator('.quiz-step__progress')).toHaveText(etapa);
     }
     await page.getByRole('button', { name: 'Sem data' }).click();
-    await expect(page.locator('.quiz-step__progress')).toHaveText('7 de 8');
-    await page.getByRole('button', { name: 'Pular esta pergunta' }).click();
     await expect(page.locator('.quiz-step__progress')).toHaveText('8 de 8');
     await page.getByRole('button', { name: /Ver o resultado/ }).click();
 

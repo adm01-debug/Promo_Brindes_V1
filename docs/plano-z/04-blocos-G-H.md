@@ -293,7 +293,8 @@ Origem: V4 `src/components/effects/{SuccessCelebration,MiniConfetti}.tsx` (ideia
 
 ### Z-229 · Eventos de aprovação e conversa
 Depende: Z-008 · Gate: C
-- [ ] `approval_open` (`origem: 'link'|'propria'`), `approval_marked`, `approval_present`, `contact_whatsapp_prefilled`, `calendar_ics`, `calendar_whatsapp`
+- [x] `approval_open` (`origem: 'link'|'propria'`), `approval_marked`, `approval_present`, `contact_whatsapp_prefilled`, `calendar_ics`, `calendar_whatsapp`
+- **Feito (18/12/2026):** `approval_open` leva `origem` (`link` quando a página abre com o token da capa, `propria` quando é quem montou) em `src/pages/ApprovalPage.tsx`; o link "Abrir WhatsApp com este contexto" do `QuoteDrawer.tsx` e o "Prefere falar direto?" do `QuotePage.tsx` passam a disparar `contact_whatsapp_prefilled { origem: 'catalogo' }` junto do `whatsapp_opened`; `RelationshipMoments.tsx` dispara `calendar_ics` no mesmo gesto do export `.ics` (o `moment_ics` de antes continua, para não partir a série). `approval_marked`, `approval_present`, `approval_print` e `calendar_whatsapp` já estavam ligados e foram reconferidos.
 
 ### Z-230 · e2e da aprovação e da conversa
 Toca: `e2e/approval.mobile.spec.ts`, `e2e/contact-context.mobile.spec.ts` · Depende: Z-206..Z-214, Z-219 · Gate: C
@@ -302,7 +303,8 @@ Toca: `e2e/approval.mobile.spec.ts`, `e2e/contact-context.mobile.spec.ts` · Dep
 
 ### Z-231 · Acessibilidade do bloco
 Depende: Z-230 · Gate: C
-- [ ] `axe` sem violações sérias em `/aprovar/:token`, `/contato`, `/datas-comemorativas`
+- [x] `axe` sem violações sérias em `/aprovar/:token`, `/contato`, `/datas-comemorativas`
+- **Feito (18/12/2026):** `e2e/rotas-novas-a11y.spec.ts` ganhou a aprovação pronta (`/aprovar/:token` com a seleção vinda do mock de `/api/shared-selections`), `/contato` e `/datas-comemorativas`; 18/18 em desktop e mobile. A sonda nas duas rotas novas não achou nenhuma violação (nem leves) com as tags WCAG 2.0/2.1/2.2 AA.
 
 ### Z-232 · Verificador cobre o bloco
 Depende: Z-206..Z-226 · Gate: T

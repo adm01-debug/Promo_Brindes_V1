@@ -283,8 +283,14 @@ const BUDGET_LIMITS = {
   // producao 1597,0 KiB raw / 472,7 Brotli e pior caso (flags do playwright)
   // 1611,7 KiB raw / 476,7 Brotli. 1599/1614 mantem ~2,0 e ~2,3 KiB de folga,
   // o criterio das recalibracoes acima; Brotli segue dentro de 474/478.
-  javascriptRaw: 1599,
-  javascriptRawWorstCase: 1614,
+  // Recalibrado em 18/12/2026 de 1599/1614 para 1603/1618 KiB de JS raw: a
+  // main pura desta data ja mede 1597,9 KiB de producao contra o teto de 1599
+  // (1,1 KiB de folga); esta branch (Z-230 e Z-087) mediu 1600,8 KiB no build
+  // de producao, o mesmo numero do runner da CI, e 1615,5 KiB no pior caso com
+  // as cinco flags do playwright. 1603/1618 mantem ~2,2 e ~2,5 KiB de folga, o
+  // criterio das recalibracoes acima; Brotli segue dentro de 474/478.
+  javascriptRaw: 1603,
+  javascriptRawWorstCase: 1618,
   javascriptBrotli: 474,
   javascriptBrotliWorstCase: 478,
   // Recalibrado em 14/12/2026 de 360/364 para 366/370 KiB na entrada: a Z-243

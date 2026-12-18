@@ -74,6 +74,32 @@ test.describe('acessibilidade das rotas novas (Z-295)', () => {
     await semViolacoesGraves(page, '/revista (link desconhecido)');
   });
 
+  test('a tela de aprovacao pronta nao tem violacao seria', async ({ page }) => {
+    await mockCatalog(page);
+    await page.route('**/api/shared-selections', (route) => route.fulfill({
+      contentType: 'application/json',
+      body: JSON.stringify({ items: [{ id: catalogProduct.id, q: 50 }], expiresAt: '2027-01-01T12:00:00.000Z' }),
+    }));
+    await page.goto('/aprovar/00000000-0000-4000-8000-000000000298');
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await semViolacoesGraves(page, '/aprovar (seleção pronta)');
+  });
+
+  // Z-231: a conversa (contato) e as datas comemorativas fechavam o bloco G-H sem passar pelo `axe`.
+  test('a pagina de contato nao tem violacao seria', async ({ page }) => {
+    await mockCatalog(page);
+    await page.goto('/contato');
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await semViolacoesGraves(page, '/contato');
+  });
+
+  test('as datas comemorativas nao tem violacao seria', async ({ page }) => {
+    await mockCatalog(page);
+    await page.goto('/datas-comemorativas');
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await semViolacoesGraves(page, '/datas-comemorativas');
+  });
+
   test('o duelo abre com par na URL e nao tem violacao seria', async ({ page }) => {
     await mockCatalog(page);
     await page.goto('/duelo');

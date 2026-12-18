@@ -62,8 +62,8 @@ interface QuizStep {
   options: ReadonlyArray<{ value: string; label: string; description: string }>;
 }
 
-/** Z-089: sete perguntas, uma por tela; as quatro do briefing mais quantidade
- * (Z-087), prazo (Z-088) e nome (C04). */
+/** Z-089: oito perguntas, uma por tela; as quatro do briefing mais quantidade
+ * (Z-087), verba (Z-087), prazo (Z-088) e nome (C04). */
 const STEPS: readonly QuizStep[] = [
   { key: 'audience', eyebrow: '01 / PESSOAS', title: CAMPAIGN_FIRST_QUESTION.title, help: CAMPAIGN_FIRST_QUESTION.help, options: CAMPAIGN_FIRST_QUESTION.options },
   { key: 'moment', eyebrow: '02 / MOMENTO', title: 'O que está acontecendo?', help: 'Um toque responde. Dá para voltar e trocar depois.', options: CAMPAIGN_MOMENTS },
@@ -199,13 +199,6 @@ export default function QuizPage() {
       return;
     }
     update({ step: Math.max(state.step - 1, 0) });
-  }
-
-  /** Z-087: pular a verba nao inventa faixa — limpa o que tiver sido escolhido. */
-  function skipBudget() {
-    chooseBudget('');
-    chooseBudgetScope('');
-    update({ step: Math.min(state.step + 1, STEPS.length - 1) });
   }
 
   // Z-091: o que o quiz recolheu chega ao briefing e ao catalogo pelos campos
@@ -380,7 +373,7 @@ export default function QuizPage() {
             <ArrowLeft aria-hidden /> Voltar
           </button>
           <div className="quiz-step__skip-group">
-            <button type="button" className="quiz-step__link" onClick={step.key === 'budget' ? skipBudget : () => update({ step: Math.min(state.step + 1, STEPS.length - 1) })}>
+            <button type="button" className="quiz-step__link" onClick={() => update({ step: Math.min(state.step + 1, STEPS.length - 1) })}>
               Pular esta pergunta
             </button>
             <Link className="quiz-step__skip" to="/catalogo">Ver o catálogo</Link>

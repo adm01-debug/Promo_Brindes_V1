@@ -185,11 +185,14 @@ export interface FunnelEventMap {
   magazine_open: { template: number; origem: MagazineOpenOrigin };
   magazine_share: { mode: ShareMode };
   magazine_print: { pages: number };
-  approval_open: { item_count: number };
+  // Z-229: `link` quando quem abre recebeu a seleção, `propria` quando é quem montou.
+  approval_open: { item_count: number; origem?: MagazineOpenOrigin };
   approval_marked: { item_count: number; acao: 'aprovo' | 'ajuste' };
   approval_present: { item_count: number };
   approval_print: { item_count: number };
   contact_whatsapp_prefilled: { origem: ExperienceOrigin };
+  // Z-229: o mesmo gesto de calendário medido com o nome do anexo C; `moment_ics`
+  // e `calendar_whatsapp` ficam como estavam para não partir a série já coletada.
   calendar_ics: { moments: number };
   calendar_whatsapp: { moments: number };
   account_prompt_shown: { surface: ExperienceSurface };
@@ -317,7 +320,7 @@ export const ALLOWED_PROPERTIES: { [Name in FunnelEventName]: ReadonlyArray<keyo
   magazine_open: ['template', 'origem'],
   magazine_share: ['mode'],
   magazine_print: ['pages'],
-  approval_open: ['item_count'],
+  approval_open: ['item_count', 'origem'],
   approval_marked: ['item_count', 'acao'],
   approval_present: ['item_count'],
   approval_print: ['item_count'],

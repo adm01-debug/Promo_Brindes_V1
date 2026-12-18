@@ -135,8 +135,9 @@ export default function ApprovalPage() {
 
   useEffect(() => {
     if (phase !== 'pronto') return;
-    trackFunnelEvent('approval_open', { item_count: items.length });
-  }, [cover, items.length, phase]);
+    // Z-229: com o token da capa (`?c=`) quem abre recebeu o link; sem ele, é quem montou.
+    trackFunnelEvent('approval_open', { item_count: items.length, origem: coverToken ? 'link' : 'propria' });
+  }, [cover, coverToken, items.length, phase]);
 
   useEffect(() => {
     if (presenting) trackFunnelEvent('approval_present', { item_count: items.length });
