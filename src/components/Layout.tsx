@@ -4,7 +4,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useQuoteCart } from '../context/quoteCart';
 import { trackFunnelEvent, trackNavigationUsed, type OverlayCloseVia } from '../lib/analytics';
 import { useCategories } from '../lib/hooks';
-import { CUSTOMER_AREA_LABEL, NAV_TASKS, QUOTE_PAGE_LABEL, isCurrentNavPath, navItems, navSections, navSectionsForTask } from '../lib/navigation';
+import { CUSTOMER_AREA_LABEL, NAV_TASKS, QUOTE_PAGE_LABEL, isCurrentNavPath, navItems, navSectionsForTask, navTaskByPath } from '../lib/navigation';
 import { hasSiteAuthConfiguration } from '../lib/siteSupabaseConfig';
 import { BackToTop } from './BackToTop';
 import { GiftLoversSignature } from './GiftLoversSignature';
@@ -344,12 +344,23 @@ export function Layout({ children }: { children: ReactNode }) {
                 <button type="submit">Buscar</button>
               </form>
               <nav aria-label="Navegação móvel">
-                {navItems.map((item) => {
-                  const active = isSectionActive(item);
-                  // N-060: o item ativo do menu de celular é marcado por aria-current (regra em styles.css).
-                  // N-104: mesma expressão de estado ativo do desktop, com a classe base
-                  // para o indicador vertical da lista (barra à esquerda).
-                  return <PrefetchLink key={item.to} to={item.to} className={`nav-link ${active ? 'nav-link--active' : ''}`} aria-current={active ? 'page' : undefined} onClick={(event) => { rememberCatalogProfileNavigation(event, item.catalogQuery); trackNavigationUsed('mobile_menu', item.to); closeMobileNav('action'); }}>{item.label}</PrefetchLink>;
+                {/* Z-104: no celular o menu tambem agrupa por tarefa. Os destinos sao
+                    os mesmos do cabecalho; o titulo de cada grupo diz para que serve. */}
+                {NAV_TASKS.map((task) => {
+                  const itens = navItems.filter((item) => navTaskByPath[item.to] === task.id);
+                  if (itens.length === 0) return null;
+                  return (
+                    <div key={task.id} className="mobile-nav__task">
+                      <p className="mobile-nav__task-label">{task.label}</p>
+                      {itens.map((item) => {
+                        const active = isSectionActive(item);
+                        // N-060: o item ativo do menu de celular e marcado por aria-current (regra em styles.css).
+                        // N-104: mesma expressao de estado ativo do desktop, com a classe base
+                        // para o indicador vertical da lista (barra a esquerda).
+                        return <PrefetchLink key={item.to} to={item.to} className={`nav-link ${active ? 'nav-link--active' : ''}`} aria-current={active ? 'page' : undefined} onClick={(event) => { rememberCatalogProfileNavigation(event, item.catalogQuery); trackNavigationUsed('mobile_menu', item.to); closeMobileNav('action'); }}>{item.label}</PrefetchLink>;
+                      })}
+                    </div>
+                  );
                 })}
                 <Link to="/orcamento" state={quoteLinkState(location)} aria-current={location.pathname.startsWith('/orcamento') ? 'page' : undefined} onClick={() => closeMobileNav('action')}>{QUOTE_PAGE_LABEL}</Link>
                 {customerAreaEnabled && <Link to="/minha-conta" aria-current={location.pathname.startsWith('/minha-conta') ? 'page' : undefined} onClick={() => closeMobileNav('action')}>{CUSTOMER_AREA_LABEL}</Link>}

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { CUSTOMER_AREA_LABEL, QUOTE_PAGE_LABEL, navLabelFor, navSections } from '../../src/lib/navigation';
+import { CUSTOMER_AREA_LABEL, NAV_TASKS, QUOTE_PAGE_LABEL, navLabelFor, navSections, navSectionsForTask, navTaskByPath } from '../../src/lib/navigation';
 
 const root = process.cwd();
 const layout = readFileSync(join(root, 'src/components/Layout.tsx'), 'utf8');
@@ -24,7 +24,8 @@ describe('vocabulário único de navegação (N-058, N-059)', () => {
   it('o layout não tem rótulo solto para os destinos da fonte única', () => {
     expect(layout).not.toContain('Radar completo');
     expect(layout).not.toContain('Catálogos por campanha');
-    expect(layout).toContain('navSections.map');
+    // Z-104: o rodape agrupa por tarefa, entao o Layout le da fonte unica por `navSectionsForTask`.
+    expect(layout).toMatch(/navSectionsForTask|navSections\.map/);
   });
 
   it('"Minha seleção" fica no painel; a página de orçamento tem nome próprio', () => {
@@ -80,7 +81,8 @@ describe('N-106 · navegação principal enxugada', () => {
       expect(secao?.inFooter).toBe(true);
       expect(readFileSync(join(process.cwd(), 'src/components/Layout.tsx'), 'utf8')).toContain(`to="${rota}"`);
     }
-    expect(layout).toContain('navSections.map');
+    // Z-104: o rodape agrupa por tarefa, entao o Layout le da fonte unica por `navSectionsForTask`.
+    expect(layout).toMatch(/navSectionsForTask|navSections\.map/);
   });
 });
 
@@ -95,5 +97,35 @@ describe('N-106 · telefone do cabeçalho quando os institucionais saem do topo'
     expect(css).toContain('.utility-bar__urgent { justify-self: center; }');
     expect(css).toMatch(/@media \(max-width: 56.25em\) \{\s*\.utility-bar__inner \{ grid-template-columns: 0 minmax\(0, 1fr\) auto;/);
     expect(css).toMatch(/@media \(max-width: 56.25em\) \{\s*\.utility-bar__inner \{[^}]*\}\s*\.utility-bar__inner > span \{ display: none; \}/);
+  });
+});
+
+/**
+ * Z-104: a navegação passa a ser por tarefa (encontrar, montar, apresentar,
+ * falar). O risco real é um destino sumir do menu porque ninguém o colocou em
+ * uma tarefa — por isso os testes olham a cobertura, não a ordem.
+ */
+describe('navegação por tarefa (Z-104)', () => {
+  it('todo destino do menu pertence a exatamente uma tarefa', () => {
+    const semTarefa = navSections.filter((section) => section.inMenu && !navTaskByPath[section.to]);
+    expect(semTarefa.map((section) => section.to)).toEqual([]);
+  });
+
+  it('toda tarefa tem destino, e o conjunto cobre o menu inteiro', () => {
+    NAV_TASKS.forEach((task) => {
+      expect(navSectionsForTask(task.id).length).toBeGreaterThan(0);
+    });
+    const reunidos = NAV_TASKS.flatMap((task) => navSectionsForTask(task.id).map((section) => section.to));
+    const doMenu = navSections.filter((section) => section.inMenu).map((section) => section.to);
+    // O menu inteiro precisa aparecer em alguma tarefa. O contrario nao vale:
+    // `navTaskByPath` tambem classifica destinos que vivem no rodape ou em CTA
+    // (contato, orcamento), e esses nao estao em `navItems`.
+    doMenu.forEach((to) => expect(reunidos).toContain(to));
+  });
+
+  it('o mapa de tarefas não aponta para destino que não existe', () => {
+    const conhecidos = new Set([...navSections.map((section) => section.to), '/orcamento', '/minha-conta', '/privacidade']);
+    const orfaos = Object.keys(navTaskByPath).filter((to) => !conhecidos.has(to));
+    expect(orfaos).toEqual([]);
   });
 });
