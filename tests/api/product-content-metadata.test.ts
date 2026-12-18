@@ -56,7 +56,8 @@ describe('productMetadata lê a camada de conteúdo por SKU (Z-138/Z-141)', () =
     }));
     const metadata = productMetadata(BASE_ROW, indexPath);
     const texto = JSON.stringify(metadata.jsonLd);
-    expect(texto).toContain('Abre com uma mao');
+    // O titulo aparece na tag <title>; o JSON-LD leva a descricao do conteudo.
+    expect(metadata.title).toBe('Abre com uma mao | Promo Brindes');
     expect(texto).toContain('Vai para a mesa no primeiro dia.');
     expect(texto).not.toContain('"offers"');
     expect(texto).not.toContain('"price"');
