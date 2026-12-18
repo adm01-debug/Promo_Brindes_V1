@@ -223,3 +223,101 @@ Com as duas passadas, as famílias de ref estão varridas **tanto por arquivo no
 símbolo acrescentado**. Quem for repetir esta auditoria: o ganho agora está em padrões que
 estas duas passadas ainda não cobrem (texto de interface sem `aria-label`, mudança de valor
 de constante, remoção de regra), não em mais refs.
+
+## Complemento 2 — 18/12/2026: as três lacunas que o complemento anterior nomeou
+
+O complemento acima fechou com uma lista do que ainda **não** estava coberto: "texto de
+interface sem `aria-label`, mudança de valor de constante, remoção de regra". As três foram
+varridas. Nenhuma depende de mais refs — as 1.893 já estavam buscadas; o que mudou foi o
+padrão procurado dentro dos mesmos commits.
+
+### Passada D — texto de interface
+
+Extraiu toda string entre aspas e todo texto JSX de 18 a 90 caracteres acrescentado em `src/`
+nos 1.718 commits que não são ancestrais da `main`, e conferiu cada um contra a árvore inteira
+da `main`.
+
+| Medida | Valor |
+| --- | --- |
+| Commits varridos | 1.718 |
+| Linhas de texto extraídas | 43.279 |
+| Textos únicos | 3.409 |
+| **Ausentes da `main`** | **181** |
+
+Dos 181, 33 são das duas branches que esta mesma sessão já resgatou (25 do agente de kit, 8 dos
+testes do radar) e os demais caíram em 10 grupos, cada um verificado por um agente e depois
+submetido a um agente que tentava **derrubar** o veredito:
+
+| Grupo | O que era | Veredito |
+| --- | --- | --- |
+| I1 — vínculo de arquivos do briefing | Botão de nova tentativa quando o anexo privado não vinculou | **parcial — ver abaixo** |
+| I2 — repetir briefing com catálogo mudado | Aviso de catálogo alterado e de quantidade ajustada | na main (`QuotePage.tsx:830`, redação D1) |
+| I3 — sincronizar datas comemorativas | Aviso de falha ao promover o shortlist para a conta | na main (`useOccasionFavorites.ts:309`), com aviso extra de conta cheia |
+| I4 — definir nova senha | Aviso de link vencido | na main, com link clicável e frases para senha repetida e fraca |
+| I5 — FAQ de pedido mínimo | Duas perguntas do FAQ | na main, idênticas; a varredura acusou só por causa dos acentos |
+| I6 — telefone com DDD | Erro inline exigindo DDD | na main, regra de 10 dígitos viva, frase reescrita |
+| I7 — lista contínua do catálogo | Empilhar páginas no celular | obsoleto: sucedido pelo cursor (Z-061) |
+| I8 — "Radar", "curadoria", rascunho de 24 h | Quatro rótulos | obsoleto: decisões D1, D2 e Z-107 (rascunho passou a 7 dias) |
+| I9 — esqueleto da ficha de produto | Esqueleto cinza + aviso ao leitor de tela | na main, extraído para `ProductDetailSkeleton` |
+| I10 — telemetria da landing de ideias | Uma visualização por tópico | na main, só o nome dos testes mudou |
+
+**Faltando após a refutação: 1 (I1).**
+
+### I1 — a `main` promete hoje uma ação que não existe
+
+Quando o visitante anexa arquivo privado ao briefing e o vínculo falha, a tela de confirmação
+mostra o aviso e manda: *"Abra a solicitação no histórico para vinculá-los novamente sem
+reenviar o briefing"* (`src/pages/QuoteSentPage.tsx:84`). **No histórico não há essa ação.**
+`attachMyBriefingAssetsToQuote` só é chamada no envio (`src/pages/QuotePage.tsx:600`), e nenhuma
+tela de conta importa `src/lib/briefingAssets.ts`.
+
+A ação existiu e foi removida, não movida: `git log -S'retryAssetAttachment' main` aponta
+`b2209b18` (PR #495, "retorno único, confirmação em rota própria", N-014), cujo diff tirou
+`async function retryAssetAttachment()` e o botão "Tentar vincular novamente". O refactor levou
+o aviso para a rota nova, trocou a segunda frase de "Tente vinculá-los novamente" para "Abra a
+solicitação no histórico" — e nunca construiu o destino. Sobrou CSS órfão do botão em
+`src/styles.css` (`.sp-asset .text-button`, sem nenhum `.text-button` dentro de `.sp-asset`).
+A auditoria de 20/11 registra a inversão: `docs/audits/planejado-x-implementado-20261120/10-reverificacao-29-11-pf-novo.md:1832` (NV-099) dava o botão como implementado.
+
+Não foi corrigido nesta PR de propósito: `AGENTS.md` manda anotar outro bug em "Próximos
+passos" em vez de consertar fora de escopo, e botão novo em tela pública exige mockup aprovado
+pelo dono. É implementável sem campo novo no banco — `listMyBriefingAssets()` já lista os
+anexos do titular, então o histórico consegue reanexar sem guardar os ids no recibo.
+
+### Passada E — valor de constante alterado
+
+Procurou toda constante em maiúsculas recebendo número em `src api shared scripts site-supabase`
+e comparou o valor com o da `main`.
+
+| Medida | Valor |
+| --- | --- |
+| Refs varridos | 1.893 |
+| Atribuições encontradas | 441 |
+| Pares nome/valor únicos | 71 |
+| Valor divergente da `main` | 1 |
+| Constante inexistente na `main` | 1 |
+
+Os dois foram conferidos e **nenhum é perda**:
+
+- `TOTAL_TIME_BUDGET_MS` — branch `12_000`, `main` `11_000`. A PR #189 pôs 12 s; a PR #302
+  (E-052) **baixou de propósito** para 11 s, com a conta escrita no próprio arquivo
+  (`api/retention.ts:19`: 11 s + batimento 2 s + alerta 1 s = 14 s, sob o `maxDuration` de 15 s).
+  A `main` tem o valor mais novo.
+- `MINIMUM_PRODUCTION_BUSINESS_DAYS = 10` (pr/379) — removida por decisão do dono (ZD-11:
+  prazo típico não aparece genérico, só por produto); a `main` calcula por produto em
+  `src/lib/quoteBriefing.ts`.
+
+### Passada F — regra de negócio acrescentada
+
+Procurou restrição de validação acrescentada em `api shared site-supabase` (`.max(n)`,
+`.min(n)`, `.length(n)`, `.regex(...)`, `check (...)`, `constraint ... check`, `not null`,
+`unique (...)`): 336 ocorrências nos mesmos 1.893 refs, todas já presentes na `main` ou
+pertencentes aos grupos resolvidos nas passadas B e C.
+
+### Onde a auditoria está agora
+
+Seis passadas: arquivo novo (A), símbolo declarado (B), padrão amplo (C), texto de interface
+(D), valor de constante (E) e regra de validação (F). Das seis, só a D achou trabalho ainda
+não incorporado, e um único item: o I1 acima. Para quem repetir esta auditoria: o ganho
+restante não está em mais refs nem em mais padrões de diff — está em comparar **comportamento**,
+rodando as telas, não o texto do código.
