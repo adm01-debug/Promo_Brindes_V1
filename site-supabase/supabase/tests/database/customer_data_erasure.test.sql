@@ -5,7 +5,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
 
-select plan(67);
+select plan(70);
 
 select ok(not pg_catalog.has_function_privilege('anon', 'public.erase_customer_data(text, uuid)', 'execute'), 'anon não apaga dados de titular');
 select ok(not pg_catalog.has_function_privilege('authenticated', 'public.erase_customer_data(text, uuid)', 'execute'), 'authenticated não apaga dados de titular (operação administrativa)');
@@ -33,21 +33,25 @@ insert into site_private.quote_requests (
 insert into site_private.quote_items (
   quote_request_id, position, source_product_id, item_key, product_slug, product_name_snapshot,
   sku_snapshot, quantity, minimum_quantity_snapshot, kit_group_id, kit_name_snapshot,
-  kit_quantity_snapshot, units_per_kit_snapshot
+  kit_quantity_snapshot, units_per_kit_snapshot, kit_box_name_snapshot, kit_message_snapshot,
+  kit_custom_packaging_snapshot
 )
 select id, 1, '11111111-1111-4111-8111-111111111111', '11111111-1111-4111-8111-111111111111::sem-cor',
   'produto-a', 'Produto A', 'KIT-A', 200, 100,
-  'cccccccc-cccc-4ccc-8ccc-cccccccccccc', 'Kit da Fulana de Tal', 100, 2
+  'cccccccc-cccc-4ccc-8ccc-cccccccccccc', 'Kit da Fulana de Tal', 100, 2,
+  'Caixa Media', 'Para a Fulana de Tal, CPF 000.000.000-00', true
 from site_private.quote_requests where client_request_id = 'erasure-test-quote-1';
 
 insert into site_private.quote_items (
   quote_request_id, position, source_product_id, item_key, product_slug, product_name_snapshot,
   sku_snapshot, quantity, minimum_quantity_snapshot, kit_group_id, kit_name_snapshot,
-  kit_quantity_snapshot, units_per_kit_snapshot
+  kit_quantity_snapshot, units_per_kit_snapshot, kit_box_name_snapshot, kit_message_snapshot,
+  kit_custom_packaging_snapshot
 )
 select id, 2, '22222222-2222-4222-8222-222222222222', '22222222-2222-4222-8222-222222222222::sem-cor',
   'produto-b', 'Produto B', 'KIT-B', 100, 50,
-  'cccccccc-cccc-4ccc-8ccc-cccccccccccc', 'Kit da Fulana de Tal', 100, 1
+  'cccccccc-cccc-4ccc-8ccc-cccccccccccc', 'Kit da Fulana de Tal', 100, 1,
+  'Caixa Media', 'Para a Fulana de Tal, CPF 000.000.000-00', true
 from site_private.quote_requests where client_request_id = 'erasure-test-quote-1';
 
 insert into site_private.contact_requests (
@@ -207,6 +211,34 @@ select is(
    where request.client_request_id = 'erasure-test-quote-1'),
   '[apagado a pedido do titular]',
   'kit_name_snapshot e substituido por texto, nao anulado (quote_items_kit_composition_check)'
+);
+
+-- Z-174: o recado que vai dentro da caixa e texto livre do titular, do mesmo
+-- tipo que ja derrubou `notes` e a mensagem do contato (um CPF cabe nele).
+-- Sem a anonimizacao ele sobreviveria ao apagamento e seguiria saindo em
+-- get_my_quote_request e na fila de notificacao.
+select is(
+  (select min(kit_message_snapshot) from site_private.quote_items item
+   join site_private.quote_requests request on request.id = item.quote_request_id
+   where request.client_request_id = 'erasure-test-quote-1'),
+  '[apagado a pedido do titular]',
+  'kit_message_snapshot e anonimizado junto do nome do kit'
+);
+select ok(
+  not exists (select 1 from site_private.quote_items item
+   join site_private.quote_requests request on request.id = item.quote_request_id
+   where request.client_request_id = 'erasure-test-quote-1'
+     and item.kit_message_snapshot like '%000.000.000-00%'),
+  'nenhum recado de caixa guarda dado do titular apos o apagamento'
+);
+-- A caixa vem do catalogo de caixas, nao do titular: continua legivel para o
+-- comercial reconstituir o historico do pedido.
+select is(
+  (select min(kit_box_name_snapshot) from site_private.quote_items item
+   join site_private.quote_requests request on request.id = item.quote_request_id
+   where request.client_request_id = 'erasure-test-quote-1'),
+  'Caixa Media',
+  'nome da caixa sobrevive ao apagamento (escolha de catalogo, nao dado do titular)'
 );
 
 select is(
