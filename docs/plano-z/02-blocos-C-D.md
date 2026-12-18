@@ -338,7 +338,9 @@ Depende: Z-100 · Gate: C, V (se visual)
 
 ### Z-102 · Item "pergunta" ligado ao quiz
 Toca: `QuestionFeedItem.tsx` · Depende: Z-058, Z-089 · Gate: C
-- [ ] A resposta do feed é a pergunta 1 do quiz; "continuar o quiz" leva à pergunta 2 sem repetir
+- [x] A resposta do feed é a pergunta 1 do quiz; "continuar o quiz" leva à pergunta 2 sem repetir
+
+Feito: `CAMPAIGN_FIRST_QUESTION` (em `src/lib/campaignPresets.ts`) é a fonte única da pergunta e das opções de público para o feed (`useFeedSource.ts`) e para a etapa 1 do quiz (`QuizPage.tsx`), com o rótulo do feed preservado ("Time"/"Evento") e o mesmo valor de público. A resposta no feed grava `selection.audience` e avança o passo (`src/lib/quizProgress.ts`, chamado por `FeedPage.tsx`), e o quiz também parte do público que já está no carrinho (`QuizPage.tsx`) — `Continuar o quiz` (`QuestionFeedItem.tsx` e `FeedJourneyChip.tsx`) abre `/quiz` na pergunta 2 sem repetir. Testes: `QuizPage.test.tsx`, `FeedJourneyChip.test.tsx`, `QuestionFeedItem.test.tsx`, `quizProgress.test.ts` e o fluxo completo em `e2e/quiz.mobile.spec.ts` (Z-102) e `e2e/feed-shell.mobile.spec.ts`.
 
 ### Z-103 · Entradas por objetivo (CA022)
 Origem: `shared/ideaLandingPages.ts`, `src/lib/ideaLandings.ts` · Toca: `FeedBar.tsx` (Buscar), `CatalogFeedPage.tsx` · Depende: Z-063 · Gate: C

@@ -109,7 +109,7 @@ test.describe('pergunta do feed ligada ao quiz (Z-102)', () => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/feed');
     await page.getByRole('button', { name: 'Time' }).click();
-    await page.getByRole('link', { name: 'Continuar o quiz' }).click();
+    await page.locator('.feed-journey-chip').getByRole('link', { name: 'Continuar o quiz' }).click();
 
     await expect(page).toHaveURL(/\/quiz$/);
     await expect(page.locator('.quiz-step__progress')).toHaveText('2 de 6');

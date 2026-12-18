@@ -12,7 +12,7 @@ import { ideaFeedItem, kitFeedItem } from '../../lib/feedEditorial';
 import { featureFlagEnabled } from '../../lib/featureFlags';
 import { noveltyFeedItem } from '../../lib/novelties';
 import { activeTrends, TREND_CARDS } from '../../lib/trends';
-import type { CampaignBrief } from '../../types';
+import type { CampaignAudience, CampaignBrief } from '../../types';
 import type { FeedItem } from './feedItems';
 
 const FEED_PAGE_SIZE = 24;
@@ -32,11 +32,15 @@ const CLOSING_ITEM = {
  * opções de público compartilhadas em `CAMPAIGN_FIRST_QUESTION`; "pular" segue
  * visível e nenhuma resposta bloqueia o feed.
  */
+const FEED_AUDIENCE_LABELS: Partial<Record<CampaignAudience, string>> = {
+  colaboradores: 'Time',
+  'publico-evento': 'Evento',
+};
 const QUESTION_ITEM = {
   question: CAMPAIGN_FIRST_QUESTION.title,
   options: CAMPAIGN_FIRST_QUESTION.options.map((option) => ({
     id: option.value,
-    label: option.label,
+    label: FEED_AUDIENCE_LABELS[option.value] ?? option.label,
     audience: option.value,
   })),
   skipHref: '/catalogo',

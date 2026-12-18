@@ -172,7 +172,7 @@ test.describe('feed de tela cheia', () => {
     await page.getByRole('button', { name: 'Time' }).click();
     await expect(page.getByText('seu kit de boas-vindas')).toBeVisible();
     // Z-102: com a resposta dada, o chip oferece o quiz a partir da pergunta 2.
-    await expect(page.getByRole('link', { name: 'Continuar o quiz' })).toHaveAttribute('href', '/quiz');
+    await expect(page.locator('.feed-journey-chip').getByRole('link', { name: 'Continuar o quiz' })).toHaveAttribute('href', '/quiz');
     await expect(page.getByRole('heading', { name: 'Para quem é a sua campanha?' })).toBeHidden();
     const totalAfter = Number(/Item 1 de (\d+)/.exec((await status.textContent()) ?? '')?.[1] ?? 0);
     expect(totalAfter).toBe(totalBefore - 1);
