@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-18 08:49 UTC · HEAD em `54ef94ca` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-18 08:57 UTC · HEAD em `d94716a3` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -182,7 +182,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-136` | Landings de ideias listadas à mão | `api/sitemap.ts:71`<br>`tests/api/sitemap-idea-landings.test.ts:5`<br>`tests/api/sitemap-idea-landings.test.ts:24` |
 | `E-137` | Caminho das funções não é bloqueado para rastreadores | `tests/ui/seo-shell-infra.test.tsx:52` |
 | `E-138` | Ano futuro das datas indexável sem estar no sitemap | `api/site-page.ts:322`<br>`src/pages/CommemorativeDatesPage.tsx:303`<br>`tests/api/site-page.test.ts:352` |
-| `E-139` | Dado da organização só existe no cliente | `src/pages/HomePage.tsx:124`<br>`tests/ui/seo-shell-infra.test.tsx:73` |
+| `E-139` | Dado da organização só existe no cliente | `src/pages/HomePage.tsx:125`<br>`tests/ui/seo-shell-infra.test.tsx:73` |
 | `E-140` | Metadados de compartilhamento incompletos | `api/_lib/pageShell.ts:144`<br>`shared/socialMeta.ts:4`<br>`src/components/Seo.tsx:58` |
 | `E-141` | Página não indexável publica canonical para si mesma | `api/_lib/pageShell.ts:142`<br>`src/components/Seo.tsx:69`<br>`tests/api/product-page.test.ts:108` |
 | `E-142` | Shell do servidor não tem texto nenhum no corpo | `api/_lib/pageShell.ts:68`<br>`tests/ui/seo-shell-infra.test.tsx:169` |
@@ -296,7 +296,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-060` | [médio · S] · Indicador visível do item ativo no menu de celular | `src/components/Layout.tsx:357` |
 | `N-061` | [médio · S] · Trilha nas páginas de segundo nível | `tests/ui/trilha-segundo-nivel.test.ts:5`<br>`tests/ui/trilha-segundo-nivel.test.ts:17` |
 | `N-062` | [médio · S] · Primeiro título único e coerente com o menu | `tests/ui/vocabulario-navegacao.test.ts:44` |
-| `N-063` | [médio · S] · Home espelhando a hierarquia do menu | `e2e/smoke.spec.ts:646`<br>`src/pages/HomePage.tsx:320` |
+| `N-063` | [médio · S] · Home espelhando a hierarquia do menu | `e2e/smoke.spec.ts:646`<br>`src/pages/HomePage.tsx:321` |
 | `N-064` | [médio · S] · Botão de voltar ao topo e foco nos resultados ao paginar | `e2e/catalog-continuo.spec.ts:124`<br>`e2e/smoke.spec.ts:2334`<br>`e2e/smoke.spec.ts:2350` |
 | `N-065` | [médio · M] · Índice de ideias e entrada no menu | `api/site-page.ts:150`<br>`api/sitemap.ts:57`<br>`e2e/smoke.spec.ts:690` |
 | `N-066` | [médio · S] · Atalhos de pular para filtros e resultados | `e2e/skip-links.spec.ts:3`<br>`src/pages/CatalogPage.tsx:236`<br>`tests/ui/atalho-de-resultados.test.ts:8` |
@@ -304,7 +304,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-068` | [baixo · M] · Página de mapa do site | `api/site-page.ts:96`<br>`api/sitemap.ts:69`<br>`e2e/smoke.spec.ts:710` |
 | `N-069` | [baixo · S] · Trilha e sessão na área do cliente | `src/pages/CustomerQuotePage.return.test.tsx:55` |
 | `N-070` | [médio · S] · Rótulos de seção coerentes nos painéis | `e2e/filter-labels.spec.ts:3` |
-| `N-071` | [baixo · S] · Rótulo do destino nos chips da home | `e2e/home-labels.spec.ts:3`<br>`src/pages/HomePage.tsx:194` |
+| `N-071` | [baixo · S] · Rótulo do destino nos chips da home | `e2e/home-labels.spec.ts:3`<br>`src/pages/HomePage.tsx:195` |
 | `N-072` | [baixo · S] · Rótulo ambíguo de abertura da seleção na home | `e2e/home-labels.spec.ts:21` |
 | `N-073` | [médio · S] · Eventos de orientação | `src/components/Breadcrumbs.tsx:5`<br>`src/components/InternalBreadcrumbs.test.tsx:32`<br>`src/components/InternalBreadcrumbs.tsx:5` |
 | `N-074` | [médio · M] · Testes de orientação | `e2e/navigation.spec.ts:3`<br>`e2e/navigation.spec.ts:13`<br>`e2e/navigation.spec.ts:34` |

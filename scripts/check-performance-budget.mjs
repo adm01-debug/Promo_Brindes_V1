@@ -213,11 +213,11 @@ const BUDGET_LIMITS = {
   // KiB. Sobe 1587 -> 1593, folga de ~3,3 KiB. `javascriptRaw` fica em 1587 de
   // proposito: o perfil normal mede 1574,9 e passa, e apertar um teto que a
   // `main` fixou nao e decisao desta branch.
-  // Recalibrado em 18/12/2026 de 312 para 315 KiB de CSS raw: a Z-161 somou o
-  // bloco `.real-life__*`; medido nesta branch 312,2 KiB. Mantem ~2,8 KiB de
-  // folga, o criterio das recalibracoes acima.
-  cssRaw: 315,
-  cssBrotli: 59,
+  // Recalibrado em 18/12/2026 somando as duas mudancas: a Z-161 trouxe o bloco
+  // `.real-life__*` e a main (#728) devolveu as regras do teaser de catalogos
+  // em home.css (~3 KiB raw). Medido no build deste HEAD; teto provisorio.
+  cssRaw: 318,
+  cssBrotli: 60,
   // Z-290 (pagina do presente + QR no resumo do kit) somou PresentPage,
   // presentToken, PresentQr e a regra de redacao /presente/:token. Medido nesta
   // branch em 16/12/2026: JavaScript total 1468,9 KiB nos dois perfis, por isso
