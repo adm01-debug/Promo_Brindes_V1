@@ -532,6 +532,21 @@
       "reason": "Z-137 do plano Z: guard da camada de conteúdo por SKU (schema + G10 + T13 + G13 + V06 + Z-141). Roda via alias content:check no npm run check e é importado por scripts/stage-content.mjs; referências literais: package.json:scripts."
     },
     {
+      "id": "legacy-check-kit-ai-catalog",
+      "kind": "legacy",
+      "files": [
+        "scripts/check-kit-ai-catalog.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/check-kit-ai-catalog.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Z-177/Z-179 do plano Z: guard do agente de kit — garante que toda estrutura e toda caixa que a IA pode sugerir existem na tela. Roda via alias kit:check no npm run check; referências literais: package.json:scripts."
+    },
+    {
       "id": "legacy-check-content-orphans",
       "kind": "legacy",
       "files": [
