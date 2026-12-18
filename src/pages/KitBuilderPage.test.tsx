@@ -326,3 +326,46 @@ describe('nome de quem monta o kit (Z-095)', () => {
     expect(screen.queryByText(/Sua vez/)).not.toBeInTheDocument();
   });
 });
+
+/**
+ * Z-174/Z-181 · guardas que vieram da PR #671 (`copilot/feat-z174-recado-link`,
+ * fechada sem merge em 15/12/2026). A auditoria byte a byte da pilha #666–#674
+ * mostrou que todo o comportamento daquela pilha chegou à main por outro
+ * caminho, menos três destes testes: o comportamento está em
+ * `KitBuilderPage.tsx:526,531,534` e ninguém o guardava.
+ */
+describe('caixa e recado do kit (Z-174)', () => {
+  afterEach(() => { cleanup(); trackMock.mockClear(); });
+
+  const comAct = async (acao: () => void) => { await act(async () => { acao(); await new Promise((r) => setTimeout(r, 0)); }); };
+
+  it('escolher a caixa anuncia a escolha no funil', async () => {
+    trackMock.mockClear();
+    renderPage();
+    const select = screen.getByLabelText('Caixa') as HTMLSelectElement;
+    expect(select.value).toBe('auto');
+    const escolhida = select.options[1]!.value;
+    await comAct(() => fireEvent.change(select, { target: { value: escolhida } }));
+    expect(select.value).toBe(escolhida);
+    const evento = trackMock.mock.calls.find(([nome]) => nome === 'kit_box_pick');
+    expect(evento).toBeDefined();
+    expect(evento![1]).toEqual({ quantity: expect.any(Number) });
+  });
+
+  it('o recado conta os 140 caracteres e para no limite', async () => {
+    renderPage();
+    const campo = screen.getByPlaceholderText(/Um recado curto para quem recebe/) as HTMLTextAreaElement;
+    expect(campo.getAttribute('maxlength')).toBe('140');
+    await comAct(() => fireEvent.change(campo, { target: { value: 'Bem-vindo ao time!' } }));
+    expect(document.querySelector('.kit-builder__message')?.textContent).toContain('18/140');
+    expect(campo.value).toBe('Bem-vindo ao time!');
+  });
+
+  it('a embalagem personalizada fica marcada para o pedido', () => {
+    renderPage();
+    const caixa = screen.getByRole('checkbox', { name: /Quero embalagem personalizada/ }) as HTMLInputElement;
+    expect(caixa.checked).toBe(false);
+    fireEvent.click(caixa);
+    expect(caixa.checked).toBe(true);
+  });
+});
