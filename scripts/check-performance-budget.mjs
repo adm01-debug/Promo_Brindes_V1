@@ -191,7 +191,12 @@ const BUDGET_LIMITS = {
   // pura medida no mesmo dia da 277,9 KiB (antes da Z-091 a branch media 288,8).
   // O teto fica 1,4 KiB acima do medido, o criterio de sempre; a folga do
   // Brotli medido em 55,8 KiB nesta branch; 59 mantem ~3 KiB de folga.
-  cssRaw: 306,
+  // Recalibrado em 18/12/2026 de 306 para 309 KiB: as dez regras-base do
+  // teaser de catalogos da home voltaram (src/pages/home.css). E-113 as
+  // apagou ao mover o bloco de rota, e baixou o teto no mesmo commit, entao
+  // o limite de 306 estava calibrado sobre um site com a secao sem estilo.
+  // Build desta branch medido em 307,0 KiB; 309 mantem ~2 KiB de folga.
+  cssRaw: 309,
   cssBrotli: 59,
   // Z-290 (pagina do presente + QR no resumo do kit) somou PresentPage,
   // presentToken, PresentQr e a regra de redacao /presente/:token. Medido nesta
