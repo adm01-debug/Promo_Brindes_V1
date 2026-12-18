@@ -201,9 +201,9 @@ Formato: `Z-NNN | estado | PR | SHA | evidência`. Estado inicial de todas as
 | Z-174 | Embalagem e mensagem no kit (CA067) | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
 | Z-175 | Abertura da caixa (animação) | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
 | Z-176 | Link compartilhado do kit mostra a abertura | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
-| Z-177 | Kit por uma frase: função `api/kit-ai.ts` | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
-| Z-178 | Identidade do kit (nome, cor, ícone) | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
-| Z-179 | Tela "monte seu kit em uma frase" | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
+| Z-177 | Kit por uma frase: função `api/kit-ai.ts` | entregue | — | — | `api/kit-ai.ts` (modo `kit`) usa o agente `kit` do Fator X, que `api/_lib/aiProvider.ts:31` já previa em `FATORX_AGENT_KIT` e nenhuma rota usava; a saída passa por `shared/kitAi.ts` (`applyKitSuggestion`), que só aceita estrutura de `shared/kitAiCatalog.ts`, categoria do catálogo público e caixa de `kitBoxes`; `sanitizeJustification` remove R$ e prazo; 12/dia por visitante e 600 global; log só com classe de erro. `tests/api/kit-ai.test.ts` (17 asserções) |
+| Z-178 | Identidade do kit (nome, cor, ícone) | entregue | — | — | `api/kit-ai.ts` (modo `identity`) + `src/components/kit/KitIdentity.tsx`, ligado em `src/pages/KitBuilderPage.tsx`; cor e ícone só da lista fechada de `shared/kitAi.ts`, nome no teto de 40 e sem rótulo negativo (`tests/api/kit-ai.test.ts`, `KitIdentity.test.tsx`) |
+| Z-179 | Tela "monte seu kit em uma frase" | entregue | — | — | `src/components/kit/KitPrompt.tsx` no topo da estrutura em `KitBuilderPage.tsx`, com exemplo, "é só uma sugestão: mude o que quiser" e saída para o catálogo por categoria; quando a resposta é fallback a tela não aplica nada e explica (`KitPrompt.test.tsx`) |
 | Z-180 | Kit no feed e no quiz | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
 | Z-181 | Eventos do kit | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
 | Z-182 | e2e do kit | planejada | — | — | plano em `docs/plano-z/04-blocos-G-H.md` |
