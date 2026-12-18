@@ -25,3 +25,12 @@ test('o botão principal da home diz que abre o catálogo, sem se confundir com 
   // "Minha seleção" é o nome do carrinho no cabeçalho; nenhum CTA da home usa esse nome.
   await expect(page.locator('header').getByText('Minha seleção')).toHaveCount(1);
 });
+
+test('o cat?logo oferece entradas por objetivo que aplicam o recorte (Z-103)', async ({ page }) => {
+  await page.goto('/catalogo');
+  const atalhos = page.getByRole('group', { name: 'Entradas por objetivo' });
+  await expect(atalhos.getByRole('button', { name: 'Onboarding', exact: true })).toBeVisible();
+  await atalhos.getByRole('button', { name: 'Onboarding', exact: true }).click();
+  // O preset de momento vira par?metro de campanha na URL, n?o uma busca solta.
+  await expect(page).toHaveURL(/momento=onboarding/);
+});
