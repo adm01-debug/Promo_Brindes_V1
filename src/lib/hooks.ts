@@ -9,9 +9,20 @@ interface AsyncState<T> {
   error: string | null;
 }
 
+/**
+ * D29: o visitante nunca vê mensagem técnica. O valor devolvido aqui é o único
+ * que chega à tela — `CatalogError` o imprime como está, na home, no catálogo,
+ * na landing de ideias, no montar-kit e na ficha —, então devolver
+ * `error.message` colocava "Failed to fetch" na frente de quem usa o site.
+ * A falha continua observável: `CatalogError` emite `load_failed`.
+ */
 export function errorMessage(error: unknown): string {
-  if (error instanceof Error) return error.message;
-  return 'Não foi possível concluir esta consulta.';
+  const bruto = error instanceof Error ? error.message : '';
+  // Sem rede a pessoa precisa agir na conexão; nos demais casos, só tentar de novo.
+  if (/failed to fetch|networkerror|network request failed|load failed|conexão|connection/i.test(bruto)) {
+    return 'A conexão caiu no meio do caminho. Confira sua internet e tente de novo.';
+  }
+  return 'Não conseguimos carregar o catálogo agora. Tente de novo em instantes.';
 }
 
 // E-126: últimos resultados por chave de consulta. Voltar da ficha para o
