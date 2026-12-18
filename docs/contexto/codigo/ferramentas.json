@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (844)",
-   "Markdown (231)",
+   "TypeScript (845)",
+   "Markdown (232)",
    "SQL (179)",
    "JavaScript (100)",
    "JSON (83)",
@@ -950,6 +950,11 @@
    "linhas": 90
   },
   {
+   "arquivo": "docs/AUDITORIA_REFS_REMOTAS_20261217.md",
+   "titulo": "Auditoria de refs remotas — 17/12/2026",
+   "linhas": 120
+  },
+  {
    "arquivo": "docs/AUDIT_REPORT_20260908.md",
    "titulo": "Auditoria técnica consolidada — 08–09/09/2026",
    "linhas": 75
@@ -1077,7 +1082,7 @@
   {
    "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
    "titulo": "Índice de execução dos planos de 22/11/2026",
-   "linhas": 613
+   "linhas": 614
   },
   {
    "arquivo": "docs/LUKKA_BENCHMARK_PLANO_50_ETAPAS_20260909.md",

@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "cba54309cd11c8672b5d345b8ce8e35a8555e087",
+  "sha": "95c8cdc7bc4d4d2793c538986400d75518a35431",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-18 00:37 UTC",
-  "files_total": 1543,
-  "code_files": 1131,
-  "code_lines": 163043,
+  "generated_at": "2026-12-18 02:47 UTC",
+  "files_total": 1545,
+  "code_files": 1132,
+  "code_lines": 163216,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "3ddf5ca3cf0b1971",
+ "facts_hash": "dcbbaec74d2d1f21",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -367,7 +367,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 584,
+   ".ts": 585,
    ".tsx": 260,
    ".sql": 179,
    ".mjs": 99,
@@ -13110,8 +13110,8 @@
   },
   {
    "module": "e2e",
-   "files": 48,
-   "lines": 7424,
+   "files": 49,
+   "lines": 7582,
    "tables": [],
    "exports": [
     "analytics.ts: CapturedAnalyticsEvent, captureAnalytics, readAnalytics, containsInOrder, expectFunnelSequence",
@@ -13142,6 +13142,7 @@
     "e2e/customer-adjustment.spec.ts",
     "e2e/desktop-inalterado.spec.ts",
     "e2e/duel.mobile.spec.ts",
+    "e2e/errors-progress.mobile.spec.ts",
     "e2e/favorites.spec.ts",
     "e2e/feed-a11y.mobile.spec.ts",
     "e2e/feed-editorial.mobile.spec.ts",
@@ -13786,7 +13787,7 @@
   {
    "module": "src/lib",
    "files": 307,
-   "lines": 28352,
+   "lines": 28367,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, OverlayCloseVia, LoadSurface, LoadFailureReason",
@@ -24325,6 +24326,14 @@
    {
     "file": "e2e/duel.mobile.spec.ts",
     "name": "os dois lados empilham em uma coluna no celular"
+   },
+   {
+    "file": "e2e/errors-progress.mobile.spec.ts",
+    "name": "falha de rede no envio preserva o rascunho e explica o que fazer"
+   },
+   {
+    "file": "e2e/errors-progress.mobile.spec.ts",
+    "name": "três frentes de uso viram kit na barra de progresso, com os nomes reais, mesmo após reler do armazenamento"
    },
    {
     "file": "e2e/favorites.spec.ts",
@@ -36605,6 +36614,14 @@
    {
     "file": "src/lib/quoteItems.test.ts",
     "name": "mantém os marcadores ao normalizar armazenamento local"
+   },
+   {
+    "file": "src/lib/quoteItems.test.ts",
+    "name": "preserva a categoria ao normalizar o armazenamento, para a barra de progresso (Z-108/Z-109) contar frentes após reler do localStorage"
+   },
+   {
+    "file": "src/lib/quoteItems.test.ts",
+    "name": "descarta categoria que não é um UUID válido"
    },
    {
     "file": "src/lib/quoteItems.test.ts",
@@ -56966,6 +56983,18 @@
     "os dois lados empilham em uma coluna no celular"
    ]
   },
+  "e2e/errors-progress.mobile.spec.ts": {
+   "path": "e2e/errors-progress.mobile.spec.ts",
+   "lines": 158,
+   "is_test": true,
+   "rule_comments": [
+    "teste para a falha de rede no envio — o rascunho não pode desaparecer e a"
+   ],
+   "tests": [
+    "falha de rede no envio preserva o rascunho e explica o que fazer",
+    "três frentes de uso viram kit na barra de progresso, com os nomes reais, mesmo após reler do armazenamento"
+   ]
+  },
   "e2e/favorites.spec.ts": {
    "path": "e2e/favorites.spec.ts",
    "lines": 84,
@@ -71412,13 +71441,15 @@
   },
   "src/lib/quoteItems.test.ts": {
    "path": "src/lib/quoteItems.test.ts",
-   "lines": 126,
+   "lines": 136,
    "is_test": true,
    "tests": [
     "revalidação de itens históricos",
     "preserva referência removida como bloqueio visível",
     "marca produto removido sem apagá-lo silenciosamente",
     "mantém os marcadores ao normalizar armazenamento local",
+    "preserva a categoria ao normalizar o armazenamento, para a barra de progresso (Z-108/Z-109) contar frentes após reler do localStorage",
+    "descarta categoria que não é um UUID válido",
     "não restaura um kit unitário ou com metadados divergentes como composição válida",
     "recusa controles invisíveis em nomes públicos de kit",
     "falha fechado quando a transmissão precisaria arredondar ou limitar quantidade",
@@ -71437,7 +71468,7 @@
   },
   "src/lib/quoteItems.ts": {
    "path": "src/lib/quoteItems.ts",
-   "lines": 249,
+   "lines": 254,
    "exports": [
     "const MAX_QUOTE_ITEMS",
     "const UUID_PATTERN",
@@ -78629,10 +78660,43 @@
   }
  },
  "git": {
-  "sha": "cba54309cd11c8672b5d345b8ce8e35a8555e087",
+  "sha": "95c8cdc7bc4d4d2793c538986400d75518a35431",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "95c8cdc",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix(orcamento): categoria da seleção não sobrevive ao recarregar a página (Z-109) (#713)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/execucao/PLANO_Z_PROGRESSO.md",
+     "e2e/errors-progress.mobile.spec.ts",
+     "src/lib/quoteItems.test.ts",
+     "src/lib/quoteItems.ts"
+    ]
+   },
+   {
+    "sha": "fff9915",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "docs(plano-z): corrigir 41 etapas que o tracker dava como nunca iniciadas (#714)",
+    "files": [
+     "docs/execucao/PLANO_Z_PROGRESSO.md"
+    ]
+   },
+   {
+    "sha": "4d66acf",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "docs: auditoria das 936 refs remotas contra a main (17/12) (#712)",
+    "files": [
+     "docs/AUDITORIA_REFS_REMOTAS_20261217.md",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/execucao/PLANO_Z_PROGRESSO.md"
+    ]
+   },
    {
     "sha": "cba5430",
     "date": "2026-12-17",
@@ -79343,91 +79407,35 @@
      "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
      "docs/plano-z/04-blocos-G-H.md"
     ]
-   },
-   {
-    "sha": "8bd8912",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "feat(z219): conversa no WhatsApp leva o contexto da selecao (Z-219) (#675)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/plano-z/04-blocos-G-H.md",
-     "scripts/check-performance-budget.mjs",
-     "src/components/QuoteDrawer.test.tsx",
-     "src/components/QuoteDrawer.tsx",
-     "src/lib/analytics.ts",
-     "src/lib/whatsappContact.test.ts",
-     "src/lib/whatsappContact.ts",
-     "src/pages/QuotePage.tsx",
-     "src/styles.css"
-    ]
-   },
-   {
-    "sha": "8f15822",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "feat(z181): kit_template_pick quando a estrutura do kit muda (#665)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/plano-z/04-blocos-G-H.md",
-     "scripts/analytics-contract-baseline.json",
-     "src/pages/KitBuilderPage.test.tsx",
-     "src/pages/KitBuilderPage.tsx"
-    ]
-   },
-   {
-    "sha": "9039eab",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "feat(z098): link de retorno pelo WhatsApp com capa assinada (#679)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/plano-z/02-blocos-C-D.md",
-     "scripts/check-performance-budget.mjs",
-     "shared/campaignToken.test.ts",
-     "shared/campaignToken.ts",
-     "src/components/QuoteDrawer.tsx",
-     "src/lib/analytics.ts",
-     "src/lib/handoffLink.test.ts",
-     "src/lib/handoffLink.ts",
-     "src/pages/SharedSelectionPage.test.tsx",
-     "src/pages/SharedSelectionPage.tsx",
-     "src/pages/sharedselection.css",
-     "src/styles.css"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    20
+    19
    ],
    [
     "scripts/check-performance-budget.mjs",
-    11
+    9
+   ],
+   [
+    "docs/execucao/PLANO_Z_PROGRESSO.md",
+    6
    ],
    [
     "docs/plano-z/04-blocos-G-H.md",
-    8
-   ],
-   [
-    "src/lib/analytics.ts",
-    7
-   ],
-   [
-    "src/styles.css",
-    7
+    6
    ],
    [
     "docs/plano-z/05-blocos-I-J-K-L.md",
     6
    ],
    [
-    "scripts/analytics-contract-baseline.json",
+    "src/lib/analytics.ts",
     5
    ],
    [
-    "src/pages/KitBuilderPage.tsx",
+    "src/styles.css",
     5
    ],
    [
@@ -79439,7 +79447,11 @@
     4
    ],
    [
-    "src/components/QuoteDrawer.tsx",
+    "scripts/analytics-contract-baseline.json",
+    4
+   ],
+   [
+    "src/pages/KitBuilderPage.tsx",
     4
    ],
    [
@@ -79449,6 +79461,10 @@
    [
     "vercel.json",
     4
+   ],
+   [
+    "src/lib/quoteItems.ts",
+    3
    ],
    [
     "site-supabase/supabase/tests/database/account_magazines.test.sql",
@@ -79463,10 +79479,6 @@
     3
    ],
    [
-    "docs/execucao/PLANO_Z_PROGRESSO.md",
-    3
-   ],
-   [
     "package.json",
     3
    ],
@@ -79475,7 +79487,7 @@
     3
    ],
    [
-    "shared/campaignToken.ts",
+    "shared/pageMeta.ts",
     3
    ]
   ]

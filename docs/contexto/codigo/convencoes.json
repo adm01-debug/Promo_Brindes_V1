@@ -23,7 +23,7 @@
   "testes": [
    "co-localizado (*.test) (261)",
    "tests/ (160)",
-   "e2e/ (48)"
+   "e2e/ (49)"
   ],
   "edge_functions": null,
   "migrations": "site-supabase/supabase/migrations",
@@ -33,7 +33,7 @@
    "scripts/regras_negocio (3)"
   ],
   "docs": [
-   "docs (82)",
+   "docs (83)",
    "(raiz) (9)",
    ".github (1)"
   ]
@@ -53,11 +53,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(orcamento): categoria da seleção não sobrevive ao recarregar a página (Z-109) (#713)",
+   "docs(plano-z): corrigir 41 etapas que o tracker dava como nunca iniciadas (#714)",
+   "docs: auditoria das 936 refs remotas contra a main (17/12) (#712)",
    "fix(db): fecha as concessoes do Security Advisor com decisao por funcao (#703) (#711)",
-   "fix: typecheck de api quebrava o release por BufferSource (#710)",
-   "fix: import ESM com extensão derrubava site-page em produção (#709)",
-   "chore(docs): regera dicionario e schema apos a issue #703",
-   "fix(db): retira de anon o execute de increment_magazine_open (issue #703)"
+   "fix: typecheck de api quebrava o release por BufferSource (#710)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

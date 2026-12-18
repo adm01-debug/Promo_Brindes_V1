@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "cba54309cd11c8672b5d345b8ce8e35a8555e087",
+  "commit": "95c8cdc7bc4d4d2793c538986400d75518a35431",
   "branch": "main",
-  "data_commit": "2026-12-18T00:34:58Z",
+  "data_commit": "2026-12-18T02:05:20Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "95c8cdc",
+    "data": "2026-12-18",
+    "assunto": "fix(orcamento): categoria da seleção não sobrevive ao recarregar a página (Z-109) (#713)"
+   },
+   {
+    "sha": "fff9915",
+    "data": "2026-12-18",
+    "assunto": "docs(plano-z): corrigir 41 etapas que o tracker dava como nunca iniciadas (#714)"
+   },
+   {
+    "sha": "4d66acf",
+    "data": "2026-12-17",
+    "assunto": "docs: auditoria das 936 refs remotas contra a main (17/12) (#712)"
+   },
    {
     "sha": "cba5430",
     "data": "2026-12-17",
@@ -116,28 +131,13 @@
     "sha": "2ec192e",
     "data": "2026-12-15",
     "assunto": "feat(z249): data da última abertura da revista na lista de Minhas revistas (#684)"
-   },
-   {
-    "sha": "8d3253f",
-    "data": "2026-12-15",
-    "assunto": "feat(z220): bloco \"quem atende você\" na página de contato (#688)"
-   },
-   {
-    "sha": "15ad96f",
-    "data": "2026-12-15",
-    "assunto": "feat(z226): lembrete por .ics e WhatsApp nas datas comemorativas (#687)"
-   },
-   {
-    "sha": "69a4df4",
-    "data": "2026-12-15",
-    "assunto": "feat(z-270): tela \"Me da uma ideia\" ligada ponta a ponta (#683)"
    }
   ],
-  "arquivos_mudados_7d": 773,
+  "arquivos_mudados_7d": 748,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 158
+    "mudancas": 160
    },
    {
     "pasta": "src/components/feed",
@@ -176,12 +176,12 @@
     "mudancas": 38
    },
    {
-    "pasta": "src/pages/QuotePage.tsx",
-    "mudancas": 33
+    "pasta": "docs/execucao/PLANO_Z_PROGRESSO.md",
+    "mudancas": 34
    },
    {
-    "pasta": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 31
+    "pasta": "src/pages/QuotePage.tsx",
+    "mudancas": 33
    },
    {
     "pasta": "tests/api/contracts",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 158
+    "mudancas": 160
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
@@ -211,19 +211,19 @@
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
-    "mudancas": 44
+    "mudancas": 43
    },
    {
     "arquivo": "tests/check-performance-budget.node.mjs",
     "mudancas": 39
    },
    {
-    "arquivo": "src/pages/QuotePage.tsx",
+    "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
     "mudancas": 34
    },
    {
-    "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 31
+    "arquivo": "src/pages/QuotePage.tsx",
+    "mudancas": 34
    },
    {
     "arquivo": "package.json",
@@ -262,12 +262,12 @@
     "mudancas": 23
    },
    {
-    "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
+    "arquivo": "docs/inventario-afirmacoes/INVENTARIO.md",
     "mudancas": 21
    },
    {
-    "arquivo": "docs/inventario-afirmacoes/INVENTARIO.md",
-    "mudancas": 21
+    "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
+    "mudancas": 20
    },
    {
     "arquivo": "docs/DATABASE_SCHEMA.md",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 310
+    "commits": 313
    },
    {
     "autor": "Claude",
@@ -318,9 +318,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1731,
-  "arquivos_codigo": 950,
-  "linhas_codigo": 132708,
+  "arquivos_total": 1733,
+  "arquivos_codigo": 951,
+  "linhas_codigo": 132881,
   "rotas": 62,
   "rotas_http_backend": 26,
   "vistas_por_id": 0,
@@ -332,10 +332,10 @@
   "tabelas": 34,
   "migrations": 112,
   "cron_jobs": 0,
-  "testes": 537,
+  "testes": 538,
   "workflows": 22,
   "scripts": 55,
-  "docs_md": 231
+  "docs_md": 232
  },
  "por_pasta": {
   "api/_lib": {
@@ -497,6 +497,10 @@
   "e2e/duel.mobile.spec.ts": {
    "arquivos": 1,
    "linhas": 79
+  },
+  "e2e/errors-progress.mobile.spec.ts": {
+   "arquivos": 1,
+   "linhas": 158
   },
   "e2e/favorites.spec.ts": {
    "arquivos": 1,
@@ -1012,7 +1016,7 @@
   },
   "src/lib": {
    "arquivos": 307,
-   "linhas": 28352
+   "linhas": 28367
   },
   "src/main.tsx": {
    "arquivos": 1,

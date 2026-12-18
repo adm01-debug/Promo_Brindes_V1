@@ -5,10 +5,10 @@
   "vitest",
   "playwright"
  ],
- "total": 537,
+ "total": 538,
  "por_tipo": {
   "contrato": 12,
-  "e2e": 48,
+  "e2e": 49,
   "pytest": 4,
   "unit": 414
  },
@@ -23,7 +23,7 @@
   },
   {
    "padrao": "e2e/",
-   "arquivos": 48
+   "arquivos": 49
   },
   {
    "padrao": "outro",
@@ -117,6 +117,13 @@
    "linhas": 79,
    "testa": [],
    "casos": 4
+  },
+  {
+   "arquivo": "e2e/errors-progress.mobile.spec.ts",
+   "tipo": "e2e",
+   "linhas": 158,
+   "testa": [],
+   "casos": 2
   },
   {
    "arquivo": "e2e/favorites.spec.ts",
@@ -2265,12 +2272,12 @@
   {
    "arquivo": "src/lib/quoteItems.test.ts",
    "tipo": "unit",
-   "linhas": 126,
+   "linhas": 136,
    "testa": [
     "src/lib/quoteItems.ts",
     "src/types.ts"
    ],
-   "casos": 14
+   "casos": 16
   },
   {
    "arquivo": "src/lib/quoteOrigin.test.ts",
