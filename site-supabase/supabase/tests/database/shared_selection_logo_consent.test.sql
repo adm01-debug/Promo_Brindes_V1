@@ -1,13 +1,32 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(15);
+select plan(17);
 
 select has_column('site_private', 'shared_selections', 'logo_consent_at', 'link guarda quando o uso do logo foi consentido');
 select has_function('public', 'create_site_shared_selection', array['jsonb', 'text', 'text', 'jsonb', 'boolean'], 'criacao aceita o consentimento do logo');
 select has_function('public', 'get_site_shared_selection_logo', array['uuid', 'text'], 'leitura do logo tem RPC propria');
 select ok(pg_catalog.has_function_privilege('site_api', 'public.get_site_shared_selection_logo(uuid,text)', 'execute'), 'site_api consulta o logo autorizado');
 select ok(not pg_catalog.has_function_privilege('anon', 'public.get_site_shared_selection_logo(uuid,text)', 'execute'), 'anonimo nao consulta o logo direto');
+
+-- Z-194: a RPC le site_private.customer_briefing_assets, que so concede acesso a
+-- `postgres`. Como INVOKER o corpo rodava com o papel `site_api` das funcoes
+-- serverless e morria em "permission denied", sem o visitante ver erro nenhum.
+select ok(
+  (select p.prosecdef from pg_catalog.pg_proc p
+     join pg_catalog.pg_namespace n on n.oid = p.pronamespace
+    where n.nspname = 'public' and p.proname = 'get_site_shared_selection_logo'),
+  'a RPC do logo roda como SECURITY DEFINER (site_api nao alcanca os anexos do titular)'
+);
+select is(
+  (select pg_catalog.count(*)::int from pg_catalog.pg_proc p
+     join pg_catalog.pg_namespace n on n.oid = p.pronamespace
+    where n.nspname = 'public'
+      and p.prosrc like '%customer_briefing_assets%'
+      and not p.prosecdef),
+  0,
+  'nenhuma RPC publica le os anexos do titular como SECURITY INVOKER'
+);
 
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-0000000000c1', 'titular-logo@teste.com')
