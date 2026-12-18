@@ -3,6 +3,7 @@ import {
   CAMPAIGN_AUDIENCES,
   CAMPAIGN_MOODS,
   CAMPAIGN_MOMENTS,
+  CAMPAIGN_QUANTITIES,
   CAMPAIGN_SCALES,
   type CampaignSelection,
 } from './campaignPresets';
@@ -72,6 +73,7 @@ export interface CampaignResult {
   momentLabel?: string;
   audienceLabel?: string;
   scaleLabel?: string;
+  quantityLabel?: string;
   moodLabel?: string;
   mechanics: readonly string[];
   /** Seis SKUs dos 40 curados, sem repetição. */
@@ -121,6 +123,7 @@ export function campaignResult(selection: CampaignSelection, customName?: string
   const momentIndex = indexOf(CAMPAIGN_MOMENTS, selection.moment);
   const audienceIndex = indexOf(CAMPAIGN_AUDIENCES, selection.audience);
   const scaleIndex = indexOf(CAMPAIGN_SCALES, selection.scale);
+  const quantityIndex = indexOf(CAMPAIGN_QUANTITIES, selection.quantity);
   const moodIndex = indexOf(CAMPAIGN_MOODS, selection.mood);
   const explored = momentIndex < 0 && audienceIndex < 0 && scaleIndex < 0 && moodIndex < 0;
 
@@ -138,6 +141,7 @@ export function campaignResult(selection: CampaignSelection, customName?: string
     momentLabel: CAMPAIGN_MOMENTS[momentIndex]?.label,
     audienceLabel: CAMPAIGN_AUDIENCES[audienceIndex]?.label,
     scaleLabel: CAMPAIGN_SCALES[scaleIndex]?.label,
+    quantityLabel: CAMPAIGN_QUANTITIES[quantityIndex]?.label,
     moodLabel: CAMPAIGN_MOODS[moodIndex]?.label,
     mechanics: selection.moment ? MECHANICS[selection.moment] : EXPLORED_MECHANICS,
     skus: resultSkus(selection),

@@ -5,7 +5,7 @@ import { catalogProduct, mockCatalog } from './helpers/customerAccount';
 // consulta do catálogo — não só texto na tela. O último teste cobre o
 // "mínimo até a minha quantidade" (escala respondida -> min_quantity.lte).
 test.describe('quiz de campanha no celular (Z-091)', () => {
-  test('percorre as seis telas e leva ao catálogo com as três saídas no resultado', async ({ page }) => {
+  test('percorre as oito telas e leva ao catálogo com as três saídas no resultado', async ({ page }) => {
     await mockCatalog(page, [catalogProduct]);
     const consultas: string[] = [];
     page.on('request', (request) => {
@@ -13,16 +13,15 @@ test.describe('quiz de campanha no celular (Z-091)', () => {
     });
 
     await page.goto('/quiz');
-    await expect(page.locator('.quiz-step__progress')).toHaveText('1 de 6');
+    await expect(page.locator('.quiz-step__progress')).toHaveText('1 de 8');
 
-    for (const etapa of ['2 de 6', '3 de 6', '4 de 6']) {
+    // Z-102: 1 público, 2 momento; Z-087: 5 quantidade, 6 verba; Z-088: 7 prazo, 8 nome.
+    for (const etapa of ['2 de 8', '3 de 8', '4 de 8', '5 de 8', '6 de 8', '7 de 8']) {
       await page.getByRole('button', { name: 'Pular esta pergunta' }).click();
       await expect(page.locator('.quiz-step__progress')).toHaveText(etapa);
     }
-    await page.getByRole('button', { name: 'Pular esta pergunta' }).click();
-    await expect(page.locator('.quiz-step__progress')).toHaveText('5 de 6');
     await page.getByRole('button', { name: 'Sem data' }).click();
-    await expect(page.locator('.quiz-step__progress')).toHaveText('6 de 6');
+    await expect(page.locator('.quiz-step__progress')).toHaveText('8 de 8');
     await page.getByRole('button', { name: /Ver o resultado/ }).click();
 
     // Resultado: título próprio e as três saídas para seguir.
@@ -50,12 +49,14 @@ test.describe('quiz de campanha no celular (Z-091)', () => {
     // Z-102: a 1ª pergunta é o público (a mesma do feed); a 2ª é o momento.
     await page.getByRole('button', { name: 'Pular esta pergunta' }).click();
     await page.locator('.quiz-step__options button', { hasText: 'Onboarding' }).click();
-    await expect(page.locator('.quiz-step__progress')).toHaveText('3 de 6');
+    await expect(page.locator('.quiz-step__progress')).toHaveText('3 de 8');
     // Escala pequena: nenhuma peça com mínimo acima de 50 pode aparecer.
     await page.locator('.quiz-step__options button', { hasText: 'Até 50' }).click();
-    await expect(page.locator('.quiz-step__progress')).toHaveText('4 de 6');
-    await page.getByRole('button', { name: 'Pular esta pergunta' }).click();
-    await expect(page.locator('.quiz-step__progress')).toHaveText('5 de 6');
+    await expect(page.locator('.quiz-step__progress')).toHaveText('4 de 8');
+    for (const etapa of ['5 de 8', '6 de 8', '7 de 8']) {
+      await page.getByRole('button', { name: 'Pular esta pergunta' }).click();
+      await expect(page.locator('.quiz-step__progress')).toHaveText(etapa);
+    }
     await page.getByRole('button', { name: 'Sem data' }).click();
     await page.getByRole('button', { name: /Ver o resultado/ }).click();
     await page.getByRole('button', { name: /Ver produtos para esta campanha/ }).click();
@@ -82,7 +83,7 @@ test.describe('quiz de campanha no celular (Z-091)', () => {
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
 
     await page.goto('/quiz');
-    for (let passo = 0; passo < 5; passo += 1) await page.getByRole('button', { name: 'Pular esta pergunta' }).click();
+    for (let passo = 0; passo < 7; passo += 1) await page.getByRole('button', { name: 'Pular esta pergunta' }).click();
     await page.getByRole('button', { name: /Ver o resultado/ }).click();
 
     // Z-094: o cartao sai mesmo antes do link existir e nao depende da selecao.
@@ -112,12 +113,12 @@ test.describe('pergunta do feed ligada ao quiz (Z-102)', () => {
     await page.locator('.feed-journey-chip').getByRole('link', { name: 'Continuar o quiz' }).click();
 
     await expect(page).toHaveURL(/\/quiz$/);
-    await expect(page.locator('.quiz-step__progress')).toHaveText('2 de 6');
+    await expect(page.locator('.quiz-step__progress')).toHaveText('2 de 8');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('O que está acontecendo?');
     await expect(page.getByRole('button', { name: 'Colaboradores' })).toHaveCount(0);
     // Voltar mostra a resposta que veio do feed, já marcada.
     await page.getByRole('button', { name: /Voltar/ }).click();
-    await expect(page.locator('.quiz-step__progress')).toHaveText('1 de 6');
+    await expect(page.locator('.quiz-step__progress')).toHaveText('1 de 8');
     await expect(page.getByRole('button', { name: 'Colaboradores' })).toHaveAttribute('aria-pressed', 'true');
   });
 });

@@ -1,12 +1,13 @@
-import type { CampaignBrief, CampaignAudience, CampaignMoment, CampaignMood, CampaignScale, Category } from '../types';
+import type { CampaignBrief, CampaignAudience, CampaignMoment, CampaignMood, CampaignQuantity, CampaignScale, Category } from '../types';
 import { normalizeSearchText } from './search';
 
-export type { CampaignAudience, CampaignMoment, CampaignMood, CampaignScale } from '../types';
+export type { CampaignAudience, CampaignMoment, CampaignMood, CampaignQuantity, CampaignScale } from '../types';
 
 export interface CampaignSelection {
   moment?: CampaignMoment;
   audience?: CampaignAudience;
   scale?: CampaignScale;
+  quantity?: CampaignQuantity;
   mood?: CampaignMood;
 }
 
@@ -51,6 +52,17 @@ export const CAMPAIGN_SCALES: CampaignOption<CampaignScale>[] = [
   { value: '500-mais', label: '500+', description: 'Escala para grandes ativações.' },
 ];
 
+/**
+ * Z-087: quinta pergunta do localizador — faixa de peças da ação. A escala
+ * continua sendo quantas pessoas recebem; a quantidade é quanto se produz.
+ */
+export const CAMPAIGN_QUANTITIES: CampaignOption<CampaignQuantity>[] = [
+  { value: 'ate-50', label: 'Até 50', description: 'Uma lembrança para poucos, com capricho no detalhe.' },
+  { value: '50-200', label: '50–200', description: 'O tamanho de um time ou de uma turma.' },
+  { value: '200-1000', label: '200–1.000', description: 'Ações de médio alcance e eventos.' },
+  { value: '1000-mais', label: 'Mais de 1.000', description: 'Grandes ativações e campanhas de escala.' },
+];
+
 export const CAMPAIGN_MOODS: CampaignOption<CampaignMood>[] = [
   { value: 'util', label: 'Útil', description: 'Fica por perto porque resolve.' },
   { value: 'premium', label: 'Premium', description: 'Mais presença em cada detalhe.' },
@@ -64,6 +76,7 @@ const values = {
   moment: new Set(CAMPAIGN_MOMENTS.map((option) => option.value)),
   audience: new Set(CAMPAIGN_AUDIENCES.map((option) => option.value)),
   scale: new Set(CAMPAIGN_SCALES.map((option) => option.value)),
+  quantity: new Set(CAMPAIGN_QUANTITIES.map((option) => option.value)),
   mood: new Set(CAMPAIGN_MOODS.map((option) => option.value)),
 };
 
@@ -76,6 +89,7 @@ export function parseCampaignSelection(params: URLSearchParams): CampaignSelecti
     moment: valid(params.get('momento'), values.moment),
     audience: valid(params.get('publico'), values.audience),
     scale: valid(params.get('escala'), values.scale),
+    quantity: valid(params.get('quantidade'), values.quantity),
     mood: valid(params.get('clima'), values.mood),
   };
 }
@@ -102,6 +116,7 @@ export function buildCampaignCatalogUrl(selection: CampaignSelection): string {
   if (selection.moment) params.set('momento', selection.moment);
   if (selection.audience) params.set('publico', selection.audience);
   if (selection.scale) params.set('escala', selection.scale);
+  if (selection.quantity) params.set('quantidade', selection.quantity);
   if (selection.mood) params.set('clima', selection.mood);
   const query = params.toString();
   return query ? `/catalogo?${query}` : '/catalogo';
@@ -116,6 +131,7 @@ export function campaignLabels(selection: CampaignSelection): Array<{ key: keyof
     selection.moment && { key: 'moment' as const, label: `Momento: ${optionLabel(CAMPAIGN_MOMENTS, selection.moment)}` },
     selection.audience && { key: 'audience' as const, label: `Público: ${optionLabel(CAMPAIGN_AUDIENCES, selection.audience)}` },
     selection.scale && { key: 'scale' as const, label: `Escala: ${optionLabel(CAMPAIGN_SCALES, selection.scale)} pessoas` },
+    selection.quantity && { key: 'quantity' as const, label: `Quantidade: ${optionLabel(CAMPAIGN_QUANTITIES, selection.quantity)} peças` },
     selection.mood && { key: 'mood' as const, label: `Clima: ${optionLabel(CAMPAIGN_MOODS, selection.mood)}` },
   ].filter((item): item is { key: keyof CampaignSelection; label: string } => Boolean(item));
 }

@@ -1,8 +1,9 @@
-import type { CampaignBrief, CampaignAudience, CampaignMoment, CampaignMood, CampaignScale } from '../types';
+import type { CampaignBrief, CampaignAudience, CampaignMoment, CampaignMood, CampaignQuantity, CampaignScale } from '../types';
 
 const momentValues = new Set<CampaignMoment>(['onboarding', 'evento', 'relacionamento', 'reconhecimento', 'sazonal']);
 const audienceValues = new Set<CampaignAudience>(['clientes', 'colaboradores', 'lideranca', 'parceiros', 'publico-evento']);
 const scaleValues = new Set<CampaignScale>(['ate-50', '51-200', '201-500', '500-mais']);
+const quantityValues = new Set<CampaignQuantity>(['ate-50', '50-200', '200-1000', '1000-mais']);
 const moodValues = new Set<CampaignMood>(['util', 'premium', 'sustentavel', 'tech', 'afetivo', 'divertido']);
 const sourceValues = new Set<CampaignBrief['source']>(['finder', 'commemorative_date', 'feed']);
 
@@ -11,6 +12,7 @@ const labels = {
   audience: { clientes: 'Clientes', colaboradores: 'Colaboradores', lideranca: 'Liderança', parceiros: 'Parceiros', 'publico-evento': 'Público de evento' },
   scale: { 'ate-50': 'Até 50 pessoas', '51-200': '51–200 pessoas', '201-500': '201–500 pessoas', '500-mais': '500+ pessoas' },
   mood: { util: 'Útil', premium: 'Premium', sustentavel: 'Sustentável', tech: 'Tech', afetivo: 'Afetivo', divertido: 'Divertido' },
+  quantity: { 'ate-50': 'Até 50 peças', '50-200': '50–200 peças', '200-1000': '200–1.000 peças', '1000-mais': 'Mais de 1.000 peças' },
 } as const;
 
 function optionalValue<Value extends string>(value: unknown, allowed: Set<Value>): Value | undefined {
@@ -37,10 +39,11 @@ export function normalizeCampaignBrief(value: unknown): CampaignBrief | undefine
     moment: optionalValue(raw.moment, momentValues),
     audience: optionalValue(raw.audience, audienceValues),
     scale: optionalValue(raw.scale, scaleValues),
+    quantity: optionalValue(raw.quantity, quantityValues),
     mood: optionalValue(raw.mood, moodValues),
     occasion: occasion(raw.occasion),
   };
-  if (!result.moment && !result.audience && !result.scale && !result.mood && !result.occasion) return undefined;
+  if (!result.moment && !result.audience && !result.scale && !result.quantity && !result.mood && !result.occasion) return undefined;
   return result;
 }
 
@@ -51,6 +54,7 @@ export function campaignBriefLabels(brief?: CampaignBrief): string[] {
     brief.moment && labels.moment[brief.moment],
     brief.audience && labels.audience[brief.audience],
     brief.scale && labels.scale[brief.scale],
+    brief.quantity && labels.quantity[brief.quantity],
     brief.mood && labels.mood[brief.mood],
   ].filter((value): value is string => Boolean(value));
 }
