@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "85dd4c5ff3643569aa9ed65d88e4b93889373ef0",
+  "commit": "32412a9542ec10fa61880644a80bb98c11814b66",
   "branch": "main",
-  "data_commit": "2026-12-18T17:59:28Z",
+  "data_commit": "2026-12-18T19:11:43Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "32412a9",
+    "data": "2026-12-18",
+    "assunto": "docs(atendimento): roteiro do vendedor para briefing com contexto (Z-223) (#756)"
+   },
    {
     "sha": "85dd4c5",
     "data": "2026-12-18",
@@ -126,18 +131,13 @@
     "sha": "60d4e70",
     "data": "2026-12-18",
     "assunto": "chore(estilo): remover as cinco regras de estilo sem elemento e travar a volta delas (#725)"
-   },
-   {
-    "sha": "7c24db0",
-    "data": "2026-12-18",
-    "assunto": "chore(whatsapp): a rota do webhook passa a usar as funções do schema (E-012) (#724)"
    }
   ],
-  "arquivos_mudados_7d": 757,
+  "arquivos_mudados_7d": 761,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 185
+    "mudancas": 186
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -161,30 +161,30 @@
    },
    {
     "pasta": "scripts/check-performance-budget.mjs",
-    "mudancas": 63
+    "mudancas": 62
    },
    {
     "pasta": "src/styles.css",
     "mudancas": 51
    },
    {
-    "pasta": "public/images/og",
+    "pasta": "docs/execucao/PLANO_Z_PROGRESSO.md",
     "mudancas": 48
    },
    {
-    "pasta": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 47
+    "pasta": "public/images/og",
+    "mudancas": 48
    },
    {
     "pasta": "e2e/smoke.spec.ts",
     "mudancas": 45
    },
    {
-    "pasta": "tests/check-performance-budget.node.mjs",
-    "mudancas": 38
+    "pasta": "src/pages/QuotePage.tsx",
+    "mudancas": 37
    },
    {
-    "pasta": "src/pages/QuotePage.tsx",
+    "pasta": "tests/check-performance-budget.node.mjs",
     "mudancas": 37
    },
    {
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 185
+    "mudancas": 186
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
-    "mudancas": 63
+    "mudancas": 62
    },
    {
     "arquivo": "src/styles.css",
@@ -211,18 +211,18 @@
    },
    {
     "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 47
+    "mudancas": 48
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
     "mudancas": 45
    },
    {
-    "arquivo": "tests/check-performance-budget.node.mjs",
-    "mudancas": 38
+    "arquivo": "src/pages/QuotePage.tsx",
+    "mudancas": 37
    },
    {
-    "arquivo": "src/pages/QuotePage.tsx",
+    "arquivo": "tests/check-performance-budget.node.mjs",
     "mudancas": 37
    },
    {
@@ -270,15 +270,15 @@
     "mudancas": 21
    },
    {
+    "arquivo": "docs/plano-z/04-blocos-G-H.md",
+    "mudancas": 21
+   },
+   {
     "arquivo": "src/App.tsx",
     "mudancas": 21
    },
    {
     "arquivo": "docs/DATABASE_SCHEMA.md",
-    "mudancas": 20
-   },
-   {
-    "arquivo": "docs/plano-z/04-blocos-G-H.md",
     "mudancas": 20
    },
    {
@@ -318,9 +318,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1801,
-  "arquivos_codigo": 1009,
-  "linhas_codigo": 139373,
+  "arquivos_total": 1803,
+  "arquivos_codigo": 1010,
+  "linhas_codigo": 139447,
   "rotas": 64,
   "rotas_http_backend": 27,
   "vistas_por_id": 0,
@@ -332,10 +332,10 @@
   "tabelas": 34,
   "migrations": 113,
   "cron_jobs": 0,
-  "testes": 571,
+  "testes": 572,
   "workflows": 22,
   "scripts": 60,
-  "docs_md": 237
+  "docs_md": 238
  },
  "por_pasta": {
   "api/_lib": {
@@ -1089,6 +1089,10 @@
   "tests/api": {
    "arquivos": 60,
    "linhas": 10671
+  },
+  "tests/atendimento-roteiro.node.mjs": {
+   "arquivos": 1,
+   "linhas": 74
   },
   "tests/catalog-public-contract.node.mjs": {
    "arquivos": 1,

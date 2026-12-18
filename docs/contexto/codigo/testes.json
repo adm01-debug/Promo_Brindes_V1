@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 571,
+ "total": 572,
  "por_tipo": {
   "contrato": 13,
   "e2e": 53,
   "pytest": 4,
-  "unit": 442
+  "unit": 443
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "tests/",
-   "arquivos": 172
+   "arquivos": 173
   },
   {
    "padrao": "e2e/",
@@ -3867,6 +3867,13 @@
    "testa": [
     "api/_lib/schemas/whatsappEvent.ts"
    ],
+   "casos": 4
+  },
+  {
+   "arquivo": "tests/atendimento-roteiro.node.mjs",
+   "tipo": "unit",
+   "linhas": 74,
+   "testa": [],
    "casos": 4
   },
   {

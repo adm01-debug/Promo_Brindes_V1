@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "85dd4c5ff3643569aa9ed65d88e4b93889373ef0",
+  "sha": "32412a9542ec10fa61880644a80bb98c11814b66",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-18 18:00 UTC",
-  "files_total": 1613,
-  "code_files": 1191,
-  "code_lines": 169849,
+  "generated_at": "2026-12-18 20:12 UTC",
+  "files_total": 1615,
+  "code_files": 1192,
+  "code_lines": 169923,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "c23366d116c741d5",
+ "facts_hash": "54bb178e957fb111",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -375,7 +375,7 @@
    ".ts": 619,
    ".tsx": 274,
    ".sql": 180,
-   ".mjs": 109,
+   ".mjs": 110,
    ".py": 8,
    ".js": 1
   },
@@ -14178,8 +14178,8 @@
   },
   {
    "module": "tests",
-   "files": 172,
-   "lines": 24136,
+   "files": 173,
+   "lines": 24210,
    "tables": [
     "constructor",
     "quote_requests",
@@ -14227,6 +14227,7 @@
     "src/types"
    ],
    "file_list": [
+    "tests/atendimento-roteiro.node.mjs",
     "tests/catalog-public-contract.node.mjs",
     "tests/catalog-select.test.ts",
     "tests/check-content-orphans.node.mjs",
@@ -14305,8 +14306,7 @@
     "tests/api/operationalAlerts.test.ts",
     "tests/api/page-shell-preload.test.ts",
     "tests/api/present-page.test.ts",
-    "tests/api/privacy-notice-version.test.ts",
-    "tests/api/product-content-metadata.test.ts"
+    "tests/api/privacy-notice-version.test.ts"
    ]
   }
  ],
@@ -40256,6 +40256,22 @@
    {
     "file": "src/pages/TrendsPage.test.tsx",
     "name": "o cartao leva a busca do catalogo pela categoria"
+   },
+   {
+    "file": "tests/atendimento-roteiro.node.mjs",
+    "name": "o roteiro explica todas as linhas que buildLeadNotes escreve em contact.notes"
+   },
+   {
+    "file": "tests/atendimento-roteiro.node.mjs",
+    "name": "o roteiro cobre todas as origens reais de "
+   },
+   {
+    "file": "tests/atendimento-roteiro.node.mjs",
+    "name": "o roteiro traz o glossário de uma linha das cinco mecânicas"
+   },
+   {
+    "file": "tests/atendimento-roteiro.node.mjs",
+    "name": "o guia de voz tem as cinco frases-modelo do H17, no tom do guia e repetidas no roteiro"
    },
    {
     "file": "tests/catalog-public-contract.node.mjs",
@@ -77724,6 +77740,31 @@
    "path": "src/types/qrcode-core.d.ts",
    "lines": 11
   },
+  "tests/atendimento-roteiro.node.mjs": {
+   "path": "tests/atendimento-roteiro.node.mjs",
+   "lines": 74,
+   "is_test": true,
+   "params": [
+    {
+     "name": "ROTEIRO",
+     "value": "'docs/atendimento/ROTEIRO_BRIEFING_COM_CONTEXTO.md'"
+    },
+    {
+     "name": "GUIA",
+     "value": "'docs/GUIA_DE_VOZ.md'"
+    },
+    {
+     "name": "LEAD_NOTES",
+     "value": "'src/lib/leadNotes.ts'"
+    }
+   ],
+   "tests": [
+    "o roteiro explica todas as linhas que buildLeadNotes escreve em contact.notes",
+    "o roteiro cobre todas as origens reais de ",
+    "o roteiro traz o glossário de uma linha das cinco mecânicas",
+    "o guia de voz tem as cinco frases-modelo do H17, no tom do guia e repetidas no roteiro"
+   ]
+  },
   "tests/catalog-public-contract.node.mjs": {
    "path": "tests/catalog-public-contract.node.mjs",
    "lines": 595,
@@ -81408,10 +81449,25 @@
   }
  },
  "git": {
-  "sha": "85dd4c5ff3643569aa9ed65d88e4b93889373ef0",
+  "sha": "32412a9542ec10fa61880644a80bb98c11814b66",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "32412a9",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "docs(atendimento): roteiro do vendedor para briefing com contexto (Z-223) (#756)",
+    "files": [
+     "docs/GUIA_DE_VOZ.md",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/atendimento/ROTEIRO_BRIEFING_COM_CONTEXTO.md",
+     "docs/execucao/PLANO_Z_PROGRESSO.md",
+     "docs/plano-z/04-blocos-G-H.md",
+     "scripts/gerar-indice-etapas.mjs",
+     "tests/atendimento-roteiro.node.mjs"
+    ]
+   },
    {
     "sha": "85dd4c5",
     "date": "2026-12-18",
@@ -81937,18 +81993,6 @@
      "src/pages/QuoteSentPage.test.tsx",
      "src/pages/QuoteSentPage.tsx"
     ]
-   },
-   {
-    "sha": "cb933b9",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "test(radar): repor as 9 guardas de histórico, campanha e origem da busca que se perderam (#719)",
-    "files": [
-     "docs/AUDITORIA_REFS_REMOTAS_20261217.md",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "src/lib/useCatalogPageState.analytics.test.tsx",
-     "src/lib/useCatalogPageState.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -81958,11 +82002,11 @@
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
-    12
+    13
    ],
    [
     "docs/plano-z/04-blocos-G-H.md",
-    6
+    7
    ],
    [
     "scripts/check-performance-budget.mjs",
