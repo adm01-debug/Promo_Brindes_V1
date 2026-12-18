@@ -5,9 +5,9 @@
  "modulos": [
   {
    "modulo": "api",
-   "arquivos": 26,
+   "arquivos": 27,
    "testes": 1,
-   "linhas": 4001,
+   "linhas": 4196,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [
@@ -21,6 +21,7 @@
     "POST /api/customer-proposals",
     "GET,HEAD /api/health",
     "POST /api/ideas",
+    "POST /api/kit-ai",
     "GET,HEAD /api/llms-full",
     "GET,HEAD /api/not-found",
     "POST /api/notification-events-resend",
@@ -159,9 +160,9 @@
   },
   {
    "modulo": "api/_lib",
-   "arquivos": 43,
+   "arquivos": 45,
    "testes": 0,
-   "linhas": 5014,
+   "linhas": 5184,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -268,7 +269,7 @@
    "modulo": "components",
    "arquivos": 42,
    "testes": 34,
-   "linhas": 4956,
+   "linhas": 4970,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -386,7 +387,8 @@
    "importado_por_outros_modulos": [
     "components/feed",
     "components/product",
-    "pages"
+    "pages",
+    "pages/admin"
    ],
    "depende_de_modulos": [
     "components/magazine",
@@ -622,7 +624,7 @@
    "modulo": "components/feed",
    "arquivos": 19,
    "testes": 12,
-   "linhas": 1902,
+   "linhas": 1913,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -787,13 +789,13 @@
   },
   {
    "modulo": "components/kit",
-   "arquivos": 2,
-   "testes": 1,
-   "linhas": 116,
+   "arquivos": 4,
+   "testes": 3,
+   "linhas": 341,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 2,
+   "componentes": 4,
    "hooks_locais": [],
    "hooks_definidos": [],
    "edges": [],
@@ -802,7 +804,9 @@
    "buckets": [],
    "canais_realtime": [],
    "env": [],
-   "flags": [],
+   "flags": [
+    "EXPERIMENTS_ENABLED"
+   ],
    "papeis": [],
    "diretos": {
     "edges": [],
@@ -812,7 +816,10 @@
    "importado_por_outros_modulos": [
     "pages"
    ],
-   "depende_de_modulos": [],
+   "depende_de_modulos": [
+    "lib",
+    "shared"
+   ],
    "pacotes_externos": [
     "gsap",
     "lucide-react",
@@ -908,13 +915,13 @@
   },
   {
    "modulo": "components/product",
-   "arquivos": 6,
-   "testes": 4,
-   "linhas": 686,
+   "arquivos": 9,
+   "testes": 7,
+   "linhas": 807,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 6,
+   "componentes": 9,
    "hooks_locais": [
     "useBrandKit",
     "useCustomerAuth",
@@ -1194,9 +1201,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 158,
-   "testes": 136,
-   "linhas": 17170,
+   "arquivos": 162,
+   "testes": 140,
+   "linhas": 17358,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1390,6 +1397,7 @@
     "components/brand",
     "components/contact",
     "components/feed",
+    "components/kit",
     "components/magazine",
     "components/media",
     "components/product",
@@ -1398,7 +1406,8 @@
     "context",
     "lib/mockup",
     "lib/pg4",
-    "pages"
+    "pages",
+    "pages/admin"
    ],
    "depende_de_modulos": [
     "components/feed",
@@ -1564,7 +1573,7 @@
    "modulo": "pages",
    "arquivos": 36,
    "testes": 37,
-   "linhas": 9776,
+   "linhas": 9828,
    "itens_menu": [
     "Catálogos",
     "Como funciona",
@@ -1765,10 +1774,54 @@
    ]
   },
   {
+   "modulo": "pages/admin",
+   "arquivos": 1,
+   "testes": 0,
+   "linhas": 183,
+   "itens_menu": [],
+   "telas": [
+    "/admin/marcar-area"
+   ],
+   "rotas_http": [],
+   "componentes": 1,
+   "hooks_locais": [
+    "useCustomerAuth"
+   ],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_PRODUCT_CATALOG_RESOURCE",
+    "VITE_PUBLIC_URL",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [
+    "anon"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [],
+   "depende_de_modulos": [
+    "components",
+    "lib"
+   ],
+   "pacotes_externos": [
+    "lucide-react",
+    "react-router-dom"
+   ]
+  },
+  {
    "modulo": "shared",
-   "arquivos": 32,
+   "arquivos": 34,
    "testes": 9,
-   "linhas": 4377,
+   "linhas": 4663,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1796,6 +1849,7 @@
     "components",
     "components/feed",
     "components/ideas",
+    "components/kit",
     "components/quiz",
     "lib",
     "pages"

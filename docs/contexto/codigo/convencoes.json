@@ -3,11 +3,11 @@
  "format_version": 2,
  "onde_ficam": {
   "telas": [
-   "src/pages (36)"
+   "src/pages (37)"
   ],
   "componentes": [
-   "src/components (84)",
-   "src/pages (36)",
+   "src/components (89)",
+   "src/pages (37)",
    "src/context (3)"
   ],
   "hooks": [
@@ -16,14 +16,14 @@
    "src/context (3)"
   ],
   "servicos_logica": [
-   "src/lib (167)",
-   "api/_lib (43)",
+   "src/lib (171)",
+   "api/_lib (45)",
    "src/context (4)"
   ],
   "testes": [
-   "co-localizado (*.test) (264)",
-   "tests/ (166)",
-   "e2e/ (50)"
+   "co-localizado (*.test) (273)",
+   "tests/ (170)",
+   "e2e/ (51)"
   ],
   "edge_functions": null,
   "migrations": "site-supabase/supabase/migrations",
@@ -47,17 +47,17 @@
  },
  "barrels_index": 0,
  "extensao_componentes": [
-  ".tsx (124)"
+  ".tsx (130)"
  ],
  "alias_imports": {},
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(kit): monte o kit por uma frase e escolha a identidade (Z-177, Z-178, Z-179) (#717)",
    "test(kit): devolve as três guardas perdidas com a pilha do Copilot (#666-#674) (#738)",
    "fix(config): duas variáveis lidas pelo site ficavam fora do .env.example (#735)",
    "fix(css): quatro blocos de estilo nao chegavam na tela que os usa (#729)",
-   "fix(home): devolve o estilo do teaser de catálogos, perdido há 13 dias (#728)",
-   "chore(estilo): inventário das 32 classes de marcação sem regra, com guarda (#727)"
+   "fix(home): devolve o estilo do teaser de catálogos, perdido há 13 dias (#728)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

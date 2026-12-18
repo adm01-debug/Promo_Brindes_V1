@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "643d794cb9af061ef9c516b570916de08065107e",
+  "sha": "3be7c9bbfc0fac3e1f1cea6a88b59cf02ccae68c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-18 10:43 UTC",
-  "files_total": 1562,
-  "code_files": 1143,
-  "code_lines": 164733,
+  "generated_at": "2026-12-18 10:47 UTC",
+  "files_total": 1596,
+  "code_files": 1175,
+  "code_lines": 167413,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "c54fdb3f2cf4f272",
+ "facts_hash": "34c2bc7b62f352ab",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -78,7 +78,7 @@
    "test:watch": "vitest",
    "test:e2e": "playwright test --project=desktop-chromium --project=mobile-chromium --project=tablet-chromium --project=mobile-landscape-chromium",
    "test:e2e:cross-browser": "playwright test --project=desktop-firefox --project=desktop-webkit --workers=1",
-   "check": "npm run lint && npm run typecheck && npm run test:coverage && npm run test:api && npm run agents:instructions:check && npm run test:node && npm run approvals:visual:check && npm run persuasion:check && npm run voz:check && npm run claims:check && npm run content:check && npm run contexto:test && npm run build && npm run check:performance-budget && npm run test:e2e",
+   "check": "npm run lint && npm run typecheck && npm run test:coverage && npm run test:api && npm run agents:instructions:check && npm run test:node && npm run approvals:visual:check && npm run persuasion:check && npm run voz:check && npm run claims:check && npm run content:check && npm run kit:check && npm run contexto:test && npm run build && npm run check:performance-budget && npm run test:e2e",
    "db:migration-names:check": "node scripts/validate-migration-names.mjs",
    "test:node": "node scripts/run-node-tests.mjs",
    "test:migration-names": "node --test tests/validate-migration-names.node.mjs",
@@ -103,6 +103,8 @@
    "test:analytics-contract": "node --test tests/validate-analytics-contract.node.mjs",
    "test:orphan-refs": "node --test tests/orphan-refs.node.mjs",
    "content:orphans": "node scripts/check-content-orphans.mjs",
+   "google:rating": "node scripts/google-rating.mjs",
+   "conteudo:pendencias": "node scripts/check-content-pr-sla.mjs",
    "refs:orfaos": "node scripts/check-orphan-refs.mjs",
    "check:catalog-contract": "node scripts/check-catalog-public-contract.mjs",
    "agents:instructions:check": "node scripts/validate-agent-instructions.mjs",
@@ -165,6 +167,7 @@
    "test:approvals-visual": "node --test tests/validate-visual-approvals.node.mjs",
    "claims:check": "node scripts/validate-commercial-claims.mjs",
    "content:check": "node scripts/validate-product-content.mjs --skip-network && node scripts/build-knowledge.mjs --check",
+   "kit:check": "node scripts/check-kit-ai-catalog.mjs",
    "content:knowledge": "node scripts/build-knowledge.mjs",
    "test:content": "node --test tests/validate-product-content.node.mjs",
    "claims:fix-lines": "node scripts/validate-commercial-claims.mjs --fix-lines",
@@ -368,10 +371,10 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 592,
-   ".tsx": 262,
+   ".ts": 607,
+   ".tsx": 273,
    ".sql": 179,
-   ".mjs": 101,
+   ".mjs": 107,
    ".py": 8,
    ".js": 1
   },
@@ -11427,7 +11430,7 @@
      "withdraw_my_quote_contact_consent",
      "withdraw_my_whatsapp_consent"
     ],
-    "deps_count": 54
+    "deps_count": 57
    },
    {
     "path": "",
@@ -11458,7 +11461,7 @@
      "withdraw_my_quote_contact_consent",
      "withdraw_my_whatsapp_consent"
     ],
-    "deps_count": 54
+    "deps_count": 57
    },
    {
     "path": "",
@@ -11536,7 +11539,7 @@
      "save_my_brand_kit",
      "save_my_mockup"
     ],
-    "deps_count": 89
+    "deps_count": 96
    },
    {
     "path": "",
@@ -11557,7 +11560,7 @@
      "save_my_brand_kit",
      "save_my_mockup"
     ],
-    "deps_count": 89
+    "deps_count": 96
    },
    {
     "path": "",
@@ -11578,7 +11581,7 @@
      "save_my_brand_kit",
      "save_my_mockup"
     ],
-    "deps_count": 89
+    "deps_count": 96
    },
    {
     "path": "",
@@ -12047,7 +12050,7 @@
      "withdraw_my_quote_contact_consent",
      "withdraw_my_whatsapp_consent"
     ],
-    "deps_count": 53
+    "deps_count": 56
    },
    {
     "path": "/orcamento",
@@ -12114,7 +12117,7 @@
      "save_my_brand_kit",
      "save_my_mockup"
     ],
-    "deps_count": 83
+    "deps_count": 90
    },
    {
     "path": "/quiz",
@@ -12223,6 +12226,13 @@
    {
     "path": "/admin/contatos",
     "component": "ContactBackofficePage",
+    "guard": "",
+    "roles": [],
+    "file": "src/App.tsx"
+   },
+   {
+    "path": "/admin/marcar-area",
+    "component": "AreaMarkerPage",
     "guard": "",
     "roles": [],
     "file": "src/App.tsx"
@@ -12591,7 +12601,7 @@
     "file": ".github/workflows/stale-branches.yml"
    }
   ],
-  "components_count": 177,
+  "components_count": 187,
   "hooks": [
    {
     "name": "useFeedPosition",
@@ -12766,6 +12776,14 @@
     ]
    },
    {
+    "route": "/api/kit-ai",
+    "file": "api/kit-ai.ts",
+    "cron": "",
+    "methods": [
+     "POST"
+    ]
+   },
+   {
     "route": "/api/llms-full",
     "file": "api/llms-full.ts",
     "cron": "",
@@ -12932,8 +12950,8 @@
   },
   {
    "module": "api",
-   "files": 70,
-   "lines": 9118,
+   "files": 73,
+   "lines": 9483,
    "tables": [],
    "exports": [
     "approval-token.ts: handler, async",
@@ -12946,6 +12964,7 @@
     "customer-proposals.ts: REQUEST_TIMEOUT_MS, handler, async",
     "health.ts: handler, async",
     "ideas.ts: IDEA_CLOSED_MESSAGE, IDEA_DAILY_LIMIT, IDEA_GLOBAL_DAILY_LIMIT, IDEA_GLOBAL_ALERT_PERCENT, ideaRequestSchema, IdeaRequest",
+    "kit-ai.ts: KIT_AI_DAILY_LIMIT, KIT_AI_GLOBAL_DAILY_LIMIT, kitAiRequestSchema, KitAiRequest, KitAiResponseBody, KitAiDeps",
     "llms-full.ts: llmsFullBody, handler",
     "not-found.ts: handler, async",
     "notification-events-resend.ts: REQUEST_TIMEOUT_MS, MAX_WEBHOOK_BODY_BYTES",
@@ -12974,8 +12993,7 @@
     "curatedPagePreviews.ts: CuratedPagePreview, catalogPreviews, occasionPreviews",
     "fatorxAgents.ts: searchIntentAgent",
     "fileSignatures.ts: matchesDeclaredFileSignature, readSignaturePrefix",
-    "httpRequest.ts: declaredContentLength, declaresOversizedBody, readRawBodyWithLimit",
-    "ideaCatalog.ts: IDEA_CATALOG_FIELDS, IDEA_CATALOG_LIMIT, IDEA_PROMPT_CANDIDATES, IdeaCatalogRow, IDEA_QUANTITY_RANGE, ideaCandidatesFromRows"
+    "httpRequest.ts: declaredContentLength, declaresOversizedBody, readRawBodyWithLimit"
    ],
    "docs": [
     "cnpj.ts: Z-251 · CNPJ preenche empresa e setor A pessoa digita o CNPJ no orçamento e recebe razão social, nome fantasia e o setor (descrição do CNAE principal) prontos e editáveis. A consulta é feita no servidor para não expor o visitante a provedores de terceiros e para caber no limite de uso: 20 consultas …",
@@ -13007,6 +13025,7 @@
     "api/customer-proposals.ts",
     "api/health.ts",
     "api/ideas.ts",
+    "api/kit-ai.ts",
     "api/llms-full.ts",
     "api/not-found.ts",
     "api/notification-events-resend.ts",
@@ -13041,6 +13060,8 @@
     "api/_lib/ideasPrompt.ts",
     "api/_lib/identifiers.ts",
     "api/_lib/imageMetadata.ts",
+    "api/_lib/kitCatalog.ts",
+    "api/_lib/kitPrompt.ts",
     "api/_lib/knowledgeIndex.ts",
     "api/_lib/leadHandler.ts",
     "api/_lib/notificationProviders.ts",
@@ -13130,8 +13151,8 @@
   },
   {
    "module": "e2e",
-   "files": 50,
-   "lines": 7640,
+   "files": 51,
+   "lines": 7697,
    "tables": [],
    "exports": [
     "analytics.ts: CapturedAnalyticsEvent, captureAnalytics, readAnalytics, containsInOrder, expectFunnelSequence",
@@ -13184,6 +13205,7 @@
     "e2e/performance-fonts.spec.ts",
     "e2e/performance-network.spec.ts",
     "e2e/product-detail.spec.ts",
+    "e2e/product-layers.mobile.spec.ts",
     "e2e/product-pack.spec.ts",
     "e2e/product-share.spec.ts",
     "e2e/quiz.desktop.spec.ts",
@@ -13205,8 +13227,8 @@
   },
   {
    "module": "scripts",
-   "files": 62,
-   "lines": 26664,
+   "files": 65,
+   "lines": 27001,
    "tables": [
     "a",
     "contacts",
@@ -13231,11 +13253,13 @@
     "build-knowledge.mjs: buildKnowledge, checkKnowledge",
     "check-catalog-public-contract.mjs: EXPECTED_CATALOG_COLUMNS, EXPECTED_CATEGORY_COLUMNS, validateCatalogPublicContract, validateCategoriesContract, checkCatalogPublicContract, checkCatalogCategoriesContract",
     "check-content-orphans.mjs: coletarSkus, coletarFontes, conferirSkusNaView, conferirLinks, formatarRelatorio, run",
+    "check-content-pr-sla.mjs: SLA_DIAS_UTEIS, diaUtil, diasUteisEntre, pendenciasConteudo",
     "check-orphan-refs.mjs: BASELINE_PATH, WATCHED_NAMESPACES, readBaseline, objectsOf, blobsOfRef, findOrphans",
     "ci-health-metrics.mjs: calculateCiHealthMetrics, isDirectExecution",
     "database-drift-diff.mjs: ARQUIVOS, SCHEMAS, OBJETOS_EXTRA, COLUNAS, MODOS, PRODUCAO_VELHA_HORAS",
     "generate-blurhashes.mjs: readProducts, collectTextures, audit, main",
     "generate-social-video.mjs: VIDEO_SECONDS, VIDEO_FPS, VIDEO_WIDTH, VIDEO_HEIGHT, videoHtml, recordFrame",
+    "google-rating.mjs: montarGoogle, paraAtendimento",
     "graphify-local.mjs: GraphError, run, acquire, validateConfig, fingerprint, validateGraph",
     "graphify-quality.mjs: stageCorpusFiles, splitGraphSourceFiles, enrichTypeScriptReferences, projectGapMetrics, normalizeGraphReport, validateSeparatedCorpora",
     "graphify.mjs: GRAPH_FINGERPRINT_CONFIG_FILES, assertSafeRoot, readProjectConfig, loadGraphIgnorePatterns, isGraphIgnored, listSourceFiles",
@@ -13252,7 +13276,7 @@
     "validate-error-catalog.mjs: extractErrorMessagesFromSql, findUndocumentedErrorMessages",
     "validate-migration-names.mjs: MIGRATION_DIRS, isValidCalendarTimestamp, validateMigrationFileNames, validateMigrationDirsOnDisk, validateMigrationDirsNotEmpty, validateNoTopLevelSupabaseMigrationsDir",
     "validate-persuasion-limits.mjs: LIMITS, STRUCTURAL_LIMIT_IDS, foldText, listInterfaceFiles, stripJsComments, findDefaultCheckedConsentInputs",
-    "validate-product-content.mjs: validateProductSchema, checkMediaAndOrigin, checkSustainabilityClaim, checkPairsWith, listProductFiles, validateTrendSchema",
+    "validate-product-content.mjs: validateProductSchema, checkMediaAndOrigin, checkRealLife, checkSustainabilityClaim, checkPairsWith, checkLogoArea",
     "validate-visual-approvals.mjs: REGISTRY_PATH, sha256OfBuffer, pngDimensions, validateRegistry, readRegistryFromDisk, trackedPaths",
     "validate-voice.mjs: VOICE_RULES, BUTTON_EMOJI, NON_VISIBLE_FILES, BUTTON_EMOJI_LIMIT, quotedStrings, jsxTexts",
     "supabaseDbQuery.mjs: findBalancedJsonValues, extractRows, runSupabaseDbQuery",
@@ -13264,17 +13288,15 @@
     "lib.mjs: MaintenanceError, fail, digest, exists, safeEnv, stopChildren",
     "run.mjs: parseArgs, networkPrefix, allowedSourceFiles, prettierCandidates, main",
     "weekly.mjs: METRICS_DIR, API_BASE, BLOCK_START, BLOCK_END, FUNNEL_STEPS, isoWeekBounds",
-    "generate.py: is_app_code, is_rule_source, log, read_text, redact, rel",
-    "indice.py: git, parse_dt, read_manifest, producer_health, entry_file, fail",
-    "test_generate.py: CurrentSqlSourcesTests, SqlFixture, SqlFinalStateTests, CodeHeuristicsTests, CliTests, load_tests"
+    "generate.py: is_app_code, is_rule_source, log, read_text, redact, rel"
    ],
    "docs": [
     "automation.mjs: !/usr/bin/env node",
     "build-knowledge.mjs: !/usr/bin/env node",
     "check-content-orphans.mjs: !/usr/bin/env node",
-    "check-orphan-refs.mjs: !/usr/bin/env node Trabalho de agente estacionado fora de `refs/heads` e `refs/pull` não aparece em nenhuma PR e não é revisado por ninguém. Foi assim que a correção de repetição de 401 na sonda do contrato ficou quatro dias só em `refs/autosave/claude/fix-contract-401-retry-261114-1605` — ver docs/ …",
-    "database-drift-diff.mjs: !/usr/bin/env node R8-b (database-drift.yml, job 2): compara grants.md, policies.md e functions.md do banco LOCAL (só migrations da main) com os mesmos arquivos da branch contexto (produção), filtrados para public e site_private, mais as policies de storage.objects/realtime.messages (as do briefing …",
-    "generate-blurhashes.mjs: !/usr/bin/env node Z-069 ? gera `blurhash` de cada textura em `content/produtos/<SKU>.json`. Roda local (Node >= 24, strip de tipos nativo importa src/lib/blurhash.ts). `--check` valida, sem rede e sem dependência: toda textura publicada precisa de hash; o modo de geração precisa de `sharp` para dec …"
+    "check-content-pr-sla.mjs: !/usr/bin/env node",
+    "check-kit-ai-catalog.mjs: !/usr/bin/env node",
+    "check-orphan-refs.mjs: !/usr/bin/env node Trabalho de agente estacionado fora de `refs/heads` e `refs/pull` não aparece em nenhuma PR e não é revisado por ninguém. Foi assim que a correção de repetição de 401 na sonda do contrato ficou quatro dias só em `refs/autosave/claude/fix-contract-401-retry-261114-1605` — ver docs/ …"
    ],
    "deps": [
     "#",
@@ -13322,6 +13344,8 @@
     "scripts/build-knowledge.mjs",
     "scripts/check-catalog-public-contract.mjs",
     "scripts/check-content-orphans.mjs",
+    "scripts/check-content-pr-sla.mjs",
+    "scripts/check-kit-ai-catalog.mjs",
     "scripts/check-orphan-refs.mjs",
     "scripts/check-performance-budget.mjs",
     "scripts/ci-health-metrics.mjs",
@@ -13333,6 +13357,7 @@
     "scripts/generate-social-cards.mjs",
     "scripts/generate-social-video.mjs",
     "scripts/gerar-indice-etapas.mjs",
+    "scripts/google-rating.mjs",
     "scripts/graphify-local.mjs",
     "scripts/graphify-local.unit.mjs",
     "scripts/graphify-quality.mjs",
@@ -13383,8 +13408,8 @@
   },
   {
    "module": "shared",
-   "files": 41,
-   "lines": 4870,
+   "files": 43,
+   "lines": 5156,
    "tables": [],
    "exports": [
     "approvalToken.ts: APPROVAL_TOKEN_NAME_LIMIT, APPROVAL_TOKEN_IDEA_LIMIT, APPROVAL_TOKEN_AUTHOR_LIMIT, APPROVAL_TOKEN_TTL_SECONDS, ApprovalTokenPayload, approvalAuthorName",
@@ -13402,6 +13427,8 @@
     "ideaBands.ts: IDEA_TEXT_LIMIT, IdeaBand, IDEA_BUDGET_BANDS, IdeaBudgetBand, IDEA_QUANTITY_BANDS, IdeaQuantityBand",
     "ideaLandingPages.ts: IdeaLandingId, IdeaLandingMeta, ideaLandingMeta, IdeaLandingCatalogQuery, IdeaLandingContent, ideaLandingContent",
     "ideaResult.ts: IdeaRequest, IdeaPathSku, IdeaPath, IdeaResponse, IDEAS_CLOSED_MESSAGE, IDEA_PRICE_NOTE",
+    "kitAi.ts: KIT_AI_TEXT_LIMIT, KIT_IDENTITY_NAME_LIMIT, KIT_IDENTITY_SUGGESTIONS, KIT_IDENTITY_ICONS, KitIdentityIcon, KIT_IDENTITY_COLORS",
+    "kitAiCatalog.ts: KitAiSlot, KitAiTemplate, KitAiBox, kitAiTemplates, kitAiBoxes",
     "knowledge.ts: KnowledgeKind, KnowledgeEntry, KnowledgeIndexFile, KNOWLEDGE_GENERATOR, sameTerm, buildKnowledgeIndex",
     "pageMeta.ts: PageMeta, publicPageMeta",
     "persuasionLimits.ts: PersuasionLimit, TEXT_LIMITS, EXPERIENCE_ATTRIBUTE, EXPERIENCE_EXIT_ATTRIBUTE, EXPERIENCE_EXIT_VALUES, EXPERIENCE_EXIT_LIMIT",
@@ -13453,6 +13480,8 @@
     "shared/ideaBands.ts",
     "shared/ideaLandingPages.ts",
     "shared/ideaResult.ts",
+    "shared/kitAi.ts",
+    "shared/kitAiCatalog.ts",
     "shared/knowledge.test.ts",
     "shared/knowledge.ts",
     "shared/pageMeta.ts",
@@ -13571,7 +13600,7 @@
   {
    "module": "src",
    "files": 5,
-   "lines": 525,
+   "lines": 529,
    "tables": [],
    "exports": [
     "App.tsx: RouteFallback, App",
@@ -13608,8 +13637,8 @@
   },
   {
    "module": "src/components",
-   "files": 159,
-   "lines": 17019,
+   "files": 169,
+   "lines": 17659,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -13808,8 +13837,8 @@
   },
   {
    "module": "src/lib",
-   "files": 309,
-   "lines": 28600,
+   "files": 317,
+   "lines": 28923,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, OverlayCloseVia, LoadSurface, LoadFailureReason",
@@ -13964,8 +13993,8 @@
   },
   {
    "module": "src/pages",
-   "files": 73,
-   "lines": 14080,
+   "files": 74,
+   "lines": 14315,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -14003,11 +14032,13 @@
     "SiteMapPage.tsx: SiteMapPage",
     "StudioPage.tsx: StudioPage",
     "SwipePage.tsx: SWIPE_STYLE_AFTER, SwipePage",
-    "TrendsPage.tsx: TrendsPage"
+    "TrendsPage.tsx: TrendsPage",
+    "AreaMarkerPage.tsx: AreaMarkerPage"
    ],
    "docs": [
     "ContactBackofficePage.tsx: Fila de pedidos de contato (CRIT-2-4). A maquina de estados de `contact_requests` existia no banco desde 20260916100000 e as RPCs `list_site_contact_requests`/`update_site_contact_status` desde 20261201120719, mas nenhuma tela as consumia: todo pedido ficava em `new`. Aqui a fila ganha produtor de t …",
-    "IdeaAiPage.tsx: Z-270 · \"Me dá uma ideia\" — três caminhos de campanha a partir de uma frase. A tela não decide nada sozinha: manda o pedido para `api/ideas.ts`, mostra o que voltou em cartões e leva o caminho escolhido para o briefing ou para o atendimento. Preço, prazo e mínimo vêm da função (código + conhecimento …"
+    "IdeaAiPage.tsx: Z-270 · \"Me dá uma ideia\" — três caminhos de campanha a partir de uma frase. A tela não decide nada sozinha: manda o pedido para `api/ideas.ts`, mostra o que voltou em cartões e leva o caminho escolhido para o briefing ou para o atendimento. Preço, prazo e mínimo vêm da função (código + conhecimento …",
+    "AreaMarkerPage.tsx: Z-162: ferramenta interna para desenhar a area de gravacao sobre a foto do produto. Ela nao escreve no banco nem em arquivo: mostra o JSON pronto para colar na ficha em content/produtos/<SKU>.json, que entra por PR revisado."
    ],
    "deps": [
     "@testing-library/react",
@@ -14098,7 +14129,8 @@
     "src/pages/StudioPage.tsx",
     "src/pages/SwipePage.tsx",
     "src/pages/TrendsPage.test.tsx",
-    "src/pages/TrendsPage.tsx"
+    "src/pages/TrendsPage.tsx",
+    "src/pages/admin/AreaMarkerPage.tsx"
    ]
   },
   {
@@ -14131,8 +14163,8 @@
   },
   {
    "module": "tests",
-   "files": 166,
-   "lines": 23511,
+   "files": 170,
+   "lines": 23944,
    "tables": [
     "constructor",
     "quote_requests",
@@ -14183,6 +14215,7 @@
     "tests/catalog-public-contract.node.mjs",
     "tests/catalog-select.test.ts",
     "tests/check-content-orphans.node.mjs",
+    "tests/check-content-pr-sla.node.mjs",
     "tests/check-performance-budget.node.mjs",
     "tests/ci-health-metrics.node.mjs",
     "tests/closure-ledger.node.mjs",
@@ -14191,12 +14224,14 @@
     "tests/generate-blurhashes.node.mjs",
     "tests/generate-database-docs.node.mjs",
     "tests/generate-site-api-jwt.node.mjs",
+    "tests/google-rating.node.mjs",
     "tests/graphify-tools.node.mjs",
     "tests/inventario-banco-sql.node.mjs",
     "tests/inventario-estado.node.mjs",
     "tests/metrics-weekly.node.mjs",
     "tests/normalize-vercel-deployment-url.node.mjs",
     "tests/orphan-refs.node.mjs",
+    "tests/pairs-with-content.node.mjs",
     "tests/planos-indice.node.mjs",
     "tests/queue-concurrency.node.mjs",
     "tests/render-workflow-docs.node.mjs",
@@ -14242,6 +14277,7 @@
     "tests/api/ideas.adversarial.test.ts",
     "tests/api/ideas.test.ts",
     "tests/api/image-metadata.test.ts",
+    "tests/api/kit-ai.test.ts",
     "tests/api/kit-packaging.test.ts",
     "tests/api/lead-requests.test.ts",
     "tests/api/llms-full.test.ts",
@@ -14255,11 +14291,7 @@
     "tests/api/present-page.test.ts",
     "tests/api/privacy-notice-version.test.ts",
     "tests/api/product-content-metadata.test.ts",
-    "tests/api/product-content.test.ts",
-    "tests/api/product-page-alert.test.ts",
-    "tests/api/product-page-shell-alert.test.ts",
-    "tests/api/product-page.test.ts",
-    "tests/api/rateLimit.test.ts"
+    "tests/api/product-content.test.ts"
    ]
   }
  ],
@@ -14420,6 +14452,9 @@
    "ANTHROPIC_API_KEY": [
     "scripts/regras_negocio/generate.py"
    ],
+   "ATENDIMENTO_FILE": [
+    "scripts/google-rating.mjs"
+   ],
    "A_B": [
     "tests/validate-env-example.node.mjs"
    ],
@@ -14517,6 +14552,15 @@
    ],
    "GIT_CEILING_DIRECTORIES": [
     "tests/closure-ledger.node.mjs"
+   ],
+   "GOOGLE_PLACES_API_KEY": [
+    "scripts/google-rating.mjs"
+   ],
+   "GOOGLE_PLACE_ID": [
+    "scripts/google-rating.mjs"
+   ],
+   "GOOGLE_PLACE_QUERY": [
+    "scripts/google-rating.mjs"
    ],
    "GRAPHIFY_BIN": [
     "scripts/graphify.mjs"
@@ -14660,7 +14704,8 @@
    "SITE_REQUEST_HASH_SALT": [
     "api/_lib/siteDatabase.ts",
     "api/cnpj.ts",
-    "api/ideas.ts"
+    "api/ideas.ts",
+    "api/kit-ai.ts"
    ],
    "SITE_SECRET": [
     "scripts/ai-context/gerar.unit.mjs"
@@ -15281,6 +15326,22 @@
     "chain": []
    },
    {
+    "file": "api/kit-ai.ts",
+    "name": "kitAiRequestSchema",
+    "kind": "discriminatedUnion",
+    "body": "'mode', [ z.object({ mode: z.literal('kit'), texto: z.string().trim().min(12, 'Conte um pouco mais sobre o kit.').max(KIT_AI_TEXT_LIMIT), }), z.object({ mode: z.literal('identity'), nome: z.string().trim().min(2, 'Dê um nome ao kit.').max(KIT_IDENTITY_NAME_LIMIT), }), ]",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "api/kit-ai.ts",
+    "name": "kitAnswerSchema",
+    "kind": "object",
+    "body": "{ kitType: z.union([z.string(), z.null()]).optional(), justificativa: z.string().optional(), categorias: z.array(z.string()).optional(), caixa: z.union([z.string(), z.null()]).optional(), nome: z.string().optional(), cor: z.union([z.string(), z.null()]).optional(), icone: z.union([z.string(), z.null()]).optional(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
     "file": "api/search-intent.ts",
     "name": "searchIntentSchema",
     "kind": "object",
@@ -15448,6 +15509,11 @@
    {
     "file": "src/components/brand/BrandKitAccount.tsx",
     "field": "brand-account-name",
+    "rules": "max"
+   },
+   {
+    "file": "src/components/kit/KitPrompt.tsx",
+    "field": "kit-prompt-texto",
     "rules": "max"
    },
    {
@@ -15666,6 +15732,21 @@
     "file": "shared/ideaLandingPages.ts",
     "name": "IdeaLandingId",
     "values": "onboarding | eventos | clientes-vip | sustentaveis"
+   },
+   {
+    "file": "shared/kitAi.ts",
+    "name": "KitAiMode",
+    "values": "kit | identity"
+   },
+   {
+    "file": "shared/kitAi.ts",
+    "name": "KIT_IDENTITY_ICONS",
+    "values": "'Gift', 'Package', 'Heart', 'Star', 'Sparkles', 'Coffee', 'Briefcase', 'Award', 'Leaf', 'Sun', 'Home', 'Users', 'Rocket', 'BookOpen', 'Smile', 'Zap',"
+   },
+   {
+    "file": "shared/kitAi.ts",
+    "name": "KIT_IDENTITY_COLORS",
+    "values": "'amarelo', 'azul', 'verde', 'laranja', 'rosa', 'roxo', 'turquesa', 'grafite',"
    },
    {
     "file": "shared/knowledge.ts",
@@ -15968,9 +16049,19 @@
     "values": "cabe | apertado | nao-cabe | sem-medida"
    },
    {
+    "file": "src/lib/logoArea.ts",
+    "name": "AreaStatus",
+    "values": "marcada | sem-area | foto-trocada"
+   },
+   {
     "file": "src/lib/magazines.ts",
     "name": "MAGAZINE_MODELS",
     "values": "{ id: 'editorial', label: 'Editorial', template: 0 }, { id: 'grade', label: 'Grade de catalogo', template: 1 }, { id: 'conjunto', label: 'Conjunto de presentes', template: 2 }, { id: 'corporativo', label: 'Corporativo', template: 3 },"
+   },
+   {
+    "file": "src/lib/navigation.ts",
+    "name": "NavTask",
+    "values": "encontrar | montar | apresentar | falar"
    },
    {
     "file": "src/lib/productBadges.ts",
@@ -16522,6 +16613,10 @@
     "msg": "VITE_SUPABASE_URL inválida: não é uma URL absoluta."
    },
    {
+    "file": "scripts/check-kit-ai-catalog.mjs",
+    "msg": "${file}: não achei ${marker}"
+   },
+   {
     "file": "scripts/check-orphan-refs.mjs",
     "msg": "Linha de base inválida em ${file}."
    },
@@ -16604,6 +16699,34 @@
    {
     "file": "scripts/generate-social-video.mjs",
     "msg": "Textos vazam do video de ${card.id}: encurte a descricao."
+   },
+   {
+    "file": "scripts/google-rating.mjs",
+    "msg": "GOOGLE_PLACES_API_KEY ausente"
+   },
+   {
+    "file": "scripts/google-rating.mjs",
+    "msg": "contagem de avaliacoes ausente"
+   },
+   {
+    "file": "scripts/google-rating.mjs",
+    "msg": "link do perfil nao e do Google"
+   },
+   {
+    "file": "scripts/google-rating.mjs",
+    "msg": "nota fora de 1 a 5"
+   },
+   {
+    "file": "scripts/google-rating.mjs",
+    "msg": "places/${placeId} respondeu ${resposta.status}"
+   },
+   {
+    "file": "scripts/google-rating.mjs",
+    "msg": "places:searchText nao encontrou o lugar"
+   },
+   {
+    "file": "scripts/google-rating.mjs",
+    "msg": "places:searchText respondeu ${resposta.status}"
    },
    {
     "file": "scripts/graphify-quality.mjs",
@@ -17762,6 +17885,14 @@
     "text": "* Limite (Z-275): 10 pedidos por visitante por dia e teto diário global; quando"
    },
    {
+    "file": "api/kit-ai.ts",
+    "text": "`sanitizeJustification`, que remove R$, número seguido de \"dias\" e prazo —"
+   },
+   {
+    "file": "api/kit-ai.ts",
+    "text": "* Limite: 12 pedidos por visitante por dia e teto global de 600. Sem IA"
+   },
+   {
     "file": "api/notification-events-resend.ts",
     "text": "E-056: resposta de webhook nunca deve ser guardada em cache intermediário."
    },
@@ -17918,6 +18049,10 @@
     "text": "APP0 fica junto ao SOI para o APP1 mínimo entrar depois dele, como pede"
    },
    {
+    "file": "api/_lib/kitPrompt.ts",
+    "text": "e as caixas. Proíbe explicitamente preço, prazo, desconto e mínimo — a razão"
+   },
+   {
     "file": "api/_lib/leadHandler.ts",
     "text": "bucket de rate limit; fora da Vercel, usamos somente o endereço do socket."
    },
@@ -18066,6 +18201,30 @@
     "text": "gerador — o log e o evento levam apenas a faixa."
    },
    {
+    "file": "shared/kitAi.ts",
+    "text": "e descarta o resto. Preço, prazo e mínimo nunca passam porque o contrato não"
+   },
+   {
+    "file": "shared/kitAi.ts",
+    "text": "* Z-178: o nome que a pessoa deu ao kit — limite de 40, como o rótulo do card. */"
+   },
+   {
+    "file": "shared/kitAi.ts",
+    "text": "* Z-178: no máximo 8 sugestões; nenhuma delas é obrigatória. */"
+   },
+   {
+    "file": "shared/kitAi.ts",
+    "text": "* Teto do texto que vai ao modelo. Não é validação de conteúdo — quem recusa"
+   },
+   {
+    "file": "shared/kitAi.ts",
+    "text": "moeda, \"R$\", prazo em dias e sem quebra de linha. O resto do texto passa."
+   },
+   {
+    "file": "shared/kitAiCatalog.ts",
+    "text": "cliente (regra de fronteira de arquitetura). Estes objetos são os mesmos,"
+   },
+   {
     "file": "shared/knowledge.ts",
     "text": "* O que o ChatGPT não sabe: qual técnica combina com qual material, o mínimo de"
    },
@@ -18211,7 +18370,7 @@
    },
    {
     "file": "src/components/Layout.tsx",
-    "text": "N-060: o item ativo do menu de celular é marcado por aria-current (regra em styles.css)."
+    "text": "N-060: o item ativo do menu de celular e marcado por aria-current (regra em styles.css)."
    },
    {
     "file": "src/components/Layout.tsx",
@@ -18310,8 +18469,20 @@
     "text": "compartilhado, sem abrir a pagina do produto. O item salvo guarda apenas"
    },
    {
+    "file": "src/components/product/LeadTime.tsx",
+    "text": "Z-159: prazo em data, com a fonte ao lado. Sem prazo publicado no catálogo,"
+   },
+   {
+    "file": "src/components/product/LeadTime.tsx",
+    "text": "* Data que o visitante quer receber, em AAAA-MM-DD. Quando cai antes do prazo, avisa sem bloquear. */"
+   },
+   {
     "file": "src/components/product/ShareProductSheet.tsx",
     "text": "* Mesma regra do arquivo único, agora para o carrossel: tudo de uma vez ou um a um. */"
+   },
+   {
+    "file": "src/components/product/Techniques.tsx",
+    "text": "no prazo antes de mandar a arte. Sem técnica no conteúdo, a seção não aparece."
    },
    {
     "file": "src/context/BrandKitContext.tsx",
@@ -18626,6 +18797,18 @@
     "text": "* Z-248: duplicar para outra campanha não pode perder nenhum item."
    },
    {
+    "file": "src/lib/leadTime.ts",
+    "text": "* Z-159: prazo dito como data, com a fonte ao lado. Sem `leadTimeDays` no"
+   },
+   {
+    "file": "src/lib/leadTime.ts",
+    "text": "catálogo não existe promessa: inventar prazo seria pior que omitir."
+   },
+   {
+    "file": "src/lib/leadTime.ts",
+    "text": "* Prazo impossível: informa e deixa pedir (P02). */"
+   },
+   {
     "file": "src/lib/localStore.ts",
     "text": "Z-013: tudo que o site guarda de anônimo no navegador tem prefixo e prazo."
    },
@@ -18798,6 +18981,14 @@
     "text": "* A curadoria inteira acabou antes do mínimo — a tela precisa dizer isso. */"
    },
    {
+    "file": "src/lib/techniques.ts",
+    "text": "* Prazo da tecnica quando o conteudo declara; a view de precos e prazos (Z-158) ainda nao existe. */"
+   },
+   {
+    "file": "src/lib/techniques.ts",
+    "text": "porque inventar promessa de prazo ou de acabamento seria pior que omitir."
+   },
+   {
     "file": "src/lib/trends.ts",
     "text": "cartoes recorrentes — a pagina \\`/tendencias\\` nao guarda regra propria."
    },
@@ -18952,6 +19143,10 @@
    {
     "file": "src/pages/KitBuilderPage.tsx",
     "text": "Navegador sem permissao de area de transferencia: o link fica visivel na tela."
+   },
+   {
+    "file": "src/pages/KitBuilderPage.tsx",
+    "text": "pela mesma regra do clique (avisa o que se perde); a caixa e as categorias"
    },
    {
     "file": "src/pages/KitBuilderPage.tsx",
@@ -20542,6 +20737,16 @@
     "value": "80"
    },
    {
+    "file": "api/kit-ai.ts",
+    "name": "KIT_AI_DAILY_LIMIT",
+    "value": "12"
+   },
+   {
+    "file": "api/kit-ai.ts",
+    "name": "KIT_AI_GLOBAL_DAILY_LIMIT",
+    "value": "600"
+   },
+   {
     "file": "api/notification-events-resend.ts",
     "name": "REQUEST_TIMEOUT_MS",
     "value": "10_000"
@@ -20777,6 +20982,21 @@
     "value": "3"
    },
    {
+    "file": "api/_lib/kitCatalog.ts",
+    "name": "CATEGORY_RESOURCE",
+    "value": "'categories'"
+   },
+   {
+    "file": "api/_lib/kitCatalog.ts",
+    "name": "CATEGORY_LIMIT",
+    "value": "200"
+   },
+   {
+    "file": "api/_lib/kitCatalog.ts",
+    "name": "REQUEST_TIMEOUT_MS",
+    "value": "8_000"
+   },
+   {
     "file": "api/_lib/leadHandler.ts",
     "name": "LEAD_TOTAL_TIME_BUDGET_MS",
     "value": "24_000"
@@ -20945,6 +21165,16 @@
     "file": "shared/ideaBands.ts",
     "name": "IDEA_AI_LABEL",
     "value": "'Gerado com IA, revisado pelas regras do site.'"
+   },
+   {
+    "file": "shared/kitAi.ts",
+    "name": "KIT_AI_TEXT_LIMIT",
+    "value": "280"
+   },
+   {
+    "file": "shared/kitAi.ts",
+    "name": "KIT_IDENTITY_SUGGESTIONS",
+    "value": "8"
    },
    {
     "file": "shared/knowledge.ts",
@@ -21455,6 +21685,11 @@
     "file": "src/lib/kitDraft.ts",
     "name": "MAX_AGE_MS",
     "value": "24 * 60 * 60 * 1_000"
+   },
+   {
+    "file": "src/lib/leadTime.ts",
+    "name": "LEAD_TIME_SOURCE",
+    "value": "'Prazo de produção publicado no catálogo deste item.'"
    },
    {
     "file": "src/lib/localStore.ts",
@@ -23267,6 +23502,12 @@
     "field": "tipo",
     "value": "bastidores",
     "kind": "compara"
+   },
+   {
+    "file": "src/pages/admin/AreaMarkerPage.tsx",
+    "field": "status",
+    "value": "foto-trocada",
+    "kind": "compara"
    }
   ],
   "calc_fns": [
@@ -23341,6 +23582,18 @@
     "name": "phoneIsValid",
     "params": "value: string",
     "body": "const digits = phoneDigits(value); return digits.length >= PHONE_MIN_DIGITS;"
+   },
+   {
+    "file": "shared/kitAi.ts",
+    "name": "applyKitSuggestion",
+    "params": "raw: KitAiRawAnswer | null, input: { text: string; templates: readonly KitAiCatalogEntry[]; boxes: readonly { id: string",
+    "body": "const rejected: string[] = []; const categoriesAllowed = new Set(input.allowedCategories.map(normalize)); const categoriesByNormalized = new Map(input.allowedCategories.map((category) => [normalize(category), category])); const boxEntries: [string, string][] = input.boxes.flatMap((box) => [[normalize(box.id), box.id], [normalize(box.name), box.id]] as [string, string][]); const boxesByNormalized = new Map<string, string>(boxEntries); let templateId: string | null = null; const wanted = normalize …"
+   },
+   {
+    "file": "shared/kitAi.ts",
+    "name": "applyKitIdentitySuggestion",
+    "params": "raw: KitAiRawAnswer | null",
+    "body": "const rejected: string[] = []; let nome: string | null = null; if (typeof raw?.nome === 'string') { const clean = raw.nome.replace(/\\s+/g, ' ').trim(); if (clean && clean.length <= KIT_IDENTITY_NAME_LIMIT && !NEGATIVE_LABEL.test(clean)) nome = clean; else if (clean) rejected.push('nome'); } let cor: KitIdentityColor | null = null; const wantedColor = normalize(raw?.cor); if (wantedColor) { const found = KIT_IDENTITY_COLORS.find((color) => normalize(color) === wantedColor); if (found) cor = found …"
    },
    {
     "file": "shared/searchIntent.ts",
@@ -23443,6 +23696,12 @@
     "name": "resetFeedPreload",
     "params": "",
     "body": "posters.clear(); videos.clear();"
+   },
+   {
+    "file": "src/components/feed/useFeedSource.ts",
+    "name": "feedKitTemplate",
+    "params": "campaign?: CampaignBrief",
+    "body": "const id = kitTemplateIdForBrief(campaign); return kitTemplates.find((template) => template.id === id) ?? EDITORIAL_KIT!;"
    },
    {
     "file": "src/lib/analytics.ts",
@@ -23695,6 +23954,12 @@
     "name": "applyPending",
     "params": "id: string",
     "body": "const next = kitTemplates.find((item) => item.id === id); if (!next) { setPendingTemplateState(null); return; } // Z-181: qual estrutura as pessoas escolhem, na ordem em que aparece na tela. if (next.id !== templateRef.current) { trackFunnelEvent('kit_template_pick', { posicao_faixa: positionBand(kitTemplates.findIndex((item) => item.id === next.id) + 1) }); } const espacosDaNova = next.slots.map((slot) => slot.id); updateSelected((current) => { const kept: Record<string, SelectedComponent> = {} …"
+   },
+   {
+    "file": "src/pages/KitBuilderPage.tsx",
+    "name": "aplicarSugestao",
+    "params": "result: KitPromptResult",
+    "body": "if (result.templateId && result.templateId !== templateId) selectTemplate(result.templateId); if (result.categorias.length) setQuery(result.categorias[0]!); if (result.caixa) setKitBoxId(result.caixa);"
    },
    {
     "file": "src/pages/QuotePage.tsx",
@@ -24535,6 +24800,10 @@
     "name": "o botão principal da home diz que abre o catálogo, sem se confundir com a seleção (N-072)"
    },
    {
+    "file": "e2e/home-labels.spec.ts",
+    "name": "o cat?logo oferece entradas por objetivo que aplicam o recorte (Z-103)"
+   },
+   {
     "file": "e2e/ideas.mobile.spec.ts",
     "name": "me dá uma ideia"
    },
@@ -24681,6 +24950,14 @@
    {
     "file": "e2e/product-detail.spec.ts",
     "name": "ficha compacta mantém contraste, rótulos e semântica acessíveis"
+   },
+   {
+    "file": "e2e/product-layers.mobile.spec.ts",
+    "name": "produto curado mostra as camadas de conteudo (Z-168)"
+   },
+   {
+    "file": "e2e/product-layers.mobile.spec.ts",
+    "name": "produto sem ficha fica com a pagina de sempre, sem camada vazia (Z-168)"
    },
    {
     "file": "e2e/product-pack.spec.ts",
@@ -32004,6 +32281,10 @@
    },
    {
     "file": "src/components/ConversationForm.test.tsx",
+    "name": "quando o envio falha, avisa que o rascunho continua salvo e oferece o WhatsApp (Z-106)"
+   },
+   {
+    "file": "src/components/ConversationForm.test.tsx",
     "name": "registra rascunho de e-mail, e não contato enviado, quando o envio cai no fallback"
    },
    {
@@ -33015,6 +33296,14 @@
     "name": "Z-065: no fim do feed a selecao guardada vira saida para fechar"
    },
    {
+    "file": "src/components/feed/useFeedSource.test.tsx",
+    "name": "Z-180: o briefing escolhe o modelo de kit do feed"
+   },
+   {
+    "file": "src/components/feed/useFeedSource.test.tsx",
+    "name": "Z-180: sem briefing o feed continua com o modelo editorial"
+   },
+   {
     "file": "src/components/feed/renderers/EditorialFeedItems.test.tsx",
     "name": "IdeaFeedItem (Z-059)"
    },
@@ -33097,6 +33386,50 @@
    {
     "file": "src/components/gesture/useSwipeCard.test.ts",
     "name": "teclado usa a mesma decisão do gesto"
+   },
+   {
+    "file": "src/components/kit/KitIdentity.test.tsx",
+    "name": "KitIdentity (Z-178)"
+   },
+   {
+    "file": "src/components/kit/KitIdentity.test.tsx",
+    "name": "edita o nome e alterna cor pela lista fechada"
+   },
+   {
+    "file": "src/components/kit/KitIdentity.test.tsx",
+    "name": "alterna o ícone e desmarca ao clicar de novo"
+   },
+   {
+    "file": "src/components/kit/KitIdentity.test.tsx",
+    "name": "aplica a sugestão do servidor"
+   },
+   {
+    "file": "src/components/kit/KitIdentity.test.tsx",
+    "name": "fallback do servidor não altera nada"
+   },
+   {
+    "file": "src/components/kit/KitPrompt.test.tsx",
+    "name": "KitPrompt (Z-179)"
+   },
+   {
+    "file": "src/components/kit/KitPrompt.test.tsx",
+    "name": "mantém o botão desabilitado até a frase ter corpo"
+   },
+   {
+    "file": "src/components/kit/KitPrompt.test.tsx",
+    "name": "aplica a sugestão do modelo e avisa que é só uma sugestão"
+   },
+   {
+    "file": "src/components/kit/KitPrompt.test.tsx",
+    "name": "conta a tentativa em kit_ai_request com quantas categorias vieram (Z-181)"
+   },
+   {
+    "file": "src/components/kit/KitPrompt.test.tsx",
+    "name": "não aplica nada e explica quando a resposta é fallback"
+   },
+   {
+    "file": "src/components/kit/KitPrompt.test.tsx",
+    "name": "erro de rede não trava a tela"
    },
    {
     "file": "src/components/kit/PresentQr.test.ts",
@@ -33311,6 +33644,26 @@
     "name": "o nome acessivel contem o texto visivel nos dois estados (WCAG 2.5.3)"
    },
    {
+    "file": "src/components/product/LeadTime.test.tsx",
+    "name": "LeadTime (Z-159)"
+   },
+   {
+    "file": "src/components/product/LeadTime.test.tsx",
+    "name": "sem prazo no produto nao renderiza nada"
+   },
+   {
+    "file": "src/components/product/LeadTime.test.tsx",
+    "name": "mostra a data com a fonte"
+   },
+   {
+    "file": "src/components/product/LeadTime.test.tsx",
+    "name": "prazo impossivel informa e nao bloqueia"
+   },
+   {
+    "file": "src/components/product/LeadTime.test.tsx",
+    "name": "data compativel nao mostra aviso de impossivel"
+   },
+   {
     "file": "src/components/product/PairsWith.test.tsx",
     "name": "PairsWith"
    },
@@ -33321,6 +33674,22 @@
    {
     "file": "src/components/product/PairsWith.test.tsx",
     "name": "SKU fora do catálogo some e, sobrando um, o bloco inteiro desaparece"
+   },
+   {
+    "file": "src/components/product/RealLife.test.tsx",
+    "name": "RealLife (Z-161/D15)"
+   },
+   {
+    "file": "src/components/product/RealLife.test.tsx",
+    "name": "sem foto autorizada a secao nao aparece"
+   },
+   {
+    "file": "src/components/product/RealLife.test.tsx",
+    "name": "foto com autorizacao aparece com a legenda anonima"
+   },
+   {
+    "file": "src/components/product/RealLife.test.tsx",
+    "name": "foto sem autorizacao registrada fica de fora"
    },
    {
     "file": "src/components/product/SeeWithMyBrand.save.test.tsx",
@@ -33341,6 +33710,22 @@
    {
     "file": "src/components/product/SeeWithMyBrand.save.test.tsx",
     "name": "sem conta mostra o caminho de login em vez do botão"
+   },
+   {
+    "file": "src/components/product/Techniques.test.tsx",
+    "name": "Techniques (Z-149)"
+   },
+   {
+    "file": "src/components/product/Techniques.test.tsx",
+    "name": "sem cartao nao renderiza secao vazia"
+   },
+   {
+    "file": "src/components/product/Techniques.test.tsx",
+    "name": "mostra nome, prazo, jargao e serve para de cada tecnica"
+   },
+   {
+    "file": "src/components/product/Techniques.test.tsx",
+    "name": "sem amostra avisa em vez de quebrar a imagem"
    },
    {
     "file": "src/components/quiz/ShareResult.test.tsx",
@@ -35931,6 +36316,22 @@
     "name": "sem recado nao inventa mensagem na caixa"
    },
    {
+    "file": "src/lib/leadTime.test.ts",
+    "name": "leadTimePromise (Z-159)"
+   },
+   {
+    "file": "src/lib/leadTime.test.ts",
+    "name": "sem prazo no catalogo nao promete nada"
+   },
+   {
+    "file": "src/lib/leadTime.test.ts",
+    "name": "diz a data de pedido e a de prontidao, pulando o fim de semana"
+   },
+   {
+    "file": "src/lib/leadTime.test.ts",
+    "name": "um dia util usa singular"
+   },
+   {
     "file": "src/lib/localStateImport.test.ts",
     "name": "estado local do visitante (Z-238)"
    },
@@ -35981,6 +36382,34 @@
    {
     "file": "src/lib/localStore.test.ts",
     "name": "ignora valor corrompido em vez de vazar string qualquer"
+   },
+   {
+    "file": "src/lib/logoArea.test.ts",
+    "name": "photoHash (Z-162)"
+   },
+   {
+    "file": "src/lib/logoArea.test.ts",
+    "name": "mesma foto gera o mesmo hash e foto diferente gera outro"
+   },
+   {
+    "file": "src/lib/logoArea.test.ts",
+    "name": "hash cabe no padrao do schema"
+   },
+   {
+    "file": "src/lib/logoArea.test.ts",
+    "name": "areaStatus (Z-162/E10)"
+   },
+   {
+    "file": "src/lib/logoArea.test.ts",
+    "name": "sem area diz que falta marcar"
+   },
+   {
+    "file": "src/lib/logoArea.test.ts",
+    "name": "area sem fotoHash conta como marcada (marcacao antiga)"
+   },
+   {
+    "file": "src/lib/logoArea.test.ts",
+    "name": "foto trocada sem remarcar aparece como foto-trocada"
    },
    {
     "file": "src/lib/magazineAccent.test.ts",
@@ -36923,6 +37352,34 @@
     "name": "preserva os componentes restantes quando um item do kit é removido"
    },
    {
+    "file": "src/lib/realLife.test.ts",
+    "name": "realLifePhotos (Z-161)"
+   },
+   {
+    "file": "src/lib/realLife.test.ts",
+    "name": "sem fotos devolve lista vazia"
+   },
+   {
+    "file": "src/lib/realLife.test.ts",
+    "name": "foto com autorizacao registrada aparece"
+   },
+   {
+    "file": "src/lib/realLife.test.ts",
+    "name": "foto sem arquivo ou sem data de autorizacao nao aparece"
+   },
+   {
+    "file": "src/lib/realLife.test.ts",
+    "name": "legendaAnonima (ZD-11)"
+   },
+   {
+    "file": "src/lib/realLife.test.ts",
+    "name": "descricao anonima passa"
+   },
+   {
+    "file": "src/lib/realLife.test.ts",
+    "name": "nome proprio de empresa ou pessoa reprova"
+   },
+   {
     "file": "src/lib/routePrefetch.test.ts",
     "name": "pre-carregamento de rota por intencao (N-083)"
    },
@@ -37417,6 +37874,30 @@
    {
     "file": "src/lib/swipeStyle.test.ts",
     "name": "é determinístico e tem oito estilos sem nenhum negativo"
+   },
+   {
+    "file": "src/lib/techniques.test.ts",
+    "name": "techniqueCards (Z-149)"
+   },
+   {
+    "file": "src/lib/techniques.test.ts",
+    "name": "sem conteudo nao inventa cartao"
+   },
+   {
+    "file": "src/lib/techniques.test.ts",
+    "name": "nome amigavel do conteudo vence o id"
+   },
+   {
+    "file": "src/lib/techniques.test.ts",
+    "name": "sem nome amigavel o id vira nome legivel"
+   },
+   {
+    "file": "src/lib/techniques.test.ts",
+    "name": "prazo, jargao e serve para so aparecem quando o conteudo traz"
+   },
+   {
+    "file": "src/lib/techniques.test.ts",
+    "name": "prazo em dias vira dias uteis"
    },
    {
     "file": "src/lib/trends.test.ts",
@@ -39495,6 +39976,14 @@
     "name": "o repositorio real passa: sem chave o relatorio sai com aviso e sem orfao"
    },
    {
+    "file": "tests/check-content-pr-sla.node.mjs",
+    "name": "Z-284/L07: dias uteis pulam fim de semana e feriado nacional"
+   },
+   {
+    "file": "tests/check-content-pr-sla.node.mjs",
+    "name": "Z-284/L07: PR de conteudo aberta ha mais de 2 dias uteis fica atrasada"
+   },
+   {
     "file": "tests/check-performance-budget.node.mjs",
     "name": "aprova um dist coerente e imprime o resumo em uma linha de stdout"
    },
@@ -39825,6 +40314,14 @@
    {
     "file": "tests/generate-site-api-jwt.node.mjs",
     "name": "cada execução gera um jti novo"
+   },
+   {
+    "file": "tests/google-rating.node.mjs",
+    "name": "Z-220: leitura valida vira o bloco google do atendimento"
+   },
+   {
+    "file": "tests/google-rating.node.mjs",
+    "name": "Z-220: nota fora de 1 a 5, sem contagem ou sem link do Google e recusada"
    },
    {
     "file": "tests/graphify-tools.node.mjs",
@@ -40357,6 +40854,14 @@
    {
     "file": "tests/orphan-refs.node.mjs",
     "name": "a linha de base versionada tem veredito legível em toda entrada"
+   },
+   {
+    "file": "tests/pairs-with-content.node.mjs",
+    "name": "todo SKU de combinaCom existe e nao aponta para si mesmo (Z-160)"
+   },
+   {
+    "file": "tests/pairs-with-content.node.mjs",
+    "name": "quem tem combinaCom tem pelo menos dois pares, senao o bloco some (Z-160)"
    },
    {
     "file": "tests/planos-indice.node.mjs",
@@ -41479,6 +41984,14 @@
     "name": "Z-160/E06: conferencia na view publica trata o SKU do bloco como referencia da curadoria"
    },
    {
+    "file": "tests/validate-product-content.node.mjs",
+    "name": "area do logo (Z-162/E10)"
+   },
+   {
+    "file": "tests/validate-product-content.node.mjs",
+    "name": "foto na vida real exige autorizacao e legenda anonima (Z-161/D15)"
+   },
+   {
     "file": "tests/validate-site-supabase-target.node.mjs",
     "name": "aprova somente o projeto isolado do site, com código 0 e o ref em stdout"
    },
@@ -42447,6 +42960,94 @@
     "name": "tipo fora da lista volta intacto: quem recusa tipo é a assinatura, não esta função"
    },
    {
+    "file": "tests/api/kit-ai.test.ts",
+    "name": "kitAiRequestSchema"
+   },
+   {
+    "file": "tests/api/kit-ai.test.ts",
+    "name": "recusa frase curta e nome longo"
+   },
+   {
+    "file": "tests/api/kit-ai.test.ts",
+    "name": "aceita os dois modos dentro dos tetos"
+   },
+   {
+    "file": "tests/api/kit-ai.test.ts",
+    "name": "applyKitSuggestion (Z-177)"
+   },
+   {
+    "file": "tests/api/kit-ai.test.ts",
+    "name": "aceita estrutura, categorias e caixa que existem"
+   },
+   {
+    "file": "tests/api/kit-ai.test.ts",
+    "name": "descarta categoria inventada e caixa inexistente"
+   },
+   {
+    "file": "tests/api/kit-ai.test.ts",
+    "name": "nunca deixa passar preço nem prazo na justificativa"
+   },
+   {
+    "file": "tests/api/kit-ai.test.ts",
+    "name": "sem nada válido, devolve fallback em vez de sugestão vazia afirmada"
+   },
+   {
+    "file": "tests/api/kit-ai.test.ts",
+    "name": "aproxima a estrutura pela frase quando o modelo inventa o nome"
+   },
+   {
+    "file": "tests/api/kit-ai.test.ts",
+    "name": "sanitizeJustification"
+   },
+   {
+    "file": "tests/api/kit-ai.test.ts",
+    "name": "remove moeda, prazo e rótulo de preço"
+   },
+   {
+    "file": "tests/api/kit-ai.test.ts",
+    "name": "applyKitIdentitySuggestion (Z-178)"
+   },
+   {
+    "file": "tests/api/kit-ai.test.ts",
+    "name": "aceita cor e ícone da lista e nome dentro do teto"
+   },
+   {
+    "file": "tests/api/kit-ai.test.ts",
+    "name": "descarta cor fora da lista e nome negativo ou longo"
+   },
+   {
+    "file": "tests/api/kit-ai.test.ts",
+    "name": "createKitAiHandler"
+   },
+   {
+    "file": "tests/api/kit-ai.test.ts",
+    "name": "recusa método e origem fora do site"
+   },
+   {
+    "file": "tests/api/kit-ai.test.ts",
+    "name": "devolve a sugestão filtrada no modo kit"
+   },
+   {
+    "file": "tests/api/kit-ai.test.ts",
+    "name": "devolve fallback quando a IA não está configurada"
+   },
+   {
+    "file": "tests/api/kit-ai.test.ts",
+    "name": "não chama o modelo quando o limite diário fechou"
+   },
+   {
+    "file": "tests/api/kit-ai.test.ts",
+    "name": "fallback honesto quando o modelo falha"
+   },
+   {
+    "file": "tests/api/kit-ai.test.ts",
+    "name": "não registra o texto da pessoa no log"
+   },
+   {
+    "file": "tests/api/kit-ai.test.ts",
+    "name": "expoe o limite diario da spec"
+   },
+   {
     "file": "tests/api/kit-packaging.test.ts",
     "name": "caixa e recado do kit na confirmação (Z-174)"
    },
@@ -43217,6 +43818,14 @@
    {
     "file": "tests/api/product-content-metadata.test.ts",
     "name": "com SEO proprio no indice, usa o titulo e a descricao do conteudo"
+   },
+   {
+    "file": "tests/api/product-content-metadata.test.ts",
+    "name": "SEO do conteudo chega ao JSON-LD Product, que segue sem preco (Z-165)"
+   },
+   {
+    "file": "tests/api/product-content-metadata.test.ts",
+    "name": "camadas da ficha vao no HTML do servidor, so foto autorizada e combina com 2+ (Z-168)"
    },
    {
     "file": "tests/api/product-content-metadata.test.ts",
@@ -45817,6 +46426,22 @@
    {
     "file": "tests/ui/vocabulario-navegacao.test.ts",
     "name": "no celular a faixa esconde a frase e mantém atendimento"
+   },
+   {
+    "file": "tests/ui/vocabulario-navegacao.test.ts",
+    "name": "navegação por tarefa (Z-104)"
+   },
+   {
+    "file": "tests/ui/vocabulario-navegacao.test.ts",
+    "name": "todo destino do menu pertence a exatamente uma tarefa"
+   },
+   {
+    "file": "tests/ui/vocabulario-navegacao.test.ts",
+    "name": "toda tarefa tem destino, e o conjunto cobre o menu inteiro"
+   },
+   {
+    "file": "tests/ui/vocabulario-navegacao.test.ts",
+    "name": "o mapa de tarefas não aponta para destino que não existe"
    }
   ],
   "webhook_events": [
@@ -49835,6 +50460,9 @@
      ],
      "idle": [
       "escreve:src/pages/SwipePage.tsx"
+     ],
+     "foto-trocada": [
+      "compara:src/pages/admin/AreaMarkerPage.tsx"
      ]
     },
     "tipo": {
@@ -50403,6 +51031,14 @@
    {
     "route": "/api/ideas",
     "file": "api/ideas.ts",
+    "cron": "",
+    "methods": [
+     "POST"
+    ]
+   },
+   {
+    "route": "/api/kit-ai",
+    "file": "api/kit-ai.ts",
     "cron": "",
     "methods": [
      "POST"
@@ -55431,6 +56067,52 @@
     "// Z-275: o time é avisado ao passar dos 80%, não só no log."
    ]
   },
+  "api/kit-ai.ts": {
+   "path": "api/kit-ai.ts",
+   "lines": 194,
+   "exports": [
+    "const KIT_AI_DAILY_LIMIT",
+    "const KIT_AI_GLOBAL_DAILY_LIMIT",
+    "const kitAiRequestSchema",
+    "type KitAiRequest",
+    "type KitAiResponseBody",
+    "interface KitAiDeps",
+    "function createKitAiHandler"
+   ],
+   "env": [
+    "SITE_REQUEST_HASH_SALT"
+   ],
+   "zod": [
+    {
+     "name": "kitAiRequestSchema",
+     "kind": "discriminatedUnion",
+     "body": "'mode', [ z.object({ mode: z.literal('kit'), texto: z.string().trim().min(12, 'Conte um pouco mais sobre o kit.').max(KIT_AI_TEXT_LIMIT), }), z.object({ mode: z.literal('identity'), nome: z.string().trim().min(2, 'Dê um nome ao kit.').max(KIT_IDENTITY_NAME_LIMIT), }), ]",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "kitAnswerSchema",
+     "kind": "object",
+     "body": "{ kitType: z.union([z.string(), z.null()]).optional(), justificativa: z.string().optional(), categorias: z.array(z.string()).optional(), caixa: z.union([z.string(), z.null()]).optional(), nome: z.string().optional(), cor: z.union([z.string(), z.null()]).optional(), icone: z.union([z.string(), z.null()]).optional(), }",
+     "refines": [],
+     "chain": []
+    }
+   ],
+   "params": [
+    {
+     "name": "KIT_AI_DAILY_LIMIT",
+     "value": "12"
+    },
+    {
+     "name": "KIT_AI_GLOBAL_DAILY_LIMIT",
+     "value": "600"
+    }
+   ],
+   "rule_comments": [
+    "`sanitizeJustification`, que remove R$, número seguido de \"dias\" e prazo —",
+    "* Limite: 12 pedidos por visitante por dia e teto global de 600. Sem IA"
+   ]
+  },
   "api/llms-full.ts": {
    "path": "api/llms-full.ts",
    "lines": 76,
@@ -55870,7 +56552,7 @@
   },
   "api/site-page.ts": {
    "path": "api/site-page.ts",
-   "lines": 413,
+   "lines": 414,
    "exports": [
     "function handler",
     "default async"
@@ -56379,6 +57061,44 @@
    ],
    "doc": "D11 / PF-35: remoção de metadados de imagem no servidor, direto nos bytes. Por que no servidor: o navegador não é confiável e o metadado pode estar no fim do arquivo, depois do trecho que a assinatura confere. Por que nos bytes, sem biblioteca: a decisão D11 recusou dependência nativa nova (`sharp`) …"
   },
+  "api/_lib/kitCatalog.ts": {
+   "path": "api/_lib/kitCatalog.ts",
+   "lines": 80,
+   "exports": [
+    "interface KitCategoryRow",
+    "function kitTemplatesForPrompt",
+    "function kitBoxesForPrompt",
+    "function categoryNamesFromRows",
+    "function loadKitCategoryNames"
+   ],
+   "params": [
+    {
+     "name": "CATEGORY_RESOURCE",
+     "value": "'categories'"
+    },
+    {
+     "name": "CATEGORY_LIMIT",
+     "value": "200"
+    },
+    {
+     "name": "REQUEST_TIMEOUT_MS",
+     "value": "8_000"
+    }
+   ],
+   "doc": "Z-177 · De onde saem as estruturas, caixas e categorias da sugestão de kit As estruturas e as caixas são as mesmas da tela (`src/lib/kitBuilder.ts`); o servidor não importa o cliente, então a leitura é por JSON já curado em `shared/kitAiCatalog.ts`. As categorias vêm do catálogo público pela view qu …"
+  },
+  "api/_lib/kitPrompt.ts": {
+   "path": "api/_lib/kitPrompt.ts",
+   "lines": 71,
+   "exports": [
+    "function buildKitMessage",
+    "function buildKitIdentityMessage"
+   ],
+   "rule_comments": [
+    "e as caixas. Proíbe explicitamente preço, prazo, desconto e mínimo — a razão"
+   ],
+   "doc": "Z-177/Z-178 · Mensagens do agente `kit` O prompt carrega o essencial: as estruturas reais, as categorias do catálogo e as caixas. Proíbe explicitamente preço, prazo, desconto e mínimo — a razão de a Z-177 existir é a sugestão ser neutra (ZD-03). A saída é JSON curto, porque o proxy do Fator X devolv …"
+  },
   "api/_lib/knowledgeIndex.ts": {
    "path": "api/_lib/knowledgeIndex.ts",
    "lines": 41,
@@ -56608,7 +57328,7 @@
   },
   "api/_lib/publicProductPage.ts": {
    "path": "api/_lib/publicProductPage.ts",
-   "lines": 210,
+   "lines": 229,
    "exports": [
     "const NETWORK_TIMEOUT_MS",
     "interface PublicProductRow",
@@ -57489,11 +58209,12 @@
   },
   "e2e/home-labels.spec.ts": {
    "path": "e2e/home-labels.spec.ts",
-   "lines": 28,
+   "lines": 37,
    "is_test": true,
    "tests": [
     "cada sugestão da home busca o termo que o próprio rótulo promete (N-071)",
-    "o botão principal da home diz que abre o catálogo, sem se confundir com a seleção (N-072)"
+    "o botão principal da home diz que abre o catálogo, sem se confundir com a seleção (N-072)",
+    "o cat?logo oferece entradas por objetivo que aplicam o recorte (Z-103)"
    ]
   },
   "e2e/ideas.mobile.spec.ts": {
@@ -57647,6 +58368,18 @@
     "kit novo preserva as duas informações em um único badge",
     "conteúdo extenso não causa sobreposição nem rolagem horizontal em larguras críticas",
     "ficha compacta mantém contraste, rótulos e semântica acessíveis"
+   ]
+  },
+  "e2e/product-layers.mobile.spec.ts": {
+   "path": "e2e/product-layers.mobile.spec.ts",
+   "lines": 48,
+   "is_test": true,
+   "rule_comments": [
+    "Z-168: a ficha de um produto curado mostra as camadas (tecnicas, prazo,"
+   ],
+   "tests": [
+    "produto curado mostra as camadas de conteudo (Z-168)",
+    "produto sem ficha fica com a pagina de sempre, sem camada vazia (Z-168)"
    ]
   },
   "e2e/product-pack.spec.ts": {
@@ -58128,7 +58861,7 @@
   },
   "scripts/check-content-orphans.mjs": {
    "path": "scripts/check-content-orphans.mjs",
-   "lines": 211,
+   "lines": 213,
    "exports": [
     "function coletarSkus",
     "function coletarFontes",
@@ -58142,6 +58875,37 @@
      "name": "PUBLIC_PRODUCT_RESOURCE",
      "value": "'v_site_products_public'"
     }
+   ],
+   "doc": "!/usr/bin/env node"
+  },
+  "scripts/check-content-pr-sla.mjs": {
+   "path": "scripts/check-content-pr-sla.mjs",
+   "lines": 91,
+   "exports": [
+    "const SLA_DIAS_UTEIS",
+    "function diaUtil",
+    "function diasUteisEntre",
+    "function pendenciasConteudo"
+   ],
+   "params": [
+    {
+     "name": "SLA_DIAS_UTEIS",
+     "value": "2"
+    }
+   ],
+   "rule_comments": [
+    "separa as que passaram do prazo. Quem revisa e marketing; este script so"
+   ],
+   "doc": "!/usr/bin/env node"
+  },
+  "scripts/check-kit-ai-catalog.mjs": {
+   "path": "scripts/check-kit-ai-catalog.mjs",
+   "lines": 51,
+   "errors": [
+    "${file}: não achei ${marker}"
+   ],
+   "rule_comments": [
+    "* Z-177 · O espelho de estruturas e caixas não pode divergir da tela"
    ],
    "doc": "!/usr/bin/env node"
   },
@@ -58167,7 +58931,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "path": "scripts/check-performance-budget.mjs",
-   "lines": 851,
+   "lines": 891,
    "env": [
     "PERFORMANCE_BUDGET_PROFILE"
    ],
@@ -58186,8 +58950,8 @@
     "componentes novos, nenhuma regra ou modulo legado alterado.",
     "mediu CSS 245,0 KiB raw / 42,9 Brotli. So ha classes novas, nenhuma regra",
     "6,3 KiB de conteudo editorial novo e nenhuma regra de codigo. Build de",
-    "o limite de 306 estava calibrado sobre um site com a secao sem estilo.",
     "presentToken, PresentQr e a regra de redacao /presente/:token. Medido nesta",
+    "(tecnicas lado a lado na ficha) e a Z-159 (prazo em data com fonte)",
     "entrada. Rota cujo modulo ainda nao existe no manifest e ignorada: o limite",
     "quality gate passou a reprovar qualquer PR que apenas rodasse no HEAD",
     "variacao de runner sem mascarar regressao acima disso; o limite de",
@@ -58410,6 +59174,40 @@
     }
    ],
    "doc": "!/usr/bin/env node Índice de execução dos planos de 22/11/2026 (E-001..E-190 e N-001..N-200). Por que existe: os dois planos declaravam no cabeçalho \"Nenhuma etapa deste documento foi executada\" meses depois de dezenas de etapas terem entrado na main, e os anexos 11 e 12 da auditoria de 20/11 congel …"
+  },
+  "scripts/google-rating.mjs": {
+   "path": "scripts/google-rating.mjs",
+   "lines": 105,
+   "exports": [
+    "function montarGoogle",
+    "function paraAtendimento"
+   ],
+   "env": [
+    "ATENDIMENTO_FILE",
+    "GOOGLE_PLACES_API_KEY",
+    "GOOGLE_PLACE_ID",
+    "GOOGLE_PLACE_QUERY"
+   ],
+   "errors": [
+    "GOOGLE_PLACES_API_KEY ausente",
+    "contagem de avaliacoes ausente",
+    "link do perfil nao e do Google",
+    "nota fora de 1 a 5",
+    "places/${placeId} respondeu ${resposta.status}",
+    "places:searchText nao encontrou o lugar",
+    "places:searchText respondeu ${resposta.status}"
+   ],
+   "params": [
+    {
+     "name": "PLACES",
+     "value": "'https://places.googleapis.com/v1'"
+    },
+    {
+     "name": "CAMPOS",
+     "value": "'id,displayName,rating,userRatingCount,googleMapsUri'"
+    }
+   ],
+   "doc": "!/usr/bin/env node"
   },
   "scripts/graphify-local.mjs": {
    "path": "scripts/graphify-local.mjs",
@@ -59045,12 +59843,14 @@
   },
   "scripts/validate-product-content.mjs": {
    "path": "scripts/validate-product-content.mjs",
-   "lines": 552,
+   "lines": 600,
    "exports": [
     "function validateProductSchema",
     "function checkMediaAndOrigin",
+    "function checkRealLife",
     "function checkSustainabilityClaim",
     "function checkPairsWith",
+    "function checkLogoArea",
     "function listProductFiles",
     "function validateTrendSchema",
     "function checkTrendRules",
@@ -60985,6 +61785,90 @@
    ],
    "doc": "Z-267/Z-270 · contrato do resultado de `api/ideas.ts`. O formulário da tela e o endpoint compartilham estes tipos: o que o visitante vê no cartão é exatamente o que a função devolveu, sem tradução no meio. Preço não existe aqui por decisão (ZD-03): quem responde valor é o orçamento."
   },
+  "shared/kitAi.ts": {
+   "path": "shared/kitAi.ts",
+   "lines": 221,
+   "exports": [
+    "const KIT_AI_TEXT_LIMIT",
+    "const KIT_IDENTITY_NAME_LIMIT",
+    "const KIT_IDENTITY_SUGGESTIONS",
+    "const KIT_IDENTITY_ICONS",
+    "type KitIdentityIcon",
+    "const KIT_IDENTITY_COLORS",
+    "type KitIdentityColor",
+    "type KitAiMode",
+    "interface KitAiRawAnswer",
+    "interface KitSuggestion",
+    "interface KitIdentitySuggestion",
+    "interface KitAiCatalogEntry",
+    "function clampKitText",
+    "function kitPromptTokens",
+    "function applyKitSuggestion",
+    "function sanitizeJustification",
+    "function applyKitIdentitySuggestion",
+    "function isKitIdentityColor",
+    "function isKitIdentityIcon"
+   ],
+   "enums": [
+    {
+     "name": "KitAiMode",
+     "values": "kit | identity"
+    },
+    {
+     "name": "KIT_IDENTITY_ICONS",
+     "values": "'Gift', 'Package', 'Heart', 'Star', 'Sparkles', 'Coffee', 'Briefcase', 'Award', 'Leaf', 'Sun', 'Home', 'Users', 'Rocket', 'BookOpen', 'Smile', 'Zap',"
+    },
+    {
+     "name": "KIT_IDENTITY_COLORS",
+     "values": "'amarelo', 'azul', 'verde', 'laranja', 'rosa', 'roxo', 'turquesa', 'grafite',"
+    }
+   ],
+   "params": [
+    {
+     "name": "KIT_AI_TEXT_LIMIT",
+     "value": "280"
+    },
+    {
+     "name": "KIT_IDENTITY_SUGGESTIONS",
+     "value": "8"
+    }
+   ],
+   "rule_comments": [
+    "e descarta o resto. Preço, prazo e mínimo nunca passam porque o contrato não",
+    "* Z-178: o nome que a pessoa deu ao kit — limite de 40, como o rótulo do card. */",
+    "* Z-178: no máximo 8 sugestões; nenhuma delas é obrigatória. */",
+    "* Teto do texto que vai ao modelo. Não é validação de conteúdo — quem recusa",
+    "moeda, \"R$\", prazo em dias e sem quebra de linha. O resto do texto passa."
+   ],
+   "doc": "Z-177/Z-178 · Kit por uma frase: contrato da sugestão O modelo (Fator X, agente `kit`) devolve texto livre com JSON. Nada do que ele escreve vira verdade: `applyKitSuggestion` só aceita o que existe no site — modelo de kit, categorias do catálogo, caixa de `kitBoxes` e ícone do lucide — e descarta o …",
+   "calc_fns": [
+    {
+     "name": "applyKitSuggestion",
+     "params": "raw: KitAiRawAnswer | null, input: { text: string; templates: readonly KitAiCatalogEntry[]; boxes: readonly { id: string",
+     "body": "const rejected: string[] = []; const categoriesAllowed = new Set(input.allowedCategories.map(normalize)); const categoriesByNormalized = new Map(input.allowedCategories.map((category) => [normalize(category), category])); const boxEntries: [string, string][] = input.boxes.flatMap((box) => [[normalize(box.id), box.id], [normalize(box.name), box.id]] as [string, string][]); const boxesByNormalized = new Map<string, string>(boxEntries); let templateId: string | null = null; const wanted = normalize …"
+    },
+    {
+     "name": "applyKitIdentitySuggestion",
+     "params": "raw: KitAiRawAnswer | null",
+     "body": "const rejected: string[] = []; let nome: string | null = null; if (typeof raw?.nome === 'string') { const clean = raw.nome.replace(/\\s+/g, ' ').trim(); if (clean && clean.length <= KIT_IDENTITY_NAME_LIMIT && !NEGATIVE_LABEL.test(clean)) nome = clean; else if (clean) rejected.push('nome'); } let cor: KitIdentityColor | null = null; const wantedColor = normalize(raw?.cor); if (wantedColor) { const found = KIT_IDENTITY_COLORS.find((color) => normalize(color) === wantedColor); if (found) cor = found …"
+    }
+   ]
+  },
+  "shared/kitAiCatalog.ts": {
+   "path": "shared/kitAiCatalog.ts",
+   "lines": 52,
+   "exports": [
+    "interface KitAiSlot",
+    "interface KitAiTemplate",
+    "interface KitAiBox",
+    "const kitAiTemplates",
+    "const kitAiBoxes"
+   ],
+   "rule_comments": [
+    "cliente (regra de fronteira de arquitetura). Estes objetos são os mesmos,"
+   ],
+   "doc": "Z-177 · Cópia de leitura das estruturas e caixas para o servidor `src/lib/kitBuilder.ts` é o dono da verdade, mas o servidor não importa o cliente (regra de fronteira de arquitetura). Estes objetos são os mesmos, campo a campo; `scripts/check-kit-ai-catalog.mjs` falha a CI se divergirem."
+  },
   "shared/knowledge.test.ts": {
    "path": "shared/knowledge.test.ts",
    "lines": 52,
@@ -61185,7 +62069,7 @@
   },
   "shared/productContentTypes.ts": {
    "path": "shared/productContentTypes.ts",
-   "lines": 29,
+   "lines": 42,
    "exports": [
     "interface ProductContentMedia",
     "interface ProductContent"
@@ -64257,7 +65141,7 @@
   },
   "src/App.tsx": {
    "path": "src/App.tsx",
-   "lines": 264,
+   "lines": 268,
    "exports": [
     "function RouteFallback",
     "function App"
@@ -64470,6 +65354,12 @@
     {
      "path": "/admin/contatos",
      "component": "ContactBackofficePage",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/admin/marcar-area",
+     "component": "AreaMarkerPage",
      "guard": "",
      "roles": []
     },
@@ -64937,12 +65827,13 @@
   },
   "src/components/ConversationForm.test.tsx": {
    "path": "src/components/ConversationForm.test.tsx",
-   "lines": 205,
+   "lines": 222,
    "is_test": true,
    "tests": [
     "formulário de conversa",
     "congela os dados enquanto o envio está em andamento para não apagar edições tardias",
     "registra contact_submitted no canal do formulário quando a API aceita",
+    "quando o envio falha, avisa que o rascunho continua salvo e oferece o WhatsApp (Z-106)",
     "registra rascunho de e-mail, e não contato enviado, quando o envio cai no fallback",
     "não registra contact_submitted quando o envio falha",
     "retoma o que foi escrito antes e avisa que recuperou",
@@ -65078,13 +65969,13 @@
   },
   "src/components/Layout.tsx": {
    "path": "src/components/Layout.tsx",
-   "lines": 460,
+   "lines": 474,
    "exports": [
     "function Layout"
    ],
    "rule_comments": [
     "excluímos somente os modificadores/targets que o React Router deixa o",
-    "N-060: o item ativo do menu de celular é marcado por aria-current (regra em styles.css).",
+    "N-060: o item ativo do menu de celular e marcado por aria-current (regra em styles.css).",
     "N-031: adicionar produto confirma no rodapé sem abrir o painel; o painel só interrompe no primeiro item e no limite."
    ],
    "side_effects": [
@@ -66201,7 +67092,7 @@
   },
   "src/components/feed/useFeedSource.test.tsx": {
    "path": "src/components/feed/useFeedSource.test.tsx",
-   "lines": 130,
+   "lines": 160,
    "is_test": true,
    "tests": [
     "useFeedSource (Z-052/Z-058)",
@@ -66211,12 +67102,14 @@
     "Z-283: cartao de tendencia ativo vira item do feed e leva a /tendencias",
     "Z-292: sem VITE_TRENDS_FEED o feed nao tem item de tendencia",
     "produto sem imagem nao entra no feed",
-    "Z-065: no fim do feed a selecao guardada vira saida para fechar"
+    "Z-065: no fim do feed a selecao guardada vira saida para fechar",
+    "Z-180: o briefing escolhe o modelo de kit do feed",
+    "Z-180: sem briefing o feed continua com o modelo editorial"
    ]
   },
   "src/components/feed/useFeedSource.ts": {
    "path": "src/components/feed/useFeedSource.ts",
-   "lines": 162,
+   "lines": 173,
    "exports": [
     "interface FeedSource",
     "function useFeedSource"
@@ -66233,6 +67126,13 @@
    ],
    "hooks": [
     "useFeedSource"
+   ],
+   "calc_fns": [
+    {
+     "name": "feedKitTemplate",
+     "params": "campaign?: CampaignBrief",
+     "body": "const id = kitTemplateIdForBrief(campaign); return kitTemplates.find((template) => template.id === id) ?? EDITORIAL_KIT!;"
+    }
    ]
   },
   "src/components/feed/renderers/AccountFeedItem.tsx": {
@@ -66461,6 +67361,66 @@
     "interface BoxOpeningProps",
     "function BoxOpening"
    ]
+  },
+  "src/components/kit/KitIdentity.test.tsx": {
+   "path": "src/components/kit/KitIdentity.test.tsx",
+   "lines": 54,
+   "is_test": true,
+   "doc": "Z-178 · Cor e ícone são escolha da pessoa; a sugestão só preenche.",
+   "tests": [
+    "KitIdentity (Z-178)",
+    "edita o nome e alterna cor pela lista fechada",
+    "alterna o ícone e desmarca ao clicar de novo",
+    "aplica a sugestão do servidor",
+    "fallback do servidor não altera nada"
+   ]
+  },
+  "src/components/kit/KitIdentity.tsx": {
+   "path": "src/components/kit/KitIdentity.tsx",
+   "lines": 125,
+   "exports": [
+    "interface KitIdentityValue",
+    "function KitIdentity"
+   ],
+   "doc": "Z-178 · Identidade do kit: nome, cor e ícone A sugestão vem do agente `kit` no modo `identity`, mas quem manda é a pessoa: tudo é editável, inclusive o que o modelo sugeriu. Cor vira token de tema (data-cor), nunca hex, e o ícone é um nome do lucide na lista fechada."
+  },
+  "src/components/kit/KitPrompt.test.tsx": {
+   "path": "src/components/kit/KitPrompt.test.tsx",
+   "lines": 78,
+   "is_test": true,
+   "errors": [
+    "offline"
+   ],
+   "params": [
+    {
+     "name": "FRASE",
+     "value": "'Quero um mimo para receber os novos estagiários em março.'"
+    }
+   ],
+   "doc": "Z-179 · O campo de frase aplica o que o servidor devolveu e nunca afirma sugestão quando a resposta é fallback.",
+   "tests": [
+    "KitPrompt (Z-179)",
+    "mantém o botão desabilitado até a frase ter corpo",
+    "aplica a sugestão do modelo e avisa que é só uma sugestão",
+    "conta a tentativa em kit_ai_request com quantas categorias vieram (Z-181)",
+    "não aplica nada e explica quando a resposta é fallback",
+    "erro de rede não trava a tela"
+   ]
+  },
+  "src/components/kit/KitPrompt.tsx": {
+   "path": "src/components/kit/KitPrompt.tsx",
+   "lines": 100,
+   "exports": [
+    "interface KitPromptResult",
+    "function KitPrompt"
+   ],
+   "html_constraints": [
+    {
+     "field": "kit-prompt-texto",
+     "rules": "max"
+    }
+   ],
+   "doc": "Z-179 · \"Monte seu kit em uma frase\" Campo com exemplo, botão e resultado em forma de sugestão. A tela nunca decide sozinha: aplica o que passou pelo filtro do servidor (Z-177) e diz em voz alta que é só uma sugestão — a pessoa muda o que quiser. Quando o modelo não está configurado, a resposta vem …"
   },
   "src/components/kit/PresentQr.test.ts": {
    "path": "src/components/kit/PresentQr.test.ts",
@@ -66727,6 +67687,30 @@
     "compartilhado, sem abrir a pagina do produto. O item salvo guarda apenas"
    ]
   },
+  "src/components/product/LeadTime.test.tsx": {
+   "path": "src/components/product/LeadTime.test.tsx",
+   "lines": 28,
+   "is_test": true,
+   "tests": [
+    "LeadTime (Z-159)",
+    "sem prazo no produto nao renderiza nada",
+    "mostra a data com a fonte",
+    "prazo impossivel informa e nao bloqueia",
+    "data compativel nao mostra aviso de impossivel"
+   ]
+  },
+  "src/components/product/LeadTime.tsx": {
+   "path": "src/components/product/LeadTime.tsx",
+   "lines": 28,
+   "exports": [
+    "function LeadTime"
+   ],
+   "rule_comments": [
+    "Z-159: prazo em data, com a fonte ao lado. Sem prazo publicado no catálogo,",
+    "* Data que o visitante quer receber, em AAAA-MM-DD. Quando cai antes do prazo, avisa sem bloquear. */"
+   ],
+   "doc": "Z-159: prazo em data, com a fonte ao lado. Sem prazo publicado no catálogo, a camada fica ausente — promessa inventada custa mais caro que o silêncio."
+  },
   "src/components/product/PairsWith.test.tsx": {
    "path": "src/components/product/PairsWith.test.tsx",
    "lines": 45,
@@ -66750,6 +67734,25 @@
     }
    ],
    "doc": "Z-160: \"combina com\" é curadoria manual por SKU (`content/produtos/<SKU>.json`). SKU que saiu do catálogo some sozinho — o bloco nunca mostra produto que não existe. Sobrando menos de dois, o bloco inteiro desaparece: kit de um item só não é kit, e a página não ganha uma seção vazia."
+  },
+  "src/components/product/RealLife.test.tsx": {
+   "path": "src/components/product/RealLife.test.tsx",
+   "lines": 29,
+   "is_test": true,
+   "tests": [
+    "RealLife (Z-161/D15)",
+    "sem foto autorizada a secao nao aparece",
+    "foto com autorizacao aparece com a legenda anonima",
+    "foto sem autorizacao registrada fica de fora"
+   ]
+  },
+  "src/components/product/RealLife.tsx": {
+   "path": "src/components/product/RealLife.tsx",
+   "lines": 37,
+   "exports": [
+    "function RealLife"
+   ],
+   "doc": "Z-161/D15: fotos de quem ja usa o brinde. ZD-11 (02/12) vale aqui: nenhum cliente nomeado enquanto a autorizacao nao chegar, entao a legenda e a descricao anonima da ficha. Sem foto autorizada, a secao nao aparece."
   },
   "src/components/product/SeeWithMyBrand.save.test.tsx": {
    "path": "src/components/product/SeeWithMyBrand.save.test.tsx",
@@ -66808,6 +67811,28 @@
     "* Mesma regra do arquivo único, agora para o carrossel: tudo de uma vez ou um a um. */"
    ],
    "doc": "Z-027: \"compartilhar\" sai com o MESMO pack de Z-020 pronto para mandar — PDF no WhatsApp, imagem 1080x1350/1080x1920 no Instagram e o link com a cor escolhida. Tudo gerado no aparelho: sem funcao serverless e sem custo."
+  },
+  "src/components/product/Techniques.test.tsx": {
+   "path": "src/components/product/Techniques.test.tsx",
+   "lines": 33,
+   "is_test": true,
+   "tests": [
+    "Techniques (Z-149)",
+    "sem cartao nao renderiza secao vazia",
+    "mostra nome, prazo, jargao e serve para de cada tecnica",
+    "sem amostra avisa em vez de quebrar a imagem"
+   ]
+  },
+  "src/components/product/Techniques.tsx": {
+   "path": "src/components/product/Techniques.tsx",
+   "lines": 56,
+   "exports": [
+    "function Techniques"
+   ],
+   "rule_comments": [
+    "no prazo antes de mandar a arte. Sem técnica no conteúdo, a seção não aparece."
+   ],
+   "doc": "Z-149: técnicas lado a lado para o cliente comparar o que cabe no orçamento e no prazo antes de mandar a arte. Sem técnica no conteúdo, a seção não aparece."
   },
   "src/components/product/UsageQuickCheck.tsx": {
    "path": "src/components/product/UsageQuickCheck.tsx",
@@ -67448,7 +68473,7 @@
   },
   "src/lib/analytics.ts": {
    "path": "src/lib/analytics.ts",
-   "lines": 523,
+   "lines": 526,
    "exports": [
     "type NavigationSurface",
     "type OverlayName",
@@ -70695,6 +71720,38 @@
     "function kitShareItems"
    ]
   },
+  "src/lib/leadTime.test.ts": {
+   "path": "src/lib/leadTime.test.ts",
+   "lines": 24,
+   "is_test": true,
+   "tests": [
+    "leadTimePromise (Z-159)",
+    "sem prazo no catalogo nao promete nada",
+    "diz a data de pedido e a de prontidao, pulando o fim de semana",
+    "um dia util usa singular"
+   ]
+  },
+  "src/lib/leadTime.ts": {
+   "path": "src/lib/leadTime.ts",
+   "lines": 34,
+   "exports": [
+    "interface LeadTimePromise",
+    "function leadTimePromise",
+    "const LEAD_TIME_SOURCE",
+    "const LEAD_TIME_IMPOSSIBLE"
+   ],
+   "params": [
+    {
+     "name": "LEAD_TIME_SOURCE",
+     "value": "'Prazo de produção publicado no catálogo deste item.'"
+    }
+   ],
+   "rule_comments": [
+    "* Z-159: prazo dito como data, com a fonte ao lado. Sem `leadTimeDays` no",
+    "catálogo não existe promessa: inventar prazo seria pior que omitir.",
+    "* Prazo impossível: informa e deixa pedir (P02). */"
+   ]
+  },
   "src/lib/localStateImport.test.ts": {
    "path": "src/lib/localStateImport.test.ts",
    "lines": 49,
@@ -70762,6 +71819,36 @@
    "temporal": [
     "const TTL_MS = 30 * 24 * 60 * 60 * 1000;"
    ]
+  },
+  "src/lib/logoArea.test.ts": {
+   "path": "src/lib/logoArea.test.ts",
+   "lines": 33,
+   "is_test": true,
+   "tests": [
+    "photoHash (Z-162)",
+    "mesma foto gera o mesmo hash e foto diferente gera outro",
+    "hash cabe no padrao do schema",
+    "areaStatus (Z-162/E10)",
+    "sem area diz que falta marcar",
+    "area sem fotoHash conta como marcada (marcacao antiga)",
+    "foto trocada sem remarcar aparece como foto-trocada"
+   ]
+  },
+  "src/lib/logoArea.ts": {
+   "path": "src/lib/logoArea.ts",
+   "lines": 31,
+   "exports": [
+    "function photoHash",
+    "type AreaStatus",
+    "function areaStatus"
+   ],
+   "enums": [
+    {
+     "name": "AreaStatus",
+     "values": "marcada | sem-area | foto-trocada"
+    }
+   ],
+   "doc": "Z-162/E10: a area do logo e marcada sobre uma foto especifica. Guardar o hash dessa foto permite detectar a troca depois: foto nova sem remarcar desliga o mockup daquele SKU em vez de pintar o logo no lugar errado."
   },
   "src/lib/magazineAccent.test.ts": {
    "path": "src/lib/magazineAccent.test.ts",
@@ -71112,16 +72199,26 @@
   },
   "src/lib/navigation.ts": {
    "path": "src/lib/navigation.ts",
-   "lines": 82,
+   "lines": 125,
    "exports": [
     "interface NavSection",
     "const navSections",
     "const navItems",
+    "type NavTask",
+    "const NAV_TASKS",
+    "const navTaskByPath",
+    "function navSectionsForTask",
     "function navLabelFor",
     "const QUOTE_PAGE_LABEL",
     "const CUSTOMER_AREA_LABEL",
     "function navSectionForPath",
     "function isCurrentNavPath"
+   ],
+   "enums": [
+    {
+     "name": "NavTask",
+     "values": "encontrar | montar | apresentar | falar"
+    }
    ],
    "params": [
     {
@@ -71392,9 +72489,10 @@
   },
   "src/lib/productLimits.ts": {
    "path": "src/lib/productLimits.ts",
-   "lines": 75,
+   "lines": 80,
    "exports": [
     "interface ProductLimit",
+    "function techniqueLabel",
     "function productLimits"
    ],
    "rule_comments": [
@@ -72094,6 +73192,30 @@
     "function sameQuoteSelection",
     "function remainingItemsAfterSubmission"
    ]
+  },
+  "src/lib/realLife.test.ts": {
+   "path": "src/lib/realLife.test.ts",
+   "lines": 40,
+   "is_test": true,
+   "tests": [
+    "realLifePhotos (Z-161)",
+    "sem fotos devolve lista vazia",
+    "foto com autorizacao registrada aparece",
+    "foto sem arquivo ou sem data de autorizacao nao aparece",
+    "legendaAnonima (ZD-11)",
+    "descricao anonima passa",
+    "nome proprio de empresa ou pessoa reprova"
+   ]
+  },
+  "src/lib/realLife.ts": {
+   "path": "src/lib/realLife.ts",
+   "lines": 31,
+   "exports": [
+    "interface RealLifePhoto",
+    "function realLifePhotos",
+    "function legendaAnonima"
+   ],
+   "doc": "Z-161/D15: camada \"na vida real\" ? fotos de quem ja usa o brinde. ZD-11 (02/12/2026): nenhum cliente nomeado por enquanto. A legenda publica so a descricao anonima que a ficha traz; nome de empresa ou pessoa so entra quando a autorizacao escrita estiver registrada, e isso e o validador que confere, …"
   },
   "src/lib/recentSearches.ts": {
    "path": "src/lib/recentSearches.ts",
@@ -72966,6 +74088,32 @@
     }
    ],
    "doc": "Z-115: revelação de estilo depois das primeiras cartas. O cálculo olha só o que a pessoa salvou e os sinais que o catálogo já publica (material, frente, cor, kit, embalagem). O resultado fala da campanha, nunca da pessoa (D12) e não tem estilo negativo: com zero salvas, a tela convida a contar o que …"
+  },
+  "src/lib/techniques.test.ts": {
+   "path": "src/lib/techniques.test.ts",
+   "lines": 38,
+   "is_test": true,
+   "tests": [
+    "techniqueCards (Z-149)",
+    "sem conteudo nao inventa cartao",
+    "nome amigavel do conteudo vence o id",
+    "sem nome amigavel o id vira nome legivel",
+    "prazo, jargao e serve para so aparecem quando o conteudo traz",
+    "prazo em dias vira dias uteis"
+   ]
+  },
+  "src/lib/techniques.ts": {
+   "path": "src/lib/techniques.ts",
+   "lines": 41,
+   "exports": [
+    "type ProductTechnique",
+    "interface TechniqueCard",
+    "function techniqueCards"
+   ],
+   "rule_comments": [
+    "* Prazo da tecnica quando o conteudo declara; a view de precos e prazos (Z-158) ainda nao existe. */",
+    "porque inventar promessa de prazo ou de acabamento seria pior que omitir."
+   ]
   },
   "src/lib/trends.test.ts": {
    "path": "src/lib/trends.test.ts",
@@ -74153,7 +75301,7 @@
   },
   "src/pages/CatalogPage.tsx": {
    "path": "src/pages/CatalogPage.tsx",
-   "lines": 298,
+   "lines": 326,
    "exports": [
     "function CatalogPage"
    ],
@@ -74693,7 +75841,7 @@
   },
   "src/pages/KitBuilderPage.tsx": {
    "path": "src/pages/KitBuilderPage.tsx",
-   "lines": 629,
+   "lines": 644,
    "exports": [
     "function KitBuilderPage"
    ],
@@ -74705,6 +75853,7 @@
    "rule_comments": [
     "E-065: texto livre enquanto digita; o limite é aplicado ao sair do campo.",
     "Navegador sem permissao de area de transferencia: o link fica visivel na tela.",
+    "pela mesma regra do clique (avisa o que se perde); a caixa e as categorias",
     "Destaque para a estrutura pedida enquanto o aviso espera a decisao: a tela nao pode"
    ],
    "calc_fns": [
@@ -74712,6 +75861,11 @@
      "name": "applyPending",
      "params": "id: string",
      "body": "const next = kitTemplates.find((item) => item.id === id); if (!next) { setPendingTemplateState(null); return; } // Z-181: qual estrutura as pessoas escolhem, na ordem em que aparece na tela. if (next.id !== templateRef.current) { trackFunnelEvent('kit_template_pick', { posicao_faixa: positionBand(kitTemplates.findIndex((item) => item.id === next.id) + 1) }); } const espacosDaNova = next.slots.map((slot) => slot.id); updateSelected((current) => { const kept: Record<string, SelectedComponent> = {} …"
+    },
+    {
+     "name": "aplicarSugestao",
+     "params": "result: KitPromptResult",
+     "body": "if (result.templateId && result.templateId !== templateId) selectTemplate(result.templateId); if (result.categorias.length) setQuery(result.categorias[0]!); if (result.caixa) setKitBoxId(result.caixa);"
     }
    ]
   },
@@ -75003,7 +76157,7 @@
   },
   "src/pages/ProductPage.tsx": {
    "path": "src/pages/ProductPage.tsx",
-   "lines": 348,
+   "lines": 357,
    "exports": [
     "function ProductPage"
    ],
@@ -75680,6 +76834,21 @@
     "próximo acontecimento aparece, o cartão vencido sai (regra da Z-281) e \"salvar"
    ]
   },
+  "src/pages/admin/AreaMarkerPage.tsx": {
+   "path": "src/pages/admin/AreaMarkerPage.tsx",
+   "lines": 183,
+   "exports": [
+    "function AreaMarkerPage"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "foto-trocada",
+     "kind": "compara"
+    }
+   ],
+   "doc": "Z-162: ferramenta interna para desenhar a area de gravacao sobre a foto do produto. Ela nao escreve no banco nem em arquivo: mostra o JSON pronto para colar na ficha em content/produtos/<SKU>.json, que entra por PR revisado."
+  },
   "src/test/setup.ts": {
    "path": "src/test/setup.ts",
    "lines": 2,
@@ -75763,7 +76932,7 @@
   },
   "tests/check-content-orphans.node.mjs": {
    "path": "tests/check-content-orphans.node.mjs",
-   "lines": 147,
+   "lines": 151,
    "is_test": true,
    "errors": [
     "nao devia chamar",
@@ -75780,6 +76949,15 @@
     "rede recusada ao conferir link vira aviso, nunca orfao",
     "o relatorio diz o que nao foi conferido, em vez de sugerir que esta tudo certo",
     "o repositorio real passa: sem chave o relatorio sai com aviso e sem orfao"
+   ]
+  },
+  "tests/check-content-pr-sla.node.mjs": {
+   "path": "tests/check-content-pr-sla.node.mjs",
+   "lines": 26,
+   "is_test": true,
+   "tests": [
+    "Z-284/L07: dias uteis pulam fim de semana e feriado nacional",
+    "Z-284/L07: PR de conteudo aberta ha mais de 2 dias uteis fica atrasada"
    ]
   },
   "tests/check-performance-budget.node.mjs": {
@@ -75944,6 +77122,21 @@
     "cada execução gera um jti novo"
    ],
    "uses_service_role": true
+  },
+  "tests/google-rating.node.mjs": {
+   "path": "tests/google-rating.node.mjs",
+   "lines": 28,
+   "is_test": true,
+   "params": [
+    {
+     "name": "NOW",
+     "value": "'2026-12-18T12:00:00.000Z'"
+    }
+   ],
+   "tests": [
+    "Z-220: leitura valida vira o bloco google do atendimento",
+    "Z-220: nota fora de 1 a 5, sem contagem ou sem link do Google e recusada"
+   ]
   },
   "tests/graphify-tools.node.mjs": {
    "path": "tests/graphify-tools.node.mjs",
@@ -76203,6 +77396,15 @@
     "aponta só o blob que não está na main nem na linha de base",
     "linha de base ausente não é erro; inválida falha com a causa",
     "a linha de base versionada tem veredito legível em toda entrada"
+   ]
+  },
+  "tests/pairs-with-content.node.mjs": {
+   "path": "tests/pairs-with-content.node.mjs",
+   "lines": 44,
+   "is_test": true,
+   "tests": [
+    "todo SKU de combinaCom existe e nao aponta para si mesmo (Z-160)",
+    "quem tem combinaCom tem pelo menos dois pares, senao o bloco some (Z-160)"
    ]
   },
   "tests/planos-indice.node.mjs": {
@@ -76727,7 +77929,7 @@
   },
   "tests/validate-product-content.node.mjs": {
    "path": "tests/validate-product-content.node.mjs",
-   "lines": 265,
+   "lines": 291,
    "is_test": true,
    "env": [
     "CATALOG_SUPABASE_PUBLISHABLE_KEY",
@@ -76764,7 +77966,9 @@
     "validateTrendSchema aceita recorrente previsto no esquema",
     "Z-160/E06: SKU de ",
     "Z-160/E06: SKU de ",
-    "Z-160/E06: conferencia na view publica trata o SKU do bloco como referencia da curadoria"
+    "Z-160/E06: conferencia na view publica trata o SKU do bloco como referencia da curadoria",
+    "area do logo (Z-162/E10)",
+    "foto na vida real exige autorizacao e legenda anonima (Z-161/D15)"
    ]
   },
   "tests/validate-site-supabase-target.node.mjs": {
@@ -77299,6 +78503,48 @@
     "tipo fora da lista volta intacto: quem recusa tipo é a assinatura, não esta função"
    ]
   },
+  "tests/api/kit-ai.test.ts": {
+   "path": "tests/api/kit-ai.test.ts",
+   "lines": 227,
+   "is_test": true,
+   "errors": [
+    "timeout"
+   ],
+   "params": [
+    {
+     "name": "ORIGIN",
+     "value": "'https://promo-brindes-v1.vercel.app'"
+    }
+   ],
+   "rule_comments": [
+    "saída só com o que existe no site, nunca preço ou prazo, limite de uso e"
+   ],
+   "doc": "Z-177/Z-178 · Testes da sugestão de kit O modelo é trocado por `askModel`; as categorias, por `loadCategories`. Nenhum teste chama rede. O que se verifica é o que a spec da Z-177 exige: saída só com o que existe no site, nunca preço ou prazo, limite de uso e caminho honesto quando o modelo falha.",
+   "tests": [
+    "kitAiRequestSchema",
+    "recusa frase curta e nome longo",
+    "aceita os dois modos dentro dos tetos",
+    "applyKitSuggestion (Z-177)",
+    "aceita estrutura, categorias e caixa que existem",
+    "descarta categoria inventada e caixa inexistente",
+    "nunca deixa passar preço nem prazo na justificativa",
+    "sem nada válido, devolve fallback em vez de sugestão vazia afirmada",
+    "aproxima a estrutura pela frase quando o modelo inventa o nome",
+    "sanitizeJustification",
+    "remove moeda, prazo e rótulo de preço",
+    "applyKitIdentitySuggestion (Z-178)",
+    "aceita cor e ícone da lista e nome dentro do teto",
+    "descarta cor fora da lista e nome negativo ou longo",
+    "createKitAiHandler",
+    "recusa método e origem fora do site",
+    "devolve a sugestão filtrada no modo kit",
+    "devolve fallback quando a IA não está configurada",
+    "não chama o modelo quando o limite diário fechou",
+    "fallback honesto quando o modelo falha",
+    "não registra o texto da pessoa no log",
+    "expoe o limite diario da spec"
+   ]
+  },
   "tests/api/kit-packaging.test.ts": {
    "path": "tests/api/kit-packaging.test.ts",
    "lines": 51,
@@ -77626,7 +78872,7 @@
   },
   "tests/api/product-content-metadata.test.ts": {
    "path": "tests/api/product-content-metadata.test.ts",
-   "lines": 62,
+   "lines": 103,
    "is_test": true,
    "rule_comments": [
     "leitura da camada de conteúdo — ela não pode \"vazar\" resíduo."
@@ -77635,6 +78881,8 @@
     "productMetadata lê a camada de conteúdo por SKU (Z-138/Z-141)",
     "sem indice de conteudo, usa o titulo/descricao do catalogo (comportamento atual)",
     "com SEO proprio no indice, usa o titulo e a descricao do conteudo",
+    "SEO do conteudo chega ao JSON-LD Product, que segue sem preco (Z-165)",
+    "camadas da ficha vao no HTML do servidor, so foto autorizada e combina com 2+ (Z-168)",
     "SKU que saiu do catalogo nunca chega aqui: handler responde 404 antes de ler o conteudo (Z-141)"
    ]
   },
@@ -78568,7 +79816,7 @@
   },
   "tests/ui/alvos-e-rodape.test.ts": {
    "path": "tests/ui/alvos-e-rodape.test.ts",
-   "lines": 34,
+   "lines": 36,
    "is_test": true,
    "rule_comments": [
     "N-131: a regra de página atual passou a ser compartilhada (navSectionForPath)."
@@ -78931,13 +80179,13 @@
   },
   "tests/ui/marcacao-sem-estilo.test.ts": {
    "path": "tests/ui/marcacao-sem-estilo.test.ts",
-   "lines": 132,
+   "lines": 135,
    "is_test": true,
    "rule_comments": [
     "não tem regra em nenhum CSS. É a assinatura de trabalho pela metade — alguém",
     "montou o elemento e nunca escreveu o estilo, ou a regra foi renomeada e a",
     "inventário: classe nova sem regra reprova na hora, e nenhuma delas some de",
-    "regra própria com o teaser da home (PR do mesmo dia).",
+    "`catalog-shelf-teaser__copy` ganhou regra própria com o teaser da home.",
     "carregam a regra.",
     "aprovado pelo dono antes de tocar no código (regra de `AGENTS.md`). Ficam"
    ],
@@ -79230,7 +80478,7 @@
   },
   "tests/ui/vocabulario-navegacao.test.ts": {
    "path": "tests/ui/vocabulario-navegacao.test.ts",
-   "lines": 100,
+   "lines": 132,
    "is_test": true,
    "tests": [
     "vocabulário único de navegação (N-058, N-059)",
@@ -79245,15 +80493,113 @@
     "os institucionais continuam no rodapé",
     "N-106 · telefone do cabeçalho quando os institucionais saem do topo",
     "o acesso urgente tem classe própria para ocupar o centro da faixa",
-    "no celular a faixa esconde a frase e mantém atendimento"
+    "no celular a faixa esconde a frase e mantém atendimento",
+    "navegação por tarefa (Z-104)",
+    "todo destino do menu pertence a exatamente uma tarefa",
+    "toda tarefa tem destino, e o conjunto cobre o menu inteiro",
+    "o mapa de tarefas não aponta para destino que não existe"
    ]
   }
  },
  "git": {
-  "sha": "643d794cb9af061ef9c516b570916de08065107e",
+  "sha": "3be7c9bbfc0fac3e1f1cea6a88b59cf02ccae68c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "3be7c9b",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "feat(kit): monte o kit por uma frase e escolha a identidade (Z-177, Z-178, Z-179) (#717)",
+    "files": [
+     ".env.example",
+     "api/_lib/kitCatalog.ts",
+     "api/_lib/kitPrompt.ts",
+     "api/_lib/publicProductPage.ts",
+     "api/kit-ai.ts",
+     "api/site-page.ts",
+     "content/produtos/00708P.json",
+     "content/produtos/02505.json",
+     "content/produtos/03006.json",
+     "content/produtos/05045.json",
+     "content/produtos/05048.json",
+     "content/produtos/05068.json",
+     "content/produtos/06070M.json",
+     "content/produtos/08004.json",
+     "content/produtos/13404.json",
+     "content/produtos/14809.json",
+     "content/schema/produto.schema.json",
+     "docs/AUTOMACAO_LOCAL.md",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/RUNBOOK_FEED_E_ESTUDIO.md",
+     "docs/conteudo/ROTINA_TENDENCIAS.md",
+     "docs/execucao/PLANO_Z_PROGRESSO.md",
+     "docs/inventario-afirmacoes/INVENTARIO.md",
+     "docs/inventario-afirmacoes/afirmacoes.json",
+     "docs/plano-z/04-blocos-G-H.md",
+     "docs/plano-z/05-blocos-I-J-K-L.md",
+     "docs/plano-z/relatorio-kit.md",
+     "e2e/home-labels.spec.ts",
+     "e2e/product-layers.mobile.spec.ts",
+     "package.json",
+     "scripts/analytics-contract-baseline.json",
+     "scripts/automation.config.json",
+     "scripts/check-content-orphans.mjs",
+     "scripts/check-content-pr-sla.mjs",
+     "scripts/check-kit-ai-catalog.mjs",
+     "scripts/check-performance-budget.mjs",
+     "scripts/google-rating.mjs",
+     "scripts/validate-product-content.mjs",
+     "shared/kitAi.ts",
+     "shared/kitAiCatalog.ts",
+     "shared/productContentTypes.ts",
+     "src/App.tsx",
+     "src/components/ConversationForm.test.tsx",
+     "src/components/ConversationForm.tsx",
+     "src/components/Layout.tsx",
+     "src/components/feed/useFeedSource.test.tsx",
+     "src/components/feed/useFeedSource.ts",
+     "src/components/kit/KitIdentity.test.tsx",
+     "src/components/kit/KitIdentity.tsx",
+     "src/components/kit/KitPrompt.test.tsx",
+     "src/components/kit/KitPrompt.tsx",
+     "src/components/product/LeadTime.test.tsx",
+     "src/components/product/LeadTime.tsx",
+     "src/components/product/RealLife.test.tsx",
+     "src/components/product/RealLife.tsx",
+     "src/components/product/Techniques.test.tsx",
+     "src/components/product/Techniques.tsx",
+     "src/lib/analytics.ts",
+     "src/lib/leadTime.test.ts",
+     "src/lib/leadTime.ts",
+     "src/lib/logoArea.test.ts",
+     "src/lib/logoArea.ts",
+     "src/lib/navigation.ts",
+     "src/lib/productLimits.ts",
+     "src/lib/realLife.test.ts",
+     "src/lib/realLife.ts",
+     "src/lib/techniques.test.ts",
+     "src/lib/techniques.ts",
+     "src/pages/CatalogPage.tsx",
+     "src/pages/KitBuilderPage.tsx",
+     "src/pages/ProductPage.tsx",
+     "src/pages/QuotePage.tsx",
+     "src/pages/admin/AreaMarkerPage.tsx",
+     "src/pages/kit-builder.css",
+     "src/styles.css",
+     "tests/api/kit-ai.test.ts",
+     "tests/api/product-content-metadata.test.ts",
+     "tests/check-content-orphans.node.mjs",
+     "tests/check-content-pr-sla.node.mjs",
+     "tests/google-rating.node.mjs",
+     "tests/pairs-with-content.node.mjs",
+     "tests/ui/alvos-e-rodape.test.ts",
+     "tests/ui/marcacao-sem-estilo.test.ts",
+     "tests/ui/vocabulario-navegacao.test.ts",
+     "tests/validate-product-content.node.mjs",
+     "vercel.json"
+    ]
+   },
    {
     "sha": "643d794",
     "date": "2026-12-18",
@@ -79863,16 +81209,6 @@
     "files": [
      ".github/workflows/release.yml"
     ]
-   },
-   {
-    "sha": "b2fd16e",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "chore(plano-z): marcar Z-171, Z-172 e Z-173 como entregues (#697)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/plano-z/04-blocos-G-H.md"
-    ]
    }
   ],
   "hot_files": [
@@ -79882,10 +81218,58 @@
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
-    6
+    7
+   ],
+   [
+    "api/site-page.ts",
+    4
    ],
    [
     "scripts/check-performance-budget.mjs",
+    4
+   ],
+   [
+    "vercel.json",
+    4
+   ],
+   [
+    ".env.example",
+    3
+   ],
+   [
+    "docs/AUTOMACAO_LOCAL.md",
+    3
+   ],
+   [
+    "docs/plano-z/05-blocos-I-J-K-L.md",
+    3
+   ],
+   [
+    "package.json",
+    3
+   ],
+   [
+    "scripts/analytics-contract-baseline.json",
+    3
+   ],
+   [
+    "scripts/automation.config.json",
+    3
+   ],
+   [
+    "src/pages/QuotePage.tsx",
+    3
+   ],
+   [
+    "src/pages/kit-builder.css",
+    3
+   ],
+   [
+    "src/styles.css",
+    3
+   ],
+   [
+    "tests/ui/marcacao-sem-estilo.test.ts",
     3
    ],
    [
@@ -79893,15 +81277,7 @@
     3
    ],
    [
-    "api/site-page.ts",
-    3
-   ],
-   [
     "tests/api/site-page.test.ts",
-    3
-   ],
-   [
-    "vercel.json",
     3
    ],
    [
@@ -79913,47 +81289,7 @@
     3
    ],
    [
-    "src/pages/KitBuilderPage.test.tsx",
-    2
-   ],
-   [
-    ".env.example",
-    2
-   ],
-   [
-    "src/pages/CustomerQuotePage.tsx",
-    2
-   ],
-   [
-    "src/pages/kit-builder.css",
-    2
-   ],
-   [
-    "tests/ui/marcacao-sem-estilo.test.ts",
-    2
-   ],
-   [
-    "src/pages/idea.css",
-    2
-   ],
-   [
-    "src/styles.css",
-    2
-   ],
-   [
-    "e2e/smoke.spec.ts",
-    2
-   ],
-   [
-    "src/lib/hooks.ts",
-    2
-   ],
-   [
-    "src/lib/quoteDraft.ts",
-    2
-   ],
-   [
-    "shared/pageMeta.ts",
+    "content/produtos/00708P.json",
     2
    ]
   ]

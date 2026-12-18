@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "643d794cb9af061ef9c516b570916de08065107e",
+  "commit": "3be7c9bbfc0fac3e1f1cea6a88b59cf02ccae68c",
   "branch": "main",
-  "data_commit": "2026-12-18T10:23:08Z",
+  "data_commit": "2026-12-18T10:43:20Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "3be7c9b",
+    "data": "2026-12-18",
+    "assunto": "feat(kit): monte o kit por uma frase e escolha a identidade (Z-177, Z-178, Z-179) (#717)"
+   },
    {
     "sha": "643d794",
     "data": "2026-12-18",
@@ -126,18 +131,13 @@
     "sha": "5d36d26",
     "data": "2026-12-17",
     "assunto": "feat(campanha): marca da conta no link, no cartão social e no resultado do quiz (#707)"
-   },
-   {
-    "sha": "c7131cc",
-    "data": "2026-12-17",
-    "assunto": "fix: catalogo volta a consultar o projeto canonico (#704)"
    }
   ],
-  "arquivos_mudados_7d": 766,
+  "arquivos_mudados_7d": 803,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 171
+    "mudancas": 172
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/feed",
-    "mudancas": 94
+    "mudancas": 96
    },
    {
     "pasta": "site-supabase/supabase/tests",
@@ -161,11 +161,11 @@
    },
    {
     "pasta": "scripts/check-performance-budget.mjs",
-    "mudancas": 60
+    "mudancas": 61
    },
    {
     "pasta": "src/styles.css",
-    "mudancas": 50
+    "mudancas": 51
    },
    {
     "pasta": "public/images/og",
@@ -181,33 +181,33 @@
    },
    {
     "pasta": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 35
+    "mudancas": 36
    },
    {
     "pasta": "src/pages/QuotePage.tsx",
-    "mudancas": 35
+    "mudancas": 36
+   },
+   {
+    "pasta": "package.json",
+    "mudancas": 31
    },
    {
     "pasta": "tests/api/contracts",
     "mudancas": 31
-   },
-   {
-    "pasta": "package.json",
-    "mudancas": 30
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 171
+    "mudancas": 172
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
-    "mudancas": 60
+    "mudancas": 61
    },
    {
     "arquivo": "src/styles.css",
-    "mudancas": 50
+    "mudancas": 51
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
@@ -219,15 +219,15 @@
    },
    {
     "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 35
+    "mudancas": 36
    },
    {
     "arquivo": "src/pages/QuotePage.tsx",
-    "mudancas": 35
+    "mudancas": 36
    },
    {
     "arquivo": "package.json",
-    "mudancas": 30
+    "mudancas": 31
    },
    {
     "arquivo": "docs/DATABASE_DICTIONARY.md",
@@ -243,14 +243,18 @@
    },
    {
     "arquivo": "src/lib/analytics.ts",
-    "mudancas": 26
+    "mudancas": 27
    },
    {
     "arquivo": "docs/inventario-afirmacoes/afirmacoes.json",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "arquivo": "src/pages/ProductPage.tsx",
+    "mudancas": 25
+   },
+   {
+    "arquivo": "src/components/Layout.tsx",
     "mudancas": 24
    },
    {
@@ -258,11 +262,11 @@
     "mudancas": 23
    },
    {
-    "arquivo": "src/components/Layout.tsx",
-    "mudancas": 23
+    "arquivo": "docs/inventario-afirmacoes/INVENTARIO.md",
+    "mudancas": 22
    },
    {
-    "arquivo": "docs/inventario-afirmacoes/INVENTARIO.md",
+    "arquivo": "src/pages/KitBuilderPage.tsx",
     "mudancas": 21
    },
    {
@@ -270,8 +274,16 @@
     "mudancas": 20
    },
    {
-    "arquivo": "src/pages/KitBuilderPage.tsx",
+    "arquivo": "src/App.tsx",
     "mudancas": 20
+   },
+   {
+    "arquivo": "vercel.json",
+    "mudancas": 20
+   },
+   {
+    "arquivo": "api/site-page.ts",
+    "mudancas": 19
    },
    {
     "arquivo": "docs/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_20261120.md",
@@ -282,20 +294,8 @@
     "mudancas": 19
    },
    {
-    "arquivo": "src/App.tsx",
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 19
-   },
-   {
-    "arquivo": "src/pages/CommemorativeDatesPage.tsx",
-    "mudancas": 19
-   },
-   {
-    "arquivo": "vercel.json",
-    "mudancas": 19
-   },
-   {
-    "arquivo": "api/site-page.ts",
-    "mudancas": 18
    }
   ],
   "autores_30d": [
@@ -318,29 +318,29 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1750,
-  "arquivos_codigo": 962,
-  "linhas_codigo": 134398,
-  "rotas": 62,
-  "rotas_http_backend": 26,
+  "arquivos_total": 1784,
+  "arquivos_codigo": 994,
+  "linhas_codigo": 137078,
+  "rotas": 64,
+  "rotas_http_backend": 27,
   "vistas_por_id": 0,
-  "itens_menu": 11,
-  "modulos": 26,
-  "componentes": 124,
+  "itens_menu": 15,
+  "modulos": 27,
+  "componentes": 130,
   "hooks": 20,
   "edge_functions": 0,
   "tabelas": 34,
   "migrations": 112,
   "cron_jobs": 0,
-  "testes": 548,
+  "testes": 562,
   "workflows": 22,
-  "scripts": 56,
-  "docs_md": 234
+  "scripts": 59,
+  "docs_md": 236
  },
  "por_pasta": {
   "api/_lib": {
-   "arquivos": 43,
-   "linhas": 5014
+   "arquivos": 45,
+   "linhas": 5184
   },
   "api/approval-token.ts": {
    "arquivos": 1,
@@ -385,6 +385,10 @@
   "api/ideas.ts": {
    "arquivos": 1,
    "linhas": 232
+  },
+  "api/kit-ai.ts": {
+   "arquivos": 1,
+   "linhas": 194
   },
   "api/llms-full.ts": {
    "arquivos": 1,
@@ -444,7 +448,7 @@
   },
   "api/site-page.ts": {
    "arquivos": 1,
-   "linhas": 413
+   "linhas": 414
   },
   "api/sitemap.ts": {
    "arquivos": 1,
@@ -540,7 +544,7 @@
   },
   "e2e/home-labels.spec.ts": {
    "arquivos": 1,
-   "linhas": 28
+   "linhas": 37
   },
   "e2e/ideas.mobile.spec.ts": {
    "arquivos": 1,
@@ -589,6 +593,10 @@
   "e2e/product-detail.spec.ts": {
    "arquivos": 1,
    "linhas": 163
+  },
+  "e2e/product-layers.mobile.spec.ts": {
+   "arquivos": 1,
+   "linhas": 48
   },
   "e2e/product-pack.spec.ts": {
    "arquivos": 1,
@@ -676,7 +684,15 @@
   },
   "scripts/check-content-orphans.mjs": {
    "arquivos": 1,
-   "linhas": 211
+   "linhas": 213
+  },
+  "scripts/check-content-pr-sla.mjs": {
+   "arquivos": 1,
+   "linhas": 91
+  },
+  "scripts/check-kit-ai-catalog.mjs": {
+   "arquivos": 1,
+   "linhas": 51
   },
   "scripts/check-orphan-refs.mjs": {
    "arquivos": 1,
@@ -684,7 +700,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "arquivos": 1,
-   "linhas": 851
+   "linhas": 891
   },
   "scripts/ci": {
    "arquivos": 1,
@@ -729,6 +745,10 @@
   "scripts/gerar-indice-etapas.mjs": {
    "arquivos": 1,
    "linhas": 187
+  },
+  "scripts/google-rating.mjs": {
+   "arquivos": 1,
+   "linhas": 105
   },
   "scripts/graphify-local.mjs": {
    "arquivos": 1,
@@ -828,7 +848,7 @@
   },
   "scripts/validate-product-content.mjs": {
    "arquivos": 1,
-   "linhas": 552
+   "linhas": 600
   },
   "scripts/validate-site-supabase-target.mjs": {
    "arquivos": 1,
@@ -926,6 +946,14 @@
    "arquivos": 1,
    "linhas": 106
   },
+  "shared/kitAi.ts": {
+   "arquivos": 1,
+   "linhas": 221
+  },
+  "shared/kitAiCatalog.ts": {
+   "arquivos": 1,
+   "linhas": 52
+  },
   "shared/knowledge.test.ts": {
    "arquivos": 1,
    "linhas": 52
@@ -956,7 +984,7 @@
   },
   "shared/productContentTypes.ts": {
    "arquivos": 1,
-   "linhas": 29
+   "linhas": 42
   },
   "shared/searchIntent.test.ts": {
    "arquivos": 1,
@@ -1012,27 +1040,27 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 264
+   "linhas": 268
   },
   "src/components": {
-   "arquivos": 159,
-   "linhas": 17019
+   "arquivos": 169,
+   "linhas": 17659
   },
   "src/context": {
    "arquivos": 13,
    "linhas": 1433
   },
   "src/lib": {
-   "arquivos": 309,
-   "linhas": 28600
+   "arquivos": 317,
+   "linhas": 28923
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 12
   },
   "src/pages": {
-   "arquivos": 73,
-   "linhas": 14080
+   "arquivos": 74,
+   "linhas": 14315
   },
   "src/repZ287.test.tsx": {
    "arquivos": 1,
@@ -1047,8 +1075,8 @@
    "linhas": 196
   },
   "tests/api": {
-   "arquivos": 58,
-   "linhas": 10330
+   "arquivos": 59,
+   "linhas": 10598
   },
   "tests/catalog-public-contract.node.mjs": {
    "arquivos": 1,
@@ -1060,7 +1088,11 @@
   },
   "tests/check-content-orphans.node.mjs": {
    "arquivos": 1,
-   "linhas": 147
+   "linhas": 151
+  },
+  "tests/check-content-pr-sla.node.mjs": {
+   "arquivos": 1,
+   "linhas": 26
   },
   "tests/check-performance-budget.node.mjs": {
    "arquivos": 1,
@@ -1094,6 +1126,10 @@
    "arquivos": 1,
    "linhas": 135
   },
+  "tests/google-rating.node.mjs": {
+   "arquivos": 1,
+   "linhas": 28
+  },
   "tests/graphify-tools.node.mjs": {
    "arquivos": 1,
    "linhas": 695
@@ -1117,6 +1153,10 @@
   "tests/orphan-refs.node.mjs": {
    "arquivos": 1,
    "linhas": 47
+  },
+  "tests/pairs-with-content.node.mjs": {
+   "arquivos": 1,
+   "linhas": 44
   },
   "tests/planos-indice.node.mjs": {
    "arquivos": 1,
@@ -1180,7 +1220,7 @@
   },
   "tests/ui": {
    "arquivos": 48,
-   "linhas": 2671
+   "linhas": 2708
   },
   "tests/validate-agent-instructions.node.mjs": {
    "arquivos": 1,
@@ -1216,7 +1256,7 @@
   },
   "tests/validate-product-content.node.mjs": {
    "arquivos": 1,
-   "linhas": 265
+   "linhas": 291
   },
   "tests/validate-site-supabase-target.node.mjs": {
    "arquivos": 1,
@@ -1294,11 +1334,11 @@
   },
   {
    "arquivo": "scripts/check-performance-budget.mjs",
-   "linhas": 851
+   "linhas": 891
   },
   {
    "arquivo": "src/pages/KitBuilderPage.tsx",
-   "linhas": 629
+   "linhas": 644
   },
   {
    "arquivo": "api/_lib/contracts.ts",
@@ -1307,6 +1347,10 @@
   {
    "arquivo": "src/components/QuoteDrawer.tsx",
    "linhas": 602
+  },
+  {
+   "arquivo": "scripts/validate-product-content.mjs",
+   "linhas": 600
   },
   {
    "arquivo": "src/pages/SwipePage.tsx",
@@ -1321,10 +1365,6 @@
    "linhas": 571
   },
   {
-   "arquivo": "scripts/validate-product-content.mjs",
-   "linhas": 552
-  },
-  {
    "arquivo": "src/lib/commercialBackofficeContract.ts",
    "linhas": 552
   },
@@ -1334,24 +1374,24 @@
   },
   {
    "arquivo": "src/lib/analytics.ts",
-   "linhas": 523
+   "linhas": 526
   },
   {
    "arquivo": "src/lib/catalog.ts",
    "linhas": 505
   },
   {
-   "arquivo": "scripts/check-catalog-public-contract.mjs",
-   "linhas": 472
+   "arquivo": "src/components/Layout.tsx",
+   "linhas": 474
   },
   {
-   "arquivo": "src/components/Layout.tsx",
-   "linhas": 460
+   "arquivo": "scripts/check-catalog-public-contract.mjs",
+   "linhas": 472
   }
  ],
  "qualidade": {
   "any": 4,
-  "console_log": 128,
+  "console_log": 135,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 3,
@@ -1380,7 +1420,12 @@
  "alertas": {
   "rotas_sem_arquivo": [],
   "componentes_ambiguos": [],
-  "menu_sem_destino": [],
+  "menu_sem_destino": [
+   "Apresentar -> apresentar",
+   "Encontrar -> encontrar",
+   "Falar com a gente -> falar",
+   "Montar -> montar"
+  ],
   "edges_orfas": [],
   "edges_chamadas_sem_pasta": [
    "widget-proxy"

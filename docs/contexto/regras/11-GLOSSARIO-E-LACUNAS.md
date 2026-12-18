@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `643d794cb9` · branch `main` · 2026-12-18 10:43 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3be7c9bbfc` · branch `main` · 2026-12-18 10:47 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -56,6 +56,9 @@
 | `IDEA_DEADLINE_BANDS` (TS) | { value: 'ate-15-dias', label: 'Até 15 dias' }, { value: 'ate-1-mes', label: 'Até 1 mês' }, { value: '1-a-3-meses', label: '1 a 3 meses' }, { value: 'acima-3-meses', label: 'Mais de 3 meses' }, { value: 'a-definir', label: 'Sem data definida' }, |  | `shared/ideaBands.ts` |
 | `IDEA_ORIGINS` (TS) | 'pagina', 'quiz', 'swipe', 'dica' |  | `shared/ideaBands.ts` |
 | `IdeaLandingId` (TS) | onboarding \| eventos \| clientes-vip \| sustentaveis |  | `shared/ideaLandingPages.ts` |
+| `KitAiMode` (TS) | kit \| identity |  | `shared/kitAi.ts` |
+| `KIT_IDENTITY_ICONS` (TS) | 'Gift', 'Package', 'Heart', 'Star', 'Sparkles', 'Coffee', 'Briefcase', 'Award', 'Leaf', 'Sun', 'Home', 'Users', 'Rocket', 'BookOpen', 'Smile', 'Zap', |  | `shared/kitAi.ts` |
+| `KIT_IDENTITY_COLORS` (TS) | 'amarelo', 'azul', 'verde', 'laranja', 'rosa', 'roxo', 'turquesa', 'grafite', |  | `shared/kitAi.ts` |
 | `KnowledgeKind` (TS) | tecnica \| material \| caixa \| prazo \| minimo |  | `shared/knowledge.ts` |
 | `EXPERIENCE_EXIT_VALUES` (TS) | 'catalogo', 'contato' |  | `shared/persuasionLimits.ts` |
 | `CampaignMoment` (TS) | onboarding \| evento \| relacionamento \| reconhecimento \| sazonal |  | `src/types.ts` |
@@ -116,7 +119,9 @@
 | `ExperimentCohort` (TS) | a \| b |  | `src/lib/experiments.ts` |
 | `FeatureFlag` (TS) | feedMobile \| quizV2 \| swipe \| ideasAi \| magazine \| brandStudio \| trendsFeed \| catalogoContinuo |  | `src/lib/featureFlags.ts` |
 | `KitBoxFit` (TS) | cabe \| apertado \| nao-cabe \| sem-medida |  | `src/lib/kitBuilder.ts` |
+| `AreaStatus` (TS) | marcada \| sem-area \| foto-trocada |  | `src/lib/logoArea.ts` |
 | `MAGAZINE_MODELS` (TS) | { id: 'editorial', label: 'Editorial', template: 0 }, { id: 'grade', label: 'Grade de catalogo', template: 1 }, { id: 'conjunto', label: 'Conjunto de presentes', template: 2 }, { id: 'corporativo', label: 'Corporativo', template: 3 }, |  | `src/lib/magazines.ts` |
+| `NavTask` (TS) | encontrar \| montar \| apresentar \| falar |  | `src/lib/navigation.ts` |
 | `ProductBadgeKind` (TS) | new \| usage \| kit \| personalizable |  | `src/lib/productBadges.ts` |
 | `PhotoMime` (TS) | image/png \| image/jpeg |  | `src/lib/productPackMedia.ts` |
 | `ShareFormat` (TS) | feed \| story |  | `src/lib/productShareCard.ts` |

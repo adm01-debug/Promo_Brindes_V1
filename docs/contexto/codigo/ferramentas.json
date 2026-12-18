@@ -3,10 +3,10 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (854)",
-   "Markdown (234)",
+   "TypeScript (880)",
+   "Markdown (236)",
    "SQL (179)",
-   "JavaScript (102)",
+   "JavaScript (108)",
    "JSON (83)",
    "CSS (37)",
    "YAML (26)",
@@ -59,7 +59,7 @@
    "automation:test": "node scripts/automation.mjs test",
    "automation:uninstall-hooks": "node scripts/automation.mjs uninstall-hooks",
    "build": "tsc -b && vite build && node scripts/stage-app-shell.mjs && node scripts/stage-content.mjs && node scripts/build-knowledge.mjs",
-   "check": "npm run lint && npm run typecheck && npm run test:coverage && npm run test:api && npm run agents:instructions:check && npm run test:node && npm run approvals:visual:check && npm run persuasion:check && npm run voz:check && npm run claims:check && npm run content:check && npm run contexto:test && npm run build && npm run check:performance-budget && npm run test:e2e",
+   "check": "npm run lint && npm run typecheck && npm run test:coverage && npm run test:api && npm run agents:instructions:check && npm run test:node && npm run approvals:visual:check && npm run persuasion:check && npm run voz:check && npm run claims:check && npm run content:check && npm run kit:check && npm run contexto:test && npm run build && npm run check:performance-budget && npm run test:e2e",
    "check:catalog-contract": "node scripts/check-catalog-public-contract.mjs",
    "check:performance-budget": "node scripts/check-performance-budget.mjs",
    "ci:docs": "node scripts/ci/render-workflow-docs.mjs",
@@ -69,6 +69,7 @@
    "content:check": "node scripts/validate-product-content.mjs --skip-network && node scripts/build-knowledge.mjs --check",
    "content:knowledge": "node scripts/build-knowledge.mjs",
    "content:orphans": "node scripts/check-content-orphans.mjs",
+   "conteudo:pendencias": "node scripts/check-content-pr-sla.mjs",
    "contexto:banco:test": "python3 scripts/supabase_snapshot/test_snapshot.py",
    "contexto:ia": "node scripts/ai-context/gerar.mjs --out docs/contexto/codigo",
    "contexto:ia:cenarios": "node scripts/ai-context/cenarios.mjs",
@@ -92,6 +93,7 @@
    "db:site:types": "SUPABASE_WORKDIR=site-supabase supabase gen types typescript --local --schema public,site_private > shared/site-database.types.ts",
    "dev": "vite",
    "env:example:check": "node scripts/validate-env-example.mjs",
+   "google:rating": "node scripts/google-rating.mjs",
    "graph:benchmark": "node scripts/graphify.mjs benchmark",
    "graph:build": "node scripts/graphify.mjs build",
    "graph:check": "node scripts/graphify.mjs check",
@@ -110,6 +112,7 @@
    "graph:update": "node scripts/graphify.mjs update",
    "inventario:banco": "node scripts/inventario/gerar-banco.mjs",
    "inventario:mudou": "node scripts/inventario/mudou-conteudo.mjs",
+   "kit:check": "node scripts/check-kit-ai-catalog.mjs",
    "ledger:check": "node scripts/validate-closure-ledger.mjs && node --test tests/closure-ledger.node.mjs",
    "lint": "eslint .",
    "maintenance:check": "sh scripts/maintenance/run.sh check --root . --ref origin/main",
@@ -963,7 +966,7 @@
   {
    "arquivo": "docs/AUTOMACAO_LOCAL.md",
    "titulo": "Automação local — Promo_Brindes_V1",
-   "linhas": 145
+   "linhas": 148
   },
   {
    "arquivo": "docs/CONTRATOS_API.md",
@@ -1083,7 +1086,7 @@
   {
    "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
    "titulo": "Índice de execução dos planos de 22/11/2026",
-   "linhas": 615
+   "linhas": 628
   },
   {
    "arquivo": "docs/LUKKA_BENCHMARK_PLANO_50_ETAPAS_20260909.md",
@@ -1273,7 +1276,7 @@
   {
    "arquivo": "docs/RUNBOOK_FEED_E_ESTUDIO.md",
    "titulo": "Runbook — feed, conteúdo e estúdio (Z-299)",
-   "linhas": 197
+   "linhas": 199
   },
   {
    "arquivo": "docs/RUNBOOK_INCIDENTES.md",
@@ -1353,7 +1356,7 @@
   },
   {
    "pasta": "docs/plano-z",
-   "arquivos_md": 10
+   "arquivos_md": 11
   },
   {
    "pasta": "docs/agentes",
@@ -1376,6 +1379,10 @@
    "arquivos_md": 3
   },
   {
+   "pasta": "docs/conteudo",
+   "arquivos_md": 2
+  },
+  {
    "pasta": "docs/inventario-afirmacoes",
    "arquivos_md": 2
   },
@@ -1393,10 +1400,6 @@
   },
   {
    "pasta": "docs/ci",
-   "arquivos_md": 1
-  },
-  {
-   "pasta": "docs/conteudo",
    "arquivos_md": 1
   },
   {
@@ -1423,6 +1426,8 @@
    "FATORX_API_KEY",
    "FATORX_API_KEY_PREVIEW",
    "FATORX_URL",
+   "GOOGLE_PLACES_API_KEY",
+   "GOOGLE_PLACE_ID",
    "LEAD_SCHEMA_STRICT",
    "OPERATIONS_ALERT_WEBHOOK_TOKEN",
    "OPERATIONS_ALERT_WEBHOOK_URL",
@@ -1559,9 +1564,9 @@
   "vercel": {
    "framework": null,
    "build": null,
-   "rewrites": 39,
+   "rewrites": 40,
    "redirects": 0,
-   "headers": 18,
+   "headers": 19,
    "ignore_command": null,
    "crons": [
     "0 3 * * * /api/retention",
@@ -1655,6 +1660,8 @@
    "CRON_SECRET",
    "FATORX_API_KEY",
    "FATORX_API_KEY_PREVIEW",
+   "GOOGLE_PLACES_API_KEY",
+   "GOOGLE_PLACE_ID",
    "OPERATIONS_ALERT_WEBHOOK_TOKEN",
    "OPERATIONS_ALERT_WEBHOOK_URL",
    "PRESENT_TOKEN_SECRET",
@@ -1696,6 +1703,7 @@
    "/",
    "/*",
    "/admin/contatos",
+   "/admin/marcar-area",
    "/admin/orcamentos",
    "/aprovar/:token",
    "/aprovar/:token/imprimir",

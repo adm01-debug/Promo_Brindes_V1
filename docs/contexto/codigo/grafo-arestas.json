@@ -56,6 +56,14 @@
    "shared/ideaBands.ts",
    "shared/knowledge.ts"
   ],
+  "api/_lib/kitCatalog.ts": [
+   "shared/catalogAccess.ts",
+   "shared/kitAi.ts",
+   "shared/kitAiCatalog.ts"
+  ],
+  "api/_lib/kitPrompt.ts": [
+   "shared/kitAi.ts"
+  ],
   "api/_lib/knowledgeIndex.ts": [
    "shared/knowledge.ts"
   ],
@@ -204,6 +212,17 @@
    "shared/ideaBands.ts",
    "shared/ideaResult.ts",
    "shared/knowledge.ts"
+  ],
+  "api/kit-ai.ts": [
+   "api/_lib/aiProvider.ts",
+   "api/_lib/apiError.ts",
+   "api/_lib/apiTypes.ts",
+   "api/_lib/kitCatalog.ts",
+   "api/_lib/kitPrompt.ts",
+   "api/_lib/observability.ts",
+   "api/_lib/rateLimit.ts",
+   "api/_lib/siteOrigin.ts",
+   "shared/kitAi.ts"
   ],
   "api/llms-full.ts": [
    "api/_lib/curatedPagePreviews.ts",
@@ -362,6 +381,9 @@
   "scripts/build-knowledge.mjs": [
    "shared/knowledge.ts"
   ],
+  "scripts/check-content-pr-sla.mjs": [
+   "shared/holidays.ts"
+  ],
   "scripts/generate-blurhashes.mjs": [
    "src/lib/blurhash.ts"
   ],
@@ -480,7 +502,8 @@
    "src/pages/SiteMapPage.tsx",
    "src/pages/StudioPage.tsx",
    "src/pages/SwipePage.tsx",
-   "src/pages/TrendsPage.tsx"
+   "src/pages/TrendsPage.tsx",
+   "src/pages/admin/AreaMarkerPage.tsx"
   ],
   "src/components/AppErrorBoundary.tsx": [
    "src/lib/clientObservability.ts"
@@ -901,10 +924,18 @@
    "src/lib/ideaLandings.ts",
    "src/lib/kitBuilder.ts",
    "src/lib/novelties.ts",
-   "src/lib/trends.ts"
+   "src/lib/trends.ts",
+   "src/types.ts"
   ],
   "src/components/ideas/IdeaCard.tsx": [
    "shared/ideaResult.ts"
+  ],
+  "src/components/kit/KitIdentity.tsx": [
+   "shared/kitAi.ts"
+  ],
+  "src/components/kit/KitPrompt.tsx": [
+   "shared/kitAi.ts",
+   "src/lib/analytics.ts"
   ],
   "src/components/kit/PresentQr.tsx": [
    "src/components/kit/present-qr.css"
@@ -945,10 +976,16 @@
    "src/lib/productPackDownload.ts",
    "src/types.ts"
   ],
+  "src/components/product/LeadTime.tsx": [
+   "src/lib/leadTime.ts"
+  ],
   "src/components/product/PairsWith.tsx": [
    "src/lib/catalog.ts",
    "src/lib/images.ts",
    "src/types.ts"
+  ],
+  "src/components/product/RealLife.tsx": [
+   "src/lib/realLife.ts"
   ],
   "src/components/product/SeeWithMyBrand.tsx": [
    "src/context/brandKit.ts",
@@ -974,6 +1011,9 @@
    "src/lib/productShareCard.ts",
    "src/lib/siteOrigin.ts",
    "src/types.ts"
+  ],
+  "src/components/product/Techniques.tsx": [
+   "src/lib/techniques.ts"
   ],
   "src/components/product/UsageQuickCheck.tsx": [
    "src/lib/usageQuickCheck.ts"
@@ -1299,6 +1339,9 @@
   "src/lib/kitImage.ts": [
    "src/types.ts"
   ],
+  "src/lib/leadTime.ts": [
+   "src/lib/quoteBriefing.ts"
+  ],
   "src/lib/localStateImport.ts": [
    "src/lib/campaignBrief.ts",
    "src/lib/localStore.ts",
@@ -1503,6 +1546,10 @@
   ],
   "src/lib/swipeStyle.ts": [
    "src/types.ts"
+  ],
+  "src/lib/techniques.ts": [
+   "shared/productContentTypes.ts",
+   "src/lib/productLimits.ts"
   ],
   "src/lib/trends.ts": [
    "src/lib/commemorativeDates.ts"
@@ -1823,6 +1870,8 @@
    "src/components/BackLink.tsx",
    "src/components/InternalBreadcrumbs.tsx",
    "src/components/Seo.tsx",
+   "src/components/kit/KitIdentity.tsx",
+   "src/components/kit/KitPrompt.tsx",
    "src/components/kit/PresentQr.tsx",
    "src/context/customerAuth.ts",
    "src/context/quoteCart.ts",
@@ -1906,9 +1955,12 @@
    "src/components/Seo.tsx",
    "src/components/media/ShortVideo.tsx",
    "src/components/product/DownloadPackButton.tsx",
+   "src/components/product/LeadTime.tsx",
    "src/components/product/PairsWith.tsx",
+   "src/components/product/RealLife.tsx",
    "src/components/product/SeeWithMyBrand.tsx",
    "src/components/product/ShareProductSheet.tsx",
+   "src/components/product/Techniques.tsx",
    "src/components/product/UsageQuickCheck.tsx",
    "src/components/social/SectorDemand.tsx",
    "src/context/quoteCart.ts",
@@ -1922,6 +1974,7 @@
    "src/lib/productContent.ts",
    "src/lib/productSeo.ts",
    "src/lib/sectorMemory.ts",
+   "src/lib/techniques.ts",
    "src/lib/usageIndex.ts",
    "src/lib/useNearViewport.ts",
    "src/types.ts"
@@ -2071,6 +2124,12 @@
    "src/lib/storageKeys.ts",
    "src/lib/trends.ts",
    "src/pages/trends.css"
+  ],
+  "src/pages/admin/AreaMarkerPage.tsx": [
+   "src/components/CustomerRoute.tsx",
+   "src/components/Seo.tsx",
+   "src/lib/catalog.ts",
+   "src/lib/logoArea.ts"
   ],
   "src/types.ts": [
    "shared/privacyNotice.ts"

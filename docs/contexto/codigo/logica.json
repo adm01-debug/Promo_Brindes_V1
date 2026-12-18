@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 243,
+ "total": 250,
  "por_camada": {
-  "api": 69,
+  "api": 72,
   "context": 4,
-  "lib": 167,
+  "lib": 171,
   "python": 3
  },
  "arquivos": [
@@ -39,7 +39,7 @@
    "zod_schemas": 1,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_modulos": [
     "api",
     "api/_lib"
@@ -69,7 +69,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 10,
+   "usado_por": 11,
    "usado_por_modulos": [
     "api",
     "api/_lib"
@@ -94,12 +94,12 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 19,
+   "usado_por": 20,
    "usado_por_modulos": [
     "api",
     "api/_lib"
    ],
-   "coberto_por_testes": 5,
+   "coberto_por_testes": 6,
    "orfao": false
   },
   {
@@ -527,6 +527,57 @@
    "orfao": false
   },
   {
+   "arquivo": "api/_lib/kitCatalog.ts",
+   "camada": "api",
+   "exports": [
+    "KitCategoryRow",
+    "categoryNamesFromRows",
+    "kitBoxesForPrompt",
+    "kitTemplatesForPrompt",
+    "loadKitCategoryNames"
+   ],
+   "export_default": null,
+   "linhas": 80,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "api"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "api/_lib/kitPrompt.ts",
+   "camada": "api",
+   "exports": [
+    "buildKitIdentityMessage",
+    "buildKitMessage"
+   ],
+   "export_default": null,
+   "linhas": 71,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "api"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
    "arquivo": "api/_lib/knowledgeIndex.ts",
    "camada": "api",
    "exports": [
@@ -667,7 +718,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 24,
+   "usado_por": 25,
    "usado_por_modulos": [
     "api",
     "api/_lib"
@@ -831,7 +882,7 @@
     "validProductIdentifier"
    ],
    "export_default": null,
-   "linhas": 210,
+   "linhas": 229,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -875,7 +926,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_modulos": [
     "api"
    ],
@@ -1164,7 +1215,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 12,
+   "usado_por": 13,
    "usado_por_modulos": [
     "api",
     "api/_lib"
@@ -1533,6 +1584,38 @@
    "usado_por": 0,
    "usado_por_modulos": [],
    "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "api/kit-ai.ts",
+   "camada": "api",
+   "exports": [
+    "KIT_AI_DAILY_LIMIT",
+    "KIT_AI_GLOBAL_DAILY_LIMIT",
+    "KitAiDeps",
+    "KitAiRequest",
+    "KitAiResponseBody",
+    "createKitAiHandler",
+    "kitAiRequestSchema"
+   ],
+   "export_default": "createKitAiHandler",
+   "linhas": 194,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "SITE_REQUEST_HASH_SALT"
+   ],
+   "externos": [
+    "node:crypto",
+    "zod"
+   ],
+   "zod_schemas": 3,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -1914,7 +1997,7 @@
     "handler"
    ],
    "export_default": "handler",
-   "linhas": 413,
+   "linhas": 414,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2374,7 +2457,7 @@
     "trackNavigationUsed"
    ],
    "export_default": null,
-   "linhas": 523,
+   "linhas": 526,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2385,13 +2468,14 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 60,
+   "usado_por": 61,
    "usado_por_modulos": [
     "components",
     "components/account",
     "components/approval",
     "components/brand",
     "components/feed",
+    "components/kit",
     "components/media",
     "components/product",
     "components/quiz",
@@ -2400,7 +2484,7 @@
     "lib/mockup",
     "pages"
    ],
-   "coberto_por_testes": 24,
+   "coberto_por_testes": 25,
    "orfao": false
   },
   {
@@ -2969,13 +3053,14 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 23,
+   "usado_por": 24,
    "usado_por_modulos": [
     "components/account",
     "components/product",
     "context",
     "lib",
-    "pages"
+    "pages",
+    "pages/admin"
    ],
    "coberto_por_testes": 12,
    "orfao": false
@@ -4768,6 +4853,32 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/leadTime.ts",
+   "camada": "lib",
+   "exports": [
+    "LEAD_TIME_IMPOSSIBLE",
+    "LEAD_TIME_SOURCE",
+    "LeadTimePromise",
+    "leadTimePromise"
+   ],
+   "export_default": null,
+   "linhas": 34,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/product"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/localStateImport.ts",
    "camada": "lib",
    "exports": [
@@ -4822,6 +4933,31 @@
     "lib"
    ],
    "coberto_por_testes": 11,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/logoArea.ts",
+   "camada": "lib",
+   "exports": [
+    "AreaStatus",
+    "areaStatus",
+    "photoHash"
+   ],
+   "export_default": null,
+   "linhas": 31,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "pages/admin"
+   ],
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -5227,16 +5363,20 @@
    "camada": "lib",
    "exports": [
     "CUSTOMER_AREA_LABEL",
+    "NAV_TASKS",
     "NavSection",
+    "NavTask",
     "QUOTE_PAGE_LABEL",
     "isCurrentNavPath",
     "navItems",
     "navLabelFor",
     "navSectionForPath",
-    "navSections"
+    "navSections",
+    "navSectionsForTask",
+    "navTaskByPath"
    ],
    "export_default": null,
-   "linhas": 82,
+   "linhas": 125,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -5530,10 +5670,11 @@
    "camada": "lib",
    "exports": [
     "ProductLimit",
-    "productLimits"
+    "productLimits",
+    "techniqueLabel"
    ],
    "export_default": null,
-   "linhas": 75,
+   "linhas": 80,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -5542,9 +5683,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_modulos": [
-    "components"
+    "components",
+    "lib"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -5799,7 +5941,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 6,
+   "usado_por": 7,
    "usado_por_modulos": [
     "lib",
     "pages"
@@ -6063,6 +6205,31 @@
    "usado_por": 1,
    "usado_por_modulos": [
     "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/realLife.ts",
+   "camada": "lib",
+   "exports": [
+    "RealLifePhoto",
+    "legendaAnonima",
+    "realLifePhotos"
+   ],
+   "export_default": null,
+   "linhas": 31,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/product"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -6887,6 +7054,32 @@
    "papeis": [],
    "usado_por": 1,
    "usado_por_modulos": [
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/techniques.ts",
+   "camada": "lib",
+   "exports": [
+    "ProductTechnique",
+    "TechniqueCard",
+    "techniqueCards"
+   ],
+   "export_default": null,
+   "linhas": 41,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/product",
     "pages"
    ],
    "coberto_por_testes": 1,
