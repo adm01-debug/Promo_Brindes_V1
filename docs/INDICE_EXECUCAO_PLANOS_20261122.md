@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-18 04:27 UTC · HEAD em `b088837c` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-18 04:46 UTC · HEAD em `63acd347` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -14,8 +14,8 @@ anexos 11 e 12 da auditoria de 20/11 congelaram um placar de 29/11.
 |---|---:|---:|---:|
 | Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 190 | 0 |
 | Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 200 | 0 |
-| Plano Z — `docs/plano-z/` | 300 | 180 | 120 |
-| **Total** | **690** | **570** | **120** |
+| Plano Z — `docs/plano-z/` | 300 | 181 | 119 |
+| **Total** | **690** | **571** | **119** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -469,7 +469,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-062` | Chips de filtro no topo do catálogo mobile | `e2e/catalog-continuo.spec.ts:131`<br>`src/components/feed/FilterChips.test.tsx:5`<br>`src/components/feed/FilterChips.tsx:18` |
 | `Z-063` | Busca por intenção no mobile (fase 1: sugestões locais) | `scripts/check-performance-budget.mjs:659`<br>`scripts/check-performance-budget.mjs:830`<br>`src/components/SearchAutocomplete.tsx:19` |
 | `Z-064` | Estado vazio inteligente | `scripts/check-performance-budget.mjs:660`<br>`scripts/check-performance-budget.mjs:830`<br>`src/components/CatalogFeedback.test.tsx:54` |
-| `Z-065` | Fim do feed com saída | `src/components/feed/feedItems.ts:131`<br>`src/components/feed/useFeedSource.test.tsx:116`<br>`src/components/feed/useFeedSource.ts:140` |
+| `Z-065` | Fim do feed com saída | `src/components/feed/feedItems.ts:131`<br>`src/components/feed/useFeedSource.test.tsx:124`<br>`src/components/feed/useFeedSource.ts:151` |
 | `Z-066` | Os 40 curados primeiro | `scripts/check-content-orphans.mjs:13`<br>`scripts/check-performance-budget.mjs:18`<br>`scripts/check-performance-budget.mjs:22` |
 | `Z-067` | Componente de vídeo curto | `scripts/check-performance-budget.mjs:631`<br>`scripts/check-performance-budget.mjs:812`<br>`src/components/feed/renderers/BehindTheScenesFeedItem.tsx:5` |
 | `Z-068` | Proxy de mídia e cache | `src/components/media/BlurImage.tsx:16` |
@@ -533,6 +533,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-177` | Kit por uma frase: função `api/kit-ai.ts` | `api/_lib/kitCatalog.ts:2`<br>`api/_lib/kitPrompt.ts:2`<br>`api/_lib/kitPrompt.ts:6` |
 | `Z-178` | Identidade do kit (nome, cor, ícone) | `api/_lib/kitPrompt.ts:2`<br>`api/kit-ai.ts:2`<br>`api/kit-ai.ts:13` |
 | `Z-179` | Tela "monte seu kit em uma frase" | `scripts/check-performance-budget.mjs:195`<br>`scripts/check-performance-budget.mjs:259`<br>`src/components/kit/KitPrompt.test.tsx:2` |
+| `Z-180` | Kit no feed e no quiz | `src/components/feed/useFeedSource.test.tsx:138`<br>`src/components/feed/useFeedSource.test.tsx:140`<br>`src/components/feed/useFeedSource.test.tsx:152` |
 | `Z-181` | Eventos do kit | `src/components/QuoteDrawer.tsx:287`<br>`src/components/kit/BoxOpening.tsx:11`<br>`src/components/kit/KitPrompt.test.tsx:50` |
 | `Z-182` | e2e do kit | `e2e/kit.mobile.spec.ts:4`<br>`e2e/kit.mobile.spec.ts:46`<br>`e2e/kit.mobile.spec.ts:65` |
 | `Z-183` | Verificador cobre o kit | `tests/validate-persuasion-limits.node.mjs:188` |
@@ -611,6 +612,6 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-289` | "Empresas do seu setor pedem…" | `api/_lib/siteDatabase.ts:262`<br>`api/sector-demand.ts:2`<br>`site-supabase/supabase/migrations/20261217120000_add_v_site_demand_by_sector.sql:44` |
 | `Z-290` | Página do presente (QR no kit) | `api/_lib/presentTokenSecret.ts:4`<br>`api/present-page.ts:9`<br>`api/shared-selections.ts:85` |
 | `Z-291` | Busca semântica e por foto (fase 3) | `api/_lib/aiProvider.ts:32`<br>`api/_lib/aiProvider.ts:39`<br>`api/_lib/fatorxAgents.ts:4` |
-| `Z-292` | Ligar `VITE_TRENDS_FEED` e relatório do bloco K | `src/components/feed/useFeedSource.test.tsx:93`<br>`src/components/feed/useFeedSource.test.tsx:94`<br>`src/lib/shareLanding.test.ts:27` |
+| `Z-292` | Ligar `VITE_TRENDS_FEED` e relatório do bloco K | `src/components/feed/useFeedSource.test.tsx:101`<br>`src/components/feed/useFeedSource.test.tsx:102`<br>`src/lib/shareLanding.test.ts:27` |
 | `Z-295` | Auditoria de acessibilidade completa | `e2e/rotas-novas-a11y.spec.ts:6`<br>`e2e/rotas-novas-a11y.spec.ts:21` |
 | `Z-299` | Documentação para quem opera | `scripts/check-performance-budget.mjs:259`<br>`src/lib/usageIndex.ts:15` |
