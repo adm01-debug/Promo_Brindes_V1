@@ -100,7 +100,7 @@ export function QuoteCartProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     try {
-      if (state.items.length || state.campaign || state.selectionTitle) window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (state.items.length || state.campaign || state.selectionTitle || state.selectionIdea) window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       else window.localStorage.removeItem(STORAGE_KEY);
     } catch {
       // Private browsing or a full storage quota must not block the quote journey.
@@ -119,10 +119,11 @@ export function QuoteCartProvider({ children }: { children: ReactNode }) {
         const value = JSON.parse(event.newValue) as unknown;
         if (Array.isArray(value)) dispatch({ type: 'replace', items: normalizeQuoteItems(value) });
         else if (value && typeof value === 'object') {
-          const stored = value as { items?: unknown; campaign?: unknown; selectionTitle?: unknown };
+          const stored = value as { items?: unknown; campaign?: unknown; selectionTitle?: unknown; selectionIdea?: unknown };
           dispatch({ type: 'replace', items: normalizeQuoteItems(stored.items) });
           dispatch({ type: 'campaign', campaign: normalizeCampaignBrief(stored.campaign) });
           dispatch({ type: 'selection-title', title: typeof stored.selectionTitle === 'string' ? stored.selectionTitle : undefined });
+          dispatch({ type: 'selection-idea', idea: typeof stored.selectionIdea === 'string' ? stored.selectionIdea : undefined });
         }
       } catch {
         // Ignore malformed data from another tab.
@@ -185,6 +186,7 @@ export function QuoteCartProvider({ children }: { children: ReactNode }) {
       items: state.items,
       campaign: state.campaign,
       selectionTitle: state.selectionTitle,
+      selectionIdea: state.selectionIdea,
       itemCount: state.items.length,
       drawerOpen,
       selectionLimitReached,
@@ -208,6 +210,7 @@ export function QuoteCartProvider({ children }: { children: ReactNode }) {
       restoreSavedSelection: (items, campaign, title) => dispatch({ type: 'restore-saved-selection', items, campaign, title }),
       setCampaign: (campaign) => dispatch({ type: 'campaign', campaign: normalizeCampaignBrief(campaign) }),
       setSelectionTitle: (title) => dispatch({ type: 'selection-title', title }),
+      setSelectionIdea: (idea) => dispatch({ type: 'selection-idea', idea }),
       clear: () => {
         if (state.items.length) {
           trackFunnelEvent('selection_item_removed', { item_count: 0, via: 'clear' });

@@ -6,6 +6,8 @@ export interface QuoteCartValue {
   items: QuoteItem[];
   campaign?: CampaignBrief;
   selectionTitle?: string;
+  /** Z-207: a ideia da campanha em uma frase (ate 140), guardada na selecao. */
+  selectionIdea?: string;
   itemCount: number;
   drawerOpen: boolean;
   selectionLimitReached: boolean;
@@ -31,6 +33,7 @@ export interface QuoteCartValue {
   restoreSavedSelection: (items: QuoteItem[], campaign?: CampaignBrief, title?: string) => void;
   setCampaign: (campaign?: CampaignBrief) => void;
   setSelectionTitle: (title?: string) => void;
+  setSelectionIdea: (idea?: string) => void;
   clear: () => void;
   reset: () => void;
   canUndoClear: boolean;
