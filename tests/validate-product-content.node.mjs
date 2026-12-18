@@ -8,6 +8,7 @@ import {
   checkMediaAndOrigin,
   checkSustainabilityClaim,
   checkPairsWith,
+  checkLogoArea,
   checkViewPresence,
   listProductFiles,
   validateAll,
@@ -261,4 +262,16 @@ test('Z-160/E06: conferencia na view publica trata o SKU do bloco como referenci
   } finally {
     process.env = previous;
   }
+});
+
+test('area do logo (Z-162/E10)', () => {
+  assert.deepEqual(checkLogoArea({ sku: '03006' }), { errors: [], warnings: [] });
+  const ok = checkLogoArea({ sku: '03006', areaLogo: { x: 30, y: 33, w: 40, h: 20, fotoHash: 'abc12345' } });
+  assert.deepEqual(ok, { errors: [], warnings: [] });
+  const fora = checkLogoArea({ sku: '03006', areaLogo: { x: 80, y: 90, w: 30, h: 20 } });
+  assert.equal(fora.errors.length, 1);
+  assert.match(fora.errors[0], /passa da borda/);
+  const curva = checkLogoArea({ sku: '03006', areaLogo: { x: 10, y: 10, w: 20, h: 20, superficie: 'curva' } });
+  assert.deepEqual(curva.errors, []);
+  assert.match(curva.warnings[0], /curva/);
 });
