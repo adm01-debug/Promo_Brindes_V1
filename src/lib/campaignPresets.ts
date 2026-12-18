@@ -1,12 +1,13 @@
-import type { CampaignBrief, CampaignAudience, CampaignMoment, CampaignMood, CampaignScale, Category } from '../types';
+import type { CampaignBrief, CampaignAudience, CampaignMoment, CampaignMood, CampaignQuantity, CampaignScale, Category } from '../types';
 import { normalizeSearchText } from './search';
 
-export type { CampaignAudience, CampaignMoment, CampaignMood, CampaignScale } from '../types';
+export type { CampaignAudience, CampaignMoment, CampaignMood, CampaignQuantity, CampaignScale } from '../types';
 
 export interface CampaignSelection {
   moment?: CampaignMoment;
   audience?: CampaignAudience;
   scale?: CampaignScale;
+  quantity?: CampaignQuantity;
   mood?: CampaignMood;
 }
 
@@ -49,6 +50,17 @@ export const CAMPAIGN_SCALES: CampaignOption<CampaignScale>[] = [
   { value: '51-200', label: '51–200', description: 'Times, encontros e ações direcionadas.' },
   { value: '201-500', label: '201–500', description: 'Campanhas de médio alcance.' },
   { value: '500-mais', label: '500+', description: 'Escala para grandes ativações.' },
+];
+
+/**
+ * Z-087: quinta pergunta do localizador — faixa de peças da ação. A escala
+ * continua sendo quantas pessoas recebem; a quantidade é quanto se produz.
+ */
+export const CAMPAIGN_QUANTITIES: CampaignOption<CampaignQuantity>[] = [
+  { value: 'ate-50', label: 'Até 50', description: 'Uma lembrança para poucos, com capricho no detalhe.' },
+  { value: '50-200', label: '50–200', description: 'O tamanho de um time ou de uma turma.' },
+  { value: '200-1000', label: '200–1.000', description: 'Ações de médio alcance e eventos.' },
+  { value: '1000-mais', label: 'Mais de 1.000', description: 'Grandes ativações e campanhas de escala.' },
 ];
 
 export const CAMPAIGN_MOODS: CampaignOption<CampaignMood>[] = [
