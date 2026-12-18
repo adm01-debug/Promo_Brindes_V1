@@ -259,9 +259,9 @@ Toca: `BackofficePage.tsx`, `commercialBackofficeContract.ts` · Depende: D4 · 
 
 ### Z-223 · Roteiro do vendedor para briefing com contexto
 Toca: `docs/atendimento/ROTEIRO_BRIEFING_COM_CONTEXTO.md` · Depende: Z-219 · Gate: T
-- [ ] Como responder sem perguntar de novo o que o quiz já disse; o que confirmar; tom alinhado ao guia de voz
-- [ ] Cinco frases-modelo de resposta no guia de voz (H17)
-- [ ] Glossário de 1 linha para cada mecânica de experiência (unboxing, QR, votação, missão, foto) e para "veio de: quiz | swipe | ideia IA | feed | revista" (S14, W10)
+- [x] Como responder sem perguntar de novo o que o quiz já disse; o que confirmar; tom alinhado ao guia de voz
+- [x] Cinco frases-modelo de resposta no guia de voz (H17)
+- [x] Glossário de 1 linha para cada mecânica de experiência (unboxing, QR, votação, missão, foto) e para "veio de: quiz | swipe | ideia IA | feed | revista" (S14, W10)
 
 ### Z-224 · Campos novos no briefing e no Promo Champions
 Toca: `api/quote-requests.ts`, `api/_lib/contracts.ts`, `quoteBriefing.ts` · Depende: Z-091 · Gate: C (ou B se precisar de coluna)

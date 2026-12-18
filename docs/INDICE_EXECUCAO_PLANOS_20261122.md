@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-18 18:25 UTC · HEAD em `bb9b1ff4` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-18 19:11 UTC · HEAD em `912f4c5f` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -14,8 +14,8 @@ anexos 11 e 12 da auditoria de 20/11 congelaram um placar de 29/11.
 |---|---:|---:|---:|
 | Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 190 | 0 |
 | Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 200 | 0 |
-| Plano Z — `docs/plano-z/` | 300 | 198 | 102 |
-| **Total** | **690** | **588** | **102** |
+| Plano Z — `docs/plano-z/` | 300 | 199 | 101 |
+| **Total** | **690** | **589** | **101** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -455,7 +455,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-028` | Orçamento de performance por rota nova | `scripts/check-performance-budget.mjs:365` |
 | `Z-029` | Padrão de função Vercel com `zod` e limite de uso | `api/_lib/aiProvider.ts:2`<br>`api/_lib/rateLimit.ts:2`<br>`api/_lib/validatedHandler.ts:2` |
 | `Z-032` | Teste de voz com os 5 analistas | `src/lib/campaignResult.ts:13`<br>`src/lib/swipeStyle.ts:20` |
-| `Z-051` | Casca `FeedShell` | `api/site-page.ts:87`<br>`e2e/feed-shell.mobile.spec.ts:4`<br>`e2e/viewports.spec.ts:19` |
+| `Z-051` | Casca `FeedShell` | `api/site-page.ts:87`<br>`docs/atendimento/ROTEIRO_BRIEFING_COM_CONTEXTO.md:123`<br>`e2e/feed-shell.mobile.spec.ts:4` |
 | `Z-052` | Tipos de item do feed e registro de renderizadores | `e2e/feed-a11y.mobile.spec.ts:22`<br>`e2e/feed-to-briefing.mobile.spec.ts:38`<br>`scripts/check-performance-budget.mjs:693` |
 | `Z-053` | Barra inferior fixa | `src/components/feed/FeedBar.test.tsx:14`<br>`src/components/feed/FeedBar.tsx:10` |
 | `Z-054` | Barra lateral do item (salvar, compartilhar, abrir) | `e2e/feed-shell.mobile.spec.ts:4`<br>`scripts/check-performance-budget.mjs:525`<br>`scripts/check-performance-budget.mjs:698` |
@@ -470,7 +470,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-063` | Busca por intenção no mobile (fase 1: sugestões locais) | `scripts/check-performance-budget.mjs:703`<br>`scripts/check-performance-budget.mjs:874`<br>`src/components/SearchAutocomplete.tsx:19` |
 | `Z-064` | Estado vazio inteligente | `scripts/check-performance-budget.mjs:704`<br>`scripts/check-performance-budget.mjs:874`<br>`src/components/CatalogFeedback.test.tsx:54` |
 | `Z-065` | Fim do feed com saída | `src/components/feed/feedItems.ts:133`<br>`src/components/feed/useFeedSource.test.tsx:124`<br>`src/components/feed/useFeedSource.ts:155` |
-| `Z-066` | Os 40 curados primeiro | `scripts/check-content-orphans.mjs:13`<br>`scripts/check-performance-budget.mjs:18`<br>`scripts/check-performance-budget.mjs:22` |
+| `Z-066` | Os 40 curados primeiro | `docs/atendimento/ROTEIRO_BRIEFING_COM_CONTEXTO.md:123`<br>`scripts/check-content-orphans.mjs:13`<br>`scripts/check-performance-budget.mjs:18` |
 | `Z-067` | Componente de vídeo curto | `scripts/check-performance-budget.mjs:675`<br>`scripts/check-performance-budget.mjs:856`<br>`src/components/feed/renderers/BehindTheScenesFeedItem.tsx:5` |
 | `Z-068` | Proxy de mídia e cache | `src/components/media/BlurImage.tsx:16` |
 | `Z-069` | Blurhash nas fotos do feed | `scripts/check-performance-budget.mjs:530`<br>`scripts/check-performance-budget.mjs:878`<br>`scripts/generate-blurhashes.mjs:2` |
@@ -490,7 +490,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-088` | Sétima pergunta: prazo pretendido | `e2e/quiz.mobile.spec.ts:18`<br>`src/pages/QuizPage.test.tsx:45`<br>`src/pages/QuizPage.tsx:66` |
 | `Z-089` | `QuizPage` mobile, uma pergunta por tela | `scripts/check-performance-budget.mjs:84`<br>`shared/pageMeta.ts:44`<br>`src/lib/storageKeys.ts:53` |
 | `Z-090` | Resultado do quiz: a cara da campanha | `scripts/check-performance-budget.mjs:84`<br>`shared/campaignToken.ts:19`<br>`shared/pageMeta.ts:44` |
-| `Z-091` | Resultado segue para catálogo, kit e briefing (sem repetir) | `e2e/quiz.desktop.spec.ts:4`<br>`e2e/quiz.desktop.spec.ts:8`<br>`e2e/quiz.mobile.spec.ts:4` |
+| `Z-091` | Resultado segue para catálogo, kit e briefing (sem repetir) | `docs/atendimento/ROTEIRO_BRIEFING_COM_CONTEXTO.md:120`<br>`e2e/quiz.desktop.spec.ts:4`<br>`e2e/quiz.desktop.spec.ts:8` |
 | `Z-092` | Capa social do resultado da campanha | `api/_lib/campaignShareSecret.ts:2`<br>`api/campaign-token.ts:12`<br>`api/site-page.ts:49` |
 | `Z-093` | Página pública do resultado (`/campanha/:token`) | `api/_lib/campaignShareSecret.ts:2`<br>`api/campaign-token.ts:8`<br>`api/site-page.ts:188` |
 | `Z-094` | Compartilhar no WhatsApp e no time | `e2e/quiz.mobile.spec.ts:77`<br>`e2e/quiz.mobile.spec.ts:89`<br>`e2e/swipe.mobile.spec.ts:5` |
@@ -508,7 +508,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-111` | Gesto de arrastar reutilizável | `scripts/check-performance-budget.mjs:91`<br>`scripts/check-performance-budget.mjs:110`<br>`scripts/check-performance-budget.mjs:345` |
 | `Z-112` | `SwipePage` (`/escolher`) | `src/lib/swipeDeck.test.ts:38`<br>`src/lib/swipeDeck.ts:2` |
 | `Z-113` | Carta do swipe | `src/components/swipe/SwipeCard.tsx:10`<br>`src/components/swipe/SwipeCard.tsx:24`<br>`src/lib/swipeDeck.test.ts:62` |
-| `Z-115` | Revelação de estilo após 8 cartas | `shared/campaignToken.ts:19`<br>`src/lib/swipeStyle.test.ts:45`<br>`src/lib/swipeStyle.ts:2` |
+| `Z-115` | Revelação de estilo após 8 cartas | `docs/atendimento/ROTEIRO_BRIEFING_COM_CONTEXTO.md:121`<br>`shared/campaignToken.ts:19`<br>`src/lib/swipeStyle.test.ts:45` |
 | `Z-118` | Eventos do swipe | `src/lib/analytics.test.ts:257`<br>`src/lib/analytics.ts:51`<br>`src/pages/SwipePage.tsx:195` |
 | `Z-119` | Acessibilidade e movimento reduzido no swipe | `e2e/swipe-a11y.mobile.spec.ts:5`<br>`src/components/swipe/SwipeCard.tsx:19`<br>`src/pages/SwipePage.tsx:288` |
 | `Z-120` | e2e do swipe | `e2e/swipe.mobile.spec.ts:4` |
@@ -517,7 +517,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-123` | Índice de uso na página de produto | `scripts/check-performance-budget.mjs:104`<br>`src/pages/ProductPage.tsx:137`<br>`src/pages/ProductPage.tsx:151` |
 | `Z-124` | Índice de uso no card e na carta | `src/components/ProductCard.tsx:31`<br>`src/components/ProductCard.tsx:74`<br>`src/lib/productBadges.test.ts:24` |
 | `Z-125` | Pergunta rápida "onde ele vai viver?" (opcional, 20 s) | `src/components/product/UsageQuickCheck.tsx:10`<br>`src/lib/usageQuickCheck.ts:2` |
-| `Z-127` | Duelo de brindes: lógica | `e2e/smoke.spec.ts:1576`<br>`scripts/check-performance-budget.mjs:671`<br>`scripts/check-performance-budget.mjs:675` |
+| `Z-127` | Duelo de brindes: lógica | `docs/atendimento/ROTEIRO_BRIEFING_COM_CONTEXTO.md:109`<br>`e2e/smoke.spec.ts:1576`<br>`scripts/check-performance-budget.mjs:671` |
 | `Z-128` | Duelo: tela mobile | `api/site-page.ts:84`<br>`e2e/duel.mobile.spec.ts:43`<br>`shared/pageMeta.ts:70` |
 | `Z-129` | Duelo: entrada pela comparação atual | `e2e/duel.mobile.spec.ts:43`<br>`src/components/CatalogComparisonTray.duel.test.tsx:38`<br>`src/components/CatalogComparisonTray.duel.test.tsx:44` |
 | `Z-130` | Duelo: eventos e e2e | `e2e/duel.mobile.spec.ts:4`<br>`e2e/duel.mobile.spec.ts:43`<br>`src/lib/analytics.ts:175` |
@@ -573,10 +573,11 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-212` | OG da página de aprovação | `api/site-page.ts:250`<br>`scripts/generate-social-cards.mjs:48`<br>`shared/socialImages.ts:59` |
 | `Z-213` | "Aprovo" v1: sem persistência (respeita D17) | `src/components/approval/ApproveActions.test.tsx:38`<br>`src/components/approval/ApproveActions.tsx:2`<br>`src/lib/approvalMark.test.ts:9` |
 | `Z-214` | "Pedir orçamento oficial" para quem recebe o link | `scripts/check-performance-budget.mjs:185`<br>`scripts/check-performance-budget.mjs:227`<br>`scripts/validate-voice.mjs:8` |
-| `Z-219` | Conversa com contexto: mensagem pré-preenchida (CA088) | `e2e/contact-context.mobile.spec.ts:6`<br>`scripts/check-performance-budget.mjs:140`<br>`scripts/check-performance-budget.mjs:148` |
+| `Z-219` | Conversa com contexto: mensagem pré-preenchida (CA088) | `docs/atendimento/ROTEIRO_BRIEFING_COM_CONTEXTO.md:3`<br>`e2e/contact-context.mobile.spec.ts:6`<br>`scripts/check-performance-budget.mjs:140` |
 | `Z-220` | Quem atende: rosto, nome, horário, prazo de resposta | `scripts/check-performance-budget.mjs:164`<br>`scripts/check-performance-budget.mjs:240`<br>`scripts/google-rating.mjs:3` |
 | `Z-222` | SLA visível no back-office | `scripts/check-performance-budget.mjs:671`<br>`scripts/check-performance-budget.mjs:675`<br>`scripts/check-performance-budget.mjs:856` |
-| `Z-224` | Campos novos no briefing e no Promo Champions | `scripts/check-performance-budget.mjs:293`<br>`scripts/check-performance-budget.mjs:334`<br>`src/App.tsx:183` |
+| `Z-223` | Roteiro do vendedor para briefing com contexto | `docs/atendimento/ROTEIRO_BRIEFING_COM_CONTEXTO.md:1`<br>`docs/atendimento/ROTEIRO_BRIEFING_COM_CONTEXTO.md:3`<br>`docs/atendimento/ROTEIRO_BRIEFING_COM_CONTEXTO.md:88` |
+| `Z-224` | Campos novos no briefing e no Promo Champions | `docs/atendimento/ROTEIRO_BRIEFING_COM_CONTEXTO.md:4`<br>`scripts/check-performance-budget.mjs:293`<br>`scripts/check-performance-budget.mjs:334` |
 | `Z-225` | Calendário de momentos da relação (CA030) | `site-supabase/supabase/migrations/20261216170000_add_customer_moment_rpcs.sql:1`<br>`site-supabase/supabase/migrations/20261216170000_add_customer_moment_rpcs.sql:37`<br>`site-supabase/supabase/migrations/20261216170000_add_customer_moment_rpcs.sql:70` |
 | `Z-226` | Lembrete por `.ics` e por WhatsApp | `scripts/check-performance-budget.mjs:242`<br>`src/lib/commemorativeDates.test.ts:66`<br>`src/lib/commemorativeDates.test.ts:148` |
 | `Z-227` | Datas comemorativas: mesma fonte do V4 | `content/datas/README.md:1`<br>`scripts/check-performance-budget.mjs:675`<br>`scripts/check-performance-budget.mjs:856` |
@@ -588,12 +589,12 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-236` | Login progressivo: pedir conta só no primeiro "guardar" | `e2e/brand-studio.mobile.spec.ts:13`<br>`src/lib/brandKit.ts:90` |
 | `Z-238` | Importar o estado local para a conta | `e2e/brand-studio.mobile.spec.ts:13`<br>`e2e/brand-studio.mobile.spec.ts:42`<br>`src/App.tsx:197` |
 | `Z-239` | DDL lote ZD-07: tabelas do estúdio | `api/_lib/rateLimit.ts:5`<br>`api/_lib/rateLimit.ts:5`<br>`api/cnpj.ts:7` |
-| `Z-240` | Upload do logo com consentimento | `scripts/check-performance-budget.mjs:17`<br>`site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql:23`<br>`site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql:184` |
+| `Z-240` | Upload do logo com consentimento | `docs/atendimento/ROTEIRO_BRIEFING_COM_CONTEXTO.md:111`<br>`scripts/check-performance-budget.mjs:17`<br>`site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql:23` |
 | `Z-241` | Fundo branco → transparente | `scripts/check-performance-budget.mjs:17`<br>`site-supabase/supabase/migrations/20261214033000_add_brand_kit_account_rpcs.sql:1`<br>`src/components/brand/LogoUpload.tsx:41` |
 | `Z-242` | Cores do logo sem IA | `scripts/check-performance-budget.mjs:17`<br>`site-supabase/supabase/migrations/20261214033000_add_brand_kit_account_rpcs.sql:1`<br>`src/components/brand/LogoUpload.tsx:42` |
 | `Z-243` | Kit de marca aplicado em tudo | `api/_lib/schemas/pages.ts:44`<br>`api/_lib/sharedSelections.ts:29`<br>`api/_lib/sharedSelections.ts:45` |
 | `Z-244` | "Ver com minha marca": motor de composição | `e2e/account-a11y.spec.ts:50`<br>`scripts/validate-product-content.mjs:259`<br>`site-supabase/supabase/migrations/20261216160000_add_customer_mockup_rpcs.sql:5` |
-| `Z-245` | "Ver com minha marca" na página de produto | `scripts/check-performance-budget.mjs:166`<br>`site-supabase/supabase/migrations/20261216160000_add_customer_mockup_rpcs.sql:5`<br>`src/components/product/SeeWithMyBrand.tsx:30` |
+| `Z-245` | "Ver com minha marca" na página de produto | `docs/atendimento/ROTEIRO_BRIEFING_COM_CONTEXTO.md:111`<br>`scripts/check-performance-budget.mjs:166`<br>`site-supabase/supabase/migrations/20261216160000_add_customer_mockup_rpcs.sql:5` |
 | `Z-246` | Interruptor "com minha marca" no feed e no catálogo | `e2e/product-detail.spec.ts:40`<br>`src/components/feed/renderers/ProductFeedItem.test.tsx:33`<br>`src/components/feed/renderers/ProductFeedItem.tsx:21` |
 | `Z-247` | Galeria de mockups na conta | `site-supabase/supabase/migrations/20261216160000_add_customer_mockup_rpcs.sql:1`<br>`site-supabase/supabase/migrations/20261216160000_add_customer_mockup_rpcs.sql:278`<br>`site-supabase/supabase/migrations/20261216160000_add_customer_mockup_rpcs.sql:280` |
 | `Z-248` | Meus kits | `scripts/check-performance-budget.mjs:171`<br>`site-supabase/supabase/migrations/20261216140000_add_account_kit_rpcs.sql:1`<br>`site-supabase/supabase/migrations/20261216140000_add_account_kit_rpcs.sql:65` |
@@ -629,6 +630,6 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-289` | "Empresas do seu setor pedem…" | `api/_lib/siteDatabase.ts:262`<br>`api/sector-demand.ts:2`<br>`site-supabase/supabase/migrations/20261217120000_add_v_site_demand_by_sector.sql:44` |
 | `Z-290` | Página do presente (QR no kit) | `api/_lib/presentTokenSecret.ts:4`<br>`api/present-page.ts:9`<br>`api/shared-selections.ts:85` |
 | `Z-291` | Busca semântica e por foto (fase 3) | `api/_lib/aiProvider.ts:32`<br>`api/_lib/aiProvider.ts:39`<br>`api/_lib/fatorxAgents.ts:4` |
-| `Z-292` | Ligar `VITE_TRENDS_FEED` e relatório do bloco K | `src/components/feed/useFeedSource.test.tsx:101`<br>`src/components/feed/useFeedSource.test.tsx:102`<br>`src/lib/shareLanding.test.ts:27` |
+| `Z-292` | Ligar `VITE_TRENDS_FEED` e relatório do bloco K | `docs/atendimento/ROTEIRO_BRIEFING_COM_CONTEXTO.md:127`<br>`src/components/feed/useFeedSource.test.tsx:101`<br>`src/components/feed/useFeedSource.test.tsx:102` |
 | `Z-295` | Auditoria de acessibilidade completa | `e2e/rotas-novas-a11y.spec.ts:6`<br>`e2e/rotas-novas-a11y.spec.ts:21` |
 | `Z-299` | Documentação para quem opera | `scripts/check-performance-budget.mjs:261`<br>`src/lib/usageIndex.ts:15` |

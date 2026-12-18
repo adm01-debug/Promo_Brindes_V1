@@ -68,6 +68,24 @@ Gênero: “quem decide”, “seu time”, “a pessoa que aprova” e “você
 
 `npm run voz:check` (Z-010) reprova essas palavras e o emoji em botão em todo texto visível de `src/`, `api/` e `content/`. Vinte exemplos que passam e vinte que falham estão em [docs/voz/exemplos-passa-falha.md](voz/exemplos-passa-falha.md).
 
+## Resposta a um pedido com contexto (Z-223)
+
+Cinco frases-modelo para o vendedor que responde um pedido vindo do site, quando o pedido já traz o
+contexto do briefing (`contact.notes` — o roteiro de cada campo está em
+[docs/atendimento/ROTEIRO_BRIEFING_COM_CONTEXTO.md](atendimento/ROTEIRO_BRIEFING_COM_CONTEXTO.md)).
+O roteiro diz o que fazer com cada campo; as frases dizem o tom.
+
+| Situação | Frase-modelo |
+| --- | --- |
+| Contexto já respondido (público, verba, prazo) | "Usei o que você já respondeu: campanha para <público>, verba em <faixa> e entrega em <data>. Se mudou algum ponto, me avisa." |
+| Seleção no link | "Abri a sua seleção com <N> itens. O link continua ativo se quiser trocar alguma peça." |
+| Verba em faixa | "A verba que você marcou vai até <teto>. Se o limite for outro, me diz antes de eu pedir o preço." |
+| Ideia ou resultado do quiz | "Sobre a ideia <ideia>: ela combina com <mecânica>. Quer que eu parta dela na proposta?" |
+| Amostra pedida | "Você pediu para avaliar uma amostra antes de fechar. Vou confirmar as opções e te digo o que a Promo pode enviar." |
+
+Nenhuma pergunta de novo o que a nota já diz; nenhuma usa "orçamento oficial", gíria, emoji ou
+"senhor"/"senhora". Antes do aprovo, "Pedir preço"; depois, "Fechar com a Promo".
+
 ## Revisão e limites
 
 Alterações de copy passam pelo mesmo PR do comportamento correspondente. O revisor confere ação, estado, concordância, consistência com este vocabulário e ausência de promessas não verificadas. Marketing valida afirmações comerciais e exemplos antes de ampliar promessas de operação. Testes de compreensão com compradores seguem pendentes até haver participantes e registro das sessões.

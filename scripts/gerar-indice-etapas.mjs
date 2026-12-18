@@ -33,7 +33,7 @@ const OUT = 'docs/INDICE_EXECUCAO_PLANOS_20261122.md';
 // `content` entra porque etapa do plano Z entrega conteúdo e é lá que o marcador
 // fica; `src/vendor` porque código portado de outro repositório recebe o id na
 // própria nota de porte. Pasta que ainda não existe é descartada antes do grep.
-const DIRS = ['api', 'src', 'shared', 'tests', 'scripts', 'e2e', 'content', 'src/vendor', 'site-supabase', 'docs/contexto/regras/manual', 'docs/agentes', '.github', 'vitest.node.config.ts', 'vite.config.ts'];
+const DIRS = ['api', 'src', 'shared', 'tests', 'scripts', 'e2e', 'content', 'src/vendor', 'site-supabase', 'docs/contexto/regras/manual', 'docs/agentes', 'docs/atendimento', '.github', 'vitest.node.config.ts', 'vite.config.ts'];
 const TOTAL = { E: 190, N: 200, Z: 300 };
 // Plano Z vive numa pasta: o script aceita pasta e concatena `0*.md` em ordem.
 const PLANS = {
