@@ -183,7 +183,7 @@ Formato: `Z-NNN | estado | PR | SHA | evidência`. Estado inicial de todas as
 | Z-156 | Preço no card e na carta | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
 | Z-157 | Preço na página de aprovação e na revista | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
 | Z-158 | Prazo de produção: view criada pelo agente (ZD-09 autorizada) e regra | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
-| Z-159 | Prazo honesto na página, na seleção e na aprovação | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-159 | Prazo honesto na página, na seleção e na aprovação | entregue | — | — | data de pedido e de prontidao com fonte em `src/lib/leadTime.ts` e `src/components/product/LeadTime.tsx`, na pagina em `src/pages/ProductPage.tsx`; prazo impossivel informa e deixa pedir (P02); sem contagem regressiva - `persuasion:check` aprovado |
 | Z-160 | Camada "combina com" | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
 | Z-161 | Camada "na vida real" (D15) | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
 | Z-162 | Área do logo marcada nos 40 (preparação do mockup) | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
