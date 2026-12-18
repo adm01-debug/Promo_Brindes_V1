@@ -5,7 +5,8 @@ import { ReactNode } from 'react';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 
 import { QuoteCartProvider } from '../context/QuoteCartContext';
-import { catalogResultsSummary, useCatalogPageState } from './useCatalogPageState';
+import { useQuoteCart } from '../context/quoteCart';
+import { catalogHistoryPolicy, catalogResultsSummary, useCatalogPageState } from './useCatalogPageState';
 import { writeSearchDraft } from './searchDraft';
 import type { CatalogProduct } from '../types';
 
@@ -186,5 +187,55 @@ describe('limite da comparação (E-099)', () => {
     act(() => result.current.toggleComparison(item('d')));
     expect(result.current.comparison.map((entry) => entry.id)).toEqual(['a', 'b', 'd']);
     expect(result.current.comparisonNotice).toBe('');
+  });
+});
+
+// Resgate: os testes abaixo provavam regras que seguem vivas em produção mas
+// ficaram sem guarda. Os de histórico vêm do commit 8f8d1d0b (branch
+// claude/feat-retorno-unico-261205-2130, N-016) e os de campanha do commit
+// 351ac512 (PR 212), apagados na reescrita integral deste arquivo pela #497.
+describe('histórico do radar (N-016)', () => {
+  it('mudar de lugar empilha uma entrada no histórico', () => {
+    for (const place of ['q', 'sku', 'categorias', 'nome', 'pagina', 'perfil']) {
+      expect(catalogHistoryPolicy({ [place]: 'x' })).toBe('push');
+    }
+  });
+
+  it('refinar o que está na tela substitui a entrada', () => {
+    for (const refine of ['ordem', 'cores', 'material', 'embalagem', 'personalizavel']) {
+      expect(catalogHistoryPolicy({ [refine]: 'x' })).toBe('replace');
+    }
+    // Refinar junto com mudar de lugar continua empilhando: o lugar manda.
+    expect(catalogHistoryPolicy({ ordem: 'nome', q: 'caneca' })).toBe('push');
+  });
+});
+
+describe('contexto de campanha no carrinho', () => {
+  const render = (initial: string) => renderHook(
+    () => ({ state: useCatalogPageState(), cart: useQuoteCart() }),
+    { wrapper: wrapper(initial) },
+  );
+
+  it('sincroniza o contexto da campanha a partir da URL', async () => {
+    const { result } = render('/catalogo?momento=onboarding&publico=colaboradores');
+    await waitFor(() => expect(result.current.cart.campaign).toMatchObject({ source: 'finder', moment: 'onboarding', audience: 'colaboradores' }));
+  });
+
+  it('limpa o contexto do carrinho ao remover o último filtro de campanha na sessão', async () => {
+    const { result } = render('/catalogo?momento=onboarding');
+    await waitFor(() => expect(result.current.cart.campaign).toBeTruthy());
+    act(() => result.current.state.clearAll());
+    await waitFor(() => expect(result.current.cart.campaign).toBeUndefined());
+  });
+
+  it('preserva o contexto do carrinho na montagem sem recorte de campanha ativo', async () => {
+    const { result } = render('/catalogo');
+    act(() => result.current.cart.setCampaign({ source: 'feed', moment: 'onboarding' }));
+    await waitFor(() => expect(result.current.cart.campaign).toMatchObject({ moment: 'onboarding' }));
+    // Um refinamento qualquer força o efeito a rodar de novo; sem a guarda
+    // `campaignActiveRef` o contexto vindo do feed ou do orçamento seria apagado aqui.
+    act(() => result.current.state.updateParams({ ordem: 'nome' }));
+    await waitFor(() => expect(result.current.state.sort).toBe('nome'));
+    expect(result.current.cart.campaign).toMatchObject({ moment: 'onboarding' });
   });
 });
