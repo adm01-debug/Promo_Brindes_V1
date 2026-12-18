@@ -7,10 +7,17 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import KitPrompt from './KitPrompt';
 
+const trackMock = vi.hoisted(() => vi.fn());
+vi.mock('../../lib/analytics', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../../lib/analytics')>()),
+  trackFunnelEvent: trackMock,
+}));
+
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
+  trackMock.mockReset();
 });
 
 const FRASE = 'Quero um mimo para receber os novos estagiários em março.';
@@ -38,6 +45,14 @@ describe('KitPrompt (Z-179)', () => {
     fireEvent.click(screen.getByRole('button', { name: /sugerir kit/i }));
     await waitFor(() => expect(onSuggest).toHaveBeenCalledWith(expect.objectContaining({ templateId: 'experiencia' })));
     expect(screen.getByRole('status')).toHaveTextContent(/só uma sugestão|Aplicamos a sugestão/i);
+  });
+
+  it('conta a tentativa em kit_ai_request com quantas categorias vieram (Z-181)', async () => {
+    mockFetch({ mode: 'kit', templateId: 'experiencia', justificativa: 'Trio combina.', categorias: ['Canecas', 'Mochilas'], caixa: 'padrao', rejected: [], source: 'model' });
+    render(<KitPrompt onSuggest={vi.fn()} />);
+    fireEvent.change(screen.getByLabelText(/descreva em uma frase/i), { target: { value: FRASE } });
+    fireEvent.click(screen.getByRole('button', { name: /sugerir kit/i }));
+    await waitFor(() => expect(trackMock).toHaveBeenCalledWith('kit_ai_request', { item_count: 2 }));
   });
 
   it('não aplica nada e explica quando a resposta é fallback', async () => {
