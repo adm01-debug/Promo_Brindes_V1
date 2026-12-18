@@ -869,8 +869,10 @@ test('briefing tech falha fechado quando a taxonomia está indisponível', async
 
   await page.goto('/catalogo?clima=tech');
   // E-185: o texto cru do banco não chega à tela; aparece a mensagem do site.
-  await expect(page.locator('.catalog-message[role="alert"]')).toContainText('Não foi possível carregar o catálogo (503).');
+  // D29: a mensagem do site também não leva o código HTTP — só diz o que fazer.
+  await expect(page.locator('.catalog-message[role="alert"]')).toContainText('Não conseguimos carregar o catálogo agora. Tente de novo em instantes.');
   await expect(page.locator('.catalog-message[role="alert"]')).not.toContainText('Taxonomia temporariamente indisponível');
+  await expect(page.locator('.catalog-message[role="alert"]')).not.toContainText('503');
   expect(productRequests).toHaveLength(0);
 });
 
