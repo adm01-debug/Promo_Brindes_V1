@@ -97,6 +97,47 @@ beforeEach(() => {
   vi.mocked(trackFunnelEvent).mockClear();
 });
 
+/**
+ * Z-248: a memoria de fotos (`rememberKitImages`) so era alimentada ao duplicar
+ * um kit, entao `kitImageFor` nunca era lida e o cartao mostrava so texto.
+ */
+describe('Z-248 · foto dos itens no kit guardado', () => {
+  function produtoComFoto(id: string, foto: string) {
+    return { id, sku: 'FOTO', name: 'Caneca', slug: 'caneca', categoryId: null, mainCategoryId: 'g1', images: [foto], imageUrl: foto } as never;
+  }
+
+  it('pede ao catalogo as fotos dos itens que a lista exibe', async () => {
+    vi.mocked(listMyKits).mockResolvedValue([kitSalvo]);
+    renderKits();
+    await screen.findByText('Onboarding');
+    await waitFor(() => expect(fetchProductsByIds).toHaveBeenCalled());
+    const [ids] = vi.mocked(fetchProductsByIds).mock.calls[0]!;
+    expect(ids).toEqual([produtoId(1), produtoId(2)]);
+  });
+
+  it('mostra a foto de cada item no cartao', async () => {
+    vi.mocked(listMyKits).mockResolvedValue([kitSalvo]);
+    vi.mocked(fetchProductsByIds).mockResolvedValue([
+      produtoComFoto(produtoId(1), '/fotos/caneca-1.jpg'),
+      produtoComFoto(produtoId(2), '/fotos/caneca-2.jpg'),
+    ] as never);
+    const { container } = renderKits();
+    await screen.findByText('Onboarding');
+    await waitFor(() => expect(container.querySelectorAll('.my-kits__thumbs img')).toHaveLength(2));
+    const fontes = [...container.querySelectorAll('.my-kits__thumbs img')].map((img) => img.getAttribute('src'));
+    expect(fontes).toEqual(['/fotos/caneca-1.jpg', '/fotos/caneca-2.jpg']);
+  });
+
+  it('catalogo fora do ar deixa o cartao sem foto, nunca sem kit', async () => {
+    vi.mocked(listMyKits).mockResolvedValue([kitSalvo]);
+    vi.mocked(fetchProductsByIds).mockRejectedValue(new Error('catalogo fora do ar'));
+    const { container } = renderKits();
+    expect(await screen.findByText('Onboarding')).toBeInTheDocument();
+    await waitFor(() => expect(fetchProductsByIds).toHaveBeenCalled());
+    expect(container.querySelectorAll('.my-kits__thumbs img')).toHaveLength(0);
+  });
+});
+
 describe('MyKits', () => {
   it('sem login convida a entrar e nao consulta a conta', async () => {
     renderKits(null);
