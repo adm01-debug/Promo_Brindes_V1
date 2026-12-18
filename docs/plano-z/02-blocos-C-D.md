@@ -288,7 +288,7 @@ botões de link não aparecem (não há link sem seleção persistente)
 - [x] "Baixar cartão" (stories) em terceiro botão: `src/lib/campaignShareCard.ts` desenha 1080×1920 (story) e
 1080×1350 (feed) com marca, nome, pilulas das respostas, as três mecânicas, QR do link quando existe e o rodapé
 "sem preço aqui"; `campaignCardFileName` gera o slug. O botão baixa o PNG e anuncia "Cartão salvo"; funciona mesmo
-com a flag de link desligada. Testes em `src/lib/campaignShareCard.test.ts` (5) e `QuizPage.test.tsx` (baixa e anuncia)
+com a flag de link desligada. Testes em `src/lib/campaignShareCard.test.ts` (5) e `QuizPage.test.tsx` (baixa e anuncia); o mesmo botao entrou no resultado do Modo escolha (`SwipePage.tsx`), coberto em `e2e/swipe.mobile.spec.ts`
 
 ### Z-095 · Nome da pessoa em pontos escolhidos
 Origem: `localStore` · Toca: `QuoteDrawer.tsx`, `KitBuilderPage.tsx`, `QuotePage.tsx` · Depende: Z-058 · Gate: C, T
