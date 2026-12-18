@@ -186,7 +186,7 @@ Formato: `Z-NNN | estado | PR | SHA | evidência`. Estado inicial de todas as
 | Z-159 | Prazo honesto na página, na seleção e na aprovação | entregue | — | — | data de pedido e de prontidao com fonte em `src/lib/leadTime.ts` e `src/components/product/LeadTime.tsx`, na pagina em `src/pages/ProductPage.tsx`; prazo impossivel informa e deixa pedir (P02); sem contagem regressiva - `persuasion:check` aprovado |
 | Z-160 | Camada "combina com" | entregue | — | — | `combinaCom[]` em 6 fichas (00708P, 03006, 05048, 08004, 13404, 14809), exibido por `PairsWith` em `src/pages/ProductPage.tsx:334`; varredura `tests/pairs-with-content.node.mjs` reprova par inexistente e lista de 1 item |
 | Z-161 | Camada "na vida real" (D15) | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
-| Z-162 | Área do logo marcada nos 40 (preparação do mockup) | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-162 | área do logo marcada nos 40 (preparação do mockup) | entregue | — | — | `areaLogo` preenchida nas 10 fichas existentes; ferramenta `/admin/marcar-area` em `src/pages/admin/AreaMarkerPage.tsx` exporta o JSON marcado; `checkLogoArea` em `scripts/validate-product-content.mjs` reprova retangulo fora da foto e avisa superficie curva (mockup desligado ate a fase 3); `areaStatus`/`photoHash` em `src/lib/logoArea.ts` apontam foto trocada sem remarcar (E10), 5 testes + 1 node. As 40 fichas dependem de Z-163/Z-164 |
 | Z-163 | Lote 2 de conteúdo: produtos 11–25 | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
 | Z-164 | Lote 3 de conteúdo: produtos 26–40 | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
 | Z-165 | SEO específico dos 40 no HTML do servidor | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
