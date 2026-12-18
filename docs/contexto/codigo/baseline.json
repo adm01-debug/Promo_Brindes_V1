@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "cd617163e65ec98e3d3d8f63194e6282261c8964",
+  "commit": "643d794cb9af061ef9c516b570916de08065107e",
   "branch": "main",
-  "data_commit": "2026-12-18T10:06:56Z",
+  "data_commit": "2026-12-18T10:23:08Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "643d794",
+    "data": "2026-12-18",
+    "assunto": "test(kit): devolve as três guardas perdidas com a pilha do Copilot (#666-#674) (#738)"
+   },
    {
     "sha": "cd61716",
     "data": "2026-12-18",
@@ -126,14 +131,9 @@
     "sha": "c7131cc",
     "data": "2026-12-17",
     "assunto": "fix: catalogo volta a consultar o projeto canonico (#704)"
-   },
-   {
-    "sha": "84780de",
-    "data": "2026-12-17",
-    "assunto": "chore: auditoria de orfaos em src/ e varredura reproduzivel (#699)"
    }
   ],
-  "arquivos_mudados_7d": 765,
+  "arquivos_mudados_7d": 766,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
@@ -318,9 +318,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1749,
+  "arquivos_total": 1750,
   "arquivos_codigo": 962,
-  "linhas_codigo": 134355,
+  "linhas_codigo": 134398,
   "rotas": 62,
   "rotas_http_backend": 26,
   "vistas_por_id": 0,
@@ -335,7 +335,7 @@
   "testes": 548,
   "workflows": 22,
   "scripts": 56,
-  "docs_md": 233
+  "docs_md": 234
  },
  "por_pasta": {
   "api/_lib": {
@@ -1032,7 +1032,7 @@
   },
   "src/pages": {
    "arquivos": 73,
-   "linhas": 14037
+   "linhas": 14080
   },
   "src/repZ287.test.tsx": {
    "arquivos": 1,

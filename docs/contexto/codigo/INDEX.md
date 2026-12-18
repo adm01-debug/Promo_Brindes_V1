@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `cd617163e65ec98e3d3d8f63194e6282261c8964` (2026-12-18T10:06:56Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `643d794cb9af061ef9c516b570916de08065107e` (2026-12-18T10:23:08Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (854), Markdown (233), SQL (179), JavaScript (102), JSON (83), CSS (37), YAML (26), Python (8)
+- linguagens: TypeScript (854), Markdown (234), SQL (179), JavaScript (102), JSON (83), CSS (37), YAML (26), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: vercel-functions
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1749 |
+| arquivos_total | 1750 |
 | arquivos_codigo | 962 |
-| linhas_codigo | 134355 |
+| linhas_codigo | 134398 |
 | rotas | 62 |
 | rotas_http_backend | 26 |
 | vistas_por_id | 0 |
@@ -51,7 +51,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 548 |
 | workflows | 22 |
 | scripts | 56 |
-| docs_md | 233 |
+| docs_md | 234 |
 
 ## Onde ficam as coisas
 - telas: src/pages (36)
@@ -470,10 +470,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/SITE_SUPABASE_SETUP.md` — Supabase exclusivo do Site Promo Brindes (124 linhas)
 - `docs/UX_STRATEGY.md` — Estratégia de experiência — Site Promo Brindes (154 linhas)
 - `docs/prod-readiness.md` — Prod Readiness — Promo_Brindes_V1 (96 linhas)
-- subpastas de docs/: docs/audits (75), docs/plano-z (10), docs/agentes (9), docs/contexto (6), docs/decisoes (6), docs/pendencias (4), docs/homologacao (3), docs/inventario-afirmacoes (2), docs/voz (2), docs/aprovacoes-visuais (1), docs/arquivo (1), docs/ci (1), docs/conteudo (1), docs/execucao (1), docs/metricas (1)
+- subpastas de docs/: docs/audits (76), docs/plano-z (10), docs/agentes (9), docs/contexto (6), docs/decisoes (6), docs/pendencias (4), docs/homologacao (3), docs/inventario-afirmacoes (2), docs/voz (2), docs/aprovacoes-visuais (1), docs/arquivo (1), docs/ci (1), docs/conteudo (1), docs/execucao (1), docs/metricas (1)
 
 
 ## Últimos commits
+- 2026-12-18 `643d794` test(kit): devolve as três guardas perdidas com a pilha do Copilot (#666-#674) (#738)
 - 2026-12-18 `cd61716` fix(config): duas variáveis lidas pelo site ficavam fora do .env.example (#735)
 - 2026-12-18 `548e76f` fix(css): quatro blocos de estilo nao chegavam na tela que os usa (#729)
 - 2026-12-18 `b6cb34d` fix(home): devolve o estilo do teaser de catálogos, perdido há 13 dias (#728)
@@ -488,7 +489,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-18 `c1935ec` feat: relatório de conteúdo órfão (Z-284), runbook de feed e estúdio (Z-299) e três etapas relidas (#716)
 - 2026-12-18 `8f77082` docs: completar a auditoria de refs com arquivo, backup e tags (por conteúdo) (#715)
 - 2026-12-18 `95c8cdc` fix(orcamento): categoria da seleção não sobrevive ao recarregar a página (Z-109) (#713)
-- 2026-12-18 `fff9915` docs(plano-z): corrigir 41 etapas que o tracker dava como nunca iniciadas (#714)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

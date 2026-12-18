@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "cd617163e65ec98e3d3d8f63194e6282261c8964",
+  "sha": "643d794cb9af061ef9c516b570916de08065107e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-18 10:29 UTC",
-  "files_total": 1561,
+  "generated_at": "2026-12-18 10:43 UTC",
+  "files_total": 1562,
   "code_files": 1143,
-  "code_lines": 164690,
+  "code_lines": 164733,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "ba59833cb4af4ac6",
+ "facts_hash": "c54fdb3f2cf4f272",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -13965,7 +13965,7 @@
   {
    "module": "src/pages",
    "files": 73,
-   "lines": 14037,
+   "lines": 14080,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -38677,6 +38677,22 @@
    {
     "file": "src/pages/KitBuilderPage.test.tsx",
     "name": "sem nome guardado, o kit segue sem saudação"
+   },
+   {
+    "file": "src/pages/KitBuilderPage.test.tsx",
+    "name": "caixa e recado do kit (Z-174)"
+   },
+   {
+    "file": "src/pages/KitBuilderPage.test.tsx",
+    "name": "escolher a caixa anuncia a escolha no funil"
+   },
+   {
+    "file": "src/pages/KitBuilderPage.test.tsx",
+    "name": "o recado conta os 140 caracteres e para no limite"
+   },
+   {
+    "file": "src/pages/KitBuilderPage.test.tsx",
+    "name": "a embalagem personalizada fica marcada para o pedido"
    },
    {
     "file": "src/pages/KitBuilderPageMagazine.test.tsx",
@@ -74632,7 +74648,7 @@
   },
   "src/pages/KitBuilderPage.test.tsx": {
    "path": "src/pages/KitBuilderPage.test.tsx",
-   "lines": 329,
+   "lines": 372,
    "is_test": true,
    "rule_comments": [
     "N-142: a composição sobrevive na aba; um teste não pode herdar o rascunho do anterior.",
@@ -74668,7 +74684,11 @@
     "SKU morto não entra e o kit continua vazio",
     "nome de quem monta o kit (Z-095)",
     "chama pelo primeiro nome quando o aparelho já sabe quem está aqui",
-    "sem nome guardado, o kit segue sem saudação"
+    "sem nome guardado, o kit segue sem saudação",
+    "caixa e recado do kit (Z-174)",
+    "escolher a caixa anuncia a escolha no funil",
+    "o recado conta os 140 caracteres e para no limite",
+    "a embalagem personalizada fica marcada para o pedido"
    ]
   },
   "src/pages/KitBuilderPage.tsx": {
@@ -79230,10 +79250,20 @@
   }
  },
  "git": {
-  "sha": "cd617163e65ec98e3d3d8f63194e6282261c8964",
+  "sha": "643d794cb9af061ef9c516b570916de08065107e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "643d794",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "test(kit): devolve as três guardas perdidas com a pilha do Copilot (#666-#674) (#738)",
+    "files": [
+     "docs/audits/zero-perda/2026-12-18-pilha-copilot-666-674.md",
+     "src/pages/KitBuilderPage.test.tsx"
+    ]
+   },
    {
     "sha": "cd61716",
     "date": "2026-12-18",
@@ -79843,23 +79873,12 @@
      "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
      "docs/plano-z/04-blocos-G-H.md"
     ]
-   },
-   {
-    "sha": "f9b353f",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "docs(plano-z): marca Z-290 como entregue e registra que VITE_MAGAZINE e no-op (#695)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/plano-z/04-blocos-G-H.md",
-     "docs/plano-z/05-blocos-I-J-K-L.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    19
+    18
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -79890,16 +79909,12 @@
     3
    ],
    [
-    "docs/plano-z/05-blocos-I-J-K-L.md",
-    3
-   ],
-   [
     "docs/DATABASE_DICTIONARY.md",
     3
    ],
    [
-    "docs/plano-z/04-blocos-G-H.md",
-    3
+    "src/pages/KitBuilderPage.test.tsx",
+    2
    ],
    [
     ".env.example",
@@ -79935,6 +79950,10 @@
    ],
    [
     "src/lib/quoteDraft.ts",
+    2
+   ],
+   [
+    "shared/pageMeta.ts",
     2
    ]
   ]
