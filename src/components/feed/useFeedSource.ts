@@ -4,7 +4,7 @@ import { useQuoteCart } from '../../context/quoteCart';
 import { rankCatalogProducts } from '../../lib/catalogRanking';
 import { useAllCategories, useCatalog } from '../../lib/hooks';
 import { ideaLandings } from '../../lib/ideaLandings';
-import { kitTemplates } from '../../lib/kitBuilder';
+import { kitTemplateIdForBrief, kitTemplates, type KitTemplate } from '../../lib/kitBuilder';
 import type { CampaignSelection } from '../../lib/campaignPresets';
 import { feedDeadline } from '../../lib/feedDeadline';
 import { CURADOS_SKUS, orderByCurados } from '../../lib/feedCurados';
@@ -12,6 +12,7 @@ import { ideaFeedItem, kitFeedItem } from '../../lib/feedEditorial';
 import { featureFlagEnabled } from '../../lib/featureFlags';
 import { noveltyFeedItem } from '../../lib/novelties';
 import { activeTrends, TREND_CARDS } from '../../lib/trends';
+import type { CampaignBrief } from '../../types';
 import type { FeedItem } from './feedItems';
 
 const FEED_PAGE_SIZE = 24;
@@ -44,6 +45,16 @@ const QUESTION_ITEM = {
 /** Z-052: o feed não é só produto — ideia e kit entram no meio da lista. */
 const EDITORIAL_IDEA = ideaLandings[0];
 const EDITORIAL_KIT = kitTemplates[1] ?? kitTemplates[0];
+/**
+ * Z-180: o item de kit do feed usa o modelo mais proximo do briefing da
+ * campanha ? o mesmo mapa que a tela do kit usa para pre-selecionar o modelo
+ * (Z-091). Sem briefing, ou com um briefing que nao aponta modelo, fica o
+ * modelo editorial de sempre: o feed nunca fica sem o item.
+ */
+function feedKitTemplate(campaign?: CampaignBrief): KitTemplate {
+  const id = kitTemplateIdForBrief(campaign);
+  return kitTemplates.find((template) => template.id === id) ?? EDITORIAL_KIT!;
+}
 // Z-283: o cartão de tendência ativo alimenta o item `tendencia` do feed — o
 // renderizador já existia (Z-052) e não tinha produtor. A página `/tendencias`
 // é o destino, porque o cartão não tem rota própria.
@@ -119,8 +130,8 @@ export function useFeedSource(): FeedSource {
     if (feedItems.length > 6 && EDITORIAL_IDEA) {
       feedItems.splice(6, 0, ideaFeedItem(EDITORIAL_IDEA, products));
     }
-    if (feedItems.length > 13 && EDITORIAL_KIT) {
-      feedItems.splice(13, 0, kitFeedItem(EDITORIAL_KIT));
+    if (feedItems.length > 13) {
+      feedItems.splice(13, 0, kitFeedItem(feedKitTemplate(campaign)));
     }
     // Z-287: "chegou esta semana" entra perto do topo, depois do convite de
     // conta e do prazo, com ate seis pecas novas; sem novidade o bloco some.
