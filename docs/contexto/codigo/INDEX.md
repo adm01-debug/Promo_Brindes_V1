@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3eb7315fdbf5e00b39d73c444bd494055c6f93d2` (2026-12-18T16:48:45Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a940e8b500e512739d6e7c523e1e11a68eaff0f7` (2026-12-18T16:52:54Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (886), Markdown (236), SQL (179), JavaScript (110), JSON (83), CSS (37), YAML (26), Python (8)
+- linguagens: TypeScript (886), Markdown (236), SQL (180), JavaScript (110), JSON (83), CSS (37), YAML (26), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: vercel-functions
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1792 |
+| arquivos_total | 1793 |
 | arquivos_codigo | 1002 |
 | linhas_codigo | 138523 |
 | rotas | 64 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 20 |
 | edge_functions | 0 |
 | tabelas | 34 |
-| migrations | 112 |
+| migrations | 113 |
 | cron_jobs | 0 |
 | testes | 567 |
 | workflows | 22 |
@@ -225,10 +225,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/execucao/PLANO_Z_PROGRESSO.md (45)
 - e2e/smoke.spec.ts (45)
 - tests/check-performance-budget.node.mjs (39)
-- src/pages/QuotePage.tsx (37)
+- src/pages/QuotePage.tsx (36)
 - package.json (31)
+- docs/DATABASE_DICTIONARY.md (30)
 - src/components/QuoteDrawer.tsx (30)
-- docs/DATABASE_DICTIONARY.md (29)
 - docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (28)
 - docs/inventario-afirmacoes/afirmacoes.json (28)
 - src/lib/analytics.ts (27)
@@ -482,6 +482,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-18 `a940e8b` fix(link): o logo do link compartilhado nunca aparecia, em silencio (#739)
 - 2026-12-18 `3eb7315` fix(kit): o aviso de composição retomada parava de sair só apagando o trabalho (#737)
 - 2026-12-18 `337b1d9` feat(presente): a pagina aberta pelo QR da caixa passa a avisar o funil (Z-290) (#740)
 - 2026-12-18 `f735187` fix(aprovacao): o cliente via texto quebrado na tela de aprovar a campanha (#741)
@@ -496,7 +497,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-18 `9c45b63` feat(z-207): nome e ideia da campanha viajam no link compartilhado (#742)
 - 2026-12-18 `3be7c9b` feat(kit): monte o kit por uma frase e escolha a identidade (Z-177, Z-178, Z-179) (#717)
 - 2026-12-18 `643d794` test(kit): devolve as três guardas perdidas com a pilha do Copilot (#666-#674) (#738)
-- 2026-12-18 `cd61716` fix(config): duas variáveis lidas pelo site ficavam fora do .env.example (#735)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

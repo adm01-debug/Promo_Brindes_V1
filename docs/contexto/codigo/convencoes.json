@@ -53,11 +53,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(link): o logo do link compartilhado nunca aparecia, em silencio (#739)",
    "fix(kit): o aviso de composição retomada parava de sair só apagando o trabalho (#737)",
    "feat(presente): a pagina aberta pelo QR da caixa passa a avisar o funil (Z-290) (#740)",
    "fix(aprovacao): o cliente via texto quebrado na tela de aprovar a campanha (#741)",
-   "docs(planos): marca Z-230 entregue na #749 e regera o indice (#750)",
-   "test(e2e): aprovacao e conversa no celular (Z-230) e quantidade e verba no quiz (Z-087) (#749)"
+   "docs(planos): marca Z-230 entregue na #749 e regera o indice (#750)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

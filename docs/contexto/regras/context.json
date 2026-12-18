@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "3eb7315fdbf5e00b39d73c444bd494055c6f93d2",
+  "sha": "a940e8b500e512739d6e7c523e1e11a68eaff0f7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-18 16:50 UTC",
-  "files_total": 1604,
-  "code_files": 1183,
-  "code_lines": 168858,
+  "generated_at": "2026-12-18 16:53 UTC",
+  "files_total": 1605,
+  "code_files": 1184,
+  "code_lines": 168947,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "156989e67e962d1e",
+ "facts_hash": "430823a9c03064ec",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -374,7 +374,7 @@
   "languages": {
    ".ts": 612,
    ".tsx": 274,
-   ".sql": 179,
+   ".sql": 180,
    ".mjs": 109,
    ".py": 8,
    ".js": 1
@@ -5039,8 +5039,8 @@
     "args": "p_token uuid, p_identifier_hash text",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "site-supabase/supabase/migrations/20261214161000_add_logo_consent_to_shared_selection.sql",
-    "security_definer": false,
+    "src": "site-supabase/supabase/migrations/20261218110000_logo_do_link_security_definer.sql",
+    "security_definer": true,
     "search_path": true,
     "body": "declare v_logo uuid; v_bucket text; v_path text; begin perform site_private.consume_shared_selection_action_limit(p_identifier_hash, 180); select nullif(selection.branding ->> 'logo', '')::uuid into v_logo from site_private.shared_selections selection where selection.token = p_token and selection.revoked_at is null and selection.expires_at > now() and selection.logo_consent_at is not null; if v_logo is null then return null; end if; select asset.storage_bucket, asset.storage_path into v_bucket, v_path from site_private.customer_briefing_assets asset join site_private.customer_brand_kits kit on kit.logo_asset_id = asset.id and kit.owner_id = asset.customer_user_id and kit.consent_at is not nu …",
     "raises": [],
@@ -5846,7 +5846,8 @@
    "site-supabase/supabase/migrations/20261217110000_list_my_magazines_open_days.sql",
    "site-supabase/supabase/migrations/20261217120000_add_v_site_demand_by_sector.sql",
    "site-supabase/supabase/migrations/20261217130000_revoke_anon_increment_magazine_open.sql",
-   "site-supabase/supabase/migrations/20261217140000_review_security_advisor_warnings.sql"
+   "site-supabase/supabase/migrations/20261217140000_review_security_advisor_warnings.sql",
+   "site-supabase/supabase/migrations/20261218110000_logo_do_link_security_definer.sql"
   ],
   "rls": {
    "site_private.quote_requests": "forced",
@@ -13520,8 +13521,8 @@
   },
   {
    "module": "site-supabase",
-   "files": 171,
-   "lines": 29558,
+   "files": 172,
+   "lines": 29647,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -31200,6 +31201,14 @@
    {
     "file": "site-supabase/supabase/tests/database/shared_selection_logo_consent.test.sql",
     "name": "anonimo nao consulta o logo direto"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/shared_selection_logo_consent.test.sql",
+    "name": "a RPC do logo roda como SECURITY DEFINER (site_api nao alcanca os anexos do titular)"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/shared_selection_logo_consent.test.sql",
+    "name": "nenhuma RPC publica le os anexos do titular como SECURITY INVOKER"
    },
    {
     "file": "site-supabase/supabase/tests/database/shared_selection_logo_consent.test.sql",
@@ -49140,8 +49149,8 @@
     "args": "p_token uuid, p_identifier_hash text",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "site-supabase/supabase/migrations/20261214161000_add_logo_consent_to_shared_selection.sql",
-    "security_definer": false,
+    "src": "site-supabase/supabase/migrations/20261218110000_logo_do_link_security_definer.sql",
+    "security_definer": true,
     "search_path": true,
     "body": "declare v_logo uuid; v_bucket text; v_path text; begin perform site_private.consume_shared_selection_action_limit(p_identifier_hash, 180); select nullif(selection.branding ->> 'logo', '')::uuid into v_logo from site_private.shared_selections selection where selection.token = p_token and selection.revoked_at is null and selection.expires_at > now() and selection.logo_consent_at is not null; if v_logo is null then return null; end if; select asset.storage_bucket, asset.storage_path into v_bucket, v_path from site_private.customer_briefing_assets asset join site_private.customer_brand_kits kit on kit.logo_asset_id = asset.id and kit.owner_id = asset.customer_user_id and kit.consent_at is not nu …",
     "raises": [],
@@ -51523,6 +51532,7 @@
    "get_site_notification_delivery_report",
    "get_site_notification_suppression",
    "get_site_quote_request",
+   "get_site_shared_selection_logo",
    "increment_magazine_open",
    "list_my_brand_kits",
    "list_my_briefing_assets",
@@ -63363,6 +63373,10 @@
    "lines": 75,
    "uses_service_role": true
   },
+  "site-supabase/supabase/migrations/20261218110000_logo_do_link_security_definer.sql": {
+   "path": "site-supabase/supabase/migrations/20261218110000_logo_do_link_security_definer.sql",
+   "lines": 70
+  },
   "site-supabase/supabase/tests/database/account_kits.test.sql": {
    "path": "site-supabase/supabase/tests/database/account_kits.test.sql",
    "lines": 171,
@@ -65206,7 +65220,7 @@
   },
   "site-supabase/supabase/tests/database/shared_selection_logo_consent.test.sql": {
    "path": "site-supabase/supabase/tests/database/shared_selection_logo_consent.test.sql",
-   "lines": 102,
+   "lines": 121,
    "is_test": true,
    "tests": [
     "link guarda quando o uso do logo foi consentido",
@@ -65214,6 +65228,8 @@
     "leitura do logo tem RPC propria",
     "site_api consulta o logo autorizado",
     "anonimo nao consulta o logo direto",
+    "a RPC do logo roda como SECURITY DEFINER (site_api nao alcanca os anexos do titular)",
+    "nenhuma RPC publica le os anexos do titular como SECURITY INVOKER",
     "sem consentimento o logo nao viaja no link",
     "sem consentimento o instante do uso nao fica registrado",
     "com consentimento o logo acompanha a marca",
@@ -81005,10 +81021,22 @@
   }
  },
  "git": {
-  "sha": "3eb7315fdbf5e00b39d73c444bd494055c6f93d2",
+  "sha": "a940e8b500e512739d6e7c523e1e11a68eaff0f7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "a940e8b",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "fix(link): o logo do link compartilhado nunca aparecia, em silencio (#739)",
+    "files": [
+     "docs/DATABASE_DICTIONARY.md",
+     "docs/DATABASE_SCHEMA.md",
+     "site-supabase/supabase/migrations/20261218110000_logo_do_link_security_definer.sql",
+     "site-supabase/supabase/tests/database/shared_selection_logo_consent.test.sql"
+    ]
+   },
    {
     "sha": "3eb7315",
     "date": "2026-12-18",
@@ -81527,27 +81555,16 @@
     "files": [
      "docs/execucao/PLANO_Z_PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "4d66acf",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "docs: auditoria das 936 refs remotas contra a main (17/12) (#712)",
-    "files": [
-     "docs/AUDITORIA_REFS_REMOTAS_20261217.md",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/execucao/PLANO_Z_PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    24
+    23
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
-    14
+    13
    ],
    [
     "docs/plano-z/04-blocos-G-H.md",
@@ -81606,10 +81623,6 @@
     3
    ],
    [
-    "docs/AUDITORIA_REFS_REMOTAS_20261217.md",
-    3
-   ],
-   [
     "src/pages/KitBuilderPage.tsx",
     2
    ],
@@ -81619,6 +81632,10 @@
    ],
    [
     "src/pages/ApprovalPrintPage.tsx",
+    2
+   ],
+   [
+    "e2e/quiz.mobile.spec.ts",
     2
    ]
   ]
