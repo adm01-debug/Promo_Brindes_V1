@@ -21,6 +21,7 @@ Origem: V4 `kit-builder/{KitIsometricPreview.tsx,VolumeIndicator.tsx,kitMockupDi
 Toca: `KitBuilderPage.tsx`, `kitBuilder.ts`, `quoteBriefing.ts` (kit com embalagem e múltiplos no briefing; contrato `preserve_kits_in_*` já guarda kit) · Depende: Z-172 · Gate: C
 - [x] Caixa escolhida, mensagem (≤ 140 caracteres), múltiplos por item; vai no briefing e na seleção compartilhada sem DDL (campos dentro do JSON de kit já aceito; confirmar com `tests/verify-shared-selection-contract.node.mjs`)
 - [x] Campo "quero embalagem personalizada" vai no briefing como texto (F14) — checkbox em `src/pages/KitBuilderPage.tsx:318-331` vira `kitCustomPackaging` no item e "embalagem personalizada a combinar" na descrição (`api/_lib/notificationProviders.ts:93`)
+- [x] **Correção de 18/12: o "sem DDL" do item acima estava errado.** A seleção compartilhada guarda o kit como JSON e de fato aceita campo novo sem DDL, mas o PEDIDO de orçamento não: ele passa por colunas de `site_private.quote_items`, e lá não havia coluna de caixa, recado nem embalagem — o que o cliente escolhia morria na função serverless. Fechado por `site-supabase/supabase/migrations/20261218082000_add_kit_box_and_message_to_quote_items.sql` (3 colunas + gravação + as três leituras + anonimização do recado no apagamento LGPD)
 
 ### Z-175 · Abertura da caixa (animação)
 Origem: `gsap` (já no projeto), mockup Z-040 · Toca: `src/components/kit/BoxOpening.tsx` · Depende: Z-173 · Gate: C, V

@@ -391,6 +391,9 @@ Snapshot do produto no instante do briefing; sem FK entre projetos Supabase.
 | `kit_name_snapshot` | `text` | — |
 | `kit_quantity_snapshot` | `integer` | Quantidade de kits usada na aritmética do componente. |
 | `units_per_kit_snapshot` | `integer` | Unidades deste componente por kit; quantity deve ser o produto dos dois campos. |
+| `kit_box_name_snapshot` | `text` | Z-174: nome da caixa escolhida no montador de kit, como o catalogo de caixas a publicou. Nulo em item avulso. |
+| `kit_message_snapshot` | `text` | Z-174: recado que o cliente escreveu para ir dentro da caixa. Texto livre do titular: o apagamento LGPD o anonimiza. |
+| `kit_custom_packaging_snapshot` | `boolean` | Z-174: o cliente pediu embalagem personalizada a combinar com o comercial. |
 
 ### `site_private.quote_request_events`
 
@@ -476,7 +479,7 @@ Link de seleção compartilhada, opaco e revogável. Expira sozinho em até 30 d
 
 ### `site_private.site_rate_limits`
 
-Contadores de uso por chave e janela deslizante. Chave = feature:user_id ou feature:global. Sem dados pessoais. Portada de check_edge_rate_limit do Promo Gifts V4.
+Contadores de uso por chave e janela deslizante. Chave = acao:user_id, acao:global ou acao:<sha256(sal:ip)> nas rotas publicas /api/ideas e /api/cnpj. A chave por IP e pseudonimo de visitante: a linha e apagada 30 dias apos o ultimo uso por site_private.finalize_expired_site_data (cron diario /api/retention). Portada de check_edge_rate_limit do Promo Gifts V4.
 
 | Coluna | Tipo | Comentário |
 |---|---|---|
@@ -550,7 +553,7 @@ Trilha do exercicio dos direitos do titular (LGPD art. 18) na Area do Cliente: a
 | `duplicate_my_kit` | `p_id uuid` | Z-248: copia um kit do auth.uid() com itens, identidade, caixa e recado, com " (copia)" no nome. Devolve null quando o id nao pertence a conta e respeita o limite de 20 kits ativos. |
 | `duplicate_my_magazine` | `p_id uuid` | Z-249: copia uma revista do auth.uid() com o snapshot, modelo e marca, sem o link compartilhado e comecando em zero aberturas. Devolve null quando o id nao pertence a conta e respeita o limite de 20 revistas ativas. |
 | `erase_customer_data` | `p_email text, p_user_id uuid` | Apagamento idempotente (F-31, F-30, F-05, MG5, D10) — desde 20261212 (Z-239) tambem apaga customer_brand_kits, customer_kits, customer_magazines, customer_mockups, customer_moments e site_rate_limits, devolvendo studioRowsDeleted:  anonimiza registros e texto livre do titular — inclusive as mensagens que a equipe escreveu na linha do tempo e a resposta guardada em commercial_audit_log.detail.response —, faz a limpeza imediata da fila de orcamento, de contato e de ajuste pelo nucleo cancel_ineligible_notification_backlog (com os guardas de envio incerto e trilha em admin_audit_log), registra um evento interno data_erased por pedido anonimizado na chamada, enfileira blobs, registra tombstone SHA-256 e remove Auth por cascade. Com p_user_id restringe ao auth.uid() do chamador (autoexclusao F-30); sem ele (service_role administrativo) reune todas as contas do e-mail. |
-| `export_my_data` | `` | F-30: portabilidade — devolve ao titular autenticado um JSON completo dos registros que o site guarda sobre ele (perfil, orcamentos com itens/eventos/propostas, selecoes, favoritos, contatos, pedidos de ajuste e trilha de direitos). Desde a F-05 cada evento inclui description, o texto visivel na linha do tempo; eventos de audiencia internal continuam fora. O email retornado e o do proprio titular confirmado. |
+| `export_my_data` | `` | Dossie completo do titular (F-30): perfil, orcamentos com itens e eventos, selecoes, favoritos, contatos, ajustes, direitos exercidos, estudio de marca (Z-253) e, desde E-188, os recibos de consentimento datados pelo relogio do servidor (server_recorded_at), com o declarado pelo navegador ao lado. Identidade pelo e-mail confirmado; registra a leitura em log_pii_read. |
 | `finalize_briefing_asset_retention` | `p_storage_paths text[], p_batch_size integer` | LEGADA, SEM EXECUTE PARA NENHUM PAPEL (MG4/PF-81). Substituida por public.finalize_site_storage_retention(jsonb, integer), a unica que o cron de retencao chama (api/retention.ts). Mantida no catalogo porque dropar seria mudanca destrutiva de schema; reverter e um grant execute. Apagava a pendencia e a fila de exclusao sem garantir que o arquivo saiu do Storage. |
 | `finalize_site_data_retention` | `p_quote_ids uuid[], p_storage_paths text[], p_batch_size integer` | — |
 | `finalize_site_notification_delivery` | `p_delivery_id uuid, p_lease_token uuid, p_status text, p_provider text, p_provider_message_id text, p_error_code text, p_retry_after_seconds integer` | Finaliza uma tentativa previamente reivindicada; exige o lease_token da reivindicação ativa (R04). Backoff exponencial com jitter via site_private.next_retry_at (Etapa 11); p_retry_after_seconds é só um piso opcional do provedor. |
