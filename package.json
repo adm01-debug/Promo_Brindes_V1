@@ -35,6 +35,7 @@
     "db:site:error-catalog:check": "node scripts/validate-error-catalog.mjs",
     "test:error-catalog": "node --test tests/validate-error-catalog.node.mjs",
     "env:example:check": "node scripts/validate-env-example.mjs",
+    "encoding:check": "node scripts/validate-encoding.mjs",
     "test:env-example": "node --test tests/validate-env-example.node.mjs",
     "test:site-api-jwt": "node --test tests/generate-site-api-jwt.node.mjs",
     "test:timing-safe-secrets": "node --test tests/timing-safe-secret-comparisons.node.mjs",

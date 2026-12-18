@@ -19,7 +19,7 @@ describe('leadNotes (Z-224)', () => {
       'nome da campanha: Kit de boas-vindas',
       'público: Colaboradores (51–200 pessoas)',
       'verba: De R$ 26 a R$ 50 por pessoa',
-      'prazo: 10/12/2026 (flexível); evento em 20/12/2026',
+      'prazo: 10 de dezembro de 2026 (flexível); evento em 20 de dezembro de 2026',
       'ideia: Algo útil no primeiro dia',
       'estilo: Sustentável',
       'resultado do quiz: Onboarding que acolhe',
@@ -38,24 +38,28 @@ describe('leadNotes (Z-224)', () => {
     expect(buildLeadNotes({ origin: 'feed', briefing: { responseChannel: 'whatsapp' } })).toContain('responder por: WhatsApp');
     expect(buildLeadNotes({ origin: 'feed', briefing: { responseChannel: 'email' } })).toContain('responder por: e-mail');
     expect(buildLeadNotes({ origin: 'feed', briefing: { responseChannel: 'sem-preferencia' } })).toContain('responder por: sem preferência');
-    expect(buildLeadNotes({ origin: 'feed', briefing: { responseChannel: 'forjado' } })).toContain('responder por: sem preferência');
+    expect(buildLeadNotes({ origin: 'feed', briefing: { responseChannel: 'forjado' as never } })).toContain('responder por: sem preferência');
     expect(buildLeadNotes({ origin: 'feed', campaign: { source: 'forjado' } as unknown as LeadNotesInput['campaign'] })).toBe('veio de: feed\nresponder por: sem preferência');
     expect(buildLeadNotes({ origin: 'feed', campaign: { source: 'finder' } })).toBe('veio de: feed\nresponder por: sem preferência');
   });
 
-  it('nunca passa de 800 e preserva o texto digitado quando ele ocupa quase tudo', () => {
-    const typed = 'a'.repeat(760);
+  it('nunca passa de 800 e preserva o texto digitado quando ele ocupa a maior parte', () => {
+    const typed = 'a'.repeat(700);
     const notes = buildLeadNotes({ ...fullInput, freeNotes: typed });
     expect(notes.length).toBeLessThanOrEqual(LEAD_NOTES_MAX_LENGTH);
     expect(notes.endsWith(`observações: ${typed}`)).toBe(true);
     expect(notes).toContain('veio de: quiz');
+    expect(notes).toContain('nome da campanha: Kit de boas-vindas');
     expect(notes).toContain('…');
+    expect(notes).not.toContain('observações: a'.replace('a', 'a'.repeat(701)));
   });
 
-  it('quando so o texto digitado cabe, ele vai sozinho sem corte', () => {
-    const typed = 'b'.repeat(795);
-    const notes = buildLeadNotes({ ...fullInput, freeNotes: typed });
-    expect(notes).toBe(typed);
+  it('quando so o texto digitado cabe inteiro, o contexto sai da nota e ele fica sem corte', () => {
+    const typed = 'b'.repeat(787);
+    expect(buildLeadNotes({ ...fullInput, freeNotes: typed })).toBe(`observações: ${typed}`);
+    const huge = buildLeadNotes({ ...fullInput, freeNotes: 'c'.repeat(900) });
+    expect(huge).toHaveLength(LEAD_NOTES_MAX_LENGTH);
+    expect(huge).toBe(`observações: ${'c'.repeat(786)}…`);
   });
 
   it('link cortado nao entra: a URL vive inteira ou fica fora', () => {

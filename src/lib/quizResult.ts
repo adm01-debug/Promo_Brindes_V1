@@ -1,4 +1,3 @@
-import type { CampaignBrief, CampaignMood, CampaignQuantity } from '../types';
 import { campaignResult } from './campaignResult';
 import {
   CAMPAIGN_AUDIENCES,
@@ -10,7 +9,7 @@ import {
 } from './campaignPresets';
 import { normalizeCampaignBrief } from './campaignBrief';
 import { STORAGE_KEYS } from './storageKeys';
-import type { CampaignAudience, CampaignMoment, CampaignScale } from '../types';
+import type { CampaignAudience, CampaignBrief, CampaignMoment, CampaignQuantity, CampaignScale } from '../types';
 
 /**
  * Z-224 · resultado do quiz no briefing

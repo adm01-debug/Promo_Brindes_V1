@@ -85,27 +85,34 @@ function deadlineText(deadline: string | undefined, briefing: QuoteBriefingDetai
   return parts.join('; ');
 }
 
-function fitLeadNotes(entries: Array<{ text: string; url?: boolean }>, max: number): string {
+/**
+ * Encaixa as linhas no teto. O texto digitado nunca é cortado para abrir espaço
+ * ao contexto: as linhas contextuais são acrescentadas antes dele enquanto
+ * couberem, inteiras ou truncadas, e a primeira que não couber encerra o bloco.
+ * URL cortada não abre, então o link só entra inteiro ou fica de fora.
+ */
+function fitLeadNotes(context: string[], url: string, free: string, max: number): string {
+  const freePrefix = 'observações: ';
+  const freeBody = free.length > max - freePrefix.length ? `${free.slice(0, max - freePrefix.length - 1)}…` : free;
+  const freeLine = free ? `${freePrefix}${freeBody}` : '';
+  const withFree = (lines: string[]) => (freeLine ? [...lines, freeLine].join('\n') : lines.join('\n'));
+  if (withFree(context).length <= max) {
+    if (url && withFree([...context, `seleção: ${url}`]).length <= max) return withFree([...context, `seleção: ${url}`]);
+    return withFree(context);
+  }
   const kept: string[] = [];
-  let used = 0;
-  for (const entry of entries) {
+  for (const line of context) {
     const separator = kept.length ? 1 : 0;
-    const room = max - used - separator;
-    if (entry.text.length <= room) {
-      kept.push(entry.text);
-      used += separator + entry.text.length;
+    const room = max - withFree(kept).length - (freeLine ? 1 : 0) - separator;
+    if (line.length <= room) {
+      kept.push(line);
       continue;
     }
-    // URL cortada não abre: o link só entra inteiro e a observação seguinte assume o espaço.
-    if (entry.url) continue;
-    if (room > 1) kept.push(`${entry.text.slice(0, room - 1).trimEnd()}…`);
-    else if (kept.length) {
-      const last = kept[kept.length - 1] ?? '';
-      kept[kept.length - 1] = `${last.slice(0, Math.max(1, last.length - 1)).trimEnd()}…`;
-    }
-    return kept.join('\n');
+    // Truncar só faz sentido quando ainda sobra um trecho reconhecível da linha; a primeira que não couber encerra o bloco.
+    if (room >= 20) kept.push(`${line.slice(0, room - 1).trimEnd()}…`);
+    break;
   }
-  return kept.join('\n');
+  return withFree(kept);
 }
 
 /**
@@ -119,14 +126,14 @@ export function buildLeadNotes(input: LeadNotesInput): string {
   const briefing = normalizeQuoteBriefing(input.briefing);
   const origin = input.origin && LEAD_ORIGINS.includes(input.origin) ? input.origin : null;
   const campaignName = oneLine(input.campaignName) || oneLine(briefing?.actionName);
-  const audience = oneLine(campaign?.audience ? campaignBriefFieldLabels.audience[campaign.audience] : '');
-  const scale = oneLine(campaign?.scale ? campaignBriefFieldLabels.scale[campaign.scale] : '');
+  const audience = campaign?.audience ? oneLine(campaignBriefFieldLabels.audience[campaign.audience]) : '';
+  const scale = campaign?.scale ? oneLine(campaignBriefFieldLabels.scale[campaign.scale]) : '';
   const budget = briefing?.budgetRange
     ? `${quoteBriefingLabels.budgetRange[briefing.budgetRange]}${briefing.budgetScope ? ` ${quoteBriefingLabels.budgetScope[briefing.budgetScope]}` : ''}`
     : '';
   const deadline = deadlineText(input.deadline, briefing);
   const idea = oneLine(input.idea);
-  const mood = oneLine(campaign?.mood ? campaignBriefFieldLabels.mood[campaign.mood] : '');
+  const mood = campaign?.mood ? oneLine(campaignBriefFieldLabels.mood[campaign.mood]) : '';
   const quiz = oneLine(input.quizResult);
   const answer = briefing?.responseChannel ? RESPONSE_CHANNEL_NOTES[briefing.responseChannel] : 'sem preferência';
   const url = typeof input.selectionUrl === 'string' ? input.selectionUrl.trim() : '';
@@ -145,8 +152,5 @@ export function buildLeadNotes(input: LeadNotesInput): string {
   if (!lines.length && !url) return free.slice(0, LEAD_NOTES_MAX_LENGTH);
 
   lines.push(`responder por: ${answer}`);
-  const entries: Array<{ text: string; url?: boolean }> = lines.map((text) => ({ text }));
-  if (url) entries.push({ text: `seleção: ${url}`, url: true });
-  if (free) entries.push({ text: `observações: ${free}` });
-  return fitLeadNotes(entries, LEAD_NOTES_MAX_LENGTH);
+  return fitLeadNotes(lines, url, free, LEAD_NOTES_MAX_LENGTH);
 }

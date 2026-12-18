@@ -16,7 +16,7 @@ function items(count: number, category = 'Mochilas'): MagazineItem[] {
 }
 
 describe('paginateMagazine (Z-187/Z-189, G07)', () => {
-  it('capricha a revista com um Ãºnico item', () => {
+  it('capricha a revista com um único item', () => {
     const pages = paginateMagazine(items(1), 'editorial');
     expect(pages.map((page) => page.kind)).toEqual(['capa', 'itens', 'fecho']);
     expect(pages[1]!.items).toHaveLength(1);
@@ -56,7 +56,7 @@ describe('paginateMagazine (Z-187/Z-189, G07)', () => {
     }
   });
 
-  it('no modelo de grade cada categoria abre uma seÃ§Ã£o prÃ³pria', () => {
+  it('no modelo de grade cada categoria abre uma seção própria', () => {
     const pages = paginateMagazine([...items(2, 'Mochilas'), ...items(1, 'Canecas')], 'grade');
     expect(pages.map((page) => page.kind)).toEqual(['capa', 'secao', 'itens', 'secao', 'itens', 'fecho']);
     expect(pages[1]!.sectionTitle).toBe('Mochilas');
@@ -67,7 +67,7 @@ describe('paginateMagazine (Z-187/Z-189, G07)', () => {
     expect(paginateMagazine([], 'editorial').map((page) => page.kind)).toEqual(['capa', 'fecho']);
   });
 
-  it('numera as pÃ¡ginas na ordem de leitura', () => {
+  it('numera as páginas na ordem de leitura', () => {
     const pages = paginateMagazine(items(12), 'grade');
     expect(pages.map((page) => page.index)).toEqual(pages.map((_, index) => index));
   });

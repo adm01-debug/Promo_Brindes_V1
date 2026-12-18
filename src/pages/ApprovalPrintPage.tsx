@@ -154,7 +154,7 @@ export default function ApprovalPrintPage() {
 
       {phase === 'carregando' ? (
         <div className="approval-sheet__state" role="status" aria-label="Preparando a campanha para impressão">
-          Preparando a campanha para impressãoâ€¦
+          Preparando a campanha para impressão…
         </div>
       ) : null}
 
@@ -190,7 +190,7 @@ export default function ApprovalPrintPage() {
             ) : null}
             <p className="approval-sheet__kicker">{brandName} · Para aprovar</p>
             <h1>{title}</h1>
-            {cover.idea ? <p className="approval-sheet__idea">“{cover.idea}â€</p> : null}
+            {cover.idea ? <p className="approval-sheet__idea">“{cover.idea}”</p> : null}
             <ul className="approval-sheet__facts">
               <li>
                 <strong>{summary.units.toLocaleString('pt-BR')}</strong> {summary.units === 1 ? 'peça' : 'peças'} em {summary.items}{' '}

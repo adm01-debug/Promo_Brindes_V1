@@ -693,8 +693,8 @@ export default function QuotePage() {
         // Z-224/H08: grava a impressão digital do que acabou de ser aceito
         // para avisar se a pessoa reenviar o mesmo briefing em minutos.
         rememberSentBriefing(quoteBriefingFingerprint({
-          email: payload.contact.email,
-          notes: payload.contact.notes,
+          email: contact.email,
+          notes: submittedNotes,
           items: submittedSelection.items,
           campaign: submittedSelection.campaign,
           briefing: submittedBriefing,
