@@ -279,10 +279,15 @@ solicitação no histórico" — e nunca construiu o destino. Sobrou CSS órfão
 `src/styles.css` (`.sp-asset .text-button`, sem nenhum `.text-button` dentro de `.sp-asset`).
 A auditoria de 20/11 registra a inversão: `docs/audits/planejado-x-implementado-20261120/10-reverificacao-29-11-pf-novo.md:1832` (NV-099) dava o botão como implementado.
 
-Não foi corrigido nesta PR de propósito: `AGENTS.md` manda anotar outro bug em "Próximos
-passos" em vez de consertar fora de escopo, e botão novo em tela pública exige mockup aprovado
-pelo dono. É implementável sem campo novo no banco — `listMyBriefingAssets()` já lista os
-anexos do titular, então o histórico consegue reanexar sem guardar os ids no recibo.
+**Corrigido na PR #720**, em branch própria (`claude/fix-revincular-anexo-261218-0520`), não
+aqui: uma tarefa, uma branch. A ação volta para dentro do próprio aviso, que é onde o CSS
+aprovado já a posicionava — por isso a correção não tem uma linha de CSS. O recibo passa a
+guardar os ids do anexo (validados por forma, tamanho e teto, porque viram argumento de RPC
+e vêm de armazenamento não confiável) e a confirmação refaz o vínculo com `claimHistory` +
+`attachMyBriefingAssetsToQuote`, sem reenviar o briefing. O aviso ficou com três estados
+honestos: com sessão e ids oferece a nova tentativa; com ids e sem sessão manda entrar; sem
+ids não promete nada. Uma armadilha apareceu no caminho e está coberta por teste: responder
+ao feedback gravava o retrato do primeiro render e desfazia um vínculo recém-feito.
 
 ### Passada E — valor de constante alterado
 
