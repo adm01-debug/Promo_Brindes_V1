@@ -191,14 +191,30 @@ const BUDGET_LIMITS = {
   // pura medida no mesmo dia da 277,9 KiB (antes da Z-091 a branch media 288,8).
   // O teto fica 1,4 KiB acima do medido, o criterio de sempre; a folga do
   // Brotli medido em 55,8 KiB nesta branch; 59 mantem ~3 KiB de folga.
-  // Recalibrado em 18/12/2026 de 306/59 para 310/60 KiB: a Z-178/Z-179 (kit
-  // por uma frase e identidade do kit) somou as classes `.kit-prompt*` e
-  // `.kit-identity*` em src/pages/kit-builder.css. Medicao desta arvore: antes
-  // da UI 305,5 KiB raw, depois 308,5 raw / 56,4 Brotli — o CSS e chunk lazy do
-  // kit builder, nenhuma classe legada alterada. 310 deixa 1,5 KiB de folga,
-  // dentro do criterio de ~1 a 4 KiB das recalibracoes anteriores.
-  cssRaw: 310,
-  cssBrotli: 60,
+  // Recalibrado em 18/12/2026 de 306 para 312 KiB no CSS e de 465/469 para
+  // 467/471 KiB Brotli na JS: o agente de kit (Z-177/Z-178/Z-179) somou
+  // `src/components/kit/KitPrompt.tsx`, `KitIdentity.tsx`, as regras de
+  // `src/pages/kit-builder.css` e `shared/kitAi.ts`, tudo carregado junto da
+  // propria tela do kit; nenhum modulo legado foi substituido. Build de
+  // producao desta branch medida aqui: CSS 308,5 KiB raw / 56,4 Brotli, JS
+  // 1574,9 / 464,6 e entrada 605,1 / 150,6; inicial 172,0 e maior chunk
+  // assincrono 24,1 Brotli. A JS passava por 0,4 KiB, folga abaixo da
+  // variacao de runner que este mesmo arquivo ja registrou; 467/471 devolve
+  // ~2,4 KiB, e 312 deixa ~3,5 KiB no CSS — o criterio das recalibracoes
+  // anteriores. Teto sem teste apodrece em silencio.
+  //
+  // Correcao em 18/12/2026, depois de a CI reprovar: a medicao acima e a do
+  // build de producao, e a etapa "Record the performance budget evidence" de
+  // quality.yml mede outra coisa — o `dist/` que o servidor do e2e deixa, com
+  // as dez variaveis de ambiente de playwright.config.ts ligadas, conferido
+  // contra o teto de PIOR CASO (E-183). Nesse perfil o kit mede JS 1589,7 KiB
+  // raw / 468,7 Brotli (CSS 308,5/56,4, entrada 609,1/151,6, inicial 173,0,
+  // maior chunk assincrono 24,1), e so o bruto de pior caso estourava, por 2,7
+  // KiB. Sobe 1587 -> 1593, folga de ~3,3 KiB. `javascriptRaw` fica em 1587 de
+  // proposito: o perfil normal mede 1574,9 e passa, e apertar um teto que a
+  // `main` fixou nao e decisao desta branch.
+  cssRaw: 312,
+  cssBrotli: 59,
   // Z-290 (pagina do presente + QR no resumo do kit) somou PresentPage,
   // presentToken, PresentQr e a regra de redacao /presente/:token. Medido nesta
   // branch em 16/12/2026: JavaScript total 1468,9 KiB nos dois perfis, por isso
@@ -217,7 +233,7 @@ const BUDGET_LIMITS = {
   // feature nova nesta mudanca (so a consolidacao do compartilhamento do quiz,
   // que remove codigo).
   javascriptRaw: 1587,
-  javascriptRawWorstCase: 1587,
+  javascriptRawWorstCase: 1593,
   // Recalibrado em 17/12/2026 de 272/50, 1430/1442 e 434/438 para 275/50,
   // 1441/1455 e 434/438 KiB: a Z-220 (bloco "quem atende voce" na pagina de
   // contato) somou o componente WhoAnswers e o modulo src/lib/atendimento.ts
