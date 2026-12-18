@@ -15,6 +15,9 @@ const labels = {
   quantity: { 'ate-50': 'Até 50 peças', '50-200': '50–200 peças', '200-1000': '200–1.000 peças', '1000-mais': 'Mais de 1.000 peças' },
 } as const;
 
+/** Z-224: os mesmos rótulos, campo a campo, para a nota compacta do briefing. */
+export const campaignBriefFieldLabels = labels;
+
 function optionalValue<Value extends string>(value: unknown, allowed: Set<Value>): Value | undefined {
   return typeof value === 'string' && allowed.has(value as Value) ? value as Value : undefined;
 }
