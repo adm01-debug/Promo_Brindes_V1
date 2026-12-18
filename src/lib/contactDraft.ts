@@ -1,5 +1,6 @@
 import { STORAGE_KEYS } from './storageKeys';
 import type { ContactLead } from '../types';
+import { PHONE_MAX_CHARS } from '../../shared/contactRules';
 
 const STORAGE_KEY = STORAGE_KEYS.contactDraft.name;
 const MAX_AGE_MS = 24 * 60 * 60 * 1_000;
@@ -29,7 +30,7 @@ function normalizeLead(lead: ContactLead): ContactLead {
   return {
     name: lead.name.slice(0, 100),
     email: lead.email.slice(0, 160),
-    phone: lead.phone.slice(0, 24),
+    phone: lead.phone.slice(0, PHONE_MAX_CHARS),
     message: lead.message.slice(0, 800),
     responseChannel: (CHANNELS.includes(String(lead.responseChannel)) ? lead.responseChannel : '') as ContactLead['responseChannel'],
     privacyAccepted: Boolean(lead.privacyAccepted),

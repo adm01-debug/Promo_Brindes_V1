@@ -1,6 +1,7 @@
 import { STORAGE_KEYS } from './storageKeys';
 import type { QuoteBriefingForm, QuoteContact } from '../types';
 import { EMPTY_QUOTE_BRIEFING, quoteBriefingForm } from './quoteBriefing';
+import { PHONE_MAX_CHARS } from '../../shared/contactRules';
 
 const STORAGE_KEY = STORAGE_KEYS.quoteDraft.name;
 // Z-107: o briefing é trabalho de vários minutos (prazo, verba, referências) e
@@ -87,7 +88,7 @@ function normalizeContact(contact: QuoteContact): QuoteContact {
     name: contact.name.slice(0, 100),
     company: contact.company.slice(0, 150),
     email: contact.email.slice(0, 160),
-    phone: contact.phone.slice(0, 24),
+    phone: contact.phone.slice(0, PHONE_MAX_CHARS),
     city: contact.city.slice(0, 100),
     deadline: contact.deadline.slice(0, 10),
     notes: contact.notes.slice(0, 800),
