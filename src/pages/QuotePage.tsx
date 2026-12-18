@@ -933,7 +933,10 @@ export default function QuotePage() {
             <span className="sr-only" role="status" aria-live="polite">{sending ? 'Enviando o briefing.' : ''}</span>
             {slowSending && <p className="quote-submit-note">O envio está demorando mais que o normal — não feche a página.</p>}
             <div className="quote-submit"><div><strong>Pronto para ativar a curadoria?</strong><span>Você alinha todos os detalhes com nosso time de especialistas antes de qualquer decisão.</span></div><button className="button button--green button--large" type="submit" disabled={sending || assetBusy} aria-busy={sending}>{sending ? <><span className="submit-spinner" aria-hidden="true" />Enviando o briefing…</> : assetBusy ? 'Aguardando o anexo…' : <><Send size={18} /> Enviar briefing</>}</button></div>
-            <p className="quote-submit-note"><a href={whatsappHref} target="_blank" rel="noopener noreferrer" onClick={() => trackFunnelEvent('whatsapp_opened', { placement: 'utility' })}>Prefere falar direto? Abrir no WhatsApp com este contexto</a></p>
+            <p className="quote-submit-note"><a href={whatsappHref} target="_blank" rel="noopener noreferrer" onClick={() => {
+                trackFunnelEvent('whatsapp_opened', { placement: 'utility' });
+                trackFunnelEvent('contact_whatsapp_prefilled', { origem: 'catalogo' });
+              }}>Prefere falar direto? Abrir no WhatsApp com este contexto</a></p>
             </fieldset>
           </form>
         </section>

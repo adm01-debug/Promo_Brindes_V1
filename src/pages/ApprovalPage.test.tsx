@@ -78,7 +78,13 @@ describe('ApprovalPage (Z-206)', () => {
     expect(screen.getByText(/gerada em/)).toBeInTheDocument();
     expect((await screen.findAllByText(/Versão/)).length).toBeGreaterThan(0);
     expect(await screen.findByText('170')).toBeInTheDocument();
-    expect(mocks.track).toHaveBeenCalledWith('approval_open', { item_count: 2 });
+    expect(mocks.track).toHaveBeenCalledWith('approval_open', { item_count: 2, origem: 'link' });
+  });
+
+  it('abre sem o token da capa como a própria pessoa que montou (Z-229)', async () => {
+    renderPage();
+    expect(await screen.findByRole('heading', { level: 2, name: 'Caneca térmica' })).toBeInTheDocument();
+    await waitFor(() => expect(mocks.track).toHaveBeenCalledWith('approval_open', { item_count: 2, origem: 'propria' }));
   });
 
   it('lista as peças com o motivo da curadoria', async () => {
