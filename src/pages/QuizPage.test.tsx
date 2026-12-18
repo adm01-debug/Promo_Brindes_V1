@@ -42,10 +42,10 @@ async function responderate(step: number) {
   expect(screen.getByRole('status')).toHaveTextContent(`${step + 1} de 8`);
 }
 
-/** Z-087/Z-088: a verba passa pelo botão Continuar; o alcance é opcional. */
+/** Z-087/Z-088: a verba avança ao escolher a faixa; o alcance é opcional. */
 async function avancarVerba(step: number, alcance?: 'Por pessoa' | 'Total da ação') {
   if (alcance) await userEvent.click(screen.getByRole('button', { name: alcance }));
-  await userEvent.click(screen.getByRole('button', { name: /Continuar/ }));
+  await userEvent.click(screen.getByRole('button', { name: /^Até R\$ 25/ }));
   expect(screen.getByRole('status')).toHaveTextContent(`${step + 1} de 8`);
 }
 
@@ -134,7 +134,7 @@ describe('quiz de campanha (Z-089/Z-090)', () => {
       await userEvent.click(screen.getByRole('button', { name: /Pular esta pergunta/ }));
       expect(screen.getByRole('status')).toHaveTextContent(`${step + 1} de 8`);
     }
-    await userEvent.click(screen.getByRole('button', { name: 'Pular' }));
+    await userEvent.click(screen.getByRole('button', { name: /Pular esta pergunta/ }));
     await userEvent.click(screen.getByRole('button', { name: /Sem data/ }));
     await userEvent.click(screen.getByRole('button', { name: /Ver o resultado/ }));
     const card = document.querySelector('.quiz-result__card') as HTMLElement;
@@ -163,7 +163,7 @@ describe('quiz de campanha (Z-089/Z-090)', () => {
       await userEvent.click(screen.getByRole('button', { name: /Pular esta pergunta/ }));
       expect(screen.getByRole('status')).toHaveTextContent(`${step + 1} de 8`);
     }
-    await userEvent.click(screen.getByRole('button', { name: 'Pular' }));
+    await userEvent.click(screen.getByRole('button', { name: /Pular esta pergunta/ }));
     await userEvent.click(screen.getByRole('button', { name: /Sem data/ }));
     await userEvent.click(screen.getByRole('button', { name: /Ver o resultado/ }));
 
@@ -185,7 +185,7 @@ describe('quiz de campanha (Z-089/Z-090)', () => {
       await userEvent.click(screen.getByRole('button', { name: /Pular esta pergunta/ }));
       expect(screen.getByRole('status')).toHaveTextContent(`${step + 1} de 8`);
     }
-    await userEvent.click(screen.getByRole('button', { name: 'Pular' }));
+    await userEvent.click(screen.getByRole('button', { name: /Pular esta pergunta/ }));
     await userEvent.click(screen.getByRole('button', { name: /Sem data/ }));
     await userEvent.click(screen.getByRole('button', { name: /Ver o resultado/ }));
 

@@ -19,7 +19,7 @@ import {
   CAMPAIGN_SCALES,
   type CampaignSelection,
 } from '../lib/campaignPresets';
-import { BUDGET_RANGE_OPTIONS, BUDGET_SCOPE_OPTIONS, quoteBriefingLabels } from '../lib/quoteBriefing';
+import { BUDGET_RANGE_OPTIONS, BUDGET_SCOPE_OPTIONS } from '../lib/quoteBriefing';
 import { CAMPAIGN_NAME_LIMIT, campaignResult, cleanCampaignName } from '../lib/campaignResult';
 import { ideaPathFromCampaign } from '../lib/ideaCampaign';
 import { useCatalog } from '../lib/hooks';
@@ -156,23 +156,41 @@ export default function QuizPage() {
     });
   }, []);
 
+  /**
+   * Z-087: a verba entra no rascunho do pedido no instante da escolha — a mesma
+   * fonte que `finish` usa — para nao depender de mais um campo no estado do quiz.
+   */
+  function chooseBudget(range: QuizState['budgetRange']) {
+    const draft = loadQuoteDraft();
+    saveQuoteDraft({ ...draft, briefing: { ...draft.briefing, budgetRange: range } });
+    update({ budgetRange: range });
+  }
+
+  function chooseBudgetScope(scope: QuizState['budgetScope']) {
+    const draft = loadQuoteDraft();
+    saveQuoteDraft({ ...draft, briefing: { ...draft.briefing, budgetScope: scope } });
+    update({ budgetScope: scope });
+  }
+
   useEffect(() => {
     if (state.done) document.title = `${result.name} · ${publicPageMeta.quiz.title}`;
   }, [state.done, result.name]);
 
   function answer(key: StepKey, value: string) {
     trackFunnelEvent('quiz_step', { posicao_faixa: positionBand(state.step + 1) });
+    const nextStep = Math.min(state.step + 1, STEPS.length - 1);
     if (key === 'deadline') {
-      update({ deadline: value, step: Math.min(state.step + 1, STEPS.length - 1) });
+      update({ deadline: value, step: nextStep });
       return;
     }
     if (key === 'budget') {
-      // Z-087: verba e alcance chegam juntos; "Pular" deixa os dois vazios.
-      update({ budgetRange: value as QuizState['budgetRange'], step: Math.min(state.step + 1, STEPS.length - 1) });
+      // Z-087: a faixa vai para o rascunho no instante da escolha.
+      chooseBudget(value as QuizState['budgetRange']);
+      update({ step: nextStep });
       return;
     }
     if (key === 'name') return;
-    update({ selection: { ...state.selection, [key]: value }, step: Math.min(state.step + 1, STEPS.length - 1) });
+    update({ selection: { ...state.selection, [key]: value }, step: nextStep });
   }
 
   function back() {
@@ -183,21 +201,25 @@ export default function QuizPage() {
     update({ step: Math.max(state.step - 1, 0) });
   }
 
+  /** Z-087: pular a verba nao inventa faixa — limpa o que tiver sido escolhido. */
+  function skipBudget() {
+    chooseBudget('');
+    chooseBudgetScope('');
+    update({ step: Math.min(state.step + 1, STEPS.length - 1) });
+  }
+
   // Z-091: o que o quiz recolheu chega ao briefing e ao catalogo pelos campos
   // que ja existem (contexto de campanha + detalhes do pedido); nada de canal
   // paralelo. O prazo so e gravado quando a pessoa informou uma data.
   function finish() {
     const brief = campaignBriefFromSelection(state.selection);
     if (brief) cart.setCampaign(brief);
-    if (state.deadline || state.campaignName || state.budgetRange) {
+    if (state.deadline || state.campaignName) {
       const draft = loadQuoteDraft();
       saveQuoteDraft({
         ...draft,
         briefing: {
           ...draft.briefing,
-          ...(state.budgetRange
-            ? { budgetRange: state.budgetRange, budgetScope: state.budgetScope || 'por-pessoa' as const }
-            : {}),
           ...(state.deadline ? { eventDate: state.deadline, deadlineFlexibility: 'data-fixa' as const } : {}),
           ...(state.campaignName ? { actionName: state.campaignName } : {}),
         },
@@ -342,9 +364,9 @@ export default function QuizPage() {
     );
   }
 
-  const currentOptions = step.key === 'budget'
-    ? BUDGET_RANGE_OPTIONS.map((option) => ({ value: option.value, label: option.label, description: option.description }))
-    : step.options;
+  // Z-087: a verba reaproveita as faixas do briefing no lugar de mais um campo em STEPS.
+  const currentOptions: ReadonlyArray<{ value: string; label: string; description: string }> =
+    step.key === 'budget' ? BUDGET_RANGE_OPTIONS : step.options;
   const selectedValue = step.key === 'budget' ? state.budgetRange : step.key === 'deadline' || step.key === 'name' ? undefined : state.selection[step.key];
   return (
     <main className="quiz-page">
@@ -358,7 +380,7 @@ export default function QuizPage() {
             <ArrowLeft aria-hidden /> Voltar
           </button>
           <div className="quiz-step__skip-group">
-            <button type="button" className="quiz-step__link" onClick={() => update({ step: Math.min(state.step + 1, STEPS.length - 1) })}>
+            <button type="button" className="quiz-step__link" onClick={step.key === 'budget' ? skipBudget : () => update({ step: Math.min(state.step + 1, STEPS.length - 1) })}>
               Pular esta pergunta
             </button>
             <Link className="quiz-step__skip" to="/catalogo">Ver o catálogo</Link>
@@ -405,17 +427,11 @@ export default function QuizPage() {
                   type="button"
                   className={state.budgetScope === option.value ? 'is-selected' : ''}
                   aria-pressed={state.budgetScope === option.value}
-                  onClick={() => update({ budgetScope: option.value })}
+                  onClick={() => chooseBudgetScope(option.value)}
                 >
                   {option.label}
                 </button>
               ))}
-            </div>
-            <div className="quiz-step__field-actions">
-              <button type="button" className="quiz-step__primary" onClick={() => answer('budget', state.budgetRange)}>
-                Continuar <ArrowRight aria-hidden />
-              </button>
-              <button type="button" className="quiz-step__link" onClick={() => answer('budget', '')}>Pular</button>
             </div>
           </div>
         )}
