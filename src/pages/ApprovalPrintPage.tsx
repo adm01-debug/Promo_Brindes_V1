@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useParams, useSearchParams } from 'react-router-dom';
 import { Seo } from '../components/Seo';
 import { trackFunnelEvent } from '../lib/analytics';
@@ -8,9 +8,11 @@ import {
   readApprovalCover,
 } from '../lib/approval';
 import { fetchProductsByIds } from '../lib/catalog';
+import { readableMagazineAccent } from '../lib/magazineAccent';
+import { linkBrand } from '../lib/sharedBrand';
 import { replaceBrokenProductImage } from '../lib/images';
 import { loadProductContent } from '../lib/productContent';
-import { fetchPersistentSharedSelection, hydrateSharedSelectionDetails } from '../lib/sharedSelection';
+import { fetchPersistentSharedSelection, hydrateSharedSelectionDetails, type SharedSelectionBranding } from '../lib/sharedSelection';
 import { persistentSharedSelectionsEnabled } from '../lib/siteFeatureFlags';
 import { usageIndex } from '../lib/usageIndex';
 import type { QuoteItem } from '../types';
@@ -52,6 +54,9 @@ export default function ApprovalPrintPage() {
   const [phase, setPhase] = useState<Phase>('carregando');
   const [items, setItems] = useState<QuoteItem[]>([]);
   const [unavailable, setUnavailable] = useState(0);
+  // Z-243: marca que viaja no link (nome, acento e logo consentido).
+  const [linkBranding, setLinkBranding] = useState<SharedSelectionBranding | null>(null);
+  const [logoUrl, setLogoUrl] = useState<string | null>(null);
   const [reasons, setReasons] = useState<Record<string, string>>({});
   const [autoPrinted, setAutoPrinted] = useState(false);
   const sheetsRef = useRef<HTMLElement | null>(null);
@@ -75,6 +80,8 @@ export default function ApprovalPrintPage() {
         if (!active || controller.signal.aborted) return;
         const hydration = hydrateSharedSelectionDetails(selection.items, products);
         setItems(hydration.items);
+        setLinkBranding(selection.branding ?? null);
+        setLogoUrl(selection.logoUrl ?? null);
         setUnavailable(hydration.unavailableProductReferences.length + hydration.unavailableVariantReferences.length);
         setPhase('pronto');
       })
@@ -122,9 +129,16 @@ export default function ApprovalPrintPage() {
   }, [autoPrinted, items.length, phase, print]);
 
   const title = cover.name || 'Campanha para o seu time';
+  const brand = linkBrand(linkBranding, logoUrl);
+  const brandAccent = readableMagazineAccent(brand?.accent);
+  const brandName = brand?.name ?? 'Promo Brindes';
 
   return (
-    <main className="approval-sheet" ref={sheetsRef}>
+    <main
+      className={brandAccent ? 'approval-sheet approval-sheet--brand' : 'approval-sheet'}
+      style={brandAccent ? ({ '--approval-brand': brandAccent } as CSSProperties) : undefined}
+      ref={sheetsRef}
+    >
       <Seo
         title={`${title} | Aprovação em PDF`}
         description={cover.idea || 'Campanha para aprovação, pronta para imprimir.'}
@@ -161,7 +175,20 @@ export default function ApprovalPrintPage() {
       {phase === 'pronto' && items.length ? (
         <>
           <section className="approval-sheet__cover">
-            <p className="approval-sheet__kicker">Promo Brindes · Para aprovar</p>
+            {brand ? (
+              <div className="approval-sheet__brand">
+                {brand.logoUrl ? (
+                  <img
+                    className="approval-sheet__logo"
+                    src={brand.logoUrl}
+                    alt={brand.name ? `Logotipo de ${brand.name}` : 'Logotipo da marca'}
+                    decoding="async"
+                    onError={(event) => { event.currentTarget.style.display = 'none'; }}
+                  />
+                ) : null}
+              </div>
+            ) : null}
+            <p className="approval-sheet__kicker">{brandName} · Para aprovar</p>
             <h1>{title}</h1>
             {cover.idea ? <p className="approval-sheet__idea">“{cover.idea}â€</p> : null}
             <ul className="approval-sheet__facts">
@@ -239,7 +266,7 @@ export default function ApprovalPrintPage() {
           </ol>
 
           <p className="approval-sheet__counter" aria-live="polite">
-            {items.length} {items.length === 1 ? 'item' : 'itens'} · Promo Brindes
+            {items.length} {items.length === 1 ? 'item' : 'itens'} · {brandName}
           </p>
         </>
       ) : null}

@@ -95,4 +95,29 @@ describe('ApprovalPrintPage (Z-209)', () => {
     expect(await screen.findByText('Esta campanha não está mais disponível')).toBeInTheDocument();
     expect(window.print).not.toHaveBeenCalled();
   });
+
+  it('Z-243: com marca no link, a capa impressa assina com nome, cor e logo', async () => {
+    mocks.fetchPersistent.mockResolvedValue({
+      items: [
+        { id: '11111111-1111-4111-8111-aaaaaaaaaaaa', q: 120 },
+        { id: '11111111-1111-4111-8111-bbbbbbbbbbbb', q: 40 },
+      ],
+      expiresAt: '2027-01-01T00:00:00.000Z',
+      createdAt: null,
+      branding: { marca: 'Grupo Aurora', principal: '#112233', paleta: ['#112233'] },
+      logoUrl: 'https://proj.supabase.co/storage/v1/object/sign/customer-briefing-assets/logo.png?token=t',
+    });
+    renderPage(`?c=${COVER}`);
+    expect(await screen.findByText('Grupo Aurora · Para aprovar')).toBeInTheDocument();
+    expect(screen.getByAltText('Logotipo de Grupo Aurora')).toHaveAttribute('src', expect.stringContaining('customer-briefing-assets'));
+    expect(document.querySelector('.approval-sheet')).toHaveClass('approval-sheet--brand');
+    expect(document.querySelector('.approval-sheet__counter')?.textContent).toContain('Grupo Aurora');
+  });
+
+  it('Z-243: sem marca, a capa impressa mantem o padrao do site', async () => {
+    renderPage(`?c=${COVER}`);
+    expect(await screen.findByText('Promo Brindes · Para aprovar')).toBeInTheDocument();
+    expect(document.querySelector('.approval-sheet__brand')).toBeNull();
+    expect(document.querySelector('.approval-sheet')).not.toHaveClass('approval-sheet--brand');
+  });
 });
