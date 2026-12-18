@@ -165,3 +165,61 @@ que não tenha sido substituído por versão equivalente ou melhor. O único tra
 perdido encontrado nesta rodada foi o commit órfão `15a161b4`
 (`e2e/errors-progress.mobile.spec.ts` + a persistência de `categoryId` da Z-109), restaurado
 na PR #713.
+
+---
+
+## Complemento — 18/12/2026, varredura por símbolo (a que faltava)
+
+As rodadas anteriores, esta incluída, só perguntavam **"que arquivo novo sumiu?"** (`git diff
+--diff-filter=A`). Isso deixa um buraco grande: uma função nova, um botão, uma coluna ou uma
+regra acrescentada **dentro de um arquivo que já existia** passa batido. Foi nesse buraco que
+estava o achado mais sério do dia.
+
+### Método
+
+Para cada commit de cada ref que não é ancestral da `main`, extrair do diff contra o
+`merge-base` tudo o que foi **adicionado** e conferir, símbolo a símbolo, contra a árvore
+inteira da `main` (`src api shared scripts site-supabase e2e tests content`). Duas passadas,
+com conjuntos de padrões diferentes:
+
+| Passada | O que procura | Commits | Símbolos | Ausentes da `main` |
+| --- | --- | --- | --- | --- |
+| B — declarações | `export function/const/type/interface/class`, `create function/table/view/policy/trigger/index`, `data-testid`, título de `describe`/`it`/`test` | 1.697 | 1.369 | 54 |
+| C — padrões amplos | `add column`, `create policy "…"`, `create index`, `create trigger`, `create type`, `grant`, `trackFunnelEvent('…')`, `track('…')`, `VITE_*`, `FATORX_*`, `process.env.*`, `path: '…'`, `aria-label`, função interna não exportada | 1.718 | 2.772 | 61 |
+
+Cobertura de refs: **1.893 refs / 1.036 commits distintos**, com todas as famílias baixadas —
+`arq` 380, `autosave` 254, `bkp` 1, `pr` 702, `tags` 543, `heads` 8. As rodadas anteriores
+tinham deixado **3 refs sem baixar**, e uma delas era justamente a do achado abaixo.
+
+### O achado que o método antigo escondia
+
+`refs/autosave/claude/feat-kit-ia-frase-261218-0210` — o agente de kit por uma frase
+(Z-177/Z-178/Z-179), 1.301 linhas. O commit da branch tinha **só o back-end**;
+`KitPrompt.tsx`, `KitIdentity.tsx`, a ligação em `KitBuilderPage.tsx` e as regras de
+`kit-builder.css` existiam apenas dentro do snapshot de autosave `7bf67c17`, ou seja, fora de
+qualquer commit. Resgatado na PR #718. (A PR #717, do próprio autor, apareceu depois, com o
+mesmo conteúdo já commitado — ver a PR #718 para a comparação das duas.)
+
+### Veredito dos 115 símbolos ausentes
+
+Cada grupo foi verificado por agente dedicado, **lendo o código**, com uma segunda passada
+tentando derrubar o veredito. Nenhum veredito de "ausente" sobreviveu à refutação.
+
+- **22 grupos verificados** (15 na passada B, 7 na C): **todos** com o comportamento na `main`,
+  na maioria das vezes com a função, o teste ou o rótulo **renomeado**, e várias vezes com a
+  `main` mais avançada que o ref (prazo curto por produto em vez de mínimo fixo; data de
+  desligamento da v1 fixa em vez de variável de ambiente; canônico do catálogo com `noindex`
+  por recorte; `.ics` com VTIMEZONE e dobramento RFC 5545).
+- **3 perdas reais, todas de cobertura de teste**, repostas na PR #719: histórico do radar
+  (N-016), contexto de campanha no carrinho e origem da visualização (`has_query`, incluindo
+  SKU exato).
+- **4 sinais descartados de propósito**, registrados para ninguém tentar de novo:
+  `contact_submitted` com canal de e-mail no fallback e erro cru da RPC (revertidos),
+  `MINIMUM_PRODUCTION_BUSINESS_DAYS` e `occasionSocialImages` (substituídos por versão melhor).
+
+### O que isto fecha
+
+Com as duas passadas, as famílias de ref estão varridas **tanto por arquivo novo quanto por
+símbolo acrescentado**. Quem for repetir esta auditoria: o ganho agora está em padrões que
+estas duas passadas ainda não cobrem (texto de interface sem `aria-label`, mudança de valor
+de constante, remoção de regra), não em mais refs.
