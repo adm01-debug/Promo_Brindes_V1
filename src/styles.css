@@ -3064,6 +3064,18 @@ form.catalog-search > .search-suggestions { display: none; pointer-events: none;
 }
 
 /* Z-160: "combina com" — curadoria por SKU; o bloco só aparece com dois produtos vivos. */
+.techniques__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 22px 0 0; padding: 0; list-style: none; }
+.techniques__card { min-width: 0; padding: 14px; background: var(--white); border: 1.5px solid var(--ink); border-radius: 18px; box-shadow: 4px 4px 0 #d4d0c4; }
+.techniques__card h3 { margin: 12px 0 6px; font-size: .95rem; }
+.techniques__sample { display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; overflow: hidden; background: linear-gradient(145deg, #f8f7f2 0%, #eeece5 100%); border-bottom: 1.5px solid var(--ink); border-radius: 12px; }
+.techniques__sample img { width: 100%; height: 100%; object-fit: cover; }
+.techniques__no-sample { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: .72rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.techniques__serve { margin: 0 0 8px; color: var(--muted); font-size: .82rem; line-height: 1.45; }
+.techniques__facts { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: .78rem; font-weight: 600; }
+.techniques__facts li { display: flex; align-items: center; gap: 6px; }
+.techniques__jargon { display: flex; gap: 6px; margin: 10px 0 0; padding-top: 8px; border-top: 1px dashed #d4d0c4; color: var(--muted); font-size: .74rem; line-height: 1.45; }
+.techniques__jargon svg { flex: 0 0 auto; margin-top: 2px; }
+
 .pairs-with__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
 .pairs-with__card { min-width: 0; padding: 12px; background: var(--white); border: 1.5px solid var(--ink); border-radius: 17px; box-shadow: 4px 4px 0 #d4d0c4; }
 .pairs-with__image { display: block; aspect-ratio: 1 / 1; overflow: hidden; background: linear-gradient(145deg, #f8f7f2 0%, #eeece5 100%); border-bottom: 1.5px solid var(--ink); border-radius: 12px; }
