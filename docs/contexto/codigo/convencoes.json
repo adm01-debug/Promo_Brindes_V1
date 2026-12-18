@@ -21,9 +21,9 @@
    "src/context (4)"
   ],
   "testes": [
-   "co-localizado (*.test) (263)",
+   "co-localizado (*.test) (264)",
    "tests/ (161)",
-   "e2e/ (49)"
+   "e2e/ (50)"
   ],
   "edge_functions": null,
   "migrations": "site-supabase/supabase/migrations",
@@ -53,11 +53,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(catálogo): visitante via \"Failed to fetch\" quando uma leitura falhava (#721)",
    "fix(contato): o teto do telefone passa a vir de um lugar só (E-166) (#723)",
    "fix(rotas): 4 rotas públicas respondiam 404 por falta de rewrite (#722)",
    "fix(briefing): refazer a nova tentativa de vincular arquivo, que a tela prometia sem entregar (#720)",
-   "test(radar): repor as 9 guardas de histórico, campanha e origem da busca que se perderam (#719)",
-   "feat: relatório de conteúdo órfão (Z-284), runbook de feed e estúdio (Z-299) e três etapas relidas (#716)"
+   "test(radar): repor as 9 guardas de histórico, campanha e origem da busca que se perderam (#719)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

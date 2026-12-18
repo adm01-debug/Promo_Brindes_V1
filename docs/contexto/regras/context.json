@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "569674d5f2978e2250d10646bdac66fbe249297e",
+  "sha": "af7ae9feb9073939b5e064d88252a5e09152bfe0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-18 06:06 UTC",
-  "files_total": 1550,
-  "code_files": 1136,
-  "code_lines": 164098,
+  "generated_at": "2026-12-18 06:53 UTC",
+  "files_total": 1552,
+  "code_files": 1138,
+  "code_lines": 164199,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "6cb331e1b08ed7cf",
+ "facts_hash": "1404bfe7c7e1c4c2",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,7 +368,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 585,
+   ".ts": 587,
    ".tsx": 262,
    ".sql": 179,
    ".mjs": 101,
@@ -13130,8 +13130,8 @@
   },
   {
    "module": "e2e",
-   "files": 49,
-   "lines": 7585,
+   "files": 50,
+   "lines": 7640,
    "tables": [],
    "exports": [
     "analytics.ts: CapturedAnalyticsEvent, captureAnalytics, readAnalytics, containsInOrder, expectFunnelSequence",
@@ -13189,6 +13189,7 @@
     "e2e/quiz.desktop.spec.ts",
     "e2e/quiz.mobile.spec.ts",
     "e2e/rotas-novas-a11y.spec.ts",
+    "e2e/sem-mensagem-tecnica.spec.ts",
     "e2e/skip-links.spec.ts",
     "e2e/smoke.spec.ts",
     "e2e/swipe-a11y.mobile.spec.ts",
@@ -13807,8 +13808,8 @@
   },
   {
    "module": "src/lib",
-   "files": 308,
-   "lines": 28554,
+   "files": 309,
+   "lines": 28600,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, OverlayCloseVia, LoadSurface, LoadFailureReason",
@@ -24789,6 +24790,10 @@
     "name": "o duelo abre com par na URL e nao tem violacao seria"
    },
    {
+    "file": "e2e/sem-mensagem-tecnica.spec.ts",
+    "name": "sem mensagem técnica quando o catálogo cai: ${rota}"
+   },
+   {
     "file": "e2e/skip-links.spec.ts",
     "name": "atalhos do catálogo levam o foco aos filtros e aos resultados (N-066)"
    },
@@ -35507,6 +35512,22 @@
    {
     "file": "src/lib/hooks.categories.test.tsx",
     "name": "mantém as categorias já carregadas quando a busca de produtos é repetida"
+   },
+   {
+    "file": "src/lib/hooks.test.ts",
+    "name": "mensagem de falha de leitura do catálogo (D29)"
+   },
+   {
+    "file": "src/lib/hooks.test.ts",
+    "name": "troca a falha de rede por recado que diz o que fazer"
+   },
+   {
+    "file": "src/lib/hooks.test.ts",
+    "name": "troca qualquer outra falha por recado em linguagem comum"
+   },
+   {
+    "file": "src/lib/hooks.test.ts",
+    "name": "nunca deixa passar termo técnico, nome de tabela nem código de banco"
    },
    {
     "file": "src/lib/http.test.ts",
@@ -57599,6 +57620,17 @@
     "o duelo abre com par na URL e nao tem violacao seria"
    ]
   },
+  "e2e/sem-mensagem-tecnica.spec.ts": {
+   "path": "e2e/sem-mensagem-tecnica.spec.ts",
+   "lines": 53,
+   "is_test": true,
+   "temporal": [
+    "await expect(page.getByRole('alert').first()).toBeVisible({ timeout: 15000 });"
+   ],
+   "tests": [
+    "sem mensagem técnica quando o catálogo cai: ${rota}"
+   ]
+  },
   "e2e/skip-links.spec.ts": {
    "path": "e2e/skip-links.spec.ts",
    "lines": 22,
@@ -57609,7 +57641,7 @@
   },
   "e2e/smoke.spec.ts": {
    "path": "e2e/smoke.spec.ts",
-   "lines": 2407,
+   "lines": 2409,
    "is_test": true,
    "navigates": [
     "/catalogo?perfil=novos"
@@ -70109,9 +70141,20 @@
     "mantém as categorias já carregadas quando a busca de produtos é repetida"
    ]
   },
+  "src/lib/hooks.test.ts": {
+   "path": "src/lib/hooks.test.ts",
+   "lines": 35,
+   "is_test": true,
+   "tests": [
+    "mensagem de falha de leitura do catálogo (D29)",
+    "troca a falha de rede por recado que diz o que fazer",
+    "troca qualquer outra falha por recado em linguagem comum",
+    "nunca deixa passar termo técnico, nome de tabela nem código de banco"
+   ]
+  },
   "src/lib/hooks.ts": {
    "path": "src/lib/hooks.ts",
-   "lines": 140,
+   "lines": 151,
    "exports": [
     "function errorMessage",
     "function peekCatalog",
@@ -79012,10 +79055,23 @@
   }
  },
  "git": {
-  "sha": "569674d5f2978e2250d10646bdac66fbe249297e",
+  "sha": "af7ae9feb9073939b5e064d88252a5e09152bfe0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "af7ae9f",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "fix(catálogo): visitante via \"Failed to fetch\" quando uma leitura falhava (#721)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "e2e/sem-mensagem-tecnica.spec.ts",
+     "e2e/smoke.spec.ts",
+     "src/lib/hooks.test.ts",
+     "src/lib/hooks.ts"
+    ]
+   },
    {
     "sha": "569674d",
     "date": "2026-12-18",
@@ -79682,23 +79738,6 @@
      "src/repZ287.test.tsx",
      "src/types.ts"
     ]
-   },
-   {
-    "sha": "920c2d2",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "feat(z245): \"ver com minha marca\" na página de produto (#689)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/plano-z/05-blocos-I-J-K-L.md",
-     "scripts/check-performance-budget.mjs",
-     "src/components/product/SeeWithMyBrand.tsx",
-     "src/lib/brandKit.ts",
-     "src/lib/mockup/compose.test.ts",
-     "src/lib/mockup/compose.ts",
-     "src/pages/ProductPage.tsx",
-     "src/styles.css"
-    ]
    }
   ],
   "hot_files": [
@@ -79712,10 +79751,6 @@
    ],
    [
     "scripts/check-performance-budget.mjs",
-    6
-   ],
-   [
-    "docs/plano-z/05-blocos-I-J-K-L.md",
     5
    ],
    [
@@ -79731,15 +79766,15 @@
     4
    ],
    [
+    "docs/plano-z/05-blocos-I-J-K-L.md",
+    4
+   ],
+   [
     "docs/plano-z/04-blocos-G-H.md",
     4
    ],
    [
     "src/lib/analytics.ts",
-    4
-   ],
-   [
-    "src/styles.css",
     4
    ],
    [
@@ -79780,6 +79815,10 @@
    ],
    [
     "src/pages/KitBuilderPage.tsx",
+    3
+   ],
+   [
+    "src/styles.css",
     3
    ]
   ]

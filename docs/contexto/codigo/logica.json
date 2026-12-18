@@ -4326,7 +4326,7 @@
     "useProduct"
    ],
    "export_default": null,
-   "linhas": 140,
+   "linhas": 151,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -4344,7 +4344,7 @@
     "lib",
     "pages"
    ],
-   "coberto_por_testes": 9,
+   "coberto_por_testes": 10,
    "orfao": false
   },
   {

@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 541,
+ "total": 543,
  "por_tipo": {
   "contrato": 12,
-  "e2e": 49,
+  "e2e": 50,
   "pytest": 4,
-  "unit": 417
+  "unit": 418
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 263
+   "arquivos": 264
   },
   {
    "padrao": "tests/",
@@ -23,7 +23,7 @@
   },
   {
    "padrao": "e2e/",
-   "arquivos": 49
+   "arquivos": 50
   },
   {
    "padrao": "outro",
@@ -329,6 +329,13 @@
    "casos": 6
   },
   {
+   "arquivo": "e2e/sem-mensagem-tecnica.spec.ts",
+   "tipo": "e2e",
+   "linhas": 53,
+   "testa": [],
+   "casos": 1
+  },
+  {
    "arquivo": "e2e/skip-links.spec.ts",
    "tipo": "e2e",
    "linhas": 22,
@@ -338,7 +345,7 @@
   {
    "arquivo": "e2e/smoke.spec.ts",
    "tipo": "e2e",
-   "linhas": 2407,
+   "linhas": 2409,
    "testa": [],
    "casos": 109
   },
@@ -1884,6 +1891,15 @@
     "src/lib/hooks.ts"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "src/lib/hooks.test.ts",
+   "tipo": "unit",
+   "linhas": 35,
+   "testa": [
+    "src/lib/hooks.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/lib/http.test.ts",
@@ -4830,7 +4846,7 @@
   "src/lib/feedRanking.ts": 1,
   "src/lib/feedViews.ts": 2,
   "src/lib/handoffLink.ts": 1,
-  "src/lib/hooks.ts": 9,
+  "src/lib/hooks.ts": 10,
   "src/lib/http.ts": 4,
   "src/lib/ics.ts": 1,
   "src/lib/ideaLandings.ts": 4,

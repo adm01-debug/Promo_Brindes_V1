@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "569674d5f2978e2250d10646bdac66fbe249297e",
+  "commit": "af7ae9feb9073939b5e064d88252a5e09152bfe0",
   "branch": "main",
-  "data_commit": "2026-12-18T06:02:14Z",
+  "data_commit": "2026-12-18T06:47:19Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "af7ae9f",
+    "data": "2026-12-18",
+    "assunto": "fix(catálogo): visitante via \"Failed to fetch\" quando uma leitura falhava (#721)"
+   },
    {
     "sha": "569674d",
     "data": "2026-12-18",
@@ -126,18 +131,13 @@
     "sha": "6e0d343",
     "data": "2026-12-16",
     "assunto": "chore(deps): bump the npm-minor-and-patch group across 1 directory with 9 updates (#627)"
-   },
-   {
-    "sha": "e35230a",
-    "data": "2026-12-15",
-    "assunto": "fix(ci): gate de segredos sobrevive ao squash-merge da pagina do presente (#694)"
    }
   ],
-  "arquivos_mudados_7d": 751,
+  "arquivos_mudados_7d": 753,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 165
+    "mudancas": 166
    },
    {
     "pasta": "src/components/feed",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "e2e/smoke.spec.ts",
-    "mudancas": 43
+    "mudancas": 44
    },
    {
     "pasta": "tests/check-performance-budget.node.mjs",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 165
+    "mudancas": 166
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
-    "mudancas": 44
+    "mudancas": 45
    },
    {
     "arquivo": "tests/check-performance-budget.node.mjs",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 319
+    "commits": 320
    },
    {
     "autor": "Claude",
@@ -318,9 +318,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1738,
-  "arquivos_codigo": 955,
-  "linhas_codigo": 133763,
+  "arquivos_total": 1740,
+  "arquivos_codigo": 957,
+  "linhas_codigo": 133864,
   "rotas": 62,
   "rotas_http_backend": 26,
   "vistas_por_id": 0,
@@ -332,7 +332,7 @@
   "tabelas": 34,
   "migrations": 112,
   "cron_jobs": 0,
-  "testes": 541,
+  "testes": 543,
   "workflows": 22,
   "scripts": 56,
   "docs_md": 233
@@ -610,13 +610,17 @@
    "arquivos": 1,
    "linhas": 84
   },
+  "e2e/sem-mensagem-tecnica.spec.ts": {
+   "arquivos": 1,
+   "linhas": 53
+  },
   "e2e/skip-links.spec.ts": {
    "arquivos": 1,
    "linhas": 22
   },
   "e2e/smoke.spec.ts": {
    "arquivos": 1,
-   "linhas": 2407
+   "linhas": 2409
   },
   "e2e/support": {
    "arquivos": 2,
@@ -1019,8 +1023,8 @@
    "linhas": 1433
   },
   "src/lib": {
-   "arquivos": 308,
-   "linhas": 28554
+   "arquivos": 309,
+   "linhas": 28600
   },
   "src/main.tsx": {
    "arquivos": 1,

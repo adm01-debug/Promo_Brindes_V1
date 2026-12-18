@@ -1195,8 +1195,8 @@
   {
    "modulo": "lib",
    "arquivos": 158,
-   "testes": 135,
-   "linhas": 17159,
+   "testes": 136,
+   "linhas": 17170,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
