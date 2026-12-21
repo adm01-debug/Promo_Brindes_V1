@@ -10,7 +10,11 @@ playwright-report
 test-results
 *.log
 *.tsbuildinfo
-graphify-out/
+# Graphify: só o relatório legível e o manifest vão para o Git (padrão do ecossistema).
+# graph.json/graph.html são regeneráveis: graphify update .
+graphify-out/*
+!graphify-out/GRAPH_REPORT.md
+!graphify-out/manifest.json
 .graphify-work/
 .vercel/
 supabase/.temp/
