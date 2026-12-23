@@ -2,7 +2,7 @@
   "carried": [],
   "entrada": "README.md",
   "erros": [],
-  "gerado_em": "2026-12-23T13:53:30Z",
+  "gerado_em": "2026-12-23T15:18:52Z",
   "gerador": "scripts/supabase_snapshot/snapshot.py",
   "produtor": "supabase-snapshot",
   "projeto": "xlzmclcjdncjfdrjxclt"
