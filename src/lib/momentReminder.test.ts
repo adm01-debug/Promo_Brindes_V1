@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { momentReminderHref, momentReminderMessage, upcomingMoments } from './momentReminder';
 
 describe('momentReminder (Z-226)', () => {
@@ -28,7 +28,9 @@ describe('momentReminder (Z-226)', () => {
   });
 
   it('link wa.me carrega a mensagem codificada', () => {
+    vi.useFakeTimers({ now: hoje, toFake: ['Date'] });
     const href = momentReminderHref([{ titulo: 'Meta batida', data: '2026-12-20' }], '5511999999999');
+    vi.useRealTimers();
     expect(href.startsWith('https://wa.me/5511999999999?text=')).toBe(true);
     expect(decodeURIComponent(href.split('text=')[1] ?? '')).toContain('Meta batida');
   });
