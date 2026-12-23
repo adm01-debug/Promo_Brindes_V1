@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `32412a9542ec10fa61880644a80bb98c11814b66` (2026-12-18T19:11:43Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7edbf776e7e4a70bc7566161b814e384088afaf5` (2026-12-23T13:07:37Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1803 |
 | arquivos_codigo | 1010 |
-| linhas_codigo | 139447 |
+| linhas_codigo | 139449 |
 | rotas | 64 |
 | rotas_http_backend | 27 |
 | vistas_por_id | 0 |
@@ -223,7 +223,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - scripts/check-performance-budget.mjs (62)
 - src/styles.css (51)
 - docs/execucao/PLANO_Z_PROGRESSO.md (48)
-- e2e/smoke.spec.ts (45)
+- e2e/smoke.spec.ts (44)
 - src/pages/QuotePage.tsx (37)
 - tests/check-performance-budget.node.mjs (37)
 - package.json (31)
@@ -231,7 +231,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/DATABASE_DICTIONARY.md (29)
 - docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (28)
 - docs/inventario-afirmacoes/afirmacoes.json (28)
-- src/lib/analytics.ts (27)
+- src/lib/analytics.ts (26)
 - src/pages/ProductPage.tsx (25)
 - docs/inventario-afirmacoes/INVENTARIO.md (24)
 
@@ -482,6 +482,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-23 `7edbf77` fix: trava o relógio do teste de lembrete do WhatsApp (#765)
 - 2026-12-18 `32412a9` docs(atendimento): roteiro do vendedor para briefing com contexto (Z-223) (#756)
 - 2026-12-18 `85dd4c5` feat(conta): o kit guardado mostra a foto dos itens (Z-248) (#754)
 - 2026-12-18 `8ff85bb` docs(planos): remove as linhas velhas duplicadas do feed (Z-055 a Z-065) (#755)
@@ -496,7 +497,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-18 `4a62edd` feat(analytics): eventos de aprovacao e conversa com origem (Z-229) (#747)
 - 2026-12-18 `d959bae` test(e2e): axe na aprovacao, no contato e nas datas comemorativas (Z-231) (#748)
 - 2026-12-18 `dce032b` feat(marca): logo e cor da conta na aprovacao e no cartao baixado (Z-243) (#746)
-- 2026-12-18 `a8a9eef` feat(z-102): a pergunta do feed vira a primeira do quiz sem repetir (#745)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

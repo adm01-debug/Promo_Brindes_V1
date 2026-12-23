@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "32412a9542ec10fa61880644a80bb98c11814b66",
+  "commit": "7edbf776e7e4a70bc7566161b814e384088afaf5",
   "branch": "main",
-  "data_commit": "2026-12-18T19:11:43Z",
+  "data_commit": "2026-12-23T13:07:37Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "7edbf77",
+    "data": "2026-12-23",
+    "assunto": "fix: trava o relógio do teste de lembrete do WhatsApp (#765)"
+   },
    {
     "sha": "32412a9",
     "data": "2026-12-18",
@@ -126,46 +131,25 @@
     "sha": "11dce08",
     "data": "2026-12-18",
     "assunto": "chore(estilo): inventário das 32 classes de marcação sem regra, com guarda (#727)"
-   },
-   {
-    "sha": "60d4e70",
-    "data": "2026-12-18",
-    "assunto": "chore(estilo): remover as cinco regras de estilo sem elemento e travar a volta delas (#725)"
    }
   ],
-  "arquivos_mudados_7d": 761,
+  "arquivos_mudados_7d": 407,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
     "mudancas": 186
    },
    {
-    "pasta": "site-supabase/supabase/migrations",
-    "mudancas": 116
-   },
-   {
     "pasta": "src/components/feed",
     "mudancas": 103
    },
    {
-    "pasta": "docs/audits/marketing-20260909",
-    "mudancas": 100
-   },
-   {
-    "pasta": "site-supabase/supabase/tests",
-    "mudancas": 88
+    "pasta": "scripts/check-performance-budget.mjs",
+    "mudancas": 55
    },
    {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
-    "mudancas": 68
-   },
-   {
-    "pasta": "scripts/check-performance-budget.mjs",
-    "mudancas": 62
-   },
-   {
-    "pasta": "src/styles.css",
-    "mudancas": 51
+    "mudancas": 54
    },
    {
     "pasta": "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -176,24 +160,40 @@
     "mudancas": 48
    },
    {
+    "pasta": "site-supabase/supabase/tests",
+    "mudancas": 48
+   },
+   {
+    "pasta": "src/styles.css",
+    "mudancas": 47
+   },
+   {
     "pasta": "e2e/smoke.spec.ts",
-    "mudancas": 45
+    "mudancas": 41
+   },
+   {
+    "pasta": "site-supabase/supabase/migrations",
+    "mudancas": 40
    },
    {
     "pasta": "src/pages/QuotePage.tsx",
-    "mudancas": 37
-   },
-   {
-    "pasta": "tests/check-performance-budget.node.mjs",
-    "mudancas": 37
+    "mudancas": 35
    },
    {
     "pasta": "tests/api/contracts",
     "mudancas": 32
    },
    {
-    "pasta": "package.json",
-    "mudancas": 31
+    "pasta": "tests/check-performance-budget.node.mjs",
+    "mudancas": 30
+   },
+   {
+    "pasta": "src/components/QuoteDrawer.tsx",
+    "mudancas": 29
+   },
+   {
+    "pasta": "docs/inventario-afirmacoes/afirmacoes.json",
+    "mudancas": 28
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
-    "mudancas": 45
+    "mudancas": 44
    },
    {
     "arquivo": "src/pages/QuotePage.tsx",
@@ -247,7 +247,7 @@
    },
    {
     "arquivo": "src/lib/analytics.ts",
-    "mudancas": 27
+    "mudancas": 26
    },
    {
     "arquivo": "src/pages/ProductPage.tsx",
@@ -259,7 +259,7 @@
    },
    {
     "arquivo": "src/components/Layout.tsx",
-    "mudancas": 24
+    "mudancas": 23
    },
    {
     "arquivo": "src/pages/KitBuilderPage.tsx",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 324
+    "commits": 302
    },
    {
     "autor": "Claude",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 9
+    "commits": 8
    },
    {
     "autor": "claude",
@@ -320,7 +320,7 @@
  "contagens": {
   "arquivos_total": 1803,
   "arquivos_codigo": 1010,
-  "linhas_codigo": 139447,
+  "linhas_codigo": 139449,
   "rotas": 64,
   "rotas_http_backend": 27,
   "vistas_por_id": 0,
@@ -1064,7 +1064,7 @@
   },
   "src/lib": {
    "arquivos": 326,
-   "linhas": 29813
+   "linhas": 29815
   },
   "src/main.tsx": {
    "arquivos": 1,
