@@ -2,28 +2,28 @@
 
 ### Z-051 · Casca `FeedShell`
 Objetivo: lista vertical por tela, virtualizada · Origem: lib `@tanstack/react-virtual`; V4 `src/pages/magazine/hooks/useMagazineReaderState.ts` (lógica de "última posição lida") · Toca: `src/components/feed/FeedShell.tsx`, `src/components/feed/feed.css`, `src/components/feed/useFeedPosition.ts` · Depende: Z-033, Z-012, Z-028 · Gate: C
-- [ ] `scroll-snap-type: y mandatory`, item = `100dvh - var(--feed-bar)`; virtualização com `overscan: 2`; posição restaurada ao voltar (sessionStorage)
-- [ ] Teclado: setas e PageDown movem um item; foco visível; `aria-roledescription="carrossel vertical"`; leitor de tela anuncia "item N de M"
+- [x] `scroll-snap-type: y mandatory`, item = `100dvh - var(--feed-bar)`; virtualização com `overscan: 2`; posição restaurada ao voltar (sessionStorage)
+- [x] Teclado: setas e PageDown movem um item; foco visível; `aria-roledescription="carrossel vertical"`; leitor de tela anuncia "item N de M"
 - [x] `prefers-reduced-motion`: sem rolagem suave, sem autoplay
-- [ ] Spec `e2e/feed-shell.mobile.spec.ts` no projeto `mobile-chromium`
-- [ ] Variáveis CSS do feed com tema escuro por `prefers-color-scheme` (A19)
-- [ ] Paisagem: mídia à esquerda, texto à direita; spec em `e2e/viewports.spec.ts`, único arquivo que o projeto `mobile-landscape-chromium` executa (B03)
-- [ ] Sem suporte a `dvh` (Chrome < 108, iOS < 15.4): fallback `100vh` corrigido por JS (B30)
-- [ ] `color-scheme: light dark` declarado e cores por variável; teste com "modo escuro forçado" do Samsung Internet confere que fotos não invertem (X03)
+- [x] Spec `e2e/feed-shell.mobile.spec.ts` no projeto `mobile-chromium`
+- [x] Variáveis CSS do feed com tema escuro por `prefers-color-scheme` (A19)
+- [x] Paisagem: mídia à esquerda, texto à direita; spec em `e2e/viewports.spec.ts`, único arquivo que o projeto `mobile-landscape-chromium` executa (B03)
+- [x] Sem suporte a `dvh` (Chrome < 108, iOS < 15.4): fallback `100vh` corrigido por JS (B30)
+- [x] `color-scheme: light dark` declarado e cores por variável; teste com "modo escuro forçado" do Samsung Internet confere que fotos não invertem (X03)
 - [ ] Textos dinâmicos do feed ficam em elementos próprios (`<span>` por trecho), sem nó de texto solto ao lado de elementos, para a tradução automática do Chrome não quebrar o React; teste manual com tradução ligada (X12)
-- [ ] `browserslist` explícito em `package.json`: últimas 2 versões de Chrome, Firefox, Safari, Samsung Internet e iOS ≥ 15; fora disso o site serve a versão clássica (X19)
-- [ ] Virtualização mantém 3 itens montados (anterior, atual, próximo); se o `scroll-snap mandatory` "pular" no iOS, virtualizar só fora da janela de 5 (Z03)
-- [ ] Carregamento por esqueleto com a forma do item (foto, duas linhas, botões), nunca spinner; troca esqueleto → conteúdo em ≤ 150 ms sem salto (G16)
+- [x] `browserslist` explícito em `package.json`: últimas 2 versões de Chrome, Firefox, Safari, Samsung Internet e iOS ≥ 15; fora disso o site serve a versão clássica (X19)
+- [x] Virtualização mantém 3 itens montados (anterior, atual, próximo); se o `scroll-snap mandatory` "pular" no iOS, virtualizar só fora da janela de 5 (Z03)
+- [x] Carregamento por esqueleto com a forma do item (foto, duas linhas, botões), nunca spinner; troca esqueleto → conteúdo em ≤ 150 ms sem salto (G16)
 
 ### Z-052 · Tipos de item do feed e registro de renderizadores
 Objetivo: um só feed para produto, ideia, tendência, kit, pergunta, conta · Toca: `src/components/feed/feedItems.ts`, `src/components/feed/renderers/*.tsx` · Depende: Z-051 · Gate: C
-- [ ] União discriminada `FeedItem`; renderizador por tipo; item desconhecido não quebra (registro em `clientObservability.ts`)
+- [x] União discriminada `FeedItem`; renderizador por tipo; item desconhecido não quebra (registro em `clientObservability.ts`)
 - [ ] Item "conta" some quando a pessoa está autenticada (B21)
 - [ ] Tipo de item `bastidores` (vídeo de processo + 1 linha "como fazemos") registrado desde o início, mesmo sem conteúdo no lote 1 (G09)
 
 ### Z-053 · Barra inferior fixa
 Objetivo: Início, Buscar, Salvar, Conta · Toca: `src/components/feed/FeedBar.tsx`, `Layout.tsx` (só mobile e só nas rotas de feed) · Depende: Z-051 · Gate: C, V (aprovado em Z-033)
-- [ ] Contador de "Salvar" lê `QuoteCartContext`; "Conta" leva a `/entrar` ou `/minha-conta`; área de toque ≥ 44 px; safe-area do iOS
+- [x] Contador de "Salvar" lê `QuoteCartContext`; "Conta" leva a `/entrar` ou `/minha-conta`; área de toque ≥ 44 px; safe-area do iOS
 - [ ] Chips e barra usam `env(safe-area-inset-top)` / `env(safe-area-inset-bottom)`; teste no iPhone com Dynamic Island (X17)
 
 ### Z-054 · Barra lateral do item (salvar, compartilhar, abrir)
@@ -37,7 +37,7 @@ Toca: `src/components/feed/FeedItemActions.tsx` · Depende: Z-052 · Gate: C
 
 ### Z-055 · Home mobile passa a ser o feed (atrás da flag)
 Objetivo: Experiência 0 no ar para quem tem a flag · Toca: `src/pages/HomePage.tsx`, `src/pages/HomeFeedPage.tsx` (novo), `src/App.tsx` · Depende: Z-053, Z-007 · Gate: C
-- [ ] `VITE_FEED_MOBILE=on` + viewport mobile → `HomeFeedPage`; caso contrário, `HomePage` intacta (snapshot test da home atual não muda)
+- [x] `VITE_FEED_MOBILE=on` + viewport mobile → `HomeFeedPage`; caso contrário, `HomePage` intacta (snapshot test da home atual não muda)
 - [ ] Hero, manifesto, processo e formulário atuais ficam acessíveis em `/sobre` e `/contato` no mobile (links na barra e no último item do feed)
 
 ### Z-056 · Fonte de dados do feed inicial
@@ -45,7 +45,7 @@ Objetivo: ordem de partida sem servidor novo · Origem: `src/lib/catalog.ts` (`u
 - [x] Sequência inicial: item pergunta → 3 produtos curados → 1 ideia → 3 produtos → 1 tendência → 1 kit → …; curados primeiro, depois `featured`, depois catálogo por cursor (Z-061) — `src/lib/feedCurados.ts` lê `content/curados.json` no build e `useFeedSource.ts` busca a lista por SKU (`CatalogQuery.skus` → `sku.in.`), então o curado aparece mesmo fora dos 24 destaques; `orderByCurados` põe a lista escrita à mão na frente e mantém o resto do feed, sem perder nem dobrar item
 - [x] Produto sem foto ou fora de `v_site_products_public` nunca entra (filtro no cliente com teste) — `useFeedSource.ts` + `useFeedSource.test.tsx` ("produto sem imagem nao entra no feed")
 - [x] Item automático de prazo: quando a próxima data comemorativa (Z-227) estiver a menos de 60 dias e houver prazo de produção (Z-158), entra um item "para chegar até <data>, peça até <data limite>"; some quando a data passa (Q03) — `src/lib/feedDeadline.ts` + `renderers/DeadlineFeedItem.tsx`
-- [ ] Os 10 primeiros itens do feed vêm do índice gerado no build (Z-022: `content.generated.json` + HTML do servidor), sem consulta ao BD Gold; só a rolagem a partir do 11º consulta o catálogo por cursor; o pedido ZD-09 inclui conferir o limite de conexões do projeto BD Gold (R01)
+- [x] Os 10 primeiros itens do feed vêm do índice gerado no build (Z-022: `content.generated.json` + HTML do servidor), sem consulta ao BD Gold; só a rolagem a partir do 11º consulta o catálogo por cursor; o pedido ZD-09 inclui conferir o limite de conexões do projeto BD Gold (R01)
 - [x] Último item do feed: "você viu os 40 que a gente mais indica" com três saídas (monte sua ação, catálogo inteiro, falar com a Promo); nunca repete itens para simular feed infinito (G15) — `CLOSING_ITEM` em `useFeedSource.ts` + `renderers/ClosingFeedItem.tsx`
 
 ### Z-057 · Card-quadro de produto
@@ -68,24 +68,24 @@ Origem: `src/lib/ideaLandings.ts`, `src/lib/kitBuilder.ts` (templates) · Toca: 
 
 ### Z-060 · Catálogo mobile vira rolagem contínua (atrás da flag)
 Toca: `src/pages/CatalogPage.tsx`, `src/pages/CatalogFeedPage.tsx` (novo), `src/lib/useCatalogPageState.ts` · Depende: Z-034, Z-051 · Gate: C
-- [ ] Mesmo `useCatalogPageState` (filtros, busca, comparação) sem paginação numerada no mobile; desktop mantém a paginação
-- [ ] URL continua refletindo filtros e busca (`?busca=`, filtros) para compartilhamento
+- [x] Mesmo `useCatalogPageState` (filtros, busca, comparação) sem paginação numerada no mobile; desktop mantém a paginação
+- [x] URL continua refletindo filtros e busca (`?busca=`, filtros) para compartilhamento
 
 ### Z-061 · Cursor em vez de página no `useCatalog`
 Origem: `src/lib/catalog.ts` · Toca: `catalog.ts`, `catalog.test.ts` · Depende: Z-060 · Gate: C
-- [ ] `useCatalogInfinite` com `pageSize` 12 e `fetchNext` ao chegar no item `n-4`; dedupe por id; ordem estável (`catalogRanking.ts`)
-- [ ] Contrato do catálogo inalterado (`npm run check:catalog-contract`)
-- [ ] Cursor composto (pontuação, id) e ordenação determinística; teste com dois itens de mesma pontuação não repete nem pula (Z11)
+- [x] `useCatalogInfinite` com `pageSize` 12 e `fetchNext` ao chegar no item `n-4`; dedupe por id; ordem estável (`catalogRanking.ts`)
+- [x] Contrato do catálogo inalterado (`npm run check:catalog-contract`)
+- [x] Cursor composto (pontuação, id) e ordenação determinística; teste com dois itens de mesma pontuação não repete nem pula (Z11)
 
 ### Z-062 · Chips de filtro no topo do catálogo mobile
 Origem: `src/components/CatalogFilterPanel.tsx`, `catalogFilters.ts` · Toca: `src/components/feed/FilterChips.tsx` · Depende: Z-060 · Gate: C
-- [ ] Chips de categoria, ocasião e público; painel completo acessível por "mais filtros"; remover filtro em um toque
+- [x] Chips de categoria, ocasião e público; painel completo acessível por "mais filtros"; remover filtro em um toque
 
 ### Z-063 · Busca por intenção no mobile (fase 1: sugestões locais)
 Origem: V4 `src/components/search/{SmartSearchInput.tsx,useQuickSuggestions.ts,searchCache.ts}` (portados para `src/lib/pg4/search/`), site `SearchAutocomplete.tsx`, `searchRelevance.ts` · Toca: `src/components/feed/FeedSearch.tsx` · Depende: Z-060, Z-005 · Gate: C
 - [ ] Sugestões por ocasião, público e categoria ("brinde para evento de tech") mapeadas por `campaignPresets.ts`; cache local; sem rede nova
 - [ ] Busca semântica (V4 `semantic-search`) fica para Z-291 (fase 3)
-- [ ] Código do produto continua aceito na busca, como hoje (B13)
+- [x] Código do produto continua aceito na busca, como hoje (B13)
 
 ### Z-064 · Estado vazio inteligente
 Origem: V4 `src/components/collections/CollectionsEmptyStateSmart.tsx` (padrão) · Toca: `src/components/feed/EmptyState.tsx` · Depende: Z-060 · Gate: C, T
@@ -112,8 +112,8 @@ Origem: lib nativa · Toca: `src/components/media/ShortVideo.tsx`, `media.css` �
 
 ### Z-068 · Proxy de mídia e cache
 Origem: Cloudflare Worker de proxy de mídia já existente; V4 `supabase/functions/image-proxy/index.ts` (cabeçalhos de cache) · Toca: `docs/agentes/vercel-deploy.md` (origem de mídia), `src/lib/images.ts` · Depende: ZD-05 · Gate: S, C
-- [ ] Caminho relativo em `content/` → URL do proxy; `Cache-Control` de 1 ano com hash no nome do arquivo
-- [ ] Proxy de vídeo exige `Origin`/`Referer` do próprio domínio (`siteOrigin`) ou user-agent de robô de preview (WhatsApp, LinkedIn, Google, Meta); fora disso, 403 (T17)
+- [x] Caminho relativo em `content/` → URL do proxy; `Cache-Control` de 1 ano com hash no nome do arquivo
+- [x] Proxy de vídeo exige `Origin`/`Referer` do próprio domínio (`siteOrigin`) ou user-agent de robô de preview (WhatsApp, LinkedIn, Google, Meta); fora disso, 403 (T17)
 
 ### Z-069 · Blurhash nas fotos do feed
 Origem: V4 `supabase/functions/generate-blurhashes/index.ts` (algoritmo) → `scripts/generate-blurhashes.mjs` (roda local sobre as fotos dos 40) · Toca: o script, `content/produtos/<SKU>.json` (`fotos[].blurhash`), `src/components/media/BlurImage.tsx` · Depende: Z-066 · Gate: C
