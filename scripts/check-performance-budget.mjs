@@ -316,9 +316,10 @@ const BUDGET_LIMITS = {
   // Brotli; pior caso (flags do playwright) 1628,4 / 482,1. Os tetos novos
   // mantem ~2,4/~2,6 KiB de folga no raw e ~2,0/~1,9 no Brotli, o criterio das
   // recalibracoes anteriores. A entrada nao muda.
-  // Recalibrado de 1616/1631 para 1622/1637 pelo rebase desta branch sobre a
-  // main 5a718e052: o build mediu JS 1610-1617 KiB raw em producao, ate 1,4 acima do teto
-  // anterior na Z-154. Os tetos novos mantem ~4,6 KiB de folga no raw e os mesmos 5 KiB
+  // Recalibrado de 1616/1631 para 1622/1637 pelo rebase destas branches sobre a
+  // main 5a718e052: com as camadas Z-146/Z-147, a ficha Z-165 e as faixas Z-154,
+  // o build mediu 1616,5-1617,4 KiB raw em producao, ate 1,4 acima do teto
+  // anterior. Os tetos novos mantem ~4,6 KiB de folga no raw e os mesmos 5 KiB
   // entre producao e pior caso.
   javascriptRaw: 1622,
   javascriptRawWorstCase: 1637,

@@ -4,7 +4,8 @@
     "docs/mockups-carnegie-20261005",
     "docs/mockups-gift-lovers-20261005",
     "docs/mockups-flags-d7-20261201",
-    "docs/mockups-titular-mg6-mg7-20261209"
+    "docs/mockups-titular-mg6-mg7-20261209",
+    "docs/mockups-particulas-ver-com-minha-marca-20261224"
   ],
   "approvals": [
     {
@@ -68,6 +69,19 @@
       "screen": "Telas do titular (telefone, consentimento, cópia por WhatsApp) e consulta de supressão no back-office",
       "decision": "aprovado",
       "evidence": "Dono aprovou os 6 PNGs na sessão de 2026-12-09 (\"Aprovado como está\" e \"Aprovados todas\"); implementados e mergeados na PR #511 (commit 9c3658c).",
+      "documentedIn": [
+        "docs/aprovacoes-visuais/REGISTRO.md"
+      ]
+    },
+    {
+      "id": "AV-2026-12-24-particulas-ver-com-minha-marca",
+      "pr": 780,
+      "mergeCommit": "5a718e05201f04d59aac2852703245cabd2e687a",
+      "approvedBy": "adm01-debug",
+      "approvedAt": "2026-12-24",
+      "screen": "Revelação em pontos do quadro \"Com a sua marca\" na janela Ver com minha marca (página do produto)",
+      "decision": "aprovado",
+      "evidence": "Dono viu a proposta (desktop e celular, três momentos da animação) na sessão de 2026-12-24 e respondeu \"plano aprovado! execute\"; implementada e mergeada na PR #780 (commit 5a718e0).",
       "documentedIn": [
         "docs/aprovacoes-visuais/REGISTRO.md"
       ]
@@ -424,6 +438,60 @@
       "width": 2560,
       "height": 1800,
       "bytes": 254872
+    },
+    {
+      "path": "docs/mockups-particulas-ver-com-minha-marca-20261224/ver-com-minha-marca-celular-1-montando.png",
+      "kind": "proposta",
+      "approvalId": "AV-2026-12-24-particulas-ver-com-minha-marca",
+      "sha256": "a23f997fc4e15891eb107ae11a91bef156373ec6761ed36167c1a97a03008757",
+      "width": 780,
+      "height": 2610,
+      "bytes": 324625
+    },
+    {
+      "path": "docs/mockups-particulas-ver-com-minha-marca-20261224/ver-com-minha-marca-celular-2-revelando.png",
+      "kind": "proposta",
+      "approvalId": "AV-2026-12-24-particulas-ver-com-minha-marca",
+      "sha256": "96998cf1e6aacde485de9584f6f7bda0c3518dcdac3fb70cc160ee0f4e770397",
+      "width": 780,
+      "height": 2610,
+      "bytes": 327586
+    },
+    {
+      "path": "docs/mockups-particulas-ver-com-minha-marca-20261224/ver-com-minha-marca-celular-3-pronto.png",
+      "kind": "proposta",
+      "approvalId": "AV-2026-12-24-particulas-ver-com-minha-marca",
+      "sha256": "9a2db506fbf589ecef2b19b9f90631e5add36681784bfd95b860134013fa68fb",
+      "width": 780,
+      "height": 2610,
+      "bytes": 135109
+    },
+    {
+      "path": "docs/mockups-particulas-ver-com-minha-marca-20261224/ver-com-minha-marca-desktop-1-montando.png",
+      "kind": "proposta",
+      "approvalId": "AV-2026-12-24-particulas-ver-com-minha-marca",
+      "sha256": "3623d535ba5d004afc62743fad00c352a0d0193e8737b133a6ad8c7cc7c21501",
+      "width": 2560,
+      "height": 1800,
+      "bytes": 284735
+    },
+    {
+      "path": "docs/mockups-particulas-ver-com-minha-marca-20261224/ver-com-minha-marca-desktop-2-revelando.png",
+      "kind": "proposta",
+      "approvalId": "AV-2026-12-24-particulas-ver-com-minha-marca",
+      "sha256": "d07bea1fec11f4441769a2fddfd9d9d66e4d4d9f8e7b961f474a574e92b4ed98",
+      "width": 2560,
+      "height": 1800,
+      "bytes": 282466
+    },
+    {
+      "path": "docs/mockups-particulas-ver-com-minha-marca-20261224/ver-com-minha-marca-desktop-3-pronto.png",
+      "kind": "proposta",
+      "approvalId": "AV-2026-12-24-particulas-ver-com-minha-marca",
+      "sha256": "7bea3f95a5ddb012c0e1da3fa4a31194cc25e2858faf7b226c821ae40bf6703b",
+      "width": 2560,
+      "height": 1800,
+      "bytes": 129056
     }
   ]
 }
