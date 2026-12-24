@@ -29,8 +29,8 @@ function dayLabel(data: string): string {
 }
 
 /** Texto curto e sem promessa: só lista o que a pessoa guardou e o dia. */
-export function momentReminderMessage(entries: MomentReminderEntry[]): string {
-  const lista = upcomingMoments(entries);
+export function momentReminderMessage(entries: MomentReminderEntry[], today = new Date()): string {
+  const lista = upcomingMoments(entries, 5, today);
   if (!lista.length) return 'Olá! Quero organizar as datas do brinde da minha empresa. Pode me ajudar a planejar?';
   const linhas = lista.map((entry) => {
     const lembrete = entry.remindAt && /^\d{4}-\d{2}-\d{2}$/.test(entry.remindAt)
@@ -46,6 +46,6 @@ export function momentReminderMessage(entries: MomentReminderEntry[]): string {
 }
 
 /** Link wa.me com a lista dos próximos momentos; abre a conversa, não envia. */
-export function momentReminderHref(entries: MomentReminderEntry[], number?: string): string {
-  return buildWhatsAppHref(momentReminderMessage(entries), number);
+export function momentReminderHref(entries: MomentReminderEntry[], number?: string, today = new Date()): string {
+  return buildWhatsAppHref(momentReminderMessage(entries, today), number);
 }
