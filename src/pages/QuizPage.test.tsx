@@ -157,7 +157,8 @@ describe('quiz de campanha (Z-089/Z-090)', () => {
     expect(screen.getByRole('status')).toHaveTextContent('7 de 8');
     await userEvent.click(screen.getByRole('button', { name: /voltar/i }));
 
-    const encaixe = await screen.findByText(/a pe?a fica em torno de R\$\s*100 por pessoa/);
+    // toLocaleString('pt-BR') usa espa?o n?o separ?vel entre "R$" e o n?mero.
+    const encaixe = await screen.findByText(/a pe\S?a fica em torno de R\$\s*100 por pessoa/u);
     expect(encaixe).toBeVisible();
     // C13: a frase mostra o caminho e nunca bloqueia a pessoa.
     expect(encaixe).toHaveTextContent('cabe para');

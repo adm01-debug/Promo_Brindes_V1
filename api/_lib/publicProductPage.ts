@@ -163,7 +163,7 @@ export async function loadAppShell(): Promise<string> {
 
 // Z-168: as camadas da ficha (tecnicas, combina com, na vida real) tambem vao
 // no HTML do servidor, para rastreador e IA lerem o que o visitante com JS ve.
-function contentLayers(content: ProductContent | null): ServerContentSection[] {
+export function contentLayers(content: ProductContent | null): ServerContentSection[] {
   if (!content) return [];
   const sections: ServerContentSection[] = [];
   const tecnicas = (content.tecnicas ?? [])

@@ -28,7 +28,7 @@ describe('budgetFit (Z-155)', () => {
   });
 
   it('verba baixa nao bloqueia: a mensagem mostra o caminho (C13)', () => {
-    const fit = budgetFit({ budgetRange: 'ate-25', budgetScope: 'por-pessoa', quantity: '1000-mais' });
+    const fit = budgetFit({ budgetRange: 'ate-25', budgetScope: 'por-pessoa', quantity: '500-mais' });
     expect(fit).not.toBeNull();
     expect(fit?.mensagem).toContain('cabe para');
     expect(fit?.mensagem).not.toMatch(/imposs|n.o d. para|refa/i);
