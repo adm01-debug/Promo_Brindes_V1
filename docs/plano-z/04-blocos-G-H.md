@@ -49,11 +49,19 @@ Depende: Z-059, Z-091, Z-171 · Gate: C
 
 ### Z-181 · Eventos do kit
 Depende: Z-008 · Gate: C
-- [ ] `kit_template_pick`, `kit_box_pick`, `kit_open_box` (`pulou: sim|nao`), `kit_ai_request`, `kit_share`
-  Evidência parcial (17/12/2026): `kit_template_pick` dispara em `src/pages/KitBuilderPage.tsx:146` e saiu da linha de base
-  (`scripts/analytics-contract-baseline.json`). Faltam quatro: `kit_box_pick` e `kit_open_box` nascem com a abertura da caixa
-  (Z-175/Z-176), `kit_ai_request` com o kit por frase (Z-178) e `kit_share` quando o kit tiver superfície de compartilhamento
-  própria — hoje a composição só abre a revista (Z-195), que não compartilha nem copia nada.
+- [x] `kit_template_pick`, `kit_box_pick`, `kit_open_box` (`pulou: sim|nao`), `kit_ai_request`, `kit_share`
+  Os cinco disparam na `main`, cada um com o contrato tipado em `src/lib/analytics.ts:179-183` e a chave
+  de atributo em `:314-318`; o nome também saiu da linha de base de orfãos
+  (`scripts/analytics-contract-baseline.json:491`):
+  `kit_template_pick` em `src/pages/KitBuilderPage.tsx:285` · `kit_box_pick` em `KitBuilderPage.tsx:541` ·
+  `kit_open_box` pela prop `onOpen` de `src/components/kit/BoxOpening.tsx:11`, ligada em
+  `src/pages/SharedSelectionPage.tsx:245` (o `pulou: 'sim'` sai quando `prefers-reduced-motion` impede a
+  animação, `BoxOpening.tsx:27`) · `kit_ai_request` em `src/components/kit/KitPrompt.tsx:57` ·
+  `kit_share` em `src/components/QuoteDrawer.tsx:292` e `src/components/account/MyKits.tsx:231`.
+  Correção de 24/12/2026: esta linha dizia "faltam quatro" por evidência de 17/12, antes de Z-175/Z-176 e
+  Z-178 entrarem; os quatro já estavam na `main` quando a conferência de 18/12 passou
+  (`docs/audits/zero-perda/2026-12-18-pilha-copilot-666-674.md`), que não corrigiu aqui porque a PR #717
+  ainda tocava este arquivo. A #717 foi mergeada e a correção entrou.
 
 ### Z-182 · e2e do kit
 Toca: `e2e/kit.mobile.spec.ts` · Depende: Z-174..Z-176 · Gate: C
