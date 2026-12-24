@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-24 11:38 UTC · HEAD em `e70b3b3c5` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-24 16:13 UTC · HEAD em `0de47b797` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -14,8 +14,8 @@ anexos 11 e 12 da auditoria de 20/11 congelaram um placar de 29/11.
 |---|---:|---:|---:|
 | Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 190 | 0 |
 | Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 200 | 0 |
-| Plano Z — `docs/plano-z/` | 300 | 201 | 99 |
-| **Total** | **690** | **591** | **99** |
+| Plano Z — `docs/plano-z/` | 300 | 202 | 98 |
+| **Total** | **690** | **592** | **98** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -450,7 +450,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-022` | Páginas de ideia e home com conteúdo no servidor | `api/_lib/publicProductPage.ts:109`<br>`api/site-page.ts:43`<br>`api/site-page.ts:64` |
 | `Z-023` | `llms.txt` e `llms-full.txt` | `api/llms-full.ts:27`<br>`api/robots.ts:26`<br>`scripts/smoke-deployment.mjs:182` |
 | `Z-024` | `robots.txt` e sitemap no domínio oficial | `api/robots.ts:14`<br>`scripts/smoke-deployment.mjs:182`<br>`tests/api/robots.test.ts:17` |
-| `Z-026` | Teste automático de leitura sem JavaScript | `e2e/geo-no-js.spec.ts:4`<br>`scripts/smoke-deployment.mjs:128`<br>`scripts/smoke-deployment.mjs:146` |
+| `Z-026` | Teste automático de leitura sem JavaScript | `e2e/geo-no-js.spec.ts:4`<br>`e2e/product-layers.mobile.spec.ts:59`<br>`scripts/smoke-deployment.mjs:128` |
 | `Z-027` | Mandar o pack do produto (WhatsApp, Instagram) (pedido do dono, 02/12; número reaproveitado da etapa Tailwind, cancelada por ZD-01) | `e2e/product-detail.spec.ts:40`<br>`scripts/check-performance-budget.mjs:514`<br>`scripts/check-performance-budget.mjs:678` |
 | `Z-028` | Orçamento de performance por rota nova | `scripts/check-performance-budget.mjs:365` |
 | `Z-029` | Padrão de função Vercel com `zod` e limite de uso | `api/_lib/aiProvider.ts:2`<br>`api/_lib/rateLimit.ts:2`<br>`api/_lib/validatedHandler.ts:2` |
@@ -528,6 +528,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-139` | Índice gerado no build | `api/_lib/productContent.ts:2`<br>`scripts/stage-content.mjs:2`<br>`tests/api/maxDuration.test.ts:153` |
 | `Z-141` | Produto retirado do catálogo some com a camada | `api/_lib/publicProductPage.ts:185`<br>`content/README.md:42`<br>`scripts/check-content-orphans.mjs:8` |
 | `Z-144` | Lote 1 de conteúdo: 10 produtos | `src/lib/feedCurados.ts:3` |
+| `Z-145` | Camada "vídeo de uso" na página e no feed | `src/components/media/ShortVideo.test.tsx:184`<br>`src/components/media/ShortVideo.tsx:161` |
 | `Z-146` | Camada "tamanho na mão" | `e2e/product-layers.mobile.spec.ts:42`<br>`src/components/product/SizeInHand.test.tsx:8`<br>`src/components/product/SizeInHand.tsx:1` |
 | `Z-147` | Camada "textura" | `e2e/product-layers.mobile.spec.ts:42`<br>`src/components/product/TextureCloseups.test.tsx:6`<br>`src/components/product/TextureCloseups.tsx:1` |
 | `Z-149` | Camada "técnica lado a lado" | `scripts/check-performance-budget.mjs:264`<br>`shared/productContentTypes.ts:26`<br>`src/components/product/Techniques.test.tsx:5` |
