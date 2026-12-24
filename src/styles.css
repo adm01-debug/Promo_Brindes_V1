@@ -3029,6 +3029,8 @@ form.catalog-search > .search-suggestions { display: none; pointer-events: none;
 .see-brand__compare img { width: 100%; aspect-ratio: 1; object-fit: contain; background: #f4f2ec; border-radius: 10px; }
 .see-brand__compare figcaption { margin-top: 6px; color: var(--muted); font-size: 0.7rem; text-align: center; }
 .see-brand__note { margin: 0; color: var(--muted); font-size: 0.7rem; }
+.see-brand__result { position: relative; }
+.see-brand__reveal { position: absolute; top: 0; left: 0; width: 100%; aspect-ratio: 1; border-radius: 10px; pointer-events: none; }
 
 /* Z-258: ajuste do logo sem mouse — os botões têm área de toque de 44px */
 .see-brand__adjust { display: grid; gap: 8px; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }

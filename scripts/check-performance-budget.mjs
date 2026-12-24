@@ -307,17 +307,19 @@ const BUDGET_LIMITS = {
   // playwright) JS 1622,2 / 479,8 e entrada 613,0 / 152,6. 1611/1626 e
   // 478/482 mantem ~3,5/~3,8 KiB raw e ~2,1/~2,2 KiB Brotli de folga, o
   // criterio das recalibracoes acima.
-  // Recalibrado em 24/12/2026 de 1611/1626 para 1616/1631 KiB do JS raw: a
-  // folga de 18/12 foi consumida pelos merges da Z-145/#778, Z-243, Z-249 e
-  // Z-290 — a main mediu 1608,9 KiB neste dia — e as Z-146/Z-147 (camadas),
-  // Z-154 (faixas de preco) e Z-165 (SEO da ficha) somam ~2,8 KiB. Medido
-  // nesta branch: JS 1612,6 KiB raw. 1616 devolve ~3,4 KiB, o criterio das
-  // recalibracoes anteriores; os tetos de Brotli nao mudam (478/482), que sao
-  // o custo real ao usuario.
+  // Recalibrado em 24/12/2026 de 1611/1626 e 478/482 para 1616/1631 e 480/484
+  // KiB de JS (raw e Brotli): a revelacao em pontos da previa "Ver com minha
+  // marca" (particleReveal, 3,4 KiB minificado, mais a ligacao em
+  // SeeWithMyBrand) entrou sobre uma main ja a ~1,5 KiB do teto, e a Z-155
+  // (#777, budgetFit no quiz) entrou no mesmo dia sem recalibrar. Medido aqui,
+  // ja com a main a8f6ac046, nos dois perfis: producao 1613,6 raw / 478,0
+  // Brotli; pior caso (flags do playwright) 1628,4 / 482,1. Os tetos novos
+  // mantem ~2,4/~2,6 KiB de folga no raw e ~2,0/~1,9 no Brotli, o criterio das
+  // recalibracoes anteriores. A entrada nao muda.
   javascriptRaw: 1616,
   javascriptRawWorstCase: 1631,
-  javascriptBrotli: 478,
-  javascriptBrotliWorstCase: 482,
+  javascriptBrotli: 480,
+  javascriptBrotliWorstCase: 484,
   // Recalibrado em 14/12/2026 de 360/364 para 366/370 KiB na entrada: a Z-243
   // (marca da conta na revista) somou o contexto da marca em src/context, que
   // vive no bundle de entrada porque a gaveta de orcamento o consulta. O
