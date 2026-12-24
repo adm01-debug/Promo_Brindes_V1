@@ -143,6 +143,26 @@ describe('quiz de campanha (Z-089/Z-090)', () => {
     expect(setCampaign).not.toHaveBeenCalled();
   });
 
+  it('a verba escolhida vira numero na tela e conversa com o alcance (Z-155)', async () => {
+    renderPage();
+    // Z-155 mora na pergunta 6 de 8: chega l? respondendo as cinco anteriores.
+    for (let passo = 0; passo < 5; passo += 1) await responderate(passo + 1);
+
+    // A verba ainda n?o foi escolhida: nada de n?mero inventado.
+    expect(document.querySelector('.quiz-step__budget-fit')).toBeNull();
+
+    // Escolher a faixa avanca (Z-087), ent?o a conversa aparece antes do clique final:
+    // volta uma etapa para ver a mensagem com a verba j? escolhida.
+    await userEvent.click(screen.getByRole('button', { name: /^R\$ 51 a R\$ 100/ }));
+    expect(screen.getByRole('status')).toHaveTextContent('7 de 8');
+    await userEvent.click(screen.getByRole('button', { name: /voltar/i }));
+
+    const encaixe = await screen.findByText(/a pe?a fica em torno de R\$\s*100 por pessoa/);
+    expect(encaixe).toBeVisible();
+    // C13: a frase mostra o caminho e nunca bloqueia a pessoa.
+    expect(encaixe).toHaveTextContent('cabe para');
+  });
+
   it('baixa o cartao do resultado e anuncia quando termina (Z-094)', async () => {
     const toBlob = vi.fn((callback: BlobCallback) => callback(new Blob(['png'], { type: 'image/png' })));
     vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({
