@@ -307,8 +307,14 @@ const BUDGET_LIMITS = {
   // playwright) JS 1622,2 / 479,8 e entrada 613,0 / 152,6. 1611/1626 e
   // 478/482 mantem ~3,5/~3,8 KiB raw e ~2,1/~2,2 KiB Brotli de folga, o
   // criterio das recalibracoes acima.
-  javascriptRaw: 1611,
-  javascriptRawWorstCase: 1626,
+  // Recalibrado em 24/12/2026 de 1611/1626 para 1615/1630 KiB de JS raw: a
+  // revelacao em pontos da previa "Ver com minha marca" (particleReveal, 3,4 KiB
+  // minificado, mais a ligacao em SeeWithMyBrand) entrou sobre uma main ja a
+  // ~1,5 KiB do teto. Medido aqui nos dois perfis: producao 1612,3 KiB e pior
+  // caso (flags do playwright) 1627,1 KiB. 1615/1630 mantem ~2,7 e ~2,9 KiB de
+  // folga, o criterio das recalibracoes anteriores. Brotli e entrada nao mudam.
+  javascriptRaw: 1615,
+  javascriptRawWorstCase: 1630,
   javascriptBrotli: 478,
   javascriptBrotliWorstCase: 482,
   // Recalibrado em 14/12/2026 de 360/364 para 366/370 KiB na entrada: a Z-243
