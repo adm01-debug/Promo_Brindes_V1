@@ -134,18 +134,18 @@ Toca: `FeedItemActions.tsx`, `shared/socialMeta.ts` · Depende: Z-054, Z-021 · 
 
 ### Z-073 · Salvar com motivo (opcional)
 Origem: V4 `src/components/favorites/ItemNoteEditor.tsx` (ideia) · Toca: `src/lib/quoteItems.ts` (campo `motivo` ≤ 80 caracteres, só local), `FeedItemActions.tsx` · Depende: Z-054 · Gate: C
-- [ ] Três motivos de um toque (útil, bonito, dentro da verba) + texto curto; vai para a página de aprovação (Z-210) e para o briefing como texto livre já aceito pelo contrato (`quoteBriefing.ts`)
+- [x] Três motivos de um toque (útil, bonito, dentro da verba) + texto curto; vai para a página de aprovação (Z-210) e para o briefing como texto livre já aceito pelo contrato (`quoteBriefing.ts`)
 
 ### Z-074 · Ranking local da visita
 Objetivo: o feed aprende dentro da visita, sem servidor · Toca: `src/lib/feedRanking.ts`, teste · Depende: Z-056 · Gate: C
-- [ ] Pontuação por categoria, material e cor dos itens vistos ≥ 3 s, salvos e abertos; itens seguintes reordenados por afinidade com teto de 40% de itens "parecidos" (diversidade)
-- [ ] Estado só em memória e `sessionStorage`; zerado em "apagar meus dados locais"
-- [ ] Teste de propriedade: com histórico vazio, ordem = ordem inicial
+- [x] Pontuação por categoria, material e cor dos itens vistos ≥ 3 s, salvos e abertos; itens seguintes reordenados por afinidade com teto de 40% de itens "parecidos" (diversidade)
+- [x] Estado só em memória e `sessionStorage`; zerado em "apagar meus dados locais"
+- [x] Teste de propriedade: com histórico vazio, ordem = ordem inicial
 
 ### Z-075 · Eventos de visualização
 Toca: `FeedShell.tsx`, `analytics.ts` · Depende: Z-008 · Gate: C
-- [ ] `feed_item_view` só após 1 s visível; propriedades `item_tipo`, `posicao_faixa`, `origem`; sem id de produto (contrato de analytics)
-- [ ] `feed_item_view` deduplicado por item e sessão (Set em memória + sessionStorage); StrictMode em dev não dobra (Y03)
+- [x] `feed_item_view` só após 1 s visível; propriedades `item_tipo`, `posicao_faixa`, `origem`; sem id de produto (contrato de analytics)
+- [x] `feed_item_view` deduplicado por item e sessão (Set em memória + sessionStorage); StrictMode em dev não dobra (Y03)
 
 ### Z-076 · Acessibilidade do feed
 Toca: componentes do bloco · Depende: Z-051..Z-075 · Gate: C
