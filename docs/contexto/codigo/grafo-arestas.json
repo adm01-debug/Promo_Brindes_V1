@@ -1123,6 +1123,9 @@
    "src/lib/siteSupabase.ts",
    "src/lib/visitorErrors.ts"
   ],
+  "src/lib/budgetFit.ts": [
+   "src/types.ts"
+  ],
   "src/lib/campaignBrief.ts": [
    "src/types.ts"
   ],
@@ -2023,6 +2026,7 @@
    "src/components/quiz/ShareResult.tsx",
    "src/context/quoteCart.ts",
    "src/lib/analytics.ts",
+   "src/lib/budgetFit.ts",
    "src/lib/campaignPresets.ts",
    "src/lib/campaignResult.ts",
    "src/lib/hooks.ts",

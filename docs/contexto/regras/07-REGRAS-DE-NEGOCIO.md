@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `085ae57b82` · branch `main` · 2026-12-24 19:00 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a8f6ac0464` · branch `main` · 2026-12-24 20:48 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2247,7 +2247,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (5622 testes em 557 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5632 testes em 558 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2428,6 +2428,7 @@ _nenhum item encontrado_
 | `src/components/RouteAnnouncer.test.tsx` | 9 | Seo avisa quando aplicou o título (N-055) · dispara o evento com o título completo que gravou · RouteAnnouncer (N-055) · é uma região de status invisível, não um texto na tela … |
 | `src/components/quiz/ShareResult.test.tsx` | 9 | Z-094: compartilhar o resultado do quiz · pede o token ao servidor com nome, rotulos e ate tres SKUs · copia o link do resultado com a origem do quiz e conta quiz_share · com Web Share o menu do sistema e usado e o evento sai como native … |
 | `src/lib/approvalUsage.test.ts` | 9 | approvalUsageLine (Z-210) · mostra o motivo e o índice com a fonte · sem conteúdo não inventa elogio · mantém só o motivo quando o conteúdo não declara índice … |
+| `src/lib/budgetFit.test.ts` | 9 | budgetFit (Z-155) · sem faixa ou com verba a definir nao inventa numero · usa o teto da faixa como preco por pessoa · acima de R$ 200 nao fecha teto: assume 200 sem prometer mais … |
 | `src/lib/catalogLibrary.test.ts` | 9 | biblioteca de catálogos · combina tema e busca sem depender de acentos · não inventa resultados quando os termos não aparecem juntos · usa o nome atual em links novos e mantém links antigos da coleção … |
 | `src/lib/duel.test.ts` | 9 | duelo de brindes · prefere quem aceita o volume da campanha · desempata por personalização e técnica publicadas · admite empate … |
 | `src/lib/feedClassic.test.ts` | 9 | versao classica no celular (Z-080) · a janela da escolha e de 7 dias · ?classico=1 liga e ?classico=0 desliga; sem o parametro nada decide · grava a escolha e le de volta dentro dos 7 dias … |
@@ -2435,6 +2436,7 @@ _nenhum item encontrado_
 | `src/lib/magazinePages.test.ts` | 9 | paginateMagazine (Z-187/Z-189, G07) · capricha a revista com um único item · dois itens cabem numa folha do modelo editorial · sete itens viram duas folhas com cinco e dois … |
 | `src/lib/novelties.test.ts` | 9 | recentNovelties (Z-287) · a janela e a da semana, nao a dos 30 dias da badge · pega o limite exato da janela e recusa o instante seguinte · ordena da mais nova para a mais antiga e para em seis … |
 | `src/lib/searchIntent.test.ts` | 9 | buildIntentSuggestions (Z-063) · traduz o pedido falado no recorte de campanha · encontra o publico pelo nome · mantem codigo de produto como codigo e ignora texto curto … |
+| `src/pages/QuizPage.test.tsx` | 9 | quiz de campanha (Z-089/Z-090) · mostra uma pergunta por tela com progresso e aceita pular para o catálogo · uma resposta avanca, guarda no navegador e o botao volta preserva a escolha · abre na pergunta 2 quando o público já veio do feed … |
 | `src/pages/SetPasswordPage.test.tsx` | 9 | link vencido devolve a pessoa ao acesso com o motivo (N-012) · nova senha com erro por campo (N-148) · mostra a regra de tamanho só depois que a pessoa sai do campo · separa senhas diferentes da regra de tamanho … |
 | `tests/generate-database-docs.node.mjs` | 9 | ida e volta: com as mesmas linhas do banco, o dicionário gerado é idêntico ao versionado · ida e volta: com as mesmas linhas do banco, o ERD gerado é idêntico ao versionado · gerar duas vezes produz o mesmo arquivo e a data vem da migration mais recente, não do relógio · comentário com quebra de linha ou barra vertical não parte a tabela Markdown … |
 | `tests/normalize-vercel-deployment-url.node.mjs` | 9 | adiciona https somente quando a CLI devolve hostname · preserva URL https já completa sem duplicar o protocolo · recusa protocolo, credencial, porta, caminho e domínio inesperados · CLI imprime exatamente uma origem normalizada … |
@@ -2461,7 +2463,6 @@ _nenhum item encontrado_
 | `src/lib/useInitialSuccessScroll.test.tsx` | 8 | rolagem inicial da confirmação · reposiciona apenas na entrada do sucesso, não em atualizações posteriores · respeita a interação %s antes das tentativas atrasadas · useInitialSuccessScroll (N-095) … |
 | `src/pages/ApprovalPage.test.tsx` | 8 | ApprovalPage (Z-206) · mostra o resumo de 30 s que veio na capa assinada · abre sem o token da capa como a própria pessoa que montou (Z-229) · lista as peças com o motivo da curadoria … |
 | `src/pages/BackofficePage.test.tsx` | 8 | formulário de publicação de proposta no back-office · não reaproveita caminho e validade da versão publicada quando o pedido volta para curadoria · mantém o rascunho da proposta quando outra ação recarrega o mesmo pedido (E-073) · back-office comercial … |
-| `src/pages/QuizPage.test.tsx` | 8 | quiz de campanha (Z-089/Z-090) · mostra uma pergunta por tela com progresso e aceita pular para o catálogo · uma resposta avanca, guarda no navegador e o botao volta preserva a escolha · abre na pergunta 2 quando o público já veio do feed … |
 | `src/pages/QuoteSentPage.test.tsx` | 8 | nova tentativa de vincular o arquivo do briefing (NV-099) · vincula o arquivo sem reenviar o briefing e troca o aviso por confirmação · grava o vínculo no recibo, então recarregar não volta para pendente · responder ao feedback depois do vínculo não desfaz o vínculo gravado … |
 | `tests/inventario-banco-sql.node.mjs` | 8 | banco.sql roda inteiro em transação somente leitura e passa na prova de origem · banco.sql: a transação somente leitura barra escrita, e a consulta não muda nada no banco · banco.sql: fila travada conta só o que ainda vai ser tentado; erro sai como código, nunca como texto · banco.sql: pg_cron sai com nome estável, só o nome das funções chamadas e as contas certas … |
 | `tests/validate-site-supabase-target.node.mjs` | 8 | aprova somente o projeto isolado do site, com código 0 e o ref em stdout · independe do diretório de onde é chamado · bloqueia o catálogo canônico e diz como refazer o vínculo · bloqueia qualquer conteúdo que não seja exatamente o ref do site … |
@@ -2550,8 +2551,7 @@ _nenhum item encontrado_
 | `tests/api/privacy-notice-version.test.ts` | 6 | versão do aviso de privacidade (E-170) · aceita a versão compartilhada e a devolve no payload normalizado · recusa qualquer outra versão · janela de transição da versão anterior (D8) … |
 | `tests/api/product-content-metadata.test.ts` | 6 | productMetadata lê a camada de conteúdo por SKU (Z-138/Z-141) · sem indice de conteudo, usa o titulo/descricao do catalogo (comportamento atual) · com SEO proprio no indice, usa o titulo e a descricao do conteudo · SEO do conteudo chega ao JSON-LD Product, que segue sem preco (Z-165) … |
 | `tests/api/product-content.test.ts` | 6 | readProductContent (Z-138) · retorna null quando o indice nao existe · retorna null quando o SKU nao esta no indice · retorna o conteudo do SKU quando presente … |
-| `tests/api/contracts/lead-schema-parity.contract.test.ts` | 6 | paridade entre o schema Zod e o normalizador do fluxo de lead · aceita os payloads válidos dos dois formulários · schema aceita o que o normalizador aceita em %s · schema rejeita o que o normalizador rejeita em %s … |
-| … +257 linhas — lista completa em `context.json` | | |
+| … +258 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

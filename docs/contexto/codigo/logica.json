@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 255,
+ "total": 256,
  "por_camada": {
   "api": 72,
   "context": 4,
-  "lib": 176,
+  "lib": 177,
   "python": 3
  },
  "arquivos": [
@@ -2884,6 +2884,34 @@
    "usado_por": 3,
    "usado_por_modulos": [
     "lib",
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/budgetFit.ts",
+   "camada": "lib",
+   "exports": [
+    "BudgetFit",
+    "BudgetFitInput",
+    "BudgetRange",
+    "BudgetScope",
+    "budgetFit",
+    "peopleFor"
+   ],
+   "export_default": null,
+   "linhas": 111,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
     "pages"
    ],
    "coberto_por_testes": 1,

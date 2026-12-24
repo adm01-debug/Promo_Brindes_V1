@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "085ae57b82fdb08a5a1602c9fb3782ad9c31e9c0",
+  "sha": "a8f6ac0464319b3897e54b5639f5b02bcb545cb5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-24 19:00 UTC",
-  "files_total": 1623,
-  "code_files": 1193,
-  "code_lines": 170068,
+  "generated_at": "2026-12-24 20:48 UTC",
+  "files_total": 1625,
+  "code_files": 1195,
+  "code_lines": 170256,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "f091a6e58c71eb28",
+ "facts_hash": "6b391b74d625ecfe",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -372,7 +372,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 620,
+   ".ts": 622,
    ".tsx": 274,
    ".sql": 180,
    ".mjs": 110,
@@ -11611,7 +11611,7 @@
      "save_my_magazine",
      "set_my_magazine_archived"
     ],
-    "deps_count": 55
+    "deps_count": 56
    },
    {
     "path": "",
@@ -12151,7 +12151,7 @@
      "save_my_magazine",
      "set_my_magazine_archived"
     ],
-    "deps_count": 59
+    "deps_count": 60
    },
    {
     "path": "/revista/:token",
@@ -13851,8 +13851,8 @@
   },
   {
    "module": "src/lib",
-   "files": 326,
-   "lines": 29830,
+   "files": 328,
+   "lines": 29987,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, OverlayCloseVia, LoadSurface, LoadFailureReason",
@@ -13868,6 +13868,7 @@
     "brandKits.ts: MAX_BRAND_KITS, BRAND_KIT_NAME_MAX, BrandKitColors, SavedBrandKit, colorsFromDraft, brandKitNameError",
     "briefingAssets.ts: BRIEFING_ASSET_BUCKET, MAX_BRIEFING_ASSET_BYTES, MAX_BRIEFING_ASSETS, BRIEFING_ASSET_MIME_TYPES, BriefingAssetKind, BriefingAsset",
     "browserCompat.ts: anyAbortSignal, randomUuid",
+    "budgetFit.ts: BudgetRange, BudgetScope, BudgetFitInput, BudgetFit, budgetFit, peopleFor",
     "campaignBrief.ts: campaignBriefFieldLabels, normalizeCampaignBrief, campaignBriefLabels, occasionAudienceContext, occasionCatalogUrl",
     "campaignPresets.ts: CampaignSelection, campaignBriefFromSelection, CAMPAIGN_MOMENTS, CAMPAIGN_AUDIENCES, CAMPAIGN_FIRST_QUESTION, CAMPAIGN_SCALES",
     "campaignResult.ts: RESULT_NAMES, ResultName, EXPLORED_RESULT_NAME, CAMPAIGN_NAME_LIMIT, CampaignResult, resultSkus",
@@ -13893,8 +13894,7 @@
     "contactDraft.ts: CONTACT_DRAFT_RETENTION_LABEL, EMPTY_CONTACT_LEAD, loadContactDraft, saveContactDraft, clearContactDraft",
     "contactEmail.ts: CONTACT_EMAIL, contactEmailHref, misuseReportHref",
     "contactRequest.ts: buildContactPayload, buildContactEmailHref, ContactSubmitResult, submitContactRequest",
-    "controllerIdentity.ts: DATA_CONTROLLER_NAME, DATA_CONTROLLER_LEGAL_NAME, DATA_CONTROLLER_TAX_ID, DATA_CONTROLLER_ADDRESS, PRIVACY_CONTACT_EMAIL, DPO_NAME",
-    "customerAccount.ts: CustomerAccessReport, CustomerDataExport, CustomerProfileCorrection, isProposalExpired, customerStatusOptions, customerStatusLabel"
+    "controllerIdentity.ts: DATA_CONTROLLER_NAME, DATA_CONTROLLER_LEGAL_NAME, DATA_CONTROLLER_TAX_ID, DATA_CONTROLLER_ADDRESS, PRIVACY_CONTACT_EMAIL, DPO_NAME"
    ],
    "docs": [
     "analyticsConsent.ts: N-200 / decisão D18 (lote L20-analytics-gpc): medir sem perguntar ignorava Global Privacy Control e Do Not Track. Esta é a única porta de saída: quem recusa não gera evento de funil nem erro de frontend, e a recusa sobrevive entre visitas porque fica no armazenamento local (não pessoal).",
@@ -13949,6 +13949,8 @@
     "src/lib/briefingAssets.ts",
     "src/lib/browserCompat.test.ts",
     "src/lib/browserCompat.ts",
+    "src/lib/budgetFit.test.ts",
+    "src/lib/budgetFit.ts",
     "src/lib/campaignBrief.test.ts",
     "src/lib/campaignBrief.ts",
     "src/lib/campaignPresets.test.ts",
@@ -14000,15 +14002,13 @@
     "src/lib/contactEmail.ts",
     "src/lib/contactRequest.test.ts",
     "src/lib/contactRequest.ts",
-    "src/lib/controllerIdentity.test.ts",
-    "src/lib/controllerIdentity.ts",
-    "src/lib/customerAccount.delete.test.ts"
+    "src/lib/controllerIdentity.test.ts"
    ]
   },
   {
    "module": "src/pages",
    "files": 75,
-   "lines": 14785,
+   "lines": 14816,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -34763,6 +34763,42 @@
     "name": "gera UUID v4 válido sem crypto.randomUUID"
    },
    {
+    "file": "src/lib/budgetFit.test.ts",
+    "name": "budgetFit (Z-155)"
+   },
+   {
+    "file": "src/lib/budgetFit.test.ts",
+    "name": "sem faixa ou com verba a definir nao inventa numero"
+   },
+   {
+    "file": "src/lib/budgetFit.test.ts",
+    "name": "usa o teto da faixa como preco por pessoa"
+   },
+   {
+    "file": "src/lib/budgetFit.test.ts",
+    "name": "acima de R$ 200 nao fecha teto: assume 200 sem prometer mais"
+   },
+   {
+    "file": "src/lib/budgetFit.test.ts",
+    "name": "alcance no total da acao divide a verba pelas pessoas"
+   },
+   {
+    "file": "src/lib/budgetFit.test.ts",
+    "name": "total da acao sem alcance escolhido nao calcula"
+   },
+   {
+    "file": "src/lib/budgetFit.test.ts",
+    "name": "verba baixa nao bloqueia: a mensagem mostra o caminho (C13)"
+   },
+   {
+    "file": "src/lib/budgetFit.test.ts",
+    "name": "peopleFor (Z-155)"
+   },
+   {
+    "file": "src/lib/budgetFit.test.ts",
+    "name": "cresce com o preco por pessoa"
+   },
+   {
     "file": "src/lib/campaignBrief.test.ts",
     "name": "contexto de campanha"
    },
@@ -39849,6 +39885,10 @@
    {
     "file": "src/pages/QuizPage.test.tsx",
     "name": "pular todas as perguntas entrega o resultado neutro e nao grava campanha"
+   },
+   {
+    "file": "src/pages/QuizPage.test.tsx",
+    "name": "a verba escolhida vira numero na tela e conversa com o alcance (Z-155)"
    },
    {
     "file": "src/pages/QuizPage.test.tsx",
@@ -69905,6 +69945,35 @@
    ],
    "doc": "Alternativas para APIs que navegadores antigos (Safari < 15.4/17.4) não têm. E-071: `AbortSignal.any` (Safari 17.4+) lançava TypeError e o envio falhava com erro cru. E-081: `crypto.randomUUID` (Safari 15.4+) derrubava o montar kit."
   },
+  "src/lib/budgetFit.test.ts": {
+   "path": "src/lib/budgetFit.test.ts",
+   "lines": 46,
+   "is_test": true,
+   "tests": [
+    "budgetFit (Z-155)",
+    "sem faixa ou com verba a definir nao inventa numero",
+    "usa o teto da faixa como preco por pessoa",
+    "acima de R$ 200 nao fecha teto: assume 200 sem prometer mais",
+    "alcance no total da acao divide a verba pelas pessoas",
+    "total da acao sem alcance escolhido nao calcula",
+    "verba baixa nao bloqueia: a mensagem mostra o caminho (C13)",
+    "peopleFor (Z-155)",
+    "cresce com o preco por pessoa"
+   ]
+  },
+  "src/lib/budgetFit.ts": {
+   "path": "src/lib/budgetFit.ts",
+   "lines": 111,
+   "exports": [
+    "type BudgetRange",
+    "type BudgetScope",
+    "interface BudgetFitInput",
+    "interface BudgetFit",
+    "function budgetFit",
+    "function peopleFor"
+   ],
+   "doc": "Z-155: a verba do quiz vira n?mero. As faixas da Z-087 s?o de pre?o por pessoa; o alcance (CAMPAIGN_SCALES) diz quantas pessoas recebem. Regras do plano que valem aqui: - C13: verba baixa nunca bloqueia a pessoa; vira uma frase que mostra o caminho. - ZD-03: s? existe pre?o em faixa. Nada de valor e …"
+  },
   "src/lib/campaignBrief.test.ts": {
    "path": "src/lib/campaignBrief.test.ts",
    "lines": 28,
@@ -77144,7 +77213,7 @@
   },
   "src/pages/QuizPage.test.tsx": {
    "path": "src/pages/QuizPage.test.tsx",
-   "lines": 197,
+   "lines": 218,
    "is_test": true,
    "tests": [
     "quiz de campanha (Z-089/Z-090)",
@@ -77153,13 +77222,14 @@
     "abre na pergunta 2 quando o público já veio do feed",
     "termina no resultado imprimivel e leva as respostas e o prazo ao briefing",
     "pular todas as perguntas entrega o resultado neutro e nao grava campanha",
+    "a verba escolhida vira numero na tela e conversa com o alcance (Z-155)",
     "baixa o cartao do resultado e anuncia quando termina (Z-094)",
     "sem canvas abre a capa publicada em tamanho de story (Z-092)"
    ]
   },
   "src/pages/QuizPage.tsx": {
    "path": "src/pages/QuizPage.tsx",
-   "lines": 477,
+   "lines": 487,
    "exports": [
     "function QuizPage"
    ],
@@ -81525,10 +81595,26 @@
   }
  },
  "git": {
-  "sha": "085ae57b82fdb08a5a1602c9fb3782ad9c31e9c0",
+  "sha": "a8f6ac0464319b3897e54b5639f5b02bcb545cb5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "a8f6ac0",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "feat(quiz): verba escolhida vira numero e conversa com o alcance (Z-155) (#777)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/inventario-afirmacoes/INVENTARIO.md",
+     "docs/inventario-afirmacoes/afirmacoes.json",
+     "src/lib/budgetFit.test.ts",
+     "src/lib/budgetFit.ts",
+     "src/pages/QuizPage.test.tsx",
+     "src/pages/QuizPage.tsx",
+     "src/pages/quiz.css"
+    ]
+   },
    {
     "sha": "085ae57",
     "date": "2026-12-24",
@@ -82055,22 +82141,12 @@
      "tests/validate-product-content.node.mjs",
      "vercel.json"
     ]
-   },
-   {
-    "sha": "643d794",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "test(kit): devolve as três guardas perdidas com a pilha do Copilot (#666-#674) (#738)",
-    "files": [
-     "docs/audits/zero-perda/2026-12-18-pilha-copilot-666-674.md",
-     "src/pages/KitBuilderPage.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    17
+    18
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -82085,12 +82161,28 @@
     5
    ],
    [
+    "docs/inventario-afirmacoes/INVENTARIO.md",
+    4
+   ],
+   [
+    "docs/inventario-afirmacoes/afirmacoes.json",
+    4
+   ],
+   [
     "docs/plano-z/02-blocos-C-D.md",
     4
    ],
    [
     "src/pages/QuotePage.tsx",
     4
+   ],
+   [
+    "src/pages/QuizPage.test.tsx",
+    3
+   ],
+   [
+    "src/pages/QuizPage.tsx",
+    3
    ],
    [
     "docs/plano-z/05-blocos-I-J-K-L.md",
@@ -82113,12 +82205,8 @@
     3
    ],
    [
-    "docs/inventario-afirmacoes/INVENTARIO.md",
-    3
-   ],
-   [
-    "docs/inventario-afirmacoes/afirmacoes.json",
-    3
+    "src/pages/quiz.css",
+    2
    ],
    [
     "api/_lib/publicProductPage.ts",
@@ -82134,18 +82222,6 @@
    ],
    [
     "src/lib/momentReminder.test.ts",
-    2
-   ],
-   [
-    "src/components/ApprovalPresentation.test.tsx",
-    2
-   ],
-   [
-    "src/components/feed/feedItems.ts",
-    2
-   ],
-   [
-    "src/App.tsx",
     2
    ]
   ]

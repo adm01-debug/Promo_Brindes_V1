@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 497,
- "arestas": 1507,
+ "nos": 498,
+ "arestas": 1509,
  "hubs": [
   {
    "arquivo": "src/types.ts",
-   "importado_por": 130
+   "importado_por": 131
   },
   {
    "arquivo": "src/lib/analytics.ts",

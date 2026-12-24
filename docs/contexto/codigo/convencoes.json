@@ -16,12 +16,12 @@
    "src/context (3)"
   ],
   "servicos_logica": [
-   "src/lib (176)",
+   "src/lib (177)",
    "api/_lib (45)",
    "src/context (4)"
   ],
   "testes": [
-   "co-localizado (*.test) (278)",
+   "co-localizado (*.test) (279)",
    "tests/ (174)",
    "e2e/ (53)"
   ],
@@ -53,11 +53,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(quiz): verba escolhida vira numero e conversa com o alcance (Z-155) (#777)",
    "chore(perf): teto do CSS volta a ter folga (315 -> 320 KiB) (#779)",
    "feat(produto): video de uso avisa qual cor aparece (Z-145) + plano com as Z ja entregues (#778)",
    "fix(ci): instala os navegadores que o package-lock pede no cross-browser (#770)",
-   "docs(z): Z-181 fechada — os cinco eventos do kit disparam na main (#771)",
-   "feat(relacionamento): permite injetar a data de referencia no lembrete de momentos (#772)"
+   "docs(z): Z-181 fechada — os cinco eventos do kit disparam na main (#771)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

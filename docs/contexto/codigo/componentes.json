@@ -1850,7 +1850,7 @@
     "QuizPage"
    ],
    "export_default": "QuizPage",
-   "linhas": 477,
+   "linhas": 487,
    "dominio": "pages",
    "hooks_locais": [
     "useCatalog",

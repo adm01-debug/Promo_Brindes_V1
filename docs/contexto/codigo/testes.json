@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 573,
+ "total": 574,
  "por_tipo": {
   "contrato": 13,
   "e2e": 53,
   "pytest": 4,
-  "unit": 444
+  "unit": 445
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 278
+   "arquivos": 279
   },
   {
    "padrao": "tests/",
@@ -1515,6 +1515,15 @@
     "src/lib/browserCompat.ts"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "src/lib/budgetFit.test.ts",
+   "tipo": "unit",
+   "linhas": 46,
+   "testa": [
+    "src/lib/budgetFit.ts"
+   ],
+   "casos": 7
   },
   {
    "arquivo": "src/lib/campaignBrief.test.ts",
@@ -3125,14 +3134,14 @@
   {
    "arquivo": "src/pages/QuizPage.test.tsx",
    "tipo": "unit",
-   "linhas": 197,
+   "linhas": 218,
    "testa": [
     "src/lib/analytics.ts",
     "src/lib/quoteDraft.ts",
     "src/lib/storageKeys.ts",
     "src/pages/QuizPage.tsx"
    ],
-   "casos": 7
+   "casos": 8
   },
   {
    "arquivo": "src/pages/QuizPageMagazine.test.tsx",
@@ -5079,6 +5088,7 @@
   "src/lib/brandKits.ts": 4,
   "src/lib/briefingAssets.ts": 4,
   "src/lib/browserCompat.ts": 1,
+  "src/lib/budgetFit.ts": 1,
   "src/lib/campaignBrief.ts": 3,
   "src/lib/campaignPresets.ts": 3,
   "src/lib/campaignResult.ts": 2,

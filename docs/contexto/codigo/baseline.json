@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "085ae57b82fdb08a5a1602c9fb3782ad9c31e9c0",
+  "commit": "a8f6ac0464319b3897e54b5639f5b02bcb545cb5",
   "branch": "main",
-  "data_commit": "2026-12-24T18:04:45Z",
+  "data_commit": "2026-12-24T19:25:08Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "a8f6ac0",
+    "data": "2026-12-24",
+    "assunto": "feat(quiz): verba escolhida vira numero e conversa com o alcance (Z-155) (#777)"
+   },
    {
     "sha": "085ae57",
     "data": "2026-12-24",
@@ -126,18 +131,13 @@
     "sha": "dce032b",
     "data": "2026-12-18",
     "assunto": "feat(marca): logo e cor da conta na aprovacao e no cartao baixado (Z-243) (#746)"
-   },
-   {
-    "sha": "a8a9eef",
-    "data": "2026-12-18",
-    "assunto": "feat(z-102): a pergunta do feed vira a primeira do quiz sem repetir (#745)"
    }
   ],
-  "arquivos_mudados_7d": 271,
+  "arquivos_mudados_7d": 270,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 188
+    "mudancas": 189
    },
    {
     "pasta": "src/components/feed",
@@ -188,18 +188,18 @@
     "mudancas": 29
    },
    {
-    "pasta": "src/components/account",
+    "pasta": "docs/inventario-afirmacoes/afirmacoes.json",
     "mudancas": 28
    },
    {
-    "pasta": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
-    "mudancas": 27
+    "pasta": "src/components/account",
+    "mudancas": 28
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 188
+    "mudancas": 189
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
@@ -234,28 +234,28 @@
     "mudancas": 31
    },
    {
-    "arquivo": "docs/DATABASE_DICTIONARY.md",
-    "mudancas": 28
+    "arquivo": "docs/inventario-afirmacoes/afirmacoes.json",
+    "mudancas": 29
    },
    {
     "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
     "mudancas": 28
    },
    {
-    "arquivo": "docs/inventario-afirmacoes/afirmacoes.json",
-    "mudancas": 28
+    "arquivo": "docs/DATABASE_DICTIONARY.md",
+    "mudancas": 27
    },
    {
     "arquivo": "src/pages/ProductPage.tsx",
     "mudancas": 26
    },
    {
-    "arquivo": "src/lib/analytics.ts",
+    "arquivo": "docs/inventario-afirmacoes/INVENTARIO.md",
     "mudancas": 25
    },
    {
-    "arquivo": "docs/inventario-afirmacoes/INVENTARIO.md",
-    "mudancas": 24
+    "arquivo": "src/lib/analytics.ts",
+    "mudancas": 25
    },
    {
     "arquivo": "docs/plano-z/04-blocos-G-H.md",
@@ -274,10 +274,6 @@
     "mudancas": 20
    },
    {
-    "arquivo": "docs/DATABASE_SCHEMA.md",
-    "mudancas": 19
-   },
-   {
     "arquivo": "scripts/automation.config.json",
     "mudancas": 19
    },
@@ -286,22 +282,26 @@
     "mudancas": 19
    },
    {
-    "arquivo": "vercel.json",
-    "mudancas": 19
-   },
-   {
     "arquivo": "api/site-page.ts",
     "mudancas": 18
    },
    {
+    "arquivo": "docs/DATABASE_SCHEMA.md",
+    "mudancas": 18
+   },
+   {
     "arquivo": "src/pages/QuotePage.context.test.tsx",
+    "mudancas": 18
+   },
+   {
+    "arquivo": "vercel.json",
     "mudancas": 18
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 301
+    "commits": 302
    },
    {
     "autor": "Claude",
@@ -318,9 +318,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1810,
-  "arquivos_codigo": 1011,
-  "linhas_codigo": 139592,
+  "arquivos_total": 1812,
+  "arquivos_codigo": 1013,
+  "linhas_codigo": 139780,
   "rotas": 64,
   "rotas_http_backend": 27,
   "vistas_por_id": 0,
@@ -332,7 +332,7 @@
   "tabelas": 34,
   "migrations": 113,
   "cron_jobs": 0,
-  "testes": 573,
+  "testes": 574,
   "workflows": 22,
   "scripts": 60,
   "docs_md": 242
@@ -1063,8 +1063,8 @@
    "linhas": 1462
   },
   "src/lib": {
-   "arquivos": 326,
-   "linhas": 29830
+   "arquivos": 328,
+   "linhas": 29987
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -1072,7 +1072,7 @@
   },
   "src/pages": {
    "arquivos": 75,
-   "linhas": 14785
+   "linhas": 14816
   },
   "src/repZ287.test.tsx": {
    "arquivos": 1,
@@ -1402,7 +1402,7 @@
   },
   {
    "arquivo": "src/pages/QuizPage.tsx",
-   "linhas": 477
+   "linhas": 487
   },
   {
    "arquivo": "src/components/Layout.tsx",
