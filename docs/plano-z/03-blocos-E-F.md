@@ -164,11 +164,11 @@ Toca: `src/lib/productContent.ts`, `api/_lib/productContent.ts`, testes · Depen
 
 ### Z-139 · Índice gerado no build
 Toca: `scripts/stage-content.mjs`, `scripts/stage-app-shell.mjs` (encadeado no `build`), `api/_lib/content.generated.json` (ignorado no Git, incluído em `vercel.json functions.includeFiles`) · Depende: Z-138 · Gate: C
-- [ ] Build falha só em erro de esquema ou de texto; aviso de SKU ausente não quebra o build; `tests/stage-content.node.mjs`
+- [x] Build falha só em erro de esquema ou de texto; aviso de SKU ausente não quebra o build; `tests/stage-content.node.mjs`
 
 ### Z-140 · Página de produto mostra só a camada que existe
 Toca: `ProductPage.tsx`, `src/components/product/*` (um componente por camada) · Depende: Z-036, Z-138 · Gate: C, V
-- [ ] Ordem do mockup; componente de camada retorna `null` sem dado; snapshot da página de um produto sem camadas = página atual
+- [x] Ordem do mockup; componente de camada retorna `null` sem dado; snapshot da página de um produto sem camadas = página atual
 
 ### Z-141 · Produto retirado do catálogo some com a camada
 Toca: `productContent.ts`, `api/_lib/publicProductPage.ts` · Depende: Z-138 · Gate: C
@@ -195,7 +195,7 @@ Depende: Z-142, Z-143, Z-066 · Gate: T
 
 ### Z-145 · Camada "vídeo de uso" na página e no feed
 Toca: `src/components/product/UseVideo.tsx`, `ProductFeedItem.tsx`, `ProductGallery.tsx` (vídeo como primeira mídia) · Depende: Z-144, Z-067 · Gate: C
-- [ ] Vídeo primeiro, fotos ao lado; legenda visível; evento `product_video_play` (faixa de duração assistida)
+- [x] Vídeo primeiro, fotos ao lado; legenda visível; evento `product_video_play` (faixa de duração assistida)
 - [x] Legenda "cor mostrada: X; outras cores na ficha" quando o produto tem variantes (E03)
 
 ### Z-146 · Camada "tamanho na mão"
@@ -285,7 +285,7 @@ Depende: Z-163 · Gate: T
 
 ### Z-165 · SEO específico dos 40 no HTML do servidor
 Depende: Z-025, Z-021 · Gate: C
-- [ ] `content.seo` entra em título, descrição e JSON-LD `Product` (sem preço quando não há ZD-03); teste
+- [x] `content.seo` entra em título, descrição e JSON-LD `Product` (sem preço quando não há ZD-03); teste
 
 ### Z-166 · Som original nos vídeos (padrão, não camada)
 Depende: Z-142, Z-071 · Gate: T
@@ -293,7 +293,7 @@ Depende: Z-142, Z-071 · Gate: T
 
 ### Z-167 · Girar 360° (só quando o fornecedor já tiver)
 Toca: `content/produtos/<SKU>.json` (`giro360: url`), `src/components/product/Spin360.tsx` (sequência de frames, arrastar com `useSwipeCard`) · Depende: Z-111 · Gate: C
-- [ ] Sem arquivo, sem bloco; nada produzido internamente
+- [x] Sem arquivo, sem bloco; nada produzido internamente
 
 ### Z-168 · e2e da página de produto com camadas
 Toca: `e2e/product-layers.mobile.spec.ts` · Depende: Z-145..Z-152, Z-159, Z-160 · Gate: C
