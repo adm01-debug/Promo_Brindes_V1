@@ -159,7 +159,7 @@ Depende: Z-200 · Gate: C, V (se visual)
 
 ### Z-202 · Verificador cobre a revista
 Depende: Z-190 · Gate: T
-- [ ] `persuasion:check` e `claims:check` sobre `src/lib/pg4/magazine/**`
+- [x] `persuasion:check` e `claims:check` sobre `src/lib/pg4/magazine/**`
 
 ### Z-203 · Ligar `VITE_MAGAZINE`
 Depende: Z-201, Z-202 · Gate: C
@@ -262,7 +262,7 @@ Origem: `api/notification-events-whatsapp.ts`, fila `add_quote_notification_outb
 Toca: `BackofficePage.tsx`, `commercialBackofficeContract.ts` · Depende: D4 · Gate: C
 - [x] Idade do pedido e prazo (D4) na lista; alerta já existente (`commercial-alerts`) usa o mesmo prazo
 - [x] SLA contado em dias úteis com o calendário de feriados do site (`shared/holidays.ts`, mesma fonte de Z-227); feriado prolongado não vira atraso (Q07)
-- [ ] D4 respondida (02/12): SLA = 4 horas úteis; alerta no back-office em 3 h
+- [x] D4 respondida (02/12): SLA = 4 horas úteis; alerta no back-office em 3 h
 
 ### Z-223 · Roteiro do vendedor para briefing com contexto
 Toca: `docs/atendimento/ROTEIRO_BRIEFING_COM_CONTEXTO.md` · Depende: Z-219 · Gate: T
@@ -292,7 +292,7 @@ Toca: `src/lib/ics.ts`, `CommemorativeDatesPage.tsx` · Depende: Z-225, Z-158 ·
 ### Z-227 · Datas comemorativas: mesma fonte do V4
 Origem: V4 `supabase/functions/commemorative-dates/index.ts` (fonte dos dados) · Toca: `content/datas/<ano>.json`, `commemorativeDates.ts` · Depende: ZD-09 · Gate: C
 - [ ] Se a fonte do V4 for exportável, importar por script anual; senão, manter a lista do site
-- [ ] Validador avisa (não falha) quando faltam menos de 60 dias para o fim do ano e `content/datas/<ano+1>.json` não existe (Q11)
+- [x] Validador avisa (não falha) quando faltam menos de 60 dias para o fim do ano e `content/datas/<ano+1>.json` não existe (Q11)
 
 ### Z-228 · Celebração com limite
 Origem: V4 `src/components/effects/{SuccessCelebration,MiniConfetti}.tsx` (ideia) → `canvas-confetti` sob demanda · Toca: `QuotePage.tsx` (confirmação), `ApproveActions.tsx` · Depende: Z-213 · Gate: C
