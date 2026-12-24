@@ -53,11 +53,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore: versiona o grafo do Graphify no GitHub (padrão do ecossistema) (#762)",
    "chore(deps): bump the actions-minor-and-patch group across 1 directory with 2 updates (#760)",
    "style(manutencao): aplica correcoes locais verificadas (#766)",
    "chore: auditoria de design e plano de 150 etapas (#764)",
-   "fix: trava o relógio do teste de lembrete do WhatsApp (#765)",
-   "docs(atendimento): roteiro do vendedor para briefing com contexto (Z-223) (#756)"
+   "fix: trava o relógio do teste de lembrete do WhatsApp (#765)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

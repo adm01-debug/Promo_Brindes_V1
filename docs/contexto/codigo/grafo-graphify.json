@@ -8,5 +8,5 @@
   "npm run graph:path -- \"<A>\" \"<B>\"",
   "npm run graph:explain -- \"<X>\""
  ],
- "relatorio": null
+ "relatorio": "graphify-out/GRAPH_REPORT.md"
 }

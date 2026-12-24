@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `609e83702ca7347bf854474ff67664691c81c95a` (2026-12-24T07:39:56Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `663b2b36ce6edaed0b05940394260ffd2ba71dc7` (2026-12-24T07:44:23Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -220,18 +220,18 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/INDICE_EXECUCAO_PLANOS_20261122.md (186)
-- scripts/check-performance-budget.mjs (61)
+- scripts/check-performance-budget.mjs (60)
 - src/styles.css (50)
 - docs/execucao/PLANO_Z_PROGRESSO.md (48)
 - e2e/smoke.spec.ts (43)
 - src/pages/QuotePage.tsx (37)
-- tests/check-performance-budget.node.mjs (36)
+- tests/check-performance-budget.node.mjs (35)
 - package.json (31)
 - src/components/QuoteDrawer.tsx (31)
 - docs/DATABASE_DICTIONARY.md (29)
 - docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (28)
 - docs/inventario-afirmacoes/afirmacoes.json (28)
-- src/lib/analytics.ts (26)
+- src/lib/analytics.ts (25)
 - src/pages/ProductPage.tsx (25)
 - docs/inventario-afirmacoes/INVENTARIO.md (24)
 
@@ -482,6 +482,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-24 `663b2b3` chore: versiona o grafo do Graphify no GitHub (padrão do ecossistema) (#762)
 - 2026-12-24 `609e837` chore(deps): bump the actions-minor-and-patch group across 1 directory with 2 updates (#760)
 - 2026-12-24 `2f857f5` style(manutencao): aplica correcoes locais verificadas (#766)
 - 2026-12-23 `fc927b5` chore: auditoria de design e plano de 150 etapas (#764)
@@ -496,7 +497,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-18 `337b1d9` feat(presente): a pagina aberta pelo QR da caixa passa a avisar o funil (Z-290) (#740)
 - 2026-12-18 `f735187` fix(aprovacao): o cliente via texto quebrado na tela de aprovar a campanha (#741)
 - 2026-12-18 `36fb019` docs(planos): marca Z-230 entregue na #749 e regera o indice (#750)
-- 2026-12-18 `ea84db8` test(e2e): aprovacao e conversa no celular (Z-230) e quantidade e verba no quiz (Z-087) (#749)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "609e83702ca7347bf854474ff67664691c81c95a",
+  "sha": "663b2b36ce6edaed0b05940394260ffd2ba71dc7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-24 08:45 UTC",
-  "files_total": 1619,
+  "generated_at": "2026-12-24 09:56 UTC",
+  "files_total": 1621,
   "code_files": 1192,
   "code_lines": 169943,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
@@ -81449,10 +81449,23 @@
   }
  },
  "git": {
-  "sha": "609e83702ca7347bf854474ff67664691c81c95a",
+  "sha": "663b2b36ce6edaed0b05940394260ffd2ba71dc7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "663b2b3",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "chore: versiona o grafo do Graphify no GitHub (padrão do ecossistema) (#762)",
+    "files": [
+     ".gitignore",
+     "AGENTS.md",
+     "docs/GRAPHIFY.md",
+     "graphify-out/GRAPH_REPORT.md",
+     "graphify-out/manifest.json"
+    ]
+   },
    {
     "sha": "609e837",
     "date": "2026-12-24",
@@ -81980,23 +81993,12 @@
      "src/styles.css",
      "tests/ui/css-sem-alvo.test.ts"
     ]
-   },
-   {
-    "sha": "7c24db0",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "chore(whatsapp): a rota do webhook passa a usar as funções do schema (E-012) (#724)",
-    "files": [
-     "api/notification-events-whatsapp.ts",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "tests/api/whatsappEvent.schema.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    20
+    19
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",

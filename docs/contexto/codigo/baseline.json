@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "609e83702ca7347bf854474ff67664691c81c95a",
+  "commit": "663b2b36ce6edaed0b05940394260ffd2ba71dc7",
   "branch": "main",
-  "data_commit": "2026-12-24T07:39:56Z",
+  "data_commit": "2026-12-24T07:44:23Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "663b2b3",
+    "data": "2026-12-24",
+    "assunto": "chore: versiona o grafo do Graphify no GitHub (padrão do ecossistema) (#762)"
+   },
    {
     "sha": "609e837",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "643d794",
     "data": "2026-12-18",
     "assunto": "test(kit): devolve as três guardas perdidas com a pilha do Copilot (#666-#674) (#738)"
-   },
-   {
-    "sha": "cd61716",
-    "data": "2026-12-18",
-    "assunto": "fix(config): duas variáveis lidas pelo site ficavam fora do .env.example (#735)"
    }
   ],
-  "arquivos_mudados_7d": 420,
+  "arquivos_mudados_7d": 424,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
-    "mudancas": 61
+    "mudancas": 60
    },
    {
     "arquivo": "src/styles.css",
@@ -223,7 +223,7 @@
    },
    {
     "arquivo": "tests/check-performance-budget.node.mjs",
-    "mudancas": 36
+    "mudancas": 35
    },
    {
     "arquivo": "package.json",
@@ -247,7 +247,7 @@
    },
    {
     "arquivo": "src/lib/analytics.ts",
-    "mudancas": 26
+    "mudancas": 25
    },
    {
     "arquivo": "src/pages/ProductPage.tsx",
@@ -282,10 +282,6 @@
     "mudancas": 20
    },
    {
-    "arquivo": "analise-prs/funcionalidades.csv",
-    "mudancas": 19
-   },
-   {
     "arquivo": "api/site-page.ts",
     "mudancas": 19
    },
@@ -296,12 +292,16 @@
    {
     "arquivo": "src/pages/CommemorativeDatesPage.tsx",
     "mudancas": 19
+   },
+   {
+    "arquivo": "analise-prs/funcionalidades.csv",
+    "mudancas": 18
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 302
+    "commits": 303
    },
    {
     "autor": "Claude",
