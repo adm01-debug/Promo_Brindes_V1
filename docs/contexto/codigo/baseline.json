@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "de67e71ad0225828d4a9ad31baa4eb27793e4857",
+  "commit": "10c9a8fc5f69622f1855e7f1493e107e48d52b16",
   "branch": "main",
-  "data_commit": "2026-12-24T15:28:18Z",
+  "data_commit": "2026-12-24T16:02:28Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "10c9a8f",
+    "data": "2026-12-24",
+    "assunto": "feat(produto): video de uso avisa qual cor aparece (Z-145) + plano com as Z ja entregues (#778)"
+   },
    {
     "sha": "de67e71",
     "data": "2026-12-24",
@@ -126,18 +131,13 @@
     "sha": "b35a320",
     "data": "2026-12-18",
     "assunto": "feat(z-094): o resultado do swipe também sai como cartão de story (#744)"
-   },
-   {
-    "sha": "0cf960b",
-    "data": "2026-12-18",
-    "assunto": "docs: Z-194 ja entregue e hash da Z-207 no tracker (#743)"
    }
   ],
-  "arquivos_mudados_7d": 424,
+  "arquivos_mudados_7d": 433,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 186
+    "mudancas": 187
    },
    {
     "pasta": "src/components/feed",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 186
+    "mudancas": 187
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
@@ -227,7 +227,7 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 31
+    "mudancas": 32
    },
    {
     "arquivo": "src/components/QuoteDrawer.tsx",
@@ -246,11 +246,11 @@
     "mudancas": 28
    },
    {
-    "arquivo": "src/lib/analytics.ts",
-    "mudancas": 25
+    "arquivo": "src/pages/ProductPage.tsx",
+    "mudancas": 26
    },
    {
-    "arquivo": "src/pages/ProductPage.tsx",
+    "arquivo": "src/lib/analytics.ts",
     "mudancas": 25
    },
    {
@@ -258,12 +258,12 @@
     "mudancas": 24
    },
    {
-    "arquivo": "src/components/Layout.tsx",
+    "arquivo": "docs/plano-z/04-blocos-G-H.md",
     "mudancas": 23
    },
    {
-    "arquivo": "docs/plano-z/04-blocos-G-H.md",
-    "mudancas": 22
+    "arquivo": "src/components/Layout.tsx",
+    "mudancas": 23
    },
    {
     "arquivo": "src/pages/KitBuilderPage.tsx",
@@ -318,9 +318,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1807,
-  "arquivos_codigo": 1010,
-  "linhas_codigo": 139482,
+  "arquivos_total": 1810,
+  "arquivos_codigo": 1011,
+  "linhas_codigo": 139583,
   "rotas": 64,
   "rotas_http_backend": 27,
   "vistas_por_id": 0,
@@ -332,7 +332,7 @@
   "tabelas": 34,
   "migrations": 113,
   "cron_jobs": 0,
-  "testes": 572,
+  "testes": 573,
   "workflows": 22,
   "scripts": 60,
   "docs_md": 242
@@ -604,7 +604,7 @@
   },
   "e2e/product-layers.mobile.spec.ts": {
    "arquivos": 1,
-   "linhas": 48
+   "linhas": 65
   },
   "e2e/product-pack.spec.ts": {
    "arquivos": 1,
@@ -1056,7 +1056,7 @@
   },
   "src/components": {
    "arquivos": 169,
-   "linhas": 17890
+   "linhas": 17912
   },
   "src/context": {
    "arquivos": 13,
@@ -1068,11 +1068,11 @@
   },
   "src/main.tsx": {
    "arquivos": 1,
-   "linhas": 12
+   "linhas": 16
   },
   "src/pages": {
    "arquivos": 75,
-   "linhas": 14779
+   "linhas": 14785
   },
   "src/repZ287.test.tsx": {
    "arquivos": 1,
@@ -1087,8 +1087,8 @@
    "linhas": 199
   },
   "tests/api": {
-   "arquivos": 60,
-   "linhas": 10671
+   "arquivos": 61,
+   "linhas": 10717
   },
   "tests/atendimento-roteiro.node.mjs": {
    "arquivos": 1,
@@ -1192,7 +1192,7 @@
   },
   "tests/scripts": {
    "arquivos": 15,
-   "linhas": 1488
+   "linhas": 1494
   },
   "tests/session-start-hook.node.mjs": {
    "arquivos": 1,

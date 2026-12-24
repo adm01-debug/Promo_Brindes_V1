@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 572,
+ "total": 573,
  "por_tipo": {
   "contrato": 13,
   "e2e": 53,
   "pytest": 4,
-  "unit": 443
+  "unit": 444
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "tests/",
-   "arquivos": 173
+   "arquivos": 174
   },
   {
    "padrao": "e2e/",
@@ -310,9 +310,9 @@
   {
    "arquivo": "e2e/product-layers.mobile.spec.ts",
    "tipo": "e2e",
-   "linhas": 48,
+   "linhas": 65,
    "testa": [],
-   "casos": 2
+   "casos": 4
   },
   {
    "arquivo": "e2e/product-pack.spec.ts",
@@ -1046,12 +1046,12 @@
   {
    "arquivo": "src/components/media/ShortVideo.test.tsx",
    "tipo": "unit",
-   "linhas": 184,
+   "linhas": 198,
    "testa": [
     "src/components/media/ShortVideo.tsx",
     "src/lib/soundSession.ts"
    ],
-   "casos": 10
+   "casos": 12
   },
   {
    "arquivo": "src/components/MobileHomeGate.test.tsx",
@@ -3670,6 +3670,15 @@
    "casos": 4
   },
   {
+   "arquivo": "tests/api/product-content-layers.test.ts",
+   "tipo": "unit",
+   "linhas": 46,
+   "testa": [
+    "api/_lib/publicProductPage.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "tests/api/product-content-metadata.test.ts",
    "tipo": "unit",
    "linhas": 103,
@@ -4087,9 +4096,9 @@
   {
    "arquivo": "tests/scripts/app-shell-sem-tela-branca.test.ts",
    "tipo": "unit",
-   "linhas": 22,
+   "linhas": 28,
    "testa": [],
-   "casos": 2
+   "casos": 3
   },
   {
    "arquivo": "tests/scripts/areas-seguras-e-camadas.test.ts",
@@ -4881,7 +4890,7 @@
   "api/_lib/pageShell.ts": 3,
   "api/_lib/persuasionGuard.ts": 1,
   "api/_lib/productContent.ts": 1,
-  "api/_lib/publicProductPage.ts": 4,
+  "api/_lib/publicProductPage.ts": 5,
   "api/_lib/rateLimit.ts": 1,
   "api/_lib/schemas/lead.ts": 4,
   "api/_lib/schemas/whatsappEvent.ts": 1,

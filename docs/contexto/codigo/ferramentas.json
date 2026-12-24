@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (893)",
+   "TypeScript (894)",
    "Markdown (242)",
    "SQL (180)",
    "JavaScript (111)",
@@ -167,7 +167,7 @@
    "vitest:node": "vitest run --config vitest.node.config.ts",
    "voz:check": "node scripts/validate-voice.mjs"
   },
-  "dependencias": 12,
+  "dependencias": 13,
   "dev_dependencias": 22,
   "principais": {
    "@supabase/supabase-js": "^2.120.0",
@@ -1087,7 +1087,7 @@
   {
    "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
    "titulo": "Índice de execução dos planos de 22/11/2026",
-   "linhas": 636
+   "linhas": 637
   },
   {
    "arquivo": "docs/LUKKA_BENCHMARK_PLANO_50_ETAPAS_20260909.md",

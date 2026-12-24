@@ -22,7 +22,7 @@
   ],
   "testes": [
    "co-localizado (*.test) (278)",
-   "tests/ (173)",
+   "tests/ (174)",
    "e2e/ (53)"
   ],
   "edge_functions": null,
@@ -53,11 +53,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(produto): video de uso avisa qual cor aparece (Z-145) + plano com as Z ja entregues (#778)",
    "fix(ci): instala os navegadores que o package-lock pede no cross-browser (#770)",
    "docs(z): Z-181 fechada — os cinco eventos do kit disparam na main (#771)",
    "feat(relacionamento): permite injetar a data de referencia no lembrete de momentos (#772)",
-   "chore: versiona o grafo do Graphify no GitHub (padrão do ecossistema) (#762)",
-   "chore(deps): bump the actions-minor-and-patch group across 1 directory with 2 updates (#760)"
+   "chore: versiona o grafo do Graphify no GitHub (padrão do ecossistema) (#762)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

@@ -873,6 +873,7 @@
     "PublicProductPageError",
     "PublicProductRow",
     "configuredSiteOrigin",
+    "contentLayers",
     "emergencyPageShell",
     "fetchCatalogPreview",
     "fetchPublicProduct",
@@ -902,7 +903,7 @@
    "usado_por_modulos": [
     "api"
    ],
-   "coberto_por_testes": 4,
+   "coberto_por_testes": 5,
    "orfao": false
   },
   {

@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "de67e71ad0225828d4a9ad31baa4eb27793e4857",
+  "sha": "10c9a8fc5f69622f1855e7f1493e107e48d52b16",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-24 15:55 UTC",
-  "files_total": 1621,
-  "code_files": 1192,
-  "code_lines": 169958,
+  "generated_at": "2026-12-24 16:20 UTC",
+  "files_total": 1623,
+  "code_files": 1193,
+  "code_lines": 170059,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "85fe2a21bf44cc19",
+ "facts_hash": "9de5b924b8abe1fd",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -372,7 +372,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 619,
+   ".ts": 620,
    ".tsx": 274,
    ".sql": 180,
    ".mjs": 110,
@@ -13163,7 +13163,7 @@
   {
    "module": "e2e",
    "files": 53,
-   "lines": 8016,
+   "lines": 8033,
    "tables": [],
    "exports": [
     "analytics.ts: CapturedAnalyticsEvent, captureAnalytics, readAnalytics, containsInOrder, expectFunnelSequence",
@@ -13614,7 +13614,7 @@
   {
    "module": "src",
    "files": 5,
-   "lines": 534,
+   "lines": 538,
    "tables": [],
    "exports": [
     "App.tsx: RouteFallback, App",
@@ -13652,7 +13652,7 @@
   {
    "module": "src/components",
    "files": 169,
-   "lines": 17890,
+   "lines": 17912,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -14008,7 +14008,7 @@
   {
    "module": "src/pages",
    "files": 75,
-   "lines": 14779,
+   "lines": 14785,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -14178,8 +14178,8 @@
   },
   {
    "module": "tests",
-   "files": 173,
-   "lines": 24210,
+   "files": 174,
+   "lines": 24262,
    "tables": [
     "constructor",
     "quote_requests",
@@ -14563,7 +14563,8 @@
     "scripts/supabase_snapshot/snapshot.py"
    ],
    "GEO_BASE_URL": [
-    "e2e/geo-no-js.spec.ts"
+    "e2e/geo-no-js.spec.ts",
+    "e2e/product-layers.mobile.spec.ts"
    ],
    "GIT_CEILING_DIRECTORIES": [
     "tests/closure-ledger.node.mjs"
@@ -25082,6 +25083,14 @@
     "name": "produto sem ficha fica com a pagina de sempre, sem camada vazia (Z-168)"
    },
    {
+    "file": "e2e/product-layers.mobile.spec.ts",
+    "name": "camadas sem JavaScript"
+   },
+   {
+    "file": "e2e/product-layers.mobile.spec.ts",
+    "name": "o produto curado entrega o texto das camadas no HTML (Z-168)"
+   },
+   {
     "file": "e2e/product-pack.spec.ts",
     "name": "pack do produto baixa um PDF de uma página com o código e sem preço"
    },
@@ -33884,6 +33893,14 @@
    {
     "file": "src/components/media/ShortVideo.test.tsx",
     "name": "quem ja pediu som ve "
+   },
+   {
+    "file": "src/components/media/ShortVideo.test.tsx",
+    "name": "diz qual cor aparece no video quando o produto tem outras cores"
+   },
+   {
+    "file": "src/components/media/ShortVideo.test.tsx",
+    "name": "nao fala de cor quando o produto tem uma cor so"
    },
    {
     "file": "src/components/product/DownloadPackButton.test.tsx",
@@ -44346,6 +44363,26 @@
     "name": "recusa a versão anterior depois da data-limite"
    },
    {
+    "file": "tests/api/product-content-layers.test.ts",
+    "name": "camadas da ficha no HTML do servidor (Z-168)"
+   },
+   {
+    "file": "tests/api/product-content-layers.test.ts",
+    "name": "leva as tecnicas com o nome amigavel, e nao o id interno"
+   },
+   {
+    "file": "tests/api/product-content-layers.test.ts",
+    "name": "so fala em combina com quando ha pelo menos dois SKUs"
+   },
+   {
+    "file": "tests/api/product-content-layers.test.ts",
+    "name": "na vida real so entra a foto com autorizacao completa e legenda"
+   },
+   {
+    "file": "tests/api/product-content-layers.test.ts",
+    "name": "produto sem ficha nao gera bloco vazio"
+   },
+   {
     "file": "tests/api/product-content-metadata.test.ts",
     "name": "productMetadata lê a camada de conteúdo por SKU (Z-138/Z-141)"
    },
@@ -45444,6 +45481,10 @@
    {
     "file": "tests/scripts/app-shell-sem-tela-branca.test.ts",
     "name": "o esqueleto é removido quando a aplicação monta"
+   },
+   {
+    "file": "tests/scripts/app-shell-sem-tela-branca.test.ts",
+    "name": "Z-021: o bloco servido dentro de #root sai antes de montar, sem texto duplicado"
    },
    {
     "file": "tests/scripts/areas-seguras-e-camadas.test.ts",
@@ -57919,6 +57960,7 @@
     "interface PublicCatalogPreviewRow",
     "function fetchCatalogPreview",
     "function loadAppShell",
+    "function contentLayers",
     "function productMetadata",
     "function unavailableProductShell",
     "function emergencyPageShell"
@@ -58975,14 +59017,19 @@
   },
   "e2e/product-layers.mobile.spec.ts": {
    "path": "e2e/product-layers.mobile.spec.ts",
-   "lines": 48,
+   "lines": 65,
    "is_test": true,
+   "env": [
+    "GEO_BASE_URL"
+   ],
    "rule_comments": [
     "Z-168: a ficha de um produto curado mostra as camadas (tecnicas, prazo,"
    ],
    "tests": [
     "produto curado mostra as camadas de conteudo (Z-168)",
-    "produto sem ficha fica com a pagina de sempre, sem camada vazia (Z-168)"
+    "produto sem ficha fica com a pagina de sempre, sem camada vazia (Z-168)",
+    "camadas sem JavaScript",
+    "o produto curado entrega o texto das camadas no HTML (Z-168)"
    ]
   },
   "e2e/product-pack.spec.ts": {
@@ -66041,7 +66088,7 @@
   },
   "src/main.tsx": {
    "path": "src/main.tsx",
-   "lines": 12,
+   "lines": 16,
    "errors": [
     "Elemento #root não encontrado."
    ]
@@ -68245,7 +68292,7 @@
   },
   "src/components/media/ShortVideo.test.tsx": {
    "path": "src/components/media/ShortVideo.test.tsx",
-   "lines": 184,
+   "lines": 198,
    "is_test": true,
    "errors": [
     "esperava dois videos e dois botoes de som"
@@ -68262,12 +68309,14 @@
     "o botão de som liga e desliga o áudio com rótulo acessível",
     "ShortVideo (Z-071)",
     "ligar o som num item nao liga nos demais e cada botao responde pelo seu video",
-    "quem ja pediu som ve "
+    "quem ja pediu som ve ",
+    "diz qual cor aparece no video quando o produto tem outras cores",
+    "nao fala de cor quando o produto tem uma cor so"
    ]
   },
   "src/components/media/ShortVideo.tsx": {
    "path": "src/components/media/ShortVideo.tsx",
-   "lines": 159,
+   "lines": 167,
    "exports": [
     "interface ShortVideoSource",
     "function ShortVideo"
@@ -77045,7 +77094,7 @@
   },
   "src/pages/ProductPage.tsx": {
    "path": "src/pages/ProductPage.tsx",
-   "lines": 357,
+   "lines": 363,
    "exports": [
     "function ProductPage"
    ],
@@ -79808,6 +79857,22 @@
     "recusa a versão anterior depois da data-limite"
    ]
   },
+  "tests/api/product-content-layers.test.ts": {
+   "path": "tests/api/product-content-layers.test.ts",
+   "lines": 46,
+   "is_test": true,
+   "rule_comments": [
+    "deployment real, entao a regra fica travada aqui, no que monta o HTML."
+   ],
+   "doc": "Z-168 — as camadas da ficha precisam existir no HTML do servidor (Z-026). Quem chega sem JavaScript (rastreador, IA, navegador travado) enxerga o que `contentLayers` devolver. O e2e com `javaScriptEnabled: false` depende de um deployment real, entao a regra fica travada aqui, no que monta o HTML.",
+   "tests": [
+    "camadas da ficha no HTML do servidor (Z-168)",
+    "leva as tecnicas com o nome amigavel, e nao o id interno",
+    "so fala em combina com quando ha pelo menos dois SKUs",
+    "na vida real so entra a foto com autorizacao completa e legenda",
+    "produto sem ficha nao gera bloco vazio"
+   ]
+  },
   "tests/api/product-content-metadata.test.ts": {
    "path": "tests/api/product-content-metadata.test.ts",
    "lines": 103,
@@ -80452,7 +80517,7 @@
   },
   "tests/scripts/app-shell-sem-tela-branca.test.ts": {
    "path": "tests/scripts/app-shell-sem-tela-branca.test.ts",
-   "lines": 22,
+   "lines": 28,
    "is_test": true,
    "rule_comments": [
     "N-076: a primeira visita não pode esperar o bundle para mostrar algo."
@@ -80461,7 +80526,8 @@
    "tests": [
     "conteúdo inicial no documento (N-076)",
     "o contêiner traz um esqueleto decorativo antes do script",
-    "o esqueleto é removido quando a aplicação monta"
+    "o esqueleto é removido quando a aplicação monta",
+    "Z-021: o bloco servido dentro de #root sai antes de montar, sem texto duplicado"
    ]
   },
   "tests/scripts/areas-seguras-e-camadas.test.ts": {
@@ -81459,10 +81525,38 @@
   }
  },
  "git": {
-  "sha": "de67e71ad0225828d4a9ad31baa4eb27793e4857",
+  "sha": "10c9a8fc5f69622f1855e7f1493e107e48d52b16",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "10c9a8f",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "feat(produto): video de uso avisa qual cor aparece (Z-145) + plano com as Z ja entregues (#778)",
+    "files": [
+     "api/_lib/publicProductPage.ts",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/plano-z/01-blocos-A-B.md",
+     "docs/plano-z/02-blocos-C-D.md",
+     "docs/plano-z/03-blocos-E-F.md",
+     "docs/plano-z/04-blocos-G-H.md",
+     "docs/plano-z/05-blocos-I-J-K-L.md",
+     "e2e/product-layers.mobile.spec.ts",
+     "package-lock.json",
+     "package.json",
+     "public/fonts/dm-serif-display-OFL.txt",
+     "public/fonts/dm-serif-display-latin-400-normal.woff2",
+     "src/components/magazine/magazine.css",
+     "src/components/media/ShortVideo.test.tsx",
+     "src/components/media/ShortVideo.tsx",
+     "src/components/media/media.css",
+     "src/main.tsx",
+     "src/pages/ProductPage.tsx",
+     "tests/api/product-content-layers.test.ts",
+     "tests/scripts/app-shell-sem-tela-branca.test.ts"
+    ]
+   },
    {
     "sha": "de67e71",
     "date": "2026-12-24",
@@ -81972,27 +82066,6 @@
      "scripts/validate-env-example.mjs",
      "tests/validate-env-example.node.mjs"
     ]
-   },
-   {
-    "sha": "548e76f",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "fix(css): quatro blocos de estilo nao chegavam na tela que os usa (#729)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "src/components/SavedSelections.tsx",
-     "src/components/kit/PresentQr.tsx",
-     "src/components/kit/present-qr.css",
-     "src/components/magazine/MagazineItemTuning.tsx",
-     "src/components/magazine/MagazineModelPreview.tsx",
-     "src/components/saved-selections.css",
-     "src/pages/CustomerQuotePage.tsx",
-     "src/pages/commemorative.css",
-     "src/pages/customer-quote.css",
-     "src/pages/kit-builder.css",
-     "src/pages/present.css",
-     "tests/ui/css-chega-na-tela.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -82006,7 +82079,11 @@
    ],
    [
     "docs/plano-z/04-blocos-G-H.md",
-    8
+    9
+   ],
+   [
+    "docs/plano-z/02-blocos-C-D.md",
+    4
    ],
    [
     "scripts/check-performance-budget.mjs",
@@ -82017,15 +82094,19 @@
     4
    ],
    [
+    "docs/plano-z/05-blocos-I-J-K-L.md",
+    3
+   ],
+   [
+    "package.json",
+    3
+   ],
+   [
     "src/components/QuoteDrawer.tsx",
     3
    ],
    [
     "scripts/analytics-contract-baseline.json",
-    3
-   ],
-   [
-    "docs/plano-z/02-blocos-C-D.md",
     3
    ],
    [
@@ -82041,6 +82122,18 @@
     3
    ],
    [
+    "api/_lib/publicProductPage.ts",
+    2
+   ],
+   [
+    "e2e/product-layers.mobile.spec.ts",
+    2
+   ],
+   [
+    "src/pages/ProductPage.tsx",
+    2
+   ],
+   [
     "src/lib/momentReminder.test.ts",
     2
    ],
@@ -82054,26 +82147,6 @@
    ],
    [
     "src/App.tsx",
-    2
-   ],
-   [
-    "src/lib/campaignBrief.ts",
-    2
-   ],
-   [
-    "src/pages/KitBuilderPage.tsx",
-    2
-   ],
-   [
-    "docs/AUTOMACAO_LOCAL.md",
-    2
-   ],
-   [
-    "package.json",
-    2
-   ],
-   [
-    "scripts/automation.config.json",
     2
    ]
   ]

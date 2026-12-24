@@ -133,6 +133,10 @@
    "importado_por": 12
   },
   {
+   "arquivo": "api/_lib/publicProductPage.ts",
+   "importado_por": 12
+  },
+  {
    "arquivo": "shared/ideaLandingPages.ts",
    "importado_por": 12
   },
@@ -147,10 +151,6 @@
   {
    "arquivo": "src/lib/whatsappContact.ts",
    "importado_por": 12
-  },
-  {
-   "arquivo": "api/_lib/publicProductPage.ts",
-   "importado_por": 11
   },
   {
    "arquivo": "shared/campaignToken.ts",

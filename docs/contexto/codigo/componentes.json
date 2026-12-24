@@ -891,7 +891,7 @@
     "ShortVideoSource"
    ],
    "export_default": null,
-   "linhas": 159,
+   "linhas": 167,
    "dominio": "components/media",
    "hooks_locais": [],
    "tabelas": [],
@@ -1831,7 +1831,7 @@
     "ProductPage"
    ],
    "export_default": "ProductPage",
-   "linhas": 357,
+   "linhas": 363,
    "dominio": "pages",
    "hooks_locais": [
     "useCatalog",
