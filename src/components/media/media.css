@@ -7,6 +7,7 @@
 .short-video__sound { position: absolute; top: 12px; right: 12px; padding: 0 12px; border-radius: 999px; color: var(--white); background: rgba(17, 17, 17, 0.72); }
 .short-video__fallback { position: absolute; inset: auto 12px 12px; margin: 0; color: var(--white); font-size: 0.75rem; }
 .short-video__caption { padding: 14px 18px; color: var(--ink); background: var(--white); font-size: 0.78rem; line-height: 1.55; }
+.short-video__color-note { margin: 0; padding: 8px 18px; color: var(--muted); background: var(--white); border-top: 1px solid var(--line); font-size: 0.76rem; line-height: 1.5; }
 @media (prefers-reduced-motion: reduce) { .short-video__play, .short-video__sound { transition: none; } }.product-video { display: grid; gap: 18px; margin-top: 34px; }
 .product-video .section-heading { margin-bottom: 0; }
 
