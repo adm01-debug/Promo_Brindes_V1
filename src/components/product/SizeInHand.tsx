@@ -8,14 +8,16 @@ import type { ProductContent } from '../../lib/productContent';
 
 export interface SizeInHandProps {
   content: ProductContent | null | undefined;
-  medidas?: { altura?: string | null; largura?: string | null; profundidade?: string | null };
+  medidas?: { widthCm?: number | null; heightCm?: number | null; lengthCm?: number | null };
 }
 
 export function SizeInHand({ content, medidas }: SizeInHandProps) {
   const foto = tamanhoNaMao(content);
   if (!foto) return null;
-  const lista = [medidas?.altura, medidas?.largura, medidas?.profundidade].filter(
-    (item): item is string => typeof item === 'string' && item.trim().length > 0,
+  const cm = (valor: number | null | undefined) =>
+    typeof valor === 'number' && Number.isFinite(valor) && valor > 0 ? valor.toLocaleString('pt-BR') + ' cm' : null;
+  const lista = [cm(medidas?.heightCm), cm(medidas?.widthCm), cm(medidas?.lengthCm)].filter(
+    (item): item is string => item !== null,
   );
   return (
     <section className="size-in-hand section" aria-labelledby="size-in-hand-title">
@@ -36,9 +38,9 @@ export function SizeInHand({ content, medidas }: SizeInHandProps) {
           />
           {lista.length > 0 && (
             <ul className="size-in-hand__medidas">
-              {medidas?.altura && <li><Ruler size={16} aria-hidden="true" /> Altura: {medidas.altura}</li>}
-              {medidas?.largura && <li><Ruler size={16} aria-hidden="true" /> Largura: {medidas.largura}</li>}
-              {medidas?.profundidade && <li><Ruler size={16} aria-hidden="true" /> Profundidade: {medidas.profundidade}</li>}
+              {cm(medidas?.heightCm) && <li><Ruler size={16} aria-hidden="true" /> Altura: {cm(medidas?.heightCm)}</li>}
+              {cm(medidas?.widthCm) && <li><Ruler size={16} aria-hidden="true" /> Largura: {cm(medidas?.widthCm)}</li>}
+              {cm(medidas?.lengthCm) && <li><Ruler size={16} aria-hidden="true" /> Comprimento: {cm(medidas?.lengthCm)}</li>}
             </ul>
           )}
         </div>
