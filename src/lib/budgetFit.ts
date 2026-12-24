@@ -86,11 +86,12 @@ export function budgetFit(input: BudgetFitInput): BudgetFit | null {
 
   const porPessoa = teto ?? 200;
   const alcanceQueCabe = peopleFor(porPessoa);
+  const cabemPessoas = input.quantity ? peopleFor(porPessoa) : null;
   return {
     porPessoa,
     alcanceQueCabe,
-    mensagem: pessoas
-      ? `Com essa verba, a pe?a fica em torno de ${reais(porPessoa)} por pessoa ? cabe para ${SCALE_LABEL[alcanceQueCabe]} pessoas.`
+    mensagem: cabemPessoas
+      ? `Com essa verba, a pe?a fica em torno de ${reais(porPessoa)} por pessoa ? cabe para ${SCALE_LABEL[cabemPessoas]} pessoas.`
       : `Com essa verba, a pe?a fica em torno de ${reais(porPessoa)} por pessoa.`,
   };
 }
