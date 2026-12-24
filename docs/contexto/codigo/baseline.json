@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "325d7bf438cb9044527accda76fbc2dd6b6ac11a",
+  "commit": "de67e71ad0225828d4a9ad31baa4eb27793e4857",
   "branch": "main",
-  "data_commit": "2026-12-24T10:20:33Z",
+  "data_commit": "2026-12-24T15:28:18Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "de67e71",
+    "data": "2026-12-24",
+    "assunto": "fix(ci): instala os navegadores que o package-lock pede no cross-browser (#770)"
+   },
    {
     "sha": "325d7bf",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "0cf960b",
     "data": "2026-12-18",
     "assunto": "docs: Z-194 ja entregue e hash da Z-207 no tracker (#743)"
-   },
-   {
-    "sha": "9c45b63",
-    "data": "2026-12-18",
-    "assunto": "feat(z-207): nome e ideia da campanha viajam no link compartilhado (#742)"
    }
   ],
-  "arquivos_mudados_7d": 425,
+  "arquivos_mudados_7d": 424,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
@@ -156,10 +156,6 @@
     "mudancas": 48
    },
    {
-    "pasta": "public/images/og",
-    "mudancas": 48
-   },
-   {
     "pasta": "src/styles.css",
     "mudancas": 47
    },
@@ -170,6 +166,10 @@
    {
     "pasta": "e2e/smoke.spec.ts",
     "mudancas": 41
+   },
+   {
+    "pasta": "public/images/og",
+    "mudancas": 38
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
-    "mudancas": 60
+    "mudancas": 59
    },
    {
     "arquivo": "src/styles.css",
@@ -223,7 +223,7 @@
    },
    {
     "arquivo": "tests/check-performance-budget.node.mjs",
-    "mudancas": 35
+    "mudancas": 34
    },
    {
     "arquivo": "package.json",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 304
+    "commits": 302
    },
    {
     "autor": "Claude",

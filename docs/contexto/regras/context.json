@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "325d7bf438cb9044527accda76fbc2dd6b6ac11a",
+  "sha": "de67e71ad0225828d4a9ad31baa4eb27793e4857",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-24 11:52 UTC",
+  "generated_at": "2026-12-24 15:55 UTC",
   "files_total": 1621,
   "code_files": 1192,
   "code_lines": 169958,
@@ -81459,10 +81459,19 @@
   }
  },
  "git": {
-  "sha": "325d7bf438cb9044527accda76fbc2dd6b6ac11a",
+  "sha": "de67e71ad0225828d4a9ad31baa4eb27793e4857",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "de67e71",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "fix(ci): instala os navegadores que o package-lock pede no cross-browser (#770)",
+    "files": [
+     ".github/workflows/quality.yml"
+    ]
+   },
    {
     "sha": "325d7bf",
     "date": "2026-12-24",
@@ -81984,27 +81993,12 @@
      "src/pages/present.css",
      "tests/ui/css-chega-na-tela.test.ts"
     ]
-   },
-   {
-    "sha": "b6cb34d",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "fix(home): devolve o estilo do teaser de catálogos, perdido há 13 dias (#728)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "scripts/check-performance-budget.mjs",
-     "src/pages/HomePage.tsx",
-     "src/pages/catalogs.css",
-     "src/pages/home.css",
-     "tests/ui/classe-so-dentro-de-media.test.ts",
-     "tests/ui/marcacao-sem-estilo.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    17
+    16
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -82016,7 +82010,7 @@
    ],
    [
     "scripts/check-performance-budget.mjs",
-    5
+    4
    ],
    [
     "src/pages/QuotePage.tsx",
