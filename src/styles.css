@@ -841,6 +841,21 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 .product-ideas li::before { content: ''; flex-shrink: 0; width: 6px; height: 6px; margin-top: 8px; border-radius: 999px; background: var(--green-dark); }
 .product-ideas__note { margin: 14px 0 0; color: var(--muted); font-size: 0.72rem; line-height: 1.55; }.related-section, .search-suggestions button + button, .catalog-faq-wrap, .quote-faq-wrap{ border-top: 1px solid var(--line); }
 
+/* Z-154: faixa de preço por volume na ficha. O numero e referencia; o aviso
+   abaixo da calculadora e o compromisso comercial (G04). */
+.price-bands__lista { display: grid; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; }
+.price-bands__faixa { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 12px 14px; background: var(--paper); border: 1px solid transparent; border-radius: 12px; }
+.price-bands__faixa--atual { background: #fff; border-color: var(--green-dark); }
+.price-bands__qtd { min-width: 62px; color: var(--muted); font-size: 0.72rem; font-weight: 700; }
+.price-bands__valor { flex: 1; color: #3f4540; font-size: 0.82rem; font-weight: 700; }
+.price-bands__validade { color: var(--muted); font-size: 0.68rem; }
+.price-bands__calculadora { display: grid; gap: 8px; margin-top: 20px; padding: 16px; background: var(--paper); border-radius: 12px; }
+.price-bands__calculadora label { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 0.68rem; font-weight: 650; }
+.price-bands__calculadora input { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: #3f4540; font: inherit; font-size: 0.85rem; }
+.price-bands__calculadora input:focus-visible { outline: 2px solid var(--green-dark); outline-offset: 1px; }
+.price-bands__resultado { margin: 0; color: #3f4540; font-size: 0.8rem; font-weight: 700; line-height: 1.55; }
+.price-bands__aviso { margin: 14px 0 0; color: var(--muted); font-size: 0.72rem; line-height: 1.55; }
+
 .product-grid--loading { margin: 0; }
 
 .product-loading-wrap { padding-block: 54px 110px; }
