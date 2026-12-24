@@ -27,12 +27,9 @@ import { PairsWith } from '../components/product/PairsWith';
 import { LeadTime } from '../components/product/LeadTime';
 import { Techniques } from '../components/product/Techniques';
 import { RealLife } from '../components/product/RealLife';
-<<<<<<< HEAD
 import { SizeInHand } from '../components/product/SizeInHand';
 import { TextureCloseups } from '../components/product/TextureCloseups';
-=======
 import { PriceBands } from '../components/product/PriceBands';
->>>>>>> fd666a8a2 (feat(produto): faixas de preco por volume (Z-154) sobre a view do BD Gold)
 import { techniqueCards } from '../lib/techniques';
 import { ShareProductButton } from '../components/product/ShareProductSheet';
 import { ProductLimits } from '../components/ProductLimits';
@@ -347,13 +344,11 @@ export default function ProductPage() {
           </section>
         )}
 
-<<<<<<< HEAD
         <SizeInHand content={content} medidas={product.dimensions} />
 
         <TextureCloseups content={content} />
-=======
+
         <PriceBands sku={product.sku} />
->>>>>>> fd666a8a2 (feat(produto): faixas de preco por volume (Z-154) sobre a view do BD Gold)
 
         {content?.combinaCom?.length ? <PairsWith skus={content.combinaCom} /> : null}
 
