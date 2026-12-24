@@ -117,8 +117,8 @@ Origem: Cloudflare Worker de proxy de mídia já existente; V4 `supabase/functio
 
 ### Z-069 · Blurhash nas fotos do feed
 Origem: V4 `supabase/functions/generate-blurhashes/index.ts` (algoritmo) → `scripts/generate-blurhashes.mjs` (roda local sobre as fotos dos 40) · Toca: o script, `content/produtos/<SKU>.json` (`fotos[].blurhash`), `src/components/media/BlurImage.tsx` · Depende: Z-066 · Gate: C
-- [ ] Placeholder decodificado em canvas 32×32; troca pela foto sem salto de layout (`aspect-ratio` fixo)
-- [ ] `onerror` da foto → placeholder e registro em `clientObservability` (B07)
+- [x] Placeholder decodificado em canvas 32×32; troca pela foto sem salto de layout (`aspect-ratio` fixo)
+- [x] `onerror` da foto → placeholder e registro em `clientObservability` (B07)
 
 ### Z-070 · Pré-carregamento do próximo item
 Toca: `FeedShell.tsx` · Depende: Z-067, Z-069 · Gate: C
@@ -126,7 +126,7 @@ Toca: `FeedShell.tsx` · Depende: Z-067, Z-069 · Gate: C
 
 ### Z-071 · Som nunca sozinho
 Toca: `ShortVideo.tsx` · Depende: Z-067 · Gate: C
-- [ ] Estado de som global por sessão; ligar som em um item não liga nos demais; `aria-pressed` no botão
+- [x] Estado de som global por sessão; ligar som em um item não liga nos demais; `aria-pressed` no botão
 
 ### Z-072 · Compartilhar item do feed
 Toca: `FeedItemActions.tsx`, `shared/socialMeta.ts` · Depende: Z-054, Z-021 · Gate: C
