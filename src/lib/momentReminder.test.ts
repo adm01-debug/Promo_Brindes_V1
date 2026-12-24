@@ -34,4 +34,19 @@ describe('momentReminder (Z-226)', () => {
     expect(href.startsWith('https://wa.me/5511999999999?text=')).toBe(true);
     expect(decodeURIComponent(href.split('text=')[1] ?? '')).toContain('Meta batida');
   });
+  it('link wa.me monta a lista sem depender do relogio da maquina', () => {
+    // Regressao 24/12/2026: com `hoje` fixo em 17/12 a lista so trazia o que
+    // estava a frente dele. Passando a data por parametro, o resultado nao muda
+    // com o dia em que a suite roda — nem precisa de `useFakeTimers`.
+    const href = momentReminderHref([{ titulo: 'Meta batida', data: '2026-12-20' }], '5511999999999', hoje);
+    const texto = decodeURIComponent(href.split('text=')[1] ?? '');
+    expect(texto).toContain('Meta batida');
+    expect(texto).toContain('20/12/2026');
+  });
+
+  it('momento ja passado sai da lista quando a data de referencia avanca', () => {
+    expect(momentReminderMessage([{ titulo: 'Meta batida', data: '2026-12-20' }], hoje)).toContain('Meta batida');
+    expect(momentReminderMessage([{ titulo: 'Meta batida', data: '2026-12-20' }], new Date('2027-01-10T12:00:00.000Z')))
+      .not.toContain('Meta batida');
+  });
 });
