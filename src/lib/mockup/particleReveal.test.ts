@@ -66,7 +66,7 @@ describe('sampleRevealPoints', () => {
   });
 
   it('foto de cena (cantos diferentes entre si) não perde o produto: tudo conta', () => {
-    const data = imagem(80, 80, (x, y) => (x < 40 ? [20, 20, 20, 255] : [240, 240, 240, 255]));
+    const data = imagem(80, 80, (x) => (x < 40 ? [20, 20, 20, 255] : [240, 240, 240, 255]));
     const pontos = sampleRevealPoints(data, 80, 80, sorteio());
     expect(pontos.length).toBeGreaterThan(REVEAL_MIN_POINTS);
     expect(pontos.some((p) => p.tx < 40)).toBe(true);
