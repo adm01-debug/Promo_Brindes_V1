@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2a6f0cd555208aae85d9d8f0df4ae48530b95676` (2026-12-24T10:05:57Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `325d7bf438cb9044527accda76fbc2dd6b6ac11a` (2026-12-24T10:20:33Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -482,6 +482,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-24 `325d7bf` docs(z): Z-181 fechada — os cinco eventos do kit disparam na main (#771)
 - 2026-12-24 `2a6f0cd` feat(relacionamento): permite injetar a data de referencia no lembrete de momentos (#772)
 - 2026-12-24 `663b2b3` chore: versiona o grafo do Graphify no GitHub (padrão do ecossistema) (#762)
 - 2026-12-24 `609e837` chore(deps): bump the actions-minor-and-patch group across 1 directory with 2 updates (#760)
@@ -496,7 +497,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-18 `a940e8b` fix(link): o logo do link compartilhado nunca aparecia, em silencio (#739)
 - 2026-12-18 `3eb7315` fix(kit): o aviso de composição retomada parava de sair só apagando o trabalho (#737)
 - 2026-12-18 `337b1d9` feat(presente): a pagina aberta pelo QR da caixa passa a avisar o funil (Z-290) (#740)
-- 2026-12-18 `f735187` fix(aprovacao): o cliente via texto quebrado na tela de aprovar a campanha (#741)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

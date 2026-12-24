@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2a6f0cd555208aae85d9d8f0df4ae48530b95676",
+  "commit": "325d7bf438cb9044527accda76fbc2dd6b6ac11a",
   "branch": "main",
-  "data_commit": "2026-12-24T10:05:57Z",
+  "data_commit": "2026-12-24T10:20:33Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "325d7bf",
+    "data": "2026-12-24",
+    "assunto": "docs(z): Z-181 fechada — os cinco eventos do kit disparam na main (#771)"
+   },
    {
     "sha": "2a6f0cd",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "9c45b63",
     "data": "2026-12-18",
     "assunto": "feat(z-207): nome e ideia da campanha viajam no link compartilhado (#742)"
-   },
-   {
-    "sha": "3be7c9b",
-    "data": "2026-12-18",
-    "assunto": "feat(kit): monte o kit por uma frase e escolha a identidade (Z-177, Z-178, Z-179) (#717)"
    }
   ],
-  "arquivos_mudados_7d": 424,
+  "arquivos_mudados_7d": 425,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
@@ -262,12 +262,12 @@
     "mudancas": 23
    },
    {
-    "arquivo": "src/pages/KitBuilderPage.tsx",
+    "arquivo": "docs/plano-z/04-blocos-G-H.md",
     "mudancas": 22
    },
    {
-    "arquivo": "docs/plano-z/04-blocos-G-H.md",
-    "mudancas": 21
+    "arquivo": "src/pages/KitBuilderPage.tsx",
+    "mudancas": 22
    },
    {
     "arquivo": "src/App.tsx",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 303
+    "commits": 304
    },
    {
     "autor": "Claude",

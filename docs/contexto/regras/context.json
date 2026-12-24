@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "2a6f0cd555208aae85d9d8f0df4ae48530b95676",
+  "sha": "325d7bf438cb9044527accda76fbc2dd6b6ac11a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-24 11:13 UTC",
+  "generated_at": "2026-12-24 11:52 UTC",
   "files_total": 1621,
   "code_files": 1192,
   "code_lines": 169958,
@@ -81459,10 +81459,20 @@
   }
  },
  "git": {
-  "sha": "2a6f0cd555208aae85d9d8f0df4ae48530b95676",
+  "sha": "325d7bf438cb9044527accda76fbc2dd6b6ac11a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "325d7bf",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "docs(z): Z-181 fechada — os cinco eventos do kit disparam na main (#771)",
+    "files": [
+     "docs/audits/pendencias-docs-x-codigo-20261205/itens-nao-ok-bruto.csv",
+     "docs/plano-z/04-blocos-G-H.md"
+    ]
+   },
    {
     "sha": "2a6f0cd",
     "date": "2026-12-24",
@@ -81989,22 +81999,12 @@
      "tests/ui/classe-so-dentro-de-media.test.ts",
      "tests/ui/marcacao-sem-estilo.test.ts"
     ]
-   },
-   {
-    "sha": "11dce08",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "chore(estilo): inventário das 32 classes de marcação sem regra, com guarda (#727)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "tests/ui/marcacao-sem-estilo.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    18
+    17
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -82012,7 +82012,7 @@
    ],
    [
     "docs/plano-z/04-blocos-G-H.md",
-    7
+    8
    ],
    [
     "scripts/check-performance-budget.mjs",
@@ -82047,10 +82047,6 @@
     3
    ],
    [
-    "tests/ui/marcacao-sem-estilo.test.ts",
-    3
-   ],
-   [
     "src/lib/momentReminder.test.ts",
     2
    ],
@@ -82080,6 +82076,10 @@
    ],
    [
     "package.json",
+    2
+   ],
+   [
+    "scripts/automation.config.json",
     2
    ]
   ]
