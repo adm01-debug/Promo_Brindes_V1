@@ -39,11 +39,21 @@ test('produto curado mostra as camadas de conteudo (Z-168)', async ({ page }) =>
   await expect(page.getByLabel(/Prazo de produ/i)).toBeVisible();
 });
 
+test('camadas de escala e textura aparecem quando a ficha tem a midia (Z-146/Z-147)', async ({ page }) => {
+  await abrir(page, '03006', 'Copo de 350 ml', 7);
+  await expect(page.getByRole('heading', { name: 'Tamanho na mão.' })).toBeVisible();
+  await expect(page.getByAltText(/celular e de uma folha A4/i)).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Textura e acabamento.' })).toBeVisible();
+  await expect(page.getByAltText(/Close da gravação a laser/i)).toBeVisible();
+});
+
 test('produto sem ficha fica com a pagina de sempre, sem camada vazia (Z-168)', async ({ page }) => {
   await abrir(page, '99999', 'Brinde sem ficha');
   await expect(page.getByRole('heading', { name: 'Brinde sem ficha' })).toBeVisible();
   await expect(page.getByRole('heading', { name: /lado a lado/i })).toHaveCount(0);
   await expect(page.getByRole('heading', { name: /Onde ele fica depois da entrega/i })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: /Tamanho na mão/i })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: /Textura e acabamento/i })).toHaveCount(0);
 });
 
 // Z-026/Z-168: o preview do `vite preview` so serve estatico — as rotas de
