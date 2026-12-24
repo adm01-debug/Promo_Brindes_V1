@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-24 11:50 UTC · HEAD em `325d7bf43` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-24 12:15 UTC · HEAD em `a384ac69b` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -14,8 +14,8 @@ anexos 11 e 12 da auditoria de 20/11 congelaram um placar de 29/11.
 |---|---:|---:|---:|
 | Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 190 | 0 |
 | Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 200 | 0 |
-| Plano Z — `docs/plano-z/` | 300 | 199 | 101 |
-| **Total** | **690** | **589** | **101** |
+| Plano Z — `docs/plano-z/` | 300 | 200 | 100 |
+| **Total** | **690** | **590** | **100** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -528,6 +528,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-139` | Índice gerado no build | `api/_lib/productContent.ts:2`<br>`scripts/stage-content.mjs:2`<br>`tests/api/maxDuration.test.ts:153` |
 | `Z-141` | Produto retirado do catálogo some com a camada | `api/_lib/publicProductPage.ts:185`<br>`content/README.md:42`<br>`scripts/check-content-orphans.mjs:8` |
 | `Z-144` | Lote 1 de conteúdo: 10 produtos | `src/lib/feedCurados.ts:3` |
+| `Z-145` | Camada "vídeo de uso" na página e no feed | `src/components/media/ShortVideo.test.tsx:184`<br>`src/components/media/ShortVideo.tsx:161` |
 | `Z-149` | Camada "técnica lado a lado" | `scripts/check-performance-budget.mjs:264`<br>`shared/productContentTypes.ts:26`<br>`src/components/product/Techniques.test.tsx:5` |
 | `Z-158` | Prazo de produção: view criada pelo agente (ZD-09 autorizada) e regra | `src/lib/techniques.ts:11` |
 | `Z-159` | Prazo honesto na página, na seleção e na aprovação | `scripts/check-performance-budget.mjs:265`<br>`src/components/product/LeadTime.test.tsx:5`<br>`src/components/product/LeadTime.tsx:1` |
