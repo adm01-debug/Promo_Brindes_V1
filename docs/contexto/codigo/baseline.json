@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2f857f59653e89efbf20a8eca6c853cc82e83764",
+  "commit": "609e83702ca7347bf854474ff67664691c81c95a",
   "branch": "main",
-  "data_commit": "2026-12-24T05:17:38Z",
+  "data_commit": "2026-12-24T07:39:56Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "609e837",
+    "data": "2026-12-24",
+    "assunto": "chore(deps): bump the actions-minor-and-patch group across 1 directory with 2 updates (#760)"
+   },
    {
     "sha": "2f857f5",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "cd61716",
     "data": "2026-12-18",
     "assunto": "fix(config): duas variáveis lidas pelo site ficavam fora do .env.example (#735)"
-   },
-   {
-    "sha": "548e76f",
-    "data": "2026-12-18",
-    "assunto": "fix(css): quatro blocos de estilo nao chegavam na tela que os usa (#729)"
    }
   ],
-  "arquivos_mudados_7d": 419,
+  "arquivos_mudados_7d": 420,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
@@ -274,10 +274,6 @@
     "mudancas": 21
    },
    {
-    "arquivo": "analise-prs/funcionalidades.csv",
-    "mudancas": 20
-   },
-   {
     "arquivo": "docs/DATABASE_SCHEMA.md",
     "mudancas": 20
    },
@@ -286,15 +282,19 @@
     "mudancas": 20
    },
    {
+    "arquivo": "analise-prs/funcionalidades.csv",
+    "mudancas": 19
+   },
+   {
     "arquivo": "api/site-page.ts",
     "mudancas": 19
    },
    {
-    "arquivo": "docs/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_20261120.md",
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 19
    },
    {
-    "arquivo": "scripts/automation.config.json",
+    "arquivo": "src/pages/CommemorativeDatesPage.tsx",
     "mudancas": 19
    }
   ],
@@ -309,7 +309,7 @@
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 5
+    "commits": 6
    },
    {
     "autor": "claude",
