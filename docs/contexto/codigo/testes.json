@@ -633,7 +633,7 @@
   {
    "arquivo": "src/components/ApprovalPresentation.test.tsx",
    "tipo": "unit",
-   "linhas": 91,
+   "linhas": 92,
    "testa": [
     "src/components/ApprovalPresentation.tsx",
     "src/types.ts"
@@ -717,7 +717,7 @@
   {
    "arquivo": "src/components/CatalogComparisonTray.duel.test.tsx",
    "tipo": "unit",
-   "linhas": 53,
+   "linhas": 54,
    "testa": [
     "src/components/CatalogComparisonTray.tsx",
     "src/types.ts"
@@ -786,7 +786,7 @@
   {
    "arquivo": "src/components/feed/FeedItemActions.test.tsx",
    "tipo": "unit",
-   "linhas": 202,
+   "linhas": 203,
    "testa": [
     "src/components/feed/FeedItemActions.tsx",
     "src/components/feed/feedItems.ts",
@@ -797,7 +797,7 @@
   {
    "arquivo": "src/components/feed/feedItems.test.tsx",
    "tipo": "unit",
-   "linhas": 108,
+   "linhas": 109,
    "testa": [
     "src/components/feed/feedItems.ts",
     "src/types.ts"
@@ -826,7 +826,7 @@
   {
    "arquivo": "src/components/feed/FeedShell.test.tsx",
    "tipo": "unit",
-   "linhas": 171,
+   "linhas": 172,
    "testa": [
     "shared/catalogEditorial.ts",
     "src/components/feed/FeedShell.tsx",
@@ -849,7 +849,7 @@
   {
    "arquivo": "src/components/feed/renderers/EditorialFeedItems.test.tsx",
    "tipo": "unit",
-   "linhas": 76,
+   "linhas": 77,
    "testa": [
     "src/components/feed/renderers/IdeaFeedItem.tsx",
     "src/components/feed/renderers/KitFeedItem.tsx",
@@ -1178,7 +1178,7 @@
   {
    "arquivo": "src/components/ProgressTrail.test.tsx",
    "tipo": "unit",
-   "linhas": 76,
+   "linhas": 77,
    "testa": [
     "src/components/ProgressTrail.tsx",
     "src/types.ts"
@@ -1221,7 +1221,7 @@
   {
    "arquivo": "src/components/QuoteDrawerMagazine.test.tsx",
    "tipo": "unit",
-   "linhas": 90,
+   "linhas": 91,
    "testa": [
     "src/components/QuoteDrawer.tsx",
     "src/context/QuoteCartContext.tsx",

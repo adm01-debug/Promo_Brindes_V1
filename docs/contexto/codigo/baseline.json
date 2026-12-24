@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "fc927b595c52f2fd59b5e34fe7e91a03c8b53b56",
+  "commit": "2f857f59653e89efbf20a8eca6c853cc82e83764",
   "branch": "main",
-  "data_commit": "2026-12-24T02:36:56Z",
+  "data_commit": "2026-12-24T05:17:38Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "2f857f5",
+    "data": "2026-12-24",
+    "assunto": "style(manutencao): aplica correcoes locais verificadas (#766)"
+   },
    {
     "sha": "fc927b5",
     "data": "2026-12-23",
@@ -126,14 +131,9 @@
     "sha": "548e76f",
     "data": "2026-12-18",
     "assunto": "fix(css): quatro blocos de estilo nao chegavam na tela que os usa (#729)"
-   },
-   {
-    "sha": "b6cb34d",
-    "data": "2026-12-18",
-    "assunto": "fix(home): devolve o estilo do teaser de catálogos, perdido há 13 dias (#728)"
    }
   ],
-  "arquivos_mudados_7d": 411,
+  "arquivos_mudados_7d": 419,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/feed",
-    "mudancas": 103
+    "mudancas": 116
    },
    {
     "pasta": "scripts/check-performance-budget.mjs",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/components/QuoteDrawer.tsx",
-    "mudancas": 29
+    "mudancas": 30
    },
    {
     "pasta": "tests/check-performance-budget.node.mjs",
@@ -231,7 +231,7 @@
    },
    {
     "arquivo": "src/components/QuoteDrawer.tsx",
-    "mudancas": 30
+    "mudancas": 31
    },
    {
     "arquivo": "docs/DATABASE_DICTIONARY.md",
@@ -266,16 +266,16 @@
     "mudancas": 22
    },
    {
-    "arquivo": "analise-prs/funcionalidades.csv",
-    "mudancas": 21
-   },
-   {
     "arquivo": "docs/plano-z/04-blocos-G-H.md",
     "mudancas": 21
    },
    {
     "arquivo": "src/App.tsx",
     "mudancas": 21
+   },
+   {
+    "arquivo": "analise-prs/funcionalidades.csv",
+    "mudancas": 20
    },
    {
     "arquivo": "docs/DATABASE_SCHEMA.md",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 301
+    "commits": 302
    },
    {
     "autor": "Claude",
@@ -320,7 +320,7 @@
  "contagens": {
   "arquivos_total": 1807,
   "arquivos_codigo": 1010,
-  "linhas_codigo": 139449,
+  "linhas_codigo": 139467,
   "rotas": 64,
   "rotas_http_backend": 27,
   "vistas_por_id": 0,
@@ -1056,7 +1056,7 @@
   },
   "src/components": {
    "arquivos": 169,
-   "linhas": 17872
+   "linhas": 17890
   },
   "src/context": {
    "arquivos": 13,

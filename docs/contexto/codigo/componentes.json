@@ -408,7 +408,7 @@
     "FeedBar"
    ],
    "export_default": null,
-   "linhas": 66,
+   "linhas": 67,
    "dominio": "components/feed",
    "hooks_locais": [
     "useCustomerAuth",
@@ -426,7 +426,7 @@
     "FeedItemSlot"
    ],
    "export_default": null,
-   "linhas": 365,
+   "linhas": 366,
    "dominio": "components/feed",
    "hooks_locais": [
     "useDialogLayer",
@@ -490,7 +490,7 @@
     "AccountFeedItem"
    ],
    "export_default": null,
-   "linhas": 32,
+   "linhas": 33,
    "dominio": "components/feed",
    "hooks_locais": [],
    "tabelas": [],
@@ -504,7 +504,7 @@
     "BehindTheScenesFeedItem"
    ],
    "export_default": null,
-   "linhas": 32,
+   "linhas": 33,
    "dominio": "components/feed",
    "hooks_locais": [],
    "tabelas": [],
@@ -518,7 +518,7 @@
     "ClosingFeedItem"
    ],
    "export_default": null,
-   "linhas": 82,
+   "linhas": 83,
    "dominio": "components/feed",
    "hooks_locais": [
     "useQuoteCart"
@@ -534,7 +534,7 @@
     "DeadlineFeedItem"
    ],
    "export_default": null,
-   "linhas": 33,
+   "linhas": 34,
    "dominio": "components/feed",
    "hooks_locais": [],
    "tabelas": [],
@@ -548,7 +548,7 @@
     "IdeaFeedItem"
    ],
    "export_default": null,
-   "linhas": 41,
+   "linhas": 42,
    "dominio": "components/feed",
    "hooks_locais": [],
    "tabelas": [],
@@ -562,7 +562,7 @@
     "KitFeedItem"
    ],
    "export_default": null,
-   "linhas": 32,
+   "linhas": 33,
    "dominio": "components/feed",
    "hooks_locais": [],
    "tabelas": [],
@@ -1157,7 +1157,7 @@
     "ProgressTrail"
    ],
    "export_default": null,
-   "linhas": 36,
+   "linhas": 37,
    "dominio": "components",
    "hooks_locais": [],
    "tabelas": [],

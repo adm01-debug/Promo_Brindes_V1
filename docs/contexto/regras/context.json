@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "fc927b595c52f2fd59b5e34fe7e91a03c8b53b56",
+  "sha": "2f857f59653e89efbf20a8eca6c853cc82e83764",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-24 03:56 UTC",
+  "generated_at": "2026-12-24 06:58 UTC",
   "files_total": 1619,
   "code_files": 1192,
-  "code_lines": 169925,
+  "code_lines": 169943,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "74457accb58f5d49",
+ "facts_hash": "f16fe04c024a92fd",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -13652,7 +13652,7 @@
   {
    "module": "src/components",
    "files": 169,
-   "lines": 17872,
+   "lines": 17890,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -66164,7 +66164,7 @@
   },
   "src/components/ApprovalPresentation.test.tsx": {
    "path": "src/components/ApprovalPresentation.test.tsx",
-   "lines": 91,
+   "lines": 92,
    "is_test": true,
    "tests": [
     "ApprovalPresentation (Z-208)",
@@ -66391,7 +66391,7 @@
   },
   "src/components/CatalogComparisonTray.duel.test.tsx": {
    "path": "src/components/CatalogComparisonTray.duel.test.tsx",
-   "lines": 53,
+   "lines": 54,
    "is_test": true,
    "tests": [
     "duelo de brindes no painel de comparação (Z-127)",
@@ -66813,7 +66813,7 @@
   },
   "src/components/ProgressTrail.test.tsx": {
    "path": "src/components/ProgressTrail.test.tsx",
-   "lines": 76,
+   "lines": 77,
    "is_test": true,
    "tests": [
     "ProgressTrail (Z-108)",
@@ -66828,7 +66828,7 @@
   },
   "src/components/ProgressTrail.tsx": {
    "path": "src/components/ProgressTrail.tsx",
-   "lines": 36,
+   "lines": 37,
    "exports": [
     "function ProgressTrail"
    ]
@@ -66910,7 +66910,7 @@
   },
   "src/components/QuoteDrawerMagazine.test.tsx": {
    "path": "src/components/QuoteDrawerMagazine.test.tsx",
-   "lines": 90,
+   "lines": 91,
    "is_test": true,
    "tests": [
     "QuoteDrawer — Ver como revista (Z-193)",
@@ -67455,7 +67455,7 @@
   },
   "src/components/feed/FeedBar.tsx": {
    "path": "src/components/feed/FeedBar.tsx",
-   "lines": 66,
+   "lines": 67,
    "exports": [
     "function FeedBar"
    ],
@@ -67469,7 +67469,7 @@
   },
   "src/components/feed/FeedItemActions.test.tsx": {
    "path": "src/components/feed/FeedItemActions.test.tsx",
-   "lines": 202,
+   "lines": 203,
    "is_test": true,
    "tests": [
     "barra lateral do item (Z-054)",
@@ -67490,7 +67490,7 @@
   },
   "src/components/feed/FeedItemActions.tsx": {
    "path": "src/components/feed/FeedItemActions.tsx",
-   "lines": 365,
+   "lines": 366,
    "exports": [
     "function FeedItemActions",
     "function FeedItemSlot"
@@ -67560,7 +67560,7 @@
   },
   "src/components/feed/FeedShell.test.tsx": {
    "path": "src/components/feed/FeedShell.test.tsx",
-   "lines": 171,
+   "lines": 172,
    "is_test": true,
    "rule_comments": [
     "A amostragem entra sempre e o limite de 20 itens fica fora do caminho."
@@ -67634,7 +67634,7 @@
   },
   "src/components/feed/feedItems.test.tsx": {
    "path": "src/components/feed/feedItems.test.tsx",
-   "lines": 108,
+   "lines": 109,
    "is_test": true,
    "tests": [
     "registro do feed (Z-052)",
@@ -67647,7 +67647,7 @@
   },
   "src/components/feed/feedItems.ts": {
    "path": "src/components/feed/feedItems.ts",
-   "lines": 208,
+   "lines": 209,
    "exports": [
     "type FeedItemKind",
     "interface FeedQuestionItem",
@@ -67811,21 +67811,21 @@
   },
   "src/components/feed/renderers/AccountFeedItem.tsx": {
    "path": "src/components/feed/renderers/AccountFeedItem.tsx",
-   "lines": 32,
+   "lines": 33,
    "exports": [
     "function AccountFeedItem"
    ]
   },
   "src/components/feed/renderers/BehindTheScenesFeedItem.tsx": {
    "path": "src/components/feed/renderers/BehindTheScenesFeedItem.tsx",
-   "lines": 32,
+   "lines": 33,
    "exports": [
     "function BehindTheScenesFeedItem"
    ]
   },
   "src/components/feed/renderers/ClosingFeedItem.tsx": {
    "path": "src/components/feed/renderers/ClosingFeedItem.tsx",
-   "lines": 82,
+   "lines": 83,
    "exports": [
     "function ClosingFeedItem"
    ],
@@ -67835,7 +67835,7 @@
   },
   "src/components/feed/renderers/DeadlineFeedItem.tsx": {
    "path": "src/components/feed/renderers/DeadlineFeedItem.tsx",
-   "lines": 33,
+   "lines": 34,
    "exports": [
     "function DeadlineFeedItem"
    ],
@@ -67846,7 +67846,7 @@
   },
   "src/components/feed/renderers/EditorialFeedItems.test.tsx": {
    "path": "src/components/feed/renderers/EditorialFeedItems.test.tsx",
-   "lines": 76,
+   "lines": 77,
    "is_test": true,
    "tests": [
     "IdeaFeedItem (Z-059)",
@@ -67858,14 +67858,14 @@
   },
   "src/components/feed/renderers/IdeaFeedItem.tsx": {
    "path": "src/components/feed/renderers/IdeaFeedItem.tsx",
-   "lines": 41,
+   "lines": 42,
    "exports": [
     "function IdeaFeedItem"
    ]
   },
   "src/components/feed/renderers/KitFeedItem.tsx": {
    "path": "src/components/feed/renderers/KitFeedItem.tsx",
-   "lines": 32,
+   "lines": 33,
    "exports": [
     "function KitFeedItem"
    ]
@@ -81449,10 +81449,38 @@
   }
  },
  "git": {
-  "sha": "fc927b595c52f2fd59b5e34fe7e91a03c8b53b56",
+  "sha": "2f857f59653e89efbf20a8eca6c853cc82e83764",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "2f857f5",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "style(manutencao): aplica correcoes locais verificadas (#766)",
+    "files": [
+     "src/components/ApprovalPresentation.test.tsx",
+     "src/components/CatalogComparisonTray.duel.test.tsx",
+     "src/components/ProductGallery.tsx",
+     "src/components/ProgressTrail.test.tsx",
+     "src/components/ProgressTrail.tsx",
+     "src/components/QuoteDrawer.tsx",
+     "src/components/QuoteDrawerMagazine.test.tsx",
+     "src/components/feed/FeedBar.tsx",
+     "src/components/feed/FeedItemActions.test.tsx",
+     "src/components/feed/FeedItemActions.tsx",
+     "src/components/feed/FeedShell.test.tsx",
+     "src/components/feed/feedItems.test.tsx",
+     "src/components/feed/feedItems.ts",
+     "src/components/feed/renderers/AccountFeedItem.tsx",
+     "src/components/feed/renderers/BehindTheScenesFeedItem.tsx",
+     "src/components/feed/renderers/ClosingFeedItem.tsx",
+     "src/components/feed/renderers/DeadlineFeedItem.tsx",
+     "src/components/feed/renderers/EditorialFeedItems.test.tsx",
+     "src/components/feed/renderers/IdeaFeedItem.tsx",
+     "src/components/feed/renderers/KitFeedItem.tsx"
+    ]
+   },
    {
     "sha": "fc927b5",
     "date": "2026-12-23",
@@ -81967,28 +81995,12 @@
      "src/lib/hooks.test.ts",
      "src/lib/hooks.ts"
     ]
-   },
-   {
-    "sha": "569674d",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "fix(contato): o teto do telefone passa a vir de um lugar só (E-166) (#723)",
-    "files": [
-     "api/_lib/schemas/lead.ts",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "src/lib/contactDraft.test.ts",
-     "src/lib/contactDraft.ts",
-     "src/lib/quoteDraft.test.ts",
-     "src/lib/quoteDraft.ts",
-     "src/pages/CustomerQuotePage.tsx",
-     "tests/api/contact-parity.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    22
+    21
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -82005,6 +82017,10 @@
    [
     "src/pages/QuotePage.tsx",
     4
+   ],
+   [
+    "src/components/QuoteDrawer.tsx",
+    3
    ],
    [
     "scripts/analytics-contract-baseline.json",
@@ -82035,6 +82051,14 @@
     3
    ],
    [
+    "src/components/ApprovalPresentation.test.tsx",
+    2
+   ],
+   [
+    "src/components/feed/feedItems.ts",
+    2
+   ],
+   [
     "src/App.tsx",
     2
    ],
@@ -82052,18 +82076,6 @@
    ],
    [
     "package.json",
-    2
-   ],
-   [
-    "scripts/automation.config.json",
-    2
-   ],
-   [
-    "shared/approvalToken.ts",
-    2
-   ],
-   [
-    "src/pages/ApprovalPrintPage.tsx",
     2
    ]
   ]

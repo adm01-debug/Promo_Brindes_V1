@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `fc927b595c52f2fd59b5e34fe7e91a03c8b53b56` (2026-12-24T02:36:56Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2f857f59653e89efbf20a8eca6c853cc82e83764` (2026-12-24T05:17:38Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1807 |
 | arquivos_codigo | 1010 |
-| linhas_codigo | 139449 |
+| linhas_codigo | 139467 |
 | rotas | 64 |
 | rotas_http_backend | 27 |
 | vistas_por_id | 0 |
@@ -227,7 +227,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/pages/QuotePage.tsx (37)
 - tests/check-performance-budget.node.mjs (36)
 - package.json (31)
-- src/components/QuoteDrawer.tsx (30)
+- src/components/QuoteDrawer.tsx (31)
 - docs/DATABASE_DICTIONARY.md (29)
 - docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (28)
 - docs/inventario-afirmacoes/afirmacoes.json (28)
@@ -482,6 +482,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-24 `2f857f5` style(manutencao): aplica correcoes locais verificadas (#766)
 - 2026-12-23 `fc927b5` chore: auditoria de design e plano de 150 etapas (#764)
 - 2026-12-23 `7edbf77` fix: trava o relógio do teste de lembrete do WhatsApp (#765)
 - 2026-12-18 `32412a9` docs(atendimento): roteiro do vendedor para briefing com contexto (Z-223) (#756)
@@ -496,7 +497,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-18 `36fb019` docs(planos): marca Z-230 entregue na #749 e regera o indice (#750)
 - 2026-12-18 `ea84db8` test(e2e): aprovacao e conversa no celular (Z-230) e quantidade e verba no quiz (Z-087) (#749)
 - 2026-12-18 `4a62edd` feat(analytics): eventos de aprovacao e conversa com origem (Z-229) (#747)
-- 2026-12-18 `d959bae` test(e2e): axe na aprovacao, no contato e nas datas comemorativas (Z-231) (#748)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
