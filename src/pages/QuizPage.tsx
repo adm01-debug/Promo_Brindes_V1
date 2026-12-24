@@ -20,6 +20,7 @@ import {
   type CampaignSelection,
 } from '../lib/campaignPresets';
 import { BUDGET_RANGE_OPTIONS, BUDGET_SCOPE_OPTIONS } from '../lib/quoteBriefing';
+import { budgetFit } from '../lib/budgetFit';
 import { CAMPAIGN_NAME_LIMIT, campaignResult, cleanCampaignName } from '../lib/campaignResult';
 import { ideaPathFromCampaign } from '../lib/ideaCampaign';
 import { useCatalog } from '../lib/hooks';
@@ -361,6 +362,12 @@ export default function QuizPage() {
   const currentOptions: ReadonlyArray<{ value: string; label: string; description: string }> =
     step.key === 'budget' ? BUDGET_RANGE_OPTIONS : step.options;
   const selectedValue = step.key === 'budget' ? state.budgetRange : step.key === 'deadline' || step.key === 'name' ? undefined : state.selection[step.key];
+  // Z-155: a verba respondida vira n?mero e conversa com o alcance j? escolhido.
+  const encaixeDeVerba = budgetFit({
+    budgetRange: state.budgetRange,
+    budgetScope: state.budgetScope,
+    quantity: state.selection.scale ?? null,
+  });
   return (
     <main className="quiz-page">
       <Seo title={publicPageMeta.quiz.title} description={publicPageMeta.quiz.description} path="/quiz" />
@@ -426,6 +433,9 @@ export default function QuizPage() {
                 </button>
               ))}
             </div>
+            {encaixeDeVerba && (
+              <p className="quiz-step__budget-fit" role="status" aria-live="polite">{encaixeDeVerba.mensagem}</p>
+            )}
           </div>
         )}
 
