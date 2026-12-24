@@ -19,4 +19,9 @@ describe('conteúdo inicial no documento (N-076)', () => {
     expect(main).toMatch(/document\.getElementById\('app-boot'\)\?\.remove\(\)/);
     expect(main.indexOf("getElementById('app-boot')")).toBeLessThan(main.indexOf('createRoot(root).render'));
   });
+
+  it('Z-021: o bloco servido dentro de #root sai antes de montar, sem texto duplicado', () => {
+    expect(main).toMatch(/root\.querySelector\('#server-content'\)\?\.remove\(\)/);
+    expect(main.indexOf("querySelector('#server-content')")).toBeLessThan(main.indexOf('createRoot(root).render'));
+  });
 });
