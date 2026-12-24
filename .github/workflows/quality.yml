@@ -197,6 +197,20 @@ jobs:
         with:
           node-version: 24.15.0
           npm-version: 11.17.0
+      # A imagem do container tem os navegadores da versao *dela* (v1.65.1),
+      # nao da versao que o `package-lock.json` instalou. Quando o Dependabot
+      # sobe `@playwright/test` (ex.: 1.65.2 -> 1.66.0 na npm-minor-and-patch),
+      # o Playwright procura o Firefox/WebKit da nova revisao em /ms-playwright
+      # e nao acha: `Executable doesn't exist at /ms-playwright/firefox-1586`.
+      # A imagem fixa nao acompanha o lock sozinha, entao nao ha como o job
+      # sobreviver a um bump sem este passo. Ele instala so o que falta, na
+      # revisao que o lock declara, e vira no-op quando a imagem ja esta certa.
+      # Sem `--with-deps`: a imagem oficial ja traz as bibliotecas de sistema
+      # das duas familias (`--with-deps` chama apt-get e foi o que queimou 34
+      # dos 35 minutos na run 48109670300). Aqui baixa so o binario do navegador.
+      - name: Install the browsers the lockfile expects
+        run: npx playwright install firefox webkit
+        if: needs.validate.outputs.completa == '1'
       # A matriz so entra quando o escopo e completo: em `validacao-rapida` este
       # job termina aprovado, porque o comportamento essencial ja passou no
       # `validate`.
