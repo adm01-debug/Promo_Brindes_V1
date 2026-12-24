@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `663b2b36ce` · branch `main` · 2026-12-24 09:56 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2a6f0cd555` · branch `main` · 2026-12-24 11:13 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2247,7 +2247,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (5610 testes em 556 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5612 testes em 556 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2493,6 +2493,7 @@ _nenhum item encontrado_
 | `src/lib/magazineOpenDays.test.ts` | 7 | magazineOpenDays (Z-203) · soma só a janela pedida, incluindo hoje · ignora dia futuro e valor inválido · frase só aparece quando houve abertura … |
 | `src/lib/magazinePreview.test.ts` | 7 | prévia da revista a partir do catálogo (Z-195) · leva para a revista os campos que a página imprime · usa a categoria principal quando existe e a categoria simples quando não · respeita a quantidade mínima do produto … |
 | `src/lib/momentCalendar.test.ts` | 7 | calendário da empresa (Z-252) · gera evento de dia inteiro com UID estável · vira o mês quando o momento é o último dia · escapa vírgula, ponto e vírgula, barra e quebra de linha … |
+| `src/lib/momentReminder.test.ts` | 7 | momentReminder (Z-226) · lista só o futuro próximo, em ordem · mensagem cita cada data e o lembrete quando existe · sem data futura ainda abre uma conversa útil … |
 | `src/lib/quoteRepeat.test.ts` | 7 | repetição de orçamento · preserva apenas contexto de campanha e briefing por uma janela curta · não restaura briefing do titular anterior após a limpeza de sessão · mudancas de quantidade na repeticao (PF-43) … |
 | `src/lib/quoteSubmission.test.ts` | 7 | reconciliação da seleção após o envio · considera inalterada uma seleção recriada por render sem edição · distingue edição de produto ou contexto da seleção enviada · remove somente os snapshots efetivamente enviados … |
 | `src/lib/realLife.test.ts` | 7 | realLifePhotos (Z-161) · sem fotos devolve lista vazia · foto com autorizacao registrada aparece · foto sem arquivo ou sem data de autorizacao nao aparece … |
@@ -2550,7 +2551,6 @@ _nenhum item encontrado_
 | `tests/api/product-content-metadata.test.ts` | 6 | productMetadata lê a camada de conteúdo por SKU (Z-138/Z-141) · sem indice de conteudo, usa o titulo/descricao do catalogo (comportamento atual) · com SEO proprio no indice, usa o titulo e a descricao do conteudo · SEO do conteudo chega ao JSON-LD Product, que segue sem preco (Z-165) … |
 | `tests/api/product-content.test.ts` | 6 | readProductContent (Z-138) · retorna null quando o indice nao existe · retorna null quando o SKU nao esta no indice · retorna o conteudo do SKU quando presente … |
 | `tests/api/contracts/lead-schema-parity.contract.test.ts` | 6 | paridade entre o schema Zod e o normalizador do fluxo de lead · aceita os payloads válidos dos dois formulários · schema aceita o que o normalizador aceita em %s · schema rejeita o que o normalizador rejeita em %s … |
-| `tests/scripts/manifesto-aplicativo.test.ts` | 6 | manifesto de aplicativo (N-183) · o documento referencia o manifesto e o ícone de toque · declara a cor de tema por esquema de cor, não uma só clara · tem nome, início, modo de exibição e cores … |
 | … +256 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)

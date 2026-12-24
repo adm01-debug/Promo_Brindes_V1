@@ -2238,11 +2238,11 @@
   {
    "arquivo": "src/lib/momentReminder.test.ts",
    "tipo": "unit",
-   "linhas": 38,
+   "linhas": 53,
    "testa": [
     "src/lib/momentReminder.ts"
    ],
-   "casos": 4
+   "casos": 6
   },
   {
    "arquivo": "src/lib/novelties.test.ts",

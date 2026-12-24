@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "663b2b36ce6edaed0b05940394260ffd2ba71dc7",
+  "sha": "2a6f0cd555208aae85d9d8f0df4ae48530b95676",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-24 09:56 UTC",
+  "generated_at": "2026-12-24 11:13 UTC",
   "files_total": 1621,
   "code_files": 1192,
-  "code_lines": 169943,
+  "code_lines": 169958,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "f16fe04c024a92fd",
+ "facts_hash": "85fe2a21bf44cc19",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -13852,7 +13852,7 @@
   {
    "module": "src/lib",
    "files": 326,
-   "lines": 29815,
+   "lines": 29830,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, OverlayCloseVia, LoadSurface, LoadFailureReason",
@@ -37032,6 +37032,14 @@
    {
     "file": "src/lib/momentReminder.test.ts",
     "name": "link wa.me carrega a mensagem codificada"
+   },
+   {
+    "file": "src/lib/momentReminder.test.ts",
+    "name": "link wa.me monta a lista sem depender do relogio da maquina"
+   },
+   {
+    "file": "src/lib/momentReminder.test.ts",
+    "name": "momento ja passado sai da lista quando a data de referencia avanca"
    },
    {
     "file": "src/lib/novelties.test.ts",
@@ -72937,14 +72945,16 @@
   },
   "src/lib/momentReminder.test.ts": {
    "path": "src/lib/momentReminder.test.ts",
-   "lines": 38,
+   "lines": 53,
    "is_test": true,
    "tests": [
     "momentReminder (Z-226)",
     "lista só o futuro próximo, em ordem",
     "mensagem cita cada data e o lembrete quando existe",
     "sem data futura ainda abre uma conversa útil",
-    "link wa.me carrega a mensagem codificada"
+    "link wa.me carrega a mensagem codificada",
+    "link wa.me monta a lista sem depender do relogio da maquina",
+    "momento ja passado sai da lista quando a data de referencia avanca"
    ]
   },
   "src/lib/momentReminder.ts": {
@@ -81449,10 +81459,20 @@
   }
  },
  "git": {
-  "sha": "663b2b36ce6edaed0b05940394260ffd2ba71dc7",
+  "sha": "2a6f0cd555208aae85d9d8f0df4ae48530b95676",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "2a6f0cd",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "feat(relacionamento): permite injetar a data de referencia no lembrete de momentos (#772)",
+    "files": [
+     "src/lib/momentReminder.test.ts",
+     "src/lib/momentReminder.ts"
+    ]
+   },
    {
     "sha": "663b2b3",
     "date": "2026-12-24",
@@ -81979,26 +81999,12 @@
      "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
      "tests/ui/marcacao-sem-estilo.test.ts"
     ]
-   },
-   {
-    "sha": "60d4e70",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "chore(estilo): remover as cinco regras de estilo sem elemento e travar a volta delas (#725)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "src/components/magazine/magazine.css",
-     "src/pages/idea.css",
-     "src/pages/quiz.css",
-     "src/styles.css",
-     "tests/ui/css-sem-alvo.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    19
+    18
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -82041,12 +82047,12 @@
     3
    ],
    [
-    "src/styles.css",
+    "tests/ui/marcacao-sem-estilo.test.ts",
     3
    ],
    [
-    "tests/ui/marcacao-sem-estilo.test.ts",
-    3
+    "src/lib/momentReminder.test.ts",
+    2
    ],
    [
     "src/components/ApprovalPresentation.test.tsx",
