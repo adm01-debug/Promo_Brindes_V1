@@ -27,6 +27,7 @@ import { PairsWith } from '../components/product/PairsWith';
 import { LeadTime } from '../components/product/LeadTime';
 import { Techniques } from '../components/product/Techniques';
 import { RealLife } from '../components/product/RealLife';
+import { PriceBands } from '../components/product/PriceBands';
 import { techniqueCards } from '../lib/techniques';
 import { ShareProductButton } from '../components/product/ShareProductSheet';
 import { ProductLimits } from '../components/ProductLimits';
@@ -334,6 +335,8 @@ export default function ProductPage() {
             <ShortVideo video={videoUso} productId={product.id} productName={product.name} />
           </section>
         )}
+
+        <PriceBands sku={product.sku} />
 
         {content?.combinaCom?.length ? <PairsWith skus={content.combinaCom} /> : null}
 
