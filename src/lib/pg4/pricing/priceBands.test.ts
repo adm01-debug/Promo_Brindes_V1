@@ -6,9 +6,10 @@ import {
   formatarMoeda,
   parsePriceBand,
   sortPriceBands,
+  type PriceBand,
 } from './priceBands';
 
-const faixas = [
+const faixas: PriceBand[] = [
   { quantidade: 100, moeda: 'BRL', aPartirDe: 12.9, validoAte: '2026-12-31' },
   { quantidade: 300, moeda: 'BRL', aPartirDe: 10.4, validoAte: null },
   { quantidade: 500, moeda: 'BRL', aPartirDe: 8.7, validoAte: null },
@@ -27,9 +28,9 @@ describe('priceBands (Z-154)', () => {
   });
 
   it('ordena por quantidade e descarta faixa repetida', () => {
-    const lista = sortPriceBands([faixas[2], faixas[0], { ...faixas[0], aPartirDe: 99 }, faixas[1]]);
+    const lista = sortPriceBands([faixas[2]!, faixas[0]!, { ...faixas[0]!, aPartirDe: 99 }, faixas[1]!]);
     expect(lista.map((f) => f.quantidade)).toEqual([100, 300, 500]);
-    expect(lista[0].aPartirDe).toBe(12.9);
+    expect(lista[0]!.aPartirDe).toBe(12.9);
   });
 
   it('usa a maior faixa cabivel, como a regra do V4', () => {
@@ -54,8 +55,8 @@ describe('priceBands (Z-154)', () => {
     });
     const lista = await fetchPriceBands('03006', { fetcher });
     expect(lista.map((f) => f.quantidade)).toEqual([100, 500]);
-    expect(fetcher.mock.calls[0][0]).toBe('v_site_price_bands');
-    expect(fetcher.mock.calls[0][1].get('sku')).toBe('eq.03006');
+    expect(fetcher.mock.calls[0]![0]).toBe('v_site_price_bands');
+    expect(fetcher.mock.calls[0]![1].get('sku')).toBe('eq.03006');
   });
 
   it('SKU vazio nao consulta o banco', async () => {
