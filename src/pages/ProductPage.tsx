@@ -167,7 +167,7 @@ export default function ProductPage() {
     return [...new Set([selectedColor?.imageUrl, ...product.images].filter((url): url is string => Boolean(url)))];
   }, [product, selectedColor]);
   // E-131/E-132: mesma descrição e mesmo dado estruturado (com URL, marca e trilha) do shell do servidor.
-  const seo = useMemo(() => product ? productSeo(product) : undefined, [product]);
+  const seo = useMemo(() => product ? productSeo(product, content) : undefined, [product, content]);
 
   async function shareProduct() {
     const shareData = { title: product?.name || 'Promo Brindes', url: window.location.href };
@@ -200,7 +200,7 @@ export default function ProductPage() {
 
   return (
     <>
-      <Seo title={product.name} description={seo?.description} path={`/produto/${product.slug}`} image={product.imageUrl} jsonLd={seo?.jsonLd} />
+      <Seo title={seo?.title ?? product.name} description={seo?.description} path={`/produto/${product.slug}`} image={product.imageUrl} jsonLd={seo?.jsonLd} />
       <div className="container product-page">
         {/* N-051: trilha única das páginas públicas, com o nível atual marcado como página corrente.
             N-018: o nível atual é o nome do produto, sem link, também quando a ficha não tem categoria. */}
