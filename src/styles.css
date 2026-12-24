@@ -3089,6 +3089,7 @@ form.catalog-search > .search-suggestions { display: none; pointer-events: none;
 .real-life__caption { display: flex; align-items: center; gap: 8px; margin: 0; padding: 12px 14px; font-size: 0.85rem; color: var(--muted); }
 /* Z-154: faixas de preco. A faixa menor fica em cinza (nunca em destaque) e a
    faixa da quantidade atual ganha so a borda ? cor de oferta e proibida (C13). */
+.price-bands { margin: 18px 0; }
 .price-bands__lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; list-style: none; margin: 0 0 20px; padding: 0; }
 .price-bands__faixa { display: grid; gap: 4px; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); }
 .price-bands__faixa--atual { border-color: var(--text); }
