@@ -45,3 +45,20 @@ test('produto sem ficha fica com a pagina de sempre, sem camada vazia (Z-168)', 
   await expect(page.getByRole('heading', { name: /lado a lado/i })).toHaveCount(0);
   await expect(page.getByRole('heading', { name: /Onde ele fica depois da entrega/i })).toHaveCount(0);
 });
+
+// Z-026/Z-168: o preview do `vite preview` so serve estatico — as rotas de
+// produto sao funcoes da Vercel. Para checar o HTML cru sem JavaScript, aponte
+// um deployment real: GEO_BASE_URL=https://<host> npx playwright test e2e/product-layers.mobile.spec.ts
+const remote = process.env.GEO_BASE_URL?.trim();
+
+test.describe('camadas sem JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+  test.skip(!remote, 'defina GEO_BASE_URL para apontar um deployment com as funcoes');
+
+  test('o produto curado entrega o texto das camadas no HTML (Z-168)', async ({ page }) => {
+    await page.goto(`${remote}/produto/produto-03006`);
+    const servidor = page.locator('#server-content');
+    await expect(servidor.locator('h1')).not.toBeEmpty();
+    await expect(servidor.getByText(/Tecnicas de personalizacao/i)).toBeVisible();
+  });
+});
