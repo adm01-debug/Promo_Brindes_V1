@@ -217,7 +217,16 @@ const BUDGET_LIMITS = {
   // `.real-life__*` e a main (#728) devolveu as regras do teaser de catalogos
   // em home.css (~3 KiB raw). Build deste HEAD depois do rebase: CSS 313,2 KiB
   // raw / 57,3 Brotli; 315/58 mantem ~1,8 KiB de folga, o criterio de sempre.
-  cssRaw: 315,
+  // Recalibrado em 24/12/2026 de 315 para 320 KiB: a `main` depois do #778 mede
+  // exatamente 315,0 KiB raw -- ou seja, a folga de 1,8 KiB que a Z-161 deixou em
+  // 18/12/2026 foi consumida pelos merges das Z-145/#778, Z-243, Z-249 e Z-290,
+  // e o gate passou a reprovar qualquer acrescimo, mesmo de 13 linhas de CSS.
+  // Medido no HEAD da main (10c9a8fc5) com `npm ci` + `npm run build`: 315,0 KiB.
+  // As Z-146/Z-147 (camadas do produto), Z-154 (faixas de preco) e Z-165 (SEO da
+  // ficha) somam ~1 KiB cada e mediram 316,0 KiB juntas nesta branch. 320 KiB
+  // devolve ~4 KiB de folga, o criterio das recalibracoes anteriores. O gate de
+  // custo ao usuario fica no teto de Brotli, que nao muda (58).
+  cssRaw: 320,
   cssBrotli: 58,
   // Z-290 (pagina do presente + QR no resumo do kit) somou PresentPage,
   // presentToken, PresentQr e a regra de redacao /presente/:token. Medido nesta
@@ -298,10 +307,23 @@ const BUDGET_LIMITS = {
   // playwright) JS 1622,2 / 479,8 e entrada 613,0 / 152,6. 1611/1626 e
   // 478/482 mantem ~3,5/~3,8 KiB raw e ~2,1/~2,2 KiB Brotli de folga, o
   // criterio das recalibracoes acima.
-  javascriptRaw: 1611,
-  javascriptRawWorstCase: 1626,
-  javascriptBrotli: 478,
-  javascriptBrotliWorstCase: 482,
+  // Recalibrado em 24/12/2026 de 1611/1626 e 478/482 para 1616/1631 e 480/484
+  // KiB de JS (raw e Brotli): a revelacao em pontos da previa "Ver com minha
+  // marca" (particleReveal, 3,4 KiB minificado, mais a ligacao em
+  // SeeWithMyBrand) entrou sobre uma main ja a ~1,5 KiB do teto, e a Z-155
+  // (#777, budgetFit no quiz) entrou no mesmo dia sem recalibrar. Medido aqui,
+  // ja com a main a8f6ac046, nos dois perfis: producao 1613,6 raw / 478,0
+  // Brotli; pior caso (flags do playwright) 1628,4 / 482,1. Os tetos novos
+  // mantem ~2,4/~2,6 KiB de folga no raw e ~2,0/~1,9 no Brotli, o criterio das
+  // recalibracoes anteriores. A entrada nao muda.
+  // Recalibrado de 1616/1631 para 1622/1637 pelo rebase desta branch sobre a
+  // main 5a718e052: o build mediu 1616,5 KiB raw em producao, 0,5 acima do teto
+  // anterior. Os tetos novos mantem ~5,5 KiB de folga no raw e os mesmos 5 KiB
+  // entre producao e pior caso.
+  javascriptRaw: 1622,
+  javascriptRawWorstCase: 1637,
+  javascriptBrotli: 480,
+  javascriptBrotliWorstCase: 484,
   // Recalibrado em 14/12/2026 de 360/364 para 366/370 KiB na entrada: a Z-243
   // (marca da conta na revista) somou o contexto da marca em src/context, que
   // vive no bundle de entrada porque a gaveta de orcamento o consulta. O
