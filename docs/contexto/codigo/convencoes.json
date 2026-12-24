@@ -53,11 +53,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore: auditoria de design e plano de 150 etapas (#764)",
    "fix: trava o relógio do teste de lembrete do WhatsApp (#765)",
    "docs(atendimento): roteiro do vendedor para briefing com contexto (Z-223) (#756)",
    "feat(conta): o kit guardado mostra a foto dos itens (Z-248) (#754)",
-   "docs(planos): remove as linhas velhas duplicadas do feed (Z-055 a Z-065) (#755)",
-   "test(banco): trava os grants das RPCs de kit, mockup e momento (issue #726) (#753)"
+   "docs(planos): remove as linhas velhas duplicadas do feed (Z-055 a Z-065) (#755)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

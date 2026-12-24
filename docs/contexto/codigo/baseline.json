@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7edbf776e7e4a70bc7566161b814e384088afaf5",
+  "commit": "fc927b595c52f2fd59b5e34fe7e91a03c8b53b56",
   "branch": "main",
-  "data_commit": "2026-12-23T13:07:37Z",
+  "data_commit": "2026-12-24T02:36:56Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "fc927b5",
+    "data": "2026-12-23",
+    "assunto": "chore: auditoria de design e plano de 150 etapas (#764)"
+   },
    {
     "sha": "7edbf77",
     "data": "2026-12-23",
@@ -126,14 +131,9 @@
     "sha": "b6cb34d",
     "data": "2026-12-18",
     "assunto": "fix(home): devolve o estilo do teaser de catálogos, perdido há 13 dias (#728)"
-   },
-   {
-    "sha": "11dce08",
-    "data": "2026-12-18",
-    "assunto": "chore(estilo): inventário das 32 classes de marcação sem regra, com guarda (#727)"
    }
   ],
-  "arquivos_mudados_7d": 407,
+  "arquivos_mudados_7d": 411,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
@@ -145,11 +145,11 @@
    },
    {
     "pasta": "scripts/check-performance-budget.mjs",
-    "mudancas": 55
+    "mudancas": 54
    },
    {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
-    "mudancas": 54
+    "mudancas": 52
    },
    {
     "pasta": "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -160,12 +160,12 @@
     "mudancas": 48
    },
    {
-    "pasta": "site-supabase/supabase/tests",
-    "mudancas": 48
-   },
-   {
     "pasta": "src/styles.css",
     "mudancas": 47
+   },
+   {
+    "pasta": "site-supabase/supabase/tests",
+    "mudancas": 46
    },
    {
     "pasta": "e2e/smoke.spec.ts",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "site-supabase/supabase/migrations",
-    "mudancas": 40
+    "mudancas": 38
    },
    {
     "pasta": "src/pages/QuotePage.tsx",
@@ -184,15 +184,15 @@
     "mudancas": 32
    },
    {
-    "pasta": "tests/check-performance-budget.node.mjs",
-    "mudancas": 30
-   },
-   {
     "pasta": "src/components/QuoteDrawer.tsx",
     "mudancas": 29
    },
    {
-    "pasta": "docs/inventario-afirmacoes/afirmacoes.json",
+    "pasta": "tests/check-performance-budget.node.mjs",
+    "mudancas": 29
+   },
+   {
+    "pasta": "src/components/account",
     "mudancas": 28
    }
   ],
@@ -203,11 +203,11 @@
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
-    "mudancas": 62
+    "mudancas": 61
    },
    {
     "arquivo": "src/styles.css",
-    "mudancas": 51
+    "mudancas": 50
    },
    {
     "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
-    "mudancas": 44
+    "mudancas": 43
    },
    {
     "arquivo": "src/pages/QuotePage.tsx",
@@ -223,7 +223,7 @@
    },
    {
     "arquivo": "tests/check-performance-budget.node.mjs",
-    "mudancas": 37
+    "mudancas": 36
    },
    {
     "arquivo": "package.json",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 302
+    "commits": 301
    },
    {
     "autor": "Claude",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 8
+    "commits": 5
    },
    {
     "autor": "claude",
@@ -318,7 +318,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1803,
+  "arquivos_total": 1807,
   "arquivos_codigo": 1010,
   "linhas_codigo": 139449,
   "rotas": 64,
@@ -335,7 +335,7 @@
   "testes": 572,
   "workflows": 22,
   "scripts": 60,
-  "docs_md": 238
+  "docs_md": 242
  },
  "por_pasta": {
   "api/_lib": {

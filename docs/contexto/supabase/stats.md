@@ -14,15 +14,15 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 
 | tabela | linhas (~) | total | heap | índices | linhas mortas (~) | seq scans (~) | idx scans (~) | último autovacuum |
 |---|---|---|---|---|---|---|---|---|
-| site_private.admin_ddl_log | ~870 | 216.0 KB | 88.0 KB | 88.0 KB | ~40 | ~20 | ~360 | 2026-09-27 |
+| site_private.admin_ddl_log | ~870 | 216.0 KB | 88.0 KB | 88.0 KB | ~40 | ~20 | ~370 | 2026-09-27 |
 | site_private.quote_requests | 4 | 168.0 KB | 8.0 KB | 152.0 KB | ~20 | ~240 | ~210 |  |
-| site_private.notification_deliveries | 8 | 160.0 KB | 16.0 KB | 104.0 KB | ~50 | ~41.4k | ~91.5k | 2026-11-11 |
-| site_private.contact_requests | 0 | 96.0 KB | 8.0 KB | 80.0 KB | 1 | ~30 | ~100 |  |
+| site_private.notification_deliveries | 8 | 160.0 KB | 16.0 KB | 104.0 KB | ~50 | ~41.4k | ~91.6k | 2026-11-11 |
+| site_private.contact_requests | 0 | 96.0 KB | 8.0 KB | 80.0 KB | 1 | ~30 | ~110 |  |
 | site_private.customer_briefing_assets | 0 | 88.0 KB | 8.0 KB | 72.0 KB | 1 | ~20 | ~110 |  |
 | site_private.consent_receipts | 0 | 72.0 KB | 8.0 KB | 56.0 KB | 5 | ~30 | 4 |  |
 | site_private.quote_items | 0 | 72.0 KB | 8.0 KB | 56.0 KB | ~10 | ~20 | ~60 |  |
 | site_private.rate_limit_buckets | 2 | 72.0 KB | 8.0 KB | 48.0 KB | ~20 | ~120 | ~30 |  |
-| site_private.cron_heartbeats | 3 | 64.0 KB | 8.0 KB | 16.0 KB | ~50 | ~9.5k | ~8.2k | 2026-12-23 |
+| site_private.cron_heartbeats | 3 | 64.0 KB | 8.0 KB | 16.0 KB | 8 | ~9.5k | ~8.2k | 2026-12-24 |
 | site_private.quote_request_events | 0 | 64.0 KB | 8.0 KB | 48.0 KB | ~10 | ~20 | 7 |  |
 | site_private.customer_selections | 0 | 56.0 KB | 8.0 KB | 40.0 KB | 1 | ~110 | ~20 |  |
 | site_private.admin_audit_log | 2 | 48.0 KB | 8.0 KB | 32.0 KB | ~20 | ~110 | 0 |  |
@@ -31,14 +31,14 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | site_private.shared_selections | 0 | 48.0 KB | 8.0 KB | 32.0 KB | ~10 | ~120 | ~20 |  |
 | site_private.subject_right_requests | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 8 | ~10 | 3 |  |
 | site_private.commercial_audit_log | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~20 | 0 |  |
-| site_private.notification_provider_events | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~20 | ~60 |  |
+| site_private.notification_provider_events | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~20 | ~70 |  |
 | site_private.proposal_documents | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~20 | 7 |  |
 | site_private.quote_adjustment_requests | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~20 | ~10 |  |
 | site_private.customer_kits | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | 5 | 0 |  |
 | site_private.customer_magazines | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | 6 | 1 |  |
 | site_private.customer_mockups | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | 5 | 0 |  |
 | site_private.erased_customer_identities | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | ~10 | 2 |  |
-| site_private.pii_read_audit_log | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~20 | 0 |  |
+| site_private.pii_read_audit_log | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~30 | 0 |  |
 | site_private.privacy_notice_versions | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 1 | 3 | 2 |  |
 | site_private.status_transitions | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | ~20 | ~90 |  |
 | site_private.storage_deletion_queue | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 1 | ~200 | 2 |  |
@@ -75,15 +75,15 @@ _nenhum_
 ## Consultas mais custosas (pg_stat_statements, desde o último reset)
 | role | chamadas (~) | total ms (~) | média ms | query |
 |---|---|---|---|---|
-| postgres | ~340 | ~75.7k | 220.07 | `SELECT version, coalesce(name, $1) as name, statements FROM supabase_migrations.schema_migrations` |
+| postgres | ~340 | ~75.9k | 220.08 | `SELECT version, coalesce(name, $1) as name, statements FROM supabase_migrations.schema_migrations` |
 | authenticator | ~170 | ~59.1k | 341.44 | `SELECT name FROM pg_timezone_names` |
-| service_role | ~6.8k | ~38.9k | 5.76 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_batch_size" FROM json_to_record(pgrst_payload.json_data) AS _("p_batch_size" integer) LIMIT $4) pgrst_b` |
+| service_role | ~6.8k | ~39k | 5.76 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_batch_size" FROM json_to_record(pgrst_payload.json_data) AS _("p_batch_size" integer) LIMIT $4) pgrst_b` |
 | service_role | ~3.2k | ~21.7k | 6.69 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_channels", "p_batch_size" FROM json_to_record(pgrst_payload.json_data) AS _("p_channels" text[], "p_bat` |
 | postgres | ~90 | ~13.3k | 142.74 | `select m->>$1 as version, m->>$2 as name, case when pg_catalog.jsonb_typeof(m->$3) = $4 then array(select pg_catalog.jsonb_array_elements_text(m->$5)) else $6 end as statements from pg_catalog.jsonb_array_elements( coale` |
 | postgres | ~50 | ~12.1k | 242.95 | `SELECT e.name, n.nspname AS schema, e.default_version, x.extversion AS installed_version, e.comment, ev.schema AS default_version_schema FROM pg_available_extensions e LEFT JOIN pg_extension x ON e.name = x.extname LEFT ` |
-| postgres | ~830 | ~11.9k | 14.32 | `SELECT e.extname AS name, e.extversion AS version, n.nspname AS schema, (SELECT default_version FROM pg_available_extensions a WHERE a.name = e.extname) AS available_version FROM pg_extension e JOIN pg_namespace n ON n.o` |
+| postgres | ~830 | ~12k | 14.48 | `SELECT e.extname AS name, e.extversion AS version, n.nspname AS schema, (SELECT default_version FROM pg_available_extensions a WHERE a.name = e.extname) AS available_version FROM pg_extension e JOIN pg_namespace n ON n.o` |
 | pgbouncer | ~1.7k | ~11.8k | 6.99 | `SELECT t.oid, t.typname, t.typsend, t.typreceive, t.typoutput, t.typinput, coalesce(d.typelem, t.typelem), coalesce(r.rngsubtype, $1), ARRAY ( SELECT a.atttypid FROM pg_attribute AS a WHERE a.attrelid = t.typrelid AND a.` |
-| postgres | ~830 | ~11.5k | 13.86 | `SELECT n.nspname AS schema, p.proname AS name, pg_get_function_identity_arguments(p.oid) AS args, pg_get_function_result(p.oid) AS returns, l.lanname AS language, CASE p.prokind WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 TH` |
+| postgres | ~830 | ~11.5k | 13.87 | `SELECT n.nspname AS schema, p.proname AS name, pg_get_function_identity_arguments(p.oid) AS args, pg_get_function_result(p.oid) AS returns, l.lanname AS language, CASE p.prokind WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 TH` |
 | postgres | ~30 | ~10.8k | 373.07 | `with f as ( -- CTE with sane arg_modes, arg_names, and arg_types. -- All three are always of the same length. -- All three include all args, including OUT and TABLE args. with functions as ( select *, -- proargmodes is n` |
 | postgres | ~830 | ~9.2k | 11.10 | `SELECT n.nspname AS schema, c.relname AS "table", con.conname AS name, CASE con.contype WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 THEN $6 WHEN $7 THEN $8 WHEN $9 THEN $10 ELSE con.contype::text END AS type, pg_get_constrai` |
 | service_role | ~8.1k | ~8.7k | 1.07 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_name", "p_ok", "p_detail" FROM json_to_record(pgrst_payload.json_data) AS _("p_name" text, "p_ok" boole` |

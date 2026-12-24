@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "7edbf776e7e4a70bc7566161b814e384088afaf5",
+  "sha": "fc927b595c52f2fd59b5e34fe7e91a03c8b53b56",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-23 13:32 UTC",
-  "files_total": 1615,
+  "generated_at": "2026-12-24 03:56 UTC",
+  "files_total": 1619,
   "code_files": 1192,
   "code_lines": 169925,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
@@ -81449,10 +81449,22 @@
   }
  },
  "git": {
-  "sha": "7edbf776e7e4a70bc7566161b814e384088afaf5",
+  "sha": "fc927b595c52f2fd59b5e34fe7e91a03c8b53b56",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "fc927b5",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "chore: auditoria de design e plano de 150 etapas (#764)",
+    "files": [
+     "docs/auditoria-design/AUDITORIA.md",
+     "docs/auditoria-design/BRIEFING.md",
+     "docs/auditoria-design/PADRAO-ALVO.md",
+     "docs/auditoria-design/PLANO-150.md"
+    ]
+   },
    {
     "sha": "7edbf77",
     "date": "2026-12-23",
@@ -81971,28 +81983,12 @@
      "src/pages/CustomerQuotePage.tsx",
      "tests/api/contact-parity.test.ts"
     ]
-   },
-   {
-    "sha": "4b747c1",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "fix(rotas): 4 rotas públicas respondiam 404 por falta de rewrite (#722)",
-    "files": [
-     "api/site-page.ts",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "shared/pageMeta.ts",
-     "src/pages/DuelPage.tsx",
-     "src/pages/FeedPage.tsx",
-     "tests/api/site-page.test.ts",
-     "tests/api/vercelContract.test.ts",
-     "vercel.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    23
+    22
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",

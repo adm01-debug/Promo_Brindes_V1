@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7edbf776e7e4a70bc7566161b814e384088afaf5` (2026-12-23T13:07:37Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `fc927b595c52f2fd59b5e34fe7e91a03c8b53b56` (2026-12-24T02:36:56Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (893), Markdown (238), SQL (180), JavaScript (111), JSON (83), CSS (37), YAML (26), Python (8)
+- linguagens: TypeScript (893), Markdown (242), SQL (180), JavaScript (111), JSON (83), CSS (37), YAML (26), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: vercel-functions
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1803 |
+| arquivos_total | 1807 |
 | arquivos_codigo | 1010 |
 | linhas_codigo | 139449 |
 | rotas | 64 |
@@ -51,7 +51,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 572 |
 | workflows | 22 |
 | scripts | 60 |
-| docs_md | 238 |
+| docs_md | 242 |
 
 ## Onde ficam as coisas
 - telas: src/pages (37)
@@ -220,12 +220,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/INDICE_EXECUCAO_PLANOS_20261122.md (186)
-- scripts/check-performance-budget.mjs (62)
-- src/styles.css (51)
+- scripts/check-performance-budget.mjs (61)
+- src/styles.css (50)
 - docs/execucao/PLANO_Z_PROGRESSO.md (48)
-- e2e/smoke.spec.ts (44)
+- e2e/smoke.spec.ts (43)
 - src/pages/QuotePage.tsx (37)
-- tests/check-performance-budget.node.mjs (37)
+- tests/check-performance-budget.node.mjs (36)
 - package.json (31)
 - src/components/QuoteDrawer.tsx (30)
 - docs/DATABASE_DICTIONARY.md (29)
@@ -478,10 +478,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/SITE_SUPABASE_SETUP.md` — Supabase exclusivo do Site Promo Brindes (124 linhas)
 - `docs/UX_STRATEGY.md` — Estratégia de experiência — Site Promo Brindes (154 linhas)
 - `docs/prod-readiness.md` — Prod Readiness — Promo_Brindes_V1 (96 linhas)
-- subpastas de docs/: docs/audits (76), docs/plano-z (11), docs/agentes (9), docs/decisoes (7), docs/contexto (6), docs/pendencias (4), docs/homologacao (3), docs/conteudo (2), docs/inventario-afirmacoes (2), docs/voz (2), docs/aprovacoes-visuais (1), docs/arquivo (1), docs/atendimento (1), docs/ci (1), docs/execucao (1), docs/metricas (1)
+- subpastas de docs/: docs/audits (76), docs/plano-z (11), docs/agentes (9), docs/decisoes (7), docs/contexto (6), docs/auditoria-design (4), docs/pendencias (4), docs/homologacao (3), docs/conteudo (2), docs/inventario-afirmacoes (2), docs/voz (2), docs/aprovacoes-visuais (1), docs/arquivo (1), docs/atendimento (1), docs/ci (1), docs/execucao (1), docs/metricas (1)
 
 
 ## Últimos commits
+- 2026-12-23 `fc927b5` chore: auditoria de design e plano de 150 etapas (#764)
 - 2026-12-23 `7edbf77` fix: trava o relógio do teste de lembrete do WhatsApp (#765)
 - 2026-12-18 `32412a9` docs(atendimento): roteiro do vendedor para briefing com contexto (Z-223) (#756)
 - 2026-12-18 `85dd4c5` feat(conta): o kit guardado mostra a foto dos itens (Z-248) (#754)
@@ -496,7 +497,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-18 `ea84db8` test(e2e): aprovacao e conversa no celular (Z-230) e quantidade e verba no quiz (Z-087) (#749)
 - 2026-12-18 `4a62edd` feat(analytics): eventos de aprovacao e conversa com origem (Z-229) (#747)
 - 2026-12-18 `d959bae` test(e2e): axe na aprovacao, no contato e nas datas comemorativas (Z-231) (#748)
-- 2026-12-18 `dce032b` feat(marca): logo e cor da conta na aprovacao e no cartao baixado (Z-243) (#746)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
