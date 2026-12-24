@@ -8,6 +8,22 @@
   "vidaDoBrinde": {
     "umMes": "Copo de 350ml vira o copo do escritorio: agua e cafe o colocam na mao varias vezes por dia."
   },
+  "tamanhoNaMao": {
+    "foto": "content-media/03006-escala.png",
+    "origem": "promo"
+  },
+  "texturas": [
+    {
+      "foto": "content-media/03006-textura-laser.png",
+      "origem": "promo",
+      "alt": "Close da gravação a laser: traço fino e fosco sobre a superfície"
+    },
+    {
+      "foto": "content-media/03006-textura-silk.png",
+      "origem": "promo",
+      "alt": "Close da serigrafia: tinta vermelha uniforme e com brilho"
+    }
+  ],
   "tecnicas": [
     {
       "id": "laser",

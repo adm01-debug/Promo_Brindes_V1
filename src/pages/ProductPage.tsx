@@ -27,6 +27,8 @@ import { PairsWith } from '../components/product/PairsWith';
 import { LeadTime } from '../components/product/LeadTime';
 import { Techniques } from '../components/product/Techniques';
 import { RealLife } from '../components/product/RealLife';
+import { SizeInHand } from '../components/product/SizeInHand';
+import { TextureCloseups } from '../components/product/TextureCloseups';
 import { PriceBands } from '../components/product/PriceBands';
 import { techniqueCards } from '../lib/techniques';
 import { ShareProductButton } from '../components/product/ShareProductSheet';
@@ -341,6 +343,10 @@ export default function ProductPage() {
             />
           </section>
         )}
+
+        <SizeInHand content={content} medidas={product.dimensions} />
+
+        <TextureCloseups content={content} />
 
         <PriceBands sku={product.sku} />
 
