@@ -1,4 +1,4 @@
-import {ArrowRight, BookOpen, Check, ChevronDown, ChevronUp, Copy, MessageCircle, Minus, Plus, Share2, ShoppingBag, Trash2} from 'lucide-react';
+import { ArrowRight, BookOpen, Check, ChevronDown, ChevronUp, Copy, MessageCircle, Minus, Plus, Share2, ShoppingBag, Trash2 } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useQuoteCart } from '../context/quoteCart';
