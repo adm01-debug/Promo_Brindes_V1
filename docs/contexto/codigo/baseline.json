@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5a718e05201f04d59aac2852703245cabd2e687a",
+  "commit": "bfb7d0a0cf8e6a0a287a96f9437beb26c664824f",
   "branch": "main",
-  "data_commit": "2026-12-24T21:13:22Z",
+  "data_commit": "2026-12-24T22:13:57Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "bfb7d0a",
+    "data": "2026-12-24",
+    "assunto": "docs(aprovacoes): registra a aprovação visual da revelação em pontos (#780) (#781)"
+   },
    {
     "sha": "5a718e0",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "4a62edd",
     "data": "2026-12-18",
     "assunto": "feat(analytics): eventos de aprovacao e conversa com origem (Z-229) (#747)"
-   },
-   {
-    "sha": "d959bae",
-    "data": "2026-12-18",
-    "assunto": "test(e2e): axe na aprovacao, no contato e nas datas comemorativas (Z-231) (#748)"
    }
   ],
-  "arquivos_mudados_7d": 275,
+  "arquivos_mudados_7d": 280,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
@@ -243,7 +243,7 @@
    },
    {
     "arquivo": "docs/DATABASE_DICTIONARY.md",
-    "mudancas": 27
+    "mudancas": 26
    },
    {
     "arquivo": "src/pages/ProductPage.tsx",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 303
+    "commits": 304
    },
    {
     "autor": "Claude",
@@ -318,7 +318,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1816,
+  "arquivos_total": 1822,
   "arquivos_codigo": 1017,
   "linhas_codigo": 140680,
   "rotas": 64,

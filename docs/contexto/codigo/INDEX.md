@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5a718e05201f04d59aac2852703245cabd2e687a` (2026-12-24T21:13:22Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `bfb7d0a0cf8e6a0a287a96f9437beb26c664824f` (2026-12-24T22:13:57Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1816 |
+| arquivos_total | 1822 |
 | arquivos_codigo | 1017 |
 | linhas_codigo | 140680 |
 | rotas | 64 |
@@ -230,7 +230,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/components/QuoteDrawer.tsx (31)
 - docs/inventario-afirmacoes/afirmacoes.json (29)
 - docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (28)
-- docs/DATABASE_DICTIONARY.md (27)
+- docs/DATABASE_DICTIONARY.md (26)
 - src/pages/ProductPage.tsx (26)
 - docs/inventario-afirmacoes/INVENTARIO.md (25)
 - src/lib/analytics.ts (25)
@@ -482,6 +482,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-24 `bfb7d0a` docs(aprovacoes): registra a aprovação visual da revelação em pontos (#780) (#781)
 - 2026-12-24 `5a718e0` feat(produto): prévia "Ver com minha marca" se forma em pontos antes de aparecer (#780)
 - 2026-12-24 `a8f6ac0` feat(quiz): verba escolhida vira numero e conversa com o alcance (Z-155) (#777)
 - 2026-12-24 `085ae57` chore(perf): teto do CSS volta a ter folga (315 -> 320 KiB) (#779)
@@ -496,7 +497,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-23 `7edbf77` fix: trava o relógio do teste de lembrete do WhatsApp (#765)
 - 2026-12-18 `32412a9` docs(atendimento): roteiro do vendedor para briefing com contexto (Z-223) (#756)
 - 2026-12-18 `85dd4c5` feat(conta): o kit guardado mostra a foto dos itens (Z-248) (#754)
-- 2026-12-18 `8ff85bb` docs(planos): remove as linhas velhas duplicadas do feed (Z-055 a Z-065) (#755)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
