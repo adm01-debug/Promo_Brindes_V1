@@ -3087,26 +3087,35 @@ form.catalog-search > .search-suggestions { display: none; pointer-events: none;
 .real-life__item { border-radius: 16px; overflow: hidden; border: 1px solid var(--border); background: var(--surface); }
 .real-life__item img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .real-life__caption { display: flex; align-items: center; gap: 8px; margin: 0; padding: 12px 14px; font-size: 0.85rem; color: var(--muted); }
+<<<<<<< HEAD
 /* Z-146: foto de escala + medidas da ficha. A grade vira coluna unica no celular
    para a foto nao ficar menor que um polegar. */
-<<<<<<< HEAD
 .size-in-hand { display: grid; gap: 14px; margin: 28px 0; }
 .texture-closeups { display: grid; gap: 14px; margin: 28px 0; }
-=======
->>>>>>> 38ace36eb (feat(produto): liga as camadas Z-146 (tamanho na mão) e Z-147 (textura))
 .size-in-hand__grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 20px; align-items: start; }
 .size-in-hand__frame { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--border); background: var(--surface); }
 .size-in-hand__medidas { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .size-in-hand__medidas li { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); font-size: 0.9rem; color: var(--muted); }
-<<<<<<< HEAD
 @media (max-width: 45em) { .size-in-hand__grid { grid-template-columns: 1fr; } }
-=======
-@media (max-width: 720px) { .size-in-hand__grid { grid-template-columns: 1fr; } }
->>>>>>> 38ace36eb (feat(produto): liga as camadas Z-146 (tamanho na mão) e Z-147 (textura))
 /* Z-147: o zoom e o nativo (pinch-zoom); o frame nao captura o gesto. */
 .texture-closeups__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; list-style: none; margin: 0; padding: 0; }
 .texture-closeups__item { border-radius: 16px; overflow: hidden; border: 1px solid var(--border); background: var(--surface); }
 .texture-closeups__frame { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; touch-action: pinch-zoom; }
+=======
+/* Z-154: faixas de preco. A faixa menor fica em cinza (nunca em destaque) e a
+   faixa da quantidade atual ganha so a borda ? cor de oferta e proibida (C13). */
+.price-bands__lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; list-style: none; margin: 0 0 20px; padding: 0; }
+.price-bands__faixa { display: grid; gap: 4px; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); }
+.price-bands__faixa--atual { border-color: var(--text); }
+.price-bands__qtd { font-size: 0.85rem; letter-spacing: 0.02em; text-transform: uppercase; }
+.price-bands__valor { font-size: 1rem; color: inherit; }
+.price-bands__validade { font-size: 0.75rem; opacity: 0.8; }
+.price-bands__calculadora { display: grid; gap: 8px; max-width: 420px; }
+.price-bands__calculadora label { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; }
+.price-bands__calculadora input { padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 1rem; }
+.price-bands__resultado { margin: 0; font-size: 0.95rem; }
+.price-bands__aviso { margin: 14px 0 0; font-size: 0.8rem; color: var(--muted); }
+>>>>>>> fd666a8a2 (feat(produto): faixas de preco por volume (Z-154) sobre a view do BD Gold)
 
 .area-marker { max-width: 860px; }
 .area-marker h1 { margin: 6px 0 8px; }
