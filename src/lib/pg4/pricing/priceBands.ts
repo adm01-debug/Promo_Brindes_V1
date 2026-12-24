@@ -1,3 +1,4 @@
+// Portado de Promo_Gifts_V4/src/lib/pg4/pricing/priceBands.ts @ 4d1c7c6 em 2026-12-24; alterações: leitura da faixa de preço por volume direto de v_site_price_bands, com estimativa por quantidade e aviso de faixa.
 // Z-154: faixas de preço "a partir de" por volume (100 / 300 / 500 un.), lidas
 // da view `v_site_price_bands` do BD Gold (ZD-03 respondida em 02/12/2026).
 // A view devolve valor JÁ arredondado para a dezena — é faixa, não preço: o

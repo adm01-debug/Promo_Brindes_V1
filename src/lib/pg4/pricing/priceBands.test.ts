@@ -1,3 +1,4 @@
+// Portado de Promo_Gifts_V4/src/lib/pg4/pricing/priceBands.test.ts @ 4d1c7c6 em 2026-12-24; alterações: cobre estimativa por quantidade, faixa fora do cadastro e leitura da view.
 import { describe, expect, it, vi } from 'vitest';
 import {
   PRICE_BAND_NOTICE,
