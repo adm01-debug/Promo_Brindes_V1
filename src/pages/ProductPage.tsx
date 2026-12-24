@@ -27,6 +27,8 @@ import { PairsWith } from '../components/product/PairsWith';
 import { LeadTime } from '../components/product/LeadTime';
 import { Techniques } from '../components/product/Techniques';
 import { RealLife } from '../components/product/RealLife';
+import { SizeInHand } from '../components/product/SizeInHand';
+import { TextureCloseups } from '../components/product/TextureCloseups';
 import { techniqueCards } from '../lib/techniques';
 import { ShareProductButton } from '../components/product/ShareProductSheet';
 import { ProductLimits } from '../components/ProductLimits';
@@ -334,6 +336,10 @@ export default function ProductPage() {
             <ShortVideo video={videoUso} productId={product.id} productName={product.name} />
           </section>
         )}
+
+        <SizeInHand content={content} medidas={product.dimensions} />
+
+        <TextureCloseups content={content} />
 
         {content?.combinaCom?.length ? <PairsWith skus={content.combinaCom} /> : null}
 

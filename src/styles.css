@@ -3085,6 +3085,17 @@ form.catalog-search > .search-suggestions { display: none; pointer-events: none;
 .real-life__item { border-radius: 16px; overflow: hidden; border: 1px solid var(--border); background: var(--surface); }
 .real-life__item img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .real-life__caption { display: flex; align-items: center; gap: 8px; margin: 0; padding: 12px 14px; font-size: 0.85rem; color: var(--muted); }
+/* Z-146: foto de escala + medidas da ficha. A grade vira coluna unica no celular
+   para a foto nao ficar menor que um polegar. */
+.size-in-hand__grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.size-in-hand__frame { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--border); background: var(--surface); }
+.size-in-hand__medidas { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.size-in-hand__medidas li { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); font-size: 0.9rem; color: var(--muted); }
+@media (max-width: 720px) { .size-in-hand__grid { grid-template-columns: 1fr; } }
+/* Z-147: o zoom e o nativo (pinch-zoom); o frame nao captura o gesto. */
+.texture-closeups__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; list-style: none; margin: 0; padding: 0; }
+.texture-closeups__item { border-radius: 16px; overflow: hidden; border: 1px solid var(--border); background: var(--surface); }
+.texture-closeups__frame { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; touch-action: pinch-zoom; }
 
 .area-marker { max-width: 860px; }
 .area-marker h1 { margin: 6px 0 8px; }
