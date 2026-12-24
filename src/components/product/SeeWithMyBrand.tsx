@@ -1,5 +1,5 @@
 import { Image as ImageIcon, Loader2, X } from 'lucide-react';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useBrandKit } from '../../context/brandKit';
 import { useCustomerAuth } from '../../context/customerAuth';
@@ -9,6 +9,7 @@ import { trackFunnelEvent, type MockupSurface } from '../../lib/analytics';
 import { uploadMyBriefingAsset } from '../../lib/briefingAssets';
 import { saveMyMockup } from '../../lib/customerMockups';
 import { composeMockup, composeUnavailable, downloadMockup, fitBitmap, mockupFileName } from '../../lib/mockup/compose';
+import { startParticleReveal } from '../../lib/mockup/particleReveal';
 import { LOGO_STEP, directionFromKey, nudgeLogoArea, placementLabel, resizeLogoArea } from '../../lib/mockup/logoPlacement';
 import { techniqueGroup } from '../../lib/mockup/techniqueGroup';
 import type { LogoArea } from '../../lib/mockup/compose';
@@ -44,6 +45,9 @@ export function SeeWithMyBrand({ photoUrl, area, sku, productName, techniqueId, 
   const [salvo, setSalvo] = useState('');
   const [erroSalvar, setErroSalvar] = useState('');
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  // A prévia recém-criada se forma em pontos antes de aparecer; ajuste de posição não repete.
+  const [revelando, setRevelando] = useState(false);
+  const revealRef = useRef<HTMLCanvasElement | null>(null);
   // Z-258: posição ajustável por teclado; nasce na área da ficha do produto.
   const [posicao, setPosicao] = useState<LogoArea | null>(area);
   const [ajuste, setAjuste] = useState('');
@@ -59,7 +63,21 @@ export function SeeWithMyBrand({ photoUrl, area, sku, productName, techniqueId, 
     setErroSalvar('');
     setPosicao(area);
     setAjuste('');
+    setRevelando(false);
   }, [photoUrl, marcaAtiva, logoLocal, area]);
+
+  // Layout effect: o primeiro quadro tampa a imagem pronta antes de ela ser pintada.
+  useLayoutEffect(() => {
+    if (!revelando) return undefined;
+    const overlay = revealRef.current;
+    const composto = canvasRef.current;
+    const cancelar = overlay && composto ? startParticleReveal(overlay, composto, () => setRevelando(false)) : null;
+    if (!cancelar) {
+      setRevelando(false);
+      return undefined;
+    }
+    return cancelar;
+  }, [revelando]);
 
   const desenhar = useCallback(async (rect: LogoArea, anunciar: boolean) => {
     if (!photoUrl) return;
@@ -80,6 +98,7 @@ export function SeeWithMyBrand({ photoUrl, area, sku, productName, techniqueId, 
       const canvas = composeMockup({ photo: fotoFinal, logo, area: rect });
       canvasRef.current = canvas;
       setResultado(canvas.toDataURL('image/png'));
+      setRevelando(anunciar);
       setEstado('pronto');
       // Z-256: prévia composta de fato — o evento mede o uso real, dizendo de
       // onde veio a prévia (página do produto hoje). O ajuste de posição (Z-258)
@@ -151,14 +170,18 @@ export function SeeWithMyBrand({ photoUrl, area, sku, productName, techniqueId, 
         : <p className="see-brand__hint">Envie o logo na página de marca e ele fica só neste aparelho.</p>}
       {aberto && (
         <div className="see-brand__sheet" role="dialog" aria-modal="true" aria-label={`Prévia de ${productName} com a sua marca`}>
-          <button type="button" className="see-brand__close" onClick={() => setAberto(false)} aria-label="Fechar prévia"><X size={18} /></button>
+          <button type="button" className="see-brand__close" onClick={() => { setAberto(false); setRevelando(false); }} aria-label="Fechar prévia"><X size={18} /></button>
           <h3>Assim fica com a sua marca</h3>
           {estado === 'gerando' && <p className="see-brand__status" role="status"><Loader2 size={16} /> Montando a prévia…</p>}
           {estado === 'erro' && <p className="see-brand__status" role="alert">{mensagem}</p>}
           {resultado && photoUrl && (
             <div className="see-brand__compare">
               <figure><img src={photoUrl} alt={`${productName} sem marca`} loading="lazy" /><figcaption>Sem marca</figcaption></figure>
-              <figure><img src={resultado} alt={`${productName} com a sua marca`} /><figcaption>Com a sua marca</figcaption></figure>
+              <figure className="see-brand__result">
+                <img src={resultado} alt={`${productName} com a sua marca`} />
+                {revelando ? <canvas ref={revealRef} className="see-brand__reveal" aria-hidden="true" /> : null}
+                <figcaption>Com a sua marca</figcaption>
+              </figure>
             </div>
           )}
           {resultado && posicao && (
