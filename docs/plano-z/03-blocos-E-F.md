@@ -297,7 +297,7 @@ Toca: `content/produtos/<SKU>.json` (`giro360: url`), `src/components/product/Sp
 
 ### Z-168 · e2e da página de produto com camadas
 Toca: `e2e/product-layers.mobile.spec.ts` · Depende: Z-145..Z-152, Z-159, Z-160 · Gate: C
-- [ ] Produto curado mostra as camadas; produto não curado mostra página atual; sem JS, texto das camadas presente (Z-026)
+- [x] Produto curado mostra as camadas; produto não curado mostra página atual; sem JS, texto das camadas presente (Z-026)
 
 ### Z-169 · Métrica "o produto convence?" sem viés
 Toca: `docs/metricas/linha-de-base-2026-12.md`, `analytics.ts` · Depende: Z-145 · Gate: C
