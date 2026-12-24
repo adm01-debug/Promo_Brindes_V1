@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 256,
+ "total": 257,
  "por_camada": {
   "api": 72,
   "context": 4,
-  "lib": 177,
+  "lib": 178,
   "python": 3
  },
  "arquivos": [
@@ -2347,7 +2347,7 @@
     "context",
     "pages"
    ],
-   "coberto_por_testes": 9,
+   "coberto_por_testes": 10,
    "orfao": false
   },
   {
@@ -2486,7 +2486,7 @@
     "lib/mockup",
     "pages"
    ],
-   "coberto_por_testes": 25,
+   "coberto_por_testes": 26,
    "orfao": false
   },
   {
@@ -2861,7 +2861,7 @@
     "lib",
     "pages"
    ],
-   "coberto_por_testes": 4,
+   "coberto_por_testes": 5,
    "orfao": false
   },
   {
@@ -3957,7 +3957,7 @@
     "components/account",
     "components/product"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {
@@ -5290,7 +5290,7 @@
     "lib",
     "lib/mockup"
    ],
-   "coberto_por_testes": 4,
+   "coberto_por_testes": 5,
    "orfao": false
   },
   {
@@ -5320,6 +5320,39 @@
     "components/product"
    ],
    "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/mockup/particleReveal.ts",
+   "camada": "lib",
+   "exports": [
+    "REVEAL_MIN_POINTS",
+    "REVEAL_SAMPLE_SIDE",
+    "REVEAL_SECONDS",
+    "RevealLayout",
+    "RevealPoint",
+    "drawRevealFrame",
+    "prefersReducedMotion",
+    "revealLayout",
+    "revealPhotoColor",
+    "sampleRevealPoints",
+    "startParticleReveal"
+   ],
+   "export_default": null,
+   "linhas": 276,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/product"
+   ],
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {

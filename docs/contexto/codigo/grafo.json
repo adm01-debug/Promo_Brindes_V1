@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 498,
- "arestas": 1509,
+ "nos": 499,
+ "arestas": 1510,
  "hubs": [
   {
    "arquivo": "src/types.ts",
@@ -10,7 +10,7 @@
   },
   {
    "arquivo": "src/lib/analytics.ts",
-   "importado_por": 88
+   "importado_por": 89
   },
   {
    "arquivo": "src/lib/storageKeys.ts",
@@ -26,7 +26,7 @@
   },
   {
    "arquivo": "src/context/customerAuth.ts",
-   "importado_por": 34
+   "importado_por": 35
   },
   {
    "arquivo": "src/context/quoteCart.ts",
@@ -141,6 +141,10 @@
    "importado_por": 12
   },
   {
+   "arquivo": "src/lib/briefingAssets.ts",
+   "importado_por": 12
+  },
+  {
    "arquivo": "src/lib/overlayDismiss.ts",
    "importado_por": 12
   },
@@ -154,10 +158,6 @@
   },
   {
    "arquivo": "shared/campaignToken.ts",
-   "importado_por": 11
-  },
-  {
-   "arquivo": "src/lib/briefingAssets.ts",
    "importado_por": 11
   },
   {

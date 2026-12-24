@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a8f6ac0464` · branch `main` · 2026-12-24 20:48 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5a718e0520` · branch `main` · 2026-12-24 21:30 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1436,6 +1436,10 @@ _nenhum item encontrado_
   ```
   Math.round(value * 10) / 10;
   ```
+- **backgroundColor(data: Uint8ClampedArray, width: number, height: number)** — `src/lib/mockup/particleReveal.ts`
+  ```
+  if (width < 1 || height < 1 || data.length < width * height * 4) return null; const cantos = [0, width - 1, (height - 1) * width, (height - 1) * width + width - 1]; let r = 0; let g = 0; let b = 0; for (const canto of cantos) { const p = canto * 4; if ((data[p + 3] ?? 0) < 240) return null; r += data[p] ?? 0; g += data[p + 1] ?? 0; b += data[p + 2] ?? 0; } r /= 4; g /= 4; b /= 4; for (const canto of cantos) { const p = canto * 4; const dr = (data[p] ?? 0) - r; const dg = (data[p + 1] ?? 0) - g; …
+  ```
 - **validStatus(value: string | null)** — `src/pages/BackofficePage.tsx`
   ```
   return value && (SITE_QUOTE_STATUSES as readonly string[]).includes(value) ? (value as SiteQuoteStatus) : null;
@@ -1516,6 +1520,9 @@ _nenhum item encontrado_
 | `* `docs/plano-z/00-index.md` (78% guardam o brinde util; 85% lembram do` | `src/lib/usageIndex.ts` |
 | `* regras: seta move 1% do lado maior da foto, Shift+seta move 5%, o logo nunca` | `src/lib/mockup/logoPlacement.ts` |
 | `/** Arredonda para 0,1% e garante que o retângulo caiba na foto. */` | `src/lib/mockup/logoPlacement.ts` |
+| `alpha: ehBorda ? 0.9 : 0.22 + random() * 0.4,` | `src/lib/mockup/particleReveal.ts` |
+| `const raio = alcance * (0.3 + random() * 0.42);` | `src/lib/mockup/particleReveal.ts` |
+| `size: ehBorda ? 1.3 : 0.85 + random() * 0.45,` | `src/lib/mockup/particleReveal.ts` |
 | `// idea_catalog_opened e a conversao passaria de 100% durante a queda.` | `src/pages/IdeaLandingPage.tsx` |
 
 ## H. Parâmetros de negócio (constantes, prazos, limites)
@@ -1822,9 +1829,9 @@ _nenhum item encontrado_
 | `PHOTO_FETCH_MAX_SIDE` | `1200` | `src/lib/mockup/compose.ts` |
 | `LOGO_STEP` | `1` | `src/lib/mockup/logoPlacement.ts` |
 | `LOGO_STEP_LARGE` | `5` | `src/lib/mockup/logoPlacement.ts` |
-| `MAX_ITEM_PAGES` | `52` | `src/lib/pg4/magazine/pagination.ts` |
-| `PAGE_SIZE` | `25` | `src/pages/BackofficePage.tsx` |
-| … +6 linhas — lista completa em `context.json` | | |
+| `REVEAL_SECONDS` | `2.6` | `src/lib/mockup/particleReveal.ts` |
+| `REVEAL_SAMPLE_SIDE` | `280` | `src/lib/mockup/particleReveal.ts` |
+| … +13 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -2247,7 +2254,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (5632 testes em 558 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5667 testes em 561 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2296,6 +2303,7 @@ _nenhum item encontrado_
 | `site-supabase/supabase/tests/database/customer_selections.test.sql` | 26 | seleções privadas por titular existem · RLS é forçada na tabela · cliente não acessa o schema privado · cliente não consulta tabela diretamente … |
 | `src/lib/commercialBackofficeContract.test.ts` | 26 | contrato do back-office comercial · lê a fila paginada com totais e itens · trata payload que não é objeto como indisponibilidade, não como fila vazia · rejeita item de fila que não é objeto … |
 | `src/lib/useOccasionFavorites.test.tsx` | 26 | useOccasionFavorites · preserva uma adição confirmada quando uma leitura iniciada antes dela retorna vazia · preserva uma remoção enquanto uma leitura antiga ainda contém o favorito · não deixa uma leitura antiga apagar a escrita anterior quando a intenção seguinte falha … |
+| `src/lib/mockup/particleReveal.test.ts` | 26 | sampleRevealPoints · em foto de fundo branco, os pontos caem só sobre o produto · em PNG transparente, usa o alfa para separar o produto · o contorno do logo vira ponto forte, não some dentro do produto … |
 | `site-supabase/supabase/tests/database/account_moments.test.sql` | 25 | list_my_moments existe · save_my_moment existe · delete_my_moment existe · validador do titulo existe … |
 | `tests/api/shared-selections.test.ts` | 25 | links persistentes de seleção · cria link opaco, sem dados de produto ou contato no banco público · preserva a composição do kit e rejeita aritmética adulterada · preserva alternativas no envio e na leitura, sem incluir campos privados … |
 | `site-supabase/supabase/tests/database/customer_message_events.test.sql` | 24 | check de event_type aceita message · operador responde o ajuste · a resposta produziu exatamente um evento de mensagem · o titulo da mensagem e fixo, sem copiar o texto do cliente … |
@@ -2518,6 +2526,7 @@ _nenhum item encontrado_
 | `src/components/kit/KitPrompt.test.tsx` | 6 | KitPrompt (Z-179) · mantém o botão desabilitado até a frase ter corpo · aplica a sugestão do modelo e avisa que é só uma sugestão · conta a tentativa em kit_ai_request com quantas categorias vieram (Z-181) … |
 | `src/components/magazine/MagazineSheet.test.tsx` | 6 | MagazineSheet — capa e aprovação (Z-190) · anuncia o destinatário na capa quando a edição informa · não mostra o aviso de exclusividade quando não há destinatário · resume o que a pessoa aprova: itens, peças, prazo e contato … |
 | `src/components/product/DownloadPackLink.test.tsx` | 6 | DownloadPackLink · busca o produto so no clique e monta o pack com a cor da selecao · usa o slug quando o item salvo nao tem id do catalogo · produto fora do catalogo vira tentativa de novo, sem baixar arquivo … |
+| `src/components/product/SeeWithMyBrand.reveal.test.tsx` | 6 | SeeWithMyBrand — revelação em pontos · a prévia recém-criada toca a revelação por cima da imagem e some ao terminar · quando não dá para animar (movimento reduzido, CORS), a imagem aparece direto · ajustar a posição interrompe a revelação e não toca outra … |
 | `src/lib/campaignBrief.test.ts` | 6 | contexto de campanha · transforma uma data comemorativa em URL de catálogo sem perder o contexto · recusa dados de ocasião manipulados antes de gravá-los na seleção · contexto de publico e intencao da data especial (CA 030) … |
 | `src/lib/catalogFilters.test.ts` | 6 | estado do superfiltro público · apresenta o perfil de novidades como Novidades (D2: sem claim de curadoria/tendência) · aceita apenas IDs conhecidos e remove repetições da URL · traduz IDs amigáveis para as grafias existentes no catálogo … |
 | `src/lib/commercialBackoffice.contacts.test.ts` | 6 | RPCs de contato do back-office · lista contatos com filtro, busca aparada e paginação · omite filtro e busca vazios e usa a página padrão · propaga o erro do banco sem traduzir … |
@@ -2549,9 +2558,7 @@ _nenhum item encontrado_
 | `tests/render-workflow-docs.node.mjs` | 6 | extrai o bloco # docs: com as quatro chaves · linha mais indentada continua o valor da chave anterior · workflow sem bloco devolve null · extrai itens de # nao-e-bug: e junta a continuação indentada … |
 | `tests/api/catalog-validation.test.ts` | 6 | reconcileQuoteItems · reconcilia a cor legada pelo nome publicado, sem inventar ID de variante · ignora variant_id vazado no swatch: o contrato público proíbe a coluna · não aceita uma cor legada que não está mais publicada … |
 | `tests/api/privacy-notice-version.test.ts` | 6 | versão do aviso de privacidade (E-170) · aceita a versão compartilhada e a devolve no payload normalizado · recusa qualquer outra versão · janela de transição da versão anterior (D8) … |
-| `tests/api/product-content-metadata.test.ts` | 6 | productMetadata lê a camada de conteúdo por SKU (Z-138/Z-141) · sem indice de conteudo, usa o titulo/descricao do catalogo (comportamento atual) · com SEO proprio no indice, usa o titulo e a descricao do conteudo · SEO do conteudo chega ao JSON-LD Product, que segue sem preco (Z-165) … |
-| `tests/api/product-content.test.ts` | 6 | readProductContent (Z-138) · retorna null quando o indice nao existe · retorna null quando o SKU nao esta no indice · retorna o conteudo do SKU quando presente … |
-| … +258 linhas — lista completa em `context.json` | | |
+| … +261 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -2875,4 +2882,4 @@ _nenhum item encontrado_
 | porque inventar promessa de prazo ou de acabamento seria pior que omitir. | `src/lib/techniques.ts` |
 | cartoes recorrentes — a pagina \`/tendencias\` nao guarda regra propria. | `src/lib/trends.ts` |
 | * A regra nao inventa numero: quando o conteudo do SKU traz `indiceDeUso` | `src/lib/usageIndex.ts` |
-| … +65 linhas — lista completa em `context.json` | |
+| … +66 linhas — lista completa em `context.json` | |

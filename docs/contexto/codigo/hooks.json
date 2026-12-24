@@ -140,7 +140,7 @@
     "src/pages/QuoteSentPage.tsx",
     "src/pages/SetPasswordPage.tsx"
    ],
-   "coberto_por_testes": 9
+   "coberto_por_testes": 10
   },
   {
    "arquivo": "src/context/quoteCart.ts",

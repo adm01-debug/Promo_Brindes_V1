@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a8f6ac0464319b3897e54b5639f5b02bcb545cb5` (2026-12-24T19:25:08Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5a718e05201f04d59aac2852703245cabd2e687a` (2026-12-24T21:13:22Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (896), Markdown (242), SQL (180), JavaScript (111), JSON (83), CSS (37), YAML (26), Python (8)
+- linguagens: TypeScript (900), Markdown (242), SQL (180), JavaScript (111), JSON (83), CSS (37), YAML (26), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: vercel-functions
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1812 |
-| arquivos_codigo | 1013 |
-| linhas_codigo | 139780 |
+| arquivos_total | 1816 |
+| arquivos_codigo | 1017 |
+| linhas_codigo | 140680 |
 | rotas | 64 |
 | rotas_http_backend | 27 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 34 |
 | migrations | 113 |
 | cron_jobs | 0 |
-| testes | 574 |
+| testes | 577 |
 | workflows | 22 |
 | scripts | 60 |
 | docs_md | 242 |
@@ -57,8 +57,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - telas: src/pages (37)
 - componentes: src/components (89), src/pages (37), src/context (3)
 - hooks: src/lib (14), src/components (3), src/context (3)
-- servicos_logica: src/lib (177), api/_lib (45), src/context (4)
-- testes: co-localizado (*.test) (279), tests/ (174), e2e/ (53)
+- servicos_logica: src/lib (178), api/_lib (45), src/context (4)
+- testes: co-localizado (*.test) (281), tests/ (174), e2e/ (54)
 - edge_functions: n/d
 - migrations: site-supabase/supabase/migrations
 - scripts: scripts/maintenance (4), scripts/inventario (3), scripts/regras_negocio (3)
@@ -219,9 +219,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (189)
-- scripts/check-performance-budget.mjs (59)
-- src/styles.css (50)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (190)
+- scripts/check-performance-budget.mjs (60)
+- src/styles.css (51)
 - docs/execucao/PLANO_Z_PROGRESSO.md (48)
 - e2e/smoke.spec.ts (43)
 - src/pages/QuotePage.tsx (37)
@@ -482,6 +482,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-24 `5a718e0` feat(produto): prévia "Ver com minha marca" se forma em pontos antes de aparecer (#780)
 - 2026-12-24 `a8f6ac0` feat(quiz): verba escolhida vira numero e conversa com o alcance (Z-155) (#777)
 - 2026-12-24 `085ae57` chore(perf): teto do CSS volta a ter folga (315 -> 320 KiB) (#779)
 - 2026-12-24 `10c9a8f` feat(produto): video de uso avisa qual cor aparece (Z-145) + plano com as Z ja entregues (#778)
@@ -496,7 +497,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-18 `32412a9` docs(atendimento): roteiro do vendedor para briefing com contexto (Z-223) (#756)
 - 2026-12-18 `85dd4c5` feat(conta): o kit guardado mostra a foto dos itens (Z-248) (#754)
 - 2026-12-18 `8ff85bb` docs(planos): remove as linhas velhas duplicadas do feed (Z-055 a Z-065) (#755)
-- 2026-12-18 `8314090` test(banco): trava os grants das RPCs de kit, mockup e momento (issue #726) (#753)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "a8f6ac0464319b3897e54b5639f5b02bcb545cb5",
+  "sha": "5a718e05201f04d59aac2852703245cabd2e687a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-24 20:48 UTC",
-  "files_total": 1625,
-  "code_files": 1195,
-  "code_lines": 170256,
+  "generated_at": "2026-12-24 21:30 UTC",
+  "files_total": 1629,
+  "code_files": 1199,
+  "code_lines": 171156,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "6b391b74d625ecfe",
+ "facts_hash": "fad3b85bf7b54e42",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -372,8 +372,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 622,
-   ".tsx": 274,
+   ".ts": 625,
+   ".tsx": 275,
    ".sql": 180,
    ".mjs": 110,
    ".py": 8,
@@ -11550,7 +11550,7 @@
      "save_my_brand_kit",
      "save_my_mockup"
     ],
-    "deps_count": 96
+    "deps_count": 97
    },
    {
     "path": "",
@@ -11571,7 +11571,7 @@
      "save_my_brand_kit",
      "save_my_mockup"
     ],
-    "deps_count": 96
+    "deps_count": 97
    },
    {
     "path": "",
@@ -11592,7 +11592,7 @@
      "save_my_brand_kit",
      "save_my_mockup"
     ],
-    "deps_count": 96
+    "deps_count": 97
    },
    {
     "path": "",
@@ -12128,7 +12128,7 @@
      "save_my_brand_kit",
      "save_my_mockup"
     ],
-    "deps_count": 90
+    "deps_count": 91
    },
    {
     "path": "/quiz",
@@ -12612,7 +12612,7 @@
     "file": ".github/workflows/stale-branches.yml"
    }
   ],
-  "components_count": 187,
+  "components_count": 188,
   "hooks": [
    {
     "name": "useFeedPosition",
@@ -13162,8 +13162,8 @@
   },
   {
    "module": "e2e",
-   "files": 53,
-   "lines": 8033,
+   "files": 54,
+   "lines": 8144,
    "tables": [],
    "exports": [
     "analytics.ts: CapturedAnalyticsEvent, captureAnalytics, readAnalytics, containsInOrder, expectFunnelSequence",
@@ -13212,6 +13212,7 @@
     "e2e/kit.mobile.spec.ts",
     "e2e/magazine.mobile.spec.ts",
     "e2e/magazine.print.spec.ts",
+    "e2e/mockup-reveal.spec.ts",
     "e2e/navigation.spec.ts",
     "e2e/performance-css.spec.ts",
     "e2e/performance-document.spec.ts",
@@ -13241,7 +13242,7 @@
   {
    "module": "scripts",
    "files": 66,
-   "lines": 27166,
+   "lines": 27175,
    "tables": [
     "a",
     "contacts",
@@ -13651,8 +13652,8 @@
   },
   {
    "module": "src/components",
-   "files": 169,
-   "lines": 17912,
+   "files": 170,
+   "lines": 18132,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -13851,8 +13852,8 @@
   },
   {
    "module": "src/lib",
-   "files": 328,
-   "lines": 29987,
+   "files": 330,
+   "lines": 30547,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, OverlayCloseVia, LoadSurface, LoadFailureReason",
@@ -19115,6 +19116,10 @@
     "text": "* Tamanho máximo do lado maior do resultado, em px. */"
    },
    {
+    "file": "src/lib/mockup/particleReveal.ts",
+    "text": "* Lado máximo da cópia reduzida usada para achar o contorno. */"
+   },
+   {
     "file": "src/lib/pg4/magazine/types.ts",
     "text": "* Prazo pretendido da campanha, em ISO (`AAAA-MM-DD`); vai para a pagina de aprovacao. */"
    },
@@ -22188,6 +22193,41 @@
     "value": "5"
    },
    {
+    "file": "src/lib/mockup/particleReveal.ts",
+    "name": "REVEAL_SECONDS",
+    "value": "2.6"
+   },
+   {
+    "file": "src/lib/mockup/particleReveal.ts",
+    "name": "REVEAL_SAMPLE_SIDE",
+    "value": "280"
+   },
+   {
+    "file": "src/lib/mockup/particleReveal.ts",
+    "name": "REVEAL_MIN_POINTS",
+    "value": "200"
+   },
+   {
+    "file": "src/lib/mockup/particleReveal.ts",
+    "name": "INNER_POINTS",
+    "value": "4200"
+   },
+   {
+    "file": "src/lib/mockup/particleReveal.ts",
+    "name": "EDGE_POINTS",
+    "value": "2600"
+   },
+   {
+    "file": "src/lib/mockup/particleReveal.ts",
+    "name": "BACKGROUND_DISTANCE",
+    "value": "42"
+   },
+   {
+    "file": "src/lib/mockup/particleReveal.ts",
+    "name": "EDGE_CONTRAST",
+    "value": "30"
+   },
+   {
     "file": "src/lib/pg4/magazine/pagination.ts",
     "name": "MAX_ITEM_PAGES",
     "value": "52"
@@ -24009,6 +24049,12 @@
     "body": "Math.round(value * 10) / 10;"
    },
    {
+    "file": "src/lib/mockup/particleReveal.ts",
+    "name": "backgroundColor",
+    "params": "data: Uint8ClampedArray, width: number, height: number",
+    "body": "if (width < 1 || height < 1 || data.length < width * height * 4) return null; const cantos = [0, width - 1, (height - 1) * width, (height - 1) * width + width - 1]; let r = 0; let g = 0; let b = 0; for (const canto of cantos) { const p = canto * 4; if ((data[p + 3] ?? 0) < 240) return null; r += data[p] ?? 0; g += data[p + 1] ?? 0; b += data[p + 2] ?? 0; } r /= 4; g /= 4; b /= 4; for (const canto of cantos) { const p = canto * 4; const dr = (data[p] ?? 0) - r; const dg = (data[p + 1] ?? 0) - g; …"
+   },
+   {
     "file": "src/pages/BackofficePage.tsx",
     "name": "validStatus",
     "params": "value: string | null",
@@ -24565,6 +24611,18 @@
     "line": "/** Arredonda para 0,1% e garante que o retângulo caiba na foto. */"
    },
    {
+    "file": "src/lib/mockup/particleReveal.ts",
+    "line": "alpha: ehBorda ? 0.9 : 0.22 + random() * 0.4,"
+   },
+   {
+    "file": "src/lib/mockup/particleReveal.ts",
+    "line": "const raio = alcance * (0.3 + random() * 0.42);"
+   },
+   {
+    "file": "src/lib/mockup/particleReveal.ts",
+    "line": "size: ehBorda ? 1.3 : 0.85 + random() * 0.45,"
+   },
+   {
     "file": "src/pages/IdeaLandingPage.tsx",
     "line": "// idea_catalog_opened e a conversao passaria de 100% durante a queda."
    }
@@ -24997,6 +25055,18 @@
    {
     "file": "e2e/magazine.print.spec.ts",
     "name": "a versão de impressão monta folhas A4 e chama a impressão uma vez (Z-199)"
+   },
+   {
+    "file": "e2e/mockup-reveal.spec.ts",
+    "name": "a prévia nova se forma em pontos e depois mostra a imagem pronta"
+   },
+   {
+    "file": "e2e/mockup-reveal.spec.ts",
+    "name": "ajustar o logo interrompe os pontos e não repete a animação"
+   },
+   {
+    "file": "e2e/mockup-reveal.spec.ts",
+    "name": "com "
    },
    {
     "file": "e2e/navigation.spec.ts",
@@ -33987,6 +34057,30 @@
     "name": "foto sem autorizacao registrada fica de fora"
    },
    {
+    "file": "src/components/product/SeeWithMyBrand.reveal.test.tsx",
+    "name": "SeeWithMyBrand — revelação em pontos"
+   },
+   {
+    "file": "src/components/product/SeeWithMyBrand.reveal.test.tsx",
+    "name": "a prévia recém-criada toca a revelação por cima da imagem e some ao terminar"
+   },
+   {
+    "file": "src/components/product/SeeWithMyBrand.reveal.test.tsx",
+    "name": "quando não dá para animar (movimento reduzido, CORS), a imagem aparece direto"
+   },
+   {
+    "file": "src/components/product/SeeWithMyBrand.reveal.test.tsx",
+    "name": "ajustar a posição interrompe a revelação e não toca outra"
+   },
+   {
+    "file": "src/components/product/SeeWithMyBrand.reveal.test.tsx",
+    "name": "fechar a janela no meio cancela; reabrir mostra a prévia pronta, sem repetir"
+   },
+   {
+    "file": "src/components/product/SeeWithMyBrand.reveal.test.tsx",
+    "name": "salvar durante a revelação envia a imagem composta, não o quadro animado"
+   },
+   {
     "file": "src/components/product/SeeWithMyBrand.save.test.tsx",
     "name": "SeeWithMyBrand — salvar na conta (Z-247)"
    },
@@ -39145,6 +39239,110 @@
    {
     "file": "src/lib/mockup/logoPlacement.test.ts",
     "name": "descreve a posição para o leitor de tela"
+   },
+   {
+    "file": "src/lib/mockup/particleReveal.test.ts",
+    "name": "sampleRevealPoints"
+   },
+   {
+    "file": "src/lib/mockup/particleReveal.test.ts",
+    "name": "em foto de fundo branco, os pontos caem só sobre o produto"
+   },
+   {
+    "file": "src/lib/mockup/particleReveal.test.ts",
+    "name": "em PNG transparente, usa o alfa para separar o produto"
+   },
+   {
+    "file": "src/lib/mockup/particleReveal.test.ts",
+    "name": "o contorno do logo vira ponto forte, não some dentro do produto"
+   },
+   {
+    "file": "src/lib/mockup/particleReveal.test.ts",
+    "name": "foto de cena (cantos diferentes entre si) não perde o produto: tudo conta"
+   },
+   {
+    "file": "src/lib/mockup/particleReveal.test.ts",
+    "name": "produto da cor do fundo não rende pontos (quem chama desiste de animar)"
+   },
+   {
+    "file": "src/lib/mockup/particleReveal.test.ts",
+    "name": "recusa imagem pequena demais ou buffer incompleto"
+   },
+   {
+    "file": "src/lib/mockup/particleReveal.test.ts",
+    "name": "monta de baixo para cima: quem está embaixo começa antes"
+   },
+   {
+    "file": "src/lib/mockup/particleReveal.test.ts",
+    "name": "revealPhotoColor"
+   },
+   {
+    "file": "src/lib/mockup/particleReveal.test.ts",
+    "name": "devolve o fundo liso da foto"
+   },
+   {
+    "file": "src/lib/mockup/particleReveal.test.ts",
+    "name": "não inventa fundo em PNG transparente, foto de cena ou buffer incompleto"
+   },
+   {
+    "file": "src/lib/mockup/particleReveal.test.ts",
+    "name": "revealLayout"
+   },
+   {
+    "file": "src/lib/mockup/particleReveal.test.ts",
+    "name": "encaixa foto deitada como object-fit: contain"
+   },
+   {
+    "file": "src/lib/mockup/particleReveal.test.ts",
+    "name": "encaixa foto em pé centralizada na horizontal"
+   },
+   {
+    "file": "src/lib/mockup/particleReveal.test.ts",
+    "name": "drawRevealFrame"
+   },
+   {
+    "file": "src/lib/mockup/particleReveal.test.ts",
+    "name": "no começo tampa a imagem pronta e ainda não mostra pontos"
+   },
+   {
+    "file": "src/lib/mockup/particleReveal.test.ts",
+    "name": "foto de fundo liso: a tampa usa a cor da foto só onde a foto está"
+   },
+   {
+    "file": "src/lib/mockup/particleReveal.test.ts",
+    "name": "com os pontos no lugar, cada um cai no destino dentro do quadro"
+   },
+   {
+    "file": "src/lib/mockup/particleReveal.test.ts",
+    "name": "no fim não sobra nada por cima da imagem pronta"
+   },
+   {
+    "file": "src/lib/mockup/particleReveal.test.ts",
+    "name": "startParticleReveal"
+   },
+   {
+    "file": "src/lib/mockup/particleReveal.test.ts",
+    "name": "sem matchMedia ou com movimento reduzido, não anima"
+   },
+   {
+    "file": "src/lib/mockup/particleReveal.test.ts",
+    "name": "toca até o fim e avisa uma vez"
+   },
+   {
+    "file": "src/lib/mockup/particleReveal.test.ts",
+    "name": "cancelar para na hora: não desenha mais nem avisa"
+   },
+   {
+    "file": "src/lib/mockup/particleReveal.test.ts",
+    "name": "foto sem figura reconhecível não anima"
+   },
+   {
+    "file": "src/lib/mockup/particleReveal.test.ts",
+    "name": "canvas bloqueado (CORS) não derruba a prévia: só não anima"
+   },
+   {
+    "file": "src/lib/mockup/particleReveal.test.ts",
+    "name": "composto vazio ou navegador sem canvas 2D não anima"
    },
    {
     "file": "src/pages/ApprovalPage.test.tsx",
@@ -58985,6 +59183,24 @@
     "magazine_print"
    ]
   },
+  "e2e/mockup-reveal.spec.ts": {
+   "path": "e2e/mockup-reveal.spec.ts",
+   "lines": 111,
+   "is_test": true,
+   "temporal": [
+    "await expect(abrir).toBeVisible({ timeout: 15000 });",
+    "await expect(ajuste).toBeVisible({ timeout: 15000 });",
+    "await expect(page.getByRole('group', { name: 'Ajustar a posição do logo' })).toBeVisible({ timeout: 15000 });",
+    "await expect(pontos).toHaveCount(0, { timeout: 10000 });",
+    "await expect(pontos).toHaveCount(0, { timeout: 2000 });",
+    "await expect(pontos).toHaveCount(1, { timeout: 15000 });"
+   ],
+   "tests": [
+    "a prévia nova se forma em pontos e depois mostra a imagem pronta",
+    "ajustar o logo interrompe os pontos e não repete a animação",
+    "com "
+   ]
+  },
   "e2e/navigation.spec.ts": {
    "path": "e2e/navigation.spec.ts",
    "lines": 49,
@@ -59628,7 +59844,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "path": "scripts/check-performance-budget.mjs",
-   "lines": 925,
+   "lines": 934,
    "env": [
     "PERFORMANCE_BUDGET_PROFILE"
    ],
@@ -68526,6 +68742,19 @@
    ],
    "doc": "Z-161/D15: fotos de quem ja usa o brinde. ZD-11 (02/12) vale aqui: nenhum cliente nomeado enquanto a autorizacao nao chegar, entao a legenda e a descricao anonima da ficha. Sem foto autorizada, a secao nao aparece."
   },
+  "src/components/product/SeeWithMyBrand.reveal.test.tsx": {
+   "path": "src/components/product/SeeWithMyBrand.reveal.test.tsx",
+   "lines": 197,
+   "is_test": true,
+   "tests": [
+    "SeeWithMyBrand — revelação em pontos",
+    "a prévia recém-criada toca a revelação por cima da imagem e some ao terminar",
+    "quando não dá para animar (movimento reduzido, CORS), a imagem aparece direto",
+    "ajustar a posição interrompe a revelação e não toca outra",
+    "fechar a janela no meio cancela; reabrir mostra a prévia pronta, sem repetir",
+    "salvar durante a revelação envia a imagem composta, não o quadro animado"
+   ]
+  },
   "src/components/product/SeeWithMyBrand.save.test.tsx": {
    "path": "src/components/product/SeeWithMyBrand.save.test.tsx",
    "lines": 171,
@@ -68540,7 +68769,7 @@
   },
   "src/components/product/SeeWithMyBrand.tsx": {
    "path": "src/components/product/SeeWithMyBrand.tsx",
-   "lines": 222,
+   "lines": 245,
    "exports": [
     "function SeeWithMyBrand"
    ],
@@ -75907,6 +76136,105 @@
     "/** Arredonda para 0,1% e garante que o retângulo caiba na foto. */"
    ]
   },
+  "src/lib/mockup/particleReveal.test.ts": {
+   "path": "src/lib/mockup/particleReveal.test.ts",
+   "lines": 284,
+   "is_test": true,
+   "errors": [
+    "canvas tainted"
+   ],
+   "tests": [
+    "sampleRevealPoints",
+    "em foto de fundo branco, os pontos caem só sobre o produto",
+    "em PNG transparente, usa o alfa para separar o produto",
+    "o contorno do logo vira ponto forte, não some dentro do produto",
+    "foto de cena (cantos diferentes entre si) não perde o produto: tudo conta",
+    "produto da cor do fundo não rende pontos (quem chama desiste de animar)",
+    "recusa imagem pequena demais ou buffer incompleto",
+    "monta de baixo para cima: quem está embaixo começa antes",
+    "revealPhotoColor",
+    "devolve o fundo liso da foto",
+    "não inventa fundo em PNG transparente, foto de cena ou buffer incompleto",
+    "revealLayout",
+    "encaixa foto deitada como object-fit: contain",
+    "encaixa foto em pé centralizada na horizontal",
+    "drawRevealFrame",
+    "no começo tampa a imagem pronta e ainda não mostra pontos",
+    "foto de fundo liso: a tampa usa a cor da foto só onde a foto está",
+    "com os pontos no lugar, cada um cai no destino dentro do quadro",
+    "no fim não sobra nada por cima da imagem pronta",
+    "startParticleReveal",
+    "sem matchMedia ou com movimento reduzido, não anima",
+    "toca até o fim e avisa uma vez",
+    "cancelar para na hora: não desenha mais nem avisa",
+    "foto sem figura reconhecível não anima",
+    "canvas bloqueado (CORS) não derruba a prévia: só não anima",
+    "composto vazio ou navegador sem canvas 2D não anima"
+   ]
+  },
+  "src/lib/mockup/particleReveal.ts": {
+   "path": "src/lib/mockup/particleReveal.ts",
+   "lines": 276,
+   "exports": [
+    "const REVEAL_SECONDS",
+    "const REVEAL_SAMPLE_SIDE",
+    "const REVEAL_MIN_POINTS",
+    "interface RevealPoint",
+    "interface RevealLayout",
+    "function revealPhotoColor",
+    "function sampleRevealPoints",
+    "function revealLayout",
+    "function drawRevealFrame",
+    "function prefersReducedMotion",
+    "function startParticleReveal"
+   ],
+   "params": [
+    {
+     "name": "REVEAL_SECONDS",
+     "value": "2.6"
+    },
+    {
+     "name": "REVEAL_SAMPLE_SIDE",
+     "value": "280"
+    },
+    {
+     "name": "REVEAL_MIN_POINTS",
+     "value": "200"
+    },
+    {
+     "name": "INNER_POINTS",
+     "value": "4200"
+    },
+    {
+     "name": "EDGE_POINTS",
+     "value": "2600"
+    },
+    {
+     "name": "BACKGROUND_DISTANCE",
+     "value": "42"
+    },
+    {
+     "name": "EDGE_CONTRAST",
+     "value": "30"
+    }
+   ],
+   "rule_comments": [
+    "* Lado máximo da cópia reduzida usada para achar o contorno. */"
+   ],
+   "doc": "Revelação em pontos da prévia \"ver com minha marca\". O produto com o logo se forma em pontos e a imagem pronta aparece por baixo. É só apresentação: o canvas composto (o que o cliente salva) não é alterado. Quando o aparelho pede menos movimento, quando não há canvas 2D ou quando a foto não rende po …",
+   "calc_fns": [
+    {
+     "name": "backgroundColor",
+     "params": "data: Uint8ClampedArray, width: number, height: number",
+     "body": "if (width < 1 || height < 1 || data.length < width * height * 4) return null; const cantos = [0, width - 1, (height - 1) * width, (height - 1) * width + width - 1]; let r = 0; let g = 0; let b = 0; for (const canto of cantos) { const p = canto * 4; if ((data[p + 3] ?? 0) < 240) return null; r += data[p] ?? 0; g += data[p + 1] ?? 0; b += data[p + 2] ?? 0; } r /= 4; g /= 4; b /= 4; for (const canto of cantos) { const p = canto * 4; const dr = (data[p] ?? 0) - r; const dg = (data[p + 1] ?? 0) - g; …"
+    }
+   ],
+   "percents": [
+    "alpha: ehBorda ? 0.9 : 0.22 + random() * 0.4,",
+    "const raio = alcance * (0.3 + random() * 0.42);",
+    "size: ehBorda ? 1.3 : 0.85 + random() * 0.45,"
+   ]
+  },
   "src/lib/mockup/techniqueGroup.ts": {
    "path": "src/lib/mockup/techniqueGroup.ts",
    "lines": 14,
@@ -81595,10 +81923,26 @@
   }
  },
  "git": {
-  "sha": "a8f6ac0464319b3897e54b5639f5b02bcb545cb5",
+  "sha": "5a718e05201f04d59aac2852703245cabd2e687a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "5a718e0",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "feat(produto): prévia \"Ver com minha marca\" se forma em pontos antes de aparecer (#780)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "e2e/mockup-reveal.spec.ts",
+     "scripts/check-performance-budget.mjs",
+     "src/components/product/SeeWithMyBrand.reveal.test.tsx",
+     "src/components/product/SeeWithMyBrand.tsx",
+     "src/lib/mockup/particleReveal.test.ts",
+     "src/lib/mockup/particleReveal.ts",
+     "src/styles.css"
+    ]
+   },
    {
     "sha": "a8f6ac0",
     "date": "2026-12-24",
@@ -82047,100 +82391,6 @@
      "src/pages/SharedSelectionPage.tsx",
      "src/styles.css"
     ]
-   },
-   {
-    "sha": "3be7c9b",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "feat(kit): monte o kit por uma frase e escolha a identidade (Z-177, Z-178, Z-179) (#717)",
-    "files": [
-     ".env.example",
-     "api/_lib/kitCatalog.ts",
-     "api/_lib/kitPrompt.ts",
-     "api/_lib/publicProductPage.ts",
-     "api/kit-ai.ts",
-     "api/site-page.ts",
-     "content/produtos/00708P.json",
-     "content/produtos/02505.json",
-     "content/produtos/03006.json",
-     "content/produtos/05045.json",
-     "content/produtos/05048.json",
-     "content/produtos/05068.json",
-     "content/produtos/06070M.json",
-     "content/produtos/08004.json",
-     "content/produtos/13404.json",
-     "content/produtos/14809.json",
-     "content/schema/produto.schema.json",
-     "docs/AUTOMACAO_LOCAL.md",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/RUNBOOK_FEED_E_ESTUDIO.md",
-     "docs/conteudo/ROTINA_TENDENCIAS.md",
-     "docs/execucao/PLANO_Z_PROGRESSO.md",
-     "docs/inventario-afirmacoes/INVENTARIO.md",
-     "docs/inventario-afirmacoes/afirmacoes.json",
-     "docs/plano-z/04-blocos-G-H.md",
-     "docs/plano-z/05-blocos-I-J-K-L.md",
-     "docs/plano-z/relatorio-kit.md",
-     "e2e/home-labels.spec.ts",
-     "e2e/product-layers.mobile.spec.ts",
-     "package.json",
-     "scripts/analytics-contract-baseline.json",
-     "scripts/automation.config.json",
-     "scripts/check-content-orphans.mjs",
-     "scripts/check-content-pr-sla.mjs",
-     "scripts/check-kit-ai-catalog.mjs",
-     "scripts/check-performance-budget.mjs",
-     "scripts/google-rating.mjs",
-     "scripts/validate-product-content.mjs",
-     "shared/kitAi.ts",
-     "shared/kitAiCatalog.ts",
-     "shared/productContentTypes.ts",
-     "src/App.tsx",
-     "src/components/ConversationForm.test.tsx",
-     "src/components/ConversationForm.tsx",
-     "src/components/Layout.tsx",
-     "src/components/feed/useFeedSource.test.tsx",
-     "src/components/feed/useFeedSource.ts",
-     "src/components/kit/KitIdentity.test.tsx",
-     "src/components/kit/KitIdentity.tsx",
-     "src/components/kit/KitPrompt.test.tsx",
-     "src/components/kit/KitPrompt.tsx",
-     "src/components/product/LeadTime.test.tsx",
-     "src/components/product/LeadTime.tsx",
-     "src/components/product/RealLife.test.tsx",
-     "src/components/product/RealLife.tsx",
-     "src/components/product/Techniques.test.tsx",
-     "src/components/product/Techniques.tsx",
-     "src/lib/analytics.ts",
-     "src/lib/leadTime.test.ts",
-     "src/lib/leadTime.ts",
-     "src/lib/logoArea.test.ts",
-     "src/lib/logoArea.ts",
-     "src/lib/navigation.ts",
-     "src/lib/productLimits.ts",
-     "src/lib/realLife.test.ts",
-     "src/lib/realLife.ts",
-     "src/lib/techniques.test.ts",
-     "src/lib/techniques.ts",
-     "src/pages/CatalogPage.tsx",
-     "src/pages/KitBuilderPage.tsx",
-     "src/pages/ProductPage.tsx",
-     "src/pages/QuotePage.tsx",
-     "src/pages/admin/AreaMarkerPage.tsx",
-     "src/pages/kit-builder.css",
-     "src/styles.css",
-     "tests/api/kit-ai.test.ts",
-     "tests/api/product-content-metadata.test.ts",
-     "tests/check-content-orphans.node.mjs",
-     "tests/check-content-pr-sla.node.mjs",
-     "tests/google-rating.node.mjs",
-     "tests/pairs-with-content.node.mjs",
-     "tests/ui/alvos-e-rodape.test.ts",
-     "tests/ui/marcacao-sem-estilo.test.ts",
-     "tests/ui/vocabulario-navegacao.test.ts",
-     "tests/validate-product-content.node.mjs",
-     "vercel.json"
-    ]
    }
   ],
   "hot_files": [
@@ -82150,31 +82400,27 @@
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
-    13
+    12
    ],
    [
     "docs/plano-z/04-blocos-G-H.md",
-    9
+    8
    ],
    [
     "scripts/check-performance-budget.mjs",
     5
    ],
    [
-    "docs/inventario-afirmacoes/INVENTARIO.md",
-    4
-   ],
-   [
-    "docs/inventario-afirmacoes/afirmacoes.json",
-    4
-   ],
-   [
     "docs/plano-z/02-blocos-C-D.md",
     4
    ],
    [
-    "src/pages/QuotePage.tsx",
-    4
+    "docs/inventario-afirmacoes/INVENTARIO.md",
+    3
+   ],
+   [
+    "docs/inventario-afirmacoes/afirmacoes.json",
+    3
    ],
    [
     "src/pages/QuizPage.test.tsx",
@@ -82185,19 +82431,11 @@
     3
    ],
    [
-    "docs/plano-z/05-blocos-I-J-K-L.md",
-    3
-   ],
-   [
-    "package.json",
-    3
-   ],
-   [
     "src/components/QuoteDrawer.tsx",
     3
    ],
    [
-    "scripts/analytics-contract-baseline.json",
+    "src/pages/QuotePage.tsx",
     3
    ],
    [
@@ -82205,23 +82443,35 @@
     3
    ],
    [
+    "src/styles.css",
+    2
+   ],
+   [
     "src/pages/quiz.css",
     2
    ],
    [
-    "api/_lib/publicProductPage.ts",
+    "docs/plano-z/05-blocos-I-J-K-L.md",
     2
    ],
    [
-    "e2e/product-layers.mobile.spec.ts",
-    2
-   ],
-   [
-    "src/pages/ProductPage.tsx",
+    "package.json",
     2
    ],
    [
     "src/lib/momentReminder.test.ts",
+    2
+   ],
+   [
+    "src/components/ApprovalPresentation.test.tsx",
+    2
+   ],
+   [
+    "src/components/feed/feedItems.ts",
+    2
+   ],
+   [
+    "src/lib/campaignBrief.ts",
     2
    ]
   ]

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a8f6ac0464319b3897e54b5639f5b02bcb545cb5",
+  "commit": "5a718e05201f04d59aac2852703245cabd2e687a",
   "branch": "main",
-  "data_commit": "2026-12-24T19:25:08Z",
+  "data_commit": "2026-12-24T21:13:22Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "5a718e0",
+    "data": "2026-12-24",
+    "assunto": "feat(produto): prévia \"Ver com minha marca\" se forma em pontos antes de aparecer (#780)"
+   },
    {
     "sha": "a8f6ac0",
     "data": "2026-12-24",
@@ -126,18 +131,13 @@
     "sha": "d959bae",
     "data": "2026-12-18",
     "assunto": "test(e2e): axe na aprovacao, no contato e nas datas comemorativas (Z-231) (#748)"
-   },
-   {
-    "sha": "dce032b",
-    "data": "2026-12-18",
-    "assunto": "feat(marca): logo e cor da conta na aprovacao e no cartao baixado (Z-243) (#746)"
    }
   ],
-  "arquivos_mudados_7d": 270,
+  "arquivos_mudados_7d": 275,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 189
+    "mudancas": 190
    },
    {
     "pasta": "src/components/feed",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "scripts/check-performance-budget.mjs",
-    "mudancas": 55
+    "mudancas": 56
    },
    {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/styles.css",
-    "mudancas": 47
+    "mudancas": 48
    },
    {
     "pasta": "site-supabase/supabase/tests",
@@ -199,15 +199,15 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 189
+    "mudancas": 190
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
-    "mudancas": 59
+    "mudancas": 60
    },
    {
     "arquivo": "src/styles.css",
-    "mudancas": 50
+    "mudancas": 51
    },
    {
     "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 302
+    "commits": 303
    },
    {
     "autor": "Claude",
@@ -318,9 +318,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1812,
-  "arquivos_codigo": 1013,
-  "linhas_codigo": 139780,
+  "arquivos_total": 1816,
+  "arquivos_codigo": 1017,
+  "linhas_codigo": 140680,
   "rotas": 64,
   "rotas_http_backend": 27,
   "vistas_por_id": 0,
@@ -332,7 +332,7 @@
   "tabelas": 34,
   "migrations": 113,
   "cron_jobs": 0,
-  "testes": 574,
+  "testes": 577,
   "workflows": 22,
   "scripts": 60,
   "docs_md": 242
@@ -578,6 +578,10 @@
    "arquivos": 1,
    "linhas": 91
   },
+  "e2e/mockup-reveal.spec.ts": {
+   "arquivos": 1,
+   "linhas": 111
+  },
   "e2e/navigation.spec.ts": {
    "arquivos": 1,
    "linhas": 49
@@ -708,7 +712,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "arquivos": 1,
-   "linhas": 925
+   "linhas": 934
   },
   "scripts/ci": {
    "arquivos": 1,
@@ -1055,16 +1059,16 @@
    "linhas": 270
   },
   "src/components": {
-   "arquivos": 169,
-   "linhas": 17912
+   "arquivos": 170,
+   "linhas": 18132
   },
   "src/context": {
    "arquivos": 13,
    "linhas": 1462
   },
   "src/lib": {
-   "arquivos": 328,
-   "linhas": 29987
+   "arquivos": 330,
+   "linhas": 30547
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -1350,7 +1354,7 @@
   },
   {
    "arquivo": "scripts/check-performance-budget.mjs",
-   "linhas": 925
+   "linhas": 934
   },
   {
    "arquivo": "scripts/maintenance/run.mjs",

@@ -995,6 +995,7 @@
    "src/lib/customerMockups.ts",
    "src/lib/mockup/compose.ts",
    "src/lib/mockup/logoPlacement.ts",
+   "src/lib/mockup/particleReveal.ts",
    "src/lib/mockup/techniqueGroup.ts",
    "src/lib/siteSupabase.ts"
   ],

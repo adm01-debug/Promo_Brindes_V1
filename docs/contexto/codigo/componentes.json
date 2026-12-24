@@ -1019,7 +1019,7 @@
     "SeeWithMyBrand"
    ],
    "export_default": null,
-   "linhas": 222,
+   "linhas": 245,
    "dominio": "components/product",
    "hooks_locais": [
     "useBrandKit",
