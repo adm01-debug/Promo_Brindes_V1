@@ -128,25 +128,25 @@ Objetivo: botão "Baixar o pack" na página do produto gera e baixa na hora um P
 
 ### Z-021 · Conteúdo do produto no HTML do servidor (GEO)
 Objetivo: IAs e robôs sem JS leem o produto · Origem: `api/_lib/pageShell.ts`, `api/_lib/publicProductPage.ts` · Toca: os dois + `tests/api/product-page.test.ts` · Depende: Z-004 · Gate: C
-- [ ] `withCrawlerContent` deixa de ser só `<noscript>`: o shell recebe `<section id="server-content">` dentro de `#root` com nome, descrição, categoria, mínimo, técnicas (quando `personalization_techniques` existir, D16) e as camadas de `content/produtos/<SKU>.json` em texto
-- [ ] React substitui `#server-content` ao montar sem flash (teste e2e `mobile-chromium` confere ausência de duplicidade)
+- [x] `withCrawlerContent` deixa de ser só `<noscript>`: o shell recebe `<section id="server-content">` dentro de `#root` com nome, descrição, categoria, mínimo, técnicas (quando `personalization_techniques` existir, D16) e as camadas de `content/produtos/<SKU>.json` em texto
+- [x] React substitui `#server-content` ao montar sem flash (teste e2e `mobile-chromium` confere ausência de duplicidade)
 - [ ] `curl -A "GPTBot" https://<prod>/produto/<sku>` devolve o texto; evidência no PR
-- [ ] `#root` com `min-height` igual ao bloco servido e esqueleto da mesma altura; CLS medido antes/depois da hidratação (Z01)
+- [x] `#root` com `min-height` igual ao bloco servido e esqueleto da mesma altura; CLS medido antes/depois da hidratação (Z01)
 
 ### Z-022 · Páginas de ideia e home com conteúdo no servidor
 Objetivo: idem para `/ideias/:topic` e `/` · Origem: `api/site-page.ts`, `api/_lib/curatedPagePreviews.ts`, `shared/ideaLandingPages.ts` · Depende: Z-021 · Gate: C
-- [ ] Home serve os 10 primeiros itens do feed como lista HTML; ideias servem título, texto e produtos da curadoria
-- [ ] JSON-LD `ItemList` nas duas
+- [x] Home serve os 10 primeiros itens do feed como lista HTML; ideias servem título, texto e produtos da curadoria
+- [x] JSON-LD `ItemList` nas duas
 
 ### Z-023 · `llms.txt` e `llms-full.txt`
 Objetivo: resumo da empresa para agentes de IA · Origem: convenção llms.txt · Toca: `public/llms.txt`, `api/llms-full.ts` (gera a partir de `content/` e das páginas de ideia) · Depende: Z-022 · Gate: C, T
 - [ ] Texto passa `claims:check`; sem preço, sem promessa de prazo até D13
-- [ ] `robots.txt` cita os dois
+- [x] `robots.txt` cita os dois
 
 ### Z-024 · `robots.txt` e sitemap no domínio oficial
 Objetivo: robôs recebem o endereço certo · Origem: `public/robots.txt`, `api/sitemap.ts`, `shared/siteOrigin.ts` · Depende: D14 · Gate: C
-- [ ] `robots.txt` passa a ser servido por `api/robots.ts` usando `configuredSiteOrigin()` (mesma origem do sitemap); rewrite em `vercel.json`
-- [ ] D14 respondida (02/12): `siteOrigin` = `https://promobrindes.com.br`; QR, OG e links de WhatsApp só saem com esse domínio
+- [x] `robots.txt` passa a ser servido por `api/robots.ts` usando `configuredSiteOrigin()` (mesma origem do sitemap); rewrite em `vercel.json`
+- [x] D14 respondida (02/12): `siteOrigin` = `https://promobrindes.com.br`; QR, OG e links de WhatsApp só saem com esse domínio
 
 ### Z-025 · SEO dos 40 produtos com o gerador do V4
 Objetivo: título e descrição específicos · Origem: V4 `supabase/functions/generate-product-seo/index.ts` (prompt e esquema) · Toca: `scripts/generate-product-seo.mjs` (roda local, grava em `content/produtos/<SKU>.json` → campo `seo`), `shared/pageMeta.ts` · Depende: Z-004, ZD-02, ZD-11 (lista dos 40) · Gate: C, T, S
@@ -155,7 +155,7 @@ Objetivo: título e descrição específicos · Origem: V4 `supabase/functions/g
 
 ### Z-026 · Teste automático de leitura sem JavaScript
 Objetivo: não regredir o GEO · Toca: `e2e/geo-no-js.spec.ts`, `scripts/smoke-deployment.mjs` · Depende: Z-021 · Gate: C
-- [ ] Playwright com `javaScriptEnabled: false` abre `/`, `/produto/<sku curado>`, `/ideias/onboarding` e encontra nome e descrição no DOM
+- [x] Playwright com `javaScriptEnabled: false` abre `/`, `/produto/<sku curado>`, `/ideias/onboarding` e encontra nome e descrição no DOM
 - [ ] Smoke de deploy faz o mesmo com `curl` em produção
 
 ### Z-027 · Mandar o pack do produto (WhatsApp, Instagram) (pedido do dono, 02/12; número reaproveitado da etapa Tailwind, cancelada por ZD-01)
@@ -176,8 +176,8 @@ Objetivo: cada experiência carrega só quando chega · Origem: `scripts/check-p
 
 ### Z-029 · Padrão de função Vercel com `zod` e limite de uso
 Objetivo: base para `api/ideas.ts`, `api/kit-ai.ts`, `api/og-card.ts` · Origem: V4 `supabase/functions/_shared/*` (validação, CORS, timeout de IA) e `rate-limit-check` · Toca: `api/_lib/validatedHandler.ts` (novo), `api/_lib/rateLimit.ts` (novo, chama a RPC de ZD-07 quando existir; antes, limite por IP em memória com aviso de "melhor esforço") · Depende: Z-005 · Gate: C
-- [ ] Timeout de chamada externa ≤ 20 s com degradação explícita (`503` com envelope de `api/_lib/apiError.ts`)
-- [ ] Testes em `tests/api/validatedHandler.test.ts`
+- [x] Timeout de chamada externa ≤ 20 s com degradação explícita (`503` com envelope de `api/_lib/apiError.ts`)
+- [x] Testes em `tests/api/validatedHandler.test.ts`
 - [x] ZD-02 (02/12): a IA do site é o **Fator X V2**. `api/_lib/aiProvider.ts` chama `POST ${FATORX_URL}/functions/v1/widget-proxy/chat` com cabeçalho `x-api-key` e corpo `{ agent_id, message, session_id? }` → `{ response, session_id }` (contrato lido em `supabase/functions/widget-proxy/index.ts` do repo `Fator_X_V2`, commit 672d9d3); segredos na Vercel: `FATORX_URL`, `FATORX_API_KEY`, `FATORX_AGENT_IDEIAS`, `FATORX_AGENT_KIT`, `FATORX_AGENT_COPY`; nenhuma chave de provedor (OpenRouter/DeepSeek) no site
 - [ ] Pré-requisitos no Fator X, feitos pelo agente antes do lote L18 e conferidos por `tests/api/fatorx-smoke.test.ts`: (1) agentes `Ideias de campanha`, `Kit por frase` e `Copy do brinde` criados a partir de `agent_templates` com os prompts de Z-267/Z-177/Z-025 em `config.system_prompt` e status `production`; (2) chave em `api_keys` do workspace da Promo, restrita a esses agentes; (3) `workspace_budgets` com teto mensal definido pelo dono (sem teto, o site não liga a IA); (4) estado em 02/12: 1 agente em `draft`, 0 chaves, 0 orçamento — ou seja, nada disso existe ainda
 - [ ] O `widget-proxy` devolve texto, não JSON garantido: o prompt pede JSON puro, o site valida com Zod e repete até 2 vezes (regra de Z-267); se o Fator X ganhar `response_format` no `widget-proxy` (PR pequena no repo dele, opcional), o adaptador passa a usá-lo sem mudar o site
