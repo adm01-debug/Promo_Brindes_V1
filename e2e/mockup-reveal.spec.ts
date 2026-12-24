@@ -1,6 +1,6 @@
 import { deflateSync } from 'node:zlib';
 import { expect, test, type Page } from '@playwright/test';
-import { mockCatalog } from './support/catalog-mocks';
+import { mockCatalog } from './helpers/customerAccount';
 
 /**
  * Revelação em pontos da prévia "Ver com minha marca": toca uma vez quando a

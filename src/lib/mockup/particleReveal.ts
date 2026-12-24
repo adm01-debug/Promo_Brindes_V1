@@ -41,6 +41,11 @@ export interface RevealLayout {
   offsetX: number;
   offsetY: number;
   scale: number;
+  /** Tamanho da foto dentro do quadro. */
+  width: number;
+  height: number;
+  /** Fundo liso da foto (ex.: branco), para a tampa não trocar de cor na revelação. */
+  photoColor: string | null;
 }
 
 function clamp01(value: number): number {
@@ -55,6 +60,7 @@ function clamp01(value: number): number {
  * cantos não combinam entre si (foto de cena, sem fundo liso).
  */
 function backgroundColor(data: Uint8ClampedArray, width: number, height: number): [number, number, number] | null {
+  if (width < 1 || height < 1 || data.length < width * height * 4) return null;
   const cantos = [0, width - 1, (height - 1) * width, (height - 1) * width + width - 1];
   let r = 0;
   let g = 0;
@@ -77,6 +83,12 @@ function backgroundColor(data: Uint8ClampedArray, width: number, height: number)
     if (dr * dr + dg * dg + db * db > BACKGROUND_DISTANCE * BACKGROUND_DISTANCE) return null;
   }
   return [r, g, b];
+}
+
+/** Cor CSS do fundo liso da foto, ou `null` quando ela não tem fundo liso. */
+export function revealPhotoColor(data: Uint8ClampedArray, width: number, height: number): string | null {
+  const fundo = backgroundColor(data, width, height);
+  return fundo ? `rgb(${Math.round(fundo[0])}, ${Math.round(fundo[1])}, ${Math.round(fundo[2])})` : null;
 }
 
 /**
@@ -150,19 +162,22 @@ export function sampleRevealPoints(data: Uint8ClampedArray, width: number, heigh
 }
 
 /** Encaixa a foto no quadro quadrado do mesmo jeito que o `object-fit: contain` da `<img>`. */
-export function revealLayout(side: number, sampleWidth: number, sampleHeight: number): RevealLayout {
+export function revealLayout(side: number, sampleWidth: number, sampleHeight: number, photoColor: string | null = null): RevealLayout {
   const scale = side / Math.max(sampleWidth, sampleHeight, 1);
   return {
     side,
     scale,
     offsetX: (side - sampleWidth * scale) / 2,
     offsetY: (side - sampleHeight * scale) / 2,
+    width: sampleWidth * scale,
+    height: sampleHeight * scale,
+    photoColor,
   };
 }
 
 /**
  * Desenha um instante da revelação. O quadro começa tampando a imagem pronta
- * com a cor do fundo; os pontos chegam, a tampa some e os pontos somem depois.
+ * com a cor do quadro (e, sobre a foto, com o fundo liso dela); os pontos chegam, a tampa some e os pontos somem depois.
  */
 export function drawRevealFrame(ctx: CanvasRenderingContext2D, pontos: readonly RevealPoint[], seconds: number, layout: RevealLayout): void {
   const { side, scale, offsetX, offsetY } = layout;
@@ -173,6 +188,10 @@ export function drawRevealFrame(ctx: CanvasRenderingContext2D, pontos: readonly 
     ctx.globalAlpha = tampa;
     ctx.fillStyle = TILE_COLOR;
     ctx.fillRect(0, 0, side, side);
+    if (layout.photoColor) {
+      ctx.fillStyle = layout.photoColor;
+      ctx.fillRect(offsetX, offsetY, layout.width, layout.height);
+    }
   }
   const some = 1 - clamp01((seconds - 1.8) / 0.8);
   if (some > 0) {
@@ -216,7 +235,8 @@ export function startParticleReveal(overlay: HTMLCanvasElement, source: HTMLCanv
     const leitura = amostra.getContext('2d', { willReadFrequently: true });
     if (!leitura) return null;
     leitura.drawImage(source, 0, 0, largura, altura);
-    const pontos = sampleRevealPoints(leitura.getImageData(0, 0, largura, altura).data, largura, altura);
+    const pixels = leitura.getImageData(0, 0, largura, altura).data;
+    const pontos = sampleRevealPoints(pixels, largura, altura);
     if (pontos.length < REVEAL_MIN_POINTS) return null;
 
     const densidade = Math.min(typeof window.devicePixelRatio === 'number' ? window.devicePixelRatio : 1, 2);
@@ -225,7 +245,7 @@ export function startParticleReveal(overlay: HTMLCanvasElement, source: HTMLCanv
     overlay.height = lado;
     const ctx = overlay.getContext('2d');
     if (!ctx) return null;
-    const layout = revealLayout(lado, largura, altura);
+    const layout = revealLayout(lado, largura, altura, revealPhotoColor(pixels, largura, altura));
 
     let quadro = 0;
     let inicio = -1;

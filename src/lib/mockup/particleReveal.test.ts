@@ -5,6 +5,7 @@ import {
   drawRevealFrame,
   prefersReducedMotion,
   revealLayout,
+  revealPhotoColor,
   sampleRevealPoints,
   startParticleReveal,
   type RevealPoint,
@@ -92,13 +93,25 @@ describe('sampleRevealPoints', () => {
   });
 });
 
+describe('revealPhotoColor', () => {
+  it('devolve o fundo liso da foto', () => {
+    expect(revealPhotoColor(imagem(80, 80, (x, y) => (dentroDoProduto(x, y) ? BEGE : BRANCO)), 80, 80)).toBe('rgb(255, 255, 255)');
+  });
+
+  it('não inventa fundo em PNG transparente, foto de cena ou buffer incompleto', () => {
+    expect(revealPhotoColor(imagem(80, 80, () => VAZIO), 80, 80)).toBeNull();
+    expect(revealPhotoColor(imagem(80, 80, (x) => (x < 40 ? [20, 20, 20, 255] : [240, 240, 240, 255])), 80, 80)).toBeNull();
+    expect(revealPhotoColor(new Uint8ClampedArray(8), 80, 80)).toBeNull();
+  });
+});
+
 describe('revealLayout', () => {
   it('encaixa foto deitada como object-fit: contain', () => {
-    expect(revealLayout(400, 200, 100)).toEqual({ side: 400, scale: 2, offsetX: 0, offsetY: 100 });
+    expect(revealLayout(400, 200, 100)).toEqual({ side: 400, scale: 2, offsetX: 0, offsetY: 100, width: 400, height: 200, photoColor: null });
   });
 
   it('encaixa foto em pé centralizada na horizontal', () => {
-    expect(revealLayout(400, 100, 200)).toEqual({ side: 400, scale: 2, offsetX: 100, offsetY: 0 });
+    expect(revealLayout(400, 100, 200, 'rgb(255, 255, 255)')).toEqual({ side: 400, scale: 2, offsetX: 100, offsetY: 0, width: 200, height: 400, photoColor: 'rgb(255, 255, 255)' });
   });
 });
 
@@ -125,6 +138,15 @@ describe('drawRevealFrame', () => {
     const { ctx, chamadas } = contextoFalso();
     drawRevealFrame(ctx as unknown as CanvasRenderingContext2D, [ponto], 0, layout);
     expect(chamadas).toEqual([{ alpha: 1, estilo: '#f4f2ec', x: 0, y: 0, w: 200, h: 200 }]);
+  });
+
+  it('foto de fundo liso: a tampa usa a cor da foto só onde a foto está', () => {
+    const { ctx, chamadas } = contextoFalso();
+    drawRevealFrame(ctx as unknown as CanvasRenderingContext2D, [], 0, revealLayout(400, 200, 100, 'rgb(255, 255, 255)'));
+    expect(chamadas).toEqual([
+      { alpha: 1, estilo: '#f4f2ec', x: 0, y: 0, w: 400, h: 400 },
+      { alpha: 1, estilo: 'rgb(255, 255, 255)', x: 0, y: 100, w: 400, h: 200 },
+    ]);
   });
 
   it('com os pontos no lugar, cada um cai no destino dentro do quadro', () => {
