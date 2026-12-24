@@ -196,7 +196,7 @@ Depende: Z-142, Z-143, Z-066 · Gate: T
 ### Z-145 · Camada "vídeo de uso" na página e no feed
 Toca: `src/components/product/UseVideo.tsx`, `ProductFeedItem.tsx`, `ProductGallery.tsx` (vídeo como primeira mídia) · Depende: Z-144, Z-067 · Gate: C
 - [ ] Vídeo primeiro, fotos ao lado; legenda visível; evento `product_video_play` (faixa de duração assistida)
-- [ ] Legenda "cor mostrada: X; outras cores na ficha" quando o produto tem variantes (E03)
+- [x] Legenda "cor mostrada: X; outras cores na ficha" quando o produto tem variantes (E03)
 
 ### Z-146 · Camada "tamanho na mão"
 Toca: `src/components/product/SizeInHand.tsx` · Depende: Z-144 · Gate: C
