@@ -133,6 +133,7 @@
     "vitest:node": "vitest run --config vitest.node.config.ts"
   },
   "dependencies": {
+    "@fontsource/dm-serif-display": "^5.3.1",
     "@fontsource/inter": "^5.3.1",
     "@fontsource/space-grotesk": "^5.3.1",
     "@supabase/supabase-js": "^2.120.0",
