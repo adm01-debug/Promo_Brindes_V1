@@ -51,12 +51,12 @@ Depende: Z-059, Z-091, Z-171 · Gate: C
 Depende: Z-008 · Gate: C
 - [x] `kit_template_pick`, `kit_box_pick`, `kit_open_box` (`pulou: sim|nao`), `kit_ai_request`, `kit_share`
   Os cinco disparam na `main`, cada um com o contrato tipado em `src/lib/analytics.ts:179-183` e a chave
-  de atributo em `:314-318`; o nome também saiu da linha de base de orfãos
-  (`scripts/analytics-contract-baseline.json:491`):
+  de atributo em `:314-318`. Nenhum deles consta mais da linha de base de eventos sem disparo
+  (`scripts/analytics-contract-baseline.json` tem `"missing": []`):
   `kit_template_pick` em `src/pages/KitBuilderPage.tsx:285` · `kit_box_pick` em `KitBuilderPage.tsx:541` ·
   `kit_open_box` pela prop `onOpen` de `src/components/kit/BoxOpening.tsx:11`, ligada em
   `src/pages/SharedSelectionPage.tsx:245` (o `pulou: 'sim'` sai quando `prefers-reduced-motion` impede a
-  animação, `BoxOpening.tsx:27`) · `kit_ai_request` em `src/components/kit/KitPrompt.tsx:57` ·
+  animação, `BoxOpening.tsx:28-29`) · `kit_ai_request` em `src/components/kit/KitPrompt.tsx:57` ·
   `kit_share` em `src/components/QuoteDrawer.tsx:292` e `src/components/account/MyKits.tsx:231`.
   Correção de 24/12/2026: esta linha dizia "faltam quatro" por evidência de 17/12, antes de Z-175/Z-176 e
   Z-178 entrarem; os quatro já estavam na `main` quando a conferência de 18/12 passou
