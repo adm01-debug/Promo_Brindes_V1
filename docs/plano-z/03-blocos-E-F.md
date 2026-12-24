@@ -200,11 +200,11 @@ Toca: `src/components/product/UseVideo.tsx`, `ProductFeedItem.tsx`, `ProductGall
 
 ### Z-146 · Camada "tamanho na mão"
 Toca: `src/components/product/SizeInHand.tsx` · Depende: Z-144 · Gate: C
-- [ ] Foto padrão com legenda "ao lado de um celular e uma folha A4"; medidas em cm da ficha técnica ao lado
+- [x] Foto padrão com legenda "ao lado de um celular e uma folha A4"; medidas em cm da ficha técnica ao lado
 
 ### Z-147 · Camada "textura"
 Toca: `src/components/product/TextureCloseups.tsx` · Depende: Z-144 · Gate: C
-- [ ] 2 closes com zoom por toque (pinch nativo via `touch-action`), `alt` descritivo
+- [x] 2 closes com zoom por toque (pinch nativo via `touch-action`), `alt` descritivo
 
 ### Z-148 · Técnicas por produto: view no BD Gold criada pelo agente (ZD-09 autorizada)
 Origem: V4 migrations `*techniques_public_rebuild_v*`, `*techniques_for_lovable*` · Toca: BD Gold (`CREATE VIEW` via MCP do projeto do Promo Gifts), PR no repo `Promo_Gifts_V4` com a migration espelho, `docs/decisoes/2026-12-xx-views-bd-gold.md` · Depende: ZD-09 (respondida) · Gate: G
@@ -226,7 +226,7 @@ Origem: V4 `supabase/functions/word-magic/index.ts` (estrutura do prompt, config
 
 ### Z-152 · Camada "vida do brinde" na página
 Toca: `src/components/product/ProductLife.tsx` · Depende: Z-151, Z-123 · Gate: C, T
-- [ ] Texto + índice de uso + pergunta rápida (Z-125)
+- [x] Texto + índice de uso + pergunta rápida (Z-125)
 
 ### Z-153 · Faixas de preço: view agregada criada pelo agente (ZD-03 sim, ZD-09 autorizada)
 Origem: V4 `price_tiers` · Toca: BD Gold (`CREATE VIEW` via MCP), PR no `Promo_Gifts_V4`, `docs/decisoes/` · Depende: ZD-03, ZD-09 (respondidas) · Gate: G, D
@@ -289,7 +289,7 @@ Depende: Z-025, Z-021 · Gate: C
 
 ### Z-166 · Som original nos vídeos (padrão, não camada)
 Depende: Z-142, Z-071 · Gate: T
-- [ ] Roteiro exige som original; vídeos do lote 1 reconferidos; nada toca sozinho
+- [x] Roteiro exige som original; vídeos do lote 1 reconferidos; nada toca sozinho
 
 ### Z-167 · Girar 360° (só quando o fornecedor já tiver)
 Toca: `content/produtos/<SKU>.json` (`giro360: url`), `src/components/product/Spin360.tsx` (sequência de frames, arrastar com `useSwipeCard`) · Depende: Z-111 · Gate: C
