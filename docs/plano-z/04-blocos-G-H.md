@@ -86,7 +86,7 @@ Depende: Z-185 · Gate: —
 ### Z-187 · Porte dos modelos de revista
 Origem: V4 `src/pages/magazine/components/templates/{TemplateRegistry.ts,shared.ts,chrome.tsx}`, `corporate/CorporateHeroTemplate.tsx`, `catalog/Grid2x3Template.tsx`, `catalog/GiftSetShowcaseTemplate.tsx`, `editorial/HeroGridTemplate.tsx`; `components/MagazinePageRenderer.tsx`; `pagination.ts`; `magazine.css` · Toca: `src/lib/pg4/magazine/*` · Depende: ZD-01, Z-027, Z-005 · Gate: C
 - [x] 4 modelos portados com cabeçalho de origem; `PriceTag` e `SkuChip` removidos ou desligados por `content_settings.showPrice=false`; `formatPrice`/`itemPrice` só com ZD-03; testes do V4 adaptados (`pagination.test.ts`, `MagazinePageRenderer.editorial.test.tsx`)
-- [ ] Fontes serifadas dos modelos via `@fontsource/<serif escolhida>` (CSP `font-src 'self'`); descobrir a fonte real em `magazine.css` (`--mag-heading`, `--mag-body`) antes de escolher
+- [x] Fontes serifadas dos modelos via `@fontsource/<serif escolhida>` (CSP `font-src 'self'`); descobrir a fonte real em `magazine.css` (`--mag-heading`, `--mag-body`) antes de escolher
 - [x] Dependências internas do V4 que os modelos importam (`cn` de `@/lib/utils`, ícones `lucide-react`, componentes de `chrome.tsx`) resolvidas: `cn` portado como helper mínimo (`clsx` + `tailwind-merge`) em `src/lib/pg4/utils.ts`; nenhum import de `@/` sobra
 - [x] Testes de renderização com 1, 2, 7 e 40 itens (G07)
 
