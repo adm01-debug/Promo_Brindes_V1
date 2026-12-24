@@ -85,14 +85,14 @@ Depende: Z-185 · Gate: —
 
 ### Z-187 · Porte dos modelos de revista
 Origem: V4 `src/pages/magazine/components/templates/{TemplateRegistry.ts,shared.ts,chrome.tsx}`, `corporate/CorporateHeroTemplate.tsx`, `catalog/Grid2x3Template.tsx`, `catalog/GiftSetShowcaseTemplate.tsx`, `editorial/HeroGridTemplate.tsx`; `components/MagazinePageRenderer.tsx`; `pagination.ts`; `magazine.css` · Toca: `src/lib/pg4/magazine/*` · Depende: ZD-01, Z-027, Z-005 · Gate: C
-- [ ] 4 modelos portados com cabeçalho de origem; `PriceTag` e `SkuChip` removidos ou desligados por `content_settings.showPrice=false`; `formatPrice`/`itemPrice` só com ZD-03; testes do V4 adaptados (`pagination.test.ts`, `MagazinePageRenderer.editorial.test.tsx`)
-- [ ] Fontes serifadas dos modelos via `@fontsource/<serif escolhida>` (CSP `font-src 'self'`); descobrir a fonte real em `magazine.css` (`--mag-heading`, `--mag-body`) antes de escolher
-- [ ] Dependências internas do V4 que os modelos importam (`cn` de `@/lib/utils`, ícones `lucide-react`, componentes de `chrome.tsx`) resolvidas: `cn` portado como helper mínimo (`clsx` + `tailwind-merge`) em `src/lib/pg4/utils.ts`; nenhum import de `@/` sobra
-- [ ] Testes de renderização com 1, 2, 7 e 40 itens (G07)
+- [x] 4 modelos portados com cabeçalho de origem; `PriceTag` e `SkuChip` removidos ou desligados por `content_settings.showPrice=false`; `formatPrice`/`itemPrice` só com ZD-03; testes do V4 adaptados (`pagination.test.ts`, `MagazinePageRenderer.editorial.test.tsx`)
+- [x] Fontes serifadas dos modelos via `@fontsource/<serif escolhida>` (CSP `font-src 'self'`); descobrir a fonte real em `magazine.css` (`--mag-heading`, `--mag-body`) antes de escolher
+- [x] Dependências internas do V4 que os modelos importam (`cn` de `@/lib/utils`, ícones `lucide-react`, componentes de `chrome.tsx`) resolvidas: `cn` portado como helper mínimo (`clsx` + `tailwind-merge`) em `src/lib/pg4/utils.ts`; nenhum import de `@/` sobra
+- [x] Testes de renderização com 1, 2, 7 e 40 itens (G07)
 
 ### Z-188 · Conversor seleção → revista
 Objetivo: `magazine_items.product_snapshot` a partir do contrato público · Toca: `src/lib/magazineFromSelection.ts`, teste · Depende: Z-187, `src/lib/quoteItems.ts` · Gate: C
-- [ ] Mapeia `v_site_products_public` + `content` (vídeo como mídia, "por que" como texto) para o `MagazineItem` do V4; `branding` = kit de marca (Z-243) ou nome/cores padrão; sem campo vazio quebrar o modelo
+- [x] Mapeia `v_site_products_public` + `content` (vídeo como mídia, "por que" como texto) para o `MagazineItem` do V4; `branding` = kit de marca (Z-243) ou nome/cores padrão; sem campo vazio quebrar o modelo
 
 ### Z-189 · Leitor público da revista no site
 Origem: V4 `PublicMagazineView.tsx`, `hooks/{useMagazineReaderState,useMagazineBookmarks,usePageZoom,usePresentationMode}.ts` (lógica); pele própria · Toca: `src/pages/MagazinePage.tsx` (`/revista/:token`), `src/lib/pg4/magazine/reader/*` · Depende: Z-188, Z-042 · Gate: C, V
@@ -104,11 +104,11 @@ Origem: V4 `PublicMagazineView.tsx`, `hooks/{useMagazineReaderState,useMagazineB
 
 ### Z-190 · Capa e última página
 Toca: `src/lib/pg4/magazine/templates/cover.tsx`, `approvalPage.tsx` · Depende: Z-189 · Gate: C, T
-- [ ] Capa: "Catálogo exclusivo para [Empresa]" (texto do V4) com logo quando houver, nome da campanha dado pela pessoa, data; última página: o que aprovar (itens, quantidades, prazo pretendido, contato do vendedor)
+- [x] Capa: "Catálogo exclusivo para [Empresa]" (texto do V4) com logo quando houver, nome da campanha dado pela pessoa, data; última página: o que aprovar (itens, quantidades, prazo pretendido, contato do vendedor)
 
 ### Z-191 · OG da revista
 Toca: `api/og-card.ts` (tipo `revista`), `api/site-page.ts` · Depende: Z-092, Z-190 · Gate: C
-- [ ] Preview do link = capa; teste manual com captura no WhatsApp
+- [x] Preview do link = capa; teste manual com captura no WhatsApp
 
 ### Z-192 · Impressão/PDF da revista
 Origem: V4 `MagazinePrintPage.tsx`, `printReadiness.ts` · Toca: `src/pages/MagazinePrintPage.tsx` (`/revista/:token/imprimir`) · Depende: Z-189 · Gate: C
