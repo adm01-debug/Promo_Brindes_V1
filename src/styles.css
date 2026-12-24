@@ -3100,6 +3100,20 @@ form.catalog-search > .search-suggestions { display: none; pointer-events: none;
 .texture-closeups__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; list-style: none; margin: 0; padding: 0; }
 .texture-closeups__item { border-radius: 16px; overflow: hidden; border: 1px solid var(--border); background: var(--surface); }
 .texture-closeups__frame { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; touch-action: pinch-zoom; }
+.price-bands { margin: 18px 0; }
+/* Z-154: faixas de preco. A faixa menor fica em cinza (nunca em destaque) e a
+   faixa da quantidade atual ganha so a borda ? cor de oferta e proibida (C13). */
+.price-bands__lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; list-style: none; margin: 0 0 20px; padding: 0; }
+.price-bands__faixa { display: grid; gap: 4px; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); }
+.price-bands__faixa--atual { border-color: var(--text); }
+.price-bands__qtd { font-size: 0.85rem; letter-spacing: 0.02em; text-transform: uppercase; }
+.price-bands__valor { font-size: 1rem; color: inherit; }
+.price-bands__validade { font-size: 0.75rem; opacity: 0.8; }
+.price-bands__calculadora { display: grid; gap: 8px; max-width: 420px; }
+.price-bands__calculadora label { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; }
+.price-bands__calculadora input { padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 1rem; }
+.price-bands__resultado { margin: 0; font-size: 0.95rem; }
+.price-bands__aviso { margin: 14px 0 0; font-size: 0.8rem; color: var(--muted); }
 
 .area-marker { max-width: 860px; }
 .area-marker h1 { margin: 6px 0 8px; }

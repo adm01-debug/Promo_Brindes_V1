@@ -29,6 +29,7 @@ import { Techniques } from '../components/product/Techniques';
 import { RealLife } from '../components/product/RealLife';
 import { SizeInHand } from '../components/product/SizeInHand';
 import { TextureCloseups } from '../components/product/TextureCloseups';
+import { PriceBands } from '../components/product/PriceBands';
 import { techniqueCards } from '../lib/techniques';
 import { ShareProductButton } from '../components/product/ShareProductSheet';
 import { ProductLimits } from '../components/ProductLimits';
@@ -346,6 +347,8 @@ export default function ProductPage() {
         <SizeInHand content={content} medidas={product.dimensions} />
 
         <TextureCloseups content={content} />
+
+        <PriceBands sku={product.sku} />
 
         {content?.combinaCom?.length ? <PairsWith skus={content.combinaCom} /> : null}
 
