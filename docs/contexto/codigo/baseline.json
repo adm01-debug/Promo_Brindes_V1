@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "10c9a8fc5f69622f1855e7f1493e107e48d52b16",
+  "commit": "085ae57b82fdb08a5a1602c9fb3782ad9c31e9c0",
   "branch": "main",
-  "data_commit": "2026-12-24T16:02:28Z",
+  "data_commit": "2026-12-24T18:04:45Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "085ae57",
+    "data": "2026-12-24",
+    "assunto": "chore(perf): teto do CSS volta a ter folga (315 -> 320 KiB) (#779)"
+   },
    {
     "sha": "10c9a8f",
     "data": "2026-12-24",
@@ -126,18 +131,13 @@
     "sha": "a8a9eef",
     "data": "2026-12-18",
     "assunto": "feat(z-102): a pergunta do feed vira a primeira do quiz sem repetir (#745)"
-   },
-   {
-    "sha": "b35a320",
-    "data": "2026-12-18",
-    "assunto": "feat(z-094): o resultado do swipe também sai como cartão de story (#744)"
    }
   ],
-  "arquivos_mudados_7d": 433,
+  "arquivos_mudados_7d": 271,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 187
+    "mudancas": 188
    },
    {
     "pasta": "src/components/feed",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "scripts/check-performance-budget.mjs",
-    "mudancas": 54
+    "mudancas": 55
    },
    {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
@@ -166,10 +166,6 @@
    {
     "pasta": "e2e/smoke.spec.ts",
     "mudancas": 41
-   },
-   {
-    "pasta": "public/images/og",
-    "mudancas": 38
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -194,12 +190,16 @@
    {
     "pasta": "src/components/account",
     "mudancas": 28
+   },
+   {
+    "pasta": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
+    "mudancas": 27
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 187
+    "mudancas": 188
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
@@ -223,7 +223,7 @@
    },
    {
     "arquivo": "tests/check-performance-budget.node.mjs",
-    "mudancas": 34
+    "mudancas": 33
    },
    {
     "arquivo": "package.json",
@@ -235,7 +235,7 @@
    },
    {
     "arquivo": "docs/DATABASE_DICTIONARY.md",
-    "mudancas": 29
+    "mudancas": 28
    },
    {
     "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
@@ -271,18 +271,10 @@
    },
    {
     "arquivo": "src/App.tsx",
-    "mudancas": 21
+    "mudancas": 20
    },
    {
     "arquivo": "docs/DATABASE_SCHEMA.md",
-    "mudancas": 20
-   },
-   {
-    "arquivo": "vercel.json",
-    "mudancas": 20
-   },
-   {
-    "arquivo": "api/site-page.ts",
     "mudancas": 19
    },
    {
@@ -294,14 +286,22 @@
     "mudancas": 19
    },
    {
-    "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
+    "arquivo": "vercel.json",
+    "mudancas": 19
+   },
+   {
+    "arquivo": "api/site-page.ts",
+    "mudancas": 18
+   },
+   {
+    "arquivo": "src/pages/QuotePage.context.test.tsx",
     "mudancas": 18
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 302
+    "commits": 301
    },
    {
     "autor": "Claude",
@@ -320,7 +320,7 @@
  "contagens": {
   "arquivos_total": 1810,
   "arquivos_codigo": 1011,
-  "linhas_codigo": 139583,
+  "linhas_codigo": 139592,
   "rotas": 64,
   "rotas_http_backend": 27,
   "vistas_por_id": 0,
@@ -708,7 +708,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "arquivos": 1,
-   "linhas": 916
+   "linhas": 925
   },
   "scripts/ci": {
    "arquivos": 1,
@@ -1350,7 +1350,7 @@
   },
   {
    "arquivo": "scripts/check-performance-budget.mjs",
-   "linhas": 916
+   "linhas": 925
   },
   {
    "arquivo": "scripts/maintenance/run.mjs",

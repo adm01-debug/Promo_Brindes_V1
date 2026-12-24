@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `10c9a8fc5f69622f1855e7f1493e107e48d52b16` (2026-12-24T16:02:28Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `085ae57b82fdb08a5a1602c9fb3782ad9c31e9c0` (2026-12-24T18:04:45Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1810 |
 | arquivos_codigo | 1011 |
-| linhas_codigo | 139583 |
+| linhas_codigo | 139592 |
 | rotas | 64 |
 | rotas_http_backend | 27 |
 | vistas_por_id | 0 |
@@ -219,16 +219,16 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (187)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (188)
 - scripts/check-performance-budget.mjs (59)
 - src/styles.css (50)
 - docs/execucao/PLANO_Z_PROGRESSO.md (48)
 - e2e/smoke.spec.ts (43)
 - src/pages/QuotePage.tsx (37)
-- tests/check-performance-budget.node.mjs (34)
+- tests/check-performance-budget.node.mjs (33)
 - package.json (32)
 - src/components/QuoteDrawer.tsx (31)
-- docs/DATABASE_DICTIONARY.md (29)
+- docs/DATABASE_DICTIONARY.md (28)
 - docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (28)
 - docs/inventario-afirmacoes/afirmacoes.json (28)
 - src/pages/ProductPage.tsx (26)
@@ -425,7 +425,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/GRAPHIFY_0994_EVALUATION_20261027.md` — Avaliação isolada do Graphify 0.9.94 — 27/10/2026 (21 linhas)
 - `docs/GRAPHIFY_IMPLEMENTATION_20260911.md` — Execução da integração Graphify — 11/09/2026 (32 linhas)
 - `docs/GUIA_DE_VOZ.md` — Guia de voz da Promo Brindes (92 linhas)
-- `docs/INDICE_EXECUCAO_PLANOS_20261122.md` — Índice de execução dos planos de 22/11/2026 (637 linhas)
+- `docs/INDICE_EXECUCAO_PLANOS_20261122.md` — Índice de execução dos planos de 22/11/2026 (640 linhas)
 - `docs/LUKKA_BENCHMARK_PLANO_50_ETAPAS_20260909.md` — Promo Brindes: análise da Lukka e plano de melhorias em 50 etapas (335 linhas)
 - `docs/MATRIZ_INDEX.md` — Índice de planos e aceites (79 linhas)
 - `docs/MATRIZ_RISCO_CAMADA_TESTE.md` — Matriz risco → camada de teste — 18/11/2026, revista em 01/12/2026 (65 linhas)
@@ -482,6 +482,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-24 `085ae57` chore(perf): teto do CSS volta a ter folga (315 -> 320 KiB) (#779)
 - 2026-12-24 `10c9a8f` feat(produto): video de uso avisa qual cor aparece (Z-145) + plano com as Z ja entregues (#778)
 - 2026-12-24 `de67e71` fix(ci): instala os navegadores que o package-lock pede no cross-browser (#770)
 - 2026-12-24 `325d7bf` docs(z): Z-181 fechada — os cinco eventos do kit disparam na main (#771)
@@ -496,7 +497,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-18 `8ff85bb` docs(planos): remove as linhas velhas duplicadas do feed (Z-055 a Z-065) (#755)
 - 2026-12-18 `8314090` test(banco): trava os grants das RPCs de kit, mockup e momento (issue #726) (#753)
 - 2026-12-18 `a4be042` feat(briefing): contexto da campanha, ideia, quiz e aviso de repetição na nota (Z-224) (#751)
-- 2026-12-18 `a940e8b` fix(link): o logo do link compartilhado nunca aparecia, em silencio (#739)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
