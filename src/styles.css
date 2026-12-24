@@ -9,16 +9,6 @@
   src: url('/fonts/space-grotesk-latin-500-normal.woff2') format('woff2');
 }
 
-/* Z-187: serifa dos modelos de revista (c?pia de @fontsource/dm-serif-display 5.3.0,
-   licen?a OFL em public/fonts/dm-serif-display-OFL.txt), mesmo padr?o E-112 da Space Grotesk. */
-@font-face {
-  font-family: 'DM Serif Display';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 400;
-  src: url('/fonts/dm-serif-display-latin-400-normal.woff2') format('woff2');
-}
-
 /* Biblioteca de catálogos */
 
 .catalog-library__heading { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.6fr); align-items: end; gap: 40px; margin-bottom: 42px; }
