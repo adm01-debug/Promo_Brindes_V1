@@ -332,7 +332,13 @@ export default function ProductPage() {
         {videoUso?.mp4 && (
           <section className="product-video section" aria-labelledby="product-video-title">
             <div className="section-heading"><div><span className="section-kicker">Como fica no dia a dia</span><h2 id="product-video-title">O brinde em uso</h2></div></div>
-            <ShortVideo video={videoUso} productId={product.id} productName={product.name} />
+            <ShortVideo
+              video={videoUso}
+              productId={product.id}
+              productName={product.name}
+              corMostrada={(selectedColor ?? product.colors[0])?.name}
+              temOutrasCores={product.colors.length > 1}
+            />
           </section>
         )}
 

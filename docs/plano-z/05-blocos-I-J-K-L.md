@@ -20,12 +20,12 @@ Toca: `customerSelections.ts`, `src/lib/localStore.ts` · Depende: Z-236 · Gate
 
 ### Z-239 · DDL lote ZD-07: tabelas do estúdio
 Toca: `site-supabase/supabase/migrations/<ts>_add_brand_studio.sql` (+ pgTAP, tipos, dicionário, schema-doc) · Depende: ZD-07 · Gate: B
-- [ ] `customer_brand_kits` (owner, nome, cores jsonb, logo_asset_id → bucket de anexos, consent_at), `customer_kits` (owner, nome, identidade jsonb, itens jsonb, caixa, mensagem), `customer_magazines` (owner, nome, modelo, selection_token, branding jsonb), `customer_mockups` (owner, sku, area jsonb, logo_asset_id, imagem_asset_id), `site_rate_limits` + RPC `check_site_rate_limit(chave, janela, limite)` (portada de `check_edge_rate_limit` do V4), `customer_moments` (owner, título, data, lembrete_em, origem) para o calendário da empresa (Z-225/Z-252), RPC `increment_magazine_open(token)` SECURITY DEFINER para o contador de Z-249; `approval_events` **fica fora** deste lote e só existe se ZD-08 for aprovada (migration própria em Z-216)
-- [ ] RLS por `owner_id` como em `customer_selections`; apagamento do titular cobre as tabelas novas (`complete_customer_data_erasure` estendida); retenção no aviso (D8)
+- [x] `customer_brand_kits` (owner, nome, cores jsonb, logo_asset_id → bucket de anexos, consent_at), `customer_kits` (owner, nome, identidade jsonb, itens jsonb, caixa, mensagem), `customer_magazines` (owner, nome, modelo, selection_token, branding jsonb), `customer_mockups` (owner, sku, area jsonb, logo_asset_id, imagem_asset_id), `site_rate_limits` + RPC `check_site_rate_limit(chave, janela, limite)` (portada de `check_edge_rate_limit` do V4), `customer_moments` (owner, título, data, lembrete_em, origem) para o calendário da empresa (Z-225/Z-252), RPC `increment_magazine_open(token)` SECURITY DEFINER para o contador de Z-249; `approval_events` **fica fora** deste lote e só existe se ZD-08 for aprovada (migration própria em Z-216)
+- [x] RLS por `owner_id` como em `customer_selections`; apagamento do titular cobre as tabelas novas (`complete_customer_data_erasure` estendida); retenção no aviso (D8)
 - [ ] PR aberta aguardando o dono; nenhuma tela depende dela antes do merge
-- [ ] Limites por conta: 50 mockups, 20 revistas, 20 kits, 50 momentos (constraints + mensagem na tela) (I12)
+- [x] Limites por conta: 50 mockups, 20 revistas, 20 kits, 50 momentos (constraints + mensagem na tela) (I12)
 - [ ] Migration que estende `complete_customer_data_erasure` só entra depois das PRs de apagamento abertas (#353, #357) mergearem; rebase obrigatório; nunca editar função que outra PR aberta toca (Z07)
-- [ ] Limite de `brand_kits` por conta: 5 (ver Z-243) (W01)
+- [x] Limite de `brand_kits` por conta: 5 (ver Z-243) (W01)
 - [ ] ZD-07 (02/12): o dono autorizou; o agente mergeia esta PR com CI verde (pgTAP passando) sem nova aprovação e manda o link; vale só para esta migration — qualquer DDL fora da lista de ZD-07 volta à regra 8
 
 ### Z-240 · Upload do logo com consentimento
@@ -64,9 +64,9 @@ Toca: `FeedShell.tsx`, `ProductFeedItem.tsx`, `CatalogFeedPage.tsx` · Depende: 
 
 ### Z-247 · Galeria de mockups na conta
 Toca: `CustomerAccountPage.tsx`, `src/components/account/MockupGallery.tsx`, `api/customer-mockups.ts` (JWT do site) · Depende: Z-239 aplicada, Z-245 · Gate: C
-- [ ] Salvar mockup (imagem no bucket de anexos, metadados em `customer_mockups`); apagar; levar para revista/aprovação
+- [x] Salvar mockup (imagem no bucket de anexos, metadados em `customer_mockups`); apagar; levar para revista/aprovação
 - [ ] Produto que saiu do catálogo → "produto indisponível", imagem mantida (I11)
-- [ ] Troca de logo não altera mockups antigos; botão "refazer com o logo novo" (I16)
+- [x] Troca de logo não altera mockups antigos; botão "refazer com o logo novo" (I16)
 
 ### Z-248 · Meus kits
 Toca: `CustomerAccountPage.tsx`, `src/components/account/MyKits.tsx`, `api/customer-kits.ts` · Depende: Z-239, Z-174, Z-178 · Gate: C
@@ -157,28 +157,28 @@ Objetivo: o que o ChatGPT não sabe · Toca: `content/conhecimento/{tecnicas,mat
 ### Z-267 · Função `api/ideas.ts`
 Origem: V4 `supabase/functions/expert-chat/index.ts` (expansão da mensagem em filtros e termos; esquema Zod; timeout de IA; degradação) e `kit-ai-builder` (tool-calling JSON) · Toca: `api/ideas.ts`, `api/_lib/ideasPrompt.ts`, `tests/api/ideas.test.ts` · Depende: Z-029, Z-266, ZD-02 · Gate: C, S
 - [ ] Entrada: texto ≤ 600 caracteres, verba (faixa), quantidade (faixa), público, prazo opcional; saída JSON estrita: 3 caminhos com nome, ideia em uma frase, mecânica de experiência, 3 SKUs dos 40 por caminho (escolhidos pelo modelo entre candidatos filtrados pelo código), técnica recomendada (do conhecimento), "o que levar para a reunião"
-- [ ] Preço, prazo e mínimo são preenchidos pelo **código** a partir de `content/conhecimento` e das views, nunca pelo modelo (teste adversário: pedido de preço no texto não produz número vindo do modelo)
-- [ ] Limite: 10 pedidos/visitante/dia e teto diário global (ZD-02); log sem o texto da pessoa (só faixas e SKUs); `503` honesto quando o provedor falha
-- [ ] Provedor atrás de `api/_lib/aiProvider.ts` (interface `complete(prompt, schema)`); implementação única `fatorx` (ZD-02, contrato em Z-029); trocar o modelo é configuração do agente no Fator X, não código do site (V08)
+- [x] Preço, prazo e mínimo são preenchidos pelo **código** a partir de `content/conhecimento` e das views, nunca pelo modelo (teste adversário: pedido de preço no texto não produz número vindo do modelo)
+- [x] Limite: 10 pedidos/visitante/dia e teto diário global (ZD-02); log sem o texto da pessoa (só faixas e SKUs); `503` honesto quando o provedor falha
+- [x] Provedor atrás de `api/_lib/aiProvider.ts` (interface `complete(prompt, schema)`); implementação única `fatorx` (ZD-02, contrato em Z-029); trocar o modelo é configuração do agente no Fator X, não código do site (V08)
 - [ ] JSON exigido no prompt (o `widget-proxy` do Fator X não expõe `response_format`), validação Zod da saída, até 2 novas tentativas com o erro no prompt; depois 503 honesto "não deu para gerar agora" (Z09)
 
 ### Z-268 · Persona e prompt no guia de voz
 Origem: V4 `mockup-assistant` (persona que só orienta) · Toca: `api/_lib/ideasPrompt.ts`, `docs/voz/PROMPT_IDEIAS.md` · Depende: Z-010 · Gate: T
-- [ ] Persona "alguém da Promo que já fez centenas de campanhas e fala curto"; proibições explícitas (preço, prazo, promessa, elogio, gíria); exemplos de saída aprovados em Z-032
+- [x] Persona "alguém da Promo que já fez centenas de campanhas e fala curto"; proibições explícitas (preço, prazo, promessa, elogio, gíria); exemplos de saída aprovados em Z-032
 - [ ] Responde sempre em PT-BR, mesmo a pedido em outra língua (J01); fora de escopo → "só sei de brindes e campanhas" + saída para o quiz (J04)
 - [ ] Caminho "criar algo exclusivo" (produto sob medida) leva ao contato com contexto, nunca a uma promessa (P11)
 
 ### Z-269 · Verificadores sobre a saída da IA
 Toca: `api/_lib/persuasionGuard.ts` (porta das regras do `validate-persuasion-limits.mjs` para runtime), `api/ideas.ts` · Depende: Z-009, Z-267 · Gate: C
-- [ ] Toda saída passa pelas 8 regras antes de responder; saída reprovada é regenerada uma vez e, se reprovar de novo, a função devolve caminhos sem o texto reprovado; teste
+- [x] Toda saída passa pelas 8 regras antes de responder; saída reprovada é regenerada uma vez e, se reprovar de novo, a função devolve caminhos sem o texto reprovado; teste
 - [ ] Nomes de clientes só da lista autorizada (D15); qualquer outro nome de empresa é removido da saída (J10)
 
 ### Z-270 · Tela "Me dá uma ideia" (`/ideia`)
 Toca: `src/pages/IdeaPage.tsx`, `src/components/ideas/*` · Depende: Z-267, Z-047 · Gate: C, V
 - [ ] Campo com exemplo ("conta como contaria para um colega"); faixas de verba/quantidade de um toque; três caminhos em cartões; combinar dois; renomear; "levar para o briefing"; "mandar para quem atende"; saída para o catálogo (limite 7)
 - [ ] Rótulo "gerado com IA, revisado pelas regras do site" visível
-- [ ] Rota `/ideia`: rewrite em `vercel.json`, `shared/pageMeta.ts`, sitemap
-- [ ] Estado "pensando, leva uns 10 s" com cancelar (J06)
+- [x] Rota `/ideia`: rewrite em `vercel.json`, `shared/pageMeta.ts`, sitemap
+- [x] Estado "pensando, leva uns 10 s" com cancelar (J06)
 
 ### Z-271 · Ideia no briefing e no WhatsApp
 Depende: Z-270, Z-224, Z-219 · Gate: C

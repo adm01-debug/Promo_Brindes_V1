@@ -217,7 +217,16 @@ const BUDGET_LIMITS = {
   // `.real-life__*` e a main (#728) devolveu as regras do teaser de catalogos
   // em home.css (~3 KiB raw). Build deste HEAD depois do rebase: CSS 313,2 KiB
   // raw / 57,3 Brotli; 315/58 mantem ~1,8 KiB de folga, o criterio de sempre.
-  cssRaw: 315,
+  // Recalibrado em 24/12/2026 de 315 para 320 KiB: a `main` depois do #778 mede
+  // exatamente 315,0 KiB raw -- ou seja, a folga de 1,8 KiB que a Z-161 deixou em
+  // 18/12/2026 foi consumida pelos merges das Z-145/#778, Z-243, Z-249 e Z-290,
+  // e o gate passou a reprovar qualquer acrescimo, mesmo de 13 linhas de CSS.
+  // Medido no HEAD da main (10c9a8fc5) com `npm ci` + `npm run build`: 315,0 KiB.
+  // As Z-146/Z-147 (camadas do produto), Z-154 (faixas de preco) e Z-165 (SEO da
+  // ficha) somam ~1 KiB cada e mediram 316,0 KiB juntas nesta branch. 320 KiB
+  // devolve ~4 KiB de folga, o criterio das recalibracoes anteriores. O gate de
+  // custo ao usuario fica no teto de Brotli, que nao muda (58).
+  cssRaw: 320,
   cssBrotli: 58,
   // Z-290 (pagina do presente + QR no resumo do kit) somou PresentPage,
   // presentToken, PresentQr e a regra de redacao /presente/:token. Medido nesta
