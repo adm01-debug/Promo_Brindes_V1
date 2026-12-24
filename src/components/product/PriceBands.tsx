@@ -31,7 +31,7 @@ export function PriceBands({ sku, faixas, quantidadeInicial }: PriceBandsProps) 
     }
     let vivo = true;
     const controller = new AbortController();
-    fetchPriceBands(sku, { signal: controller.signal }).then((lista) => {
+    void fetchPriceBands(sku, { signal: controller.signal }).then((lista) => {
       if (vivo) setCarregadas(lista);
     });
     return () => {
@@ -40,9 +40,9 @@ export function PriceBands({ sku, faixas, quantidadeInicial }: PriceBandsProps) 
     };
   }, [sku, faixas]);
 
-  const lista = carregadas ?? [];
-  const estimativa = useMemo(() => estimateForQuantity(lista, quantidade), [lista, quantidade]);
-  if (!lista.length) return null;
+  const estimativa = useMemo(() => estimateForQuantity(carregadas ?? [], quantidade), [carregadas, quantidade]);
+  if (!carregadas?.length) return null;
+  const lista = carregadas;
 
   return (
     <section className="price-bands section" aria-labelledby="price-bands-title">
