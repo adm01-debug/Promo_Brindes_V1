@@ -67,7 +67,7 @@ export function sortPriceBands(faixas: PriceBand[]): PriceBand[] {
 export function estimateForQuantity(faixas: PriceBand[], quantidade: number): PriceBand | null {
   if (!Number.isFinite(quantidade) || quantidade <= 0) return null;
   const cabiveis = sortPriceBands(faixas).filter((faixa) => faixa.quantidade <= quantidade);
-  return cabiveis.length ? cabiveis[cabiveis.length - 1] : null;
+  return cabiveis.length ? cabiveis[cabiveis.length - 1] ?? null : null;
 }
 
 /** Aviso aprovado (G04): o orçamento fecha o número, a faixa só orienta. */
