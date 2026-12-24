@@ -64,9 +64,9 @@ Toca: `FeedShell.tsx`, `ProductFeedItem.tsx`, `CatalogFeedPage.tsx` · Depende: 
 
 ### Z-247 · Galeria de mockups na conta
 Toca: `CustomerAccountPage.tsx`, `src/components/account/MockupGallery.tsx`, `api/customer-mockups.ts` (JWT do site) · Depende: Z-239 aplicada, Z-245 · Gate: C
-- [ ] Salvar mockup (imagem no bucket de anexos, metadados em `customer_mockups`); apagar; levar para revista/aprovação
+- [x] Salvar mockup (imagem no bucket de anexos, metadados em `customer_mockups`); apagar; levar para revista/aprovação
 - [ ] Produto que saiu do catálogo → "produto indisponível", imagem mantida (I11)
-- [ ] Troca de logo não altera mockups antigos; botão "refazer com o logo novo" (I16)
+- [x] Troca de logo não altera mockups antigos; botão "refazer com o logo novo" (I16)
 
 ### Z-248 · Meus kits
 Toca: `CustomerAccountPage.tsx`, `src/components/account/MyKits.tsx`, `api/customer-kits.ts` · Depende: Z-239, Z-174, Z-178 · Gate: C
