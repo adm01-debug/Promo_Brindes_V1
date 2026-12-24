@@ -33,19 +33,19 @@ Toca: `SharedSelectionPage.tsx` · Depende: Z-175, `preserve_kits_in_shared_sele
 
 ### Z-177 · Kit por uma frase: função `api/kit-ai.ts`
 Origem: V4 `supabase/functions/kit-ai-builder/index.ts` (prompt, esquema Zod de saída: box keywords, item keywords, kit_type, justificativa) · Toca: `api/kit-ai.ts`, `tests/api/kit-ai.test.ts` · Depende: Z-029, ZD-02 · Gate: C, S
-- [ ] Saída mapeada para categorias dos 40 e caixas de `content/caixas.json`; nunca cita preço ou prazo (prompt proíbe; teste com casos adversos); limite de uso; log sem texto da pessoa
+- [x] Saída mapeada para categorias dos 40 e caixas de `content/caixas.json`; nunca cita preço ou prazo (prompt proíbe; teste com casos adversos); limite de uso; log sem texto da pessoa
 
 ### Z-178 · Identidade do kit (nome, cor, ícone)
 Origem: V4 `kit-identity-suggest/index.ts` · Toca: `api/kit-ai.ts` (segundo modo), `src/components/kit/KitIdentity.tsx` · Depende: Z-177 · Gate: C, T
-- [ ] Sugestão de tag, cor e ícone (lucide) a partir do nome que a pessoa deu; a pessoa pode trocar tudo; limite 8 (nenhum rótulo negativo)
+- [x] Sugestão de tag, cor e ícone (lucide) a partir do nome que a pessoa deu; a pessoa pode trocar tudo; limite 8 (nenhum rótulo negativo)
 
 ### Z-179 · Tela "monte seu kit em uma frase"
 Toca: `KitBuilderPage.tsx`, `src/components/kit/KitPrompt.tsx` · Depende: Z-177, Z-178, Z-047 · Gate: C, V
-- [ ] Campo com exemplo; resultado = modelo + itens sugeridos; "é só uma sugestão: mude o que quiser" (limite de autonomia); saída para o catálogo
+- [x] Campo com exemplo; resultado = modelo + itens sugeridos; "é só uma sugestão: mude o que quiser" (limite de autonomia); saída para o catálogo
 
 ### Z-180 · Kit no feed e no quiz
 Depende: Z-059, Z-091, Z-171 · Gate: C
-- [ ] Item kit do feed usa o modelo mais próximo do `campaignBrief`; resultado do quiz oferece "montar kit com este estilo"
+- [x] Item kit do feed usa o modelo mais próximo do `campaignBrief`; resultado do quiz oferece "montar kit com este estilo"
 
 ### Z-181 · Eventos do kit
 Depende: Z-008 · Gate: C
