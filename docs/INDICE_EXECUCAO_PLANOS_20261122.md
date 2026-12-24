@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-24 17:04 UTC · HEAD em `8e7b0f907` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-24 18:06 UTC · HEAD em `925629940` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -14,8 +14,8 @@ anexos 11 e 12 da auditoria de 20/11 congelaram um placar de 29/11.
 |---|---:|---:|---:|
 | Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 190 | 0 |
 | Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 200 | 0 |
-| Plano Z — `docs/plano-z/` | 300 | 203 | 97 |
-| **Total** | **690** | **593** | **97** |
+| Plano Z — `docs/plano-z/` | 300 | 204 | 96 |
+| **Total** | **690** | **594** | **96** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -486,8 +486,8 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-079` | Experiência 12 no feed: falha de carga | `e2e/feed-shell.mobile.spec.ts:14`<br>`e2e/feed-shell.mobile.spec.ts:200`<br>`src/components/feed/FeedShell.test.tsx:142` |
 | `Z-080` | Link "versão completa" no mobile | `e2e/feed-shell.mobile.spec.ts:185`<br>`scripts/check-performance-budget.mjs:12`<br>`src/components/MobileHomeGate.test.tsx:97` |
 | `Z-081` | Spec e2e do fluxo feed → salvar → briefing | `e2e/feed-to-briefing.mobile.spec.ts:4`<br>`scripts/check-performance-budget.mjs:898` |
-| `Z-087` | Quinta pergunta: verba e quantidade | `e2e/quiz.mobile.spec.ts:18`<br>`scripts/check-performance-budget.mjs:297`<br>`src/lib/campaignPresets.ts:56` |
-| `Z-088` | Sétima pergunta: prazo pretendido | `e2e/quiz.mobile.spec.ts:18`<br>`src/pages/QuizPage.test.tsx:45`<br>`src/pages/QuizPage.tsx:66` |
+| `Z-087` | Quinta pergunta: verba e quantidade | `e2e/quiz.mobile.spec.ts:18`<br>`scripts/check-performance-budget.mjs:297`<br>`src/lib/budgetFit.ts:2` |
+| `Z-088` | Sétima pergunta: prazo pretendido | `e2e/quiz.mobile.spec.ts:18`<br>`src/pages/QuizPage.test.tsx:45`<br>`src/pages/QuizPage.tsx:67` |
 | `Z-089` | `QuizPage` mobile, uma pergunta por tela | `scripts/check-performance-budget.mjs:84`<br>`shared/pageMeta.ts:44`<br>`src/lib/storageKeys.ts:53` |
 | `Z-090` | Resultado do quiz: a cara da campanha | `scripts/check-performance-budget.mjs:84`<br>`shared/campaignToken.ts:19`<br>`shared/pageMeta.ts:44` |
 | `Z-091` | Resultado segue para catálogo, kit e briefing (sem repetir) | `docs/atendimento/ROTEIRO_BRIEFING_COM_CONTEXTO.md:120`<br>`e2e/quiz.desktop.spec.ts:4`<br>`e2e/quiz.desktop.spec.ts:8` |
@@ -495,7 +495,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-093` | Página pública do resultado (`/campanha/:token`) | `api/_lib/campaignShareSecret.ts:2`<br>`api/campaign-token.ts:8`<br>`api/site-page.ts:188` |
 | `Z-094` | Compartilhar no WhatsApp e no time | `e2e/quiz.mobile.spec.ts:77`<br>`e2e/quiz.mobile.spec.ts:89`<br>`e2e/swipe.mobile.spec.ts:5` |
 | `Z-095` | Nome da pessoa em pontos escolhidos | `src/components/QuoteDrawer.tsx:40`<br>`src/pages/KitBuilderPage.test.tsx:311`<br>`src/pages/KitBuilderPage.test.tsx:320` |
-| `Z-097` | Eventos do quiz | `src/pages/QuizPage.tsx:144` |
+| `Z-097` | Eventos do quiz | `src/pages/QuizPage.tsx:145` |
 | `Z-098` | Link de retorno pelo WhatsApp ("continuar em outro aparelho") | `scripts/check-performance-budget.mjs:130`<br>`scripts/check-performance-budget.mjs:151`<br>`scripts/check-performance-budget.mjs:329` |
 | `Z-099` | e2e do quiz | `e2e/quiz.mobile.spec.ts:70`<br>`scripts/check-performance-budget.mjs:187`<br>`scripts/check-performance-budget.mjs:236` |
 | `Z-102` | Item "pergunta" ligado ao quiz | `e2e/feed-shell.mobile.spec.ts:174`<br>`e2e/quiz.mobile.spec.ts:18`<br>`e2e/quiz.mobile.spec.ts:49` |
@@ -533,6 +533,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-147` | Camada "textura" | `scripts/check-performance-budget.mjs:225` |
 | `Z-149` | Camada "técnica lado a lado" | `scripts/check-performance-budget.mjs:273`<br>`shared/productContentTypes.ts:26`<br>`src/components/product/Techniques.test.tsx:5` |
 | `Z-154` | Calculadora por quantidade | `scripts/check-performance-budget.mjs:225` |
+| `Z-155` | Verba no quiz vira número | `src/lib/budgetFit.test.ts:4`<br>`src/lib/budgetFit.test.ts:38`<br>`src/lib/budgetFit.ts:2` |
 | `Z-158` | Prazo de produção: view criada pelo agente (ZD-09 autorizada) e regra | `src/lib/techniques.ts:11` |
 | `Z-159` | Prazo honesto na página, na seleção e na aprovação | `scripts/check-performance-budget.mjs:274`<br>`src/components/product/LeadTime.test.tsx:5`<br>`src/components/product/LeadTime.tsx:1` |
 | `Z-160` | Camada "combina com" | `scripts/check-performance-budget.mjs:148`<br>`scripts/validate-product-content.mjs:224`<br>`src/components/product/PairsWith.tsx:1` |
@@ -620,7 +621,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-270` | Tela "Me dá uma ideia" (`/ideia`) | `api/_lib/ideasComposer.ts:57`<br>`api/_lib/ideasPrompt.ts:29`<br>`api/site-page.ts:160` |
 | `Z-271` | Ideia no briefing e no WhatsApp | `src/lib/ideaCampaign.ts:2`<br>`src/lib/whatsappContact.test.ts:96`<br>`src/lib/whatsappContact.ts:46` |
 | `Z-272` | Entrada de voz (Web Speech API, sem serviço) | `src/components/ideas/VoiceInput.tsx:2` |
-| `Z-273` | Ideia a partir do quiz e do swipe | `src/lib/ideaCampaign.ts:13`<br>`src/pages/IdeaAiPage.tsx:68`<br>`src/pages/QuizPage.tsx:297` |
+| `Z-273` | Ideia a partir do quiz e do swipe | `src/lib/ideaCampaign.ts:13`<br>`src/pages/IdeaAiPage.tsx:68`<br>`src/pages/QuizPage.tsx:298` |
 | `Z-275` | Custo e teto | `api/_lib/aiProvider.ts:56`<br>`api/ideas.ts:10`<br>`api/ideas.ts:40` |
 | `Z-277` | e2e e testes adversários | `e2e/ideas.mobile.spec.ts:4`<br>`tests/api/ideas.adversarial.test.ts:2` |
 | `Z-281` | Esquema e verificador dos cartões de tendência | `scripts/check-performance-budget.mjs:684`<br>`scripts/check-performance-budget.mjs:865`<br>`scripts/validate-product-content.mjs:273` |

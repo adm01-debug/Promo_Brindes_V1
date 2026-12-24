@@ -13,7 +13,7 @@
         },
         {
           "file": "src/components/QuoteDrawer.tsx",
-          "line": 598,
+          "line": 601,
           "snippet": "analisa sua seleção e prepara uma proposta"
         }
       ],
@@ -32,7 +32,7 @@
       "where": [
         {
           "file": "src/components/QuoteDrawer.tsx",
-          "line": 597,
+          "line": 600,
           "snippet": "Zero checkout. Zero compromisso."
         },
         {
@@ -209,7 +209,7 @@
       "where": [
         {
           "file": "src/lib/campaignPresets.ts",
-          "line": 57,
+          "line": 69,
           "snippet": "Materiais de menor impacto"
         },
         {
