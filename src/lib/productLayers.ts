@@ -1,8 +1,8 @@
-// Z-146/Z-147: as camadas de midia da ficha (tamanho na mao e textura em
-// close). O Anexo A ja declara os dois campos no schema desde a Z-138, mas
+// Z-146/Z-147: as camadas de mídia da ficha (tamanho na mão e textura em
+// close). O Anexo A já declara os dois campos no schema desde a Z-138, mas
 // nenhuma tela os lia: o JSON podia trazer a foto e ela morria no arquivo.
-// A regra e a mesma das outras camadas: sem dado valido, o componente devolve
-// `null` — nada de quadro vazio nem de imagem quebrada.
+// A regra é a mesma das outras camadas: sem dado válido, o componente devolve
+// `null`, nada de quadro vazio nem de imagem quebrada.
 import type { ProductContent, ProductContentMedia } from '../../shared/productContentTypes';
 
 export type MidiaCamada = NonNullable<ProductContent['tamanhoNaMao']>;
@@ -26,9 +26,9 @@ export function tamanhoNaMao(content: ProductContent | null | undefined): { foto
 }
 
 /**
- * Closes de textura (Z-147). O schema exige `alt` com no minimo 3 caracteres
- * porque o close sozinho nao diz nada para quem usa leitor de tela; item sem
- * descricao util fica de fora em vez de entrar como imagem decorativa.
+ * Closes de textura (Z-147). O schema exige `alt` com no mínimo 3 caracteres
+ * porque o close sozinho não diz nada para quem usa leitor de tela; item sem
+ * descrição útil fica de fora em vez de entrar como imagem decorativa.
  */
 export function texturas(content: ProductContent | null | undefined): TexturaCamada[] {
   const lista = content?.texturas;

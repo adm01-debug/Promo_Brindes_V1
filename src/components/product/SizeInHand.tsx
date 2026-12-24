@@ -1,5 +1,5 @@
-// Z-146: a foto de escala responde a pergunta que o catalogo deixa no ar
-// ("cabe na mao?"). Ao lado dela vao as medidas da ficha tecnica — numero
+// Z-146: a foto de escala responde a pergunta que o catálogo deixa no ar
+// ("cabe na mão?"). Ao lado dela vão as medidas da ficha técnica — numero
 // declarado pelo fornecedor, nunca estimado a partir da foto.
 import { Ruler } from 'lucide-react';
 import { BlurImage } from '../media/BlurImage';
@@ -24,7 +24,7 @@ export function SizeInHand({ content, medidas }: SizeInHandProps) {
       <div className="container">
         <div className="section-heading">
           <span className="section-kicker">Escala</span>
-          <h2 id="size-in-hand-title">Tamanho na mao.</h2>
+          <h2 id="size-in-hand-title">Tamanho na mão.</h2>
           <p>Foto ao lado de um celular e de uma folha A4, para comparar de relance.</p>
         </div>
         <div className="size-in-hand__grid">

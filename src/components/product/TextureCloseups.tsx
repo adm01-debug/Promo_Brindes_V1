@@ -1,6 +1,6 @@
-// Z-147: dois (ou mais) closes que mostram o material de perto. O zoom e o
+// Z-147: dois (ou mais) closes que mostram o material de perto. O zoom é o
 // nativo do navegador via `touch-action: pinch-zoom` — sem biblioteca, sem
-// gesto inventado, e funcionando tambem com teclado e leitor de tela porque
+// gesto inventado, e funcionando também com teclado e leitor de tela porque
 // cada close tem `alt` descritivo exigido pelo schema.
 import { BlurImage } from '../media/BlurImage';
 import { texturas } from '../../lib/productLayers';
