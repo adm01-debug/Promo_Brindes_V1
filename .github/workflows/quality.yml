@@ -205,8 +205,11 @@ jobs:
       # A imagem fixa nao acompanha o lock sozinha, entao nao ha como o job
       # sobreviver a um bump sem este passo. Ele instala so o que falta, na
       # revisao que o lock declara, e vira no-op quando a imagem ja esta certa.
+      # Sem `--with-deps`: a imagem oficial ja traz as bibliotecas de sistema
+      # das duas familias (`--with-deps` chama apt-get e foi o que queimou 34
+      # dos 35 minutos na run 48109670300). Aqui baixa so o binario do navegador.
       - name: Install the browsers the lockfile expects
-        run: npx playwright install --with-deps firefox webkit
+        run: npx playwright install firefox webkit
         if: needs.validate.outputs.completa == '1'
       # A matriz so entra quando o escopo e completo: em `validacao-rapida` este
       # job termina aprovado, porque o comportamento essencial ja passou no
