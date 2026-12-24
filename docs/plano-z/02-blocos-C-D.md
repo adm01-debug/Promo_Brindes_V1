@@ -4,7 +4,7 @@
 Objetivo: lista vertical por tela, virtualizada · Origem: lib `@tanstack/react-virtual`; V4 `src/pages/magazine/hooks/useMagazineReaderState.ts` (lógica de "última posição lida") · Toca: `src/components/feed/FeedShell.tsx`, `src/components/feed/feed.css`, `src/components/feed/useFeedPosition.ts` · Depende: Z-033, Z-012, Z-028 · Gate: C
 - [ ] `scroll-snap-type: y mandatory`, item = `100dvh - var(--feed-bar)`; virtualização com `overscan: 2`; posição restaurada ao voltar (sessionStorage)
 - [ ] Teclado: setas e PageDown movem um item; foco visível; `aria-roledescription="carrossel vertical"`; leitor de tela anuncia "item N de M"
-- [ ] `prefers-reduced-motion`: sem rolagem suave, sem autoplay
+- [x] `prefers-reduced-motion`: sem rolagem suave, sem autoplay
 - [ ] Spec `e2e/feed-shell.mobile.spec.ts` no projeto `mobile-chromium`
 - [ ] Variáveis CSS do feed com tema escuro por `prefers-color-scheme` (A19)
 - [ ] Paisagem: mídia à esquerda, texto à direita; spec em `e2e/viewports.spec.ts`, único arquivo que o projeto `mobile-landscape-chromium` executa (B03)
@@ -102,13 +102,13 @@ Toca: `content/curados.json`, `src/components/feed/useFeedSource.ts` · Depende:
 
 ### Z-067 · Componente de vídeo curto
 Origem: lib nativa · Toca: `src/components/media/ShortVideo.tsx`, `media.css` · Depende: Z-011, ZD-05 · Gate: C
-- [ ] `muted playsinline loop preload="none"` com poster; toca quando ≥ 60% visível (`IntersectionObserver`, reaproveitar `useNearViewport.ts`); pausa fora; botão de som com rótulo; legenda como texto sobre o vídeo (`content.videoUso.legenda`), não `<track>` (evita produzir VTT por produto)
+- [x] `muted playsinline loop preload="none"` com poster; toca quando ≥ 60% visível (`IntersectionObserver`, reaproveitar `useNearViewport.ts`); pausa fora; botão de som com rótulo; legenda como texto sobre o vídeo (`content.videoUso.legenda`), não `<track>` (evita produzir VTT por produto)
 - [ ] `prefers-reduced-motion` → só poster com botão "reproduzir"
-- [ ] Teste unitário com `IntersectionObserver` simulado
-- [ ] Respeita `prefers-reduced-data` e cabeçalho `Save-Data`: sem autoplay, só poster (A21)
-- [ ] Erro de carga do vídeo → poster fixo com rótulo, sem spinner infinito (B08)
-- [ ] Rejeição de `play()` (modo de baixa energia do iOS) → botão reproduzir (B23)
-- [ ] A legenda em HTML continua para leitor de tela e para quem desliga legenda queimada (G08)
+- [x] Teste unitário com `IntersectionObserver` simulado
+- [x] Respeita `prefers-reduced-data` e cabeçalho `Save-Data`: sem autoplay, só poster (A21)
+- [x] Erro de carga do vídeo → poster fixo com rótulo, sem spinner infinito (B08)
+- [x] Rejeição de `play()` (modo de baixa energia do iOS) → botão reproduzir (B23)
+- [x] A legenda em HTML continua para leitor de tela e para quem desliga legenda queimada (G08)
 
 ### Z-068 · Proxy de mídia e cache
 Origem: Cloudflare Worker de proxy de mídia já existente; V4 `supabase/functions/image-proxy/index.ts` (cabeçalhos de cache) · Toca: `docs/agentes/vercel-deploy.md` (origem de mídia), `src/lib/images.ts` · Depende: ZD-05 · Gate: S, C
@@ -122,7 +122,7 @@ Origem: V4 `supabase/functions/generate-blurhashes/index.ts` (algoritmo) → `sc
 
 ### Z-070 · Pré-carregamento do próximo item
 Toca: `FeedShell.tsx` · Depende: Z-067, Z-069 · Gate: C
-- [ ] Poster e primeiro vídeo do item `n+1` pré-carregados; nunca mais de 2 vídeos em memória; teste de vazamento com 200 itens
+- [x] Poster e primeiro vídeo do item `n+1` pré-carregados; nunca mais de 2 vídeos em memória; teste de vazamento com 200 itens
 
 ### Z-071 · Som nunca sozinho
 Toca: `ShortVideo.tsx` · Depende: Z-067 · Gate: C
@@ -130,7 +130,7 @@ Toca: `ShortVideo.tsx` · Depende: Z-067 · Gate: C
 
 ### Z-072 · Compartilhar item do feed
 Toca: `FeedItemActions.tsx`, `shared/socialMeta.ts` · Depende: Z-054, Z-021 · Gate: C
-- [ ] Link de produto com OG já existente; link de ideia idem; `?o=feed` no link e evento `share_landing` (`origem: 'feed'|'quiz'|'swipe'|'revista'|'aprovacao'|'presente'`, um por sessão) ao abrir, porque o painel de UTM do Vercel só existe no add-on Plus
+- [x] Link de produto com OG já existente; link de ideia idem; `?o=feed` no link e evento `share_landing` (`origem: 'feed'|'quiz'|'swipe'|'revista'|'aprovacao'|'presente'`, um por sessão) ao abrir, porque o painel de UTM do Vercel só existe no add-on Plus
 
 ### Z-073 · Salvar com motivo (opcional)
 Origem: V4 `src/components/favorites/ItemNoteEditor.tsx` (ideia) · Toca: `src/lib/quoteItems.ts` (campo `motivo` ≤ 80 caracteres, só local), `FeedItemActions.tsx` · Depende: Z-054 · Gate: C
