@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e07b82e3393e7cf854a924cbcb789eb3a0db5cb4",
+  "commit": "034711f48e2041de876bec2f33534788a1db77f9",
   "branch": "main",
-  "data_commit": "2026-12-25T05:29:52Z",
+  "data_commit": "2026-12-25T09:08:53Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "034711f",
+    "data": "2026-12-25",
+    "assunto": "docs(auditoria): atualiza a auditoria técnica com nota nas 20 dimensões (6,4) (#789)"
+   },
    {
     "sha": "e07b82e",
     "data": "2026-12-25",
@@ -126,14 +131,9 @@
     "sha": "a940e8b",
     "data": "2026-12-18",
     "assunto": "fix(link): o logo do link compartilhado nunca aparecia, em silencio (#739)"
-   },
-   {
-    "sha": "3eb7315",
-    "data": "2026-12-18",
-    "assunto": "fix(kit): o aviso de composição retomada parava de sair só apagando o trabalho (#737)"
    }
   ],
-  "arquivos_mudados_7d": 270,
+  "arquivos_mudados_7d": 259,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 309
+    "commits": 310
    },
    {
     "autor": "Claude",

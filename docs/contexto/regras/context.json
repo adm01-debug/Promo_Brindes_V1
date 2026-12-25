@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "e07b82e3393e7cf854a924cbcb789eb3a0db5cb4",
+  "sha": "034711f48e2041de876bec2f33534788a1db77f9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-25 06:26 UTC",
+  "generated_at": "2026-12-25 09:14 UTC",
   "files_total": 1640,
   "code_files": 1210,
   "code_lines": 171795,
@@ -82294,10 +82294,19 @@
   }
  },
  "git": {
-  "sha": "e07b82e3393e7cf854a924cbcb789eb3a0db5cb4",
+  "sha": "034711f48e2041de876bec2f33534788a1db77f9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "034711f",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): atualiza a auditoria técnica com nota nas 20 dimensões (6,4) (#789)",
+    "files": [
+     "AUDITORIA.md"
+    ]
+   },
    {
     "sha": "e07b82e",
     "date": "2026-12-25",
@@ -82714,44 +82723,23 @@
      "src/pages/quiz.css",
      "src/types.ts"
     ]
-   },
-   {
-    "sha": "4a62edd",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "feat(analytics): eventos de aprovacao e conversa com origem (Z-229) (#747)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/execucao/PLANO_Z_PROGRESSO.md",
-     "docs/plano-z/04-blocos-G-H.md",
-     "scripts/analytics-contract-baseline.json",
-     "src/components/QuoteDrawer.test.tsx",
-     "src/components/QuoteDrawer.tsx",
-     "src/components/RelationshipMoments.test.tsx",
-     "src/components/RelationshipMoments.tsx",
-     "src/lib/analytics.ts",
-     "src/pages/ApprovalPage.test.tsx",
-     "src/pages/ApprovalPage.tsx",
-     "src/pages/QuotePage.context.test.tsx",
-     "src/pages/QuotePage.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    15
+    14
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
-    7
-   ],
-   [
-    "docs/plano-z/04-blocos-G-H.md",
     6
    ],
    [
     "scripts/check-performance-budget.mjs",
+    5
+   ],
+   [
+    "docs/plano-z/04-blocos-G-H.md",
     5
    ],
    [
@@ -82807,16 +82795,16 @@
     2
    ],
    [
-    "src/components/QuoteDrawer.tsx",
-    2
-   ],
-   [
     "src/lib/campaignBrief.ts",
     2
    ],
    [
-    "src/pages/QuotePage.tsx",
-    2
+    "AUDITORIA.md",
+    1
+   ],
+   [
+    "src/lib/productSeo.test.ts",
+    1
    ]
   ]
  }

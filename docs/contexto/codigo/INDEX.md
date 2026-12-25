@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e07b82e3393e7cf854a924cbcb789eb3a0db5cb4` (2026-12-25T05:29:52Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `034711f48e2041de876bec2f33534788a1db77f9` (2026-12-25T09:08:53Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -386,7 +386,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Documentos (raiz e docs/)
 - `.github/pull_request_template.md` (23 linhas)
 - `AGENTS.md` — AGENTS.md — Promo_Brindes_V1 (91 linhas)
-- `AUDITORIA.md` — Auditoria técnica — Promo Brindes V1 (343 linhas)
+- `AUDITORIA.md` — Auditoria técnica: Promo Brindes V1 (1399 linhas)
 - `CLAUDE.md` (2 linhas)
 - `PENDENCIAS.md` — Pendências de integração — Promo Brindes V1 (30 linhas)
 - `PLANO_100.md` — Plano de correções — Promo Brindes V1 (254 linhas)
@@ -482,6 +482,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-25 `034711f` docs(auditoria): atualiza a auditoria técnica com nota nas 20 dimensões (6,4) (#789)
 - 2026-12-25 `e07b82e` docs(z): Z-223 e Z-284 constam como entregues, com PR e SHA reais (#786)
 - 2026-12-25 `e1d9d88` chore(deps): bump the npm-minor-and-patch group with 8 updates (#784)
 - 2026-12-24 `ee75dc3` feat(produto): ficha de conteudo define titulo e descricao do SEO (Z-165) + conserta 2 guardas de UI (#776)
@@ -496,7 +497,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-24 `325d7bf` docs(z): Z-181 fechada — os cinco eventos do kit disparam na main (#771)
 - 2026-12-24 `2a6f0cd` feat(relacionamento): permite injetar a data de referencia no lembrete de momentos (#772)
 - 2026-12-24 `663b2b3` chore: versiona o grafo do Graphify no GitHub (padrão do ecossistema) (#762)
-- 2026-12-24 `609e837` chore(deps): bump the actions-minor-and-patch group across 1 directory with 2 updates (#760)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
