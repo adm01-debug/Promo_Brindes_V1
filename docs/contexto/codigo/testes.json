@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 582,
+ "total": 583,
  "por_tipo": {
   "contrato": 13,
   "e2e": 54,
   "pytest": 4,
-  "unit": 452
+  "unit": 453
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 286
+   "arquivos": 287
   },
   {
    "padrao": "tests/",
@@ -2430,6 +2430,16 @@
     "src/types.ts"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "src/lib/productSeo.test.ts",
+   "tipo": "unit",
+   "linhas": 46,
+   "testa": [
+    "src/lib/productSeo.ts",
+    "src/types.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/lib/quantityAdjustment.test.ts",
@@ -5263,7 +5273,7 @@
   "src/lib/productLimits.ts": 1,
   "src/lib/productPack.ts": 1,
   "src/lib/productPackData.ts": 1,
-  "src/lib/productSeo.ts": 1,
+  "src/lib/productSeo.ts": 2,
   "src/lib/quantityAdjustment.ts": 1,
   "src/lib/quizProgress.ts": 1,
   "src/lib/quizResult.ts": 1,
@@ -5350,7 +5360,7 @@
   "src/pages/SiteMapPage.tsx": 1,
   "src/pages/StudioPage.tsx": 1,
   "src/pages/TrendsPage.tsx": 1,
-  "src/types.ts": 46
+  "src/types.ts": 47
  },
  "sem_teste": {
   "telas": [

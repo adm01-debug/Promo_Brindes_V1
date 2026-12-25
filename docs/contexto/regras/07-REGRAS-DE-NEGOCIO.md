@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `caa950a677` · branch `main` · 2026-12-25 00:42 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ee75dc33d3` · branch `main` · 2026-12-25 01:25 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2272,7 +2272,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (5695 testes em 566 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5700 testes em 567 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2576,7 +2576,7 @@ _nenhum item encontrado_
 | `src/pages/ContactBackofficePage.test.tsx` | 6 | fila de contatos do back-office · lista os contatos e pede a fila de orçamentos ao operador da lista · muda o estágio pelo botão do contato e confirma o novo estado · recusa do banco vira mensagem e não derruba a fila … |
 | `src/pages/NotFoundPage.test.tsx` | 6 | página 404 (E-160) · oferece busca e as seções de maior tráfego na página 404 · não oferece voltar quando a entrada é a primeira do site · oferece voltar quando houve uma tela anterior no site … |
 | `tests/render-workflow-docs.node.mjs` | 6 | extrai o bloco # docs: com as quatro chaves · linha mais indentada continua o valor da chave anterior · workflow sem bloco devolve null · extrai itens de # nao-e-bug: e junta a continuação indentada … |
-| … +266 linhas — lista completa em `context.json` | | |
+| … +267 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

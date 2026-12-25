@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "caa950a6777df2a8a26fd603354f34cb20efa70f",
+  "sha": "ee75dc33d37e2b3a37377feec75f22b3e1bc16b8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-25 00:42 UTC",
-  "files_total": 1639,
-  "code_files": 1209,
-  "code_lines": 171731,
+  "generated_at": "2026-12-25 01:25 UTC",
+  "files_total": 1640,
+  "code_files": 1210,
+  "code_lines": 171789,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "3ab332de84233b50",
+ "facts_hash": "5f24d955f087dc4b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -372,7 +372,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 629,
+   ".ts": 630,
    ".tsx": 281,
    ".sql": 180,
    ".mjs": 110,
@@ -13852,8 +13852,8 @@
   },
   {
    "module": "src/lib",
-   "files": 334,
-   "lines": 30808,
+   "files": 335,
+   "lines": 30866,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, OverlayCloseVia, LoadSurface, LoadFailureReason",
@@ -37606,6 +37606,26 @@
    {
     "file": "src/lib/productPackData.test.ts",
     "name": "mínimo de 1 unidade não vira campo e técnicas vêm da camada de conteúdo"
+   },
+   {
+    "file": "src/lib/productSeo.test.ts",
+    "name": "productSeo (Z-165)"
+   },
+   {
+    "file": "src/lib/productSeo.test.ts",
+    "name": "sem ficha usa o texto do catalogo e deixa o titulo para a pagina"
+   },
+   {
+    "file": "src/lib/productSeo.test.ts",
+    "name": "titulo e descricao da ficha de conteudo vencem o catalogo"
+   },
+   {
+    "file": "src/lib/productSeo.test.ts",
+    "name": "ficha com seo vazio nao apaga o texto do catalogo"
+   },
+   {
+    "file": "src/lib/productSeo.test.ts",
+    "name": "o dado estruturado continua completo e sem preco (ZD-03 nao publica preco no JSON-LD)"
    },
    {
     "file": "src/lib/quantityAdjustment.test.ts",
@@ -74023,9 +74043,21 @@
     "setTimeout(() => URL.revokeObjectURL(href), 4000);"
    ]
   },
+  "src/lib/productSeo.test.ts": {
+   "path": "src/lib/productSeo.test.ts",
+   "lines": 46,
+   "is_test": true,
+   "tests": [
+    "productSeo (Z-165)",
+    "sem ficha usa o texto do catalogo e deixa o titulo para a pagina",
+    "titulo e descricao da ficha de conteudo vencem o catalogo",
+    "ficha com seo vazio nao apaga o texto do catalogo",
+    "o dado estruturado continua completo e sem preco (ZD-03 nao publica preco no JSON-LD)"
+   ]
+  },
   "src/lib/productSeo.ts": {
    "path": "src/lib/productSeo.ts",
-   "lines": 25,
+   "lines": 37,
    "exports": [
     "function productSeo"
    ],
@@ -82262,10 +82294,23 @@
   }
  },
  "git": {
-  "sha": "caa950a6777df2a8a26fd603354f34cb20efa70f",
+  "sha": "ee75dc33d37e2b3a37377feec75f22b3e1bc16b8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "ee75dc3",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "feat(produto): ficha de conteudo define titulo e descricao do SEO (Z-165) + conserta 2 guardas de UI (#776)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/inventario-afirmacoes/afirmacoes.json",
+     "src/lib/productSeo.test.ts",
+     "src/lib/productSeo.ts",
+     "src/pages/ProductPage.tsx"
+    ]
+   },
    {
     "sha": "caa950a",
     "date": "2026-12-24",
@@ -82705,34 +82750,6 @@
      "src/pages/approval-print.css",
      "src/pages/approval.css"
     ]
-   },
-   {
-    "sha": "a8a9eef",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "feat(z-102): a pergunta do feed vira a primeira do quiz sem repetir (#745)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/execucao/PLANO_Z_PROGRESSO.md",
-     "docs/inventario-afirmacoes/INVENTARIO.md",
-     "docs/inventario-afirmacoes/afirmacoes.json",
-     "docs/plano-z/02-blocos-C-D.md",
-     "e2e/feed-shell.mobile.spec.ts",
-     "e2e/quiz.mobile.spec.ts",
-     "src/components/feed/FeedJourneyChip.test.tsx",
-     "src/components/feed/FeedJourneyChip.tsx",
-     "src/components/feed/feed.css",
-     "src/components/feed/feedItems.ts",
-     "src/components/feed/renderers/QuestionFeedItem.test.tsx",
-     "src/components/feed/renderers/QuestionFeedItem.tsx",
-     "src/components/feed/useFeedSource.ts",
-     "src/lib/campaignPresets.ts",
-     "src/lib/quizProgress.test.ts",
-     "src/lib/quizProgress.ts",
-     "src/pages/FeedPage.tsx",
-     "src/pages/QuizPage.test.tsx",
-     "src/pages/QuizPage.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -82742,7 +82759,7 @@
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
-    9
+    8
    ],
    [
     "docs/plano-z/04-blocos-G-H.md",
@@ -82753,11 +82770,11 @@
     6
    ],
    [
-    "docs/inventario-afirmacoes/afirmacoes.json",
-    3
+    "src/pages/ProductPage.tsx",
+    4
    ],
    [
-    "src/pages/ProductPage.tsx",
+    "docs/inventario-afirmacoes/afirmacoes.json",
     3
    ],
    [
@@ -82765,27 +82782,23 @@
     3
    ],
    [
-    "src/pages/QuizPage.test.tsx",
-    3
-   ],
-   [
-    "src/pages/QuizPage.tsx",
-    3
-   ],
-   [
-    "docs/plano-z/02-blocos-C-D.md",
-    3
-   ],
-   [
     "e2e/product-layers.mobile.spec.ts",
     2
    ],
    [
-    "docs/inventario-afirmacoes/INVENTARIO.md",
+    "src/pages/QuizPage.test.tsx",
+    2
+   ],
+   [
+    "src/pages/QuizPage.tsx",
     2
    ],
    [
     "src/pages/quiz.css",
+    2
+   ],
+   [
+    "docs/plano-z/02-blocos-C-D.md",
     2
    ],
    [
@@ -82809,11 +82822,15 @@
     2
    ],
    [
-    "src/components/feed/feedItems.ts",
+    "src/lib/campaignBrief.ts",
     2
    ],
    [
-    "src/lib/campaignBrief.ts",
+    "src/pages/QuotePage.tsx",
+    2
+   ],
+   [
+    "scripts/analytics-contract-baseline.json",
     2
    ]
   ]

@@ -1466,6 +1466,7 @@
    "src/types.ts"
   ],
   "src/lib/productSeo.ts": [
+   "shared/productContentTypes.ts",
    "shared/structuredData.ts",
    "src/lib/siteOrigin.ts",
    "src/types.ts"

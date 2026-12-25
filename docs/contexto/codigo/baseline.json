@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "caa950a6777df2a8a26fd603354f34cb20efa70f",
+  "commit": "ee75dc33d37e2b3a37377feec75f22b3e1bc16b8",
   "branch": "main",
-  "data_commit": "2026-12-25T00:20:29Z",
+  "data_commit": "2026-12-25T01:14:54Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "ee75dc3",
+    "data": "2026-12-24",
+    "assunto": "feat(produto): ficha de conteudo define titulo e descricao do SEO (Z-165) + conserta 2 guardas de UI (#776)"
+   },
    {
     "sha": "caa950a",
     "data": "2026-12-24",
@@ -126,18 +131,13 @@
     "sha": "f735187",
     "data": "2026-12-18",
     "assunto": "fix(aprovacao): o cliente via texto quebrado na tela de aprovar a campanha (#741)"
-   },
-   {
-    "sha": "36fb019",
-    "data": "2026-12-18",
-    "assunto": "docs(planos): marca Z-230 entregue na #749 e regera o indice (#750)"
    }
   ],
-  "arquivos_mudados_7d": 293,
+  "arquivos_mudados_7d": 292,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 192
+    "mudancas": 193
    },
    {
     "pasta": "src/components/feed",
@@ -180,12 +180,12 @@
     "mudancas": 32
    },
    {
-    "pasta": "src/components/QuoteDrawer.tsx",
+    "pasta": "docs/inventario-afirmacoes/afirmacoes.json",
     "mudancas": 30
    },
    {
-    "pasta": "docs/inventario-afirmacoes/afirmacoes.json",
-    "mudancas": 29
+    "pasta": "src/components/QuoteDrawer.tsx",
+    "mudancas": 30
    },
    {
     "pasta": "tests/check-performance-budget.node.mjs",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 192
+    "mudancas": 193
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
@@ -230,12 +230,12 @@
     "mudancas": 32
    },
    {
-    "arquivo": "src/components/QuoteDrawer.tsx",
+    "arquivo": "docs/inventario-afirmacoes/afirmacoes.json",
     "mudancas": 31
    },
    {
-    "arquivo": "docs/inventario-afirmacoes/afirmacoes.json",
-    "mudancas": 30
+    "arquivo": "src/components/QuoteDrawer.tsx",
+    "mudancas": 31
    },
    {
     "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
@@ -243,7 +243,7 @@
    },
    {
     "arquivo": "src/pages/ProductPage.tsx",
-    "mudancas": 27
+    "mudancas": 28
    },
    {
     "arquivo": "docs/DATABASE_DICTIONARY.md",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 306
+    "commits": 307
    },
    {
     "autor": "Claude",
@@ -318,9 +318,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1835,
-  "arquivos_codigo": 1027,
-  "linhas_codigo": 141255,
+  "arquivos_total": 1836,
+  "arquivos_codigo": 1028,
+  "linhas_codigo": 141313,
   "rotas": 64,
   "rotas_http_backend": 27,
   "vistas_por_id": 0,
@@ -332,7 +332,7 @@
   "tabelas": 34,
   "migrations": 113,
   "cron_jobs": 0,
-  "testes": 582,
+  "testes": 583,
   "workflows": 22,
   "scripts": 60,
   "docs_md": 242
@@ -1067,8 +1067,8 @@
    "linhas": 1462
   },
   "src/lib": {
-   "arquivos": 334,
-   "linhas": 30808
+   "arquivos": 335,
+   "linhas": 30866
   },
   "src/main.tsx": {
    "arquivos": 1,
