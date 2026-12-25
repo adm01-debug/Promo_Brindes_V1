@@ -38,6 +38,7 @@ sem mudança visual; mudança de design exige nova aprovação do dono.
 | `AV-2026-10-27-briefing-confirmacao` | [#94](https://github.com/adm01-debug/Promo_Brindes_V1/pull/94) | `7100e1c` | 2026-10-27 | adm01-debug | Resumo editável e confirmação do briefing | 4 PNGs em `docs/mockups-carnegie-20261005/` |
 | `AV-2026-12-09-telas-titular-supressao` | [#511](https://github.com/adm01-debug/Promo_Brindes_V1/pull/511) | `9c3658c` | 2026-12-09 | adm01-debug | Telas do titular (telefone, consentimento, cópia por WhatsApp) e consulta de supressão no back-office | 6 PNGs em `docs/mockups-titular-mg6-mg7-20261209` |
 | `AV-2026-12-24-particulas-ver-com-minha-marca` | [#780](https://github.com/adm01-debug/Promo_Brindes_V1/pull/780) | `5a718e0` | 2026-12-24 | adm01-debug | Revelação em pontos do quadro "Com a sua marca" na janela Ver com minha marca | 6 PNGs em `docs/mockups-particulas-ver-com-minha-marca-20261224/` |
+| `AV-2026-12-25-particulas-meus-mockups` | [#794](https://github.com/adm01-debug/Promo_Brindes_V1/pull/794) | `8c91d0c` | 2026-12-25 | adm01-debug | Revelação em pontos das miniaturas de "Meus mockups" (conta do cliente) | 6 PNGs em `docs/mockups-particulas-meus-mockups-20261225/` |
 
 Evidência de cada aprovação vem do corpo da PR mergeada, que cita a proposta visual aprovada e a faixa de
 larguras verificada. O `mergeCommit` permite ir do registro ao código real: `git show <mergeCommit>`.
