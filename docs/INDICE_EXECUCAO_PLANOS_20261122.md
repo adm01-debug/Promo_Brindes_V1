@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-25 17:27 UTC · HEAD em `4fefafe13` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-25 17:47 UTC · HEAD em `26f72b19b` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -612,7 +612,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-255` | Estados vazios da conta | `src/components/account/MyMagazines.test.tsx:137`<br>`src/components/account/MyMagazines.tsx:297` |
 | `Z-256` | Eventos do estúdio | `src/components/feed/FeedShell.test.tsx:90`<br>`src/components/feed/FeedShell.test.tsx:131`<br>`src/components/feed/renderers/AccountFeedItem.tsx:9` |
 | `Z-257` | e2e do estúdio | `e2e/brand-studio.mobile.spec.ts:11`<br>`e2e/brand-studio.mobile.spec.ts:42`<br>`e2e/brand-studio.mobile.spec.ts:72` |
-| `Z-258` | Acessibilidade do estúdio | `e2e/account-a11y.spec.ts:6`<br>`src/components/product/SeeWithMyBrand.tsx:51`<br>`src/components/product/SeeWithMyBrand.tsx:104` |
+| `Z-258` | Acessibilidade do estúdio | `e2e/account-a11y.spec.ts:6`<br>`src/components/product/SeeWithMyBrand.tsx:51`<br>`src/components/product/SeeWithMyBrand.tsx:107` |
 | `Z-259` | Desempenho do estúdio | `src/lib/mockup/compose.budget.test.ts:4`<br>`src/lib/mockup/compose.budget.test.ts:34` |
 | `Z-266` | Base de conhecimento própria da Promo | `api/_lib/knowledgeIndex.ts:2`<br>`scripts/build-knowledge.mjs:3`<br>`shared/knowledge.test.ts:20` |
 | `Z-267` | Função `api/ideas.ts` | `api/_lib/aiProvider.ts:14`<br>`api/_lib/ideaCatalog.ts:2`<br>`api/_lib/ideasComposer.ts:2` |
