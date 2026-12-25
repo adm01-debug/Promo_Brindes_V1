@@ -1,0 +1,42 @@
+{
+  "00708P": {
+    "name": "Suporte de celular com alcance",
+    "shortDescription": "Suporte de celular que fica na mesa ou na mochila e devolve o aparelho a mao, com sua marca gravada."
+  },
+  "02505": {
+    "name": "Sacola personalizada com sua marca",
+    "shortDescription": "Sacola de brinde personalizada com a sua marca: sai da loja na mao do cliente e volta nas compras do mes."
+  },
+  "03006": {
+    "name": "Copo personalizado de 350 ml",
+    "shortDescription": "Copo de 350 ml personalizado com a sua marca: agua e cafe o colocam na mao varias vezes por dia, no escritorio."
+  },
+  "05045": {
+    "name": "Caneca personalizada para o escritorio",
+    "shortDescription": "Caneca personalizada com a sua marca para o cafe e o cha do dia a dia, vista por quem passa na mesa."
+  },
+  "05048": {
+    "name": "Garrafa personalizada de agua",
+    "shortDescription": "Garrafa de agua personalizada com a sua marca: acompanha treino, carro e mesa de trabalho todos os dias."
+  },
+  "05068": {
+    "name": "Chaveiro personalizado",
+    "shortDescription": "Chaveiro personalizado com a sua marca: dividido entre casa, carro e escritorio, aparece toda vez que alguem pega as chaves."
+  },
+  "06070M": {
+    "name": "Bolsa de brinde personalizada",
+    "shortDescription": "Bolsa de brinde personalizada com a sua marca, usada no mercado, no trabalho e na viagem do fim de semana."
+  },
+  "08004": {
+    "name": "Caixa de som TWS personalizada",
+    "shortDescription": "Caixa de som TWS personalizada: fica na mesa ou na cozinha e toca sempre que alguem esta por perto."
+  },
+  "13404": {
+    "name": "Porta-documento personalizado",
+    "shortDescription": "Carteira porta-documento personalizada: vai para dentro da bolsa ou do bolso e sai de casa todo dia."
+  },
+  "14809": {
+    "name": "Carregador por inducao personalizado",
+    "shortDescription": "Carregador por inducao personalizado com a sua marca, parado na mesa de trabalho e usado todo dia."
+  }
+}
