@@ -168,7 +168,7 @@ Formato: `Z-NNN | estado | PR | SHA | evidência`. Estado inicial de todas as
 | Z-152 | Camada "vida do brinde" na página | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
 | Z-153 | Faixas de preço: view agregada criada pelo agente (ZD-03 sim, ZD-09 autorizada) | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
 | Z-154 | Calculadora por quantidade | entregue | — | — | `src/components/product/PriceBands.tsx:64` (a partir de, por faixa) + `:95` calculadora + `:98` aviso; `PRICE_BAND_NOTICE` em `src/lib/pg4/pricing/priceBands.ts:76` com teste em `priceBands.test.ts:71`; montado em `src/pages/ProductPage.tsx:351` |
-| Z-155 | Verba no quiz vira número | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-155 | Verba no quiz vira número | entregue | — | — | `src/lib/budgetFit.ts:63` (verba vira numero por pessoa, respeitando alcance); C13 em `:82`; so faixa, nunca preco exato (ZD-03); render em `src/pages/QuizPage.tsx:436-437`; testes `src/lib/budgetFit.test.ts:23,30-34` |
 | Z-156 | Preço no card e na carta | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
 | Z-157 | Preço na página de aprovação e na revista | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
 | Z-158 | Prazo de produção: view criada pelo agente (ZD-09 autorizada) e regra | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
