@@ -287,28 +287,7 @@ export default function ProductPage() {
             <div className="product-overview__description">
               <h2 id="product-overview-title">Sobre o produto</h2>
               <ProductDescription key={product.id} text={product.description || product.shortDescription} summary={product.shortDescription} />
-              {(uso || vidaBrinde) && (
-                <div className="product-life">
-                  <h3>Vida do brinde</h3>
-                  {uso && (
-                    <p className="product-life__index">
-                      <span className="product-life__dots" aria-hidden="true">
-                        {[1, 2, 3, 4, 5].map((degrau) => <span key={degrau} className={degrau <= uso.valor ? 'is-on' : undefined} />)}
-                      </span>
-                      <span>{usageIndexLinha(uso)}</span>
-                    </p>
-                  )}
-                  {vidaBrinde?.resumo && <p className="product-life__resumo">{vidaBrinde.resumo}</p>}
-                  {uso && <UsageQuickCheck />}
-                  {degrausVida.length > 0 && (
-                    <dl className="product-life__steps">
-                      {degrausVida.map(([chave, rotulo]) => (
-                        <div key={chave}><dt>{rotulo}</dt><dd>{vidaBrinde?.[chave]}</dd></div>
-                      ))}
-                    </dl>
-                  )}
-                </div>
-              )}
+              <ProductLife content={content} />
             </div>
             <div className="product-overview__specs">
               <h3>Especificações</h3>
