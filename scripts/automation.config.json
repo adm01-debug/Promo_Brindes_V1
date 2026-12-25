@@ -991,6 +991,37 @@
         "manual"
       ],
       "reason": "D3: cadastro/desativacao de operador do back-office contra o banco isolado do site. Roda via alias db:site:operator (package.json:scripts); testado em tests/site-operator.node.mjs. O dispatcher nao executa esta operacao."
+    },
+    {
+<<<<<<< HEAD
+      "id": "z025-generate-product-seo",
+      "kind": "legacy",
+      "files": [
+        "scripts/generate-product-seo.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/generate-product-seo.mjs"
+=======
+      "id": "z151-draft-life-guard",
+      "kind": "legacy",
+      "files": [
+        "scripts/content/draft-life-guard.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "tests/draft-life-guard.node.mjs"
+>>>>>>> origin/main
+      ],
+      "triggers": [
+        "manual"
+      ],
+<<<<<<< HEAD
+      "reason": "Z-025 do plano Z: monta titulo e descricao de busca de cada SKU a partir do catalogo publico e grava o campo seo em content/produtos/<SKU>.json com --gravar. Roda na mao, nunca em producao; teste em tests/generate-product-seo.node.mjs dentro de npm run test:node."
+=======
+      "reason": "Z-151 do plano Z: verificador do rascunho de vida do brinde (preco, prazo, adjetivo vazio, promessa, sustentabilidade sem fonte). Teste em tests/draft-life-guard.node.mjs, que o gate npm run test:node descobre sozinho (scripts/run-node-tests.mjs)."
+>>>>>>> origin/main
     }
   ],
   "ci": [

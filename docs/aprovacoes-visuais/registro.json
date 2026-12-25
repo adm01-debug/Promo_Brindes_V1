@@ -5,7 +5,8 @@
     "docs/mockups-gift-lovers-20261005",
     "docs/mockups-flags-d7-20261201",
     "docs/mockups-titular-mg6-mg7-20261209",
-    "docs/mockups-particulas-ver-com-minha-marca-20261224"
+    "docs/mockups-particulas-ver-com-minha-marca-20261224",
+    "docs/mockups-particulas-meus-mockups-20261225"
   ],
   "approvals": [
     {
@@ -82,6 +83,19 @@
       "screen": "Revelação em pontos do quadro \"Com a sua marca\" na janela Ver com minha marca (página do produto)",
       "decision": "aprovado",
       "evidence": "Dono viu a proposta (desktop e celular, três momentos da animação) na sessão de 2026-12-24 e respondeu \"plano aprovado! execute\"; implementada e mergeada na PR #780 (commit 5a718e0).",
+      "documentedIn": [
+        "docs/aprovacoes-visuais/REGISTRO.md"
+      ]
+    },
+    {
+      "id": "AV-2026-12-25-particulas-meus-mockups",
+      "pr": 794,
+      "mergeCommit": "8c91d0c645ba14803ad5fa62d83b6fe252c2cc26",
+      "approvedBy": "adm01-debug",
+      "approvedAt": "2026-12-25",
+      "screen": "Revelação em pontos das miniaturas de \"Meus mockups\" (conta do cliente)",
+      "decision": "aprovado",
+      "evidence": "Dono viu a proposta (desktop e celular, três momentos da animação) na sessão de 2026-12-25 e devolveu a lista de próximos passos com \"Implementar o efeito na galeria Meus mockups\", que pelas regras dele manda executar; implementada e mergeada na PR #794 (commit 8c91d0c). Na proposta o fundo da miniatura aparece bege; no site ele segue o branco do cartão, como já era.",
       "documentedIn": [
         "docs/aprovacoes-visuais/REGISTRO.md"
       ]
@@ -492,6 +506,60 @@
       "width": 2560,
       "height": 1800,
       "bytes": 129056
+    },
+    {
+      "path": "docs/mockups-particulas-meus-mockups-20261225/meus-mockups-celular-1-montando.png",
+      "kind": "proposta",
+      "approvalId": "AV-2026-12-25-particulas-meus-mockups",
+      "sha256": "a9f47e15ed6dc04238273554b11d2c70413b9b4de7893c6c2881c353eb3583b2",
+      "width": 780,
+      "height": 2248,
+      "bytes": 223754
+    },
+    {
+      "path": "docs/mockups-particulas-meus-mockups-20261225/meus-mockups-celular-2-revelando.png",
+      "kind": "proposta",
+      "approvalId": "AV-2026-12-25-particulas-meus-mockups",
+      "sha256": "80ecc9044bdcde4a2bf2481171edb4aaccd38bab2c6db2227378c922acd25111",
+      "width": 780,
+      "height": 2248,
+      "bytes": 304426
+    },
+    {
+      "path": "docs/mockups-particulas-meus-mockups-20261225/meus-mockups-celular-3-pronto.png",
+      "kind": "proposta",
+      "approvalId": "AV-2026-12-25-particulas-meus-mockups",
+      "sha256": "5d29bfd953add5a16c4023a49d787148ee90dd368c90290e8ccbcb28654de67d",
+      "width": 780,
+      "height": 2248,
+      "bytes": 152218
+    },
+    {
+      "path": "docs/mockups-particulas-meus-mockups-20261225/meus-mockups-desktop-1-montando.png",
+      "kind": "proposta",
+      "approvalId": "AV-2026-12-25-particulas-meus-mockups",
+      "sha256": "f95e2ebadc803026e3bb664c73beec29e31988e4ce0e2c1621de1e9dd51b68f4",
+      "width": 2560,
+      "height": 1800,
+      "bytes": 270053
+    },
+    {
+      "path": "docs/mockups-particulas-meus-mockups-20261225/meus-mockups-desktop-2-revelando.png",
+      "kind": "proposta",
+      "approvalId": "AV-2026-12-25-particulas-meus-mockups",
+      "sha256": "7a7954682d6c8a41012c5dd534d62ebe10bf075f4b3652b184ca52ee83e4eb3b",
+      "width": 2560,
+      "height": 1800,
+      "bytes": 415421
+    },
+    {
+      "path": "docs/mockups-particulas-meus-mockups-20261225/meus-mockups-desktop-3-pronto.png",
+      "kind": "proposta",
+      "approvalId": "AV-2026-12-25-particulas-meus-mockups",
+      "sha256": "91e77bf29552cd30a8ee58ad611124a931595a62986d96a44e62b3d9bd4c96d2",
+      "width": 2560,
+      "height": 1800,
+      "bytes": 149443
     }
   ]
 }
