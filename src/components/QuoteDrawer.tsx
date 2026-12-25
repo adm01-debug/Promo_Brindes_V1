@@ -33,6 +33,8 @@ import { magazineItemsFromQuoteItems } from '../lib/magazineFromSelection';
 import { loadProductContent } from '../lib/productContent';
 import { usageIndex, type UsageIndex } from '../lib/usageIndex';
 import { resumirUsoDaSelecao } from '../lib/usageIndexSelection';
+import { fetchProductsByIds } from '../lib/catalog';
+import { approvalLeadTime, approvalLeadTimeSentence } from '../lib/approvalLeadTime';
 
 export function QuoteDrawer() {
   const cart = useQuoteCart();
@@ -112,6 +114,8 @@ export function QuoteDrawer() {
   // Z-122: a seleção avisa quanto do que foi escolhido vive na rotina. O índice
   // vem do conteúdo do próprio SKU; item sem conteúdo não entra na conta.
   const [usoPorSku, setUsoPorSku] = useState<Record<string, UsageIndex | null>>({});
+  /** Z-159: prazo publicado por produto da seleção; a gaveta cobre o item mais lento. */
+  const [prazosDaSelecao, setPrazosDaSelecao] = useState<Record<string, number | null>>({});
   const skusDaSelecao = cart.items.map((item) => item.sku);
   const assinaturaSkus = [...new Set(skusDaSelecao)].sort().join('|');
   // N-030: quantidade digitada e ainda não confirmada (sem blur/Enter) não pode
@@ -221,6 +225,26 @@ export function QuoteDrawer() {
   }, [drawerOpen, assinaturaSkus]);
 
   const usoDaSelecao = resumirUsoDaSelecao(skusDaSelecao.map((sku) => usoPorSku[sku]));
+  // Z-159: o `QuoteItem` não guarda o prazo publicado; a gaveta hidrata do
+  // catálogo. Sem prazo em nenhum item a camada some — nunca inventar data.
+  const idsDaSelecao = cart.items.map((item) => item.productId).filter(Boolean);
+  const assinaturaIds = [...new Set(idsDaSelecao)].sort().join('|');
+  useEffect(() => {
+    if (!drawerOpen || !assinaturaIds) { setPrazosDaSelecao({}); return; }
+    const controller = new AbortController();
+    const ids = assinaturaIds.split('|');
+    void fetchProductsByIds(ids, controller.signal, ids.length)
+      .then((produtos) => {
+        if (controller.signal.aborted) return;
+        setPrazosDaSelecao(Object.fromEntries(produtos.map((produto) => [produto.id, produto.leadTimeDays ?? null])));
+      })
+      .catch(() => { if (!controller.signal.aborted) setPrazosDaSelecao({}); });
+    return () => controller.abort();
+  }, [drawerOpen, assinaturaIds]);
+  const prazoDaSelecao = approvalLeadTime(
+    cart.items.map((item) => ({ leadTimeDays: prazosDaSelecao[item.productId] ?? null })),
+  );
+  const prazoFrase = approvalLeadTimeSentence(prazoDaSelecao);
   const itemMaisFraco = usoDaSelecao
     ? cart.items.reduce<typeof cart.items[number] | null>((fraco, item) => {
       const indice = usoPorSku[item.sku];
@@ -431,6 +455,14 @@ export function QuoteDrawer() {
                 <small>
                   Vida do brinde: quanto tempo ele continua em uso, do que o próprio produto declara.
                   {itemMaisFraco && <> Veja <Link to={`/produto/${itemMaisFraco.slug}`}>a vida do brinde de {itemMaisFraco.name}</Link> para ver de onde vem o número.</>}
+                </small>
+              </div>
+            )}
+            {prazoFrase && (
+              <div className="quote-drawer__usage" data-camada="prazo">
+                <p>{prazoFrase}</p>
+                <small>
+                  Prazo publicado no catálogo, em dias úteis, do item mais lento da seleção. Sem prazo publicado nesta seleção, a linha não aparece.
                 </small>
               </div>
             )}
