@@ -35,10 +35,8 @@ export interface RevealPoint {
 }
 
 export interface RevealLayout {
-  /** Largura do quadro, em pixels do canvas. */
+  /** Lado do quadro, em pixels do canvas. */
   side: number;
-  /** Altura do quadro; igual a `side` no quadro quadrado da janela do produto. */
-  boxHeight: number;
   /** Onde a foto cai dentro do quadro (`object-fit: contain`). */
   offsetX: number;
   offsetY: number;
@@ -96,10 +94,9 @@ export function revealPhotoColor(data: Uint8ClampedArray, width: number, height:
 /**
  * Escolhe os pontos a partir dos pixels RGBA da cópia reduzida. Pontos de
  * borda (contorno do produto e do logo) saem mais fortes; o miolo, mais leve.
- * `random` é injetável para o teste ser determinístico; `share` (0 a 1) reduz a
- * quantidade de pontos para quadros pequenos, como as miniaturas da conta.
+ * `random` é injetável para o teste ser determinístico.
  */
-export function sampleRevealPoints(data: Uint8ClampedArray, width: number, height: number, random: () => number = Math.random, share = 1): RevealPoint[] {
+export function sampleRevealPoints(data: Uint8ClampedArray, width: number, height: number, random: () => number = Math.random): RevealPoint[] {
   const total = width * height;
   if (width < 5 || height < 5 || data.length < total * 4) return [];
   const fundo = backgroundColor(data, width, height);
@@ -159,21 +156,19 @@ export function sampleRevealPoints(data: Uint8ClampedArray, width: number, heigh
       });
     }
   };
-  const parte = Math.min(1, Math.max(0, share));
-  criar(miolo, Math.round(INNER_POINTS * parte), false);
-  criar(borda, Math.round(EDGE_POINTS * parte), true);
+  criar(miolo, INNER_POINTS, false);
+  criar(borda, EDGE_POINTS, true);
   return pontos;
 }
 
-/** Encaixa a foto no quadro do mesmo jeito que o `object-fit: contain` da `<img>`; sem `boxHeight` o quadro é quadrado. */
-export function revealLayout(side: number, sampleWidth: number, sampleHeight: number, photoColor: string | null = null, boxHeight: number = side): RevealLayout {
-  const scale = Math.min(side / Math.max(sampleWidth, 1), boxHeight / Math.max(sampleHeight, 1));
+/** Encaixa a foto no quadro quadrado do mesmo jeito que o `object-fit: contain` da `<img>`. */
+export function revealLayout(side: number, sampleWidth: number, sampleHeight: number, photoColor: string | null = null): RevealLayout {
+  const scale = side / Math.max(sampleWidth, sampleHeight, 1);
   return {
     side,
-    boxHeight,
     scale,
     offsetX: (side - sampleWidth * scale) / 2,
-    offsetY: (boxHeight - sampleHeight * scale) / 2,
+    offsetY: (side - sampleHeight * scale) / 2,
     width: sampleWidth * scale,
     height: sampleHeight * scale,
     photoColor,
@@ -184,15 +179,15 @@ export function revealLayout(side: number, sampleWidth: number, sampleHeight: nu
  * Desenha um instante da revelação. O quadro começa tampando a imagem pronta
  * com a cor do quadro (e, sobre a foto, com o fundo liso dela); os pontos chegam, a tampa some e os pontos somem depois.
  */
-export function drawRevealFrame(ctx: CanvasRenderingContext2D, pontos: readonly RevealPoint[], seconds: number, layout: RevealLayout, tileColor: string = TILE_COLOR): void {
-  const { side, boxHeight, scale, offsetX, offsetY } = layout;
+export function drawRevealFrame(ctx: CanvasRenderingContext2D, pontos: readonly RevealPoint[], seconds: number, layout: RevealLayout): void {
+  const { side, scale, offsetX, offsetY } = layout;
   ctx.globalAlpha = 1;
-  ctx.clearRect(0, 0, side, boxHeight);
+  ctx.clearRect(0, 0, side, side);
   const tampa = 1 - clamp01((seconds - 1.5) / 0.8);
   if (tampa > 0) {
     ctx.globalAlpha = tampa;
-    ctx.fillStyle = tileColor;
-    ctx.fillRect(0, 0, side, boxHeight);
+    ctx.fillStyle = TILE_COLOR;
+    ctx.fillRect(0, 0, side, side);
     if (layout.photoColor) {
       ctx.fillStyle = layout.photoColor;
       ctx.fillRect(offsetX, offsetY, layout.width, layout.height);
@@ -216,15 +211,6 @@ export function drawRevealFrame(ctx: CanvasRenderingContext2D, pontos: readonly 
   ctx.globalAlpha = 1;
 }
 
-export interface RevealOptions {
-  /** Duração total, em segundos; o ritmo interno acompanha. Padrão: `REVEAL_SECONDS`. */
-  seconds?: number;
-  /** Parte dos pontos a usar (0 a 1), para quadros pequenos. Padrão: 1. */
-  share?: number;
-  /** Cor do quadro por baixo da foto. Padrão: a da janela do produto. */
-  tileColor?: string;
-}
-
 /** `true` quando o aparelho pede menos movimento (ou não sabe responder). */
 export function prefersReducedMotion(): boolean {
   if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return true;
@@ -236,22 +222,13 @@ export function prefersReducedMotion(): boolean {
  * Devolve a função que cancela, ou `null` quando não é para animar — nesse
  * caso quem chamou tira o overlay e a imagem pronta aparece direto.
  */
-export function startParticleReveal(
-  overlay: HTMLCanvasElement,
-  source: HTMLCanvasElement | HTMLImageElement,
-  onDone: () => void,
-  options: RevealOptions = {},
-): (() => void) | null {
+export function startParticleReveal(overlay: HTMLCanvasElement, source: HTMLCanvasElement, onDone: () => void): (() => void) | null {
   if (prefersReducedMotion() || typeof requestAnimationFrame !== 'function') return null;
-  const origemLargura = 'naturalWidth' in source ? source.naturalWidth : source.width;
-  const origemAltura = 'naturalHeight' in source ? source.naturalHeight : source.height;
-  if (!origemLargura || !origemAltura) return null;
-  const duracao = options.seconds && options.seconds > 0 ? options.seconds : REVEAL_SECONDS;
-  const velocidade = REVEAL_SECONDS / duracao;
+  if (!source.width || !source.height) return null;
   try {
-    const escala = Math.min(1, REVEAL_SAMPLE_SIDE / Math.max(origemLargura, origemAltura));
-    const largura = Math.max(1, Math.round(origemLargura * escala));
-    const altura = Math.max(1, Math.round(origemAltura * escala));
+    const escala = Math.min(1, REVEAL_SAMPLE_SIDE / Math.max(source.width, source.height));
+    const largura = Math.max(1, Math.round(source.width * escala));
+    const altura = Math.max(1, Math.round(source.height * escala));
     const amostra = document.createElement('canvas');
     amostra.width = largura;
     amostra.height = altura;
@@ -259,32 +236,31 @@ export function startParticleReveal(
     if (!leitura) return null;
     leitura.drawImage(source, 0, 0, largura, altura);
     const pixels = leitura.getImageData(0, 0, largura, altura).data;
-    const pontos = sampleRevealPoints(pixels, largura, altura, Math.random, options.share ?? 1);
+    const pontos = sampleRevealPoints(pixels, largura, altura);
     if (pontos.length < REVEAL_MIN_POINTS) return null;
 
     const densidade = Math.min(typeof window.devicePixelRatio === 'number' ? window.devicePixelRatio : 1, 2);
     const lado = Math.max(1, Math.round((overlay.clientWidth || REVEAL_SAMPLE_SIDE) * densidade));
-    const alto = overlay.clientHeight ? Math.max(1, Math.round(overlay.clientHeight * densidade)) : lado;
     overlay.width = lado;
-    overlay.height = alto;
+    overlay.height = lado;
     const ctx = overlay.getContext('2d');
     if (!ctx) return null;
-    const layout = revealLayout(lado, largura, altura, revealPhotoColor(pixels, largura, altura), alto);
+    const layout = revealLayout(lado, largura, altura, revealPhotoColor(pixels, largura, altura));
 
     let quadro = 0;
     let inicio = -1;
     let cancelado = false;
     // O primeiro quadro sai já, antes da pintura: a imagem pronta não pisca.
-    drawRevealFrame(ctx, pontos, 0, layout, options.tileColor);
+    drawRevealFrame(ctx, pontos, 0, layout);
     const passo = (agora: number) => {
       if (cancelado) return;
       if (inicio < 0) inicio = agora;
-      const segundos = ((agora - inicio) / 1000) * velocidade;
+      const segundos = (agora - inicio) / 1000;
       if (segundos >= REVEAL_SECONDS) {
         onDone();
         return;
       }
-      drawRevealFrame(ctx, pontos, segundos, layout, options.tileColor);
+      drawRevealFrame(ctx, pontos, segundos, layout);
       quadro = requestAnimationFrame(passo);
     };
     quadro = requestAnimationFrame(passo);

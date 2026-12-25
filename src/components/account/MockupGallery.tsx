@@ -10,7 +10,6 @@ import {
   type SavedMockup,
 } from '../../lib/customerMockups';
 import { fetchProductsBySkus } from '../../lib/catalog';
-import { prefersReducedMotion, startParticleReveal } from '../../lib/mockup/particleReveal';
 import './mockup-gallery.css';
 
 function errorLabel(error: unknown): string {
@@ -20,91 +19,6 @@ function errorLabel(error: unknown): string {
 
 function productUrl(sku: string): string {
   return `/produto/${encodeURIComponent(sku.toLowerCase())}`;
-}
-
-/** Ritmo aprovado para as miniaturas: mais curto e com menos pontos que a janela do produto. */
-const THUMB_REVEAL = { seconds: 1.6, share: 0.45, tileColor: '#fffef8' } as const;
-const THUMB_STAGGER_MS = 150;
-
-/** Estado comum da galeria: quem já tocou não repete, e as miniaturas entram em fila. */
-interface RevealQueue {
-  done: Set<string>;
-  nextStart: number;
-}
-
-/**
- * Miniatura que se forma em pontos uma vez, quando aparece na tela. A imagem é
- * pedida com CORS só para o efeito ler os pixels; se o servidor recusar, ela é
- * pedida de novo do jeito de sempre e aparece direto, sem animação.
- */
-function MockupThumb({ id, url, alt, queue }: { id: string; url: string; alt: string; queue: RevealQueue }) {
-  const [cobrindo, setCobrindo] = useState(() => !queue.done.has(id) && !prefersReducedMotion());
-  const [pediuCors] = useState(cobrindo);
-  const [semCors, setSemCors] = useState(false);
-  const [carregada, setCarregada] = useState(false);
-  const [naTela, setNaTela] = useState(() => typeof IntersectionObserver !== 'function');
-  const caixaRef = useRef<HTMLDivElement>(null);
-  const imagemRef = useRef<HTMLImageElement>(null);
-  const pontosRef = useRef<HTMLCanvasElement>(null);
-  const usarCors = pediuCors && !semCors;
-
-  useEffect(() => {
-    const imagem = imagemRef.current;
-    if (imagem?.complete && imagem.naturalWidth > 0) setCarregada(true);
-  }, []);
-
-  useEffect(() => {
-    const caixa = caixaRef.current;
-    if (!cobrindo || naTela || !caixa) return undefined;
-    const observador = new IntersectionObserver((entradas) => {
-      if (entradas.some((entrada) => entrada.isIntersecting)) setNaTela(true);
-    });
-    observador.observe(caixa);
-    return () => observador.disconnect();
-  }, [cobrindo, naTela]);
-
-  useEffect(() => {
-    if (!cobrindo || !carregada || !naTela) return undefined;
-    const pontos = pontosRef.current;
-    const imagem = imagemRef.current;
-    if (!pontos || !imagem) {
-      setCobrindo(false);
-      return undefined;
-    }
-    queue.done.add(id);
-    const agora = Date.now();
-    const inicio = Math.max(agora, queue.nextStart);
-    queue.nextStart = inicio + THUMB_STAGGER_MS;
-    let cancelar: (() => void) | null = null;
-    const espera = window.setTimeout(() => {
-      cancelar = startParticleReveal(pontos, imagem, () => setCobrindo(false), THUMB_REVEAL);
-      if (cancelar) pontos.dataset.playing = 'true';
-      else setCobrindo(false);
-    }, inicio - agora);
-    return () => {
-      window.clearTimeout(espera);
-      cancelar?.();
-    };
-  }, [cobrindo, carregada, naTela, id, queue]);
-
-  return (
-    <div className="mockup-gallery__thumb" ref={caixaRef}>
-      <img
-        ref={imagemRef}
-        src={url}
-        alt={alt}
-        loading="lazy"
-        crossOrigin={usarCors ? 'anonymous' : undefined}
-        onLoad={() => setCarregada(true)}
-        onError={() => {
-          if (!usarCors) return;
-          setSemCors(true);
-          setCobrindo(false);
-        }}
-      />
-      {cobrindo ? <canvas ref={pontosRef} className="mockup-gallery__reveal" aria-hidden="true" /> : null}
-    </div>
-  );
 }
 
 export function MockupGallery() {
@@ -119,7 +33,6 @@ export function MockupGallery() {
   const [retryKey, setRetryKey] = useState(0);
   const [confirmingDelete, setConfirmingDelete] = useState<string | null>(null);
   const loadedRef = useRef(false);
-  const [revealQueue] = useState<RevealQueue>(() => ({ done: new Set(), nextStart: 0 }));
 
   useEffect(() => {
     if (!user) {
@@ -204,16 +117,16 @@ export function MockupGallery() {
             const url = urls[mockup.id];
             return (
               <li key={mockup.id}>
-                {url ? (
-                  <MockupThumb id={mockup.id} url={url} alt={`Prévia do mockup de ${nome ?? mockup.sku}`} queue={revealQueue} />
-                ) : (
-                  <div className="mockup-gallery__thumb">
+                <div className="mockup-gallery__thumb">
+                  {url ? (
+                    <img src={url} alt={`Prévia do mockup de ${nome ?? mockup.sku}`} loading="lazy" />
+                  ) : (
                     <span className="mockup-gallery__missing">
                       <ImageIcon aria-hidden="true" size={18} />
                       {mockup.imageAvailable ? 'Imagem indisponível' : 'Imagem expirou'}
                     </span>
-                  </div>
-                )}
+                  )}
+                </div>
                 <div className="mockup-gallery__info">
                   <strong>{nome ?? 'Produto indisponível'}</strong>
                   <span>{mockup.sku}</span>
