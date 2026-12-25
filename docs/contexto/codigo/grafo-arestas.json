@@ -739,7 +739,8 @@
    "src/components/account/mockup-gallery.css",
    "src/context/customerAuth.ts",
    "src/lib/catalog.ts",
-   "src/lib/customerMockups.ts"
+   "src/lib/customerMockups.ts",
+   "src/lib/mockup/particleReveal.ts"
   ],
   "src/components/account/MyKits.tsx": [
    "src/components/account/my-kits.css",

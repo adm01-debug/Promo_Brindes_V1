@@ -42,7 +42,7 @@
     "MockupGallery"
    ],
    "export_default": null,
-   "linhas": 159,
+   "linhas": 246,
    "dominio": "components/account",
    "hooks_locais": [
     "useCustomerAuth"

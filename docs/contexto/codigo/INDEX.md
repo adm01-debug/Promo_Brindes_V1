@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8b33039e2c2f607f7d5c610599b5314341b8b846` (2026-12-25T11:24:02Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8c91d0c645ba14803ad5fa62d83b6fe252c2cc26` (2026-12-25T16:38:32Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (911), Markdown (242), SQL (180), JavaScript (111), JSON (83), CSS (37), YAML (26), Python (8)
+- linguagens: TypeScript (913), Markdown (242), SQL (180), JavaScript (111), JSON (83), CSS (37), YAML (26), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: vercel-functions
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1836 |
-| arquivos_codigo | 1028 |
-| linhas_codigo | 141319 |
+| arquivos_total | 1838 |
+| arquivos_codigo | 1030 |
+| linhas_codigo | 141821 |
 | rotas | 64 |
 | rotas_http_backend | 27 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 34 |
 | migrations | 113 |
 | cron_jobs | 0 |
-| testes | 583 |
+| testes | 585 |
 | workflows | 22 |
 | scripts | 60 |
 | docs_md | 242 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (92), src/pages (37), src/context (3)
 - hooks: src/lib (14), src/components (3), src/context (3)
 - servicos_logica: src/lib (180), api/_lib (45), src/context (4)
-- testes: co-localizado (*.test) (287), tests/ (174), e2e/ (54)
+- testes: co-localizado (*.test) (288), tests/ (174), e2e/ (55)
 - edge_functions: n/d
 - migrations: site-supabase/supabase/migrations
 - scripts: scripts/maintenance (4), scripts/inventario (3), scripts/regras_negocio (3)
@@ -219,13 +219,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (194)
-- scripts/check-performance-budget.mjs (59)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (195)
+- scripts/check-performance-budget.mjs (60)
 - src/styles.css (51)
 - docs/execucao/PLANO_Z_PROGRESSO.md (50)
 - e2e/smoke.spec.ts (42)
 - src/pages/QuotePage.tsx (36)
-- package.json (33)
+- package.json (32)
 - docs/inventario-afirmacoes/afirmacoes.json (31)
 - src/components/QuoteDrawer.tsx (31)
 - tests/check-performance-budget.node.mjs (31)
@@ -482,6 +482,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-25 `8c91d0c` feat(conta): miniaturas de "Meus mockups" se formam em pontos (#794)
 - 2026-12-25 `8b33039` chore(z): corrige 54 linhas danificadas do plano Z (#787)
 - 2026-12-25 `034711f` docs(auditoria): atualiza a auditoria técnica com nota nas 20 dimensões (6,4) (#789)
 - 2026-12-25 `e07b82e` docs(z): Z-223 e Z-284 constam como entregues, com PR e SHA reais (#786)
@@ -496,7 +497,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-24 `10c9a8f` feat(produto): video de uso avisa qual cor aparece (Z-145) + plano com as Z ja entregues (#778)
 - 2026-12-24 `de67e71` fix(ci): instala os navegadores que o package-lock pede no cross-browser (#770)
 - 2026-12-24 `325d7bf` docs(z): Z-181 fechada — os cinco eventos do kit disparam na main (#771)
-- 2026-12-24 `2a6f0cd` feat(relacionamento): permite injetar a data de referencia no lembrete de momentos (#772)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

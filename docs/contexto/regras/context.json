@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "8b33039e2c2f607f7d5c610599b5314341b8b846",
+  "sha": "8c91d0c645ba14803ad5fa62d83b6fe252c2cc26",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-25 12:20 UTC",
-  "files_total": 1640,
-  "code_files": 1210,
-  "code_lines": 171795,
+  "generated_at": "2026-12-25 17:34 UTC",
+  "files_total": 1642,
+  "code_files": 1212,
+  "code_lines": 172297,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "ac4b002e1755d152",
+ "facts_hash": "58e5b05799dd1b17",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -372,8 +372,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 630,
-   ".tsx": 281,
+   ".ts": 631,
+   ".tsx": 282,
    ".sql": 180,
    ".mjs": 110,
    ".py": 8,
@@ -11302,7 +11302,7 @@
      "withdraw_my_quote_contact_consent",
      "withdraw_my_whatsapp_consent"
     ],
-    "deps_count": 69
+    "deps_count": 70
    },
    {
     "path": "",
@@ -12009,7 +12009,7 @@
      "withdraw_my_quote_contact_consent",
      "withdraw_my_whatsapp_consent"
     ],
-    "deps_count": 71
+    "deps_count": 72
    },
    {
     "path": "/minha-conta/orcamentos/:id",
@@ -12612,7 +12612,7 @@
     "file": ".github/workflows/stale-branches.yml"
    }
   ],
-  "components_count": 194,
+  "components_count": 195,
   "hooks": [
    {
     "name": "useFeedPosition",
@@ -13162,8 +13162,8 @@
   },
   {
    "module": "e2e",
-   "files": 54,
-   "lines": 8154,
+   "files": 55,
+   "lines": 8281,
    "tables": [],
    "exports": [
     "analytics.ts: CapturedAnalyticsEvent, captureAnalytics, readAnalytics, containsInOrder, expectFunnelSequence",
@@ -13212,6 +13212,7 @@
     "e2e/kit.mobile.spec.ts",
     "e2e/magazine.mobile.spec.ts",
     "e2e/magazine.print.spec.ts",
+    "e2e/mockup-gallery-reveal.spec.ts",
     "e2e/mockup-reveal.spec.ts",
     "e2e/navigation.spec.ts",
     "e2e/performance-css.spec.ts",
@@ -13242,7 +13243,7 @@
   {
    "module": "scripts",
    "files": 66,
-   "lines": 27180,
+   "lines": 27189,
    "tables": [
     "a",
     "contacts",
@@ -13652,8 +13653,8 @@
   },
   {
    "module": "src/components",
-   "files": 176,
-   "lines": 18422,
+   "files": 177,
+   "lines": 18710,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -13803,7 +13804,7 @@
     "src/components/account/CompanyCalendar.tsx",
     "src/components/account/LocalStateImport.test.tsx",
     "src/components/account/LocalStateImport.tsx",
-    "src/components/account/MockupGallery.test.tsx"
+    "src/components/account/MockupGallery.reveal.test.tsx"
    ]
   },
   {
@@ -13853,7 +13854,7 @@
   {
    "module": "src/lib",
    "files": 335,
-   "lines": 30872,
+   "lines": 30950,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, OverlayCloseVia, LoadSurface, LoadFailureReason",
@@ -21363,6 +21364,11 @@
     "value": "6"
    },
    {
+    "file": "src/components/account/MockupGallery.tsx",
+    "name": "THUMB_STAGGER_MS",
+    "value": "150"
+   },
+   {
     "file": "src/components/account/MyKits.tsx",
     "name": "KIT_THUMBS_VISIVEIS",
     "value": "5"
@@ -25114,6 +25120,18 @@
    {
     "file": "e2e/magazine.print.spec.ts",
     "name": "a versão de impressão monta folhas A4 e chama a impressão uma vez (Z-199)"
+   },
+   {
+    "file": "e2e/mockup-gallery-reveal.spec.ts",
+    "name": "as miniaturas salvas se formam em pontos e depois mostram a imagem"
+   },
+   {
+    "file": "e2e/mockup-gallery-reveal.spec.ts",
+    "name": "com "
+   },
+   {
+    "file": "e2e/mockup-gallery-reveal.spec.ts",
+    "name": "servidor de arquivos sem CORS: a imagem aparece mesmo assim, sem animação"
    },
    {
     "file": "e2e/mockup-reveal.spec.ts",
@@ -33216,6 +33234,38 @@
     "name": "sem seleção no aparelho não chama o servidor"
    },
    {
+    "file": "src/components/account/MockupGallery.reveal.test.tsx",
+    "name": "MockupGallery: miniaturas em pontos"
+   },
+   {
+    "file": "src/components/account/MockupGallery.reveal.test.tsx",
+    "name": "cada miniatura toca uma vez, em fila, com o ritmo curto aprovado"
+   },
+   {
+    "file": "src/components/account/MockupGallery.reveal.test.tsx",
+    "name": "com "
+   },
+   {
+    "file": "src/components/account/MockupGallery.reveal.test.tsx",
+    "name": "servidor que recusa CORS: pede a imagem de novo sem CORS e não anima"
+   },
+   {
+    "file": "src/components/account/MockupGallery.reveal.test.tsx",
+    "name": "quando o efeito desiste (foto sem figura, canvas bloqueado), a tampa sai"
+   },
+   {
+    "file": "src/components/account/MockupGallery.reveal.test.tsx",
+    "name": "só toca quando a miniatura entra na tela"
+   },
+   {
+    "file": "src/components/account/MockupGallery.reveal.test.tsx",
+    "name": "apagar um mockup não faz as outras miniaturas tocarem de novo"
+   },
+   {
+    "file": "src/components/account/MockupGallery.reveal.test.tsx",
+    "name": "sair da página no meio cancela a animação"
+   },
+   {
     "file": "src/components/account/MockupGallery.test.tsx",
     "name": "MockupGallery"
    },
@@ -39498,6 +39548,26 @@
    {
     "file": "src/lib/mockup/particleReveal.test.ts",
     "name": "composto vazio ou navegador sem canvas 2D não anima"
+   },
+   {
+    "file": "src/lib/mockup/particleReveal.test.ts",
+    "name": "miniaturas da conta (quadro 4:3, ritmo curto)"
+   },
+   {
+    "file": "src/lib/mockup/particleReveal.test.ts",
+    "name": "encaixa foto quadrada num quadro deitado, com faixas dos lados"
+   },
+   {
+    "file": "src/lib/mockup/particleReveal.test.ts",
+    "name": "share reduz a quantidade de pontos e nunca passa do total"
+   },
+   {
+    "file": "src/lib/mockup/particleReveal.test.ts",
+    "name": "aceita <img> como origem, usa a cor do quadro pedida e termina no tempo curto"
+   },
+   {
+    "file": "src/lib/mockup/particleReveal.test.ts",
+    "name": "<img> que ainda não carregou não anima"
    },
    {
     "file": "src/lib/pg4/pricing/priceBands.test.ts",
@@ -59374,6 +59444,24 @@
     "magazine_print"
    ]
   },
+  "e2e/mockup-gallery-reveal.spec.ts": {
+   "path": "e2e/mockup-gallery-reveal.spec.ts",
+   "lines": 127,
+   "is_test": true,
+   "temporal": [
+    "await expect(fotos).toHaveCount(3, { timeout: 15000 });",
+    "await expect(page.getByRole('heading', { name: 'Meus mockups' })).toBeVisible({ timeout: 15000 });",
+    "await expect(page.locator('canvas.mockup-gallery__reveal')).toHaveCount(0, { timeout: 10000 });",
+    "await expect(page.locator('canvas.mockup-gallery__reveal[data-playing]').first()).toBeVisible({ timeout: 10000 });",
+    "await expect(pontos).toHaveCount(0, { timeout: 10000 });",
+    "await expect.poll(() => fotos.first().evaluate((foto: HTMLImageElement) => foto.naturalWidth), { timeout: 10000 }).toBe(240);"
+   ],
+   "tests": [
+    "as miniaturas salvas se formam em pontos e depois mostram a imagem",
+    "com ",
+    "servidor de arquivos sem CORS: a imagem aparece mesmo assim, sem animação"
+   ]
+  },
   "e2e/mockup-reveal.spec.ts": {
    "path": "e2e/mockup-reveal.spec.ts",
    "lines": 111,
@@ -60036,7 +60124,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "path": "scripts/check-performance-budget.mjs",
-   "lines": 939,
+   "lines": 948,
    "env": [
     "PERFORMANCE_BUDGET_PROFILE"
    ],
@@ -67689,6 +67777,21 @@
     "function LocalStateImport"
    ]
   },
+  "src/components/account/MockupGallery.reveal.test.tsx": {
+   "path": "src/components/account/MockupGallery.reveal.test.tsx",
+   "lines": 201,
+   "is_test": true,
+   "tests": [
+    "MockupGallery: miniaturas em pontos",
+    "cada miniatura toca uma vez, em fila, com o ritmo curto aprovado",
+    "com ",
+    "servidor que recusa CORS: pede a imagem de novo sem CORS e não anima",
+    "quando o efeito desiste (foto sem figura, canvas bloqueado), a tampa sai",
+    "só toca quando a miniatura entra na tela",
+    "apagar um mockup não faz as outras miniaturas tocarem de novo",
+    "sair da página no meio cancela a animação"
+   ]
+  },
   "src/components/account/MockupGallery.test.tsx": {
    "path": "src/components/account/MockupGallery.test.tsx",
    "lines": 119,
@@ -67705,12 +67808,18 @@
   },
   "src/components/account/MockupGallery.tsx": {
    "path": "src/components/account/MockupGallery.tsx",
-   "lines": 159,
+   "lines": 246,
    "exports": [
     "function MockupGallery"
    ],
    "errors": [
     "Este mockup não foi encontrado. Recarregue a página."
+   ],
+   "params": [
+    {
+     "name": "THUMB_STAGGER_MS",
+     "value": "150"
+    }
    ]
   },
   "src/components/account/MyKits.test.tsx": {
@@ -76443,7 +76552,7 @@
   },
   "src/lib/mockup/particleReveal.test.ts": {
    "path": "src/lib/mockup/particleReveal.test.ts",
-   "lines": 290,
+   "lines": 344,
    "is_test": true,
    "errors": [
     "canvas tainted"
@@ -76474,12 +76583,17 @@
     "cancelar para na hora: não desenha mais nem avisa",
     "foto sem figura reconhecível não anima",
     "canvas bloqueado (CORS) não derruba a prévia: só não anima",
-    "composto vazio ou navegador sem canvas 2D não anima"
+    "composto vazio ou navegador sem canvas 2D não anima",
+    "miniaturas da conta (quadro 4:3, ritmo curto)",
+    "encaixa foto quadrada num quadro deitado, com faixas dos lados",
+    "share reduz a quantidade de pontos e nunca passa do total",
+    "aceita <img> como origem, usa a cor do quadro pedida e termina no tempo curto",
+    "<img> que ainda não carregou não anima"
    ]
   },
   "src/lib/mockup/particleReveal.ts": {
    "path": "src/lib/mockup/particleReveal.ts",
-   "lines": 276,
+   "lines": 300,
    "exports": [
     "const REVEAL_SECONDS",
     "const REVEAL_SAMPLE_SIDE",
@@ -76490,6 +76604,7 @@
     "function sampleRevealPoints",
     "function revealLayout",
     "function drawRevealFrame",
+    "interface RevealOptions",
     "function prefersReducedMotion",
     "function startParticleReveal"
    ],
@@ -82294,10 +82409,26 @@
   }
  },
  "git": {
-  "sha": "8b33039e2c2f607f7d5c610599b5314341b8b846",
+  "sha": "8c91d0c645ba14803ad5fa62d83b6fe252c2cc26",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "8c91d0c",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "feat(conta): miniaturas de \"Meus mockups\" se formam em pontos (#794)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "e2e/mockup-gallery-reveal.spec.ts",
+     "scripts/check-performance-budget.mjs",
+     "src/components/account/MockupGallery.reveal.test.tsx",
+     "src/components/account/MockupGallery.tsx",
+     "src/components/account/mockup-gallery.css",
+     "src/lib/mockup/particleReveal.test.ts",
+     "src/lib/mockup/particleReveal.ts"
+    ]
+   },
    {
     "sha": "8b33039",
     "date": "2026-12-25",
@@ -82699,16 +82830,6 @@
      "src/pages/ApprovalPrintPage.tsx",
      "tests/validate-encoding.node.mjs"
     ]
-   },
-   {
-    "sha": "36fb019",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "docs(planos): marca Z-230 entregue na #749 e regera o indice (#750)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/execucao/PLANO_Z_PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
@@ -82717,20 +82838,24 @@
     14
    ],
    [
+    "scripts/check-performance-budget.mjs",
+    5
+   ],
+   [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
-    6
+    5
    ],
    [
     "src/pages/ProductPage.tsx",
     4
    ],
    [
-    "scripts/check-performance-budget.mjs",
+    "docs/plano-z/04-blocos-G-H.md",
     4
    ],
    [
-    "docs/plano-z/04-blocos-G-H.md",
-    4
+    "src/lib/mockup/particleReveal.test.ts",
+    3
    ],
    [
     "package.json",
@@ -82745,11 +82870,11 @@
     3
    ],
    [
-    "package-lock.json",
+    "src/lib/mockup/particleReveal.ts",
     2
    ],
    [
-    "src/lib/mockup/particleReveal.test.ts",
+    "package-lock.json",
     2
    ],
    [
@@ -82765,31 +82890,27 @@
     2
    ],
    [
+    "e2e/mockup-gallery-reveal.spec.ts",
+    1
+   ],
+   [
+    "src/components/account/MockupGallery.reveal.test.tsx",
+    1
+   ],
+   [
+    "src/components/account/MockupGallery.tsx",
+    1
+   ],
+   [
+    "src/components/account/mockup-gallery.css",
+    1
+   ],
+   [
     "AUDITORIA.md",
     1
    ],
    [
     "src/lib/productSeo.test.ts",
-    1
-   ],
-   [
-    "src/lib/productSeo.ts",
-    1
-   ],
-   [
-    "src/components/product/PriceBands.test.tsx",
-    1
-   ],
-   [
-    "src/components/product/PriceBands.tsx",
-    1
-   ],
-   [
-    "src/lib/pg4/pricing/priceBands.test.ts",
-    1
-   ],
-   [
-    "src/lib/pg4/pricing/priceBands.ts",
     1
    ]
   ]

@@ -407,8 +407,8 @@
   {
    "modulo": "components/account",
    "arquivos": 5,
-   "testes": 4,
-   "linhas": 1021,
+   "testes": 5,
+   "linhas": 1108,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -480,7 +480,8 @@
    "depende_de_modulos": [
     "components/magazine",
     "context",
-    "lib"
+    "lib",
+    "lib/mockup"
    ],
    "pacotes_externos": [
     "lucide-react",
@@ -1493,7 +1494,7 @@
    "modulo": "lib/mockup",
    "arquivos": 4,
    "testes": 4,
-   "linhas": 474,
+   "linhas": 498,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1516,6 +1517,7 @@
     "rpcs": []
    },
    "importado_por_outros_modulos": [
+    "components/account",
     "components/product",
     "lib"
    ],

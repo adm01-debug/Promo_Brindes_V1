@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8b33039e2c2f607f7d5c610599b5314341b8b846",
+  "commit": "8c91d0c645ba14803ad5fa62d83b6fe252c2cc26",
   "branch": "main",
-  "data_commit": "2026-12-25T11:24:02Z",
+  "data_commit": "2026-12-25T16:38:32Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "8c91d0c",
+    "data": "2026-12-25",
+    "assunto": "feat(conta): miniaturas de \"Meus mockups\" se formam em pontos (#794)"
+   },
    {
     "sha": "8b33039",
     "data": "2026-12-25",
@@ -126,18 +131,13 @@
     "sha": "8314090",
     "data": "2026-12-18",
     "assunto": "test(banco): trava os grants das RPCs de kit, mockup e momento (issue #726) (#753)"
-   },
-   {
-    "sha": "a4be042",
-    "data": "2026-12-18",
-    "assunto": "feat(briefing): contexto da campanha, ideia, quiz e aviso de repetição na nota (Z-224) (#751)"
    }
   ],
-  "arquivos_mudados_7d": 179,
+  "arquivos_mudados_7d": 105,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 194
+    "mudancas": 195
    },
    {
     "pasta": "src/components/feed",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "scripts/check-performance-budget.mjs",
-    "mudancas": 57
+    "mudancas": 58
    },
    {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
@@ -180,6 +180,10 @@
     "mudancas": 32
    },
    {
+    "pasta": "src/components/account",
+    "mudancas": 31
+   },
+   {
     "pasta": "docs/inventario-afirmacoes/afirmacoes.json",
     "mudancas": 30
    },
@@ -190,20 +194,16 @@
    {
     "pasta": "tests/check-performance-budget.node.mjs",
     "mudancas": 29
-   },
-   {
-    "pasta": "src/components/account",
-    "mudancas": 28
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 194
+    "mudancas": 195
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
-    "mudancas": 59
+    "mudancas": 60
    },
    {
     "arquivo": "src/styles.css",
@@ -223,7 +223,7 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 33
+    "mudancas": 32
    },
    {
     "arquivo": "docs/inventario-afirmacoes/afirmacoes.json",
@@ -274,10 +274,6 @@
     "mudancas": 20
    },
    {
-    "arquivo": "scripts/automation.config.json",
-    "mudancas": 19
-   },
-   {
     "arquivo": "src/pages/CommemorativeDatesPage.tsx",
     "mudancas": 19
    },
@@ -287,6 +283,10 @@
    },
    {
     "arquivo": "docs/DATABASE_SCHEMA.md",
+    "mudancas": 18
+   },
+   {
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 18
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 311
+    "commits": 312
    },
    {
     "autor": "Claude",
@@ -318,9 +318,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1836,
-  "arquivos_codigo": 1028,
-  "linhas_codigo": 141319,
+  "arquivos_total": 1838,
+  "arquivos_codigo": 1030,
+  "linhas_codigo": 141821,
   "rotas": 64,
   "rotas_http_backend": 27,
   "vistas_por_id": 0,
@@ -332,7 +332,7 @@
   "tabelas": 34,
   "migrations": 113,
   "cron_jobs": 0,
-  "testes": 583,
+  "testes": 585,
   "workflows": 22,
   "scripts": 60,
   "docs_md": 242
@@ -578,6 +578,10 @@
    "arquivos": 1,
    "linhas": 91
   },
+  "e2e/mockup-gallery-reveal.spec.ts": {
+   "arquivos": 1,
+   "linhas": 127
+  },
   "e2e/mockup-reveal.spec.ts": {
    "arquivos": 1,
    "linhas": 111
@@ -712,7 +716,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "arquivos": 1,
-   "linhas": 939
+   "linhas": 948
   },
   "scripts/ci": {
    "arquivos": 1,
@@ -1059,8 +1063,8 @@
    "linhas": 270
   },
   "src/components": {
-   "arquivos": 176,
-   "linhas": 18422
+   "arquivos": 177,
+   "linhas": 18710
   },
   "src/context": {
    "arquivos": 13,
@@ -1068,7 +1072,7 @@
   },
   "src/lib": {
    "arquivos": 335,
-   "linhas": 30872
+   "linhas": 30950
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -1354,7 +1358,7 @@
   },
   {
    "arquivo": "scripts/check-performance-budget.mjs",
-   "linhas": 939
+   "linhas": 948
   },
   {
    "arquivo": "scripts/maintenance/run.mjs",

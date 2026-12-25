@@ -2347,7 +2347,7 @@
     "context",
     "pages"
    ],
-   "coberto_por_testes": 10,
+   "coberto_por_testes": 11,
    "orfao": false
   },
   {
@@ -3099,7 +3099,7 @@
     "pages",
     "pages/admin"
    ],
-   "coberto_por_testes": 12,
+   "coberto_por_testes": 13,
    "orfao": false
   },
   {
@@ -3958,7 +3958,7 @@
     "components/account",
     "components/product"
    ],
-   "coberto_por_testes": 3,
+   "coberto_por_testes": 4,
    "orfao": false
   },
   {
@@ -5331,6 +5331,7 @@
     "REVEAL_SAMPLE_SIDE",
     "REVEAL_SECONDS",
     "RevealLayout",
+    "RevealOptions",
     "RevealPoint",
     "drawRevealFrame",
     "prefersReducedMotion",
@@ -5340,7 +5341,7 @@
     "startParticleReveal"
    ],
    "export_default": null,
-   "linhas": 276,
+   "linhas": 300,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -5349,11 +5350,12 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_modulos": [
+    "components/account",
     "components/product"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {
