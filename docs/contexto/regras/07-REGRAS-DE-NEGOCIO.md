@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bfb7d0a0cf` · branch `main` · 2026-12-24 23:35 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ee977925fe` · branch `main` · 2026-12-25 00:06 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2254,7 +2254,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (5667 testes em 561 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5680 testes em 564 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2558,7 +2558,7 @@ _nenhum item encontrado_
 | `tests/render-workflow-docs.node.mjs` | 6 | extrai o bloco # docs: com as quatro chaves · linha mais indentada continua o valor da chave anterior · workflow sem bloco devolve null · extrai itens de # nao-e-bug: e junta a continuação indentada … |
 | `tests/api/catalog-validation.test.ts` | 6 | reconcileQuoteItems · reconcilia a cor legada pelo nome publicado, sem inventar ID de variante · ignora variant_id vazado no swatch: o contrato público proíbe a coluna · não aceita uma cor legada que não está mais publicada … |
 | `tests/api/privacy-notice-version.test.ts` | 6 | versão do aviso de privacidade (E-170) · aceita a versão compartilhada e a devolve no payload normalizado · recusa qualquer outra versão · janela de transição da versão anterior (D8) … |
-| … +261 linhas — lista completa em `context.json` | | |
+| … +264 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -2842,6 +2842,8 @@ _nenhum item encontrado_
 | O limite de 4 mantém a ficha enxuta; como o eco do briefing entra antes, | `src/lib/productApplications.ts` |
 | * O campo canônico continua soberano; a taxonomia é apenas um fallback para | `src/lib/productBadges.ts` |
 | dado temporal, que some sozinho; o índice de uso não tem prazo. | `src/lib/productBadges.ts` |
+| A regra é a mesma das outras camadas: sem dado válido, o componente devolve | `src/lib/productLayers.ts` |
+| * Closes de textura (Z-147). O schema exige `alt` com no mínimo 3 caracteres | `src/lib/productLayers.ts` |
 | quantidade, personalização (onde e como), embalagem e prazo. | `src/lib/productLimits.ts` |
 | lugar de um limite esconde que o dado falta e sugere restrição inexistente. | `src/lib/productLimits.ts` |
 | * Texto no lugar da foto quando ela nao pode ser buscada (aviso, nunca trava). */ | `src/lib/productPack.ts` |
@@ -2880,6 +2882,4 @@ _nenhum item encontrado_
 | * A curadoria inteira acabou antes do mínimo — a tela precisa dizer isso. */ | `src/lib/swipeDeck.ts` |
 | * Prazo da tecnica quando o conteudo declara; a view de precos e prazos (Z-158) ainda nao existe. */ | `src/lib/techniques.ts` |
 | porque inventar promessa de prazo ou de acabamento seria pior que omitir. | `src/lib/techniques.ts` |
-| cartoes recorrentes — a pagina \`/tendencias\` nao guarda regra propria. | `src/lib/trends.ts` |
-| * A regra nao inventa numero: quando o conteudo do SKU traz `indiceDeUso` | `src/lib/usageIndex.ts` |
-| … +66 linhas — lista completa em `context.json` | |
+| … +68 linhas — lista completa em `context.json` | |

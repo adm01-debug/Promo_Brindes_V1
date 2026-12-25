@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "bfb7d0a0cf8e6a0a287a96f9437beb26c664824f",
+  "commit": "ee977925fec3e4a553d43639042c52b95f19c1dd",
   "branch": "main",
-  "data_commit": "2026-12-24T22:13:57Z",
+  "data_commit": "2026-12-24T23:25:48Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "ee97792",
+    "data": "2026-12-24",
+    "assunto": "feat(produto): liga as camadas Z-146 (tamanho na mão) e Z-147 (textura) (#774)"
+   },
    {
     "sha": "bfb7d0a",
     "data": "2026-12-24",
@@ -126,18 +131,13 @@
     "sha": "ea84db8",
     "data": "2026-12-18",
     "assunto": "test(e2e): aprovacao e conversa no celular (Z-230) e quantidade e verba no quiz (Z-087) (#749)"
-   },
-   {
-    "sha": "4a62edd",
-    "data": "2026-12-18",
-    "assunto": "feat(analytics): eventos de aprovacao e conversa com origem (Z-229) (#747)"
    }
   ],
-  "arquivos_mudados_7d": 280,
+  "arquivos_mudados_7d": 289,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 190
+    "mudancas": 191
    },
    {
     "pasta": "src/components/feed",
@@ -145,18 +145,18 @@
    },
    {
     "pasta": "scripts/check-performance-budget.mjs",
-    "mudancas": 56
+    "mudancas": 57
    },
    {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
     "mudancas": 52
    },
    {
-    "pasta": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 48
+    "pasta": "src/styles.css",
+    "mudancas": 49
    },
    {
-    "pasta": "src/styles.css",
+    "pasta": "docs/execucao/PLANO_Z_PROGRESSO.md",
     "mudancas": 48
    },
    {
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 190
+    "mudancas": 191
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
@@ -215,18 +215,18 @@
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
-    "mudancas": 43
+    "mudancas": 42
    },
    {
     "arquivo": "src/pages/QuotePage.tsx",
     "mudancas": 37
    },
    {
-    "arquivo": "tests/check-performance-budget.node.mjs",
-    "mudancas": 33
+    "arquivo": "package.json",
+    "mudancas": 32
    },
    {
-    "arquivo": "package.json",
+    "arquivo": "tests/check-performance-budget.node.mjs",
     "mudancas": 32
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 304
+    "commits": 305
    },
    {
     "autor": "Claude",
@@ -318,21 +318,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1822,
-  "arquivos_codigo": 1017,
-  "linhas_codigo": 140680,
+  "arquivos_total": 1831,
+  "arquivos_codigo": 1023,
+  "linhas_codigo": 140924,
   "rotas": 64,
   "rotas_http_backend": 27,
   "vistas_por_id": 0,
   "itens_menu": 15,
   "modulos": 27,
-  "componentes": 130,
+  "componentes": 132,
   "hooks": 20,
   "edge_functions": 0,
   "tabelas": 34,
   "migrations": 113,
   "cron_jobs": 0,
-  "testes": 577,
+  "testes": 580,
   "workflows": 22,
   "scripts": 60,
   "docs_md": 242
@@ -608,7 +608,7 @@
   },
   "e2e/product-layers.mobile.spec.ts": {
    "arquivos": 1,
-   "linhas": 65
+   "linhas": 75
   },
   "e2e/product-pack.spec.ts": {
    "arquivos": 1,
@@ -712,7 +712,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "arquivos": 1,
-   "linhas": 934
+   "linhas": 939
   },
   "scripts/ci": {
    "arquivos": 1,
@@ -1059,16 +1059,16 @@
    "linhas": 270
   },
   "src/components": {
-   "arquivos": 170,
-   "linhas": 18132
+   "arquivos": 174,
+   "linhas": 18279
   },
   "src/context": {
    "arquivos": 13,
    "linhas": 1462
   },
   "src/lib": {
-   "arquivos": 330,
-   "linhas": 30547
+   "arquivos": 332,
+   "linhas": 30623
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -1076,7 +1076,7 @@
   },
   "src/pages": {
    "arquivos": 75,
-   "linhas": 14816
+   "linhas": 14822
   },
   "src/repZ287.test.tsx": {
    "arquivos": 1,
@@ -1354,7 +1354,7 @@
   },
   {
    "arquivo": "scripts/check-performance-budget.mjs",
-   "linhas": 934
+   "linhas": 939
   },
   {
    "arquivo": "scripts/maintenance/run.mjs",

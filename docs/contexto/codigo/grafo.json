@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 499,
- "arestas": 1510,
+ "nos": 502,
+ "arestas": 1519,
  "hubs": [
   {
    "arquivo": "src/types.ts",
@@ -97,6 +97,10 @@
    "importado_por": 16
   },
   {
+   "arquivo": "src/lib/productContent.ts",
+   "importado_por": 16
+  },
+  {
    "arquivo": "src/lib/siteSupabase.ts",
    "importado_por": 16
   },
@@ -146,10 +150,6 @@
   },
   {
    "arquivo": "src/lib/overlayDismiss.ts",
-   "importado_por": 12
-  },
-  {
-   "arquivo": "src/lib/productContent.ts",
    "importado_por": 12
   },
   {
@@ -252,13 +252,18 @@
   },
   {
    "modulo": "components/product",
-   "depende_de": 4,
+   "depende_de": 5,
    "importado_por": 2
   },
   {
    "modulo": "components/magazine",
    "depende_de": 2,
    "importado_por": 3
+  },
+  {
+   "modulo": "components/media",
+   "depende_de": 1,
+   "importado_por": 4
   },
   {
    "modulo": "api/_lib",
@@ -274,11 +279,6 @@
    "modulo": "components/brand",
    "depende_de": 3,
    "importado_por": 1
-  },
-  {
-   "modulo": "components/media",
-   "depende_de": 1,
-   "importado_por": 3
   },
   {
    "modulo": "components/quiz",

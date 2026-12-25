@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "bfb7d0a0cf8e6a0a287a96f9437beb26c664824f",
+  "sha": "ee977925fec3e4a553d43639042c52b95f19c1dd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-24 23:35 UTC",
-  "files_total": 1629,
-  "code_files": 1199,
-  "code_lines": 171156,
+  "generated_at": "2026-12-25 00:06 UTC",
+  "files_total": 1635,
+  "code_files": 1205,
+  "code_lines": 171400,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "fad3b85bf7b54e42",
+ "facts_hash": "9e9120259462851f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -372,8 +372,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 625,
-   ".tsx": 275,
+   ".ts": 627,
+   ".tsx": 279,
    ".sql": 180,
    ".mjs": 110,
    ".py": 8,
@@ -11550,7 +11550,7 @@
      "save_my_brand_kit",
      "save_my_mockup"
     ],
-    "deps_count": 97
+    "deps_count": 103
    },
    {
     "path": "",
@@ -11571,7 +11571,7 @@
      "save_my_brand_kit",
      "save_my_mockup"
     ],
-    "deps_count": 97
+    "deps_count": 103
    },
    {
     "path": "",
@@ -11592,7 +11592,7 @@
      "save_my_brand_kit",
      "save_my_mockup"
     ],
-    "deps_count": 97
+    "deps_count": 103
    },
    {
     "path": "",
@@ -12128,7 +12128,7 @@
      "save_my_brand_kit",
      "save_my_mockup"
     ],
-    "deps_count": 91
+    "deps_count": 97
    },
    {
     "path": "/quiz",
@@ -12612,7 +12612,7 @@
     "file": ".github/workflows/stale-branches.yml"
    }
   ],
-  "components_count": 188,
+  "components_count": 192,
   "hooks": [
    {
     "name": "useFeedPosition",
@@ -13163,7 +13163,7 @@
   {
    "module": "e2e",
    "files": 54,
-   "lines": 8144,
+   "lines": 8154,
    "tables": [],
    "exports": [
     "analytics.ts: CapturedAnalyticsEvent, captureAnalytics, readAnalytics, containsInOrder, expectFunnelSequence",
@@ -13242,7 +13242,7 @@
   {
    "module": "scripts",
    "files": 66,
-   "lines": 27175,
+   "lines": 27180,
    "tables": [
     "a",
     "contacts",
@@ -13652,8 +13652,8 @@
   },
   {
    "module": "src/components",
-   "files": 170,
-   "lines": 18132,
+   "files": 174,
+   "lines": 18279,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -13852,8 +13852,8 @@
   },
   {
    "module": "src/lib",
-   "files": 330,
-   "lines": 30547,
+   "files": 332,
+   "lines": 30623,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, OverlayCloseVia, LoadSurface, LoadFailureReason",
@@ -14009,7 +14009,7 @@
   {
    "module": "src/pages",
    "files": 75,
-   "lines": 14816,
+   "lines": 14822,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -18878,6 +18878,14 @@
    {
     "file": "src/lib/productBadges.ts",
     "text": "dado temporal, que some sozinho; o índice de uso não tem prazo."
+   },
+   {
+    "file": "src/lib/productLayers.ts",
+    "text": "A regra é a mesma das outras camadas: sem dado válido, o componente devolve"
+   },
+   {
+    "file": "src/lib/productLayers.ts",
+    "text": "* Closes de textura (Z-147). O schema exige `alt` com no mínimo 3 caracteres"
    },
    {
     "file": "src/lib/productLimits.ts",
@@ -25147,6 +25155,10 @@
    {
     "file": "e2e/product-layers.mobile.spec.ts",
     "name": "produto curado mostra as camadas de conteudo (Z-168)"
+   },
+   {
+    "file": "e2e/product-layers.mobile.spec.ts",
+    "name": "camadas de escala e textura aparecem quando a ficha tem a midia (Z-146/Z-147)"
    },
    {
     "file": "e2e/product-layers.mobile.spec.ts",
@@ -34101,6 +34113,22 @@
     "name": "sem conta mostra o caminho de login em vez do botão"
    },
    {
+    "file": "src/components/product/SizeInHand.test.tsx",
+    "name": "SizeInHand (Z-146)"
+   },
+   {
+    "file": "src/components/product/SizeInHand.test.tsx",
+    "name": "sem foto de escala a secao nao aparece"
+   },
+   {
+    "file": "src/components/product/SizeInHand.test.tsx",
+    "name": "foto de escala aparece mesmo sem medidas na ficha"
+   },
+   {
+    "file": "src/components/product/SizeInHand.test.tsx",
+    "name": "medidas preenchidas aparecem e as vazias ficam de fora"
+   },
+   {
     "file": "src/components/product/Techniques.test.tsx",
     "name": "Techniques (Z-149)"
    },
@@ -34115,6 +34143,22 @@
    {
     "file": "src/components/product/Techniques.test.tsx",
     "name": "sem amostra avisa em vez de quebrar a imagem"
+   },
+   {
+    "file": "src/components/product/TextureCloseups.test.tsx",
+    "name": "TextureCloseups (Z-147)"
+   },
+   {
+    "file": "src/components/product/TextureCloseups.test.tsx",
+    "name": "sem textura a secao nao aparece"
+   },
+   {
+    "file": "src/components/product/TextureCloseups.test.tsx",
+    "name": "close valido aparece com o alt do schema"
+   },
+   {
+    "file": "src/components/product/TextureCloseups.test.tsx",
+    "name": "todos os closes invalidos deixam a secao fora"
    },
    {
     "file": "src/components/quiz/ShareResult.test.tsx",
@@ -37395,6 +37439,22 @@
    {
     "file": "src/lib/productContent.test.ts",
     "name": "erro no import dinamico vira null, nunca throw"
+   },
+   {
+    "file": "src/lib/productLayers.test.ts",
+    "name": "productLayers (Z-146/Z-147)"
+   },
+   {
+    "file": "src/lib/productLayers.test.ts",
+    "name": "sem conteudo do produto as duas camadas ficam vazias"
+   },
+   {
+    "file": "src/lib/productLayers.test.ts",
+    "name": "tamanho na mao so existe com foto preenchida"
+   },
+   {
+    "file": "src/lib/productLayers.test.ts",
+    "name": "textura sem alt descritivo fica de fora"
    },
    {
     "file": "src/lib/productLimits.test.ts",
@@ -59273,7 +59333,7 @@
   },
   "e2e/product-layers.mobile.spec.ts": {
    "path": "e2e/product-layers.mobile.spec.ts",
-   "lines": 65,
+   "lines": 75,
    "is_test": true,
    "env": [
     "GEO_BASE_URL"
@@ -59283,6 +59343,7 @@
    ],
    "tests": [
     "produto curado mostra as camadas de conteudo (Z-168)",
+    "camadas de escala e textura aparecem quando a ficha tem a midia (Z-146/Z-147)",
     "produto sem ficha fica com a pagina de sempre, sem camada vazia (Z-168)",
     "camadas sem JavaScript",
     "o produto curado entrega o texto das camadas no HTML (Z-168)"
@@ -59844,7 +59905,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "path": "scripts/check-performance-budget.mjs",
-   "lines": 934,
+   "lines": 939,
    "env": [
     "PERFORMANCE_BUDGET_PROFILE"
    ],
@@ -68813,6 +68874,26 @@
    ],
    "doc": "Z-027: \"compartilhar\" sai com o MESMO pack de Z-020 pronto para mandar — PDF no WhatsApp, imagem 1080x1350/1080x1920 no Instagram e o link com a cor escolhida. Tudo gerado no aparelho: sem funcao serverless e sem custo."
   },
+  "src/components/product/SizeInHand.test.tsx": {
+   "path": "src/components/product/SizeInHand.test.tsx",
+   "lines": 27,
+   "is_test": true,
+   "tests": [
+    "SizeInHand (Z-146)",
+    "sem foto de escala a secao nao aparece",
+    "foto de escala aparece mesmo sem medidas na ficha",
+    "medidas preenchidas aparecem e as vazias ficam de fora"
+   ]
+  },
+  "src/components/product/SizeInHand.tsx": {
+   "path": "src/components/product/SizeInHand.tsx",
+   "lines": 51,
+   "exports": [
+    "interface SizeInHandProps",
+    "function SizeInHand"
+   ],
+   "doc": "Z-146: a foto de escala responde a pergunta que o catálogo deixa no ar (\"cabe na mão?\"). Ao lado dela vão as medidas da ficha técnica — numero declarado pelo fornecedor, nunca estimado a partir da foto."
+  },
   "src/components/product/Techniques.test.tsx": {
    "path": "src/components/product/Techniques.test.tsx",
    "lines": 33,
@@ -68834,6 +68915,26 @@
     "no prazo antes de mandar a arte. Sem técnica no conteúdo, a seção não aparece."
    ],
    "doc": "Z-149: técnicas lado a lado para o cliente comparar o que cabe no orçamento e no prazo antes de mandar a arte. Sem técnica no conteúdo, a seção não aparece."
+  },
+  "src/components/product/TextureCloseups.test.tsx": {
+   "path": "src/components/product/TextureCloseups.test.tsx",
+   "lines": 27,
+   "is_test": true,
+   "tests": [
+    "TextureCloseups (Z-147)",
+    "sem textura a secao nao aparece",
+    "close valido aparece com o alt do schema",
+    "todos os closes invalidos deixam a secao fora"
+   ]
+  },
+  "src/components/product/TextureCloseups.tsx": {
+   "path": "src/components/product/TextureCloseups.tsx",
+   "lines": 42,
+   "exports": [
+    "interface TextureCloseupsProps",
+    "function TextureCloseups"
+   ],
+   "doc": "Z-147: dois (ou mais) closes que mostram o material de perto. O zoom é o nativo do navegador via `touch-action: pinch-zoom` — sem biblioteca, sem gesto inventado, e funcionando também com teclado e leitor de tela porque cada close tem `alt` descritivo exigido pelo schema."
   },
   "src/components/product/UsageQuickCheck.tsx": {
    "path": "src/components/product/UsageQuickCheck.tsx",
@@ -73590,6 +73691,32 @@
    ],
    "doc": "Z-138: leitura da camada de conteudo por SKU no cliente. Import dinamico por rota: o bundle da pagina de um produto nao carrega os ~40 JSON de conteudo de todos os outros produtos, só o do SKU aberto. Ausencia de arquivo e `null`, nunca erro — camada opcional, nunca derruba a pagina."
   },
+  "src/lib/productLayers.test.ts": {
+   "path": "src/lib/productLayers.test.ts",
+   "lines": 32,
+   "is_test": true,
+   "tests": [
+    "productLayers (Z-146/Z-147)",
+    "sem conteudo do produto as duas camadas ficam vazias",
+    "tamanho na mao so existe com foto preenchida",
+    "textura sem alt descritivo fica de fora"
+   ]
+  },
+  "src/lib/productLayers.ts": {
+   "path": "src/lib/productLayers.ts",
+   "lines": 44,
+   "exports": [
+    "type MidiaCamada",
+    "interface TexturaCamada",
+    "function tamanhoNaMao",
+    "function texturas"
+   ],
+   "rule_comments": [
+    "A regra é a mesma das outras camadas: sem dado válido, o componente devolve",
+    "* Closes de textura (Z-147). O schema exige `alt` com no mínimo 3 caracteres"
+   ],
+   "doc": "Z-146/Z-147: as camadas de mídia da ficha (tamanho na mão e textura em close). O Anexo A já declara os dois campos no schema desde a Z-138, mas nenhuma tela os lia: o JSON podia trazer a foto e ela morria no arquivo. A regra é a mesma das outras camadas: sem dado válido, o componente devolve `null`, …"
+  },
   "src/lib/productLimits.test.ts": {
    "path": "src/lib/productLimits.test.ts",
    "lines": 58,
@@ -77491,7 +77618,7 @@
   },
   "src/pages/ProductPage.tsx": {
    "path": "src/pages/ProductPage.tsx",
-   "lines": 363,
+   "lines": 369,
    "exports": [
     "function ProductPage"
    ],
@@ -81923,10 +82050,33 @@
   }
  },
  "git": {
-  "sha": "bfb7d0a0cf8e6a0a287a96f9437beb26c664824f",
+  "sha": "ee977925fec3e4a553d43639042c52b95f19c1dd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "ee97792",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "feat(produto): liga as camadas Z-146 (tamanho na mão) e Z-147 (textura) (#774)",
+    "files": [
+     "content/produtos/03006.json",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "e2e/product-layers.mobile.spec.ts",
+     "public/content-media/03006-escala.png",
+     "public/content-media/03006-textura-laser.png",
+     "public/content-media/03006-textura-silk.png",
+     "scripts/check-performance-budget.mjs",
+     "src/components/product/SizeInHand.test.tsx",
+     "src/components/product/SizeInHand.tsx",
+     "src/components/product/TextureCloseups.test.tsx",
+     "src/components/product/TextureCloseups.tsx",
+     "src/lib/productLayers.test.ts",
+     "src/lib/productLayers.ts",
+     "src/pages/ProductPage.tsx",
+     "src/styles.css"
+    ]
+   },
    {
     "sha": "bfb7d0a",
     "date": "2026-12-24",
@@ -82368,16 +82518,6 @@
      "e2e/swipe.mobile.spec.ts",
      "src/pages/SwipePage.tsx"
     ]
-   },
-   {
-    "sha": "0cf960b",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "docs: Z-194 ja entregue e hash da Z-207 no tracker (#743)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/execucao/PLANO_Z_PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
@@ -82387,7 +82527,7 @@
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
-    11
+    10
    ],
    [
     "docs/plano-z/04-blocos-G-H.md",
@@ -82395,7 +82535,7 @@
    ],
    [
     "scripts/check-performance-budget.mjs",
-    5
+    6
    ],
    [
     "docs/plano-z/02-blocos-C-D.md",
@@ -82408,6 +82548,18 @@
    [
     "src/pages/QuizPage.tsx",
     3
+   ],
+   [
+    "e2e/product-layers.mobile.spec.ts",
+    2
+   ],
+   [
+    "src/pages/ProductPage.tsx",
+    2
+   ],
+   [
+    "src/styles.css",
+    2
    ],
    [
     "docs/inventario-afirmacoes/INVENTARIO.md",
@@ -82447,18 +82599,6 @@
    ],
    [
     "src/lib/campaignBrief.ts",
-    2
-   ],
-   [
-    "src/pages/QuotePage.tsx",
-    2
-   ],
-   [
-    "scripts/analytics-contract-baseline.json",
-    2
-   ],
-   [
-    "src/pages/ApprovalPrintPage.tsx",
     2
    ]
   ]

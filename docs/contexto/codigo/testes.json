@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 577,
+ "total": 580,
  "por_tipo": {
   "contrato": 13,
   "e2e": 54,
   "pytest": 4,
-  "unit": 447
+  "unit": 450
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 281
+   "arquivos": 284
   },
   {
    "padrao": "tests/",
@@ -317,9 +317,9 @@
   {
    "arquivo": "e2e/product-layers.mobile.spec.ts",
    "tipo": "e2e",
-   "linhas": 65,
+   "linhas": 75,
    "testa": [],
-   "casos": 4
+   "casos": 5
   },
   {
    "arquivo": "e2e/product-pack.spec.ts",
@@ -1160,11 +1160,31 @@
    "casos": 4
   },
   {
+   "arquivo": "src/components/product/SizeInHand.test.tsx",
+   "tipo": "unit",
+   "linhas": 27,
+   "testa": [
+    "src/components/product/SizeInHand.tsx",
+    "src/lib/productContent.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/components/product/Techniques.test.tsx",
    "tipo": "unit",
    "linhas": 33,
    "testa": [
     "src/components/product/Techniques.tsx"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/components/product/TextureCloseups.test.tsx",
+   "tipo": "unit",
+   "linhas": 27,
+   "testa": [
+    "src/components/product/TextureCloseups.tsx",
+    "src/lib/productContent.ts"
    ],
    "casos": 3
   },
@@ -2353,6 +2373,16 @@
     "src/lib/productContent.ts"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "src/lib/productLayers.test.ts",
+   "tipo": "unit",
+   "linhas": 32,
+   "testa": [
+    "shared/productContentTypes.ts",
+    "src/lib/productLayers.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/lib/productLimits.test.ts",
@@ -5019,6 +5049,7 @@
   "shared/pageMeta.ts": 2,
   "shared/presentToken.ts": 2,
   "shared/privacyNotice.ts": 4,
+  "shared/productContentTypes.ts": 1,
   "shared/searchIntent.ts": 1,
   "shared/sharedSelectionPreview.ts": 1,
   "shared/siteMap.ts": 2,
@@ -5096,7 +5127,9 @@
   "src/components/product/PairsWith.tsx": 1,
   "src/components/product/RealLife.tsx": 1,
   "src/components/product/SeeWithMyBrand.tsx": 2,
+  "src/components/product/SizeInHand.tsx": 1,
   "src/components/product/Techniques.tsx": 1,
+  "src/components/product/TextureCloseups.tsx": 1,
   "src/components/quiz/ShareResult.tsx": 1,
   "src/context/BrandKitContext.tsx": 2,
   "src/context/CustomerAuthContext.tsx": 1,
@@ -5205,7 +5238,8 @@
   "src/lib/presentLink.ts": 1,
   "src/lib/productApplications.ts": 1,
   "src/lib/productBadges.ts": 1,
-  "src/lib/productContent.ts": 4,
+  "src/lib/productContent.ts": 6,
+  "src/lib/productLayers.ts": 1,
   "src/lib/productLimits.ts": 1,
   "src/lib/productPack.ts": 1,
   "src/lib/productPackData.ts": 1,

@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 257,
+ "total": 258,
  "por_camada": {
   "api": 72,
   "context": 4,
-  "lib": 178,
+  "lib": 179,
   "python": 3
  },
  "arquivos": [
@@ -5753,14 +5753,40 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 8,
+   "usado_por": 10,
    "usado_por_modulos": [
     "components",
     "components/product",
     "lib",
     "pages"
    ],
-   "coberto_por_testes": 4,
+   "coberto_por_testes": 6,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/productLayers.ts",
+   "camada": "lib",
+   "exports": [
+    "MidiaCamada",
+    "TexturaCamada",
+    "tamanhoNaMao",
+    "texturas"
+   ],
+   "export_default": null,
+   "linhas": 44,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/product"
+   ],
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {

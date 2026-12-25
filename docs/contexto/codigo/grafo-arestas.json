@@ -1012,8 +1012,18 @@
    "src/lib/siteOrigin.ts",
    "src/types.ts"
   ],
+  "src/components/product/SizeInHand.tsx": [
+   "src/components/media/BlurImage.tsx",
+   "src/lib/productContent.ts",
+   "src/lib/productLayers.ts"
+  ],
   "src/components/product/Techniques.tsx": [
    "src/lib/techniques.ts"
+  ],
+  "src/components/product/TextureCloseups.tsx": [
+   "src/components/media/BlurImage.tsx",
+   "src/lib/productContent.ts",
+   "src/lib/productLayers.ts"
   ],
   "src/components/product/UsageQuickCheck.tsx": [
    "src/lib/usageQuickCheck.ts"
@@ -1426,6 +1436,9 @@
    "src/types.ts"
   ],
   "src/lib/productContent.ts": [
+   "shared/productContentTypes.ts"
+  ],
+  "src/lib/productLayers.ts": [
    "shared/productContentTypes.ts"
   ],
   "src/lib/productLimits.ts": [
@@ -2001,7 +2014,9 @@
    "src/components/product/RealLife.tsx",
    "src/components/product/SeeWithMyBrand.tsx",
    "src/components/product/ShareProductSheet.tsx",
+   "src/components/product/SizeInHand.tsx",
    "src/components/product/Techniques.tsx",
+   "src/components/product/TextureCloseups.tsx",
    "src/components/product/UsageQuickCheck.tsx",
    "src/components/social/SectorDemand.tsx",
    "src/context/quoteCart.ts",

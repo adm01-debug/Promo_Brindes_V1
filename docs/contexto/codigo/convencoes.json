@@ -6,7 +6,7 @@
    "src/pages (37)"
   ],
   "componentes": [
-   "src/components (89)",
+   "src/components (91)",
    "src/pages (37)",
    "src/context (3)"
   ],
@@ -16,12 +16,12 @@
    "src/context (3)"
   ],
   "servicos_logica": [
-   "src/lib (178)",
+   "src/lib (179)",
    "api/_lib (45)",
    "src/context (4)"
   ],
   "testes": [
-   "co-localizado (*.test) (281)",
+   "co-localizado (*.test) (284)",
    "tests/ (174)",
    "e2e/ (54)"
   ],
@@ -47,17 +47,17 @@
  },
  "barrels_index": 0,
  "extensao_componentes": [
-  ".tsx (130)"
+  ".tsx (132)"
  ],
  "alias_imports": {},
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(produto): liga as camadas Z-146 (tamanho na mão) e Z-147 (textura) (#774)",
    "docs(aprovacoes): registra a aprovação visual da revelação em pontos (#780) (#781)",
    "feat(produto): prévia \"Ver com minha marca\" se forma em pontos antes de aparecer (#780)",
    "feat(quiz): verba escolhida vira numero e conversa com o alcance (Z-155) (#777)",
-   "chore(perf): teto do CSS volta a ter folga (315 -> 320 KiB) (#779)",
-   "feat(produto): video de uso avisa qual cor aparece (Z-145) + plano com as Z ja entregues (#778)"
+   "chore(perf): teto do CSS volta a ter folga (315 -> 320 KiB) (#779)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 130,
+ "total": 132,
  "orfaos": 0,
  "nomes_duplicados": {},
  "componentes": [
@@ -881,7 +881,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 4,
+   "usado_por": 6,
    "orfao": false
   },
   {
@@ -1049,12 +1049,42 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/product/SizeInHand.tsx",
+   "exports": [
+    "SizeInHand",
+    "SizeInHandProps"
+   ],
+   "export_default": null,
+   "linhas": 51,
+   "dominio": "components/product",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/product/Techniques.tsx",
    "exports": [
     "Techniques"
    ],
    "export_default": null,
    "linhas": 56,
+   "dominio": "components/product",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/product/TextureCloseups.tsx",
+   "exports": [
+    "TextureCloseups",
+    "TextureCloseupsProps"
+   ],
+   "export_default": null,
+   "linhas": 42,
    "dominio": "components/product",
    "hooks_locais": [],
    "tabelas": [],
@@ -1831,7 +1861,7 @@
     "ProductPage"
    ],
    "export_default": "ProductPage",
-   "linhas": 363,
+   "linhas": 369,
    "dominio": "pages",
    "hooks_locais": [
     "useCatalog",
