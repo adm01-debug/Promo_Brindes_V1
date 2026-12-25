@@ -274,6 +274,34 @@ describe('APIs de leads isoladas', () => {
     expect(sent.p_payload.items[0].imageUrl).toBe('https://catalogo-canonico.test/mochila-verde.webp');
   });
 
+  it.each([
+    ['contato', contactHandler, contactPayload, '/create_site_contact_request'],
+    ['orçamento', quoteHandler, quotePayload, '/create_site_quote_request'],
+  ] as const)('mantém o hash de idempotência quando o mesmo %s é reenviado (E-188)', async (_nome, handler, payload, rpc) => {
+    configureSiteDatabase();
+    const hashes: string[] = [];
+    const rpcMock = quoteFetchMock(JSON.stringify({ requestId: REQUEST_ID, duplicate: false }));
+    vi.stubGlobal('fetch', vi.fn(async (url: string | URL, init?: RequestInit) => {
+      if (String(url).includes(rpc)) hashes.push(JSON.parse(String(init?.body)).p_request_meta.requestHash);
+      return rpcMock(url, init);
+    }));
+    // O front reenvia o mesmo corpo, sem acceptedAt: as duas datas do recibo são do servidor.
+    const enviar = async (body: unknown) => {
+      const { result, response } = responseDouble();
+      await handler(request(body), response);
+      expect(result.statusCode).toBeLessThan(300);
+      vi.setSystemTime(new Date(Date.now() + 30_000));
+    };
+    const corpo = { ...payload, consent: { accepted: true, noticeVersion: '2026-12-09' } };
+    await enviar(corpo);
+    await enviar(corpo);
+    await enviar({ ...corpo, contact: { ...corpo.contact, name: 'Ana Souza' } });
+    expect(hashes).toHaveLength(3);
+    expect(hashes[0]).toMatch(/^[0-9a-f]{64}$/);
+    expect(hashes[1]).toBe(hashes[0]);
+    expect(hashes[2]).not.toBe(hashes[0]);
+  });
+
   it('encerra uma dependência que não responde antes do limite da função', async () => {
     configureSiteDatabase();
     vi.stubGlobal('fetch', vi.fn((url: string | URL, init?: RequestInit) => String(url).includes('/preflight_site_lead_request')

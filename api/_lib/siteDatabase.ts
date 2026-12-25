@@ -117,8 +117,12 @@ function identifierHash(ip: string, salt: string): string {
   return createHmac('sha256', salt).update(ip || 'unknown').digest('hex');
 }
 
+// E-188: submittedAt e consent.acceptedAt são datados pelo servidor a cada
+// chamada. Se entrarem no hash, o reenvio do mesmo pedido vira 409 em vez de
+// duplicate:true. O hash cobre só o que a pessoa enviou.
 function requestHash(payload: NormalizedLeadPayload): string {
-  return createHash('sha256').update(JSON.stringify(payload)).digest('hex');
+  const { submittedAt: _enviado, consent: { acceptedAt: _aceito, ...consent }, ...content } = payload;
+  return createHash('sha256').update(JSON.stringify({ ...content, consent })).digest('hex');
 }
 
 function record(value: unknown): Record<string, unknown> | null {
