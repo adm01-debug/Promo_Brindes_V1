@@ -43,6 +43,7 @@ Fonte: `testSuites` em `scripts/automation.config.json`.
 - `tests/validate-voice.node.mjs` (guarda de `scripts/validate-voice.mjs`, o guia de voz)
 - `tests/metrics-weekly.node.mjs` (guarda de `scripts/metrics/weekly.mjs`, a linha de base semanal)
 - `tests/content-import-sheet.node.mjs` (guarda de `scripts/content/import-sheet.mjs`, o importador de planilha)
+- `tests/generate-product-seo.node.mjs` (guarda de `scripts/generate-product-seo.mjs`, o gerador do SEO dos produtos)
 
 As três primeiras usam fixtures descartáveis e não executam os scripts operacionais do inventário. O motor mantém isolamento de rede, validações obrigatórias, escopo e quotas; um gate herdado vermelho bloqueia o patch. Nenhuma referência, tipo gerado, configuração de produção ou regra de negócio é alterada para forçar verde. O grafo usa o perfil específico `graphify.local.json`; seu estado local fica em `.tools/graphify/local-state/`.
 
@@ -84,6 +85,7 @@ Os registros `legacy` abaixo preservam ferramentas anteriores e seus chamadores;
 | `scripts/generate-database-dictionary.mjs`    | `node scripts/generate-database-dictionary.mjs`      | package.json:scripts                                                                 |
 | `scripts/generate-database-schema-doc.mjs`    | `node scripts/generate-database-schema-doc.mjs`      | package.json:scripts                                                                 |
 | `scripts/generate-site-api-jwt.mjs`           | `node scripts/generate-site-api-jwt.mjs`             | package.json:scripts                                                                 |
+| `scripts/generate-product-seo.mjs`          | `node scripts/generate-product-seo.mjs`              | Z-025: gera título e descrição de SEO por SKU a partir do catálogo (`--snapshot` para o retrato offline); grava `seo` em `content/produtos/`; teste em `tests/generate-product-seo.node.mjs` |
 | `scripts/generate-social-cards.mjs`           | `node scripts/generate-social-cards.mjs`             | package.json:scripts (`npm run assets:social-cards`)                                 |
 | `scripts/generate-social-video.mjs`           | `node scripts/generate-social-video.mjs`             | Z-285: monta o cartão aprovado como vídeo vertical 1080×1920 de 6 s no Chromium do Playwright; package.json:scripts (`npm run assets:social-video`) |
 | `scripts/graphify-quality.mjs`                | `node scripts/graphify-quality.mjs`                  | scripts/graphify.mjs                                                                 |
