@@ -392,6 +392,10 @@
   "scripts/generate-database-schema-doc.mjs": [
    "scripts/_lib/supabaseDbQuery.mjs"
   ],
+  "scripts/generate-product-seo.mjs": [
+   "shared/catalogAccess.ts",
+   "shared/persuasionLimits.ts"
+  ],
   "scripts/generate-social-video.mjs": [
    "shared/catalogAccess.ts",
    "src/lib/usageIndex.ts"

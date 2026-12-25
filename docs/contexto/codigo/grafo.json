@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 506,
- "arestas": 1528,
+ "nos": 507,
+ "arestas": 1530,
  "hubs": [
   {
    "arquivo": "src/types.ts",
@@ -161,7 +161,7 @@
    "importado_por": 11
   },
   {
-   "arquivo": "src/lib/http.ts",
+   "arquivo": "shared/catalogAccess.ts",
    "importado_por": 11
   }
  ],

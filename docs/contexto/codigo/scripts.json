@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 61,
+ "total": 62,
  "scripts": [
   {
    "arquivo": "scripts/_lib/supabaseDbQuery.mjs",
@@ -254,6 +254,19 @@
    "npm_scripts": [
     "db:site:schema-doc"
    ],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/generate-product-seo.mjs",
+   "descricao": "Z-025: titulo e descricao de busca por SKU, gerados offline com o esquema do gerador do V4 (`generate-product-seo`) e gravados em",
+   "linhas": 231,
+   "env": [
+    "CONTENT_PRODUCTS_DIR",
+    "SEO_CATALOG_SNAPSHOT",
+    "VITE_SUPABASE_URL"
+   ],
+   "npm_scripts": [],
    "workflows": [],
    "orfao": false
   },

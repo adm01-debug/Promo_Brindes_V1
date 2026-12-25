@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "398fe6f5c2ad6693dd23c02262c79ee574f96cdf",
+  "sha": "123ffe150edcf5c9d6a5e24b1d27c2ccf51f13d6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-25 21:43 UTC",
-  "files_total": 1646,
-  "code_files": 1215,
-  "code_lines": 172528,
+  "generated_at": "2026-12-25 23:27 UTC",
+  "files_total": 1649,
+  "code_files": 1217,
+  "code_lines": 172856,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "45887e0f906e9cbd",
+ "facts_hash": "53acb6680cc78c08",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -375,7 +375,7 @@
    ".ts": 631,
    ".tsx": 283,
    ".sql": 180,
-   ".mjs": 112,
+   ".mjs": 114,
    ".py": 8,
    ".js": 1
   },
@@ -13242,8 +13242,8 @@
   },
   {
    "module": "scripts",
-   "files": 67,
-   "lines": 27248,
+   "files": 68,
+   "lines": 27479,
    "tables": [
     "a",
     "contacts",
@@ -13273,6 +13273,7 @@
     "ci-health-metrics.mjs: calculateCiHealthMetrics, isDirectExecution",
     "database-drift-diff.mjs: ARQUIVOS, SCHEMAS, OBJETOS_EXTRA, COLUNAS, MODOS, PRODUCAO_VELHA_HORAS",
     "generate-blurhashes.mjs: readProducts, collectTextures, audit, main",
+    "generate-product-seo.mjs: montarTitulo, montarDescricao, verificarSeo",
     "generate-social-video.mjs: VIDEO_SECONDS, VIDEO_FPS, VIDEO_WIDTH, VIDEO_HEIGHT, videoHtml, recordFrame",
     "google-rating.mjs: montarGoogle, paraAtendimento",
     "graphify-local.mjs: GraphError, run, acquire, validateConfig, fingerprint, validateGraph",
@@ -13302,8 +13303,7 @@
     "import-sheet.mjs: parseSheet, rowToProduct, importSheet",
     "gerar-banco.mjs: PROJETO_SITE, PROJETO_CATALOGO_CANONICO, LIMIARES, PARECE_CREDENCIAL, CODIGO_DE_ERRO, extrairInventario",
     "mudou-conteudo.mjs: PADRAO, semCarimbos, mudou",
-    "lib.mjs: MaintenanceError, fail, digest, exists, safeEnv, stopChildren",
-    "run.mjs: parseArgs, networkPrefix, allowedSourceFiles, prettierCandidates, main"
+    "lib.mjs: MaintenanceError, fail, digest, exists, safeEnv, stopChildren"
    ],
    "docs": [
     "automation.mjs: !/usr/bin/env node",
@@ -13368,6 +13368,7 @@
     "scripts/generate-blurhashes.mjs",
     "scripts/generate-database-dictionary.mjs",
     "scripts/generate-database-schema-doc.mjs",
+    "scripts/generate-product-seo.mjs",
     "scripts/generate-site-api-jwt.mjs",
     "scripts/generate-social-cards.mjs",
     "scripts/generate-social-video.mjs",
@@ -14181,8 +14182,8 @@
   },
   {
    "module": "tests",
-   "files": 175,
-   "lines": 24296,
+   "files": 176,
+   "lines": 24393,
    "tables": [
     "constructor",
     "quote_requests",
@@ -14243,6 +14244,7 @@
     "tests/draft-life-guard.node.mjs",
     "tests/generate-blurhashes.node.mjs",
     "tests/generate-database-docs.node.mjs",
+    "tests/generate-product-seo.node.mjs",
     "tests/generate-site-api-jwt.node.mjs",
     "tests/google-rating.node.mjs",
     "tests/graphify-tools.node.mjs",
@@ -14308,8 +14310,7 @@
     "tests/api/notifications.test.ts",
     "tests/api/og-card.test.ts",
     "tests/api/operationalAlerts.test.ts",
-    "tests/api/page-shell-preload.test.ts",
-    "tests/api/present-page.test.ts"
+    "tests/api/page-shell-preload.test.ts"
    ]
   }
  ],
@@ -14517,6 +14518,7 @@
     "scripts/stage-content.mjs"
    ],
    "CONTENT_PRODUCTS_DIR": [
+    "scripts/generate-product-seo.mjs",
     "scripts/stage-content.mjs"
    ],
    "CRON_SECRET": [
@@ -14702,6 +14704,9 @@
    ],
    "SEGREDO_UNICO": [
     "tests/validate-env-example.node.mjs"
+   ],
+   "SEO_CATALOG_SNAPSHOT": [
+    "scripts/generate-product-seo.mjs"
    ],
    "SITE_EMAIL_FROM": [
     "api/_lib/commercialTeamAlerts.ts",
@@ -14945,6 +14950,7 @@
    "VITE_SUPABASE_URL": [
     "scripts/ai-context/gerar.unit.mjs",
     "scripts/check-catalog-public-contract.mjs",
+    "scripts/generate-product-seo.mjs",
     "scripts/generate-social-video.mjs",
     "scripts/maintenance/maintenance.unit.mjs",
     "scripts/validate-product-content.mjs",
@@ -16714,6 +16720,22 @@
    {
     "file": "scripts/generate-database-schema-doc.mjs",
     "msg": "nenhuma migration <14 dígitos>_<descrição>.sql em ${MIGRATIONS_DIR}; não há versão de schema para registrar."
+   },
+   {
+    "file": "scripts/generate-product-seo.mjs",
+    "msg": "catalogo respondeu ${resposta.status}"
+   },
+   {
+    "file": "scripts/generate-product-seo.mjs",
+    "msg": "nenhum arquivo de conteudo para ${somente ?? "
+   },
+   {
+    "file": "scripts/generate-product-seo.mjs",
+    "msg": "pasta de conteudo ausente: ${PRODUCTS_DIR}"
+   },
+   {
+    "file": "scripts/generate-product-seo.mjs",
+    "msg": "sem chave publica do catalogo (CATALOG_SUPABASE_PUBLISHABLE_KEY)"
    },
    {
     "file": "scripts/generate-social-cards.mjs",
@@ -41343,6 +41365,34 @@
     "name": "resultado acima de 1 MiB não estoura o buffer padrão do Node (ENOBUFS)"
    },
    {
+    "file": "tests/generate-product-seo.node.mjs",
+    "name": "titulo junta nome e diferencial curto, sem preco e sem prazo"
+   },
+   {
+    "file": "tests/generate-product-seo.node.mjs",
+    "name": "titulo cai para o nome quando o resumo e longo"
+   },
+   {
+    "file": "tests/generate-product-seo.node.mjs",
+    "name": "descricao respeita o teto de 160 caracteres da meta description"
+   },
+   {
+    "file": "tests/generate-product-seo.node.mjs",
+    "name": "verificador reprova preco, prazo e promessa de resultado"
+   },
+   {
+    "file": "tests/generate-product-seo.node.mjs",
+    "name": "verificador reprova produto sem nome no catalogo em vez de inventar"
+   },
+   {
+    "file": "tests/generate-product-seo.node.mjs",
+    "name": "simulacao nao escreve; --gravar grava o seo mantendo o resto da ficha"
+   },
+   {
+    "file": "tests/generate-product-seo.node.mjs",
+    "name": "SKU fora do retrato e reprovado e o script falha, sem inventar texto"
+   },
+   {
     "file": "tests/generate-site-api-jwt.node.mjs",
     "name": "falha com mensagem clara quando SITE_SUPABASE_JWT_SECRET não está definido"
    },
@@ -60306,6 +60356,40 @@
     "nenhuma migration <14 dígitos>_<descrição>.sql em ${MIGRATIONS_DIR}; não há versão de schema para registrar."
    ]
   },
+  "scripts/generate-product-seo.mjs": {
+   "path": "scripts/generate-product-seo.mjs",
+   "lines": 231,
+   "exports": [
+    "function montarTitulo",
+    "function montarDescricao",
+    "function verificarSeo"
+   ],
+   "env": [
+    "CONTENT_PRODUCTS_DIR",
+    "SEO_CATALOG_SNAPSHOT",
+    "VITE_SUPABASE_URL"
+   ],
+   "errors": [
+    "catalogo respondeu ${resposta.status}",
+    "nenhum arquivo de conteudo para ${somente ?? ",
+    "pasta de conteudo ausente: ${PRODUCTS_DIR}",
+    "sem chave publica do catalogo (CATALOG_SUPABASE_PUBLISHABLE_KEY)"
+   ],
+   "params": [
+    {
+     "name": "META_DESCRIPTION_MAX_LENGTH",
+     "value": "160"
+    },
+    {
+     "name": "TITULO_MAX",
+     "value": "60"
+    }
+   ],
+   "rule_comments": [
+    "resolve com o bundler; a regra de corte e de duas linhas e fica igual."
+   ],
+   "doc": "!/usr/bin/env node Z-025: titulo e descricao de busca por SKU, gerados offline com o esquema do gerador do V4 (`generate-product-seo`) e gravados em `content/produtos/<SKU>.json` → campo `seo`, que `api/_lib/publicProductPage.ts` e `src/lib/productSeo.ts` ja preferem quando existem. Nada roda em pro …"
+  },
   "scripts/generate-site-api-jwt.mjs": {
    "path": "scripts/generate-site-api-jwt.mjs",
    "lines": 86,
@@ -79056,6 +79140,20 @@
     "resultado acima de 1 MiB não estoura o buffer padrão do Node (ENOBUFS)"
    ]
   },
+  "tests/generate-product-seo.node.mjs": {
+   "path": "tests/generate-product-seo.node.mjs",
+   "lines": 97,
+   "is_test": true,
+   "tests": [
+    "titulo junta nome e diferencial curto, sem preco e sem prazo",
+    "titulo cai para o nome quando o resumo e longo",
+    "descricao respeita o teto de 160 caracteres da meta description",
+    "verificador reprova preco, prazo e promessa de resultado",
+    "verificador reprova produto sem nome no catalogo em vez de inventar",
+    "simulacao nao escreve; --gravar grava o seo mantendo o resto da ficha",
+    "SKU fora do retrato e reprovado e o script falha, sem inventar texto"
+   ]
+  },
   "tests/generate-site-api-jwt.node.mjs": {
    "path": "tests/generate-site-api-jwt.node.mjs",
    "lines": 135,
@@ -82515,10 +82613,25 @@
   }
  },
  "git": {
-  "sha": "398fe6f5c2ad6693dd23c02262c79ee574f96cdf",
+  "sha": "123ffe150edcf5c9d6a5e24b1d27c2ccf51f13d6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "123ffe1",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "feat(z): gerador offline do SEO dos produtos a partir do catalogo (Z-025) (#793)",
+    "files": [
+     "docs/AUTOMACAO_LOCAL.md",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/conteudo/CATALOGO_SEO_SNAPSHOT.json",
+     "docs/execucao/PLANO_Z_PROGRESSO.md",
+     "scripts/automation.config.json",
+     "scripts/generate-product-seo.mjs",
+     "tests/generate-product-seo.node.mjs"
+    ]
+   },
    {
     "sha": "398fe6f",
     "date": "2026-12-25",
@@ -82916,25 +83029,16 @@
      "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
      "docs/execucao/PLANO_Z_PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "8314090",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "test(banco): trava os grants das RPCs de kit, mockup e momento (issue #726) (#753)",
-    "files": [
-     "site-supabase/supabase/tests/database/security_definer_grants.test.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    16
+    17
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
-    7
+    8
    ],
    [
     "scripts/check-performance-budget.mjs",
@@ -82959,6 +83063,14 @@
    [
     "docs/plano-z/04-blocos-G-H.md",
     3
+   ],
+   [
+    "docs/AUTOMACAO_LOCAL.md",
+    2
+   ],
+   [
+    "scripts/automation.config.json",
+    2
    ],
    [
     "src/components/QuoteDrawer.tsx",
@@ -82999,14 +83111,6 @@
    [
     "src/lib/momentReminder.test.ts",
     2
-   ],
-   [
-    "docs/AUTOMACAO_LOCAL.md",
-    1
-   ],
-   [
-    "docs/voz/PROMPT_VIDA_DO_BRINDE.md",
-    1
    ]
   ]
  }

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "398fe6f5c2ad6693dd23c02262c79ee574f96cdf",
+  "commit": "123ffe150edcf5c9d6a5e24b1d27c2ccf51f13d6",
   "branch": "main",
-  "data_commit": "2026-12-25T20:18:28Z",
+  "data_commit": "2026-12-25T22:13:55Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "123ffe1",
+    "data": "2026-12-25",
+    "assunto": "feat(z): gerador offline do SEO dos produtos a partir do catalogo (Z-025) (#793)"
+   },
    {
     "sha": "398fe6f",
     "data": "2026-12-25",
@@ -126,18 +131,13 @@
     "sha": "2f857f5",
     "data": "2026-12-24",
     "assunto": "style(manutencao): aplica correcoes locais verificadas (#766)"
-   },
-   {
-    "sha": "fc927b5",
-    "data": "2026-12-23",
-    "assunto": "chore: auditoria de design e plano de 150 etapas (#764)"
    }
   ],
-  "arquivos_mudados_7d": 111,
+  "arquivos_mudados_7d": 114,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 199
+    "mudancas": 200
    },
    {
     "pasta": "src/components/feed",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 53
+    "mudancas": 54
    },
    {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
@@ -199,15 +199,15 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 199
+    "mudancas": 200
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
-    "mudancas": 62
+    "mudancas": 61
    },
    {
     "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 53
+    "mudancas": 54
    },
    {
     "arquivo": "src/styles.css",
@@ -230,11 +230,11 @@
     "mudancas": 31
    },
    {
-    "arquivo": "tests/check-performance-budget.node.mjs",
-    "mudancas": 31
+    "arquivo": "package.json",
+    "mudancas": 30
    },
    {
-    "arquivo": "package.json",
+    "arquivo": "tests/check-performance-budget.node.mjs",
     "mudancas": 30
    },
    {
@@ -250,12 +250,12 @@
     "mudancas": 25
    },
    {
-    "arquivo": "docs/DATABASE_DICTIONARY.md",
+    "arquivo": "src/lib/analytics.ts",
     "mudancas": 24
    },
    {
-    "arquivo": "src/lib/analytics.ts",
-    "mudancas": 24
+    "arquivo": "docs/DATABASE_DICTIONARY.md",
+    "mudancas": 23
    },
    {
     "arquivo": "docs/plano-z/04-blocos-G-H.md",
@@ -270,11 +270,15 @@
     "mudancas": 22
    },
    {
+    "arquivo": "scripts/automation.config.json",
+    "mudancas": 20
+   },
+   {
     "arquivo": "src/App.tsx",
     "mudancas": 20
    },
    {
-    "arquivo": "scripts/automation.config.json",
+    "arquivo": "docs/AUTOMACAO_LOCAL.md",
     "mudancas": 19
    },
    {
@@ -283,10 +287,6 @@
    },
    {
     "arquivo": "api/site-page.ts",
-    "mudancas": 18
-   },
-   {
-    "arquivo": "docs/AUTOMACAO_LOCAL.md",
     "mudancas": 18
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 317
+    "commits": 318
    },
    {
     "autor": "Claude",
@@ -318,9 +318,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1848,
-  "arquivos_codigo": 1033,
-  "linhas_codigo": 142052,
+  "arquivos_total": 1851,
+  "arquivos_codigo": 1035,
+  "linhas_codigo": 142380,
   "rotas": 64,
   "rotas_http_backend": 27,
   "vistas_por_id": 0,
@@ -332,9 +332,9 @@
   "tabelas": 34,
   "migrations": 113,
   "cron_jobs": 0,
-  "testes": 586,
+  "testes": 587,
   "workflows": 22,
-  "scripts": 61,
+  "scripts": 62,
   "docs_md": 243
  },
  "por_pasta": {
@@ -746,6 +746,10 @@
    "arquivos": 1,
    "linhas": 93
   },
+  "scripts/generate-product-seo.mjs": {
+   "arquivos": 1,
+   "linhas": 231
+  },
   "scripts/generate-site-api-jwt.mjs": {
    "arquivos": 1,
    "linhas": 86
@@ -1150,6 +1154,10 @@
    "arquivos": 1,
    "linhas": 238
   },
+  "tests/generate-product-seo.node.mjs": {
+   "arquivos": 1,
+   "linhas": 97
+  },
   "tests/generate-site-api-jwt.node.mjs": {
    "arquivos": 1,
    "linhas": 135
@@ -1423,7 +1431,7 @@
  ],
  "qualidade": {
   "any": 4,
-  "console_log": 136,
+  "console_log": 142,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 3,

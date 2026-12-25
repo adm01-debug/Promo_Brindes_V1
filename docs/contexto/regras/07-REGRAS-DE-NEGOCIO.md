@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `398fe6f5c2` · branch `main` · 2026-12-25 21:43 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `123ffe150e` · branch `main` · 2026-12-25 23:27 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2091,6 +2091,10 @@ _nenhum item encontrado_
 | Nenhum JSON recebido por stdin: esperado o array de execuções do CI. | `scripts/ci-health-metrics.mjs` |
 | nenhuma migration <14 dígitos>_<descrição>.sql em ${MIGRATIONS_DIR}; não há versão de schema para registrar. | `scripts/generate-database-dictionary.mjs` |
 | nenhuma migration <14 dígitos>_<descrição>.sql em ${MIGRATIONS_DIR}; não há versão de schema para registrar. | `scripts/generate-database-schema-doc.mjs` |
+| catalogo respondeu ${resposta.status} | `scripts/generate-product-seo.mjs` |
+| nenhum arquivo de conteudo para ${somente ??  | `scripts/generate-product-seo.mjs` |
+| pasta de conteudo ausente: ${PRODUCTS_DIR} | `scripts/generate-product-seo.mjs` |
+| sem chave publica do catalogo (CATALOG_SUPABASE_PUBLISHABLE_KEY) | `scripts/generate-product-seo.mjs` |
 | Textos vazam do card de ${card.id}: revise o tamanho da fonte. | `scripts/generate-social-cards.mjs` |
 | ${sku}: ficha sem vidaDoBrinde nem indiceDeUso — a serie nao inventa numero. | `scripts/generate-social-video.mjs` |
 | Este Chromium nao grava video (MediaRecorder sem WebM). | `scripts/generate-social-video.mjs` |
@@ -2258,11 +2262,7 @@ _nenhum item encontrado_
 | Erro do toast | `scripts/regras_negocio/test_generate.py` |
 | Falha ao salvar o item | `scripts/regras_negocio/test_generate.py` |
 | Outra falha aqui | `scripts/regras_negocio/test_generate.py` |
-| O teste offline não permite consultas ao banco | `scripts/supabase_snapshot/test_snapshot.py` |
-| banco indisponível na fixture | `scripts/supabase_snapshot/test_snapshot.py` |
-| catálogo indisponível na fixture | `scripts/supabase_snapshot/test_snapshot.py` |
-| disco cheio na fixture | `scripts/supabase_snapshot/test_snapshot.py` |
-| … +109 linhas — lista completa em `context.json` | |
+| … +113 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2272,7 +2272,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (5727 testes em 570 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5734 testes em 571 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2530,6 +2530,7 @@ _nenhum item encontrado_
 | `src/lib/usageIndex.test.ts` | 7 | indice de uso com fonte (Z-121) · o SKU que traz indiceDeUso manda, com a propria fonte · sem dado proprio, o indice sai do tempo de vida declarado, nunca inventado · o degrau mais longo vence quando o conteudo declara varios … |
 | `src/pages/PrivacyPage.test.tsx` | 7 | PrivacyPage · declara que a entrega pode estar indisponível em vez de prometer envio · não promete que a cópia por WhatsApp sempre será entregue · declara a transferência internacional de dados e a salvaguarda adotada (E-187) … |
 | `tests/catalog-select.test.ts` | 7 | consulta do catálogo × colunas reais de v_site_products_public · só pede colunas que existem na view do site · os filtros da listagem só usam colunas da view · as outras listas de colunas do canônico × contrato oficial … |
+| `tests/generate-product-seo.node.mjs` | 7 | titulo junta nome e diferencial curto, sem preco e sem prazo · titulo cai para o nome quando o resumo e longo · descricao respeita o teto de 160 caracteres da meta description · verificador reprova preco, prazo e promessa de resultado … |
 | `tests/api/cron-watchdog.test.ts` | 7 | vigia dos crons (F-87) · recusa chamadas sem o segredo da tarefa agendada · recusa métodos que não são GET · responde 200 quando todos os crons estão saudáveis … |
 | `tests/api/og-card.test.ts` | 7 | Z-243: /api/og-card desenha o cartão com a marca do link · usa o nome e a cor da marca enviados no token · sem marca no token cai no fundo padrão do site · escapa o texto do token: nada de HTML nem script no SVG … |
 | `tests/api/present-page.test.ts` | 7 | Z-290: rota do presente · devolve o envelope so pelo JSON, com noindex e sem cache · explica o 404 em JSON quando o token nao abre · recusa metodo que nao seja GET ou HEAD … |
@@ -2575,8 +2576,7 @@ _nenhum item encontrado_
 | `src/lib/mockup/logoPlacement.test.ts` | 6 | posição do logo por teclado (Z-258) · seta move 1% e Shift+seta move 5% · o logo nunca sai da foto · o retângulo não encolhe nem cresce além da foto … |
 | `src/pages/ApprovalPrintPage.test.tsx` | 6 | ApprovalPrintPage (Z-209) · monta a capa com os fatos da campanha e chama a impressão quando fica pronta · lista cada item com quantidade e por que, sem preço · avisa quando o link não vale mais … |
 | `src/pages/AuthConfirmPage.test.tsx` | 6 | confirmação de acesso do cliente · não anuncia identidade verificada enquanto a sessão ainda está carregando · expõe uma recuperação real quando a inicialização falha · só anuncia a identidade depois de receber um usuário autenticado … |
-| `src/pages/ContactBackofficePage.test.tsx` | 6 | fila de contatos do back-office · lista os contatos e pede a fila de orçamentos ao operador da lista · muda o estágio pelo botão do contato e confirma o novo estado · recusa do banco vira mensagem e não derruba a fila … |
-| … +270 linhas — lista completa em `context.json` | | |
+| … +271 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
