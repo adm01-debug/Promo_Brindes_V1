@@ -16,7 +16,10 @@
 // script usa o nome que ja estiver na ficha e nao inventa texto.
 import { readFileSync, readdirSync, writeFileSync, existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { checkText, checkNumbers, checkCompanies, checkPromises } from '../api/_lib/persuasionGuard.ts';
+import {
+  NEGATIVE_RESULT_LABELS,
+  TEXT_LIMITS,
+} from '../shared/persuasionLimits.ts';
 import { resolveCatalogApiKey, resolveCatalogBaseUrl, PUBLIC_PRODUCT_RESOURCE } from '../shared/catalogAccess.ts';
 
 const ROOT = process.cwd();
@@ -29,6 +32,15 @@ const PRODUCTS_DIR = process.env.CONTENT_PRODUCTS_DIR
 // resolve com o bundler; a regra de corte e de duas linhas e fica igual.
 const META_DESCRIPTION_MAX_LENGTH = 160;
 const TITULO_MAX = 60;
+
+// Mesmas expressoes de `api/_lib/persuasionGuard.ts` (checkNumbers,
+// checkPromises, checkCompanies). Ali o modulo importa caminho `.js` para o
+// runtime da Vercel; aqui o script roda direto no Node e so consegue importar
+// `shared/persuasionLimits.ts`, entao estas tres ficam repetidas com o mesmo
+// conteudo, e `tests/generate-product-seo.node.mjs` compara as duas.
+const MONEY = /\bR\\\$\s?\d|[\d.,]+\s?(?:reais|mil reais)\b/i;
+const PROMISSAO = /\b(garant(?:e|imos|ido)|garantia de (?:vendas?|resultado)|vai vender mais|aumenta (?:as )?vendas|a partir de)\b/i;
+const EMPRESA = /\b[A-ZÁÉÍÓÚÂÊÔÃÕÇ][\p{Ll}]+(?:\s+[A-ZÁÉÍÓÚÂÊÔÃÕÇ][\p{Ll}]+)*\s+(?:S\.?A\.?|Ltda\.?|LTDA|ME|EIRELI)\b/gu;
 
 function metaDescription(texto, maximo = META_DESCRIPTION_MAX_LENGTH) {
   const normalizado = String(texto ?? '').replace(/\s+/g, ' ').trim();
@@ -61,10 +73,22 @@ export function montarDescricao(produto) {
 export function verificarSeo(seo, produto) {
   const problemas = [];
   const texto = `${seo.titulo}. ${seo.descricao}`;
-  for (const achado of checkText(texto)) problemas.push(`texto proibido (${achado.id}): "${achado.trecho}"`);
-  for (const achado of checkNumbers(texto, {})) problemas.push(`numero sem fonte (${achado.id}): "${achado.trecho}"`);
-  for (const achado of checkCompanies(texto, ['Promo Brindes'])) problemas.push(`nome de empresa (${achado.id}): "${achado.trecho}"`);
-  for (const achado of checkPromises(texto)) problemas.push(`promessa (${achado.id}): "${achado.trecho}"`);
+  for (const limite of TEXT_LIMITS) {
+    for (const padrao of limite.patterns) {
+      const achado = texto.match(padrao);
+      if (achado) problemas.push(`texto proibido (${limite.id}): "${achado[0]}"`);
+    }
+  }
+  for (const padrao of NEGATIVE_RESULT_LABELS) {
+    const achado = texto.match(padrao);
+    if (achado) problemas.push(`rotulo negativo (${achado[0]})`);
+  }
+  const dinheiro = texto.match(MONEY);
+  if (dinheiro) problemas.push(`numero de dinheiro sem fonte: "${dinheiro[0]}"`);
+  const promessa = texto.match(PROMISSAO);
+  if (promessa) problemas.push(`promessa de resultado: "${promessa[0]}"`);
+  const empresa = texto.match(EMPRESA);
+  if (empresa) problemas.push(`nome de empresa: "${empresa[0]}"`);
   if (!produto?.name) problemas.push('produto sem nome no catalogo');
   if (!seo.titulo) problemas.push('titulo vazio');
   else if (seo.titulo.length > TITULO_MAX) problemas.push(`titulo com ${seo.titulo.length} caracteres (maximo ${TITULO_MAX})`);
