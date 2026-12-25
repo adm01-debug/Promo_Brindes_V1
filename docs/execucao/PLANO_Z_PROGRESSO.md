@@ -165,7 +165,7 @@ Formato: `Z-NNN | estado | PR | SHA | evidência`. Estado inicial de todas as
 | Z-149 | Camada "técnica lado a lado" | entregue | — | — | cartoes lado a lado em `src/components/product/Techniques.tsx`, dados em `src/lib/techniques.ts`, na pagina em `src/pages/ProductPage.tsx:336`; tipo e schema aceitam `nomeAmigavel`/`servePara`/`prazoDias`/`jargao`; tecnicas reais nos SKUs 03006, 08004 e 13404 |
 | Z-150 | Fotos de amostra por técnica | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
 | Z-151 | Camada "vida do brinde": rascunho com o pipeline do V4 | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
-| Z-152 | Camada "vida do brinde" na página | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-152 | Camada "vida do brinde" na página | entregue | #791 | — | camada em `src/components/product/ProductLife.tsx` (texto + indice de uso com fonte + pergunta rapida Z-125), montada em `src/pages/ProductPage.tsx`; sem conteudo o componente retorna `null` (Z-140); testes `src/pages/ProductPage.vida.test.tsx` |
 | Z-153 | Faixas de preço: view agregada criada pelo agente (ZD-03 sim, ZD-09 autorizada) | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
 | Z-154 | Calculadora por quantidade | entregue | — | — | `src/components/product/PriceBands.tsx:64` (a partir de, por faixa) + `:95` calculadora + `:98` aviso; `PRICE_BAND_NOTICE` em `src/lib/pg4/pricing/priceBands.ts:76` com teste em `priceBands.test.ts:71`; montado em `src/pages/ProductPage.tsx:351` |
 | Z-155 | Verba no quiz vira número | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
