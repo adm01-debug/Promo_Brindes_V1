@@ -321,10 +321,19 @@ const BUDGET_LIMITS = {
   // o build mediu 1616,5-1617,4 KiB raw em producao, ate 1,4 acima do teto
   // anterior. Os tetos novos mantem ~4,6 KiB de folga no raw e os mesmos 5 KiB
   // entre producao e pior caso.
-  javascriptRaw: 1622,
-  javascriptRawWorstCase: 1637,
-  javascriptBrotli: 480,
-  javascriptBrotliWorstCase: 484,
+  // Recalibrado em 25/12/2026 de 1622/1637 e 480/484 para 1625/1640 e 483/487
+  // KiB de JS (raw e Brotli): a revelacao em pontos das miniaturas de "Meus
+  // mockups" (MockupThumb na galeria da conta e as opcoes de ritmo no
+  // particleReveal) soma 1,6 KiB raw / 0,57 KiB Brotli sobre uma main
+  // 8b33039e2 que ja media 1620,3 raw / 479,95 Brotli em producao, a 0,05 KiB
+  // do teto de Brotli. Medido aqui nos dois perfis: producao 1621,9 raw /
+  // 480,5 Brotli; pior caso (flags do playwright) 1636,7 / 484,6. Os tetos
+  // novos mantem ~3,1/~3,3 KiB de folga no raw e ~2,5/~2,4 no Brotli, o
+  // criterio das recalibracoes anteriores. A entrada nao muda.
+  javascriptRaw: 1625,
+  javascriptRawWorstCase: 1640,
+  javascriptBrotli: 483,
+  javascriptBrotliWorstCase: 487,
   // Recalibrado em 14/12/2026 de 360/364 para 366/370 KiB na entrada: a Z-243
   // (marca da conta na revista) somou o contexto da marca em src/context, que
   // vive no bundle de entrada porque a gaveta de orcamento o consulta. O
@@ -356,8 +365,15 @@ const BUDGET_LIMITS = {
   // Recalibrado em 18/12/2026 de 612/613 para 616/617 KiB na entrada raw pela
   // mesma Z-224 (`rememberShareOrigin` no `ShareLandingTracker` do App.tsx):
   // medido 609,1 produzido e 613,0 no pior caso, ~7 e ~4 KiB de folga.
-  entryRaw: 616,
-  entryRawWorstCase: 617,
+  // Recalibrado em 25/12/2026 de 616/617 para 620/621 KiB na entrada: a Z-159
+  // (prazo publicado na gaveta de selecao) soma `fetchProductsByIds` e o
+  // `approvalLeadTime` ao chunk de entrada, que ja vivia a 1,7 KiB do teto
+  // anterior na main 8b33039e2. Medido aqui com `PERFORMANCE_BUDGET_PROFILE=
+  // worst-case`, ja sobre a main: entrada 615,7 raw / 153,4 Brotli (a main pura
+  // no mesmo runner mediu 609,1 / 151,6). Os tetos novos mantem ~4,3 e ~4,4 KiB
+  // de folga, o criterio das recalibracoes anteriores; o Brotli segue em 158.
+  entryRaw: 620,
+  entryRawWorstCase: 621,
   // Brotli da entrada medido em 150,7 KiB nesta branch (104,1 na main pura);
   // 158 mantem ~7 KiB de folga.
   entryBrotli: 158,
