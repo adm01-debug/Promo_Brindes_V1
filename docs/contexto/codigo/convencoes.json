@@ -53,11 +53,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(deps): bump the npm-minor-and-patch group with 8 updates (#784)",
    "feat(produto): ficha de conteudo define titulo e descricao do SEO (Z-165) + conserta 2 guardas de UI (#776)",
    "feat(produto): faixas de preço por volume (Z-154) (#775)",
    "feat(produto): liga as camadas Z-146 (tamanho na mão) e Z-147 (textura) (#774)",
-   "docs(aprovacoes): registra a aprovação visual da revelação em pontos (#780) (#781)",
-   "feat(produto): prévia \"Ver com minha marca\" se forma em pontos antes de aparecer (#780)"
+   "docs(aprovacoes): registra a aprovação visual da revelação em pontos (#780) (#781)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

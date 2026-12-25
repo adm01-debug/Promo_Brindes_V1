@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ee75dc33d37e2b3a37377feec75f22b3e1bc16b8",
+  "commit": "e1d9d888c9721231fb0c2500ed6e1e99af05d0a0",
   "branch": "main",
-  "data_commit": "2026-12-25T01:14:54Z",
+  "data_commit": "2026-12-25T03:09:59Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "e1d9d88",
+    "data": "2026-12-25",
+    "assunto": "chore(deps): bump the npm-minor-and-patch group with 8 updates (#784)"
+   },
    {
     "sha": "ee75dc3",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "337b1d9",
     "data": "2026-12-18",
     "assunto": "feat(presente): a pagina aberta pelo QR da caixa passa a avisar o funil (Z-290) (#740)"
-   },
-   {
-    "sha": "f735187",
-    "data": "2026-12-18",
-    "assunto": "fix(aprovacao): o cliente via texto quebrado na tela de aprovar a campanha (#741)"
    }
   ],
-  "arquivos_mudados_7d": 292,
+  "arquivos_mudados_7d": 289,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
@@ -223,7 +223,7 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 32
+    "mudancas": 33
    },
    {
     "arquivo": "tests/check-performance-budget.node.mjs",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 307
+    "commits": 308
    },
    {
     "autor": "Claude",
@@ -320,7 +320,7 @@
  "contagens": {
   "arquivos_total": 1836,
   "arquivos_codigo": 1028,
-  "linhas_codigo": 141313,
+  "linhas_codigo": 141319,
   "rotas": 64,
   "rotas_http_backend": 27,
   "vistas_por_id": 0,
@@ -1068,7 +1068,7 @@
   },
   "src/lib": {
    "arquivos": 335,
-   "linhas": 30866
+   "linhas": 30872
   },
   "src/main.tsx": {
    "arquivos": 1,

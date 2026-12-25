@@ -2279,7 +2279,7 @@
   {
    "arquivo": "src/lib/mockup/particleReveal.test.ts",
    "tipo": "unit",
-   "linhas": 284,
+   "linhas": 290,
    "testa": [
     "src/lib/mockup/particleReveal.ts"
    ],

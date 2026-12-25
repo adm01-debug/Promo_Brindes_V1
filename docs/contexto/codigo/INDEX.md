@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ee75dc33d37e2b3a37377feec75f22b3e1bc16b8` (2026-12-25T01:14:54Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e1d9d888c9721231fb0c2500ed6e1e99af05d0a0` (2026-12-25T03:09:59Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1836 |
 | arquivos_codigo | 1028 |
-| linhas_codigo | 141313 |
+| linhas_codigo | 141319 |
 | rotas | 64 |
 | rotas_http_backend | 27 |
 | vistas_por_id | 0 |
@@ -225,7 +225,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/execucao/PLANO_Z_PROGRESSO.md (48)
 - e2e/smoke.spec.ts (42)
 - src/pages/QuotePage.tsx (37)
-- package.json (32)
+- package.json (33)
 - tests/check-performance-budget.node.mjs (32)
 - docs/inventario-afirmacoes/afirmacoes.json (31)
 - src/components/QuoteDrawer.tsx (31)
@@ -482,6 +482,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-25 `e1d9d88` chore(deps): bump the npm-minor-and-patch group with 8 updates (#784)
 - 2026-12-24 `ee75dc3` feat(produto): ficha de conteudo define titulo e descricao do SEO (Z-165) + conserta 2 guardas de UI (#776)
 - 2026-12-24 `caa950a` feat(produto): faixas de preço por volume (Z-154) (#775)
 - 2026-12-24 `ee97792` feat(produto): liga as camadas Z-146 (tamanho na mão) e Z-147 (textura) (#774)
@@ -496,7 +497,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-24 `663b2b3` chore: versiona o grafo do Graphify no GitHub (padrão do ecossistema) (#762)
 - 2026-12-24 `609e837` chore(deps): bump the actions-minor-and-patch group across 1 directory with 2 updates (#760)
 - 2026-12-24 `2f857f5` style(manutencao): aplica correcoes locais verificadas (#766)
-- 2026-12-23 `fc927b5` chore: auditoria de design e plano de 150 etapas (#764)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
