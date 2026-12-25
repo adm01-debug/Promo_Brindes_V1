@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e1d9d888c9721231fb0c2500ed6e1e99af05d0a0",
+  "commit": "e07b82e3393e7cf854a924cbcb789eb3a0db5cb4",
   "branch": "main",
-  "data_commit": "2026-12-25T03:09:59Z",
+  "data_commit": "2026-12-25T05:29:52Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "e07b82e",
+    "data": "2026-12-25",
+    "assunto": "docs(z): Z-223 e Z-284 constam como entregues, com PR e SHA reais (#786)"
+   },
    {
     "sha": "e1d9d88",
     "data": "2026-12-25",
@@ -126,14 +131,9 @@
     "sha": "3eb7315",
     "data": "2026-12-18",
     "assunto": "fix(kit): o aviso de composição retomada parava de sair só apagando o trabalho (#737)"
-   },
-   {
-    "sha": "337b1d9",
-    "data": "2026-12-18",
-    "assunto": "feat(presente): a pagina aberta pelo QR da caixa passa a avisar o funil (Z-290) (#740)"
    }
   ],
-  "arquivos_mudados_7d": 284,
+  "arquivos_mudados_7d": 270,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 48
+    "mudancas": 49
    },
    {
     "pasta": "site-supabase/supabase/tests",
@@ -207,11 +207,11 @@
    },
    {
     "arquivo": "src/styles.css",
-    "mudancas": 52
+    "mudancas": 51
    },
    {
     "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 48
+    "mudancas": 49
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "src/pages/QuotePage.tsx",
-    "mudancas": 37
+    "mudancas": 36
    },
    {
     "arquivo": "package.json",
@@ -255,7 +255,7 @@
    },
    {
     "arquivo": "src/lib/analytics.ts",
-    "mudancas": 25
+    "mudancas": 24
    },
    {
     "arquivo": "docs/plano-z/04-blocos-G-H.md",
@@ -290,18 +290,18 @@
     "mudancas": 18
    },
    {
-    "arquivo": "src/pages/QuotePage.context.test.tsx",
-    "mudancas": 18
+    "arquivo": ".env.example",
+    "mudancas": 17
    },
    {
-    "arquivo": ".env.example",
+    "arquivo": "docs/AUTOMACAO_LOCAL.md",
     "mudancas": 17
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 308
+    "commits": 309
    },
    {
     "autor": "Claude",
