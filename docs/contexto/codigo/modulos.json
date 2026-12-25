@@ -916,13 +916,13 @@
   },
   {
    "modulo": "components/product",
-   "arquivos": 11,
-   "testes": 10,
-   "linhas": 923,
+   "arquivos": 12,
+   "testes": 11,
+   "linhas": 1024,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 11,
+   "componentes": 12,
    "hooks_locais": [
     "useBrandKit",
     "useCustomerAuth",
@@ -975,7 +975,8 @@
     "components/media",
     "context",
     "lib",
-    "lib/mockup"
+    "lib/mockup",
+    "lib/pg4"
    ],
    "pacotes_externos": [
     "lucide-react",
@@ -1525,9 +1526,9 @@
   },
   {
    "modulo": "lib/pg4",
-   "arquivos": 3,
-   "testes": 0,
-   "linhas": 158,
+   "arquivos": 4,
+   "testes": 1,
+   "linhas": 269,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1546,11 +1547,13 @@
    "buckets": [],
    "canais_realtime": [],
    "env": [
+    "VITE_PRODUCT_CATALOG_RESOURCE",
     "VITE_PUBLIC_URL",
     "VITE_SITE_DEPLOYMENT_ENV",
     "VITE_SITE_PREVIEW_PROJECT_REF",
     "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
-    "VITE_SITE_SUPABASE_URL"
+    "VITE_SITE_SUPABASE_URL",
+    "VITE_SUPABASE_URL"
    ],
    "flags": [],
    "papeis": [
@@ -1563,6 +1566,7 @@
    },
    "importado_por_outros_modulos": [
     "components/magazine",
+    "components/product",
     "lib",
     "pages"
    ],
@@ -1575,7 +1579,7 @@
    "modulo": "pages",
    "arquivos": 36,
    "testes": 38,
-   "linhas": 10145,
+   "linhas": 10148,
    "itens_menu": [
     "Catálogos",
     "Como funciona",

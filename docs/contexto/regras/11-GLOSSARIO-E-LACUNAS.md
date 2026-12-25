@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ee977925fe` · branch `main` · 2026-12-25 00:06 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `caa950a677` · branch `main` · 2026-12-25 00:42 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -143,6 +143,7 @@
 | `OtpChannel` (TS) | email \| whatsapp |  | `src/lib/auth/providers.ts` |
 | `LogoDirection` (TS) | left \| right \| up \| down |  | `src/lib/mockup/logoPlacement.ts` |
 | `MagazinePageKind` (TS) | capa \| secao \| itens \| fecho |  | `src/lib/pg4/magazine/types.ts` |
+| `PRICE_BAND_QUANTITIES` (TS) | 100, 300, 500 |  | `src/lib/pg4/pricing/priceBands.ts` |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 

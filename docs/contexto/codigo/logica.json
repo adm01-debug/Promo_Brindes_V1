@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 258,
+ "total": 259,
  "por_camada": {
   "api": 72,
   "context": 4,
-  "lib": 179,
+  "lib": 180,
   "python": 3
  },
  "arquivos": [
@@ -3318,9 +3318,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_modulos": [
-    "lib"
+    "lib",
+    "lib/pg4"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -5648,6 +5649,36 @@
     "pages"
    ],
    "coberto_por_testes": 5,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/pg4/pricing/priceBands.ts",
+   "camada": "lib",
+   "exports": [
+    "PRICE_BAND_NOTICE",
+    "PRICE_BAND_QUANTITIES",
+    "PriceBand",
+    "estimateForQuantity",
+    "fetchPriceBands",
+    "formatarMoeda",
+    "parsePriceBand",
+    "sortPriceBands"
+   ],
+   "export_default": null,
+   "linhas": 111,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/product"
+   ],
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {

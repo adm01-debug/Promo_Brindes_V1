@@ -983,6 +983,9 @@
    "src/lib/images.ts",
    "src/types.ts"
   ],
+  "src/components/product/PriceBands.tsx": [
+   "src/lib/pg4/pricing/priceBands.ts"
+  ],
   "src/components/product/RealLife.tsx": [
    "src/lib/realLife.ts"
   ],
@@ -1431,6 +1434,9 @@
   "src/lib/pg4/magazine/pagination.ts": [
    "src/lib/pg4/magazine/models.ts",
    "src/lib/pg4/magazine/types.ts"
+  ],
+  "src/lib/pg4/pricing/priceBands.ts": [
+   "src/lib/catalogTransport.ts"
   ],
   "src/lib/productApplications.ts": [
    "src/types.ts"
@@ -2011,6 +2017,7 @@
    "src/components/product/DownloadPackButton.tsx",
    "src/components/product/LeadTime.tsx",
    "src/components/product/PairsWith.tsx",
+   "src/components/product/PriceBands.tsx",
    "src/components/product/RealLife.tsx",
    "src/components/product/SeeWithMyBrand.tsx",
    "src/components/product/ShareProductSheet.tsx",

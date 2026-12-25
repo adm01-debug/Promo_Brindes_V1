@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ee977925fec3e4a553d43639042c52b95f19c1dd",
+  "commit": "caa950a6777df2a8a26fd603354f34cb20efa70f",
   "branch": "main",
-  "data_commit": "2026-12-24T23:25:48Z",
+  "data_commit": "2026-12-25T00:20:29Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "caa950a",
+    "data": "2026-12-24",
+    "assunto": "feat(produto): faixas de preço por volume (Z-154) (#775)"
+   },
    {
     "sha": "ee97792",
     "data": "2026-12-24",
@@ -126,18 +131,13 @@
     "sha": "36fb019",
     "data": "2026-12-18",
     "assunto": "docs(planos): marca Z-230 entregue na #749 e regera o indice (#750)"
-   },
-   {
-    "sha": "ea84db8",
-    "data": "2026-12-18",
-    "assunto": "test(e2e): aprovacao e conversa no celular (Z-230) e quantidade e verba no quiz (Z-087) (#749)"
    }
   ],
-  "arquivos_mudados_7d": 289,
+  "arquivos_mudados_7d": 293,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 191
+    "mudancas": 192
    },
    {
     "pasta": "src/components/feed",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/styles.css",
-    "mudancas": 49
+    "mudancas": 50
    },
    {
     "pasta": "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -184,12 +184,12 @@
     "mudancas": 30
    },
    {
-    "pasta": "tests/check-performance-budget.node.mjs",
+    "pasta": "docs/inventario-afirmacoes/afirmacoes.json",
     "mudancas": 29
    },
    {
-    "pasta": "docs/inventario-afirmacoes/afirmacoes.json",
-    "mudancas": 28
+    "pasta": "tests/check-performance-budget.node.mjs",
+    "mudancas": 29
    },
    {
     "pasta": "src/components/account",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 191
+    "mudancas": 192
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "src/styles.css",
-    "mudancas": 51
+    "mudancas": 52
    },
    {
     "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -235,18 +235,18 @@
    },
    {
     "arquivo": "docs/inventario-afirmacoes/afirmacoes.json",
-    "mudancas": 29
+    "mudancas": 30
    },
    {
     "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
     "mudancas": 28
    },
    {
-    "arquivo": "docs/DATABASE_DICTIONARY.md",
-    "mudancas": 26
+    "arquivo": "src/pages/ProductPage.tsx",
+    "mudancas": 27
    },
    {
-    "arquivo": "src/pages/ProductPage.tsx",
+    "arquivo": "docs/DATABASE_DICTIONARY.md",
     "mudancas": 26
    },
    {
@@ -294,14 +294,14 @@
     "mudancas": 18
    },
    {
-    "arquivo": "vercel.json",
-    "mudancas": 18
+    "arquivo": ".env.example",
+    "mudancas": 17
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 305
+    "commits": 306
    },
    {
     "autor": "Claude",
@@ -318,21 +318,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1831,
-  "arquivos_codigo": 1023,
-  "linhas_codigo": 140924,
+  "arquivos_total": 1835,
+  "arquivos_codigo": 1027,
+  "linhas_codigo": 141255,
   "rotas": 64,
   "rotas_http_backend": 27,
   "vistas_por_id": 0,
   "itens_menu": 15,
   "modulos": 27,
-  "componentes": 132,
+  "componentes": 133,
   "hooks": 20,
   "edge_functions": 0,
   "tabelas": 34,
   "migrations": 113,
   "cron_jobs": 0,
-  "testes": 580,
+  "testes": 582,
   "workflows": 22,
   "scripts": 60,
   "docs_md": 242
@@ -1059,16 +1059,16 @@
    "linhas": 270
   },
   "src/components": {
-   "arquivos": 174,
-   "linhas": 18279
+   "arquivos": 176,
+   "linhas": 18422
   },
   "src/context": {
    "arquivos": 13,
    "linhas": 1462
   },
   "src/lib": {
-   "arquivos": 332,
-   "linhas": 30623
+   "arquivos": 334,
+   "linhas": 30808
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -1076,7 +1076,7 @@
   },
   "src/pages": {
    "arquivos": 75,
-   "linhas": 14822
+   "linhas": 14825
   },
   "src/repZ287.test.tsx": {
    "arquivos": 1,

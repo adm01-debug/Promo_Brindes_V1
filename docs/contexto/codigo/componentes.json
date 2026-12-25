@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 132,
+ "total": 133,
  "orfaos": 0,
  "nomes_duplicados": {},
  "componentes": [
@@ -1000,6 +1000,21 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/product/PriceBands.tsx",
+   "exports": [
+    "PriceBands",
+    "PriceBandsProps"
+   ],
+   "export_default": null,
+   "linhas": 101,
+   "dominio": "components/product",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/product/RealLife.tsx",
    "exports": [
     "RealLife"
@@ -1861,7 +1876,7 @@
     "ProductPage"
    ],
    "export_default": "ProductPage",
-   "linhas": 369,
+   "linhas": 372,
    "dominio": "pages",
    "hooks_locais": [
     "useCatalog",

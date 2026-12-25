@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ee977925fe` · branch `main` · 2026-12-25 00:06 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `caa950a677` · branch `main` · 2026-12-25 00:42 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1027,6 +1027,7 @@ Transições declaradas no banco — linhas que as migrations inserem em tabela 
 | OtpChannel | email \| whatsapp | `src/lib/auth/providers.ts` |
 | LogoDirection | left \| right \| up \| down | `src/lib/mockup/logoPlacement.ts` |
 | MagazinePageKind | capa \| secao \| itens \| fecho | `src/lib/pg4/magazine/types.ts` |
+| PRICE_BAND_QUANTITIES | 100, 300, 500 | `src/lib/pg4/pricing/priceBands.ts` |
 
 ## F. Validações de entrada
 
@@ -1126,6 +1127,7 @@ _nenhum item encontrado_
 | `approval-adjustment` | max | `src/components/approval/ApproveActions.tsx` |
 | `brand-account-name` | max | `src/components/brand/BrandKitAccount.tsx` |
 | `kit-prompt-texto` | max | `src/components/kit/KitPrompt.tsx` |
+| `price-bands-qtd` | type=number, min=1, step=1 | `src/components/product/PriceBands.tsx` |
 | `quiz-share-name` | max | `src/components/quiz/ShareResult.tsx` |
 | `proposal-valid` | type=date | `src/pages/BackofficePage.tsx` |
 | `dates-search` | max | `src/pages/CommemorativeDatesPage.tsx` |
@@ -1296,6 +1298,10 @@ _nenhum item encontrado_
   ```
   const id = kitTemplateIdForBrief(campaign); return kitTemplates.find((template) => template.id === id) ?? EDITORIAL_KIT!;
   ```
+- **PriceBands({ sku, faixas, quantidadeInicial }: PriceBandsProps)** — `src/components/product/PriceBands.tsx`
+  ```
+  const [carregadas, setCarregadas] = useState<PriceBand[] | null>(faixas ?? null); const [quantidade, setQuantidade] = useState(quantidadeInicial ?? PRICE_BAND_QUANTITIES[0]); useEffect(() => { if (faixas) { setCarregadas(faixas); return; } let vivo = true; const controller = new AbortController(); void fetchPriceBands(sku, { signal: controller.signal }).then((lista) => { if (vivo) setCarregadas(lista); }); return () => { vivo = false; controller.abort(); }; }, [sku, faixas]); const estimativa = …
+  ```
 - **shouldTrackFeedItemView(position: number, sessionSelected: boolean)** — `src/lib/analytics.ts`
   ```
   return position <= FEED_VIEW_ITEM_LIMIT || sessionSelected;
@@ -1439,6 +1445,18 @@ _nenhum item encontrado_
 - **backgroundColor(data: Uint8ClampedArray, width: number, height: number)** — `src/lib/mockup/particleReveal.ts`
   ```
   if (width < 1 || height < 1 || data.length < width * height * 4) return null; const cantos = [0, width - 1, (height - 1) * width, (height - 1) * width + width - 1]; let r = 0; let g = 0; let b = 0; for (const canto of cantos) { const p = canto * 4; if ((data[p + 3] ?? 0) < 240) return null; r += data[p] ?? 0; g += data[p + 1] ?? 0; b += data[p + 2] ?? 0; } r /= 4; g /= 4; b /= 4; for (const canto of cantos) { const p = canto * 4; const dr = (data[p] ?? 0) - r; const dg = (data[p + 1] ?? 0) - g; …
+  ```
+- **parsePriceBand(linha: LinhaView)** — `src/lib/pg4/pricing/priceBands.ts`
+  ```
+  const quantidade = numero(linha.quantity); const aPartirDe = numero(linha.from_unit_price); if (quantidade === null || aPartirDe === null) return null; return { quantidade, moeda: linha.currency?.trim() || MOEDA_PADRAO, aPartirDe, validoAte: linha.valid_until?.slice(0, 10) ?? null, };
+  ```
+- **sortPriceBands(faixas: PriceBand[])** — `src/lib/pg4/pricing/priceBands.ts`
+  ```
+  const vistos = new Set<number>(); return [...faixas] .sort((a, b) => a.quantidade - b.quantidade) .filter((faixa) => { if (vistos.has(faixa.quantidade)) return false; vistos.add(faixa.quantidade); return true; });
+  ```
+- **fetchPriceBands(sku: string, options: FetchOptions = {})** — `src/lib/pg4/pricing/priceBands.ts`
+  ```
+  const chave = sku?.trim(); if (!chave) return []; const params = new URLSearchParams({ select: 'quantity,currency,from_unit_price,valid_until', sku: `eq.${chave}`, order: 'quantity.asc', }); const buscar = options.fetcher ?? rest; try { const { data } = await buscar<LinhaView[]>('v_site_price_bands', params, options.signal); if (!Array.isArray(data)) return []; const faixas = data.map(parsePriceBand).filter((faixa): faixa is PriceBand => faixa !== null); return sortPriceBands(faixas); } catch { …
   ```
 - **validStatus(value: string | null)** — `src/pages/BackofficePage.tsx`
   ```
@@ -1831,7 +1849,7 @@ _nenhum item encontrado_
 | `LOGO_STEP_LARGE` | `5` | `src/lib/mockup/logoPlacement.ts` |
 | `REVEAL_SECONDS` | `2.6` | `src/lib/mockup/particleReveal.ts` |
 | `REVEAL_SAMPLE_SIDE` | `280` | `src/lib/mockup/particleReveal.ts` |
-| … +13 linhas — lista completa em `context.json` | | |
+| … +14 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -2254,7 +2272,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (5680 testes em 564 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5695 testes em 566 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2444,6 +2462,7 @@ _nenhum item encontrado_
 | `src/lib/magazinePages.test.ts` | 9 | paginateMagazine (Z-187/Z-189, G07) · capricha a revista com um único item · dois itens cabem numa folha do modelo editorial · sete itens viram duas folhas com cinco e dois … |
 | `src/lib/novelties.test.ts` | 9 | recentNovelties (Z-287) · a janela e a da semana, nao a dos 30 dias da badge · pega o limite exato da janela e recusa o instante seguinte · ordena da mais nova para a mais antiga e para em seis … |
 | `src/lib/searchIntent.test.ts` | 9 | buildIntentSuggestions (Z-063) · traduz o pedido falado no recorte de campanha · encontra o publico pelo nome · mantem codigo de produto como codigo e ignora texto curto … |
+| `src/lib/pg4/pricing/priceBands.test.ts` | 9 | priceBands (Z-154) · linha sem valor ou sem quantidade fica de fora · linha completa vira faixa com moeda padrao e data sem hora · ordena por quantidade e descarta faixa repetida … |
 | `src/pages/QuizPage.test.tsx` | 9 | quiz de campanha (Z-089/Z-090) · mostra uma pergunta por tela com progresso e aceita pular para o catálogo · uma resposta avanca, guarda no navegador e o botao volta preserva a escolha · abre na pergunta 2 quando o público já veio do feed … |
 | `src/pages/SetPasswordPage.test.tsx` | 9 | link vencido devolve a pessoa ao acesso com o motivo (N-012) · nova senha com erro por campo (N-148) · mostra a regra de tamanho só depois que a pessoa sai do campo · separa senhas diferentes da regra de tamanho … |
 | `tests/generate-database-docs.node.mjs` | 9 | ida e volta: com as mesmas linhas do banco, o dicionário gerado é idêntico ao versionado · ida e volta: com as mesmas linhas do banco, o ERD gerado é idêntico ao versionado · gerar duas vezes produz o mesmo arquivo e a data vem da migration mais recente, não do relógio · comentário com quebra de linha ou barra vertical não parte a tabela Markdown … |
@@ -2526,6 +2545,7 @@ _nenhum item encontrado_
 | `src/components/kit/KitPrompt.test.tsx` | 6 | KitPrompt (Z-179) · mantém o botão desabilitado até a frase ter corpo · aplica a sugestão do modelo e avisa que é só uma sugestão · conta a tentativa em kit_ai_request com quantas categorias vieram (Z-181) … |
 | `src/components/magazine/MagazineSheet.test.tsx` | 6 | MagazineSheet — capa e aprovação (Z-190) · anuncia o destinatário na capa quando a edição informa · não mostra o aviso de exclusividade quando não há destinatário · resume o que a pessoa aprova: itens, peças, prazo e contato … |
 | `src/components/product/DownloadPackLink.test.tsx` | 6 | DownloadPackLink · busca o produto so no clique e monta o pack com a cor da selecao · usa o slug quando o item salvo nao tem id do catalogo · produto fora do catalogo vira tentativa de novo, sem baixar arquivo … |
+| `src/components/product/PriceBands.test.tsx` | 6 | PriceBands (Z-154) · sem faixa publicada a secao nao aparece · mostra as faixas e a quantidade inicial · a calculadora usa a maior faixa cabivel … |
 | `src/components/product/SeeWithMyBrand.reveal.test.tsx` | 6 | SeeWithMyBrand — revelação em pontos · a prévia recém-criada toca a revelação por cima da imagem e some ao terminar · quando não dá para animar (movimento reduzido, CORS), a imagem aparece direto · ajustar a posição interrompe a revelação e não toca outra … |
 | `src/lib/campaignBrief.test.ts` | 6 | contexto de campanha · transforma uma data comemorativa em URL de catálogo sem perder o contexto · recusa dados de ocasião manipulados antes de gravá-los na seleção · contexto de publico e intencao da data especial (CA 030) … |
 | `src/lib/catalogFilters.test.ts` | 6 | estado do superfiltro público · apresenta o perfil de novidades como Novidades (D2: sem claim de curadoria/tendência) · aceita apenas IDs conhecidos e remove repetições da URL · traduz IDs amigáveis para as grafias existentes no catálogo … |
@@ -2556,9 +2576,7 @@ _nenhum item encontrado_
 | `src/pages/ContactBackofficePage.test.tsx` | 6 | fila de contatos do back-office · lista os contatos e pede a fila de orçamentos ao operador da lista · muda o estágio pelo botão do contato e confirma o novo estado · recusa do banco vira mensagem e não derruba a fila … |
 | `src/pages/NotFoundPage.test.tsx` | 6 | página 404 (E-160) · oferece busca e as seções de maior tráfego na página 404 · não oferece voltar quando a entrada é a primeira do site · oferece voltar quando houve uma tela anterior no site … |
 | `tests/render-workflow-docs.node.mjs` | 6 | extrai o bloco # docs: com as quatro chaves · linha mais indentada continua o valor da chave anterior · workflow sem bloco devolve null · extrai itens de # nao-e-bug: e junta a continuação indentada … |
-| `tests/api/catalog-validation.test.ts` | 6 | reconcileQuoteItems · reconcilia a cor legada pelo nome publicado, sem inventar ID de variante · ignora variant_id vazado no swatch: o contrato público proíbe a coluna · não aceita uma cor legada que não está mais publicada … |
-| `tests/api/privacy-notice-version.test.ts` | 6 | versão do aviso de privacidade (E-170) · aceita a versão compartilhada e a devolve no payload normalizado · recusa qualquer outra versão · janela de transição da versão anterior (D8) … |
-| … +264 linhas — lista completa em `context.json` | | |
+| … +266 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -2882,4 +2900,4 @@ _nenhum item encontrado_
 | * A curadoria inteira acabou antes do mínimo — a tela precisa dizer isso. */ | `src/lib/swipeDeck.ts` |
 | * Prazo da tecnica quando o conteudo declara; a view de precos e prazos (Z-158) ainda nao existe. */ | `src/lib/techniques.ts` |
 | porque inventar promessa de prazo ou de acabamento seria pior que omitir. | `src/lib/techniques.ts` |
-| … +68 linhas — lista completa em `context.json` | |
+| … +71 linhas — lista completa em `context.json` | |

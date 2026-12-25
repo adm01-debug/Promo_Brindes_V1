@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 502,
- "arestas": 1519,
+ "nos": 504,
+ "arestas": 1522,
  "hubs": [
   {
    "arquivo": "src/types.ts",
@@ -246,12 +246,12 @@
    "importado_por": 9
   },
   {
-   "modulo": "components/feed",
-   "depende_de": 5,
+   "modulo": "components/product",
+   "depende_de": 6,
    "importado_por": 2
   },
   {
-   "modulo": "components/product",
+   "modulo": "components/feed",
    "depende_de": 5,
    "importado_por": 2
   },
@@ -262,6 +262,11 @@
   },
   {
    "modulo": "components/media",
+   "depende_de": 1,
+   "importado_por": 4
+  },
+  {
+   "modulo": "lib/pg4",
    "depende_de": 1,
    "importado_por": 4
   },
@@ -284,11 +289,6 @@
    "modulo": "components/quiz",
    "depende_de": 3,
    "importado_por": 1
-  },
-  {
-   "modulo": "lib/pg4",
-   "depende_de": 1,
-   "importado_por": 3
   },
   {
    "modulo": "api",

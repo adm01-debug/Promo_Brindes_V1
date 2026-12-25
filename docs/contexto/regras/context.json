@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "ee977925fec3e4a553d43639042c52b95f19c1dd",
+  "sha": "caa950a6777df2a8a26fd603354f34cb20efa70f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-25 00:06 UTC",
-  "files_total": 1635,
-  "code_files": 1205,
-  "code_lines": 171400,
+  "generated_at": "2026-12-25 00:42 UTC",
+  "files_total": 1639,
+  "code_files": 1209,
+  "code_lines": 171731,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "9e9120259462851f",
+ "facts_hash": "3ab332de84233b50",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -372,8 +372,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 627,
-   ".tsx": 279,
+   ".ts": 629,
+   ".tsx": 281,
    ".sql": 180,
    ".mjs": 110,
    ".py": 8,
@@ -11550,7 +11550,7 @@
      "save_my_brand_kit",
      "save_my_mockup"
     ],
-    "deps_count": 103
+    "deps_count": 105
    },
    {
     "path": "",
@@ -11571,7 +11571,7 @@
      "save_my_brand_kit",
      "save_my_mockup"
     ],
-    "deps_count": 103
+    "deps_count": 105
    },
    {
     "path": "",
@@ -11592,7 +11592,7 @@
      "save_my_brand_kit",
      "save_my_mockup"
     ],
-    "deps_count": 103
+    "deps_count": 105
    },
    {
     "path": "",
@@ -12128,7 +12128,7 @@
      "save_my_brand_kit",
      "save_my_mockup"
     ],
-    "deps_count": 97
+    "deps_count": 99
    },
    {
     "path": "/quiz",
@@ -12612,7 +12612,7 @@
     "file": ".github/workflows/stale-branches.yml"
    }
   ],
-  "components_count": 192,
+  "components_count": 194,
   "hooks": [
    {
     "name": "useFeedPosition",
@@ -13652,8 +13652,8 @@
   },
   {
    "module": "src/components",
-   "files": 174,
-   "lines": 18279,
+   "files": 176,
+   "lines": 18422,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -13852,8 +13852,8 @@
   },
   {
    "module": "src/lib",
-   "files": 332,
-   "lines": 30623,
+   "files": 334,
+   "lines": 30808,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, OverlayCloseVia, LoadSurface, LoadFailureReason",
@@ -14009,7 +14009,7 @@
   {
    "module": "src/pages",
    "files": 75,
-   "lines": 14822,
+   "lines": 14825,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -15534,6 +15534,11 @@
     "rules": "max"
    },
    {
+    "file": "src/components/product/PriceBands.tsx",
+    "field": "price-bands-qtd",
+    "rules": "type=number, min=1, step=1"
+   },
+   {
     "file": "src/components/quiz/ShareResult.tsx",
     "field": "quiz-share-name",
     "rules": "max"
@@ -16184,6 +16189,11 @@
     "file": "src/lib/pg4/magazine/types.ts",
     "name": "MagazinePageKind",
     "values": "capa | secao | itens | fecho"
+   },
+   {
+    "file": "src/lib/pg4/pricing/priceBands.ts",
+    "name": "PRICE_BAND_QUANTITIES",
+    "values": "100, 300, 500"
    }
   ],
   "error_messages": [
@@ -19130,6 +19140,18 @@
    {
     "file": "src/lib/pg4/magazine/types.ts",
     "text": "* Prazo pretendido da campanha, em ISO (`AAAA-MM-DD`); vai para a pagina de aprovacao. */"
+   },
+   {
+    "file": "src/lib/pg4/pricing/priceBands.ts",
+    "text": "número exato depende de técnica, prazo e frete e só o orçamento fecha."
+   },
+   {
+    "file": "src/lib/pg4/pricing/priceBands.ts",
+    "text": "ganha bloco vazio — mesma regra das outras camadas do plano Z."
+   },
+   {
+    "file": "src/lib/pg4/pricing/priceBands.ts",
+    "text": "faixa cabível — a mesma regra comercial do V4 (`price_tiers`): 250 unidades"
    },
    {
     "file": "src/pages/ApprovalPage.tsx",
@@ -22241,6 +22263,11 @@
     "value": "52"
    },
    {
+    "file": "src/lib/pg4/pricing/priceBands.ts",
+    "name": "MOEDA_PADRAO",
+    "value": "'BRL'"
+   },
+   {
     "file": "src/pages/BackofficePage.tsx",
     "name": "PAGE_SIZE",
     "value": "25"
@@ -23847,6 +23874,12 @@
     "body": "const id = kitTemplateIdForBrief(campaign); return kitTemplates.find((template) => template.id === id) ?? EDITORIAL_KIT!;"
    },
    {
+    "file": "src/components/product/PriceBands.tsx",
+    "name": "PriceBands",
+    "params": "{ sku, faixas, quantidadeInicial }: PriceBandsProps",
+    "body": "const [carregadas, setCarregadas] = useState<PriceBand[] | null>(faixas ?? null); const [quantidade, setQuantidade] = useState(quantidadeInicial ?? PRICE_BAND_QUANTITIES[0]); useEffect(() => { if (faixas) { setCarregadas(faixas); return; } let vivo = true; const controller = new AbortController(); void fetchPriceBands(sku, { signal: controller.signal }).then((lista) => { if (vivo) setCarregadas(lista); }); return () => { vivo = false; controller.abort(); }; }, [sku, faixas]); const estimativa = …"
+   },
+   {
     "file": "src/lib/analytics.ts",
     "name": "shouldTrackFeedItemView",
     "params": "position: number, sessionSelected: boolean",
@@ -24061,6 +24094,24 @@
     "name": "backgroundColor",
     "params": "data: Uint8ClampedArray, width: number, height: number",
     "body": "if (width < 1 || height < 1 || data.length < width * height * 4) return null; const cantos = [0, width - 1, (height - 1) * width, (height - 1) * width + width - 1]; let r = 0; let g = 0; let b = 0; for (const canto of cantos) { const p = canto * 4; if ((data[p + 3] ?? 0) < 240) return null; r += data[p] ?? 0; g += data[p + 1] ?? 0; b += data[p + 2] ?? 0; } r /= 4; g /= 4; b /= 4; for (const canto of cantos) { const p = canto * 4; const dr = (data[p] ?? 0) - r; const dg = (data[p + 1] ?? 0) - g; …"
+   },
+   {
+    "file": "src/lib/pg4/pricing/priceBands.ts",
+    "name": "parsePriceBand",
+    "params": "linha: LinhaView",
+    "body": "const quantidade = numero(linha.quantity); const aPartirDe = numero(linha.from_unit_price); if (quantidade === null || aPartirDe === null) return null; return { quantidade, moeda: linha.currency?.trim() || MOEDA_PADRAO, aPartirDe, validoAte: linha.valid_until?.slice(0, 10) ?? null, };"
+   },
+   {
+    "file": "src/lib/pg4/pricing/priceBands.ts",
+    "name": "sortPriceBands",
+    "params": "faixas: PriceBand[]",
+    "body": "const vistos = new Set<number>(); return [...faixas] .sort((a, b) => a.quantidade - b.quantidade) .filter((faixa) => { if (vistos.has(faixa.quantidade)) return false; vistos.add(faixa.quantidade); return true; });"
+   },
+   {
+    "file": "src/lib/pg4/pricing/priceBands.ts",
+    "name": "fetchPriceBands",
+    "params": "sku: string, options: FetchOptions = {}",
+    "body": "const chave = sku?.trim(); if (!chave) return []; const params = new URLSearchParams({ select: 'quantity,currency,from_unit_price,valid_until', sku: `eq.${chave}`, order: 'quantity.asc', }); const buscar = options.fetcher ?? rest; try { const { data } = await buscar<LinhaView[]>('v_site_price_bands', params, options.signal); if (!Array.isArray(data)) return []; const faixas = data.map(parsePriceBand).filter((faixa): faixa is PriceBand => faixa !== null); return sortPriceBands(faixas); } catch { …"
    },
    {
     "file": "src/pages/BackofficePage.tsx",
@@ -34053,6 +34104,30 @@
     "name": "SKU fora do catálogo some e, sobrando um, o bloco inteiro desaparece"
    },
    {
+    "file": "src/components/product/PriceBands.test.tsx",
+    "name": "PriceBands (Z-154)"
+   },
+   {
+    "file": "src/components/product/PriceBands.test.tsx",
+    "name": "sem faixa publicada a secao nao aparece"
+   },
+   {
+    "file": "src/components/product/PriceBands.test.tsx",
+    "name": "mostra as faixas e a quantidade inicial"
+   },
+   {
+    "file": "src/components/product/PriceBands.test.tsx",
+    "name": "a calculadora usa a maior faixa cabivel"
+   },
+   {
+    "file": "src/components/product/PriceBands.test.tsx",
+    "name": "quantidade abaixo da primeira faixa pede conversa em vez de inventar preco"
+   },
+   {
+    "file": "src/components/product/PriceBands.test.tsx",
+    "name": "o aviso de orcamento em 4 h uteis esta sempre presente"
+   },
+   {
     "file": "src/components/product/RealLife.test.tsx",
     "name": "RealLife (Z-161/D15)"
    },
@@ -39403,6 +39478,42 @@
    {
     "file": "src/lib/mockup/particleReveal.test.ts",
     "name": "composto vazio ou navegador sem canvas 2D não anima"
+   },
+   {
+    "file": "src/lib/pg4/pricing/priceBands.test.ts",
+    "name": "priceBands (Z-154)"
+   },
+   {
+    "file": "src/lib/pg4/pricing/priceBands.test.ts",
+    "name": "linha sem valor ou sem quantidade fica de fora"
+   },
+   {
+    "file": "src/lib/pg4/pricing/priceBands.test.ts",
+    "name": "linha completa vira faixa com moeda padrao e data sem hora"
+   },
+   {
+    "file": "src/lib/pg4/pricing/priceBands.test.ts",
+    "name": "ordena por quantidade e descarta faixa repetida"
+   },
+   {
+    "file": "src/lib/pg4/pricing/priceBands.test.ts",
+    "name": "usa a maior faixa cabivel, como a regra do V4"
+   },
+   {
+    "file": "src/lib/pg4/pricing/priceBands.test.ts",
+    "name": "sem view publicada a busca devolve lista vazia, nunca erro"
+   },
+   {
+    "file": "src/lib/pg4/pricing/priceBands.test.ts",
+    "name": "a busca filtra pelo SKU e ordena a resposta"
+   },
+   {
+    "file": "src/lib/pg4/pricing/priceBands.test.ts",
+    "name": "SKU vazio nao consulta o banco"
+   },
+   {
+    "file": "src/lib/pg4/pricing/priceBands.test.ts",
+    "name": "formata em real e mantem o aviso aprovado"
    },
    {
     "file": "src/pages/ApprovalPage.test.tsx",
@@ -68784,6 +68895,41 @@
    ],
    "doc": "Z-160: \"combina com\" é curadoria manual por SKU (`content/produtos/<SKU>.json`). SKU que saiu do catálogo some sozinho — o bloco nunca mostra produto que não existe. Sobrando menos de dois, o bloco inteiro desaparece: kit de um item só não é kit, e a página não ganha uma seção vazia."
   },
+  "src/components/product/PriceBands.test.tsx": {
+   "path": "src/components/product/PriceBands.test.tsx",
+   "lines": 42,
+   "is_test": true,
+   "tests": [
+    "PriceBands (Z-154)",
+    "sem faixa publicada a secao nao aparece",
+    "mostra as faixas e a quantidade inicial",
+    "a calculadora usa a maior faixa cabivel",
+    "quantidade abaixo da primeira faixa pede conversa em vez de inventar preco",
+    "o aviso de orcamento em 4 h uteis esta sempre presente"
+   ]
+  },
+  "src/components/product/PriceBands.tsx": {
+   "path": "src/components/product/PriceBands.tsx",
+   "lines": 101,
+   "exports": [
+    "interface PriceBandsProps",
+    "function PriceBands"
+   ],
+   "html_constraints": [
+    {
+     "field": "price-bands-qtd",
+     "rules": "type=number, min=1, step=1"
+    }
+   ],
+   "doc": "Z-154: \"a partir de\" por volume, com o aviso aprovado (G04) sempre visível. A faixa menor nunca aparece como preço único: é referência de volume, não oferta. Sem faixa publicada para o SKU, a seção inteira desaparece.",
+   "calc_fns": [
+    {
+     "name": "PriceBands",
+     "params": "{ sku, faixas, quantidadeInicial }: PriceBandsProps",
+     "body": "const [carregadas, setCarregadas] = useState<PriceBand[] | null>(faixas ?? null); const [quantidade, setQuantidade] = useState(quantidadeInicial ?? PRICE_BAND_QUANTITIES[0]); useEffect(() => { if (faixas) { setCarregadas(faixas); return; } let vivo = true; const controller = new AbortController(); void fetchPriceBands(sku, { signal: controller.signal }).then((lista) => { if (vivo) setCarregadas(lista); }); return () => { vivo = false; controller.abort(); }; }, [sku, faixas]); const estimativa = …"
+    }
+   ]
+  },
   "src/components/product/RealLife.test.tsx": {
    "path": "src/components/product/RealLife.test.tsx",
    "lines": 29,
@@ -76413,6 +76559,72 @@
    ],
    "doc": "Portado de Promo_Gifts_V4/src/types/magazine.ts @ 4d1c7c6 em 2026-12-14; alterações: recorte do site (sem pageOrder estruturado e sem snapshot completo), categoria como texto e item com a chave estável do orçamento; Z-190 acrescenta a assinatura opcional da capa (brand, deadline, contact) e a página …"
   },
+  "src/lib/pg4/pricing/priceBands.test.ts": {
+   "path": "src/lib/pg4/pricing/priceBands.test.ts",
+   "lines": 74,
+   "is_test": true,
+   "doc": "Portado de Promo_Gifts_V4/src/lib/pg4/pricing/priceBands.test.ts @ 4d1c7c6 em 2026-12-24; alterações: cobre estimativa por quantidade, faixa fora do cadastro e leitura da view.",
+   "tests": [
+    "priceBands (Z-154)",
+    "linha sem valor ou sem quantidade fica de fora",
+    "linha completa vira faixa com moeda padrao e data sem hora",
+    "ordena por quantidade e descarta faixa repetida",
+    "usa a maior faixa cabivel, como a regra do V4",
+    "sem view publicada a busca devolve lista vazia, nunca erro",
+    "a busca filtra pelo SKU e ordena a resposta",
+    "SKU vazio nao consulta o banco",
+    "formata em real e mantem o aviso aprovado"
+   ]
+  },
+  "src/lib/pg4/pricing/priceBands.ts": {
+   "path": "src/lib/pg4/pricing/priceBands.ts",
+   "lines": 111,
+   "exports": [
+    "const PRICE_BAND_QUANTITIES",
+    "interface PriceBand",
+    "function parsePriceBand",
+    "function sortPriceBands",
+    "function estimateForQuantity",
+    "const PRICE_BAND_NOTICE",
+    "function formatarMoeda",
+    "function fetchPriceBands"
+   ],
+   "enums": [
+    {
+     "name": "PRICE_BAND_QUANTITIES",
+     "values": "100, 300, 500"
+    }
+   ],
+   "params": [
+    {
+     "name": "MOEDA_PADRAO",
+     "value": "'BRL'"
+    }
+   ],
+   "rule_comments": [
+    "número exato depende de técnica, prazo e frete e só o orçamento fecha.",
+    "ganha bloco vazio — mesma regra das outras camadas do plano Z.",
+    "faixa cabível — a mesma regra comercial do V4 (`price_tiers`): 250 unidades"
+   ],
+   "doc": "Portado de Promo_Gifts_V4/src/lib/pg4/pricing/priceBands.ts @ 4d1c7c6 em 2026-12-24; alterações: leitura da faixa de preço por volume direto de v_site_price_bands, com estimativa por quantidade e aviso de faixa. Z-154: faixas de preço \"a partir de\" por volume (100 / 300 / 500 un.), lidas da view `v_ …",
+   "calc_fns": [
+    {
+     "name": "parsePriceBand",
+     "params": "linha: LinhaView",
+     "body": "const quantidade = numero(linha.quantity); const aPartirDe = numero(linha.from_unit_price); if (quantidade === null || aPartirDe === null) return null; return { quantidade, moeda: linha.currency?.trim() || MOEDA_PADRAO, aPartirDe, validoAte: linha.valid_until?.slice(0, 10) ?? null, };"
+    },
+    {
+     "name": "sortPriceBands",
+     "params": "faixas: PriceBand[]",
+     "body": "const vistos = new Set<number>(); return [...faixas] .sort((a, b) => a.quantidade - b.quantidade) .filter((faixa) => { if (vistos.has(faixa.quantidade)) return false; vistos.add(faixa.quantidade); return true; });"
+    },
+    {
+     "name": "fetchPriceBands",
+     "params": "sku: string, options: FetchOptions = {}",
+     "body": "const chave = sku?.trim(); if (!chave) return []; const params = new URLSearchParams({ select: 'quantity,currency,from_unit_price,valid_until', sku: `eq.${chave}`, order: 'quantity.asc', }); const buscar = options.fetcher ?? rest; try { const { data } = await buscar<LinhaView[]>('v_site_price_bands', params, options.signal); if (!Array.isArray(data)) return []; const faixas = data.map(parsePriceBand).filter((faixa): faixa is PriceBand => faixa !== null); return sortPriceBands(faixas); } catch { …"
+    }
+   ]
+  },
   "src/pages/AboutPage.tsx": {
    "path": "src/pages/AboutPage.tsx",
    "lines": 50,
@@ -77618,7 +77830,7 @@
   },
   "src/pages/ProductPage.tsx": {
    "path": "src/pages/ProductPage.tsx",
-   "lines": 369,
+   "lines": 372,
    "exports": [
     "function ProductPage"
    ],
@@ -82050,10 +82262,26 @@
   }
  },
  "git": {
-  "sha": "ee977925fec3e4a553d43639042c52b95f19c1dd",
+  "sha": "caa950a6777df2a8a26fd603354f34cb20efa70f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "caa950a",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "feat(produto): faixas de preço por volume (Z-154) (#775)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/inventario-afirmacoes/afirmacoes.json",
+     "src/components/product/PriceBands.test.tsx",
+     "src/components/product/PriceBands.tsx",
+     "src/lib/pg4/pricing/priceBands.test.ts",
+     "src/lib/pg4/pricing/priceBands.ts",
+     "src/pages/ProductPage.tsx",
+     "src/styles.css"
+    ]
+   },
    {
     "sha": "ee97792",
     "date": "2026-12-24",
@@ -82505,19 +82733,6 @@
      "src/pages/QuizPage.test.tsx",
      "src/pages/QuizPage.tsx"
     ]
-   },
-   {
-    "sha": "b35a320",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "feat(z-094): o resultado do swipe também sai como cartão de story (#744)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/execucao/PLANO_Z_PROGRESSO.md",
-     "docs/plano-z/02-blocos-C-D.md",
-     "e2e/swipe.mobile.spec.ts",
-     "src/pages/SwipePage.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -82527,7 +82742,7 @@
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
-    10
+    9
    ],
    [
     "docs/plano-z/04-blocos-G-H.md",
@@ -82538,8 +82753,16 @@
     6
    ],
    [
-    "docs/plano-z/02-blocos-C-D.md",
-    4
+    "docs/inventario-afirmacoes/afirmacoes.json",
+    3
+   ],
+   [
+    "src/pages/ProductPage.tsx",
+    3
+   ],
+   [
+    "src/styles.css",
+    3
    ],
    [
     "src/pages/QuizPage.test.tsx",
@@ -82550,23 +82773,15 @@
     3
    ],
    [
+    "docs/plano-z/02-blocos-C-D.md",
+    3
+   ],
+   [
     "e2e/product-layers.mobile.spec.ts",
     2
    ],
    [
-    "src/pages/ProductPage.tsx",
-    2
-   ],
-   [
-    "src/styles.css",
-    2
-   ],
-   [
     "docs/inventario-afirmacoes/INVENTARIO.md",
-    2
-   ],
-   [
-    "docs/inventario-afirmacoes/afirmacoes.json",
     2
    ],
    [
