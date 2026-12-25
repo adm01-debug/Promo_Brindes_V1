@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "8c91d0c645ba14803ad5fa62d83b6fe252c2cc26",
+  "sha": "c4dc14dc1a5d95526346dd633bf1c22b1db8d447",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-25 17:34 UTC",
+  "generated_at": "2026-12-25 18:35 UTC",
   "files_total": 1642,
   "code_files": 1212,
-  "code_lines": 172297,
+  "code_lines": 172346,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "58e5b05799dd1b17",
+ "facts_hash": "0316c4c026792831",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -13654,7 +13654,7 @@
   {
    "module": "src/components",
    "files": 177,
-   "lines": 18710,
+   "lines": 18759,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -34216,6 +34216,18 @@
    {
     "file": "src/components/product/SeeWithMyBrand.reveal.test.tsx",
     "name": "salvar durante a revelação envia a imagem composta, não o quadro animado"
+   },
+   {
+    "file": "src/components/product/SeeWithMyBrand.reveal.test.tsx",
+    "name": "SeeWithMyBrand — foto que não carrega"
+   },
+   {
+    "file": "src/components/product/SeeWithMyBrand.reveal.test.tsx",
+    "name": "servidor sem CORS: avisa que o produto não tem prévia, sem mandar tentar de novo"
+   },
+   {
+    "file": "src/components/product/SeeWithMyBrand.reveal.test.tsx",
+    "name": "foto fora do ar: continua pedindo para tentar de novo"
    },
    {
     "file": "src/components/product/SeeWithMyBrand.save.test.tsx",
@@ -69080,15 +69092,24 @@
   },
   "src/components/product/SeeWithMyBrand.reveal.test.tsx": {
    "path": "src/components/product/SeeWithMyBrand.reveal.test.tsx",
-   "lines": 197,
+   "lines": 233,
    "is_test": true,
+   "params": [
+    {
+     "name": "FOTO",
+     "value": "'data:image/png;base64,BB=='"
+    }
+   ],
    "tests": [
     "SeeWithMyBrand — revelação em pontos",
     "a prévia recém-criada toca a revelação por cima da imagem e some ao terminar",
     "quando não dá para animar (movimento reduzido, CORS), a imagem aparece direto",
     "ajustar a posição interrompe a revelação e não toca outra",
     "fechar a janela no meio cancela; reabrir mostra a prévia pronta, sem repetir",
-    "salvar durante a revelação envia a imagem composta, não o quadro animado"
+    "salvar durante a revelação envia a imagem composta, não o quadro animado",
+    "SeeWithMyBrand — foto que não carrega",
+    "servidor sem CORS: avisa que o produto não tem prévia, sem mandar tentar de novo",
+    "foto fora do ar: continua pedindo para tentar de novo"
    ]
   },
   "src/components/product/SeeWithMyBrand.save.test.tsx": {
@@ -69105,7 +69126,7 @@
   },
   "src/components/product/SeeWithMyBrand.tsx": {
    "path": "src/components/product/SeeWithMyBrand.tsx",
-   "lines": 245,
+   "lines": 258,
    "exports": [
     "function SeeWithMyBrand"
    ],
@@ -82409,10 +82430,21 @@
   }
  },
  "git": {
-  "sha": "8c91d0c645ba14803ad5fa62d83b6fe252c2cc26",
+  "sha": "c4dc14dc1a5d95526346dd633bf1c22b1db8d447",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "c4dc14d",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(produto): prévia com marca não manda tentar de novo quando a foto bloqueia leitura (#795)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "src/components/product/SeeWithMyBrand.reveal.test.tsx",
+     "src/components/product/SeeWithMyBrand.tsx"
+    ]
+   },
    {
     "sha": "8c91d0c",
     "date": "2026-12-25",
@@ -82811,31 +82843,12 @@
      "src/pages/PresentPage.test.tsx",
      "src/pages/PresentPage.tsx"
     ]
-   },
-   {
-    "sha": "f735187",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "fix(aprovacao): o cliente via texto quebrado na tela de aprovar a campanha (#741)",
-    "files": [
-     "docs/AUTOMACAO_LOCAL.md",
-     "package.json",
-     "scripts/automation.config.json",
-     "scripts/validate-encoding.mjs",
-     "shared/approvalToken.ts",
-     "src/components/ApprovalPresentation.test.tsx",
-     "src/components/ApprovalPresentation.tsx",
-     "src/components/approval-presentation.css",
-     "src/lib/magazinePages.test.ts",
-     "src/pages/ApprovalPrintPage.tsx",
-     "tests/validate-encoding.node.mjs"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    14
+    15
    ],
    [
     "scripts/check-performance-budget.mjs",
@@ -82858,16 +82871,20 @@
     3
    ],
    [
-    "package.json",
-    3
-   ],
-   [
     "docs/inventario-afirmacoes/afirmacoes.json",
     3
    ],
    [
     "src/styles.css",
     3
+   ],
+   [
+    "src/components/product/SeeWithMyBrand.reveal.test.tsx",
+    2
+   ],
+   [
+    "src/components/product/SeeWithMyBrand.tsx",
+    2
    ],
    [
     "src/lib/mockup/particleReveal.ts",
@@ -82878,15 +82895,15 @@
     2
    ],
    [
+    "package.json",
+    2
+   ],
+   [
     "e2e/product-layers.mobile.spec.ts",
     2
    ],
    [
     "src/lib/momentReminder.test.ts",
-    2
-   ],
-   [
-    "src/components/ApprovalPresentation.test.tsx",
     2
    ],
    [
@@ -82907,10 +82924,6 @@
    ],
    [
     "AUDITORIA.md",
-    1
-   ],
-   [
-    "src/lib/productSeo.test.ts",
     1
    ]
   ]

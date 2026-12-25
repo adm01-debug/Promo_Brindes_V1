@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8c91d0c645` · branch `main` · 2026-12-25 17:34 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c4dc14dc1a` · branch `main` · 2026-12-25 18:35 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2272,7 +2272,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (5716 testes em 569 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5719 testes em 569 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2452,6 +2452,7 @@ _nenhum item encontrado_
 | `src/components/MobileHomeGate.test.tsx` | 9 | porta da home mobile (Z-055) · flag desligada mantém a home mesmo no celular · flag ligada no celular abre o feed como raiz indexável · flag ligada em tela larga continua na home … |
 | `src/components/RelationshipMoments.test.tsx` | 9 | RelationshipMoments (Z-225) · mostra o estado vazio com convite para cadastrar o primeiro momento · grava no navegador quem não está logado · oferece levar os momentos para o WhatsApp depois do primeiro … |
 | `src/components/RouteAnnouncer.test.tsx` | 9 | Seo avisa quando aplicou o título (N-055) · dispara o evento com o título completo que gravou · RouteAnnouncer (N-055) · é uma região de status invisível, não um texto na tela … |
+| `src/components/product/SeeWithMyBrand.reveal.test.tsx` | 9 | SeeWithMyBrand — revelação em pontos · a prévia recém-criada toca a revelação por cima da imagem e some ao terminar · quando não dá para animar (movimento reduzido, CORS), a imagem aparece direto · ajustar a posição interrompe a revelação e não toca outra … |
 | `src/components/quiz/ShareResult.test.tsx` | 9 | Z-094: compartilhar o resultado do quiz · pede o token ao servidor com nome, rotulos e ate tres SKUs · copia o link do resultado com a origem do quiz e conta quiz_share · com Web Share o menu do sistema e usado e o evento sai como native … |
 | `src/lib/approvalUsage.test.ts` | 9 | approvalUsageLine (Z-210) · mostra o motivo e o índice com a fonte · sem conteúdo não inventa elogio · mantém só o motivo quando o conteúdo não declara índice … |
 | `src/lib/budgetFit.test.ts` | 9 | budgetFit (Z-155) · sem faixa ou com verba a definir nao inventa numero · usa o teto da faixa como preco por pessoa · acima de R$ 200 nao fecha teto: assume 200 sem prometer mais … |
@@ -2547,7 +2548,6 @@ _nenhum item encontrado_
 | `src/components/magazine/MagazineSheet.test.tsx` | 6 | MagazineSheet — capa e aprovação (Z-190) · anuncia o destinatário na capa quando a edição informa · não mostra o aviso de exclusividade quando não há destinatário · resume o que a pessoa aprova: itens, peças, prazo e contato … |
 | `src/components/product/DownloadPackLink.test.tsx` | 6 | DownloadPackLink · busca o produto so no clique e monta o pack com a cor da selecao · usa o slug quando o item salvo nao tem id do catalogo · produto fora do catalogo vira tentativa de novo, sem baixar arquivo … |
 | `src/components/product/PriceBands.test.tsx` | 6 | PriceBands (Z-154) · sem faixa publicada a secao nao aparece · mostra as faixas e a quantidade inicial · a calculadora usa a maior faixa cabivel … |
-| `src/components/product/SeeWithMyBrand.reveal.test.tsx` | 6 | SeeWithMyBrand — revelação em pontos · a prévia recém-criada toca a revelação por cima da imagem e some ao terminar · quando não dá para animar (movimento reduzido, CORS), a imagem aparece direto · ajustar a posição interrompe a revelação e não toca outra … |
 | `src/lib/campaignBrief.test.ts` | 6 | contexto de campanha · transforma uma data comemorativa em URL de catálogo sem perder o contexto · recusa dados de ocasião manipulados antes de gravá-los na seleção · contexto de publico e intencao da data especial (CA 030) … |
 | `src/lib/catalogFilters.test.ts` | 6 | estado do superfiltro público · apresenta o perfil de novidades como Novidades (D2: sem claim de curadoria/tendência) · aceita apenas IDs conhecidos e remove repetições da URL · traduz IDs amigáveis para as grafias existentes no catálogo … |
 | `src/lib/commercialBackoffice.contacts.test.ts` | 6 | RPCs de contato do back-office · lista contatos com filtro, busca aparada e paginação · omite filtro e busca vazios e usa a página padrão · propaga o erro do banco sem traduzir … |

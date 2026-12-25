@@ -1161,7 +1161,7 @@
   {
    "arquivo": "src/components/product/SeeWithMyBrand.reveal.test.tsx",
    "tipo": "unit",
-   "linhas": 197,
+   "linhas": 233,
    "testa": [
     "src/components/product/SeeWithMyBrand.tsx",
     "src/context/customerAuth.ts",
@@ -1171,7 +1171,7 @@
     "src/lib/mockup/compose.ts",
     "src/lib/mockup/particleReveal.ts"
    ],
-   "casos": 5
+   "casos": 7
   },
   {
    "arquivo": "src/components/product/SeeWithMyBrand.save.test.tsx",

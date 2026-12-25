@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8c91d0c645ba14803ad5fa62d83b6fe252c2cc26",
+  "commit": "c4dc14dc1a5d95526346dd633bf1c22b1db8d447",
   "branch": "main",
-  "data_commit": "2026-12-25T16:38:32Z",
+  "data_commit": "2026-12-25T17:42:59Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "c4dc14d",
+    "data": "2026-12-25",
+    "assunto": "fix(produto): prévia com marca não manda tentar de novo quando a foto bloqueia leitura (#795)"
+   },
    {
     "sha": "8c91d0c",
     "data": "2026-12-25",
@@ -126,18 +131,13 @@
     "sha": "8ff85bb",
     "data": "2026-12-18",
     "assunto": "docs(planos): remove as linhas velhas duplicadas do feed (Z-055 a Z-065) (#755)"
-   },
-   {
-    "sha": "8314090",
-    "data": "2026-12-18",
-    "assunto": "test(banco): trava os grants das RPCs de kit, mockup e momento (issue #726) (#753)"
    }
   ],
-  "arquivos_mudados_7d": 105,
+  "arquivos_mudados_7d": 102,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 195
+    "mudancas": 196
    },
    {
     "pasta": "src/components/feed",
@@ -192,14 +192,14 @@
     "mudancas": 30
    },
    {
-    "pasta": "tests/check-performance-budget.node.mjs",
+    "pasta": "src/components/product",
     "mudancas": 29
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 195
+    "mudancas": 196
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
@@ -222,11 +222,11 @@
     "mudancas": 36
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 32
+    "arquivo": "docs/inventario-afirmacoes/afirmacoes.json",
+    "mudancas": 31
    },
    {
-    "arquivo": "docs/inventario-afirmacoes/afirmacoes.json",
+    "arquivo": "package.json",
     "mudancas": 31
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 312
+    "commits": 313
    },
    {
     "autor": "Claude",
@@ -320,7 +320,7 @@
  "contagens": {
   "arquivos_total": 1838,
   "arquivos_codigo": 1030,
-  "linhas_codigo": 141821,
+  "linhas_codigo": 141870,
   "rotas": 64,
   "rotas_http_backend": 27,
   "vistas_por_id": 0,
@@ -1064,7 +1064,7 @@
   },
   "src/components": {
    "arquivos": 177,
-   "linhas": 18710
+   "linhas": 18759
   },
   "src/context": {
    "arquivos": 13,

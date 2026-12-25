@@ -53,11 +53,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(produto): prévia com marca não manda tentar de novo quando a foto bloqueia leitura (#795)",
    "feat(conta): miniaturas de \"Meus mockups\" se formam em pontos (#794)",
    "chore(z): corrige 54 linhas danificadas do plano Z (#787)",
    "docs(auditoria): atualiza a auditoria técnica com nota nas 20 dimensões (6,4) (#789)",
-   "docs(z): Z-223 e Z-284 constam como entregues, com PR e SHA reais (#786)",
-   "chore(deps): bump the npm-minor-and-patch group with 8 updates (#784)"
+   "docs(z): Z-223 e Z-284 constam como entregues, com PR e SHA reais (#786)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

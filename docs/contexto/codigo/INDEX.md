@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8c91d0c645ba14803ad5fa62d83b6fe252c2cc26` (2026-12-25T16:38:32Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c4dc14dc1a5d95526346dd633bf1c22b1db8d447` (2026-12-25T17:42:59Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1838 |
 | arquivos_codigo | 1030 |
-| linhas_codigo | 141821 |
+| linhas_codigo | 141870 |
 | rotas | 64 |
 | rotas_http_backend | 27 |
 | vistas_por_id | 0 |
@@ -219,14 +219,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (195)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (196)
 - scripts/check-performance-budget.mjs (60)
 - src/styles.css (51)
 - docs/execucao/PLANO_Z_PROGRESSO.md (50)
 - e2e/smoke.spec.ts (42)
 - src/pages/QuotePage.tsx (36)
-- package.json (32)
 - docs/inventario-afirmacoes/afirmacoes.json (31)
+- package.json (31)
 - src/components/QuoteDrawer.tsx (31)
 - tests/check-performance-budget.node.mjs (31)
 - docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (28)
@@ -482,6 +482,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-25 `c4dc14d` fix(produto): prévia com marca não manda tentar de novo quando a foto bloqueia leitura (#795)
 - 2026-12-25 `8c91d0c` feat(conta): miniaturas de "Meus mockups" se formam em pontos (#794)
 - 2026-12-25 `8b33039` chore(z): corrige 54 linhas danificadas do plano Z (#787)
 - 2026-12-25 `034711f` docs(auditoria): atualiza a auditoria técnica com nota nas 20 dimensões (6,4) (#789)
@@ -496,7 +497,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-24 `085ae57` chore(perf): teto do CSS volta a ter folga (315 -> 320 KiB) (#779)
 - 2026-12-24 `10c9a8f` feat(produto): video de uso avisa qual cor aparece (Z-145) + plano com as Z ja entregues (#778)
 - 2026-12-24 `de67e71` fix(ci): instala os navegadores que o package-lock pede no cross-browser (#770)
-- 2026-12-24 `325d7bf` docs(z): Z-181 fechada — os cinco eventos do kit disparam na main (#771)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
