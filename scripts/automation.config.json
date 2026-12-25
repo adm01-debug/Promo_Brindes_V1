@@ -994,11 +994,19 @@
     },
     {
       "id": "z151-draft-life-guard",
+      "kind": "legacy",
       "files": [
         "scripts/content/draft-life-guard.mjs"
       ],
-      "trigger": "test",
-      "note": "Z-151: verificador do rascunho de vida do brinde; roda em tests/draft-life-guard.node.mjs dentro de npm run test:node"
+      "manual": [
+        "node",
+        "--test",
+        "tests/draft-life-guard.node.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Z-151 do plano Z: verificador do rascunho de vida do brinde (preco, prazo, adjetivo vazio, promessa, sustentabilidade sem fonte). Teste em tests/draft-life-guard.node.mjs, que o gate npm run test:node descobre sozinho (scripts/run-node-tests.mjs)."
     }
   ],
   "ci": [
