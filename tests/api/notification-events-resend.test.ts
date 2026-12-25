@@ -103,7 +103,7 @@ describe('api/notification-events-resend (Etapa 30)', () => {
     vi.stubGlobal('fetch', fetchMock);
     const response = await handler.fetch(signedRequest(payload));
     expect(response.status).toBe(400);
-    expect(await response.json()).toEqual({ error: 'invalid_payload' });
+    expect(await response.json()).toEqual({ error: 'invalid_payload', message: 'O evento não segue o formato do provedor.' });
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
@@ -144,7 +144,7 @@ describe('api/notification-events-resend (Etapa 30)', () => {
     vi.stubGlobal('fetch', fetchMock);
     const response = await handler.fetch(signedRequest({ type: 'email.delivered', data: { email_id: 'em_7' } }, { version: 'v2' }));
     expect(response.status).toBe(400);
-    expect(await response.json()).toEqual({ error: 'unsupported_webhook_version' });
+    expect(await response.json()).toEqual({ error: 'unsupported_webhook_version', message: 'Versão de webhook não suportada. Use v1.' });
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
@@ -315,7 +315,7 @@ describe('api/notification-events-resend (Etapa 30)', () => {
     vi.stubGlobal('fetch', fetchMock);
     const response = await handler.fetch(signedRequest(null, { rawBody: '{"type":' }));
     expect(response.status).toBe(400);
-    expect(await response.json()).toEqual({ error: 'invalid_json' });
+    expect(await response.json()).toEqual({ error: 'invalid_json', message: 'Envie um corpo JSON válido.' });
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
@@ -347,7 +347,7 @@ describe('api/notification-events-resend (Etapa 30)', () => {
     vi.stubGlobal('fetch', fetchMock);
     const response = await handler.fetch(signedRequest(payload));
     expect(response.status).toBe(400);
-    expect(await response.json()).toEqual({ error: 'invalid_payload' });
+    expect(await response.json()).toEqual({ error: 'invalid_payload', message: 'O evento não segue o formato do provedor.' });
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
@@ -357,7 +357,7 @@ describe('api/notification-events-resend (Etapa 30)', () => {
     vi.stubGlobal('fetch', fetchMock);
     const response = await handler.fetch(signedRequest(null));
     expect(response.status).toBe(400);
-    expect(await response.json()).toEqual({ error: 'invalid_payload' });
+    expect(await response.json()).toEqual({ error: 'invalid_payload', message: 'O evento não segue o formato do provedor.' });
     expect(fetchMock).not.toHaveBeenCalled();
   });
 });
