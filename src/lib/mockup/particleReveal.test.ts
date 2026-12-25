@@ -107,11 +107,11 @@ describe('revealPhotoColor', () => {
 
 describe('revealLayout', () => {
   it('encaixa foto deitada como object-fit: contain', () => {
-    expect(revealLayout(400, 200, 100)).toEqual({ side: 400, scale: 2, offsetX: 0, offsetY: 100, width: 400, height: 200, photoColor: null });
+    expect(revealLayout(400, 200, 100)).toEqual({ side: 400, boxHeight: 400, scale: 2, offsetX: 0, offsetY: 100, width: 400, height: 200, photoColor: null });
   });
 
   it('encaixa foto em pé centralizada na horizontal', () => {
-    expect(revealLayout(400, 100, 200, 'rgb(255, 255, 255)')).toEqual({ side: 400, scale: 2, offsetX: 100, offsetY: 0, width: 200, height: 400, photoColor: 'rgb(255, 255, 255)' });
+    expect(revealLayout(400, 100, 200, 'rgb(255, 255, 255)')).toEqual({ side: 400, boxHeight: 400, scale: 2, offsetX: 100, offsetY: 0, width: 200, height: 400, photoColor: 'rgb(255, 255, 255)' });
   });
 });
 
@@ -285,5 +285,59 @@ describe('startParticleReveal', () => {
     HTMLCanvasElement.prototype.getContext = (() => null) as unknown as typeof original;
     restaurar = () => { HTMLCanvasElement.prototype.getContext = original; };
     expect(startParticleReveal(document.createElement('canvas'), compostoFalso(), vi.fn())).toBeNull();
+  });
+});
+
+describe('miniaturas da conta (quadro 4:3, ritmo curto)', () => {
+  let restaurar: (() => void) | undefined;
+
+  afterEach(() => {
+    restaurar?.();
+    restaurar = undefined;
+    vi.unstubAllGlobals();
+  });
+
+  const produto = () => imagem(80, 80, (x, y) => (dentroDoProduto(x, y) ? BEGE : BRANCO));
+
+  it('encaixa foto quadrada num quadro deitado, com faixas dos lados', () => {
+    expect(revealLayout(400, 100, 100, null, 300)).toEqual({ side: 400, boxHeight: 300, scale: 3, offsetX: 50, offsetY: 0, width: 300, height: 300, photoColor: null });
+  });
+
+  it('share reduz a quantidade de pontos e nunca passa do total', () => {
+    const data = imagem(280, 280, (x, y) => (x >= 20 && x < 260 && y >= 20 && y < 260 ? BEGE : BRANCO));
+    const cheio = sampleRevealPoints(data, 280, 280, sorteio()).length;
+    const parte = sampleRevealPoints(data, 280, 280, sorteio(), 0.45).length;
+    expect(parte).toBeLessThan(cheio * 0.6);
+    expect(parte).toBeGreaterThan(REVEAL_MIN_POINTS);
+    expect(sampleRevealPoints(data, 280, 280, sorteio(), 5).length).toBe(cheio);
+    expect(sampleRevealPoints(data, 280, 280, sorteio(), -1)).toEqual([]);
+  });
+
+  it('aceita <img> como origem, usa a cor do quadro pedida e termina no tempo curto', () => {
+    movimento(false);
+    const raf = quadros();
+    const falso = canvasFalso(produto());
+    restaurar = falso.restaurar;
+    const foto = document.createElement('img');
+    Object.defineProperty(foto, 'naturalWidth', { value: 80 });
+    Object.defineProperty(foto, 'naturalHeight', { value: 80 });
+    const overlay = document.createElement('canvas');
+    Object.defineProperty(overlay, 'clientWidth', { value: 200 });
+    Object.defineProperty(overlay, 'clientHeight', { value: 150 });
+    const onDone = vi.fn();
+    expect(startParticleReveal(overlay, foto, onDone, { seconds: 1.6, tileColor: '#fffef8' })).toBeTypeOf('function');
+    expect(falso.chamadas[0]).toMatchObject({ estilo: '#fffef8', alpha: 1, w: overlay.width, h: overlay.height });
+    expect(overlay.height / overlay.width).toBeCloseTo(0.75, 2);
+    raf.rodar(1000);
+    raf.rodar(2500);
+    expect(onDone).not.toHaveBeenCalled();
+    raf.rodar(2600);
+    expect(onDone).toHaveBeenCalledTimes(1);
+  });
+
+  it('<img> que ainda não carregou não anima', () => {
+    movimento(false);
+    quadros();
+    expect(startParticleReveal(document.createElement('canvas'), document.createElement('img'), vi.fn())).toBeNull();
   });
 });
