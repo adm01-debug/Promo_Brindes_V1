@@ -20,7 +20,7 @@ import { ProductApplications } from '../components/ProductApplications';
 import { ProductCard } from '../components/ProductCard';
 import { ProductDescription } from '../components/ProductDescription';
 import { DownloadPackButton } from '../components/product/DownloadPackButton';
-import { UsageQuickCheck } from '../components/product/UsageQuickCheck';
+import { ProductLife } from '../components/product/ProductLife';
 import { MOCKUP_FALLBACK_AREA } from '../lib/mockupFeed';
 import { SeeWithMyBrand } from '../components/product/SeeWithMyBrand';
 import { PairsWith } from '../components/product/PairsWith';
@@ -45,7 +45,6 @@ import { rankRelatedProducts } from '../lib/catalogRanking';
 import { parseCampaignSelectionFromPath, type CampaignSelection } from '../lib/campaignPresets';
 import { trackFunnelEvent } from '../lib/analytics';
 import { loadProductContent, type ProductContent } from '../lib/productContent';
-import { usageIndex, usageIndexLinha } from '../lib/usageIndex';
 import { useCatalog, useCategories, useProduct } from '../lib/hooks';
 import { useNearViewport } from '../lib/useNearViewport';
 import type { CatalogProduct, ProductColor } from '../types';
@@ -150,17 +149,6 @@ export default function ProductPage() {
     return () => { active = false; };
   }, [product?.sku]);
   const videoUso = content?.videoUso ?? null;
-  const vidaBrinde = content?.vidaDoBrinde;
-  // Z-121/Z-123: indice de uso 1-5 com a fonte que o sustenta, so quando o SKU declara algo.
-  const uso = useMemo(() => usageIndex(content), [content]);
-  const degrausVida = useMemo(
-    () => ([
-      ['umDia', 'No primeiro dia'],
-      ['umaSemana', 'Na primeira semana'],
-      ['umMes', 'Depois de um mes'],
-    ] as const).filter(([chave]) => Boolean(vidaBrinde?.[chave])),
-    [vidaBrinde],
-  );
 
   const categoryName = categories.data.find((category) => category.id === product?.mainCategoryId)?.name;
   const productImages = useMemo(() => {
