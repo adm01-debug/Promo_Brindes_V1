@@ -61,6 +61,7 @@ describe('indice de uso na selecao (Z-122)', () => {
   it('nao mostra o bloco quando nenhum item declara vida do brinde', async () => {
     seed([mochila]);
     loadMock.mockResolvedValue({ sku: 'MO-42', atualizadoEm: '2026-12-01' });
+    produtosMock.mockResolvedValue([{ id: mochila.productId, leadTimeDays: null }]);
     renderDrawer();
     await screen.findByText('Mochila');
     expect(document.querySelector('.quote-drawer__usage')).toBeNull();
@@ -72,6 +73,12 @@ vi.mock('../lib/catalog', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../lib/catalog')>()),
   fetchProductsByIds: (...args: unknown[]) => produtosMock(...args),
 }));
+
+// O mock de catalogo vale para o arquivo inteiro: os dois blocos o alimentam.
+beforeEach(() => {
+  produtosMock.mockReset();
+  produtosMock.mockResolvedValue([]);
+});
 
 describe('prazo publicado na selecao (Z-159)', () => {
   beforeEach(() => { loadMock.mockReset(); produtosMock.mockReset(); });
