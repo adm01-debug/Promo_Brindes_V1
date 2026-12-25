@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-24 23:31 UTC · HEAD em `e7bfd814f` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-25 00:26 UTC · HEAD em `3b2a9fae9` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -160,7 +160,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-114` | Tabela de categorias buscada três vezes na home | `e2e/performance-network.spec.ts:3`<br>`e2e/performance-network.spec.ts:53`<br>`src/lib/catalog.requests.test.ts:71` |
 | `E-115` | Contagem exata pedida em toda consulta, inclusive nas de um item | `e2e/performance-network.spec.ts:3`<br>`e2e/performance-network.spec.ts:70`<br>`e2e/performance-network.spec.ts:76` |
 | `E-116` | Ficha de produto não pré-carrega a imagem que o servidor já conhece | `api/_lib/pageShell.ts:39`<br>`api/_lib/pageShell.ts:159`<br>`tests/api/page-shell-preload.test.ts:7` |
-| `E-117` | Relacionados buscam 24 produtos para mostrar quatro | `e2e/performance-network.spec.ts:3`<br>`e2e/performance-network.spec.ts:76`<br>`src/pages/ProductPage.tsx:53` |
+| `E-117` | Relacionados buscam 24 produtos para mostrar quatro | `e2e/performance-network.spec.ts:3`<br>`e2e/performance-network.spec.ts:76`<br>`src/pages/ProductPage.tsx:54` |
 | `E-118` | Painel de seleção entra no pacote inicial sem ser usado | `scripts/check-performance-budget.mjs:632` |
 | `E-119` | Sem conexão antecipada ao host do catálogo | `tests/api/page-shell-preload.test.ts:7`<br>`tests/api/page-shell-preload.test.ts:42` |
 | `E-120` | Mesma imagem original servida para quatro tamanhos diferentes | `docs/contexto/regras/manual/recusas-infra-20261201.md:35` |
@@ -174,7 +174,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-128` | Título e descrição do servidor divergem do que o cliente grava | `api/site-page.ts:55`<br>`api/site-page.ts:282`<br>`shared/pageMeta.ts:5` |
 | `E-129` | Sufixo do título de coleção difere entre servidor e cliente | `api/site-page.ts:282` |
 | `E-130` | Descrição das páginas de data difere entre servidor e cliente | `tests/ui/seo-route-parity.test.tsx:90` |
-| `E-131` | Dado estruturado do produto piora na hidratação | `shared/structuredData.ts:8`<br>`src/lib/productSeo.ts:7`<br>`src/pages/ProductPage.tsx:169` |
+| `E-131` | Dado estruturado do produto piora na hidratação | `shared/structuredData.ts:8`<br>`src/lib/productSeo.ts:7`<br>`src/pages/ProductPage.tsx:170` |
 | `E-132` | Descrição do produto cortada em tamanhos diferentes | `shared/structuredData.ts:8`<br>`shared/structuredData.ts:16`<br>`src/lib/productSeo.ts:7` |
 | `E-133` | Trilha de navegação não é publicada | `api/site-page.ts:40`<br>`shared/structuredData.ts:40`<br>`src/pages/CatalogsPage.tsx:115` |
 | `E-134` | Produtos sem data de última modificação | `api/sitemap.ts:39` |
@@ -251,7 +251,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-015` | [médio · S] · Retorno do briefing para a seleção sem perder itens | `e2e/journey.spec.ts:129`<br>`e2e/journey.spec.ts:132`<br>`src/components/QuoteDrawer.tsx:603` |
 | `N-016` | [médio · S] · Política explícita de empilhar ou substituir no histórico | `src/lib/useCatalogPageState.test.tsx:195`<br>`src/lib/useCatalogPageState.test.tsx:197`<br>`src/lib/useCatalogPageState.ts:61` |
 | `N-017` | [médio · S] · Histórico navegável no back-office | `e2e/backoffice.spec.ts:62`<br>`src/pages/BackofficePage.history.test.tsx:61`<br>`src/pages/BackofficePage.tsx:680` |
-| `N-018` | [baixo · S] · Trilha completa na ficha de produto | `src/components/Breadcrumbs.test.tsx:49`<br>`src/pages/ProductPage.tsx:206` |
+| `N-018` | [baixo · S] · Trilha completa na ficha de produto | `src/components/Breadcrumbs.test.tsx:49`<br>`src/pages/ProductPage.tsx:207` |
 | `N-019` | [baixo · S] · Persistir a posição de rolagem entre recarregamentos | `src/App.tsx:72`<br>`src/lib/scrollRestoration.test.ts:69`<br>`src/lib/scrollRestoration.test.ts:71` |
 | `N-020` | [médio · S] · Testes de retorno no fluxo principal | `e2e/smoke.spec.ts:1422` |
 | `N-021` | [médio · S] · Retorno visível no cabeçalho das landings de ideias | `src/pages/IdeaLandingPage.tsx:44` |
@@ -318,8 +318,8 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-082` | [alto · S] · Mesmo indicador no formulário de contato | `src/components/ConversationForm.test.tsx:42`<br>`tests/scripts/reduced-motion-feedback.test.ts:37` |
 | `N-083` | [alto · M] · Pré-carregar a rota pela intenção | `src/components/PrefetchLink.test.tsx:10`<br>`src/components/PrefetchLink.test.tsx:11`<br>`src/components/PrefetchLink.tsx:5` |
 | `N-084` | [alto · S] · Erro de rota dentro do layout | `src/components/AppErrorBoundary.test.tsx:26`<br>`src/components/AppErrorBoundary.tsx:50`<br>`src/components/AppErrorBoundary.tsx:64` |
-| `N-085` | [alto · S] · Esqueleto do produto alinhado ao layout real | `src/components/CatalogFeedback.tsx:15`<br>`src/pages/ProductPage.tsx:191` |
-| `N-086` | [médio · S] · Esqueleto da ficha anunciado para leitor de tela | `src/pages/ProductPage.tsx:191` |
+| `N-085` | [alto · S] · Esqueleto do produto alinhado ao layout real | `src/components/CatalogFeedback.tsx:15`<br>`src/pages/ProductPage.tsx:192` |
+| `N-086` | [médio · S] · Esqueleto da ficha anunciado para leitor de tela | `src/pages/ProductPage.tsx:192` |
 | `N-087` | [médio · S] · Contrato único de acessibilidade dos esqueletos | `src/components/CatalogFeedback.tsx:15`<br>`src/components/LoadingSurface.tsx:3` |
 | `N-088` | [médio · S] · Região de espera com texto real | `src/App.tsx:122`<br>`src/App.tsx:125`<br>`src/components/RouteFallback.test.tsx:1` |
 | `N-089` | [médio · M] · Transições de elemento entre lista e ficha | `src/components/ProductCard.tsx:62`<br>`src/components/ProductGallery.tsx:87` |
@@ -514,7 +514,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-120` | e2e do swipe | `e2e/swipe.mobile.spec.ts:4` |
 | `Z-121` | Índice de uso: regra com fonte | `scripts/check-performance-budget.mjs:104`<br>`scripts/generate-social-video.mjs:167`<br>`scripts/generate-social-video.mjs:174` |
 | `Z-122` | Índice de uso na seleção | `scripts/check-performance-budget.mjs:104`<br>`src/components/QuoteDrawer.tsx:112`<br>`src/components/QuoteDrawer.uso.test.tsx:45` |
-| `Z-123` | Índice de uso na página de produto | `scripts/check-performance-budget.mjs:104`<br>`src/pages/ProductPage.tsx:139`<br>`src/pages/ProductPage.tsx:153` |
+| `Z-123` | Índice de uso na página de produto | `scripts/check-performance-budget.mjs:104`<br>`src/pages/ProductPage.tsx:140`<br>`src/pages/ProductPage.tsx:154` |
 | `Z-124` | Índice de uso no card e na carta | `src/components/ProductCard.tsx:31`<br>`src/components/ProductCard.tsx:74`<br>`src/lib/productBadges.test.ts:24` |
 | `Z-125` | Pergunta rápida "onde ele vai viver?" (opcional, 20 s) | `src/components/product/UsageQuickCheck.tsx:10`<br>`src/lib/usageQuickCheck.ts:2` |
 | `Z-127` | Duelo de brindes: lógica | `docs/atendimento/ROTEIRO_BRIEFING_COM_CONTEXTO.md:109`<br>`e2e/smoke.spec.ts:1576`<br>`scripts/check-performance-budget.mjs:694` |
@@ -532,7 +532,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-146` | Camada "tamanho na mão" | `e2e/product-layers.mobile.spec.ts:42`<br>`scripts/check-performance-budget.mjs:225`<br>`scripts/check-performance-budget.mjs:320` |
 | `Z-147` | Camada "textura" | `e2e/product-layers.mobile.spec.ts:42`<br>`scripts/check-performance-budget.mjs:225`<br>`scripts/check-performance-budget.mjs:320` |
 | `Z-149` | Camada "técnica lado a lado" | `scripts/check-performance-budget.mjs:273`<br>`shared/productContentTypes.ts:26`<br>`src/components/product/Techniques.test.tsx:5` |
-| `Z-154` | Calculadora por quantidade | `scripts/check-performance-budget.mjs:225`<br>`scripts/check-performance-budget.mjs:320` |
+| `Z-154` | Calculadora por quantidade | `scripts/check-performance-budget.mjs:225`<br>`scripts/check-performance-budget.mjs:320`<br>`src/components/product/PriceBands.test.tsx:10` |
 | `Z-155` | Verba no quiz vira número | `scripts/check-performance-budget.mjs:313`<br>`src/lib/budgetFit.test.ts:4`<br>`src/lib/budgetFit.test.ts:38` |
 | `Z-158` | Prazo de produção: view criada pelo agente (ZD-09 autorizada) e regra | `src/lib/techniques.ts:11` |
 | `Z-159` | Prazo honesto na página, na seleção e na aprovação | `scripts/check-performance-budget.mjs:274`<br>`src/components/product/LeadTime.test.tsx:5`<br>`src/components/product/LeadTime.tsx:1` |
