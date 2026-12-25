@@ -321,10 +321,19 @@ const BUDGET_LIMITS = {
   // o build mediu 1616,5-1617,4 KiB raw em producao, ate 1,4 acima do teto
   // anterior. Os tetos novos mantem ~4,6 KiB de folga no raw e os mesmos 5 KiB
   // entre producao e pior caso.
-  javascriptRaw: 1622,
-  javascriptRawWorstCase: 1637,
-  javascriptBrotli: 480,
-  javascriptBrotliWorstCase: 484,
+  // Recalibrado em 25/12/2026 de 1622/1637 e 480/484 para 1625/1640 e 483/487
+  // KiB de JS (raw e Brotli): a revelacao em pontos das miniaturas de "Meus
+  // mockups" (MockupThumb na galeria da conta e as opcoes de ritmo no
+  // particleReveal) soma 1,6 KiB raw / 0,57 KiB Brotli sobre uma main
+  // 8b33039e2 que ja media 1620,3 raw / 479,95 Brotli em producao, a 0,05 KiB
+  // do teto de Brotli. Medido aqui nos dois perfis: producao 1621,9 raw /
+  // 480,5 Brotli; pior caso (flags do playwright) 1636,7 / 484,6. Os tetos
+  // novos mantem ~3,1/~3,3 KiB de folga no raw e ~2,5/~2,4 no Brotli, o
+  // criterio das recalibracoes anteriores. A entrada nao muda.
+  javascriptRaw: 1625,
+  javascriptRawWorstCase: 1640,
+  javascriptBrotli: 483,
+  javascriptBrotliWorstCase: 487,
   // Recalibrado em 14/12/2026 de 360/364 para 366/370 KiB na entrada: a Z-243
   // (marca da conta na revista) somou o contexto da marca em src/context, que
   // vive no bundle de entrada porque a gaveta de orcamento o consulta. O
