@@ -1,6 +1,10 @@
 # Índice de execução dos planos de 22/11/2026
 
+<<<<<<< HEAD
+> Gerado por `npm run planos:indice` · 2026-12-25 16:48 UTC · HEAD em `61f7d770e` · **não edite à mão.**
+=======
 > Gerado por `npm run planos:indice` · 2026-12-25 19:31 UTC · HEAD em `8b314d76d` · **não edite à mão.**
+>>>>>>> origin/main
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -14,8 +18,13 @@ anexos 11 e 12 da auditoria de 20/11 congelaram um placar de 29/11.
 |---|---:|---:|---:|
 | Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 190 | 0 |
 | Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 200 | 0 |
+<<<<<<< HEAD
+| Plano Z — `docs/plano-z/` | 300 | 205 | 95 |
+| **Total** | **690** | **595** | **95** |
+=======
 | Plano Z — `docs/plano-z/` | 300 | 207 | 93 |
 | **Total** | **690** | **597** | **93** |
+>>>>>>> origin/main
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -450,6 +459,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-022` | Páginas de ideia e home com conteúdo no servidor | `api/_lib/publicProductPage.ts:109`<br>`api/site-page.ts:43`<br>`api/site-page.ts:64` |
 | `Z-023` | `llms.txt` e `llms-full.txt` | `api/llms-full.ts:27`<br>`api/robots.ts:26`<br>`scripts/smoke-deployment.mjs:182` |
 | `Z-024` | `robots.txt` e sitemap no domínio oficial | `api/robots.ts:14`<br>`scripts/smoke-deployment.mjs:182`<br>`tests/api/robots.test.ts:17` |
+| `Z-025` | SEO dos 40 produtos com o gerador do V4 | `scripts/generate-product-seo.mjs:2` |
 | `Z-026` | Teste automático de leitura sem JavaScript | `e2e/geo-no-js.spec.ts:4`<br>`e2e/product-layers.mobile.spec.ts:59`<br>`scripts/smoke-deployment.mjs:128` |
 | `Z-027` | Mandar o pack do produto (WhatsApp, Instagram) (pedido do dono, 02/12; número reaproveitado da etapa Tailwind, cancelada por ZD-01) | `e2e/product-detail.spec.ts:40`<br>`scripts/check-performance-budget.mjs:548`<br>`scripts/check-performance-budget.mjs:712` |
 | `Z-028` | Orçamento de performance por rota nova | `scripts/check-performance-budget.mjs:399` |
