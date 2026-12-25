@@ -2571,8 +2571,9 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_modulos": [
+    "components",
     "pages"
    ],
    "coberto_por_testes": 1,
@@ -3090,8 +3091,9 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 24,
+   "usado_por": 25,
    "usado_por_modulos": [
+    "components",
     "components/account",
     "components/product",
     "context",
@@ -3099,7 +3101,7 @@
     "pages",
     "pages/admin"
    ],
-   "coberto_por_testes": 13,
+   "coberto_por_testes": 14,
    "orfao": false
   },
   {

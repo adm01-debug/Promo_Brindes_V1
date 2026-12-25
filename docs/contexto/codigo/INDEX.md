@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `88202720a80133307acad314e8ba9ae6b48afff4` (2026-12-25T18:53:11Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a9087dcebe987faed68431898d8a74d47108eaa4` (2026-12-25T19:29:17Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1845 |
 | arquivos_codigo | 1031 |
-| linhas_codigo | 141883 |
+| linhas_codigo | 141961 |
 | rotas | 64 |
 | rotas_http_backend | 27 |
 | vistas_por_id | 0 |
@@ -219,15 +219,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (197)
-- scripts/check-performance-budget.mjs (61)
-- docs/execucao/PLANO_Z_PROGRESSO.md (51)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (198)
+- scripts/check-performance-budget.mjs (62)
+- docs/execucao/PLANO_Z_PROGRESSO.md (52)
 - src/styles.css (51)
 - e2e/smoke.spec.ts (42)
 - src/pages/QuotePage.tsx (36)
+- src/components/QuoteDrawer.tsx (32)
 - docs/inventario-afirmacoes/afirmacoes.json (31)
 - package.json (31)
-- src/components/QuoteDrawer.tsx (31)
 - tests/check-performance-budget.node.mjs (31)
 - src/pages/ProductPage.tsx (29)
 - docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (28)
@@ -482,6 +482,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-25 `a9087dc` feat(z): prazo na gaveta de selecao (Z-159) e verba no quiz (Z-155) (#790)
 - 2026-12-25 `8820272` feat(z): camada vida do brinde vira componente proprio (Z-152) (#791)
 - 2026-12-25 `2b47a17` docs(aprovacoes): registra a aprovação visual das miniaturas em pontos de "Meus mockups" (#796)
 - 2026-12-25 `c4dc14d` fix(produto): prévia com marca não manda tentar de novo quando a foto bloqueia leitura (#795)
@@ -496,7 +497,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-24 `bfb7d0a` docs(aprovacoes): registra a aprovação visual da revelação em pontos (#780) (#781)
 - 2026-12-24 `5a718e0` feat(produto): prévia "Ver com minha marca" se forma em pontos antes de aparecer (#780)
 - 2026-12-24 `a8f6ac0` feat(quiz): verba escolhida vira numero e conversa com o alcance (Z-155) (#777)
-- 2026-12-24 `085ae57` chore(perf): teto do CSS volta a ter folga (315 -> 320 KiB) (#779)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

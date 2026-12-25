@@ -1246,7 +1246,7 @@
     "QuoteDrawer"
    ],
    "export_default": null,
-   "linhas": 617,
+   "linhas": 649,
    "dominio": "components",
    "hooks_locais": [
     "useBrandKit",

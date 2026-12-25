@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `88202720a8` · branch `main` · 2026-12-25 19:03 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a9087dcebe` · branch `main` · 2026-12-25 20:14 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2272,7 +2272,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (5719 testes em 569 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5722 testes em 569 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2541,6 +2541,7 @@ _nenhum item encontrado_
 | `shared/knowledge.test.ts` | 6 | Z-266: base de conhecimento própria da Promo · reconhece o material do catálogo sem acento e sem caixa · técnica vem do material e da aplicação, nunca do modelo de IA · mínimo de personalização sai da ficha da técnica e falta quando ela não declara … |
 | `shared/sharedSelectionPreview.test.ts` | 6 | preview do link de selecao compartilhada (Z-176) · le o nome do kit e o recado do token v2 · le o token v1 em Latin-1 · ignora token vazio, de versao desconhecida ou quebrado … |
 | `src/components/CatalogComparisonTray.duel.test.tsx` | 6 | duelo de brindes no painel de comparação (Z-127) · anuncia quem leva quando há duas referências · não anuncia duelo com uma referência só · com duas referências abre a tela do duelo (Z-129) … |
+| `src/components/QuoteDrawer.uso.test.tsx` | 6 | indice de uso na selecao (Z-122) · resume quantos itens vivem na rotina e aponta a vida do brinde do item mais fraco · nao mostra o bloco quando nenhum item declara vida do brinde · prazo publicado na selecao (Z-159) … |
 | `src/components/brand/BrandKitCard.test.tsx` | 6 | BrandKitCard · sem login nao oferece retirada de consentimento · marca sem consentimento registrado nao mostra a retirada · retirada em dois passos apaga a marca, limpa o rascunho e explica o que saiu … |
 | `src/components/feed/feedItems.test.tsx` | 6 | registro do feed (Z-052) · todo tipo da união tem renderizador · tipo desconhecido não quebra: devolve undefined em vez de renderizador · todo tipo vira um dos três tipos do funil … |
 | `src/components/feed/renderers/QuestionFeedItem.test.tsx` | 6 | QuestionFeedItem (Z-058) · grava o publico escolhido sem sair do feed · opcao sem publico continua sendo link para o catalogo · oferece pular a pergunta … |
@@ -2575,7 +2576,6 @@ _nenhum item encontrado_
 | `src/pages/ApprovalPrintPage.test.tsx` | 6 | ApprovalPrintPage (Z-209) · monta a capa com os fatos da campanha e chama a impressão quando fica pronta · lista cada item com quantidade e por que, sem preço · avisa quando o link não vale mais … |
 | `src/pages/AuthConfirmPage.test.tsx` | 6 | confirmação de acesso do cliente · não anuncia identidade verificada enquanto a sessão ainda está carregando · expõe uma recuperação real quando a inicialização falha · só anuncia a identidade depois de receber um usuário autenticado … |
 | `src/pages/ContactBackofficePage.test.tsx` | 6 | fila de contatos do back-office · lista os contatos e pede a fila de orçamentos ao operador da lista · muda o estágio pelo botão do contato e confirma o novo estado · recusa do banco vira mensagem e não derruba a fila … |
-| `src/pages/NotFoundPage.test.tsx` | 6 | página 404 (E-160) · oferece busca e as seções de maior tráfego na página 404 · não oferece voltar quando a entrada é a primeira do site · oferece voltar quando houve uma tela anterior no site … |
 | … +269 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
@@ -2745,10 +2745,13 @@ _nenhum item encontrado_
 | viewport de celular e não pode encontrar `noindex` na página inicial. | `src/components/MobileHomeGate.tsx` |
 | Catálogo é conteúdo externo: apenas texto e negrito, nunca HTML executável. | `src/components/ProductDescription.tsx` |
 | Move apenas a faixa de miniaturas, sem puxar a rolagem da página. | `src/components/ProductGallery.tsx` |
+| * Z-159: prazo publicado por produto da seleção; a gaveta cobre o item mais lento. */ | `src/components/QuoteDrawer.tsx` |
 | N-030: quantidade digitada e ainda não confirmada (sem blur/Enter) não pode | `src/components/QuoteDrawer.tsx` |
 | A regra sugere incluir `cart` (não apenas setDrawerOpen, que é estável | `src/components/QuoteDrawer.tsx` |
 | Só a rota deve fechar o drawer; o parâmetro da N-046 acompanha. | `src/components/QuoteDrawer.tsx` |
 | devolução de foco) vem de um lugar só; aqui fica apenas o que é do painel. | `src/components/QuoteDrawer.tsx` |
+| Z-159: o `QuoteItem` não guarda o prazo publicado; a gaveta hidrata do | `src/components/QuoteDrawer.tsx` |
+| catálogo. Sem prazo em nenhum item a camada some — nunca inventar data. | `src/components/QuoteDrawer.tsx` |
 | * Z-098: capa assinada (`?c=`) com nome, briefing, prazo e motivos por SKU. */ | `src/components/QuoteDrawer.tsx` |
 | E-167: a regra de origem é uma só, em src/lib/siteOrigin.ts. | `src/components/Seo.tsx` |
 | Recarregar depois de arquivar/duplicar nao pode trocar a lista por "carregando". | `src/components/account/MyKits.tsx` |
@@ -2897,7 +2900,4 @@ _nenhum item encontrado_
 | * Executa uma consulta PostgREST com deadline real. O AbortSignal chega até o | `src/lib/siteRpc.ts` |
 | guarda o proprio botao; a sessao apenas lembra que o visitante ja pediu som | `src/lib/soundSession.ts` |
 | Z-080: escolha da versao classica no celular, com prazo de 7 dias. | `src/lib/storageKeys.ts` |
-| * A curadoria inteira acabou antes do mínimo — a tela precisa dizer isso. */ | `src/lib/swipeDeck.ts` |
-| * Prazo da tecnica quando o conteudo declara; a view de precos e prazos (Z-158) ainda nao existe. */ | `src/lib/techniques.ts` |
-| porque inventar promessa de prazo ou de acabamento seria pior que omitir. | `src/lib/techniques.ts` |
-| … +71 linhas — lista completa em `context.json` | |
+| … +74 linhas — lista completa em `context.json` | |

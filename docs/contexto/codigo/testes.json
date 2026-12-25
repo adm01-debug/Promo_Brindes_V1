@@ -1280,14 +1280,15 @@
   {
    "arquivo": "src/components/QuoteDrawer.uso.test.tsx",
    "tipo": "unit",
-   "linhas": 69,
+   "linhas": 108,
    "testa": [
     "src/components/QuoteDrawer.tsx",
     "src/context/QuoteCartContext.tsx",
     "src/context/quoteCart.ts",
+    "src/lib/catalog.ts",
     "src/lib/productContent.ts"
    ],
-   "casos": 2
+   "casos": 4
   },
   {
    "arquivo": "src/components/QuoteDrawerMagazine.test.tsx",
@@ -5206,7 +5207,7 @@
   "src/lib/campaignPresets.ts": 3,
   "src/lib/campaignResult.ts": 2,
   "src/lib/campaignShareCard.ts": 1,
-  "src/lib/catalog.ts": 13,
+  "src/lib/catalog.ts": 14,
   "src/lib/catalogComparison.ts": 1,
   "src/lib/catalogFilters.ts": 1,
   "src/lib/catalogInfinite.ts": 1,
