@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "c4dc14dc1a5d95526346dd633bf1c22b1db8d447",
+  "sha": "2b47a174ce63c503fb622736c52abd1b9d0cb364",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-25 18:35 UTC",
+  "generated_at": "2026-12-25 18:49 UTC",
   "files_total": 1642,
   "code_files": 1212,
   "code_lines": 172346,
@@ -82430,10 +82430,26 @@
   }
  },
  "git": {
-  "sha": "c4dc14dc1a5d95526346dd633bf1c22b1db8d447",
+  "sha": "2b47a174ce63c503fb622736c52abd1b9d0cb364",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "2b47a17",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "docs(aprovacoes): registra a aprovação visual das miniaturas em pontos de \"Meus mockups\" (#796)",
+    "files": [
+     "docs/aprovacoes-visuais/REGISTRO.md",
+     "docs/aprovacoes-visuais/registro.json",
+     "docs/mockups-particulas-meus-mockups-20261225/meus-mockups-celular-1-montando.png",
+     "docs/mockups-particulas-meus-mockups-20261225/meus-mockups-celular-2-revelando.png",
+     "docs/mockups-particulas-meus-mockups-20261225/meus-mockups-celular-3-pronto.png",
+     "docs/mockups-particulas-meus-mockups-20261225/meus-mockups-desktop-1-montando.png",
+     "docs/mockups-particulas-meus-mockups-20261225/meus-mockups-desktop-2-revelando.png",
+     "docs/mockups-particulas-meus-mockups-20261225/meus-mockups-desktop-3-pronto.png"
+    ]
+   },
    {
     "sha": "c4dc14d",
     "date": "2026-12-25",
@@ -82832,17 +82848,6 @@
      "src/pages/KitBuilderPage.tsx",
      "tests/ui/aviso-de-rascunho.test.ts"
     ]
-   },
-   {
-    "sha": "337b1d9",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "feat(presente): a pagina aberta pelo QR da caixa passa a avisar o funil (Z-290) (#740)",
-    "files": [
-     "scripts/analytics-contract-baseline.json",
-     "src/pages/PresentPage.test.tsx",
-     "src/pages/PresentPage.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -82879,6 +82884,14 @@
     3
    ],
    [
+    "docs/aprovacoes-visuais/REGISTRO.md",
+    2
+   ],
+   [
+    "docs/aprovacoes-visuais/registro.json",
+    2
+   ],
+   [
     "src/components/product/SeeWithMyBrand.reveal.test.tsx",
     2
    ],
@@ -82907,23 +82920,15 @@
     2
    ],
    [
-    "e2e/mockup-gallery-reveal.spec.ts",
+    "docs/mockups-particulas-meus-mockups-20261225/meus-mockups-celular-1-montando.png",
     1
    ],
    [
-    "src/components/account/MockupGallery.reveal.test.tsx",
+    "docs/mockups-particulas-meus-mockups-20261225/meus-mockups-celular-2-revelando.png",
     1
    ],
    [
-    "src/components/account/MockupGallery.tsx",
-    1
-   ],
-   [
-    "src/components/account/mockup-gallery.css",
-    1
-   ],
-   [
-    "AUDITORIA.md",
+    "docs/mockups-particulas-meus-mockups-20261225/meus-mockups-celular-3-pronto.png",
     1
    ]
   ]

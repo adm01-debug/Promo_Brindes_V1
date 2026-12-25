@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c4dc14dc1a5d95526346dd633bf1c22b1db8d447` (2026-12-25T17:42:59Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2b47a174ce63c503fb622736c52abd1b9d0cb364` (2026-12-25T17:43:09Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1838 |
+| arquivos_total | 1844 |
 | arquivos_codigo | 1030 |
 | linhas_codigo | 141870 |
 | rotas | 64 |
@@ -231,8 +231,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - tests/check-performance-budget.node.mjs (31)
 - docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (28)
 - src/pages/ProductPage.tsx (28)
-- docs/DATABASE_DICTIONARY.md (25)
 - docs/inventario-afirmacoes/INVENTARIO.md (25)
+- docs/DATABASE_DICTIONARY.md (24)
 - src/lib/analytics.ts (24)
 
 ## Workflows
@@ -482,6 +482,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-25 `2b47a17` docs(aprovacoes): registra a aprovação visual das miniaturas em pontos de "Meus mockups" (#796)
 - 2026-12-25 `c4dc14d` fix(produto): prévia com marca não manda tentar de novo quando a foto bloqueia leitura (#795)
 - 2026-12-25 `8c91d0c` feat(conta): miniaturas de "Meus mockups" se formam em pontos (#794)
 - 2026-12-25 `8b33039` chore(z): corrige 54 linhas danificadas do plano Z (#787)
@@ -496,7 +497,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-24 `a8f6ac0` feat(quiz): verba escolhida vira numero e conversa com o alcance (Z-155) (#777)
 - 2026-12-24 `085ae57` chore(perf): teto do CSS volta a ter folga (315 -> 320 KiB) (#779)
 - 2026-12-24 `10c9a8f` feat(produto): video de uso avisa qual cor aparece (Z-145) + plano com as Z ja entregues (#778)
-- 2026-12-24 `de67e71` fix(ci): instala os navegadores que o package-lock pede no cross-browser (#770)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

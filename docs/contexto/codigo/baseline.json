@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c4dc14dc1a5d95526346dd633bf1c22b1db8d447",
+  "commit": "2b47a174ce63c503fb622736c52abd1b9d0cb364",
   "branch": "main",
-  "data_commit": "2026-12-25T17:42:59Z",
+  "data_commit": "2026-12-25T17:43:09Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "2b47a17",
+    "data": "2026-12-25",
+    "assunto": "docs(aprovacoes): registra a aprovação visual das miniaturas em pontos de \"Meus mockups\" (#796)"
+   },
    {
     "sha": "c4dc14d",
     "data": "2026-12-25",
@@ -126,14 +131,9 @@
     "sha": "85dd4c5",
     "data": "2026-12-18",
     "assunto": "feat(conta): o kit guardado mostra a foto dos itens (Z-248) (#754)"
-   },
-   {
-    "sha": "8ff85bb",
-    "data": "2026-12-18",
-    "assunto": "docs(planos): remove as linhas velhas duplicadas do feed (Z-055 a Z-065) (#755)"
    }
   ],
-  "arquivos_mudados_7d": 102,
+  "arquivos_mudados_7d": 108,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
@@ -246,12 +246,12 @@
     "mudancas": 28
    },
    {
-    "arquivo": "docs/DATABASE_DICTIONARY.md",
+    "arquivo": "docs/inventario-afirmacoes/INVENTARIO.md",
     "mudancas": 25
    },
    {
-    "arquivo": "docs/inventario-afirmacoes/INVENTARIO.md",
-    "mudancas": 25
+    "arquivo": "docs/DATABASE_DICTIONARY.md",
+    "mudancas": 24
    },
    {
     "arquivo": "src/lib/analytics.ts",
@@ -282,10 +282,6 @@
     "mudancas": 18
    },
    {
-    "arquivo": "docs/DATABASE_SCHEMA.md",
-    "mudancas": 18
-   },
-   {
     "arquivo": "scripts/automation.config.json",
     "mudancas": 18
    },
@@ -296,12 +292,16 @@
    {
     "arquivo": "docs/AUTOMACAO_LOCAL.md",
     "mudancas": 17
+   },
+   {
+    "arquivo": "docs/DATABASE_SCHEMA.md",
+    "mudancas": 17
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 313
+    "commits": 314
    },
    {
     "autor": "Claude",
@@ -318,7 +318,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1838,
+  "arquivos_total": 1844,
   "arquivos_codigo": 1030,
   "linhas_codigo": 141870,
   "rotas": 64,
