@@ -69,17 +69,19 @@ export default {
       return json(401, { error: 'invalid_signature' });
     }
 
+    // E-042: a versão é resolvida ANTES do parse. O schema aqui é o da v1; rodá-lo
+    // num corpo que o remetente declarou não ser v1 respondia `invalid_payload`
+    // onde docs/CONTRATOS_API.md promete `unsupported_webhook_version`.
+    const version = resolveWebhookVersion(request.headers, 'resend');
+    if (!version) return json(400, { error: 'unsupported_webhook_version', message: 'Versão de webhook não suportada. Use v1.' });
+
     let payload: ResendWebhookPayload | undefined;
     try {
       payload = parsePayload(JSON.parse(rawBody));
     } catch {
-      return json(400, { error: 'invalid_json' });
+      return json(400, { error: 'invalid_json', message: 'Envie um corpo JSON válido.' });
     }
-    if (!payload) return json(400, { error: 'invalid_payload' });
-
-    // E-042: versão desconhecida é 400 e nada é aplicado.
-    const version = resolveWebhookVersion(request.headers, 'resend');
-    if (!version) return json(400, { error: 'unsupported_webhook_version' });
+    if (!payload) return json(400, { error: 'invalid_payload', message: 'O evento não segue o formato do provedor.' });
 
     // E-048: só tipo declarado no próprio mapa vira evento. Sem esta guarda,
     // `type: 'constructor'` devolvia a função herdada do prototype: ela passa o
@@ -113,8 +115,15 @@ async function applyResendEvent(
   emailId: string,
   providerEventId: string,
 ): Promise<Response> {
-  if (version !== 'v1') return json(400, { error: 'unsupported_webhook_version' });
-  return applyResendEventV1(payload, eventType, emailId, providerEventId);
+  // `switch` com `default` em vez de `version !== 'v1'`: no dia em que a união
+  // `WebhookEventVersion` crescer, o compilador aponta o caso faltante aqui em
+  // vez de deixar um v2 cair silenciosamente no 400.
+  switch (version) {
+    case 'v1':
+      return applyResendEventV1(payload, eventType, emailId, providerEventId);
+    default:
+      return json(400, { error: 'unsupported_webhook_version', message: 'Versão de webhook não suportada. Use v1.' });
+  }
 }
 
 async function applyResendEventV1(

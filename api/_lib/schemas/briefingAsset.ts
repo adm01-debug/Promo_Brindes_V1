@@ -1,4 +1,6 @@
 import { z } from 'zod';
+import type { FieldIssue } from '../apiError.js';
+import { fieldsFromZodError } from './zodFields.js';
 
 /**
  * E-009: corpo do pedido de ativo de briefing — `{ assetId: uuid }`, exatamente
@@ -16,6 +18,8 @@ export type BriefingAssetRequestFailure = {
   status: 415 | 413 | 422;
   error: string;
   message: string;
+  /** E-004: erro de campo vai com `fields[]`; 415 e 413 são de forma e não têm. */
+  fields?: FieldIssue[];
 };
 
 /**
@@ -32,7 +36,16 @@ export function parseBriefingAssetRequest(
   }
   const parsed = briefingAssetRequestSchema.safeParse(body);
   if (!parsed.success) {
-    return { status: 422, error: 'invalid_briefing_asset', message: 'Arquivo inválido.' };
+    // Antes, `parsed.error.issues` era descartado e a resposta saía sem `fields[]`.
+    // O código segue `invalid_briefing_asset`: é ele que `src/lib/visitorErrors.ts`
+    // traduz na frase da tela (um `validation_failed` genérico deixaria o
+    // visitante sem mensagem). O que se unifica é a forma `{error, message, fields[]}`.
+    return {
+      status: 422,
+      error: 'invalid_briefing_asset',
+      message: 'Arquivo inválido.',
+      fields: fieldsFromZodError(parsed.error, body, 'assetId'),
+    };
   }
   return { assetId: parsed.data.assetId };
 }

@@ -109,9 +109,15 @@ export default async function handler(request: ApiRequest, response: ApiResponse
     // O corpo já foi lido em `proposalPayload` — reler `request.body` aqui
     // reexecuta o getter da Vercel e estoura SyntaxError fora do `try`.
     const field = missingProposalField(payload.body);
-    response.status(422).json(field
-      ? { error: 'invalid_proposal', field, message: 'Proposta inválida.' }
-      : { error: 'invalid_proposal', message: 'Proposta inválida.' });
+    // E-004: forma única `{error, message, fields[]}`. O código segue
+    // `invalid_proposal` porque é ele que `src/lib/visitorErrors.ts` traduz na
+    // frase da tela; `field` no topo fica por compatibilidade com quem já o lia.
+    response.status(422).json({
+      error: 'invalid_proposal',
+      message: 'Proposta inválida.',
+      ...(field ? { field } : {}),
+      fields: [{ field: field ?? 'proposalId', code: field ? 'required' : 'invalid_format', message: 'Proposta inválida.' }],
+    });
     return;
   }
   let timeout: ReturnType<typeof setTimeout> | undefined;

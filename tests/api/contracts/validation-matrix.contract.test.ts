@@ -290,6 +290,8 @@ type MatrixCase = [endpoint: string, label: string, body: unknown, status: numbe
 const creating = (extra: Record<string, unknown> = {}) => ({ action: 'create', items: [{ ...SELECTION_ITEM }], ...extra });
 const reading = (extra: Record<string, unknown> = {}) => ({ action: 'read', token: SELECTION_TOKEN, ...extra });
 const revoking = (extra: Record<string, unknown> = {}) => ({ action: 'revoke', token: SELECTION_TOKEN, managementToken: MANAGEMENT_TOKEN, ...extra });
+/** E-004: um campo recusado no formato único `{field, code, message}`. */
+const field = (name: string, code: string) => ({ field: name, code, message: expect.any(String) as unknown as string });
 const withoutKey = (body: Record<string, unknown>, key: string) => {
   const copy = { ...body };
   delete copy[key];
@@ -317,19 +319,19 @@ const OTHER_ENDPOINT_CASES: MatrixCase[] = [
   ['shared-selections', 'managementToken vazio', revoking({ managementToken: '' }), 400, 'invalid_shared_selection_management_token'],
   ['shared-selections', 'campo extra no topo é ignorado', creating({ contact: 'privado@example.test' }), 201, null],
   ['shared-selections', 'campo extra no item é descartado', creating({ items: [{ ...SELECTION_ITEM, contact: 'privado@example.test' }] }), 201, null],
-  ['briefing-assets', 'assetId ausente', {}, 422, 'invalid_briefing_asset'],
-  ['briefing-assets', 'assetId número', { assetId: 42 }, 422, 'invalid_briefing_asset'],
-  ['briefing-assets', 'assetId vazio', { assetId: '' }, 422, 'invalid_briefing_asset'],
-  ['briefing-assets', 'assetId com caminho', { assetId: '../objeto' }, 422, 'invalid_briefing_asset'],
-  ['briefing-assets', 'assetId com sufixo', { assetId: `${ASSET_ID}x` }, 422, 'invalid_briefing_asset'],
+  ['briefing-assets', 'assetId ausente', {}, 422, 'invalid_briefing_asset', { fields: [field('assetId', 'required')] }],
+  ['briefing-assets', 'assetId número', { assetId: 42 }, 422, 'invalid_briefing_asset', { fields: [field('assetId', 'invalid_type')] }],
+  ['briefing-assets', 'assetId vazio', { assetId: '' }, 422, 'invalid_briefing_asset', { fields: [field('assetId', 'empty')] }],
+  ['briefing-assets', 'assetId com caminho', { assetId: '../objeto' }, 422, 'invalid_briefing_asset', { fields: [field('assetId', 'invalid_format')] }],
+  ['briefing-assets', 'assetId com sufixo', { assetId: `${ASSET_ID}x` }, 422, 'invalid_briefing_asset', { fields: [field('assetId', 'invalid_format')] }],
   ['briefing-assets', 'corpo acima de 4 KiB', { assetId: ASSET_ID, padding: 'x'.repeat(4 * 1024) }, 413, 'payload_too_large'],
   ['briefing-assets', 'campo extra é ignorado', { assetId: ASSET_ID, mimeType: 'application/pdf' }, 200, null],
-  ['customer-proposals', 'proposalId ausente', {}, 422, 'invalid_proposal'],
+  ['customer-proposals', 'proposalId ausente', {}, 422, 'invalid_proposal', { fields: [field('proposalId', 'invalid_format')] }],
   // E-010: com outro nome de campo, a recusa diz qual veio (`field`).
-  ['customer-proposals', 'quoteId no lugar de proposalId', { quoteId: PROPOSAL_ID }, 422, 'invalid_proposal', { field: 'quoteId' }],
-  ['customer-proposals', 'proposalId número', { proposalId: 42 }, 422, 'invalid_proposal'],
-  ['customer-proposals', 'proposalId vazio', { proposalId: '' }, 422, 'invalid_proposal'],
-  ['customer-proposals', 'proposalId com caminho', { proposalId: '../segredo' }, 422, 'invalid_proposal'],
+  ['customer-proposals', 'quoteId no lugar de proposalId', { quoteId: PROPOSAL_ID }, 422, 'invalid_proposal', { field: 'quoteId', fields: [field('quoteId', 'required')] }],
+  ['customer-proposals', 'proposalId número', { proposalId: 42 }, 422, 'invalid_proposal', { fields: [field('proposalId', 'invalid_format')] }],
+  ['customer-proposals', 'proposalId vazio', { proposalId: '' }, 422, 'invalid_proposal', { fields: [field('proposalId', 'invalid_format')] }],
+  ['customer-proposals', 'proposalId com caminho', { proposalId: '../segredo' }, 422, 'invalid_proposal', { fields: [field('proposalId', 'invalid_format')] }],
   ['customer-proposals', 'corpo acima de 4 KiB', { proposalId: PROPOSAL_ID, padding: 'x'.repeat(4 * 1024) }, 413, 'payload_too_large'],
   ['customer-proposals', 'campo extra é ignorado', { proposalId: PROPOSAL_ID, path: '../outro.pdf' }, 200, null],
 ];
@@ -421,7 +423,7 @@ describe('matriz de validação dos demais POST públicos (E-014)', () => {
       return;
     }
     expect(result.body).toEqual({ error, message: expect.any(String), ...extra });
-    if (extra) expect(Object.keys(result.body as object).sort()).toEqual(['error', 'field', 'message']);
+    if (extra && 'field' in extra) expect(Object.keys(result.body as object).sort()).toEqual(['error', 'field', 'fields', 'message']);
     expect(fetchMock).not.toHaveBeenCalled();
   });
 });
