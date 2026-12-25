@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-25 18:54 UTC · HEAD em `1cdedaf09` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-25 19:31 UTC · HEAD em `8b314d76d` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -14,8 +14,8 @@ anexos 11 e 12 da auditoria de 20/11 congelaram um placar de 29/11.
 |---|---:|---:|---:|
 | Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 190 | 0 |
 | Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 200 | 0 |
-| Plano Z — `docs/plano-z/` | 300 | 206 | 94 |
-| **Total** | **690** | **596** | **94** |
+| Plano Z — `docs/plano-z/` | 300 | 207 | 93 |
+| **Total** | **690** | **597** | **93** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -533,11 +533,12 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-146` | Camada "tamanho na mão" | `e2e/product-layers.mobile.spec.ts:42`<br>`scripts/check-performance-budget.mjs:225`<br>`scripts/check-performance-budget.mjs:320` |
 | `Z-147` | Camada "textura" | `e2e/product-layers.mobile.spec.ts:42`<br>`scripts/check-performance-budget.mjs:225`<br>`scripts/check-performance-budget.mjs:320` |
 | `Z-149` | Camada "técnica lado a lado" | `scripts/check-performance-budget.mjs:273`<br>`shared/productContentTypes.ts:26`<br>`src/components/product/Techniques.test.tsx:5` |
+| `Z-151` | Camada "vida do brinde": rascunho com o pipeline do V4 | `scripts/content/draft-life-guard.mjs:2`<br>`tests/draft-life-guard.node.mjs:1` |
 | `Z-152` | Camada "vida do brinde" na página | `scripts/check-performance-budget.mjs:326`<br>`src/components/product/ProductLife.tsx:1` |
 | `Z-154` | Calculadora por quantidade | `scripts/check-performance-budget.mjs:225`<br>`scripts/check-performance-budget.mjs:320`<br>`src/components/product/PriceBands.test.tsx:10` |
 | `Z-155` | Verba no quiz vira número | `scripts/check-performance-budget.mjs:313`<br>`src/lib/budgetFit.test.ts:4`<br>`src/lib/budgetFit.test.ts:38` |
 | `Z-158` | Prazo de produção: view criada pelo agente (ZD-09 autorizada) e regra | `src/lib/techniques.ts:11` |
-| `Z-159` | Prazo honesto na página, na seleção e na aprovação | `scripts/check-performance-budget.mjs:274`<br>`scripts/check-performance-budget.mjs:363`<br>`src/components/QuoteDrawer.tsx:117` |
+| `Z-159` | Prazo honesto na página, na seleção e na aprovação | `scripts/check-performance-budget.mjs:274`<br>`scripts/check-performance-budget.mjs:363`<br>`scripts/content/draft-life-guard.mjs:19` |
 | `Z-160` | Camada "combina com" | `scripts/check-performance-budget.mjs:148`<br>`scripts/validate-product-content.mjs:224`<br>`src/components/product/PairsWith.tsx:1` |
 | `Z-161` | Camada "na vida real" (D15) | `scripts/check-performance-budget.mjs:216`<br>`scripts/check-performance-budget.mjs:221`<br>`scripts/validate-product-content.mjs:179` |
 | `Z-162` | Área do logo marcada nos 40 (preparação do mockup) | `scripts/check-performance-budget.mjs:279`<br>`scripts/validate-product-content.mjs:246`<br>`shared/productContentTypes.ts:37` |
