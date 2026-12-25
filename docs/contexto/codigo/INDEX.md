@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `034711f48e2041de876bec2f33534788a1db77f9` (2026-12-25T09:08:53Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8b33039e2c2f607f7d5c610599b5314341b8b846` (2026-12-25T11:24:02Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -219,19 +219,19 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (193)
-- scripts/check-performance-budget.mjs (60)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (194)
+- scripts/check-performance-budget.mjs (59)
 - src/styles.css (51)
-- docs/execucao/PLANO_Z_PROGRESSO.md (49)
+- docs/execucao/PLANO_Z_PROGRESSO.md (50)
 - e2e/smoke.spec.ts (42)
 - src/pages/QuotePage.tsx (36)
 - package.json (33)
-- tests/check-performance-budget.node.mjs (32)
 - docs/inventario-afirmacoes/afirmacoes.json (31)
 - src/components/QuoteDrawer.tsx (31)
+- tests/check-performance-budget.node.mjs (31)
 - docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (28)
 - src/pages/ProductPage.tsx (28)
-- docs/DATABASE_DICTIONARY.md (26)
+- docs/DATABASE_DICTIONARY.md (25)
 - docs/inventario-afirmacoes/INVENTARIO.md (25)
 - src/lib/analytics.ts (24)
 
@@ -482,6 +482,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-25 `8b33039` chore(z): corrige 54 linhas danificadas do plano Z (#787)
 - 2026-12-25 `034711f` docs(auditoria): atualiza a auditoria técnica com nota nas 20 dimensões (6,4) (#789)
 - 2026-12-25 `e07b82e` docs(z): Z-223 e Z-284 constam como entregues, com PR e SHA reais (#786)
 - 2026-12-25 `e1d9d88` chore(deps): bump the npm-minor-and-patch group with 8 updates (#784)
@@ -496,7 +497,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-24 `de67e71` fix(ci): instala os navegadores que o package-lock pede no cross-browser (#770)
 - 2026-12-24 `325d7bf` docs(z): Z-181 fechada — os cinco eventos do kit disparam na main (#771)
 - 2026-12-24 `2a6f0cd` feat(relacionamento): permite injetar a data de referencia no lembrete de momentos (#772)
-- 2026-12-24 `663b2b3` chore: versiona o grafo do Graphify no GitHub (padrão do ecossistema) (#762)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
