@@ -4,9 +4,9 @@
  "stack": {
   "linguagens": [
    "TypeScript (914)",
-   "Markdown (242)",
+   "Markdown (243)",
    "SQL (180)",
-   "JavaScript (111)",
+   "JavaScript (113)",
    "JSON (83)",
    "CSS (37)",
    "YAML (26)",
@@ -967,7 +967,7 @@
   {
    "arquivo": "docs/AUTOMACAO_LOCAL.md",
    "titulo": "Automação local — Promo_Brindes_V1",
-   "linhas": 149
+   "linhas": 151
   },
   {
    "arquivo": "docs/CONTRATOS_API.md",
@@ -1087,7 +1087,7 @@
   {
    "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
    "titulo": "Índice de execução dos planos de 22/11/2026",
-   "linhas": 643
+   "linhas": 644
   },
   {
    "arquivo": "docs/LUKKA_BENCHMARK_PLANO_50_ETAPAS_20260909.md",
@@ -1384,15 +1384,15 @@
    "arquivos_md": 3
   },
   {
+   "pasta": "docs/voz",
+   "arquivos_md": 3
+  },
+  {
    "pasta": "docs/conteudo",
    "arquivos_md": 2
   },
   {
    "pasta": "docs/inventario-afirmacoes",
-   "arquivos_md": 2
-  },
-  {
-   "pasta": "docs/voz",
    "arquivos_md": 2
   },
   {

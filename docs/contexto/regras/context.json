@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "a9087dcebe987faed68431898d8a74d47108eaa4",
+  "sha": "398fe6f5c2ad6693dd23c02262c79ee574f96cdf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-25 20:14 UTC",
-  "files_total": 1643,
-  "code_files": 1213,
-  "code_lines": 172437,
+  "generated_at": "2026-12-25 21:43 UTC",
+  "files_total": 1646,
+  "code_files": 1215,
+  "code_lines": 172528,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "51c8ae66ebc26b3e",
+ "facts_hash": "45887e0f906e9cbd",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -375,7 +375,7 @@
    ".ts": 631,
    ".tsx": 283,
    ".sql": 180,
-   ".mjs": 110,
+   ".mjs": 112,
    ".py": 8,
    ".js": 1
   },
@@ -13242,8 +13242,8 @@
   },
   {
    "module": "scripts",
-   "files": 66,
-   "lines": 27191,
+   "files": 67,
+   "lines": 27248,
    "tables": [
     "a",
     "contacts",
@@ -13298,12 +13298,12 @@
     "supabaseDbQuery.mjs: findBalancedJsonValues, extractRows, runSupabaseDbQuery",
     "gerar.unit.mjs: AppRoutes, useContacts",
     "render-workflow-docs.mjs: extrairDocs, extrairNaoEBug, gerar",
+    "draft-life-guard.mjs: encontrarProblemas, materialInventado, verificarRascunho",
     "import-sheet.mjs: parseSheet, rowToProduct, importSheet",
     "gerar-banco.mjs: PROJETO_SITE, PROJETO_CATALOGO_CANONICO, LIMIARES, PARECE_CREDENCIAL, CODIGO_DE_ERRO, extrairInventario",
     "mudou-conteudo.mjs: PADRAO, semCarimbos, mudou",
     "lib.mjs: MaintenanceError, fail, digest, exists, safeEnv, stopChildren",
-    "run.mjs: parseArgs, networkPrefix, allowedSourceFiles, prettierCandidates, main",
-    "weekly.mjs: METRICS_DIR, API_BASE, BLOCK_START, BLOCK_END, FUNNEL_STEPS, isoWeekBounds"
+    "run.mjs: parseArgs, networkPrefix, allowedSourceFiles, prettierCandidates, main"
    ],
    "docs": [
     "automation.mjs: !/usr/bin/env node",
@@ -13403,6 +13403,7 @@
     "scripts/ai-context/gerar.mjs",
     "scripts/ai-context/gerar.unit.mjs",
     "scripts/ci/render-workflow-docs.mjs",
+    "scripts/content/draft-life-guard.mjs",
     "scripts/content/import-sheet.mjs",
     "scripts/inventario/banco.sql",
     "scripts/inventario/gerar-banco.mjs",
@@ -14180,8 +14181,8 @@
   },
   {
    "module": "tests",
-   "files": 174,
-   "lines": 24262,
+   "files": 175,
+   "lines": 24296,
    "tables": [
     "constructor",
     "quote_requests",
@@ -14193,12 +14194,12 @@
     "postEndpoints.ts: ASSET_ID, PROPOSAL_ID, SELECTION_, MANAGEMENT_, SELECTION_ITEM, PostEndpoint"
    ],
    "docs": [
+    "draft-life-guard.node.mjs: Z-151: o rascunho de \"vida do brinde\" so entra no conteudo se passar pelo guarda de voz. Este teste trava cada proibicao com um exemplo que reprova.",
     "generate-blurhashes.node.mjs: Z-069 ? o gerador de blurhash de texturas não pode publicar foto sem hash.",
     "inventario-banco-sql.node.mjs: scripts/inventario/banco.sql contra um PostgreSQL de verdade, descartável, com as migrations reais de site-supabase/supabase/migrations. Prova o que o teste estático não prova: a consulta roda inteira numa transação SOMENTE LEITURA, como papel de leitura, e devolve o que promete. Precisa de initdb/p …",
     "inventario-estado.node.mjs: Guarda do inventário do estado real: funções puras e CLI de scripts/inventario/. Nenhum teste toca banco, rede externa ou credencial — respostas sintéticas, `fetch` falso e, nos testes de CLI, um servidor HTTP em 127.0.0.1 e um repositório git descartável. O banco.sql contra um PostgreSQL de verdade …",
     "vendor-pg4-headers.node.mjs: Gate do plano Z (Z-005): todo arquivo portado do Promo Gifts V4 carrega o cabeçalho de origem. Sem isso, correção feita no V4 não é rastreável aqui e vira duas verdades sobre a mesma regra de catálogo.",
-    "aiProvider.test.ts: Z-029 · Testes do adaptador do Fator X",
-    "fatorx-smoke.test.ts: Z-029 · Smoke do Fator X (ZD-02) Depende de credenciais reais: roda so quando FATORX_URL, FATORX_API_KEY e os tres agentes estao no ambiente (local com `vercel env pull` ou job manual com secrets). Na CI sem segredo ele fica pulado — nao e uma falha."
+    "aiProvider.test.ts: Z-029 · Testes do adaptador do Fator X"
    ],
    "deps": [
     "${v.folha}",
@@ -14239,6 +14240,7 @@
     "tests/closure-ledger.node.mjs",
     "tests/content-import-sheet.node.mjs",
     "tests/database-drift-diff.node.mjs",
+    "tests/draft-life-guard.node.mjs",
     "tests/generate-blurhashes.node.mjs",
     "tests/generate-database-docs.node.mjs",
     "tests/generate-site-api-jwt.node.mjs",
@@ -14307,8 +14309,7 @@
     "tests/api/og-card.test.ts",
     "tests/api/operationalAlerts.test.ts",
     "tests/api/page-shell-preload.test.ts",
-    "tests/api/present-page.test.ts",
-    "tests/api/privacy-notice-version.test.ts"
+    "tests/api/present-page.test.ts"
    ]
   }
  ],
@@ -41274,6 +41275,26 @@
     "name": "CLI recusa uso inválido"
    },
    {
+    "file": "tests/draft-life-guard.node.mjs",
+    "name": "aprova frase que descreve o momento de uso"
+   },
+   {
+    "file": "tests/draft-life-guard.node.mjs",
+    "name": "reprova preco, prazo, adjetivo vazio, promessa e sustentabilidade sem fonte"
+   },
+   {
+    "file": "tests/draft-life-guard.node.mjs",
+    "name": "reprova texto vazio e rascunho sem nenhum degrau"
+   },
+   {
+    "file": "tests/draft-life-guard.node.mjs",
+    "name": "avisa material que nao esta na ficha"
+   },
+   {
+    "file": "tests/draft-life-guard.node.mjs",
+    "name": "avisa quando falta o primeiro dia"
+   },
+   {
     "file": "tests/generate-blurhashes.node.mjs",
     "name": "conta texturas e denuncia as que estão sem blurhash"
    },
@@ -61784,6 +61805,19 @@
     }
    ]
   },
+  "scripts/content/draft-life-guard.mjs": {
+   "path": "scripts/content/draft-life-guard.mjs",
+   "lines": 57,
+   "exports": [
+    "function encontrarProblemas",
+    "function materialInventado",
+    "function verificarRascunho"
+   ],
+   "rule_comments": [
+    "produto: sem preco, sem prazo, sem adjetivo vazio, sem promessa e sem"
+   ],
+   "doc": "!/usr/bin/env node Z-151: verificador do rascunho de `vidaDoBrinde`. O texto vem do pipeline offline, nunca de producao, e precisa passar por aqui antes de virar JSON do produto: sem preco, sem prazo, sem adjetivo vazio, sem promessa e sem sustentabilidade sem fonte (G13). Tambem confere que o mater …"
+  },
   "scripts/content/import-sheet.mjs": {
    "path": "scripts/content/import-sheet.mjs",
    "lines": 160,
@@ -78973,6 +79007,19 @@
    ],
    "uses_service_role": true
   },
+  "tests/draft-life-guard.node.mjs": {
+   "path": "tests/draft-life-guard.node.mjs",
+   "lines": 34,
+   "is_test": true,
+   "doc": "Z-151: o rascunho de \"vida do brinde\" so entra no conteudo se passar pelo guarda de voz. Este teste trava cada proibicao com um exemplo que reprova.",
+   "tests": [
+    "aprova frase que descreve o momento de uso",
+    "reprova preco, prazo, adjetivo vazio, promessa e sustentabilidade sem fonte",
+    "reprova texto vazio e rascunho sem nenhum degrau",
+    "avisa material que nao esta na ficha",
+    "avisa quando falta o primeiro dia"
+   ]
+  },
   "tests/generate-blurhashes.node.mjs": {
    "path": "tests/generate-blurhashes.node.mjs",
    "lines": 44,
@@ -82468,10 +82515,25 @@
   }
  },
  "git": {
-  "sha": "a9087dcebe987faed68431898d8a74d47108eaa4",
+  "sha": "398fe6f5c2ad6693dd23c02262c79ee574f96cdf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "398fe6f",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "feat(z): guia de voz e guarda do rascunho de vida do brinde (Z-151) (#792)",
+    "files": [
+     "docs/AUTOMACAO_LOCAL.md",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/execucao/PLANO_Z_PROGRESSO.md",
+     "docs/voz/PROMPT_VIDA_DO_BRINDE.md",
+     "scripts/automation.config.json",
+     "scripts/content/draft-life-guard.mjs",
+     "tests/draft-life-guard.node.mjs"
+    ]
+   },
    {
     "sha": "a9087dc",
     "date": "2026-12-25",
@@ -82863,32 +82925,6 @@
     "files": [
      "site-supabase/supabase/tests/database/security_definer_grants.test.sql"
     ]
-   },
-   {
-    "sha": "a4be042",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "feat(briefing): contexto da campanha, ideia, quiz e aviso de repetição na nota (Z-224) (#751)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/decisoes/2026-12-18-briefing-campos-z224.md",
-     "docs/execucao/PLANO_Z_PROGRESSO.md",
-     "docs/plano-z/04-blocos-G-H.md",
-     "scripts/check-performance-budget.mjs",
-     "src/App.tsx",
-     "src/lib/campaignBrief.ts",
-     "src/lib/leadNotes.test.ts",
-     "src/lib/leadNotes.ts",
-     "src/lib/quizResult.test.ts",
-     "src/lib/quizResult.ts",
-     "src/lib/shareLanding.test.ts",
-     "src/lib/shareLanding.ts",
-     "src/lib/similarBriefing.test.ts",
-     "src/lib/similarBriefing.ts",
-     "src/lib/storageKeys.ts",
-     "src/pages/QuotePage.tsx",
-     "tests/api/contracts/quote-lead-notes.contract.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -82902,15 +82938,11 @@
    ],
    [
     "scripts/check-performance-budget.mjs",
-    7
+    6
    ],
    [
     "src/pages/ProductPage.tsx",
     5
-   ],
-   [
-    "docs/plano-z/04-blocos-G-H.md",
-    4
    ],
    [
     "src/lib/mockup/particleReveal.test.ts",
@@ -82922,6 +82954,10 @@
    ],
    [
     "src/styles.css",
+    3
+   ],
+   [
+    "docs/plano-z/04-blocos-G-H.md",
     3
    ],
    [
@@ -82965,11 +83001,11 @@
     2
    ],
    [
-    "src/components/QuoteDrawer.uso.test.tsx",
+    "docs/AUTOMACAO_LOCAL.md",
     1
    ],
    [
-    "src/components/product/ProductLife.tsx",
+    "docs/voz/PROMPT_VIDA_DO_BRINDE.md",
     1
    ]
   ]

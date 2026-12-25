@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a9087dcebe987faed68431898d8a74d47108eaa4",
+  "commit": "398fe6f5c2ad6693dd23c02262c79ee574f96cdf",
   "branch": "main",
-  "data_commit": "2026-12-25T19:29:17Z",
+  "data_commit": "2026-12-25T20:18:28Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "398fe6f",
+    "data": "2026-12-25",
+    "assunto": "feat(z): guia de voz e guarda do rascunho de vida do brinde (Z-151) (#792)"
+   },
    {
     "sha": "a9087dc",
     "data": "2026-12-25",
@@ -126,18 +131,13 @@
     "sha": "fc927b5",
     "data": "2026-12-23",
     "assunto": "chore: auditoria de design e plano de 150 etapas (#764)"
-   },
-   {
-    "sha": "7edbf77",
-    "data": "2026-12-23",
-    "assunto": "fix: trava o relógio do teste de lembrete do WhatsApp (#765)"
    }
   ],
-  "arquivos_mudados_7d": 106,
+  "arquivos_mudados_7d": 111,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 198
+    "mudancas": 199
    },
    {
     "pasta": "src/components/feed",
@@ -148,11 +148,11 @@
     "mudancas": 60
    },
    {
-    "pasta": "docs/audits/planejado-x-implementado-20261120",
-    "mudancas": 52
+    "pasta": "docs/execucao/PLANO_Z_PROGRESSO.md",
+    "mudancas": 53
    },
    {
-    "pasta": "docs/execucao/PLANO_Z_PROGRESSO.md",
+    "pasta": "docs/audits/planejado-x-implementado-20261120",
     "mudancas": 52
    },
    {
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 198
+    "mudancas": 199
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 52
+    "mudancas": 53
    },
    {
     "arquivo": "src/styles.css",
@@ -230,12 +230,12 @@
     "mudancas": 31
    },
    {
-    "arquivo": "package.json",
+    "arquivo": "tests/check-performance-budget.node.mjs",
     "mudancas": 31
    },
    {
-    "arquivo": "tests/check-performance-budget.node.mjs",
-    "mudancas": 31
+    "arquivo": "package.json",
+    "mudancas": 30
    },
    {
     "arquivo": "src/pages/ProductPage.tsx",
@@ -274,6 +274,10 @@
     "mudancas": 20
    },
    {
+    "arquivo": "scripts/automation.config.json",
+    "mudancas": 19
+   },
+   {
     "arquivo": "src/pages/CommemorativeDatesPage.tsx",
     "mudancas": 19
    },
@@ -282,15 +286,11 @@
     "mudancas": 18
    },
    {
-    "arquivo": "scripts/automation.config.json",
+    "arquivo": "docs/AUTOMACAO_LOCAL.md",
     "mudancas": 18
    },
    {
     "arquivo": ".env.example",
-    "mudancas": 17
-   },
-   {
-    "arquivo": "docs/AUTOMACAO_LOCAL.md",
     "mudancas": 17
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 316
+    "commits": 317
    },
    {
     "autor": "Claude",
@@ -318,9 +318,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1845,
-  "arquivos_codigo": 1031,
-  "linhas_codigo": 141961,
+  "arquivos_total": 1848,
+  "arquivos_codigo": 1033,
+  "linhas_codigo": 142052,
   "rotas": 64,
   "rotas_http_backend": 27,
   "vistas_por_id": 0,
@@ -332,10 +332,10 @@
   "tabelas": 34,
   "migrations": 113,
   "cron_jobs": 0,
-  "testes": 585,
+  "testes": 586,
   "workflows": 22,
-  "scripts": 60,
-  "docs_md": 242
+  "scripts": 61,
+  "docs_md": 243
  },
  "por_pasta": {
   "api/_lib": {
@@ -727,8 +727,8 @@
    "linhas": 68
   },
   "scripts/content": {
-   "arquivos": 1,
-   "linhas": 160
+   "arquivos": 2,
+   "linhas": 217
   },
   "scripts/database-drift-diff.mjs": {
    "arquivos": 1,
@@ -1137,6 +1137,10 @@
   "tests/database-drift-diff.node.mjs": {
    "arquivos": 1,
    "linhas": 290
+  },
+  "tests/draft-life-guard.node.mjs": {
+   "arquivos": 1,
+   "linhas": 34
   },
   "tests/generate-blurhashes.node.mjs": {
    "arquivos": 1,

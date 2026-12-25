@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 585,
+ "total": 586,
  "por_tipo": {
   "contrato": 13,
   "e2e": 55,
   "pytest": 4,
-  "unit": 454
+  "unit": 455
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "tests/",
-   "arquivos": 174
+   "arquivos": 175
   },
   {
    "padrao": "e2e/",
@@ -4087,6 +4087,15 @@
    "casos": 19
   },
   {
+   "arquivo": "tests/draft-life-guard.node.mjs",
+   "tipo": "unit",
+   "linhas": 34,
+   "testa": [
+    "scripts/content/draft-life-guard.mjs"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "tests/generate-blurhashes.node.mjs",
    "tipo": "unit",
    "linhas": 44,
@@ -5051,6 +5060,7 @@
   "scripts/check-orphan-refs.mjs": 1,
   "scripts/ci-health-metrics.mjs": 1,
   "scripts/ci/render-workflow-docs.mjs": 1,
+  "scripts/content/draft-life-guard.mjs": 1,
   "scripts/content/import-sheet.mjs": 1,
   "scripts/database-drift-diff.mjs": 1,
   "scripts/generate-blurhashes.mjs": 1,

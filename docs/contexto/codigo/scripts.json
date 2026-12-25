@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 60,
+ "total": 61,
  "scripts": [
   {
    "arquivo": "scripts/_lib/supabaseDbQuery.mjs",
@@ -194,6 +194,15 @@
     "ci:docs",
     "ci:docs:check"
    ],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/content/draft-life-guard.mjs",
+   "descricao": "Z-151: verificador do rascunho de `vidaDoBrinde`. O texto vem do pipeline offline, nunca de producao, e precisa passar por aqui antes de virar JSON do",
+   "linhas": 57,
+   "env": [],
+   "npm_scripts": [],
    "workflows": [],
    "orfao": false
   },

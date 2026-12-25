@@ -22,7 +22,7 @@
   ],
   "testes": [
    "co-localizado (*.test) (288)",
-   "tests/ (174)",
+   "tests/ (175)",
    "e2e/ (55)"
   ],
   "edge_functions": null,
@@ -53,11 +53,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(z): guia de voz e guarda do rascunho de vida do brinde (Z-151) (#792)",
    "feat(z): prazo na gaveta de selecao (Z-159) e verba no quiz (Z-155) (#790)",
    "feat(z): camada vida do brinde vira componente proprio (Z-152) (#791)",
    "docs(aprovacoes): registra a aprovação visual das miniaturas em pontos de \"Meus mockups\" (#796)",
-   "fix(produto): prévia com marca não manda tentar de novo quando a foto bloqueia leitura (#795)",
-   "feat(conta): miniaturas de \"Meus mockups\" se formam em pontos (#794)"
+   "fix(produto): prévia com marca não manda tentar de novo quando a foto bloqueia leitura (#795)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

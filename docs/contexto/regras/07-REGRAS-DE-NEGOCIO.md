@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a9087dcebe` · branch `main` · 2026-12-25 20:14 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `398fe6f5c2` · branch `main` · 2026-12-25 21:43 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2272,7 +2272,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (5722 testes em 569 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5727 testes em 570 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2576,7 +2576,7 @@ _nenhum item encontrado_
 | `src/pages/ApprovalPrintPage.test.tsx` | 6 | ApprovalPrintPage (Z-209) · monta a capa com os fatos da campanha e chama a impressão quando fica pronta · lista cada item com quantidade e por que, sem preço · avisa quando o link não vale mais … |
 | `src/pages/AuthConfirmPage.test.tsx` | 6 | confirmação de acesso do cliente · não anuncia identidade verificada enquanto a sessão ainda está carregando · expõe uma recuperação real quando a inicialização falha · só anuncia a identidade depois de receber um usuário autenticado … |
 | `src/pages/ContactBackofficePage.test.tsx` | 6 | fila de contatos do back-office · lista os contatos e pede a fila de orçamentos ao operador da lista · muda o estágio pelo botão do contato e confirma o novo estado · recusa do banco vira mensagem e não derruba a fila … |
-| … +269 linhas — lista completa em `context.json` | | |
+| … +270 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
