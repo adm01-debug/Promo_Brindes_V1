@@ -14,6 +14,9 @@
 .mockup-gallery__items > li { display: grid; gap: 8px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--white); }
 .mockup-gallery__thumb { display: grid; place-items: center; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 8px; background: var(--cream); }
 .mockup-gallery__thumb img { width: 100%; height: 100%; object-fit: contain; }
+.mockup-gallery__thumb { position: relative; }
+.mockup-gallery__reveal { position: absolute; inset: 0; width: 100%; height: 100%; background: var(--white); pointer-events: none; }
+.mockup-gallery__reveal[data-playing] { background: none; }
 .mockup-gallery__missing { display: grid; justify-items: center; gap: 4px; color: var(--muted); font-size: 0.76rem; }
 .mockup-gallery__info { display: grid; gap: 2px; }
 .mockup-gallery__info strong { font-family: var(--font-display); font-size: 0.92rem; }
