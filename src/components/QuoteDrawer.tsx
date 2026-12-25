@@ -33,6 +33,8 @@ import { magazineItemsFromQuoteItems } from '../lib/magazineFromSelection';
 import { loadProductContent } from '../lib/productContent';
 import { usageIndex, type UsageIndex } from '../lib/usageIndex';
 import { resumirUsoDaSelecao } from '../lib/usageIndexSelection';
+import { fetchProductsByIds } from '../lib/catalog';
+import { approvalLeadTime, approvalLeadTimeSentence } from '../lib/approvalLeadTime';
 
 export function QuoteDrawer() {
   const cart = useQuoteCart();
