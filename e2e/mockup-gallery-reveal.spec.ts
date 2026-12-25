@@ -96,9 +96,15 @@ test('as miniaturas salvas se formam em pontos e depois mostram a imagem', async
   const [caixaPontos, caixaMiniatura] = [await pontos.first().boundingBox(), await page.locator('.mockup-gallery__thumb').first().boundingBox()];
   expect(Math.abs((caixaPontos?.width ?? 0) - (caixaMiniatura?.width ?? 1))).toBeLessThan(1);
   expect(Math.abs((caixaPontos?.height ?? 0) - (caixaMiniatura?.height ?? 1))).toBeLessThan(1);
+  // Miniatura fora da tela (segunda linha no celular) espera a pessoa rolar até ela.
+  await page.locator('.mockup-gallery__thumb').last().scrollIntoViewIfNeeded();
   await expect(pontos).toHaveCount(0, { timeout: 10000 });
   await expect(fotos.first()).toBeVisible();
   expect(await fotos.first().evaluate((foto: HTMLImageElement) => foto.naturalWidth)).toBe(240);
+  // A prévia cabe inteira na miniatura (nada cortado), então os pontos caem em cima dela.
+  const [caixaFoto, caixaFinal] = [await fotos.first().boundingBox(), await page.locator('.mockup-gallery__thumb').first().boundingBox()];
+  expect(Math.abs((caixaFoto?.height ?? 0) - (caixaFinal?.height ?? 1))).toBeLessThan(1);
+  expect(Math.abs((caixaFoto?.y ?? 0) - (caixaFinal?.y ?? 1))).toBeLessThan(1);
 });
 
 test('com "menos movimento" as miniaturas aparecem direto', async ({ page }) => {
@@ -114,7 +120,7 @@ test('servidor de arquivos sem CORS: a imagem aparece mesmo assim, sem animaçã
   await abrirGaleria(page, { cors: false });
   const fotos = page.getByAltText(/^Prévia do mockup de/);
   await expect(fotos).toHaveCount(3, { timeout: 15000 });
-  await page.getByRole('heading', { name: 'Meus mockups' }).scrollIntoViewIfNeeded();
+  await page.locator('.mockup-gallery__thumb').last().scrollIntoViewIfNeeded();
   await expect(page.locator('canvas.mockup-gallery__reveal')).toHaveCount(0, { timeout: 10000 });
   await expect.poll(() => fotos.first().evaluate((foto: HTMLImageElement) => foto.naturalWidth), { timeout: 10000 }).toBe(240);
 });
