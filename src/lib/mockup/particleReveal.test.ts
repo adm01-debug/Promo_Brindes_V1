@@ -172,6 +172,11 @@ function movimento(reduzido: boolean) {
   vi.stubGlobal('matchMedia', vi.fn(() => ({ matches: reduzido })));
 }
 
+/** jsdom 31.1+ traz `matchMedia` nativo; para simular um ambiente sem ele e preciso apagar. */
+function semMatchMedia() {
+  vi.stubGlobal('matchMedia', undefined);
+}
+
 /** Liga canvas 2D falso no jsdom: a amostra devolve `data`, o overlay registra o desenho. */
 function canvasFalso(data: Uint8ClampedArray | null) {
   const { ctx, chamadas } = contextoFalso();
@@ -210,6 +215,7 @@ describe('startParticleReveal', () => {
   const produto = () => imagem(80, 80, (x, y) => (dentroDoProduto(x, y) ? BEGE : BRANCO));
 
   it('sem matchMedia ou com movimento reduzido, não anima', () => {
+    semMatchMedia();
     expect(prefersReducedMotion()).toBe(true);
     movimento(true);
     expect(prefersReducedMotion()).toBe(true);
