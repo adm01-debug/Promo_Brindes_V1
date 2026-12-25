@@ -128,14 +128,14 @@ test('ENG-ENV-01: uma pasta só continua valendo como argumento', () => {
 test('ENG-ENV-01: lista de pastas toda vazia falha em vez de aprovar', () => {
   assert.throws(
     () => findUndocumentedEnvVars(['/api', '/src'], '/.env.example', leitor({ '/.env.example': '' }), () => []),
-    /Nenhum arquivo \.ts encontrado em \/api, \/src/,
+    /Nenhum arquivo \.ts\/\.tsx encontrado em \/api, \/src/,
   );
 });
 
 test('pasta sem .ts falha em vez de aprovar silenciosamente', () => {
   assert.throws(
     () => findUndocumentedEnvVars('/api', '/.env.example', leitor({ '/.env.example': '' }), () => []),
-    /Nenhum arquivo \.ts encontrado/,
+    /Nenhum arquivo \.ts\/\.tsx encontrado/,
   );
 });
 
@@ -226,5 +226,34 @@ test('CLI: exemplo ausente ou api sem .ts saem com código 1 e mensagem de uma l
   assert.match(semExemplo.stderr, /^\.env\.example não verificado: ENOENT[^\n]*\.env\.example[^\n]*\n$/);
   const semApi = cliFixture(t, { apiSource: null, envExample: '' }).run();
   assert.equal(semApi.status, 1);
-  assert.match(semApi.stderr, /^\.env\.example não verificado: Nenhum arquivo \.ts encontrado[^\n]*\n$/);
+  assert.match(semApi.stderr, /^\.env\.example não verificado: Nenhum arquivo \.ts\/\.tsx encontrado[^\n]*\n$/);
+});
+
+// ENG-ENV-02: cada teste abaixo cobre um furo que deixou passar uma variável
+// real. Sem a correção, todos passam a reprovar.
+test('ENG-ENV-02: encadeamento opcional (env?.X) conta como leitura', () => {
+  const nomes = extractEnvNames("import.meta.env?.VITE_EXPERIMENTS_ENABLED === 'true'; process.env?.RESEND_API_KEY;");
+  assert.deepEqual([...nomes].sort(), ['RESEND_API_KEY', 'VITE_EXPERIMENTS_ENABLED']);
+});
+
+test('ENG-ENV-02: acesso por colchete com literal conta como leitura', () => {
+  const nomes = extractEnvNames("process.env['SITE_SUPABASE_SECRET_KEY']; import.meta.env[\"VITE_PUBLIC_URL\"];");
+  assert.deepEqual([...nomes].sort(), ['SITE_SUPABASE_SECRET_KEY', 'VITE_PUBLIC_URL']);
+});
+
+test('ENG-ENV-02: nome VITE_* passado como string a um helper conta como leitura', () => {
+  // controllerIdentity.ts lê `env[name]` com variável: o nome só aparece na chamada.
+  const nomes = extractEnvNames("const x = readEnv('VITE_SITE_CONTROLLER_NAME');");
+  assert.deepEqual([...nomes], ['VITE_SITE_CONTROLLER_NAME']);
+});
+
+test('ENG-ENV-02: variável lida só em um .tsx é cobrada igual', (t) => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'env-tsx-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  fs.mkdirSync(path.join(root, 'src'));
+  fs.writeFileSync(path.join(root, 'src', 'Componente.tsx'), 'const on = import.meta.env.VITE_SO_NO_TSX;\n');
+  fs.writeFileSync(path.join(root, '.env.example'), 'OUTRA=1\n');
+  // Sem listFiles: usa a varredura real do script, que é o que precisa ver .tsx.
+  const faltando = findUndocumentedEnvVars([path.join(root, 'src')], path.join(root, '.env.example'));
+  assert.deepEqual(faltando, ['VITE_SO_NO_TSX']);
 });

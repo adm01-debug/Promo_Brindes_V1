@@ -4,7 +4,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useQuoteCart } from '../context/quoteCart';
 import { trackFunnelEvent, trackNavigationUsed, type OverlayCloseVia } from '../lib/analytics';
 import { useCategories } from '../lib/hooks';
-import { CUSTOMER_AREA_LABEL, QUOTE_PAGE_LABEL, isCurrentNavPath, navSections } from '../lib/navigation';
+import { CUSTOMER_AREA_LABEL, NAV_TASKS, QUOTE_PAGE_LABEL, isCurrentNavPath, navItems, navSectionsForTask, navTaskByPath } from '../lib/navigation';
 import { hasSiteAuthConfiguration } from '../lib/siteSupabaseConfig';
 import { BackToTop } from './BackToTop';
 import { GiftLoversSignature } from './GiftLoversSignature';
@@ -22,8 +22,6 @@ import { useDialogLayer } from '../lib/dialogLayer';
 import { useBackgroundInert } from '../lib/useBackgroundInert';
 import { quoteLinkState } from '../lib/quoteOrigin';
 import { SITE_MAP_PATH } from '../../shared/siteMap';
-
-const navItems = navSections.filter((section) => section.inMenu);
 
 const socialLinks = [
   { network: 'instagram', label: 'Instagram', href: 'https://instagram.com/promobrindesBR' },
@@ -346,12 +344,23 @@ export function Layout({ children }: { children: ReactNode }) {
                 <button type="submit">Buscar</button>
               </form>
               <nav aria-label="Navegação móvel">
-                {navItems.map((item) => {
-                  const active = isSectionActive(item);
-                  // N-060: o item ativo do menu de celular é marcado por aria-current (regra em styles.css).
-                  // N-104: mesma expressão de estado ativo do desktop, com a classe base
-                  // para o indicador vertical da lista (barra à esquerda).
-                  return <PrefetchLink key={item.to} to={item.to} className={`nav-link ${active ? 'nav-link--active' : ''}`} aria-current={active ? 'page' : undefined} onClick={(event) => { rememberCatalogProfileNavigation(event, item.catalogQuery); trackNavigationUsed('mobile_menu', item.to); closeMobileNav('action'); }}>{item.label}</PrefetchLink>;
+                {/* Z-104: no celular o menu tambem agrupa por tarefa. Os destinos sao
+                    os mesmos do cabecalho; o titulo de cada grupo diz para que serve. */}
+                {NAV_TASKS.map((task) => {
+                  const itens = navItems.filter((item) => navTaskByPath[item.to] === task.id);
+                  if (itens.length === 0) return null;
+                  return (
+                    <div key={task.id} className="mobile-nav__task">
+                      <p className="mobile-nav__task-label">{task.label}</p>
+                      {itens.map((item) => {
+                        const active = isSectionActive(item);
+                        // N-060: o item ativo do menu de celular e marcado por aria-current (regra em styles.css).
+                        // N-104: mesma expressao de estado ativo do desktop, com a classe base
+                        // para o indicador vertical da lista (barra a esquerda).
+                        return <PrefetchLink key={item.to} to={item.to} className={`nav-link ${active ? 'nav-link--active' : ''}`} aria-current={active ? 'page' : undefined} onClick={(event) => { rememberCatalogProfileNavigation(event, item.catalogQuery); trackNavigationUsed('mobile_menu', item.to); closeMobileNav('action'); }}>{item.label}</PrefetchLink>;
+                      })}
+                    </div>
+                  );
                 })}
                 <Link to="/orcamento" state={quoteLinkState(location)} aria-current={location.pathname.startsWith('/orcamento') ? 'page' : undefined} onClick={() => closeMobileNav('action')}>{QUOTE_PAGE_LABEL}</Link>
                 {customerAreaEnabled && <Link to="/minha-conta" aria-current={location.pathname.startsWith('/minha-conta') ? 'page' : undefined} onClick={() => closeMobileNav('action')}>{CUSTOMER_AREA_LABEL}</Link>}
@@ -380,22 +389,25 @@ export function Layout({ children }: { children: ReactNode }) {
             <p>Brindes que viram parte da cultura — não mais um item esquecido na gaveta.</p>
             <GiftLoversSignature variant="footer" />
           </div>
+          {/* Z-104: o rodape agrupa por tarefa, nao por estrutura. Todo destino
+              que ja existia continua aqui; muda so o cabecalho que o explica. */}
+          {NAV_TASKS.filter((task) => task.id !== 'falar').map((task) => (
+            <div key={task.id}>
+              <h2>{task.label}</h2>
+              {navSectionsForTask(task.id).map((section) => <Link key={section.to} to={section.to} aria-current={isCurrentNavPath(location.pathname, section.to) ? 'page' : undefined} {...footerNav(section.to)}>{section.label}</Link>)}
+              {task.id === 'apresentar' && <>
+                <Link to="/ideias/onboarding" aria-current={isCurrentNavPath(location.pathname, '/ideias/onboarding') ? 'page' : undefined} {...footerNav('/ideias/onboarding')}>Onboarding</Link>
+                <Link to="/ideias/eventos" aria-current={isCurrentNavPath(location.pathname, '/ideias/eventos') ? 'page' : undefined} {...footerNav('/ideias/eventos')}>Eventos</Link>
+                <Link to="/ideias/clientes-vip" aria-current={isCurrentNavPath(location.pathname, '/ideias/clientes-vip') ? 'page' : undefined} {...footerNav('/ideias/clientes-vip')}>Clientes e parceiros</Link>
+                <Link to="/ideias/sustentaveis" aria-current={isCurrentNavPath(location.pathname, '/ideias/sustentaveis') ? 'page' : undefined} {...footerNav('/ideias/sustentaveis')}>Menor impacto</Link>
+              </>}
+            </div>
+          ))}
           <div>
-            <h2>Explore</h2>
-            {navSections.map((section) => <Link key={section.to} to={section.to} aria-current={isCurrentNavPath(location.pathname, section.to) ? 'page' : undefined} {...footerNav(section.to)}>{section.label}</Link>)}
+            <h2>Falar com a gente</h2>
+            {/* N-106: institucionais vivem so aqui agora que sairam do topo. */}
             <Link to="/orcamento" state={quoteLinkState(location)} aria-current={isCurrentNavPath(location.pathname, '/orcamento') ? 'page' : undefined} {...footerNav('/orcamento')}>{QUOTE_PAGE_LABEL}</Link>
             {customerAreaEnabled && <Link to="/minha-conta" aria-current={isCurrentNavPath(location.pathname, '/minha-conta') ? 'page' : undefined} {...footerNav('/minha-conta')}>{CUSTOMER_AREA_LABEL}</Link>}
-          </div>
-          <div>
-            <h2>Ideias</h2>
-            <Link to="/ideias/onboarding" aria-current={isCurrentNavPath(location.pathname, '/ideias/onboarding') ? 'page' : undefined} {...footerNav('/ideias/onboarding')}>Onboarding</Link>
-            <Link to="/ideias/eventos" aria-current={isCurrentNavPath(location.pathname, '/ideias/eventos') ? 'page' : undefined} {...footerNav('/ideias/eventos')}>Eventos</Link>
-            <Link to="/ideias/clientes-vip" aria-current={isCurrentNavPath(location.pathname, '/ideias/clientes-vip') ? 'page' : undefined} {...footerNav('/ideias/clientes-vip')}>Clientes e parceiros</Link>
-            <Link to="/ideias/sustentaveis" aria-current={isCurrentNavPath(location.pathname, '/ideias/sustentaveis') ? 'page' : undefined} {...footerNav('/ideias/sustentaveis')}>Menor impacto</Link>
-          </div>
-          <div>
-            <h2>Promo Brindes</h2>
-            {/* N-106: institucionais vivem só aqui agora que saíram do topo. */}
             <Link to="/sobre" aria-current={isCurrentNavPath(location.pathname, '/sobre') ? 'page' : undefined} {...footerNav('/sobre')}>Como funciona</Link>
             <Link to="/contato" aria-current={isCurrentNavPath(location.pathname, '/contato') ? 'page' : undefined} {...footerNav('/contato')}>Contato</Link>
             <Link to="/privacidade" aria-current={isCurrentNavPath(location.pathname, '/privacidade') ? 'page' : undefined} {...footerNav('/privacidade')}>Privacidade</Link>

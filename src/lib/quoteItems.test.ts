@@ -38,6 +38,16 @@ describe('revalidação de itens históricos', () => {
     });
   });
 
+  it('preserva a categoria ao normalizar o armazenamento, para a barra de progresso (Z-108/Z-109) contar frentes após reler do localStorage', () => {
+    const [normalized] = normalizeQuoteItems([{ ...item, categoryId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa' }]);
+    expect(normalized).toMatchObject({ categoryId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa' });
+  });
+
+  it('descarta categoria que não é um UUID válido', () => {
+    const [normalized] = normalizeQuoteItems([{ ...item, categoryId: 'não-é-uuid' }]);
+    expect(normalized).not.toHaveProperty('categoryId');
+  });
+
   it('não restaura um kit unitário ou com metadados divergentes como composição válida', () => {
     const kit = { kitGroupId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', kitName: 'Kit', kitQuantity: 40, unitsPerKit: 1 };
     const [standalone] = normalizeQuoteItems([{ ...item, quantity: 40, ...kit }]);

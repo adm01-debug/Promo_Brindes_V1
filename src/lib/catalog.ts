@@ -411,6 +411,29 @@ export async function fetchProductsByIds(ids: string[], signal?: AbortSignal, ma
   return result.data.map(mapProductRow).filter((item): item is CatalogProduct => item !== null);
 }
 
+/**
+ * Z-247: revalida referências guardadas por SKU (a galeria de mockups guarda o
+ * código do produto, não o id). Mesmo contrato de `fetchProductsByIds`: o que
+ * não voltar está fora de linha e quem chamou decide como mostrar.
+ */
+export async function fetchProductsBySkus(skus: string[], signal?: AbortSignal, maxItems = 3): Promise<CatalogProduct[]> {
+  const safeLimit = Math.max(1, Math.min(50, Math.trunc(maxItems) || 3));
+  const safeSkus = [...new Set(
+    skus
+      .map((sku) => normalizeSku(sku ?? ''))
+      .filter((sku) => sku.length > 0 && !/[,()]/.test(sku)),
+  )].slice(0, safeLimit);
+  if (!safeSkus.length) return [];
+  const params = new URLSearchParams({
+    select: PRODUCT_FIELDS,
+    is_active: 'eq.true',
+    sku: `in.(${safeSkus.join(',')})`,
+    limit: String(safeSkus.length),
+  });
+  const result = await productRest<ProductRow[]>(params, signal);
+  return result.data.map(mapProductRow).filter((item): item is CatalogProduct => item !== null);
+}
+
 type CategoryRow = { id: string; name: string; parent_id: string | null };
 
 function mapCategories(rows: CategoryRow[]): Category[] {

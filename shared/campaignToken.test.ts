@@ -113,4 +113,21 @@ describe('token da campanha compartilhada (Z-093)', () => {
     expect(campaignTokenText('x'.repeat(200))).toHaveLength(120);
     expect(campaignTokenText(42)).toBe('');
   });
+
+  // Z-092: o mesmo texto vira a capa em PNG, que nao tem fonte colorida.
+  it('Z-092: emoji vira espaco e promessa proibida nao vira capa', () => {
+    expect(campaignTokenText('Festa 🎉 do time')).toBe('Festa do time');
+    expect(campaignTokenText('Kit 🎁 grátis')).toBe('');
+    expect(campaignTokenText('O melhor do Brasil em brindes')).toBe('');
+    expect(campaignTokenText('Kit de boas-vindas')).toBe('Kit de boas-vindas');
+  });
+  it('Z-207: a capa da campanha aceita ideia de ate 140 caracteres', async () => {
+    const idea = 'i'.repeat(140);
+    const token = await signCampaignToken({ n: 'Campanha', s: idea }, SECRET);
+    expect(token).not.toBeNull();
+    const body = token!.split('.')[0]!.replace(/-/g, '+').replace(/_/g, '/');
+    const decoded = JSON.parse(atob(body)) as { s?: string };
+    expect(decoded.s).toBe(idea);
+  });
+
 });

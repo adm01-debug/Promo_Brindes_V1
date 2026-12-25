@@ -22,6 +22,9 @@ vi.mock('../lib/productContent', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../lib/productContent')>()),
   loadProductContent: (sku: string) => mocks.loadProductContent(sku),
 }));
+vi.mock('../context/customerAuth', () => ({
+  useCustomerAuth: () => ({ configured: true, loading: false, initializationFailed: false, user: null, identityEpoch: 0, retryInitialization: () => undefined, claimHistory: async () => 0, signOut: async () => undefined }),
+}));
 
 function renderPage() {
   return render(

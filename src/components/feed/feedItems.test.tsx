@@ -11,6 +11,9 @@ import {
 } from './feedItems';
 import type { CatalogProduct } from '../../types';
 
+// Z-250: a gaveta e o feed leem a sessao para saber o nome de quem esta aqui.
+vi.mock('../../context/customerAuth', () => ({ useCustomerAuth: () => ({ user: null }) }));
+
 vi.mock('../../context/quoteCart', () => ({
   useQuoteCart: () => ({ items: [], itemCount: 0, addProduct: vi.fn(), setDrawerOpen: vi.fn() }),
 }));

@@ -175,6 +175,29 @@ export function checkMediaAndOrigin(product, errors) {
   }
 }
 
+/**
+ * Z-161/D15 + ZD-11: foto "na vida real" so entra com autorizacao escrita
+ * registrada (arquivo e data) e, enquanto a autorizacao nao chegar, a legenda
+ * fica anonima: nada de nome de empresa ou pessoa.
+ */
+export function checkRealLife(product) {
+  const errors = [];
+  const warnings = [];
+  for (const [index, foto] of (product.naVidaReal ?? []).entries()) {
+    const rotulo = `produto.naVidaReal[${index}]`;
+    if (!foto.autorizacao?.arquivo || !foto.autorizacao?.data) {
+      errors.push(`${rotulo}: foto sem autorizacao escrita registrada (arquivo e data) ? D15`);
+    }
+    if (/\b[A-Z][a-z]{2,}\b/.test(String(foto.legenda ?? '').trim())) {
+      warnings.push(`${rotulo}: legenda nomeia empresa ou pessoa ? ZD-11 pede legenda anonima ate a autorizacao chegar`);
+    }
+    if (foto.origem === 'cliente-autorizado' && !foto.autorizacao?.arquivo) {
+      warnings.push(`${rotulo}: origem "cliente-autorizado" sem arquivo de autorizacao ? G10`);
+    }
+  }
+  return { errors, warnings };
+}
+
 function collectProductTexts(product) {
   const texts = [];
   if (product.seo?.titulo) texts.push(product.seo.titulo);
@@ -215,6 +238,25 @@ export function checkPairsWith(product, { conhecidos = [] } = {}) {
       warnings.push(`"combina com": SKU "${sku}" nao tem ficha em content/produtos nem esta na curadoria — confira se ele ainda existe no catalogo (E06)`);
     }
     vistos.add(sku);
+  }
+  return { errors, warnings };
+}
+
+/**
+ * Z-162/E10: a area do logo e desenhada sobre uma foto. Se a foto da ficha
+ * mudar sem remarcar, o mockup pintaria o logo no lugar errado; o aviso pede
+ * que alguem remarque (ou que a ficha tire a area, o que desliga o mockup).
+ */
+export function checkLogoArea(product) {
+  const errors = [];
+  const warnings = [];
+  const area = product.areaLogo;
+  if (!area) return { errors, warnings };
+  if (area.x + area.w > 100 || area.y + area.h > 100) {
+    errors.push('"areaLogo": o retangulo passa da borda da foto (x+w ou y+h acima de 100)');
+  }
+  if (area.superficie === 'curva') {
+    warnings.push('"areaLogo": superficie curva ? a previa com marca fica desligada ate a fase 3 (Z-244)');
   }
   return { errors, warnings };
 }
@@ -483,6 +525,12 @@ export async function validateAll({ skipNetwork = false, fetchImpl = fetch, dir 
     const pares = checkPairsWith(product, { conhecidos: [...conhecidos] });
     errors.push(...pares.errors.map((message) => `${file}: ${message}`));
     warnings.push(...pares.warnings.map((message) => `${file}: ${message}`));
+    const areaLogo = checkLogoArea(product);
+    errors.push(...areaLogo.errors.map((message) => `${file}: ${message}`));
+    warnings.push(...areaLogo.warnings.map((message) => `${file}: ${message}`));
+    const vidaReal = checkRealLife(product);
+    errors.push(...vidaReal.errors.map((message) => `${file}: ${message}`));
+    warnings.push(...vidaReal.warnings.map((message) => `${file}: ${message}`));
     for (const sku of product.combinaCom ?? []) paresSkus.push(sku);
     if (product.sku && file !== `${product.sku}.json`) {
       errors.push(`${file}: nome do arquivo nao bate com o sku ("${product.sku}")`);

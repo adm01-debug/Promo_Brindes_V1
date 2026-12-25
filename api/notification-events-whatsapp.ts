@@ -11,7 +11,7 @@ import { SiteDatabaseError, callSiteRpc, parseProviderEventApplyResponse } from 
 import { errorClass, logServerError, logServerInfo } from './_lib/observability.js';
 import { readRawBodyWithLimit } from './_lib/httpRequest.js';
 import { resolveWebhookVersion, type WebhookEventVersion } from './_lib/webhookVersion.js';
-import { whatsappEventSchema } from './_lib/schemas/whatsappEvent.js';
+import { whatsappBounceTitle, whatsappEventSchema, whatsappStatuses, type WhatsAppEvent } from './_lib/schemas/whatsappEvent.js';
 
 export const REQUEST_TIMEOUT_MS = 10_000;
 export const MAX_WEBHOOK_BODY_BYTES = 256 * 1024;
@@ -31,27 +31,11 @@ interface WhatsAppStatus {
   errors?: unknown;
 }
 
-/** Motivo da devolução só quando a Meta manda texto; qualquer outro tipo vira ausência de motivo. */
-function bounceReason(errors: unknown): string | undefined {
-  if (!Array.isArray(errors)) return undefined;
-  const first: unknown = errors[0];
-  const title = first && typeof first === 'object' ? (first as { title?: unknown }).title : undefined;
-  return typeof title === 'string' && title ? title.slice(0, 200) : undefined;
-}
-
-interface WhatsAppWebhookPayload {
-  entry?: Array<{
-    changes?: Array<{
-      value?: { statuses?: WhatsAppStatus[] };
-    }>;
-  }>;
-}
-
 // E-012: a forma do envelope é declarada em Zod; os campos de cada status
 // seguem sendo tolerantes (ignorados) em `applyStatus`.
-function parsePayload(value: unknown): WhatsAppWebhookPayload | undefined {
+function parsePayload(value: unknown): WhatsAppEvent | undefined {
   const parsed = whatsappEventSchema.safeParse(value);
-  return parsed.success ? (parsed.data as WhatsAppWebhookPayload) : undefined;
+  return parsed.success ? parsed.data : undefined;
 }
 
 function json(status: number, body: unknown, extraHeaders?: Record<string, string>): Response {
@@ -119,7 +103,7 @@ async function applyStatus(status: WhatsAppStatus, version: WebhookEventVersion)
       p_event_type: eventType,
       p_provider_event_id: `${status.id}:${status.status}`,
       p_occurred_at: occurredAt,
-      p_bounce_reason: eventType === 'bounced' ? bounceReason(status.errors) : undefined,
+      p_bounce_reason: eventType === 'bounced' ? whatsappBounceTitle(status.errors) : undefined,
     }, controller.signal);
     const result = parseProviderEventApplyResponse(rawResult);
     logServerInfo('site_notification_event_applied', { provider: 'meta-whatsapp-cloud', eventType, applied: result.applied, reason: result.reason });
@@ -169,7 +153,7 @@ async function handlePost(request: Request): Promise<Response> {
     return json(401, { error: 'invalid_signature' });
   }
 
-  let payload: WhatsAppWebhookPayload | undefined;
+  let payload: WhatsAppEvent | undefined;
   try {
     payload = parsePayload(JSON.parse(rawBody));
   } catch {
@@ -188,12 +172,10 @@ async function handlePost(request: Request): Promise<Response> {
  * E-042: aplica os status do lote na versão pedida. Um formato `v2` da Meta vira
  * um caso novo aqui, sem duplicar assinatura, limite de corpo nem concorrência.
  */
-async function applyWhatsAppEvent(payload: WhatsAppWebhookPayload, version: WebhookEventVersion): Promise<Response> {
+async function applyWhatsAppEvent(payload: WhatsAppEvent, version: WebhookEventVersion): Promise<Response> {
   if (version !== 'v1') return json(400, { error: 'unsupported_webhook_version' });
 
-  const statuses = (payload.entry || [])
-    .flatMap((entry) => entry.changes || [])
-    .flatMap((change) => change.value?.statuses || []);
+  const statuses = whatsappStatuses(payload);
   if (statuses.length > MAX_STATUSES_PER_WEBHOOK) return json(413, { error: 'too_many_events' });
 
   const outcomes = await applyStatusesWithLimit(statuses, MAX_CONCURRENT_STATUS_RPCS, version);

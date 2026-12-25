@@ -1,4 +1,4 @@
-import { isNationalHoliday } from './holidays';
+import { isNationalHoliday } from './holidays.js';
 
 /**
  * Horas úteis do time comercial: segunda a sexta, 9h às 18h em São Paulo

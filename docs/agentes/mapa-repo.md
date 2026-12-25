@@ -13,6 +13,7 @@ Ler quando precisar saber onde fica algo antes de buscar por texto.
 | Qual banco, migration, GitHub/CI, Vercel | `AGENTS.md` + `docs/agentes/*.md` (`banco.md`, `github-ci.md`, `vercel-deploy.md`) |
 | Regra visual antes de mexer em design | `docs/agentes/aprovacao-visual-design.md` |
 | Procedimento de operação (release, restore, incidente, rotação, ledger) | `docs/RUNBOOK_*.md` |
+| Operação de conteúdo e experiências (produto curado, cartão de tendência, caixa de kit, flags, teto da IA, rotinas com data) | `docs/RUNBOOK_FEED_E_ESTUDIO.md` |
 | Estrutura real do banco do site e do catálogo | `docs/DATABASE_DICTIONARY.md`, `docs/DATABASE_SCHEMA.md` (gerados), `docs/DATABASE_PUBLIC_CONTRACT.md`, `docs/DATABASE_INVENTORY_PRINCIPAL.md` |
 | Índice de planos e auditorias | `docs/MATRIZ_INDEX.md` |
 | Planos, auditorias, benchmarks e revisões antigas | `docs/PLANO_*`, `docs/REVISAO_*`, `docs/AUDITORIA*`, `AUDITORIA.md`, `PLANO_100.md`, `UX_AUDIT_REPORT.md`, `analise-prs/` — contexto, **não** fonte de verdade |

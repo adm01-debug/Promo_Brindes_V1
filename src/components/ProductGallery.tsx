@@ -1,4 +1,4 @@
-import {ChevronLeft, ChevronRight, Maximize2} from 'lucide-react';
+import { ChevronLeft, ChevronRight, Maximize2 } from 'lucide-react';
 import { type KeyboardEvent as ReactKeyboardEvent, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { replaceBrokenProductImage } from '../lib/images';
 import { lockBodyScroll } from '../lib/scrollLock';

@@ -5,12 +5,16 @@ import { CustomerRoute } from '../components/CustomerRoute';
 import { SavedSelections } from '../components/SavedSelections';
 import { BrandKitCard } from '../components/brand/BrandKitCard';
 import { MyMagazines } from '../components/account/MyMagazines';
+import { MyKits } from '../components/account/MyKits';
+import { MockupGallery } from '../components/account/MockupGallery';
+import { CompanyCalendar } from '../components/account/CompanyCalendar';
 import { Seo } from '../components/Seo';
 import { useCustomerAuth } from '../context/customerAuth';
 import { correctMyData, customerAreaErrorMessage, customerStatusLabel, customerStatusOptions, customerStatusTone, deleteMyData, downloadMyData, fetchMyDataAccess, fetchMyQuoteRequests, normalizeCustomerHistoryPage, withdrawMyWhatsappConsent, type CustomerAccessReport, type CustomerQuotePage, type CustomerQuoteStatus } from '../lib/customerAccount';
 import { trackFunnelEvent } from '../lib/analytics';
 import { replaceBrokenProductImage } from '../lib/images';
 import { SiteRpcError } from '../lib/visitorErrors';
+import { featureFlagEnabled } from '../lib/featureFlags';
 
 const PAGE_SIZE = 12;
 
@@ -108,10 +112,16 @@ function AccountContent() {
       </div>
       {/* Chaves distintas entre irmãos: repetidas, a troca de titular deixava a seção de A montada ao lado da de B (NOVO-UX-03). */}
       <SavedSelections key={`selections:${auth.user?.id || ''}:${auth.identityEpoch}`} />
-      {/* Z-240: estúdio da marca na entrada da conta — a marca é do navegador, não da conta ainda. */}
-      <BrandKitCard />
+      {/* Z-240: estúdio da marca na entrada da conta — a marca é do navegador, não da conta ainda.
+          Z-007: só aparece com `VITE_BRAND_STUDIO=on`, senão o cartão levaria a uma rota desligada. */}
+      {featureFlagEnabled('brandStudio') ? <BrandKitCard /> : null}
       {/* Z-249: revistas guardadas na conta, com link publico e contagem de aberturas. */}
       <MyMagazines key={`magazines:${auth.user?.id || ''}:${auth.identityEpoch}`} />
+      {/* Z-248: as composições que a pessoa guardou no montador, para reabrir e compartilhar. */}
+      <MyKits key={`kits:${auth.user?.id || ''}:${auth.identityEpoch}`} />
+      <MockupGallery key={`mockups:${auth.user?.id || ''}:${auth.identityEpoch}`} />
+      {/* Z-252: as datas guardadas no calendario de campanhas saem como arquivo de agenda. */}
+      <CompanyCalendar key={`calendar:${auth.user?.id || ''}:${auth.identityEpoch}`} />
       <CustomerPrivacySection key={`privacy:${auth.user?.id || ''}:${auth.identityEpoch}`} />
       <CustomerDataSection key={`data:${auth.user?.id || ''}:${auth.identityEpoch}`} />
       {params.get('senha') === 'alterada' && (

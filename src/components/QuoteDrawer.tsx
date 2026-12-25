@@ -1,7 +1,10 @@
-import {ArrowRight, BookOpen, Check, ChevronDown, ChevronUp, Copy, MessageCircle, Minus, Plus, Share2, ShoppingBag, Trash2} from 'lucide-react';
+import { ArrowRight, BookOpen, Check, ChevronDown, ChevronUp, Copy, MessageCircle, Minus, Plus, Share2, ShoppingBag, Trash2 } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useQuoteCart } from '../context/quoteCart';
+import { useCustomerAuth } from '../context/customerAuth';
+import { loadJourneyIdentity } from '../lib/feedJourneyIdentity';
+import { loadKnownIdentity } from '../lib/journeyIdentityStore';
 import { ClearSelectionConfirm } from './ClearSelectionConfirm';
 import { DownloadPackLink } from './product/DownloadPackLink';
 import { minimumQuantityNotice } from '../lib/quantityAdjustment';
@@ -33,6 +36,17 @@ import { resumirUsoDaSelecao } from '../lib/usageIndexSelection';
 
 export function QuoteDrawer() {
   const cart = useQuoteCart();
+  const { user } = useCustomerAuth();
+  // Z-095: a gaveta é um dos três lugares que usam o nome de quem está aqui.
+  const [primeiroNome, setPrimeiroNome] = useState(() => loadJourneyIdentity().name?.split(' ')[0] ?? '');
+  useEffect(() => {
+    let vivo = true;
+    void loadKnownIdentity({ signedIn: Boolean(user) }).then((conhecida) => {
+      if (vivo) setPrimeiroNome(conhecida.name?.split(' ')[0] ?? '');
+    });
+    return () => { vivo = false; };
+  }, [user]);
+  const saudacao = primeiroNome ? `, ${primeiroNome}` : '';
   const campaignLabels = campaignBriefLabels(cart.campaign);
   const location = useLocation();
   const navigate = useNavigate();
@@ -234,6 +248,7 @@ export function QuoteDrawer() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           n: cart.selectionTitle?.trim() || 'Selecao de brindes',
+          s: cart.selectionIdea?.trim() || undefined,
           r: campaignLabels,
           k: skus,
           e: cart.items.slice(0, skus.length).map((item) => item.motivo || ''),
@@ -261,12 +276,15 @@ export function QuoteDrawer() {
       setShareState('preparing');
       const url = await ensureSelectionUrl();
       if (!url) throw new Error('legacy_link_too_large');
+      // Z-207: nome e ideia da campanha viajam na capa assinada do link compartilhado.
+      const hasCover = Boolean(cart.selectionTitle?.trim() || cart.selectionIdea?.trim());
+      const shareUrl = withCoverToken(url, hasCover ? await requestCoverToken() : null);
       if (navigator.share) {
-        await navigator.share({ title: 'Seleção de brindes | Promo Brindes', text: 'Referências para uma próxima campanha.', url });
+        await navigator.share({ title: 'Seleção de brindes | Promo Brindes', text: 'Referências para uma próxima campanha.', url: shareUrl });
         mode = 'native';
         setShareState('shared');
       } else {
-        await navigator.clipboard.writeText(url);
+        await navigator.clipboard.writeText(shareUrl);
         setShareState('copied');
       }
       trackFunnelEvent('selection_shared', { item_count: cart.itemCount, mode });
@@ -386,7 +404,7 @@ export function QuoteDrawer() {
         <div className="quote-drawer__header">
           <div>
             <span className="section-kicker">Sua seleção de produtos</span>
-            <h2 id="quote-drawer-title">Minha seleção</h2>
+            <h2 id="quote-drawer-title">{`Minha seleção${saudacao}`}</h2>
           </div>
           <OverlayCloseButton ref={closeRef} className="icon-button" onClick={() => setDrawerOpen(false, 'close_button')} aria-label="Fechar seleção" />
         </div>
@@ -400,6 +418,7 @@ export function QuoteDrawer() {
           </div>
         ) : (
           <>
+            <div className="quote-drawer__body">
             <p className="sr-only" role="status" aria-live="polite">{cart.selectionLimitReached ? `Sua seleção chegou ao limite de ${cart.itemCount} produtos. Remova uma referência para incluir outra.` : ''}</p>
             {cart.selectionLimitReached && <div className="quote-drawer__notice"><span>Sua seleção chegou ao limite de {cart.itemCount} produtos. Remova uma referência para incluir outra.</span><button type="button" className="text-button" onClick={cart.dismissSelectionLimit}>Entendi</button></div>}
             <div className="quote-drawer__intro">
@@ -427,6 +446,11 @@ export function QuoteDrawer() {
               <input value={cart.selectionTitle || ''} maxLength={100} placeholder="Ex.: Boas-vindas do time 2026" onChange={(event) => cart.setSelectionTitle(event.target.value)} />
               <small>Use um nome interno da campanha; evite nomes de pessoas, e-mails ou dados sensíveis.</small>
             </label>
+            <label className="quote-drawer__campaign">
+              <span>Ideia da campanha <em>opcional</em></span>
+              <input value={cart.selectionIdea || ''} maxLength={140} placeholder="Ex.: Algo útil no primeiro dia e que fique na mesa o ano todo." onChange={(event) => cart.setSelectionIdea(event.target.value)} />
+              <small>Uma frase curta que aparece na capa do link compartilhado e na página de aprovação.</small>
+            </label>
             <div className="quote-drawer__share"><div><strong>Compartilhar referências</strong><span>Quem tiver o link verá produtos, quantidades, variantes, alternativas e nomes dos kits.{persistentSharedSelectionsEnabled ? ' Válido por 30 dias e revogável neste dispositivo.' : ''}</span></div><div className="quote-drawer__share-actions"><button type="button" className="text-button" disabled={shareState === 'preparing'} onClick={() => void shareSelection()}><Share2 size={16} /> {shareState === 'preparing' ? 'Preparando link…' : shareState === 'shared' ? 'Compartilhado' : shareState === 'copied' ? <><Check size={15} /> Link copiado</> : shareState === 'limited' ? `Máximo de ${MAX_SHARED_SELECTION_ITEMS} itens` : shareState === 'error' ? <><Copy size={15} /> Tentar copiar</> : 'Compartilhar'}</button><button type="button" className="text-button" disabled={handoffState === 'preparing'} onClick={() => void shareViaWhatsApp()}><MessageCircle size={16} /> {handoffState === 'preparing' ? 'Preparando mensagem…' : handoffState === 'copied' ? <><Check size={15} /> Mensagem copiada</> : 'Me manda no WhatsApp'}</button>{managedShareTokens.map((token, index) => <button key={token} type="button" className="text-button text-button--danger" onClick={() => void revokeShare(token)}>Revogar link {managedShareTokens.length > 1 ? index + 1 : ''}</button>)}</div><span className="sr-only" role="status" aria-live="polite">{handoffState === 'preparing' ? 'Preparando mensagem para o WhatsApp.' : handoffState === 'copied' ? 'Mensagem copiada; cole no WhatsApp.' : handoffState === 'error' ? 'Não foi possível abrir o WhatsApp agora.' : shareState === 'preparing' ? 'Preparando link de referências.' : shareState === 'copied' ? 'Link da seleção copiado.' : shareState === 'shared' ? 'Seleção compartilhada.' : shareState === 'limited' ? `O compartilhamento é limitado a ${MAX_SHARED_SELECTION_ITEMS} itens.` : shareState === 'error' ? 'Não foi possível compartilhar agora.' : ''}</span></div>{cart.items.some((item) => item.motivo) ? <small className="quote-drawer__share-note">Os motivos são só seus: não vão na seleção importada, mas aparecem na capa do link quando você manda no WhatsApp.</small> : null}{canConsentLogo(marcaAtiva?.logoAssetId) ? <LogoConsentField checked={logoConsent} onChange={setLogoConsent} marca={marcaAtiva?.nome || null} /> : null}
             {cart.items.length > 0 && (
               <div className="quote-drawer__whatsapp">
@@ -443,7 +467,10 @@ export function QuoteDrawer() {
                   href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() => trackFunnelEvent('whatsapp_opened', { placement: 'drawer' })}
+                  onClick={() => {
+                    trackFunnelEvent('whatsapp_opened', { placement: 'drawer' });
+                    trackFunnelEvent('contact_whatsapp_prefilled', { origem: 'catalogo' });
+                  }}
                 >
                   Abrir WhatsApp com este contexto <ArrowRight size={16} />
                 </a>
@@ -482,7 +509,8 @@ export function QuoteDrawer() {
                   </div>
                 )}
               </div>
-            )}            <div className="quote-drawer__items">
+            )}
+            <div className="quote-drawer__items">
               {cart.items.map((item, index) => (
                 <article className="drawer-item" key={item.key}>
                   <Link to={`/produto/${item.slug}`} className="drawer-item__image" aria-label={`Abrir ${item.name}`}>
@@ -565,6 +593,7 @@ export function QuoteDrawer() {
                   </div>
                 </article>
               ))}
+            </div>
             </div>
             <div className="quote-drawer__footer">
               <div className="drawer-note">

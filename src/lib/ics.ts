@@ -92,10 +92,35 @@ function eventLines(event: IcsEvent, now: Date): string[] {
   return lines;
 }
 
+// RFC 5545 3.1: nenhuma linha passa de 75 octetos, contando o CRLF. Nao dobrar
+// faz o Outlook descartar SUMMARY/DESCRIPTION longos e mostrar o evento sem nome.
+// O corte conta octeto de UTF-8, nunca caractere, para nao partir acento ao meio.
+function foldLine(line: string): string {
+  // TextEncoder/TextDecoder existem no navegador e no Node; `Buffer` nao existiria
+  // no bundle do site.
+  const encoder = new TextEncoder();
+  const decoder = new TextDecoder();
+  const bytes = encoder.encode(line);
+  if (bytes.length <= 75) return line;
+  const parts: string[] = [];
+  let start = 0;
+  let limite = 75;
+  while (start < bytes.length) {
+    let end = Math.min(start + limite, bytes.length);
+    // Volta ate o limite cair na fronteira de um caractere (byte inicial de UTF-8).
+    while (end < bytes.length && ((bytes[end] ?? 0) & 0xc0) === 0x80) end -= 1;
+    parts.push(decoder.decode(bytes.subarray(start, end)));
+    start = end;
+    limite = 74; // a continuacao gasta 1 octeto no espaco inicial
+  }
+  return parts.join('\r\n ');
+}
+
 export function buildIcs({ events, name, now = new Date() }: IcsCalendarOptions): string {
   const head = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Promo Brindes//Agenda de conexoes//PT-BR', 'CALSCALE:GREGORIAN', `X-WR-TIMEZONE:${SAO_PAULO_TIMEZONE}`];
   if (name) head.push(`X-WR-CALNAME:${escapeIcsText(name)}`);
-  return [...head, ...SAO_PAULO_VTIMEZONE, ...events.flatMap((event) => eventLines(event, now)), 'END:VCALENDAR', ''].join('\r\n');
+  const lines = [...head, ...SAO_PAULO_VTIMEZONE, ...events.flatMap((event) => eventLines(event, now)), 'END:VCALENDAR'];
+  return `${lines.map(foldLine).join('\r\n')}\r\n`;
 }
 
 export function icsFileName(prefix: string): string {

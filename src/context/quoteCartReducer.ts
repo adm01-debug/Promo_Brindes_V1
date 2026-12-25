@@ -5,10 +5,16 @@ import type { CampaignBrief, QuoteItem } from '../types';
 
 const STORAGE_KEY = STORAGE_KEYS.quoteSelection.name;
 
+/** Z-207: a ideia da campanha em uma frase cabe no mesmo limite da capa (140). */
+export const SELECTION_IDEA_LIMIT = 140;
+
 export interface CartState {
   items: QuoteItem[];
   campaign?: CampaignBrief;
+  /** Z-207: nome da campanha na selecao (vem do "Como voce chama esta acao?"). */
   selectionTitle?: string;
+  /** Z-207: a ideia da campanha em uma frase, que viaja na capa do link (?c=). */
+  selectionIdea?: string;
 }
 
 export type CartAction =
@@ -25,6 +31,7 @@ export type CartAction =
   | { type: 'restore'; item: QuoteItem; index: number }
   | { type: 'campaign'; campaign?: CampaignBrief }
   | { type: 'selection-title'; title?: string }
+  | { type: 'selection-idea'; idea?: string }
   | { type: 'decision-group'; key: string; group: 'primary' | 'alternative' }
   /** Z-073: motivo opcional do item, guardado só na seleção local. */
   | { type: 'reason'; key: string; motivo?: string }
@@ -39,11 +46,12 @@ export function loadInitialQuoteCartState(): CartState {
     const parsed = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || '[]') as unknown;
     if (Array.isArray(parsed)) return { items: normalizeQuoteItems(parsed) };
     if (parsed && typeof parsed === 'object') {
-      const stored = parsed as { items?: unknown; campaign?: unknown; selectionTitle?: unknown };
+      const stored = parsed as { items?: unknown; campaign?: unknown; selectionTitle?: unknown; selectionIdea?: unknown };
       return {
         items: normalizeQuoteItems(stored.items),
         campaign: normalizeCampaignBrief(stored.campaign),
         selectionTitle: typeof stored.selectionTitle === 'string' ? stored.selectionTitle.trim().slice(0, 100) || undefined : undefined,
+        selectionIdea: typeof stored.selectionIdea === 'string' ? stored.selectionIdea.trim().slice(0, SELECTION_IDEA_LIMIT) || undefined : undefined,
       };
     }
     return initialState;
@@ -106,6 +114,7 @@ export function cartReducer(state: CartState, action: CartAction): CartState {
       items: normalizeQuoteItems(action.state.items),
       campaign: normalizeCampaignBrief(action.state.campaign),
       selectionTitle: action.state.selectionTitle?.trim().slice(0, 100) || undefined,
+      selectionIdea: action.state.selectionIdea?.trim().slice(0, SELECTION_IDEA_LIMIT) || undefined,
     };
     case 'restore': {
       const restored = normalizeQuoteItems([action.item])[0];
@@ -123,6 +132,12 @@ export function cartReducer(state: CartState, action: CartAction): CartState {
       const raw = action.title?.slice(0, 100);
       const title = raw?.trim() ? raw : undefined;
       return state.selectionTitle === title ? state : { ...state, selectionTitle: title };
+    }
+    case 'selection-idea': {
+      // Mesmo contrato do nome: guarda como digitado e normaliza ao usar.
+      const raw = action.idea?.slice(0, SELECTION_IDEA_LIMIT);
+      const idea = raw?.trim() ? raw : undefined;
+      return state.selectionIdea === idea ? state : { ...state, selectionIdea: idea };
     }
     case 'reason': {
       const motivo = normalizeQuoteReason(action.motivo);

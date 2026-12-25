@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { fetchAllCategories, fetchCatalog, fetchCategories, fetchProduct, type CatalogQuery, type CatalogResult } from './catalog';
+import { rankCatalogProducts } from './catalogRanking';
 import type { CatalogProduct, Category } from '../types';
 
 interface AsyncState<T> {
@@ -8,9 +9,20 @@ interface AsyncState<T> {
   error: string | null;
 }
 
+/**
+ * D29: o visitante nunca vê mensagem técnica. O valor devolvido aqui é o único
+ * que chega à tela — `CatalogError` o imprime como está, na home, no catálogo,
+ * na landing de ideias, no montar-kit e na ficha —, então devolver
+ * `error.message` colocava "Failed to fetch" na frente de quem usa o site.
+ * A falha continua observável: `CatalogError` emite `load_failed`.
+ */
 export function errorMessage(error: unknown): string {
-  if (error instanceof Error) return error.message;
-  return 'Não foi possível concluir esta consulta.';
+  const bruto = error instanceof Error ? error.message : '';
+  // Sem rede a pessoa precisa agir na conexão; nos demais casos, só tentar de novo.
+  if (/failed to fetch|networkerror|network request failed|load failed|conexão|connection/i.test(bruto)) {
+    return 'A conexão caiu no meio do caminho. Confira sua internet e tente de novo.';
+  }
+  return 'Não conseguimos carregar o catálogo agora. Tente de novo em instantes.';
 }
 
 // E-126: últimos resultados por chave de consulta. Voltar da ficha para o
@@ -61,8 +73,14 @@ export function useCatalog(query: CatalogQuery, refreshKey = 0, enabled = true):
       : { ...current, loading: true, error: null }));
     void fetchCatalog(query, controller.signal)
       .then((data) => {
-        rememberCatalog(queryKey, data);
-        setState({ data, loading: false, error: null, queryKey });
+        // A curadoria da lista continua (Z-291) so mexe em busca textual com
+        // pagina cheia; sem termo o resultado ja vem na ordem da API.
+        const ranked = query.search?.trim() && data.products.every((item) => item.materials)
+          ? { ...data, products: rankCatalogProducts(data.products, { query: query.search }) }
+          : data;
+        // O cache guarda a resposta da API como veio; a curadoria e so de exibicao.
+        rememberCatalog(queryKey, ranked);
+        setState({ data: ranked, loading: false, error: null, queryKey });
       })
       .catch((error: unknown) => {
         if (controller.signal.aborted) return;

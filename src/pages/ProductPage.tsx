@@ -12,14 +12,25 @@ import {
 } from 'lucide-react';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
+import { SectorDemand } from '../components/social/SectorDemand';
+import { rememberedSector } from '../lib/sectorMemory';
 import { CatalogError, ProductDetailSkeleton, ProductGridSkeleton } from '../components/CatalogFeedback';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { ProductApplications } from '../components/ProductApplications';
 import { ProductCard } from '../components/ProductCard';
 import { ProductDescription } from '../components/ProductDescription';
 import { DownloadPackButton } from '../components/product/DownloadPackButton';
+import { UsageQuickCheck } from '../components/product/UsageQuickCheck';
+import { MOCKUP_FALLBACK_AREA } from '../lib/mockupFeed';
 import { SeeWithMyBrand } from '../components/product/SeeWithMyBrand';
 import { PairsWith } from '../components/product/PairsWith';
+import { LeadTime } from '../components/product/LeadTime';
+import { Techniques } from '../components/product/Techniques';
+import { RealLife } from '../components/product/RealLife';
+import { SizeInHand } from '../components/product/SizeInHand';
+import { TextureCloseups } from '../components/product/TextureCloseups';
+import { PriceBands } from '../components/product/PriceBands';
+import { techniqueCards } from '../lib/techniques';
 import { ShareProductButton } from '../components/product/ShareProductSheet';
 import { ProductLimits } from '../components/ProductLimits';
 import { ReturnActions } from '../components/ReturnActions';
@@ -157,7 +168,7 @@ export default function ProductPage() {
     return [...new Set([selectedColor?.imageUrl, ...product.images].filter((url): url is string => Boolean(url)))];
   }, [product, selectedColor]);
   // E-131/E-132: mesma descrição e mesmo dado estruturado (com URL, marca e trilha) do shell do servidor.
-  const seo = useMemo(() => product ? productSeo(product) : undefined, [product]);
+  const seo = useMemo(() => product ? productSeo(product, content) : undefined, [product, content]);
 
   async function shareProduct() {
     const shareData = { title: product?.name || 'Promo Brindes', url: window.location.href };
@@ -190,7 +201,7 @@ export default function ProductPage() {
 
   return (
     <>
-      <Seo title={product.name} description={seo?.description} path={`/produto/${product.slug}`} image={product.imageUrl} jsonLd={seo?.jsonLd} />
+      <Seo title={seo?.title ?? product.name} description={seo?.description} path={`/produto/${product.slug}`} image={product.imageUrl} jsonLd={seo?.jsonLd} />
       <div className="container product-page">
         {/* N-051: trilha única das páginas públicas, com o nível atual marcado como página corrente.
             N-018: o nível atual é o nome do produto, sem link, também quando a ficha não tem categoria. */}
@@ -249,9 +260,12 @@ export default function ProductPage() {
             <div className="product-share-actions">
               <SeeWithMyBrand
                 photoUrl={selectedColor?.imageUrl ?? product.imageUrl ?? productImages[0] ?? null}
-                area={content?.areaLogo ?? null}
+                // Z-244/Z-258: sem `areaLogo` na ficha, a prévia usa a área de peito — o mesmo padrão
+                // do card do feed (`MOCKUP_FALLBACK_AREA`) — em vez de sumir com o botão.
+                area={content?.areaLogo ?? MOCKUP_FALLBACK_AREA}
                 sku={product.sku}
                 productName={product.name}
+                techniqueId={content?.tecnicas?.[0]?.id ?? null}
               />
               <DownloadPackButton product={product} color={selectedColor} />
               <ShareProductButton
@@ -285,6 +299,7 @@ export default function ProductPage() {
                     </p>
                   )}
                   {vidaBrinde?.resumo && <p className="product-life__resumo">{vidaBrinde.resumo}</p>}
+                  {uso && <UsageQuickCheck />}
                   {degrausVida.length > 0 && (
                     <dl className="product-life__steps">
                       {degrausVida.map(([chave, rotulo]) => (
@@ -313,14 +328,34 @@ export default function ProductPage() {
           </section>
         </div>
 
+        {/* Z-289: só aparece para quem já informou o setor no "Me dá uma ideia". */}
+        <SectorDemand sector={rememberedSector()} />
+
         {videoUso?.mp4 && (
           <section className="product-video section" aria-labelledby="product-video-title">
             <div className="section-heading"><div><span className="section-kicker">Como fica no dia a dia</span><h2 id="product-video-title">O brinde em uso</h2></div></div>
-            <ShortVideo video={videoUso} productId={product.id} productName={product.name} />
+            <ShortVideo
+              video={videoUso}
+              productId={product.id}
+              productName={product.name}
+              corMostrada={(selectedColor ?? product.colors[0])?.name}
+              temOutrasCores={product.colors.length > 1}
+            />
           </section>
         )}
 
+        <SizeInHand content={content} medidas={product.dimensions} />
+
+        <TextureCloseups content={content} />
+
+        <PriceBands sku={product.sku} />
+
         {content?.combinaCom?.length ? <PairsWith skus={content.combinaCom} /> : null}
+
+        <Techniques cards={techniqueCards(content)} />
+
+        <LeadTime leadTimeDays={product.leadTimeDays} />
+        <RealLife fotos={content?.naVidaReal} />
 
         <ProductApplications product={product} campaign={cart.campaign} />
 

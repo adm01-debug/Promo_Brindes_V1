@@ -10,6 +10,9 @@ vi.mock('../lib/hooks', async (importOriginal) => ({
 import { Layout } from './Layout';
 import { QuoteCartProvider } from '../context/QuoteCartContext';
 
+// Z-250: a gaveta e o feed leem a sessao para saber o nome de quem esta aqui.
+vi.mock('../context/customerAuth', () => ({ useCustomerAuth: () => ({ user: null }) }));
+
 // N-182: o teclado virtual não encolhe a janela de layout; a altura da janela
 // visual vira variável de estilo para o painel de seleção manter o rodapé à vista.
 describe('Layout — altura da janela visual (N-182)', () => {

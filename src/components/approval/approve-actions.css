@@ -1,0 +1,14 @@
+/* Z-213: aprovo / pedir ajuste — acoes discretas, sem preco e sem urgencia. */
+.approve-actions { display: grid; gap: 12px; }
+.approve-actions__row { display: flex; flex-wrap: wrap; gap: 10px; }
+.approve-actions__adjust { display: grid; gap: 8px; padding: 14px; border-radius: 14px; background: var(--paper, #f6f4ee); border: 1px solid var(--line, #e2ded2); }
+.approve-actions__adjust label { font-size: .82rem; font-weight: 600; color: var(--ink); }
+.approve-actions__adjust textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--line, #e2ded2); border-radius: 10px; font: inherit; font-size: .88rem; resize: vertical; }
+.approve-actions__adjust a[aria-disabled='true'] { opacity: .55; pointer-events: none; }
+.approve-actions__fallback { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: .8rem; color: var(--muted, #6b6b63); }
+.approve-actions__fallback button { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+.approve-actions__error { margin: 0; font-size: .8rem; color: #a33322; }
+.approve-actions__row--request { padding-top: 2px; }
+.approve-actions .button--ghost-dark { color: var(--ink, #1f2a1d); border: 1px solid var(--line, #e2ded2); background: transparent; }
+.approve-actions .button--ghost-dark:hover { background: var(--paper, #f6f4ee); }
+.approve-actions__merged { margin: 0; font-size: .8rem; color: var(--green-dark, #2f6b34); }

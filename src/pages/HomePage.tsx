@@ -39,6 +39,7 @@ import { categoryQueryIds } from '../lib/catalogFilters';
 import { useAllCategories, useCatalog, useCategories } from '../lib/hooks';
 import { useNearViewport } from '../lib/useNearViewport';
 import type { Category } from '../types';
+import './home.css';
 
 const categoryIcons: Array<{ match: RegExp; icon: ReactNode; label: string }> = [
   { match: /tecnologia/i, icon: <Laptop />, label: 'Tecnologia' },

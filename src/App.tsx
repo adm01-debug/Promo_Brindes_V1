@@ -14,9 +14,10 @@ import { reportChunkFailure } from './lib/chunkFailure';
 import { QuoteCartProvider } from './context/QuoteCartContext';
 import { CustomerAuthProvider } from './context/CustomerAuthContext';
 import { BrandKitProvider } from './context/BrandKitContext';
+import { LocalStateImport } from './components/account/LocalStateImport';
 import { redactAnalyticsUrl, redactSpeedInsightsUrl } from './lib/analytics';
 import { markSessionActivity, trackSessionStartOnce } from './lib/session';
-import { trackShareLandingOnce } from './lib/shareLanding';
+import { rememberShareOrigin, trackShareLandingOnce } from './lib/shareLanding';
 import { browserScrollRestorationAdapter, loadScrollPositions, restoreScrollPosition, saveScrollPositions } from './lib/scrollRestoration';
 
 // Etapa 1 do plano de 20260917: HomePage era a única rota carregada de forma
@@ -31,6 +32,7 @@ const CommemorativeDatesPage = lazy(() => import('./pages/CommemorativeDatesPage
 const TrendsPage = lazy(() => import('./pages/TrendsPage'));
 const QuizPage = lazy(() => import('./pages/QuizPage'));
 const SwipePage = lazy(() => import('./pages/SwipePage'));
+const DuelPage = lazy(() => import('./pages/DuelPage'));
 const CampaignResultPage = lazy(() => import('./pages/CampaignResultPage'));
 const ProductPage = lazy(() => import('./pages/ProductPage'));
 const QuotePage = lazy(() => import('./pages/QuotePage'));
@@ -54,8 +56,12 @@ const SiteMapPage = lazy(() => import('./pages/SiteMapPage'));
 const KitBuilderPage = lazy(() => import('./pages/KitBuilderPage'));
 const BackofficePage = lazy(() => import('./pages/BackofficePage'));
 const ContactBackofficePage = lazy(() => import('./pages/ContactBackofficePage'));
+// Z-162: ferramenta interna de marcacao da area do logo, protegida por login.
+const AreaMarkerPage = lazy(() => import('./pages/admin/AreaMarkerPage'));
 // Z-189: leitor público e versão de impressão da revista compartilhada.
 const MagazinePage = lazy(() => import('./pages/MagazinePage'));
+const ApprovalPage = lazy(() => import('./pages/ApprovalPage'));
+const ApprovalPrintPage = lazy(() => import('./pages/ApprovalPrintPage'));
 const PresentPage = lazy(() => import('./pages/PresentPage'));
 const MagazinePrintPage = lazy(() => import('./pages/MagazinePrintPage'));
 
@@ -172,10 +178,12 @@ function SessionStartTracker() {
 // Z-072: quem chega por link compartilhado conta a origem uma vez por sessão;
 // o painel de UTM do Vercel s? existe no plano add-on.
 function ShareLandingTracker() {
-  const { search } = useLocation();
+  const { search, pathname } = useLocation();
   useEffect(() => {
+    // Z-224: a origem e o caminho do link ficam guardados para a nota do briefing.
+    rememberShareOrigin(search, pathname);
     trackShareLandingOnce(search);
-  }, [search]);
+  }, [search, pathname]);
   return null;
 }
 
@@ -186,6 +194,8 @@ export default function App() {
         <QuoteCartProvider>
           <CustomerAuthProvider>
             <BrandKitProvider>
+            {/* Z-238: estado montado sem conta vira dado da conta no primeiro login. */}
+            <LocalStateImport />
             <SessionStartTracker />
             <Analytics beforeSend={redactAnalyticsUrl} debug={false} />
             <SpeedInsights beforeSend={redactSpeedInsightsUrl} />
@@ -210,15 +220,19 @@ export default function App() {
                     <Route path="/montar-kit" element={<KitBuilderPage />} />
                     <Route path="/datas-comemorativas" element={<CommemorativeDatesPage />} />
                     <Route path="/tendencias" element={<TrendsPage />} />
-                    <Route path="/quiz" element={<QuizPage />} />
-                    <Route path="/escolher" element={<SwipePage />} />
+                    {featureFlagEnabled("quizV2") ? <Route path="/quiz" element={<QuizPage />} /> : null}
+                    {featureFlagEnabled("swipe") ? <Route path="/escolher" element={<SwipePage />} /> : null}
                     {/* Z-093: resultado da campanha compartilhado por link assinado. */}
                     <Route path="/campanha/:token" element={<CampaignResultPage />} />
+                    <Route path="/duelo" element={<DuelPage />} />
                     <Route path="/produto/:identifier" element={<ProductPage />} />
                     <Route path="/orcamento" element={<QuotePage />} />
                     {/* N-014: confirmação do briefing com endereço próprio. */}
                     <Route path="/orcamento/enviado/:protocol" element={<QuoteSentPage />} />
                     <Route path="/selecoes/compartilhada" element={<SharedSelectionPage />} />
+                    {/* Z-206: o token da aprovacao e o mesmo da selecao compartilhada. */}
+                    <Route path="/aprovar/:token" element={<ApprovalPage />} />
+                    <Route path="/aprovar/:token/imprimir" element={<ApprovalPrintPage />} />
                     <Route path="/revista/:token" element={<MagazinePage />} />
                     <Route path="/revista/:token/imprimir" element={<MagazinePrintPage />} />
                     {/* Z-290: pagina do presente aberta pelo QR do kit. */}
@@ -236,9 +250,11 @@ export default function App() {
                     <Route path="/minha-conta" element={<CustomerAccountPage />} />
                     <Route path="/minha-conta/orcamentos/:id" element={<CustomerQuotePage />} />
                     {/* Z-240: estúdio da marca — logo, fundo branco e paleta sem sair do navegador. */}
-                    <Route path="/estudio" element={<StudioPage />} />
+                    {featureFlagEnabled("brandStudio") ? <Route path="/estudio" element={<StudioPage />} /> : null}
                     <Route path="/admin/orcamentos" element={<BackofficePage />} />
                     <Route path="/admin/contatos" element={<ContactBackofficePage />} />
+                    {/* Z-162: marca a area do logo sobre a foto; noindex + login de cliente (mesma guarda do backoffice). */}
+                    <Route path="/admin/marcar-area" element={<AreaMarkerPage />} />
                     <Route path="*" element={<NotFoundPage />} />
                   </Routes>
                 </RouteBoundary>

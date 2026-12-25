@@ -258,7 +258,10 @@ export async function persistLead(kind: LeadKind, payload: NormalizedLeadPayload
           origin: metadata.origin.slice(0, 300),
           ...(payload.source === 'site-promo-brindes' ? {
             campaign: payload.campaign || null,
-            briefing: payload.briefing || null,
+            briefing: kind === 'quote' ? payload.briefing || null : null,
+            // Z-288/Z-289: o setor digitado vira `request_metadata.sector`, base da
+            // view `v_site_demand_by_sector`. Sem ele a prova social nunca tem dado.
+            sector: kind === 'quote' ? (payload.contact.sector ?? '').trim().slice(0, 120) || null : null,
             notificationPreferences: payload.notificationPreferences,
           } : {}),
         },

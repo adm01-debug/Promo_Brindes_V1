@@ -8,12 +8,12 @@
       "where": [
         {
           "file": "src/pages/HomePage.tsx",
-          "line": 208,
+          "line": 209,
           "snippet": "Receba o orçamento"
         },
         {
           "file": "src/components/QuoteDrawer.tsx",
-          "line": 570,
+          "line": 601,
           "snippet": "analisa sua seleção e prepara uma proposta"
         }
       ],
@@ -32,7 +32,7 @@
       "where": [
         {
           "file": "src/components/QuoteDrawer.tsx",
-          "line": 569,
+          "line": 600,
           "snippet": "Zero checkout. Zero compromisso."
         },
         {
@@ -61,7 +61,7 @@
       "where": [
         {
           "file": "src/pages/ProductPage.tsx",
-          "line": 217,
+          "line": 229,
           "snippet": "Você não paga nada pelo site."
         }
       ],
@@ -85,12 +85,12 @@
       "where": [
         {
           "file": "src/pages/HomePage.tsx",
-          "line": 335,
+          "line": 336,
           "snippet": "Explore sem login"
         },
         {
           "file": "src/pages/CatalogPage.tsx",
-          "line": 191,
+          "line": 203,
           "snippet": "Explore sem login"
         }
       ],
@@ -109,7 +109,7 @@
       "where": [
         {
           "file": "src/pages/ContactPage.tsx",
-          "line": 22,
+          "line": 28,
           "snippet": "time de especialistas"
         },
         {
@@ -209,12 +209,12 @@
       "where": [
         {
           "file": "src/lib/campaignPresets.ts",
-          "line": 50,
+          "line": 69,
           "snippet": "Materiais de menor impacto"
         },
         {
           "file": "src/lib/commemorativeDates.ts",
-          "line": 104,
+          "line": 106,
           "snippet": "Materiais de menor impacto"
         }
       ],
@@ -233,12 +233,12 @@
       "where": [
         {
           "file": "src/pages/QuoteSentPage.tsx",
-          "line": 70,
+          "line": 109,
           "snippet": "Preparamos seu orçamento"
         },
         {
           "file": "src/components/ProductCard.tsx",
-          "line": 70,
+          "line": 89,
           "snippet": "Proposta sob medida"
         }
       ],

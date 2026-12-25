@@ -24,13 +24,26 @@ export interface CampaignTokenPayload {
   d?: string;
   /** Z-098: motivo curto de cada SKU de `k`, na mesma ordem (Z-073). */
   e?: string[];
+  /** Z-243: nome da marca da conta que assina a campanha (kit de marca). */
+  m?: string;
+  /** Z-243: cor de destaque `#rrggbb` da marca; sem ela, o cartao usa o padrao. */
+  c?: string;
   /** Emissao em segundos desde a epoca. */
   t: number;
+}
+
+/** Z-243: a marca viaja so como rotulo e cor — o logo nunca entra no link. */
+export const CAMPAIGN_TOKEN_MAX_BRAND = 40;
+
+function hexColor(value: unknown): string {
+  return typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value.trim()) ? value.trim().toLowerCase() : '';
 }
 
 export const CAMPAIGN_TOKEN_MAX_SKUS = 3;
 export const CAMPAIGN_TOKEN_MAX_LABELS = 4;
 export const CAMPAIGN_TOKEN_MAX_TEXT = 120;
+/** Z-207: a ideia da campanha em uma frase acompanha a capa com ate 140 caracteres. */
+export const CAMPAIGN_TOKEN_MAX_IDEA = 140;
 /** O motivo cabe numa linha da capa: acima disso nao e etiqueta, e texto. */
 export const CAMPAIGN_TOKEN_MAX_MOTIVE = 60;
 /** O link vale 30 dias: uma campanha planejada em um mes ainda abre no outro. */
@@ -73,9 +86,28 @@ function compare(a: Uint8Array, b: Uint8Array): boolean {
 }
 
 /** Corta texto do cartao: sem URL, sem quebra de linha e no limite do cartao. */
+// Z-092: a capa social e o <title> saem do mesmo texto. Emoji vira espaco
+// porque o card publicado nao tem a fonte colorida e mostraria quadrado, e a
+// sigla de termos fora de uso (ver `BLOCKED_TERMS`) nao vira vitrine.
+// ZWJ e seletor de variacao ficam fora da classe (lint de caractere combinado):
+// depois de trocar as figuras por espaco, eles nao tem mais o que unir.
+const EMOJI = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}]|[\u{FE0F}\u{200D}]/gu;
+const BLOCKED_TERMS = [
+  'gratis', 'gratuito', 'promocao imperdivel', 'ultima chance',
+  'melhor do mercado', 'numero 1 do brasil', 'o melhor do brasil',
+];
+
 export function campaignTokenText(value: unknown, limit = CAMPAIGN_TOKEN_MAX_TEXT): string {
   if (typeof value !== 'string') return '';
-  return value.replace(/https?:\/\/\S+/gi, ' ').replace(/\s+/g, ' ').trim().slice(0, limit);
+  const limpo = value
+    .replace(/https?:\/\/\S+/gi, ' ')
+    .replace(EMOJI, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  // Compara sem acento: "grátis" e "gratis" sao a mesma promessa.
+  const semAcento = limpo.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const proibido = BLOCKED_TERMS.some((termo) => semAcento.includes(termo));
+  return (proibido ? '' : limpo).slice(0, limit);
 }
 
 function sanitizePayload(input: unknown): CampaignTokenPayload | null {
@@ -86,7 +118,7 @@ function sanitizePayload(input: unknown): CampaignTokenPayload | null {
   const labels = Array.isArray(raw.r)
     ? raw.r.map((label) => campaignTokenText(label, 40)).filter(Boolean).slice(0, CAMPAIGN_TOKEN_MAX_LABELS)
     : [];
-  const style = campaignTokenText(raw.s);
+  const style = campaignTokenText(raw.s, CAMPAIGN_TOKEN_MAX_IDEA);
   const skus = Array.isArray(raw.k)
     ? raw.k
       .filter((sku): sku is string => typeof sku === 'string')
@@ -107,6 +139,8 @@ function sanitizePayload(input: unknown): CampaignTokenPayload | null {
   const deadline = typeof raw.d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(raw.d.trim())
     ? raw.d.trim()
     : '';
+  const brand = campaignTokenText(raw.m, CAMPAIGN_TOKEN_MAX_BRAND);
+  const brandColor = hexColor(raw.c);
   const issuedAt = typeof raw.t === 'number' && Number.isFinite(raw.t)
     ? Math.floor(raw.t)
     : Math.floor(Date.now() / 1000);
@@ -117,19 +151,27 @@ function sanitizePayload(input: unknown): CampaignTokenPayload | null {
     ...(skus.length ? { k: skus } : {}),
     ...(deadline ? { d: deadline } : {}),
     ...(motives.some(Boolean) ? { e: motives } : {}),
+    ...(brand ? { m: brand } : {}),
+    ...(brandColor ? { c: brandColor } : {}),
     t: issuedAt,
   };
 }
 
-function bodyOf(payload: CampaignTokenPayload): string {
+function bodyOf(payload: unknown): string {
   return base64UrlEncode(new TextEncoder().encode(JSON.stringify(payload)));
+}
+
+/** Assina um payload ja normalizado pelo contrato de quem o criou (Z-207). */
+export async function signTokenPayload(payload: unknown, secret: string): Promise<string | null> {
+  if (!payload || typeof payload !== 'object' || !secret) return null;
+  const body = bodyOf(payload);
+  return `${body}.${base64UrlEncode(await hmac(secret, body))}`;
 }
 
 export async function signCampaignToken(input: unknown, secret: string): Promise<string | null> {
   const payload = sanitizePayload(input);
   if (!payload || !secret) return null;
-  const body = bodyOf(payload);
-  return `${body}.${base64UrlEncode(await hmac(secret, body))}`;
+  return signTokenPayload(payload, secret);
 }
 
 export interface VerifyCampaignTokenOptions {

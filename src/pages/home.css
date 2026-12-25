@@ -1,0 +1,27 @@
+/* Bloco do teaser de catalogos da home.
+   E-113 moveu o estilo das rotas sob demanda para o CSS da propria pagina,
+   mas levou este bloco para catalogs.css: so CatalogsPage importa aquele
+   arquivo, e quem renderiza o teaser e a HomePage. As regras-base ficaram
+   pelo caminho e a secao foi para producao sem estilo nenhum. Aqui a base
+   volta como era antes de E-113, com as consultas de 0908c627 (transbordo
+   horizontal em telas estreitas) preservadas. */
+.catalog-shelf-teaser { background: #f4f0e7; }
+.catalog-shelf-teaser__inner { display: grid; grid-template-columns: minmax(0, 0.78fr) minmax(520px, 1.22fr); align-items:center; gap: clamp(50px, 8vw, 120px); padding: clamp(36px, 5vw, 72px); border: 2px solid var(--ink); border-radius: 28px; background: var(--acid); box-shadow: 10px 10px 0 var(--blue); }
+.catalog-shelf-teaser__copy h2 { margin: 16px 0; font-size: clamp(2.6rem, 4.6vw, 5.1rem); letter-spacing: -0.07em; line-height: 0.9; }
+.catalog-shelf-teaser__copy p { margin: 0 0 28px; line-height: 1.65; }
+.catalog-shelf-teaser__covers { display: flex; align-items:center; justify-content: center; min-height: 380px; }
+.catalog-shelf-teaser__covers > div { display: flex; flex-direction:column; justify-content:space-between; width: 220px; aspect-ratio: 0.72; padding: 22px; border: 2px solid var(--ink); border-radius: 5px 12px 12px 5px; box-shadow: -7px 9px 0 var(--ink); }
+.catalog-shelf-teaser__covers > div:nth-child(1) { z-index: 1; color: var(--white); background: var(--blue); transform: rotate(-8deg) translateX(28px); }
+.catalog-shelf-teaser__covers > div:nth-child(2) { z-index: 2; background: #ff8d80; transform: translateY(-14px); }
+.catalog-shelf-teaser__covers > div:nth-child(3) { z-index: 1; background: #dbe4ff; transform: rotate(8deg) translateX(-28px); }
+.catalog-shelf-teaser__covers small, .catalog-shelf-teaser__covers span { align-self: flex-end; font-size: 0.625rem; font-weight: 850; letter-spacing: 0.07em; text-transform: uppercase; }
+.catalog-shelf-teaser__covers strong { font-size: 2.8rem; letter-spacing: -0.075em; line-height: 0.82; }
+
+@media (max-width: 1080px) {
+  .catalog-shelf-teaser__inner { grid-template-columns: minmax(0, 1fr); overflow: hidden; }
+  .catalog-shelf-teaser__covers > div { transform: none; }
+  .catalog-shelf-teaser__inner { padding: 30px 22px; box-shadow: 6px 6px 0 var(--blue); }
+  .catalog-shelf-teaser__covers { min-width: 0; margin: 0; overflow: hidden; }
+  .catalog-shelf-teaser__covers > div { flex: 1 1 0; width: auto; max-width: 155px; min-width: 0; padding: 15px; }
+  .catalog-shelf-teaser__covers strong { font-size: 2rem; }
+}

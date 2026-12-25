@@ -25,6 +25,7 @@ import { replaceBrokenProductImage } from '../lib/images';
 import { QUOTE_PAGE_LABEL } from '../lib/navigation';
 import { clearQuoteDraft, EMPTY_QUOTE_CONTACT, loadQuoteDraft, QUOTE_DRAFT_RETENTION_LABEL, saveQuoteDraft, type QuoteDraft } from '../lib/quoteDraft';
 import { clearPersonalQuoteStorage } from '../lib/personalDataReset';
+import { formatCnpj, isValidCnpj, lookupCnpj } from '../lib/cnpjLookup';
 import { campaignBriefLabels } from '../lib/campaignBrief';
 import {
   CAMPAIGN_AUDIENCES,
@@ -36,11 +37,18 @@ import { EMPTY_QUOTE_BRIEFING, getQuoteBriefingValidationError, localizedDate, n
 import { fetchProductsByIds } from '../lib/catalog';
 import { readQuoteOrigin } from '../lib/quoteOrigin';
 import { clearQuoteRepeat, loadQuoteRepeat, repeatBriefingFields } from '../lib/quoteRepeat';
+import { buildLeadNotes, type LeadOrigin } from '../lib/leadNotes';
+import { quoteBriefingFingerprint, rememberSentBriefing, similarBriefingNotice, similarSentBriefingMinutes } from '../lib/similarBriefing';
+import { quizResultForCampaign } from '../lib/quizResult';
+import { rememberedShareLanding, shareOriginFromSearch, withShareOrigin } from '../lib/shareLanding';
+import { IDEA_BRIEFING_PREFIX } from '../lib/ideaCampaign';
+import { publicSiteOrigin } from '../lib/siteOrigin';
 import type { CampaignBrief, QuoteBriefingForm, QuoteContact } from '../types';
 import { quoteDecisionGroupsEnabled } from '../lib/siteFeatureFlags';
 import { localDateInputValue } from '../lib/quoteCalendar';
 import { attachMyBriefingAssetsToQuote } from '../lib/briefingAssets';
 
+import { celebrate } from '../lib/celebration';
 import { receiptPath, saveQuoteReceipt, updateQuoteReceipt } from '../lib/quoteReceipt';
 import { remainingItemsAfterSubmission, sameQuoteSelection, sameQuoteSelectionContext } from '../lib/quoteSubmission';
 import { useUnsavedExitGuard } from '../lib/useUnsavedExitGuard';
@@ -53,6 +61,8 @@ const QUOTE_DRAFT_SAVE_DELAY_MS = 400;
 function validate(contact: QuoteContact) {
   const errors: Partial<Record<keyof QuoteContact, string>> = {};
   if (contact.name.trim().length < 2) errors.name = 'Precisamos do seu nome para responder pelo nome certo.';
+  // Z-251: CNPJ, quando preenchido, precisa ser válido — vazio passa.
+  if (contact.cnpj && !isValidCnpj(contact.cnpj)) errors.cnpj = 'Esse CNPJ não confere; confira os números.';
   if (contact.company.trim().length < 2) errors.company = 'Conte o nome da empresa para o orçamento sair no nome dela.';
   if (!emailIsValid(contact.email)) errors.email = 'Confira o e-mail: é por ele que enviamos o orçamento e o protocolo.';
   if (!phoneIsValid(contact.phone)) errors.phone = 'Inclua o DDD: é por WhatsApp ou telefone que alinhamos os detalhes.';
@@ -82,6 +92,8 @@ const QUOTE_BRIEFING_LABELS: Partial<Record<keyof QuoteBriefingForm, string>> = 
 const QUOTE_CONTACT_LABELS: Record<keyof QuoteContact, string> = {
   name: 'Seu nome',
   company: 'Empresa',
+  cnpj: 'CNPJ',
+  sector: 'Setor',
   email: 'Seu e-mail',
   phone: 'Telefone / WhatsApp',
   city: 'Cidade / UF',
@@ -111,8 +123,9 @@ export default function QuotePage() {
   const auth = useCustomerAuth();
   const identityKey = `${auth.user?.id || 'anonymous'}:${auth.identityEpoch}`;
   const [params] = useSearchParams();
+  const location = useLocation();
   // N-007: origem informada pela página que abriu o orçamento (montar kit).
-  const quoteOrigin = readQuoteOrigin(useLocation().state);
+  const quoteOrigin = readQuoteOrigin(location.state);
   const [savedDraft] = useState(loadQuoteDraft);
   const [repeatContext] = useState(() => loadQuoteRepeat(params.get('repetir')));
   const [repeatQuantityChanges] = useState(() => repeatContext?.quantityChanges || []);
@@ -127,6 +140,9 @@ export default function QuotePage() {
   const [briefingErrors, setBriefingErrors] = useState<Partial<Record<keyof QuoteBriefingForm, string>>>({});
   // N-147: o campo só mostra erro depois que a pessoa tentou sair dele (ou tentou enviar).
   const [touchedFields, setTouchedFields] = useState<Partial<Record<keyof QuoteContact, boolean>>>({});
+  // Z-251: estado da consulta de CNPJ (enquanto consulta e o aviso do resultado).
+  const [cnpjBusy, setCnpjBusy] = useState(false);
+  const [cnpjNote, setCnpjNote] = useState('');
   const [sending, setSending] = useState(false);
   // N-092: envio demorado ganha explicação em vez de silêncio.
   const slowSending = useSlowLoadingNotice(sending);
@@ -203,12 +219,50 @@ export default function QuotePage() {
   const submitAbortControllerRef = useRef<AbortController | null>(null);
   const currentIdentityRef = useRef(identityKey);
   currentIdentityRef.current = identityKey;
-  const latestSelectionRef = useRef({ items: cart.items, campaign: cart.campaign, selectionTitle: cart.selectionTitle });
+  const latestSelectionRef = useRef({ items: cart.items, campaign: cart.campaign, selectionTitle: cart.selectionTitle, selectionIdea: cart.selectionIdea });
   // A reconciliação depois do 201 ocorre dentro da mesma janela de commit que
   // pode receber uma edição no drawer. Atualizar no render, como fazemos com
   // currentIdentityRef, impede que uma resposta veja o snapshot anterior
   // enquanto aguarda o useEffect passivo da seleção recém-editada.
-  latestSelectionRef.current = { items: cart.items, campaign: cart.campaign, selectionTitle: cart.selectionTitle };
+  latestSelectionRef.current = { items: cart.items, campaign: cart.campaign, selectionTitle: cart.selectionTitle, selectionIdea: cart.selectionIdea };
+  // Z-224: a nota compacta leva origem, campanha, ideia e link junto ao texto
+  // digitado; o mesmo texto que vai no payload alimenta o aviso de repetição (H08).
+  const quizResult = quizResultForCampaign(cart.campaign);
+  const ideaFromAi = Boolean(cart.selectionTitle?.startsWith(IDEA_BRIEFING_PREFIX) || contact.notes.includes(IDEA_BRIEFING_PREFIX));
+  const rememberedLanding = rememberedShareLanding();
+  const shareOriginInUrl = shareOriginFromSearch(location.search);
+  const leadOrigin: LeadOrigin | null = shareOriginInUrl
+    ?? (quizResult ? 'quiz' : null)
+    ?? (ideaFromAi ? 'ideia-ia' : null)
+    ?? rememberedLanding?.origin
+    ?? null;
+  const magazinePath = shareOriginInUrl === 'revista'
+    ? location.pathname
+    : rememberedLanding?.origin === 'revista' ? rememberedLanding.path : '';
+  const leadLink = magazinePath.startsWith('/revista/')
+    ? withShareOrigin(new URL(magazinePath, publicSiteOrigin()).href, 'revista')
+    : sharedSelectionUrl(cart.items, publicSiteOrigin());
+  const normalizedBriefing = normalizeQuoteBriefing(briefing);
+  const leadNotes = buildLeadNotes({
+    origin: leadOrigin,
+    campaign: cart.campaign,
+    briefing: normalizedBriefing,
+    deadline: contact.deadline,
+    campaignName: briefing.actionName || cart.selectionTitle,
+    idea: cart.selectionIdea,
+    quizResult,
+    selectionUrl: leadLink,
+    freeNotes: contact.notes,
+  });
+  const briefingFingerprint = quoteBriefingFingerprint({
+    email: contact.email,
+    notes: leadNotes,
+    items: cart.items,
+    campaign: cart.campaign,
+    briefing: normalizedBriefing,
+  });
+  const similarMinuteCount = cart.items.length ? similarSentBriefingMinutes(briefingFingerprint) : null;
+  const similarNotice = similarMinuteCount === null ? null : similarBriefingNotice(similarMinuteCount);
   const totalUnits = useMemo(() => cart.items.reduce((sum, item) => sum + item.quantity, 0), [cart.items]);
   // Z-219: o contexto que a pessoa preencheu aqui — itens, campanha, verba e
   // prazo — tambem abre a conversa no WhatsApp, para quem prefere falar antes.
@@ -396,6 +450,30 @@ export default function QuotePage() {
       flush();
     };
   }, []);
+
+  // Z-251: consulta o CNPJ e preenche empresa/setor (CNAE) prontos e editáveis.
+  async function fillFromCnpj() {
+    if (!isValidCnpj(contact.cnpj || '')) {
+      setCnpjNote('Esse CNPJ não confere; confira os números ou preencha à mão.');
+      return;
+    }
+    setCnpjBusy(true);
+    setCnpjNote('');
+    const result = await lookupCnpj(contact.cnpj || '');
+    setCnpjBusy(false);
+    if (!result.ok) {
+      setCnpjNote(result.message);
+      return;
+    }
+    const { company } = result;
+    setContact((current) => ({
+      ...current,
+      company: company.company || current.company,
+      ...(company.sector ? { sector: company.sector } : {}),
+    }));
+    setErrors((current) => ({ ...current, company: undefined }));
+    setCnpjNote(company.sector ? `Preenchido: ${company.company} · ${company.sector}` : `Preenchido: ${company.company}`);
+  }
 
   function updateField<Key extends keyof QuoteContact>(key: Key, value: QuoteContact[Key]) {
     setContact((current) => ({ ...current, [key]: value }));
@@ -590,7 +668,21 @@ export default function QuotePage() {
     try {
       const attempt = requestAttemptRef.current || getOrCreateSubmissionAttempt(STORAGE_KEYS.quoteAttempt.name);
       requestAttemptRef.current = attempt;
-      const payload = buildQuotePayload(contact, submittedSelection.items, undefined, attempt.submittedAt, attempt.id, submittedSelection.campaign, normalizeQuoteBriefing(briefing));
+      // Z-224: o texto digitado segue intocado; a nota compacta viaja no mesmo
+      // `contact.notes`, já dentro do limite de 800 do contrato.
+      const submittedBriefing = normalizeQuoteBriefing(briefing);
+      const submittedNotes = buildLeadNotes({
+        origin: leadOrigin,
+        campaign: submittedSelection.campaign,
+        briefing: submittedBriefing,
+        deadline: contact.deadline,
+        campaignName: briefing.actionName || submittedSelection.selectionTitle,
+        idea: submittedSelection.selectionIdea,
+        quizResult,
+        selectionUrl: leadLink,
+        freeNotes: contact.notes,
+      });
+      const payload = buildQuotePayload({ ...contact, notes: submittedNotes }, submittedSelection.items, undefined, attempt.submittedAt, attempt.id, submittedSelection.campaign, submittedBriefing);
       const result = await submitQuoteRequest(payload, controller.signal);
       // Alguns intermediários de rede/testes podem concluir uma resposta que
       // já estava em trânsito quando AbortController recebeu abort(). Não
@@ -598,10 +690,21 @@ export default function QuotePage() {
       // transformar o briefing do próximo titular em confirmação de sucesso.
       if (operationIsStale()) return;
       if (result.mode === 'endpoint') {
+        // Z-224/H08: grava a impressão digital do que acabou de ser aceito
+        // para avisar se a pessoa reenviar o mesmo briefing em minutos.
+        rememberSentBriefing(quoteBriefingFingerprint({
+          email: contact.email,
+          notes: submittedNotes,
+          items: submittedSelection.items,
+          campaign: submittedSelection.campaign,
+          briefing: submittedBriefing,
+        }));
         trackFunnelEvent('quote_submitted', { item_count: submittedSelection.items.length, has_deadline: Boolean(contact.deadline) });
+        // Z-228: comemoração só no envio de verdade (o modo rascunho de e-mail fica de fora).
+        celebrate();
         const shouldAttachAssets = Boolean(result.requestId && briefingAssetIds.length && auth.user);
         const pendingAssets = shouldAttachAssets
-          ? { status: 'pending' as const, count: briefingAssetIds.length }
+          ? { status: 'pending' as const, count: briefingAssetIds.length, ids: briefingAssetIds }
           : undefined;
 
         // O 201 significa que o orçamento já existe. Finalizamos o estado
@@ -646,7 +749,9 @@ export default function QuotePage() {
             if (operationIsStale()) return;
             // O orçamento já foi persistido. Uma falha de vínculo de arquivo não
             // pode transformar sucesso em retry e criar uma tentativa duplicada.
-            updateQuoteReceipt({ assets: { status: 'pending', count: briefingAssetIds.length } });
+            // Os ids ficam no recibo para a confirmação oferecer nova tentativa
+            // de vínculo — só do arquivo, nunca do briefing.
+            updateQuoteReceipt({ assets: { status: 'pending', count: briefingAssetIds.length, ids: briefingAssetIds } });
           }
         }
       } else {
@@ -803,6 +908,12 @@ export default function QuotePage() {
               <span>Confira as quantidades antes de enviar; você pode ajustar cada item na seleção.</span>
             </aside>
           )}
+          {similarNotice && (
+            <aside className="quote-repeat-notice" role="status" aria-label="Briefing parecido enviado há pouco">
+              <strong>{similarNotice}</strong>
+              <p>Se precisar complementar, pode enviar de novo; o envio não é bloqueado.</p>
+            </aside>
+          )}
           {showDraftResume && (
             <aside className="quote-draft-resume" role="status" aria-label="Rascunho recuperado">
               <span>{draftResumeLabel} Neste navegador, o rascunho fica por {QUOTE_DRAFT_RETENTION_LABEL}.</span>
@@ -872,7 +983,9 @@ export default function QuotePage() {
             })()}
             <div className="form-grid">
               <div className="form-field"><label htmlFor="name">Seu nome *</label><input id="name" name="name" autoComplete="name" maxLength={100} value={contact.name} onChange={(event) => updateField('name', event.target.value)} onBlur={() => validateField('name', contact)} aria-invalid={Boolean(touchedFields.name && errors.name)} aria-describedby={touchedFields.name && errors.name ? 'name-error' : undefined} />{touchedFields.name && errors.name && <span id="name-error" className="field-error">{errors.name}</span>}</div>
+              <div className="form-field form-field--wide"><label htmlFor="cnpj">CNPJ <span>opcional</span></label><div className="cnpj-field"><input id="cnpj" name="cnpj" inputMode="numeric" autoComplete="off" maxLength={18} placeholder="00.000.000/0000-00" value={contact.cnpj ? formatCnpj(contact.cnpj) : formatCnpj('')} onChange={(event) => { updateField('cnpj', event.target.value.replace(/\D/g, '')); setCnpjNote(''); }} onBlur={() => { if ((contact.cnpj || '').replace(/\D/g, '').length === 14) void fillFromCnpj(); }} /><button type="button" className="cnpj-field__button" onClick={() => void fillFromCnpj()} disabled={cnpjBusy || !(contact.cnpj || '').replace(/\D/g, '').length}>{cnpjBusy ? 'Consultando…' : 'Buscar dados'}</button></div><small>Com o CNPJ preenchemos a razão social e o setor — você pode corrigir o que quiser.</small>{cnpjNote && <span className="cnpj-field__note" role="status">{cnpjNote}</span>}</div>
               <div className="form-field"><label htmlFor="company">Empresa *</label><input id="company" name="company" autoComplete="organization" maxLength={150} value={contact.company} onChange={(event) => updateField('company', event.target.value)} onBlur={() => validateField('company', contact)} aria-invalid={Boolean(touchedFields.company && errors.company)} aria-describedby={touchedFields.company && errors.company ? 'company-error' : undefined} />{touchedFields.company && errors.company && <span id="company-error" className="field-error">{errors.company}</span>}</div>
+              <div className="form-field"><label htmlFor="sector">Setor <span>opcional</span></label><input id="sector" name="sector" maxLength={120} placeholder="Ex.: Fabricação de cosméticos" value={contact.sector || ''} onChange={(event) => updateField('sector', event.target.value)} /></div>
               <div className="form-field"><label htmlFor="email">Seu e-mail *</label><input id="email" name="email" type="email" inputMode="email" autoComplete="email" maxLength={160} value={contact.email} onChange={(event) => updateField('email', event.target.value)} onBlur={() => validateField('email', contact)} aria-invalid={Boolean(touchedFields.email && errors.email)} aria-describedby={touchedFields.email && errors.email ? 'email-error' : undefined} />{touchedFields.email && errors.email && <span id="email-error" className="field-error">{errors.email}</span>}</div>
               <div className="form-field"><label htmlFor="phone">Telefone / WhatsApp *</label><input id="phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" maxLength={16} placeholder="(11) 99999-9999" value={contact.phone} onChange={(event) => updateField('phone', formatPhone(event.target.value))} onBlur={() => validateField('phone', contact)} aria-invalid={Boolean(touchedFields.phone && errors.phone)} aria-describedby={touchedFields.phone && errors.phone ? 'phone-error' : undefined} />{touchedFields.phone && errors.phone && <span id="phone-error" className="field-error">{errors.phone}</span>}</div>
               <div className="form-field"><label htmlFor="city">Cidade / UF <span>opcional</span></label><input id="city" name="city" autoComplete="address-level2" maxLength={100} placeholder="Ex.: São Paulo / SP" value={contact.city} onChange={(event) => updateField('city', event.target.value)} /></div>
@@ -890,11 +1003,14 @@ export default function QuotePage() {
             <label className={`privacy-check ${errors.privacyAccepted ? 'has-error' : ''}`}><input name="privacyAccepted" type="checkbox" checked={contact.privacyAccepted} onChange={(event) => updateField('privacyAccepted', event.target.checked)} aria-invalid={Boolean(errors.privacyAccepted)} aria-describedby={errors.privacyAccepted ? 'privacy-error' : undefined} /><span><ShieldCheck size={20} /></span><span>Li o <Link to="/privacidade" target="_blank">aviso de privacidade</Link> e autorizo o contato da Promo Brindes sobre esta solicitação. *</span></label>
             {errors.privacyAccepted && <span id="privacy-error" className="field-error privacy-error">{errors.privacyAccepted}</span>}
             <label className="privacy-check privacy-check--optional"><input name="whatsappCopyAccepted" type="checkbox" checked={contact.whatsappCopyAccepted} onChange={(event) => updateField('whatsappCopyAccepted', event.target.checked)} /><span><ShieldCheck size={20} /></span><span>Quero receber a confirmação deste envio também pelo WhatsApp informado, com o número do protocolo. Esta autorização é opcional e vale apenas para o atendimento deste briefing.</span></label>
-            {submitError && <div className="submit-error" role="alert"><p>{submitError}</p>{!uncertainSubmission && <p className="submit-error__recovery">Se o problema continuar, <a href={buildDefaultWhatsAppHref()} target="_blank" rel="noopener noreferrer">fale com a gente pelo WhatsApp</a>.</p>}</div>}
+            {submitError && <div className="submit-error" role="alert"><p>{submitError}</p>{!uncertainSubmission && <p className="submit-error__recovery">Seu rascunho está salvo neste navegador: nada do que você preencheu se perdeu. Tente de novo ou, se o problema continuar, <a href={buildDefaultWhatsAppHref()} target="_blank" rel="noopener noreferrer">fale com a gente pelo WhatsApp</a>.</p>}</div>}
             <span className="sr-only" role="status" aria-live="polite">{sending ? 'Enviando o briefing.' : ''}</span>
             {slowSending && <p className="quote-submit-note">O envio está demorando mais que o normal — não feche a página.</p>}
             <div className="quote-submit"><div><strong>Pronto para ativar a curadoria?</strong><span>Você alinha todos os detalhes com nosso time de especialistas antes de qualquer decisão.</span></div><button className="button button--green button--large" type="submit" disabled={sending || assetBusy} aria-busy={sending}>{sending ? <><span className="submit-spinner" aria-hidden="true" />Enviando o briefing…</> : assetBusy ? 'Aguardando o anexo…' : <><Send size={18} /> Enviar briefing</>}</button></div>
-            <p className="quote-submit-note"><a href={whatsappHref} target="_blank" rel="noopener noreferrer" onClick={() => trackFunnelEvent('whatsapp_opened', { placement: 'utility' })}>Prefere falar direto? Abrir no WhatsApp com este contexto</a></p>
+            <p className="quote-submit-note"><a href={whatsappHref} target="_blank" rel="noopener noreferrer" onClick={() => {
+                trackFunnelEvent('whatsapp_opened', { placement: 'utility' });
+                trackFunnelEvent('contact_whatsapp_prefilled', { origem: 'catalogo' });
+              }}>Prefere falar direto? Abrir no WhatsApp com este contexto</a></p>
             </fieldset>
           </form>
         </section>

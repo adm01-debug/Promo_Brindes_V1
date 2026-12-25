@@ -44,3 +44,31 @@ describe('N-140 · progresso textual e etapa atual', () => {
     expect(css).toContain('.quote-steps li > .quote-steps__label { width: auto;');
   });
 });
+
+/**
+ * N-142 · o mesmo padrão vale para o montador de kit: o recado da composição
+ * retomada aparece uma vez por sessão e tem saída que não apaga nada. Os dois
+ * ajudantes (`markKitDraftNoticeSeen`/`hasSeenKitDraftNotice`) existiam em
+ * `src/lib/kitDraft.ts` e nenhuma tela os importava — o aviso voltava a cada
+ * visita e a única saída era "Começar do zero", que apaga a composição.
+ */
+describe('N-142 · aviso de composição retomada no montador de kit', () => {
+  const kitPage = readFileSync(join(process.cwd(), 'src/pages/KitBuilderPage.tsx'), 'utf8');
+
+  it('importa e usa os dois ajudantes do aviso', () => {
+    expect(kitPage).toContain('hasSeenKitDraftNotice');
+    expect(kitPage).toContain('markKitDraftNoticeSeen');
+  });
+
+  it('não mostra o recado já visto nesta sessão', () => {
+    expect(kitPage).toContain('useState(hasSeenKitDraftNotice() ? undefined : restoredDraft?.updatedAt)');
+  });
+
+  it('marca como visto na mesma condição em que o recado aparece', () => {
+    expect(kitPage).toContain('if (draftRestoredAt && Object.keys(selected).length > 0) markKitDraftNoticeSeen();');
+  });
+
+  it('dá uma saída que não apaga a composição, como no orçamento', () => {
+    expect(kitPage).toContain('markKitDraftNoticeSeen(); setDraftRestoredAt(undefined); }}>Descartar aviso</button>');
+  });
+});

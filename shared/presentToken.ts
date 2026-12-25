@@ -142,9 +142,12 @@ function base64UrlDecode(value: string): Uint8Array | null {
   }
 }
 
-/** Web Crypto exige ArrayBuffer puro; o TS 5.7 estreita `Uint8Array` de forma incompativel. */
-function bufferSource(bytes: Uint8Array): BufferSource {
-  return bytes as unknown as BufferSource;
+/** Web Crypto exige ArrayBuffer puro; o TS 5.7 estreita `Uint8Array` de forma incompativel.
+ *  `BufferSource` so existe com a lib DOM, que `api/tsconfig.json` nao carrega (roda em Node). */
+function bufferSource(bytes: Uint8Array): ArrayBuffer {
+  const copia = new Uint8Array(bytes.byteLength);
+  copia.set(bytes);
+  return copia.buffer;
 }
 
 /** AAD amarra o envelope a versao: envelope de outra versao nao abre. */

@@ -1,0 +1,18 @@
+{
+  "sku": "02505",
+  "atualizadoEm": "2026-12-17",
+  "seo": {
+    "titulo": "Sacola personalizada com sua marca",
+    "descricao": "Sacola de brinde personalizada com a sua marca: sai da loja na mao do cliente e volta nas compras do mes."
+  },
+  "vidaDoBrinde": {
+    "umaSemana": "Mochila de 23L entra na rotina de deslocamento e sai de casa sempre que ha aula, treino ou viagem curta."
+  },
+  "areaLogo": {
+    "x": 30,
+    "y": 33,
+    "w": 40,
+    "h": 20,
+    "superficie": "plana"
+  }
+}

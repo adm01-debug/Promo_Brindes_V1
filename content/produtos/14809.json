@@ -1,0 +1,22 @@
+{
+  "sku": "14809",
+  "atualizadoEm": "2026-12-17",
+  "seo": {
+    "titulo": "Carregador por inducao personalizado",
+    "descricao": "Carregador por inducao personalizado com a sua marca, parado na mesa de trabalho e usado todo dia."
+  },
+  "vidaDoBrinde": {
+    "umMes": "Carregador por inducao fica na mesa de trabalho; o celular volta a ele a cada sessao de uso."
+  },
+  "combinaCom": [
+    "05048",
+    "08004"
+  ],
+  "areaLogo": {
+    "x": 30,
+    "y": 33,
+    "w": 40,
+    "h": 20,
+    "superficie": "plana"
+  }
+}

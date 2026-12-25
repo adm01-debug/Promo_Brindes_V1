@@ -1,0 +1,22 @@
+{
+  "sku": "00708P",
+  "atualizadoEm": "2026-12-17",
+  "seo": {
+    "titulo": "Suporte de celular com alcance",
+    "descricao": "Suporte de celular que fica na mesa ou na mochila e devolve o aparelho a mao, com sua marca gravada."
+  },
+  "vidaDoBrinde": {
+    "umMes": "Fica na mesa ou na mochila: base de celular e alcance, entao volta a ser usada todo dia."
+  },
+  "combinaCom": [
+    "14809",
+    "08004"
+  ],
+  "areaLogo": {
+    "x": 30,
+    "y": 33,
+    "w": 40,
+    "h": 20,
+    "superficie": "plana"
+  }
+}

@@ -4,18 +4,23 @@ import { Link, useNavigate } from 'react-router-dom';
 import { publicPageMeta } from '../../shared/pageMeta';
 import { InternalBreadcrumbs } from '../components/InternalBreadcrumbs';
 import { Seo } from '../components/Seo';
+import { ShareResult } from '../components/quiz/ShareResult';
 import { useQuoteCart } from '../context/quoteCart';
 import { positionBand, trackFunnelEvent } from '../lib/analytics';
 import { loadQuoteDraft, saveQuoteDraft } from '../lib/quoteDraft';
+import type { QuoteBriefingForm } from '../types';
 import {
   buildCampaignCatalogUrl,
   campaignBriefFromSelection,
-  CAMPAIGN_AUDIENCES,
+  CAMPAIGN_FIRST_QUESTION,
   CAMPAIGN_MOODS,
   CAMPAIGN_MOMENTS,
+  CAMPAIGN_QUANTITIES,
   CAMPAIGN_SCALES,
   type CampaignSelection,
 } from '../lib/campaignPresets';
+import { BUDGET_RANGE_OPTIONS, BUDGET_SCOPE_OPTIONS } from '../lib/quoteBriefing';
+import { budgetFit } from '../lib/budgetFit';
 import { CAMPAIGN_NAME_LIMIT, campaignResult, cleanCampaignName } from '../lib/campaignResult';
 import { ideaPathFromCampaign } from '../lib/ideaCampaign';
 import { useCatalog } from '../lib/hooks';
@@ -32,13 +37,23 @@ interface QuizState {
   selection: CampaignSelection;
   deadline: string;
   campaignName: string;
+  budgetRange: QuoteBriefingForm['budgetRange'];
+  budgetScope: QuoteBriefingForm['budgetScope'];
   step: number;
   done: boolean;
 }
 
-const EMPTY_STATE: QuizState = { selection: {}, deadline: '', campaignName: '', step: 0, done: false };
+const EMPTY_STATE: QuizState = {
+  selection: {},
+  deadline: '',
+  campaignName: '',
+  budgetRange: '',
+  budgetScope: '',
+  step: 0,
+  done: false,
+};
 
-type StepKey = keyof CampaignSelection | 'deadline' | 'name';
+type StepKey = keyof CampaignSelection | 'deadline' | 'name' | 'budget';
 
 interface QuizStep {
   key: StepKey;
@@ -48,15 +63,26 @@ interface QuizStep {
   options: ReadonlyArray<{ value: string; label: string; description: string }>;
 }
 
-/** Z-089: seis perguntas, uma por tela; as quatro do briefing mais prazo e nome (Z-088, C04). */
+/** Z-089: oito perguntas, uma por tela; as quatro do briefing mais quantidade
+ * (Z-087), verba (Z-087), prazo (Z-088) e nome (C04). */
 const STEPS: readonly QuizStep[] = [
-  { key: 'moment', eyebrow: '01 / MOMENTO', title: 'O que está acontecendo?', help: 'Um toque responde. Dá para voltar e trocar depois.', options: CAMPAIGN_MOMENTS },
-  { key: 'audience', eyebrow: '02 / PESSOAS', title: 'Quem precisa ser encantado?', help: 'Escolha quem vai receber; o resto a gente ajusta junto.', options: CAMPAIGN_AUDIENCES },
+  { key: 'audience', eyebrow: '01 / PESSOAS', title: CAMPAIGN_FIRST_QUESTION.title, help: CAMPAIGN_FIRST_QUESTION.help, options: CAMPAIGN_FIRST_QUESTION.options },
+  { key: 'moment', eyebrow: '02 / MOMENTO', title: 'O que está acontecendo?', help: 'Um toque responde. Dá para voltar e trocar depois.', options: CAMPAIGN_MOMENTS },
   { key: 'scale', eyebrow: '03 / ESCALA', title: 'Quantas pessoas, aproximadamente?', help: 'Faixa aproximada basta — não trava nenhum orçamento.', options: CAMPAIGN_SCALES },
   { key: 'mood', eyebrow: '04 / CLIMA', title: 'Que sensação a escolha deve passar?', help: 'O clima guia material, cor e acabamento.', options: CAMPAIGN_MOODS },
-  { key: 'deadline', eyebrow: '05 / PRAZO', title: 'Tem data em mente?', help: 'Sem data também vale: o time sugere um caminho com folga.', options: [] },
-  { key: 'name', eyebrow: '06 / NOME', title: 'Como você chama esta campanha?', help: 'O nome aparece no resultado e no cartão que você compartilha.', options: [] },
+  { key: 'quantity', eyebrow: '05 / QUANTIDADE', title: 'Quantas peças você imagina?', help: 'A faixa orienta o mínimo de cada produto; o número exato fecha depois.', options: CAMPAIGN_QUANTITIES },
+  { key: 'budget', eyebrow: '06 / VERBA', title: 'Como você pensa o investimento?', help: 'Faixa e alcance bastam para o time montar a curadoria.', options: [] },
+  { key: 'deadline', eyebrow: '07 / PRAZO', title: 'Tem data em mente?', help: 'Sem data também vale: o time sugere um caminho com folga.', options: [] },
+  { key: 'name', eyebrow: '08 / NOME', title: 'Como você chama esta campanha?', help: 'O nome aparece no resultado e no cartão que você compartilha.', options: [] },
 ];
+
+function isBudgetRange(value: unknown): value is QuoteBriefingForm['budgetRange'] {
+  return BUDGET_RANGE_OPTIONS.some((option) => option.value === value);
+}
+
+function isBudgetScope(value: unknown): value is QuoteBriefingForm['budgetScope'] {
+  return BUDGET_SCOPE_OPTIONS.some((option) => option.value === value);
+}
 
 function readState(): QuizState {
   if (typeof window === 'undefined') return EMPTY_STATE;
@@ -69,6 +95,8 @@ function readState(): QuizState {
       selection: raw.selection && typeof raw.selection === 'object' ? raw.selection : {},
       deadline: typeof raw.deadline === 'string' ? raw.deadline : '',
       campaignName: cleanCampaignName(raw.campaignName),
+      budgetRange: isBudgetRange(raw.budgetRange) ? raw.budgetRange : '',
+      budgetScope: isBudgetScope(raw.budgetScope) ? raw.budgetScope : '',
       step,
       done: raw.done === true,
     };
@@ -93,10 +121,16 @@ function writeState(state: QuizState) {
 export default function QuizPage() {
   const navigate = useNavigate();
   const cart = useQuoteCart();
-  const [state, setState] = useState<QuizState>(readState);
+  // Z-102: se o público já veio do feed, o quiz começa na pergunta 2 sem repetir.
+  const [state, setState] = useState<QuizState>(() => {
+    const saved = readState();
+    const audience = cart.campaign?.audience;
+    if (saved.done || saved.selection.audience || !audience) return saved;
+    return { ...saved, selection: { ...saved.selection, audience }, step: Math.max(saved.step, 1) };
+  });
   const [resumed, setResumed] = useState(() => {
     const saved = readState();
-    return !saved.done && (saved.step > 0 || Boolean(saved.deadline) || Boolean(saved.campaignName));
+    return !saved.done && (saved.step > 0 || Boolean(saved.deadline) || Boolean(saved.campaignName) || Boolean(saved.budgetRange));
   });
   const [openingMagazine, setOpeningMagazine] = useState(false);
   const [magazineStatus, setMagazineStatus] = useState('');
@@ -123,18 +157,41 @@ export default function QuizPage() {
     });
   }, []);
 
+  /**
+   * Z-087: a verba entra no rascunho do pedido no instante da escolha — a mesma
+   * fonte que `finish` usa — para nao depender de mais um campo no estado do quiz.
+   */
+  function chooseBudget(range: QuizState['budgetRange']) {
+    const draft = loadQuoteDraft();
+    saveQuoteDraft({ ...draft, briefing: { ...draft.briefing, budgetRange: range } });
+    update({ budgetRange: range });
+  }
+
+  function chooseBudgetScope(scope: QuizState['budgetScope']) {
+    const draft = loadQuoteDraft();
+    saveQuoteDraft({ ...draft, briefing: { ...draft.briefing, budgetScope: scope } });
+    update({ budgetScope: scope });
+  }
+
   useEffect(() => {
     if (state.done) document.title = `${result.name} · ${publicPageMeta.quiz.title}`;
   }, [state.done, result.name]);
 
   function answer(key: StepKey, value: string) {
     trackFunnelEvent('quiz_step', { posicao_faixa: positionBand(state.step + 1) });
+    const nextStep = Math.min(state.step + 1, STEPS.length - 1);
     if (key === 'deadline') {
-      update({ deadline: value, step: Math.min(state.step + 1, STEPS.length - 1) });
+      update({ deadline: value, step: nextStep });
+      return;
+    }
+    if (key === 'budget') {
+      // Z-087: a faixa vai para o rascunho no instante da escolha.
+      chooseBudget(value as QuizState['budgetRange']);
+      update({ step: nextStep });
       return;
     }
     if (key === 'name') return;
-    update({ selection: { ...state.selection, [key]: value }, step: Math.min(state.step + 1, STEPS.length - 1) });
+    update({ selection: { ...state.selection, [key]: value }, step: nextStep });
   }
 
   function back() {
@@ -151,11 +208,15 @@ export default function QuizPage() {
   function finish() {
     const brief = campaignBriefFromSelection(state.selection);
     if (brief) cart.setCampaign(brief);
-    if (state.deadline) {
+    if (state.deadline || state.campaignName) {
       const draft = loadQuoteDraft();
       saveQuoteDraft({
         ...draft,
-        briefing: { ...draft.briefing, eventDate: state.deadline, deadlineFlexibility: 'data-fixa' },
+        briefing: {
+          ...draft.briefing,
+          ...(state.deadline ? { eventDate: state.deadline, deadlineFlexibility: 'data-fixa' as const } : {}),
+          ...(state.campaignName ? { actionName: state.campaignName } : {}),
+        },
       });
     }
     trackFunnelEvent('quiz_finish', {
@@ -211,6 +272,7 @@ export default function QuizPage() {
               {result.momentLabel && <li>{result.momentLabel}</li>}
               {result.audienceLabel && <li>{result.audienceLabel}</li>}
               {result.scaleLabel && <li>{result.scaleLabel} pessoas</li>}
+              {result.quantityLabel && <li>{result.quantityLabel} peças</li>}
               {result.moodLabel && <li>{result.moodLabel}</li>}
               {state.deadline && <li>Data: {formatDate(state.deadline)}</li>}
             </ul>
@@ -222,16 +284,6 @@ export default function QuizPage() {
           </div>
 
           <div className="quiz-actions">
-            <label className="quiz-actions__name">
-              <span>Nome da campanha (sugestão: {result.suggestedName})</span>
-              <input
-                type="text"
-                value={state.campaignName}
-                maxLength={CAMPAIGN_NAME_LIMIT}
-                onChange={(event) => update({ campaignName: cleanCampaignName(event.target.value) })}
-              />
-            </label>
-            <p className="quiz-actions__hint">O nome acima é seu: aparece no cartão e pode ser trocado quantas vezes quiser.</p>
             <button
               type="button"
               className="quiz-actions__primary"
@@ -262,6 +314,23 @@ export default function QuizPage() {
                 <BookOpen aria-hidden /> {openingMagazine ? 'Preparando a revista…' : 'Ver como revista'}
               </button>
             )}
+            {/* Z-094 + #707: cartão e compartilhamento vivem só no `ShareResult`
+                (o mesmo bloco do Modo escolha) para não duplicar os botões e o
+                anuncio de cópia na mesma tela. */}
+            <ShareResult
+              name={state.campaignName}
+              suggestedName={result.suggestedName}
+              labels={[
+                result.momentLabel,
+                result.audienceLabel,
+                result.scaleLabel && `${result.scaleLabel} pessoas`,
+                result.moodLabel,
+                state.deadline && formatDate(state.deadline),
+              ].filter((label): label is string => Boolean(label))}
+              skus={result.skus}
+              deadline={state.deadline}
+              onNameChange={(value) => update({ campaignName: cleanCampaignName(value) })}
+            />
             <button type="button" className="quiz-actions__link" onClick={reset}>
               <RotateCcw aria-hidden /> Refazer o quiz
             </button>
@@ -289,7 +358,16 @@ export default function QuizPage() {
     );
   }
 
-  const currentOptions = step.options;
+  // Z-087: a verba reaproveita as faixas do briefing no lugar de mais um campo em STEPS.
+  const currentOptions: ReadonlyArray<{ value: string; label: string; description: string }> =
+    step.key === 'budget' ? BUDGET_RANGE_OPTIONS : step.options;
+  const selectedValue = step.key === 'budget' ? state.budgetRange : step.key === 'deadline' || step.key === 'name' ? undefined : state.selection[step.key];
+  // Z-155: a verba respondida vira n?mero e conversa com o alcance j? escolhido.
+  const encaixeDeVerba = budgetFit({
+    budgetRange: state.budgetRange,
+    budgetScope: state.budgetScope,
+    quantity: state.selection.scale ?? null,
+  });
   return (
     <main className="quiz-page">
       <Seo title={publicPageMeta.quiz.title} description={publicPageMeta.quiz.description} path="/quiz" />
@@ -320,7 +398,7 @@ export default function QuizPage() {
         {currentOptions.length > 0 && (
           <ul className="quiz-step__options">
             {currentOptions.map((option) => {
-              const selected = step.key !== 'deadline' && step.key !== 'name' && state.selection[step.key] === option.value;
+              const selected = selectedValue === option.value;
               return (
                 <li key={option.value}>
                   <button
@@ -337,6 +415,28 @@ export default function QuizPage() {
               );
             })}
           </ul>
+        )}
+
+        {step.key === 'budget' && (
+          <div className="quiz-step__field">
+            <p className="quiz-step__hint" id="quiz-budget-scope-label">Esse valor é</p>
+            <div className="quiz-step__scope" role="group" aria-labelledby="quiz-budget-scope-label">
+              {BUDGET_SCOPE_OPTIONS.map((option) => (
+                <button
+                  key={option.value}
+                  type="button"
+                  className={state.budgetScope === option.value ? 'is-selected' : ''}
+                  aria-pressed={state.budgetScope === option.value}
+                  onClick={() => chooseBudgetScope(option.value)}
+                >
+                  {option.label}
+                </button>
+              ))}
+            </div>
+            {encaixeDeVerba && (
+              <p className="quiz-step__budget-fit" role="status" aria-live="polite">{encaixeDeVerba.mensagem}</p>
+            )}
+          </div>
         )}
 
         {step.key === 'deadline' && (

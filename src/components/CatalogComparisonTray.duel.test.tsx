@@ -34,4 +34,20 @@ describe('duelo de brindes no painel de comparação (Z-127)', () => {
     renderTray([product()]);
     expect(screen.queryByText(/leva para a sua campanha/)).toBeNull();
   });
+
+  it('com duas referências abre a tela do duelo (Z-129)', () => {
+    renderTray([product(), product({ id: 'p2', name: 'Caneca B', slug: 'caneca-b' })]);
+    const link = screen.getByRole('link', { name: /Abrir o duelo lado a lado/ });
+    expect(link).toHaveAttribute('href', '/duelo');
+  });
+
+  it('com três referências o duelo usa as duas primeiras e diz isso (Z-129)', () => {
+    renderTray([product(), product({ id: 'p2', slug: 'b' }), product({ id: 'p3', slug: 'c' })]);
+    expect(screen.getByRole('link', { name: /Abrir o duelo dos dois primeiros/ })).toHaveAttribute('href', '/duelo');
+  });
+
+  it('sem duelo possível não há entrada para a tela', () => {
+    renderTray([product()]);
+    expect(screen.queryByRole('link', { name: /Abrir o duelo/ })).toBeNull();
+  });
 });

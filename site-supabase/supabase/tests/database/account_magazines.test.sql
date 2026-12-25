@@ -6,7 +6,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(49);
+select plan(52);
 
 -- As cinco RPCs e os dois validadores existem
 select has_function('public', 'list_my_magazines', array['boolean'], 'list_my_magazines existe');
@@ -107,8 +107,12 @@ select ok(public.set_my_magazine_archived((select (result ->> 'id')::uuid from r
 select is(jsonb_array_length(public.list_my_magazines()), 1, 'revista arquivada sai da lista ativa');
 select is(jsonb_array_length(public.list_my_magazines(true)), 2, 'lista com arquivadas traz as duas');
 
--- Revista arquivada nao conta abertura; desarquivada conta
+-- Revista arquivada nao conta abertura; desarquivada conta.
+-- Issue #703: quem grava a abertura e o servidor, entao o bloco desce para o papel
+-- de servidor antes de chamar o RPC (anon/authenticated perderam o EXECUTE).
+set local role service_role;
 select public.increment_magazine_open('f1f1f1f1-1111-4111-8111-111111111111');
+reset role;
 select is((
   select open_count from site_private.customer_magazines
   where selection_token = 'f1f1f1f1-1111-4111-8111-111111111111'
@@ -119,8 +123,10 @@ select is((
 ), null::timestamptz, 'revista arquivada nao grava a data da abertura');
 select ok(public.set_my_magazine_archived((select (result ->> 'id')::uuid from revista_link), false) is true,
   'desarquivar devolve a revista para a lista');
+set local role service_role;
 select public.increment_magazine_open('f1f1f1f1-1111-4111-8111-111111111111');
 select public.increment_magazine_open('f1f1f1f1-1111-4111-8111-111111111111');
+reset role;
 select is((
   select open_count from site_private.customer_magazines
   where selection_token = 'f1f1f1f1-1111-4111-8111-111111111111'
@@ -138,6 +144,20 @@ select ok((
   from jsonb_array_elements(public.list_my_magazines()) as revista
   where (revista ->> 'id')::uuid = (select (result ->> 'id')::uuid from revista_link)
 ), 'list_my_magazines expoe a data da ultima abertura');
+select is((
+  select (open_days ->> to_char(timezone('America/Sao_Paulo', now()), 'YYYY-MM-DD'))::bigint
+  from site_private.customer_magazines
+  where selection_token = 'f1f1f1f1-1111-4111-8111-111111111111'
+), 2::bigint, 'Z-203: aberturas do mesmo dia somam no open_days');
+select is((
+  select open_count::bigint from site_private.customer_magazines
+  where selection_token = 'f1f1f1f1-1111-4111-8111-111111111111'
+), (select coalesce(sum(value::bigint), 0::bigint) from site_private.customer_magazines, jsonb_each_text(open_days)
+    where selection_token = 'f1f1f1f1-1111-4111-8111-111111111111')::bigint, 'Z-203: open_days fecha com o total de aberturas');
+select ok((
+  select jsonb_typeof(open_days) = 'object' from site_private.customer_magazines
+  where selection_token = 'f1f1f1f1-1111-4111-8111-111111111111'
+), 'Z-203: open_days nasce como objeto vazio e so recebe dias com abertura');
 
 -- Duplicar copia snapshot e modelo, sem o link
 create temporary table copia_a as

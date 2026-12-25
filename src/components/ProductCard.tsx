@@ -1,10 +1,12 @@
-import { ArrowUpRight, Check, GitCompareArrows, Layers3, Plus, Sparkles } from 'lucide-react';
-import { memo, type RefCallback } from 'react';
+import { ArrowUpRight, Check, GitCompareArrows, Layers3, Plus, Sparkles, Repeat2 } from 'lucide-react';
+import { memo, useEffect, useState, type RefCallback } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useQuoteCart } from '../context/quoteCart';
 import { productLinkState } from '../lib/catalogReturn';
 import { replaceBrokenProductImage } from '../lib/images';
 import { resolveProductBadge } from '../lib/productBadges';
+import { loadProductContent, type ProductContent } from '../lib/productContent';
+import { usageIndex, type UsageIndex } from '../lib/usageIndex';
 import type { CatalogProduct } from '../types';
 
 export interface ProductCardProps {
@@ -26,7 +28,22 @@ function ProductCardBase({ product, categoryName, priority = false, comparison }
   // N-001: a ficha recebe a lista de origem (busca, filtros, página) para o retorno.
   const linkState = productLinkState(location.pathname, location.search);
   const selected = cart.items.some((item) => item.productId === product.id);
-  const badge = resolveProductBadge(product, categoryName);
+  // Z-124: o card não carrega os JSON de todos os produtos — só o do próprio
+  // SKU, e só quando existir ficha. Sem ficha, a badge de uso simplesmente
+  // não aparece, como qualquer outra prova ausente.
+  const [uso, setUso] = useState<UsageIndex | null>(null);
+  useEffect(() => {
+    let active = true;
+    setUso(null);
+    void loadProductContent(product.sku)
+      .then((conteudo: ProductContent | null) => {
+        if (!active) return;
+        setUso(usageIndex(conteudo));
+      })
+      .catch(() => { if (active) setUso(null); });
+    return () => { active = false; };
+  }, [product.sku]);
+  const badge = resolveProductBadge(product, categoryName, uso);
 
   return (
     <article className="product-card">
@@ -54,6 +71,8 @@ function ProductCardBase({ product, categoryName, priority = false, comparison }
           {badge === 'personalizable' && <span className="badge badge--green"><Sparkles size={13} aria-hidden="true" /> Sua marca aqui</span>}
           {badge === 'new' && <span className="badge badge--new">Novidade</span>}
           {badge === 'kit' && <span className="badge badge--kit"><Layers3 size={13} aria-hidden="true" /> Kit</span>}
+          {/* Z-124/D10: ícone + texto, nunca só cor. Vocabulário da seleção (D09). */}
+          {badge === 'usage' && <span className="badge badge--usage"><Repeat2 size={13} aria-hidden="true" /> {uso?.rotulo}</span>}
         </div>
       )}
       <div className="product-card__body">

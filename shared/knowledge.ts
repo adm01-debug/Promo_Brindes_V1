@@ -93,7 +93,11 @@ export function techniqueForProduct(
   entries: readonly KnowledgeEntry[],
   options: { material?: string | null; aplicacao?: string | null },
 ): KnowledgeEntry | undefined {
-  const tecnicas = entries.filter((entry) => entry.tipo === 'tecnica');
+  // A ordem da lista decide o empate; ordenar pelo id faz o resultado depender
+  // do conteúdo, não da ordem em que as fichas foram lidas do disco.
+  const tecnicas = entries
+    .filter((entry) => entry.tipo === 'tecnica')
+    .sort((a, b) => a.id.localeCompare(b.id));
   const byMaterial = options.material
     ? tecnicas.filter((entry) => (entry.materiaisCompativeis ?? []).some((candidate) => sameTerm(candidate, options.material!)))
     : [];

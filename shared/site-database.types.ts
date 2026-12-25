@@ -12,7 +12,15 @@ export type Database = {
       [_ in never]: never
     }
     Views: {
-      [_ in never]: never
+      v_site_demand_by_sector: {
+        Row: {
+          category: string | null
+          orders: number | null
+          sector: string | null
+          window_days: number | null
+        }
+        Relationships: []
+      }
     }
     Functions: {
       apply_site_notification_provider_event: {
@@ -129,11 +137,15 @@ export type Database = {
       delete_my_brand_kit: { Args: { p_id: string }; Returns: boolean }
       delete_my_briefing_asset: { Args: { p_id: string }; Returns: boolean }
       delete_my_data: { Args: never; Returns: Json }
+      delete_my_kit: { Args: { p_id: string }; Returns: boolean }
       delete_my_magazine: { Args: { p_id: string }; Returns: boolean }
+      delete_my_mockup: { Args: { p_id: string }; Returns: boolean }
+      delete_my_moment: { Args: { p_id: string }; Returns: boolean }
       delete_my_selection: {
         Args: { p_expected_version: number; p_id: string }
         Returns: boolean
       }
+      duplicate_my_kit: { Args: { p_id: string }; Returns: Json }
       duplicate_my_magazine: { Args: { p_id: string }; Returns: Json }
       erase_customer_data: {
         Args: { p_email: string; p_user_id?: string }
@@ -215,10 +227,13 @@ export type Database = {
       increment_magazine_open: { Args: { p_token: string }; Returns: undefined }
       list_my_brand_kits: { Args: never; Returns: Json }
       list_my_briefing_assets: { Args: never; Returns: Json }
+      list_my_kits: { Args: { p_include_archived?: boolean }; Returns: Json }
       list_my_magazines: {
         Args: { p_include_archived?: boolean }
         Returns: Json
       }
+      list_my_mockups: { Args: never; Returns: Json }
+      list_my_moments: { Args: never; Returns: Json }
       list_my_occasion_favorites: { Args: never; Returns: Json }
       list_my_selections: {
         Args: { p_include_archived?: boolean }
@@ -341,6 +356,16 @@ export type Database = {
         Args: { p_cores: Json; p_logo_asset_id?: string; p_nome: string }
         Returns: Json
       }
+      save_my_kit: {
+        Args: {
+          p_box?: string
+          p_identity?: Json
+          p_items: Json
+          p_mensagem?: string
+          p_nome: string
+        }
+        Returns: Json
+      }
       save_my_magazine: {
         Args: {
           p_branding?: Json
@@ -348,6 +373,25 @@ export type Database = {
           p_modelo: string
           p_nome: string
           p_selection_token?: string
+        }
+        Returns: Json
+      }
+      save_my_mockup: {
+        Args: {
+          p_area: Json
+          p_id?: string
+          p_image_asset_id: string
+          p_logo_asset_id?: string
+          p_sku: string
+        }
+        Returns: Json
+      }
+      save_my_moment: {
+        Args: {
+          p_data: string
+          p_origem?: string
+          p_remind_at?: string
+          p_titulo: string
         }
         Returns: Json
       }
@@ -360,6 +404,10 @@ export type Database = {
           p_title: string
         }
         Returns: Json
+      }
+      set_my_kit_archived: {
+        Args: { p_archived: boolean; p_id: string }
+        Returns: boolean
       }
       set_my_magazine_archived: {
         Args: { p_archived: boolean; p_id: string }
@@ -811,6 +859,7 @@ export type Database = {
           modelo: string
           nome: string
           open_count: number
+          open_days: Json
           owner_id: string
           selection_token: string | null
           updated_at: string
@@ -825,6 +874,7 @@ export type Database = {
           modelo: string
           nome: string
           open_count?: number
+          open_days?: Json
           owner_id: string
           selection_token?: string | null
           updated_at?: string
@@ -839,6 +889,7 @@ export type Database = {
           modelo?: string
           nome?: string
           open_count?: number
+          open_days?: Json
           owner_id?: string
           selection_token?: string | null
           updated_at?: string
@@ -1738,6 +1789,8 @@ export type Database = {
         Args: { p_path: string }
         Returns: boolean
       }
+      kit_identity_is_valid: { Args: { p_identity: Json }; Returns: boolean }
+      kit_items_are_valid: { Args: { p_items: Json }; Returns: boolean }
       log_pii_read: {
         Args: {
           p_actor_kind?: string
@@ -1753,7 +1806,9 @@ export type Database = {
         Returns: boolean
       }
       magazine_items_are_valid: { Args: { p_items: Json }; Returns: boolean }
+      mockup_area_is_valid: { Args: { p_area: Json }; Returns: boolean }
       mod11_check_digit: { Args: { p_digits: string }; Returns: string }
+      moment_title_is_valid: { Args: { p_titulo: string }; Returns: boolean }
       next_retry_at: {
         Args: { p_attempts: number; p_jitter?: number; p_now?: string }
         Returns: string

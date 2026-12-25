@@ -38,16 +38,34 @@ const TEST_ONLY = new Set(['SITE_TEST_APP_SHELL']);
 // Criado pelo próprio GitHub em cada execução; não há o que guardar no cofre.
 const ACTIONS_PROVIDED = new Set(['GITHUB_TOKEN']);
 
-const ENV_REFERENCE_PATTERN = /process\.env\.([A-Z][A-Z0-9_]*)/g;
+// ENG-ENV-02: os tres padroes abaixo tinham furo e cada furo deixou passar uma
+// variavel real. (1) `env?.VITE_X` (encadeamento opcional) nao casava com um
+// ponto literal depois de `env` — foi assim que VITE_EXPERIMENTS_ENABLED, lida
+// em src/lib/experiments.ts:12, ficou fora do exemplo. (2) acesso por colchete
+// com literal (`env['X']`) nao casava. (3) o nome passado como string a um
+// helper (`readEnv('VITE_SITE_CONTROLLER_NAME')`, src/lib/controllerIdentity.ts:17)
+// e invisivel a qualquer padrao de acesso, porque dentro do helper a leitura e
+// `env[name]` com variavel: por isso todo literal 'VITE_*' conta como leitura.
+const ENV_REFERENCE_PATTERN = /process\.env\??\.([A-Z][A-Z0-9_]*)/g;
+const ENV_BRACKET_PATTERN = /process\.env\??\[\s*['"]([A-Z][A-Z0-9_]*)['"]\s*\]/g;
 // O front le a mesma coisa por outro caminho: o Vite troca import.meta.env em
 // tempo de build. Sem este padrao, varrer src/ nao acharia nada.
-const VITE_REFERENCE_PATTERN = /import\.meta\.env\.([A-Z][A-Z0-9_]*)/g;
+const VITE_REFERENCE_PATTERN = /import\.meta\.env\??\.([A-Z][A-Z0-9_]*)/g;
+const VITE_BRACKET_PATTERN = /import\.meta\.env\??\[\s*['"]([A-Z][A-Z0-9_]*)['"]\s*\]/g;
+const VITE_LITERAL_PATTERN = /['"](VITE_[A-Z0-9_]+)['"]/g;
 const WORKFLOW_SECRET_PATTERN = /\bsecrets\.([A-Z][A-Z0-9_]*)/g;
 
 export function extractEnvNames(source) {
   const names = new Set();
-  for (const match of source.matchAll(ENV_REFERENCE_PATTERN)) names.add(match[1]);
-  for (const match of source.matchAll(VITE_REFERENCE_PATTERN)) names.add(match[1]);
+  for (const pattern of [
+    ENV_REFERENCE_PATTERN,
+    ENV_BRACKET_PATTERN,
+    VITE_REFERENCE_PATTERN,
+    VITE_BRACKET_PATTERN,
+    VITE_LITERAL_PATTERN,
+  ]) {
+    for (const match of source.matchAll(pattern)) names.add(match[1]);
+  }
   return names;
 }
 
@@ -59,7 +77,9 @@ function listTypeScriptFiles(directory, readDir = readdirSync) {
   for (const entry of readDir(directory, { withFileTypes: true })) {
     const full = path.join(directory, entry.name);
     if (entry.isDirectory()) files.push(...listTypeScriptFiles(full, readDir));
-    else if (entry.name.endsWith('.ts')) files.push(full);
+    // ENG-ENV-02: so `.ts` deixava de fora todo componente `.tsx`, onde mora a
+    // maior parte do front — uma flag lida so la nao seria vista pelo guard.
+    else if (entry.name.endsWith('.ts') || entry.name.endsWith('.tsx')) files.push(full);
   }
   return files;
 }
@@ -137,12 +157,12 @@ export function findUndocumentedEnvVars(
     // e o guard pararia de olhar sem avisar. Pasta ausente nao e erro, porque a
     // lista inclui shared/, que nem todo checkout precisa ter.
     if (found.length === 0 && existsSync(directory)) {
-      throw new Error(`Nenhum arquivo .ts encontrado em ${directory} — nada foi verificado.`);
+      throw new Error(`Nenhum arquivo .ts/.tsx encontrado em ${directory} — nada foi verificado.`);
     }
     files.push(...found);
   }
   if (files.length === 0) {
-    throw new Error(`Nenhum arquivo .ts encontrado em ${scanned.join(', ')} — nada foi verificado.`);
+    throw new Error(`Nenhum arquivo .ts/.tsx encontrado em ${scanned.join(', ')} — nada foi verificado.`);
   }
 
   const referenced = new Set();

@@ -52,6 +52,25 @@ export const quoteBriefingLabels = {
   },
 } as const;
 
+/**
+ * Z-087: faixas da verba para o quiz e a tela de orçamento. Os rótulos são os
+ * mesmos de `quoteBriefingLabels.budgetRange`, então o que a pessoa escolha no
+ * quiz aparece igual no pedido — a tabela por faixa é a ZD-03.
+ */
+export const BUDGET_RANGE_OPTIONS = [
+  { value: 'ate-25', label: 'Até R$ 25', description: 'Lembranças simples, com boa presença.' },
+  { value: '26-50', label: 'R$ 26 a R$ 50', description: 'O meio mais comum para times e eventos.' },
+  { value: '51-100', label: 'R$ 51 a R$ 100', description: 'Peças com acabamento e personalização.' },
+  { value: '101-200', label: 'R$ 101 a R$ 200', description: 'Kits com mais de um item.' },
+  { value: 'acima-200', label: 'Acima de R$ 200', description: 'Presentes de destaque e reconhecimento.' },
+  { value: 'a-definir', label: 'Quero orientação', description: 'O time propõe faixas a partir do objetivo.' },
+] as const satisfies ReadonlyArray<{ value: NonNullable<QuoteBriefingDetails['budgetRange']>; label: string; description: string }>;
+
+export const BUDGET_SCOPE_OPTIONS = [
+  { value: 'por-pessoa', label: 'Por pessoa' },
+  { value: 'total', label: 'Total da ação' },
+] as const satisfies ReadonlyArray<{ value: NonNullable<QuoteBriefingDetails['budgetScope']>; label: string }>;
+
 export interface QuoteBriefingValidationError {
   field: 'budgetRange' | 'budgetScope' | 'eventDate';
   message: string;

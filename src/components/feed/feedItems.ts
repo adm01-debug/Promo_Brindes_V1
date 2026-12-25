@@ -25,6 +25,8 @@ export interface FeedQuestionItem {
   /** Respostas de um toque: gravam o público (Z-058) ou levam a um destino resolvido. */
   options: Array<{ id: string; label: string; audience?: CampaignAudience; href?: string }>;
   skipHref: string;
+  /** Z-102: leva ao quiz; com o público já respondido aqui, ele abre na pergunta 2. */
+  quizHref?: string;
 }
 
 export interface FeedProductItem {

@@ -80,11 +80,33 @@
   height: 100%;
   object-fit: contain;
   background: #fff;
+  /* Z-246: a troca entre foto pura e foto com a marca acontece suave. */
+  transition: opacity 160ms ease;
 }
 
 .feed-product__badge { position: absolute; top: 12px; left: 12px; }
 
 .feed-product__body { flex: 0 0 auto; display: flex; flex-direction: column; gap: 6px; }
+
+/* Z-246: interruptor "com minha marca" — só para quem já tem logo guardado. */
+.feed-product__brand-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  margin-top: 2px;
+  padding: 4px 2px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.78rem;
+  opacity: 0.72;
+  cursor: pointer;
+}
+.feed-product__brand-toggle[aria-pressed="true"] { opacity: 1; color: var(--brand-accent, inherit); }
+.feed-product__brand-toggle:disabled { cursor: progress; opacity: 0.5; }
+.feed-product__brand-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 6px; }
 
 .feed-product__eyebrow,
 .feed-product__title,
@@ -482,6 +504,12 @@
   background: #fff;
   font-size: 0.8rem;
   line-height: 1.2;
+}
+
+.feed-journey-chip__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
 }
 
 .feed-journey-chip__change {

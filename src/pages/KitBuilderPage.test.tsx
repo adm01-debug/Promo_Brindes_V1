@@ -3,11 +3,16 @@ import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('../components/Seo', () => ({ Seo: () => null }));
+// Z-091: o briefing do quiz decide a estrutura inicial; o mock precisa da alça.
+const cartMock = vi.hoisted(() => ({ campaign: undefined as import('../types').CampaignBrief | undefined }));
 vi.mock('../context/quoteCart', () => ({
   useQuoteCart: () => ({
     items: [], addKit: vi.fn(), setDrawerOpen: vi.fn(), setSelectionTitle: vi.fn(), replaceItems: vi.fn(),
+    campaign: cartMock.campaign,
   }),
 }));
+// Z-248: o resumo oferece "Guardar na conta"; sem sessao o botao vira link de login.
+vi.mock('../context/customerAuth', () => ({ useCustomerAuth: () => ({ user: null }) }));
 // N-160: o disparo do início da composição é asserido, então o mock precisa de
 // alça. `draftAgeBand` e o resto vêm do módulo real.
 const trackMock = vi.hoisted(() => vi.fn());
@@ -33,6 +38,7 @@ vi.mock('../lib/hooks', () => ({
 
 import KitBuilderPage from './KitBuilderPage';
 import { clearKitDraft } from '../lib/kitDraft';
+import { removeLocal, setLocal } from '../lib/localStore';
 import { componentesEmConflito, componentesRepetidos } from '../lib/quoteItems';
 import type { KitComponent } from '../lib/kitBuilder';
 import type { CatalogProduct, QuoteItem } from '../types';
@@ -221,6 +227,23 @@ describe('modelo escolhido pela URL (Z-059)', () => {
     expect(screen.getByRole('button', { name: /Trio de experiência/ }).getAttribute('aria-pressed')).toBe('true');
   });
 });
+// Z-091: o momento respondido no quiz abre o kit no modelo que combina.
+describe('estrutura sugerida pelo briefing (Z-091)', () => {
+  afterEach(() => { cleanup(); clearKitDraft(); cartMock.campaign = undefined; });
+
+  it('momento de boas-vindas abre o trio de experiência', () => {
+    clearKitDraft();
+    cartMock.campaign = { source: 'finder', moment: 'onboarding' };
+    render(<MemoryRouter initialEntries={['/kit']}><KitBuilderPage /></MemoryRouter>);
+    expect(screen.getByRole('button', { name: /Trio de experiência/ }).getAttribute('aria-pressed')).toBe('true');
+  });
+
+  it('sem briefing, continua no modelo padrão da tela', () => {
+    clearKitDraft();
+    render(<MemoryRouter initialEntries={['/kit']}><KitBuilderPage /></MemoryRouter>);
+    expect(screen.getByRole('button', { name: /Trio de experiência/ }).getAttribute('aria-pressed')).toBe('true');
+  });
+});
 // Z-181: os eventos do kit estavam tipados em analytics.ts e ninguem os emitia.
 describe('estrutura escolhida no funil (Z-181)', () => {
   const chamadas = () => trackMock.mock.calls.filter(([evento]) => evento === 'kit_template_pick');
@@ -282,5 +305,67 @@ describe('pré-composição vinda de "combina com" (Z-160)', () => {
     render(<MemoryRouter initialEntries={['/kit?itens=MORTO-9']}><KitBuilderPage /></MemoryRouter>);
     await waitFor(() => expect(fetchProductMock).toHaveBeenCalled());
     expect(screen.getByText(/0 componentes/)).toBeInTheDocument();
+  });
+});
+
+describe('nome de quem monta o kit (Z-095)', () => {
+  afterEach(() => {
+    removeLocal('feed:jornada-nome');
+  });
+
+  it('chama pelo primeiro nome quando o aparelho já sabe quem está aqui', async () => {
+    setLocal('feed:jornada-nome', 'Ana Beatriz');
+    renderPage();
+    expect(await screen.findByText(/Sua vez, Ana:/)).toBeInTheDocument();
+    // Z-095: o nome não entra no título da página.
+    expect(screen.getByRole('heading', { level: 1 }).textContent).not.toMatch(/Ana/);
+  });
+
+  it('sem nome guardado, o kit segue sem saudação', () => {
+    renderPage();
+    expect(screen.queryByText(/Sua vez/)).not.toBeInTheDocument();
+  });
+});
+
+/**
+ * Z-174/Z-181 · guardas que vieram da PR #671 (`copilot/feat-z174-recado-link`,
+ * fechada sem merge em 15/12/2026). A auditoria byte a byte da pilha #666–#674
+ * mostrou que todo o comportamento daquela pilha chegou à main por outro
+ * caminho, menos três destes testes: o comportamento está em
+ * `KitBuilderPage.tsx:526,531,534` e ninguém o guardava.
+ */
+describe('caixa e recado do kit (Z-174)', () => {
+  afterEach(() => { cleanup(); trackMock.mockClear(); });
+
+  const comAct = async (acao: () => void) => { await act(async () => { acao(); await new Promise((r) => setTimeout(r, 0)); }); };
+
+  it('escolher a caixa anuncia a escolha no funil', async () => {
+    trackMock.mockClear();
+    renderPage();
+    const select = screen.getByLabelText('Caixa') as HTMLSelectElement;
+    expect(select.value).toBe('auto');
+    const escolhida = select.options[1]!.value;
+    await comAct(() => fireEvent.change(select, { target: { value: escolhida } }));
+    expect(select.value).toBe(escolhida);
+    const evento = trackMock.mock.calls.find(([nome]) => nome === 'kit_box_pick');
+    expect(evento).toBeDefined();
+    expect(evento![1]).toEqual({ quantity: expect.any(Number) });
+  });
+
+  it('o recado conta os 140 caracteres e para no limite', async () => {
+    renderPage();
+    const campo = screen.getByPlaceholderText(/Um recado curto para quem recebe/) as HTMLTextAreaElement;
+    expect(campo.getAttribute('maxlength')).toBe('140');
+    await comAct(() => fireEvent.change(campo, { target: { value: 'Bem-vindo ao time!' } }));
+    expect(document.querySelector('.kit-builder__message')?.textContent).toContain('18/140');
+    expect(campo.value).toBe('Bem-vindo ao time!');
+  });
+
+  it('a embalagem personalizada fica marcada para o pedido', () => {
+    renderPage();
+    const caixa = screen.getByRole('checkbox', { name: /Quero embalagem personalizada/ }) as HTMLInputElement;
+    expect(caixa.checked).toBe(false);
+    fireEvent.click(caixa);
+    expect(caixa.checked).toBe(true);
   });
 });

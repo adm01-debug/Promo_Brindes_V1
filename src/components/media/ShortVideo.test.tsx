@@ -180,4 +180,18 @@ describe('ShortVideo (Z-071)', () => {
     await waitFor(() => expect(video.muted).toBe(false));
     expect(HTMLMediaElement.prototype.play).toHaveBeenCalled();
   });
+
+  // Z-145 (E03): o video foi gravado numa cor; quem tem mais cores precisa saber
+  // que o video nao mostra todas, senao compra achando que a cor e unica.
+  it('diz qual cor aparece no video quando o produto tem outras cores', () => {
+    stubMatchMedia(false);
+    render(<ShortVideo video={VIDEO} productId="prod-4" productName="Caneca" corMostrada="azul" temOutrasCores />);
+    expect(screen.getByText('Cor mostrada: azul; outras cores na ficha.')).toBeTruthy();
+  });
+
+  it('nao fala de cor quando o produto tem uma cor so', () => {
+    stubMatchMedia(false);
+    render(<ShortVideo video={VIDEO} productId="prod-5" productName="Caneca" corMostrada="azul" temOutrasCores={false} />);
+    expect(screen.queryByText(/Cor mostrada/)).toBeNull();
+  });
 });

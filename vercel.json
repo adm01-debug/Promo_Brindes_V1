@@ -27,9 +27,12 @@
     "api/health.ts": { "maxDuration": 10 },
     "api/shared-selections.ts": { "maxDuration": 15 },
     "api/campaign-token.ts": { "maxDuration": 10 },
+    "api/og-card.ts": { "maxDuration": 10 },
+    "api/approval-token.ts": { "maxDuration": 10 },
     "api/not-found.ts": { "maxDuration": 15, "includeFiles": "api/_lib/app-shell.generated.html" },
     "api/present-page.ts": { "maxDuration": 15, "includeFiles": "api/_lib/app-shell.generated.html" },
-    "api/ideas.ts": { "maxDuration": 30, "includeFiles": "content/conhecimento/index.json" }
+    "api/ideas.ts": { "maxDuration": 30, "includeFiles": "content/conhecimento/index.json" },
+    "api/kit-ai.ts": { "maxDuration": 30 }
   },
   "rewrites": [
     { "source": "/sitemap.xml", "destination": "/api/sitemap" },
@@ -44,6 +47,7 @@
     { "source": "/quiz", "destination": "/api/site-page?page=quiz" },
     { "source": "/escolher", "destination": "/api/site-page?page=escolher" },
     { "source": "/campanha/:token", "destination": "/api/site-page?page=campanha" },
+    { "source": "/og/campanha/:token.svg", "destination": "/api/og-card?token=:token" },
     { "source": "/produto/:identifier", "destination": "/api/product-page" },
     { "source": "/orcamento", "destination": "/api/site-page?page=orcamento" },
     { "source": "/orcamento/enviado/:protocol", "destination": "/api/site-page?page=orcamentoEnviado" },
@@ -65,6 +69,11 @@
     { "source": "/minha-conta/orcamentos/:id", "destination": "/api/site-page?page=detalheOrcamento" },
     { "source": "/admin/orcamentos", "destination": "/api/site-page?page=backoffice" },
     { "source": "/admin/contatos", "destination": "/api/site-page?page=contatos" },
+    { "source": "/admin/marcar-area", "destination": "/api/site-page?page=marcarArea" },
+    { "source": "/aprovar/:token/imprimir", "destination": "/api/site-page?page=aprovar&s=:token" },
+    { "source": "/aprovar/:token", "destination": "/api/site-page?page=aprovar&s=:token" },
+    { "source": "/duelo", "destination": "/api/site-page?page=duelo" },
+    { "source": "/feed", "destination": "/api/site-page?page=feed" },
     { "source": "/:path((?!api/|_vercel/|assets/|images/|brand/|fonts/|sitemap\\.xml$|robots\\.txt$|favicon\\.svg$|manifest\\.webmanifest$|icons/).*)", "destination": "/api/not-found" }
   ],
   "headers": [
@@ -82,6 +91,10 @@
     },
     {
       "source": "/admin/contatos",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }]
+    },
+    {
+      "source": "/admin/marcar-area",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }]
     },
     {

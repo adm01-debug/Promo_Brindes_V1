@@ -2,14 +2,14 @@
 import { z } from 'zod';
 import { allowedSiteOrigins } from '../siteOrigin.js';
 import { PRIVACY_NOTICE_VERSION, PREVIOUS_PRIVACY_NOTICE_VERSION } from '../../../shared/privacyNotice.js';
-import { emailIsValid } from '../../../shared/contactRules.js';
+import { emailIsValid, PHONE_MAX_CHARS } from '../../../shared/contactRules.js';
 
 /**
  * E-006/E-007: espelho em Zod das regras de `NormalizedQuotePayload` e
  * `NormalizedContactPayload` (`api/_lib/contracts.ts`). As mensagens em
  * português continuam no `contracts.ts`; aqui só vive a forma do payload.
  */
-const MAX = { name: 100, company: 150, message: 800, phoneChars: 24, quantity: 999_999 } as const;
+const MAX = { name: 100, company: 150, message: 800, phoneChars: PHONE_MAX_CHARS, quantity: 999_999 } as const;
 
 const calendarDate = z.string().trim().regex(/^\d{4}-\d{2}-\d{2}$/).refine((value) => {
   const date = new Date(`${value}T00:00:00.000Z`);

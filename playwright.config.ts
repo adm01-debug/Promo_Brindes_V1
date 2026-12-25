@@ -22,17 +22,23 @@ export default defineConfig({
     // ser exercitado; no desktop a paginacao numerada continua igual.
     // Z-277: `VITE_IDEAS_AI` entra para o e2e da tela "Me dá uma ideia" provar
     // o caminho do formulário até o resultado; sem a flag a rota cai no 404.
-    command: `VITE_SITE_SUPABASE_URL=https://xlzmclcjdncjfdrjxclt.supabase.co VITE_SITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_playwright_test VITE_CUSTOMER_ADJUSTMENTS_ENABLED=true VITE_QUOTE_DECISION_GROUPS_ENABLED=true VITE_PERSISTENT_SHARED_SELECTIONS_ENABLED=true VITE_QUOTE_REQUEST_ENDPOINT=/api/quote-requests VITE_CATALOGO_CONTINUO=on VITE_IDEAS_AI=true VITE_TRENDS_FEED=true npm run build && npm run preview -- --host 127.0.0.1 --port ${port}`,
+    // Z-091: idem para `VITE_QUIZ_V2` — o e2e do quiz percorre as seis telas e
+    // prova que a escala respondida vira filtro de quantidade mínima no catálogo.
+    command: `VITE_SITE_SUPABASE_URL=https://xlzmclcjdncjfdrjxclt.supabase.co VITE_SITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_playwright_test VITE_CUSTOMER_ADJUSTMENTS_ENABLED=true VITE_QUOTE_DECISION_GROUPS_ENABLED=true VITE_PERSISTENT_SHARED_SELECTIONS_ENABLED=true VITE_QUOTE_REQUEST_ENDPOINT=/api/quote-requests VITE_CATALOGO_CONTINUO=on VITE_IDEAS_AI=true VITE_QUIZ_V2=on VITE_TRENDS_FEED=true VITE_SWIPE=on npm run build && npm run preview -- --host 127.0.0.1 --port ${port}`,
     url: baseURL,
     // Em paralelo, use PLAYWRIGHT_PORT=4176 (ou outro valor) para isolar cada
     // execução. Reaproveitar um preview desconhecido mascara o build testado.
     reuseExistingServer: false,
   },
   projects: [
-    { name: 'desktop-chromium', use: { ...devices['Desktop Chrome'] } },
+    // Os specs `.mobile.spec.ts` só fazem sentido no viewport de celular: rodá-los
+    // no desktop media uma tela que ninguém vê e cobrava comportamento mobile de
+    // uma janela larga (duelo, bandeja, gesto), o que mantinha o `npm run check`
+    // vermelho por motivo que não é defeito do site.
+    { name: 'desktop-chromium', testIgnore: /\.mobile\.spec\.ts$/, use: { ...devices['Desktop Chrome'] } },
     { name: 'mobile-chromium', use: { ...devices['Pixel 7'] } },
-    { name: 'desktop-firefox', use: { ...devices['Desktop Firefox'] } },
-    { name: 'desktop-webkit', use: { ...devices['Desktop Safari'] } },
+    { name: 'desktop-firefox', testIgnore: /\.mobile\.spec\.ts$/, use: { ...devices['Desktop Firefox'] } },
+    { name: 'desktop-webkit', testIgnore: /\.mobile\.spec\.ts$/, use: { ...devices['Desktop Safari'] } },
     // N-190: tablet na vertical e celular na horizontal. Cada perfil roda só
     // e2e/viewports.spec.ts (largura e navegação), para não dobrar o tempo de CI.
     { name: 'tablet-chromium', testMatch: /viewports\.spec\.ts$/, use: { ...devices['Galaxy Tab S4'] } },

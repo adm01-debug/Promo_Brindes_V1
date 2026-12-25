@@ -38,10 +38,14 @@ export function ShortVideo({
   video,
   productId,
   productName,
+  corMostrada,
+  temOutrasCores = false,
 }: {
   video: ShortVideoSource;
   productId: string;
   productName: string;
+  corMostrada?: string;
+  temOutrasCores?: boolean;
 }) {
   const elementRef = useRef<HTMLVideoElement>(null);
   const playedRef = useRef(false);
@@ -154,6 +158,10 @@ export function ShortVideo({
         )}
       </div>
       {video.legenda && <figcaption className="short-video__caption">{video.legenda}</figcaption>}
+      {/* E03 (Z-145): o video foi gravado numa cor. Sem isso o visitante acha que a unica cor e a da tela. */}
+      {corMostrada && temOutrasCores && (
+        <p className="short-video__color-note">Cor mostrada: {corMostrada}; outras cores na ficha.</p>
+      )}
     </figure>
   );
 }

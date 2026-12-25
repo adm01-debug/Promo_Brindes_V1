@@ -532,6 +532,66 @@
       "reason": "Z-137 do plano Z: guard da camada de conteúdo por SKU (schema + G10 + T13 + G13 + V06 + Z-141). Roda via alias content:check no npm run check e é importado por scripts/stage-content.mjs; referências literais: package.json:scripts."
     },
     {
+      "id": "legacy-check-kit-ai-catalog",
+      "kind": "legacy",
+      "files": [
+        "scripts/check-kit-ai-catalog.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/check-kit-ai-catalog.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Z-177/Z-179 do plano Z: guard do agente de kit — garante que toda estrutura e toda caixa que a IA pode sugerir existem na tela. Roda via alias kit:check no npm run check; referências literais: package.json:scripts."
+    },
+    {
+      "id": "legacy-check-content-orphans",
+      "kind": "legacy",
+      "files": [
+        "scripts/check-content-orphans.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/check-content-orphans.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Z-284/Q18 do plano Z: relatório de conteúdo órfão — SKU com ficha ou na curadoria que saiu de v_site_products_public e, com --links, link de fonte morto. Roda via alias content:orphans e tem teste em tests/check-content-orphans.node.mjs; referências literais: package.json:scripts."
+    },
+    {
+      "id": "legacy-google-rating",
+      "kind": "legacy",
+      "files": [
+        "scripts/google-rating.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/google-rating.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Z-220 do plano Z: leitor semanal da nota do Google pela Places API que grava content/atendimento.json > google. Roda via alias google:rating em package.json:scripts; teste em tests/google-rating.node.mjs. Sem GOOGLE_PLACES_API_KEY mantem o arquivo e a leitura vencida some em 30 dias."
+    },
+    {
+      "id": "legacy-content-pr-sla",
+      "kind": "legacy",
+      "files": [
+        "scripts/check-content-pr-sla.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/check-content-pr-sla.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Z-284/L07 do plano Z: lista PRs abertas com rotulo conteudo e marca as que passaram do SLA de 2 dias uteis. Roda via alias conteudo:pendencias em package.json:scripts; teste em tests/check-content-pr-sla.node.mjs. Usa gh; sem autenticacao avisa e sai com 0."
+    },
+    {
       "id": "legacy-fe3157cf160e24f3",
       "kind": "legacy",
       "files": [
@@ -650,6 +710,21 @@
         "manual"
       ],
       "reason": "Guarda do .env.example no mesmo padrão de validate-error-catalog.mjs; referências literais: package.json:scripts. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-validate-encoding",
+      "kind": "legacy",
+      "files": [
+        "scripts/validate-encoding.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/validate-encoding.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Guarda de texto quebrado (mojibake) no mesmo padrão de validate-env-example.mjs; referências literais: package.json:scripts. O dispatcher não executa esta operação."
     },
     {
       "id": "legacy-validate-visual-approvals",
@@ -785,6 +860,21 @@
         "manual"
       ],
       "reason": "Renderiza os cards og de public/images/og com Playwright/Chromium fora do build; referências literais: package.json:scripts (assets:social-cards). O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-generate-social-video",
+      "kind": "legacy",
+      "files": [
+        "scripts/generate-social-video.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/generate-social-video.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Z-285 do plano Z: monta o cartao social aprovado como video vertical 1080x1920 de 6 s no Chromium do Playwright (MediaRecorder), fora do build; referencias literais: package.json:scripts (assets:social-video). O dispatcher nao executa esta operacao."
     },
     {
       "id": "legacy-00c7a1f0e5d34b28",

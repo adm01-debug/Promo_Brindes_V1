@@ -11,6 +11,11 @@ vi.mock('./catalog', () => ({
   fetchProduct: vi.fn(),
 }));
 
+const completeSearchIntent = vi.fn<(query: string) => Promise<{ groups: string[][]; inScope: boolean; source: string; rejected: string[] }>>();
+vi.mock('./searchIntentClient', () => ({
+  completeSearchIntent: (query: string) => completeSearchIntent(query),
+}));
+
 const { useCatalogInfinite } = await import('./catalogInfinite');
 const { clearCatalogCache } = await import('./hooks');
 
@@ -52,7 +57,34 @@ function pagina(page: number, items: CatalogProduct[], total: number): CatalogRe
 }
 
 describe('Z-061: useCatalogInfinite', () => {
-  afterEach(() => { fetchCatalog.mockReset(); });
+  afterEach(() => { fetchCatalog.mockReset(); completeSearchIntent.mockReset(); });
+
+  it('Z-291: busca sem resultado pede a intencao uma unica vez e mostra o que ela achou', async () => {
+    fetchCatalog
+      .mockResolvedValueOnce(pagina(1, [], 0))
+      .mockResolvedValueOnce(pagina(1, produtos('n', 1), 1));
+    completeSearchIntent.mockResolvedValue({ groups: [['powerbank'], ['carregador']], inScope: true, source: 'assisted', rejected: [] });
+
+    const { result } = renderHook(() => useCatalogInfinite({ search: 'aquele que carrega o celular' }));
+    await waitFor(() => expect(result.current.products).toHaveLength(1));
+
+    expect(completeSearchIntent).toHaveBeenCalledTimes(1);
+    expect(completeSearchIntent).toHaveBeenCalledWith('aquele que carrega o celular');
+    expect(fetchCatalog.mock.calls[1]?.[0]).toMatchObject({ search: 'powerbank carregador', page: 1 });
+    expect(result.current.total).toBe(1);
+  });
+
+  it('Z-291: intencao do dicionario nao dispara uma segunda consulta', async () => {
+    fetchCatalog.mockResolvedValueOnce(pagina(1, [], 0));
+    completeSearchIntent.mockResolvedValue({ groups: [], inScope: true, source: 'dictionary', rejected: [] });
+
+    const { result } = renderHook(() => useCatalogInfinite({ search: 'aquele que carrega o celular' }));
+    await waitFor(() => expect(completeSearchIntent).toHaveBeenCalledTimes(1));
+    await waitFor(() => expect(result.current.loading).toBe(false));
+
+    expect(fetchCatalog).toHaveBeenCalledTimes(1);
+    expect(result.current.products).toHaveLength(0);
+  });
 
   it('carrega 12 no primeiro recorte e anexa o próximo sem repetir item', async () => {
     fetchCatalog

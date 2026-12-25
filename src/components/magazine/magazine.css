@@ -1,3 +1,5 @@
+@font-face{font-family:"DM Serif Display";src:url("/fonts/dm-serif-display-latin-400-normal.woff2") format("woff2");font-display:swap}
+
 /* Z-189: leitor público da revista. Papel claro de propósito: a revista é uma
    peça de vitrine e o print/PDF sai igual ao que se vê na tela. */
 .magazine-reader {
@@ -591,10 +593,6 @@
   overflow: hidden;
   transform: scale(0.29);
   transform-origin: top left;
-}
-
-.magazine-model-card__sheet .magazine-sheet__item img {
-  max-height: 96px;
 }
 
 .magazine-model-card__label {

@@ -4,6 +4,7 @@ export interface QuoteSelectionSnapshot {
   items: QuoteItem[];
   campaign?: CampaignBrief;
   selectionTitle?: string;
+  selectionIdea?: string;
 }
 
 function sameItem(left: QuoteItem, right: QuoteItem): boolean {
@@ -12,6 +13,7 @@ function sameItem(left: QuoteItem, right: QuoteItem): boolean {
 
 export function sameQuoteSelectionContext(left: QuoteSelectionSnapshot, right: QuoteSelectionSnapshot): boolean {
   return left.selectionTitle === right.selectionTitle
+    && left.selectionIdea === right.selectionIdea
     && JSON.stringify(left.campaign) === JSON.stringify(right.campaign);
 }
 

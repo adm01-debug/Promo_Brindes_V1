@@ -62,6 +62,16 @@ export const publicPageMeta = {
     title: 'Modo escolha',
     description: 'Uma carta por vez: guarde, descarte ou abra a ficha do produto e monte a seleção sem abrir dez abas.',
   },
+  // Z-051: o feed de tela cheia; o par abaixo é o mesmo que FeedPage grava.
+  feed: {
+    title: 'Feed de brindes',
+    description: 'Um brinde por tela: descubra produtos, ideias e tendências e salve o que combina com a sua campanha.',
+  },
+  // Z-128: /duelo compara duas referências já escolhidas; estado efêmero.
+  duelo: {
+    title: 'Duelo de brindes',
+    description: 'Dois brindes lado a lado: qual resolve a sua campanha, com o critério que decidiu e empate quando não há vencedor.',
+  },
   // N-068: o mapa do site lê o par daqui, como as demais rotas públicas fixas.
   mapasite: {
     title: 'Mapa do site',

@@ -6,6 +6,9 @@ import { QuoteDrawer } from './QuoteDrawer';
 import { QuoteCartProvider } from '../context/QuoteCartContext';
 import { useQuoteCart } from '../context/quoteCart';
 
+// Z-250: a gaveta e o feed leem a sessao para saber o nome de quem esta aqui.
+vi.mock('../context/customerAuth', () => ({ useCustomerAuth: () => ({ user: null }) }));
+
 const loadMock = vi.hoisted(() => vi.fn());
 vi.mock('../lib/productContent', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../lib/productContent')>()),

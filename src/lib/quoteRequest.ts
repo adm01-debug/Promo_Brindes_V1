@@ -69,6 +69,8 @@ export function buildEmailHref(payload: QuoteRequestPayload, email = DEFAULT_CON
     '',
     `Nome: ${payload.contact.name}`,
     `Empresa: ${payload.contact.company}`,
+    payload.contact.cnpj ? `CNPJ: ${payload.contact.cnpj}` : '',
+    payload.contact.sector ? `Setor: ${payload.contact.sector}` : '',
     `E-mail: ${payload.contact.email}`,
     `Telefone: ${payload.contact.phone}`,
     payload.contact.city ? `Cidade/UF: ${payload.contact.city}` : '',

@@ -91,6 +91,8 @@ export type CampaignMoment = 'onboarding' | 'evento' | 'relacionamento' | 'recon
 export type CampaignAudience = 'clientes' | 'colaboradores' | 'lideranca' | 'parceiros' | 'publico-evento';
 export type CampaignScale = 'ate-50' | '51-200' | '201-500' | '500-mais';
 export type CampaignMood = 'util' | 'premium' | 'sustentavel' | 'tech' | 'afetivo' | 'divertido';
+/** Z-087: faixa de peças da campanha (distinta da escala, que é quantas pessoas recebem). */
+export type CampaignQuantity = 'ate-50' | '50-200' | '200-1000' | '1000-mais';
 
 /** Contexto sem dados pessoais, reaproveitado entre descoberta, seleção e briefing. */
 export interface CampaignBrief {
@@ -98,6 +100,7 @@ export interface CampaignBrief {
   moment?: CampaignMoment;
   audience?: CampaignAudience;
   scale?: CampaignScale;
+  quantity?: CampaignQuantity;
   mood?: CampaignMood;
   occasion?: {
     id: string;
@@ -137,6 +140,10 @@ export interface QuoteBriefingForm {
 export interface QuoteContact {
   name: string;
   company: string;
+  /** Z-251: CNPJ da empresa, só dígitos; opcional — o formulário não exige. */
+  cnpj?: string;
+  /** Z-251: setor (descrição do CNAE principal), editável; alimenta o briefing. */
+  sector?: string;
   email: string;
   phone: string;
   city: string;

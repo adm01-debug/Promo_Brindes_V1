@@ -869,8 +869,10 @@ test('briefing tech falha fechado quando a taxonomia está indisponível', async
 
   await page.goto('/catalogo?clima=tech');
   // E-185: o texto cru do banco não chega à tela; aparece a mensagem do site.
-  await expect(page.locator('.catalog-message[role="alert"]')).toContainText('Não foi possível carregar o catálogo (503).');
+  // D29: a mensagem do site também não leva o código HTTP — só diz o que fazer.
+  await expect(page.locator('.catalog-message[role="alert"]')).toContainText('Não conseguimos carregar o catálogo agora. Tente de novo em instantes.');
   await expect(page.locator('.catalog-message[role="alert"]')).not.toContainText('Taxonomia temporariamente indisponível');
+  await expect(page.locator('.catalog-message[role="alert"]')).not.toContainText('503');
   expect(productRequests).toHaveLength(0);
 });
 
@@ -1147,6 +1149,9 @@ test('resposta persistida finaliza o briefing antes do vínculo opcional de arqu
   await claimRequested;
   await expect(page.getByRole('heading', { name: /recebemos sua seleção/i })).toBeVisible();
   await expect(page.getByText('Briefing recebido; vínculo dos arquivos pendente')).toBeVisible();
+  // NV-099: o aviso só promete o que a tela entrega — com sessão aberta e os ids
+  // no recibo, a nova tentativa de vínculo existe aqui mesmo.
+  await expect(page.getByRole('button', { name: 'Tentar vincular novamente' })).toBeVisible();
   await expect.poll(() => page.evaluate(() => sessionStorage.getItem('promo-brindes:quote-attempt'))).toBeNull();
   await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('promo-brindes:quote-selection:v1') || '{"items":[]}').items.length)).toBe(0);
   await expect.poll(() => page.evaluate(() => localStorage.getItem('promo-brindes:quote-draft:v1'))).toBeNull();
