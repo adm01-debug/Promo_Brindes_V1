@@ -991,6 +991,22 @@
         "manual"
       ],
       "reason": "D3: cadastro/desativacao de operador do back-office contra o banco isolado do site. Roda via alias db:site:operator (package.json:scripts); testado em tests/site-operator.node.mjs. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "z151-draft-life-guard",
+      "kind": "legacy",
+      "files": [
+        "scripts/content/draft-life-guard.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "tests/draft-life-guard.node.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Z-151 do plano Z: verificador do rascunho de vida do brinde (preco, prazo, adjetivo vazio, promessa, sustentabilidade sem fonte). Teste em tests/draft-life-guard.node.mjs, que o gate npm run test:node descobre sozinho (scripts/run-node-tests.mjs)."
     }
   ],
   "ci": [

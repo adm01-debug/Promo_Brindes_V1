@@ -90,7 +90,10 @@ export function SeeWithMyBrand({ photoUrl, area, sku, productName, techniqueId, 
     const [foto, logo] = await Promise.all([carregarImagem(photoUrl), carregarImagem(logoSrc)]);
     if (!foto || !logo) {
       setEstado('erro');
-      setMensagem('Não conseguimos carregar a foto agora. Tente de novo em instantes.');
+      // Foto que abre na página mas não deixa ler os pixels (servidor sem CORS):
+      // tentar de novo nunca resolve, então a mensagem não manda tentar.
+      const bloqueada = !foto && await fotoAbreSemLeitura(photoUrl);
+      setMensagem(bloqueada ? 'Este produto ainda não tem prévia com marca.' : 'Não conseguimos carregar a foto agora. Tente de novo em instantes.');
       return;
     }
     try {
@@ -239,6 +242,16 @@ function carregarImagem(src: string): Promise<CanvasImageSource | null> {
     imagem.crossOrigin = 'anonymous';
     imagem.onload = () => { void createImageBitmap(imagem).then(resolve).catch(() => resolve(imagem)); };
     imagem.onerror = () => resolve(null);
+    imagem.src = src;
+  });
+}
+
+/** `true` quando a foto existe mas o servidor dela não deixa ler os pixels (sem CORS). */
+function fotoAbreSemLeitura(src: string): Promise<boolean> {
+  return new Promise((resolve) => {
+    const imagem = new Image();
+    imagem.onload = () => resolve(true);
+    imagem.onerror = () => resolve(false);
     imagem.src = src;
   });
 }
