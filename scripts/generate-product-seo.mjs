@@ -15,7 +15,7 @@
 // Sem chave publica do catalogo (`CATALOG_PUBLIC_KEY` ou a mesma do video) o
 // script usa o nome que ja estiver na ficha e nao inventa texto.
 import { readFileSync, readdirSync, writeFileSync, existsSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { basename, join, resolve } from 'node:path';
 import {
   NEGATIVE_RESULT_LABELS,
   TEXT_LIMITS,
@@ -104,6 +104,10 @@ export function verificarSeo(seo, produto) {
   return problemas;
 }
 
+function limparTexto(valor, maximo) {
+  return String(valor ?? '').replace(/[\r\n\t]+/g, ' ').trim().slice(0, maximo);
+}
+
 function catalogoDoSnapshot(skus) {
   if (!existsSync(SNAPSHOT)) return new Map();
   try {
@@ -130,9 +134,18 @@ async function gravarSnapshot(skus) {
   if (!resposta.ok) throw new Error(`catalogo respondeu ${resposta.status}`);
   const linhas = await resposta.json();
   const retrato = {};
-  for (const linha of linhas) retrato[linha.sku] = { name: linha.name, shortDescription: linha.short_description };
-  writeFileSync(SNAPSHOT, `${JSON.stringify(retrato, null, 2)}\n`, 'utf8');
-  console.log(`Retrato do catalogo gravado: ${Object.keys(retrato).length} SKU(s) em ${SNAPSHOT}`);
+  for (const linha of linhas) {
+    // A resposta da rede nunca vira chave de objeto: so entra SKU pedido, com
+    // nome e resumo cortados e sem quebra de linha.
+    if (typeof linha?.sku !== 'string' || !skus.includes(linha.sku)) continue;
+    retrato[linha.sku] = {
+      name: limparTexto(linha.name, 120),
+      shortDescription: limparTexto(linha.short_description, 400),
+    };
+  }
+  const destino = join(ROOT, 'docs', 'conteudo');
+  writeFileSync(join(destino, 'CATALOGO_SEO_SNAPSHOT.json'), `${JSON.stringify(retrato, null, 2)}\n`, 'utf8');
+  console.log(`Retrato do catalogo gravado: ${Object.keys(retrato).length} SKU(s) em ${join(destino, 'CATALOGO_SEO_SNAPSHOT.json')}`);
 }
 
 async function catalogoPublico(skus) {
@@ -196,7 +209,8 @@ async function run() {
     aprovados += 1;
     console.log(`${arquivo}: "${seo.titulo}" / descricao ${seo.descricao.length} caracteres`);
     if (gravar) {
-      writeFileSync(join(PRODUCTS_DIR, arquivo), `${JSON.stringify({ ...conteudo, seo }, null, 2)}\n`, 'utf8');
+      // `arquivo` vem de readdirSync do diretorio de fichas, nunca da rede.
+      writeFileSync(join(PRODUCTS_DIR, basename(arquivo)), `${JSON.stringify({ ...conteudo, seo }, null, 2)}\n`, 'utf8');
     }
   }
   console.log(
