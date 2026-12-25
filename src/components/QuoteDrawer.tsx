@@ -114,6 +114,8 @@ export function QuoteDrawer() {
   // Z-122: a seleção avisa quanto do que foi escolhido vive na rotina. O índice
   // vem do conteúdo do próprio SKU; item sem conteúdo não entra na conta.
   const [usoPorSku, setUsoPorSku] = useState<Record<string, UsageIndex | null>>({});
+  /** Z-159: prazo publicado por produto da sele??o; a gaveta cobre o item mais lento. */
+  const [prazosDaSelecao, setPrazosDaSelecao] = useState<(number | null)[]>([]);
   const skusDaSelecao = cart.items.map((item) => item.sku);
   const assinaturaSkus = [...new Set(skusDaSelecao)].sort().join('|');
   // N-030: quantidade digitada e ainda não confirmada (sem blur/Enter) não pode
@@ -223,6 +225,24 @@ export function QuoteDrawer() {
   }, [drawerOpen, assinaturaSkus]);
 
   const usoDaSelecao = resumirUsoDaSelecao(skusDaSelecao.map((sku) => usoPorSku[sku]));
+  // Z-159: prazo da sele??o vem do cat?logo, n?o do item local. Sem prazo
+  // publicado em nenhum item a camada some ? jamais prometer data inventada.
+  const idsDaSelecao = cart.items.map((item) => item.productId).filter(Boolean);
+  const assinaturaIds = [...new Set(idsDaSelecao)].sort().join('|');
+  useEffect(() => {
+    if (!drawerOpen || !assinaturaIds) { setPrazosDaSelecao([]); return; }
+    const ids = assinaturaIds.split('|');
+    const controller = new AbortController();
+    void fetchProductsByIds(ids, controller.signal, ids.length)
+      .then((produtos) => {
+        if (controller.signal.aborted) return;
+        setPrazosDaSelecao(produtos.map((produto) => produto.leadTimeDays));
+      })
+      .catch(() => { if (!controller.signal.aborted) setPrazosDaSelecao([]); });
+    return () => controller.abort();
+  }, [drawerOpen, assinaturaIds]);
+  const prazoDaSelecao = approvalLeadTime(prazosDaSelecao.map((leadTimeDays) => ({ leadTimeDays })));
+  const prazoFrase = approvalLeadTimeSentence(prazoDaSelecao);
   const itemMaisFraco = usoDaSelecao
     ? cart.items.reduce<typeof cart.items[number] | null>((fraco, item) => {
       const indice = usoPorSku[item.sku];
