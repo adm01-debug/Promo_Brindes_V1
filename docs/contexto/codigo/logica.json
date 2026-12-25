@@ -7402,6 +7402,7 @@
    "usado_por": 9,
    "usado_por_modulos": [
     "components",
+    "components/product",
     "lib",
     "pages"
    ],

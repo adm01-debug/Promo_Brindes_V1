@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 133,
+ "total": 134,
  "orfaos": 0,
  "nomes_duplicados": {},
  "componentes": [
@@ -1015,6 +1015,20 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/product/ProductLife.tsx",
+   "exports": [
+    "ProductLife"
+   ],
+   "export_default": null,
+   "linhas": 51,
+   "dominio": "components/product",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/product/RealLife.tsx",
    "exports": [
     "RealLife"
@@ -1876,7 +1890,7 @@
     "ProductPage"
    ],
    "export_default": "ProductPage",
-   "linhas": 372,
+   "linhas": 339,
    "dominio": "pages",
    "hooks_locais": [
     "useCatalog",

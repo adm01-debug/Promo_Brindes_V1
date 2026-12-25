@@ -987,6 +987,11 @@
   "src/components/product/PriceBands.tsx": [
    "src/lib/pg4/pricing/priceBands.ts"
   ],
+  "src/components/product/ProductLife.tsx": [
+   "shared/productContentTypes.ts",
+   "src/components/product/UsageQuickCheck.tsx",
+   "src/lib/usageIndex.ts"
+  ],
   "src/components/product/RealLife.tsx": [
    "src/lib/realLife.ts"
   ],
@@ -2020,13 +2025,13 @@
    "src/components/product/LeadTime.tsx",
    "src/components/product/PairsWith.tsx",
    "src/components/product/PriceBands.tsx",
+   "src/components/product/ProductLife.tsx",
    "src/components/product/RealLife.tsx",
    "src/components/product/SeeWithMyBrand.tsx",
    "src/components/product/ShareProductSheet.tsx",
    "src/components/product/SizeInHand.tsx",
    "src/components/product/Techniques.tsx",
    "src/components/product/TextureCloseups.tsx",
-   "src/components/product/UsageQuickCheck.tsx",
    "src/components/social/SectorDemand.tsx",
    "src/context/quoteCart.ts",
    "src/lib/analytics.ts",
@@ -2040,7 +2045,6 @@
    "src/lib/productSeo.ts",
    "src/lib/sectorMemory.ts",
    "src/lib/techniques.ts",
-   "src/lib/usageIndex.ts",
    "src/lib/useNearViewport.ts",
    "src/types.ts"
   ],

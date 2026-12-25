@@ -917,13 +917,13 @@
   },
   {
    "modulo": "components/product",
-   "arquivos": 12,
+   "arquivos": 13,
    "testes": 11,
-   "linhas": 1037,
+   "linhas": 1088,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 12,
+   "componentes": 13,
    "hooks_locais": [
     "useBrandKit",
     "useCustomerAuth",
@@ -977,7 +977,8 @@
     "context",
     "lib",
     "lib/mockup",
-    "lib/pg4"
+    "lib/pg4",
+    "shared"
    ],
    "pacotes_externos": [
     "lucide-react",
@@ -1581,7 +1582,7 @@
    "modulo": "pages",
    "arquivos": 36,
    "testes": 38,
-   "linhas": 10148,
+   "linhas": 10115,
    "itens_menu": [
     "Catálogos",
     "Como funciona",
@@ -1858,6 +1859,7 @@
     "components/feed",
     "components/ideas",
     "components/kit",
+    "components/product",
     "components/quiz",
     "lib",
     "pages"

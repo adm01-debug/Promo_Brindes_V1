@@ -6,7 +6,7 @@
    "src/pages (37)"
   ],
   "componentes": [
-   "src/components (92)",
+   "src/components (93)",
    "src/pages (37)",
    "src/context (3)"
   ],
@@ -47,17 +47,17 @@
  },
  "barrels_index": 0,
  "extensao_componentes": [
-  ".tsx (133)"
+  ".tsx (134)"
  ],
  "alias_imports": {},
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(z): camada vida do brinde vira componente proprio (Z-152) (#791)",
    "docs(aprovacoes): registra a aprovação visual das miniaturas em pontos de \"Meus mockups\" (#796)",
    "fix(produto): prévia com marca não manda tentar de novo quando a foto bloqueia leitura (#795)",
    "feat(conta): miniaturas de \"Meus mockups\" se formam em pontos (#794)",
-   "chore(z): corrige 54 linhas danificadas do plano Z (#787)",
-   "docs(auditoria): atualiza a auditoria técnica com nota nas 20 dimensões (6,4) (#789)"
+   "chore(z): corrige 54 linhas danificadas do plano Z (#787)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

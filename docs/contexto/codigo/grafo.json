@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 504,
- "arestas": 1524,
+ "nos": 505,
+ "arestas": 1526,
  "hubs": [
   {
    "arquivo": "src/types.ts",
@@ -243,11 +243,11 @@
   {
    "modulo": "shared",
    "depende_de": 0,
-   "importado_por": 9
+   "importado_por": 10
   },
   {
    "modulo": "components/product",
-   "depende_de": 6,
+   "depende_de": 7,
    "importado_por": 2
   },
   {

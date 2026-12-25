@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2b47a174ce63c503fb622736c52abd1b9d0cb364",
+  "commit": "88202720a80133307acad314e8ba9ae6b48afff4",
   "branch": "main",
-  "data_commit": "2026-12-25T17:43:09Z",
+  "data_commit": "2026-12-25T18:53:11Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "8820272",
+    "data": "2026-12-25",
+    "assunto": "feat(z): camada vida do brinde vira componente proprio (Z-152) (#791)"
+   },
    {
     "sha": "2b47a17",
     "data": "2026-12-25",
@@ -126,18 +131,13 @@
     "sha": "32412a9",
     "data": "2026-12-18",
     "assunto": "docs(atendimento): roteiro do vendedor para briefing com contexto (Z-223) (#756)"
-   },
-   {
-    "sha": "85dd4c5",
-    "data": "2026-12-18",
-    "assunto": "feat(conta): o kit guardado mostra a foto dos itens (Z-248) (#754)"
    }
   ],
-  "arquivos_mudados_7d": 108,
+  "arquivos_mudados_7d": 109,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 196
+    "mudancas": 197
    },
    {
     "pasta": "src/components/feed",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "scripts/check-performance-budget.mjs",
-    "mudancas": 58
+    "mudancas": 59
    },
    {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 50
+    "mudancas": 51
    },
    {
     "pasta": "src/styles.css",
@@ -193,25 +193,25 @@
    },
    {
     "pasta": "src/components/product",
-    "mudancas": 29
+    "mudancas": 30
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 196
+    "mudancas": 197
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
-    "mudancas": 60
+    "mudancas": 61
+   },
+   {
+    "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
+    "mudancas": 51
    },
    {
     "arquivo": "src/styles.css",
     "mudancas": 51
-   },
-   {
-    "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 50
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
@@ -238,11 +238,11 @@
     "mudancas": 31
    },
    {
-    "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
-    "mudancas": 28
+    "arquivo": "src/pages/ProductPage.tsx",
+    "mudancas": 29
    },
    {
-    "arquivo": "src/pages/ProductPage.tsx",
+    "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
     "mudancas": 28
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 314
+    "commits": 315
    },
    {
     "autor": "Claude",
@@ -318,15 +318,15 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1844,
-  "arquivos_codigo": 1030,
-  "linhas_codigo": 141870,
+  "arquivos_total": 1845,
+  "arquivos_codigo": 1031,
+  "linhas_codigo": 141883,
   "rotas": 64,
   "rotas_http_backend": 27,
   "vistas_por_id": 0,
   "itens_menu": 15,
   "modulos": 27,
-  "componentes": 133,
+  "componentes": 134,
   "hooks": 20,
   "edge_functions": 0,
   "tabelas": 34,
@@ -716,7 +716,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "arquivos": 1,
-   "linhas": 948
+   "linhas": 943
   },
   "scripts/ci": {
    "arquivos": 1,
@@ -1063,8 +1063,8 @@
    "linhas": 270
   },
   "src/components": {
-   "arquivos": 177,
-   "linhas": 18759
+   "arquivos": 178,
+   "linhas": 18810
   },
   "src/context": {
    "arquivos": 13,
@@ -1080,7 +1080,7 @@
   },
   "src/pages": {
    "arquivos": 75,
-   "linhas": 14825
+   "linhas": 14792
   },
   "src/repZ287.test.tsx": {
    "arquivos": 1,
@@ -1358,7 +1358,7 @@
   },
   {
    "arquivo": "scripts/check-performance-budget.mjs",
-   "linhas": 948
+   "linhas": 943
   },
   {
    "arquivo": "scripts/maintenance/run.mjs",
