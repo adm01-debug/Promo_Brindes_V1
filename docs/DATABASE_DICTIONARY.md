@@ -479,7 +479,7 @@ Link de seleção compartilhada, opaco e revogável. Expira sozinho em até 30 d
 
 ### `site_private.site_rate_limits`
 
-Contadores de uso por chave e janela deslizante. Chave = feature:user_id ou feature:global. Sem dados pessoais. Portada de check_edge_rate_limit do Promo Gifts V4.
+Contadores de uso por chave e janela deslizante. Chave = acao:user_id, acao:global ou acao:<sha256(sal:ip)> nas rotas publicas /api/ideas e /api/cnpj. A chave por IP e pseudonimo de visitante: a linha e apagada 30 dias apos o ultimo uso por site_private.finalize_expired_site_data (cron diario /api/retention). Portada de check_edge_rate_limit do Promo Gifts V4.
 
 | Coluna | Tipo | Comentário |
 |---|---|---|
