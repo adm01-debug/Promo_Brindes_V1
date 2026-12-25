@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-25 06:27 UTC · HEAD em `54d0b0fd4` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-25 12:25 UTC · HEAD em `8b33039e2` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -117,7 +117,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-071` | Envio falha com erro cru em Safari antigo | `src/lib/browserCompat.test.ts:4`<br>`src/lib/browserCompat.ts:3` |
 | `E-072` | Falha de ação no back-office apaga o pedido inteiro | `src/pages/BackofficePage.test.tsx:129`<br>`src/pages/BackofficePage.tsx:411` |
 | `E-073` | Rascunho de proposta é zerado a cada recarga do detalhe | `src/pages/BackofficePage.test.tsx:86`<br>`src/pages/BackofficePage.tsx:424` |
-| `E-074` | "Link copiado" permanece depois de a seleção mudar | `src/components/QuoteDrawer.tsx:148` |
+| `E-074` | "Link copiado" permanece depois de a seleção mudar | `src/components/QuoteDrawer.tsx:152` |
 | `E-075` | Área do cliente mostra "Carregando…" e erro ao mesmo tempo | `src/pages/CustomerAccountPage.test.tsx:55`<br>`src/pages/CustomerAccountPage.test.tsx:66`<br>`src/pages/CustomerAccountPage.tsx:242` |
 | `E-076` | Histórico refaz uma RPC de escrita a cada filtro e a cada mudança de sessão | `src/pages/CustomerAccountPage.test.tsx:41`<br>`src/pages/CustomerAccountPage.tsx:52` |
 | `E-077` | Validade da proposta usa o fuso do dispositivo | `src/lib/customerAccount.test.ts:63`<br>`src/lib/customerAccount.ts:56` |
@@ -129,7 +129,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-083` | Confirmação de exclusão de conta é sensível a maiúsculas | `src/lib/customerAccount.delete.test.ts:8`<br>`src/lib/customerAccount.ts:316` |
 | `E-084` | Back-office aceita página além do total | `src/pages/BackofficePage.test.tsx:149`<br>`src/pages/BackofficePage.test.tsx:156`<br>`src/pages/BackofficePage.tsx:693` |
 | `E-085` | Gravação do rascunho a cada tecla e a cada aviso | `src/pages/QuotePage.context.test.tsx:417`<br>`src/pages/QuotePage.tsx:57`<br>`src/pages/QuotePage.tsx:419` |
-| `E-086` | Rascunhos de quantidade não são limpos ao remover item | `src/components/QuoteDrawer.tsx:139`<br>`src/pages/QuotePage.tsx:167` |
+| `E-086` | Rascunhos de quantidade não são limpos ao remover item | `src/components/QuoteDrawer.tsx:143`<br>`src/pages/QuotePage.tsx:167` |
 | `E-087` | Proposta assinada abre em nova aba em vez de sair da aplicação | `src/pages/CustomerQuotePage.tsx:244` |
 | `E-088` | Nova tentativa da seleção compartilhada recarrega a página inteira | `src/pages/SharedSelectionPage.tsx:60` |
 | `E-089` | Monte seu kit mostra 12 resultados sem "carregar mais" | `e2e/smoke.spec.ts:2231`<br>`src/pages/KitBuilderPage.e089.test.tsx:16`<br>`src/pages/KitBuilderPage.e089.test.tsx:36` |
@@ -248,7 +248,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-012` | [médio · S] · Mensagem contextual quando o link de acesso expirou | `src/pages/CustomerLoginPage.test.tsx:6`<br>`src/pages/CustomerLoginPage.test.tsx:8`<br>`src/pages/CustomerLoginPage.tsx:45` |
 | `N-013` | [médio · S] · Saída explícita para o catálogo na seleção compartilhada | `src/pages/SharedSelectionPage.tsx:221` |
 | `N-014` | [médio · M] · Rota própria para a confirmação do orçamento | `api/site-page.ts:100`<br>`scripts/check-performance-budget.mjs:652`<br>`src/App.tsx:230` |
-| `N-015` | [médio · S] · Retorno do briefing para a seleção sem perder itens | `e2e/journey.spec.ts:129`<br>`e2e/journey.spec.ts:132`<br>`src/components/QuoteDrawer.tsx:603` |
+| `N-015` | [médio · S] · Retorno do briefing para a seleção sem perder itens | `e2e/journey.spec.ts:129`<br>`e2e/journey.spec.ts:132`<br>`src/components/QuoteDrawer.tsx:635` |
 | `N-016` | [médio · S] · Política explícita de empilhar ou substituir no histórico | `src/lib/useCatalogPageState.test.tsx:195`<br>`src/lib/useCatalogPageState.test.tsx:197`<br>`src/lib/useCatalogPageState.ts:61` |
 | `N-017` | [médio · S] · Histórico navegável no back-office | `e2e/backoffice.spec.ts:62`<br>`src/pages/BackofficePage.history.test.tsx:61`<br>`src/pages/BackofficePage.tsx:680` |
 | `N-018` | [baixo · S] · Trilha completa na ficha de produto | `src/components/Breadcrumbs.test.tsx:49`<br>`src/pages/ProductPage.tsx:207` |
@@ -262,10 +262,10 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-026` | [baixo · S] · Ordem de tabulação do retorno | `src/components/BackLink.tsx:17` |
 | `N-027` | [baixo · S] · Evento de uso do retorno | `src/components/BackLink.tsx:20`<br>`src/components/BackLink.tsx:28`<br>`src/components/ReturnActions.tsx:33` |
 | `N-028` | [baixo · S] · Documentar a política de retorno | `docs/agentes/regras-dominio.md:69`<br>`src/components/Layout.tsx:153` |
-| `N-029` | [alto · M] · Ligar as sobreposições ao histórico | `src/components/Layout.tsx:216`<br>`src/components/ProductGallery.tsx:44`<br>`src/components/QuoteDrawer.tsx:191` |
-| `N-030` | [alto · S] · Comitar o que foi digitado antes de qualquer fechamento | `src/components/QuoteDrawer.test.tsx:208`<br>`src/components/QuoteDrawer.tsx:117` |
+| `N-029` | [alto · M] · Ligar as sobreposições ao histórico | `src/components/Layout.tsx:216`<br>`src/components/ProductGallery.tsx:44`<br>`src/components/QuoteDrawer.tsx:195` |
+| `N-030` | [alto · S] · Comitar o que foi digitado antes de qualquer fechamento | `src/components/QuoteDrawer.test.tsx:208`<br>`src/components/QuoteDrawer.tsx:121` |
 | `N-031` | [alto · S] · Não abrir o painel a cada produto adicionado | `e2e/feed-to-briefing.mobile.spec.ts:60`<br>`src/components/Layout.addNotice.test.tsx:32`<br>`src/components/Layout.tsx:447` |
-| `N-032` | [alto · L] · Um componente único de sobreposição | `src/components/Layout.tsx:250`<br>`src/components/QuoteDrawer.tsx:194`<br>`src/components/SavedSelections.tsx:61` |
+| `N-032` | [alto · L] · Um componente único de sobreposição | `src/components/Layout.tsx:250`<br>`src/components/QuoteDrawer.tsx:198`<br>`src/components/SavedSelections.tsx:61` |
 | `N-033` | [médio · S] · Travamento de rolagem com contagem de camadas | `src/lib/scrollLock.test.ts:4`<br>`src/lib/scrollLock.ts:2` |
 | `N-034` | [médio · M] · Impedir duas sobreposições modais ao mesmo tempo | `src/components/Layout.scrollLock.test.tsx:16`<br>`src/components/Layout.tsx:110` |
 | `N-035` | [médio · S] · Fundo escurecido e fechar ao toque fora no menu de celular | `src/components/Layout.mobileNav.test.tsx:16`<br>`src/components/Layout.tsx:220`<br>`src/components/Layout.tsx:331` |
@@ -274,7 +274,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-038` | [médio · S] · Escala de camadas em variáveis | `src/styles/README.md:6` |
 | `N-039` | [médio · S] · Avisos com pausa e duração mínima | `src/components/Layout.tsx:203`<br>`src/context/QuoteCartContext.tsx:19`<br>`src/context/QuoteCartContext.tsx:54` |
 | `N-040` | [médio · S] · Retorno de foco com verificação de existência | `src/lib/overlayDismiss.test.ts:75`<br>`src/lib/overlayDismiss.ts:49` |
-| `N-041` | [médio · S] · Tirar a confirmação de limpar do ciclo do painel | `src/components/QuoteDrawer.tsx:74` |
+| `N-041` | [médio · S] · Tirar a confirmação de limpar do ciclo do painel | `src/components/QuoteDrawer.tsx:76` |
 | `N-042` | [baixo · S] · Fechar o fundo no clique completo, não no pressionar | `e2e/smoke.spec.ts:1465`<br>`src/lib/overlayDismiss.test.ts:4`<br>`src/lib/overlayDismiss.ts:2` |
 | `N-043` | [médio · M] · Marcar o fundo como inerte enquanto há sobreposição | `e2e/smoke.spec.ts:1509`<br>`e2e/smoke.spec.ts:1516`<br>`e2e/smoke.spec.ts:1527` |
 | `N-044` | [baixo · S] · Dois diálogos de seleções salvas compartilham a mesma referência | `src/components/SavedSelections.tsx:39`<br>`src/components/SavedSelections.tsx:58`<br>`src/components/SavedSelections.tsx:63` |
@@ -494,7 +494,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-092` | Capa social do resultado da campanha | `api/_lib/campaignShareSecret.ts:2`<br>`api/campaign-token.ts:12`<br>`api/site-page.ts:49` |
 | `Z-093` | Página pública do resultado (`/campanha/:token`) | `api/_lib/campaignShareSecret.ts:2`<br>`api/campaign-token.ts:8`<br>`api/site-page.ts:188` |
 | `Z-094` | Compartilhar no WhatsApp e no time | `e2e/quiz.mobile.spec.ts:77`<br>`e2e/quiz.mobile.spec.ts:89`<br>`e2e/swipe.mobile.spec.ts:5` |
-| `Z-095` | Nome da pessoa em pontos escolhidos | `src/components/QuoteDrawer.tsx:40`<br>`src/pages/KitBuilderPage.test.tsx:311`<br>`src/pages/KitBuilderPage.test.tsx:320` |
+| `Z-095` | Nome da pessoa em pontos escolhidos | `src/components/QuoteDrawer.tsx:42`<br>`src/pages/KitBuilderPage.test.tsx:311`<br>`src/pages/KitBuilderPage.test.tsx:320` |
 | `Z-097` | Eventos do quiz | `src/pages/QuizPage.tsx:145` |
 | `Z-098` | Link de retorno pelo WhatsApp ("continuar em outro aparelho") | `scripts/check-performance-budget.mjs:130`<br>`scripts/check-performance-budget.mjs:151`<br>`scripts/check-performance-budget.mjs:343` |
 | `Z-099` | e2e do quiz | `e2e/quiz.mobile.spec.ts:70`<br>`scripts/check-performance-budget.mjs:187`<br>`scripts/check-performance-budget.mjs:236` |
@@ -513,7 +513,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-119` | Acessibilidade e movimento reduzido no swipe | `e2e/swipe-a11y.mobile.spec.ts:5`<br>`src/components/swipe/SwipeCard.tsx:19`<br>`src/pages/SwipePage.tsx:288` |
 | `Z-120` | e2e do swipe | `e2e/swipe.mobile.spec.ts:4` |
 | `Z-121` | Índice de uso: regra com fonte | `scripts/check-performance-budget.mjs:104`<br>`scripts/generate-social-video.mjs:167`<br>`scripts/generate-social-video.mjs:174` |
-| `Z-122` | Índice de uso na seleção | `scripts/check-performance-budget.mjs:104`<br>`src/components/QuoteDrawer.tsx:112`<br>`src/components/QuoteDrawer.uso.test.tsx:45` |
+| `Z-122` | Índice de uso na seleção | `scripts/check-performance-budget.mjs:104`<br>`src/components/QuoteDrawer.tsx:114`<br>`src/components/QuoteDrawer.uso.test.tsx:45` |
 | `Z-123` | Índice de uso na página de produto | `scripts/check-performance-budget.mjs:104`<br>`src/pages/ProductPage.tsx:140`<br>`src/pages/ProductPage.tsx:154` |
 | `Z-124` | Índice de uso no card e na carta | `src/components/ProductCard.tsx:31`<br>`src/components/ProductCard.tsx:74`<br>`src/lib/productBadges.test.ts:24` |
 | `Z-125` | Pergunta rápida "onde ele vai viver?" (opcional, 20 s) | `src/components/product/UsageQuickCheck.tsx:10`<br>`src/lib/usageQuickCheck.ts:2` |
@@ -535,7 +535,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-154` | Calculadora por quantidade | `scripts/check-performance-budget.mjs:225`<br>`scripts/check-performance-budget.mjs:320`<br>`src/components/product/PriceBands.test.tsx:10` |
 | `Z-155` | Verba no quiz vira número | `scripts/check-performance-budget.mjs:313`<br>`src/lib/budgetFit.test.ts:4`<br>`src/lib/budgetFit.test.ts:38` |
 | `Z-158` | Prazo de produção: view criada pelo agente (ZD-09 autorizada) e regra | `src/lib/techniques.ts:11` |
-| `Z-159` | Prazo honesto na página, na seleção e na aprovação | `scripts/check-performance-budget.mjs:274`<br>`src/components/product/LeadTime.test.tsx:5`<br>`src/components/product/LeadTime.tsx:1` |
+| `Z-159` | Prazo honesto na página, na seleção e na aprovação | `scripts/check-performance-budget.mjs:274`<br>`src/components/QuoteDrawer.tsx:117`<br>`src/components/QuoteDrawer.tsx:228` |
 | `Z-160` | Camada "combina com" | `scripts/check-performance-budget.mjs:148`<br>`scripts/validate-product-content.mjs:224`<br>`src/components/product/PairsWith.tsx:1` |
 | `Z-161` | Camada "na vida real" (D15) | `scripts/check-performance-budget.mjs:216`<br>`scripts/check-performance-budget.mjs:221`<br>`scripts/validate-product-content.mjs:179` |
 | `Z-162` | Área do logo marcada nos 40 (preparação do mockup) | `scripts/check-performance-budget.mjs:279`<br>`scripts/validate-product-content.mjs:246`<br>`shared/productContentTypes.ts:37` |
@@ -551,7 +551,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-178` | Identidade do kit (nome, cor, ícone) | `api/_lib/kitPrompt.ts:2`<br>`api/kit-ai.ts:2`<br>`api/kit-ai.ts:13` |
 | `Z-179` | Tela "monte seu kit em uma frase" | `scripts/check-performance-budget.mjs:195`<br>`scripts/check-performance-budget.mjs:270`<br>`src/components/kit/KitPrompt.test.tsx:2` |
 | `Z-180` | Kit no feed e no quiz | `src/components/feed/useFeedSource.test.tsx:138`<br>`src/components/feed/useFeedSource.test.tsx:140`<br>`src/components/feed/useFeedSource.test.tsx:152` |
-| `Z-181` | Eventos do kit | `src/components/QuoteDrawer.tsx:291`<br>`src/components/kit/BoxOpening.tsx:11`<br>`src/components/kit/KitPrompt.test.tsx:50` |
+| `Z-181` | Eventos do kit | `src/components/QuoteDrawer.tsx:315`<br>`src/components/kit/BoxOpening.tsx:11`<br>`src/components/kit/KitPrompt.test.tsx:50` |
 | `Z-182` | e2e do kit | `e2e/kit.mobile.spec.ts:4`<br>`e2e/kit.mobile.spec.ts:46`<br>`e2e/kit.mobile.spec.ts:65` |
 | `Z-183` | Verificador cobre o kit | `tests/validate-persuasion-limits.node.mjs:188` |
 | `Z-187` | Porte dos modelos de revista | `scripts/check-performance-budget.mjs:44`<br>`scripts/check-performance-budget.mjs:52`<br>`site-supabase/supabase/migrations/20261214070000_add_account_magazine_rpcs.sql:168` |
