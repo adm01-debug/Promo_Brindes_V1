@@ -225,12 +225,10 @@ export function QuoteDrawer() {
   }, [drawerOpen, assinaturaSkus]);
 
   const usoDaSelecao = resumirUsoDaSelecao(skusDaSelecao.map((sku) => usoPorSku[sku]));
-  // Z-159: o `QuoteItem` já carrega o prazo publicado quando hidratado; buscar
-  // o catálogo por UUID fica de reserva, para o item que não trouxe o prazo.
-  const idsSemPrazo = cart.items
-    .filter((item) => item.leadTimeDays == null && item.productId)
-    .map((item) => item.productId);
-  const assinaturaIds = [...new Set(idsSemPrazo)].sort().join('|');
+  // Z-159: o `QuoteItem` não guarda o prazo publicado; a gaveta hidrata do
+  // catálogo. Sem prazo em nenhum item a camada some — nunca inventar data.
+  const idsDaSelecao = cart.items.map((item) => item.productId).filter(Boolean);
+  const assinaturaIds = [...new Set(idsDaSelecao)].sort().join('|');
   useEffect(() => {
     if (!drawerOpen || !assinaturaIds) { setPrazosDaSelecao({}); return; }
     const controller = new AbortController();
@@ -244,7 +242,7 @@ export function QuoteDrawer() {
     return () => controller.abort();
   }, [drawerOpen, assinaturaIds]);
   const prazoDaSelecao = approvalLeadTime(
-    cart.items.map((item) => ({ leadTimeDays: item.leadTimeDays ?? prazosDaSelecao[item.productId] ?? null })),
+    cart.items.map((item) => ({ leadTimeDays: prazosDaSelecao[item.productId] ?? null })),
   );
   const prazoFrase = approvalLeadTimeSentence(prazoDaSelecao);
   const itemMaisFraco = usoDaSelecao
