@@ -1,6 +1,9 @@
 import type { ApiRequest, ApiResponse } from './_lib/apiTypes.js';
 import { errorClass, logServerError } from './_lib/observability.js';
 import { allowedSiteOrigins } from './_lib/siteOrigin.js';
+import { ApiError, sendApiError } from './_lib/apiError.js';
+import { campaignTokenRequestSchema } from './_lib/schemas/campaignToken.js';
+import { fieldsFromZodError } from './_lib/schemas/zodFields.js';
 import { campaignShareSecret } from './_lib/campaignShareSecret.js';
 import { signCampaignToken } from '../shared/campaignToken.js';
 
@@ -55,13 +58,31 @@ export default async function handler(request: ApiRequest, response: ApiResponse
       });
       return;
     }
-    const token = await signCampaignToken(JSON.parse(serialized), campaignShareSecret());
+    // E-009: o corpo passa por schema antes da assinatura. Antes, o `JSON.parse`
+    // cru ia direto para `signCampaignToken` e `sanitizePayload` descartava em
+    // silêncio todo campo com tipo errado — o cliente recebia 201 com um link
+    // sem os dados que mandou.
+    const rawBody = JSON.parse(serialized) as unknown;
+    const parsed = campaignTokenRequestSchema.safeParse(rawBody);
+    if (!parsed.success) {
+      throw new ApiError('A campanha precisa de um nome.', 422, 'validation_failed', fieldsFromZodError(parsed.error, rawBody, 'n'));
+    }
+    const token = await signCampaignToken(parsed.data, campaignShareSecret());
     if (!token) {
-      response.status(400).json({ error: 'invalid_campaign', message: 'A campanha precisa de um nome.' });
-      return;
+      // Nome recusado pelo sanitizador (termo proibido, só emoji, só URL).
+      throw new ApiError('A campanha precisa de um nome.', 422, 'validation_failed', [
+        { field: 'n', code: 'invalid_value', message: 'A campanha precisa de um nome.' },
+      ]);
     }
     response.status(201).json({ token, path: `/campanha/${token}` });
   } catch (error) {
+    // E-004: o erro de contrato chega ao cliente como ele é, com `fields[]`; só
+    // falha inesperada vira a mensagem genérica. Antes, o 422 do schema perdia
+    // `fields[]` e a mensagem aqui.
+    if (error instanceof ApiError) {
+      sendApiError(response, error, 'v2');
+      return;
+    }
     const status = (error as { status?: number }).status ?? 400;
     if (status >= 500) logServerError('campaign_token_failed', { errorClass: errorClass(error) });
     response.status(status).json({

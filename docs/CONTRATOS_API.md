@@ -55,6 +55,44 @@ origem, idempotência e consentimento mantêm status e mensagem.
 
 Matriz de contrato da v2: `tests/api/contracts/validation-matrix.contract.test.ts`.
 
+### O mesmo envelope em todos os endpoints com corpo
+
+Desde 25/12/2026 a forma `{ error, message, fields[] }` vale para **todo** endpoint que lê corpo,
+não só o fluxo de lead. O tradutor único de erro do Zod para `fields[]` é
+`fieldsFromZodError` (`api/_lib/schemas/zodFields.ts`) — é ele que decide o `code` de cada campo, e
+não o texto da mensagem do Zod (que vem em inglês do próprio Zod quando o endpoint não tem mensagem
+própria). Regra do `code`, nesta ordem: chave ausente → `required`; valor vazio (`null`, string só de
+espaço, lista vazia) → `empty`; depois o código do issue (`invalid_type`, `invalid_format`,
+`too_small` de número → `below_minimum`, demais limites → `out_of_range`, resto → `invalid_value`).
+
+Dois endpoints mantêm o `error` de domínio em vez de `validation_failed`, porque
+`src/lib/visitorErrors.ts` mapeia esses códigos para frases específicas na tela:
+
+| Endpoint | `error` no 422 | `fields[]` |
+| --- | --- | --- |
+| `POST /api/briefing-assets` | `invalid_briefing_asset` | sim |
+| `POST /api/customer-proposals` | `invalid_proposal` | sim (mais o `field` legado no topo) |
+| Demais endpoints com schema | `validation_failed` | sim |
+
+`api/shared-selections.ts` ainda valida por `typeof` e responde `invalid_shared_selection` /
+`invalid_shared_selection_action` **sem** `fields[]` — é o único endpoint com corpo fora do envelope, e
+`tests/api/contracts/schema-coverage.contract.test.ts` o declara em `VALIDACAO_MANUAL` para que nenhum
+endpoint novo entre sem schema sem quebrar o teste.
+
+Contratos por endpoint:
+`tests/api/contracts/zod-fields.contract.test.ts` (o tradutor de `code`),
+`tests/api/contracts/signed-tokens.contract.test.ts` (campaign-token, approval-token),
+`tests/api/contracts/ai-endpoints.contract.test.ts` (cnpj, ideas, kit-ai, search-intent),
+`tests/api/contracts/webhook-version.contract.test.ts` (compatibilidade retroativa dos webhooks),
+`tests/api/contracts/schema-coverage.contract.test.ts` (nenhum endpoint sem validação).
+
+Dois contratos de propósito, provados nos testes acima e que **não** devem virar 422:
+
+- `GET|POST /api/search-intent` degrada para `200 { groups: [], inScope: true, source: 'fallback' }`
+  quando o corpo não bate com o schema — a busca não pode parar por causa de um campo torto.
+- `POST /api/cnpj` com `cnpj` vazio sai `invalid_format` (não `empty`), porque o schema não tem `.min`
+  e quem recusa é `isValidCnpj`.
+
 ## Descontinuação da v1
 
 A v1 segue funcionando, mas está depreciada desde 01/12/2026 (decisão D26,
@@ -91,6 +129,13 @@ Formato do evento recebido de provedor externo (E-042). Cabeçalho `X-Webhook-Ve
 ausente, `v1` ou `1` = v1, o formato que já está em produção; qualquer outro valor =
 `400 unsupported_webhook_version`, sem chamar o banco. Vale para
 `POST /api/notification-events-resend` e `POST /api/notification-events-whatsapp`.
+
+A versão é resolvida **antes** de ler o corpo: versão desconhecida com payload fora do formato responde
+`unsupported_webhook_version`, não `invalid_payload` — é o que o provedor precisa para saber que o
+problema é a versão. Todo corpo de erro 400 destes dois webhooks leva `message` além de `error` (o 401
+`invalid_signature` não leva). Os apelidos aceitos ficam em `VERSION_ALIASES`
+(`api/_lib/webhookVersion.ts`): adicionar uma v2 de provedor é incluir a linha ali e o `case` no
+`switch` de cada handler, que é exaustivo e quebra o typecheck se faltar.
 
 O despacho por versão fica em `applyResendEvent(payload, version)` e
 `applyWhatsAppEvent(payload, version)`; assinatura, limite de corpo e resposta HTTP não se

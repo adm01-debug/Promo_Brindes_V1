@@ -76,7 +76,12 @@ function handleVerification(request: Request): Response {
 }
 
 async function applyStatus(status: WhatsAppStatus, version: WebhookEventVersion): Promise<'ignored' | 'applied' | 'failed' | 'rejected'> {
-  if (version !== 'v1') return 'ignored';
+  // A versão é decidida uma vez em `applyWhatsAppEvent`, no nível do lote. A
+  // guarda que existia aqui transformava versão não suportada em `'ignored'` →
+  // 200 `{ ok: true }`: a Meta marcaria o lote como entregue e nunca o
+  // reentregaria. Como só a v1 chega até aqui, o parâmetro fica para o dia em
+  // que o despacho por versão descer para o status.
+  void version;
   // E-012: status com tipo inesperado é ignorado (200), em vez de virar
   // TypeError → 500 → reentrega infinita da Meta. Os demais da lista seguem.
   if (typeof status.id !== 'string' || typeof status.status !== 'string') return 'ignored';
@@ -153,17 +158,20 @@ async function handlePost(request: Request): Promise<Response> {
     return json(401, { error: 'invalid_signature' });
   }
 
+  // E-042: a versão é resolvida ANTES do parse, pelo mesmo motivo do gêmeo
+  // `api/notification-events-resend.ts`: o schema aqui é o da v1, e rodá-lo num
+  // corpo declarado como outra versão respondia `invalid_payload` onde
+  // docs/CONTRATOS_API.md promete `unsupported_webhook_version`.
+  const version = resolveWebhookVersion(request.headers, 'meta-whatsapp-cloud');
+  if (!version) return json(400, { error: 'unsupported_webhook_version', message: 'Versão de webhook não suportada. Use v1.' });
+
   let payload: WhatsAppEvent | undefined;
   try {
     payload = parsePayload(JSON.parse(rawBody));
   } catch {
-    return json(400, { error: 'invalid_json' });
+    return json(400, { error: 'invalid_json', message: 'Envie um corpo JSON válido.' });
   }
-  if (!payload) return json(400, { error: 'invalid_payload' });
-
-  // E-042: versão desconhecida é 400 e nada é aplicado.
-  const version = resolveWebhookVersion(request.headers, 'meta-whatsapp-cloud');
-  if (!version) return json(400, { error: 'unsupported_webhook_version' });
+  if (!payload) return json(400, { error: 'invalid_payload', message: 'O evento não segue o formato do provedor.' });
 
   return applyWhatsAppEvent(payload, version);
 }
@@ -173,7 +181,14 @@ async function handlePost(request: Request): Promise<Response> {
  * um caso novo aqui, sem duplicar assinatura, limite de corpo nem concorrência.
  */
 async function applyWhatsAppEvent(payload: WhatsAppEvent, version: WebhookEventVersion): Promise<Response> {
-  if (version !== 'v1') return json(400, { error: 'unsupported_webhook_version' });
+  // `switch` com `default` em vez de `version !== 'v1'`: quando a união
+  // `WebhookEventVersion` crescer, o compilador aponta o caso faltante aqui.
+  switch (version) {
+    case 'v1':
+      break;
+    default:
+      return json(400, { error: 'unsupported_webhook_version', message: 'Versão de webhook não suportada. Use v1.' });
+  }
 
   const statuses = whatsappStatuses(payload);
   if (statuses.length > MAX_STATUSES_PER_WEBHOOK) return json(413, { error: 'too_many_events' });

@@ -26,12 +26,14 @@ const BODIES: Array<[string, unknown]> = [
  * respondem 400. A divergência é declarada para que qualquer mudança apareça
  * aqui de propósito.
  */
-const EXPECTED: Record<string, { status: number; error: string }> = {
+const EXPECTED: Record<string, { status: number; error: string; field?: string }> = {
   'quote-requests': { status: 400, error: 'invalid_request' },
   'contact-requests': { status: 400, error: 'invalid_request' },
   'shared-selections': { status: 400, error: 'invalid_shared_selection' },
-  'briefing-assets': { status: 422, error: 'invalid_briefing_asset' },
-  'customer-proposals': { status: 422, error: 'invalid_proposal' },
+  // E-004: como estes dois tratam o corpo malformado como campo faltando, a
+  // recusa é 422 e por isso leva `fields[]`, o mesmo formato dos demais 422.
+  'briefing-assets': { status: 422, error: 'invalid_briefing_asset', field: 'assetId' },
+  'customer-proposals': { status: 422, error: 'invalid_proposal', field: 'proposalId' },
 };
 
 function malformedRequest(target: PostEndpoint, body: unknown): ApiRequest {
@@ -68,7 +70,13 @@ describe('corpo malformado em todos os POST públicos (E-021)', () => {
     await target.handler(malformedRequest(target, body), response);
     const expected = EXPECTED[name]!;
     expect(result.statusCode).toBe(expected.status);
-    expect(result.body).toEqual({ error: expected.error, message: expect.any(String) });
+    expect(result.body).toEqual(expected.field
+      ? {
+        error: expected.error,
+        message: expect.any(String),
+        fields: [{ field: expected.field, code: expect.any(String), message: expect.any(String) }],
+      }
+      : { error: expected.error, message: expect.any(String) });
     expect(result.headers.get('Cache-Control')).toBe('no-store');
     expect(fetchMock).not.toHaveBeenCalled();
   });

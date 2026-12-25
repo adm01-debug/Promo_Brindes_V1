@@ -14,6 +14,7 @@ import { createHash } from 'node:crypto';
 import { z } from 'zod';
 import type { ApiRequest, ApiResponse } from './_lib/apiTypes.js';
 import { ApiError, sendApiError } from './_lib/apiError.js';
+import { fieldsFromZodError } from './_lib/schemas/zodFields.js';
 import type { ContractVersion } from './_lib/contractVersion.js';
 import { errorClass, logServerError, logServerWarning } from './_lib/observability.js';
 import { createRateLimiter } from './_lib/rateLimit.js';
@@ -155,7 +156,9 @@ export function createCnpjHandler(deps: CnpjDeps = {}) {
       }
       requireOrigin(request);
       const parsed = cnpjRequestSchema.safeParse(request.body ?? null);
-      if (!parsed.success) throw new ApiError('Confira o CNPJ.', 422, 'validation_failed');
+      if (!parsed.success) {
+        throw new ApiError('Confira o CNPJ.', 422, 'validation_failed', fieldsFromZodError(parsed.error, request.body ?? null, 'cnpj'));
+      }
       const digits = parsed.data.cnpj.replace(/\D/g, '');
       if (!isValidCnpj(digits)) {
         throw new ApiError('Esse CNPJ não confere; confira os números.', 422, 'validation_failed', [

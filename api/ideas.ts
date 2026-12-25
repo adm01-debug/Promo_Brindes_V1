@@ -16,6 +16,7 @@ import { createHash } from 'node:crypto';
 import { z } from 'zod';
 import type { ApiRequest, ApiResponse } from './_lib/apiTypes.js';
 import { ApiError, sendApiError } from './_lib/apiError.js';
+import { fieldsFromZodError } from './_lib/schemas/zodFields.js';
 import type { ContractVersion } from './_lib/contractVersion.js';
 import { isAiConfigured, requestJson, type AiConfig } from './_lib/aiProvider.js';
 import { errorClass, logServerError, logServerInfo, logServerWarning } from './_lib/observability.js';
@@ -174,11 +175,7 @@ export function createIdeasHandler(deps: IdeaDeps = {}) {
       requireOrigin(request);
       const parsed = ideaRequestSchema.safeParse(request.body ?? null);
       if (!parsed.success) {
-        throw new ApiError('Confira o pedido.', 422, 'validation_failed', parsed.error.issues.map((issue) => ({
-          field: issue.path.join('.') || 'body',
-          code: 'invalid_value' as const,
-          message: issue.message,
-        })));
+        throw new ApiError('Confira o pedido.', 422, 'validation_failed', fieldsFromZodError(parsed.error, request.body ?? null));
       }
       if (deps.aiConfig === null || (deps.aiConfig === undefined && !isAiConfigured())) {
         throw new ApiError('O assistente ainda não está ligado; fale com quem atende.', 503, 'ai_unavailable');
