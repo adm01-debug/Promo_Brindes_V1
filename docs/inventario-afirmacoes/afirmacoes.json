@@ -61,7 +61,11 @@
       "where": [
         {
           "file": "src/pages/ProductPage.tsx",
+<<<<<<< HEAD
           "line": 228,
+=======
+          "line": 229,
+>>>>>>> afd5231c4 (feat(produto): ficha de conteudo define titulo e descricao do SEO (Z-165))
           "snippet": "Você não paga nada pelo site."
         }
       ],
