@@ -456,6 +456,14 @@ export function QuoteDrawer() {
                 </small>
               </div>
             )}
+            {prazoFrase && (
+              <div className="quote-drawer__usage quote-drawer__lead-time">
+                <p>{prazoFrase}</p>
+                <small>
+                  Prazo publicado no catálogo, em dias úteis, do item mais lento da seleção. Sem prazo publicado nesta seleção, a linha não aparece.
+                </small>
+              </div>
+            )}
             {campaignLabels.length > 0 && (
               <div className="quote-drawer__campaign-context" role="group" aria-label="Briefing da campanha">
                 <strong>Briefing da campanha</strong>
