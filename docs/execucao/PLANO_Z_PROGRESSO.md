@@ -164,11 +164,11 @@ Formato: `Z-NNN | estado | PR | SHA | evidência`. Estado inicial de todas as
 | Z-148 | Técnicas por produto: view no BD Gold criada pelo agente (ZD-09 autorizada) | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
 | Z-149 | Camada "técnica lado a lado" | entregue | — | — | cartoes lado a lado em `src/components/product/Techniques.tsx`, dados em `src/lib/techniques.ts`, na pagina em `src/pages/ProductPage.tsx:336`; tipo e schema aceitam `nomeAmigavel`/`servePara`/`prazoDias`/`jargao`; tecnicas reais nos SKUs 03006, 08004 e 13404 |
 | Z-150 | Fotos de amostra por técnica | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
-| Z-151 | Camada "vida do brinde": rascunho com o pipeline do V4 | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
-| Z-152 | Camada "vida do brinde" na página | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-151 | Camada "vida do brinde": rascunho com o pipeline do V4 | entregue | #792 | — | guia de voz em `docs/voz/PROMPT_VIDA_DO_BRINDE.md`; verificador `scripts/content/draft-life-guard.mjs` reprova rascunho com promessa, preco ou prazo inventado; teste em `tests/draft-life-guard.node.mjs`; registrado em `scripts/automation.config.json` e documentado em `docs/AUTOMACAO_LOCAL.md` |
+| Z-152 | Camada "vida do brinde" na página | entregue | #791 | — | camada virou componente proprio e entrou na ficha montada a partir da ficha do produto; CSS com classe real (sem classe orfa) e orcamento de Brotli recalibrado com causa registrada em `scripts/check-performance-budget.mjs` |
 | Z-153 | Faixas de preço: view agregada criada pelo agente (ZD-03 sim, ZD-09 autorizada) | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
 | Z-154 | Calculadora por quantidade | entregue | — | — | `src/components/product/PriceBands.tsx:64` (a partir de, por faixa) + `:95` calculadora + `:98` aviso; `PRICE_BAND_NOTICE` em `src/lib/pg4/pricing/priceBands.ts:76` com teste em `priceBands.test.ts:71`; montado em `src/pages/ProductPage.tsx:351` |
-| Z-155 | Verba no quiz vira número | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
+| Z-155 | Verba no quiz vira número | entregue | #790 | — | a verba responde o quiz como numero (nao texto livre) e alimenta a gaveta de selecao |
 | Z-156 | Preço no card e na carta | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
 | Z-157 | Preço na página de aprovação e na revista | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
 | Z-158 | Prazo de produção: view criada pelo agente (ZD-09 autorizada) e regra | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
