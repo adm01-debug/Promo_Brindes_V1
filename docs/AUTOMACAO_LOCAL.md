@@ -44,6 +44,7 @@ Fonte: `testSuites` em `scripts/automation.config.json`.
 - `tests/metrics-weekly.node.mjs` (guarda de `scripts/metrics/weekly.mjs`, a linha de base semanal)
 - `tests/content-import-sheet.node.mjs` (guarda de `scripts/content/import-sheet.mjs`, o importador de planilha)
 - `tests/generate-product-seo.node.mjs` (guarda de `scripts/generate-product-seo.mjs`, o gerador do SEO dos produtos)
+- `tests/draft-life-guard.node.mjs` (guarda de `scripts/content/draft-life-guard.mjs`, o verificador do rascunho de vida do brinde)
 
 As três primeiras usam fixtures descartáveis e não executam os scripts operacionais do inventário. O motor mantém isolamento de rede, validações obrigatórias, escopo e quotas; um gate herdado vermelho bloqueia o patch. Nenhuma referência, tipo gerado, configuração de produção ou regra de negócio é alterada para forçar verde. O grafo usa o perfil específico `graphify.local.json`; seu estado local fica em `.tools/graphify/local-state/`.
 
@@ -72,6 +73,7 @@ Os registros `legacy` abaixo preservam ferramentas anteriores e seus chamadores;
 | `scripts/ai-context/gerar.mjs`                | `node scripts/ai-context/gerar.mjs`                  | package.json:scripts, .github/workflows/contexto.yml                                 |
 | `scripts/ai-context/gerar.unit.mjs`           | `node --test scripts/ai-context/gerar.unit.mjs`      | package.json:scripts, .github/workflows/contexto.yml                                 |
 | `scripts/check-catalog-public-contract.mjs`   | `node scripts/check-catalog-public-contract.mjs`     | package.json:scripts, .github/workflows/catalog-contract.yml                         |
+| `scripts/content/draft-life-guard.mjs`      | `node scripts/content/draft-life-guard.mjs`          | Z-151: confere o rascunho de vida do brinde pelo guia de voz; guia em `docs/voz/PROMPT_VIDA_DO_BRINDE.md`, teste em `tests/draft-life-guard.node.mjs` |
 | `scripts/check-content-orphans.mjs`           | `node scripts/check-content-orphans.mjs`             | package.json:scripts (`npm run content:orphans`); teste em `tests/check-content-orphans.node.mjs` (Z-284/Q18) |
 | `scripts/google-rating.mjs`                   | `node scripts/google-rating.mjs`                     | package.json:scripts (`npm run google:rating`); teste em `tests/google-rating.node.mjs` (Z-220) |
 | `scripts/check-content-pr-sla.mjs`            | `node scripts/check-content-pr-sla.mjs`              | package.json:scripts (`npm run conteudo:pendencias`); teste em `tests/check-content-pr-sla.node.mjs` (Z-284/L07) |
