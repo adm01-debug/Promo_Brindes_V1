@@ -1,0 +1,4082 @@
+{
+ "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
+ "format_version": 2,
+ "resumo": {
+  "urls": 64,
+  "rotas_http_backend": 27,
+  "vistas_por_id": 0,
+  "itens_menu": 15,
+  "lazy": 37
+ },
+ "urls": [
+  {
+   "protegida": false,
+   "wrappers": [
+    "MobileHomeGate"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/",
+   "componente": "HomePage",
+   "arquivo": "src/pages/HomePage.tsx",
+   "definida_em": "src/App.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAllCategories",
+    "useCallback",
+    "useCatalog",
+    "useCategories",
+    "useContext",
+    "useEffect",
+    "useId",
+    "useLocation",
+    "useMemo",
+    "useNavigate",
+    "useProduct",
+    "useQuoteCart",
+    "useRef",
+    "useState",
+    "useUnsavedExitGuard"
+   ],
+   "hooks_locais": [
+    "useAllCategories",
+    "useCatalog",
+    "useCategories",
+    "useProduct",
+    "useQuoteCart",
+    "useUnsavedExitGuard"
+   ],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [
+    "EXPERIMENTS_ENABLED"
+   ],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 60
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/*",
+   "componente": "NotFoundPage",
+   "arquivo": "src/pages/NotFoundPage.tsx",
+   "definida_em": "src/App.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useEffect",
+    "useLocation",
+    "useNavigate",
+    "useState"
+   ],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [
+    "EXPERIMENTS_ENABLED"
+   ],
+   "papeis": [],
+   "arquivos_puxados": 13
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/admin/contatos",
+   "componente": "ContactBackofficePage",
+   "arquivo": "src/pages/ContactBackofficePage.tsx",
+   "definida_em": "src/App.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useCallback",
+    "useContext",
+    "useCustomerAuth",
+    "useEffect",
+    "useLocation",
+    "useMemo",
+    "useSearchParams",
+    "useState"
+   ],
+   "hooks_locais": [
+    "useCustomerAuth"
+   ],
+   "tabelas": [],
+   "rpcs": [
+    "cancel_site_notification_backlog",
+    "get_site_notification_delivery_report",
+    "get_site_quote_request",
+    "list_site_contact_requests",
+    "list_site_quote_requests",
+    "lookup_site_notification_suppression",
+    "publish_site_quote_proposal",
+    "reply_site_quote_adjustment",
+    "reprocess_site_notification_deliveries",
+    "update_site_contact_status",
+    "update_site_quote_status"
+   ],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 15
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/admin/marcar-area",
+   "componente": "AreaMarkerPage",
+   "arquivo": "src/pages/admin/AreaMarkerPage.tsx",
+   "definida_em": "src/App.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useCallback",
+    "useContext",
+    "useCustomerAuth",
+    "useEffect",
+    "useLocation",
+    "useState"
+   ],
+   "hooks_locais": [
+    "useCustomerAuth"
+   ],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 20
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/admin/orcamentos",
+   "componente": "BackofficePage",
+   "arquivo": "src/pages/BackofficePage.tsx",
+   "definida_em": "src/App.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useCallback",
+    "useContext",
+    "useCustomerAuth",
+    "useEffect",
+    "useId",
+    "useLocation",
+    "useMemo",
+    "useRef",
+    "useSearchParams",
+    "useState"
+   ],
+   "hooks_locais": [
+    "useCustomerAuth"
+   ],
+   "tabelas": [],
+   "rpcs": [
+    "cancel_site_notification_backlog",
+    "get_site_notification_delivery_report",
+    "get_site_quote_request",
+    "list_site_contact_requests",
+    "list_site_quote_requests",
+    "lookup_site_notification_suppression",
+    "publish_site_quote_proposal",
+    "reply_site_quote_adjustment",
+    "reprocess_site_notification_deliveries",
+    "update_site_contact_status",
+    "update_site_quote_status"
+   ],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 19
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "api",
+   "caminho": "/api/approval-token",
+   "componente": "approval-token",
+   "arquivo": "api/approval-token.ts",
+   "definida_em": "vercel/api",
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 6
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "api",
+   "caminho": "/api/briefing-assets",
+   "componente": "briefing-assets",
+   "arquivo": "api/briefing-assets.ts",
+   "definida_em": "vercel/api",
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [
+    "check_cron_heartbeats",
+    "check_site_rate_limit",
+    "claim_site_commercial_team_alert",
+    "claim_site_notification_deliveries",
+    "claim_site_quote_notification",
+    "confirm_site_briefing_asset_sanitized",
+    "create_site_contact_request",
+    "create_site_quote_request",
+    "finalize_site_notification_delivery",
+    "get_my_briefing_asset_verification",
+    "preflight_site_lead_request",
+    "record_cron_heartbeat",
+    "record_site_notification_dispatch_started",
+    "record_site_notification_provider_acceptance",
+    "reject_site_briefing_asset_verification",
+    "site_notification_queue_health"
+   ],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 28
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "api",
+   "caminho": "/api/campaign-token",
+   "componente": "campaign-token",
+   "arquivo": "api/campaign-token.ts",
+   "definida_em": "vercel/api",
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 5
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "api",
+   "caminho": "/api/cnpj",
+   "componente": "cnpj",
+   "arquivo": "api/cnpj.ts",
+   "definida_em": "vercel/api",
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [
+    "check_cron_heartbeats",
+    "check_site_rate_limit",
+    "claim_site_commercial_team_alert",
+    "claim_site_notification_deliveries",
+    "claim_site_quote_notification",
+    "create_site_contact_request",
+    "create_site_quote_request",
+    "finalize_site_notification_delivery",
+    "preflight_site_lead_request",
+    "record_cron_heartbeat",
+    "record_site_notification_dispatch_started",
+    "record_site_notification_provider_acceptance",
+    "site_notification_queue_health"
+   ],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 23
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "api",
+   "caminho": "/api/commercial-alerts",
+   "componente": "commercial-alerts",
+   "arquivo": "api/commercial-alerts.ts",
+   "definida_em": "vercel/api",
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [
+    "check_cron_heartbeats",
+    "check_site_rate_limit",
+    "claim_site_commercial_team_alert",
+    "claim_site_commercial_team_alerts",
+    "claim_site_notification_deliveries",
+    "claim_site_quote_notification",
+    "create_site_contact_request",
+    "create_site_quote_request",
+    "finalize_site_notification_delivery",
+    "preflight_site_lead_request",
+    "record_cron_heartbeat",
+    "record_site_notification_dispatch_started",
+    "record_site_notification_provider_acceptance",
+    "site_notification_queue_health"
+   ],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 24
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "api",
+   "caminho": "/api/contact-requests",
+   "componente": "contact-requests",
+   "arquivo": "api/contact-requests.ts",
+   "definida_em": "vercel/api",
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [
+    "check_cron_heartbeats",
+    "check_site_rate_limit",
+    "claim_site_commercial_team_alert",
+    "claim_site_notification_deliveries",
+    "claim_site_quote_notification",
+    "create_site_contact_request",
+    "create_site_quote_request",
+    "finalize_site_notification_delivery",
+    "preflight_site_lead_request",
+    "record_cron_heartbeat",
+    "record_site_notification_dispatch_started",
+    "record_site_notification_provider_acceptance",
+    "site_notification_queue_health"
+   ],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 24
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "api",
+   "caminho": "/api/cron-watchdog",
+   "componente": "cron-watchdog",
+   "arquivo": "api/cron-watchdog.ts",
+   "definida_em": "vercel/api",
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [
+    "check_cron_heartbeats",
+    "check_site_rate_limit",
+    "claim_site_commercial_team_alert",
+    "claim_site_notification_deliveries",
+    "claim_site_quote_notification",
+    "create_site_contact_request",
+    "create_site_quote_request",
+    "finalize_site_notification_delivery",
+    "preflight_site_lead_request",
+    "record_cron_heartbeat",
+    "record_site_notification_dispatch_started",
+    "record_site_notification_provider_acceptance",
+    "site_notification_queue_health"
+   ],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 24
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "api",
+   "caminho": "/api/customer-proposals",
+   "componente": "customer-proposals",
+   "arquivo": "api/customer-proposals.ts",
+   "definida_em": "vercel/api",
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [
+    "check_cron_heartbeats",
+    "check_site_rate_limit",
+    "claim_site_commercial_team_alert",
+    "claim_site_notification_deliveries",
+    "claim_site_quote_notification",
+    "create_site_contact_request",
+    "create_site_quote_request",
+    "finalize_site_notification_delivery",
+    "get_my_proposal_document",
+    "preflight_site_lead_request",
+    "record_cron_heartbeat",
+    "record_site_notification_dispatch_started",
+    "record_site_notification_provider_acceptance",
+    "site_notification_queue_health"
+   ],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 25
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "api",
+   "caminho": "/api/health",
+   "componente": "health",
+   "arquivo": "api/health.ts",
+   "definida_em": "vercel/api",
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [
+    "check_cron_heartbeats",
+    "check_site_rate_limit",
+    "claim_site_commercial_team_alert",
+    "claim_site_notification_deliveries",
+    "claim_site_quote_notification",
+    "create_site_contact_request",
+    "create_site_quote_request",
+    "finalize_site_notification_delivery",
+    "preflight_site_lead_request",
+    "record_cron_heartbeat",
+    "record_site_notification_dispatch_started",
+    "record_site_notification_provider_acceptance",
+    "site_notification_queue_health"
+   ],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 24
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "api",
+   "caminho": "/api/ideas",
+   "componente": "ideas",
+   "arquivo": "api/ideas.ts",
+   "definida_em": "vercel/api",
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [
+    "check_cron_heartbeats",
+    "check_site_rate_limit",
+    "claim_site_commercial_team_alert",
+    "claim_site_notification_deliveries",
+    "claim_site_quote_notification",
+    "create_site_contact_request",
+    "create_site_quote_request",
+    "finalize_site_notification_delivery",
+    "preflight_site_lead_request",
+    "record_cron_heartbeat",
+    "record_site_notification_dispatch_started",
+    "record_site_notification_provider_acceptance",
+    "site_notification_queue_health"
+   ],
+   "edges": [
+    "widget-proxy"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 34
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "api",
+   "caminho": "/api/kit-ai",
+   "componente": "kit-ai",
+   "arquivo": "api/kit-ai.ts",
+   "definida_em": "vercel/api",
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [
+    "check_cron_heartbeats",
+    "check_site_rate_limit",
+    "claim_site_commercial_team_alert",
+    "claim_site_notification_deliveries",
+    "claim_site_quote_notification",
+    "create_site_contact_request",
+    "create_site_quote_request",
+    "finalize_site_notification_delivery",
+    "preflight_site_lead_request",
+    "record_cron_heartbeat",
+    "record_site_notification_dispatch_started",
+    "record_site_notification_provider_acceptance",
+    "site_notification_queue_health"
+   ],
+   "edges": [
+    "widget-proxy"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 29
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "api",
+   "caminho": "/api/llms-full",
+   "componente": "llms-full",
+   "arquivo": "api/llms-full.ts",
+   "definida_em": "vercel/api",
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 15
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "api",
+   "caminho": "/api/not-found",
+   "componente": "not-found",
+   "arquivo": "api/not-found.ts",
+   "definida_em": "vercel/api",
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 12
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "api",
+   "caminho": "/api/notification-events-resend",
+   "componente": "notification-events-resend",
+   "arquivo": "api/notification-events-resend.ts",
+   "definida_em": "vercel/api",
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [
+    "apply_site_notification_provider_event",
+    "check_cron_heartbeats",
+    "check_site_rate_limit",
+    "claim_site_commercial_team_alert",
+    "claim_site_notification_deliveries",
+    "claim_site_quote_notification",
+    "create_site_contact_request",
+    "create_site_quote_request",
+    "finalize_site_notification_delivery",
+    "preflight_site_lead_request",
+    "record_cron_heartbeat",
+    "record_site_notification_dispatch_started",
+    "record_site_notification_provider_acceptance",
+    "site_notification_queue_health"
+   ],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 28
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "api",
+   "caminho": "/api/notification-events-whatsapp",
+   "componente": "notification-events-whatsapp",
+   "arquivo": "api/notification-events-whatsapp.ts",
+   "definida_em": "vercel/api",
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [
+    "apply_site_notification_provider_event",
+    "check_cron_heartbeats",
+    "check_site_rate_limit",
+    "claim_site_commercial_team_alert",
+    "claim_site_notification_deliveries",
+    "claim_site_quote_notification",
+    "create_site_contact_request",
+    "create_site_quote_request",
+    "finalize_site_notification_delivery",
+    "preflight_site_lead_request",
+    "record_cron_heartbeat",
+    "record_site_notification_dispatch_started",
+    "record_site_notification_provider_acceptance",
+    "site_notification_queue_health"
+   ],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 28
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "api",
+   "caminho": "/api/notifications",
+   "componente": "notifications",
+   "arquivo": "api/notifications.ts",
+   "definida_em": "vercel/api",
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [
+    "check_cron_heartbeats",
+    "check_site_rate_limit",
+    "claim_site_commercial_team_alert",
+    "claim_site_notification_deliveries",
+    "claim_site_quote_notification",
+    "create_site_contact_request",
+    "create_site_quote_request",
+    "finalize_site_notification_delivery",
+    "preflight_site_lead_request",
+    "record_cron_heartbeat",
+    "record_site_notification_dispatch_started",
+    "record_site_notification_provider_acceptance",
+    "site_notification_queue_health"
+   ],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 23
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "api",
+   "caminho": "/api/og-card",
+   "componente": "og-card",
+   "arquivo": "api/og-card.ts",
+   "definida_em": "vercel/api",
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 6
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "api",
+   "caminho": "/api/present-page",
+   "componente": "present-page",
+   "arquivo": "api/present-page.ts",
+   "definida_em": "vercel/api",
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 15
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "api",
+   "caminho": "/api/product-page",
+   "componente": "product-page",
+   "arquivo": "api/product-page.ts",
+   "definida_em": "vercel/api",
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 15
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "api",
+   "caminho": "/api/quote-requests",
+   "componente": "quote-requests",
+   "arquivo": "api/quote-requests.ts",
+   "definida_em": "vercel/api",
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [
+    "check_cron_heartbeats",
+    "check_site_rate_limit",
+    "claim_site_commercial_team_alert",
+    "claim_site_notification_deliveries",
+    "claim_site_quote_notification",
+    "create_site_contact_request",
+    "create_site_quote_request",
+    "finalize_site_notification_delivery",
+    "preflight_site_lead_request",
+    "record_cron_heartbeat",
+    "record_site_notification_dispatch_started",
+    "record_site_notification_provider_acceptance",
+    "site_notification_queue_health"
+   ],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 24
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "api",
+   "caminho": "/api/retention",
+   "componente": "retention",
+   "arquivo": "api/retention.ts",
+   "definida_em": "vercel/api",
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [
+    "check_cron_heartbeats",
+    "check_site_rate_limit",
+    "claim_site_commercial_team_alert",
+    "claim_site_notification_deliveries",
+    "claim_site_quote_notification",
+    "create_site_contact_request",
+    "create_site_quote_request",
+    "finalize_site_data_retention",
+    "finalize_site_notification_delivery",
+    "finalize_site_storage_retention",
+    "get_briefing_asset_retention_candidates",
+    "get_site_data_retention_candidates",
+    "preflight_site_lead_request",
+    "purge_archived_customer_selections",
+    "purge_site_admin_audit_logs",
+    "purge_site_notification_provider_events",
+    "purge_site_pii_read_audit_log",
+    "reconcile_site_notification_provider_events",
+    "record_cron_heartbeat",
+    "record_site_notification_dispatch_started",
+    "record_site_notification_provider_acceptance",
+    "site_notification_queue_health"
+   ],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 24
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "api",
+   "caminho": "/api/robots",
+   "componente": "robots",
+   "arquivo": "api/robots.ts",
+   "definida_em": "vercel/api",
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 12
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "api",
+   "caminho": "/api/search-intent",
+   "componente": "search-intent",
+   "arquivo": "api/search-intent.ts",
+   "definida_em": "vercel/api",
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [
+    "check_cron_heartbeats",
+    "check_site_rate_limit",
+    "claim_site_commercial_team_alert",
+    "claim_site_notification_deliveries",
+    "claim_site_quote_notification",
+    "create_site_contact_request",
+    "create_site_quote_request",
+    "finalize_site_notification_delivery",
+    "preflight_site_lead_request",
+    "record_cron_heartbeat",
+    "record_site_notification_dispatch_started",
+    "record_site_notification_provider_acceptance",
+    "site_notification_queue_health"
+   ],
+   "edges": [
+    "widget-proxy"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 28
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "api",
+   "caminho": "/api/sector-demand",
+   "componente": "sector-demand",
+   "arquivo": "api/sector-demand.ts",
+   "definida_em": "vercel/api",
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [
+    "check_cron_heartbeats",
+    "check_site_rate_limit",
+    "claim_site_commercial_team_alert",
+    "claim_site_notification_deliveries",
+    "claim_site_quote_notification",
+    "create_site_contact_request",
+    "create_site_quote_request",
+    "finalize_site_notification_delivery",
+    "preflight_site_lead_request",
+    "record_cron_heartbeat",
+    "record_site_notification_dispatch_started",
+    "record_site_notification_provider_acceptance",
+    "site_notification_queue_health"
+   ],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 24
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "api",
+   "caminho": "/api/shared-selections",
+   "componente": "shared-selections",
+   "arquivo": "api/shared-selections.ts",
+   "definida_em": "vercel/api",
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [
+    "check_cron_heartbeats",
+    "check_site_rate_limit",
+    "claim_site_commercial_team_alert",
+    "claim_site_notification_deliveries",
+    "claim_site_quote_notification",
+    "create_site_contact_request",
+    "create_site_quote_request",
+    "create_site_shared_selection",
+    "finalize_site_notification_delivery",
+    "get_site_shared_selection",
+    "get_site_shared_selection_logo",
+    "increment_magazine_open",
+    "preflight_site_lead_request",
+    "record_cron_heartbeat",
+    "record_site_notification_dispatch_started",
+    "record_site_notification_provider_acceptance",
+    "revoke_site_shared_selection",
+    "site_notification_queue_health"
+   ],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 27
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "api",
+   "caminho": "/api/site-page",
+   "componente": "site-page",
+   "arquivo": "api/site-page.ts",
+   "definida_em": "vercel/api",
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 24
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "api",
+   "caminho": "/api/sitemap",
+   "componente": "sitemap",
+   "arquivo": "api/sitemap.ts",
+   "definida_em": "vercel/api",
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 16
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/aprovar/:token",
+   "componente": "ApprovalPage",
+   "arquivo": "src/pages/ApprovalPage.tsx",
+   "definida_em": "src/App.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useCallback",
+    "useContext",
+    "useEffect",
+    "useLocation",
+    "useMemo",
+    "useNavigate",
+    "useQuoteCart",
+    "useSearchParams",
+    "useState"
+   ],
+   "hooks_locais": [
+    "useQuoteCart"
+   ],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [
+    "CUSTOMER_ADJUSTMENTS_ENABLED",
+    "EXPERIMENTS_ENABLED",
+    "PERSISTENT_SHARED_SELECTIONS_ENABLED",
+    "QUOTE_DECISION_GROUPS_ENABLED"
+   ],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 53
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/aprovar/:token/imprimir",
+   "componente": "ApprovalPrintPage",
+   "arquivo": "src/pages/ApprovalPrintPage.tsx",
+   "definida_em": "src/App.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useCallback",
+    "useEffect",
+    "useSearchParams",
+    "useState"
+   ],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [
+    "CUSTOMER_ADJUSTMENTS_ENABLED",
+    "EXPERIMENTS_ENABLED",
+    "PERSISTENT_SHARED_SELECTIONS_ENABLED",
+    "QUOTE_DECISION_GROUPS_ENABLED"
+   ],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 37
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/auth/confirm",
+   "componente": "AuthConfirmPage",
+   "arquivo": "src/pages/AuthConfirmPage.tsx",
+   "definida_em": "src/App.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useContext",
+    "useCustomerAuth",
+    "useEffect",
+    "useNavigate",
+    "useRef",
+    "useSearchParams",
+    "useState"
+   ],
+   "hooks_locais": [
+    "useCustomerAuth"
+   ],
+   "tabelas": [],
+   "rpcs": [
+    "claim_my_quote_requests",
+    "correct_my_data",
+    "correct_my_quote_phone",
+    "delete_my_data",
+    "export_my_data",
+    "get_my_data_access",
+    "get_my_quote_request",
+    "get_my_quote_requests",
+    "request_my_quote_adjustment",
+    "withdraw_my_quote_contact_consent",
+    "withdraw_my_whatsapp_consent"
+   ],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 20
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/campanha/:token",
+   "componente": "CampaignResultPage",
+   "arquivo": "src/pages/CampaignResultPage.tsx",
+   "definida_em": "src/App.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useEffect",
+    "useMemo"
+   ],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 21
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/catalogo",
+   "componente": "CatalogPage",
+   "arquivo": "src/pages/CatalogPage.tsx",
+   "definida_em": "src/App.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAllCategories",
+    "useBackgroundInert",
+    "useCallback",
+    "useCatalog",
+    "useCatalogInfinite",
+    "useCatalogPageState",
+    "useCategories",
+    "useContext",
+    "useDialogLayer",
+    "useEffect",
+    "useId",
+    "useIsMobileViewport",
+    "useLocation",
+    "useMemo",
+    "useOverlayHistory",
+    "useProduct",
+    "useQuoteCart",
+    "useRef",
+    "useSearchParams",
+    "useSlowLoadingNotice",
+    "useState"
+   ],
+   "hooks_locais": [
+    "useAllCategories",
+    "useBackgroundInert",
+    "useCatalog",
+    "useCatalogInfinite",
+    "useCatalogPageState",
+    "useCategories",
+    "useDialogLayer",
+    "useIsMobileViewport",
+    "useOverlayHistory",
+    "useProduct",
+    "useQuoteCart",
+    "useSlowLoadingNotice"
+   ],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [
+    "EXPERIMENTS_ENABLED",
+    "FEATURE_FLAG_VALUES"
+   ],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 63
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/catalogos",
+   "componente": "CatalogsPage",
+   "arquivo": "src/pages/CatalogsPage.tsx",
+   "definida_em": "src/App.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAllCategories",
+    "useCallback",
+    "useCatalog",
+    "useCategories",
+    "useEffect",
+    "useLocation",
+    "useMemo",
+    "useProduct",
+    "useSearchParams",
+    "useState"
+   ],
+   "hooks_locais": [
+    "useAllCategories",
+    "useCatalog",
+    "useCategories",
+    "useProduct"
+   ],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [
+    "EXPERIMENTS_ENABLED"
+   ],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 35
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/contato",
+   "componente": "ContactPage",
+   "arquivo": "src/pages/ContactPage.tsx",
+   "definida_em": "src/App.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useEffect",
+    "useRef",
+    "useState",
+    "useUnsavedExitGuard"
+   ],
+   "hooks_locais": [
+    "useUnsavedExitGuard"
+   ],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [
+    "EXPERIMENTS_ENABLED"
+   ],
+   "papeis": [],
+   "arquivos_puxados": 41
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/datas-comemorativas",
+   "componente": "CommemorativeDatesPage",
+   "arquivo": "src/pages/CommemorativeDatesPage.tsx",
+   "definida_em": "src/App.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useCallback",
+    "useContext",
+    "useCustomerAuth",
+    "useDialogLayer",
+    "useEffect",
+    "useLayoutEffect",
+    "useLocation",
+    "useMemo",
+    "useOccasionFavorites",
+    "useRef",
+    "useSearchParams",
+    "useState"
+   ],
+   "hooks_locais": [
+    "useCustomerAuth",
+    "useDialogLayer",
+    "useOccasionFavorites"
+   ],
+   "tabelas": [],
+   "rpcs": [
+    "delete_my_moment",
+    "list_my_moments",
+    "list_my_occasion_favorites",
+    "save_my_moment",
+    "set_my_occasion_favorite"
+   ],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [
+    "EXPERIMENTS_ENABLED"
+   ],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 46
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/definir-senha",
+   "componente": "SetPasswordPage",
+   "arquivo": "src/pages/SetPasswordPage.tsx",
+   "definida_em": "src/App.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useContext",
+    "useCustomerAuth",
+    "useEffect",
+    "useRef",
+    "useState"
+   ],
+   "hooks_locais": [
+    "useCustomerAuth"
+   ],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 10
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/duelo",
+   "componente": "DuelPage",
+   "arquivo": "src/pages/DuelPage.tsx",
+   "definida_em": "src/App.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useCallback",
+    "useContext",
+    "useEffect",
+    "useLocation",
+    "useMemo",
+    "useNavigate",
+    "useQuoteCart"
+   ],
+   "hooks_locais": [
+    "useQuoteCart"
+   ],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [
+    "EXPERIMENTS_ENABLED"
+   ],
+   "papeis": [],
+   "arquivos_puxados": 22
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/entrar",
+   "componente": "CustomerLoginPage",
+   "arquivo": "src/pages/CustomerLoginPage.tsx",
+   "definida_em": "src/App.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useContext",
+    "useCustomerAuth",
+    "useEffect",
+    "useNavigate",
+    "useSearchParams",
+    "useState"
+   ],
+   "hooks_locais": [
+    "useCustomerAuth"
+   ],
+   "tabelas": [],
+   "rpcs": [
+    "claim_my_quote_requests",
+    "correct_my_data",
+    "correct_my_quote_phone",
+    "delete_my_data",
+    "export_my_data",
+    "get_my_data_access",
+    "get_my_quote_request",
+    "get_my_quote_requests",
+    "request_my_quote_adjustment",
+    "withdraw_my_quote_contact_consent",
+    "withdraw_my_whatsapp_consent"
+   ],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [
+    "EXPERIMENTS_ENABLED"
+   ],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 26
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/escolher",
+   "componente": "SwipePage",
+   "arquivo": "src/pages/SwipePage.tsx",
+   "definida_em": "src/App.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAllCategories",
+    "useCallback",
+    "useCatalog",
+    "useCategories",
+    "useContext",
+    "useEffect",
+    "useLayoutEffect",
+    "useMemo",
+    "useNavigate",
+    "useProduct",
+    "useQuoteCart",
+    "useRef",
+    "useState",
+    "useSwipeCard"
+   ],
+   "hooks_locais": [
+    "useAllCategories",
+    "useCatalog",
+    "useCategories",
+    "useProduct",
+    "useQuoteCart",
+    "useSwipeCard"
+   ],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [
+    "EXPERIMENTS_ENABLED"
+   ],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 45
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/estudio",
+   "componente": "StudioPage",
+   "arquivo": "src/pages/StudioPage.tsx",
+   "definida_em": "src/App.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useContext",
+    "useCustomerAuth",
+    "useEffect",
+    "useId",
+    "useRef",
+    "useState"
+   ],
+   "hooks_locais": [
+    "useCustomerAuth"
+   ],
+   "tabelas": [],
+   "rpcs": [
+    "attach_my_briefing_assets_to_quote",
+    "create_my_briefing_asset",
+    "delete_my_brand_kit",
+    "delete_my_briefing_asset",
+    "list_my_brand_kits",
+    "list_my_briefing_assets",
+    "revoke_my_brand_kit_consent",
+    "save_my_brand_kit"
+   ],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [
+    "EXPERIMENTS_ENABLED"
+   ],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 29
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/feed",
+   "componente": "FeedPage",
+   "arquivo": "src/pages/FeedPage.tsx",
+   "definida_em": "src/App.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAllCategories",
+    "useBrandKit",
+    "useCallback",
+    "useCatalog",
+    "useCategories",
+    "useContext",
+    "useCustomerAuth",
+    "useDialogLayer",
+    "useEffect",
+    "useFeedPosition",
+    "useFeedSource",
+    "useHeaderOffset",
+    "useLocation",
+    "useNavigate",
+    "useProduct",
+    "useQuoteCart",
+    "useRef",
+    "useState"
+   ],
+   "hooks_locais": [
+    "useAllCategories",
+    "useBrandKit",
+    "useCatalog",
+    "useCategories",
+    "useCustomerAuth",
+    "useDialogLayer",
+    "useFeedPosition",
+    "useFeedSource",
+    "useProduct",
+    "useQuoteCart"
+   ],
+   "tabelas": [],
+   "rpcs": [
+    "attach_my_briefing_assets_to_quote",
+    "claim_my_quote_requests",
+    "correct_my_data",
+    "correct_my_quote_phone",
+    "create_my_briefing_asset",
+    "delete_my_brand_kit",
+    "delete_my_briefing_asset",
+    "delete_my_data",
+    "delete_my_magazine",
+    "duplicate_my_magazine",
+    "export_my_data",
+    "get_my_data_access",
+    "get_my_quote_request",
+    "get_my_quote_requests",
+    "list_my_brand_kits",
+    "list_my_briefing_assets",
+    "list_my_magazines",
+    "request_my_quote_adjustment",
+    "revoke_my_brand_kit_consent",
+    "save_my_brand_kit",
+    "save_my_magazine",
+    "set_my_magazine_archived",
+    "withdraw_my_quote_contact_consent",
+    "withdraw_my_whatsapp_consent"
+   ],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [
+    "CUSTOMER_ADJUSTMENTS_ENABLED",
+    "EXPERIMENTS_ENABLED",
+    "FEATURE_FLAG_VALUES",
+    "PERSISTENT_SHARED_SELECTIONS_ENABLED",
+    "QUOTE_DECISION_GROUPS_ENABLED"
+   ],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 103
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/ideia",
+   "componente": "IdeaAiPage",
+   "arquivo": "src/pages/IdeaAiPage.tsx",
+   "definida_em": "src/App.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useCallback",
+    "useContext",
+    "useEffect",
+    "useMemo",
+    "useQuoteCart",
+    "useSearchParams",
+    "useState"
+   ],
+   "hooks_locais": [
+    "useQuoteCart"
+   ],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [
+    "EXPERIMENTS_ENABLED"
+   ],
+   "papeis": [],
+   "arquivos_puxados": 31
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/ideias",
+   "componente": "IdeaIndexPage",
+   "arquivo": "src/pages/IdeaIndexPage.tsx",
+   "definida_em": "src/App.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useEffect",
+    "useMemo"
+   ],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [
+    "EXPERIMENTS_ENABLED"
+   ],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 28
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/ideias/:topic",
+   "componente": "IdeaLandingPage",
+   "arquivo": "src/pages/IdeaLandingPage.tsx",
+   "definida_em": "src/App.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAllCategories",
+    "useCatalog",
+    "useCategories",
+    "useContext",
+    "useEffect",
+    "useLocation",
+    "useMemo",
+    "useNavigate",
+    "useParams",
+    "useProduct",
+    "useQuoteCart",
+    "useRef",
+    "useState"
+   ],
+   "hooks_locais": [
+    "useAllCategories",
+    "useCatalog",
+    "useCategories",
+    "useProduct",
+    "useQuoteCart"
+   ],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [
+    "EXPERIMENTS_ENABLED"
+   ],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 42
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/mapa-do-site",
+   "componente": "SiteMapPage",
+   "arquivo": "src/pages/SiteMapPage.tsx",
+   "definida_em": "src/App.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useEffect"
+   ],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [
+    "EXPERIMENTS_ENABLED"
+   ],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 31
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/minha-conta",
+   "componente": "CustomerAccountPage",
+   "arquivo": "src/pages/CustomerAccountPage.tsx",
+   "definida_em": "src/App.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useBrandKit",
+    "useCallback",
+    "useContext",
+    "useCustomerAuth",
+    "useDialogLayer",
+    "useEffect",
+    "useId",
+    "useLocation",
+    "useMagazineItemTuning",
+    "useMemo",
+    "useNavigate",
+    "useQuoteCart",
+    "useRef",
+    "useSearchParams",
+    "useState"
+   ],
+   "hooks_locais": [
+    "useBrandKit",
+    "useCustomerAuth",
+    "useDialogLayer",
+    "useMagazineItemTuning",
+    "useQuoteCart"
+   ],
+   "tabelas": [],
+   "rpcs": [
+    "attach_my_briefing_assets_to_quote",
+    "claim_my_quote_requests",
+    "correct_my_data",
+    "correct_my_quote_phone",
+    "create_my_briefing_asset",
+    "delete_my_brand_kit",
+    "delete_my_briefing_asset",
+    "delete_my_data",
+    "delete_my_kit",
+    "delete_my_magazine",
+    "delete_my_mockup",
+    "delete_my_moment",
+    "delete_my_selection",
+    "duplicate_my_kit",
+    "duplicate_my_magazine",
+    "export_my_data",
+    "get_my_data_access",
+    "get_my_quote_request",
+    "get_my_quote_requests",
+    "list_my_brand_kits",
+    "list_my_briefing_assets",
+    "list_my_kits",
+    "list_my_magazines",
+    "list_my_mockups",
+    "list_my_moments",
+    "list_my_selections",
+    "request_my_quote_adjustment",
+    "revoke_my_brand_kit_consent",
+    "save_my_brand_kit",
+    "save_my_kit",
+    "save_my_magazine",
+    "save_my_mockup",
+    "save_my_moment",
+    "save_my_selection",
+    "set_my_kit_archived",
+    "set_my_magazine_archived",
+    "set_my_selection_archived",
+    "withdraw_my_quote_contact_consent",
+    "withdraw_my_whatsapp_consent"
+   ],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [
+    "EXPERIMENTS_ENABLED",
+    "FEATURE_FLAG_VALUES"
+   ],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 77
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/minha-conta/orcamentos/:id",
+   "componente": "CustomerQuotePage",
+   "arquivo": "src/pages/CustomerQuotePage.tsx",
+   "definida_em": "src/App.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useContext",
+    "useCustomerAuth",
+    "useDialogLayer",
+    "useEffect",
+    "useLocation",
+    "useMemo",
+    "useNavigate",
+    "useParams",
+    "useQuoteCart",
+    "useRef",
+    "useState"
+   ],
+   "hooks_locais": [
+    "useCustomerAuth",
+    "useDialogLayer",
+    "useQuoteCart"
+   ],
+   "tabelas": [],
+   "rpcs": [
+    "claim_my_quote_requests",
+    "correct_my_data",
+    "correct_my_quote_phone",
+    "delete_my_data",
+    "export_my_data",
+    "get_my_data_access",
+    "get_my_quote_request",
+    "get_my_quote_requests",
+    "request_my_quote_adjustment",
+    "withdraw_my_quote_contact_consent",
+    "withdraw_my_whatsapp_consent"
+   ],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [
+    "CUSTOMER_ADJUSTMENTS_ENABLED",
+    "EXPERIMENTS_ENABLED",
+    "PERSISTENT_SHARED_SELECTIONS_ENABLED",
+    "QUOTE_DECISION_GROUPS_ENABLED"
+   ],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 47
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/montar-kit",
+   "componente": "KitBuilderPage",
+   "arquivo": "src/pages/KitBuilderPage.tsx",
+   "definida_em": "src/App.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAllCategories",
+    "useCatalog",
+    "useCategories",
+    "useContext",
+    "useCustomerAuth",
+    "useEffect",
+    "useLocation",
+    "useMemo",
+    "useNavigate",
+    "useProduct",
+    "useQuoteCart",
+    "useRef",
+    "useSearchParams",
+    "useState"
+   ],
+   "hooks_locais": [
+    "useAllCategories",
+    "useCatalog",
+    "useCategories",
+    "useCustomerAuth",
+    "useProduct",
+    "useQuoteCart"
+   ],
+   "tabelas": [],
+   "rpcs": [
+    "claim_my_quote_requests",
+    "correct_my_data",
+    "correct_my_quote_phone",
+    "delete_my_data",
+    "delete_my_kit",
+    "delete_my_magazine",
+    "duplicate_my_kit",
+    "duplicate_my_magazine",
+    "export_my_data",
+    "get_my_data_access",
+    "get_my_quote_request",
+    "get_my_quote_requests",
+    "list_my_kits",
+    "list_my_magazines",
+    "request_my_quote_adjustment",
+    "save_my_kit",
+    "save_my_magazine",
+    "set_my_kit_archived",
+    "set_my_magazine_archived",
+    "withdraw_my_quote_contact_consent",
+    "withdraw_my_whatsapp_consent"
+   ],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [
+    "CUSTOMER_ADJUSTMENTS_ENABLED",
+    "EXPERIMENTS_ENABLED",
+    "PERSISTENT_SHARED_SELECTIONS_ENABLED",
+    "QUOTE_DECISION_GROUPS_ENABLED"
+   ],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 58
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/orcamento",
+   "componente": "QuotePage",
+   "arquivo": "src/pages/QuotePage.tsx",
+   "definida_em": "src/App.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useBrandKit",
+    "useContext",
+    "useCustomerAuth",
+    "useDialogLayer",
+    "useEffect",
+    "useLocation",
+    "useMemo",
+    "useNavigate",
+    "useQuoteCart",
+    "useRef",
+    "useSearchParams",
+    "useSlowLoadingNotice",
+    "useState",
+    "useUnsavedExitGuard"
+   ],
+   "hooks_locais": [
+    "useBrandKit",
+    "useCustomerAuth",
+    "useDialogLayer",
+    "useQuoteCart",
+    "useSlowLoadingNotice",
+    "useUnsavedExitGuard"
+   ],
+   "tabelas": [],
+   "rpcs": [
+    "attach_my_briefing_assets_to_quote",
+    "claim_my_quote_requests",
+    "correct_my_data",
+    "correct_my_quote_phone",
+    "create_my_briefing_asset",
+    "delete_my_brand_kit",
+    "delete_my_briefing_asset",
+    "delete_my_data",
+    "delete_my_magazine",
+    "duplicate_my_magazine",
+    "export_my_data",
+    "get_my_data_access",
+    "get_my_quote_request",
+    "get_my_quote_requests",
+    "list_my_brand_kits",
+    "list_my_briefing_assets",
+    "list_my_magazines",
+    "request_my_quote_adjustment",
+    "revoke_my_brand_kit_consent",
+    "save_my_brand_kit",
+    "save_my_magazine",
+    "set_my_magazine_archived",
+    "withdraw_my_quote_contact_consent",
+    "withdraw_my_whatsapp_consent"
+   ],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [
+    "CUSTOMER_ADJUSTMENTS_ENABLED",
+    "EXPERIMENTS_ENABLED",
+    "PERSISTENT_SHARED_SELECTIONS_ENABLED",
+    "QUOTE_DECISION_GROUPS_ENABLED"
+   ],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 108
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/orcamento/enviado/:protocol",
+   "componente": "QuoteSentPage",
+   "arquivo": "src/pages/QuoteSentPage.tsx",
+   "definida_em": "src/App.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useContext",
+    "useCustomerAuth",
+    "useEffect",
+    "useInitialSuccessScroll",
+    "useNavigate",
+    "useParams",
+    "useState"
+   ],
+   "hooks_locais": [
+    "useCustomerAuth",
+    "useInitialSuccessScroll"
+   ],
+   "tabelas": [],
+   "rpcs": [
+    "attach_my_briefing_assets_to_quote",
+    "create_my_briefing_asset",
+    "delete_my_briefing_asset",
+    "list_my_briefing_assets"
+   ],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [
+    "EXPERIMENTS_ENABLED"
+   ],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 22
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/presente/:token",
+   "componente": "PresentPage",
+   "arquivo": "src/pages/PresentPage.tsx",
+   "definida_em": "src/App.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useEffect"
+   ],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [
+    "EXPERIMENTS_ENABLED"
+   ],
+   "papeis": [],
+   "arquivos_puxados": 18
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/privacidade",
+   "componente": "PrivacyPage",
+   "arquivo": "src/pages/PrivacyPage.tsx",
+   "definida_em": "src/App.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useEffect",
+    "useLocation",
+    "useState"
+   ],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [
+    "EXPERIMENTS_ENABLED"
+   ],
+   "papeis": [],
+   "arquivos_puxados": 19
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/produto/:identifier",
+   "componente": "ProductPage",
+   "arquivo": "src/pages/ProductPage.tsx",
+   "definida_em": "src/App.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAllCategories",
+    "useBrandKit",
+    "useCallback",
+    "useCatalog",
+    "useCategories",
+    "useContext",
+    "useCustomerAuth",
+    "useDialogLayer",
+    "useEffect",
+    "useId",
+    "useLayoutEffect",
+    "useLocation",
+    "useMemo",
+    "useNavigate",
+    "useOverlayHistory",
+    "usePairProducts",
+    "useParams",
+    "useProduct",
+    "useQuoteCart",
+    "useRef",
+    "useState"
+   ],
+   "hooks_locais": [
+    "useAllCategories",
+    "useBrandKit",
+    "useCatalog",
+    "useCategories",
+    "useCustomerAuth",
+    "useDialogLayer",
+    "useOverlayHistory",
+    "useProduct",
+    "useQuoteCart"
+   ],
+   "tabelas": [],
+   "rpcs": [
+    "attach_my_briefing_assets_to_quote",
+    "create_my_briefing_asset",
+    "delete_my_brand_kit",
+    "delete_my_briefing_asset",
+    "delete_my_mockup",
+    "list_my_brand_kits",
+    "list_my_briefing_assets",
+    "list_my_mockups",
+    "revoke_my_brand_kit_consent",
+    "save_my_brand_kit",
+    "save_my_mockup"
+   ],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [
+    "EXPERIMENTS_ENABLED"
+   ],
+   "papeis": [
+    "anon",
+    "papel"
+   ],
+   "arquivos_puxados": 105
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/quiz",
+   "componente": "QuizPage",
+   "arquivo": "src/pages/QuizPage.tsx",
+   "definida_em": "src/App.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAllCategories",
+    "useBrandKit",
+    "useCallback",
+    "useCatalog",
+    "useCategories",
+    "useContext",
+    "useEffect",
+    "useMemo",
+    "useNavigate",
+    "useProduct",
+    "useQuoteCart",
+    "useState"
+   ],
+   "hooks_locais": [
+    "useAllCategories",
+    "useBrandKit",
+    "useCatalog",
+    "useCategories",
+    "useProduct",
+    "useQuoteCart"
+   ],
+   "tabelas": [],
+   "rpcs": [
+    "attach_my_briefing_assets_to_quote",
+    "create_my_briefing_asset",
+    "delete_my_brand_kit",
+    "delete_my_briefing_asset",
+    "delete_my_magazine",
+    "duplicate_my_magazine",
+    "list_my_brand_kits",
+    "list_my_briefing_assets",
+    "list_my_magazines",
+    "revoke_my_brand_kit_consent",
+    "save_my_brand_kit",
+    "save_my_magazine",
+    "set_my_magazine_archived"
+   ],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [
+    "CUSTOMER_ADJUSTMENTS_ENABLED",
+    "EXPERIMENTS_ENABLED",
+    "PERSISTENT_SHARED_SELECTIONS_ENABLED",
+    "QUOTE_DECISION_GROUPS_ENABLED"
+   ],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 62
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/revista/:token",
+   "componente": "MagazinePage",
+   "arquivo": "src/pages/MagazinePage.tsx",
+   "definida_em": "src/App.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useCallback",
+    "useEffect",
+    "useMemo",
+    "useRef",
+    "useSearchParams",
+    "useState"
+   ],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [
+    "delete_my_magazine",
+    "duplicate_my_magazine",
+    "list_my_magazines",
+    "save_my_magazine",
+    "set_my_magazine_archived"
+   ],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [
+    "CUSTOMER_ADJUSTMENTS_ENABLED",
+    "EXPERIMENTS_ENABLED",
+    "PERSISTENT_SHARED_SELECTIONS_ENABLED",
+    "QUOTE_DECISION_GROUPS_ENABLED"
+   ],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 41
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/revista/:token/imprimir",
+   "componente": "MagazinePrintPage",
+   "arquivo": "src/pages/MagazinePrintPage.tsx",
+   "definida_em": "src/App.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useCallback",
+    "useEffect",
+    "useSearchParams"
+   ],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [
+    "delete_my_magazine",
+    "duplicate_my_magazine",
+    "list_my_magazines",
+    "save_my_magazine",
+    "set_my_magazine_archived"
+   ],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [
+    "CUSTOMER_ADJUSTMENTS_ENABLED",
+    "EXPERIMENTS_ENABLED",
+    "PERSISTENT_SHARED_SELECTIONS_ENABLED",
+    "QUOTE_DECISION_GROUPS_ENABLED"
+   ],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 38
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/selecoes/compartilhada",
+   "componente": "SharedSelectionPage",
+   "arquivo": "src/pages/SharedSelectionPage.tsx",
+   "definida_em": "src/App.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useContext",
+    "useDialogLayer",
+    "useEffect",
+    "useLocation",
+    "useMemo",
+    "useNavigate",
+    "useQuoteCart",
+    "useRef",
+    "useSearchParams",
+    "useState"
+   ],
+   "hooks_locais": [
+    "useDialogLayer",
+    "useQuoteCart"
+   ],
+   "tabelas": [],
+   "rpcs": [
+    "delete_my_magazine",
+    "duplicate_my_magazine",
+    "list_my_magazines",
+    "save_my_magazine",
+    "set_my_magazine_archived"
+   ],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [
+    "CUSTOMER_ADJUSTMENTS_ENABLED",
+    "EXPERIMENTS_ENABLED",
+    "PERSISTENT_SHARED_SELECTIONS_ENABLED",
+    "QUOTE_DECISION_GROUPS_ENABLED"
+   ],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 59
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/sobre",
+   "componente": "AboutPage",
+   "arquivo": "src/pages/AboutPage.tsx",
+   "definida_em": "src/App.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useEffect"
+   ],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [
+    "EXPERIMENTS_ENABLED"
+   ],
+   "papeis": [],
+   "arquivos_puxados": 19
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/tendencias",
+   "componente": "TrendsPage",
+   "arquivo": "src/pages/TrendsPage.tsx",
+   "definida_em": "src/App.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useCallback",
+    "useEffect"
+   ],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [
+    "EXPERIMENTS_ENABLED"
+   ],
+   "papeis": [],
+   "arquivos_puxados": 25
+  }
+ ],
+ "rotas_http_backend": [
+  {
+   "metodo": "POST",
+   "caminho": "/api/approval-token",
+   "arquivo": "api/approval-token.ts",
+   "tabelas": [],
+   "env": [
+    "SITE_PUBLIC_ORIGIN",
+    "VERCEL_BRANCH_URL",
+    "VERCEL_ENV",
+    "VERCEL_URL"
+   ],
+   "rpcs": [],
+   "diretos": {
+    "tabelas": [],
+    "rpcs": [],
+    "env": []
+   },
+   "origem": "vercel/api",
+   "rewrites_de": [],
+   "cron": null,
+   "max_duration": 10,
+   "chamada_por": [
+    "src/lib/approval.ts"
+   ]
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/api/briefing-assets",
+   "arquivo": "api/briefing-assets.ts",
+   "tabelas": [],
+   "env": [
+    "COMMERCIAL_TEAM_ALERT_EMAIL",
+    "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
+    "COMMERCIAL_TEAM_WEBHOOK_URL",
+    "CRON_SECRET",
+    "LEAD_SCHEMA_STRICT",
+    "OPERATIONS_ALERT_WEBHOOK_TOKEN",
+    "OPERATIONS_ALERT_WEBHOOK_URL",
+    "RESEND_API_KEY",
+    "SITE_EMAIL_FROM",
+    "SITE_PREVIEW_SUPABASE_PROJECT_REF",
+    "SITE_PUBLIC_ORIGIN",
+    "SITE_REQUEST_HASH_SALT",
+    "SITE_SUPABASE_SECRET_KEY",
+    "SITE_SUPABASE_SERVICE_JWT",
+    "SITE_SUPABASE_URL",
+    "VERCEL_BRANCH_URL",
+    "VERCEL_ENV",
+    "VERCEL_URL",
+    "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
+    "WHATSAPP_ACCESS_TOKEN",
+    "WHATSAPP_GRAPH_API_VERSION",
+    "WHATSAPP_PHONE_NUMBER_ID",
+    "WHATSAPP_QUOTE_TEMPLATE"
+   ],
+   "rpcs": [
+    "check_cron_heartbeats",
+    "check_site_rate_limit",
+    "claim_site_commercial_team_alert",
+    "claim_site_notification_deliveries",
+    "claim_site_quote_notification",
+    "confirm_site_briefing_asset_sanitized",
+    "create_site_contact_request",
+    "create_site_quote_request",
+    "finalize_site_notification_delivery",
+    "get_my_briefing_asset_verification",
+    "preflight_site_lead_request",
+    "record_cron_heartbeat",
+    "record_site_notification_dispatch_started",
+    "record_site_notification_provider_acceptance",
+    "reject_site_briefing_asset_verification",
+    "site_notification_queue_health"
+   ],
+   "diretos": {
+    "tabelas": [],
+    "rpcs": [
+     "confirm_site_briefing_asset_sanitized",
+     "get_my_briefing_asset_verification",
+     "reject_site_briefing_asset_verification"
+    ],
+    "env": []
+   },
+   "origem": "vercel/api",
+   "rewrites_de": [],
+   "cron": null,
+   "max_duration": 15,
+   "chamada_por": [
+    "src/lib/briefingAssets.ts"
+   ]
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/api/campaign-token",
+   "arquivo": "api/campaign-token.ts",
+   "tabelas": [],
+   "env": [
+    "SITE_PUBLIC_ORIGIN",
+    "VERCEL_BRANCH_URL",
+    "VERCEL_ENV",
+    "VERCEL_URL"
+   ],
+   "rpcs": [],
+   "diretos": {
+    "tabelas": [],
+    "rpcs": [],
+    "env": []
+   },
+   "origem": "vercel/api",
+   "rewrites_de": [],
+   "cron": null,
+   "max_duration": 10,
+   "chamada_por": [
+    "src/components/QuoteDrawer.tsx",
+    "src/components/quiz/ShareResult.tsx",
+    "src/pages/SwipePage.tsx"
+   ]
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/api/cnpj",
+   "arquivo": "api/cnpj.ts",
+   "tabelas": [],
+   "env": [
+    "COMMERCIAL_TEAM_ALERT_EMAIL",
+    "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
+    "COMMERCIAL_TEAM_WEBHOOK_URL",
+    "CRON_SECRET",
+    "LEAD_SCHEMA_STRICT",
+    "OPERATIONS_ALERT_WEBHOOK_TOKEN",
+    "OPERATIONS_ALERT_WEBHOOK_URL",
+    "RESEND_API_KEY",
+    "SITE_EMAIL_FROM",
+    "SITE_PREVIEW_SUPABASE_PROJECT_REF",
+    "SITE_PUBLIC_ORIGIN",
+    "SITE_REQUEST_HASH_SALT",
+    "SITE_SUPABASE_SECRET_KEY",
+    "SITE_SUPABASE_SERVICE_JWT",
+    "SITE_SUPABASE_URL",
+    "VERCEL_BRANCH_URL",
+    "VERCEL_ENV",
+    "VERCEL_URL",
+    "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
+    "WHATSAPP_ACCESS_TOKEN",
+    "WHATSAPP_GRAPH_API_VERSION",
+    "WHATSAPP_PHONE_NUMBER_ID",
+    "WHATSAPP_QUOTE_TEMPLATE"
+   ],
+   "rpcs": [
+    "check_cron_heartbeats",
+    "check_site_rate_limit",
+    "claim_site_commercial_team_alert",
+    "claim_site_notification_deliveries",
+    "claim_site_quote_notification",
+    "create_site_contact_request",
+    "create_site_quote_request",
+    "finalize_site_notification_delivery",
+    "preflight_site_lead_request",
+    "record_cron_heartbeat",
+    "record_site_notification_dispatch_started",
+    "record_site_notification_provider_acceptance",
+    "site_notification_queue_health"
+   ],
+   "diretos": {
+    "tabelas": [],
+    "rpcs": [],
+    "env": [
+     "SITE_REQUEST_HASH_SALT"
+    ]
+   },
+   "origem": "vercel/api",
+   "rewrites_de": [],
+   "cron": null,
+   "max_duration": null,
+   "chamada_por": [
+    "src/lib/cnpjLookup.ts"
+   ]
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/api/commercial-alerts",
+   "arquivo": "api/commercial-alerts.ts",
+   "tabelas": [],
+   "env": [
+    "COMMERCIAL_TEAM_ALERT_EMAIL",
+    "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
+    "COMMERCIAL_TEAM_WEBHOOK_URL",
+    "CRON_SECRET",
+    "LEAD_SCHEMA_STRICT",
+    "OPERATIONS_ALERT_WEBHOOK_TOKEN",
+    "OPERATIONS_ALERT_WEBHOOK_URL",
+    "RESEND_API_KEY",
+    "SITE_EMAIL_FROM",
+    "SITE_PREVIEW_SUPABASE_PROJECT_REF",
+    "SITE_PUBLIC_ORIGIN",
+    "SITE_REQUEST_HASH_SALT",
+    "SITE_SUPABASE_SECRET_KEY",
+    "SITE_SUPABASE_SERVICE_JWT",
+    "SITE_SUPABASE_URL",
+    "VERCEL_BRANCH_URL",
+    "VERCEL_ENV",
+    "VERCEL_URL",
+    "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
+    "WHATSAPP_ACCESS_TOKEN",
+    "WHATSAPP_GRAPH_API_VERSION",
+    "WHATSAPP_PHONE_NUMBER_ID",
+    "WHATSAPP_QUOTE_TEMPLATE"
+   ],
+   "rpcs": [
+    "check_cron_heartbeats",
+    "check_site_rate_limit",
+    "claim_site_commercial_team_alert",
+    "claim_site_commercial_team_alerts",
+    "claim_site_notification_deliveries",
+    "claim_site_quote_notification",
+    "create_site_contact_request",
+    "create_site_quote_request",
+    "finalize_site_notification_delivery",
+    "preflight_site_lead_request",
+    "record_cron_heartbeat",
+    "record_site_notification_dispatch_started",
+    "record_site_notification_provider_acceptance",
+    "site_notification_queue_health"
+   ],
+   "diretos": {
+    "tabelas": [],
+    "rpcs": [
+     "claim_site_commercial_team_alerts"
+    ],
+    "env": [
+     "CRON_SECRET",
+     "OPERATIONS_ALERT_WEBHOOK_URL"
+    ]
+   },
+   "origem": "vercel/api",
+   "rewrites_de": [],
+   "cron": null,
+   "max_duration": 15,
+   "chamada_por": []
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/api/contact-requests",
+   "arquivo": "api/contact-requests.ts",
+   "tabelas": [],
+   "env": [
+    "COMMERCIAL_TEAM_ALERT_EMAIL",
+    "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
+    "COMMERCIAL_TEAM_WEBHOOK_URL",
+    "CRON_SECRET",
+    "LEAD_SCHEMA_STRICT",
+    "OPERATIONS_ALERT_WEBHOOK_TOKEN",
+    "OPERATIONS_ALERT_WEBHOOK_URL",
+    "RESEND_API_KEY",
+    "SITE_EMAIL_FROM",
+    "SITE_PREVIEW_SUPABASE_PROJECT_REF",
+    "SITE_PUBLIC_ORIGIN",
+    "SITE_REQUEST_HASH_SALT",
+    "SITE_SUPABASE_SECRET_KEY",
+    "SITE_SUPABASE_SERVICE_JWT",
+    "SITE_SUPABASE_URL",
+    "VERCEL_BRANCH_URL",
+    "VERCEL_ENV",
+    "VERCEL_URL",
+    "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
+    "WHATSAPP_ACCESS_TOKEN",
+    "WHATSAPP_GRAPH_API_VERSION",
+    "WHATSAPP_PHONE_NUMBER_ID",
+    "WHATSAPP_QUOTE_TEMPLATE"
+   ],
+   "rpcs": [
+    "check_cron_heartbeats",
+    "check_site_rate_limit",
+    "claim_site_commercial_team_alert",
+    "claim_site_notification_deliveries",
+    "claim_site_quote_notification",
+    "create_site_contact_request",
+    "create_site_quote_request",
+    "finalize_site_notification_delivery",
+    "preflight_site_lead_request",
+    "record_cron_heartbeat",
+    "record_site_notification_dispatch_started",
+    "record_site_notification_provider_acceptance",
+    "site_notification_queue_health"
+   ],
+   "diretos": {
+    "tabelas": [],
+    "rpcs": [],
+    "env": []
+   },
+   "origem": "vercel/api",
+   "rewrites_de": [],
+   "cron": null,
+   "max_duration": 30,
+   "chamada_por": [
+    "src/lib/http.ts"
+   ]
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/api/cron-watchdog",
+   "arquivo": "api/cron-watchdog.ts",
+   "tabelas": [],
+   "env": [
+    "COMMERCIAL_TEAM_ALERT_EMAIL",
+    "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
+    "COMMERCIAL_TEAM_WEBHOOK_URL",
+    "CRON_SECRET",
+    "LEAD_SCHEMA_STRICT",
+    "OPERATIONS_ALERT_WEBHOOK_TOKEN",
+    "OPERATIONS_ALERT_WEBHOOK_URL",
+    "RESEND_API_KEY",
+    "SITE_EMAIL_FROM",
+    "SITE_PREVIEW_SUPABASE_PROJECT_REF",
+    "SITE_PUBLIC_ORIGIN",
+    "SITE_REQUEST_HASH_SALT",
+    "SITE_SUPABASE_SECRET_KEY",
+    "SITE_SUPABASE_SERVICE_JWT",
+    "SITE_SUPABASE_URL",
+    "VERCEL_BRANCH_URL",
+    "VERCEL_ENV",
+    "VERCEL_URL",
+    "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
+    "WHATSAPP_ACCESS_TOKEN",
+    "WHATSAPP_GRAPH_API_VERSION",
+    "WHATSAPP_PHONE_NUMBER_ID",
+    "WHATSAPP_QUOTE_TEMPLATE"
+   ],
+   "rpcs": [
+    "check_cron_heartbeats",
+    "check_site_rate_limit",
+    "claim_site_commercial_team_alert",
+    "claim_site_notification_deliveries",
+    "claim_site_quote_notification",
+    "create_site_contact_request",
+    "create_site_quote_request",
+    "finalize_site_notification_delivery",
+    "preflight_site_lead_request",
+    "record_cron_heartbeat",
+    "record_site_notification_dispatch_started",
+    "record_site_notification_provider_acceptance",
+    "site_notification_queue_health"
+   ],
+   "diretos": {
+    "tabelas": [],
+    "rpcs": [],
+    "env": [
+     "CRON_SECRET",
+     "OPERATIONS_ALERT_WEBHOOK_URL"
+    ]
+   },
+   "origem": "vercel/api",
+   "rewrites_de": [],
+   "cron": null,
+   "max_duration": 15,
+   "chamada_por": []
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/api/customer-proposals",
+   "arquivo": "api/customer-proposals.ts",
+   "tabelas": [],
+   "env": [
+    "COMMERCIAL_TEAM_ALERT_EMAIL",
+    "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
+    "COMMERCIAL_TEAM_WEBHOOK_URL",
+    "CRON_SECRET",
+    "LEAD_SCHEMA_STRICT",
+    "OPERATIONS_ALERT_WEBHOOK_TOKEN",
+    "OPERATIONS_ALERT_WEBHOOK_URL",
+    "RESEND_API_KEY",
+    "SITE_EMAIL_FROM",
+    "SITE_PREVIEW_SUPABASE_PROJECT_REF",
+    "SITE_PUBLIC_ORIGIN",
+    "SITE_REQUEST_HASH_SALT",
+    "SITE_SUPABASE_SECRET_KEY",
+    "SITE_SUPABASE_SERVICE_JWT",
+    "SITE_SUPABASE_URL",
+    "VERCEL_BRANCH_URL",
+    "VERCEL_ENV",
+    "VERCEL_URL",
+    "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
+    "WHATSAPP_ACCESS_TOKEN",
+    "WHATSAPP_GRAPH_API_VERSION",
+    "WHATSAPP_PHONE_NUMBER_ID",
+    "WHATSAPP_QUOTE_TEMPLATE"
+   ],
+   "rpcs": [
+    "check_cron_heartbeats",
+    "check_site_rate_limit",
+    "claim_site_commercial_team_alert",
+    "claim_site_notification_deliveries",
+    "claim_site_quote_notification",
+    "create_site_contact_request",
+    "create_site_quote_request",
+    "finalize_site_notification_delivery",
+    "get_my_proposal_document",
+    "preflight_site_lead_request",
+    "record_cron_heartbeat",
+    "record_site_notification_dispatch_started",
+    "record_site_notification_provider_acceptance",
+    "site_notification_queue_health"
+   ],
+   "diretos": {
+    "tabelas": [],
+    "rpcs": [
+     "get_my_proposal_document"
+    ],
+    "env": []
+   },
+   "origem": "vercel/api",
+   "rewrites_de": [],
+   "cron": null,
+   "max_duration": 15,
+   "chamada_por": [
+    "src/pages/CustomerQuotePage.tsx"
+   ]
+  },
+  {
+   "metodo": "GET,HEAD",
+   "caminho": "/api/health",
+   "arquivo": "api/health.ts",
+   "tabelas": [],
+   "env": [
+    "COMMERCIAL_TEAM_ALERT_EMAIL",
+    "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
+    "COMMERCIAL_TEAM_WEBHOOK_URL",
+    "CRON_SECRET",
+    "LEAD_SCHEMA_STRICT",
+    "OPERATIONS_ALERT_WEBHOOK_TOKEN",
+    "OPERATIONS_ALERT_WEBHOOK_URL",
+    "RESEND_API_KEY",
+    "SITE_EMAIL_FROM",
+    "SITE_PREVIEW_SUPABASE_PROJECT_REF",
+    "SITE_PUBLIC_ORIGIN",
+    "SITE_REQUEST_HASH_SALT",
+    "SITE_SUPABASE_SECRET_KEY",
+    "SITE_SUPABASE_SERVICE_JWT",
+    "SITE_SUPABASE_URL",
+    "VERCEL_BRANCH_URL",
+    "VERCEL_ENV",
+    "VERCEL_URL",
+    "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
+    "WHATSAPP_ACCESS_TOKEN",
+    "WHATSAPP_GRAPH_API_VERSION",
+    "WHATSAPP_PHONE_NUMBER_ID",
+    "WHATSAPP_QUOTE_TEMPLATE"
+   ],
+   "rpcs": [
+    "check_cron_heartbeats",
+    "check_site_rate_limit",
+    "claim_site_commercial_team_alert",
+    "claim_site_notification_deliveries",
+    "claim_site_quote_notification",
+    "create_site_contact_request",
+    "create_site_quote_request",
+    "finalize_site_notification_delivery",
+    "preflight_site_lead_request",
+    "record_cron_heartbeat",
+    "record_site_notification_dispatch_started",
+    "record_site_notification_provider_acceptance",
+    "site_notification_queue_health"
+   ],
+   "diretos": {
+    "tabelas": [],
+    "rpcs": [],
+    "env": []
+   },
+   "origem": "vercel/api",
+   "rewrites_de": [],
+   "cron": null,
+   "max_duration": 10,
+   "chamada_por": []
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/api/ideas",
+   "arquivo": "api/ideas.ts",
+   "tabelas": [],
+   "env": [
+    "CATALOG_BASE_URL",
+    "COMMERCIAL_TEAM_ALERT_EMAIL",
+    "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
+    "COMMERCIAL_TEAM_WEBHOOK_URL",
+    "CRON_SECRET",
+    "LEAD_SCHEMA_STRICT",
+    "OPERATIONS_ALERT_WEBHOOK_TOKEN",
+    "OPERATIONS_ALERT_WEBHOOK_URL",
+    "RESEND_API_KEY",
+    "SITE_EMAIL_FROM",
+    "SITE_PREVIEW_SUPABASE_PROJECT_REF",
+    "SITE_PUBLIC_ORIGIN",
+    "SITE_REQUEST_HASH_SALT",
+    "SITE_SUPABASE_SECRET_KEY",
+    "SITE_SUPABASE_SERVICE_JWT",
+    "SITE_SUPABASE_URL",
+    "VERCEL_BRANCH_URL",
+    "VERCEL_ENV",
+    "VERCEL_URL",
+    "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
+    "WHATSAPP_ACCESS_TOKEN",
+    "WHATSAPP_GRAPH_API_VERSION",
+    "WHATSAPP_PHONE_NUMBER_ID",
+    "WHATSAPP_QUOTE_TEMPLATE"
+   ],
+   "rpcs": [
+    "check_cron_heartbeats",
+    "check_site_rate_limit",
+    "claim_site_commercial_team_alert",
+    "claim_site_notification_deliveries",
+    "claim_site_quote_notification",
+    "create_site_contact_request",
+    "create_site_quote_request",
+    "finalize_site_notification_delivery",
+    "preflight_site_lead_request",
+    "record_cron_heartbeat",
+    "record_site_notification_dispatch_started",
+    "record_site_notification_provider_acceptance",
+    "site_notification_queue_health"
+   ],
+   "diretos": {
+    "tabelas": [],
+    "rpcs": [],
+    "env": [
+     "SITE_REQUEST_HASH_SALT"
+    ]
+   },
+   "origem": "vercel/api",
+   "rewrites_de": [],
+   "cron": null,
+   "max_duration": 30,
+   "chamada_por": [
+    "src/pages/IdeaAiPage.tsx"
+   ]
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/api/kit-ai",
+   "arquivo": "api/kit-ai.ts",
+   "tabelas": [],
+   "env": [
+    "COMMERCIAL_TEAM_ALERT_EMAIL",
+    "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
+    "COMMERCIAL_TEAM_WEBHOOK_URL",
+    "CRON_SECRET",
+    "LEAD_SCHEMA_STRICT",
+    "OPERATIONS_ALERT_WEBHOOK_TOKEN",
+    "OPERATIONS_ALERT_WEBHOOK_URL",
+    "RESEND_API_KEY",
+    "SITE_EMAIL_FROM",
+    "SITE_PREVIEW_SUPABASE_PROJECT_REF",
+    "SITE_PUBLIC_ORIGIN",
+    "SITE_REQUEST_HASH_SALT",
+    "SITE_SUPABASE_SECRET_KEY",
+    "SITE_SUPABASE_SERVICE_JWT",
+    "SITE_SUPABASE_URL",
+    "VERCEL_BRANCH_URL",
+    "VERCEL_ENV",
+    "VERCEL_URL",
+    "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
+    "WHATSAPP_ACCESS_TOKEN",
+    "WHATSAPP_GRAPH_API_VERSION",
+    "WHATSAPP_PHONE_NUMBER_ID",
+    "WHATSAPP_QUOTE_TEMPLATE"
+   ],
+   "rpcs": [
+    "check_cron_heartbeats",
+    "check_site_rate_limit",
+    "claim_site_commercial_team_alert",
+    "claim_site_notification_deliveries",
+    "claim_site_quote_notification",
+    "create_site_contact_request",
+    "create_site_quote_request",
+    "finalize_site_notification_delivery",
+    "preflight_site_lead_request",
+    "record_cron_heartbeat",
+    "record_site_notification_dispatch_started",
+    "record_site_notification_provider_acceptance",
+    "site_notification_queue_health"
+   ],
+   "diretos": {
+    "tabelas": [],
+    "rpcs": [],
+    "env": [
+     "SITE_REQUEST_HASH_SALT"
+    ]
+   },
+   "origem": "vercel/api",
+   "rewrites_de": [],
+   "cron": null,
+   "max_duration": 30,
+   "chamada_por": [
+    "src/components/kit/KitIdentity.tsx",
+    "src/components/kit/KitPrompt.tsx"
+   ]
+  },
+  {
+   "metodo": "GET,HEAD",
+   "caminho": "/api/llms-full",
+   "arquivo": "api/llms-full.ts",
+   "tabelas": [],
+   "env": [
+    "NODE_ENV",
+    "SITE_TEST_APP_SHELL",
+    "VITE_PRODUCT_CATALOG_RESOURCE"
+   ],
+   "rpcs": [],
+   "diretos": {
+    "tabelas": [],
+    "rpcs": [],
+    "env": []
+   },
+   "origem": "vercel/api",
+   "rewrites_de": [
+    "/llms-full.txt"
+   ],
+   "cron": null,
+   "max_duration": 10,
+   "chamada_por": []
+  },
+  {
+   "metodo": "GET,HEAD",
+   "caminho": "/api/not-found",
+   "arquivo": "api/not-found.ts",
+   "tabelas": [],
+   "env": [
+    "NODE_ENV",
+    "SITE_TEST_APP_SHELL",
+    "VITE_PRODUCT_CATALOG_RESOURCE"
+   ],
+   "rpcs": [],
+   "diretos": {
+    "tabelas": [],
+    "rpcs": [],
+    "env": []
+   },
+   "origem": "vercel/api",
+   "rewrites_de": [
+    "/:path((?!api/|_vercel/|assets/|images/|brand/|fonts/|sitemap\\.xml$|robots\\.txt$|favicon\\.svg$|manifest\\.webmanifest$|icons/).*)"
+   ],
+   "cron": null,
+   "max_duration": 15,
+   "chamada_por": []
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/api/notification-events-resend",
+   "arquivo": "api/notification-events-resend.ts",
+   "tabelas": [],
+   "env": [
+    "COMMERCIAL_TEAM_ALERT_EMAIL",
+    "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
+    "COMMERCIAL_TEAM_WEBHOOK_URL",
+    "CRON_SECRET",
+    "LEAD_SCHEMA_STRICT",
+    "OPERATIONS_ALERT_WEBHOOK_TOKEN",
+    "OPERATIONS_ALERT_WEBHOOK_URL",
+    "RESEND_API_KEY",
+    "RESEND_WEBHOOK_SECRET",
+    "SITE_EMAIL_FROM",
+    "SITE_PREVIEW_SUPABASE_PROJECT_REF",
+    "SITE_PUBLIC_ORIGIN",
+    "SITE_REQUEST_HASH_SALT",
+    "SITE_SUPABASE_SECRET_KEY",
+    "SITE_SUPABASE_SERVICE_JWT",
+    "SITE_SUPABASE_URL",
+    "VERCEL_BRANCH_URL",
+    "VERCEL_ENV",
+    "VERCEL_URL",
+    "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
+    "WHATSAPP_ACCESS_TOKEN",
+    "WHATSAPP_GRAPH_API_VERSION",
+    "WHATSAPP_PHONE_NUMBER_ID",
+    "WHATSAPP_QUOTE_TEMPLATE"
+   ],
+   "rpcs": [
+    "apply_site_notification_provider_event",
+    "check_cron_heartbeats",
+    "check_site_rate_limit",
+    "claim_site_commercial_team_alert",
+    "claim_site_notification_deliveries",
+    "claim_site_quote_notification",
+    "create_site_contact_request",
+    "create_site_quote_request",
+    "finalize_site_notification_delivery",
+    "preflight_site_lead_request",
+    "record_cron_heartbeat",
+    "record_site_notification_dispatch_started",
+    "record_site_notification_provider_acceptance",
+    "site_notification_queue_health"
+   ],
+   "diretos": {
+    "tabelas": [],
+    "rpcs": [
+     "apply_site_notification_provider_event"
+    ],
+    "env": [
+     "RESEND_WEBHOOK_SECRET"
+    ]
+   },
+   "origem": "vercel/api",
+   "rewrites_de": [],
+   "cron": null,
+   "max_duration": 15,
+   "chamada_por": []
+  },
+  {
+   "metodo": "GET,POST",
+   "caminho": "/api/notification-events-whatsapp",
+   "arquivo": "api/notification-events-whatsapp.ts",
+   "tabelas": [],
+   "env": [
+    "COMMERCIAL_TEAM_ALERT_EMAIL",
+    "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
+    "COMMERCIAL_TEAM_WEBHOOK_URL",
+    "CRON_SECRET",
+    "LEAD_SCHEMA_STRICT",
+    "OPERATIONS_ALERT_WEBHOOK_TOKEN",
+    "OPERATIONS_ALERT_WEBHOOK_URL",
+    "RESEND_API_KEY",
+    "SITE_EMAIL_FROM",
+    "SITE_PREVIEW_SUPABASE_PROJECT_REF",
+    "SITE_PUBLIC_ORIGIN",
+    "SITE_REQUEST_HASH_SALT",
+    "SITE_SUPABASE_SECRET_KEY",
+    "SITE_SUPABASE_SERVICE_JWT",
+    "SITE_SUPABASE_URL",
+    "VERCEL_BRANCH_URL",
+    "VERCEL_ENV",
+    "VERCEL_URL",
+    "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
+    "WHATSAPP_ACCESS_TOKEN",
+    "WHATSAPP_APP_SECRET",
+    "WHATSAPP_GRAPH_API_VERSION",
+    "WHATSAPP_PHONE_NUMBER_ID",
+    "WHATSAPP_QUOTE_TEMPLATE",
+    "WHATSAPP_WEBHOOK_VERIFY_TOKEN"
+   ],
+   "rpcs": [
+    "apply_site_notification_provider_event",
+    "check_cron_heartbeats",
+    "check_site_rate_limit",
+    "claim_site_commercial_team_alert",
+    "claim_site_notification_deliveries",
+    "claim_site_quote_notification",
+    "create_site_contact_request",
+    "create_site_quote_request",
+    "finalize_site_notification_delivery",
+    "preflight_site_lead_request",
+    "record_cron_heartbeat",
+    "record_site_notification_dispatch_started",
+    "record_site_notification_provider_acceptance",
+    "site_notification_queue_health"
+   ],
+   "diretos": {
+    "tabelas": [],
+    "rpcs": [
+     "apply_site_notification_provider_event"
+    ],
+    "env": [
+     "WHATSAPP_APP_SECRET",
+     "WHATSAPP_WEBHOOK_VERIFY_TOKEN"
+    ]
+   },
+   "origem": "vercel/api",
+   "rewrites_de": [],
+   "cron": null,
+   "max_duration": 15,
+   "chamada_por": []
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/api/notifications",
+   "arquivo": "api/notifications.ts",
+   "tabelas": [],
+   "env": [
+    "COMMERCIAL_TEAM_ALERT_EMAIL",
+    "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
+    "COMMERCIAL_TEAM_WEBHOOK_URL",
+    "CRON_SECRET",
+    "LEAD_SCHEMA_STRICT",
+    "OPERATIONS_ALERT_WEBHOOK_TOKEN",
+    "OPERATIONS_ALERT_WEBHOOK_URL",
+    "RESEND_API_KEY",
+    "SITE_EMAIL_FROM",
+    "SITE_PREVIEW_SUPABASE_PROJECT_REF",
+    "SITE_PUBLIC_ORIGIN",
+    "SITE_REQUEST_HASH_SALT",
+    "SITE_SUPABASE_SECRET_KEY",
+    "SITE_SUPABASE_SERVICE_JWT",
+    "SITE_SUPABASE_URL",
+    "VERCEL_BRANCH_URL",
+    "VERCEL_ENV",
+    "VERCEL_URL",
+    "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
+    "WHATSAPP_ACCESS_TOKEN",
+    "WHATSAPP_GRAPH_API_VERSION",
+    "WHATSAPP_PHONE_NUMBER_ID",
+    "WHATSAPP_QUOTE_TEMPLATE"
+   ],
+   "rpcs": [
+    "check_cron_heartbeats",
+    "check_site_rate_limit",
+    "claim_site_commercial_team_alert",
+    "claim_site_notification_deliveries",
+    "claim_site_quote_notification",
+    "create_site_contact_request",
+    "create_site_quote_request",
+    "finalize_site_notification_delivery",
+    "preflight_site_lead_request",
+    "record_cron_heartbeat",
+    "record_site_notification_dispatch_started",
+    "record_site_notification_provider_acceptance",
+    "site_notification_queue_health"
+   ],
+   "diretos": {
+    "tabelas": [],
+    "rpcs": [
+     "claim_site_notification_deliveries",
+     "claim_site_quote_notification",
+     "finalize_site_notification_delivery",
+     "record_site_notification_dispatch_started",
+     "record_site_notification_provider_acceptance",
+     "site_notification_queue_health"
+    ],
+    "env": [
+     "CRON_SECRET",
+     "OPERATIONS_ALERT_WEBHOOK_URL"
+    ]
+   },
+   "origem": "vercel/api",
+   "rewrites_de": [],
+   "cron": "0 4 * * *",
+   "max_duration": 30,
+   "chamada_por": []
+  },
+  {
+   "metodo": "GET,HEAD",
+   "caminho": "/api/og-card",
+   "arquivo": "api/og-card.ts",
+   "tabelas": [],
+   "env": [],
+   "rpcs": [],
+   "diretos": {
+    "tabelas": [],
+    "rpcs": [],
+    "env": []
+   },
+   "origem": "vercel/api",
+   "rewrites_de": [
+    "/og/campanha/:token.svg"
+   ],
+   "cron": null,
+   "max_duration": 10,
+   "chamada_por": [
+    "shared/socialImages.ts",
+    "shared/socialMeta.ts"
+   ]
+  },
+  {
+   "metodo": "GET,HEAD",
+   "caminho": "/api/present-page",
+   "arquivo": "api/present-page.ts",
+   "tabelas": [],
+   "env": [
+    "NODE_ENV",
+    "SITE_TEST_APP_SHELL",
+    "VITE_PRODUCT_CATALOG_RESOURCE"
+   ],
+   "rpcs": [],
+   "diretos": {
+    "tabelas": [],
+    "rpcs": [],
+    "env": []
+   },
+   "origem": "vercel/api",
+   "rewrites_de": [
+    "/presente/:token"
+   ],
+   "cron": null,
+   "max_duration": 15,
+   "chamada_por": [
+    "src/lib/presentLink.ts"
+   ]
+  },
+  {
+   "metodo": "GET,HEAD",
+   "caminho": "/api/product-page",
+   "arquivo": "api/product-page.ts",
+   "tabelas": [],
+   "env": [
+    "NODE_ENV",
+    "OPERATIONS_ALERT_WEBHOOK_TOKEN",
+    "OPERATIONS_ALERT_WEBHOOK_URL",
+    "SITE_TEST_APP_SHELL",
+    "VITE_PRODUCT_CATALOG_RESOURCE"
+   ],
+   "rpcs": [],
+   "diretos": {
+    "tabelas": [],
+    "rpcs": [],
+    "env": [
+     "OPERATIONS_ALERT_WEBHOOK_URL"
+    ]
+   },
+   "origem": "vercel/api",
+   "rewrites_de": [
+    "/produto/:identifier"
+   ],
+   "cron": null,
+   "max_duration": 15,
+   "chamada_por": []
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/api/quote-requests",
+   "arquivo": "api/quote-requests.ts",
+   "tabelas": [],
+   "env": [
+    "COMMERCIAL_TEAM_ALERT_EMAIL",
+    "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
+    "COMMERCIAL_TEAM_WEBHOOK_URL",
+    "CRON_SECRET",
+    "LEAD_SCHEMA_STRICT",
+    "OPERATIONS_ALERT_WEBHOOK_TOKEN",
+    "OPERATIONS_ALERT_WEBHOOK_URL",
+    "RESEND_API_KEY",
+    "SITE_EMAIL_FROM",
+    "SITE_PREVIEW_SUPABASE_PROJECT_REF",
+    "SITE_PUBLIC_ORIGIN",
+    "SITE_REQUEST_HASH_SALT",
+    "SITE_SUPABASE_SECRET_KEY",
+    "SITE_SUPABASE_SERVICE_JWT",
+    "SITE_SUPABASE_URL",
+    "VERCEL_BRANCH_URL",
+    "VERCEL_ENV",
+    "VERCEL_URL",
+    "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
+    "WHATSAPP_ACCESS_TOKEN",
+    "WHATSAPP_GRAPH_API_VERSION",
+    "WHATSAPP_PHONE_NUMBER_ID",
+    "WHATSAPP_QUOTE_TEMPLATE"
+   ],
+   "rpcs": [
+    "check_cron_heartbeats",
+    "check_site_rate_limit",
+    "claim_site_commercial_team_alert",
+    "claim_site_notification_deliveries",
+    "claim_site_quote_notification",
+    "create_site_contact_request",
+    "create_site_quote_request",
+    "finalize_site_notification_delivery",
+    "preflight_site_lead_request",
+    "record_cron_heartbeat",
+    "record_site_notification_dispatch_started",
+    "record_site_notification_provider_acceptance",
+    "site_notification_queue_health"
+   ],
+   "diretos": {
+    "tabelas": [],
+    "rpcs": [],
+    "env": []
+   },
+   "origem": "vercel/api",
+   "rewrites_de": [],
+   "cron": null,
+   "max_duration": 30,
+   "chamada_por": [
+    "src/lib/http.ts"
+   ]
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/api/retention",
+   "arquivo": "api/retention.ts",
+   "tabelas": [],
+   "env": [
+    "COMMERCIAL_TEAM_ALERT_EMAIL",
+    "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
+    "COMMERCIAL_TEAM_WEBHOOK_URL",
+    "CRON_SECRET",
+    "LEAD_SCHEMA_STRICT",
+    "OPERATIONS_ALERT_WEBHOOK_TOKEN",
+    "OPERATIONS_ALERT_WEBHOOK_URL",
+    "RESEND_API_KEY",
+    "SITE_EMAIL_FROM",
+    "SITE_PREVIEW_SUPABASE_PROJECT_REF",
+    "SITE_PUBLIC_ORIGIN",
+    "SITE_REQUEST_HASH_SALT",
+    "SITE_SUPABASE_SECRET_KEY",
+    "SITE_SUPABASE_SERVICE_JWT",
+    "SITE_SUPABASE_URL",
+    "VERCEL_BRANCH_URL",
+    "VERCEL_ENV",
+    "VERCEL_URL",
+    "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
+    "WHATSAPP_ACCESS_TOKEN",
+    "WHATSAPP_GRAPH_API_VERSION",
+    "WHATSAPP_PHONE_NUMBER_ID",
+    "WHATSAPP_QUOTE_TEMPLATE"
+   ],
+   "rpcs": [
+    "check_cron_heartbeats",
+    "check_site_rate_limit",
+    "claim_site_commercial_team_alert",
+    "claim_site_notification_deliveries",
+    "claim_site_quote_notification",
+    "create_site_contact_request",
+    "create_site_quote_request",
+    "finalize_site_data_retention",
+    "finalize_site_notification_delivery",
+    "finalize_site_storage_retention",
+    "get_briefing_asset_retention_candidates",
+    "get_site_data_retention_candidates",
+    "preflight_site_lead_request",
+    "purge_archived_customer_selections",
+    "purge_site_admin_audit_logs",
+    "purge_site_notification_provider_events",
+    "purge_site_pii_read_audit_log",
+    "reconcile_site_notification_provider_events",
+    "record_cron_heartbeat",
+    "record_site_notification_dispatch_started",
+    "record_site_notification_provider_acceptance",
+    "site_notification_queue_health"
+   ],
+   "diretos": {
+    "tabelas": [],
+    "rpcs": [
+     "finalize_site_data_retention",
+     "finalize_site_storage_retention",
+     "get_briefing_asset_retention_candidates",
+     "get_site_data_retention_candidates",
+     "purge_archived_customer_selections",
+     "purge_site_admin_audit_logs",
+     "purge_site_notification_provider_events",
+     "purge_site_pii_read_audit_log",
+     "reconcile_site_notification_provider_events"
+    ],
+    "env": [
+     "CRON_SECRET",
+     "OPERATIONS_ALERT_WEBHOOK_URL"
+    ]
+   },
+   "origem": "vercel/api",
+   "rewrites_de": [],
+   "cron": "0 3 * * *",
+   "max_duration": 15,
+   "chamada_por": []
+  },
+  {
+   "metodo": "GET,HEAD",
+   "caminho": "/api/robots",
+   "arquivo": "api/robots.ts",
+   "tabelas": [],
+   "env": [
+    "NODE_ENV",
+    "SITE_TEST_APP_SHELL",
+    "VITE_PRODUCT_CATALOG_RESOURCE"
+   ],
+   "rpcs": [],
+   "diretos": {
+    "tabelas": [],
+    "rpcs": [],
+    "env": []
+   },
+   "origem": "vercel/api",
+   "rewrites_de": [
+    "/robots.txt"
+   ],
+   "cron": null,
+   "max_duration": 10,
+   "chamada_por": []
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/api/search-intent",
+   "arquivo": "api/search-intent.ts",
+   "tabelas": [],
+   "env": [
+    "COMMERCIAL_TEAM_ALERT_EMAIL",
+    "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
+    "COMMERCIAL_TEAM_WEBHOOK_URL",
+    "CRON_SECRET",
+    "LEAD_SCHEMA_STRICT",
+    "OPERATIONS_ALERT_WEBHOOK_TOKEN",
+    "OPERATIONS_ALERT_WEBHOOK_URL",
+    "RESEND_API_KEY",
+    "SITE_EMAIL_FROM",
+    "SITE_PREVIEW_SUPABASE_PROJECT_REF",
+    "SITE_PUBLIC_ORIGIN",
+    "SITE_REQUEST_HASH_SALT",
+    "SITE_SUPABASE_SECRET_KEY",
+    "SITE_SUPABASE_SERVICE_JWT",
+    "SITE_SUPABASE_URL",
+    "VERCEL_BRANCH_URL",
+    "VERCEL_ENV",
+    "VERCEL_URL",
+    "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
+    "WHATSAPP_ACCESS_TOKEN",
+    "WHATSAPP_GRAPH_API_VERSION",
+    "WHATSAPP_PHONE_NUMBER_ID",
+    "WHATSAPP_QUOTE_TEMPLATE"
+   ],
+   "rpcs": [
+    "check_cron_heartbeats",
+    "check_site_rate_limit",
+    "claim_site_commercial_team_alert",
+    "claim_site_notification_deliveries",
+    "claim_site_quote_notification",
+    "create_site_contact_request",
+    "create_site_quote_request",
+    "finalize_site_notification_delivery",
+    "preflight_site_lead_request",
+    "record_cron_heartbeat",
+    "record_site_notification_dispatch_started",
+    "record_site_notification_provider_acceptance",
+    "site_notification_queue_health"
+   ],
+   "diretos": {
+    "tabelas": [],
+    "rpcs": [],
+    "env": []
+   },
+   "origem": "vercel/api",
+   "rewrites_de": [],
+   "cron": null,
+   "max_duration": null,
+   "chamada_por": [
+    "src/lib/searchIntentClient.ts"
+   ]
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/api/sector-demand",
+   "arquivo": "api/sector-demand.ts",
+   "tabelas": [],
+   "env": [
+    "COMMERCIAL_TEAM_ALERT_EMAIL",
+    "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
+    "COMMERCIAL_TEAM_WEBHOOK_URL",
+    "CRON_SECRET",
+    "LEAD_SCHEMA_STRICT",
+    "OPERATIONS_ALERT_WEBHOOK_TOKEN",
+    "OPERATIONS_ALERT_WEBHOOK_URL",
+    "RESEND_API_KEY",
+    "SITE_EMAIL_FROM",
+    "SITE_PREVIEW_SUPABASE_PROJECT_REF",
+    "SITE_PUBLIC_ORIGIN",
+    "SITE_REQUEST_HASH_SALT",
+    "SITE_SUPABASE_SECRET_KEY",
+    "SITE_SUPABASE_SERVICE_JWT",
+    "SITE_SUPABASE_URL",
+    "VERCEL_BRANCH_URL",
+    "VERCEL_ENV",
+    "VERCEL_URL",
+    "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
+    "WHATSAPP_ACCESS_TOKEN",
+    "WHATSAPP_GRAPH_API_VERSION",
+    "WHATSAPP_PHONE_NUMBER_ID",
+    "WHATSAPP_QUOTE_TEMPLATE"
+   ],
+   "rpcs": [
+    "check_cron_heartbeats",
+    "check_site_rate_limit",
+    "claim_site_commercial_team_alert",
+    "claim_site_notification_deliveries",
+    "claim_site_quote_notification",
+    "create_site_contact_request",
+    "create_site_quote_request",
+    "finalize_site_notification_delivery",
+    "preflight_site_lead_request",
+    "record_cron_heartbeat",
+    "record_site_notification_dispatch_started",
+    "record_site_notification_provider_acceptance",
+    "site_notification_queue_health"
+   ],
+   "diretos": {
+    "tabelas": [],
+    "rpcs": [],
+    "env": []
+   },
+   "origem": "vercel/api",
+   "rewrites_de": [],
+   "cron": null,
+   "max_duration": null,
+   "chamada_por": [
+    "src/lib/sectorDemand.ts"
+   ]
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/api/shared-selections",
+   "arquivo": "api/shared-selections.ts",
+   "tabelas": [],
+   "env": [
+    "COMMERCIAL_TEAM_ALERT_EMAIL",
+    "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
+    "COMMERCIAL_TEAM_WEBHOOK_URL",
+    "CRON_SECRET",
+    "LEAD_SCHEMA_STRICT",
+    "OPERATIONS_ALERT_WEBHOOK_TOKEN",
+    "OPERATIONS_ALERT_WEBHOOK_URL",
+    "RESEND_API_KEY",
+    "SITE_EMAIL_FROM",
+    "SITE_PREVIEW_SUPABASE_PROJECT_REF",
+    "SITE_PUBLIC_ORIGIN",
+    "SITE_REQUEST_HASH_SALT",
+    "SITE_SUPABASE_SECRET_KEY",
+    "SITE_SUPABASE_SERVICE_JWT",
+    "SITE_SUPABASE_URL",
+    "VERCEL_BRANCH_URL",
+    "VERCEL_ENV",
+    "VERCEL_URL",
+    "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
+    "WHATSAPP_ACCESS_TOKEN",
+    "WHATSAPP_GRAPH_API_VERSION",
+    "WHATSAPP_PHONE_NUMBER_ID",
+    "WHATSAPP_QUOTE_TEMPLATE"
+   ],
+   "rpcs": [
+    "check_cron_heartbeats",
+    "check_site_rate_limit",
+    "claim_site_commercial_team_alert",
+    "claim_site_notification_deliveries",
+    "claim_site_quote_notification",
+    "create_site_contact_request",
+    "create_site_quote_request",
+    "create_site_shared_selection",
+    "finalize_site_notification_delivery",
+    "get_site_shared_selection",
+    "get_site_shared_selection_logo",
+    "increment_magazine_open",
+    "preflight_site_lead_request",
+    "record_cron_heartbeat",
+    "record_site_notification_dispatch_started",
+    "record_site_notification_provider_acceptance",
+    "revoke_site_shared_selection",
+    "site_notification_queue_health"
+   ],
+   "diretos": {
+    "tabelas": [],
+    "rpcs": [],
+    "env": []
+   },
+   "origem": "vercel/api",
+   "rewrites_de": [],
+   "cron": null,
+   "max_duration": 15,
+   "chamada_por": [
+    "src/lib/presentLink.ts",
+    "src/lib/sharedSelection.ts"
+   ]
+  },
+  {
+   "metodo": "GET,HEAD",
+   "caminho": "/api/site-page",
+   "arquivo": "api/site-page.ts",
+   "tabelas": [],
+   "env": [
+    "NODE_ENV",
+    "SITE_TEST_APP_SHELL",
+    "VITE_PRODUCT_CATALOG_RESOURCE"
+   ],
+   "rpcs": [],
+   "diretos": {
+    "tabelas": [],
+    "rpcs": [],
+    "env": []
+   },
+   "origem": "vercel/api",
+   "rewrites_de": [
+    "/",
+    "/catalogo",
+    "/catalogos",
+    "/montar-kit",
+    "/datas-comemorativas",
+    "/tendencias",
+    "/quiz",
+    "/escolher",
+    "/campanha/:token",
+    "/orcamento",
+    "/orcamento/enviado/:protocol",
+    "/selecoes/compartilhada",
+    "/revista/:token/imprimir",
+    "/revista/:token",
+    "/ideias",
+    "/ideias/:topic",
+    "/ideia",
+    "/sobre",
+    "/contato",
+    "/privacidade",
+    "/mapa-do-site",
+    "/entrar",
+    "/auth/confirm",
+    "/definir-senha",
+    "/minha-conta",
+    "/minha-conta/orcamentos/:id",
+    "/admin/orcamentos",
+    "/admin/contatos",
+    "/admin/marcar-area",
+    "/aprovar/:token/imprimir",
+    "/aprovar/:token",
+    "/duelo",
+    "/feed"
+   ],
+   "cron": null,
+   "max_duration": 15,
+   "chamada_por": []
+  },
+  {
+   "metodo": "GET,HEAD",
+   "caminho": "/api/sitemap",
+   "arquivo": "api/sitemap.ts",
+   "tabelas": [],
+   "env": [
+    "NODE_ENV",
+    "SITE_TEST_APP_SHELL",
+    "VITE_PRODUCT_CATALOG_RESOURCE"
+   ],
+   "rpcs": [],
+   "diretos": {
+    "tabelas": [],
+    "rpcs": [],
+    "env": [
+     "VITE_PRODUCT_CATALOG_RESOURCE"
+    ]
+   },
+   "origem": "vercel/api",
+   "rewrites_de": [
+    "/sitemap.xml"
+   ],
+   "cron": null,
+   "max_duration": 15,
+   "chamada_por": []
+  }
+ ],
+ "vistas": [],
+ "menu": [
+  {
+   "rotulo": "Apresentar",
+   "destino": "apresentar",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/lib/navigation.ts",
+   "resolve_para": null
+  },
+  {
+   "rotulo": "Catálogos",
+   "destino": "/catalogos",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/lib/navigation.ts",
+   "resolve_para": "src/pages/CatalogsPage.tsx"
+  },
+  {
+   "rotulo": "Como funciona",
+   "destino": "/sobre",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/lib/navigation.ts",
+   "resolve_para": "src/pages/AboutPage.tsx"
+  },
+  {
+   "rotulo": "Contato",
+   "destino": "/contato",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/lib/navigation.ts",
+   "resolve_para": "src/pages/ContactPage.tsx"
+  },
+  {
+   "rotulo": "Datas comemorativas",
+   "destino": "/datas-comemorativas",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/lib/navigation.ts",
+   "resolve_para": "src/pages/CommemorativeDatesPage.tsx"
+  },
+  {
+   "rotulo": "Encontrar",
+   "destino": "encontrar",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/lib/navigation.ts",
+   "resolve_para": null
+  },
+  {
+   "rotulo": "Falar com a gente",
+   "destino": "falar",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/lib/navigation.ts",
+   "resolve_para": null
+  },
+  {
+   "rotulo": "Ideias",
+   "destino": "/ideias",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/lib/navigation.ts",
+   "resolve_para": "src/pages/IdeaIndexPage.tsx"
+  },
+  {
+   "rotulo": "Me dá uma ideia",
+   "destino": "/ideia",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/lib/navigation.ts",
+   "resolve_para": "src/pages/IdeaAiPage.tsx"
+  },
+  {
+   "rotulo": "Modo escolha",
+   "destino": "/escolher",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/lib/navigation.ts",
+   "resolve_para": "src/pages/SwipePage.tsx"
+  },
+  {
+   "rotulo": "Montar",
+   "destino": "montar",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/lib/navigation.ts",
+   "resolve_para": null
+  },
+  {
+   "rotulo": "Montar kit",
+   "destino": "/montar-kit",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/lib/navigation.ts",
+   "resolve_para": "src/pages/KitBuilderPage.tsx"
+  },
+  {
+   "rotulo": "Novidades",
+   "destino": "/catalogo?perfil=novos",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/lib/navigation.ts",
+   "resolve_para": "src/pages/CatalogPage.tsx"
+  },
+  {
+   "rotulo": "Produtos",
+   "destino": "/catalogo",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/lib/navigation.ts",
+   "resolve_para": "src/pages/CatalogPage.tsx"
+  },
+  {
+   "rotulo": "Tendências",
+   "destino": "/tendencias",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/lib/navigation.ts",
+   "resolve_para": "src/pages/TrendsPage.tsx"
+  }
+ ],
+ "lazy": {
+  "AboutPage": "src/pages/AboutPage.tsx",
+  "ApprovalPage": "src/pages/ApprovalPage.tsx",
+  "ApprovalPrintPage": "src/pages/ApprovalPrintPage.tsx",
+  "AreaMarkerPage": "src/pages/admin/AreaMarkerPage.tsx",
+  "AuthConfirmPage": "src/pages/AuthConfirmPage.tsx",
+  "BackofficePage": "src/pages/BackofficePage.tsx",
+  "CampaignResultPage": "src/pages/CampaignResultPage.tsx",
+  "CatalogPage": "src/pages/CatalogPage.tsx",
+  "CatalogsPage": "src/pages/CatalogsPage.tsx",
+  "CommemorativeDatesPage": "src/pages/CommemorativeDatesPage.tsx",
+  "ContactBackofficePage": "src/pages/ContactBackofficePage.tsx",
+  "ContactPage": "src/pages/ContactPage.tsx",
+  "CustomerAccountPage": "src/pages/CustomerAccountPage.tsx",
+  "CustomerLoginPage": "src/pages/CustomerLoginPage.tsx",
+  "CustomerQuotePage": "src/pages/CustomerQuotePage.tsx",
+  "DuelPage": "src/pages/DuelPage.tsx",
+  "FeedPage": "src/pages/FeedPage.tsx",
+  "HomePage": "src/pages/HomePage.tsx",
+  "IdeaAiPage": "src/pages/IdeaAiPage.tsx",
+  "IdeaIndexPage": "src/pages/IdeaIndexPage.tsx",
+  "IdeaLandingPage": "src/pages/IdeaLandingPage.tsx",
+  "KitBuilderPage": "src/pages/KitBuilderPage.tsx",
+  "MagazinePage": "src/pages/MagazinePage.tsx",
+  "MagazinePrintPage": "src/pages/MagazinePrintPage.tsx",
+  "NotFoundPage": "src/pages/NotFoundPage.tsx",
+  "PresentPage": "src/pages/PresentPage.tsx",
+  "PrivacyPage": "src/pages/PrivacyPage.tsx",
+  "ProductPage": "src/pages/ProductPage.tsx",
+  "QuizPage": "src/pages/QuizPage.tsx",
+  "QuotePage": "src/pages/QuotePage.tsx",
+  "QuoteSentPage": "src/pages/QuoteSentPage.tsx",
+  "SetPasswordPage": "src/pages/SetPasswordPage.tsx",
+  "SharedSelectionPage": "src/pages/SharedSelectionPage.tsx",
+  "SiteMapPage": "src/pages/SiteMapPage.tsx",
+  "StudioPage": "src/pages/StudioPage.tsx",
+  "SwipePage": "src/pages/SwipePage.tsx",
+  "TrendsPage": "src/pages/TrendsPage.tsx"
+ }
+}

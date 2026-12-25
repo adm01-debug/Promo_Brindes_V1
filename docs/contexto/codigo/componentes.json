@@ -1,0 +1,2041 @@
+{
+ "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
+ "format_version": 2,
+ "total": 133,
+ "orfaos": 0,
+ "nomes_duplicados": {},
+ "componentes": [
+  {
+   "arquivo": "src/App.tsx",
+   "exports": [
+    "App",
+    "RouteFallback"
+   ],
+   "export_default": "App",
+   "linhas": 270,
+   "dominio": null,
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/account/CompanyCalendar.tsx",
+   "exports": [
+    "CompanyCalendar"
+   ],
+   "export_default": null,
+   "linhas": 120,
+   "dominio": "components/account",
+   "hooks_locais": [
+    "useCustomerAuth"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/account/MockupGallery.tsx",
+   "exports": [
+    "MockupGallery"
+   ],
+   "export_default": null,
+   "linhas": 159,
+   "dominio": "components/account",
+   "hooks_locais": [
+    "useCustomerAuth"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/account/MyKits.tsx",
+   "exports": [
+    "MyKits"
+   ],
+   "export_default": "MyKits",
+   "linhas": 350,
+   "dominio": "components/account",
+   "hooks_locais": [
+    "useCustomerAuth"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/account/MyMagazines.tsx",
+   "exports": [
+    "MyMagazines"
+   ],
+   "export_default": null,
+   "linhas": 358,
+   "dominio": "components/account",
+   "hooks_locais": [
+    "useBrandKit",
+    "useCustomerAuth",
+    "useMagazineItemTuning"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/AppErrorBoundary.tsx",
+   "exports": [
+    "AppErrorBoundary"
+   ],
+   "export_default": null,
+   "linhas": 71,
+   "dominio": "components",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/approval/ApproveActions.tsx",
+   "exports": [
+    "ApproveActions"
+   ],
+   "export_default": "ApproveActions",
+   "linhas": 132,
+   "dominio": "components/approval",
+   "hooks_locais": [
+    "useQuoteCart"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/ApprovalPresentation.tsx",
+   "exports": [
+    "ApprovalPresentation"
+   ],
+   "export_default": "ApprovalPresentation",
+   "linhas": 237,
+   "dominio": "components",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/BackLink.tsx",
+   "exports": [
+    "BackLink"
+   ],
+   "export_default": null,
+   "linhas": 36,
+   "dominio": "components",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 5,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/BackofficeSuppressionLookup.tsx",
+   "exports": [
+    "BackofficeSuppressionLookup"
+   ],
+   "export_default": null,
+   "linhas": 207,
+   "dominio": "components",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/BackToTop.tsx",
+   "exports": [
+    "BackToTop"
+   ],
+   "export_default": null,
+   "linhas": 41,
+   "dominio": "components",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/brand/BrandKitAccount.tsx",
+   "exports": [
+    "BrandKitAccount"
+   ],
+   "export_default": "BrandKitAccount",
+   "linhas": 242,
+   "dominio": "components/brand",
+   "hooks_locais": [
+    "useCustomerAuth"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/brand/BrandKitCard.tsx",
+   "exports": [
+    "BrandKitCard"
+   ],
+   "export_default": "BrandKitCard",
+   "linhas": 186,
+   "dominio": "components/brand",
+   "hooks_locais": [
+    "useCustomerAuth"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/brand/LogoUpload.tsx",
+   "exports": [
+    "LogoUpload",
+    "LogoUploadProps"
+   ],
+   "export_default": null,
+   "linhas": 302,
+   "dominio": "components/brand",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/BrandManifesto.tsx",
+   "exports": [
+    "BrandManifesto"
+   ],
+   "export_default": null,
+   "linhas": 54,
+   "dominio": "components",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/Breadcrumbs.tsx",
+   "exports": [
+    "BreadcrumbItem",
+    "Breadcrumbs",
+    "BreadcrumbsProps"
+   ],
+   "export_default": null,
+   "linhas": 60,
+   "dominio": "components",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/BriefingAssetUploader.tsx",
+   "exports": [
+    "BriefingAssetUploader"
+   ],
+   "export_default": null,
+   "linhas": 178,
+   "dominio": "components",
+   "hooks_locais": [
+    "useCustomerAuth"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/CampaignFinder.tsx",
+   "exports": [
+    "CampaignFinder"
+   ],
+   "export_default": null,
+   "linhas": 313,
+   "dominio": "components",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/CatalogComparisonTray.tsx",
+   "exports": [
+    "CatalogComparisonTray"
+   ],
+   "export_default": null,
+   "linhas": 92,
+   "dominio": "components",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/CatalogFeedback.tsx",
+   "exports": [
+    "CatalogEmpty",
+    "CatalogEmptyFilter",
+    "CatalogError",
+    "ProductDetailSkeleton",
+    "ProductGridSkeleton"
+   ],
+   "export_default": null,
+   "linhas": 120,
+   "dominio": "components",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 4,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/CatalogFilterPanel.tsx",
+   "exports": [
+    "CatalogFilterPanel"
+   ],
+   "export_default": null,
+   "linhas": 251,
+   "dominio": "components",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/ClearSelectionConfirm.tsx",
+   "exports": [
+    "ClearSelectionConfirm",
+    "ClearSelectionConfirmProps"
+   ],
+   "export_default": null,
+   "linhas": 49,
+   "dominio": "components",
+   "hooks_locais": [
+    "useDialogLayer"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/contact/WhoAnswers.tsx",
+   "exports": [
+    "WhoAnswers"
+   ],
+   "export_default": null,
+   "linhas": 48,
+   "dominio": "components/contact",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/ContextualFaq.tsx",
+   "exports": [
+    "ContextualFaq"
+   ],
+   "export_default": null,
+   "linhas": 57,
+   "dominio": "components",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 4,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/ConversationForm.tsx",
+   "exports": [
+    "ConversationForm"
+   ],
+   "export_default": null,
+   "linhas": 224,
+   "dominio": "components",
+   "hooks_locais": [
+    "useUnsavedExitGuard"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/CustomerRoute.tsx",
+   "exports": [
+    "CustomerRoute"
+   ],
+   "export_default": null,
+   "linhas": 16,
+   "dominio": "components",
+   "hooks_locais": [
+    "useCustomerAuth"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 5,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/feed/FeedBar.tsx",
+   "exports": [
+    "FeedBar"
+   ],
+   "export_default": null,
+   "linhas": 67,
+   "dominio": "components/feed",
+   "hooks_locais": [
+    "useCustomerAuth",
+    "useQuoteCart"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/feed/FeedItemActions.tsx",
+   "exports": [
+    "FeedItemActions",
+    "FeedItemSlot"
+   ],
+   "export_default": null,
+   "linhas": 366,
+   "dominio": "components/feed",
+   "hooks_locais": [
+    "useDialogLayer",
+    "useQuoteCart"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/feed/FeedJourneyChip.tsx",
+   "exports": [
+    "FeedJourneyChip"
+   ],
+   "export_default": null,
+   "linhas": 27,
+   "dominio": "components/feed",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/feed/FeedShell.tsx",
+   "exports": [
+    "FeedShell",
+    "FeedShellProps"
+   ],
+   "export_default": null,
+   "linhas": 313,
+   "dominio": "components/feed",
+   "hooks_locais": [
+    "useFeedPosition"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/feed/FilterChips.tsx",
+   "exports": [
+    "FilterChip",
+    "FilterChips",
+    "FilterChipsProps"
+   ],
+   "export_default": null,
+   "linhas": 46,
+   "dominio": "components/feed",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/feed/renderers/AccountFeedItem.tsx",
+   "exports": [
+    "AccountFeedItem"
+   ],
+   "export_default": null,
+   "linhas": 33,
+   "dominio": "components/feed",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/feed/renderers/BehindTheScenesFeedItem.tsx",
+   "exports": [
+    "BehindTheScenesFeedItem"
+   ],
+   "export_default": null,
+   "linhas": 33,
+   "dominio": "components/feed",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/feed/renderers/ClosingFeedItem.tsx",
+   "exports": [
+    "ClosingFeedItem"
+   ],
+   "export_default": null,
+   "linhas": 83,
+   "dominio": "components/feed",
+   "hooks_locais": [
+    "useQuoteCart"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/feed/renderers/DeadlineFeedItem.tsx",
+   "exports": [
+    "DeadlineFeedItem"
+   ],
+   "export_default": null,
+   "linhas": 34,
+   "dominio": "components/feed",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/feed/renderers/IdeaFeedItem.tsx",
+   "exports": [
+    "IdeaFeedItem"
+   ],
+   "export_default": null,
+   "linhas": 42,
+   "dominio": "components/feed",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/feed/renderers/KitFeedItem.tsx",
+   "exports": [
+    "KitFeedItem"
+   ],
+   "export_default": null,
+   "linhas": 33,
+   "dominio": "components/feed",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/feed/renderers/NoveltyFeedItem.tsx",
+   "exports": [
+    "NoveltyFeedItem"
+   ],
+   "export_default": null,
+   "linhas": 43,
+   "dominio": "components/feed",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/feed/renderers/ProductFeedItem.tsx",
+   "exports": [
+    "ProductFeedItem"
+   ],
+   "export_default": null,
+   "linhas": 113,
+   "dominio": "components/feed",
+   "hooks_locais": [
+    "useBrandKit",
+    "useQuoteCart"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/feed/renderers/QuestionFeedItem.tsx",
+   "exports": [
+    "QuestionFeedItem"
+   ],
+   "export_default": null,
+   "linhas": 96,
+   "dominio": "components/feed",
+   "hooks_locais": [
+    "useCustomerAuth"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/feed/renderers/TrendFeedItem.tsx",
+   "exports": [
+    "TrendFeedItem"
+   ],
+   "export_default": null,
+   "linhas": 18,
+   "dominio": "components/feed",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/FoldText.tsx",
+   "exports": [
+    "FoldText",
+    "FoldTextProps"
+   ],
+   "export_default": null,
+   "linhas": 181,
+   "dominio": "components",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/GiftLoversSignature.tsx",
+   "exports": [
+    "GiftLoversSignature"
+   ],
+   "export_default": null,
+   "linhas": 11,
+   "dominio": "components",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/GlitchText.tsx",
+   "exports": [
+    "GlitchText"
+   ],
+   "export_default": null,
+   "linhas": 72,
+   "dominio": "components",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/ideas/IdeaCard.tsx",
+   "exports": [
+    "IdeaCard",
+    "IdeaCardProps"
+   ],
+   "export_default": "IdeaCard",
+   "linhas": 71,
+   "dominio": "components/ideas",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/ideas/VoiceInput.tsx",
+   "exports": [
+    "VoiceInput",
+    "VoiceInputProps"
+   ],
+   "export_default": "VoiceInput",
+   "linhas": 101,
+   "dominio": "components/ideas",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/InternalBreadcrumbs.tsx",
+   "exports": [
+    "BreadcrumbStep",
+    "InternalBreadcrumbs"
+   ],
+   "export_default": null,
+   "linhas": 30,
+   "dominio": "components",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 15,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/kit/BoxOpening.tsx",
+   "exports": [
+    "BoxOpening",
+    "BoxOpeningProps"
+   ],
+   "export_default": "BoxOpening",
+   "linhas": 65,
+   "dominio": "components/kit",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/kit/KitIdentity.tsx",
+   "exports": [
+    "KitIdentity",
+    "KitIdentityValue"
+   ],
+   "export_default": "KitIdentity",
+   "linhas": 125,
+   "dominio": "components/kit",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/kit/KitPrompt.tsx",
+   "exports": [
+    "KitPrompt",
+    "KitPromptResult"
+   ],
+   "export_default": "KitPrompt",
+   "linhas": 100,
+   "dominio": "components/kit",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/kit/PresentQr.tsx",
+   "exports": [
+    "PRESENT_QR_ERROR_CORRECTION_LEVEL",
+    "PresentQr"
+   ],
+   "export_default": "PresentQr",
+   "linhas": 51,
+   "dominio": "components/kit",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/Layout.tsx",
+   "exports": [
+    "Layout"
+   ],
+   "export_default": null,
+   "linhas": 474,
+   "dominio": "components",
+   "hooks_locais": [
+    "useBackgroundInert",
+    "useCategories",
+    "useDialogLayer",
+    "useOnlineStatus",
+    "useOverlayHistory",
+    "useQuoteCart"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/LoadingSurface.tsx",
+   "exports": [
+    "LoadingSurface"
+   ],
+   "export_default": null,
+   "linhas": 13,
+   "dominio": "components",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/magazine/LogoConsentField.tsx",
+   "exports": [
+    "LogoConsentField"
+   ],
+   "export_default": "LogoConsentField",
+   "linhas": 37,
+   "dominio": "components/magazine",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/magazine/MagazineItemTuning.tsx",
+   "exports": [
+    "MagazineItemTuning"
+   ],
+   "export_default": "MagazineItemTuning",
+   "linhas": 71,
+   "dominio": "components/magazine",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/magazine/MagazineModelPreview.tsx",
+   "exports": [
+    "MagazineModelPreview"
+   ],
+   "export_default": "MagazineModelPreview",
+   "linhas": 76,
+   "dominio": "components/magazine",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/magazine/MagazineSheet.tsx",
+   "exports": [
+    "MagazineSheet"
+   ],
+   "export_default": "MagazineSheet",
+   "linhas": 201,
+   "dominio": "components/magazine",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 3,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/media/BlurImage.tsx",
+   "exports": [
+    "BlurImage"
+   ],
+   "export_default": null,
+   "linhas": 77,
+   "dominio": "components/media",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 6,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/media/ShortVideo.tsx",
+   "exports": [
+    "ShortVideo",
+    "ShortVideoSource"
+   ],
+   "export_default": null,
+   "linhas": 167,
+   "dominio": "components/media",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/MobileHomeGate.tsx",
+   "exports": [
+    "MobileHomeGate"
+   ],
+   "export_default": null,
+   "linhas": 27,
+   "dominio": "components",
+   "hooks_locais": [
+    "useIsMobileViewport"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/OverlayCloseButton.tsx",
+   "exports": [
+    "OverlayCloseButton"
+   ],
+   "export_default": null,
+   "linhas": 17,
+   "dominio": "components",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 7,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/PrefetchLink.tsx",
+   "exports": [
+    "PrefetchLink"
+   ],
+   "export_default": null,
+   "linhas": 32,
+   "dominio": "components",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/product/DownloadPackButton.tsx",
+   "exports": [
+    "DownloadPackButton"
+   ],
+   "export_default": null,
+   "linhas": 44,
+   "dominio": "components/product",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/product/DownloadPackLink.tsx",
+   "exports": [
+    "DownloadPackLink"
+   ],
+   "export_default": null,
+   "linhas": 60,
+   "dominio": "components/product",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/product/LeadTime.tsx",
+   "exports": [
+    "LeadTime"
+   ],
+   "export_default": null,
+   "linhas": 28,
+   "dominio": "components/product",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/product/PairsWith.tsx",
+   "exports": [
+    "PairsWith"
+   ],
+   "export_default": null,
+   "linhas": 59,
+   "dominio": "components/product",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/product/PriceBands.tsx",
+   "exports": [
+    "PriceBands",
+    "PriceBandsProps"
+   ],
+   "export_default": null,
+   "linhas": 101,
+   "dominio": "components/product",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/product/RealLife.tsx",
+   "exports": [
+    "RealLife"
+   ],
+   "export_default": null,
+   "linhas": 37,
+   "dominio": "components/product",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/product/SeeWithMyBrand.tsx",
+   "exports": [
+    "SeeWithMyBrand"
+   ],
+   "export_default": null,
+   "linhas": 245,
+   "dominio": "components/product",
+   "hooks_locais": [
+    "useBrandKit",
+    "useCustomerAuth"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/product/ShareProductSheet.tsx",
+   "exports": [
+    "ShareProductButton",
+    "ShareProductSheet",
+    "ShareProductSheetProps"
+   ],
+   "export_default": null,
+   "linhas": 253,
+   "dominio": "components/product",
+   "hooks_locais": [
+    "useDialogLayer"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/product/SizeInHand.tsx",
+   "exports": [
+    "SizeInHand",
+    "SizeInHandProps"
+   ],
+   "export_default": null,
+   "linhas": 51,
+   "dominio": "components/product",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/product/Techniques.tsx",
+   "exports": [
+    "Techniques"
+   ],
+   "export_default": null,
+   "linhas": 56,
+   "dominio": "components/product",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/product/TextureCloseups.tsx",
+   "exports": [
+    "TextureCloseups",
+    "TextureCloseupsProps"
+   ],
+   "export_default": null,
+   "linhas": 42,
+   "dominio": "components/product",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/product/UsageQuickCheck.tsx",
+   "exports": [
+    "UsageQuickCheck"
+   ],
+   "export_default": null,
+   "linhas": 48,
+   "dominio": "components/product",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/ProductApplications.tsx",
+   "exports": [
+    "ProductApplications"
+   ],
+   "export_default": null,
+   "linhas": 44,
+   "dominio": "components",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/ProductCard.tsx",
+   "exports": [
+    "ProductCard",
+    "ProductCardProps"
+   ],
+   "export_default": null,
+   "linhas": 128,
+   "dominio": "components",
+   "hooks_locais": [
+    "useQuoteCart"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 4,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/ProductDescription.tsx",
+   "exports": [
+    "ProductDescription"
+   ],
+   "export_default": null,
+   "linhas": 49,
+   "dominio": "components",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/ProductGallery.tsx",
+   "exports": [
+    "ProductGallery"
+   ],
+   "export_default": null,
+   "linhas": 119,
+   "dominio": "components",
+   "hooks_locais": [
+    "useOverlayHistory"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/ProductLimits.tsx",
+   "exports": [
+    "ProductLimits"
+   ],
+   "export_default": null,
+   "linhas": 22,
+   "dominio": "components",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/ProgressTrail.tsx",
+   "exports": [
+    "ProgressTrail"
+   ],
+   "export_default": null,
+   "linhas": 37,
+   "dominio": "components",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/quiz/ShareResult.tsx",
+   "exports": [
+    "ShareResult"
+   ],
+   "export_default": null,
+   "linhas": 209,
+   "dominio": "components/quiz",
+   "hooks_locais": [
+    "useBrandKit"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/QuoteDrawer.tsx",
+   "exports": [
+    "QuoteDrawer"
+   ],
+   "export_default": null,
+   "linhas": 617,
+   "dominio": "components",
+   "hooks_locais": [
+    "useBrandKit",
+    "useCustomerAuth",
+    "useDialogLayer",
+    "useMagazineItemTuning",
+    "useOverlayHistory",
+    "useQuoteCart"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/QuoteReasonPicker.tsx",
+   "exports": [
+    "QuoteReasonPicker"
+   ],
+   "export_default": null,
+   "linhas": 71,
+   "dominio": "components",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 3,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/RelationshipMoments.tsx",
+   "exports": [
+    "RelationshipMoments"
+   ],
+   "export_default": null,
+   "linhas": 275,
+   "dominio": "components",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/ReturnActions.tsx",
+   "exports": [
+    "ReturnActions"
+   ],
+   "export_default": null,
+   "linhas": 47,
+   "dominio": "components",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 6,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/RouteAnnouncer.tsx",
+   "exports": [
+    "RouteAnnouncer"
+   ],
+   "export_default": null,
+   "linhas": 55,
+   "dominio": "components",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/RouteProgress.tsx",
+   "exports": [
+    "ROUTE_PROGRESS_DELAY_MS",
+    "RouteProgress"
+   ],
+   "export_default": null,
+   "linhas": 26,
+   "dominio": "components",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/RouteSkeleton.tsx",
+   "exports": [
+    "RouteSkeleton"
+   ],
+   "export_default": null,
+   "linhas": 57,
+   "dominio": "components",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/RouteTransition.tsx",
+   "exports": [
+    "RouteTransition"
+   ],
+   "export_default": null,
+   "linhas": 20,
+   "dominio": "components",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/SavedSelections.tsx",
+   "exports": [
+    "SavedSelections"
+   ],
+   "export_default": null,
+   "linhas": 239,
+   "dominio": "components",
+   "hooks_locais": [
+    "useDialogLayer",
+    "useQuoteCart"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/SearchAutocomplete.tsx",
+   "exports": [
+    "SearchAutocomplete"
+   ],
+   "export_default": null,
+   "linhas": 222,
+   "dominio": "components",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 3,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/social/SectorDemand.tsx",
+   "exports": [
+    "SectorDemand"
+   ],
+   "export_default": "SectorDemand",
+   "linhas": 60,
+   "dominio": "components/social",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/swipe/SwipeCard.tsx",
+   "exports": [
+    "SwipeCard",
+    "SwipeCardLayer"
+   ],
+   "export_default": null,
+   "linhas": 67,
+   "dominio": "components/swipe",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/context/BrandKitContext.tsx",
+   "exports": [
+    "BrandKitProvider"
+   ],
+   "export_default": null,
+   "linhas": 88,
+   "dominio": "context",
+   "hooks_locais": [
+    "useCustomerAuth"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/context/CustomerAuthContext.tsx",
+   "exports": [
+    "CustomerAuthProvider"
+   ],
+   "export_default": null,
+   "linhas": 114,
+   "dominio": "context",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/context/QuoteCartContext.tsx",
+   "exports": [
+    "NOTICE_MIN_DURATION_MS",
+    "QuoteCartProvider"
+   ],
+   "export_default": null,
+   "linhas": 249,
+   "dominio": "context",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/AboutPage.tsx",
+   "exports": [
+    "AboutPage"
+   ],
+   "export_default": "AboutPage",
+   "linhas": 50,
+   "dominio": "pages",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/admin/AreaMarkerPage.tsx",
+   "exports": [
+    "AreaMarkerPage"
+   ],
+   "export_default": "AreaMarkerPage",
+   "linhas": 183,
+   "dominio": "pages/admin",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/ApprovalPage.tsx",
+   "exports": [
+    "ApprovalPage"
+   ],
+   "export_default": "ApprovalPage",
+   "linhas": 376,
+   "dominio": "pages",
+   "hooks_locais": [
+    "useQuoteCart"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/ApprovalPrintPage.tsx",
+   "exports": [
+    "ApprovalPrintPage"
+   ],
+   "export_default": "ApprovalPrintPage",
+   "linhas": 276,
+   "dominio": "pages",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/AuthConfirmPage.tsx",
+   "exports": [
+    "AuthConfirmPage"
+   ],
+   "export_default": "AuthConfirmPage",
+   "linhas": 80,
+   "dominio": "pages",
+   "hooks_locais": [
+    "useCustomerAuth"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/BackofficePage.tsx",
+   "exports": [
+    "BackofficePage"
+   ],
+   "export_default": "BackofficePage",
+   "linhas": 954,
+   "dominio": "pages",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/CampaignResultPage.tsx",
+   "exports": [
+    "CampaignResultPage"
+   ],
+   "export_default": "CampaignResultPage",
+   "linhas": 130,
+   "dominio": "pages",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/CatalogPage.tsx",
+   "exports": [
+    "CatalogPage"
+   ],
+   "export_default": "CatalogPage",
+   "linhas": 326,
+   "dominio": "pages",
+   "hooks_locais": [
+    "useBackgroundInert",
+    "useCatalogPageState",
+    "useIsMobileViewport",
+    "useSlowLoadingNotice"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/CatalogsPage.tsx",
+   "exports": [
+    "CatalogsPage"
+   ],
+   "export_default": "CatalogsPage",
+   "linhas": 310,
+   "dominio": "pages",
+   "hooks_locais": [
+    "useCatalog"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/CommemorativeDatesPage.tsx",
+   "exports": [
+    "CommemorativeDatesPage"
+   ],
+   "export_default": "CommemorativeDatesPage",
+   "linhas": 381,
+   "dominio": "pages",
+   "hooks_locais": [
+    "useCustomerAuth",
+    "useDialogLayer",
+    "useOccasionFavorites"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 3,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/ContactBackofficePage.tsx",
+   "exports": [
+    "ContactBackofficePage"
+   ],
+   "export_default": "ContactBackofficePage",
+   "linhas": 364,
+   "dominio": "pages",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/ContactPage.tsx",
+   "exports": [
+    "ContactPage"
+   ],
+   "export_default": "ContactPage",
+   "linhas": 41,
+   "dominio": "pages",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/CustomerAccountPage.tsx",
+   "exports": [
+    "CustomerAccountPage"
+   ],
+   "export_default": "CustomerAccountPage",
+   "linhas": 358,
+   "dominio": "pages",
+   "hooks_locais": [
+    "useCustomerAuth"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/CustomerLoginPage.tsx",
+   "exports": [
+    "CustomerLoginPage",
+    "RESEND_COOLDOWN_SECONDS"
+   ],
+   "export_default": "CustomerLoginPage",
+   "linhas": 206,
+   "dominio": "pages",
+   "hooks_locais": [
+    "useCustomerAuth"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/CustomerQuotePage.tsx",
+   "exports": [
+    "CustomerQuotePage"
+   ],
+   "export_default": "CustomerQuotePage",
+   "linhas": 404,
+   "dominio": "pages",
+   "hooks_locais": [
+    "useCustomerAuth",
+    "useDialogLayer",
+    "useQuoteCart"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/DuelPage.tsx",
+   "exports": [
+    "DuelPage"
+   ],
+   "export_default": "DuelPage",
+   "linhas": 144,
+   "dominio": "pages",
+   "hooks_locais": [
+    "useQuoteCart"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/FeedPage.tsx",
+   "exports": [
+    "FeedPage"
+   ],
+   "export_default": "FeedPage",
+   "linhas": 49,
+   "dominio": "pages",
+   "hooks_locais": [
+    "useFeedSource",
+    "useQuoteCart"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/HomePage.tsx",
+   "exports": [
+    "HomePage"
+   ],
+   "export_default": "HomePage",
+   "linhas": 347,
+   "dominio": "pages",
+   "hooks_locais": [
+    "useAllCategories",
+    "useCatalog",
+    "useCategories"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/IdeaAiPage.tsx",
+   "exports": [
+    "IdeaAiPage"
+   ],
+   "export_default": "IdeaAiPage",
+   "linhas": 361,
+   "dominio": "pages",
+   "hooks_locais": [
+    "useQuoteCart"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/IdeaIndexPage.tsx",
+   "exports": [
+    "IdeaIndexPage"
+   ],
+   "export_default": "IdeaIndexPage",
+   "linhas": 50,
+   "dominio": "pages",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/IdeaLandingPage.tsx",
+   "exports": [
+    "IdeaLandingPage"
+   ],
+   "export_default": "IdeaLandingPage",
+   "linhas": 60,
+   "dominio": "pages",
+   "hooks_locais": [
+    "useCatalog"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/KitBuilderPage.tsx",
+   "exports": [
+    "KitBuilderPage"
+   ],
+   "export_default": "KitBuilderPage",
+   "linhas": 654,
+   "dominio": "pages",
+   "hooks_locais": [
+    "useCatalog",
+    "useCustomerAuth",
+    "useQuoteCart"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/MagazinePage.tsx",
+   "exports": [
+    "MagazinePage"
+   ],
+   "export_default": "MagazinePage",
+   "linhas": 378,
+   "dominio": "pages",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/MagazinePrintPage.tsx",
+   "exports": [
+    "MagazinePrintPage"
+   ],
+   "export_default": "MagazinePrintPage",
+   "linhas": 143,
+   "dominio": "pages",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/NotFoundPage.tsx",
+   "exports": [
+    "NotFoundPage"
+   ],
+   "export_default": "NotFoundPage",
+   "linhas": 42,
+   "dominio": "pages",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/PresentPage.tsx",
+   "exports": [
+    "PresentPage"
+   ],
+   "export_default": "PresentPage",
+   "linhas": 126,
+   "dominio": "pages",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/PrivacyPage.tsx",
+   "exports": [
+    "PrivacyPage"
+   ],
+   "export_default": "PrivacyPage",
+   "linhas": 96,
+   "dominio": "pages",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/ProductPage.tsx",
+   "exports": [
+    "ProductPage"
+   ],
+   "export_default": "ProductPage",
+   "linhas": 372,
+   "dominio": "pages",
+   "hooks_locais": [
+    "useCatalog",
+    "useCategories",
+    "useProduct",
+    "useQuoteCart"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/QuizPage.tsx",
+   "exports": [
+    "QuizPage"
+   ],
+   "export_default": "QuizPage",
+   "linhas": 487,
+   "dominio": "pages",
+   "hooks_locais": [
+    "useCatalog",
+    "useQuoteCart"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/QuotePage.tsx",
+   "exports": [
+    "QuotePage"
+   ],
+   "export_default": "QuotePage",
+   "linhas": 1023,
+   "dominio": "pages",
+   "hooks_locais": [
+    "useCustomerAuth",
+    "useQuoteCart",
+    "useSlowLoadingNotice",
+    "useUnsavedExitGuard"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/QuoteSentPage.tsx",
+   "exports": [
+    "QuoteSentPage"
+   ],
+   "export_default": "QuoteSentPage",
+   "linhas": 166,
+   "dominio": "pages",
+   "hooks_locais": [
+    "useCustomerAuth",
+    "useInitialSuccessScroll"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/SetPasswordPage.tsx",
+   "exports": [
+    "SetPasswordPage"
+   ],
+   "export_default": "SetPasswordPage",
+   "linhas": 147,
+   "dominio": "pages",
+   "hooks_locais": [
+    "useCustomerAuth"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/SharedSelectionPage.tsx",
+   "exports": [
+    "SharedSelectionPage"
+   ],
+   "export_default": "SharedSelectionPage",
+   "linhas": 252,
+   "dominio": "pages",
+   "hooks_locais": [
+    "useDialogLayer",
+    "useQuoteCart"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/SiteMapPage.tsx",
+   "exports": [
+    "SiteMapPage"
+   ],
+   "export_default": "SiteMapPage",
+   "linhas": 60,
+   "dominio": "pages",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/StudioPage.tsx",
+   "exports": [
+    "StudioPage"
+   ],
+   "export_default": "StudioPage",
+   "linhas": 139,
+   "dominio": "pages",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/SwipePage.tsx",
+   "exports": [
+    "SWIPE_STYLE_AFTER",
+    "SwipePage"
+   ],
+   "export_default": "SwipePage",
+   "linhas": 634,
+   "dominio": "pages",
+   "hooks_locais": [
+    "useAllCategories",
+    "useCatalog",
+    "useQuoteCart",
+    "useSwipeCard"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/TrendsPage.tsx",
+   "exports": [
+    "TrendsPage"
+   ],
+   "export_default": "TrendsPage",
+   "linhas": 162,
+   "dominio": "pages",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  }
+ ]
+}

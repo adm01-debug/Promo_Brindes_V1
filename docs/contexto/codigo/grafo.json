@@ -1,0 +1,325 @@
+{
+ "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
+ "format_version": 2,
+ "nos": 504,
+ "arestas": 1523,
+ "hubs": [
+  {
+   "arquivo": "src/types.ts",
+   "importado_por": 132
+  },
+  {
+   "arquivo": "src/lib/analytics.ts",
+   "importado_por": 89
+  },
+  {
+   "arquivo": "src/lib/storageKeys.ts",
+   "importado_por": 45
+  },
+  {
+   "arquivo": "src/components/Seo.tsx",
+   "importado_por": 42
+  },
+  {
+   "arquivo": "src/lib/catalog.ts",
+   "importado_por": 36
+  },
+  {
+   "arquivo": "src/context/customerAuth.ts",
+   "importado_por": 35
+  },
+  {
+   "arquivo": "src/context/quoteCart.ts",
+   "importado_por": 32
+  },
+  {
+   "arquivo": "src/lib/sharedSelection.ts",
+   "importado_por": 30
+  },
+  {
+   "arquivo": "api/_lib/apiTypes.ts",
+   "importado_por": 26
+  },
+  {
+   "arquivo": "api/_lib/observability.ts",
+   "importado_por": 25
+  },
+  {
+   "arquivo": "src/components/feed/feedItems.ts",
+   "importado_por": 25
+  },
+  {
+   "arquivo": "src/lib/hooks.ts",
+   "importado_por": 21
+  },
+  {
+   "arquivo": "src/lib/localStore.ts",
+   "importado_por": 20
+  },
+  {
+   "arquivo": "src/context/QuoteCartContext.tsx",
+   "importado_por": 19
+  },
+  {
+   "arquivo": "shared/pageMeta.ts",
+   "importado_por": 18
+  },
+  {
+   "arquivo": "src/lib/campaignBrief.ts",
+   "importado_por": 18
+  },
+  {
+   "arquivo": "src/lib/images.ts",
+   "importado_por": 18
+  },
+  {
+   "arquivo": "src/lib/quoteItems.ts",
+   "importado_por": 18
+  },
+  {
+   "arquivo": "api/_lib/siteDatabase.ts",
+   "importado_por": 17
+  },
+  {
+   "arquivo": "src/lib/siteFeatureFlags.ts",
+   "importado_por": 17
+  },
+  {
+   "arquivo": "src/components/InternalBreadcrumbs.tsx",
+   "importado_por": 16
+  },
+  {
+   "arquivo": "src/lib/campaignPresets.ts",
+   "importado_por": 16
+  },
+  {
+   "arquivo": "src/lib/navigation.ts",
+   "importado_por": 16
+  },
+  {
+   "arquivo": "src/lib/productContent.ts",
+   "importado_por": 16
+  },
+  {
+   "arquivo": "src/lib/siteSupabase.ts",
+   "importado_por": 16
+  },
+  {
+   "arquivo": "src/lib/visitorErrors.ts",
+   "importado_por": 16
+  },
+  {
+   "arquivo": "api/_lib/leadHandler.ts",
+   "importado_por": 15
+  },
+  {
+   "arquivo": "src/lib/siteOrigin.ts",
+   "importado_por": 15
+  },
+  {
+   "arquivo": "api/_lib/siteOrigin.ts",
+   "importado_por": 14
+  },
+  {
+   "arquivo": "src/lib/brandKit.ts",
+   "importado_por": 14
+  },
+  {
+   "arquivo": "src/lib/customerAccount.ts",
+   "importado_por": 13
+  },
+  {
+   "arquivo": "src/lib/quoteBriefing.ts",
+   "importado_por": 13
+  },
+  {
+   "arquivo": "api/_lib/apiError.ts",
+   "importado_por": 12
+  },
+  {
+   "arquivo": "api/_lib/publicProductPage.ts",
+   "importado_por": 12
+  },
+  {
+   "arquivo": "shared/ideaLandingPages.ts",
+   "importado_por": 12
+  },
+  {
+   "arquivo": "src/lib/briefingAssets.ts",
+   "importado_por": 12
+  },
+  {
+   "arquivo": "src/lib/overlayDismiss.ts",
+   "importado_por": 12
+  },
+  {
+   "arquivo": "src/lib/whatsappContact.ts",
+   "importado_por": 12
+  },
+  {
+   "arquivo": "shared/campaignToken.ts",
+   "importado_por": 11
+  },
+  {
+   "arquivo": "src/lib/http.ts",
+   "importado_por": 11
+  }
+ ],
+ "ciclos": {
+  "total": 4,
+  "maiores": [
+   {
+    "tamanho": 12,
+    "arquivos": [
+     "src/components/feed/feedItems.ts",
+     "src/components/feed/renderers/AccountFeedItem.tsx",
+     "src/components/feed/renderers/BehindTheScenesFeedItem.tsx",
+     "src/components/feed/renderers/ClosingFeedItem.tsx",
+     "src/components/feed/renderers/DeadlineFeedItem.tsx",
+     "src/components/feed/renderers/IdeaFeedItem.tsx",
+     "src/components/feed/renderers/KitFeedItem.tsx",
+     "src/components/feed/renderers/NoveltyFeedItem.tsx",
+     "src/components/feed/renderers/ProductFeedItem.tsx",
+     "src/components/feed/renderers/QuestionFeedItem.tsx",
+     "src/components/feed/renderers/TrendFeedItem.tsx",
+     "src/lib/novelties.ts"
+    ]
+   },
+   {
+    "tamanho": 10,
+    "arquivos": [
+     "api/_lib/apiError.ts",
+     "api/_lib/catalogValidation.ts",
+     "api/_lib/commercialTeamAlerts.ts",
+     "api/_lib/contractVersion.ts",
+     "api/_lib/contracts.ts",
+     "api/_lib/cronHeartbeats.ts",
+     "api/_lib/leadHandler.ts",
+     "api/_lib/siteDatabase.ts",
+     "api/cnpj.ts",
+     "api/notifications.ts"
+    ]
+   },
+   {
+    "tamanho": 2,
+    "arquivos": [
+     "src/lib/campaignPresets.ts",
+     "src/lib/search.ts"
+    ]
+   },
+   {
+    "tamanho": 2,
+    "arquivos": [
+     "src/lib/kitBuilder.ts",
+     "src/lib/quoteItems.ts"
+    ]
+   }
+  ]
+ },
+ "orfaos": [
+  "api/_lib/validatedHandler.ts"
+ ],
+ "modulos_mais_acoplados": [
+  {
+   "modulo": "lib",
+   "depende_de": 7,
+   "importado_por": 17
+  },
+  {
+   "modulo": "pages",
+   "depende_de": 21,
+   "importado_por": 2
+  },
+  {
+   "modulo": "components",
+   "depende_de": 6,
+   "importado_por": 4
+  },
+  {
+   "modulo": "context",
+   "depende_de": 1,
+   "importado_por": 9
+  },
+  {
+   "modulo": "shared",
+   "depende_de": 0,
+   "importado_por": 9
+  },
+  {
+   "modulo": "components/product",
+   "depende_de": 6,
+   "importado_por": 2
+  },
+  {
+   "modulo": "components/feed",
+   "depende_de": 5,
+   "importado_por": 2
+  },
+  {
+   "modulo": "components/magazine",
+   "depende_de": 2,
+   "importado_por": 3
+  },
+  {
+   "modulo": "components/media",
+   "depende_de": 1,
+   "importado_por": 4
+  },
+  {
+   "modulo": "lib/pg4",
+   "depende_de": 1,
+   "importado_por": 4
+  },
+  {
+   "modulo": "api/_lib",
+   "depende_de": 2,
+   "importado_por": 2
+  },
+  {
+   "modulo": "components/account",
+   "depende_de": 3,
+   "importado_por": 1
+  },
+  {
+   "modulo": "components/brand",
+   "depende_de": 3,
+   "importado_por": 1
+  },
+  {
+   "modulo": "components/quiz",
+   "depende_de": 3,
+   "importado_por": 1
+  },
+  {
+   "modulo": "api",
+   "depende_de": 2,
+   "importado_por": 1
+  },
+  {
+   "modulo": "components/approval",
+   "depende_de": 2,
+   "importado_por": 1
+  },
+  {
+   "modulo": "components/kit",
+   "depende_de": 2,
+   "importado_por": 1
+  },
+  {
+   "modulo": "components/swipe",
+   "depende_de": 2,
+   "importado_por": 1
+  },
+  {
+   "modulo": "lib/mockup",
+   "depende_de": 1,
+   "importado_por": 2
+  },
+  {
+   "modulo": "components/contact",
+   "depende_de": 1,
+   "importado_por": 1
+  }
+ ],
+ "arestas_em": "docs/contexto/codigo/grafo-arestas.json"
+}

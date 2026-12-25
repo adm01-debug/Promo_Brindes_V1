@@ -1,0 +1,2213 @@
+{
+ "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
+ "format_version": 2,
+ "arestas": {
+  "api/_lib/aiProvider.ts": [
+   "api/_lib/apiError.ts",
+   "api/_lib/observability.ts"
+  ],
+  "api/_lib/apiError.ts": [
+   "api/_lib/contractVersion.ts",
+   "api/_lib/leadHandler.ts"
+  ],
+  "api/_lib/catalogValidation.ts": [
+   "api/_lib/contracts.ts",
+   "shared/catalogAccess.ts"
+  ],
+  "api/_lib/commercialTeamAlerts.ts": [
+   "api/_lib/identifiers.ts",
+   "api/_lib/observability.ts",
+   "api/_lib/siteDatabase.ts",
+   "api/_lib/siteRpcContract.ts"
+  ],
+  "api/_lib/contractVersion.ts": [
+   "api/_lib/apiError.ts"
+  ],
+  "api/_lib/contracts.ts": [
+   "api/_lib/apiError.ts",
+   "api/_lib/schemas/lead.ts",
+   "api/_lib/siteOrigin.ts",
+   "api/cnpj.ts",
+   "shared/privacyNotice.ts"
+  ],
+  "api/_lib/cronHeartbeats.ts": [
+   "api/_lib/observability.ts",
+   "api/_lib/siteDatabase.ts"
+  ],
+  "api/_lib/curatedPagePreviews.ts": [
+   "shared/catalogEditorial.ts"
+  ],
+  "api/_lib/fatorxAgents.ts": [
+   "api/_lib/aiProvider.ts"
+  ],
+  "api/_lib/ideaCatalog.ts": [
+   "api/_lib/apiError.ts",
+   "api/_lib/ideasPrompt.ts",
+   "shared/catalogAccess.ts",
+   "shared/ideaBands.ts"
+  ],
+  "api/_lib/ideasComposer.ts": [
+   "api/_lib/ideasPrompt.ts",
+   "api/_lib/persuasionGuard.ts",
+   "shared/ideaBands.ts",
+   "shared/knowledge.ts"
+  ],
+  "api/_lib/ideasPrompt.ts": [
+   "shared/ideaBands.ts",
+   "shared/knowledge.ts"
+  ],
+  "api/_lib/kitCatalog.ts": [
+   "shared/catalogAccess.ts",
+   "shared/kitAi.ts",
+   "shared/kitAiCatalog.ts"
+  ],
+  "api/_lib/kitPrompt.ts": [
+   "shared/kitAi.ts"
+  ],
+  "api/_lib/knowledgeIndex.ts": [
+   "shared/knowledge.ts"
+  ],
+  "api/_lib/leadHandler.ts": [
+   "api/_lib/apiError.ts",
+   "api/_lib/apiTypes.ts",
+   "api/_lib/catalogValidation.ts",
+   "api/_lib/commercialTeamAlerts.ts",
+   "api/_lib/contractVersion.ts",
+   "api/_lib/contracts.ts",
+   "api/_lib/observability.ts",
+   "api/_lib/siteDatabase.ts",
+   "api/_lib/siteOrigin.ts",
+   "api/notifications.ts"
+  ],
+  "api/_lib/notificationProviders.ts": [
+   "api/_lib/notificationTypes.ts"
+  ],
+  "api/_lib/pageShell.ts": [
+   "shared/siteName.ts",
+   "shared/socialMeta.ts"
+  ],
+  "api/_lib/persuasionGuard.ts": [
+   "shared/persuasionLimits.ts"
+  ],
+  "api/_lib/presentTokenSecret.ts": [
+   "shared/presentToken.ts"
+  ],
+  "api/_lib/productContent.ts": [
+   "shared/productContentTypes.ts"
+  ],
+  "api/_lib/publicProductPage.ts": [
+   "api/_lib/identifiers.ts",
+   "api/_lib/pageShell.ts",
+   "api/_lib/productContent.ts",
+   "shared/catalogAccess.ts",
+   "shared/siteOrigin.ts",
+   "shared/structuredData.ts"
+  ],
+  "api/_lib/rateLimit.ts": [
+   "api/_lib/observability.ts"
+  ],
+  "api/_lib/schemas/lead.ts": [
+   "api/_lib/siteOrigin.ts",
+   "shared/contactRules.ts",
+   "shared/privacyNotice.ts"
+  ],
+  "api/_lib/sharedSelections.ts": [
+   "api/_lib/identifiers.ts",
+   "api/_lib/observability.ts",
+   "api/_lib/siteDatabase.ts",
+   "api/_lib/siteRpcContract.ts"
+  ],
+  "api/_lib/siteDatabase.ts": [
+   "api/_lib/contracts.ts",
+   "api/_lib/identifiers.ts",
+   "api/_lib/siteRpcContract.ts"
+  ],
+  "api/_lib/siteRpcContract.ts": [
+   "shared/site-database.types.ts"
+  ],
+  "api/_lib/validatedHandler.ts": [
+   "api/_lib/apiError.ts",
+   "api/_lib/apiTypes.ts",
+   "api/_lib/contractVersion.ts",
+   "api/_lib/observability.ts"
+  ],
+  "api/_lib/webhookVersion.ts": [
+   "api/_lib/observability.ts"
+  ],
+  "api/approval-token.ts": [
+   "api/_lib/apiTypes.ts",
+   "api/_lib/campaignShareSecret.ts",
+   "api/_lib/observability.ts",
+   "api/_lib/siteOrigin.ts",
+   "shared/approvalToken.ts"
+  ],
+  "api/briefing-assets.ts": [
+   "api/_lib/apiTypes.ts",
+   "api/_lib/fileSignatures.ts",
+   "api/_lib/httpRequest.ts",
+   "api/_lib/imageMetadata.ts",
+   "api/_lib/observability.ts",
+   "api/_lib/schemas/briefingAsset.ts",
+   "api/_lib/siteDatabase.ts",
+   "api/_lib/siteOrigin.ts"
+  ],
+  "api/campaign-token.ts": [
+   "api/_lib/apiTypes.ts",
+   "api/_lib/campaignShareSecret.ts",
+   "api/_lib/observability.ts",
+   "api/_lib/siteOrigin.ts",
+   "shared/campaignToken.ts"
+  ],
+  "api/cnpj.ts": [
+   "api/_lib/apiError.ts",
+   "api/_lib/apiTypes.ts",
+   "api/_lib/contractVersion.ts",
+   "api/_lib/observability.ts",
+   "api/_lib/rateLimit.ts",
+   "api/_lib/siteOrigin.ts"
+  ],
+  "api/commercial-alerts.ts": [
+   "api/_lib/apiTypes.ts",
+   "api/_lib/commercialTeamAlerts.ts",
+   "api/_lib/cronHeartbeats.ts",
+   "api/_lib/observability.ts",
+   "api/_lib/operationalAlerts.ts",
+   "api/_lib/siteDatabase.ts"
+  ],
+  "api/contact-requests.ts": [
+   "api/_lib/apiTypes.ts",
+   "api/_lib/leadHandler.ts"
+  ],
+  "api/cron-watchdog.ts": [
+   "api/_lib/apiTypes.ts",
+   "api/_lib/cronHeartbeats.ts",
+   "api/_lib/observability.ts",
+   "api/_lib/operationalAlerts.ts"
+  ],
+  "api/customer-proposals.ts": [
+   "api/_lib/apiTypes.ts",
+   "api/_lib/identifiers.ts",
+   "api/_lib/observability.ts",
+   "api/_lib/schemas/customerProposal.ts",
+   "api/_lib/siteDatabase.ts",
+   "api/_lib/siteOrigin.ts"
+  ],
+  "api/health.ts": [
+   "api/_lib/siteDatabase.ts"
+  ],
+  "api/ideas.ts": [
+   "api/_lib/aiProvider.ts",
+   "api/_lib/apiError.ts",
+   "api/_lib/apiTypes.ts",
+   "api/_lib/contractVersion.ts",
+   "api/_lib/ideaCatalog.ts",
+   "api/_lib/ideasComposer.ts",
+   "api/_lib/ideasPrompt.ts",
+   "api/_lib/knowledgeIndex.ts",
+   "api/_lib/observability.ts",
+   "api/_lib/operationalAlerts.ts",
+   "api/_lib/rateLimit.ts",
+   "api/_lib/siteOrigin.ts",
+   "shared/ideaBands.ts",
+   "shared/ideaResult.ts",
+   "shared/knowledge.ts"
+  ],
+  "api/kit-ai.ts": [
+   "api/_lib/aiProvider.ts",
+   "api/_lib/apiError.ts",
+   "api/_lib/apiTypes.ts",
+   "api/_lib/kitCatalog.ts",
+   "api/_lib/kitPrompt.ts",
+   "api/_lib/observability.ts",
+   "api/_lib/rateLimit.ts",
+   "api/_lib/siteOrigin.ts",
+   "shared/kitAi.ts"
+  ],
+  "api/llms-full.ts": [
+   "api/_lib/curatedPagePreviews.ts",
+   "api/_lib/publicProductPage.ts",
+   "shared/catalogMeta.ts",
+   "shared/ideaLandingPages.ts",
+   "shared/pageMeta.ts"
+  ],
+  "api/not-found.ts": [
+   "api/_lib/publicProductPage.ts"
+  ],
+  "api/notification-events-resend.ts": [
+   "api/_lib/httpRequest.ts",
+   "api/_lib/observability.ts",
+   "api/_lib/schemas/resendEvent.ts",
+   "api/_lib/siteDatabase.ts",
+   "api/_lib/webhookSignature.ts",
+   "api/_lib/webhookVersion.ts"
+  ],
+  "api/notification-events-whatsapp.ts": [
+   "api/_lib/httpRequest.ts",
+   "api/_lib/observability.ts",
+   "api/_lib/schemas/whatsappEvent.ts",
+   "api/_lib/siteDatabase.ts",
+   "api/_lib/webhookSignature.ts",
+   "api/_lib/webhookVersion.ts"
+  ],
+  "api/notifications.ts": [
+   "api/_lib/apiTypes.ts",
+   "api/_lib/cronHeartbeats.ts",
+   "api/_lib/identifiers.ts",
+   "api/_lib/notificationProviders.ts",
+   "api/_lib/notificationTypes.ts",
+   "api/_lib/observability.ts",
+   "api/_lib/operationalAlerts.ts",
+   "api/_lib/siteDatabase.ts",
+   "api/_lib/siteRpcContract.ts"
+  ],
+  "api/og-card.ts": [
+   "api/_lib/apiTypes.ts",
+   "api/_lib/campaignShareSecret.ts",
+   "api/_lib/schemas/pages.ts",
+   "shared/campaignCard.ts",
+   "shared/campaignToken.ts"
+  ],
+  "api/present-page.ts": [
+   "api/_lib/apiTypes.ts",
+   "api/_lib/pageShell.ts",
+   "api/_lib/presentTokenSecret.ts",
+   "api/_lib/publicProductPage.ts",
+   "shared/presentToken.ts",
+   "shared/siteName.ts"
+  ],
+  "api/product-page.ts": [
+   "api/_lib/observability.ts",
+   "api/_lib/operationalAlerts.ts",
+   "api/_lib/pageShell.ts",
+   "api/_lib/publicProductPage.ts",
+   "api/_lib/schemas/pages.ts"
+  ],
+  "api/quote-requests.ts": [
+   "api/_lib/apiTypes.ts",
+   "api/_lib/leadHandler.ts"
+  ],
+  "api/retention.ts": [
+   "api/_lib/apiTypes.ts",
+   "api/_lib/cronHeartbeats.ts",
+   "api/_lib/identifiers.ts",
+   "api/_lib/observability.ts",
+   "api/_lib/operationalAlerts.ts",
+   "api/_lib/siteDatabase.ts",
+   "api/_lib/siteRpcContract.ts"
+  ],
+  "api/robots.ts": [
+   "api/_lib/publicProductPage.ts"
+  ],
+  "api/search-intent.ts": [
+   "api/_lib/aiProvider.ts",
+   "api/_lib/apiError.ts",
+   "api/_lib/apiTypes.ts",
+   "api/_lib/fatorxAgents.ts",
+   "api/_lib/observability.ts",
+   "api/_lib/rateLimit.ts",
+   "api/_lib/siteOrigin.ts",
+   "shared/searchIntent.ts",
+   "shared/searchLexicon.ts"
+  ],
+  "api/sector-demand.ts": [
+   "api/_lib/apiError.ts",
+   "api/_lib/apiTypes.ts",
+   "api/_lib/observability.ts",
+   "api/_lib/siteDatabase.ts",
+   "api/_lib/siteOrigin.ts"
+  ],
+  "api/shared-selections.ts": [
+   "api/_lib/apiTypes.ts",
+   "api/_lib/observability.ts",
+   "api/_lib/presentTokenSecret.ts",
+   "api/_lib/sharedSelections.ts",
+   "api/_lib/siteDatabase.ts",
+   "api/_lib/siteOrigin.ts",
+   "shared/presentToken.ts"
+  ],
+  "api/site-page.ts": [
+   "api/_lib/campaignShareSecret.ts",
+   "api/_lib/curatedPagePreviews.ts",
+   "api/_lib/pageShell.ts",
+   "api/_lib/publicProductPage.ts",
+   "api/_lib/schemas/pages.ts",
+   "shared/approvalToken.ts",
+   "shared/campaignToken.ts",
+   "shared/campaignYears.ts",
+   "shared/catalogEditorial.ts",
+   "shared/catalogIndexing.ts",
+   "shared/catalogMeta.ts",
+   "shared/ideaLandingPages.ts",
+   "shared/pageMeta.ts",
+   "shared/sharedSelectionPreview.ts",
+   "shared/siteMap.ts",
+   "shared/siteName.ts",
+   "shared/socialImages.ts",
+   "shared/structuredData.ts"
+  ],
+  "api/sitemap.ts": [
+   "api/_lib/curatedPagePreviews.ts",
+   "api/_lib/publicProductPage.ts",
+   "shared/campaignYears.ts",
+   "shared/catalogAccess.ts",
+   "shared/ideaLandingPages.ts",
+   "shared/siteMap.ts"
+  ],
+  "docs/audits/plan-review-20260923/findings.probe.tsx": [
+   "src/lib/catalogRanking.ts",
+   "src/lib/useCatalogPageState.ts",
+   "src/pages/CommemorativeDatesPage.tsx",
+   "src/types.ts"
+  ],
+  "docs/audits/plan-review-20260923/vitest.config.ts": [
+   "vite.config.ts"
+  ],
+  "docs/audits/plan-review-20260924/favorites.probe.tsx": [
+   "src/lib/useOccasionFavorites.ts"
+  ],
+  "docs/audits/plan-review-20260924/vitest.config.ts": [
+   "vite.config.ts"
+  ],
+  "docs/audits/plan-review-20260928/favorites.probe.tsx": [
+   "src/lib/useOccasionFavorites.ts"
+  ],
+  "docs/audits/plan-review-20260928/vitest.config.ts": [
+   "vite.config.ts"
+  ],
+  "scripts/ai-context/cenarios.mjs": [
+   "src/types.ts"
+  ],
+  "scripts/build-knowledge.mjs": [
+   "shared/knowledge.ts"
+  ],
+  "scripts/check-content-pr-sla.mjs": [
+   "shared/holidays.ts"
+  ],
+  "scripts/generate-blurhashes.mjs": [
+   "src/lib/blurhash.ts"
+  ],
+  "scripts/generate-database-dictionary.mjs": [
+   "scripts/_lib/supabaseDbQuery.mjs"
+  ],
+  "scripts/generate-database-schema-doc.mjs": [
+   "scripts/_lib/supabaseDbQuery.mjs"
+  ],
+  "scripts/generate-social-video.mjs": [
+   "shared/catalogAccess.ts",
+   "src/lib/usageIndex.ts"
+  ],
+  "scripts/graphify.mjs": [
+   "scripts/graphify-quality.mjs"
+  ],
+  "scripts/maintenance/run.mjs": [
+   "scripts/maintenance/lib.mjs"
+  ],
+  "scripts/maintenance/typecheck.mjs": [
+   "scripts/maintenance/lib.mjs"
+  ],
+  "scripts/site-operator.mjs": [
+   "scripts/_lib/supabaseDbQuery.mjs"
+  ],
+  "scripts/stage-content.mjs": [
+   "scripts/validate-product-content.mjs"
+  ],
+  "scripts/validate-persuasion-limits.mjs": [
+   "shared/persuasionLimits.ts"
+  ],
+  "scripts/validate-product-content.mjs": [
+   "scripts/validate-persuasion-limits.mjs",
+   "shared/catalogAccess.ts",
+   "shared/dates.ts"
+  ],
+  "scripts/validate-voice.mjs": [
+   "scripts/validate-persuasion-limits.mjs"
+  ],
+  "shared/approvalToken.ts": [
+   "shared/campaignToken.ts"
+  ],
+  "shared/businessHours.ts": [
+   "shared/holidays.ts"
+  ],
+  "shared/campaignCard.ts": [
+   "shared/siteOrigin.ts"
+  ],
+  "shared/ideaResult.ts": [
+   "shared/ideaBands.ts"
+  ],
+  "shared/searchIntent.ts": [
+   "shared/searchLexicon.ts"
+  ],
+  "shared/siteMap.ts": [
+   "shared/ideaLandingPages.ts"
+  ],
+  "shared/socialImages.ts": [
+   "shared/catalogEditorial.ts"
+  ],
+  "shared/structuredData.ts": [
+   "shared/catalogMeta.ts",
+   "shared/ideaLandingPages.ts",
+   "shared/siteName.ts"
+  ],
+  "src/App.tsx": [
+   "src/components/AppErrorBoundary.tsx",
+   "src/components/Layout.tsx",
+   "src/components/MobileHomeGate.tsx",
+   "src/components/RouteAnnouncer.tsx",
+   "src/components/RouteProgress.tsx",
+   "src/components/RouteSkeleton.tsx",
+   "src/components/RouteTransition.tsx",
+   "src/components/account/LocalStateImport.tsx",
+   "src/context/BrandKitContext.tsx",
+   "src/context/CustomerAuthContext.tsx",
+   "src/context/QuoteCartContext.tsx",
+   "src/lib/analytics.ts",
+   "src/lib/chunkFailure.ts",
+   "src/lib/featureFlags.ts",
+   "src/lib/scrollRestoration.ts",
+   "src/lib/session.ts",
+   "src/lib/shareLanding.ts",
+   "src/pages/AboutPage.tsx",
+   "src/pages/ApprovalPage.tsx",
+   "src/pages/ApprovalPrintPage.tsx",
+   "src/pages/AuthConfirmPage.tsx",
+   "src/pages/BackofficePage.tsx",
+   "src/pages/CampaignResultPage.tsx",
+   "src/pages/CatalogPage.tsx",
+   "src/pages/CatalogsPage.tsx",
+   "src/pages/CommemorativeDatesPage.tsx",
+   "src/pages/ContactBackofficePage.tsx",
+   "src/pages/ContactPage.tsx",
+   "src/pages/CustomerAccountPage.tsx",
+   "src/pages/CustomerLoginPage.tsx",
+   "src/pages/CustomerQuotePage.tsx",
+   "src/pages/DuelPage.tsx",
+   "src/pages/FeedPage.tsx",
+   "src/pages/HomePage.tsx",
+   "src/pages/IdeaAiPage.tsx",
+   "src/pages/IdeaIndexPage.tsx",
+   "src/pages/IdeaLandingPage.tsx",
+   "src/pages/KitBuilderPage.tsx",
+   "src/pages/MagazinePage.tsx",
+   "src/pages/MagazinePrintPage.tsx",
+   "src/pages/NotFoundPage.tsx",
+   "src/pages/PresentPage.tsx",
+   "src/pages/PrivacyPage.tsx",
+   "src/pages/ProductPage.tsx",
+   "src/pages/QuizPage.tsx",
+   "src/pages/QuotePage.tsx",
+   "src/pages/QuoteSentPage.tsx",
+   "src/pages/SetPasswordPage.tsx",
+   "src/pages/SharedSelectionPage.tsx",
+   "src/pages/SiteMapPage.tsx",
+   "src/pages/StudioPage.tsx",
+   "src/pages/SwipePage.tsx",
+   "src/pages/TrendsPage.tsx",
+   "src/pages/admin/AreaMarkerPage.tsx"
+  ],
+  "src/components/AppErrorBoundary.tsx": [
+   "src/lib/clientObservability.ts"
+  ],
+  "src/components/ApprovalPresentation.tsx": [
+   "src/components/approval-presentation.css",
+   "src/lib/approval.ts",
+   "src/lib/approvalUsage.ts",
+   "src/lib/images.ts",
+   "src/types.ts"
+  ],
+  "src/components/BackLink.tsx": [
+   "src/lib/analytics.ts"
+  ],
+  "src/components/BackToTop.tsx": [
+   "src/lib/scrollBehavior.ts"
+  ],
+  "src/components/BackofficeSuppressionLookup.tsx": [
+   "src/lib/commercialBackoffice.ts",
+   "src/lib/commercialBackofficeContract.ts"
+  ],
+  "src/components/BrandManifesto.tsx": [
+   "src/components/GiftLoversSignature.tsx"
+  ],
+  "src/components/Breadcrumbs.tsx": [
+   "src/lib/analytics.ts"
+  ],
+  "src/components/BriefingAssetUploader.tsx": [
+   "src/context/customerAuth.ts",
+   "src/lib/analytics.ts",
+   "src/lib/briefingAssets.ts"
+  ],
+  "src/components/CampaignFinder.tsx": [
+   "src/lib/analytics.ts",
+   "src/lib/campaignPresets.ts"
+  ],
+  "src/components/CatalogComparisonTray.tsx": [
+   "src/lib/catalogReturn.ts",
+   "src/lib/duel.ts",
+   "src/lib/images.ts",
+   "src/types.ts"
+  ],
+  "src/components/CatalogFeedback.tsx": [
+   "src/components/LoadingSurface.tsx",
+   "src/lib/analytics.ts"
+  ],
+  "src/components/CatalogFilterPanel.tsx": [
+   "src/lib/catalogFilters.ts",
+   "src/types.ts"
+  ],
+  "src/components/ClearSelectionConfirm.tsx": [
+   "src/lib/dialogLayer.ts",
+   "src/lib/overlayDismiss.ts"
+  ],
+  "src/components/ContextualFaq.tsx": [
+   "src/lib/analytics.ts"
+  ],
+  "src/components/ConversationForm.tsx": [
+   "shared/contactRules.ts",
+   "src/lib/analytics.ts",
+   "src/lib/contactDraft.ts",
+   "src/lib/contactRequest.ts",
+   "src/lib/http.ts",
+   "src/lib/serverFieldErrors.ts",
+   "src/lib/storageKeys.ts",
+   "src/lib/useUnsavedExitGuard.ts",
+   "src/lib/visitorErrors.ts",
+   "src/lib/whatsappContact.ts",
+   "src/types.ts"
+  ],
+  "src/components/CustomerRoute.tsx": [
+   "src/components/Seo.tsx",
+   "src/context/customerAuth.ts"
+  ],
+  "src/components/FoldText.tsx": [
+   "src/components/FoldText.css"
+  ],
+  "src/components/GiftLoversSignature.tsx": [
+   "src/components/GiftLoversSignature.css"
+  ],
+  "src/components/GlitchText.tsx": [
+   "src/components/GlitchText.css"
+  ],
+  "src/components/InternalBreadcrumbs.tsx": [
+   "src/lib/analytics.ts"
+  ],
+  "src/components/Layout.tsx": [
+   "shared/siteMap.ts",
+   "src/components/BackToTop.tsx",
+   "src/components/GiftLoversSignature.tsx",
+   "src/components/OverlayCloseButton.tsx",
+   "src/components/PrefetchLink.tsx",
+   "src/components/ProgressTrail.tsx",
+   "src/components/QuoteDrawer.tsx",
+   "src/components/SearchAutocomplete.tsx",
+   "src/context/quoteCart.ts",
+   "src/lib/analytics.ts",
+   "src/lib/contactChannels.ts",
+   "src/lib/contactEmail.ts",
+   "src/lib/dialogLayer.ts",
+   "src/lib/hooks.ts",
+   "src/lib/navigation.ts",
+   "src/lib/quoteOrigin.ts",
+   "src/lib/siteSupabaseConfig.ts",
+   "src/lib/useBackgroundInert.ts",
+   "src/lib/useOnlineStatus.ts",
+   "src/lib/useOverlayHistory.ts",
+   "src/lib/whatsappContact.ts"
+  ],
+  "src/components/MobileHomeGate.tsx": [
+   "src/lib/featureFlags.ts",
+   "src/lib/feedClassic.ts",
+   "src/lib/useIsMobileViewport.ts",
+   "src/pages/FeedPage.tsx"
+  ],
+  "src/components/PrefetchLink.tsx": [
+   "src/lib/routePrefetch.ts"
+  ],
+  "src/components/ProductApplications.tsx": [
+   "src/lib/productApplications.ts",
+   "src/types.ts"
+  ],
+  "src/components/ProductCard.tsx": [
+   "src/context/quoteCart.ts",
+   "src/lib/catalogReturn.ts",
+   "src/lib/images.ts",
+   "src/lib/productBadges.ts",
+   "src/lib/productContent.ts",
+   "src/lib/usageIndex.ts",
+   "src/types.ts"
+  ],
+  "src/components/ProductGallery.tsx": [
+   "src/components/OverlayCloseButton.tsx",
+   "src/lib/images.ts",
+   "src/lib/scrollLock.ts",
+   "src/lib/swipeGesture.ts",
+   "src/lib/useOverlayHistory.ts"
+  ],
+  "src/components/ProductLimits.tsx": [
+   "src/lib/productLimits.ts",
+   "src/types.ts"
+  ],
+  "src/components/ProgressTrail.tsx": [
+   "src/lib/progressTrail.ts",
+   "src/types.ts"
+  ],
+  "src/components/QuoteDrawer.tsx": [
+   "src/components/ClearSelectionConfirm.tsx",
+   "src/components/OverlayCloseButton.tsx",
+   "src/components/QuoteReasonPicker.tsx",
+   "src/components/magazine/LogoConsentField.tsx",
+   "src/components/magazine/MagazineItemTuning.tsx",
+   "src/components/magazine/MagazineModelPreview.tsx",
+   "src/components/product/DownloadPackLink.tsx",
+   "src/context/brandKit.ts",
+   "src/context/customerAuth.ts",
+   "src/context/quoteCart.ts",
+   "src/lib/analytics.ts",
+   "src/lib/campaignBrief.ts",
+   "src/lib/dialogLayer.ts",
+   "src/lib/feedJourneyIdentity.ts",
+   "src/lib/handoffLink.ts",
+   "src/lib/images.ts",
+   "src/lib/journeyIdentityStore.ts",
+   "src/lib/magazineFromSelection.ts",
+   "src/lib/magazineItemTuning.ts",
+   "src/lib/magazineLogo.ts",
+   "src/lib/magazineModelPreference.ts",
+   "src/lib/overlayDismiss.ts",
+   "src/lib/productContent.ts",
+   "src/lib/quantityAdjustment.ts",
+   "src/lib/quoteOrigin.ts",
+   "src/lib/sharedSelection.ts",
+   "src/lib/siteFeatureFlags.ts",
+   "src/lib/siteOrigin.ts",
+   "src/lib/usageIndex.ts",
+   "src/lib/usageIndexSelection.ts",
+   "src/lib/useOverlayHistory.ts",
+   "src/lib/whatsappContact.ts"
+  ],
+  "src/components/QuoteReasonPicker.tsx": [
+   "src/lib/quoteItems.ts"
+  ],
+  "src/components/RelationshipMoments.tsx": [
+   "src/components/OverlayCloseButton.tsx",
+   "src/components/relationship-moments.css",
+   "src/lib/analytics.ts",
+   "src/lib/ics.ts",
+   "src/lib/momentReminder.ts",
+   "src/lib/relationshipMoments.ts"
+  ],
+  "src/components/ReturnActions.tsx": [
+   "src/lib/analytics.ts"
+  ],
+  "src/components/RouteAnnouncer.tsx": [
+   "src/lib/routeAnnouncement.ts"
+  ],
+  "src/components/RouteSkeleton.tsx": [
+   "src/components/LoadingSurface.tsx",
+   "src/lib/routeSkeletonKind.ts"
+  ],
+  "src/components/SavedSelections.tsx": [
+   "src/components/saved-selections.css",
+   "src/context/quoteCart.ts",
+   "src/lib/customerSelections.ts",
+   "src/lib/dialogLayer.ts",
+   "src/lib/overlayDismiss.ts",
+   "src/lib/visitorErrors.ts"
+  ],
+  "src/components/SearchAutocomplete.tsx": [
+   "src/lib/recentSearches.ts",
+   "src/lib/search.ts",
+   "src/types.ts"
+  ],
+  "src/components/Seo.tsx": [
+   "shared/siteName.ts",
+   "shared/socialMeta.ts",
+   "src/lib/routeAnnouncement.ts",
+   "src/lib/siteOrigin.ts"
+  ],
+  "src/components/account/CompanyCalendar.tsx": [
+   "src/context/customerAuth.ts",
+   "src/lib/analytics.ts",
+   "src/lib/momentCalendar.ts",
+   "src/lib/relationshipMoments.ts"
+  ],
+  "src/components/account/LocalStateImport.tsx": [
+   "src/context/customerAuth.ts",
+   "src/context/quoteCart.ts",
+   "src/lib/customerSelections.ts",
+   "src/lib/localStateImport.ts"
+  ],
+  "src/components/account/MockupGallery.tsx": [
+   "src/components/account/mockup-gallery.css",
+   "src/context/customerAuth.ts",
+   "src/lib/catalog.ts",
+   "src/lib/customerMockups.ts"
+  ],
+  "src/components/account/MyKits.tsx": [
+   "src/components/account/my-kits.css",
+   "src/context/customerAuth.ts",
+   "src/lib/analytics.ts",
+   "src/lib/catalog.ts",
+   "src/lib/customerKits.ts",
+   "src/lib/feedCurados.ts",
+   "src/lib/kitCopy.ts",
+   "src/lib/kitImage.ts",
+   "src/lib/kitRoutes.ts",
+   "src/lib/sharedSelection.ts"
+  ],
+  "src/components/account/MyMagazines.tsx": [
+   "src/components/account/my-magazines.css",
+   "src/components/magazine/LogoConsentField.tsx",
+   "src/components/magazine/MagazineItemTuning.tsx",
+   "src/context/brandKit.ts",
+   "src/context/customerAuth.ts",
+   "src/lib/analytics.ts",
+   "src/lib/customerSelections.ts",
+   "src/lib/magazineItemTuning.ts",
+   "src/lib/magazineLogo.ts",
+   "src/lib/magazineOpenDays.ts",
+   "src/lib/magazines.ts",
+   "src/lib/sharedSelection.ts"
+  ],
+  "src/components/approval/ApproveActions.tsx": [
+   "src/context/quoteCart.ts",
+   "src/lib/analytics.ts",
+   "src/lib/approvalMark.ts",
+   "src/lib/approvalRequest.ts",
+   "src/lib/celebration.ts",
+   "src/lib/handoffLink.ts",
+   "src/types.ts"
+  ],
+  "src/components/brand/BrandKitAccount.tsx": [
+   "src/components/brand/brand-kit-account.css",
+   "src/context/customerAuth.ts",
+   "src/lib/brandKit.ts",
+   "src/lib/brandKits.ts"
+  ],
+  "src/components/brand/BrandKitCard.tsx": [
+   "src/components/brand/brand-kit-card.css",
+   "src/context/customerAuth.ts",
+   "src/lib/brandKit.ts",
+   "src/lib/brandKits.ts"
+  ],
+  "src/components/brand/LogoUpload.tsx": [
+   "src/components/brand/logo-upload.css",
+   "src/lib/analytics.ts",
+   "src/lib/brandKit.ts",
+   "src/lib/image/palette.ts"
+  ],
+  "src/components/contact/WhoAnswers.tsx": [
+   "src/lib/atendimento.ts"
+  ],
+  "src/components/feed/FeedBar.tsx": [
+   "src/context/customerAuth.ts",
+   "src/context/quoteCart.ts",
+   "src/lib/analytics.ts",
+   "src/lib/feedClassic.ts",
+   "src/lib/quoteItems.ts"
+  ],
+  "src/components/feed/FeedItemActions.tsx": [
+   "src/components/OverlayCloseButton.tsx",
+   "src/components/QuoteReasonPicker.tsx",
+   "src/components/feed/feedItems.ts",
+   "src/context/quoteCart.ts",
+   "src/lib/analytics.ts",
+   "src/lib/catalogReturn.ts",
+   "src/lib/clientObservability.ts",
+   "src/lib/dialogLayer.ts",
+   "src/lib/feedItemShare.ts",
+   "src/lib/images.ts",
+   "src/lib/overlayDismiss.ts",
+   "src/lib/quoteItems.ts",
+   "src/lib/shareLanding.ts",
+   "src/lib/siteOrigin.ts",
+   "src/types.ts"
+  ],
+  "src/components/feed/FeedJourneyChip.tsx": [
+   "src/lib/journeyName.ts",
+   "src/types.ts"
+  ],
+  "src/components/feed/FeedShell.tsx": [
+   "shared/catalogEditorial.ts",
+   "src/components/feed/FeedItemActions.tsx",
+   "src/components/feed/FeedJourneyChip.tsx",
+   "src/components/feed/feed.css",
+   "src/components/feed/feedItems.ts",
+   "src/components/feed/feedPreload.ts",
+   "src/components/feed/useFeedPosition.ts",
+   "src/lib/analytics.ts",
+   "src/lib/featureFlags.ts",
+   "src/lib/feedEditorial.ts",
+   "src/lib/feedRanking.ts",
+   "src/lib/feedViews.ts",
+   "src/lib/ideaLandings.ts",
+   "src/types.ts"
+  ],
+  "src/components/feed/feedItems.ts": [
+   "src/components/feed/renderers/AccountFeedItem.tsx",
+   "src/components/feed/renderers/BehindTheScenesFeedItem.tsx",
+   "src/components/feed/renderers/ClosingFeedItem.tsx",
+   "src/components/feed/renderers/DeadlineFeedItem.tsx",
+   "src/components/feed/renderers/IdeaFeedItem.tsx",
+   "src/components/feed/renderers/KitFeedItem.tsx",
+   "src/components/feed/renderers/NoveltyFeedItem.tsx",
+   "src/components/feed/renderers/ProductFeedItem.tsx",
+   "src/components/feed/renderers/QuestionFeedItem.tsx",
+   "src/components/feed/renderers/TrendFeedItem.tsx",
+   "src/types.ts"
+  ],
+  "src/components/feed/feedPreload.ts": [
+   "src/components/feed/feedItems.ts"
+  ],
+  "src/components/feed/renderers/AccountFeedItem.tsx": [
+   "src/components/feed/feedItems.ts",
+   "src/lib/analytics.ts"
+  ],
+  "src/components/feed/renderers/BehindTheScenesFeedItem.tsx": [
+   "src/components/feed/feedItems.ts"
+  ],
+  "src/components/feed/renderers/ClosingFeedItem.tsx": [
+   "src/components/feed/feedItems.ts",
+   "src/context/quoteCart.ts",
+   "src/lib/magazineModelPreference.ts",
+   "src/lib/sharedSelection.ts",
+   "src/lib/siteFeatureFlags.ts"
+  ],
+  "src/components/feed/renderers/DeadlineFeedItem.tsx": [
+   "src/components/feed/feedItems.ts"
+  ],
+  "src/components/feed/renderers/IdeaFeedItem.tsx": [
+   "src/components/feed/feedItems.ts",
+   "src/components/media/BlurImage.tsx"
+  ],
+  "src/components/feed/renderers/KitFeedItem.tsx": [
+   "src/components/feed/feedItems.ts"
+  ],
+  "src/components/feed/renderers/NoveltyFeedItem.tsx": [
+   "src/components/feed/feedItems.ts",
+   "src/components/media/BlurImage.tsx",
+   "src/lib/novelties.ts"
+  ],
+  "src/components/feed/renderers/ProductFeedItem.tsx": [
+   "src/components/feed/feedItems.ts",
+   "src/components/media/BlurImage.tsx",
+   "src/context/brandKit.ts",
+   "src/context/quoteCart.ts",
+   "src/lib/analytics.ts",
+   "src/lib/catalogReturn.ts",
+   "src/lib/mockupFeed.ts",
+   "src/lib/productBadges.ts"
+  ],
+  "src/components/feed/renderers/QuestionFeedItem.tsx": [
+   "src/components/feed/feedItems.ts",
+   "src/context/customerAuth.ts",
+   "src/lib/feedJourneyIdentity.ts",
+   "src/lib/journeyIdentityStore.ts"
+  ],
+  "src/components/feed/renderers/TrendFeedItem.tsx": [
+   "src/components/feed/feedItems.ts"
+  ],
+  "src/components/feed/useFeedPosition.ts": [
+   "src/lib/scrollBehavior.ts",
+   "src/lib/storageKeys.ts"
+  ],
+  "src/components/feed/useFeedSource.ts": [
+   "src/components/feed/feedItems.ts",
+   "src/context/customerAuth.ts",
+   "src/context/quoteCart.ts",
+   "src/lib/campaignPresets.ts",
+   "src/lib/catalogRanking.ts",
+   "src/lib/featureFlags.ts",
+   "src/lib/feedCurados.ts",
+   "src/lib/feedDeadline.ts",
+   "src/lib/feedEditorial.ts",
+   "src/lib/hooks.ts",
+   "src/lib/ideaLandings.ts",
+   "src/lib/kitBuilder.ts",
+   "src/lib/novelties.ts",
+   "src/lib/trends.ts",
+   "src/types.ts"
+  ],
+  "src/components/ideas/IdeaCard.tsx": [
+   "shared/ideaResult.ts"
+  ],
+  "src/components/kit/KitIdentity.tsx": [
+   "shared/kitAi.ts"
+  ],
+  "src/components/kit/KitPrompt.tsx": [
+   "shared/kitAi.ts",
+   "src/lib/analytics.ts"
+  ],
+  "src/components/kit/PresentQr.tsx": [
+   "src/components/kit/present-qr.css"
+  ],
+  "src/components/magazine/MagazineItemTuning.tsx": [
+   "src/components/magazine/magazine.css"
+  ],
+  "src/components/magazine/MagazineModelPreview.tsx": [
+   "src/components/magazine/MagazineSheet.tsx",
+   "src/components/magazine/magazine.css",
+   "src/lib/magazineModelPreference.ts",
+   "src/lib/pg4/magazine/models.ts",
+   "src/lib/pg4/magazine/pagination.ts",
+   "src/lib/pg4/magazine/types.ts"
+  ],
+  "src/components/magazine/MagazineSheet.tsx": [
+   "src/lib/magazineAccent.ts",
+   "src/lib/pg4/magazine/models.ts",
+   "src/lib/pg4/magazine/types.ts"
+  ],
+  "src/components/media/BlurImage.tsx": [
+   "src/components/media/media.css",
+   "src/lib/blurhash.ts",
+   "src/lib/clientObservability.ts",
+   "src/lib/images.ts"
+  ],
+  "src/components/media/ShortVideo.tsx": [
+   "src/components/media/media.css",
+   "src/lib/analytics.ts",
+   "src/lib/soundSession.ts"
+  ],
+  "src/components/product/DownloadPackButton.tsx": [
+   "src/lib/productPackDownload.ts",
+   "src/types.ts"
+  ],
+  "src/components/product/DownloadPackLink.tsx": [
+   "src/lib/catalog.ts",
+   "src/lib/productPackDownload.ts",
+   "src/types.ts"
+  ],
+  "src/components/product/LeadTime.tsx": [
+   "src/lib/leadTime.ts"
+  ],
+  "src/components/product/PairsWith.tsx": [
+   "src/lib/catalog.ts",
+   "src/lib/images.ts",
+   "src/types.ts"
+  ],
+  "src/components/product/PriceBands.tsx": [
+   "src/lib/pg4/pricing/priceBands.ts"
+  ],
+  "src/components/product/RealLife.tsx": [
+   "src/lib/realLife.ts"
+  ],
+  "src/components/product/SeeWithMyBrand.tsx": [
+   "src/context/brandKit.ts",
+   "src/context/customerAuth.ts",
+   "src/lib/analytics.ts",
+   "src/lib/brandKit.ts",
+   "src/lib/briefingAssets.ts",
+   "src/lib/customerMockups.ts",
+   "src/lib/mockup/compose.ts",
+   "src/lib/mockup/logoPlacement.ts",
+   "src/lib/mockup/particleReveal.ts",
+   "src/lib/mockup/techniqueGroup.ts",
+   "src/lib/siteSupabase.ts"
+  ],
+  "src/components/product/ShareProductSheet.tsx": [
+   "src/components/OverlayCloseButton.tsx",
+   "src/lib/analytics.ts",
+   "src/lib/dialogLayer.ts",
+   "src/lib/overlayDismiss.ts",
+   "src/lib/productContent.ts",
+   "src/lib/productPack.ts",
+   "src/lib/productPackData.ts",
+   "src/lib/productPackMedia.ts",
+   "src/lib/productShareCard.ts",
+   "src/lib/siteOrigin.ts",
+   "src/types.ts"
+  ],
+  "src/components/product/SizeInHand.tsx": [
+   "src/components/media/BlurImage.tsx",
+   "src/lib/productContent.ts",
+   "src/lib/productLayers.ts"
+  ],
+  "src/components/product/Techniques.tsx": [
+   "src/lib/techniques.ts"
+  ],
+  "src/components/product/TextureCloseups.tsx": [
+   "src/components/media/BlurImage.tsx",
+   "src/lib/productContent.ts",
+   "src/lib/productLayers.ts"
+  ],
+  "src/components/product/UsageQuickCheck.tsx": [
+   "src/lib/usageQuickCheck.ts"
+  ],
+  "src/components/quiz/ShareResult.tsx": [
+   "shared/socialImages.ts",
+   "src/context/brandKit.ts",
+   "src/lib/analytics.ts",
+   "src/lib/brandKit.ts",
+   "src/lib/campaignResult.ts",
+   "src/lib/campaignShareCard.ts",
+   "src/lib/shareLanding.ts",
+   "src/lib/siteOrigin.ts"
+  ],
+  "src/components/social/SectorDemand.tsx": [
+   "src/components/social/sectorDemand.css",
+   "src/lib/sectorDemand.ts"
+  ],
+  "src/components/swipe/SwipeCard.tsx": [
+   "src/components/gesture/useSwipeCard.ts",
+   "src/components/media/BlurImage.tsx",
+   "src/types.ts"
+  ],
+  "src/context/BrandKitContext.tsx": [
+   "src/context/brandKit.ts",
+   "src/context/customerAuth.ts",
+   "src/lib/brandKit.ts",
+   "src/lib/brandKits.ts",
+   "src/lib/localStore.ts"
+  ],
+  "src/context/CustomerAuthContext.tsx": [
+   "src/context/customerAuth.ts",
+   "src/lib/clientObservability.ts",
+   "src/lib/customerAccount.ts",
+   "src/lib/personalDataReset.ts",
+   "src/lib/siteSupabase.ts",
+   "src/lib/siteSupabaseConfig.ts"
+  ],
+  "src/context/QuoteCartContext.tsx": [
+   "src/context/quoteCart.ts",
+   "src/context/quoteCartReducer.ts",
+   "src/lib/analytics.ts",
+   "src/lib/campaignBrief.ts",
+   "src/lib/catalog.ts",
+   "src/lib/quoteItems.ts",
+   "src/lib/storageKeys.ts",
+   "src/types.ts"
+  ],
+  "src/context/brandKit.ts": [
+   "src/lib/brandKits.ts"
+  ],
+  "src/context/quoteCart.ts": [
+   "src/lib/analytics.ts",
+   "src/types.ts"
+  ],
+  "src/context/quoteCartReducer.ts": [
+   "src/lib/campaignBrief.ts",
+   "src/lib/quoteItems.ts",
+   "src/lib/storageKeys.ts",
+   "src/types.ts"
+  ],
+  "src/lib/analytics.ts": [
+   "src/lib/analyticsConsent.ts",
+   "src/lib/experiments.ts",
+   "src/types.ts"
+  ],
+  "src/lib/analyticsConsent.ts": [
+   "src/lib/storageKeys.ts"
+  ],
+  "src/lib/approval.ts": [
+   "shared/approvalToken.ts",
+   "shared/campaignToken.ts",
+   "src/lib/localStore.ts"
+  ],
+  "src/lib/approvalLeadTime.ts": [
+   "src/lib/quoteBriefing.ts"
+  ],
+  "src/lib/approvalMark.ts": [
+   "src/lib/whatsappContact.ts"
+  ],
+  "src/lib/approvalRequest.ts": [
+   "src/lib/whatsappContact.ts"
+  ],
+  "src/lib/approvalUsage.ts": [
+   "src/lib/usageIndex.ts"
+  ],
+  "src/lib/atendimento.ts": [
+   "content/atendimento.json",
+   "shared/businessHours.ts",
+   "src/lib/commercialSla.ts"
+  ],
+  "src/lib/brandKit.ts": [
+   "src/lib/briefingAssets.ts",
+   "src/lib/image/palette.ts",
+   "src/lib/image/whiteToAlpha.ts",
+   "src/lib/localStore.ts",
+   "src/lib/siteSupabase.ts"
+  ],
+  "src/lib/brandKits.ts": [
+   "shared/site-database.types.ts",
+   "src/lib/brandKit.ts",
+   "src/lib/briefingAssets.ts",
+   "src/lib/siteRpc.ts",
+   "src/lib/siteSupabase.ts"
+  ],
+  "src/lib/briefingAssets.ts": [
+   "src/lib/siteRpc.ts",
+   "src/lib/siteSupabase.ts",
+   "src/lib/visitorErrors.ts"
+  ],
+  "src/lib/budgetFit.ts": [
+   "src/types.ts"
+  ],
+  "src/lib/campaignBrief.ts": [
+   "src/types.ts"
+  ],
+  "src/lib/campaignPresets.ts": [
+   "src/lib/search.ts",
+   "src/types.ts"
+  ],
+  "src/lib/campaignResult.ts": [
+   "src/lib/campaignPresets.ts",
+   "src/lib/feedCurados.ts",
+   "src/types.ts"
+  ],
+  "src/lib/campaignShareCard.ts": [
+   "src/lib/magazineAccent.ts"
+  ],
+  "src/lib/catalog.ts": [
+   "shared/catalogAccess.ts",
+   "shared/supplierText.ts",
+   "src/lib/catalogFilters.ts",
+   "src/lib/catalogTransport.ts",
+   "src/lib/productBadges.ts",
+   "src/lib/search.ts",
+   "src/types.ts"
+  ],
+  "src/lib/catalogComparison.ts": [
+   "src/lib/storageKeys.ts",
+   "src/types.ts"
+  ],
+  "src/lib/catalogFilters.ts": [
+   "src/types.ts"
+  ],
+  "src/lib/catalogInfinite.ts": [
+   "src/lib/catalog.ts",
+   "src/lib/catalogRanking.ts",
+   "src/lib/hooks.ts",
+   "src/lib/searchIntentClient.ts",
+   "src/types.ts"
+  ],
+  "src/lib/catalogLibrary.ts": [
+   "shared/catalogEditorial.ts",
+   "src/lib/catalog.ts",
+   "src/lib/search.ts"
+  ],
+  "src/lib/catalogRanking.ts": [
+   "src/lib/campaignPresets.ts",
+   "src/lib/search.ts",
+   "src/types.ts"
+  ],
+  "src/lib/catalogReturn.ts": [
+   "src/lib/storageKeys.ts"
+  ],
+  "src/lib/catalogTransport.ts": [
+   "shared/catalogAccess.ts",
+   "src/lib/browserCompat.ts"
+  ],
+  "src/lib/chunkFailure.ts": [
+   "src/lib/analytics.ts"
+  ],
+  "src/lib/clientObservability.ts": [
+   "src/lib/analytics.ts"
+  ],
+  "src/lib/commemorativeDates.ts": [
+   "src/lib/handoffLink.ts",
+   "src/lib/ics.ts",
+   "src/lib/quoteCalendar.ts",
+   "src/lib/search.ts"
+  ],
+  "src/lib/commercialBackoffice.ts": [
+   "src/lib/commercialBackofficeContract.ts",
+   "src/lib/contactBackofficeContract.ts",
+   "src/lib/siteRpc.ts",
+   "src/lib/siteSupabase.ts"
+  ],
+  "src/lib/commercialSla.ts": [
+   "shared/businessHours.ts",
+   "src/lib/commercialBackofficeContract.ts"
+  ],
+  "src/lib/contactBackofficeContract.ts": [
+   "src/lib/commercialBackofficeContract.ts"
+  ],
+  "src/lib/contactDraft.ts": [
+   "shared/contactRules.ts",
+   "src/lib/storageKeys.ts",
+   "src/types.ts"
+  ],
+  "src/lib/contactEmail.ts": [
+   "src/lib/siteOrigin.ts"
+  ],
+  "src/lib/contactRequest.ts": [
+   "shared/privacyNotice.ts",
+   "src/lib/contactEmail.ts",
+   "src/lib/http.ts",
+   "src/lib/quoteRequest.ts",
+   "src/types.ts"
+  ],
+  "src/lib/controllerIdentity.ts": [
+   "src/lib/contactEmail.ts"
+  ],
+  "src/lib/customerAccount.ts": [
+   "shared/contactRules.ts",
+   "src/lib/customerQuoteContract.ts",
+   "src/lib/quoteCalendar.ts",
+   "src/lib/siteRpc.ts",
+   "src/lib/siteSupabase.ts",
+   "src/lib/visitorErrors.ts"
+  ],
+  "src/lib/customerAuthRedirect.ts": [
+   "shared/siteOrigin.ts"
+  ],
+  "src/lib/customerKits.ts": [
+   "src/lib/sharedSelection.ts",
+   "src/lib/siteRpc.ts",
+   "src/lib/siteSupabase.ts"
+  ],
+  "src/lib/customerMockups.ts": [
+   "src/lib/briefingAssets.ts",
+   "src/lib/mockup/compose.ts",
+   "src/lib/siteRpc.ts",
+   "src/lib/siteSupabase.ts"
+  ],
+  "src/lib/customerOccasionFavorites.ts": [
+   "src/lib/siteRpc.ts",
+   "src/lib/siteSupabase.ts",
+   "src/lib/visitorErrors.ts"
+  ],
+  "src/lib/customerQuoteContract.ts": [
+   "src/lib/quoteItems.ts",
+   "src/types.ts"
+  ],
+  "src/lib/customerSelections.ts": [
+   "shared/site-database.types.ts",
+   "src/lib/campaignBrief.ts",
+   "src/lib/catalog.ts",
+   "src/lib/quoteItems.ts",
+   "src/lib/sharedSelection.ts",
+   "src/lib/siteRpc.ts",
+   "src/lib/siteSupabase.ts",
+   "src/lib/visitorErrors.ts",
+   "src/types.ts"
+  ],
+  "src/lib/dialogLayer.ts": [
+   "src/lib/overlayDismiss.ts",
+   "src/lib/scrollLock.ts"
+  ],
+  "src/lib/duel.ts": [
+   "src/types.ts"
+  ],
+  "src/lib/experiments.ts": [
+   "src/lib/storageKeys.ts"
+  ],
+  "src/lib/feedClassic.ts": [
+   "src/lib/storageKeys.ts"
+  ],
+  "src/lib/feedDeadline.ts": [
+   "src/lib/commemorativeDates.ts"
+  ],
+  "src/lib/feedEditorial.ts": [
+   "src/components/feed/feedItems.ts",
+   "src/lib/ideaLandings.ts",
+   "src/lib/kitBuilder.ts",
+   "src/types.ts"
+  ],
+  "src/lib/feedItemShare.ts": [
+   "src/components/feed/feedItems.ts"
+  ],
+  "src/lib/feedJourneyIdentity.ts": [
+   "src/lib/localStore.ts"
+  ],
+  "src/lib/feedRanking.ts": [
+   "src/components/feed/feedItems.ts",
+   "src/lib/storageKeys.ts",
+   "src/types.ts"
+  ],
+  "src/lib/feedViews.ts": [
+   "src/lib/storageKeys.ts"
+  ],
+  "src/lib/handoffLink.ts": [
+   "src/lib/quoteItems.ts",
+   "src/types.ts"
+  ],
+  "src/lib/hooks.ts": [
+   "src/lib/catalog.ts",
+   "src/lib/catalogRanking.ts",
+   "src/types.ts"
+  ],
+  "src/lib/http.ts": [
+   "src/lib/browserCompat.ts"
+  ],
+  "src/lib/ideaCampaign.ts": [
+   "shared/ideaBands.ts",
+   "shared/ideaResult.ts"
+  ],
+  "src/lib/ideaLandings.ts": [
+   "shared/ideaLandingPages.ts",
+   "src/lib/catalog.ts"
+  ],
+  "src/lib/journeyIdentityStore.ts": [
+   "src/lib/customerAccount.ts",
+   "src/lib/feedJourneyIdentity.ts"
+  ],
+  "src/lib/journeyName.ts": [
+   "src/types.ts"
+  ],
+  "src/lib/kitBuilder.ts": [
+   "src/lib/quoteItems.ts",
+   "src/types.ts"
+  ],
+  "src/lib/kitCopy.ts": [
+   "src/lib/feedCurados.ts",
+   "src/types.ts"
+  ],
+  "src/lib/kitDraft.ts": [
+   "src/lib/kitBuilder.ts",
+   "src/lib/storageKeys.ts",
+   "src/types.ts"
+  ],
+  "src/lib/kitImage.ts": [
+   "src/types.ts"
+  ],
+  "src/lib/leadNotes.ts": [
+   "src/lib/analytics.ts",
+   "src/lib/campaignBrief.ts",
+   "src/lib/quoteBriefing.ts",
+   "src/types.ts"
+  ],
+  "src/lib/leadTime.ts": [
+   "src/lib/quoteBriefing.ts"
+  ],
+  "src/lib/localStateImport.ts": [
+   "src/lib/campaignBrief.ts",
+   "src/lib/localStore.ts",
+   "src/lib/storageKeys.ts"
+  ],
+  "src/lib/magazineFromSelection.ts": [
+   "src/lib/magazineAccent.ts",
+   "src/lib/pg4/magazine/pagination.ts",
+   "src/lib/pg4/magazine/types.ts",
+   "src/types.ts"
+  ],
+  "src/lib/magazineLogo.ts": [
+   "src/lib/sharedSelection.ts"
+  ],
+  "src/lib/magazineModelPreference.ts": [
+   "src/lib/pg4/magazine/models.ts",
+   "src/lib/storageKeys.ts"
+  ],
+  "src/lib/magazinePreview.ts": [
+   "src/lib/catalog.ts",
+   "src/lib/quoteItems.ts",
+   "src/types.ts"
+  ],
+  "src/lib/magazines.ts": [
+   "src/lib/sharedSelection.ts",
+   "src/lib/siteRpc.ts",
+   "src/lib/siteSupabase.ts"
+  ],
+  "src/lib/mockup/logoPlacement.ts": [
+   "src/lib/mockup/compose.ts"
+  ],
+  "src/lib/mockup/techniqueGroup.ts": [
+   "src/lib/analytics.ts"
+  ],
+  "src/lib/mockupFeed.ts": [
+   "src/context/brandKit.ts",
+   "src/lib/brandKit.ts",
+   "src/lib/mockup/compose.ts"
+  ],
+  "src/lib/momentCalendar.ts": [
+   "src/lib/relationshipMoments.ts"
+  ],
+  "src/lib/momentReminder.ts": [
+   "src/lib/whatsappContact.ts"
+  ],
+  "src/lib/novelties.ts": [
+   "src/components/feed/feedItems.ts",
+   "src/types.ts"
+  ],
+  "src/lib/personalDataReset.ts": [
+   "src/lib/contactDraft.ts",
+   "src/lib/feedRanking.ts",
+   "src/lib/feedViews.ts",
+   "src/lib/http.ts",
+   "src/lib/localStore.ts",
+   "src/lib/quoteDraft.ts",
+   "src/lib/quoteRepeat.ts",
+   "src/lib/soundSession.ts",
+   "src/lib/storageKeys.ts"
+  ],
+  "src/lib/pg4/magazine/models.ts": [
+   "src/lib/magazines.ts"
+  ],
+  "src/lib/pg4/magazine/pagination.ts": [
+   "src/lib/pg4/magazine/models.ts",
+   "src/lib/pg4/magazine/types.ts"
+  ],
+  "src/lib/pg4/pricing/priceBands.ts": [
+   "src/lib/catalogTransport.ts"
+  ],
+  "src/lib/productApplications.ts": [
+   "src/types.ts"
+  ],
+  "src/lib/productContent.ts": [
+   "shared/productContentTypes.ts"
+  ],
+  "src/lib/productLayers.ts": [
+   "shared/productContentTypes.ts"
+  ],
+  "src/lib/productLimits.ts": [
+   "src/types.ts"
+  ],
+  "src/lib/productPackData.ts": [
+   "shared/productContentTypes.ts",
+   "src/lib/contactChannels.ts",
+   "src/lib/productPack.ts",
+   "src/lib/siteOrigin.ts",
+   "src/types.ts"
+  ],
+  "src/lib/productPackDownload.ts": [
+   "src/lib/analytics.ts",
+   "src/lib/productContent.ts",
+   "src/lib/productPack.ts",
+   "src/lib/productPackData.ts",
+   "src/lib/productPackMedia.ts",
+   "src/types.ts"
+  ],
+  "src/lib/productSeo.ts": [
+   "shared/productContentTypes.ts",
+   "shared/structuredData.ts",
+   "src/lib/siteOrigin.ts",
+   "src/types.ts"
+  ],
+  "src/lib/progressTrail.ts": [
+   "src/types.ts"
+  ],
+  "src/lib/quizProgress.ts": [
+   "src/lib/storageKeys.ts",
+   "src/types.ts"
+  ],
+  "src/lib/quizResult.ts": [
+   "src/lib/campaignBrief.ts",
+   "src/lib/campaignPresets.ts",
+   "src/lib/campaignResult.ts",
+   "src/lib/storageKeys.ts",
+   "src/types.ts"
+  ],
+  "src/lib/quoteBriefing.ts": [
+   "src/types.ts"
+  ],
+  "src/lib/quoteDraft.ts": [
+   "shared/contactRules.ts",
+   "src/lib/quoteBriefing.ts",
+   "src/lib/storageKeys.ts",
+   "src/types.ts"
+  ],
+  "src/lib/quoteItems.ts": [
+   "src/lib/kitBuilder.ts",
+   "src/types.ts"
+  ],
+  "src/lib/quoteReceipt.ts": [
+   "src/lib/quoteConfirmation.ts"
+  ],
+  "src/lib/quoteRepeat.ts": [
+   "src/lib/campaignBrief.ts",
+   "src/lib/quoteBriefing.ts",
+   "src/lib/storageKeys.ts",
+   "src/types.ts"
+  ],
+  "src/lib/quoteRequest.ts": [
+   "shared/privacyNotice.ts",
+   "src/lib/campaignBrief.ts",
+   "src/lib/contactEmail.ts",
+   "src/lib/http.ts",
+   "src/lib/quoteBriefing.ts",
+   "src/lib/quoteConfirmation.ts",
+   "src/lib/quoteItems.ts",
+   "src/types.ts"
+  ],
+  "src/lib/quoteSubmission.ts": [
+   "src/types.ts"
+  ],
+  "src/lib/recentSearches.ts": [
+   "src/lib/storageKeys.ts"
+  ],
+  "src/lib/relationshipMoments.ts": [
+   "src/lib/localStore.ts",
+   "src/lib/siteRpc.ts",
+   "src/lib/siteSupabase.ts"
+  ],
+  "src/lib/routePrefetch.ts": [
+   "src/pages/AboutPage.tsx",
+   "src/pages/CatalogPage.tsx",
+   "src/pages/CatalogsPage.tsx",
+   "src/pages/CommemorativeDatesPage.tsx",
+   "src/pages/ContactPage.tsx",
+   "src/pages/HomePage.tsx",
+   "src/pages/IdeaIndexPage.tsx",
+   "src/pages/KitBuilderPage.tsx",
+   "src/pages/QuotePage.tsx"
+  ],
+  "src/lib/search.ts": [
+   "src/lib/campaignPresets.ts",
+   "src/types.ts"
+  ],
+  "src/lib/searchDraft.ts": [
+   "src/lib/storageKeys.ts"
+  ],
+  "src/lib/searchIntent.ts": [
+   "src/lib/campaignPresets.ts",
+   "src/lib/search.ts"
+  ],
+  "src/lib/searchIntentClient.ts": [
+   "shared/searchIntent.ts",
+   "src/lib/searchRelevance.ts"
+  ],
+  "src/lib/searchRelevance.ts": [
+   "shared/searchIntent.ts",
+   "shared/searchLexicon.ts",
+   "src/lib/search.ts"
+  ],
+  "src/lib/sectorMemory.ts": [
+   "src/lib/localStore.ts"
+  ],
+  "src/lib/serverFieldErrors.ts": [
+   "src/lib/http.ts"
+  ],
+  "src/lib/session.ts": [
+   "src/lib/analytics.ts",
+   "src/lib/localStore.ts"
+  ],
+  "src/lib/shareLanding.ts": [
+   "src/lib/analytics.ts",
+   "src/lib/storageKeys.ts"
+  ],
+  "src/lib/sharedBrand.ts": [
+   "src/lib/sharedSelection.ts"
+  ],
+  "src/lib/sharedSelection.ts": [
+   "src/lib/quoteItems.ts",
+   "src/lib/siteOrigin.ts",
+   "src/lib/visitorErrors.ts",
+   "src/types.ts"
+  ],
+  "src/lib/similarBriefing.ts": [
+   "src/lib/campaignBrief.ts",
+   "src/lib/quoteBriefing.ts",
+   "src/lib/storageKeys.ts",
+   "src/types.ts"
+  ],
+  "src/lib/siteOrigin.ts": [
+   "shared/siteOrigin.ts"
+  ],
+  "src/lib/siteSupabase.ts": [
+   "shared/site-database.types.ts",
+   "src/lib/siteSupabaseConfig.ts"
+  ],
+  "src/lib/swipeDeck.ts": [
+   "src/types.ts"
+  ],
+  "src/lib/swipeStyle.ts": [
+   "src/types.ts"
+  ],
+  "src/lib/techniques.ts": [
+   "shared/productContentTypes.ts",
+   "src/lib/productLimits.ts"
+  ],
+  "src/lib/trends.ts": [
+   "src/lib/commemorativeDates.ts"
+  ],
+  "src/lib/usageIndex.ts": [
+   "shared/productContentTypes.ts"
+  ],
+  "src/lib/usageIndexSelection.ts": [
+   "src/lib/usageIndex.ts"
+  ],
+  "src/lib/useCatalogPageState.ts": [
+   "src/context/quoteCart.ts",
+   "src/lib/analytics.ts",
+   "src/lib/campaignBrief.ts",
+   "src/lib/campaignPresets.ts",
+   "src/lib/catalog.ts",
+   "src/lib/catalogComparison.ts",
+   "src/lib/catalogFilters.ts",
+   "src/lib/catalogInfinite.ts",
+   "src/lib/catalogRanking.ts",
+   "src/lib/dialogLayer.ts",
+   "src/lib/hooks.ts",
+   "src/lib/ideaLandings.ts",
+   "src/lib/overlayDismiss.ts",
+   "src/lib/scrollBehavior.ts",
+   "src/lib/search.ts",
+   "src/lib/searchDraft.ts",
+   "src/lib/storageKeys.ts",
+   "src/lib/useOverlayHistory.ts",
+   "src/types.ts"
+  ],
+  "src/lib/useOccasionFavorites.ts": [
+   "src/lib/customerOccasionFavorites.ts",
+   "src/lib/storageKeys.ts",
+   "src/lib/visitorErrors.ts"
+  ],
+  "src/main.tsx": [
+   "src/App.tsx",
+   "src/styles.css"
+  ],
+  "src/pages/AboutPage.tsx": [
+   "shared/pageMeta.ts",
+   "src/components/BrandManifesto.tsx",
+   "src/components/InternalBreadcrumbs.tsx",
+   "src/components/Seo.tsx",
+   "src/lib/navigation.ts",
+   "src/pages/about.css"
+  ],
+  "src/pages/ApprovalPage.tsx": [
+   "shared/socialImages.ts",
+   "src/components/ApprovalPresentation.tsx",
+   "src/components/ReturnActions.tsx",
+   "src/components/Seo.tsx",
+   "src/components/approval/ApproveActions.tsx",
+   "src/components/approval/approve-actions.css",
+   "src/context/quoteCart.ts",
+   "src/lib/analytics.ts",
+   "src/lib/approval.ts",
+   "src/lib/approvalLeadTime.ts",
+   "src/lib/approvalUsage.ts",
+   "src/lib/catalog.ts",
+   "src/lib/images.ts",
+   "src/lib/magazineAccent.ts",
+   "src/lib/productContent.ts",
+   "src/lib/sharedBrand.ts",
+   "src/lib/sharedSelection.ts",
+   "src/lib/siteFeatureFlags.ts",
+   "src/lib/usageIndex.ts",
+   "src/pages/approval.css",
+   "src/types.ts"
+  ],
+  "src/pages/ApprovalPrintPage.tsx": [
+   "src/components/Seo.tsx",
+   "src/lib/analytics.ts",
+   "src/lib/approval.ts",
+   "src/lib/catalog.ts",
+   "src/lib/images.ts",
+   "src/lib/magazineAccent.ts",
+   "src/lib/productContent.ts",
+   "src/lib/sharedBrand.ts",
+   "src/lib/sharedSelection.ts",
+   "src/lib/siteFeatureFlags.ts",
+   "src/lib/usageIndex.ts",
+   "src/pages/approval-print.css",
+   "src/types.ts"
+  ],
+  "src/pages/AuthConfirmPage.tsx": [
+   "src/components/Seo.tsx",
+   "src/context/customerAuth.ts",
+   "src/lib/customerAccount.ts"
+  ],
+  "src/pages/BackofficePage.tsx": [
+   "src/components/BackofficeSuppressionLookup.tsx",
+   "src/components/CustomerRoute.tsx",
+   "src/components/Seo.tsx",
+   "src/lib/commercialBackoffice.ts",
+   "src/lib/commercialBackofficeContract.ts",
+   "src/lib/commercialSla.ts"
+  ],
+  "src/pages/CampaignResultPage.tsx": [
+   "shared/campaignToken.ts",
+   "shared/socialImages.ts",
+   "src/components/Seo.tsx",
+   "src/lib/catalog.ts",
+   "src/pages/campaign.css",
+   "src/types.ts"
+  ],
+  "src/pages/CatalogPage.tsx": [
+   "shared/catalogIndexing.ts",
+   "shared/pageMeta.ts",
+   "src/components/CatalogComparisonTray.tsx",
+   "src/components/CatalogFeedback.tsx",
+   "src/components/CatalogFilterPanel.tsx",
+   "src/components/ContextualFaq.tsx",
+   "src/components/ProductCard.tsx",
+   "src/components/SearchAutocomplete.tsx",
+   "src/components/Seo.tsx",
+   "src/components/feed/FilterChips.tsx",
+   "src/lib/analytics.ts",
+   "src/lib/campaignPresets.ts",
+   "src/lib/catalogReturn.ts",
+   "src/lib/featureFlags.ts",
+   "src/lib/navigation.ts",
+   "src/lib/overlayDismiss.ts",
+   "src/lib/searchIntent.ts",
+   "src/lib/useBackgroundInert.ts",
+   "src/lib/useCatalogPageState.ts",
+   "src/lib/useIsMobileViewport.ts",
+   "src/lib/useSlowLoadingNotice.ts",
+   "src/types.ts"
+  ],
+  "src/pages/CatalogsPage.tsx": [
+   "shared/catalogEditorial.ts",
+   "shared/catalogMeta.ts",
+   "shared/socialImages.ts",
+   "shared/structuredData.ts",
+   "src/components/BackLink.tsx",
+   "src/components/InternalBreadcrumbs.tsx",
+   "src/components/Seo.tsx",
+   "src/lib/analytics.ts",
+   "src/lib/catalogLibrary.ts",
+   "src/lib/hooks.ts",
+   "src/lib/images.ts",
+   "src/lib/navigation.ts",
+   "src/lib/siteOrigin.ts",
+   "src/lib/useNearViewport.ts",
+   "src/pages/catalogs.css"
+  ],
+  "src/pages/CommemorativeDatesPage.tsx": [
+   "shared/campaignYears.ts",
+   "shared/pageMeta.ts",
+   "shared/socialImages.ts",
+   "src/components/InternalBreadcrumbs.tsx",
+   "src/components/OverlayCloseButton.tsx",
+   "src/components/RelationshipMoments.tsx",
+   "src/components/Seo.tsx",
+   "src/context/customerAuth.ts",
+   "src/lib/analytics.ts",
+   "src/lib/campaignBrief.ts",
+   "src/lib/commemorativeDates.ts",
+   "src/lib/dialogLayer.ts",
+   "src/lib/navigation.ts",
+   "src/lib/overlayDismiss.ts",
+   "src/lib/siteOrigin.ts",
+   "src/lib/useOccasionFavorites.ts",
+   "src/pages/commemorative.css"
+  ],
+  "src/pages/ContactBackofficePage.tsx": [
+   "src/components/CustomerRoute.tsx",
+   "src/components/Seo.tsx",
+   "src/lib/commercialBackoffice.ts",
+   "src/lib/commercialBackofficeContract.ts",
+   "src/lib/contactBackofficeContract.ts"
+  ],
+  "src/pages/ContactPage.tsx": [
+   "shared/pageMeta.ts",
+   "src/components/ConversationForm.tsx",
+   "src/components/InternalBreadcrumbs.tsx",
+   "src/components/Seo.tsx",
+   "src/components/contact/WhoAnswers.tsx",
+   "src/lib/analytics.ts",
+   "src/lib/contactChannels.ts",
+   "src/lib/contactEmail.ts",
+   "src/lib/navigation.ts",
+   "src/lib/whatsappContact.ts",
+   "src/pages/contact.css"
+  ],
+  "src/pages/CustomerAccountPage.tsx": [
+   "src/components/CustomerRoute.tsx",
+   "src/components/SavedSelections.tsx",
+   "src/components/Seo.tsx",
+   "src/components/account/CompanyCalendar.tsx",
+   "src/components/account/MockupGallery.tsx",
+   "src/components/account/MyKits.tsx",
+   "src/components/account/MyMagazines.tsx",
+   "src/components/brand/BrandKitCard.tsx",
+   "src/context/customerAuth.ts",
+   "src/lib/analytics.ts",
+   "src/lib/customerAccount.ts",
+   "src/lib/featureFlags.ts",
+   "src/lib/images.ts",
+   "src/lib/visitorErrors.ts"
+  ],
+  "src/pages/CustomerLoginPage.tsx": [
+   "src/components/Seo.tsx",
+   "src/context/customerAuth.ts",
+   "src/lib/analytics.ts",
+   "src/lib/auth/providers.ts",
+   "src/lib/customerAccount.ts",
+   "src/lib/customerAuthRedirect.ts",
+   "src/lib/siteSupabase.ts"
+  ],
+  "src/pages/CustomerQuotePage.tsx": [
+   "shared/contactRules.ts",
+   "src/components/BackLink.tsx",
+   "src/components/CustomerRoute.tsx",
+   "src/components/InternalBreadcrumbs.tsx",
+   "src/components/Seo.tsx",
+   "src/context/customerAuth.ts",
+   "src/context/quoteCart.ts",
+   "src/lib/analytics.ts",
+   "src/lib/campaignBrief.ts",
+   "src/lib/catalog.ts",
+   "src/lib/customerAccount.ts",
+   "src/lib/dialogLayer.ts",
+   "src/lib/http.ts",
+   "src/lib/images.ts",
+   "src/lib/overlayDismiss.ts",
+   "src/lib/quoteBriefing.ts",
+   "src/lib/quoteItems.ts",
+   "src/lib/quoteRepeat.ts",
+   "src/lib/siteFeatureFlags.ts",
+   "src/lib/siteSupabase.ts",
+   "src/lib/visitorErrors.ts",
+   "src/pages/customer-quote.css"
+  ],
+  "src/pages/DuelPage.tsx": [
+   "shared/pageMeta.ts",
+   "src/components/ReturnActions.tsx",
+   "src/components/Seo.tsx",
+   "src/context/quoteCart.ts",
+   "src/lib/analytics.ts",
+   "src/lib/catalogComparison.ts",
+   "src/lib/duel.ts",
+   "src/lib/images.ts",
+   "src/lib/productContent.ts",
+   "src/lib/usageIndex.ts",
+   "src/pages/duel.css",
+   "src/types.ts"
+  ],
+  "src/pages/FeedPage.tsx": [
+   "shared/pageMeta.ts",
+   "src/components/Seo.tsx",
+   "src/components/feed/FeedBar.tsx",
+   "src/components/feed/FeedShell.tsx",
+   "src/components/feed/useFeedSource.ts",
+   "src/context/quoteCart.ts",
+   "src/lib/quizProgress.ts"
+  ],
+  "src/pages/HomePage.tsx": [
+   "src/components/BrandManifesto.tsx",
+   "src/components/CampaignFinder.tsx",
+   "src/components/CatalogFeedback.tsx",
+   "src/components/ConversationForm.tsx",
+   "src/components/FoldText.tsx",
+   "src/components/GlitchText.tsx",
+   "src/components/ProductCard.tsx",
+   "src/components/SearchAutocomplete.tsx",
+   "src/components/Seo.tsx",
+   "src/lib/analytics.ts",
+   "src/lib/catalogFilters.ts",
+   "src/lib/hooks.ts",
+   "src/lib/useNearViewport.ts",
+   "src/pages/home.css",
+   "src/types.ts"
+  ],
+  "src/pages/IdeaAiPage.tsx": [
+   "shared/ideaBands.ts",
+   "shared/ideaResult.ts",
+   "shared/pageMeta.ts",
+   "src/components/InternalBreadcrumbs.tsx",
+   "src/components/Seo.tsx",
+   "src/components/ideas/IdeaCard.tsx",
+   "src/components/ideas/VoiceInput.tsx",
+   "src/components/social/SectorDemand.tsx",
+   "src/context/quoteCart.ts",
+   "src/lib/analytics.ts",
+   "src/lib/ideaCampaign.ts",
+   "src/lib/navigation.ts",
+   "src/lib/quoteDraft.ts",
+   "src/lib/sectorMemory.ts",
+   "src/lib/whatsappContact.ts",
+   "src/pages/idea.css"
+  ],
+  "src/pages/IdeaIndexPage.tsx": [
+   "shared/ideaLandingPages.ts",
+   "shared/structuredData.ts",
+   "src/components/InternalBreadcrumbs.tsx",
+   "src/components/Seo.tsx",
+   "src/lib/analytics.ts",
+   "src/lib/ideaLandings.ts",
+   "src/lib/navigation.ts",
+   "src/lib/siteOrigin.ts",
+   "src/pages/idea.css"
+  ],
+  "src/pages/IdeaLandingPage.tsx": [
+   "shared/structuredData.ts",
+   "src/components/BackLink.tsx",
+   "src/components/CatalogFeedback.tsx",
+   "src/components/ContextualFaq.tsx",
+   "src/components/InternalBreadcrumbs.tsx",
+   "src/components/ProductCard.tsx",
+   "src/components/ReturnActions.tsx",
+   "src/components/Seo.tsx",
+   "src/lib/analytics.ts",
+   "src/lib/hooks.ts",
+   "src/lib/ideaLandings.ts",
+   "src/lib/navigation.ts",
+   "src/lib/siteOrigin.ts",
+   "src/pages/idea.css"
+  ],
+  "src/pages/KitBuilderPage.tsx": [
+   "shared/pageMeta.ts",
+   "src/components/BackLink.tsx",
+   "src/components/InternalBreadcrumbs.tsx",
+   "src/components/Seo.tsx",
+   "src/components/kit/KitIdentity.tsx",
+   "src/components/kit/KitPrompt.tsx",
+   "src/components/kit/PresentQr.tsx",
+   "src/context/customerAuth.ts",
+   "src/context/quoteCart.ts",
+   "src/lib/analytics.ts",
+   "src/lib/browserCompat.ts",
+   "src/lib/catalog.ts",
+   "src/lib/customerKits.ts",
+   "src/lib/hooks.ts",
+   "src/lib/images.ts",
+   "src/lib/journeyIdentityStore.ts",
+   "src/lib/kitBuilder.ts",
+   "src/lib/kitDraft.ts",
+   "src/lib/magazineModelPreference.ts",
+   "src/lib/navigation.ts",
+   "src/lib/presentLink.ts",
+   "src/lib/quoteItems.ts",
+   "src/lib/sharedSelection.ts",
+   "src/lib/siteFeatureFlags.ts",
+   "src/pages/kit-builder.css",
+   "src/types.ts"
+  ],
+  "src/pages/MagazinePage.tsx": [
+   "shared/socialImages.ts",
+   "src/components/Seo.tsx",
+   "src/components/magazine/MagazineSheet.tsx",
+   "src/components/magazine/magazine.css",
+   "src/lib/analytics.ts",
+   "src/lib/catalog.ts",
+   "src/lib/contactEmail.ts",
+   "src/lib/magazineFromSelection.ts",
+   "src/lib/pg4/magazine/models.ts",
+   "src/lib/pg4/magazine/types.ts",
+   "src/lib/sharedSelection.ts",
+   "src/lib/siteFeatureFlags.ts",
+   "src/lib/storageKeys.ts"
+  ],
+  "src/pages/MagazinePrintPage.tsx": [
+   "src/components/Seo.tsx",
+   "src/components/magazine/MagazineSheet.tsx",
+   "src/components/magazine/magazine.css",
+   "src/lib/analytics.ts",
+   "src/lib/catalog.ts",
+   "src/lib/magazineFromSelection.ts",
+   "src/lib/pg4/magazine/models.ts",
+   "src/lib/pg4/magazine/types.ts",
+   "src/lib/sharedSelection.ts",
+   "src/lib/siteFeatureFlags.ts"
+  ],
+  "src/pages/NotFoundPage.tsx": [
+   "src/components/ReturnActions.tsx",
+   "src/components/Seo.tsx"
+  ],
+  "src/pages/PresentPage.tsx": [
+   "shared/pageMeta.ts",
+   "src/components/Seo.tsx",
+   "src/lib/analytics.ts",
+   "src/lib/contactEmail.ts",
+   "src/lib/images.ts",
+   "src/lib/presentLink.ts",
+   "src/lib/whatsappContact.ts",
+   "src/pages/present.css"
+  ],
+  "src/pages/PrivacyPage.tsx": [
+   "shared/pageMeta.ts",
+   "src/components/InternalBreadcrumbs.tsx",
+   "src/components/Seo.tsx",
+   "src/lib/analyticsConsent.ts",
+   "src/lib/contactEmail.ts",
+   "src/lib/controllerIdentity.ts",
+   "src/lib/quoteDraft.ts"
+  ],
+  "src/pages/ProductPage.tsx": [
+   "src/components/Breadcrumbs.tsx",
+   "src/components/CatalogFeedback.tsx",
+   "src/components/ContextualFaq.tsx",
+   "src/components/ProductApplications.tsx",
+   "src/components/ProductCard.tsx",
+   "src/components/ProductDescription.tsx",
+   "src/components/ProductGallery.tsx",
+   "src/components/ProductLimits.tsx",
+   "src/components/ReturnActions.tsx",
+   "src/components/Seo.tsx",
+   "src/components/media/ShortVideo.tsx",
+   "src/components/product/DownloadPackButton.tsx",
+   "src/components/product/LeadTime.tsx",
+   "src/components/product/PairsWith.tsx",
+   "src/components/product/PriceBands.tsx",
+   "src/components/product/RealLife.tsx",
+   "src/components/product/SeeWithMyBrand.tsx",
+   "src/components/product/ShareProductSheet.tsx",
+   "src/components/product/SizeInHand.tsx",
+   "src/components/product/Techniques.tsx",
+   "src/components/product/TextureCloseups.tsx",
+   "src/components/product/UsageQuickCheck.tsx",
+   "src/components/social/SectorDemand.tsx",
+   "src/context/quoteCart.ts",
+   "src/lib/analytics.ts",
+   "src/lib/campaignPresets.ts",
+   "src/lib/catalog.ts",
+   "src/lib/catalogRanking.ts",
+   "src/lib/catalogReturn.ts",
+   "src/lib/hooks.ts",
+   "src/lib/mockupFeed.ts",
+   "src/lib/productContent.ts",
+   "src/lib/productSeo.ts",
+   "src/lib/sectorMemory.ts",
+   "src/lib/techniques.ts",
+   "src/lib/usageIndex.ts",
+   "src/lib/useNearViewport.ts",
+   "src/types.ts"
+  ],
+  "src/pages/QuizPage.tsx": [
+   "shared/pageMeta.ts",
+   "src/components/InternalBreadcrumbs.tsx",
+   "src/components/Seo.tsx",
+   "src/components/quiz/ShareResult.tsx",
+   "src/context/quoteCart.ts",
+   "src/lib/analytics.ts",
+   "src/lib/budgetFit.ts",
+   "src/lib/campaignPresets.ts",
+   "src/lib/campaignResult.ts",
+   "src/lib/hooks.ts",
+   "src/lib/ideaCampaign.ts",
+   "src/lib/magazineModelPreference.ts",
+   "src/lib/magazinePreview.ts",
+   "src/lib/quoteBriefing.ts",
+   "src/lib/quoteDraft.ts",
+   "src/lib/sharedSelection.ts",
+   "src/lib/siteFeatureFlags.ts",
+   "src/lib/storageKeys.ts",
+   "src/pages/quiz.css",
+   "src/types.ts"
+  ],
+  "src/pages/QuotePage.tsx": [
+   "shared/contactRules.ts",
+   "src/components/BackLink.tsx",
+   "src/components/BriefingAssetUploader.tsx",
+   "src/components/ClearSelectionConfirm.tsx",
+   "src/components/ContextualFaq.tsx",
+   "src/components/Seo.tsx",
+   "src/context/customerAuth.ts",
+   "src/context/quoteCart.ts",
+   "src/lib/analytics.ts",
+   "src/lib/briefingAssets.ts",
+   "src/lib/campaignBrief.ts",
+   "src/lib/campaignPresets.ts",
+   "src/lib/catalog.ts",
+   "src/lib/celebration.ts",
+   "src/lib/cnpjLookup.ts",
+   "src/lib/http.ts",
+   "src/lib/ideaCampaign.ts",
+   "src/lib/images.ts",
+   "src/lib/leadNotes.ts",
+   "src/lib/navigation.ts",
+   "src/lib/personalDataReset.ts",
+   "src/lib/quantityAdjustment.ts",
+   "src/lib/quizResult.ts",
+   "src/lib/quoteBriefing.ts",
+   "src/lib/quoteCalendar.ts",
+   "src/lib/quoteDraft.ts",
+   "src/lib/quoteOrigin.ts",
+   "src/lib/quoteReceipt.ts",
+   "src/lib/quoteRepeat.ts",
+   "src/lib/quoteRequest.ts",
+   "src/lib/quoteSubmission.ts",
+   "src/lib/serverFieldErrors.ts",
+   "src/lib/shareLanding.ts",
+   "src/lib/sharedSelection.ts",
+   "src/lib/similarBriefing.ts",
+   "src/lib/siteFeatureFlags.ts",
+   "src/lib/siteOrigin.ts",
+   "src/lib/storageKeys.ts",
+   "src/lib/useSlowLoadingNotice.ts",
+   "src/lib/useUnsavedExitGuard.ts",
+   "src/lib/visitorErrors.ts",
+   "src/lib/whatsappContact.ts",
+   "src/types.ts"
+  ],
+  "src/pages/QuoteSentPage.tsx": [
+   "src/components/Seo.tsx",
+   "src/context/customerAuth.ts",
+   "src/lib/analytics.ts",
+   "src/lib/briefingAssets.ts",
+   "src/lib/quoteConfirmation.ts",
+   "src/lib/quoteReceipt.ts",
+   "src/lib/useInitialSuccessScroll.ts"
+  ],
+  "src/pages/SetPasswordPage.tsx": [
+   "src/components/Seo.tsx",
+   "src/context/customerAuth.ts",
+   "src/lib/siteSupabase.ts"
+  ],
+  "src/pages/SharedSelectionPage.tsx": [
+   "shared/campaignToken.ts",
+   "shared/sharedSelectionPreview.ts",
+   "shared/socialImages.ts",
+   "src/components/InternalBreadcrumbs.tsx",
+   "src/components/ReturnActions.tsx",
+   "src/components/Seo.tsx",
+   "src/components/kit/BoxOpening.tsx",
+   "src/components/product/DownloadPackLink.tsx",
+   "src/context/quoteCart.ts",
+   "src/lib/analytics.ts",
+   "src/lib/approval.ts",
+   "src/lib/catalog.ts",
+   "src/lib/dialogLayer.ts",
+   "src/lib/handoffLink.ts",
+   "src/lib/images.ts",
+   "src/lib/kitShare.ts",
+   "src/lib/magazineModelPreference.ts",
+   "src/lib/overlayDismiss.ts",
+   "src/lib/sharedSelection.ts",
+   "src/lib/siteFeatureFlags.ts",
+   "src/pages/sharedselection.css",
+   "src/types.ts"
+  ],
+  "src/pages/SiteMapPage.tsx": [
+   "api/_lib/curatedPagePreviews.ts",
+   "shared/campaignYears.ts",
+   "shared/pageMeta.ts",
+   "shared/siteMap.ts",
+   "src/components/InternalBreadcrumbs.tsx",
+   "src/components/Seo.tsx",
+   "src/lib/ideaLandings.ts",
+   "src/lib/navigation.ts",
+   "src/pages/idea.css"
+  ],
+  "src/pages/StudioPage.tsx": [
+   "src/components/Seo.tsx",
+   "src/components/brand/BrandKitAccount.tsx",
+   "src/components/brand/LogoUpload.tsx",
+   "src/lib/brandKit.ts",
+   "src/pages/studio.css"
+  ],
+  "src/pages/SwipePage.tsx": [
+   "shared/pageMeta.ts",
+   "src/components/InternalBreadcrumbs.tsx",
+   "src/components/QuoteReasonPicker.tsx",
+   "src/components/Seo.tsx",
+   "src/components/gesture/useSwipeCard.ts",
+   "src/components/swipe/SwipeCard.tsx",
+   "src/context/quoteCart.ts",
+   "src/lib/analytics.ts",
+   "src/lib/campaignBrief.ts",
+   "src/lib/campaignPresets.ts",
+   "src/lib/campaignResult.ts",
+   "src/lib/campaignShareCard.ts",
+   "src/lib/catalog.ts",
+   "src/lib/feedCurados.ts",
+   "src/lib/hooks.ts",
+   "src/lib/shareLanding.ts",
+   "src/lib/siteOrigin.ts",
+   "src/lib/storageKeys.ts",
+   "src/lib/swipeDeck.ts",
+   "src/lib/swipeStyle.ts",
+   "src/pages/swipe.css",
+   "src/types.ts"
+  ],
+  "src/pages/TrendsPage.tsx": [
+   "shared/pageMeta.ts",
+   "src/components/InternalBreadcrumbs.tsx",
+   "src/components/Seo.tsx",
+   "src/lib/analytics.ts",
+   "src/lib/navigation.ts",
+   "src/lib/storageKeys.ts",
+   "src/lib/trends.ts",
+   "src/pages/trends.css"
+  ],
+  "src/pages/admin/AreaMarkerPage.tsx": [
+   "src/components/CustomerRoute.tsx",
+   "src/components/Seo.tsx",
+   "src/lib/catalog.ts",
+   "src/lib/logoArea.ts"
+  ],
+  "src/types.ts": [
+   "shared/privacyNotice.ts"
+  ]
+ }
+}
