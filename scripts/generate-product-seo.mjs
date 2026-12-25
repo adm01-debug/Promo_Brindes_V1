@@ -26,6 +26,11 @@ const ROOT = process.cwd();
 const PRODUCTS_DIR = process.env.CONTENT_PRODUCTS_DIR
   ? resolve(process.env.CONTENT_PRODUCTS_DIR)
   : join(ROOT, 'content', 'produtos');
+// Retrato do catalogo salvo a mao (`--snapshot`) para rodar sem chave e sem
+// rede. So nome e resumo curto, os dois campos publicos que o texto usa.
+const SNAPSHOT = process.env.SEO_CATALOG_SNAPSHOT
+  ? resolve(process.env.SEO_CATALOG_SNAPSHOT)
+  : join(ROOT, 'docs', 'conteudo', 'CATALOGO_SEO_SNAPSHOT.json');
 
 // Mesmo teto e mesmo corte de `shared/structuredData.ts` (metaDescription). O
 // modulo inteiro nao entra aqui porque puxa `ideaLandingPages.js`, que so
@@ -38,7 +43,7 @@ const TITULO_MAX = 60;
 // runtime da Vercel; aqui o script roda direto no Node e so consegue importar
 // `shared/persuasionLimits.ts`, entao estas tres ficam repetidas com o mesmo
 // conteudo, e `tests/generate-product-seo.node.mjs` compara as duas.
-const MONEY = /\bR\\\$\s?\d|[\d.,]+\s?(?:reais|mil reais)\b/i;
+const MONEY = /\bR\$\s?\d|[\d.,]+\s?(?:reais|mil reais)\b/i;
 const PROMISSAO = /\b(garant(?:e|imos|ido)|garantia de (?:vendas?|resultado)|vai vender mais|aumenta (?:as )?vendas|a partir de)\b/i;
 const EMPRESA = /\b[A-ZÁÉÍÓÚÂÊÔÃÕÇ][\p{Ll}]+(?:\s+[A-ZÁÉÍÓÚÂÊÔÃÕÇ][\p{Ll}]+)*\s+(?:S\.?A\.?|Ltda\.?|LTDA|ME|EIRELI)\b/gu;
 
@@ -99,15 +104,46 @@ export function verificarSeo(seo, produto) {
   return problemas;
 }
 
+function catalogoDoSnapshot(skus) {
+  if (!existsSync(SNAPSHOT)) return new Map();
+  try {
+    const bruto = JSON.parse(readFileSync(SNAPSHOT, 'utf8'));
+    const alvo = new Set(skus);
+    return new Map(
+      Object.entries(bruto)
+        .filter(([sku]) => alvo.has(sku))
+        .map(([sku, linha]) => [sku, { name: linha.name, shortDescription: linha.shortDescription ?? null }]),
+    );
+  } catch {
+    return catalogoDoSnapshot(skus);
+  }
+}
+
+// `--snapshot`: grava nome e resumo de cada SKU para trabalhar offline depois.
+async function gravarSnapshot(skus) {
+  const chave = resolveCatalogApiKey(process.env);
+  if (!chave) throw new Error('sem chave publica do catalogo (CATALOG_SUPABASE_PUBLISHABLE_KEY)');
+  const url = new URL(`${resolveCatalogBaseUrl(process.env.VITE_SUPABASE_URL)}/rest/v1/${PUBLIC_PRODUCT_RESOURCE}`);
+  url.searchParams.set('select', 'sku,name,short_description');
+  url.searchParams.set('sku', `in.(${skus.map((sku) => `"${sku}"`).join(',')})`);
+  const resposta = await fetch(url, { headers: { apikey: chave, Authorization: `Bearer ${chave}` } });
+  if (!resposta.ok) throw new Error(`catalogo respondeu ${resposta.status}`);
+  const linhas = await resposta.json();
+  const retrato = {};
+  for (const linha of linhas) retrato[linha.sku] = { name: linha.name, shortDescription: linha.short_description };
+  writeFileSync(SNAPSHOT, `${JSON.stringify(retrato, null, 2)}\n`, 'utf8');
+  console.log(`Retrato do catalogo gravado: ${Object.keys(retrato).length} SKU(s) em ${SNAPSHOT}`);
+}
+
 async function catalogoPublico(skus) {
   const chave = resolveCatalogApiKey(process.env);
-  if (!chave) return new Map();
+  if (!chave) return catalogoDoSnapshot(skus);
   const url = new URL(`${resolveCatalogBaseUrl(process.env.VITE_SUPABASE_URL)}/rest/v1/${PUBLIC_PRODUCT_RESOURCE}`);
   url.searchParams.set('select', 'sku,name,short_description');
   url.searchParams.set('sku', `in.(${skus.map((sku) => `"${sku}"`).join(',')})`);
   try {
     const resposta = await fetch(url, { headers: { apikey: chave, Authorization: `Bearer ${chave}` } });
-    if (!resposta.ok) return new Map();
+    if (!resposta.ok) return catalogoDoSnapshot(skus);
     return new Map((await resposta.json()).map((linha) => [linha.sku, {
       name: linha.name,
       shortDescription: linha.short_description,
@@ -133,6 +169,10 @@ async function run() {
   if (arquivos.length === 0) throw new Error(`nenhum arquivo de conteudo para ${somente ?? 'o lote'}`);
 
   const fichas = arquivos.map((arquivo) => ({ arquivo, conteudo: JSON.parse(readFileSync(join(PRODUCTS_DIR, arquivo), 'utf8')) }));
+  if (process.argv.includes('--snapshot')) {
+    await gravarSnapshot(fichas.map(({ conteudo }) => String(conteudo.sku)));
+    return;
+  }
   const catalogo = await catalogoPublico(fichas.map(({ conteudo }) => String(conteudo.sku)));
   if (catalogo.size < fichas.length) {
     console.log(`aviso: ${fichas.length - catalogo.size} SKU(s) sem dado no catalogo publico (sem chave ou fora da view).`);
