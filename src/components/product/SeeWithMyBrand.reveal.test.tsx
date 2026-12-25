@@ -194,3 +194,39 @@ describe('SeeWithMyBrand — revelação em pontos', () => {
     expect(trackFunnelEvent).toHaveBeenCalledWith('mockup_create', { superficie: 'produto' });
   });
 });
+
+describe('SeeWithMyBrand — foto que não carrega', () => {
+  const FOTO = 'data:image/png;base64,BB==';
+
+  /** Simula o servidor da foto: `comCors` vale para o pedido da composição, `semCors` para a foto comum. */
+  function servidorDaFoto({ comCors, semCors }: { comCors: boolean; semCors: boolean }) {
+    vi.stubGlobal('Image', class {
+      crossOrigin = '';
+      width = 10;
+      height = 10;
+      onload: (() => void) | null = null;
+      onerror: (() => void) | null = null;
+      set src(value: string) {
+        const abre = value !== FOTO || (this.crossOrigin ? comCors : semCors);
+        setTimeout(() => (abre ? this.onload?.() : this.onerror?.()), 0);
+      }
+    });
+  }
+
+  it('servidor sem CORS: avisa que o produto não tem prévia, sem mandar tentar de novo', async () => {
+    servidorDaFoto({ comCors: false, semCors: true });
+    renderBrand();
+    fireEvent.click(screen.getByRole('button', { name: /Ver com minha marca/ }));
+    expect(await screen.findByText('Este produto ainda não tem prévia com marca.')).toBeTruthy();
+    expect(screen.queryByText(/Tente de novo/)).toBeNull();
+    expect(startParticleReveal).not.toHaveBeenCalled();
+  });
+
+  it('foto fora do ar: continua pedindo para tentar de novo', async () => {
+    servidorDaFoto({ comCors: false, semCors: false });
+    renderBrand();
+    fireEvent.click(screen.getByRole('button', { name: /Ver com minha marca/ }));
+    expect(await screen.findByText('Não conseguimos carregar a foto agora. Tente de novo em instantes.')).toBeTruthy();
+    expect(screen.queryByText('Este produto ainda não tem prévia com marca.')).toBeNull();
+  });
+});
