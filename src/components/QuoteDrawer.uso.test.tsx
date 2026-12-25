@@ -93,7 +93,7 @@ describe('prazo publicado na selecao (Z-159)', () => {
     ]);
     renderDrawer();
     expect(await screen.findByText(/a produção publicada desta seleção chega por volta de/)).toBeInTheDocument();
-    expect(document.querySelector('.quote-drawer__lead-time')).not.toBeNull();
+    expect(document.querySelector('[data-camada=\"prazo\"]')).not.toBeNull();
   });
 
   it('nao promete prazo quando nenhum item publica', async () => {
@@ -102,6 +102,6 @@ describe('prazo publicado na selecao (Z-159)', () => {
     produtosMock.mockResolvedValue([{ id: mochila.productId, leadTimeDays: null }]);
     renderDrawer();
     await screen.findByText('Mochila');
-    expect(document.querySelector('.quote-drawer__lead-time')).toBeNull();
+    expect(document.querySelector('[data-camada=\"prazo\"]')).toBeNull();
   });
 });

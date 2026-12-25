@@ -459,7 +459,7 @@ export function QuoteDrawer() {
               </div>
             )}
             {prazoFrase && (
-              <div className="quote-drawer__usage quote-drawer__lead-time">
+              <div className="quote-drawer__usage" data-camada="prazo">
                 <p>{prazoFrase}</p>
                 <small>
                   Prazo publicado no catálogo, em dias úteis, do item mais lento da seleção. Sem prazo publicado nesta seleção, a linha não aparece.
