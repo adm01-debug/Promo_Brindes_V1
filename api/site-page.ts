@@ -185,6 +185,12 @@ function own<Value>(record: Record<string, Value>, key: string): Value | undefin
   return key && Object.hasOwn(record, key) ? record[key] : undefined;
 }
 
+/** `/escolher` só existe no app com `VITE_SWIPE` ligada; desligada, o convite leva ao montador de kit. */
+function campaignStartHref(): string {
+  const swipe = (process.env.VITE_SWIPE ?? '').trim().toLowerCase();
+  return ['on', 'true', '1', 'yes'].includes(swipe) ? '/escolher' : '/montar-kit';
+}
+
 /** Z-093: a pagina do resultado. O conteudo do cartao vem do token, nao do banco. */
 async function campaignPage(request: VercelRequest): Promise<StaticPage | null> {
   // O token e base64url + assinatura, com ponto no meio: nao cabe no schema de
@@ -223,7 +229,7 @@ seleção e mande para o time.`,
         { label: 'Ver as peças escolhidas', href: payload.k?.length
           ? `/catalogo?busca=${encodeURIComponent(payload.k.join(' '))}`
           : '/catalogo' },
-        { label: 'Montar a minha', href: '/escolher' },
+        { label: 'Montar a minha', href: campaignStartHref() },
       ],
     },
   };
@@ -258,7 +264,7 @@ function approvalPage(request: VercelRequest): StaticPage | null {
         ...(selection?.itemCount ? [{ label: 'Itens', value: String(selection.itemCount) }] : []),
         ...(cover?.d ? [{ label: 'Prazo pretendido', value: new Date(`${cover.d}T12:00:00`).toLocaleDateString('pt-BR') }] : []),
       ],
-      links: [{ label: 'Montar a minha campanha', href: '/escolher' }],
+      links: [{ label: 'Montar a minha campanha', href: campaignStartHref() }],
     },
   };
 }
