@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e5f33c349b05a7391406509353b6948834d218c9` (2026-12-26T14:08:41Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `74310cfc36ae1a4efe0375c63ad154ec971e6fe1` (2026-12-26T14:18:40Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -241,10 +241,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `ci-health.yml` — CI health report (schedule, workflow_dispatch; cron 0 6 * * *)
 - `codeql.yml` — CodeQL security (pull_request, push, schedule; cron 23 4 * * 1)
 - `contexto.yml` — Contexto para agentes de IA (de hora em hora) (push, schedule, workflow_dispatch; cron 7 * * * *)
-- `cron-commercial-alerts.yml` — Cron comercial-alerts (schedule, workflow_dispatch; cron */5 * * * *)
+- `cron-commercial-alerts.yml` — Cron comercial-alerts (schedule, workflow_dispatch; cron 2-59/5 * * * *)
 - `cron-cron-watchdog.yml` — Cron watchdog (schedule, workflow_dispatch; cron */30 * * * *)
 - `cron-external-check.yml` — Vigia externo dos crons (de hora em hora) (schedule, workflow_dispatch; cron 41 * * * *)
-- `cron-notifications.yml` — Cron notifications (schedule, workflow_dispatch; cron */15 * * * *)
+- `cron-notifications.yml` — Cron notifications (schedule, workflow_dispatch; cron 4-59/15 * * * *)
 - `database-drift.yml` — Database drift (Advisor + grants/policies) (schedule, workflow_dispatch; cron 37 5 * * *)
 - `database.yml` — Isolated site database (pull_request, push)
 - `dependency-review.yml` — Dependency review (pull_request)
@@ -482,6 +482,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-26 `74310cf` infra(ci): crons saem do minuto 0 para a fila do GitHub parar de engolir o disparo (#809)
 - 2026-12-26 `e5f33c3` docs(zd-10): especifica a importacao da revista no briefing (Z-204) (#808)
 - 2026-12-26 `9290b9e` docs(auditoria): rodada de desempenho, GEO/SEO e persuasao (Z-296, Z-297, Z-298) (#806)
 - 2026-12-26 `0559526` fix(catalogo): contrato aceita colors heterogeneo em vez de reprovar produto valido (#811)
@@ -496,7 +497,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-25 `8c91d0c` feat(conta): miniaturas de "Meus mockups" se formam em pontos (#794)
 - 2026-12-25 `8b33039` chore(z): corrige 54 linhas danificadas do plano Z (#787)
 - 2026-12-25 `034711f` docs(auditoria): atualiza a auditoria técnica com nota nas 20 dimensões (6,4) (#789)
-- 2026-12-25 `e07b82e` docs(z): Z-223 e Z-284 constam como entregues, com PR e SHA reais (#786)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

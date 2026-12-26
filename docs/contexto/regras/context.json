@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "e5f33c349b05a7391406509353b6948834d218c9",
+  "sha": "74310cfc36ae1a4efe0375c63ad154ec971e6fe1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-26 15:53 UTC",
+  "generated_at": "2026-12-26 16:30 UTC",
   "files_total": 1651,
   "code_files": 1217,
   "code_lines": 172922,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "d989873b537b4ce2",
+ "facts_hash": "167da2a2469a97e0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -12563,7 +12563,7 @@
    },
    {
     "kind": "GitHub Actions cron",
-    "detail": "*/5 * * * *",
+    "detail": "2-59/5 * * * *",
     "file": ".github/workflows/cron-commercial-alerts.yml"
    },
    {
@@ -12578,7 +12578,7 @@
    },
    {
     "kind": "GitHub Actions cron",
-    "detail": "*/15 * * * *",
+    "detail": "4-59/15 * * * *",
     "file": ".github/workflows/cron-notifications.yml"
    },
    {
@@ -82623,10 +82623,23 @@
   }
  },
  "git": {
-  "sha": "e5f33c349b05a7391406509353b6948834d218c9",
+  "sha": "74310cfc36ae1a4efe0375c63ad154ec971e6fe1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "74310cf",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "infra(ci): crons saem do minuto 0 para a fila do GitHub parar de engolir o disparo (#809)",
+    "files": [
+     ".github/workflows/cron-commercial-alerts.yml",
+     ".github/workflows/cron-notifications.yml",
+     "docs/ci/README.md",
+     "tests/api/vercelContract.test.ts",
+     "tests/scripts/operational-docs.test.ts"
+    ]
+   },
    {
     "sha": "e5f33c3",
     "date": "2026-12-26",
@@ -83007,34 +83020,6 @@
     "files": [
      ".github/workflows/codeql.yml"
     ]
-   },
-   {
-    "sha": "2f857f5",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "style(manutencao): aplica correcoes locais verificadas (#766)",
-    "files": [
-     "src/components/ApprovalPresentation.test.tsx",
-     "src/components/CatalogComparisonTray.duel.test.tsx",
-     "src/components/ProductGallery.tsx",
-     "src/components/ProgressTrail.test.tsx",
-     "src/components/ProgressTrail.tsx",
-     "src/components/QuoteDrawer.tsx",
-     "src/components/QuoteDrawerMagazine.test.tsx",
-     "src/components/feed/FeedBar.tsx",
-     "src/components/feed/FeedItemActions.test.tsx",
-     "src/components/feed/FeedItemActions.tsx",
-     "src/components/feed/FeedShell.test.tsx",
-     "src/components/feed/feedItems.test.tsx",
-     "src/components/feed/feedItems.ts",
-     "src/components/feed/renderers/AccountFeedItem.tsx",
-     "src/components/feed/renderers/BehindTheScenesFeedItem.tsx",
-     "src/components/feed/renderers/ClosingFeedItem.tsx",
-     "src/components/feed/renderers/DeadlineFeedItem.tsx",
-     "src/components/feed/renderers/EditorialFeedItems.test.tsx",
-     "src/components/feed/renderers/IdeaFeedItem.tsx",
-     "src/components/feed/renderers/KitFeedItem.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -83075,10 +83060,6 @@
     2
    ],
    [
-    "src/components/QuoteDrawer.tsx",
-    2
-   ],
-   [
     "docs/aprovacoes-visuais/REGISTRO.md",
     2
    ],
@@ -83115,7 +83096,11 @@
     2
    ],
    [
-    "docs/decisoes/2026-12-26-zd-10-rpc-importacao-revista.md",
+    ".github/workflows/cron-commercial-alerts.yml",
+    1
+   ],
+   [
+    ".github/workflows/cron-notifications.yml",
     1
    ]
   ]

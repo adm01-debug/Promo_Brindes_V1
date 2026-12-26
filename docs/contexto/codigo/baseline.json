@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e5f33c349b05a7391406509353b6948834d218c9",
+  "commit": "74310cfc36ae1a4efe0375c63ad154ec971e6fe1",
   "branch": "main",
-  "data_commit": "2026-12-26T14:08:41Z",
+  "data_commit": "2026-12-26T14:18:40Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "74310cf",
+    "data": "2026-12-26",
+    "assunto": "infra(ci): crons saem do minuto 0 para a fila do GitHub parar de engolir o disparo (#809)"
+   },
    {
     "sha": "e5f33c3",
     "data": "2026-12-26",
@@ -126,14 +131,9 @@
     "sha": "10c9a8f",
     "data": "2026-12-24",
     "assunto": "feat(produto): video de uso avisa qual cor aparece (Z-145) + plano com as Z ja entregues (#778)"
-   },
-   {
-    "sha": "de67e71",
-    "data": "2026-12-24",
-    "assunto": "fix(ci): instala os navegadores que o package-lock pede no cross-browser (#770)"
    }
   ],
-  "arquivos_mudados_7d": 121,
+  "arquivos_mudados_7d": 126,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 323
+    "commits": 324
    },
    {
     "autor": "Claude",

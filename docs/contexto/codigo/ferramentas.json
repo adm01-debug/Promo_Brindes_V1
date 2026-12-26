@@ -401,7 +401,7 @@
     "workflow_dispatch"
    ],
    "crons": [
-    "*/5 * * * *"
+    "2-59/5 * * * *"
    ],
    "branches": [],
    "jobs": [
@@ -476,7 +476,7 @@
     "workflow_dispatch"
    ],
    "crons": [
-    "*/15 * * * *"
+    "4-59/15 * * * *"
    ],
    "branches": [],
    "jobs": [
