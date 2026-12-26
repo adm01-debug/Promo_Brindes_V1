@@ -107,7 +107,7 @@ const SEM_ACENTO_FORA = ['src/lib/search.ts', 'src/lib/searchRelevance.ts', 'sha
  * Cada linha sai daqui quando o texto for corrigido; sobra não reprova.
  */
 export const PENDENTES = [
-  ['src/components/CatalogFeedback.tsx', 'Nao achou?'],
+  ['src/components/QuoteDrawer.tsx', 'pr&eacute;via'],
   ['src/components/QuoteDrawer.tsx', 'Selecao de brindes'],
   ['src/pages/SharedSelectionPage.tsx', 'Selecao de brindes'],
   ['src/lib/handoffLink.ts', 'Selecao de brindes'],
