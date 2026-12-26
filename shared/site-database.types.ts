@@ -34,6 +34,7 @@ export type Database = {
         }
         Returns: Json
       }
+      approval_events_for_token: { Args: { p_token: string }; Returns: Json }
       attach_my_briefing_assets_to_quote: {
         Args: { p_asset_ids: string[]; p_request_id: string }
         Returns: number
@@ -306,6 +307,15 @@ export type Database = {
         Args: { p_batch_size?: number }
         Returns: Json
       }
+      record_approval_event: {
+        Args: {
+          p_acao: string
+          p_item_ref?: string
+          p_nome_opcional?: string
+          p_token: string
+        }
+        Returns: Json
+      }
       record_cron_heartbeat: {
         Args: { p_detail?: string; p_name: string; p_ok: boolean }
         Returns: undefined
@@ -504,6 +514,41 @@ export type Database = {
           schema_name?: string | null
         }
         Relationships: []
+      }
+      approval_events: {
+        Row: {
+          acao: string
+          created_at: string
+          id: string
+          item_ref: string | null
+          nome_opcional: string | null
+          token: string
+        }
+        Insert: {
+          acao: string
+          created_at?: string
+          id?: string
+          item_ref?: string | null
+          nome_opcional?: string | null
+          token: string
+        }
+        Update: {
+          acao?: string
+          created_at?: string
+          id?: string
+          item_ref?: string | null
+          nome_opcional?: string | null
+          token?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "approval_events_token_fkey"
+            columns: ["token"]
+            isOneToOne: false
+            referencedRelation: "shared_selections"
+            referencedColumns: ["token"]
+          },
+        ]
       }
       commercial_audit_log: {
         Row: {
@@ -1778,6 +1823,7 @@ export type Database = {
         Args: { p_metadata: Json }
         Returns: Json
       }
+      expire_approval_events: { Args: { p_now?: string }; Returns: number }
       finalize_expired_site_data: {
         Args: {
           p_batch_size?: number

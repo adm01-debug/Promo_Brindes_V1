@@ -59,6 +59,8 @@ Todas usam `errcode = '22023'` (invalid_text_representation, reaproveitado como
 | `invalid_shared_selection_management_token` | `revoke_site_shared_selection` | `api/shared-selections.ts` | ver arquivo |
 | `invalid_selection_reference_set` | `normalize_selection_references` | fronteira interna; wrappers convertem para o erro público do fluxo | não exposto diretamente |
 | `invalid_shared_selection_rate_limit` | `consume_shared_selection_action_limit` | `api/_lib/sharedSelections.ts` | erro de configuração; não expor detalhe |
+| `invalid_approval_action`, `invalid_approval_name` | `record_approval_event` | Defesa em profundidade: `api/_lib/sharedSelections.ts` recusa a ação fora da lista (422) e corta o nome em 60 antes de chamar | genérico |
+| `unknown_selection` | `record_approval_event`, `approval_events_for_token` | `api/_lib/sharedSelections.ts`: vira 404 `shared_selection_not_found`, sem dizer se o link existiu | "Este link já foi revogado ou expirou." |
 | `invalid_retention_batch_size`, `invalid_retention_finalize_input` | `get_site_data_retention_candidates`, `finalize_site_data_retention` | Só chamado por `api/retention.ts` (cron), nunca por input de usuário | 503 (`retention_unavailable`, no catch do handler de `api/retention.ts`) |
 | `invalid_audit_retention_input` | `purge_site_admin_audit_logs` | Somente operação de retenção administrativa; valida lote e período mínimo antes de remover auditoria antiga | n/a |
 | `invalid_pii_read_retention_input` | `purge_site_pii_read_audit_log` | Somente operação de retenção da trilha de leitura de PII; valida janela (30..3650 dias) e tamanho do lote (1..5000) antes de remover auditoria antiga | n/a |
