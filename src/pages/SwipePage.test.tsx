@@ -47,6 +47,18 @@ describe('modo escolha', () => {
   });
   afterEach(cleanup);
 
+  it('sem campanha não fala em filtro de campanha', () => {
+    renderPage();
+    expect(screen.getByRole('region', { name: 'Pilha de cartas' })).toBeInTheDocument();
+    expect(screen.queryByText(/filtro da campanha/i)).toBeNull();
+  });
+
+  it('com campanha de poucos resultados avisa que o baralho foi completado', () => {
+    cartState.campaign = { source: 'finder', mood: 'tech' };
+    renderPage();
+    expect(screen.getByText(/filtro da campanha/i)).toBeInTheDocument();
+  });
+
   it('guardar e descartar anunciam sem errar a concordância com o nome do produto', async () => {
     renderPage();
     await userEvent.click(screen.getByRole('button', { name: /Guardar/ }));

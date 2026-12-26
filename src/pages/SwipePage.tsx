@@ -429,7 +429,7 @@ export default function SwipePage() {
 
         {!done && current && (
           <>
-            {deck.completed && !progress.tutorialDone && (
+            {filteredQuery && deck.completed && !progress.tutorialDone && (
               <p className="swipe-stage__note">
                 O filtro da campanha devolveu menos de {SWIPE_MIN_CARDS} cartas; o baralho completou com curados sem filtro.
               </p>
