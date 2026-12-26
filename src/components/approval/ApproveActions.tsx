@@ -12,7 +12,8 @@ import { celebrate } from '../../lib/celebration';
 import { APPROVAL_MERGE_LABEL, APPROVAL_REQUEST_LABEL } from '../../lib/approvalRequest';
 import { approvalMarkMessage, approvalWhatsAppHref, type ApprovalMarkAction } from '../../lib/approvalMark';
 import { mergeSelectionItems } from '../../lib/handoffLink';
-import { approvalResponseLabel, recordApprovalResponse, type ApprovalResponseAction } from '../../lib/approvalResponse';
+import { recordApprovalResponse } from '../../lib/approvalResponse';
+import { approvalResponseLabel, type ApprovalResponseAction } from '../../lib/approvalResponses';
 import type { QuoteItem } from '../../types';
 
 interface ApproveActionsProps {

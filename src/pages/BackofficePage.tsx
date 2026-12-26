@@ -1,9 +1,11 @@
 import { ArrowLeft, ArrowRight, BellRing, Clock, FileText, Mail, PackageOpen, RefreshCw, Search, ShieldAlert, ShieldCheck, Truck, UserRound } from 'lucide-react';
 import { type FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+import { BackofficeApprovalActivity } from '../components/BackofficeApprovalActivity';
 import { BackofficeSuppressionLookup } from '../components/BackofficeSuppressionLookup';
 import { CustomerRoute } from '../components/CustomerRoute';
 import { Seo } from '../components/Seo';
+import { campaignBriefLabels, normalizeCampaignBrief } from '../lib/campaignBrief';
 import { queueWaitState } from '../lib/commercialSla';
 import {
   SITE_QUOTE_STATUSES,
@@ -29,6 +31,7 @@ import {
   reprocessSiteNotificationDeliveries,
   updateSiteQuoteStatus,
 } from '../lib/commercialBackoffice';
+import { normalizeQuoteBriefing, quoteBriefingSummary } from '../lib/quoteBriefing';
 
 const PAGE_SIZE = 25;
 
@@ -46,6 +49,14 @@ function dayLabel(value: string | null): string {
   // `desired_deadline` e `valid_until` sao colunas date: chegam como meia-noite UTC.
   // Sem fixar o fuso, o horario de Brasilia (UTC-3) exibe o dia anterior.
   return new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeZone: 'UTC' }).format(parsed);
+}
+
+/** As mesmas frases que o cliente vê em "Meus orçamentos" (CustomerQuotePage). */
+function briefingContext(detail: Pick<SiteQuoteDetail, 'campaign' | 'briefing'>): string[] {
+  return [
+    ...campaignBriefLabels(normalizeCampaignBrief(detail.campaign)),
+    ...quoteBriefingSummary(normalizeQuoteBriefing(detail.briefing)),
+  ];
 }
 
 /** Uma linha por componente de kit: sem ela o comercial via itens soltos e nunca
@@ -528,12 +539,17 @@ function BackofficeDetail({
             </ul>
           )}
         </div>
-        {detail.notes ? (
-          <div className="customer-briefing-data">
-            <h3>Observação do cliente</h3>
-            <p>{detail.notes}</p>
-          </div>
-        ) : null}
+      </section>
+
+      {/* O banco já devolvia tudo isto e a tela não mostrava: o comercial ligava para perguntar
+          verba, prazo e uso que o cliente tinha acabado de informar. */}
+      <section className="customer-detail-section" aria-labelledby="backoffice-briefing">
+        <h2 id="backoffice-briefing">Briefing do cliente</h2>
+        <dl className="customer-briefing-data">
+          <div><dt>Entrega</dt><dd>{detail.city || 'Cidade não informada'}<br />{detail.desiredDeadline ? `Quer receber até ${dayLabel(detail.desiredDeadline)}` : 'Data de recebimento a combinar'}</dd></div>
+          <div className="customer-briefing-data__wide"><dt>Campanha, verba e canal</dt><dd>{briefingContext(detail).join(' · ') || 'O cliente não preencheu esta parte.'}</dd></div>
+          <div className="customer-briefing-data__wide"><dt>Observação do cliente</dt><dd>{detail.notes || 'Nenhuma observação adicional foi informada.'}</dd></div>
+        </dl>
       </section>
 
       <section className="customer-detail-section" aria-labelledby="backoffice-proposals">
@@ -952,6 +968,8 @@ function BackofficeContent() {
             onReprocess={() => { void handleReprocess(); }}
             onRetry={() => setReportKey((key) => key + 1)}
           />
+          {/* Z-218: quem atende ve o que a pessoa do link de aprovacao respondeu. */}
+          <BackofficeApprovalActivity initialToken={params.get('aprovacao') || ''} />
           <BackofficeSuppressionLookup onOperatorError={() => setOperatorError(true)} />
         </>
       )}

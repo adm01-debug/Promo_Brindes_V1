@@ -11,6 +11,18 @@
  * nome, e-mail ou telefone nunca entram aqui.
  */
 
+/** Z-218: briefing curto no link; mesmos codigos que o navegador ja usa. */
+export interface CampaignTokenBriefing {
+  /** Nome da ação (ate 100 caracteres). */
+  a?: string;
+  br?: string;
+  bs?: string;
+  d?: string;
+  df?: string;
+  rc?: string;
+  ba?: string;
+}
+
 export interface CampaignTokenPayload {
   /** Nome da campanha (C04, cortado em 40 pelo cliente). */
   n: string;
@@ -28,6 +40,16 @@ export interface CampaignTokenPayload {
   m?: string;
   /** Z-243: cor de destaque `#rrggbb` da marca; sem ela, o cartao usa o padrao. */
   c?: string;
+  /**
+   * Z-218: briefing do pedido de orcamento (verba, prazo, evento, canal) para
+   * quem abriu o link responder com o mesmo contexto. Codigos curtos, nada pessoal.
+   */
+  b?: CampaignTokenBriefing;
+  /**
+   * Z-218: codigo da selecao, para o link publicado apontar para a aprovacao
+   * dela (`/aprovar/<p>?c=<token>`). E o mesmo token que ja viaja no link.
+   */
+  p?: string;
   /** Emissao em segundos desde a epoca. */
   t: number;
 }
@@ -42,6 +64,15 @@ function hexColor(value: unknown): string {
 export const CAMPAIGN_TOKEN_MAX_SKUS = 3;
 export const CAMPAIGN_TOKEN_MAX_LABELS = 4;
 export const CAMPAIGN_TOKEN_MAX_TEXT = 120;
+/** Z-218: o briefing no link repete os limites de `src/lib/quoteBriefing.ts`. */
+export const CAMPAIGN_TOKEN_MAX_ACTION = 100;
+const BRIEFING_CODES = {
+  budgetRange: ['ate-25', '26-50', '51-100', '101-200', 'acima-200', 'a-definir'],
+  budgetScope: ['por-pessoa', 'total'],
+  deadlineFlexibility: ['flexivel', 'data-fixa'],
+  responseChannel: ['whatsapp', 'email', 'telefone', 'sem-preferencia'],
+  brandAssetStatus: ['logo-pronto', 'identidade-em-criacao', 'preciso-de-ajuda'],
+} as const;
 /** Z-207: a ideia da campanha em uma frase acompanha a capa com ate 140 caracteres. */
 export const CAMPAIGN_TOKEN_MAX_IDEA = 140;
 /** O motivo cabe numa linha da capa: acima disso nao e etiqueta, e texto. */
@@ -110,6 +141,28 @@ export function campaignTokenText(value: unknown, limit = CAMPAIGN_TOKEN_MAX_TEX
   return (proibido ? '' : limpo).slice(0, limit);
 }
 
+/** Z-218: aceita so o codigo conhecido; qualquer outra coisa e descartada. */
+function briefingCode(value: unknown, allowed: readonly string[]): string {
+  return typeof value === 'string' && (allowed as readonly string[]).includes(value.trim()) ? value.trim() : '';
+}
+
+function sanitizeBriefing(value: unknown): CampaignTokenBriefing | null {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+  const raw = value as Record<string, unknown>;
+  const action = campaignTokenText(raw.a, CAMPAIGN_TOKEN_MAX_ACTION);
+  const eventDate = typeof raw.d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(raw.d.trim()) ? raw.d.trim() : '';
+  const briefing: CampaignTokenBriefing = {
+    ...(action ? { a: action } : {}),
+    ...(briefingCode(raw.br, BRIEFING_CODES.budgetRange) ? { br: briefingCode(raw.br, BRIEFING_CODES.budgetRange) } : {}),
+    ...(briefingCode(raw.bs, BRIEFING_CODES.budgetScope) ? { bs: briefingCode(raw.bs, BRIEFING_CODES.budgetScope) } : {}),
+    ...(eventDate ? { d: eventDate } : {}),
+    ...(briefingCode(raw.df, BRIEFING_CODES.deadlineFlexibility) ? { df: briefingCode(raw.df, BRIEFING_CODES.deadlineFlexibility) } : {}),
+    ...(briefingCode(raw.rc, BRIEFING_CODES.responseChannel) ? { rc: briefingCode(raw.rc, BRIEFING_CODES.responseChannel) } : {}),
+    ...(briefingCode(raw.ba, BRIEFING_CODES.brandAssetStatus) ? { ba: briefingCode(raw.ba, BRIEFING_CODES.brandAssetStatus) } : {}),
+  };
+  return Object.keys(briefing).length ? briefing : null;
+}
+
 function sanitizePayload(input: unknown): CampaignTokenPayload | null {
   if (!input || typeof input !== 'object') return null;
   const raw = input as Record<string, unknown>;
@@ -141,6 +194,10 @@ function sanitizePayload(input: unknown): CampaignTokenPayload | null {
     : '';
   const brand = campaignTokenText(raw.m, CAMPAIGN_TOKEN_MAX_BRAND);
   const brandColor = hexColor(raw.c);
+  const briefing = sanitizeBriefing(raw.b);
+  const approval = typeof raw.p === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(raw.p.trim())
+    ? raw.p.trim().toLowerCase()
+    : '';
   const issuedAt = typeof raw.t === 'number' && Number.isFinite(raw.t)
     ? Math.floor(raw.t)
     : Math.floor(Date.now() / 1000);
@@ -153,6 +210,8 @@ function sanitizePayload(input: unknown): CampaignTokenPayload | null {
     ...(motives.some(Boolean) ? { e: motives } : {}),
     ...(brand ? { m: brand } : {}),
     ...(brandColor ? { c: brandColor } : {}),
+    ...(briefing ? { b: briefing } : {}),
+    ...(approval ? { p: approval } : {}),
     t: issuedAt,
   };
 }

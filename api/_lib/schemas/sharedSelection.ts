@@ -43,6 +43,7 @@ const FIELD_BY_ERROR: Readonly<Record<string, { field: string; code: FieldIssueC
   invalid_shared_selection_action: { field: 'action', code: 'invalid_value' },
   invalid_shared_selection_management_token: { field: 'managementToken', code: 'invalid_format' },
   invalid_present_payload: { field: 'items', code: 'invalid_value' },
+  invalid_approval_action: { field: 'acao', code: 'invalid_value' },
 };
 
 /** `invalid_shared_selection` fala de `items` na criação e de `token` no resto. */
@@ -50,6 +51,8 @@ const FIELD_BY_ACTION: Readonly<Record<SharedSelectionAction, { field: string; c
   create: { field: 'items', code: 'invalid_value' },
   read: { field: 'token', code: 'invalid_format' },
   revoke: { field: 'token', code: 'invalid_format' },
+  'approval-response': { field: 'token', code: 'invalid_format' },
+  'approval-responses': { field: 'token', code: 'invalid_format' },
   present: { field: 'items', code: 'invalid_value' },
 };
 

@@ -88,6 +88,8 @@ export interface CommercialAlertJob {
   contactName: string;
   company: string;
   submittedAt: string;
+  /** Data de recebimento que o cliente pediu (AAAA-MM-DD); vazia quando não informou. */
+  desiredDeadline: string;
   items: Array<{
     name: string; sku: string; quantity: number; colorName: string | null;
     /** Z-174: a personalização do kit. O TEXTO do recado não entra no envelope
@@ -156,6 +158,7 @@ export function parseCommercialAlertJob(value: unknown): CommercialAlertJob | nu
     contactName: safeText(job.contactName, 100),
     company: safeText(job.company, 150),
     submittedAt: safeText(job.submittedAt, 50),
+    desiredDeadline: /^\d{4}-\d{2}-\d{2}$/.test(String(job.desiredDeadline)) ? String(job.desiredDeadline) : '',
     items,
     preferredChannel: safeText(job.preferredChannel, 20),
     pageUrl: safeText(job.pageUrl, 500),
@@ -260,6 +263,7 @@ function commercialAlertEmailBody(job: CommercialAlertJob): string {
         `E-mail: ${job.recipientEmail || '-'}`,
         `Telefone: ${job.recipientPhone || '-'}`,
         `Recebido em: ${job.submittedAt || '-'}`,
+        `Cliente quer receber até: ${job.desiredDeadline ? job.desiredDeadline.split('-').reverse().join('/') : 'não informou'}`,
         '',
         'Itens:',
         ...(job.items.length > 0
@@ -272,7 +276,7 @@ function commercialAlertEmailBody(job: CommercialAlertJob): string {
   // Contato não aparece no painel de orçamentos (src/pages/BackofficePage.tsx):
   // link para uma lista onde o lead não está só atrasaria o comercial.
   // nem o ajuste têm painel próprio: ambos vivem dentro do orçamento.
-  return [...lines, ...(job.requestKind === 'contact' || !queue ? [] : ['', `Fila e status: ${queue}`]), ''].join('\n');
+  return [...lines, ...(job.requestKind === 'contact' || !queue ? [] : ['', `Briefing completo, fila e status: ${job.requestKind === 'quote' ? `${queue}?pedido=${job.requestId}` : queue}`]), ''].join('\n');
 }
 
 /** Alerta comercial por e-mail (fallback sem webhook do time): usa o mesmo

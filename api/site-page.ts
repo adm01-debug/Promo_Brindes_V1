@@ -220,6 +220,8 @@ seleção e mande para o time.`,
         return rest.length && name ? { label: name, value: rest.join(': ') } : { label: 'Contexto', value: label };
       }),
       links: [
+        // Z-218: quem recebe o link decide pelo briefing, nao pelo catalogo.
+        ...(payload.p ? [{ label: 'Aprovar esta seleção', href: `/aprovar/${payload.p}?c=${encodeURIComponent(token)}` }] : []),
         { label: 'Ver as peças escolhidas', href: payload.k?.length
           ? `/catalogo?busca=${encodeURIComponent(payload.k.join(' '))}`
           : '/catalogo' },

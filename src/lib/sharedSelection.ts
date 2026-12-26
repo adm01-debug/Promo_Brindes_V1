@@ -181,6 +181,16 @@ function persistentSelectionUrl(token: string, origin = window.location.origin) 
   return url.href;
 }
 
+/** O codigo da selecao que um link persistente carrega; vazio no link curto antigo. */
+export function persistentTokenFromUrl(url: string): string {
+  try {
+    const token = new URL(url).searchParams.get('s');
+    return isPersistentSharedSelectionToken(token) ? token : '';
+  } catch {
+    return '';
+  }
+}
+
 function safeLocalStorage(): Storage | null {
   try { return typeof window === 'undefined' ? null : window.localStorage; } catch { return null; }
 }

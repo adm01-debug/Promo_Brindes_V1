@@ -5,7 +5,7 @@
  */
 import { MessageSquareQuote } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { approvalResponseLabel, fetchApprovalResponses, type ApprovalResponse } from '../../lib/approvalResponse';
+import { approvalResponseLabel, fetchApprovalResponses, type ApprovalResponseEntry } from '../../lib/approvalResponses';
 
 interface ApprovalResponsesProps {
   token: string;
@@ -22,14 +22,13 @@ function whenLabel(value: string): string {
 }
 
 export default function ApprovalResponses({ token }: ApprovalResponsesProps) {
-  const [responses, setResponses] = useState<ApprovalResponse[] | null>(null);
+  const [responses, setResponses] = useState<ApprovalResponseEntry[] | null>(null);
 
   useEffect(() => {
     if (!token) return;
     let active = true;
     void fetchApprovalResponses(token)
-      .then((list) => { if (active) setResponses(list); })
-      .catch(() => { if (active) setResponses([]); });
+      .then((result) => { if (active) setResponses(result.status === 'ok' ? result.entries : []); });
     return () => { active = false; };
   }, [token]);
 

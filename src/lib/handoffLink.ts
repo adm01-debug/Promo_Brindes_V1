@@ -16,10 +16,17 @@ export interface HandoffMessageInput {
   /** Origem publica do site, sem barra final, para montar o link de cada item. */
   siteUrl: string;
   items: QuoteItem[];
+  /** Z-218: link do proprio `/aprovar/<token>` que vai no fim da mensagem. */
+  approvalUrl?: string | null;
+  /**
+   * Z-218: linha do briefing do pedido, quando a pessoa o preencheu. Quem for
+   * perguntado sobre a selecao ja sabe o que esta sendo combinado.
+   */
+  briefingLine?: string;
 }
 
 /** Mensagem que a pessoa manda para si mesma: link de retorno e um item por linha. */
-export function handoffMessage({ url, siteUrl, items }: HandoffMessageInput): string {
+export function handoffMessage({ url, siteUrl, items, briefingLine, approvalUrl }: HandoffMessageInput): string {
   const base = siteUrl.replace(/\/+$/, '');
   const linhas = items.slice(0, HANDOFF_MAX_ITEM_LINES).map((item) => {
     const link = item.slug ? `${base}/produto/${item.slug}` : base;
@@ -27,7 +34,10 @@ export function handoffMessage({ url, siteUrl, items }: HandoffMessageInput): st
     return `- ${item.name}${sku}: ${link}`;
   });
   const restantes = items.length - linhas.length;
-  const corpo = [HANDOFF_TITLE, url, '', ...linhas];
+  const contexto = briefingLine ? [briefingLine] : [];
+  const corpo = [HANDOFF_TITLE, url, ...contexto, '', ...linhas];
+  // Z-218: quem recebe decide pelo link de aprovacao, com o mesmo briefing.
+  if (approvalUrl) corpo.push('', `Aprovar: ${approvalUrl}`);
   if (restantes > 0) corpo.push(`- e mais ${restantes} ${restantes === 1 ? 'item' : 'itens'} no link acima`);
   return corpo.join('\n');
 }

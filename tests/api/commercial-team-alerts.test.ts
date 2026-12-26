@@ -28,6 +28,7 @@ function validJob(overrides: Partial<CommercialAlertJob> = {}): CommercialAlertJ
     contactName: 'Ana Silva',
     company: 'Empresa Exemplo',
     submittedAt: '2026-09-08T12:00:00.000Z',
+    desiredDeadline: '',
     items: [{ name: 'Mochila', sku: 'MO-42', quantity: 100, colorName: 'Verde' }],
     requestKind: 'quote',
     preferredChannel: '',

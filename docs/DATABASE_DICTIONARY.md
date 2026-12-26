@@ -31,6 +31,19 @@ Etapa 36: DDL (create/alter/drop) fora do fluxo de migrations do CLI. Toda migra
 | `performed_by` | `text` | — |
 | `occurred_at` | `timestamp with time zone` | — |
 
+### `site_private.approval_events`
+
+Z-216: reacoes de quem abriu o link de aprovacao (aprovo, quero-mudar, aprovo-com-ressalva). Sem dado pessoal obrigatorio. O token nao tem chave estrangeira de proposito: a resposta fica mesmo depois que o link vence.
+
+| Coluna | Tipo | Comentário |
+|---|---|---|
+| `id` | `uuid` | — |
+| `token` | `uuid` | — |
+| `acao` | `text` | — |
+| `nome_opcional` | `text` | — |
+| `item_ref` | `text` | — |
+| `created_at` | `timestamp with time zone` | — |
+
 ### `site_private.commercial_audit_log`
 
 Trilha append-only das escritas feitas pelo back-office (F-03): quem mudou o quê e quando. Não é permanente: a FK (on delete cascade, em quote_request_id e em contact_request_id) apaga a linha junto com o pedido a que pertence, ao vencer a retenção dele. Sem policy para anon/authenticated; leitura só por service_role.
@@ -524,6 +537,7 @@ Trilha do exercicio dos direitos do titular (LGPD art. 18) na Area do Cliente: a
 | Função | Argumentos | Comentário |
 |---|---|---|
 | `apply_site_notification_provider_event` | `p_provider text, p_provider_message_id text, p_event_type text, p_provider_event_id text, p_occurred_at timestamp with time zone, p_bounce_reason text` | Aplica evento de webhook de forma idempotente. delivered só grava se delivery_state ainda for null; bounced grava se null OU se o estado atual for delivered (bounce tardio corrige delivered otimista). complained é independente e idempotente via coalesce. F-12: o evento também guarda provider_message_id e bounce_reason, para o re-vínculo de evento precoce. |
+| `approval_events_for_token` | `p_token uuid` | Z-216: lista as respostas que o link recebeu, para quem enviou. Token invalido responde unknown_selection. |
 | `attach_my_briefing_assets_to_quote` | `p_request_id uuid, p_asset_ids uuid[]` | — |
 | `can_delete_my_unverified_briefing_asset_path` | `p_path text` | Permite limpeza direta somente antes da verificação; depois dela a exclusão ocorre pela fila server-side. Guard da policy de DELETE do bucket customer-briefing-assets; concessão a authenticated é intencional (issue #703). |
 | `cancel_site_notification_backlog` | `p_reason text` | F-11: porta do back-office para cortar o backlog inelegível da fila de notificações. Exige operador ativo (assert_site_operator) e motivo de 3 a 200 caracteres, que vai para admin_audit_log junto com o nome do operador. Devolve cancelled/scanned/cancelledIds; anon sem EXECUTE desde a issue #703. |
@@ -553,6 +567,22 @@ Trilha do exercicio dos direitos do titular (LGPD art. 18) na Area do Cliente: a
 | `duplicate_my_kit` | `p_id uuid` | Z-248: copia um kit do auth.uid() com itens, identidade, caixa e recado, com " (copia)" no nome. Devolve null quando o id nao pertence a conta e respeita o limite de 20 kits ativos. |
 | `duplicate_my_magazine` | `p_id uuid` | Z-249: copia uma revista do auth.uid() com o snapshot, modelo e marca, sem o link compartilhado e comecando em zero aberturas. Devolve null quando o id nao pertence a conta e respeita o limite de 20 revistas ativas. |
 | `erase_customer_data` | `p_email text, p_user_id uuid` | Apagamento idempotente (F-31, F-30, F-05, MG5, D10) — desde 20261212 (Z-239) tambem apaga customer_brand_kits, customer_kits, customer_magazines, customer_mockups, customer_moments e site_rate_limits, devolvendo studioRowsDeleted:  anonimiza registros e texto livre do titular — inclusive as mensagens que a equipe escreveu na linha do tempo e a resposta guardada em commercial_audit_log.detail.response —, faz a limpeza imediata da fila de orcamento, de contato e de ajuste pelo nucleo cancel_ineligible_notification_backlog (com os guardas de envio incerto e trilha em admin_audit_log), registra um evento interno data_erased por pedido anonimizado na chamada, enfileira blobs, registra tombstone SHA-256 e remove Auth por cascade. Com p_user_id restringe ao auth.uid() do chamador (autoexclusao F-30); sem ele (service_role administrativo) reune todas as contas do e-mail. |
+| `evento_inbox_ao_receber` | `` | — |
+| `evento_inbox_processar` | `p_evento_id uuid, p_processar text` | — |
+| `eventos_cron_valido` | `p_token text` | — |
+| `eventos_destino_ativar` | `p_nome text, p_ativo boolean` | — |
+| `eventos_destino_salvar` | `p_nome text, p_url text, p_tipos text[], p_segredo_env text, p_ativo boolean, p_max_tentativas integer` | — |
+| `eventos_finalizar` | `p_evento_id uuid, p_destino text, p_ok boolean, p_erro text` | — |
+| `eventos_publicar` | `p_tipo text, p_origem text, p_dados jsonb, p_ids jsonb, p_chave_unica text, p_versao integer` | — |
+| `eventos_receber` | `p_evento_id uuid, p_tipo text, p_origem text, p_ocorrido_em timestamp with time zone, p_ids jsonb, p_dados jsonb, p_processar text` | — |
+| `eventos_reenfileirar` | `p_evento_id uuid, p_destino text` | — |
+| `eventos_reenviar_janela` | `p_destino text, p_de timestamp with time zone, p_ate timestamp with time zone` | — |
+| `eventos_reprocessar_entrada` | `p_evento_id uuid` | — |
+| `eventos_reprocessar_sem_tratador` | `p_tipo text, p_desde timestamp with time zone, p_limite integer` | — |
+| `eventos_republicar_sem_destino` | `p_tipo text, p_limite integer` | — |
+| `eventos_reservar_lote` | `p_limite integer` | — |
+| `eventos_rota_testar` | `p_origem text, p_destino text` | — |
+| `eventos_segredo_destino` | `p_nome text` | — |
 | `export_my_data` | `` | Dossie completo do titular (F-30): perfil, orcamentos com itens e eventos, selecoes, favoritos, contatos, ajustes, direitos exercidos, estudio de marca (Z-253) e, desde E-188, os recibos de consentimento datados pelo relogio do servidor (server_recorded_at), com o declarado pelo navegador ao lado. Identidade pelo e-mail confirmado; registra a leitura em log_pii_read. |
 | `finalize_briefing_asset_retention` | `p_storage_paths text[], p_batch_size integer` | LEGADA, SEM EXECUTE PARA NENHUM PAPEL (MG4/PF-81). Substituida por public.finalize_site_storage_retention(jsonb, integer), a unica que o cron de retencao chama (api/retention.ts). Mantida no catalogo porque dropar seria mudanca destrutiva de schema; reverter e um grant execute. Apagava a pendencia e a fila de exclusao sem garantir que o arquivo saiu do Storage. |
 | `finalize_site_data_retention` | `p_quote_ids uuid[], p_storage_paths text[], p_batch_size integer` | — |
@@ -591,6 +621,7 @@ Trilha do exercicio dos direitos do titular (LGPD art. 18) na Area do Cliente: a
 | `purge_site_notification_provider_events` | `p_retention_days integer, p_batch_size integer` | F-12: expurga eventos de webhook órfãos (delivery_id NULL) mais antigos que a retenção, em lote. Chamada por api/retention.ts depois da reconciliação — órfão recente ainda pode ser religado. |
 | `purge_site_pii_read_audit_log` | `p_retention_days integer, p_batch_size integer` | PF-34: purga em lote a trilha de leitura de PII. Mesma janela e mesmo teto de lote que purge_site_admin_audit_logs. |
 | `reconcile_site_notification_provider_events` | `p_batch_size integer` | F-12: religa eventos de webhook que chegaram antes do aceite do provedor (delivery_id NULL) e reaplica delivery_state/complained_at com a mesma precedência de apply_site_notification_provider_event. Idempotente: evento já vinculado nunca é reprocessado. |
+| `record_approval_event` | `p_token uuid, p_acao text, p_nome_opcional text, p_item_ref text` | Z-216: grava a reacao de quem abriu o link de aprovacao. Token invalido responde unknown_selection. |
 | `record_cron_heartbeat` | `p_name text, p_ok boolean, p_detail text` | Grava o desfecho de uma rodada de cron (F-87). Chamada com a credencial de servico no fim de cada execucao. |
 | `record_site_notification_dispatch_started` | `p_delivery_id uuid, p_lease_token uuid` | Persiste intenção WhatsApp antes da chamada externa; sem confirmação do marcador, a Meta não é chamada. Um envio incerto exige reconciliação humana e nunca é reenviado cegamente. |
 | `record_site_notification_provider_acceptance` | `p_delivery_id uuid, p_lease_token uuid, p_provider text, p_provider_message_id text` | Registra o aceite do provedor antes da finalização, para reconciliação em caso de falha na etapa seguinte (R01, R02). |

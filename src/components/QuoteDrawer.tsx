@@ -9,8 +9,11 @@ import { ClearSelectionConfirm } from './ClearSelectionConfirm';
 import { DownloadPackLink } from './product/DownloadPackLink';
 import { minimumQuantityNotice } from '../lib/quantityAdjustment';
 import { campaignBriefLabels } from '../lib/campaignBrief';
+import { briefingToToken, normalizeQuoteBriefing, quoteBriefingLine } from '../lib/quoteBriefing';
+import { approvalUrl } from '../lib/approval';
+import { loadQuoteDraft } from '../lib/quoteDraft';
 import { replaceBrokenProductImage } from '../lib/images';
-import { createPersistentSharedSelection, managedSharedSelectionTokens, revokePersistentSharedSelection, sharedSelectionUrl, MAX_SHARED_SELECTION_ITEMS } from '../lib/sharedSelection';
+import { createPersistentSharedSelection, managedSharedSelectionTokens, persistentTokenFromUrl, revokePersistentSharedSelection, sharedSelectionUrl, MAX_SHARED_SELECTION_ITEMS } from '../lib/sharedSelection';
 import { buildSelectionWhatsAppHref } from '../lib/whatsappContact';
 import { trackFunnelEvent, type OverlayCloseVia } from '../lib/analytics';
 import { persistentSharedSelectionsEnabled, quoteDecisionGroupsEnabled } from '../lib/siteFeatureFlags';
@@ -264,8 +267,13 @@ export function QuoteDrawer() {
   }
 
   /** Z-098: capa assinada (`?c=`) com nome, briefing, prazo e motivos por SKU. */
-  async function requestCoverToken(): Promise<string | null> {
+  async function requestCoverToken(selectionUrl: string): Promise<string | null> {
     const skus = cart.items.slice(0, 3).map((item) => item.sku).filter(Boolean);
+    // Z-218: o briefing mora no rascunho do pedido (`quoteDraft`), nao no carrinho.
+    const briefing = briefingToToken(loadQuoteDraft().briefing);
+    // Z-218: a capa assinada tambem aponta para a aprovacao desta selecao, com
+    // o briefing dentro: quem recebe o link decide com verba, prazo e itens.
+    const approvalSlug = persistentTokenFromUrl(selectionUrl);
     try {
       const response = await fetch('/api/campaign-token', {
         method: 'POST',
@@ -277,6 +285,10 @@ export function QuoteDrawer() {
           k: skus,
           e: cart.items.slice(0, skus.length).map((item) => item.motivo || ''),
           d: cart.campaign?.occasion?.date,
+          // Z-218: quem abre o link de aprovacao ve a verba, o prazo e o canal
+          // que a solicitacao de orcamento tambem leva.
+          ...(briefing ? { b: briefing } : {}),
+          ...(approvalSlug ? { p: approvalSlug } : {}),
           t: Math.floor(Date.now() / 1000),
         }),
       });
@@ -302,7 +314,7 @@ export function QuoteDrawer() {
       if (!url) throw new Error('legacy_link_too_large');
       // Z-207: nome e ideia da campanha viajam na capa assinada do link compartilhado.
       const hasCover = Boolean(cart.selectionTitle?.trim() || cart.selectionIdea?.trim());
-      const shareUrl = withCoverToken(url, hasCover ? await requestCoverToken() : null);
+      const shareUrl = withCoverToken(url, hasCover ? await requestCoverToken(url) : null);
       if (navigator.share) {
         await navigator.share({ title: 'Seleção de brindes | Promo Brindes', text: 'Referências para uma próxima campanha.', url: shareUrl });
         mode = 'native';
@@ -334,8 +346,15 @@ export function QuoteDrawer() {
     try {
       const url = await ensureSelectionUrl();
       if (!url) throw new Error('legacy_link_too_large');
-      const cover = await requestCoverToken();
-      const message = handoffMessage({ url: withCoverToken(url, cover), siteUrl: publicSiteOrigin(), items: cart.items });
+      const cover = await requestCoverToken(url);
+      const approvalToken = persistentTokenFromUrl(url);
+      const message = handoffMessage({
+        url: withCoverToken(url, cover),
+        siteUrl: publicSiteOrigin(),
+        items: cart.items,
+        briefingLine: quoteBriefingLine(normalizeQuoteBriefing(loadQuoteDraft().briefing)),
+        approvalUrl: approvalToken ? new URL(approvalUrl(approvalToken, cover), url).href : null,
+      });
       const opened = window.open(whatsappHandoffUrl(message), '_blank', 'noopener,noreferrer');
       if (!opened) {
         // Bloqueador de pop-up: a mensagem fica na area de transferencia.
