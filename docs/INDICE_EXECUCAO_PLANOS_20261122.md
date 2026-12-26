@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-26 03:17 UTC · HEAD em `ceeecc3` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-26 03:21 UTC · HEAD em `228e239` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -72,7 +72,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-026` | Relógio fixo na verificação de assinatura | `tests/api/contracts/webhook-version.contract.test.ts:41`<br>`tests/api/notification-events-resend.test.ts:7`<br>`tests/api/webhookSignature.test.ts:14` |
 | `E-027` | Testes do handler sem cobertura nenhuma (`commercial-alerts`) | `tests/api/commercial-alerts-cron.test.ts:203`<br>`tests/api/commercial-alerts-cron.test.ts:215`<br>`tests/api/commercial-alerts-cron.test.ts:228` |
 | `E-028` | Casos faltantes do webhook do Resend | `tests/api/notification-events-resend.test.ts:311`<br>`tests/api/notification-events-resend.test.ts:312`<br>`tests/api/notification-events-resend.test.ts:322` |
-| `E-029` | Casos faltantes de `shared-selections` | `api/shared-selections.ts:80`<br>`tests/api/shared-selections.test.ts:354`<br>`tests/api/shared-selections.test.ts:367` |
+| `E-029` | Casos faltantes de `shared-selections` | `api/shared-selections.ts:108`<br>`tests/api/shared-selections.test.ts:354`<br>`tests/api/shared-selections.test.ts:367` |
 | `E-030` | Asserções exatas onde hoje se aceita `status >= 400` | `tests/api/briefing-assets.test.ts:293`<br>`tests/api/customer-proposals.test.ts:128` |
 | `E-031` | Cobrir os 503 do fluxo de lead | `tests/api/lead-requests.test.ts:869`<br>`tests/api/lead-requests.test.ts:881` |
 | `E-032` | Teste golden do shape de resposta de sucesso e de erro | `tests/api/contracts/response-shapes.contract.test.ts:6`<br>`tests/api/contracts/response-shapes.contract.test.ts:52` |
@@ -97,7 +97,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-051` | Orçamento de tempo do cron de notificações estoura o limite da função | `api/notifications.ts:27`<br>`api/notifications.ts:36`<br>`api/notifications.ts:40` |
 | `E-052` | Cron de retenção sem folga | `api/retention.ts:19`<br>`tests/api/maxDuration.test.ts:105` |
 | `E-053` | Gate de `maxDuration` somando o pior caso dos quatro crons | `tests/api/maxDuration.test.ts:101`<br>`tests/api/maxDuration.test.ts:105`<br>`tests/api/maxDuration.test.ts:110` |
-| `E-054` | Erro 500 de seleção compartilhada sem nenhum registro | `api/shared-selections.ts:109` |
+| `E-054` | Erro 500 de seleção compartilhada sem nenhum registro | `api/shared-selections.ts:138` |
 | `E-055` | Log de webhook não pode carregar mensagem de erro | `api/notification-events-resend.ts:160`<br>`api/notification-events-whatsapp.ts:120`<br>`tests/api/notification-events-resend.test.ts:247` |
 | `E-056` | `Cache-Control: no-store` em toda resposta de API | `api/notification-events-resend.ts:47`<br>`api/notification-events-whatsapp.ts:42`<br>`tests/api/notification-events-whatsapp.test.ts:38` |
 | `E-057` | Limitar a concorrência de RPC do webhook do WhatsApp | `api/notification-events-whatsapp.ts:19`<br>`api/notification-events-whatsapp.ts:134`<br>`tests/api/notification-events-whatsapp.test.ts:359` |
@@ -607,7 +607,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-246` | Interruptor "com minha marca" no feed e no catálogo | `e2e/product-detail.spec.ts:40`<br>`src/components/feed/renderers/ProductFeedItem.test.tsx:33`<br>`src/components/feed/renderers/ProductFeedItem.tsx:21` |
 | `Z-247` | Galeria de mockups na conta | `site-supabase/supabase/migrations/20261216160000_add_customer_mockup_rpcs.sql:1`<br>`site-supabase/supabase/migrations/20261216160000_add_customer_mockup_rpcs.sql:278`<br>`site-supabase/supabase/migrations/20261216160000_add_customer_mockup_rpcs.sql:280` |
 | `Z-248` | Meus kits | `scripts/check-performance-budget.mjs:171`<br>`site-supabase/supabase/migrations/20261216140000_add_account_kit_rpcs.sql:1`<br>`site-supabase/supabase/migrations/20261216140000_add_account_kit_rpcs.sql:65` |
-| `Z-249` | Minhas revistas | `api/_lib/sharedSelections.ts:276`<br>`api/shared-selections.ts:73`<br>`scripts/check-performance-budget.mjs:37` |
+| `Z-249` | Minhas revistas | `api/_lib/sharedSelections.ts:276`<br>`api/shared-selections.ts:101`<br>`scripts/check-performance-budget.mjs:37` |
 | `Z-250` | Identidade de quem está logado no feed e no quiz | `src/components/Layout.addNotice.test.tsx:16`<br>`src/components/Layout.mobileNav.test.tsx:13`<br>`src/components/Layout.scrollLock.test.tsx:13` |
 | `Z-251` | CNPJ preenche empresa e setor | `api/_lib/contracts.ts:134`<br>`api/_lib/contracts.ts:573`<br>`api/cnpj.test.ts:21` |
 | `Z-252` | Calendário da empresa na conta | `src/components/account/CompanyCalendar.tsx:9`<br>`src/lib/momentCalendar.test.ts:15`<br>`src/lib/momentCalendar.ts:2` |
@@ -637,7 +637,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-287` | Novidades: "chegou esta semana" | `scripts/check-performance-budget.mjs:168`<br>`src/components/feed/feedItems.ts:64`<br>`src/components/feed/renderers/NoveltyFeedItem.tsx:7` |
 | `Z-288` | Prova social agregada: pedido de view (ZD-09) | `api/_lib/siteDatabase.ts:267`<br>`api/sector-demand.ts:4`<br>`site-supabase/supabase/migrations/20261217120000_add_v_site_demand_by_sector.sql:1` |
 | `Z-289` | "Empresas do seu setor pedem…" | `api/_lib/siteDatabase.ts:267`<br>`api/sector-demand.ts:2`<br>`site-supabase/supabase/migrations/20261217120000_add_v_site_demand_by_sector.sql:44` |
-| `Z-290` | Página do presente (QR no kit) | `api/_lib/presentTokenSecret.ts:4`<br>`api/present-page.ts:9`<br>`api/shared-selections.ts:85` |
+| `Z-290` | Página do presente (QR no kit) | `api/_lib/presentTokenSecret.ts:4`<br>`api/present-page.ts:9`<br>`api/shared-selections.ts:113` |
 | `Z-291` | Busca semântica e por foto (fase 3) | `api/_lib/aiProvider.ts:32`<br>`api/_lib/aiProvider.ts:39`<br>`api/_lib/fatorxAgents.ts:4` |
 | `Z-292` | Ligar `VITE_TRENDS_FEED` e relatório do bloco K | `docs/atendimento/ROTEIRO_BRIEFING_COM_CONTEXTO.md:127`<br>`src/components/feed/useFeedSource.test.tsx:101`<br>`src/components/feed/useFeedSource.test.tsx:102` |
 | `Z-295` | Auditoria de acessibilidade completa | `e2e/rotas-novas-a11y.spec.ts:6`<br>`e2e/rotas-novas-a11y.spec.ts:21` |

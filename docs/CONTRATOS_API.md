@@ -74,10 +74,13 @@ Dois endpoints mantêm o `error` de domínio em vez de `validation_failed`, porq
 | `POST /api/customer-proposals` | `invalid_proposal` | sim (mais o `field` legado no topo) |
 | Demais endpoints com schema | `validation_failed` | sim |
 
-`api/shared-selections.ts` ainda valida por `typeof` e responde `invalid_shared_selection` /
-`invalid_shared_selection_action` **sem** `fields[]` — é o único endpoint com corpo fora do envelope, e
-`tests/api/contracts/schema-coverage.contract.test.ts` o declara em `VALIDACAO_MANUAL` para que nenhum
-endpoint novo entre sem schema sem quebrar o teste.
+`api/shared-selections.ts` mantém de propósito os códigos `invalid_shared_selection` /
+`invalid_shared_selection_action` e os **status** de hoje (422 para `action` e `items`, 400 para `token`
+e `managementToken`), e agora leva `fields[]` em toda recusa de campo. O schema do envelope está em
+`api/_lib/schemas/sharedSelection.ts`; a validação profunda de cada referência segue em
+`api/_lib/sharedSelections.ts`, e o campo dessas recusas sai de uma tabela por código de erro.
+Com isso a lista `VALIDACAO_MANUAL` de `tests/api/contracts/schema-coverage.contract.test.ts` está
+**vazia**: nenhum endpoint com corpo fica sem schema, e um endpoint novo sem schema quebra o teste.
 
 Contratos por endpoint:
 `tests/api/contracts/zod-fields.contract.test.ts` (o tradutor de `code`),

@@ -33,6 +33,7 @@ const BODY_ENDPOINT_SCHEMAS: Readonly<Record<string, string>> = {
   'notification-events-resend.ts': '_lib/schemas/resendEvent.ts',
   'notification-events-whatsapp.ts': '_lib/schemas/whatsappEvent.ts',
   'search-intent.ts': '_lib/schemas/searchIntentRequest.ts',
+  'shared-selections.ts': '_lib/schemas/sharedSelection.ts',
   // Os dois endpoints de lead compartilham o schema do payload de lead.
   'contact-requests.ts': '_lib/schemas/lead.ts',
   'quote-requests.ts': '_lib/schemas/lead.ts',
@@ -43,16 +44,12 @@ const BODY_ENDPOINT_SCHEMAS: Readonly<Record<string, string>> = {
  * declarado aqui, com o motivo, em vez de passar despercebido: a lista existe
  * para encolher, e um endpoint novo não entra nela sem decisão explícita.
  *
- * `shared-selections` valida de forma estrita, só que espalhada em `typeof`:
- * referências em `api/_lib/sharedSelections.ts:92-141` (tipo, teto de 50,
- * duplicata, cor), marca em `:44-66` e payload do presente em
- * `shared/presentToken.ts`. O que falta é o schema único — e a conversão do
- * envelope de erro (`invalid_shared_selection`, sem `fields[]`) para o formato
- * de `api/_lib/apiError.ts`.
+ * Vazia desde que `shared-selections` ganhou `_lib/schemas/sharedSelection.ts`:
+ * todo endpoint com corpo passa por schema. A validação profunda de cada
+ * referência segue em `api/_lib/sharedSelections.ts:92-141` (tipo, teto de 50,
+ * duplicata, cor) — o schema cobre o envelope e nomeia o campo recusado.
  */
-const VALIDACAO_MANUAL: Readonly<Record<string, string>> = {
-  'shared-selections.ts': 'api/_lib/sharedSelections.ts valida por typeof; falta schema único e fields[]',
-};
+const VALIDACAO_MANUAL: Readonly<Record<string, string>> = {};
 
 /**
  * Endpoints que não leem corpo (GET/HEAD, ou POST cujo corpo vem de outro lugar).
@@ -106,9 +103,9 @@ describe('cobertura de validação dos endpoints de api/ (E-009)', () => {
   });
 
   it('a lista de validação manual não cresceu', () => {
-    // Só encolhe. Quem acrescentar um endpoint aqui está declarando dívida de
-    // propósito, e o número abaixo tem de mudar na mesma PR.
-    expect(Object.keys(VALIDACAO_MANUAL)).toEqual(['shared-selections.ts']);
+    // Só encolhe, e já chegou a zero. Quem acrescentar um endpoint aqui está
+    // declarando dívida de propósito, e esta linha tem de mudar na mesma PR.
+    expect(Object.keys(VALIDACAO_MANUAL)).toEqual([]);
   });
 
   it.each(Object.entries(BODY_ENDPOINT_SCHEMAS))('%s valida o corpo por %s', (file, schemaPath) => {
