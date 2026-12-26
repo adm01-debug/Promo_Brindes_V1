@@ -325,6 +325,8 @@
   border-radius: 0.6rem;
   background: #f1ebe2;
   display: grid;
+  /* Sem trilha definida, a foto quadrada cresce além da moldura e perde o pé. */
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
 }
 
