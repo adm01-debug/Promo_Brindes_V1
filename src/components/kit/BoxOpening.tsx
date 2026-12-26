@@ -26,6 +26,7 @@ export default function BoxOpening({ kitName, items, message, onOpen }: BoxOpeni
   useEffect(() => {
     if (opened) return;
     if (typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setOpened(true);
       onOpen?.('sim');
       return;
     }
@@ -36,18 +37,30 @@ export default function BoxOpening({ kitName, items, message, onOpen }: BoxOpeni
       const lid = rootRef.current.querySelector('.box-opening__lid');
       const rows = rootRef.current.querySelectorAll('.box-opening__item');
       // No fim, a tampa volta ao estado do CSS: a caixa aberta mostra o nome do kit, legível.
-      const timeline = gsap.timeline({ onComplete: () => { if (lid) gsap.set(lid, { clearProps: 'transform,transformOrigin' }); } });
+      const note = rootRef.current.querySelector('.box-opening__message');
+      const timeline = gsap.timeline({ onComplete: () => {
+        if (lid) gsap.set(lid, { clearProps: 'transform,transformOrigin' });
+        // A caixa abriu sozinha: a dica deixa de pedir o toque.
+        setOpened(true);
+        onOpen?.('nao');
+      } });
       if (lid) timeline.to(lid, { rotateX: -110, transformOrigin: 'top center', duration: 0.7, ease: 'power2.out' }, 0.3);
       if (rows.length) timeline.fromTo(rows, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, stagger: 0.45, ease: 'power1.out' }, 1);
+      // A mensagem entra depois dos itens: com a caixa fechada ela não aparece antes deles.
+      if (note) timeline.fromTo(note, { opacity: 0 }, { opacity: 1, duration: 0.35 }, '>');
       // revert, não kill: tocar no meio da animação deixava os itens invisíveis.
       kill = () => { timeline.revert(); };
-    }).catch(() => {});
+    }).catch(() => {
+      if (disposed) return;
+      setOpened(true);
+      onOpen?.('sim');
+    });
     return () => { disposed = true; kill(); };
   }, [opened, onOpen]);
 
   return (
     <div ref={rootRef} className={`box-opening${opened ? ' is-open' : ''}`}>
-      <button type="button" className="box-opening__box" onClick={() => { setOpened(true); onOpen?.('nao'); }} aria-expanded={opened}>
+      <button type="button" className="box-opening__box" onClick={() => { if (!opened) onOpen?.('nao'); setOpened(true); }} aria-expanded={opened}>
         <PackageOpen aria-hidden="true" />
         <span className="box-opening__lid">{kitName}</span>
         <span className="box-opening__hint">{opened ? 'Caixa aberta' : 'Toque para abrir a caixa'}</span>
