@@ -381,6 +381,10 @@
 .feed-actions__action--done { color: var(--green-ink, #0b6b34); }
 .feed-actions__label { font-weight: 600; }
 
+/* A coluna de ações flutua no canto do item: o título não passa por baixo dela. */
+.feed__item .feed-card__eyebrow,
+.feed__item .feed-card__title { padding-right: 58px; }
+
 /* G14: o guardado por toque duplo pisca o ícone do site por ≤ 300 ms. */
 .feed-slot__saved {
   position: absolute;
