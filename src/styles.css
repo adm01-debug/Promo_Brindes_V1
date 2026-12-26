@@ -2992,6 +2992,8 @@ form.catalog-search > .search-suggestions { display: none; pointer-events: none;
 .suppression-form .button { min-height: 44px; }
 .suppression-form__error { flex-basis: 100%; margin: 0; color: var(--danger); font-size: .8rem; font-weight: 700; }
 .suppression-results { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.approval-activity { display: grid; gap: 12px; }
+.approval-activity__list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .suppression-table-wrap { overflow-x: auto; }
 .suppression-table { width: 100%; border-collapse: collapse; font-size: .88rem; }
 .suppression-table th,
