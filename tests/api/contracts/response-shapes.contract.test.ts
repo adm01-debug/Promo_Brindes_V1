@@ -132,6 +132,34 @@ describe('shape golden das respostas dos POST públicos (E-032)', () => {
       expect(result.statusCode).toBe(200);
       expect(result.body).toEqual({ url: `${SUPABASE}/storage/v1/object/sign/customer-proposals/cliente/proposta.pdf?token=ok` });
     });
+
+    /**
+     * E-044/D26: as duas únicas asserções de `Deprecation`/`Sunset` do repositório
+     * estavam em caminho de erro. O cabeçalho é emitido em `leadHandler.ts` com
+     * `setHeader` antes do `status(201)`; nada impedia uma regressão que o movesse
+     * para dentro do `catch` — o sucesso da v1 sairia sem aviso de descontinuação e
+     * a amostragem de log que decide o desligamento contaria errado.
+     */
+    it('quote-requests 201 sem cabeçalho de versão (= v1): leva Deprecation e Sunset', async () => {
+      const result = await call('quote-requests', quotePayload(), LEAD_ROUTES(false));
+      expect(result.statusCode).toBe(201);
+      expect(result.headers.get('Deprecation')).toBe('@1796083200');
+      expect(result.headers.get('Sunset')).toBe('Mon, 01 Mar 2027 00:00:00 GMT');
+    });
+
+    it('quote-requests 201 com x-contract-version v2: sem Deprecation nem Sunset', async () => {
+      const result = await call('quote-requests', quotePayload(), LEAD_ROUTES(false), { 'x-contract-version': 'v2' });
+      expect(result.statusCode).toBe(201);
+      expect(result.headers.has('Deprecation')).toBe(false);
+      expect(result.headers.has('Sunset')).toBe(false);
+    });
+
+    it('contact-requests 201 sem cabeçalho de versão (= v1): leva Deprecation e Sunset', async () => {
+      const result = await call('contact-requests', endpoint('contact-requests').body(), LEAD_ROUTES(false));
+      expect(result.statusCode).toBe(201);
+      expect(result.headers.get('Deprecation')).toBe('@1796083200');
+      expect(result.headers.get('Sunset')).toBe('Mon, 01 Mar 2027 00:00:00 GMT');
+    });
   });
 
   describe('erro', () => {
@@ -173,7 +201,13 @@ describe('shape golden das respostas dos POST públicos (E-032)', () => {
     it('shared-selections 422: referência inválida', async () => {
       const result = await call('shared-selections', { action: 'create', items: [{ ...SELECTION_ITEM, q: 0 }] }, []);
       expect(result.statusCode).toBe(422);
-      expect(result.body).toEqual({ error: 'invalid_shared_selection', message: 'Uma referência da seleção é inválida.' });
+      expect(result.body).toEqual({
+        error: 'invalid_shared_selection',
+        message: 'Uma referência da seleção é inválida.',
+        // E-004: recusa vinda de normalizeSharedSelectionReferences; o campo é a
+        // chave do topo que foi recusada, nomeada em _lib/schemas/sharedSelection.ts.
+        fields: [{ field: 'items', code: 'invalid_value', message: 'Uma referência da seleção é inválida.' }],
+      });
     });
 
     it('shared-selections read 404: envelope sem dados', async () => {
