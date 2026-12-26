@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { findMojibake, scanTree } from '../scripts/validate-encoding.mjs';
+import { findBrokenText, findMojibake, scanTree } from '../scripts/validate-encoding.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SCRIPT = path.join(ROOT, 'scripts', 'validate-encoding.mjs');
@@ -81,10 +81,42 @@ test('CLI: arquivo quebrado sai com código 1 e cita arquivo, linha e correção
   fs.mkdirSync(path.join(raiz, 'scripts'));
   fs.mkdirSync(path.join(raiz, 'src'));
   fs.copyFileSync(SCRIPT, path.join(raiz, 'scripts', 'validate-encoding.mjs'));
+  // A guarda usa o parser do TypeScript para ler os textos de tela.
+  fs.symlinkSync(path.join(ROOT, 'node_modules'), path.join(raiz, 'node_modules'), 'junction');
   fs.writeFileSync(path.join(raiz, 'src', 'Tela.tsx'), `export const t = '160 ${quebrado('peças')}';\n`);
   const resultado = spawnSync(process.execPath, [path.join(raiz, 'scripts', 'validate-encoding.mjs')], { encoding: 'utf8' });
   assert.equal(resultado.status, 1, resultado.stdout);
   assert.match(resultado.stderr, /Texto quebrado \(UTF-8 gravado como Latin-1\/Windows-1252\)/);
   assert.match(resultado.stderr, /src\/Tela\.tsx:1 {2}"[^"]+" deveria ser "ç"/);
   assert.equal(resultado.stdout, '');
+});
+
+// As amostras ficam neste arquivo sem risco: tests/ não passa pela regra de texto de tela.
+const achar = (codigo, arquivo = 'src/a.tsx') => findBrokenText(codigo, arquivo).map((a) => a.sequence);
+
+test('acusa acento trocado por interrogação em literal, template e JSX', () => {
+  assert.deepEqual(achar("const a = 'Baixar cart?o';"), ['t?o']);
+  assert.deepEqual(achar('const a = `da a??o ${x}`;'), ['a??o']);
+  assert.deepEqual(achar('const a = <p>D? um nome</p>;'), ['D? u']);
+});
+
+test('interrogação legítima, URL e comentário não são texto quebrado', () => {
+  assert.deepEqual(achar("const a = '/catalogo?q=bolsa&m=1'; const b = 'Você quis dizer isso? Sim.';"), []);
+  assert.deepEqual(achar("import x from './a.md?raw'; // n?o conta\nconst a = x?.b ?? 1;"), []);
+});
+
+test('acusa entidade de acento em literal, mas não no JSX que a decodifica', () => {
+  assert.deepEqual(achar("const a = <button>{aberto ? 'Ocultar pr&eacute;via' : 'Ver'}</button>;"), ['&eacute;']);
+  assert.deepEqual(achar('const a = <p title="Pe&ccedil;as">Cat&aacute;logo &amp; mais</p>;'), []);
+});
+
+test('acusa palavra sem acento em frase, mas não rota nem chave', () => {
+  assert.deepEqual(achar("const a = 'Nao achou? Veja o catalogo';"), ['Nao', 'catalogo']);
+  assert.deepEqual(achar("const a = '/catalogo'; const b = 'catalogo'; const c = 'ver feed__catalogo';"), []);
+});
+
+test('ficha de produto em content/ também é texto de tela', () => {
+  const ficha = '{\n  "descricao": "Copo para o cafe no escritorio"\n}';
+  assert.deepEqual(achar(ficha, 'content/produtos/1.json'), ['cafe', 'escritorio']);
+  assert.deepEqual(achar('{\n  "mes": 3\n}', 'content/tendencias/1.json'), []);
 });
