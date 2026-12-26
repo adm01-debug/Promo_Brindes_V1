@@ -42,7 +42,7 @@ export function PairsWith({ skus }: { skus: string[] }) {
   return (
     <section className="pairs-with section" aria-labelledby="pairs-with-title">
       <div className="section-heading section-heading--split">
-        <div><span className="section-kicker">Combina com</span><h2 id="pairs-with-title">Quem recebe costuma ganhar estes juntos.</h2></div>
+        <div><span className="section-kicker">Combina com</span><h2 id="pairs-with-title">Sugestão de peças para o mesmo kit.</h2></div>
         <Link className="text-link" to={kitHref}>Montar kit com esses <ArrowRight size={17} aria-hidden="true" /></Link>
       </div>
       <ul className="pairs-with__grid">
