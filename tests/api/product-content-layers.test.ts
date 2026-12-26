@@ -17,7 +17,7 @@ describe('camadas da ficha no HTML do servidor (Z-168)', () => {
       ],
     } as never);
     expect(camadas).toEqual([
-      { heading: 'Tecnicas de personalizacao', text: 'Grava\u00e7\u00e3o a laser, sublimacao' },
+      { heading: 'Técnicas de personalização', text: 'Grava\u00e7\u00e3o a laser, sublimacao' },
     ]);
   });
 

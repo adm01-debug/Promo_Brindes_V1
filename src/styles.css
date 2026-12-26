@@ -385,9 +385,12 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 
 .product-card__description { min-height: 3.9em; display: -webkit-box; margin: 11px 0 18px; overflow: hidden; color: var(--muted); font-size: 0.76rem; line-height: 1.55; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
 
-.product-card__footer { display: flex; align-items:center; justify-content:space-between; gap: 10px; padding-top: 14px; border-top: 1px solid var(--line); }
+.product-card__footer { display: flex; flex-wrap: wrap; align-items:center; justify-content:space-between; gap: 10px; padding-top: 14px; border-top: 1px solid var(--line); }
 
-.product-card__actions { display: flex; align-items:center; gap: 7px; }
+/* Card estreito (quatro colunas com filtros): as ações descem de linha em vez de cortar o botão. */
+.product-card__actions { display: flex; align-items:center; justify-content: flex-end; gap: 7px; margin-left: auto; }
+/* Base zero: o rótulo encolhe antes de as ações descerem; só descem se o botão fosse cortado. */
+.product-card__footer .consult-label { flex: 1 1 0; }
 
 .product-card__compare { width: 44px; min-width: 44px; height: 44px; display: grid; place-items: center; color: var(--ink); background: var(--white); border: 1px solid var(--line-dark); border-radius: 50%; cursor: pointer; }.product-card__compare.is-selected, .category-card--3, .lab-card--blue { color: #fff; background: var(--blue); }
 
@@ -944,9 +947,9 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 .logo-consent__choice { display: flex; align-items: flex-start; gap: 8px; color: var(--ink); font-size: .7rem; line-height: 1.35; }
 .logo-consent__choice input { flex: 0 0 auto; margin: 1px 0 0; accent-color: var(--green-dark, #2f6b34); }
 .logo-consent__hint { margin: 0; color: var(--muted); font-size: .625rem; line-height: 1.4; }
-/* Z-193: a previa da revista crescia sem limite dentro da gaveta de altura fixa e
-   empurrava o botao de abrir a revista para fora da tela em viewport baixo. */
-.quote-drawer__magazine { display: grid; gap: 8px; min-height: 0; max-height: 44%; overflow-y: auto; overscroll-behavior: contain; padding: 10px 24px 4px; border-bottom: 1px solid var(--line); }
+/* Z-193/Z-207: o corpo do drawer rola, então a prévia da revista não encolhe —
+   encolhida, a escolha do modelo virava uma tira. */
+.quote-drawer__magazine { flex: 0 0 auto; display: grid; gap: 8px; padding: 10px 24px 4px; border-bottom: 1px solid var(--line); }
 
 .quote-drawer__body { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; overscroll-behavior: contain; }
 .quote-drawer__items { flex: 0 0 auto; padding: 6px 24px; }
@@ -1507,6 +1510,7 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
   .product-card__description { min-height: 3em; -webkit-line-clamp: 2; }
   .product-card__footer { align-items: stretch; flex-direction:column; }
   .product-card__footer .button { width: 100%; }
+  .product-card__footer .consult-label { flex: none; }
   .occasion-grid { grid-template-columns: 1fr; }
   .occasion-grid article { min-height: 205px; }
   .process-list { grid-template-columns: 1fr; }
@@ -2988,6 +2992,8 @@ form.catalog-search > .search-suggestions { display: none; pointer-events: none;
 .suppression-form .button { min-height: 44px; }
 .suppression-form__error { flex-basis: 100%; margin: 0; color: var(--danger); font-size: .8rem; font-weight: 700; }
 .suppression-results { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.approval-activity { display: grid; gap: 12px; }
+.approval-activity__list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .suppression-table-wrap { overflow-x: auto; }
 .suppression-table { width: 100%; border-collapse: collapse; font-size: .88rem; }
 .suppression-table th,

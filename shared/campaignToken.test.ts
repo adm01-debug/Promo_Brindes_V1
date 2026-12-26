@@ -130,4 +130,28 @@ describe('token da campanha compartilhada (Z-093)', () => {
     expect(decoded.s).toBe(idea);
   });
 
+
+  // Z-218: briefing da solicitacao e a propria selecao viajam na capa assinada.
+  it('Z-218: capa leva o briefing e o codigo da selecao', async () => {
+    const selecao = '11111111-1111-4111-8111-111111111111';
+    const token = await signCampaignToken({
+      n: 'Kit onboarding',
+      p: selecao,
+      b: { a: 'Onboarding', br: '26-50', bs: 'por-pessoa', d: '2026-03-10', df: 'data-fixa', rc: 'whatsapp', ba: 'logo-pronto' },
+    }, SECRET);
+    const payload = await verifyCampaignToken(token!, { secret: SECRET });
+    expect(payload?.p).toBe(selecao);
+    expect(payload?.b).toEqual({ a: 'Onboarding', br: '26-50', bs: 'por-pessoa', d: '2026-03-10', df: 'data-fixa', rc: 'whatsapp', ba: 'logo-pronto' });
+  });
+
+  it('Z-218: descarta codigo fora de UUID e opcao de briefing desconhecida', async () => {
+    const token = await signCampaignToken({
+      n: 'Kit onboarding',
+      p: 'nao-e-uuid' as never,
+      b: { a: 'Onboarding', br: 'milhoes', rc: 'telegram' } as never,
+    }, SECRET);
+    const payload = await verifyCampaignToken(token!, { secret: SECRET });
+    expect(payload?.p).toBeUndefined();
+    expect(payload?.b).toEqual({ a: 'Onboarding' });
+  });
 });

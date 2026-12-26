@@ -25,13 +25,13 @@ export const USAGE_INDEX_SOURCE = {
   revisarEm: '2027-12-01',
   ondeEsta: 'docs/plano-z/00-index.md',
   afirmacoes: [
-    '78% dos recebedores guardam o brinde util',
+    '78% dos recebedores guardam o brinde útil',
     '85% lembram do anunciante',
   ],
   /** O que o repositorio tem de medicao de uso hoje, e o limite dela. */
   aRegra:
-    'indice 1-5 = ha quanto tempo o brinde continua em uso, como o conteudo do SKU declara (vidaDoBrinde); '
-    + 'indiceDeUso do SKU, quando existe, tem prioridade e traz a propria fonte',
+    'índice 1-5 = há quanto tempo o brinde continua em uso, como o conteúdo do SKU declara (vidaDoBrinde); '
+    + 'indiceDeUso do SKU, quando existe, tem prioridade e traz a própria fonte',
 } as const;
 
 export type UsageIndexFonte = 'asi' | 'cliente' | 'interno' | 'propria';
@@ -100,7 +100,7 @@ export function rotuloDoValor(valor: number): string {
 export function usageIndexLinha(indice: UsageIndex): string {
   const de = indice.fonte === 'asi'
     ? USAGE_INDEX_SOURCE.nome
-    : indice.fonte === 'cliente' ? 'dado do proprio cliente'
+    : indice.fonte === 'cliente' ? 'dado do próprio cliente'
       : indice.fonte === 'propria' ? 'dado de uso da Promo'
         : 'tempo de uso declarado pela curadoria';
   return `${indice.valor} de 5 — ${indice.rotulo} (${de})`;

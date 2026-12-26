@@ -321,8 +321,16 @@ const BUDGET_LIMITS = {
   // o build mediu 1616,5-1617,4 KiB raw em producao, ate 1,4 acima do teto
   // anterior. Os tetos novos mantem ~4,6 KiB de folga no raw e os mesmos 5 KiB
   // entre producao e pior caso.
-  javascriptRaw: 1625,
-  javascriptRawWorstCase: 1640,
+  // Recalibrado em 26/12/2026 de 1625/1640 para 1630/1645 KiB de JS raw pela
+  // Z-218 (PR #804, resposta do link de aprovacao no backoffice):
+  // `approvalResponses.ts`, `BackofficeApprovalActivity` e os conversores do
+  // briefing no token de campanha entram em modulos que a entrada carrega.
+  // Medido aqui nos dois perfis: producao 1628,1 raw e a main pura no mesmo
+  // runner 1622,5; pior caso (flags do playwright) acompanha em +7 KiB, como
+  // nas recalibracoes anteriores. 1630/1645 mantem ~1,9 e ~1,5 KiB de folga;
+  // o Brotli segue em 484/488.
+  javascriptRaw: 1630,
+  javascriptRawWorstCase: 1645,
   // Recalibrado em 25/12/2026 sobre a Z-152 (25/12): a main ja tinha subido o
   // JS para 1625/1640 e 483/487 com a revelacao em pontos; o Brotli desta branch
   // media 479,9 local contra um teto de 480 que a CI reprovou por 0,1 KiB de
