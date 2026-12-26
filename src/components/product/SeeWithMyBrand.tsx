@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { useBrandKit } from '../../context/brandKit';
 import { useCustomerAuth } from '../../context/customerAuth';
 import { brandLogoSource } from '../../lib/brandKit';
+import { featureFlagEnabled } from '../../lib/featureFlags';
 import { siteSupabase } from '../../lib/siteSupabase';
 import { trackFunnelEvent, type MockupSurface } from '../../lib/analytics';
 import { uploadMyBriefingAsset } from '../../lib/briefingAssets';
@@ -161,7 +162,9 @@ export function SeeWithMyBrand({ photoUrl, area, sku, productName, techniqueId, 
     }
   }, [active?.logoAssetId, posicao, salvando, sku, techniqueId]);
 
-  if (indisponivel) return null;
+  // O logo só é enviado em /estudio: com `VITE_BRAND_STUDIO` desligada, o botão só serve a quem já tem um.
+  const semOndeEnviar = !featureFlagEnabled('brandStudio') && !logoLocal && !active?.logoAssetId;
+  if (indisponivel || semOndeEnviar) return null;
 
   return (
     <div className="see-brand">
@@ -224,7 +227,7 @@ export function SeeWithMyBrand({ photoUrl, area, sku, productName, techniqueId, 
               : <button type="button" className="button button--paper button--wide" onClick={() => { void salvarNaConta(); }}>Salvar na conta</button>
           ) : null}
           {resultado && !user ? (
-            <p className="see-brand__note"><Link to="/conta">Entre na sua conta</Link> para guardar esta prévia em “Meus mockups”.</p>
+            <p className="see-brand__note"><Link to="/entrar">Entre na sua conta</Link> para guardar esta prévia em “Meus mockups”.</p>
           ) : null}
           {salvo ? <p className="see-brand__note" role="status">{salvo}</p> : null}
           {erroSalvar ? <p className="see-brand__status" role="alert">{erroSalvar}</p> : null}
