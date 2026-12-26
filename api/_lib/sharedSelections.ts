@@ -291,6 +291,41 @@ export async function recordMagazineOpen(token: string): Promise<void> {
   }
 }
 
+// Z-217: a reacao de quem abriu o link. O token e publico, entao o unico
+// guarda-corpo e o limite por token (20 por hora) aplicado na propria RPC.
+const APPROVAL_ACTIONS = ['aprovo', 'quero-mudar', 'aprovo-com-ressalva'] as const;
+export type ApprovalResponseAction = (typeof APPROVAL_ACTIONS)[number];
+
+function approvalAction(value: unknown): ApprovalResponseAction {
+  const action = String(value || '');
+  if (!(APPROVAL_ACTIONS as readonly string[]).includes(action)) {
+    throw new SiteDatabaseError('Resposta de aprovação inválida.', 'invalid_approval_action', 422);
+  }
+  return action as ApprovalResponseAction;
+}
+
+export async function recordApprovalResponse(token: string, acao: unknown, nome?: unknown) {
+  if (!UUID_PATTERN.test(token)) throw new SiteDatabaseError('Este link não é válido.', 'invalid_shared_selection', 400);
+  const action = approvalAction(acao);
+  // O nome e opcional e nao pede cadastro: 60 caracteres no maximo, sem
+  // caractere de controle (o banco repete a limpeza, esta e a primeira barreira).
+  const name = typeof nome === 'string' && nome.trim()
+    ? Array.from(nome, (char) => (char.codePointAt(0) ?? 0) < 32 || char === '\u007f' ? ' ' : char).join('').trim().slice(0, 60)
+    : null;
+  const result = await rpc<'record_approval_event', { savedAt?: string } | null>('record_approval_event', {
+    p_token: token,
+    p_acao: action,
+    ...(name ? { p_nome_opcional: name } : {}),
+  });
+  return { savedAt: result?.savedAt ?? null };
+}
+
+export async function readApprovalResponses(token: string) {
+  if (!UUID_PATTERN.test(token)) throw new SiteDatabaseError('Este link não é válido.', 'invalid_shared_selection', 400);
+  const result = await rpc<'approval_events_for_token', { eventos?: unknown } | null>('approval_events_for_token', { p_token: token });
+  return { eventos: Array.isArray(result?.eventos) ? result.eventos : [] };
+}
+
 export async function revokeSharedSelection(token: string, managementToken: string, metadata: RequestMetadata) {
   if (!UUID_PATTERN.test(token) || !UUID_PATTERN.test(managementToken)) {
     throw new SiteDatabaseError('Não foi possível confirmar a propriedade deste link.', 'invalid_shared_selection_management_token', 400);
