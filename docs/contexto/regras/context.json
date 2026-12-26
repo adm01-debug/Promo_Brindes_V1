@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "3aebd9c15e965c3f3fd25da1ad9eb48670f93f47",
+  "sha": "9290b9ed458fd7b2b2037c33def0338af55c628c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-26 03:47 UTC",
-  "files_total": 1649,
+  "generated_at": "2026-12-26 13:47 UTC",
+  "files_total": 1650,
   "code_files": 1217,
-  "code_lines": 172911,
+  "code_lines": 172922,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "c885886b49263100",
+ "facts_hash": "d989873b537b4ce2",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -13243,7 +13243,7 @@
   {
    "module": "scripts",
    "files": 68,
-   "lines": 27479,
+   "lines": 27486,
    "tables": [
     "a",
     "contacts",
@@ -14183,7 +14183,7 @@
   {
    "module": "tests",
    "files": 176,
-   "lines": 24443,
+   "lines": 24447,
    "tables": [
     "constructor",
     "quote_requests",
@@ -60103,7 +60103,7 @@
   },
   "scripts/check-catalog-public-contract.mjs": {
    "path": "scripts/check-catalog-public-contract.mjs",
-   "lines": 472,
+   "lines": 479,
    "exports": [
     "const EXPECTED_CATALOG_COLUMNS",
     "const EXPECTED_CATEGORY_COLUMNS",
@@ -78895,7 +78895,7 @@
   },
   "tests/catalog-public-contract.node.mjs": {
    "path": "tests/catalog-public-contract.node.mjs",
-   "lines": 595,
+   "lines": 599,
    "is_test": true,
    "env": [
     "VITE_SUPABASE_PUBLISHABLE_KEY",
@@ -82623,10 +82623,41 @@
   }
  },
  "git": {
-  "sha": "3aebd9c15e965c3f3fd25da1ad9eb48670f93f47",
+  "sha": "9290b9ed458fd7b2b2037c33def0338af55c628c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "9290b9e",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): rodada de desempenho, GEO/SEO e persuasao (Z-296, Z-297, Z-298) (#806)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/audits/auditoria-z296-z297-z298-20261226.md",
+     "docs/execucao/PLANO_Z_PROGRESSO.md"
+    ]
+   },
+   {
+    "sha": "0559526",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "fix(catalogo): contrato aceita colors heterogeneo em vez de reprovar produto valido (#811)",
+    "files": [
+     "scripts/check-catalog-public-contract.mjs",
+     "tests/catalog-public-contract.node.mjs"
+    ]
+   },
+   {
+    "sha": "08579d4",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "docs(plano-z): registra Z-216, Z-217 e Z-218 no progresso executavel (#805)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/execucao/PLANO_Z_PROGRESSO.md"
+    ]
+   },
    {
     "sha": "3aebd9c",
     "date": "2026-12-25",
@@ -83005,42 +83036,6 @@
      "docs/auditoria-design/PADRAO-ALVO.md",
      "docs/auditoria-design/PLANO-150.md"
     ]
-   },
-   {
-    "sha": "7edbf77",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "fix: trava o relógio do teste de lembrete do WhatsApp (#765)",
-    "files": [
-     "src/lib/momentReminder.test.ts"
-    ]
-   },
-   {
-    "sha": "32412a9",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "docs(atendimento): roteiro do vendedor para briefing com contexto (Z-223) (#756)",
-    "files": [
-     "docs/GUIA_DE_VOZ.md",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/atendimento/ROTEIRO_BRIEFING_COM_CONTEXTO.md",
-     "docs/execucao/PLANO_Z_PROGRESSO.md",
-     "docs/plano-z/04-blocos-G-H.md",
-     "scripts/gerar-indice-etapas.mjs",
-     "tests/atendimento-roteiro.node.mjs"
-    ]
-   },
-   {
-    "sha": "85dd4c5",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "feat(conta): o kit guardado mostra a foto dos itens (Z-248) (#754)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "src/components/account/MyKits.test.tsx",
-     "src/components/account/MyKits.tsx",
-     "src/components/account/my-kits.css"
-    ]
    }
   ],
   "hot_files": [
@@ -83050,7 +83045,7 @@
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
-    7
+    8
    ],
    [
     "scripts/check-performance-budget.mjs",
@@ -83070,10 +83065,6 @@
    ],
    [
     "src/styles.css",
-    3
-   ],
-   [
-    "docs/plano-z/04-blocos-G-H.md",
     3
    ],
    [
@@ -83121,8 +83112,12 @@
     2
    ],
    [
-    "src/lib/momentReminder.test.ts",
+    "docs/plano-z/04-blocos-G-H.md",
     2
+   ],
+   [
+    "docs/audits/auditoria-z296-z297-z298-20261226.md",
+    1
    ]
   ]
  }

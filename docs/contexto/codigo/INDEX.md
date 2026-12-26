@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3aebd9c15e965c3f3fd25da1ad9eb48670f93f47` (2026-12-26T01:16:10Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9290b9ed458fd7b2b2037c33def0338af55c628c` (2026-12-26T12:57:23Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (914), Markdown (243), SQL (180), JavaScript (115), JSON (84), CSS (37), YAML (26), Python (8)
+- linguagens: TypeScript (914), Markdown (244), SQL (180), JavaScript (115), JSON (84), CSS (37), YAML (26), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: vercel-functions
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1851 |
+| arquivos_total | 1852 |
 | arquivos_codigo | 1035 |
-| linhas_codigo | 142435 |
+| linhas_codigo | 142446 |
 | rotas | 64 |
 | rotas_http_backend | 27 |
 | vistas_por_id | 0 |
@@ -51,7 +51,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 587 |
 | workflows | 22 |
 | scripts | 62 |
-| docs_md | 243 |
+| docs_md | 244 |
 
 ## Onde ficam as coisas
 - telas: src/pages (37)
@@ -219,18 +219,18 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (201)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (203)
 - scripts/check-performance-budget.mjs (61)
-- docs/execucao/PLANO_Z_PROGRESSO.md (54)
+- docs/execucao/PLANO_Z_PROGRESSO.md (56)
 - src/styles.css (51)
 - e2e/smoke.spec.ts (42)
 - src/pages/QuotePage.tsx (36)
 - src/components/QuoteDrawer.tsx (32)
 - docs/inventario-afirmacoes/afirmacoes.json (31)
 - tests/check-performance-budget.node.mjs (30)
-- package.json (29)
 - src/pages/ProductPage.tsx (29)
 - docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (28)
+- package.json (28)
 - docs/inventario-afirmacoes/INVENTARIO.md (25)
 - src/lib/analytics.ts (24)
 - docs/DATABASE_DICTIONARY.md (23)
@@ -478,10 +478,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/SITE_SUPABASE_SETUP.md` — Supabase exclusivo do Site Promo Brindes (124 linhas)
 - `docs/UX_STRATEGY.md` — Estratégia de experiência — Site Promo Brindes (154 linhas)
 - `docs/prod-readiness.md` — Prod Readiness — Promo_Brindes_V1 (96 linhas)
-- subpastas de docs/: docs/audits (76), docs/plano-z (11), docs/agentes (9), docs/decisoes (7), docs/contexto (6), docs/auditoria-design (4), docs/pendencias (4), docs/homologacao (3), docs/voz (3), docs/conteudo (2), docs/inventario-afirmacoes (2), docs/aprovacoes-visuais (1), docs/arquivo (1), docs/atendimento (1), docs/ci (1), docs/execucao (1), docs/metricas (1)
+- subpastas de docs/: docs/audits (77), docs/plano-z (11), docs/agentes (9), docs/decisoes (7), docs/contexto (6), docs/auditoria-design (4), docs/pendencias (4), docs/homologacao (3), docs/voz (3), docs/conteudo (2), docs/inventario-afirmacoes (2), docs/aprovacoes-visuais (1), docs/arquivo (1), docs/atendimento (1), docs/ci (1), docs/execucao (1), docs/metricas (1)
 
 
 ## Últimos commits
+- 2026-12-26 `9290b9e` docs(auditoria): rodada de desempenho, GEO/SEO e persuasao (Z-296, Z-297, Z-298) (#806)
+- 2026-12-26 `0559526` fix(catalogo): contrato aceita colors heterogeneo em vez de reprovar produto valido (#811)
+- 2026-12-26 `08579d4` docs(plano-z): registra Z-216, Z-217 e Z-218 no progresso executavel (#805)
 - 2026-12-25 `3aebd9c` fix: reenvio do mesmo pedido volta a devolver o protocolo em vez de erro (E-188) (#799)
 - 2026-12-25 `123ffe1` feat(z): gerador offline do SEO dos produtos a partir do catalogo (Z-025) (#793)
 - 2026-12-25 `398fe6f` feat(z): guia de voz e guarda do rascunho de vida do brinde (Z-151) (#792)
@@ -494,9 +497,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-25 `034711f` docs(auditoria): atualiza a auditoria técnica com nota nas 20 dimensões (6,4) (#789)
 - 2026-12-25 `e07b82e` docs(z): Z-223 e Z-284 constam como entregues, com PR e SHA reais (#786)
 - 2026-12-25 `e1d9d88` chore(deps): bump the npm-minor-and-patch group with 8 updates (#784)
-- 2026-12-24 `ee75dc3` feat(produto): ficha de conteudo define titulo e descricao do SEO (Z-165) + conserta 2 guardas de UI (#776)
-- 2026-12-24 `caa950a` feat(produto): faixas de preço por volume (Z-154) (#775)
-- 2026-12-24 `ee97792` feat(produto): liga as camadas Z-146 (tamanho na mão) e Z-147 (textura) (#774)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -4007,7 +4007,7 @@
   {
    "arquivo": "tests/catalog-public-contract.node.mjs",
    "tipo": "contrato",
-   "linhas": 595,
+   "linhas": 599,
    "testa": [
     "scripts/check-catalog-public-contract.mjs"
    ],

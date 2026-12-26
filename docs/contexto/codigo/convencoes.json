@@ -53,11 +53,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(auditoria): rodada de desempenho, GEO/SEO e persuasao (Z-296, Z-297, Z-298) (#806)",
+   "fix(catalogo): contrato aceita colors heterogeneo em vez de reprovar produto valido (#811)",
+   "docs(plano-z): registra Z-216, Z-217 e Z-218 no progresso executavel (#805)",
    "fix: reenvio do mesmo pedido volta a devolver o protocolo em vez de erro (E-188) (#799)",
-   "feat(z): gerador offline do SEO dos produtos a partir do catalogo (Z-025) (#793)",
-   "feat(z): guia de voz e guarda do rascunho de vida do brinde (Z-151) (#792)",
-   "feat(z): prazo na gaveta de selecao (Z-159) e verba no quiz (Z-155) (#790)",
-   "feat(z): camada vida do brinde vira componente proprio (Z-152) (#791)"
+   "feat(z): gerador offline do SEO dos produtos a partir do catalogo (Z-025) (#793)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

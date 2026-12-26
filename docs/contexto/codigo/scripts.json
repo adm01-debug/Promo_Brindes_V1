@@ -102,7 +102,7 @@
   {
    "arquivo": "scripts/check-catalog-public-contract.mjs",
    "descricao": null,
-   "linhas": 472,
+   "linhas": 479,
    "env": [
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"

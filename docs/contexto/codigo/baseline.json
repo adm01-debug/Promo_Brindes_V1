@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3aebd9c15e965c3f3fd25da1ad9eb48670f93f47",
+  "commit": "9290b9ed458fd7b2b2037c33def0338af55c628c",
   "branch": "main",
-  "data_commit": "2026-12-26T01:16:10Z",
+  "data_commit": "2026-12-26T12:57:23Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "9290b9e",
+    "data": "2026-12-26",
+    "assunto": "docs(auditoria): rodada de desempenho, GEO/SEO e persuasao (Z-296, Z-297, Z-298) (#806)"
+   },
+   {
+    "sha": "0559526",
+    "data": "2026-12-26",
+    "assunto": "fix(catalogo): contrato aceita colors heterogeneo em vez de reprovar produto valido (#811)"
+   },
+   {
+    "sha": "08579d4",
+    "data": "2026-12-26",
+    "assunto": "docs(plano-z): registra Z-216, Z-217 e Z-218 no progresso executavel (#805)"
+   },
    {
     "sha": "3aebd9c",
     "data": "2026-12-25",
@@ -116,28 +131,13 @@
     "sha": "325d7bf",
     "data": "2026-12-24",
     "assunto": "docs(z): Z-181 fechada — os cinco eventos do kit disparam na main (#771)"
-   },
-   {
-    "sha": "2a6f0cd",
-    "data": "2026-12-24",
-    "assunto": "feat(relacionamento): permite injetar a data de referencia no lembrete de momentos (#772)"
-   },
-   {
-    "sha": "663b2b3",
-    "data": "2026-12-24",
-    "assunto": "chore: versiona o grafo do Graphify no GitHub (padrão do ecossistema) (#762)"
-   },
-   {
-    "sha": "609e837",
-    "data": "2026-12-24",
-    "assunto": "chore(deps): bump the actions-minor-and-patch group across 1 directory with 2 updates (#760)"
    }
   ],
-  "arquivos_mudados_7d": 117,
+  "arquivos_mudados_7d": 120,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 201
+    "mudancas": 203
    },
    {
     "pasta": "src/components/feed",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 54
+    "mudancas": 56
    },
    {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 201
+    "mudancas": 203
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 54
+    "mudancas": 56
    },
    {
     "arquivo": "src/styles.css",
@@ -234,15 +234,15 @@
     "mudancas": 30
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 29
-   },
-   {
     "arquivo": "src/pages/ProductPage.tsx",
     "mudancas": 29
    },
    {
     "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
+    "mudancas": 28
+   },
+   {
+    "arquivo": "package.json",
     "mudancas": 28
    },
    {
@@ -274,23 +274,23 @@
     "mudancas": 20
    },
    {
-    "arquivo": "docs/AUTOMACAO_LOCAL.md",
-    "mudancas": 19
-   },
-   {
-    "arquivo": "scripts/automation.config.json",
-    "mudancas": 19
-   },
-   {
     "arquivo": "src/pages/CommemorativeDatesPage.tsx",
     "mudancas": 19
    },
    {
-    "arquivo": "api/site-page.ts",
+    "arquivo": "docs/AUTOMACAO_LOCAL.md",
+    "mudancas": 18
+   },
+   {
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 18
    },
    {
     "arquivo": ".env.example",
+    "mudancas": 17
+   },
+   {
+    "arquivo": "api/site-page.ts",
     "mudancas": 17
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 319
+    "commits": 322
    },
    {
     "autor": "Claude",
@@ -318,9 +318,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1851,
+  "arquivos_total": 1852,
   "arquivos_codigo": 1035,
-  "linhas_codigo": 142435,
+  "linhas_codigo": 142446,
   "rotas": 64,
   "rotas_http_backend": 27,
   "vistas_por_id": 0,
@@ -335,7 +335,7 @@
   "testes": 587,
   "workflows": 22,
   "scripts": 62,
-  "docs_md": 243
+  "docs_md": 244
  },
  "por_pasta": {
   "api/_lib": {
@@ -696,7 +696,7 @@
   },
   "scripts/check-catalog-public-contract.mjs": {
    "arquivos": 1,
-   "linhas": 472
+   "linhas": 479
   },
   "scripts/check-content-orphans.mjs": {
    "arquivos": 1,
@@ -1108,7 +1108,7 @@
   },
   "tests/catalog-public-contract.node.mjs": {
    "arquivos": 1,
-   "linhas": 595
+   "linhas": 599
   },
   "tests/catalog-select.test.ts": {
    "arquivos": 1,
@@ -1425,8 +1425,8 @@
    "linhas": 487
   },
   {
-   "arquivo": "src/components/Layout.tsx",
-   "linhas": 474
+   "arquivo": "scripts/check-catalog-public-contract.mjs",
+   "linhas": 479
   }
  ],
  "qualidade": {
