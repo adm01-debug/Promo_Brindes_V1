@@ -126,6 +126,17 @@ describe('back-office comercial', () => {
     mocks.report.mockReset().mockResolvedValue({ deliveries: [], summary: {} });
   });
 
+  it('mostra o kit, a caixa e o recado que o cliente escreveu (Z-174)', async () => {
+    const base = { productId: REQUEST_ID, slug: 'garrafa', sku: 'PB-100', imageUrl: null, quantity: 100, minQuantity: 50, variantId: null, colorName: null, colorHex: null, decisionGroup: null };
+    mocks.fetchSiteQuoteDetail.mockResolvedValue({ ...detail, items: [
+      { ...base, key: 'a', name: 'Garrafa', kit: { name: 'Boas-vindas', quantity: 50, unitsPerKit: 2, boxName: 'Caixa Média', message: 'Obrigado pela parceria', customPackaging: true } },
+      { ...base, key: 'b', name: 'Caderno', kit: null },
+    ] });
+    renderAt(`?pedido=${REQUEST_ID}`);
+    expect(await screen.findByText('Kit Boas-vindas · 50 kits · 2 por kit · Caixa: Caixa Média · Embalagem personalizada a combinar · Recado para a caixa: “Obrigado pela parceria”')).toBeInTheDocument();
+    expect(screen.getAllByText(/^Kit /)).toHaveLength(1);
+  });
+
   it('falha ao mudar o estágio vira aviso e o pedido continua na tela (E-072)', async () => {
     mocks.updateSiteQuoteStatus.mockRejectedValue(new Error('site_quote_status_failed'));
     renderAt(`?pedido=${REQUEST_ID}`);

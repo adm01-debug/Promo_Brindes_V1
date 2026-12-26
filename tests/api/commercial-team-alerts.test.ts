@@ -137,6 +137,23 @@ describe('alerta comercial de orçamento (PF-01)', () => {
       expect(job?.items[0]?.name).toBe('Mochila Grande');
     });
 
+    it('Z-174: lê a personalização do kit e nunca aceita o texto do recado', () => {
+      const job = parseCommercialAlertJob({
+        ...validJob(),
+        items: [{
+          name: 'Mochila', sku: 'MO-42', quantity: 100, colorName: 'Verde',
+          kitBoxName: 'Caixa Média', kitHasMessage: true, kitCustomPackaging: true,
+          // O payload do banco não manda o texto; se um dia mandar, o parse o descarta.
+          kitMessage: 'Obrigado por 2026, equipe!',
+        }],
+      });
+      expect(job?.items[0]).toEqual({
+        name: 'Mochila', sku: 'MO-42', quantity: 100, colorName: 'Verde',
+        kitBoxName: 'Caixa Média', kitHasMessage: true, kitCustomPackaging: true,
+      });
+      expect(JSON.stringify(job)).not.toContain('Obrigado por 2026');
+    });
+
     it('classifica o tipo do lead e trata job antigo (sem requestKind) como orçamento', () => {
       const { requestKind: _ignored, ...legacyJob } = validJob();
       expect(parseCommercialAlertJob(legacyJob)?.requestKind).toBe('quote');
@@ -296,6 +313,42 @@ describe('alerta comercial de orçamento (PF-01)', () => {
         vi.stubEnv('RESEND_API_KEY', 're_synthetic_test_key');
         vi.stubEnv('SITE_EMAIL_FROM', 'Promo Brindes <atendimento@promobrindes.com.br>');
       }
+
+      it('Z-174: o corpo diz a caixa, a embalagem e que existe recado, sem o texto', async () => {
+        configureEmailChannel();
+        const kitJob = validJob({
+          items: [
+            { name: 'Mochila', sku: 'MO-42', quantity: 200, colorName: 'Verde', kitBoxName: 'Caixa Média', kitHasMessage: true, kitCustomPackaging: true },
+            { name: 'Caneca', sku: 'CA-07', quantity: 100, colorName: null, kitBoxName: 'Caixa Média', kitHasMessage: true, kitCustomPackaging: true },
+          ],
+        });
+        const fetchMock = emailFetchMock(kitJob);
+        vi.stubGlobal('fetch', fetchMock);
+
+        await expect(deliverCommercialAlertJob(kitJob, new AbortController().signal)).resolves.toBe('sent');
+
+        const emailCall = fetchMock.mock.calls.find(([url]) => String(url) === RESEND_URL) as [string, RequestInit];
+        const { text } = JSON.parse(String(emailCall[1].body)) as { text: string };
+        // Uma vez cada: caixa, embalagem e recado são do kit inteiro, não de cada componente.
+        expect(text.match(/Caixa do kit: Caixa Média/g)).toHaveLength(1);
+        expect(text.match(/Embalagem personalizada: a combinar com o cliente/g)).toHaveLength(1);
+        expect(text).toContain('Recado para a caixa: o cliente escreveu um — o texto está no orçamento no back-office.');
+        expect(text).toContain('- 200x Mochila (MO-42, Verde)');
+      });
+
+      it('Z-174: pedido sem personalização de kit não ganha linha nenhuma', async () => {
+        configureEmailChannel();
+        const fetchMock = emailFetchMock(validJob());
+        vi.stubGlobal('fetch', fetchMock);
+
+        await expect(deliverCommercialAlertJob(validJob(), new AbortController().signal)).resolves.toBe('sent');
+
+        const emailCall = fetchMock.mock.calls.find(([url]) => String(url) === RESEND_URL) as [string, RequestInit];
+        const { text } = JSON.parse(String(emailCall[1].body)) as { text: string };
+        expect(text).not.toContain('Caixa do kit');
+        expect(text).not.toContain('Embalagem personalizada');
+        expect(text).not.toContain('Recado para a caixa');
+      });
 
       it('entrega na caixa do time comercial quando o webhook não existe', async () => {
         configureEmailChannel();
