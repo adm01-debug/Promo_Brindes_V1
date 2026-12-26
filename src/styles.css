@@ -1522,8 +1522,10 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
   .contact-prompt__inner { min-height: 390px; align-items: flex-start; flex-direction:column; justify-content: center; }
   .catalog-hero { padding-block: 58px; }
   .catalog-search { height: auto; min-height: 58px; flex-wrap: wrap; padding: 0 0 0 15px; }
-  .catalog-search input { min-height: 56px; }
+  .catalog-search input { min-height: 56px; padding-inline: 0; text-overflow: ellipsis; }
   .catalog-search__submit { width: 100%; min-height: 48px; border-radius: 0 0 12px 12px; }
+  /* A regra geral deixa o botão em pílula: ele precisa de folga dentro da caixa. */
+  form.catalog-search > button.catalog-search__submit { margin: 0 15px 10px 0; }
   .catalog-toolbar { align-items: flex-start; flex-direction:column; }
   /* E-161: a dica da ordenação desce para a linha de baixo em vez de empurrar a página para o lado. */
   .sort-control { width: 100%; flex-wrap: wrap; justify-content:space-between; }
