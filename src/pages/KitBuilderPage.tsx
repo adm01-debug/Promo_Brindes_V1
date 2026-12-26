@@ -40,6 +40,11 @@ function escolhidosParaTroca(next: { slots: { id: string }[] }, escolhidos: stri
   return escolhidos.filter((slotId) => !kept.includes(slotId));
 }
 
+// As categorias sugeridas são termos sem acento (também vão ao servidor); na tela saem em português.
+const CATEGORY_LABELS: Record<string, string> = { acessorios: 'acessórios', eletronicos: 'eletrônicos' };
+
+const contar = (total: number, um: string, varios: string) => `${total.toLocaleString('pt-BR')} ${total === 1 ? um : varios}`;
+
 export default function KitBuilderPage() {
   const cart = useQuoteCart();
   const navigate = useNavigate();
@@ -567,7 +572,7 @@ export default function KitBuilderPage() {
         <section className="kit-builder__catalog" aria-labelledby="kit-catalog-title">
           <div className="section-heading"><span className="section-kicker">{filledSlots.length === template.slots.length ? <Check aria-hidden="true" size={13} /> : null} 02 · Produtos reais <small className="kit-step-state">{filledSlots.length} de {template.slots.length} espaços preenchidos</small></span><h2 id="kit-catalog-title">Escolha para “{template.slots.find((slot) => slot.id === activeSlotId)?.label}”.</h2></div>
           {suggestedCategories.length > 0 && (
-            <p className="kit-builder__suggestion">Para este espaço, este modelo costuma pedir {suggestedCategories.join(', ')}. A busca mostra o catálogo inteiro — o espaço aceita qualquer referência.</p>
+            <p className="kit-builder__suggestion">Para este espaço, este modelo costuma pedir {suggestedCategories.map((category) => CATEGORY_LABELS[category] ?? category).join(', ')}. A busca mostra o catálogo inteiro — o espaço aceita qualquer referência.</p>
           )}
           <form className="kit-builder-search" role="search" onSubmit={submitSearch}><Search aria-hidden="true" /><input aria-label="Buscar produtos para o kit" value={searchInput} onChange={(event) => setSearchInput(event.target.value)} placeholder="Busque caderno, garrafa, tech…" maxLength={80} /><button type="submit">Buscar</button></form>
           {catalog.loading && <div className="kit-builder-state" role="status">Buscando referências…</div>}
@@ -605,7 +610,7 @@ export default function KitBuilderPage() {
               <button type="button" className="text-button" onClick={() => { markKitDraftNoticeSeen(); setDraftRestoredAt(undefined); }}>Descartar aviso</button>
             </p>
           )}
-          <div><Sparkles aria-hidden="true" /><span><strong>{complete ? 'Composição pronta para revisar' : `${missingSlots.length} espaços obrigatórios para completar`}</strong><small>{components.length} componentes · mínimo calculado: {minimum.toLocaleString('pt-BR')} kits</small></span></div>
+          <div><Sparkles aria-hidden="true" /><span><strong>{complete ? 'Composição pronta para revisar' : `${contar(missingSlots.length, 'espaço obrigatório', 'espaços obrigatórios')} para completar`}</strong><small>{contar(components.length, 'componente', 'componentes')} · mínimo calculado: {contar(minimum, 'kit', 'kits')}</small></span></div>
           <dl><div><dt>Kits</dt><dd>{kitQuantity.toLocaleString('pt-BR')}</dd></div><div><dt>Unidades totais</dt><dd>{kitTotalUnits(kitQuantity, components).toLocaleString('pt-BR')}</dd></div></dl>
           {kitQuantity < minimum && <p>Aumente para pelo menos {minimum.toLocaleString('pt-BR')} kits para respeitar todos os mínimos.</p>}
           {components.length > 0 && (
@@ -620,7 +625,7 @@ export default function KitBuilderPage() {
               {chosenBox.fit === 'nao-cabe' && !box.smallest && <p role="status"><strong>Nenhuma caixa padrão comporta esta composição.</strong> Nosso time monta a embalagem sob medida — ou divida em dois kits menores, com uma caixa para cada.</p>}
               {chosenBox.fit === 'sem-medida' && <p role="status"><strong>Ainda não dá para dizer se cabe.</strong> Nenhum componente tem medida publicada no catálogo; nosso time monta a embalagem com você.</p>}
               {box.fit !== 'sem-medida' && box.unmeasured.length > 0 && <p>Sem medida no catálogo (fora do volume): {box.unmeasured.join(', ')}.</p>}
-              <p>O mínimo de cada componente dobra a conta: por isso os kits começam em {minimum.toLocaleString('pt-BR')}.</p>
+              <p>Os kits começam em {minimum.toLocaleString('pt-BR')} para respeitar o mínimo de cada componente.</p>
             </div>
           )}
           {error && <p className="kit-builder-summary__error" role="alert">{error}</p>}

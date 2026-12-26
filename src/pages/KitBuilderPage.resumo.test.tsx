@@ -69,4 +69,27 @@ describe('resumo do montador de kit', () => {
     expect(resumo()).toContain('Fica apertado na caixa ampla.');
     expect(resumo()).not.toContain('Nossa caixa ampla acomoda com folga');
   });
+
+  it('usa o singular quando há um só componente, espaço ou kit', () => {
+    montar(product('p1', 'Copo', 5), product('p2', 'Garrafa', 5));
+    fireEvent.click(screen.getByRole('button', { name: /Dupla essencial/ }));
+    escolher('Copo');
+    expect(resumo()).toContain('1 espaço obrigatório para completar');
+    expect(resumo()).toContain('1 componente · mínimo calculado: 1 kit');
+    expect(resumo()).not.toMatch(/1 (kits|componentes|espaços)/);
+  });
+
+  it('explica o mínimo sem falar em dobrar a conta', () => {
+    montar(product('p1', 'Copo', 5, 50), product('p2', 'Garrafa', 5, 40));
+    escolher('Copo');
+    escolher('Garrafa');
+    expect(resumo()).toContain('Os kits começam em 50 para respeitar o mínimo de cada componente.');
+    expect(resumo()).not.toContain('dobra a conta');
+  });
+
+  it('a sugestão de categoria sai com acento', () => {
+    montar(product('p1', 'Copo', 5));
+    fireEvent.click(document.querySelectorAll<HTMLButtonElement>('.kit-slots > article > button')[2]!);
+    expect(screen.getByText(/este modelo costuma pedir doces, acessórios\./)).toBeInTheDocument();
+  });
 });
