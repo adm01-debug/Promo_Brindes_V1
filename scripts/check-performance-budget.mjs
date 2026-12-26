@@ -321,8 +321,12 @@ const BUDGET_LIMITS = {
   // o build mediu 1616,5-1617,4 KiB raw em producao, ate 1,4 acima do teto
   // anterior. Os tetos novos mantem ~4,6 KiB de folga no raw e os mesmos 5 KiB
   // entre producao e pior caso.
-  javascriptRaw: 1625,
-  javascriptRawWorstCase: 1640,
+  // Recalibrado em 26/12/2026 de 1625/1640 para 1628/1643 KiB de JS raw pelo lote
+  // da PR #824 (paleta do logo, filtro de cor nos dois formatos e midia da ficha
+  // pelo proxy). Medido aqui em producao: 1625,0 raw e 480,9 Brotli, sem folga
+  // nenhuma no teto anterior. Brotli e entrada nao mudam.
+  javascriptRaw: 1628,
+  javascriptRawWorstCase: 1643,
   // Recalibrado em 25/12/2026 sobre a Z-152 (25/12): a main ja tinha subido o
   // JS para 1625/1640 e 483/487 com a revelacao em pontos; o Brotli desta branch
   // media 479,9 local contra um teto de 480 que a CI reprovou por 0,1 KiB de
