@@ -1,6 +1,8 @@
 // Portado de Promo_Gifts_V4/src/lib/pg4/pricing/priceBands.ts @ 4d1c7c6 em 2026-12-24; alterações: leitura da faixa de preço por volume direto de v_site_price_bands, com estimativa por quantidade e aviso de faixa.
 // Z-154: faixas de preço "a partir de" por volume (100 / 300 / 500 un.), lidas
 // da view `v_site_price_bands` do BD Gold (ZD-03 respondida em 02/12/2026).
+// A view tem UMA linha por SKU e uma coluna por volume (`a_partir_de_100`,
+// `a_partir_de_300`, `a_partir_de_500`, `moeda`, `valid_until`).
 // A view devolve valor JÁ arredondado para a dezena — é faixa, não preço: o
 // número exato depende de técnica, prazo e frete e só o orçamento fecha.
 // Sem view publicada (ou SKU fora dela), a camada devolve `[]` e a página não
@@ -19,9 +21,10 @@ export interface PriceBand {
 }
 
 type LinhaView = {
-  quantity?: number | string | null;
-  currency?: string | null;
-  from_unit_price?: number | string | null;
+  a_partir_de_100?: number | string | null;
+  a_partir_de_300?: number | string | null;
+  a_partir_de_500?: number | string | null;
+  moeda?: string | null;
   valid_until?: string | null;
 };
 
@@ -34,17 +37,14 @@ function numero(valor: number | string | null | undefined): number | null {
   return Number.isFinite(convertido) && convertido > 0 ? convertido : null;
 }
 
-/** Converte a linha da view no formato da tela; linha incompleta fica de fora. */
-export function parsePriceBand(linha: LinhaView): PriceBand | null {
-  const quantidade = numero(linha.quantity);
-  const aPartirDe = numero(linha.from_unit_price);
-  if (quantidade === null || aPartirDe === null) return null;
-  return {
-    quantidade,
-    moeda: linha.currency?.trim() || MOEDA_PADRAO,
-    aPartirDe,
-    validoAte: linha.valid_until?.slice(0, 10) ?? null,
-  };
+/** Z-154: abre a linha da view nas faixas da tela; volume sem valor fica de fora. */
+export function parsePriceBandRow(linha: LinhaView): PriceBand[] {
+  const moeda = linha.moeda?.trim() || MOEDA_PADRAO;
+  const validoAte = linha.valid_until?.slice(0, 10) ?? null;
+  return PRICE_BAND_QUANTITIES.flatMap((quantidade) => {
+    const aPartirDe = numero(linha[`a_partir_de_${quantidade}` as const]);
+    return aPartirDe === null ? [] : [{ quantidade, moeda, aPartirDe, validoAte }];
+  });
 }
 
 /** Ordena por quantidade e descarta repetição da mesma faixa. */
@@ -94,16 +94,15 @@ export async function fetchPriceBands(sku: string, options: FetchOptions = {}): 
   const chave = sku?.trim();
   if (!chave) return [];
   const params = new URLSearchParams({
-    select: 'quantity,currency,from_unit_price,valid_until',
+    select: 'a_partir_de_100,a_partir_de_300,a_partir_de_500,moeda,valid_until',
     sku: `eq.${chave}`,
-    order: 'quantity.asc',
+    limit: '1',
   });
   const buscar = options.fetcher ?? rest;
   try {
     const { data } = await buscar<LinhaView[]>('v_site_price_bands', params, options.signal);
-    if (!Array.isArray(data)) return [];
-    const faixas = data.map(parsePriceBand).filter((faixa): faixa is PriceBand => faixa !== null);
-    return sortPriceBands(faixas);
+    const linha = Array.isArray(data) ? data[0] : undefined;
+    return linha ? parsePriceBandRow(linha) : [];
   } catch {
     return [];
   }
