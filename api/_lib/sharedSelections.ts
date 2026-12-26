@@ -20,6 +20,10 @@ export type SharedSelectionReference = {
   kn?: string;
   kq?: number;
   ku?: number;
+  /** Z-174: o recado que vai dentro da caixa. Só anda junto da composição —
+   * `km` solto não é kit. O link curto `?s=` já o preservava porque é decodado
+   * no navegador; o link persistente o descartava em silêncio. */
+  km?: string;
 };
 
 // Z-243: marca que a revista leva no link; as mesmas quatro chaves aceitas em
@@ -103,12 +107,14 @@ export function normalizeSharedSelectionReferences(value: unknown): SharedSelect
     const wrongType = typeof record.id !== 'string' || typeof record.q !== 'number'
       || (record.v != null && typeof record.v !== 'string') || (record.c != null && typeof record.c !== 'string')
       || (record.k != null && typeof record.k !== 'string') || (record.kn != null && typeof record.kn !== 'string')
-      || (record.kq !== undefined && typeof record.kq !== 'number') || (record.ku !== undefined && typeof record.ku !== 'number');
+      || (record.kq !== undefined && typeof record.kq !== 'number') || (record.ku !== undefined && typeof record.ku !== 'number')
+      || (record.km != null && typeof record.km !== 'string');
     if (wrongType) throw new SiteDatabaseError('Uma referência da seleção é inválida.', 'invalid_shared_selection', 422);
     const id = String(record.id || '');
     const quantity = Number(record.q);
     const variant = record.v == null ? undefined : String(record.v);
     const hasKit = ['k', 'kn', 'kq', 'ku'].some((field) => record[field] !== undefined);
+    const kitMessage = record.km == null ? undefined : String(record.km).trim().normalize('NFC');
     const kitGroupId = record.k == null ? undefined : String(record.k);
     const colorName = record.c == null ? undefined : String(record.c).trim().normalize('NFC');
     const kitName = record.kn == null ? undefined : String(record.kn).trim().normalize('NFC');
@@ -126,7 +132,12 @@ export function normalizeSharedSelectionReferences(value: unknown): SharedSelect
       || quantity !== kitQuantity * unitsPerKit)) {
       throw new SiteDatabaseError('A composição de kit da seleção é inválida.', 'invalid_shared_selection', 422);
     }
-    const normalized: SharedSelectionReference = { id: id.toLowerCase(), q: quantity, ...(variant ? { v: variant } : colorName ? { c: colorName } : {}), ...(record.d === 'alternative' ? { d: 'alternative' as const } : {}), ...(hasKit ? { k: kitGroupId!.toLowerCase(), kn: kitName!, kq: kitQuantity, ku: unitsPerKit } : {}) };
+    // Z-174: mesmo teto de 140 da função de orçamento; recado sem composição
+    // não é kit, e o banco recusaria depois (normalize_selection_references).
+    if (kitMessage !== undefined && (!hasKit || !kitMessage || kitMessage.length > 140 || hasUnsafeDisplayControls(kitMessage))) {
+      throw new SiteDatabaseError('A composição de kit da seleção é inválida.', 'invalid_shared_selection', 422);
+    }
+    const normalized: SharedSelectionReference = { id: id.toLowerCase(), q: quantity, ...(variant ? { v: variant } : colorName ? { c: colorName } : {}), ...(record.d === 'alternative' ? { d: 'alternative' as const } : {}), ...(hasKit ? { k: kitGroupId!.toLowerCase(), kn: kitName!, kq: kitQuantity, ku: unitsPerKit } : {}), ...(hasKit && kitMessage ? { km: kitMessage } : {}) };
     const key = `${normalized.id}:${normalized.v || normalized.c || ''}`;
     if (unique.has(key)) throw new SiteDatabaseError('A seleção contém referências repetidas.', 'invalid_shared_selection', 422);
     unique.set(key, normalized);
