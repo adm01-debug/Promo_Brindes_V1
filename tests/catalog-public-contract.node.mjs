@@ -95,6 +95,19 @@ test('recusa identificador, arrays e swatches incompatíveis', () => {
   assert.throws(() => validateCatalogPublicContract([validRow({ color_swatches: [{ color_name: 'Azul', image_url: false }] })]), /image_url/);
 });
 
+test('aceita colors como texto ou como objeto { nome, swatch_url } e recusa qualquer outra forma', () => {
+  const swatch_url = 'https://example.com/cores/PRETO.jpg';
+  for (const colors of [['PRETO'], [{ nome: 'PRETO', swatch_url }], [{ nome: 'PRETO', swatch_url: null }], [{ nome: 'PRETO' }]]) {
+    assert.equal(validateCatalogPublicContract([validRow({ colors })]).inspectedRows, 1);
+  }
+  for (const item of [7, null, ['PRETO'], {}, { nome: 7 }, { nome: ' ' }, { nome: 'PRETO', swatch_url: 7 }, { nome: 'PRETO', codigo: 'interno' }]) {
+    assert.throws(() => validateCatalogPublicContract([validRow({ colors: [item] })]), /colors do produto 1/);
+  }
+  assert.throws(() => validateCatalogPublicContract([validRow({ colors: [{ nome: 'PRETO', supplier_id: 'interno' }] })]), /chaves aninhadas proibidas|colors do produto 1/);
+  // O formato objeto vale só para colors: images e materials continuam listas de texto.
+  assert.throws(() => validateCatalogPublicContract([validRow({ materials: [{ nome: 'Bambu' }] })]), /materials.*não é string/);
+});
+
 test('torna anomalias de nomes de swatches observáveis sem confundi-las com vazamento', () => {
   assert.deepEqual(
     validateCatalogPublicContract([validRow({ color_swatches: [
