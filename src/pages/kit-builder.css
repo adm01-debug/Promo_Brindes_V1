@@ -73,7 +73,7 @@
 .kit-product-grid > button:disabled { cursor: not-allowed; opacity: .4; }
 .kit-product-grid img { width: 100%; aspect-ratio: 1; object-fit: contain; margin-bottom: 13px; border-radius: 10px; background: #f1efe8; }
 .kit-product-grid span { color: var(--muted); font-size: 0.625rem; font-weight: 850; letter-spacing: .06em; text-transform: uppercase; }
-.kit-product-grid strong { margin: 5px 0; overflow: hidden; font-size: .84rem; line-height: 1.25; text-overflow: ellipsis; white-space: nowrap; }
+.kit-product-grid strong { display: -webkit-box; margin: 5px 0; overflow: hidden; font-size: .84rem; line-height: 1.25; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .kit-product-grid small { color: var(--muted); font-size: 0.625rem; }
 .kit-product-grid em { display: flex; align-items:center; gap: 4px; margin-top: 15px; padding-top: 11px; border-top: 1px solid #d8d3c7; font-size: 0.625rem; font-style: normal; font-weight: 850; }
 .kit-product-grid em svg { width: 15px; }
