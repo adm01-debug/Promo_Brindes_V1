@@ -14,17 +14,23 @@
  * Os exemplos acima aparecem descritos em palavras, nunca colados: a guarda
  * varre a si mesma, então um exemplo quebrado aqui dentro seria acusado.
  *
- * Varre o código (src/, api/, shared/, scripts/, tests/, e2e/, site-supabase/,
- * public/, index.html). `docs/` fica de fora de propósito: lá há despejo de
- * auditoria antiga, histórico que não se reescreve.
+ * Varre o código (src/, api/, shared/, content/, scripts/, tests/, e2e/,
+ * site-supabase/, public/, index.html). `docs/` fica de fora de propósito: lá há
+ * despejo de auditoria antiga, histórico que não se reescreve.
+ *
+ * Nos textos que o visitante lê (literais e JSX de src/, api/ e shared/, mais
+ * content/produtos e content/tendencias) a guarda acusa também três estragos que
+ * não são mojibake: acento trocado por "?", entidade de acento fora do JSX (sai
+ * crua na tela) e palavra escrita sem acento. Comentário não conta.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import ts from 'typescript';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-const ROOTS = ['src', 'api', 'shared', 'scripts', 'tests', 'e2e', 'site-supabase', 'public'];
+const ROOTS = ['src', 'api', 'shared', 'content', 'scripts', 'tests', 'e2e', 'site-supabase', 'public'];
 const FILES = ['index.html'];
 const EXTENSIONS = new Set(['.ts', '.tsx', '.js', '.mjs', '.cjs', '.css', '.html', '.json', '.sql', '.yml', '.yaml', '.svg']);
 
@@ -77,6 +83,101 @@ export function findMojibake(texto) {
   return achados;
 }
 
+/** Palavras que em prosa em português só existem com acento. */
+const SEM_ACENTO = new Map(Object.entries({
+  nao: 'não', voce: 'você', voces: 'vocês', entao: 'então', alguem: 'alguém', ja: 'já',
+  peca: 'peça', pecas: 'peças', catalogo: 'catálogo', ultimos: 'últimos', mes: 'mês',
+  mao: 'mão', agua: 'água', cartao: 'cartão', previa: 'prévia', minimo: 'mínimo',
+  selecao: 'seleção', autorizacao: 'autorização', solicitacao: 'solicitação',
+  personalizacao: 'personalização', tecnicas: 'técnicas',
+}));
+
+/** Só em content/: no código estas também aparecem como termo de busca ou chave. */
+const SEM_ACENTO_NO_CONTEUDO = new Map(Object.entries({
+  escritorio: 'escritório', cafe: 'café', cha: 'chá', ate: 'até', so: 'só', ha: 'há', varias: 'várias',
+  espaco: 'espaço', sessao: 'sessão', area: 'área', inducao: 'indução', impressao: 'impressão',
+  plastico: 'plástico', rigido: 'rígido', metalico: 'metálico', metalica: 'metálica',
+}));
+
+/** Onde a palavra sem acento é dado de comparação ou tela interna, não texto do site. */
+const SEM_ACENTO_FORA = ['src/lib/search.ts', 'src/lib/searchRelevance.ts', 'shared/persuasionLimits.ts', 'src/pages/admin/'];
+
+/**
+ * Defeitos já conhecidos em arquivos presos a PR aberta (803, 804, 798/801).
+ * Cada linha sai daqui quando o texto for corrigido; sobra não reprova.
+ */
+export const PENDENTES = [
+  ['src/components/CatalogFeedback.tsx', 'Nao achou?'],
+  ['src/components/QuoteDrawer.tsx', 'Selecao de brindes'],
+  ['src/pages/SharedSelectionPage.tsx', 'Selecao de brindes'],
+  ['src/lib/handoffLink.ts', 'Selecao de brindes'],
+  ['src/pages/ProductPage.tsx', 'Ajustamos para o minimo'],
+  ['api/shared-selections.ts', 'O QR do presente nao esta'],
+  ['api/shared-selections.ts', 'as pecas do kit'],
+];
+
+// "a??o", "cart?o", "D? um"; `?q=` é URL, não acento perdido.
+const INTERROGACAO = /\p{L}\?{1,3}(?![\p{L}\p{N}_-]*=)\p{L}|\p{L}\? [\p{Ll}?]/gu;
+const ENTIDADE_DE_ACENTO = /&[A-Za-z](?:acute|grave|circ|tilde|cedil|uml);/g;
+// Vizinho de "/", "-", "_", ".", "=" etc. indica rota, chave ou arquivo, não palavra.
+const PALAVRA = /(?<![\p{L}\p{N}_\-./=?&#@:])\p{L}+(?![\p{L}\p{N}_\-=/]|\.\p{L})/gu;
+
+function textosDoCodigo(codigo, arquivo) {
+  const fonte = ts.createSourceFile(arquivo, codigo, ts.ScriptTarget.Latest, true, arquivo.endsWith('x') ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
+  const textos = [];
+  const visitar = (no) => {
+    const jsx = ts.isJsxText(no);
+    const literal = ts.isStringLiteralLike(no) || ts.isTemplateHead(no) || ts.isTemplateMiddle(no) || ts.isTemplateTail(no);
+    const importacao = no.parent && (ts.isImportDeclaration(no.parent) || ts.isExportDeclaration(no.parent));
+    if ((jsx || literal) && !importacao) {
+      textos.push({
+        texto: no.text,
+        prosa: jsx || /\S\s|\s\S/.test(no.text),
+        // Só o JSX (texto e atributo) decodifica entidade.
+        decodificado: jsx || ts.isJsxAttribute(no.parent),
+        line: fonte.getLineAndCharacterOfPosition(no.getStart(fonte)).line + 1,
+      });
+    }
+    ts.forEachChild(no, visitar);
+  };
+  visitar(fonte);
+  return textos;
+}
+
+function textosDoJson(codigo) {
+  return codigo.split('\n').flatMap((linha, indice) => {
+    const valor = /(?::\s*|^\s*)"((?:[^"\\]|\\.)*)"\s*,?\s*$/.exec(linha)?.[1];
+    return valor === undefined ? [] : [{ texto: valor, prosa: /\s/.test(valor), decodificado: false, line: indice + 1 }];
+  });
+}
+
+/** Achados em texto de tela; `arquivo` é o caminho relativo à raiz do repositório. */
+export function findBrokenText(codigo, arquivo) {
+  const rel = arquivo.split(path.sep).join('/');
+  let textos;
+  if (/^(src|api|shared)\/.*\.tsx?$/.test(rel) && !/\.(test|spec)\.|^src\/test\//.test(rel)) textos = textosDoCodigo(codigo, rel);
+  else if (/^content\/(produtos|tendencias)\/.*\.json$/.test(rel)) textos = textosDoJson(codigo);
+  else return [];
+
+  const conferirPalavras = !SEM_ACENTO_FORA.some((fora) => rel.startsWith(fora));
+  const achados = [];
+  for (const { texto, prosa, decodificado, line } of textos) {
+    if (PENDENTES.some(([file, trecho]) => file === rel && texto.includes(trecho))) continue;
+    for (const [sequence] of texto.matchAll(INTERROGACAO)) achados.push({ line, sequence, suggestion: 'a letra acentuada no lugar do "?"' });
+    if (!decodificado) {
+      for (const [sequence] of texto.matchAll(ENTIDADE_DE_ACENTO)) achados.push({ line, sequence, suggestion: 'a própria letra acentuada' });
+    }
+    if (prosa && conferirPalavras) {
+      for (const [sequence] of texto.matchAll(PALAVRA)) {
+        const palavra = sequence.toLowerCase();
+        const certo = SEM_ACENTO.get(palavra) ?? (rel.startsWith('content/') ? SEM_ACENTO_NO_CONTEUDO.get(palavra) : undefined);
+        if (certo) achados.push({ line, sequence, suggestion: certo });
+      }
+    }
+  }
+  return achados;
+}
+
 function listarArquivos(diretorio) {
   const encontrados = [];
   for (const entrada of fs.readdirSync(diretorio, { withFileTypes: true })) {
@@ -103,7 +204,8 @@ export function scanTree(raizes, arquivosSoltos = [], listFiles = listarArquivos
   if (alvos.length === 0) throw new Error(`Nenhum arquivo de código encontrado em ${[...raizes, ...arquivosSoltos].join(', ')}`);
   const achados = [];
   for (const arquivo of alvos) {
-    for (const achado of findMojibake(readFile(arquivo))) achados.push({ file: arquivo, ...achado });
+    const codigo = readFile(arquivo);
+    for (const achado of [...findMojibake(codigo), ...findBrokenText(codigo, path.relative(ROOT, arquivo))]) achados.push({ file: arquivo, ...achado });
   }
   return achados;
 }
@@ -117,7 +219,7 @@ function main() {
     process.exit(1);
   }
   if (achados.length > 0) {
-    console.error('Texto quebrado (UTF-8 gravado como Latin-1/Windows-1252):');
+    console.error('Texto quebrado (UTF-8 gravado como Latin-1/Windows-1252) ou sem acento na tela:');
     for (const { file, line, sequence, suggestion } of achados) {
       console.error(`  - ${path.relative(ROOT, file)}:${line}  "${sequence}" deveria ser "${suggestion}"`);
     }
