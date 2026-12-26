@@ -47,8 +47,8 @@ describe('contrato de crons da Vercel (FE 089)', () => {
   // cadencias curtas vivem em workflows do GitHub Actions. A garantia que importa
   // continua a mesma: a rota existe, aceita cron e valida o CRON_SECRET.
   it.each([
-    ['/api/notifications', '*/15 * * * *', 'cron-notifications.yml'],
-    ['/api/commercial-alerts', '*/5 * * * *', 'cron-commercial-alerts.yml'],
+    ['/api/notifications', '4-59/15 * * * *', 'cron-notifications.yml'],
+    ['/api/commercial-alerts', '2-59/5 * * * *', 'cron-commercial-alerts.yml'],
     ['/api/cron-watchdog', '*/30 * * * *', 'cron-cron-watchdog.yml'],
   ])('%s mantem a cadencia curta no workflow %s', (path, schedule, workflow) => {
     expect(readFileSync(join(repoRoot, '.github', 'workflows', workflow), 'utf8')).toContain(`- cron: '${schedule}'`);
