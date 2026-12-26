@@ -36,9 +36,9 @@ export function handoffMessage({ url, siteUrl, items, briefingLine, approvalUrl 
   const restantes = items.length - linhas.length;
   const contexto = briefingLine ? [briefingLine] : [];
   const corpo = [HANDOFF_TITLE, url, ...contexto, '', ...linhas];
-  // Z-218: quem recebe decide pelo link de aprovacao, com o mesmo briefing.
-  if (approvalUrl) corpo.push('', `Aprovar: ${approvalUrl}`);
   if (restantes > 0) corpo.push(`- e mais ${restantes} ${restantes === 1 ? 'item' : 'itens'} no link acima`);
+  // Z-218: o convite fecha a mensagem, depois da lista inteira.
+  if (approvalUrl) corpo.push('', `Aprovar: ${approvalUrl}`);
   return corpo.join('\n');
 }
 

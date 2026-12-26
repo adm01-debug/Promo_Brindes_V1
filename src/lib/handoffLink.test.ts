@@ -75,6 +75,13 @@ describe('mensagem com briefing e aprovacao (Z-218)', () => {
     expect(linhas[linhas.length - 1]).toBe('Aprovar: https://site/aprovar/abc?c=xyz');
   });
 
+  it('o convite fecha a mensagem mesmo quando a lista passa do limite', () => {
+    const muitos = Array.from({ length: 23 }, (_, index) => ({ ...garrafa, key: String(index), quantity: 10 }));
+    const linhas = handoffMessage({ url: 'https://site/s?s=abc', siteUrl: 'https://site', items: muitos, approvalUrl: 'https://site/aprovar/abc' }).split('\n');
+    expect(linhas.at(-1)).toBe('Aprovar: https://site/aprovar/abc');
+    expect(linhas.at(-3)).toMatch(/e mais 3 itens/);
+  });
+
   it('sem briefing e sem aprovacao a mensagem nao muda', () => {
     const message = handoffMessage({ url: 'https://site/s?s=abc', siteUrl: 'https://site', items: itens });
     expect(message).not.toContain('Aprovar:');

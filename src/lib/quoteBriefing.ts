@@ -1,5 +1,4 @@
 import type { QuoteBriefingDetails, QuoteBriefingForm } from '../types';
-import type { CampaignTokenBriefing } from '../../shared/campaignToken';
 
 const budgetRanges = new Set<NonNullable<QuoteBriefingDetails['budgetRange']>>([
   'ate-25', '26-50', '51-100', '101-200', 'acima-200', 'a-definir',
@@ -216,39 +215,6 @@ export function quoteBriefingChannelNotice(value: unknown): string {
   const label = quoteBriefingLabels.responseChannel[normalized.responseChannel];
   if (normalized.responseChannel === 'sem-preferencia') return 'Sem preferência de canal: a equipe responde pelo contato que você informou.';
   return `A equipe combina os detalhes por ${label} e registra essa preferência no seu orçamento.`;
-}
-
-/**
- * Z-218: o briefing do pedido cabe no link compartilhado (`CampaignTokenBriefing`).
- * Assim quem abre o link de aprovacao ve a mesma verba, prazo e canal que a
- * solicitacao de orcamento carrega, sem criar uma segunda tela de briefing.
- */
-export function briefingToToken(briefing?: QuoteBriefingDetails | QuoteBriefingForm): CampaignTokenBriefing | undefined {
-  const normalized = normalizeQuoteBriefing(briefing);
-  if (!normalized) return undefined;
-  return {
-    ...(normalized.actionName ? { a: normalized.actionName } : {}),
-    ...(normalized.budgetRange ? { br: normalized.budgetRange } : {}),
-    ...(normalized.budgetScope ? { bs: normalized.budgetScope } : {}),
-    ...(normalized.eventDate ? { d: normalized.eventDate } : {}),
-    ...(normalized.deadlineFlexibility ? { df: normalized.deadlineFlexibility } : {}),
-    ...(normalized.responseChannel ? { rc: normalized.responseChannel } : {}),
-    ...(normalized.brandAssetStatus ? { ba: normalized.brandAssetStatus } : {}),
-  };
-}
-
-export function briefingFromToken(value: unknown): QuoteBriefingDetails | undefined {
-  return normalizeQuoteBriefing(value && typeof value === 'object'
-    ? {
-      actionName: (value as CampaignTokenBriefing).a,
-      budgetRange: (value as CampaignTokenBriefing).br,
-      budgetScope: (value as CampaignTokenBriefing).bs,
-      eventDate: (value as CampaignTokenBriefing).d,
-      deadlineFlexibility: (value as CampaignTokenBriefing).df,
-      responseChannel: (value as CampaignTokenBriefing).rc,
-      brandAssetStatus: (value as CampaignTokenBriefing).ba,
-    }
-    : undefined);
 }
 
 /**

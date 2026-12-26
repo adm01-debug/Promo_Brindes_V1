@@ -9,7 +9,7 @@ import { ClearSelectionConfirm } from './ClearSelectionConfirm';
 import { DownloadPackLink } from './product/DownloadPackLink';
 import { minimumQuantityNotice } from '../lib/quantityAdjustment';
 import { campaignBriefLabels } from '../lib/campaignBrief';
-import { briefingToToken, normalizeQuoteBriefing, quoteBriefingLine } from '../lib/quoteBriefing';
+import { normalizeQuoteBriefing, quoteBriefingLine } from '../lib/quoteBriefing';
 import { approvalUrl } from '../lib/approval';
 import { loadQuoteDraft } from '../lib/quoteDraft';
 import { replaceBrokenProductImage } from '../lib/images';
@@ -269,10 +269,8 @@ export function QuoteDrawer() {
   /** Z-098: capa assinada (`?c=`) com nome, briefing, prazo e motivos por SKU. */
   async function requestCoverToken(selectionUrl: string): Promise<string | null> {
     const skus = cart.items.slice(0, 3).map((item) => item.sku).filter(Boolean);
-    // Z-218: o briefing mora no rascunho do pedido (`quoteDraft`), nao no carrinho.
-    const briefing = briefingToToken(loadQuoteDraft().briefing);
-    // Z-218: a capa assinada tambem aponta para a aprovacao desta selecao, com
-    // o briefing dentro: quem recebe o link decide com verba, prazo e itens.
+    // Z-218: a capa assinada tambem aponta para a aprovacao desta selecao. A verba e o
+    // prazo nao entram: o link e publico e a tela que avisa o que ele mostra nao os cita.
     const approvalSlug = persistentTokenFromUrl(selectionUrl);
     try {
       const response = await fetch('/api/campaign-token', {
@@ -285,9 +283,6 @@ export function QuoteDrawer() {
           k: skus,
           e: cart.items.slice(0, skus.length).map((item) => item.motivo || ''),
           d: cart.campaign?.occasion?.date,
-          // Z-218: quem abre o link de aprovacao ve a verba, o prazo e o canal
-          // que a solicitacao de orcamento tambem leva.
-          ...(briefing ? { b: briefing } : {}),
           ...(approvalSlug ? { p: approvalSlug } : {}),
           t: Math.floor(Date.now() / 1000),
         }),

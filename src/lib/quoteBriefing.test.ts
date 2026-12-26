@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { EMPTY_QUOTE_BRIEFING, addBusinessDays, briefingFromToken, briefingToToken, getQuoteBriefingValidationError, normalizeQuoteBriefing, quoteBriefingForm, quoteBriefingSummary, quoteBriefingChannelNotice, shortDeadlineNotice } from './quoteBriefing';
+import { EMPTY_QUOTE_BRIEFING, addBusinessDays, getQuoteBriefingValidationError, normalizeQuoteBriefing, quoteBriefingForm, quoteBriefingLine, quoteBriefingSummary, quoteBriefingChannelNotice, shortDeadlineNotice } from './quoteBriefing';
 
 describe('contexto opcional do briefing', () => {
   it('preserva apenas escolhas reconhecidas e texto limitado', () => {
@@ -99,36 +99,16 @@ describe('explicacao do canal preferido (CA 081)', () => {
   });
 });
 
-// Z-218: o briefing do pedido viaja no link assinado da capa de aprovacao.
-describe('briefing no link de aprovacao (Z-218)', () => {
-  const briefing = {
-    actionName: 'Onboarding 2026',
-    budgetRange: '26-50' as const,
-    budgetScope: 'por-pessoa' as const,
-    eventDate: '2026-03-10',
-    deadlineFlexibility: 'data-fixa' as const,
-    responseChannel: 'whatsapp' as const,
-    brandAssetStatus: 'logo-pronto' as const,
-  };
-
-  it('leva e traz o briefing sem perder campo', () => {
-    const token = briefingToToken(briefing);
-    expect(token).toEqual({
-      a: 'Onboarding 2026', br: '26-50', bs: 'por-pessoa', d: '2026-03-10',
-      df: 'data-fixa', rc: 'whatsapp', ba: 'logo-pronto',
-    });
-    expect(briefingFromToken(token)).toEqual(briefing);
+// Z-218: a mensagem que a pessoa manda para si mesma leva uma linha do briefing.
+describe('linha do briefing na mensagem (Z-218)', () => {
+  it('junta verba, evento e nome da acao, nessa ordem', () => {
+    expect(quoteBriefingLine({
+      actionName: 'Onboarding 2026', budgetRange: '26-50', budgetScope: 'por-pessoa', eventDate: '2026-03-10', deadlineFlexibility: 'data-fixa',
+    })).toMatch(/por pessoa · evento em .*2026.* · ação: Onboarding 2026$/);
   });
 
-  it('devolve indefinido para briefing vazio', () => {
-    expect(briefingToToken(undefined)).toBeUndefined();
-    expect(briefingToToken(normalizeQuoteBriefing(EMPTY_QUOTE_BRIEFING))).toBeUndefined();
-    expect(briefingFromToken(null)).toBeUndefined();
-    expect(briefingFromToken({})).toBeUndefined();
-  });
-
-  it('descarta codigo fora da lista aceita ao voltar do link', () => {
-    const volta = briefingFromToken({ a: 'Festa', br: 'milhoes', bs: 'por-pessoa', rc: 'telegram', d: '2026-13-45' });
-    expect(volta).toEqual({ actionName: 'Festa', budgetScope: 'por-pessoa' });
+  it('sem briefing nao inventa linha', () => {
+    expect(quoteBriefingLine(undefined)).toBe('');
+    expect(quoteBriefingLine(normalizeQuoteBriefing(EMPTY_QUOTE_BRIEFING))).toBe('');
   });
 });

@@ -65,7 +65,7 @@ begin
   begin
     perform public.eventos_publicar(
       'lead.captado',
-      'Promo_Brindes_V1',
+      'site',
       site_private.lead_captado_dados(
         new.created_at, new.contact_name, v_linha ->> 'company', new.phone, new.email,
         v_linha ->> 'city', new.page_url, new.request_metadata #>> '{campaign,occasion,id}'
@@ -78,7 +78,7 @@ begin
     -- O pedido do cliente nunca pode falhar por causa do aviso. A falha fica registrada.
     raise warning 'lead_captado_nao_publicado: %', sqlstate;
     insert into public.evento_publicacao_falha (tipo, chave_negocio, origem, motivo)
-    values ('lead.captado', v_chave, 'Promo_Brindes_V1', 'erro_ao_publicar:' || sqlstate);
+    values ('lead.captado', v_chave, 'site', 'erro_ao_publicar:' || sqlstate);
   end;
   return null;
 end;
