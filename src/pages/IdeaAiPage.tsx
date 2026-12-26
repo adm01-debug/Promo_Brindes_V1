@@ -294,7 +294,7 @@ export default function IdeaAiPage() {
           <div className="idea-ai__loading" role="status" aria-live="polite">
             <Loader2 className="spin" size={20} aria-hidden="true" />
             <p>{IDEA_THINKING_MESSAGE}</p>
-            <button type="button" className="button" onClick={cancelar}>Cancelar</button>
+            <button type="button" className="button button--outline" onClick={cancelar}>Cancelar</button>
           </div>
         ) : null}
 
@@ -334,7 +334,7 @@ export default function IdeaAiPage() {
             {combinados.length > 1 ? (
               <div className="idea-ai__handoff">
                 <button type="button" className="button button--primary" onClick={levarParaBriefing}>Levar combinado para o briefing</button>
-                <button type="button" className="button" onClick={mandarParaAtendimento}>Mandar combinado para quem atende</button>
+                <button type="button" className="button button--outline" onClick={mandarParaAtendimento}>Mandar combinado para quem atende</button>
               </div>
             ) : null}
 
@@ -349,7 +349,7 @@ export default function IdeaAiPage() {
             <p>{resultado === null && erro === null ? IDEAS_CLOSED_MESSAGE : IDEA_EMPTY_MESSAGE}</p>
             <div className="idea-ai__empty-actions">
               <Link className="button button--primary" to="/catalogo">Ver o catálogo <ArrowRight size={16} aria-hidden="true" /></Link>
-              <Link className="button" to="/quiz">Responder o quiz de campanha</Link>
+              <Link className="button button--outline" to="/quiz">Responder o quiz de campanha</Link>
             </div>
           </div>
         ) : null}
