@@ -62,6 +62,16 @@ describe('SharedSelectionPage telemetria', () => {
     expect(mocks.track).not.toHaveBeenCalledWith('shared_selection_opened', expect.anything());
   });
 
+  it('imagem de produto que nao carrega e trocada pela imagem de reserva (E-082)', async () => {
+    mocks.fetchProductsByIds.mockResolvedValue([product]);
+    render(<MemoryRouter initialEntries={[`/selecao?s=${token}`]}><QuoteCartProvider><SharedSelectionPage /></QuoteCartProvider></MemoryRouter>);
+    await screen.findByText('Mochila');
+    const imagem = document.querySelector<HTMLImageElement>('.shared-selection__grid img');
+    expect(imagem).toHaveAttribute('src', '/m.webp');
+    fireEvent.error(imagem!);
+    expect(imagem).toHaveAttribute('src', '/images/product-placeholder.svg');
+  });
+
   // UX57: expirar ou revogar é estado final; repetir a consulta nunca resolve.
   it('link expirado oferece o catálogo, sem repetir e sem copiar', async () => {
     mocks.fetchPersistent.mockResolvedValue(null);

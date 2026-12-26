@@ -7,7 +7,7 @@ import { InternalBreadcrumbs } from '../components/InternalBreadcrumbs';
 import { Seo } from '../components/Seo';
 import { useQuoteCart } from '../context/quoteCart';
 import { useCustomerAuth } from '../context/customerAuth';
-import { ADJUSTMENT_PENDING_LIMIT_MESSAGE, customerAreaErrorMessage, customerNextStep, customerStatusLabel, customerStatusTone, correctMyQuotePhone, fetchMyQuoteRequest, isProposalExpired, requestMyQuoteAdjustment, withdrawMyQuoteContactConsent, withdrawMyWhatsappConsent, type CustomerProposal, type CustomerQuoteDetail } from '../lib/customerAccount';
+import { ADJUSTMENT_PENDING_LIMIT_MESSAGE, CustomerAreaError, customerAreaErrorMessage, customerNextStep, customerStatusLabel, customerStatusTone, correctMyQuotePhone, fetchMyQuoteRequest, isProposalExpired, requestMyQuoteAdjustment, withdrawMyQuoteContactConsent, withdrawMyWhatsappConsent, type CustomerProposal, type CustomerQuoteDetail } from '../lib/customerAccount';
 import { siteSupabase } from '../lib/siteSupabase';
 import { trackFunnelEvent } from '../lib/analytics';
 import { campaignBriefLabels, normalizeCampaignBrief } from '../lib/campaignBrief';
@@ -294,7 +294,8 @@ function QuoteContent() {
     } catch (error) {
       if (currentContextRef.current !== operationContext) return;
       setAdjustmentState('error');
-      setAdjustmentError(customerAreaErrorMessage(error));
+      // E-067: falha sem motivo conhecido deixa vazio e a tela usa a frase de envio, não a de carregamento.
+      setAdjustmentError(error instanceof CustomerAreaError && error.reason !== 'unavailable' ? error.message : '');
     }
   }
 

@@ -1,19 +1,16 @@
-import { render } from '@testing-library/react';
+import { render, waitFor } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { CatalogFilterPanel } from '../../src/components/CatalogFilterPanel';
 
 /**
- * E-102: cada ponto de carga de categorias/produto tem de ser uma região de
- * status viva, com `aria-busy` enquanto carrega — senão o leitor de tela não
- * anuncia que a lista ainda está chegando.
+ * E-102: cada ponto de carga de categorias/produto tem uma região de status viva
+ * e marca como ocupado (`aria-busy`) o contêiner que está carregando — senão o
+ * leitor de tela não anuncia que a lista ainda está chegando. A região fica
+ * sempre montada e fora do contêiner ocupado.
  */
-function loadingRegions(container: HTMLElement): HTMLElement[] {
-  return Array.from(container.querySelectorAll<HTMLElement>('[role="status"]'))
-    .filter((element) => element.getAttribute('aria-busy') === 'true');
-}
 
 describe('E-102: estados de carregamento anunciados', () => {
-  it('o painel de filtros anuncia "Carregando categorias…" ocupado', () => {
+  it('o painel de filtros anuncia "Carregando categorias…" ocupado', async () => {
     const { container, unmount } = render(
       <CatalogFilterPanel
         instanceId="desktop" categories={[]} categoriesLoading profile="todos"
@@ -24,10 +21,11 @@ describe('E-102: estados de carregamento anunciados', () => {
         onPersonalizableChange={() => {}} onGiftPackagingChange={() => {}}
       />,
     );
-    const regions = loadingRegions(container);
+    const regions = Array.from(container.querySelectorAll<HTMLElement>('[role="status"]'));
     expect(regions).toHaveLength(1);
-    expect(regions[0]!.textContent).toBe('Carregando categorias…');
+    await waitFor(() => expect(regions[0]!.textContent).toBe('Carregando categorias…'));
     expect(regions[0]!.getAttribute('aria-live')).toBe('polite');
+    expect(container.querySelector('[aria-labelledby="desktop-categories-title"]')?.getAttribute('aria-busy')).toBe('true');
     unmount();
   });
 

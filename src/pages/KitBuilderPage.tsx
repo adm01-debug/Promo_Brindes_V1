@@ -30,6 +30,9 @@ import { createPresentLink } from '../lib/presentLink';
 
 interface SelectedComponent { product: CatalogProduct; unitsPerKit: number; }
 
+// E-089: teto que `fetchCatalog` aplica ao `pageSize`; pedir mais devolveria os mesmos itens.
+const KIT_SEARCH_MAX_PAGE_SIZE = 48;
+
 // Espacos escolhidos que a estrutura nova nao tem: e o que o aviso lista antes de trocar (N-146).
 function escolhidosParaTroca(next: { slots: { id: string }[] }, escolhidos: string[]) {
   const kept: string[] = [];
@@ -216,6 +219,11 @@ export default function KitBuilderPage() {
     return choice ? [{ slotId: slot.id, slotLabel: slot.label, ...choice }] : [];
   });
   const catalog = useCatalog({ search: query || undefined, pageSize: resultadosVisiveis, sort: 'curated' });
+  // E-089: termo dos resultados em maos. Enquanto um termo novo esta em voo, a contagem e o botao
+  // descreveriam o anterior; no "carregar mais" o termo e o mesmo e o botao focado permanece.
+  const [termoCarregado, setTermoCarregado] = useState(query);
+  if (!catalog.stale && !catalog.loading && termoCarregado !== query) setTermoCarregado(query);
+  const buscandoOutroTermo = termoCarregado !== query;
   // N-142: o rascunho já entra no estado inicial (acima); o catálogo atual completa
   // os campos do produto e o que saiu de linha é descartado no carregamento.
   // N-142: o aviso de retomada é por sessão, não por montagem da tela. Sem isto
@@ -562,9 +570,9 @@ export default function KitBuilderPage() {
           {!catalog.loading && !catalog.error && !catalog.data.products.length && <div className="kit-builder-state"><strong>Nenhuma referência encontrada.</strong><span>Tente outro termo ou abra o catálogo completo.</span><Link to="/catalogo">Explorar catálogo</Link></div>}
           {!catalog.error && catalog.data.products.length > 0 && (
             <div className="kit-builder-more">
-              <p role="status">{`Mostrando ${catalog.data.products.length} de ${catalog.data.total} ${catalog.data.total === 1 ? 'referência' : 'referências'}`}</p>
-              {catalog.data.products.length < catalog.data.total && (
-                <button type="button" className="button button--outline" onClick={() => setResultadosVisiveis((current) => current + 12)}>
+              <p role="status">{buscandoOutroTermo ? '' : `Mostrando ${catalog.data.products.length} de ${catalog.data.total} ${catalog.data.total === 1 ? 'referência' : 'referências'}`}</p>
+              {!buscandoOutroTermo && catalog.data.products.length < catalog.data.total && catalog.data.pageSize < KIT_SEARCH_MAX_PAGE_SIZE && (
+                <button type="button" className="button button--outline" onClick={() => setResultadosVisiveis((current) => Math.min(KIT_SEARCH_MAX_PAGE_SIZE, current + 12))}>
                   Carregar mais <ArrowRight aria-hidden="true" />
                 </button>
               )}
