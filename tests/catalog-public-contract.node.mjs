@@ -8,10 +8,13 @@ import { fileURLToPath } from 'node:url';
 import {
   EXPECTED_CATALOG_COLUMNS,
   EXPECTED_CATEGORY_COLUMNS,
+  EXPECTED_TECHNIQUE_COLUMNS,
   checkCatalogCategoriesContract,
   checkCatalogPublicContract,
+  checkCatalogTechniquesContract,
   validateCatalogPublicContract,
   validateCategoriesContract,
+  validateTechniquesContract,
 } from '../scripts/check-catalog-public-contract.mjs';
 
 function validRow(overrides = {}) {
@@ -503,6 +506,7 @@ globalThis.fetch = async (input) => {
   if (${JSON.stringify(mode)} === 'offline') throw new TypeError('fetch failed', { cause: Object.assign(new Error('getaddrinfo ENOTFOUND'), { code: 'ENOTFOUND' }) });
   const select = url.searchParams.get('select');
   if (url.pathname === '/rest/v1/categories') return json([{ id: 'b7f25f1c-ea51-41b8-8385-8b16f80fa5bc', name: 'Agro', parent_id: null }], 1);
+  if (url.pathname === '/rest/v1/v_site_product_techniques') return json([{ sku: 'MO-42', tecnica: 'SILK', nome_amigavel: 'Serigrafia', area: 'A', area_nome: null, cores_maximas: 4, minimo_unidades: 1, prazo_dias_uteis: 0 }], 7);
   if (select === 'id') return json([{ id: row.id }], 1);
   if (select.startsWith('id,')) return new Response('{"code":"42703"}', { status: 400 });
   if (${JSON.stringify(mode)} === 'leak' && !url.searchParams.has('id')) return json([{ ...row, sale_price: 10 }], 1);
@@ -526,7 +530,7 @@ test('CLI: contrato íntegro sai com código 0, resultado e avisos em stdout', (
   for (const scriptPath of [SCRIPT, 'symlink']) {
     const result = runCli(t, { mode: 'ok', scriptPath });
     assert.equal(result.status, 0, result.stderr);
-    assert.equal(result.stdout, 'Contrato público aprovado: 36 colunas, 1 produtos inspecionados, nenhuma coluna proibida.\nAvisos de qualidade da origem: 1 swatch(es) sem nome e 0 nome(s) duplicado(s).\nContrato de categories aprovado: 1 categorias ativas (1 raízes), colunas id, name, parent_id.\n');
+    assert.equal(result.stdout, 'Contrato público aprovado: 36 colunas, 1 produtos inspecionados, nenhuma coluna proibida.\nAvisos de qualidade da origem: 1 swatch(es) sem nome e 0 nome(s) duplicado(s).\nContrato de categories aprovado: 1 categorias ativas (1 raízes), colunas id, name, parent_id.\nContrato de v_site_product_techniques aprovado: 7 linhas (1 inspecionadas), colunas area, area_nome, cores_maximas, minimo_unidades, nome_amigavel, prazo_dias_uteis, sku, tecnica.\n');
     assert.equal(result.stderr, '');
   }
 });
@@ -594,5 +598,56 @@ test('categories: reprova recusa do PostgREST, lista truncada e mais categorias 
   await assert.rejects(
     () => checkCatalogCategoriesContract(async () => catalogResponse([ROOT_CATEGORY], 1001), NO_DELAY),
     /site lê no máximo 1000/,
+  );
+});
+
+// Z-148: view de técnicas por produto do BD Gold.
+const TECHNIQUE = Object.freeze({
+  sku: 'MO-42', tecnica: 'SILK', nome_amigavel: 'Serigrafia', area: 'A', area_nome: 'Frente',
+  cores_maximas: 4, minimo_unidades: 1, prazo_dias_uteis: 0,
+});
+
+test('técnicas: aceita somente as oito colunas da view, sem custo nem fornecedor (Z-148)', () => {
+  assert.deepEqual(EXPECTED_TECHNIQUE_COLUMNS, ['area', 'area_nome', 'cores_maximas', 'minimo_unidades', 'nome_amigavel', 'prazo_dias_uteis', 'sku', 'tecnica']);
+  assert.deepEqual(
+    validateTechniquesContract([TECHNIQUE, { ...TECHNIQUE, area_nome: null, cores_maximas: null, minimo_unidades: null, prazo_dias_uteis: null }]),
+    { inspectedTechniques: 2 },
+  );
+  assert.throws(() => validateTechniquesContract(null), /não é uma lista/);
+  assert.throws(() => validateTechniquesContract([]), /não devolveu linha alguma/);
+  assert.throws(() => validateTechniquesContract([null]), /não é um objeto/);
+  assert.throws(() => validateTechniquesContract([{ ...TECHNIQUE, supplier_id: 'x' }]), /Contrato inseguro: .*supplier_id/);
+  assert.throws(() => validateTechniquesContract([{ ...TECHNIQUE, custo: 1 }]), /Drift no contrato de v_site_product_techniques/);
+  const missing = Object.fromEntries(Object.entries(TECHNIQUE).filter(([column]) => column !== 'prazo_dias_uteis'));
+  assert.throws(() => validateTechniquesContract([missing]), /Drift no contrato de v_site_product_techniques/);
+  for (const column of ['sku', 'tecnica', 'nome_amigavel', 'area']) {
+    assert.throws(() => validateTechniquesContract([{ ...TECHNIQUE, [column]: ' ' }]), new RegExp(`sem ${column}`));
+  }
+  assert.throws(() => validateTechniquesContract([{ ...TECHNIQUE, area_nome: 7 }]), /area_nome/);
+  for (const column of ['cores_maximas', 'minimo_unidades', 'prazo_dias_uteis']) {
+    for (const value of [-1, 1.5, '4']) {
+      assert.throws(() => validateTechniquesContract([{ ...TECHNIQUE, [column]: value }]), new RegExp(column));
+    }
+  }
+});
+
+test('técnicas: lê uma amostra com chave pública, informa o total e reprova recusa do PostgREST (Z-148)', async (t) => {
+  canonicalEnv(t);
+  const requests = [];
+  const result = await checkCatalogTechniquesContract(async (url, init) => {
+    requests.push(url);
+    assert.equal(url.origin, 'https://doufsxqlfjyuvxuezpln.supabase.co');
+    assert.equal(url.pathname, '/rest/v1/v_site_product_techniques');
+    assert.equal(url.searchParams.get('select'), '*');
+    assert.equal(url.searchParams.get('limit'), '1000');
+    assert.equal(init.headers.apikey, 'sb_publishable_fixture');
+    assert.equal(init.headers.Prefer, 'count=exact');
+    return catalogResponse([TECHNIQUE], 27908);
+  }, NO_DELAY);
+  assert.deepEqual(result, { inspectedTechniques: 1, totalTechniques: 27908 });
+  assert.equal(requests.length, 1);
+  await assert.rejects(
+    () => checkCatalogTechniquesContract(async () => new Response('{"message":"permission denied"}', { status: 401 }), NO_DELAY),
+    /v_site_product_techniques respondeu HTTP 401/,
   );
 });
