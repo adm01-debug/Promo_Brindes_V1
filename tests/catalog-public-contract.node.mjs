@@ -81,6 +81,10 @@ test('recusa identificador, arrays e swatches incompatíveis', () => {
   assert.throws(() => validateCatalogPublicContract([validRow({ min_quantity: 1_000_000 })]), /intervalo cotável/);
   assert.throws(() => validateCatalogPublicContract([validRow({ materials: 'algodão' })]), /materials/);
   assert.throws(() => validateCatalogPublicContract([validRow({ images: [{ cost_price: 10 }] })]), /images.*não é string/);
+  // `colors` do BD Gold vem heterogêneo (156 produtos da amostra): texto e objeto na mesma lista
+  // é aceito; só dado que não é nem um nem outro reprova.
+  assert.doesNotThrow(() => validateCatalogPublicContract([validRow({ colors: ['Azul', { name: 'Verde', hex: '#0a0' }] })]));
+  assert.throws(() => validateCatalogPublicContract([validRow({ colors: [7] })]), /colors.*texto nem objeto/);
   assert.throws(() => validateCatalogPublicContract([validRow({ dimensions: { supplier_id: 'interno' } })]), /chaves aninhadas proibidas/);
   assert.throws(() => validateCatalogPublicContract([validRow({ dimensions: { supplierId: 'interno' } })]), /chaves aninhadas proibidas/);
   assert.throws(() => validateCatalogPublicContract([validRow({ dimensions: { costPrice: 10, stockQuantity: 2 } })]), /chaves aninhadas proibidas/);
