@@ -1022,6 +1022,21 @@
         "manual"
       ],
       "reason": "Z-151 do plano Z: verificador do rascunho de vida do brinde (preco, prazo, adjetivo vazio, promessa, sustentabilidade sem fonte). Teste em tests/draft-life-guard.node.mjs, que o gate npm run test:node descobre sozinho (scripts/run-node-tests.mjs)."
+    },
+    {
+      "id": "z143-pipeline-midia",
+      "kind": "legacy",
+      "files": [
+        "scripts/media/encode-and-upload.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/media/encode-and-upload.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Z-143 do plano Z: converte o video de uso gravado, envia ao R2 e grava a ficha do SKU. Roda na mao de quem grava (precisa de ffmpeg e credencial R2), nunca em producao nem CI. Teste em tests/encode-and-upload.node.mjs, dentro de npm run test:node."
     }
   ],
   "ci": [
