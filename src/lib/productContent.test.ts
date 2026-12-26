@@ -61,4 +61,13 @@ describe('loadProductContent (Z-138)', () => {
     // O modulo importado nao muda: a segunda leitura nao pode duplicar o prefixo.
     expect(ficha.videoUso.mp4).toBe('produtos/02469/uso.mp4');
   });
+
+  test('nenhuma ficha publica desenho provisorio como foto do produto (Z-146/Z-147)', () => {
+    const fichas = import.meta.glob('../../content/produtos/*.json', { eager: true, import: 'default' });
+    const comDesenho = Object.entries(fichas)
+      .filter(([, ficha]) => JSON.stringify(ficha).includes('content-media/'))
+      .map(([arquivo]) => arquivo);
+    expect(Object.keys(fichas).length).toBeGreaterThan(0);
+    expect(comDesenho).toEqual([]);
+  });
 });
