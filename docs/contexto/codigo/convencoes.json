@@ -17,12 +17,12 @@
   ],
   "servicos_logica": [
    "src/lib (180)",
-   "api/_lib (45)",
+   "api/_lib (50)",
    "src/context (4)"
   ],
   "testes": [
    "co-localizado (*.test) (288)",
-   "tests/ (176)",
+   "tests/ (181)",
    "e2e/ (55)"
   ],
   "edge_functions": null,
@@ -53,11 +53,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: faixa de preço lê as colunas reais de v_site_price_bands (Z-154) (#818)",
+   "feat: v2 dos webhooks de entrada e contrato Zod do shared-selections (rebase da #802) (#812)",
    "infra(ci): crons saem do minuto 0 para a fila do GitHub parar de engolir o disparo (#809)",
    "docs(zd-10): especifica a importacao da revista no briefing (Z-204) (#808)",
-   "docs(auditoria): rodada de desempenho, GEO/SEO e persuasao (Z-296, Z-297, Z-298) (#806)",
-   "fix(catalogo): contrato aceita colors heterogeneo em vez de reprovar produto valido (#811)",
-   "docs(plano-z): registra Z-216, Z-217 e Z-218 no progresso executavel (#805)"
+   "docs(auditoria): rodada de desempenho, GEO/SEO e persuasao (Z-296, Z-297, Z-298) (#806)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

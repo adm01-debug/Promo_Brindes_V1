@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (914)",
-   "Markdown (245)",
+   "TypeScript (924)",
+   "Markdown (246)",
    "SQL (180)",
    "JavaScript (115)",
    "JSON (84)",
@@ -972,7 +972,7 @@
   {
    "arquivo": "docs/CONTRATOS_API.md",
    "titulo": "Contratos da API do site — versões e envelope de erro",
-   "linhas": 99
+   "linhas": 180
   },
   {
    "arquivo": "docs/CUSTOMER_PORTAL_IMPLEMENTATION_20260909.md",
@@ -1365,7 +1365,7 @@
   },
   {
    "pasta": "docs/decisoes",
-   "arquivos_md": 8
+   "arquivos_md": 9
   },
   {
    "pasta": "docs/contexto",

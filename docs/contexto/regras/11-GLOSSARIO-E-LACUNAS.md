@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `74310cfc36` · branch `main` · 2026-12-26 16:30 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d125e44be5` · branch `main` · 2026-12-26 19:21 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -49,6 +49,8 @@
 | `CronName` (TS) | retention \| notifications \| commercial-alerts |  | `api/_lib/cronHeartbeats.ts` |
 | `OperationalAlertEvent` (TS) | notification_queue_alert \| notification_cron_failed \| retention_cron_failed \| commercial_alerts_cron_failed \| public_catalog_unavailable \| retention_backlog_saturated \| cron_watchdog_unhealthy \| cron_watchdog_failed \| ideas_global_budget_near_limit |  | `api/_lib/operationalAlerts.ts` |
 | `ProviderEventApplyReason` (TS) | duplicate \| delivery_not_found \| delivery_state_already_set |  | `api/_lib/siteDatabase.ts` |
+| `WebhookEventVersion` (TS) | v1 \| v2 |  | `api/_lib/webhookVersion.ts` |
+| `SHARED_SELECTION_ACTIONS` (TS) | 'create', 'read', 'revoke', 'present' |  | `api/_lib/schemas/sharedSelection.ts` |
 | `CatalogEditorialStatus` (TS) | published \| draft \| retired |  | `shared/catalogEditorial.ts` |
 | `IDEA_BUDGET_BANDS` (TS) | { value: 'ate-2-mil', label: 'Até R$ 2 mil' }, { value: '2-a-10-mil', label: 'R$ 2 mil a 10 mil' }, { value: '10-a-30-mil', label: 'R$ 10 mil a 30 mil' }, { value: 'acima-30-mil', label: 'Acima de R$ 30 mil' }, { value: 'a-definir', label: 'Ainda não sei' }, |  | `shared/ideaBands.ts` |
 | `IDEA_QUANTITY_BANDS` (TS) | { value: 'ate-50', label: 'Até 50 peças' }, { value: '51-200', label: '51 a 200 peças' }, { value: '201-500', label: '201 a 500 peças' }, { value: '501-2-mil', label: '501 a 2 mil peças' }, { value: 'acima-2-mil', label: 'Mais de 2 mil peças' }, { value: 'a-definir', label: 'Ainda não sei' }, |  | `shared/ideaBands.ts` |

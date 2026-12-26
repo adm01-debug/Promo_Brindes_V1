@@ -106,10 +106,20 @@
   "api/_lib/rateLimit.ts": [
    "api/_lib/observability.ts"
   ],
+  "api/_lib/schemas/briefingAsset.ts": [
+   "api/_lib/apiError.ts",
+   "api/_lib/schemas/zodFields.ts"
+  ],
   "api/_lib/schemas/lead.ts": [
    "api/_lib/siteOrigin.ts",
    "shared/contactRules.ts",
    "shared/privacyNotice.ts"
+  ],
+  "api/_lib/schemas/sharedSelection.ts": [
+   "api/_lib/apiError.ts"
+  ],
+  "api/_lib/schemas/zodFields.ts": [
+   "api/_lib/apiError.ts"
   ],
   "api/_lib/sharedSelections.ts": [
    "api/_lib/identifiers.ts",
@@ -129,15 +139,19 @@
    "api/_lib/apiError.ts",
    "api/_lib/apiTypes.ts",
    "api/_lib/contractVersion.ts",
-   "api/_lib/observability.ts"
+   "api/_lib/observability.ts",
+   "api/_lib/schemas/zodFields.ts"
   ],
   "api/_lib/webhookVersion.ts": [
    "api/_lib/observability.ts"
   ],
   "api/approval-token.ts": [
+   "api/_lib/apiError.ts",
    "api/_lib/apiTypes.ts",
    "api/_lib/campaignShareSecret.ts",
    "api/_lib/observability.ts",
+   "api/_lib/schemas/approvalToken.ts",
+   "api/_lib/schemas/zodFields.ts",
    "api/_lib/siteOrigin.ts",
    "shared/approvalToken.ts"
   ],
@@ -152,9 +166,12 @@
    "api/_lib/siteOrigin.ts"
   ],
   "api/campaign-token.ts": [
+   "api/_lib/apiError.ts",
    "api/_lib/apiTypes.ts",
    "api/_lib/campaignShareSecret.ts",
    "api/_lib/observability.ts",
+   "api/_lib/schemas/campaignToken.ts",
+   "api/_lib/schemas/zodFields.ts",
    "api/_lib/siteOrigin.ts",
    "shared/campaignToken.ts"
   ],
@@ -164,6 +181,7 @@
    "api/_lib/contractVersion.ts",
    "api/_lib/observability.ts",
    "api/_lib/rateLimit.ts",
+   "api/_lib/schemas/zodFields.ts",
    "api/_lib/siteOrigin.ts"
   ],
   "api/commercial-alerts.ts": [
@@ -207,6 +225,7 @@
    "api/_lib/observability.ts",
    "api/_lib/operationalAlerts.ts",
    "api/_lib/rateLimit.ts",
+   "api/_lib/schemas/zodFields.ts",
    "api/_lib/siteOrigin.ts",
    "shared/ideaBands.ts",
    "shared/ideaResult.ts",
@@ -220,6 +239,7 @@
    "api/_lib/kitPrompt.ts",
    "api/_lib/observability.ts",
    "api/_lib/rateLimit.ts",
+   "api/_lib/schemas/zodFields.ts",
    "api/_lib/siteOrigin.ts",
    "shared/kitAi.ts"
   ],
@@ -305,6 +325,7 @@
    "api/_lib/fatorxAgents.ts",
    "api/_lib/observability.ts",
    "api/_lib/rateLimit.ts",
+   "api/_lib/schemas/searchIntentRequest.ts",
    "api/_lib/siteOrigin.ts",
    "shared/searchIntent.ts",
    "shared/searchLexicon.ts"
@@ -317,9 +338,12 @@
    "api/_lib/siteOrigin.ts"
   ],
   "api/shared-selections.ts": [
+   "api/_lib/apiError.ts",
    "api/_lib/apiTypes.ts",
    "api/_lib/observability.ts",
    "api/_lib/presentTokenSecret.ts",
+   "api/_lib/schemas/sharedSelection.ts",
+   "api/_lib/schemas/zodFields.ts",
    "api/_lib/sharedSelections.ts",
    "api/_lib/siteDatabase.ts",
    "api/_lib/siteOrigin.ts",

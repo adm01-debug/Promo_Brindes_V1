@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "74310cfc36ae1a4efe0375c63ad154ec971e6fe1",
+  "sha": "d125e44be5ee99e35ba51e449e81d7d0ecd56d13",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-26 16:30 UTC",
-  "files_total": 1651,
-  "code_files": 1217,
-  "code_lines": 172922,
+  "generated_at": "2026-12-26 19:21 UTC",
+  "files_total": 1662,
+  "code_files": 1227,
+  "code_lines": 174503,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "167da2a2469a97e0",
+ "facts_hash": "34d554c1870217f8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -372,7 +372,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 631,
+   ".ts": 641,
    ".tsx": 283,
    ".sql": 180,
    ".mjs": 114,
@@ -12961,8 +12961,8 @@
   },
   {
    "module": "api",
-   "files": 73,
-   "lines": 9487,
+   "files": 78,
+   "lines": 9970,
    "tables": [],
    "exports": [
     "approval-token.ts: handler, async",
@@ -13092,12 +13092,17 @@
     "api/_lib/validatedHandler.ts",
     "api/_lib/webhookSignature.ts",
     "api/_lib/webhookVersion.ts",
+    "api/_lib/schemas/approvalToken.ts",
     "api/_lib/schemas/briefingAsset.ts",
+    "api/_lib/schemas/campaignToken.ts",
     "api/_lib/schemas/customerProposal.ts",
     "api/_lib/schemas/lead.ts",
     "api/_lib/schemas/pages.ts",
     "api/_lib/schemas/resendEvent.ts",
-    "api/_lib/schemas/whatsappEvent.ts"
+    "api/_lib/schemas/searchIntentRequest.ts",
+    "api/_lib/schemas/sharedSelection.ts",
+    "api/_lib/schemas/whatsappEvent.ts",
+    "api/_lib/schemas/zodFields.ts"
    ]
   },
   {
@@ -13243,7 +13248,7 @@
   {
    "module": "scripts",
    "files": 68,
-   "lines": 27486,
+   "lines": 27491,
    "tables": [
     "a",
     "contacts",
@@ -13856,7 +13861,7 @@
   {
    "module": "src/lib",
    "files": 335,
-   "lines": 30950,
+   "lines": 30966,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, OverlayCloseVia, LoadSurface, LoadFailureReason",
@@ -14182,8 +14187,8 @@
   },
   {
    "module": "tests",
-   "files": 176,
-   "lines": 24447,
+   "files": 181,
+   "lines": 25524,
    "tables": [
     "constructor",
     "quote_requests",
@@ -15729,6 +15734,16 @@
     "values": "duplicate | delivery_not_found | delivery_state_already_set"
    },
    {
+    "file": "api/_lib/webhookVersion.ts",
+    "name": "WebhookEventVersion",
+    "values": "v1 | v2"
+   },
+   {
+    "file": "api/_lib/schemas/sharedSelection.ts",
+    "name": "SHARED_SELECTION_ACTIONS",
+    "values": "'create', 'read', 'revoke', 'present'"
+   },
+   {
     "file": "shared/catalogEditorial.ts",
     "name": "CatalogEditorialStatus",
     "values": "published | draft | retired"
@@ -16206,6 +16221,10 @@
   ],
   "error_messages": [
    {
+    "file": "api/approval-token.ts",
+    "msg": "A capa precisa do nome da campanha."
+   },
+   {
     "file": "api/briefing-assets.ts",
     "msg": "briefing_asset_rejection_failed"
    },
@@ -16220,6 +16239,10 @@
    {
     "file": "api/briefing-assets.ts",
     "msg": "verification_confirmation_failed"
+   },
+   {
+    "file": "api/campaign-token.ts",
+    "msg": "A campanha precisa de um nome."
    },
    {
     "file": "api/cnpj.ts",
@@ -16376,6 +16399,10 @@
    {
     "file": "api/shared-selections.ts",
     "msg": "Envie uma solicitação válida."
+   },
+   {
+    "file": "api/shared-selections.ts",
+    "msg": "Escolha entre 1 e 50 referências para compartilhar."
    },
    {
     "file": "api/shared-selections.ts",
@@ -18022,6 +18049,10 @@
     "text": "Cinquenta referências válidas com variantes e nomes de kit no limite ocupam"
    },
    {
+    "file": "api/shared-selections.ts",
+    "text": "A ação é a chave do despacho: recusá-la pelo schema distingue `required`"
+   },
+   {
     "file": "api/site-page.ts",
     "text": "uma pessoa aberto por outra nao deve aparecer para quem nao tem o token."
    },
@@ -18202,8 +18233,36 @@
     "text": "* Z-029 · Padrão de função Vercel com validação Zod, timeout e degradação"
    },
    {
+    "file": "api/_lib/validatedHandler.ts",
+    "text": "`fieldsFromZodError` dá o código real de cada campo (required,"
+   },
+   {
+    "file": "api/_lib/webhookVersion.ts",
+    "text": "- **v2**: mesmo evento, mesma assinatura, mesmo limite de corpo; muda só o que"
+   },
+   {
+    "file": "api/_lib/webhookVersion.ts",
+    "text": "`Sunset` (RFC 8594) = 2027-07-01, prazo mais longo que o do contrato de"
+   },
+   {
+    "file": "api/_lib/schemas/approvalToken.ts",
+    "text": "* O schema confere o tipo das chaves que o normalizador lê; limite de tamanho,"
+   },
+   {
+    "file": "api/_lib/schemas/approvalToken.ts",
+    "text": "* Prazo em AAAA-MM-DD. */"
+   },
+   {
     "file": "api/_lib/schemas/briefingAsset.ts",
     "text": "o limite de corpo HTTP é decidido antes, em `declaresOversizedBody`."
+   },
+   {
+    "file": "api/_lib/schemas/campaignToken.ts",
+    "text": "limite de tamanho, termo proibido, corte de lista e normalização de SKU"
+   },
+   {
+    "file": "api/_lib/schemas/campaignToken.ts",
+    "text": "* Prazo em AAAA-MM-DD. */"
    },
    {
     "file": "api/_lib/schemas/lead.ts",
@@ -18222,8 +18281,28 @@
     "text": "de dentro dele para o preview; o limite e o mesmo do cliente."
    },
    {
+    "file": "api/_lib/schemas/sharedSelection.ts",
+    "text": "* O schema cobre **apenas** o que o handler lê no topo do corpo. A validação"
+   },
+   {
+    "file": "api/_lib/schemas/sharedSelection.ts",
+    "text": "(declarado em tests/api/contracts/validation-matrix.contract.test.ts:284)."
+   },
+   {
+    "file": "api/_lib/schemas/sharedSelection.ts",
+    "text": "é de campo (origem, limite de corpo, indisponibilidade) — esses mantêm o"
+   },
+   {
+    "file": "api/_lib/schemas/sharedSelection.ts",
+    "text": "que não é objeto) ou de transporte (origem, content-type, limite). Essas"
+   },
+   {
     "file": "api/_lib/schemas/whatsappEvent.ts",
     "text": "conferirem a regra num lugar só."
+   },
+   {
+    "file": "api/_lib/schemas/zodFields.ts",
+    "text": "`required`/`invalid_type`/`out_of_range` em `api/_lib/contracts.ts`; isto dá a"
    },
    {
     "file": "shared/businessHours.ts",
@@ -21199,6 +21278,26 @@
     "value": "'x-webhook-version'"
    },
    {
+    "file": "api/_lib/webhookVersion.ts",
+    "name": "UNSUPPORTED_WEBHOOK_VERSION_MESSAGE",
+    "value": "'Versão de webhook não suportada. Use v1 ou v2.'"
+   },
+   {
+    "file": "api/_lib/webhookVersion.ts",
+    "name": "V1_DEPRECATION",
+    "value": "'@1798761600'"
+   },
+   {
+    "file": "api/_lib/webhookVersion.ts",
+    "name": "V1_SUNSET",
+    "value": "'Thu, 01 Jul 2027 00:00:00 GMT'"
+   },
+   {
+    "file": "api/_lib/schemas/sharedSelection.ts",
+    "name": "MAX_ITEMS",
+    "value": "50"
+   },
+   {
     "file": "shared/businessHours.ts",
     "name": "BUSINESS_OPEN_HOUR",
     "value": "9"
@@ -23726,19 +23825,19 @@
     "file": "api/notification-events-resend.ts",
     "name": "applyResendEvent",
     "params": "payload: ResendWebhookPayload, version: WebhookEventVersion, eventType: ResendEventType, emailId: string, providerEventI",
-    "body": "if (version !== 'v1') return json(400, { error: 'unsupported_webhook_version' }); return applyResendEventV1(payload, eventType, emailId, providerEventId);"
+    "body": "// `switch` com `default` em vez de `version !== 'v1'`: no dia em que a união // `WebhookEventVersion` crescer, o compilador aponta o caso faltante aqui em // vez de deixar um v2 cair silenciosamente no 400. switch (version) { case 'v1': case 'v2': // O evento é o mesmo nas duas; só a resposta a defeito permanente muda, // e isso é decidido em `acknowledgePermanentDefect`. return applyResendEventV1(payload, eventType, emailId, providerEventId, version); default: return json(400, { error: 'unsupp …"
    },
    {
     "file": "api/notification-events-resend.ts",
     "name": "applyResendEventV1",
-    "params": "payload: ResendWebhookPayload, eventType: ResendEventType, emailId: string, providerEventId: string,",
-    "body": "let occurredAt = new Date().toISOString(); if (payload.created_at !== undefined) { const parsed = new Date(payload.created_at); if (Number.isNaN(parsed.getTime())) return json(400, { error: 'invalid_event_timestamp' }); occurredAt = parsed.toISOString(); } const controller = new AbortController(); const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS); try { const rawResult = await callSiteRpc<'apply_site_notification_provider_event', unknown>('apply_site_notification_provider_ …"
+    "params": "payload: ResendWebhookPayload, eventType: ResendEventType, emailId: string, providerEventId: string, version: WebhookEve",
+    "body": "let occurredAt = new Date().toISOString(); if (payload.created_at !== undefined) { const parsed = new Date(payload.created_at); // Carimbo de hora que não é data é defeito permanente: o mesmo corpo vai // falhar em toda reentrega. if (Number.isNaN(parsed.getTime())) { return acknowledgePermanentDefect(version, 'invalid_event_timestamp', 'O evento traz um carimbo de hora inválido.'); } occurredAt = parsed.toISOString(); } const controller = new AbortController(); const timeout = setTimeout(() => …"
    },
    {
     "file": "api/notification-events-whatsapp.ts",
     "name": "applyStatus",
     "params": "status: WhatsAppStatus, version: WebhookEventVersion",
-    "body": "if (version !== 'v1') return 'ignored'; // E-012: status com tipo inesperado é ignorado (200), em vez de virar // TypeError → 500 → reentrega infinita da Meta. Os demais da lista seguem. if (typeof status.id !== 'string' || typeof status.status !== 'string') return 'ignored'; if (status.timestamp !== undefined && typeof status.timestamp !== 'string') return 'ignored'; const eventType = eventTypeFor(status.status); if (!eventType || !status.id) return 'ignored'; let occurredAt = new Date().toISOS …"
+    "body": "// A versão é decidida uma vez em `applyWhatsAppEvent`, no nível do lote. A // guarda que existia aqui transformava versão não suportada em `'ignored'` → // 200 `{ ok: true }`: a Meta marcaria o lote como entregue e nunca o // reentregaria. Como só a v1 chega até aqui, o parâmetro fica para o dia em // que o despacho por versão descer para o status. void version; // E-012: status com tipo inesperado é ignorado (200), em vez de virar // TypeError → 500 → reentrega infinita da Meta. Os demais da l …"
    },
    {
     "file": "api/notification-events-whatsapp.ts",
@@ -23750,7 +23849,7 @@
     "file": "api/notification-events-whatsapp.ts",
     "name": "applyWhatsAppEvent",
     "params": "payload: WhatsAppEvent, version: WebhookEventVersion",
-    "body": "if (version !== 'v1') return json(400, { error: 'unsupported_webhook_version' }); const statuses = whatsappStatuses(payload); if (statuses.length > MAX_STATUSES_PER_WEBHOOK) return json(413, { error: 'too_many_events' }); const outcomes = await applyStatusesWithLimit(statuses, MAX_CONCURRENT_STATUS_RPCS, version); // Só a falha transitória pede reentrega; status recusado pela RPC sai do lote. if (outcomes.includes('failed')) return json(500, { error: 'apply_failed' }); return json(200, { ok: tru …"
+    "body": "// `switch` com `default` em vez de `version !== 'v1'`: quando a união // `WebhookEventVersion` crescer, o compilador aponta o caso faltante aqui. switch (version) { case 'v1': case 'v2': // O lote é aplicado igual nas duas; só a resposta a defeito permanente // muda, e isso é decidido em `acknowledgePermanentDefect`. break; default: return json(400, { error: 'unsupported_webhook_version', message: UNSUPPORTED_WEBHOOK_VERSION_MESSAGE }); } const versionHeaders = webhookVersionHeaders(version); c …"
    },
    {
     "file": "api/_lib/contracts.ts",
@@ -24138,9 +24237,9 @@
    },
    {
     "file": "src/lib/pg4/pricing/priceBands.ts",
-    "name": "parsePriceBand",
+    "name": "parsePriceBandRow",
     "params": "linha: LinhaView",
-    "body": "const quantidade = numero(linha.quantity); const aPartirDe = numero(linha.from_unit_price); if (quantidade === null || aPartirDe === null) return null; return { quantidade, moeda: linha.currency?.trim() || MOEDA_PADRAO, aPartirDe, validoAte: linha.valid_until?.slice(0, 10) ?? null, };"
+    "body": "const moeda = linha.moeda?.trim() || MOEDA_PADRAO; const validoAte = linha.valid_until?.slice(0, 10) ?? null; return PRICE_BAND_QUANTITIES.flatMap((quantidade) => { const aPartirDe = numero(linha[`a_partir_de_${quantidade}` as const]); return aPartirDe === null ? [] : [{ quantidade, moeda, aPartirDe, validoAte }]; });"
    },
    {
     "file": "src/lib/pg4/pricing/priceBands.ts",
@@ -24152,7 +24251,7 @@
     "file": "src/lib/pg4/pricing/priceBands.ts",
     "name": "fetchPriceBands",
     "params": "sku: string, options: FetchOptions = {}",
-    "body": "const chave = sku?.trim(); if (!chave) return []; const params = new URLSearchParams({ select: 'quantity,currency,from_unit_price,valid_until', sku: `eq.${chave}`, order: 'quantity.asc', }); const buscar = options.fetcher ?? rest; try { const { data } = await buscar<LinhaView[]>('v_site_price_bands', params, options.signal); if (!Array.isArray(data)) return []; const faixas = data.map(parsePriceBand).filter((faixa): faixa is PriceBand => faixa !== null); return sortPriceBands(faixas); } catch { …"
+    "body": "const chave = sku?.trim(); if (!chave) return []; const params = new URLSearchParams({ select: 'a_partir_de_100,a_partir_de_300,a_partir_de_500,moeda,valid_until', sku: `eq.${chave}`, limit: '1', }); const buscar = options.fetcher ?? rest; try { const { data } = await buscar<LinhaView[]>('v_site_price_bands', params, options.signal); const linha = Array.isArray(data) ? data[0] : undefined; return linha ? parsePriceBandRow(linha) : []; } catch { return []; }"
    },
    {
     "file": "src/pages/BackofficePage.tsx",
@@ -39634,11 +39733,11 @@
    },
    {
     "file": "src/lib/pg4/pricing/priceBands.test.ts",
-    "name": "linha sem valor ou sem quantidade fica de fora"
+    "name": "volume sem valor fica de fora"
    },
    {
     "file": "src/lib/pg4/pricing/priceBands.test.ts",
-    "name": "linha completa vira faixa com moeda padrao e data sem hora"
+    "name": "uma linha da view vira uma faixa por volume, com moeda padrao e data sem hora"
    },
    {
     "file": "src/lib/pg4/pricing/priceBands.test.ts",
@@ -39654,7 +39753,11 @@
    },
    {
     "file": "src/lib/pg4/pricing/priceBands.test.ts",
-    "name": "a busca filtra pelo SKU e ordena a resposta"
+    "name": "a busca so pede colunas que a view tem"
+   },
+   {
+    "file": "src/lib/pg4/pricing/priceBands.test.ts",
+    "name": "SKU fora da view nao mostra faixa"
    },
    {
     "file": "src/lib/pg4/pricing/priceBands.test.ts",
@@ -45813,6 +45916,22 @@
     "name": "%s não devolve status nenhum, em vez de quebrar"
    },
    {
+    "file": "tests/api/contracts/ai-endpoints.contract.test.ts",
+    "name": "contrato de validação dos POST de IA e consulta (E-004)"
+   },
+   {
+    "file": "tests/api/contracts/ai-endpoints.contract.test.ts",
+    "name": "cobre os quatro POST de IA/consulta que ficam fora de postEndpoints.ts"
+   },
+   {
+    "file": "tests/api/contracts/ai-endpoints.contract.test.ts",
+    "name": "%s · %s"
+   },
+   {
+    "file": "tests/api/contracts/ai-endpoints.contract.test.ts",
+    "name": "search-intent degrada knownGroups de tipo errado para lista vazia, sem descartar a query"
+   },
+   {
     "file": "tests/api/contracts/backward-compatibility.contract.test.ts",
     "name": "compatibilidade retroativa da v1 do fluxo de lead"
    },
@@ -45974,6 +46093,18 @@
    },
    {
     "file": "tests/api/contracts/response-shapes.contract.test.ts",
+    "name": "quote-requests 201 sem cabeçalho de versão (= v1): leva Deprecation e Sunset"
+   },
+   {
+    "file": "tests/api/contracts/response-shapes.contract.test.ts",
+    "name": "quote-requests 201 com x-contract-version v2: sem Deprecation nem Sunset"
+   },
+   {
+    "file": "tests/api/contracts/response-shapes.contract.test.ts",
+    "name": "contact-requests 201 sem cabeçalho de versão (= v1): leva Deprecation e Sunset"
+   },
+   {
+    "file": "tests/api/contracts/response-shapes.contract.test.ts",
     "name": "erro"
    },
    {
@@ -46011,6 +46142,42 @@
    {
     "file": "tests/api/contracts/response-shapes.contract.test.ts",
     "name": "%s 401 sem sessão"
+   },
+   {
+    "file": "tests/api/contracts/schema-coverage.contract.test.ts",
+    "name": "cobertura de validação dos endpoints de api/ (E-009)"
+   },
+   {
+    "file": "tests/api/contracts/schema-coverage.contract.test.ts",
+    "name": "toda função de api/ está declarada: com corpo (e schema) ou sem corpo"
+   },
+   {
+    "file": "tests/api/contracts/schema-coverage.contract.test.ts",
+    "name": "nenhum endpoint que aceita corpo ficou fora da lista de schemas"
+   },
+   {
+    "file": "tests/api/contracts/schema-coverage.contract.test.ts",
+    "name": "nenhum endpoint declarado como sem corpo lê o corpo da requisição"
+   },
+   {
+    "file": "tests/api/contracts/schema-coverage.contract.test.ts",
+    "name": "a lista de validação manual não cresceu"
+   },
+   {
+    "file": "tests/api/contracts/signed-tokens.contract.test.ts",
+    "name": "contrato dos POST que assinam token (approval-token e campaign-token)"
+   },
+   {
+    "file": "tests/api/contracts/signed-tokens.contract.test.ts",
+    "name": "%s · %s"
+   },
+   {
+    "file": "tests/api/contracts/signed-tokens.contract.test.ts",
+    "name": "o limite de corpo é de cada endpoint: 5 KiB passa na campanha e é recusado na capa"
+   },
+   {
+    "file": "tests/api/contracts/signed-tokens.contract.test.ts",
+    "name": "%s · %s"
    },
    {
     "file": "tests/api/contracts/validation-matrix.contract.test.ts",
@@ -46083,6 +46250,110 @@
    {
     "file": "tests/api/contracts/validation-matrix.contract.test.ts",
     "name": "%s · %s"
+   },
+   {
+    "file": "tests/api/contracts/webhook-version.contract.test.ts",
+    "name": "contrato de versão dos webhooks de entrada (E-042)"
+   },
+   {
+    "file": "tests/api/contracts/webhook-version.contract.test.ts",
+    "name": "cobre os dois webhooks de entrada em todas as tabelas"
+   },
+   {
+    "file": "tests/api/contracts/webhook-version.contract.test.ts",
+    "name": "%s · v1 retroativa: %s responde o mesmo sucesso"
+   },
+   {
+    "file": "tests/api/contracts/webhook-version.contract.test.ts",
+    "name": "%s · versão "
+   },
+   {
+    "file": "tests/api/contracts/webhook-version.contract.test.ts",
+    "name": "%s · assinatura inválida tem precedência sobre a versão desconhecida"
+   },
+   {
+    "file": "tests/api/contracts/webhook-version.contract.test.ts",
+    "name": "%s · corpo válido responde 2xx e corpo fora do formato responde 400 com message"
+   },
+   {
+    "file": "tests/api/contracts/webhook-version.contract.test.ts",
+    "name": "whatsapp · lote de status válidos com versão desconhecida sai 400, nunca 200 { ok: true }"
+   },
+   {
+    "file": "tests/api/contracts/webhook-version.contract.test.ts",
+    "name": "%s · %s é aceito e responde o mesmo corpo de sucesso da v1"
+   },
+   {
+    "file": "tests/api/contracts/webhook-version.contract.test.ts",
+    "name": "%s · sucesso da v1 leva Deprecation e Sunset; o da v2 não leva nenhum"
+   },
+   {
+    "file": "tests/api/contracts/webhook-version.contract.test.ts",
+    "name": "%s · %s continua recebendo o aviso de descontinuação, sem mudar o corpo"
+   },
+   {
+    "file": "tests/api/contracts/webhook-version.contract.test.ts",
+    "name": "%s · o MESMO corpo fora do formato: v1 recusa com 400, v2 confirma com 200 applied:false"
+   },
+   {
+    "file": "tests/api/contracts/webhook-version.contract.test.ts",
+    "name": "resend · carimbo de hora inválido: v1 recusa com 400, v2 confirma com 200 applied:false"
+   },
+   {
+    "file": "tests/api/contracts/webhook-version.contract.test.ts",
+    "name": "%s · JSON quebrado segue 400 nas duas versões: é defeito de transporte"
+   },
+   {
+    "file": "tests/api/contracts/webhook-version.contract.test.ts",
+    "name": "%s · versão desconhecida não ganha cabeçalho de descontinuação"
+   },
+   {
+    "file": "tests/api/contracts/zod-fields.contract.test.ts",
+    "name": "zodFieldPath"
+   },
+   {
+    "file": "tests/api/contracts/zod-fields.contract.test.ts",
+    "name": "escreve índice de lista em colchete, como o fluxo de lead"
+   },
+   {
+    "file": "tests/api/contracts/zod-fields.contract.test.ts",
+    "name": "fieldsFromZodError: código por campo (E-004)"
+   },
+   {
+    "file": "tests/api/contracts/zod-fields.contract.test.ts",
+    "name": "chave que não veio é "
+   },
+   {
+    "file": "tests/api/contracts/zod-fields.contract.test.ts",
+    "name": "tipo trocado é "
+   },
+   {
+    "file": "tests/api/contracts/zod-fields.contract.test.ts",
+    "name": "valor vazio é "
+   },
+   {
+    "file": "tests/api/contracts/zod-fields.contract.test.ts",
+    "name": "número abaixo do mínimo é "
+   },
+   {
+    "file": "tests/api/contracts/zod-fields.contract.test.ts",
+    "name": "formato errado é "
+   },
+   {
+    "file": "tests/api/contracts/zod-fields.contract.test.ts",
+    "name": "nomeia o campo dentro de lista com índice"
+   },
+   {
+    "file": "tests/api/contracts/zod-fields.contract.test.ts",
+    "name": "usa "
+   },
+   {
+    "file": "tests/api/contracts/zod-fields.contract.test.ts",
+    "name": "todo código emitido pertence ao enum de "
+   },
+   {
+    "file": "tests/api/contracts/zod-fields.contract.test.ts",
+    "name": "não repete o mesmo par campo+código"
    },
    {
     "file": "tests/scripts/app-shell-sem-tela-branca.test.ts",
@@ -56914,10 +57185,13 @@
   },
   "api/approval-token.ts": {
    "path": "api/approval-token.ts",
-   "lines": 76,
+   "lines": 96,
    "exports": [
     "function handler",
     "default async"
+   ],
+   "errors": [
+    "A capa precisa do nome da campanha."
    ],
    "params": [
     {
@@ -56928,7 +57202,7 @@
   },
   "api/briefing-assets.ts": {
    "path": "api/briefing-assets.ts",
-   "lines": 262,
+   "lines": 264,
    "exports": [
     "const REQUEST_TIMEOUT_MS",
     "function handler",
@@ -57027,10 +57301,13 @@
   },
   "api/campaign-token.ts": {
    "path": "api/campaign-token.ts",
-   "lines": 73,
+   "lines": 94,
    "exports": [
     "function handler",
     "default async"
+   ],
+   "errors": [
+    "A campanha precisa de um nome."
    ],
    "params": [
     {
@@ -57063,7 +57340,7 @@
   },
   "api/cnpj.ts": {
    "path": "api/cnpj.ts",
-   "lines": 195,
+   "lines": 198,
    "exports": [
     "const CNPJ_DAILY_LIMIT",
     "const CNPJ_TIMEOUT_MS",
@@ -57191,7 +57468,7 @@
   },
   "api/customer-proposals.ts": {
    "path": "api/customer-proposals.ts",
-   "lines": 171,
+   "lines": 177,
    "exports": [
     "const REQUEST_TIMEOUT_MS",
     "function handler",
@@ -57239,7 +57516,7 @@
   },
   "api/ideas.ts": {
    "path": "api/ideas.ts",
-   "lines": 232,
+   "lines": 229,
    "exports": [
     "const IDEA_CLOSED_MESSAGE",
     "const IDEA_DAILY_LIMIT",
@@ -57304,7 +57581,7 @@
   },
   "api/kit-ai.ts": {
    "path": "api/kit-ai.ts",
-   "lines": 194,
+   "lines": 203,
    "exports": [
     "const KIT_AI_DAILY_LIMIT",
     "const KIT_AI_GLOBAL_DAILY_LIMIT",
@@ -57366,7 +57643,7 @@
   },
   "api/notification-events-resend.ts": {
    "path": "api/notification-events-resend.ts",
-   "lines": 165,
+   "lines": 203,
    "exports": [
     "const REQUEST_TIMEOUT_MS",
     "const MAX_WEBHOOK_BODY_BYTES"
@@ -57400,12 +57677,12 @@
     {
      "name": "applyResendEvent",
      "params": "payload: ResendWebhookPayload, version: WebhookEventVersion, eventType: ResendEventType, emailId: string, providerEventI",
-     "body": "if (version !== 'v1') return json(400, { error: 'unsupported_webhook_version' }); return applyResendEventV1(payload, eventType, emailId, providerEventId);"
+     "body": "// `switch` com `default` em vez de `version !== 'v1'`: no dia em que a união // `WebhookEventVersion` crescer, o compilador aponta o caso faltante aqui em // vez de deixar um v2 cair silenciosamente no 400. switch (version) { case 'v1': case 'v2': // O evento é o mesmo nas duas; só a resposta a defeito permanente muda, // e isso é decidido em `acknowledgePermanentDefect`. return applyResendEventV1(payload, eventType, emailId, providerEventId, version); default: return json(400, { error: 'unsupp …"
     },
     {
      "name": "applyResendEventV1",
-     "params": "payload: ResendWebhookPayload, eventType: ResendEventType, emailId: string, providerEventId: string,",
-     "body": "let occurredAt = new Date().toISOString(); if (payload.created_at !== undefined) { const parsed = new Date(payload.created_at); if (Number.isNaN(parsed.getTime())) return json(400, { error: 'invalid_event_timestamp' }); occurredAt = parsed.toISOString(); } const controller = new AbortController(); const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS); try { const rawResult = await callSiteRpc<'apply_site_notification_provider_event', unknown>('apply_site_notification_provider_ …"
+     "params": "payload: ResendWebhookPayload, eventType: ResendEventType, emailId: string, providerEventId: string, version: WebhookEve",
+     "body": "let occurredAt = new Date().toISOString(); if (payload.created_at !== undefined) { const parsed = new Date(payload.created_at); // Carimbo de hora que não é data é defeito permanente: o mesmo corpo vai // falhar em toda reentrega. if (Number.isNaN(parsed.getTime())) { return acknowledgePermanentDefect(version, 'invalid_event_timestamp', 'O evento traz um carimbo de hora inválido.'); } occurredAt = parsed.toISOString(); } const controller = new AbortController(); const timeout = setTimeout(() => …"
     }
    ],
    "webhook_events": [
@@ -57416,7 +57693,7 @@
   },
   "api/notification-events-whatsapp.ts": {
    "path": "api/notification-events-whatsapp.ts",
-   "lines": 195,
+   "lines": 233,
    "exports": [
     "const REQUEST_TIMEOUT_MS",
     "const MAX_WEBHOOK_BODY_BYTES",
@@ -57466,7 +57743,7 @@
     {
      "name": "applyStatus",
      "params": "status: WhatsAppStatus, version: WebhookEventVersion",
-     "body": "if (version !== 'v1') return 'ignored'; // E-012: status com tipo inesperado é ignorado (200), em vez de virar // TypeError → 500 → reentrega infinita da Meta. Os demais da lista seguem. if (typeof status.id !== 'string' || typeof status.status !== 'string') return 'ignored'; if (status.timestamp !== undefined && typeof status.timestamp !== 'string') return 'ignored'; const eventType = eventTypeFor(status.status); if (!eventType || !status.id) return 'ignored'; let occurredAt = new Date().toISOS …"
+     "body": "// A versão é decidida uma vez em `applyWhatsAppEvent`, no nível do lote. A // guarda que existia aqui transformava versão não suportada em `'ignored'` → // 200 `{ ok: true }`: a Meta marcaria o lote como entregue e nunca o // reentregaria. Como só a v1 chega até aqui, o parâmetro fica para o dia em // que o despacho por versão descer para o status. void version; // E-012: status com tipo inesperado é ignorado (200), em vez de virar // TypeError → 500 → reentrega infinita da Meta. Os demais da l …"
     },
     {
      "name": "applyStatusesWithLimit",
@@ -57476,7 +57753,7 @@
     {
      "name": "applyWhatsAppEvent",
      "params": "payload: WhatsAppEvent, version: WebhookEventVersion",
-     "body": "if (version !== 'v1') return json(400, { error: 'unsupported_webhook_version' }); const statuses = whatsappStatuses(payload); if (statuses.length > MAX_STATUSES_PER_WEBHOOK) return json(413, { error: 'too_many_events' }); const outcomes = await applyStatusesWithLimit(statuses, MAX_CONCURRENT_STATUS_RPCS, version); // Só a falha transitória pede reentrega; status recusado pela RPC sai do lote. if (outcomes.includes('failed')) return json(500, { error: 'apply_failed' }); return json(200, { ok: tru …"
+     "body": "// `switch` com `default` em vez de `version !== 'v1'`: quando a união // `WebhookEventVersion` crescer, o compilador aponta o caso faltante aqui. switch (version) { case 'v1': case 'v2': // O lote é aplicado igual nas duas; só a resposta a defeito permanente // muda, e isso é decidido em `acknowledgePermanentDefect`. break; default: return json(400, { error: 'unsupported_webhook_version', message: UNSUPPORTED_WEBHOOK_VERSION_MESSAGE }); } const versionHeaders = webhookVersionHeaders(version); c …"
     }
    ]
   },
@@ -57698,7 +57975,7 @@
   },
   "api/search-intent.ts": {
    "path": "api/search-intent.ts",
-   "lines": 153,
+   "lines": 159,
    "exports": [
     "const SEARCH_INTENT_DAILY_LIMIT",
     "const SEARCH_INTENT_SITE_DAILY_LIMIT",
@@ -57760,7 +58037,7 @@
   },
   "api/shared-selections.ts": {
    "path": "api/shared-selections.ts",
-   "lines": 114,
+   "lines": 143,
    "exports": [
     "function handler",
     "default async"
@@ -57771,6 +58048,7 @@
     "Confira o nome da campanha e as pecas do kit.",
     "Envie o conteúdo como application/json.",
     "Envie uma solicitação válida.",
+    "Escolha entre 1 e 50 referências para compartilhar.",
     "O QR do presente nao esta disponivel agora.",
     "Origem não autorizada.",
     "empty_body"
@@ -57782,7 +58060,8 @@
     }
    ],
    "rule_comments": [
-    "Cinquenta referências válidas com variantes e nomes de kit no limite ocupam"
+    "Cinquenta referências válidas com variantes e nomes de kit no limite ocupam",
+    "A ação é a chave do despacho: recusá-la pelo schema distingue `required`"
    ]
   },
   "api/site-page.ts": {
@@ -58787,7 +59066,7 @@
   },
   "api/_lib/validatedHandler.ts": {
    "path": "api/_lib/validatedHandler.ts",
-   "lines": 80,
+   "lines": 79,
    "exports": [
     "const API_TIMEOUT_MS",
     "type ValidatedContext",
@@ -58803,7 +59082,8 @@
     }
    ],
    "rule_comments": [
-    "* Z-029 · Padrão de função Vercel com validação Zod, timeout e degradação"
+    "* Z-029 · Padrão de função Vercel com validação Zod, timeout e degradação",
+    "`fieldsFromZodError` dá o código real de cada campo (required,"
    ],
    "doc": "Z-029 · Padrão de função Vercel com validação Zod, timeout e degradação `validatedHandler(schema, fn)` encapsula: - Parse do corpo JSON com Zod (422 em caso de falha) - Timeout de 20 s via AbortController (503 se a fn demorar mais) - Envelope de erro via ApiError / sendApiError - CORS básico (pré-vô …"
   },
@@ -58825,22 +59105,58 @@
   },
   "api/_lib/webhookVersion.ts": {
    "path": "api/_lib/webhookVersion.ts",
-   "lines": 22,
+   "lines": 66,
    "exports": [
     "type WebhookEventVersion",
     "const WEBHOOK_VERSION_HEADER",
+    "const UNSUPPORTED_WEBHOOK_VERSION_MESSAGE",
+    "function webhookVersionHeaders",
     "function resolveWebhookVersion"
+   ],
+   "enums": [
+    {
+     "name": "WebhookEventVersion",
+     "values": "v1 | v2"
+    }
    ],
    "params": [
     {
      "name": "WEBHOOK_VERSION_HEADER",
      "value": "'x-webhook-version'"
+    },
+    {
+     "name": "UNSUPPORTED_WEBHOOK_VERSION_MESSAGE",
+     "value": "'Versão de webhook não suportada. Use v1 ou v2.'"
+    },
+    {
+     "name": "V1_DEPRECATION",
+     "value": "'@1798761600'"
+    },
+    {
+     "name": "V1_SUNSET",
+     "value": "'Thu, 01 Jul 2027 00:00:00 GMT'"
     }
+   ],
+   "rule_comments": [
+    "- **v2**: mesmo evento, mesma assinatura, mesmo limite de corpo; muda só o que",
+    "`Sunset` (RFC 8594) = 2027-07-01, prazo mais longo que o do contrato de"
+   ]
+  },
+  "api/_lib/schemas/approvalToken.ts": {
+   "path": "api/_lib/schemas/approvalToken.ts",
+   "lines": 34,
+   "exports": [
+    "const approvalTokenRequestSchema",
+    "type ApprovalTokenRequest"
+   ],
+   "rule_comments": [
+    "* O schema confere o tipo das chaves que o normalizador lê; limite de tamanho,",
+    "* Prazo em AAAA-MM-DD. */"
    ]
   },
   "api/_lib/schemas/briefingAsset.ts": {
    "path": "api/_lib/schemas/briefingAsset.ts",
-   "lines": 39,
+   "lines": 52,
    "exports": [
     "const briefingAssetRequestSchema",
     "type BriefingAssetRequest",
@@ -58849,6 +59165,18 @@
    ],
    "rule_comments": [
     "o limite de corpo HTTP é decidido antes, em `declaresOversizedBody`."
+   ]
+  },
+  "api/_lib/schemas/campaignToken.ts": {
+   "path": "api/_lib/schemas/campaignToken.ts",
+   "lines": 37,
+   "exports": [
+    "const campaignTokenRequestSchema",
+    "type CampaignTokenRequest"
+   ],
+   "rule_comments": [
+    "limite de tamanho, termo proibido, corte de lista e normalização de SKU",
+    "* Prazo em AAAA-MM-DD. */"
    ]
   },
   "api/_lib/schemas/customerProposal.ts": {
@@ -58994,6 +59322,43 @@
     "type ResendEvent"
    ]
   },
+  "api/_lib/schemas/searchIntentRequest.ts": {
+   "path": "api/_lib/schemas/searchIntentRequest.ts",
+   "lines": 24,
+   "exports": [
+    "const searchIntentRequestSchema",
+    "type SearchIntentRequestBody"
+   ]
+  },
+  "api/_lib/schemas/sharedSelection.ts": {
+   "path": "api/_lib/schemas/sharedSelection.ts",
+   "lines": 78,
+   "exports": [
+    "const SHARED_SELECTION_ACTIONS",
+    "type SharedSelectionAction",
+    "const sharedSelectionActionSchema",
+    "const sharedSelectionCreateSchema",
+    "function sharedSelectionFields"
+   ],
+   "enums": [
+    {
+     "name": "SHARED_SELECTION_ACTIONS",
+     "values": "'create', 'read', 'revoke', 'present'"
+    }
+   ],
+   "params": [
+    {
+     "name": "MAX_ITEMS",
+     "value": "50"
+    }
+   ],
+   "rule_comments": [
+    "* O schema cobre **apenas** o que o handler lê no topo do corpo. A validação",
+    "(declarado em tests/api/contracts/validation-matrix.contract.test.ts:284).",
+    "é de campo (origem, limite de corpo, indisponibilidade) — esses mantêm o",
+    "que não é objeto) ou de transporte (origem, content-type, limite). Essas"
+   ]
+  },
   "api/_lib/schemas/whatsappEvent.ts": {
    "path": "api/_lib/schemas/whatsappEvent.ts",
    "lines": 49,
@@ -59014,6 +59379,17 @@
    ],
    "rule_comments": [
     "conferirem a regra num lugar só."
+   ]
+  },
+  "api/_lib/schemas/zodFields.ts": {
+   "path": "api/_lib/schemas/zodFields.ts",
+   "lines": 85,
+   "exports": [
+    "function zodFieldPath",
+    "function fieldsFromZodError"
+   ],
+   "rule_comments": [
+    "`required`/`invalid_type`/`out_of_range` em `api/_lib/contracts.ts`; isto dá a"
    ]
   },
   "docs/audits/closure-review-20260912/build-matrix.mjs": {
@@ -60628,7 +61004,7 @@
   },
   "scripts/graphify.mjs": {
    "path": "scripts/graphify.mjs",
-   "lines": 990,
+   "lines": 995,
    "exports": [
     "const GRAPH_FINGERPRINT_CONFIG_FILES",
     "function assertSafeRoot",
@@ -76893,28 +77269,29 @@
   },
   "src/lib/pg4/pricing/priceBands.test.ts": {
    "path": "src/lib/pg4/pricing/priceBands.test.ts",
-   "lines": 74,
+   "lines": 91,
    "is_test": true,
    "doc": "Portado de Promo_Gifts_V4/src/lib/pg4/pricing/priceBands.test.ts @ 4d1c7c6 em 2026-12-24; alterações: cobre estimativa por quantidade, faixa fora do cadastro e leitura da view.",
    "tests": [
     "priceBands (Z-154)",
-    "linha sem valor ou sem quantidade fica de fora",
-    "linha completa vira faixa com moeda padrao e data sem hora",
+    "volume sem valor fica de fora",
+    "uma linha da view vira uma faixa por volume, com moeda padrao e data sem hora",
     "ordena por quantidade e descarta faixa repetida",
     "usa a maior faixa cabivel, como a regra do V4",
     "sem view publicada a busca devolve lista vazia, nunca erro",
-    "a busca filtra pelo SKU e ordena a resposta",
+    "a busca so pede colunas que a view tem",
+    "SKU fora da view nao mostra faixa",
     "SKU vazio nao consulta o banco",
     "formata em real e mantem o aviso aprovado"
    ]
   },
   "src/lib/pg4/pricing/priceBands.ts": {
    "path": "src/lib/pg4/pricing/priceBands.ts",
-   "lines": 111,
+   "lines": 110,
    "exports": [
     "const PRICE_BAND_QUANTITIES",
     "interface PriceBand",
-    "function parsePriceBand",
+    "function parsePriceBandRow",
     "function sortPriceBands",
     "function estimateForQuantity",
     "const PRICE_BAND_NOTICE",
@@ -76941,9 +77318,9 @@
    "doc": "Portado de Promo_Gifts_V4/src/lib/pg4/pricing/priceBands.ts @ 4d1c7c6 em 2026-12-24; alterações: leitura da faixa de preço por volume direto de v_site_price_bands, com estimativa por quantidade e aviso de faixa. Z-154: faixas de preço \"a partir de\" por volume (100 / 300 / 500 un.), lidas da view `v_ …",
    "calc_fns": [
     {
-     "name": "parsePriceBand",
+     "name": "parsePriceBandRow",
      "params": "linha: LinhaView",
-     "body": "const quantidade = numero(linha.quantity); const aPartirDe = numero(linha.from_unit_price); if (quantidade === null || aPartirDe === null) return null; return { quantidade, moeda: linha.currency?.trim() || MOEDA_PADRAO, aPartirDe, validoAte: linha.valid_until?.slice(0, 10) ?? null, };"
+     "body": "const moeda = linha.moeda?.trim() || MOEDA_PADRAO; const validoAte = linha.valid_until?.slice(0, 10) ?? null; return PRICE_BAND_QUANTITIES.flatMap((quantidade) => { const aPartirDe = numero(linha[`a_partir_de_${quantidade}` as const]); return aPartirDe === null ? [] : [{ quantidade, moeda, aPartirDe, validoAte }]; });"
     },
     {
      "name": "sortPriceBands",
@@ -76953,7 +77330,7 @@
     {
      "name": "fetchPriceBands",
      "params": "sku: string, options: FetchOptions = {}",
-     "body": "const chave = sku?.trim(); if (!chave) return []; const params = new URLSearchParams({ select: 'quantity,currency,from_unit_price,valid_until', sku: `eq.${chave}`, order: 'quantity.asc', }); const buscar = options.fetcher ?? rest; try { const { data } = await buscar<LinhaView[]>('v_site_price_bands', params, options.signal); if (!Array.isArray(data)) return []; const faixas = data.map(parsePriceBand).filter((faixa): faixa is PriceBand => faixa !== null); return sortPriceBands(faixas); } catch { …"
+     "body": "const chave = sku?.trim(); if (!chave) return []; const params = new URLSearchParams({ select: 'a_partir_de_100,a_partir_de_300,a_partir_de_500,moeda,valid_until', sku: `eq.${chave}`, limit: '1', }); const buscar = options.fetcher ?? rest; try { const { data } = await buscar<LinhaView[]>('v_site_price_bands', params, options.signal); const linha = Array.isArray(data) ? data[0] : undefined; return linha ? parsePriceBandRow(linha) : []; } catch { return []; }"
     }
    ]
   },
@@ -81403,6 +81780,32 @@
     "%s não devolve status nenhum, em vez de quebrar"
    ]
   },
+  "tests/api/contracts/ai-endpoints.contract.test.ts": {
+   "path": "tests/api/contracts/ai-endpoints.contract.test.ts",
+   "lines": 181,
+   "is_test": true,
+   "errors": [
+    "${what} não pode ser chamado numa recusa de contrato"
+   ],
+   "params": [
+    {
+     "name": "ENOUGH_TEXT",
+     "value": "'Quero um kit de boas-vindas para o time novo.'"
+    }
+   ],
+   "rule_comments": [
+    "* Contrato de validação dos quatro POST de IA/consulta (E-004)",
+    "o issue do discriminador não tem caminho; `mode` ausente sai `required` e",
+    "* Limitador sempre liberado: o limite de uso não é o assunto deste arquivo. */",
+    "posterior à validação precise de ambiente ou de banco."
+   ],
+   "tests": [
+    "contrato de validação dos POST de IA e consulta (E-004)",
+    "cobre os quatro POST de IA/consulta que ficam fora de postEndpoints.ts",
+    "%s · %s",
+    "search-intent degrada knownGroups de tipo errado para lista vazia, sem descartar a query"
+   ]
+  },
   "tests/api/contracts/backward-compatibility.contract.test.ts": {
    "path": "tests/api/contracts/backward-compatibility.contract.test.ts",
    "lines": 70,
@@ -81417,7 +81820,7 @@
   },
   "tests/api/contracts/invalid-json.contract.test.ts": {
    "path": "tests/api/contracts/invalid-json.contract.test.ts",
-   "lines": 76,
+   "lines": 84,
    "is_test": true,
    "errors": [
     "Invalid JSON"
@@ -81539,7 +81942,7 @@
   },
   "tests/api/contracts/response-shapes.contract.test.ts": {
    "path": "tests/api/contracts/response-shapes.contract.test.ts",
-   "lines": 221,
+   "lines": 255,
    "is_test": true,
    "errors": [
     "fetch inesperado: ${String(url)}"
@@ -81569,6 +81972,9 @@
     "shared-selections revoke 200: só a confirmação",
     "briefing-assets 200: instante da verificação",
     "customer-proposals 200: só a URL assinada",
+    "quote-requests 201 sem cabeçalho de versão (= v1): leva Deprecation e Sunset",
+    "quote-requests 201 com x-contract-version v2: sem Deprecation nem Sunset",
+    "contact-requests 201 sem cabeçalho de versão (= v1): leva Deprecation e Sunset",
     "erro",
     "lead v1: erro de campo é 422 validation_failed, igual à v2 (E-004)",
     "lead v1: corpo fora do formato continua 400 invalid_request",
@@ -81581,9 +81987,43 @@
     "%s 401 sem sessão"
    ]
   },
+  "tests/api/contracts/schema-coverage.contract.test.ts": {
+   "path": "tests/api/contracts/schema-coverage.contract.test.ts",
+   "lines": 127,
+   "is_test": true,
+   "rule_comments": [
+    "* Guarda de cobertura de validação dos endpoints HTTP.",
+    "* O pedido era \"nenhum endpoint fica sem validação\". Uma lista escrita à mão",
+    "papel das matrizes por endpoint (`validation-matrix`, `signed-tokens`,",
+    "todo endpoint com corpo passa por schema. A validação profunda de cada"
+   ],
+   "tests": [
+    "cobertura de validação dos endpoints de api/ (E-009)",
+    "toda função de api/ está declarada: com corpo (e schema) ou sem corpo",
+    "nenhum endpoint que aceita corpo ficou fora da lista de schemas",
+    "nenhum endpoint declarado como sem corpo lê o corpo da requisição",
+    "a lista de validação manual não cresceu"
+   ]
+  },
+  "tests/api/contracts/signed-tokens.contract.test.ts": {
+   "path": "tests/api/contracts/signed-tokens.contract.test.ts",
+   "lines": 165,
+   "is_test": true,
+   "rule_comments": [
+    "o limite de corpo e o corpo do 201 divergem.",
+    "* Limite de corpo de cada handler (`MAX_BODY_BYTES`), em bytes. */",
+    "então passa pelo limite de tamanho e é o schema quem recusa — 422 com"
+   ],
+   "tests": [
+    "contrato dos POST que assinam token (approval-token e campaign-token)",
+    "%s · %s",
+    "o limite de corpo é de cada endpoint: 5 KiB passa na campanha e é recusado na capa",
+    "%s · %s"
+   ]
+  },
   "tests/api/contracts/validation-matrix.contract.test.ts": {
    "path": "tests/api/contracts/validation-matrix.contract.test.ts",
-   "lines": 428,
+   "lines": 430,
    "is_test": true,
    "errors": [
     "fetch inesperado: ${target}"
@@ -81611,6 +82051,68 @@
     "matriz de validação dos demais POST públicos (E-014)",
     "cobre todos os POST públicos fora do fluxo de lead",
     "%s · %s"
+   ]
+  },
+  "tests/api/contracts/webhook-version.contract.test.ts": {
+   "path": "tests/api/contracts/webhook-version.contract.test.ts",
+   "lines": 429,
+   "is_test": true,
+   "params": [
+    {
+     "name": "V1_DEPRECATION",
+     "value": "'@1798761600'"
+    },
+    {
+     "name": "V1_SUNSET",
+     "value": "'Thu, 01 Jul 2027 00:00:00 GMT'"
+    }
+   ],
+   "rule_comments": [
+    "banco — um formato que não sabemos ler não pode virar linha de evento.",
+    "* Assinatura, limite de corpo, mapeamento de tipo e caminhos de erro da RPC são",
+    "* Banco de mentira que só atende o caminho feliz; recusa de versão não pode chegar aqui. */",
+    "evento pode chegar inteiro: por isso não entra na regra de defeito"
+   ],
+   "tests": [
+    "contrato de versão dos webhooks de entrada (E-042)",
+    "cobre os dois webhooks de entrada em todas as tabelas",
+    "%s · v1 retroativa: %s responde o mesmo sucesso",
+    "%s · versão ",
+    "%s · assinatura inválida tem precedência sobre a versão desconhecida",
+    "%s · corpo válido responde 2xx e corpo fora do formato responde 400 com message",
+    "whatsapp · lote de status válidos com versão desconhecida sai 400, nunca 200 { ok: true }",
+    "%s · %s é aceito e responde o mesmo corpo de sucesso da v1",
+    "%s · sucesso da v1 leva Deprecation e Sunset; o da v2 não leva nenhum",
+    "%s · %s continua recebendo o aviso de descontinuação, sem mudar o corpo",
+    "%s · o MESMO corpo fora do formato: v1 recusa com 400, v2 confirma com 200 applied:false",
+    "resend · carimbo de hora inválido: v1 recusa com 400, v2 confirma com 200 applied:false",
+    "%s · JSON quebrado segue 400 nas duas versões: é defeito de transporte",
+    "%s · versão desconhecida não ganha cabeçalho de descontinuação"
+   ]
+  },
+  "tests/api/contracts/zod-fields.contract.test.ts": {
+   "path": "tests/api/contracts/zod-fields.contract.test.ts",
+   "lines": 131,
+   "is_test": true,
+   "errors": [
+    "o corpo devia ter sido recusado"
+   ],
+   "rule_comments": [
+    "distinção que o enum existe para fazer — e ela não pode vir do texto da"
+   ],
+   "tests": [
+    "zodFieldPath",
+    "escreve índice de lista em colchete, como o fluxo de lead",
+    "fieldsFromZodError: código por campo (E-004)",
+    "chave que não veio é ",
+    "tipo trocado é ",
+    "valor vazio é ",
+    "número abaixo do mínimo é ",
+    "formato errado é ",
+    "nomeia o campo dentro de lista com índice",
+    "usa ",
+    "todo código emitido pertence ao enum de ",
+    "não repete o mesmo par campo+código"
    ]
   },
   "tests/scripts/app-shell-sem-tela-branca.test.ts": {
@@ -82623,10 +83125,61 @@
   }
  },
  "git": {
-  "sha": "74310cfc36ae1a4efe0375c63ad154ec971e6fe1",
+  "sha": "d125e44be5ee99e35ba51e449e81d7d0ecd56d13",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "d125e44",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "fix: faixa de preço lê as colunas reais de v_site_price_bands (Z-154) (#818)",
+    "files": [
+     "src/lib/pg4/pricing/priceBands.test.ts",
+     "src/lib/pg4/pricing/priceBands.ts"
+    ]
+   },
+   {
+    "sha": "e72bd3c",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "feat: v2 dos webhooks de entrada e contrato Zod do shared-selections (rebase da #802) (#812)",
+    "files": [
+     "api/_lib/schemas/approvalToken.ts",
+     "api/_lib/schemas/briefingAsset.ts",
+     "api/_lib/schemas/campaignToken.ts",
+     "api/_lib/schemas/searchIntentRequest.ts",
+     "api/_lib/schemas/sharedSelection.ts",
+     "api/_lib/schemas/zodFields.ts",
+     "api/_lib/validatedHandler.ts",
+     "api/_lib/webhookVersion.ts",
+     "api/approval-token.ts",
+     "api/briefing-assets.ts",
+     "api/campaign-token.ts",
+     "api/cnpj.ts",
+     "api/customer-proposals.ts",
+     "api/ideas.ts",
+     "api/kit-ai.ts",
+     "api/notification-events-resend.ts",
+     "api/notification-events-whatsapp.ts",
+     "api/search-intent.ts",
+     "api/shared-selections.ts",
+     "docs/CONTRATOS_API.md",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/decisoes/2026-12-26-sunset-v1-webhooks-de-entrada.md",
+     "scripts/graphify.mjs",
+     "tests/api/contracts/ai-endpoints.contract.test.ts",
+     "tests/api/contracts/invalid-json.contract.test.ts",
+     "tests/api/contracts/response-shapes.contract.test.ts",
+     "tests/api/contracts/schema-coverage.contract.test.ts",
+     "tests/api/contracts/signed-tokens.contract.test.ts",
+     "tests/api/contracts/validation-matrix.contract.test.ts",
+     "tests/api/contracts/webhook-version.contract.test.ts",
+     "tests/api/contracts/zod-fields.contract.test.ts",
+     "tests/api/notification-events-resend.test.ts",
+     "tests/api/notification-events-whatsapp.test.ts"
+    ]
+   },
    {
     "sha": "74310cf",
     "date": "2026-12-26",
@@ -82998,34 +83551,12 @@
      "src/lib/momentReminder.test.ts",
      "src/lib/momentReminder.ts"
     ]
-   },
-   {
-    "sha": "663b2b3",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "chore: versiona o grafo do Graphify no GitHub (padrão do ecossistema) (#762)",
-    "files": [
-     ".gitignore",
-     "AGENTS.md",
-     "docs/GRAPHIFY.md",
-     "graphify-out/GRAPH_REPORT.md",
-     "graphify-out/manifest.json"
-    ]
-   },
-   {
-    "sha": "609e837",
-    "date": "2026-12-24",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): bump the actions-minor-and-patch group across 1 directory with 2 updates (#760)",
-    "files": [
-     ".github/workflows/codeql.yml"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    18
+    19
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -83050,6 +83581,14 @@
    [
     "src/styles.css",
     3
+   ],
+   [
+    "src/lib/pg4/pricing/priceBands.test.ts",
+    2
+   ],
+   [
+    "src/lib/pg4/pricing/priceBands.ts",
+    2
    ],
    [
     "docs/AUTOMACAO_LOCAL.md",
@@ -83094,14 +83633,6 @@
    [
     "docs/plano-z/04-blocos-G-H.md",
     2
-   ],
-   [
-    ".github/workflows/cron-commercial-alerts.yml",
-    1
-   ],
-   [
-    ".github/workflows/cron-notifications.yml",
-    1
    ]
   ]
  }

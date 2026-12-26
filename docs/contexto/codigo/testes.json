@@ -5,9 +5,9 @@
   "vitest",
   "playwright"
  ],
- "total": 587,
+ "total": 592,
  "por_tipo": {
-  "contrato": 13,
+  "contrato": 18,
   "e2e": 55,
   "pytest": 4,
   "unit": 456
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "tests/",
-   "arquivos": 176
+   "arquivos": 181
   },
   {
    "padrao": "e2e/",
@@ -2368,11 +2368,11 @@
   {
    "arquivo": "src/lib/pg4/pricing/priceBands.test.ts",
    "tipo": "unit",
-   "linhas": 74,
+   "linhas": 91,
    "testa": [
     "src/lib/pg4/pricing/priceBands.ts"
    ],
-   "casos": 8
+   "casos": 9
   },
   {
    "arquivo": "src/lib/privacyNotice.test.ts",
@@ -3463,6 +3463,20 @@
    "casos": 10
   },
   {
+   "arquivo": "tests/api/contracts/ai-endpoints.contract.test.ts",
+   "tipo": "contrato",
+   "linhas": 181,
+   "testa": [
+    "api/_lib/apiError.ts",
+    "api/_lib/apiTypes.ts",
+    "api/cnpj.ts",
+    "api/ideas.ts",
+    "api/kit-ai.ts",
+    "api/search-intent.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "tests/api/contracts/backward-compatibility.contract.test.ts",
    "tipo": "contrato",
    "linhas": 70,
@@ -3475,7 +3489,7 @@
   {
    "arquivo": "tests/api/contracts/invalid-json.contract.test.ts",
    "tipo": "contrato",
-   "linhas": 76,
+   "linhas": 84,
    "testa": [
     "api/_lib/leadHandler.ts"
    ],
@@ -3543,20 +3557,57 @@
   {
    "arquivo": "tests/api/contracts/response-shapes.contract.test.ts",
    "tipo": "contrato",
-   "linhas": 221,
+   "linhas": 255,
    "testa": [],
-   "casos": 19
+   "casos": 22
+  },
+  {
+   "arquivo": "tests/api/contracts/schema-coverage.contract.test.ts",
+   "tipo": "contrato",
+   "linhas": 127,
+   "testa": [],
+   "casos": 7
+  },
+  {
+   "arquivo": "tests/api/contracts/signed-tokens.contract.test.ts",
+   "tipo": "contrato",
+   "linhas": 165,
+   "testa": [
+    "api/_lib/apiTypes.ts",
+    "api/approval-token.ts",
+    "api/campaign-token.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "tests/api/contracts/validation-matrix.contract.test.ts",
    "tipo": "contrato",
-   "linhas": 428,
+   "linhas": 430,
    "testa": [
     "api/_lib/schemas/lead.ts",
     "api/contact-requests.ts",
     "api/quote-requests.ts"
    ],
    "casos": 17
+  },
+  {
+   "arquivo": "tests/api/contracts/webhook-version.contract.test.ts",
+   "tipo": "contrato",
+   "linhas": 429,
+   "testa": [
+    "api/notification-events-resend.ts",
+    "api/notification-events-whatsapp.ts"
+   ],
+   "casos": 13
+  },
+  {
+   "arquivo": "tests/api/contracts/zod-fields.contract.test.ts",
+   "tipo": "contrato",
+   "linhas": 131,
+   "testa": [
+    "api/_lib/schemas/zodFields.ts"
+   ],
+   "casos": 10
   },
   {
    "arquivo": "tests/api/cron-watchdog.test.ts",
@@ -5007,8 +5058,8 @@
  ],
  "cobertura_por_arquivo": {
   "api/_lib/aiProvider.ts": 5,
-  "api/_lib/apiError.ts": 1,
-  "api/_lib/apiTypes.ts": 6,
+  "api/_lib/apiError.ts": 2,
+  "api/_lib/apiTypes.ts": 8,
   "api/_lib/campaignShareSecret.ts": 1,
   "api/_lib/catalogValidation.ts": 3,
   "api/_lib/commercialTeamAlerts.ts": 3,
@@ -5031,24 +5082,27 @@
   "api/_lib/rateLimit.ts": 1,
   "api/_lib/schemas/lead.ts": 4,
   "api/_lib/schemas/whatsappEvent.ts": 1,
+  "api/_lib/schemas/zodFields.ts": 1,
   "api/_lib/sharedSelections.ts": 2,
   "api/_lib/siteDatabase.ts": 3,
   "api/_lib/siteOrigin.ts": 1,
   "api/_lib/validatedHandler.ts": 1,
   "api/_lib/webhookSignature.ts": 1,
+  "api/approval-token.ts": 1,
   "api/briefing-assets.ts": 3,
-  "api/cnpj.ts": 1,
+  "api/campaign-token.ts": 1,
+  "api/cnpj.ts": 2,
   "api/commercial-alerts.ts": 2,
   "api/contact-requests.ts": 4,
   "api/cron-watchdog.ts": 2,
   "api/customer-proposals.ts": 3,
   "api/health.ts": 1,
-  "api/ideas.ts": 2,
-  "api/kit-ai.ts": 1,
+  "api/ideas.ts": 3,
+  "api/kit-ai.ts": 2,
   "api/llms-full.ts": 1,
   "api/not-found.ts": 2,
-  "api/notification-events-resend.ts": 1,
-  "api/notification-events-whatsapp.ts": 1,
+  "api/notification-events-resend.ts": 2,
+  "api/notification-events-whatsapp.ts": 2,
   "api/notifications.ts": 2,
   "api/og-card.ts": 1,
   "api/present-page.ts": 1,
@@ -5056,7 +5110,7 @@
   "api/quote-requests.ts": 4,
   "api/retention.ts": 2,
   "api/robots.ts": 1,
-  "api/search-intent.ts": 1,
+  "api/search-intent.ts": 2,
   "api/sector-demand.ts": 1,
   "api/shared-selections.ts": 2,
   "api/site-page.ts": 4,
@@ -5405,8 +5459,6 @@
  },
  "sem_teste": {
   "telas": [
-   "api/approval-token.ts",
-   "api/campaign-token.ts",
    "src/pages/AboutPage.tsx",
    "src/pages/CatalogPage.tsx",
    "src/pages/CatalogsPage.tsx",

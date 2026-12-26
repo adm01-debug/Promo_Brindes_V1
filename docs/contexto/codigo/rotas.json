@@ -232,12 +232,28 @@
    "hooks": [],
    "hooks_locais": [],
    "tabelas": [],
-   "rpcs": [],
+   "rpcs": [
+    "check_cron_heartbeats",
+    "check_site_rate_limit",
+    "claim_site_commercial_team_alert",
+    "claim_site_notification_deliveries",
+    "claim_site_quote_notification",
+    "create_site_contact_request",
+    "create_site_quote_request",
+    "finalize_site_notification_delivery",
+    "preflight_site_lead_request",
+    "record_cron_heartbeat",
+    "record_site_notification_dispatch_started",
+    "record_site_notification_provider_acceptance",
+    "site_notification_queue_health"
+   ],
    "edges": [],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 6
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 29
   },
   {
    "protegida": false,
@@ -277,7 +293,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 28
+   "arquivos_puxados": 29
   },
   {
    "protegida": false,
@@ -293,12 +309,28 @@
    "hooks": [],
    "hooks_locais": [],
    "tabelas": [],
-   "rpcs": [],
+   "rpcs": [
+    "check_cron_heartbeats",
+    "check_site_rate_limit",
+    "claim_site_commercial_team_alert",
+    "claim_site_notification_deliveries",
+    "claim_site_quote_notification",
+    "create_site_contact_request",
+    "create_site_quote_request",
+    "finalize_site_notification_delivery",
+    "preflight_site_lead_request",
+    "record_cron_heartbeat",
+    "record_site_notification_dispatch_started",
+    "record_site_notification_provider_acceptance",
+    "site_notification_queue_health"
+   ],
    "edges": [],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 5
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 28
   },
   {
    "protegida": false,
@@ -335,7 +367,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 23
+   "arquivos_puxados": 24
   },
   {
    "protegida": false,
@@ -373,7 +405,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 24
+   "arquivos_puxados": 25
   },
   {
    "protegida": false,
@@ -410,7 +442,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 24
+   "arquivos_puxados": 25
   },
   {
    "protegida": false,
@@ -447,7 +479,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 24
+   "arquivos_puxados": 25
   },
   {
    "protegida": false,
@@ -485,7 +517,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 25
+   "arquivos_puxados": 26
   },
   {
    "protegida": false,
@@ -522,7 +554,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 24
+   "arquivos_puxados": 25
   },
   {
    "protegida": false,
@@ -561,7 +593,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 34
+   "arquivos_puxados": 35
   },
   {
    "protegida": false,
@@ -600,7 +632,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 29
+   "arquivos_puxados": 30
   },
   {
    "protegida": false,
@@ -684,7 +716,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 28
+   "arquivos_puxados": 29
   },
   {
    "protegida": false,
@@ -722,7 +754,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 28
+   "arquivos_puxados": 29
   },
   {
    "protegida": false,
@@ -759,7 +791,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 23
+   "arquivos_puxados": 24
   },
   {
    "protegida": false,
@@ -863,7 +895,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 24
+   "arquivos_puxados": 25
   },
   {
    "protegida": false,
@@ -909,7 +941,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 24
+   "arquivos_puxados": 25
   },
   {
    "protegida": false,
@@ -971,7 +1003,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 28
+   "arquivos_puxados": 30
   },
   {
    "protegida": false,
@@ -1008,7 +1040,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 24
+   "arquivos_puxados": 25
   },
   {
    "protegida": false,
@@ -1050,7 +1082,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 27
+   "arquivos_puxados": 29
   },
   {
    "protegida": false,
@@ -2573,12 +2605,45 @@
    "arquivo": "api/approval-token.ts",
    "tabelas": [],
    "env": [
+    "COMMERCIAL_TEAM_ALERT_EMAIL",
+    "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
+    "COMMERCIAL_TEAM_WEBHOOK_URL",
+    "CRON_SECRET",
+    "LEAD_SCHEMA_STRICT",
+    "OPERATIONS_ALERT_WEBHOOK_TOKEN",
+    "OPERATIONS_ALERT_WEBHOOK_URL",
+    "RESEND_API_KEY",
+    "SITE_EMAIL_FROM",
+    "SITE_PREVIEW_SUPABASE_PROJECT_REF",
     "SITE_PUBLIC_ORIGIN",
+    "SITE_REQUEST_HASH_SALT",
+    "SITE_SUPABASE_SECRET_KEY",
+    "SITE_SUPABASE_SERVICE_JWT",
+    "SITE_SUPABASE_URL",
     "VERCEL_BRANCH_URL",
     "VERCEL_ENV",
-    "VERCEL_URL"
+    "VERCEL_URL",
+    "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
+    "WHATSAPP_ACCESS_TOKEN",
+    "WHATSAPP_GRAPH_API_VERSION",
+    "WHATSAPP_PHONE_NUMBER_ID",
+    "WHATSAPP_QUOTE_TEMPLATE"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "check_cron_heartbeats",
+    "check_site_rate_limit",
+    "claim_site_commercial_team_alert",
+    "claim_site_notification_deliveries",
+    "claim_site_quote_notification",
+    "create_site_contact_request",
+    "create_site_quote_request",
+    "finalize_site_notification_delivery",
+    "preflight_site_lead_request",
+    "record_cron_heartbeat",
+    "record_site_notification_dispatch_started",
+    "record_site_notification_provider_acceptance",
+    "site_notification_queue_health"
+   ],
    "diretos": {
     "tabelas": [],
     "rpcs": [],
@@ -2663,12 +2728,45 @@
    "arquivo": "api/campaign-token.ts",
    "tabelas": [],
    "env": [
+    "COMMERCIAL_TEAM_ALERT_EMAIL",
+    "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
+    "COMMERCIAL_TEAM_WEBHOOK_URL",
+    "CRON_SECRET",
+    "LEAD_SCHEMA_STRICT",
+    "OPERATIONS_ALERT_WEBHOOK_TOKEN",
+    "OPERATIONS_ALERT_WEBHOOK_URL",
+    "RESEND_API_KEY",
+    "SITE_EMAIL_FROM",
+    "SITE_PREVIEW_SUPABASE_PROJECT_REF",
     "SITE_PUBLIC_ORIGIN",
+    "SITE_REQUEST_HASH_SALT",
+    "SITE_SUPABASE_SECRET_KEY",
+    "SITE_SUPABASE_SERVICE_JWT",
+    "SITE_SUPABASE_URL",
     "VERCEL_BRANCH_URL",
     "VERCEL_ENV",
-    "VERCEL_URL"
+    "VERCEL_URL",
+    "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
+    "WHATSAPP_ACCESS_TOKEN",
+    "WHATSAPP_GRAPH_API_VERSION",
+    "WHATSAPP_PHONE_NUMBER_ID",
+    "WHATSAPP_QUOTE_TEMPLATE"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "check_cron_heartbeats",
+    "check_site_rate_limit",
+    "claim_site_commercial_team_alert",
+    "claim_site_notification_deliveries",
+    "claim_site_quote_notification",
+    "create_site_contact_request",
+    "create_site_quote_request",
+    "finalize_site_notification_delivery",
+    "preflight_site_lead_request",
+    "record_cron_heartbeat",
+    "record_site_notification_dispatch_started",
+    "record_site_notification_provider_acceptance",
+    "site_notification_queue_health"
+   ],
    "diretos": {
     "tabelas": [],
     "rpcs": [],

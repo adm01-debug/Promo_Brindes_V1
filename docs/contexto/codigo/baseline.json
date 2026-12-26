@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "74310cfc36ae1a4efe0375c63ad154ec971e6fe1",
+  "commit": "d125e44be5ee99e35ba51e449e81d7d0ecd56d13",
   "branch": "main",
-  "data_commit": "2026-12-26T14:18:40Z",
+  "data_commit": "2026-12-26T16:03:31Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "d125e44",
+    "data": "2026-12-26",
+    "assunto": "fix: faixa de preço lê as colunas reais de v_site_price_bands (Z-154) (#818)"
+   },
+   {
+    "sha": "e72bd3c",
+    "data": "2026-12-26",
+    "assunto": "feat: v2 dos webhooks de entrada e contrato Zod do shared-selections (rebase da #802) (#812)"
+   },
    {
     "sha": "74310cf",
     "data": "2026-12-26",
@@ -121,23 +131,13 @@
     "sha": "a8f6ac0",
     "data": "2026-12-24",
     "assunto": "feat(quiz): verba escolhida vira numero e conversa com o alcance (Z-155) (#777)"
-   },
-   {
-    "sha": "085ae57",
-    "data": "2026-12-24",
-    "assunto": "chore(perf): teto do CSS volta a ter folga (315 -> 320 KiB) (#779)"
-   },
-   {
-    "sha": "10c9a8f",
-    "data": "2026-12-24",
-    "assunto": "feat(produto): video de uso avisa qual cor aparece (Z-145) + plano com as Z ja entregues (#778)"
    }
   ],
-  "arquivos_mudados_7d": 126,
+  "arquivos_mudados_7d": 158,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 204
+    "mudancas": 205
    },
    {
     "pasta": "src/components/feed",
@@ -168,16 +168,16 @@
     "mudancas": 41
    },
    {
+    "pasta": "tests/api/contracts",
+    "mudancas": 40
+   },
+   {
     "pasta": "site-supabase/supabase/migrations",
     "mudancas": 38
    },
    {
     "pasta": "src/pages/QuotePage.tsx",
     "mudancas": 35
-   },
-   {
-    "pasta": "tests/api/contracts",
-    "mudancas": 32
    },
    {
     "pasta": "src/components/QuoteDrawer.tsx",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 204
+    "mudancas": 205
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
@@ -274,10 +274,6 @@
     "mudancas": 20
    },
    {
-    "arquivo": "src/pages/CommemorativeDatesPage.tsx",
-    "mudancas": 19
-   },
-   {
     "arquivo": "docs/AUTOMACAO_LOCAL.md",
     "mudancas": 18
    },
@@ -286,8 +282,8 @@
     "mudancas": 18
    },
    {
-    "arquivo": "api/site-page.ts",
-    "mudancas": 17
+    "arquivo": "src/pages/CommemorativeDatesPage.tsx",
+    "mudancas": 18
    },
    {
     "arquivo": "docs/DATABASE_SCHEMA.md",
@@ -296,12 +292,16 @@
    {
     "arquivo": "src/pages/QuotePage.context.test.tsx",
     "mudancas": 17
+   },
+   {
+    "arquivo": "src/pages/SharedSelectionPage.tsx",
+    "mudancas": 17
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 324
+    "commits": 326
    },
    {
     "autor": "Claude",
@@ -318,9 +318,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1853,
-  "arquivos_codigo": 1035,
-  "linhas_codigo": 142446,
+  "arquivos_total": 1864,
+  "arquivos_codigo": 1045,
+  "linhas_codigo": 144027,
   "rotas": 64,
   "rotas_http_backend": 27,
   "vistas_por_id": 0,
@@ -332,27 +332,27 @@
   "tabelas": 34,
   "migrations": 113,
   "cron_jobs": 0,
-  "testes": 587,
+  "testes": 592,
   "workflows": 22,
   "scripts": 62,
-  "docs_md": 245
+  "docs_md": 246
  },
  "por_pasta": {
   "api/_lib": {
-   "arquivos": 45,
-   "linhas": 5189
+   "arquivos": 50,
+   "linhas": 5503
   },
   "api/approval-token.ts": {
    "arquivos": 1,
-   "linhas": 76
+   "linhas": 96
   },
   "api/briefing-assets.ts": {
    "arquivos": 1,
-   "linhas": 262
+   "linhas": 264
   },
   "api/campaign-token.ts": {
    "arquivos": 1,
-   "linhas": 73
+   "linhas": 94
   },
   "api/cnpj.test.ts": {
    "arquivos": 1,
@@ -360,7 +360,7 @@
   },
   "api/cnpj.ts": {
    "arquivos": 1,
-   "linhas": 195
+   "linhas": 198
   },
   "api/commercial-alerts.ts": {
    "arquivos": 1,
@@ -376,7 +376,7 @@
   },
   "api/customer-proposals.ts": {
    "arquivos": 1,
-   "linhas": 171
+   "linhas": 177
   },
   "api/health.ts": {
    "arquivos": 1,
@@ -384,11 +384,11 @@
   },
   "api/ideas.ts": {
    "arquivos": 1,
-   "linhas": 232
+   "linhas": 229
   },
   "api/kit-ai.ts": {
    "arquivos": 1,
-   "linhas": 194
+   "linhas": 203
   },
   "api/llms-full.ts": {
    "arquivos": 1,
@@ -400,11 +400,11 @@
   },
   "api/notification-events-resend.ts": {
    "arquivos": 1,
-   "linhas": 165
+   "linhas": 203
   },
   "api/notification-events-whatsapp.ts": {
    "arquivos": 1,
-   "linhas": 195
+   "linhas": 233
   },
   "api/notifications.ts": {
    "arquivos": 1,
@@ -436,7 +436,7 @@
   },
   "api/search-intent.ts": {
    "arquivos": 1,
-   "linhas": 153
+   "linhas": 159
   },
   "api/sector-demand.ts": {
    "arquivos": 1,
@@ -444,7 +444,7 @@
   },
   "api/shared-selections.ts": {
    "arquivos": 1,
-   "linhas": 114
+   "linhas": 143
   },
   "api/site-page.ts": {
    "arquivos": 1,
@@ -784,7 +784,7 @@
   },
   "scripts/graphify.mjs": {
    "arquivos": 1,
-   "linhas": 990
+   "linhas": 995
   },
   "scripts/inventario": {
    "arquivos": 2,
@@ -1076,7 +1076,7 @@
   },
   "src/lib": {
    "arquivos": 335,
-   "linhas": 30950
+   "linhas": 30966
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -1099,8 +1099,8 @@
    "linhas": 199
   },
   "tests/api": {
-   "arquivos": 61,
-   "linhas": 10767
+   "arquivos": 66,
+   "linhas": 11844
   },
   "tests/atendimento-roteiro.node.mjs": {
    "arquivos": 1,
@@ -1358,7 +1358,7 @@
   },
   {
    "arquivo": "scripts/graphify.mjs",
-   "linhas": 990
+   "linhas": 995
   },
   {
    "arquivo": "scripts/maintenance/lib.mjs",

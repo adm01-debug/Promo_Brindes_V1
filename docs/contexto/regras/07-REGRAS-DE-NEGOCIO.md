@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `74310cfc36` · branch `main` · 2026-12-26 16:30 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d125e44be5` · branch `main` · 2026-12-26 19:21 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -933,6 +933,8 @@ Transições declaradas no banco — linhas que as migrations inserem em tabela 
 | CronName | retention \| notifications \| commercial-alerts | `api/_lib/cronHeartbeats.ts` |
 | OperationalAlertEvent | notification_queue_alert \| notification_cron_failed \| retention_cron_failed \| commercial_alerts_cron_failed \| public_catalog_unavailable \| retention_backlog_saturated \| cron_watchdog_unhealthy \| cron_watchdog_failed \| ideas_global_budget_near_limit | `api/_lib/operationalAlerts.ts` |
 | ProviderEventApplyReason | duplicate \| delivery_not_found \| delivery_state_already_set | `api/_lib/siteDatabase.ts` |
+| WebhookEventVersion | v1 \| v2 | `api/_lib/webhookVersion.ts` |
+| SHARED_SELECTION_ACTIONS | 'create', 'read', 'revoke', 'present' | `api/_lib/schemas/sharedSelection.ts` |
 | CatalogEditorialStatus | published \| draft \| retired | `shared/catalogEditorial.ts` |
 | IDEA_BUDGET_BANDS | { value: 'ate-2-mil', label: 'Até R$ 2 mil' }, { value: '2-a-10-mil', label: 'R$ 2 mil a 10 mil' }, { value: '10-a-30-mil', label: 'R$ 10 mil a 30 mil' }, { value: 'acima-30-mil', label: 'Acima de R$ 30 mil' }, { value: 'a-definir', label: 'Ainda não sei' }, | `shared/ideaBands.ts` |
 | IDEA_QUANTITY_BANDS | { value: 'ate-50', label: 'Até 50 peças' }, { value: '51-200', label: '51 a 200 peças' }, { value: '201-500', label: '201 a 500 peças' }, { value: '501-2-mil', label: '501 a 2 mil peças' }, { value: 'acima-2-mil', label: 'Mais de 2 mil peças' }, { value: 'a-definir', label: 'Ainda não sei' }, | `shared/ideaBands.ts` |
@@ -1172,15 +1174,15 @@ _nenhum item encontrado_
 
 - **applyResendEvent(payload: ResendWebhookPayload, version: WebhookEventVersion, eventType: ResendEventType, emailId: string, providerEventI)** — `api/notification-events-resend.ts`
   ```
-  if (version !== 'v1') return json(400, { error: 'unsupported_webhook_version' }); return applyResendEventV1(payload, eventType, emailId, providerEventId);
+  // `switch` com `default` em vez de `version !== 'v1'`: no dia em que a união // `WebhookEventVersion` crescer, o compilador aponta o caso faltante aqui em // vez de deixar um v2 cair silenciosamente no 400. switch (version) { case 'v1': case 'v2': // O evento é o mesmo nas duas; só a resposta a defeito permanente muda, // e isso é decidido em `acknowledgePermanentDefect`. return applyResendEventV1(payload, eventType, emailId, providerEventId, version); default: return json(400, { error: 'unsupp …
   ```
-- **applyResendEventV1(payload: ResendWebhookPayload, eventType: ResendEventType, emailId: string, providerEventId: string,)** — `api/notification-events-resend.ts`
+- **applyResendEventV1(payload: ResendWebhookPayload, eventType: ResendEventType, emailId: string, providerEventId: string, version: WebhookEve)** — `api/notification-events-resend.ts`
   ```
-  let occurredAt = new Date().toISOString(); if (payload.created_at !== undefined) { const parsed = new Date(payload.created_at); if (Number.isNaN(parsed.getTime())) return json(400, { error: 'invalid_event_timestamp' }); occurredAt = parsed.toISOString(); } const controller = new AbortController(); const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS); try { const rawResult = await callSiteRpc<'apply_site_notification_provider_event', unknown>('apply_site_notification_provider_ …
+  let occurredAt = new Date().toISOString(); if (payload.created_at !== undefined) { const parsed = new Date(payload.created_at); // Carimbo de hora que não é data é defeito permanente: o mesmo corpo vai // falhar em toda reentrega. if (Number.isNaN(parsed.getTime())) { return acknowledgePermanentDefect(version, 'invalid_event_timestamp', 'O evento traz um carimbo de hora inválido.'); } occurredAt = parsed.toISOString(); } const controller = new AbortController(); const timeout = setTimeout(() => …
   ```
 - **applyStatus(status: WhatsAppStatus, version: WebhookEventVersion)** — `api/notification-events-whatsapp.ts`
   ```
-  if (version !== 'v1') return 'ignored'; // E-012: status com tipo inesperado é ignorado (200), em vez de virar // TypeError → 500 → reentrega infinita da Meta. Os demais da lista seguem. if (typeof status.id !== 'string' || typeof status.status !== 'string') return 'ignored'; if (status.timestamp !== undefined && typeof status.timestamp !== 'string') return 'ignored'; const eventType = eventTypeFor(status.status); if (!eventType || !status.id) return 'ignored'; let occurredAt = new Date().toISOS …
+  // A versão é decidida uma vez em `applyWhatsAppEvent`, no nível do lote. A // guarda que existia aqui transformava versão não suportada em `'ignored'` → // 200 `{ ok: true }`: a Meta marcaria o lote como entregue e nunca o // reentregaria. Como só a v1 chega até aqui, o parâmetro fica para o dia em // que o despacho por versão descer para o status. void version; // E-012: status com tipo inesperado é ignorado (200), em vez de virar // TypeError → 500 → reentrega infinita da Meta. Os demais da l …
   ```
 - **applyStatusesWithLimit(statuses: WhatsAppStatus[], limit: number, version: WebhookEventVersion)** — `api/notification-events-whatsapp.ts`
   ```
@@ -1188,7 +1190,7 @@ _nenhum item encontrado_
   ```
 - **applyWhatsAppEvent(payload: WhatsAppEvent, version: WebhookEventVersion)** — `api/notification-events-whatsapp.ts`
   ```
-  if (version !== 'v1') return json(400, { error: 'unsupported_webhook_version' }); const statuses = whatsappStatuses(payload); if (statuses.length > MAX_STATUSES_PER_WEBHOOK) return json(413, { error: 'too_many_events' }); const outcomes = await applyStatusesWithLimit(statuses, MAX_CONCURRENT_STATUS_RPCS, version); // Só a falha transitória pede reentrega; status recusado pela RPC sai do lote. if (outcomes.includes('failed')) return json(500, { error: 'apply_failed' }); return json(200, { ok: tru …
+  // `switch` com `default` em vez de `version !== 'v1'`: quando a união // `WebhookEventVersion` crescer, o compilador aponta o caso faltante aqui. switch (version) { case 'v1': case 'v2': // O lote é aplicado igual nas duas; só a resposta a defeito permanente // muda, e isso é decidido em `acknowledgePermanentDefect`. break; default: return json(400, { error: 'unsupported_webhook_version', message: UNSUPPORTED_WEBHOOK_VERSION_MESSAGE }); } const versionHeaders = webhookVersionHeaders(version); c …
   ```
 - **validCalendarDate(value: string, field: string)** — `api/_lib/contracts.ts`
   ```
@@ -1446,9 +1448,9 @@ _nenhum item encontrado_
   ```
   if (width < 1 || height < 1 || data.length < width * height * 4) return null; const cantos = [0, width - 1, (height - 1) * width, (height - 1) * width + width - 1]; let r = 0; let g = 0; let b = 0; for (const canto of cantos) { const p = canto * 4; if ((data[p + 3] ?? 0) < 240) return null; r += data[p] ?? 0; g += data[p + 1] ?? 0; b += data[p + 2] ?? 0; } r /= 4; g /= 4; b /= 4; for (const canto of cantos) { const p = canto * 4; const dr = (data[p] ?? 0) - r; const dg = (data[p + 1] ?? 0) - g; …
   ```
-- **parsePriceBand(linha: LinhaView)** — `src/lib/pg4/pricing/priceBands.ts`
+- **parsePriceBandRow(linha: LinhaView)** — `src/lib/pg4/pricing/priceBands.ts`
   ```
-  const quantidade = numero(linha.quantity); const aPartirDe = numero(linha.from_unit_price); if (quantidade === null || aPartirDe === null) return null; return { quantidade, moeda: linha.currency?.trim() || MOEDA_PADRAO, aPartirDe, validoAte: linha.valid_until?.slice(0, 10) ?? null, };
+  const moeda = linha.moeda?.trim() || MOEDA_PADRAO; const validoAte = linha.valid_until?.slice(0, 10) ?? null; return PRICE_BAND_QUANTITIES.flatMap((quantidade) => { const aPartirDe = numero(linha[`a_partir_de_${quantidade}` as const]); return aPartirDe === null ? [] : [{ quantidade, moeda, aPartirDe, validoAte }]; });
   ```
 - **sortPriceBands(faixas: PriceBand[])** — `src/lib/pg4/pricing/priceBands.ts`
   ```
@@ -1456,7 +1458,7 @@ _nenhum item encontrado_
   ```
 - **fetchPriceBands(sku: string, options: FetchOptions = {})** — `src/lib/pg4/pricing/priceBands.ts`
   ```
-  const chave = sku?.trim(); if (!chave) return []; const params = new URLSearchParams({ select: 'quantity,currency,from_unit_price,valid_until', sku: `eq.${chave}`, order: 'quantity.asc', }); const buscar = options.fetcher ?? rest; try { const { data } = await buscar<LinhaView[]>('v_site_price_bands', params, options.signal); if (!Array.isArray(data)) return []; const faixas = data.map(parsePriceBand).filter((faixa): faixa is PriceBand => faixa !== null); return sortPriceBands(faixas); } catch { …
+  const chave = sku?.trim(); if (!chave) return []; const params = new URLSearchParams({ select: 'a_partir_de_100,a_partir_de_300,a_partir_de_500,moeda,valid_until', sku: `eq.${chave}`, limit: '1', }); const buscar = options.fetcher ?? rest; try { const { data } = await buscar<LinhaView[]>('v_site_price_bands', params, options.signal); const linha = Array.isArray(data) ? data[0] : undefined; return linha ? parsePriceBandRow(linha) : []; } catch { return []; }
   ```
 - **validStatus(value: string | null)** — `src/pages/BackofficePage.tsx`
   ```
@@ -1635,6 +1637,10 @@ _nenhum item encontrado_
 | `API_TIMEOUT_MS` | `20_000` | `api/_lib/validatedHandler.ts` |
 | `SVIX_TIMESTAMP_TOLERANCE_SECONDS` | `300` | `api/_lib/webhookSignature.ts` |
 | `WEBHOOK_VERSION_HEADER` | `'x-webhook-version'` | `api/_lib/webhookVersion.ts` |
+| `UNSUPPORTED_WEBHOOK_VERSION_MESSAGE` | `'Versão de webhook não suportada. Use v1 ou v2.'` | `api/_lib/webhookVersion.ts` |
+| `V1_DEPRECATION` | `'@1798761600'` | `api/_lib/webhookVersion.ts` |
+| `V1_SUNSET` | `'Thu, 01 Jul 2027 00:00:00 GMT'` | `api/_lib/webhookVersion.ts` |
+| `MAX_ITEMS` | `50` | `api/_lib/schemas/sharedSelection.ts` |
 | `BUSINESS_OPEN_HOUR` | `9` | `shared/businessHours.ts` |
 | `BUSINESS_CLOSE_HOUR` | `18` | `shared/businessHours.ts` |
 | `BUSINESS_TIME_ZONE` | `'America/Sao_Paulo'` | `shared/businessHours.ts` |
@@ -1845,11 +1851,7 @@ _nenhum item encontrado_
 | `SELECTION_WHATSAPP_MAX_ITEMS` | `8` | `src/lib/whatsappContact.ts` |
 | `SELECTION_WHATSAPP_MAX_LENGTH` | `1500` | `src/lib/whatsappContact.ts` |
 | `COMPOSE_MAX_SIDE` | `1200` | `src/lib/mockup/compose.ts` |
-| `PHOTO_FETCH_MAX_SIDE` | `1200` | `src/lib/mockup/compose.ts` |
-| `LOGO_STEP` | `1` | `src/lib/mockup/logoPlacement.ts` |
-| `LOGO_STEP_LARGE` | `5` | `src/lib/mockup/logoPlacement.ts` |
-| `REVEAL_SECONDS` | `2.6` | `src/lib/mockup/particleReveal.ts` |
-| … +15 linhas — lista completa em `context.json` | | |
+| … +19 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -1962,10 +1964,12 @@ _nenhum item encontrado_
 
 | Mensagem | Arquivo |
 |---|---|
+| A capa precisa do nome da campanha. | `api/approval-token.ts` |
 | briefing_asset_rejection_failed | `api/briefing-assets.ts` |
 | briefing_asset_sanitize_write_failed | `api/briefing-assets.ts` |
 | storage_credential_missing | `api/briefing-assets.ts` |
 | verification_confirmation_failed | `api/briefing-assets.ts` |
+| A campanha precisa de um nome. | `api/campaign-token.ts` |
 | Confira o CNPJ. | `api/cnpj.ts` |
 | Envie o conteúdo como application/json. | `api/cnpj.ts` |
 | Esse CNPJ não confere; confira os números. | `api/cnpj.ts` |
@@ -2005,6 +2009,7 @@ _nenhum item encontrado_
 | Confira o nome da campanha e as pecas do kit. | `api/shared-selections.ts` |
 | Envie o conteúdo como application/json. | `api/shared-selections.ts` |
 | Envie uma solicitação válida. | `api/shared-selections.ts` |
+| Escolha entre 1 e 50 referências para compartilhar. | `api/shared-selections.ts` |
 | O QR do presente nao esta disponivel agora. | `api/shared-selections.ts` |
 | Origem não autorizada. | `api/shared-selections.ts` |
 | empty_body | `api/shared-selections.ts` |
@@ -2259,10 +2264,7 @@ _nenhum item encontrado_
 | VERCEL_PROJECT_ID ausente | `scripts/metrics/weekly.mjs` |
 | Vercel API ${response.status} em ${endpoint}: ${body.slice(0, 200)} | `scripts/metrics/weekly.mjs` |
 | argumento desconhecido: ${arg} | `scripts/metrics/weekly.mjs` |
-| Erro do toast | `scripts/regras_negocio/test_generate.py` |
-| Falha ao salvar o item | `scripts/regras_negocio/test_generate.py` |
-| Outra falha aqui | `scripts/regras_negocio/test_generate.py` |
-| … +113 linhas — lista completa em `context.json` | |
+| … +116 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2272,7 +2274,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (5736 testes em 571 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5779 testes em 576 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2330,6 +2332,7 @@ _nenhum item encontrado_
 | `tests/validate-env-example.node.mjs` | 24 | extrai só nomes em maiúsculas de process.env · acusa variável lida por api/ e ausente do exemplo · variável citada apenas em comentário conta como documentada · prefixo igual não cobre nome mais longo … |
 | `site-supabase/supabase/tests/database/operator_notification_suppression_lookup.test.sql` | 23 | consulta de supressão do operador existe · anon não consulta a supressão pela porta do operador · site_api não usa a porta do operador (ele tem a RPC de backend) · authenticated chama a consulta (a checagem de operador fica dentro) … |
 | `src/context/QuoteCartContext.test.ts` | 23 | seleção para orçamento · adiciona e mantém uma linha por produto e cor · respeita a quantidade mínima do item · limita quantidades acidentalmente excessivas … |
+| `tests/api/contracts/response-shapes.contract.test.ts` | 23 | shape golden das respostas dos POST públicos (E-032) · sucesso · quote-requests 201: protocolo, confirmações e alerta comercial · quote-requests 200 em repetição idempotente: sem alerta comercial … |
 | `site-supabase/supabase/tests/database/customer_occasion_favorites.test.sql` | 22 | favoritos de datas existem no schema privado · RLS é forçada nos favoritos de datas · cliente não recebe uso do schema privado · cliente não lê a tabela diretamente … |
 | `src/lib/visitorErrors.test.ts` | 22 | D29: SiteRpcError · guarda o código e usa como mensagem quando nenhuma é dada · aceita uma mensagem própria sem perder o código · D29: isUncertain … |
 | `tests/smoke-deployment.node.mjs` | 22 | aprova um deployment saudável consultando cada rota uma única vez · reprova status inesperado sem repetir a rota · o 503 do health entra na mensagem com o código do problema · o 5xx de uma página HTML nao despeja o corpo no log … |
@@ -2342,7 +2345,6 @@ _nenhum item encontrado_
 | `src/lib/sharedSelection.test.ts` | 20 | sharedSelection · aceita no link o mesmo id de produto que o briefing aceita · preserva prioridade alternativa no link e na seleção reconstruída · preserva cor sem variantId e bloqueia fallback ambíguo ou removido … |
 | `tests/supabase-db-query.node.mjs` | 20 | extrai de objeto { · extrai de array top-level sem wrapper (formato observado no CI) · ignora banner de conexão (texto solto) antes do JSON · ignora banner de conexão antes de um array top-level … |
 | `tests/api/image-metadata.test.ts` | 20 | D11: remoção de metadados de imagem nos bytes · JPEG · tira GPS, autor e câmera e preserva a Orientation em um APP1 mínimo · segunda passada sobre o arquivo já limpo responde  … |
-| `tests/api/contracts/response-shapes.contract.test.ts` | 20 | shape golden das respostas dos POST públicos (E-032) · sucesso · quote-requests 201: protocolo, confirmações e alerta comercial · quote-requests 200 em repetição idempotente: sem alerta comercial … |
 | `tests/scripts/scheduled-watchers.test.ts` | 20 | vigias agendados (R9, D22) · cron-external-check: de hora em hora, só main, environment automacao-main, segredo só no passo · monthly-database-review: dia 1 às 12:23 UTC, só issues: write, github-script com o SHA do lembrete de segredos · stale-branches: vigia semanal só leitura, sem fetch manual e sem apagar nada … |
 | `site-supabase/supabase/tests/database/status_state_machine.test.sql` | 19 | eventos têm coluna de ordem monotônica · sequence é única (identity) · sequence preserva a ordem de inserção independentemente de created_at · tabela de transições existe … |
 | `tests/database-drift-diff.node.mjs` | 19 | a allowlist versionada é válida e começa só relatório, sem itens · células respeitam pipe escapado e normalizam espaços · só public e site_private entram; cabeçalho e separador ficam de fora · banner de seção NÃO VERIFICADO marca o arquivo como incompleto … |
@@ -2383,6 +2385,7 @@ _nenhum item encontrado_
 | `src/pages/MagazinePage.test.tsx` | 14 | MagazinePage (Z-189) · mostra capa, páginas de itens e fecho a partir da seleção compartilhada · oferece o canal de denúncia com o link da revista dentro do e-mail (Z-194/T07) · abre no modelo pedido pela consulta e deixa trocar de modelo … |
 | `tests/soak-test-notification-queue.node.mjs` | 14 | percentile usa o método nearest-rank e devolve null para lista vazia · parseSoakConfig aplica os padrões e recusa valores fora do contrato · isTerminalDelivery reconhece sent, exhausted e failed com tentativas esgotadas · maxBackoffBeforeAttemptMs soma a escada de next_retry_at com o jitter máximo … |
 | `tests/api/sitemap.test.ts` | 14 | sitemap público · nunca ultrapassa 50 mil URLs incluindo páginas estáticas · mantém o ano das datas no fuso editorial durante a virada UTC · prioriza o host público configurado e remove a barra final … |
+| `tests/api/contracts/webhook-version.contract.test.ts` | 14 | contrato de versão dos webhooks de entrada (E-042) · cobre os dois webhooks de entrada em todas as tabelas · %s · v1 retroativa: %s responde o mesmo sucesso · %s · versão  … |
 | `tests/scripts/areas-seguras-e-camadas.test.ts` | 14 | área segura nos elementos fixos (N-184) · o aviso de desfazer respeita os insets lateral e inferior · a bandeja de comparação reserva os insets no próprio preenchimento · o botão flutuante e o voltar ao topo respeitam o lado do recorte … |
 | `tests/ui/aviso-de-rascunho.test.ts` | 14 | N-139 · aviso de rascunho recuperado com data e saída · anuncia o rascunho recuperado com papel amigável e nome próprio · mostra a data no formato brasileiro e a retenção · dá uma saída explícita sem apagar o formulário … |
 | `e2e/feed-shell.mobile.spec.ts` | 13 | feed de tela cheia · mostra um item por tela, anuncia a posição e avança pelas setas · a barra inferior tem as cinco saídas e o contador da seleção · o feed não rola na horizontal no celular … |
@@ -2411,6 +2414,7 @@ _nenhum item encontrado_
 | `src/lib/quoteDraft.test.ts` | 12 | rascunho do briefing · mantém o briefing no navegador para a pessoa voltar ao catálogo · confirma que o rascunho foi persistido e que o navegador aceitou o storage · remove o rascunho vencido em vez de reapresentar dados pessoais antigos … |
 | `src/pages/CustomerAccountPage.test.tsx` | 12 | Área do Cliente · reivindica o histórico uma vez por identidade e só refaz a listagem ao filtrar (E-076) · falha no resumo dos dados mostra erro com nova tentativa, sem  · falha ao recarregar o resumo depois de salvar o perfil avisa e oferece nova tentativa (E-075) … |
 | `tests/api/ideas.adversarial.test.ts` | 12 | guard de números · recusa preço em real, prazo e mínimo fora da ficha · recusa promessa de resultado e prova social inventada · resposta do modelo sob ataque … |
+| `tests/api/contracts/zod-fields.contract.test.ts` | 12 | zodFieldPath · escreve índice de lista em colchete, como o fluxo de lead · fieldsFromZodError: código por campo (E-004) · chave que não veio é  … |
 | `e2e/product-share.spec.ts` | 11 | compartilhar abre a folha do pack e fecha no Escape · link sai com a cor escolhida e é copiado para a área de transferência · aparelho sem compartilhamento nativo · imagem do feed sai em 1080x1350 com a página e sem preço … |
 | `shared/campaignToken.test.ts` | 11 | token da campanha compartilhada (Z-093) · assina e verifica o mesmo conteudo · recusa token adulterado, com outro segredo e com formato invalido · vence depois de 30 dias e ignora emissao no futuro … |
 | `site-supabase/supabase/tests/database/adjustment_limits.test.sql` | 11 | limite de pendências serializa transações concorrentes no mesmo orçamento · primeiro pedido é criado · replay idempotente devolve o mesmo pedido · replay não duplica a linha … |
@@ -2440,6 +2444,7 @@ _nenhum item encontrado_
 | `src/lib/quoteReceipt.test.ts` | 10 | recibo do envio do briefing (N-014) · grava e lê o recibo da sessão · valida os ids do anexo, que viram argumento de RPC na nova tentativa (NV-099) · descarta id que não é texto, vazio ou longo demais, e limita a dez … |
 | `src/lib/quoteRequest.test.ts` | 10 | solicitação de orçamento · separa o consentimento do contato e registra versão e instante · gera um e-mail com produtos, quantidade, cor e contato · E-190: o prazo sai por extenso em português no e-mail, não em AAAA-MM-DD … |
 | `src/lib/shareLanding.test.ts` | 10 | shareLanding (Z-072) · le so as origens conhecidas · aceita as origens de video vertical · acrescenta a origem no link sem quebrar a query existente … |
+| `src/lib/pg4/pricing/priceBands.test.ts` | 10 | priceBands (Z-154) · volume sem valor fica de fora · uma linha da view vira uma faixa por volume, com moeda padrao e data sem hora · ordena por quantidade e descarta faixa repetida … |
 | `src/pages/SharedSelectionPage.test.tsx` | 10 | SharedSelectionPage telemetria · registra a abertura do link compartilhado com a contagem de itens · nao registra a abertura quando a consulta falha · link expirado oferece o catálogo, sem repetir e sem copiar … |
 | `tests/check-content-orphans.node.mjs` | 10 | coleta SKU da ficha editorial e da curadoria, dizendo onde cada um aparece · sem chave do catalogo a conferencia e pulada com aviso, nunca dada por aprovada · SKU ausente da view vira orfao; SKU presente nao · alias mais novo e consultado no lugar do SKU antigo … |
 | `tests/generate-site-api-jwt.node.mjs` | 10 | falha com mensagem clara quando SITE_SUPABASE_JWT_SECRET não está definido · gera um JWT HS256 válido com role:site_api, verificável com o mesmo segredo (nunca um segredo real: fixture de teste) · permite TTL explícito apenas dentro do teto operacional de 90 dias · segredos diferentes produzem assinaturas diferentes para o mesmo payload (não é uma constante disfarçada) … |
@@ -2463,7 +2468,6 @@ _nenhum item encontrado_
 | `src/lib/magazinePages.test.ts` | 9 | paginateMagazine (Z-187/Z-189, G07) · capricha a revista com um único item · dois itens cabem numa folha do modelo editorial · sete itens viram duas folhas com cinco e dois … |
 | `src/lib/novelties.test.ts` | 9 | recentNovelties (Z-287) · a janela e a da semana, nao a dos 30 dias da badge · pega o limite exato da janela e recusa o instante seguinte · ordena da mais nova para a mais antiga e para em seis … |
 | `src/lib/searchIntent.test.ts` | 9 | buildIntentSuggestions (Z-063) · traduz o pedido falado no recorte de campanha · encontra o publico pelo nome · mantem codigo de produto como codigo e ignora texto curto … |
-| `src/lib/pg4/pricing/priceBands.test.ts` | 9 | priceBands (Z-154) · linha sem valor ou sem quantidade fica de fora · linha completa vira faixa com moeda padrao e data sem hora · ordena por quantidade e descarta faixa repetida … |
 | `src/pages/QuizPage.test.tsx` | 9 | quiz de campanha (Z-089/Z-090) · mostra uma pergunta por tela com progresso e aceita pular para o catálogo · uma resposta avanca, guarda no navegador e o botao volta preserva a escolha · abre na pergunta 2 quando o público já veio do feed … |
 | `src/pages/SetPasswordPage.test.tsx` | 9 | link vencido devolve a pessoa ao acesso com o motivo (N-012) · nova senha com erro por campo (N-148) · mostra a regra de tamanho só depois que a pessoa sai do campo · separa senhas diferentes da regra de tamanho … |
 | `tests/generate-database-docs.node.mjs` | 9 | ida e volta: com as mesmas linhas do banco, o dicionário gerado é idêntico ao versionado · ida e volta: com as mesmas linhas do banco, o ERD gerado é idêntico ao versionado · gerar duas vezes produz o mesmo arquivo e a data vem da migration mais recente, não do relógio · comentário com quebra de linha ou barra vertical não parte a tabela Markdown … |
@@ -2574,9 +2578,7 @@ _nenhum item encontrado_
 | `src/lib/useUnsavedExitGuard.test.ts` | 6 | guarda de saída com dados não salvos (N-047) · sem conteúdo digitado não interrompe nada · pede confirmação ao sair da página com conteúdo digitado · confirmação recusada cancela a navegação … |
 | `src/lib/image/palette.test.ts` | 6 | extractPalette · retorna vazio quando só há pixels brancos · retorna vazio quando só há pixels transparentes · extrai cor e marca contraste AA corretamente … |
 | `src/lib/mockup/logoPlacement.test.ts` | 6 | posição do logo por teclado (Z-258) · seta move 1% e Shift+seta move 5% · o logo nunca sai da foto · o retângulo não encolhe nem cresce além da foto … |
-| `src/pages/ApprovalPrintPage.test.tsx` | 6 | ApprovalPrintPage (Z-209) · monta a capa com os fatos da campanha e chama a impressão quando fica pronta · lista cada item com quantidade e por que, sem preço · avisa quando o link não vale mais … |
-| `src/pages/AuthConfirmPage.test.tsx` | 6 | confirmação de acesso do cliente · não anuncia identidade verificada enquanto a sessão ainda está carregando · expõe uma recuperação real quando a inicialização falha · só anuncia a identidade depois de receber um usuário autenticado … |
-| … +271 linhas — lista completa em `context.json` | | |
+| … +276 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -2637,6 +2639,7 @@ _nenhum item encontrado_
 | (20260911190000_harden_retention_metadata.sql:55-62, `limit p_batch_size` | `api/retention.ts` |
 | e a configuração não pode ficar congelada na importação do módulo. | `api/search-intent.ts` |
 | Cinquenta referências válidas com variantes e nomes de kit no limite ocupam | `api/shared-selections.ts` |
+| A ação é a chave do despacho: recusá-la pelo schema distingue `required` | `api/shared-selections.ts` |
 | uma pessoa aberto por outra nao deve aparecer para quem nao tem o token. | `api/site-page.ts` |
 | valida com Zod e repete até duas vezes antes de desistir (regra de Z-267). | `api/_lib/aiProvider.ts` |
 | * Formato mínimo de requisição e resposta HTTP usado pelas funções de api/. | `api/_lib/apiTypes.ts` |
@@ -2682,12 +2685,24 @@ _nenhum item encontrado_
 | resposta ainda dentro do tempo limite, para que cada módulo mantenha o próprio | `api/_lib/siteDatabase.ts` |
 | os formulários abertos pela URL da branch recebiam 403. Mesma validação de host. | `api/_lib/siteOrigin.ts` |
 | * Z-029 · Padrão de função Vercel com validação Zod, timeout e degradação | `api/_lib/validatedHandler.ts` |
+| `fieldsFromZodError` dá o código real de cada campo (required, | `api/_lib/validatedHandler.ts` |
+| - **v2**: mesmo evento, mesma assinatura, mesmo limite de corpo; muda só o que | `api/_lib/webhookVersion.ts` |
+| `Sunset` (RFC 8594) = 2027-07-01, prazo mais longo que o do contrato de | `api/_lib/webhookVersion.ts` |
+| * O schema confere o tipo das chaves que o normalizador lê; limite de tamanho, | `api/_lib/schemas/approvalToken.ts` |
+| * Prazo em AAAA-MM-DD. */ | `api/_lib/schemas/approvalToken.ts` |
 | o limite de corpo HTTP é decidido antes, em `declaresOversizedBody`. | `api/_lib/schemas/briefingAsset.ts` |
+| limite de tamanho, termo proibido, corte de lista e normalização de SKU | `api/_lib/schemas/campaignToken.ts` |
+| * Prazo em AAAA-MM-DD. */ | `api/_lib/schemas/campaignToken.ts` |
 | * E-001 — `zod` é dependência direta desde a E-011; toda validação de API usa `zod`. */ | `api/_lib/schemas/lead.ts` |
 | D8: a forma aceita a vigente e a anterior; a data-limite da anterior é | `api/_lib/schemas/lead.ts` |
 | E-166: mesma regra do front (`shared/contactRules.ts`), senão o formulário | `api/_lib/schemas/lead.ts` |
 | de dentro dele para o preview; o limite e o mesmo do cliente. | `api/_lib/schemas/pages.ts` |
+| * O schema cobre **apenas** o que o handler lê no topo do corpo. A validação | `api/_lib/schemas/sharedSelection.ts` |
+| (declarado em tests/api/contracts/validation-matrix.contract.test.ts:284). | `api/_lib/schemas/sharedSelection.ts` |
+| é de campo (origem, limite de corpo, indisponibilidade) — esses mantêm o | `api/_lib/schemas/sharedSelection.ts` |
+| que não é objeto) ou de transporte (origem, content-type, limite). Essas | `api/_lib/schemas/sharedSelection.ts` |
 | conferirem a regra num lugar só. | `api/_lib/schemas/whatsappEvent.ts` |
+| `required`/`invalid_type`/`out_of_range` em `api/_lib/contracts.ts`; isto dá a | `api/_lib/schemas/zodFields.ts` |
 | * Minutos úteis decorridos entre dois instantes, contando apenas o expediente | `shared/businessHours.ts` |
 | * Z-098: prazo combinado da campanha (AAAA-MM-DD), quando o briefing tem data. */ | `shared/campaignToken.ts` |
 | * Corta texto do cartao: sem URL, sem quebra de linha e no limite do cartao. */ | `shared/campaignToken.ts` |
@@ -2887,17 +2902,4 @@ _nenhum item encontrado_
 | Nothing else is required when browser storage is unavailable. | `src/lib/quoteRepeat.ts` |
 | E-190: o prazo sai do campo de data como AAAA-MM-DD; no e-mail vai por extenso. | `src/lib/quoteRequest.ts` |
 | pessoal: é o termo do catálogo), com teto para não crescer sem limite. | `src/lib/recentSearches.ts` |
-| * Valida antes de sair do navegador: mesma regra da RPC, mensagem imediata. */ | `src/lib/relationshipMoments.ts` |
-| componente para o arquivo do componente exportar só o componente (a regra | `src/lib/routeAnnouncement.ts` |
-| altura do documento. O primeiro scroll usa o máximo disponível e os frames | `src/lib/scrollRestoration.ts` |
-| então a caixa original do SKU deve chegar intacta. Só remove acentos e | `src/lib/search.ts` |
-| * Sugere somente correções inequívocas de termos editoriais. Códigos e consultas | `src/lib/search.ts` |
-| expira em 12 meses — o evento que sai daqui só leva `retorno` e uma faixa de dias. | `src/lib/session.ts` |
-| O moodboard aceita até 50 referências; o link persistente deve representar a | `src/lib/sharedSelection.ts` |
-| opaco e não pode herdar essa limitação de transporte. | `src/lib/sharedSelection.ts` |
-| * Nome da cor legado, usado somente quando o fornecedor não publica variantId. */ | `src/lib/sharedSelection.ts` |
-| * E-070: sem prazo, uma rede presa deixava "Preparando link…" na tela para sempre. */ | `src/lib/sharedSelection.ts` |
-| * Executa uma consulta PostgREST com deadline real. O AbortSignal chega até o | `src/lib/siteRpc.ts` |
-| guarda o proprio botao; a sessao apenas lembra que o visitante ja pediu som | `src/lib/soundSession.ts` |
-| Z-080: escolha da versao classica no celular, com prazo de 7 dias. | `src/lib/storageKeys.ts` |
-| … +74 linhas — lista completa em `context.json` | |
+| … +87 linhas — lista completa em `context.json` | |

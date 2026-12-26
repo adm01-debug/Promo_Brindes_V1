@@ -356,7 +356,7 @@
   {
    "arquivo": "scripts/graphify.mjs",
    "descricao": null,
-   "linhas": 990,
+   "linhas": 995,
    "env": [
     "GRAPHIFY_BIN",
     "GRAPHIFY_TIMEOUT_MS"
