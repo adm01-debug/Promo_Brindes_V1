@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-26 13:06 UTC · HEAD em `9290b9ed4` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-26 14:10 UTC · HEAD em `174064bf6` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -14,8 +14,8 @@ anexos 11 e 12 da auditoria de 20/11 congelaram um placar de 29/11.
 |---|---:|---:|---:|
 | Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 190 | 0 |
 | Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 200 | 0 |
-| Plano Z — `docs/plano-z/` | 300 | 208 | 92 |
-| **Total** | **690** | **598** | **92** |
+| Plano Z — `docs/plano-z/` | 300 | 212 | 88 |
+| **Total** | **690** | **602** | **88** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -424,16 +424,16 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-188` | [médio · M] · Rolagem aninhada no painel de filtros | `tests/scripts/areas-seguras-e-camadas.test.ts:55` |
 | `N-189` | [médio · M] · Modo horizontal e faixa de tablet | `tests/scripts/areas-seguras-e-camadas.test.ts:69` |
 | `N-190` | [médio · M] · Testes em tablet, modo horizontal e largura estreita | `e2e/helpers/overflow.ts:3`<br>`e2e/viewports.spec.ts:5`<br>`e2e/viewports.spec.ts:23` |
-| `N-191` | [alto · S] · Caminho de reserva por e-mail invisível no funil | `src/lib/analytics.ts:88`<br>`src/pages/QuotePage.context.test.tsx:295`<br>`src/pages/QuotePage.tsx:760` |
+| `N-191` | [alto · S] · Caminho de reserva por e-mail invisível no funil | `src/lib/analytics.ts:90`<br>`src/pages/QuotePage.context.test.tsx:295`<br>`src/pages/QuotePage.tsx:760` |
 | `N-192` | [alto · M] · Abrir a seleção passa a ser um evento | `src/components/Layout.tsx:221`<br>`src/context/QuoteCartContext.tsx:27`<br>`src/context/QuoteCartContext.tsx:40` |
 | `N-193` | [alto · S] · Abandono de etapa visível | `src/lib/analytics.ts:21` |
-| `N-194` | [alto · S] · Retomada e descarte de rascunho medidos | `src/lib/analytics.ts:23`<br>`src/lib/analytics.ts:438` |
+| `N-194` | [alto · S] · Retomada e descarte de rascunho medidos | `src/lib/analytics.ts:23`<br>`src/lib/analytics.ts:440` |
 | `N-195` | [alto · S] · Evento de navegação por destino e superfície | `src/components/Layout.tsx:264`<br>`src/lib/analytics.ts:10` |
 | `N-196` | [médio · M] · Falha de carregamento e nova tentativa medidas | `src/components/CatalogFeedback.tsx:49`<br>`src/lib/analytics.test.ts:155`<br>`src/lib/analytics.ts:18` |
 | `N-197` | [médio · M] · Asserção de evento nos testes de jornada | `e2e/helpers/analytics.ts:3`<br>`e2e/journey.spec.ts:120` |
 | `N-198` | [médio · S] · Guarda de contrato dos eventos | `scripts/validate-analytics-contract.mjs:2` |
 | `N-199` | [médio · M] · Base técnica para comparar duas variantes | `src/lib/experiments.test.ts:9`<br>`src/lib/experiments.ts:1`<br>`src/lib/storageKeys.ts:45` |
-| `N-200` | [médio · S] · Dicionário de métricas e respeito à preferência de não rastrear | `src/lib/analytics.ts:514`<br>`src/lib/analyticsConsent.test.ts:15`<br>`src/lib/analyticsConsent.ts:1` |
+| `N-200` | [médio · S] · Dicionário de métricas e respeito à preferência de não rastrear | `src/lib/analytics.ts:516`<br>`src/lib/analyticsConsent.test.ts:15`<br>`src/lib/analyticsConsent.ts:1` |
 | `Z-004` | Pasta `content/` e esquema dos arquivos de conteúdo | `scripts/content/import-sheet.mjs:2`<br>`tests/planos-indice.node.mjs:67` |
 | `Z-005` | `src/lib/pg4/README.md` e política de porte | `tests/planos-indice.node.mjs:71`<br>`tests/vendor-pg4-headers.node.mjs:1` |
 | `Z-007` | Flags de experiência | `scripts/check-performance-budget.mjs:774`<br>`src/components/MobileHomeGate.tsx:11`<br>`src/lib/featureFlags.test.ts:4` |
@@ -521,19 +521,22 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-127` | Duelo de brindes: lógica | `docs/atendimento/ROTEIRO_BRIEFING_COM_CONTEXTO.md:109`<br>`e2e/smoke.spec.ts:1576`<br>`scripts/check-performance-budget.mjs:705` |
 | `Z-128` | Duelo: tela mobile | `api/site-page.ts:84`<br>`e2e/duel.mobile.spec.ts:43`<br>`shared/pageMeta.ts:70` |
 | `Z-129` | Duelo: entrada pela comparação atual | `e2e/duel.mobile.spec.ts:43`<br>`src/components/CatalogComparisonTray.duel.test.tsx:38`<br>`src/components/CatalogComparisonTray.duel.test.tsx:44` |
-| `Z-130` | Duelo: eventos e e2e | `e2e/duel.mobile.spec.ts:4`<br>`e2e/duel.mobile.spec.ts:43`<br>`src/lib/analytics.ts:175` |
+| `Z-130` | Duelo: eventos e e2e | `e2e/duel.mobile.spec.ts:4`<br>`e2e/duel.mobile.spec.ts:43`<br>`src/lib/analytics.ts:177` |
 | `Z-131` | Verificador cobre swipe, índice e duelo | `tests/validate-persuasion-limits.node.mjs:173` |
+| `Z-134` | Desempenho do swipe | `e2e/swipe-performance.mobile.spec.ts:4`<br>`e2e/swipe-performance.mobile.spec.ts:24` |
 | `Z-136` | Esquema final de `content/produtos/<SKU>.json` | `scripts/validate-product-content.mjs:3`<br>`shared/productContentTypes.ts:1` |
-| `Z-137` | Verificador de conteúdo de produto | `content/README.md:20`<br>`scripts/content/import-sheet.mjs:12`<br>`scripts/validate-product-content.mjs:2` |
+| `Z-137` | Verificador de conteúdo de produto | `content/README.md:27`<br>`scripts/content/import-sheet.mjs:12`<br>`scripts/validate-product-content.mjs:2` |
 | `Z-138` | Leitura da camada no cliente e no servidor | `api/_lib/productContent.ts:1`<br>`api/_lib/publicProductPage.ts:185`<br>`shared/productContentTypes.ts:1` |
 | `Z-139` | Índice gerado no build | `api/_lib/productContent.ts:2`<br>`scripts/stage-content.mjs:2`<br>`tests/api/maxDuration.test.ts:153` |
 | `Z-140` | Página de produto mostra só a camada que existe | `src/components/product/ProductLife.tsx:3` |
-| `Z-141` | Produto retirado do catálogo some com a camada | `api/_lib/publicProductPage.ts:185`<br>`content/README.md:42`<br>`scripts/check-content-orphans.mjs:8` |
+| `Z-141` | Produto retirado do catálogo some com a camada | `api/_lib/publicProductPage.ts:185`<br>`content/README.md:49`<br>`scripts/check-content-orphans.mjs:8` |
+| `Z-143` | Pipeline de mídia (local → R2) | `scripts/media/encode-and-upload.mjs:2`<br>`tests/encode-and-upload.node.mjs:1` |
 | `Z-144` | Lote 1 de conteúdo: 10 produtos | `src/lib/feedCurados.ts:3` |
 | `Z-145` | Camada "vídeo de uso" na página e no feed | `scripts/check-performance-budget.mjs:222`<br>`src/components/media/ShortVideo.test.tsx:184`<br>`src/components/media/ShortVideo.tsx:161` |
 | `Z-146` | Camada "tamanho na mão" | `e2e/product-layers.mobile.spec.ts:42`<br>`scripts/check-performance-budget.mjs:225`<br>`scripts/check-performance-budget.mjs:320` |
 | `Z-147` | Camada "textura" | `e2e/product-layers.mobile.spec.ts:42`<br>`scripts/check-performance-budget.mjs:225`<br>`scripts/check-performance-budget.mjs:320` |
-| `Z-149` | Camada "técnica lado a lado" | `scripts/check-performance-budget.mjs:273`<br>`shared/productContentTypes.ts:26`<br>`src/components/product/Techniques.test.tsx:5` |
+| `Z-148` | Técnicas por produto: view no BD Gold criada pelo agente (ZD-09 autorizada) | `scripts/check-catalog-public-contract.mjs:52`<br>`scripts/check-catalog-public-contract.mjs:492`<br>`tests/catalog-public-contract.node.mjs:604` |
+| `Z-149` | Camada "técnica lado a lado" | `scripts/check-performance-budget.mjs:273`<br>`shared/productContentTypes.ts:28`<br>`src/components/product/Techniques.test.tsx:5` |
 | `Z-151` | Camada "vida do brinde": rascunho com o pipeline do V4 | `scripts/content/draft-life-guard.mjs:2`<br>`tests/draft-life-guard.node.mjs:1` |
 | `Z-152` | Camada "vida do brinde" na página | `scripts/check-performance-budget.mjs:326`<br>`src/components/product/ProductLife.tsx:1` |
 | `Z-154` | Calculadora por quantidade | `scripts/check-performance-budget.mjs:225`<br>`scripts/check-performance-budget.mjs:320`<br>`src/components/product/PriceBands.test.tsx:10` |
@@ -542,9 +545,10 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-159` | Prazo honesto na página, na seleção e na aprovação | `scripts/check-performance-budget.mjs:274`<br>`scripts/check-performance-budget.mjs:363`<br>`scripts/content/draft-life-guard.mjs:19` |
 | `Z-160` | Camada "combina com" | `scripts/check-performance-budget.mjs:148`<br>`scripts/validate-product-content.mjs:224`<br>`src/components/product/PairsWith.tsx:1` |
 | `Z-161` | Camada "na vida real" (D15) | `scripts/check-performance-budget.mjs:216`<br>`scripts/check-performance-budget.mjs:221`<br>`scripts/validate-product-content.mjs:179` |
-| `Z-162` | Área do logo marcada nos 40 (preparação do mockup) | `scripts/check-performance-budget.mjs:279`<br>`scripts/validate-product-content.mjs:246`<br>`shared/productContentTypes.ts:37` |
+| `Z-162` | Área do logo marcada nos 40 (preparação do mockup) | `scripts/check-performance-budget.mjs:279`<br>`scripts/validate-product-content.mjs:246`<br>`shared/productContentTypes.ts:39` |
 | `Z-165` | SEO específico dos 40 no HTML do servidor | `scripts/check-performance-budget.mjs:225`<br>`scripts/check-performance-budget.mjs:320`<br>`src/lib/productSeo.test.ts:17` |
 | `Z-168` | e2e da página de produto com camadas | `api/_lib/publicProductPage.ts:164`<br>`e2e/product-layers.mobile.spec.ts:4`<br>`e2e/product-layers.mobile.spec.ts:35` |
+| `Z-169` | Métrica "o produto convence?" sem viés | `content/README.md:18`<br>`scripts/metrics/convince.mjs:3`<br>`shared/productContentTypes.ts:16` |
 | `Z-171` | Modelos de kit por ocasião | `scripts/check-performance-budget.mjs:258`<br>`src/lib/kitBuilder.test.ts:165`<br>`src/lib/kitBuilder.test.ts:166` |
 | `Z-172` | Seletor de caixa | `src/lib/kitBuilder.test.ts:117`<br>`src/lib/kitBuilder.ts:106`<br>`src/pages/KitBuilderPage.tsx:246` |
 | `Z-173` | Caixa isométrica: cabe ou não cabe | `src/lib/kitBuilder.test.ts:117`<br>`src/lib/kitBuilder.ts:144`<br>`src/pages/KitBuilderPage.tsx:246` |
