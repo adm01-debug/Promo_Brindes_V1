@@ -34,7 +34,8 @@
 /* Z-175/Z-176: a caixa do link compartilhado abre no lugar, sem tirar o foco do conteudo. */
 .box-opening { display: grid; gap: 12px; margin: 0 0 20px; }
 .box-opening__box { position: relative; display: grid; justify-items: start; gap: 4px; width: 100%; padding: 18px 20px; border: 1.5px solid var(--ink); border-radius: 16px; background: var(--white); text-align: left; cursor: pointer; }
-.box-opening__lid { font-weight: 850; font-size: 1.05rem; }
+/* A tampa vira além de 90°: sem isto o nome aparece de cabeça para baixo durante a abertura. */
+.box-opening__lid { font-weight: 850; font-size: 1.05rem; backface-visibility: hidden; }
 .box-opening__hint { font-size: .78rem; opacity: .7; }
 .box-opening__items { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .box-opening__item { display: flex; justify-content: space-between; gap: 12px; padding: 8px 12px; border: 1px dashed var(--ink); border-radius: 10px; }
