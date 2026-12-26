@@ -307,9 +307,9 @@ export default function SwipePage() {
       // Z-111: sem abrir a gaveta, salvar no baralho tem que dizer alguma coisa.
       if (!wasInCart) addProduct(product, undefined, undefined, { quiet: true });
       setReasonFor(product);
-      setAnnouncement(`${product.name} salvo na seleção.`);
+      setAnnouncement(`Item salvo na seleção: ${product.name}.`);
     } else {
-      setAnnouncement(`${product.name} descartado.`);
+      setAnnouncement(`Item descartado: ${product.name}.`);
     }
     trackFunnelEvent('swipe_card', {
       direcao: direction === 'save' ? 'guardar' : 'descartar',
