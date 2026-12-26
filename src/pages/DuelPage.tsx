@@ -6,7 +6,7 @@ import { ReturnActions } from '../components/ReturnActions';
 import { useQuoteCart } from '../context/quoteCart';
 import { trackFunnelEvent, type PositionBand } from '../lib/analytics';
 import { loadCatalogComparison, saveCatalogComparison } from '../lib/catalogComparison';
-import { duelProducts } from '../lib/duel';
+import { duelProducts, type DuelCriterion } from '../lib/duel';
 import { loadProductContent } from '../lib/productContent';
 import { replaceBrokenProductImage } from '../lib/images';
 import { usageIndex } from '../lib/usageIndex';
@@ -15,6 +15,20 @@ import type { CatalogProduct } from '../types';
 import './duel.css';
 
 type Decisao = 'a' | 'b' | 'ambos' | 'empate';
+
+/** A tabela mostra o que o catálogo publica; os pontos do cálculo só destacam a célula. */
+function valorPublicado(criterio: DuelCriterion, produto: CatalogProduct, pontos: number): string {
+  const contagem = (total: number) => (total ? total.toLocaleString('pt-BR') : 'A confirmar');
+  switch (criterio.id) {
+    case 'usage': return `${pontos} de 5`;
+    case 'minimum': return produto.minQuantity > 1 ? `${produto.minQuantity.toLocaleString('pt-BR')} un.` : 'A confirmar';
+    case 'customization':
+    case 'engraving': return pontos ? 'Publicada' : 'Não publicada';
+    case 'colors': return contagem(produto.colors.length);
+    case 'materials': return contagem(produto.materials.length);
+    default: return pontos ? 'Sim' : 'Não';
+  }
+}
 
 function faixaDaQuantidade(a: CatalogProduct, b: CatalogProduct): PositionBand {
   const menor = Math.min(a.minQuantity, b.minQuantity);
@@ -115,8 +129,8 @@ export default function DuelPage() {
           {criteria.map((criterio) => (
             <tr key={criterio.id}>
               <th scope="row">{criterio.label}</th>
-              <td className={criterio.a > criterio.b ? 'is-best' : undefined}>{criterio.a}</td>
-              <td className={criterio.b > criterio.a ? 'is-best' : undefined}>{criterio.b}</td>
+              <td className={criterio.a > criterio.b ? 'is-best' : undefined}>{valorPublicado(criterio, a, criterio.a)}</td>
+              <td className={criterio.b > criterio.a ? 'is-best' : undefined}>{valorPublicado(criterio, b, criterio.b)}</td>
             </tr>
           ))}
         </tbody>
