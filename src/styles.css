@@ -385,9 +385,10 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 
 .product-card__description { min-height: 3.9em; display: -webkit-box; margin: 11px 0 18px; overflow: hidden; color: var(--muted); font-size: 0.76rem; line-height: 1.55; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
 
-.product-card__footer { display: flex; align-items:center; justify-content:space-between; gap: 10px; padding-top: 14px; border-top: 1px solid var(--line); }
+.product-card__footer { display: flex; flex-wrap: wrap; align-items:center; justify-content:space-between; gap: 10px; padding-top: 14px; border-top: 1px solid var(--line); }
 
-.product-card__actions { display: flex; align-items:center; gap: 7px; }
+/* Card estreito (quatro colunas com filtros): as ações descem de linha em vez de cortar o botão. */
+.product-card__actions { display: flex; flex-wrap: wrap; align-items:center; justify-content: flex-end; gap: 7px; margin-left: auto; }
 
 .product-card__compare { width: 44px; min-width: 44px; height: 44px; display: grid; place-items: center; color: var(--ink); background: var(--white); border: 1px solid var(--line-dark); border-radius: 50%; cursor: pointer; }.product-card__compare.is-selected, .category-card--3, .lab-card--blue { color: #fff; background: var(--blue); }
 
