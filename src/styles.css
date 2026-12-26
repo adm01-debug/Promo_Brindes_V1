@@ -379,7 +379,7 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 
 .product-card__body { padding: 17px; }
 
-.product-card__eyebrow { min-height: 15px; margin-bottom: 8px; overflow: hidden; color: var(--muted); font-size: 0.63rem; font-weight: 700; letter-spacing: 0.06em; text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; }
+.product-card__eyebrow { min-height: 15px; margin-bottom: 8px; overflow-wrap: anywhere; color: var(--muted); font-size: 0.63rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
 
 .product-card__title { min-height: 2.7em; display: -webkit-box; overflow: hidden; font-family: var(--font-display); font-size: 1.16rem; letter-spacing: -0.015em; line-height: 1.18; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 
