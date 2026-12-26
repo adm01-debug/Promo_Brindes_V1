@@ -14,7 +14,12 @@ import { readRawBodyWithLimit } from './_lib/httpRequest.js';
 import { verifySvixSignature } from './_lib/webhookSignature.js';
 import { SiteDatabaseError, callSiteRpc, parseProviderEventApplyResponse } from './_lib/siteDatabase.js';
 import { errorClass, logServerError, logServerInfo } from './_lib/observability.js';
-import { resolveWebhookVersion, type WebhookEventVersion } from './_lib/webhookVersion.js';
+import {
+  UNSUPPORTED_WEBHOOK_VERSION_MESSAGE,
+  resolveWebhookVersion,
+  webhookVersionHeaders,
+  type WebhookEventVersion,
+} from './_lib/webhookVersion.js';
 import { resendEventSchema } from './_lib/schemas/resendEvent.js';
 
 export const REQUEST_TIMEOUT_MS = 10_000;
@@ -73,15 +78,18 @@ export default {
     // num corpo que o remetente declarou não ser v1 respondia `invalid_payload`
     // onde docs/CONTRATOS_API.md promete `unsupported_webhook_version`.
     const version = resolveWebhookVersion(request.headers, 'resend');
-    if (!version) return json(400, { error: 'unsupported_webhook_version', message: 'Versão de webhook não suportada. Use v1.' });
+    if (!version) return json(400, { error: 'unsupported_webhook_version', message: UNSUPPORTED_WEBHOOK_VERSION_MESSAGE });
+    const versionHeaders = webhookVersionHeaders(version);
 
     let payload: ResendWebhookPayload | undefined;
     try {
       payload = parsePayload(JSON.parse(rawBody));
     } catch {
-      return json(400, { error: 'invalid_json', message: 'Envie um corpo JSON válido.' });
+      // JSON quebrado é defeito de transporte, não do formato do evento: 400 nas
+      // duas versões, porque o próximo envio do mesmo evento pode chegar inteiro.
+      return json(400, { error: 'invalid_json', message: 'Envie um corpo JSON válido.' }, versionHeaders);
     }
-    if (!payload) return json(400, { error: 'invalid_payload', message: 'O evento não segue o formato do provedor.' });
+    if (!payload) return acknowledgePermanentDefect(version, 'invalid_payload', 'O evento não segue o formato do provedor.');
 
     // E-048: só tipo declarado no próprio mapa vira evento. Sem esta guarda,
     // `type: 'constructor'` devolvia a função herdada do prototype: ela passa o
@@ -96,7 +104,7 @@ export default {
     // ação a tomar. Responder 200 evita reentregas desnecessárias.
     if (!eventType || !emailId) {
       logServerInfo('site_notification_event_ignored', { provider: 'resend', type: payload.type || null });
-      return json(200, { ok: true, applied: false });
+      return json(200, { ok: true, applied: false }, versionHeaders);
     }
 
     return applyResendEvent(payload, version, eventType, emailId, svixId);
@@ -104,8 +112,21 @@ export default {
 };
 
 /**
+ * E-042: defeito **permanente** do payload. Na v1 vira 400, e o Svix reentrega
+ * em backoff para sempre um corpo que nunca vai passar. Na v2 vira 200 com
+ * `applied: false` e o motivo: o provedor marca como entregue e para, e o
+ * defeito fica no log em vez de na fila de reentrega.
+ */
+function acknowledgePermanentDefect(version: WebhookEventVersion, reason: string, message: string): Response {
+  const headers = webhookVersionHeaders(version);
+  logServerInfo('site_notification_event_rejected', { provider: 'resend', version, reason });
+  if (version === 'v2') return json(200, { ok: true, applied: false, reason }, headers);
+  return json(400, { error: reason, message }, headers);
+}
+
+/**
  * E-042: aplica o evento na versão pedida. O corpo do despacho fica fora do
- * `fetch` para que um formato `v2` do provedor vire um caso novo aqui, sem
+ * `fetch` para que um formato novo do provedor vire um caso novo aqui, sem
  * tocar em assinatura, limite de corpo nem resposta HTTP.
  */
 async function applyResendEvent(
@@ -120,9 +141,12 @@ async function applyResendEvent(
   // vez de deixar um v2 cair silenciosamente no 400.
   switch (version) {
     case 'v1':
-      return applyResendEventV1(payload, eventType, emailId, providerEventId);
+    case 'v2':
+      // O evento é o mesmo nas duas; só a resposta a defeito permanente muda,
+      // e isso é decidido em `acknowledgePermanentDefect`.
+      return applyResendEventV1(payload, eventType, emailId, providerEventId, version);
     default:
-      return json(400, { error: 'unsupported_webhook_version', message: 'Versão de webhook não suportada. Use v1.' });
+      return json(400, { error: 'unsupported_webhook_version', message: UNSUPPORTED_WEBHOOK_VERSION_MESSAGE });
   }
 }
 
@@ -131,11 +155,16 @@ async function applyResendEventV1(
   eventType: ResendEventType,
   emailId: string,
   providerEventId: string,
+  version: WebhookEventVersion,
 ): Promise<Response> {
   let occurredAt = new Date().toISOString();
   if (payload.created_at !== undefined) {
     const parsed = new Date(payload.created_at);
-    if (Number.isNaN(parsed.getTime())) return json(400, { error: 'invalid_event_timestamp' });
+    // Carimbo de hora que não é data é defeito permanente: o mesmo corpo vai
+    // falhar em toda reentrega.
+    if (Number.isNaN(parsed.getTime())) {
+      return acknowledgePermanentDefect(version, 'invalid_event_timestamp', 'O evento traz um carimbo de hora inválido.');
+    }
     occurredAt = parsed.toISOString();
   }
 
@@ -152,7 +181,7 @@ async function applyResendEventV1(
     }, controller.signal);
     const result = parseProviderEventApplyResponse(rawResult);
     logServerInfo('site_notification_event_applied', { provider: 'resend', eventType, applied: result.applied, reason: result.reason });
-    return json(200, { ok: true, applied: result.applied });
+    return json(200, { ok: true, applied: result.applied }, webhookVersionHeaders(version));
   } catch (error) {
     // Ao contrário do padrão best-effort da Etapa 29 (onde havia trabalho
     // já concluído a proteger), aqui persistir o evento É o trabalho — um
@@ -166,8 +195,8 @@ async function applyResendEventV1(
     const permanent = error instanceof SiteDatabaseError && error.status === 400;
     logServerError('site_notification_event_failed', { provider: 'resend', eventType, error: errorClass(error), permanent });
     return permanent
-      ? json(200, { ok: true, applied: false, reason: 'invalid_event' })
-      : json(500, { error: 'apply_failed' });
+      ? json(200, { ok: true, applied: false, reason: 'invalid_event' }, webhookVersionHeaders(version))
+      : json(500, { error: 'apply_failed' }, webhookVersionHeaders(version));
   } finally {
     clearTimeout(timeout);
   }

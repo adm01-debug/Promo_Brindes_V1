@@ -129,16 +129,47 @@ Consumidor que ignora campo desconhecido continua funcionando. Uma mudança inco
 ## Webhooks de entrada (`X-Webhook-Version`)
 
 Formato do evento recebido de provedor externo (E-042). Cabeçalho `X-Webhook-Version`:
-ausente, `v1` ou `1` = v1, o formato que já está em produção; qualquer outro valor =
+ausente, `v1` ou `1` = **v1**; `v2` ou `2` = **v2**; qualquer outro valor =
 `400 unsupported_webhook_version`, sem chamar o banco. Vale para
 `POST /api/notification-events-resend` e `POST /api/notification-events-whatsapp`.
+
+### v1 e v2
+
+As duas aplicam o **mesmo evento**, com a mesma assinatura, o mesmo limite de corpo e a mesma RPC. A
+diferença é o que se faz com **defeito permanente** do payload — aquele que toda reentrega do mesmo
+corpo repetiria:
+
+| Situação | v1 | v2 |
+| --- | --- | --- |
+| Evento aplicado | `200 { ok: true, applied }` | igual |
+| Payload fora do formato do provedor | `400 invalid_payload` | `200 { ok: true, applied: false, reason: 'invalid_payload' }` |
+| `created_at` que não é data (Resend) | `400 invalid_event_timestamp` | `200 { ok: true, applied: false, reason: 'invalid_event_timestamp' }` |
+| JSON que não parseia | `400 invalid_json` | igual (defeito de transporte: o reenvio pode chegar inteiro) |
+| Assinatura inválida | `401 invalid_signature` | igual, antes de qualquer parse |
+| Falha transitória do banco | `500 apply_failed` | igual (5xx pede reentrega, e é isso que se quer) |
+
+Por que a v2 existe: Svix e Meta reentregam em backoff **qualquer** resposta fora de 2xx. Um corpo que
+nunca vai passar fica preso nessa fila para sempre, competindo com evento bom. Na v2 o site confirma o
+recebimento, registra `site_notification_event_rejected` no log e a fila anda.
+
+### Descontinuação da v1
+
+Toda resposta v1 — sucesso e erro, exceto o 400 de versão desconhecida — leva `Deprecation:
+@1798761600` (RFC 9745; epoch = 2027-01-01T00:00:00Z) e `Sunset: Thu, 01 Jul 2027 00:00:00 GMT`
+(RFC 8594). A v2 não leva nenhum dos dois. O prazo é mais longo que o do contrato de entrada porque
+trocar a versão depende de reconfigurar o provedor externo, não do site.
+
+**A data de desligamento ainda não é decisão tomada** — está no código para que o aviso exista, e vale
+depois de confirmada pelo dono. Enquanto isso a v1 segue inteira: `tests/api/contracts/webhook-version.contract.test.ts`
+exige, em cada webhook, que os três apelidos da v1 respondam o mesmo status e o mesmo corpo de sempre,
+com o aviso nos cabeçalhos, e que o mesmo corpo defeituoso receba 400 na v1 e 200 `applied:false` na v2.
 
 A versão é resolvida **antes** de ler o corpo: versão desconhecida com payload fora do formato responde
 `unsupported_webhook_version`, não `invalid_payload` — é o que o provedor precisa para saber que o
 problema é a versão. Todo corpo de erro 400 destes dois webhooks leva `message` além de `error` (o 401
 `invalid_signature` não leva). Os apelidos aceitos ficam em `VERSION_ALIASES`
-(`api/_lib/webhookVersion.ts`): adicionar uma v2 de provedor é incluir a linha ali e o `case` no
-`switch` de cada handler, que é exaustivo e quebra o typecheck se faltar.
+(`api/_lib/webhookVersion.ts`): uma versão nova é uma linha ali e um `case` no `switch` de cada
+handler, que é exaustivo e quebra o typecheck se faltar.
 
 O despacho por versão fica em `applyResendEvent(payload, version)` e
 `applyWhatsAppEvent(payload, version)`; assinatura, limite de corpo e resposta HTTP não se
