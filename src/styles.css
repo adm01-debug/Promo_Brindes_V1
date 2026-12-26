@@ -213,6 +213,8 @@ p { text-wrap: pretty; }
 
 .button--outline { color: var(--ink); background: transparent; border-color: #a9aaa4; }
 
+.button--paper { color: var(--ink); background: var(--white); border-color: var(--ink); }
+
 .button--light, .badge--paper, .quote-steps li > span{ color: var(--ink); background: #fff; }
 
 .button--glass { color: var(--ink); background: rgb(255 255 255 / 0.5); border-color: rgb(23 26 24 / 0.22); backdrop-filter: blur(12px); }
@@ -3031,6 +3033,10 @@ form.catalog-search > .search-suggestions { display: none; pointer-events: none;
 .progress-trail__sentence { margin: 0; color: var(--muted); }
 /* Z-027 — compartilhar o pack: WhatsApp com o PDF, Instagram com a imagem e link da cor. */
 .product-share-actions { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; margin-top: 6px; }
+/* Os três botões da ficha com a mesma largura do "Adicionar à minha seleção". */
+.product-share-actions > .product-pack,
+.product-share-actions > .product-share-trigger { flex: 1 1 100%; }
+.product-share-actions > .product-pack { align-items: stretch; }
 
 /* Z-245: "ver com minha marca" - botao, previa antes/depois e download. */
 .see-brand { flex: 1 1 220px; }
