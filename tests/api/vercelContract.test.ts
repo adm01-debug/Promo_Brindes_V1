@@ -142,10 +142,12 @@ describe('toda rota pública tem rewrite (sem cair no 404 do apanha-tudo)', () =
   const rewrites = config.rewrites ?? [];
   const apanhaTudo = rewrites.at(-1);
 
-  /** Rota atrás de feature flag não é pública: desligada, o 404 é a resposta certa. */
+  /**
+   * Rota atrás de feature flag também precisa do rewrite: o `vercel.json` não
+   * conhece a flag, e sem ele a tela ligada abre com 404 (`/estudio`, Z-240).
+   */
   const rotasDoApp = readFileSync(join(repoRoot, 'src/App.tsx'), 'utf8')
     .split('\n')
-    .filter((linha) => !linha.includes('featureFlagEnabled('))
     .flatMap((linha) => [...linha.matchAll(/path="([^"]+)"/g)].map((m) => m[1]))
     .filter((rota): rota is string => Boolean(rota) && rota !== '*');
 
