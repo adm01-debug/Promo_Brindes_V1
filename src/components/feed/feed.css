@@ -199,6 +199,15 @@
   margin: 12px auto;
 }
 
+/* Fora do ar o cartão tem só a altura do texto: a coluna de ações precisa de
+   uma faixa própria, senão fica em cima dele. */
+.feed-offline__item .feed-card { padding-right: 60px; }
+
+@media (orientation: landscape) and (max-height: 620px) {
+  /* B03: deitado as ações viram linha embaixo. */
+  .feed-offline__item .feed-card { padding-right: 0; padding-bottom: 60px; }
+}
+
 /* Z-053 — barra inferior: 44 px de toque, safe-area e contador da seleção. */
 .feed-bar {
   position: sticky;
