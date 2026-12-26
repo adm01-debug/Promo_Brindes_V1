@@ -22,6 +22,8 @@ Fora das views de produto, o site lê só a tabela `categories` do canônico, co
 
 Embora os campos explícitos acima não existam na view mínima, a auditoria de 08/09/2026 encontrou equivalências de origem: `brand` coincide com fornecedor, `sku` coincide com referências de fornecedor e parte das imagens usa domínios identificáveis. Portanto, “campo ausente” não significa anonimização comercial completa. Ocultar essa origem exige uma decisão de produto e um pipeline de normalização/proxy de mídia; não foi feita uma alteração silenciosa porque isso muda o conteúdo público e pode quebrar referências comerciais.
 
+Desde dezembro de 2026, `colors` chega em dois formatos: lista de textos ou lista de objetos `{ nome, swatch_url }`. No segundo, `swatch_url` expõe o domínio do fornecedor a quem consultar a view com a chave pública. O site não lê nem exibe o campo; a sonda aceita os dois formatos. Retirar o endereço é uma mudança na view do canônico, que depende do dono.
+
 A chave anônima também continua alcançando contratos legados mais amplos (`v_products_public`, `product_variants` e `v_variant_sale_prices_public`). A view nova reduz o que este frontend pede, mas não revoga permissões antigas do projeto compartilhado.
 
 ## Rollout seguro

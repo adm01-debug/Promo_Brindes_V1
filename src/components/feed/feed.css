@@ -252,7 +252,10 @@
   .feed .button--outline,
   .feed .button--tertiary { color: #f2f4f1; }
   /* O hover global do contorno pinta o fundo de branco. */
-  .feed .button--outline:hover:not(:disabled) { color: var(--ink); }
+  /* Só com mouse: no toque o :hover fica preso e o fundo branco global não existe. */
+  @media (hover: hover) and (pointer: fine) {
+    .feed .button--outline:hover:not(:disabled) { color: var(--ink); }
+  }
   .feed .button--primary,
   .feed-sheet__panel .button--primary { color: var(--ink); }
   .feed-product__media,
