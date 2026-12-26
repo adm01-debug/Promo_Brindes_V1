@@ -39,7 +39,10 @@ export const UNSUPPORTED_WEBHOOK_VERSION_MESSAGE = 'Versão de webhook não supo
  * `@1798761600` (RFC 9745) = 2027-01-01T00:00:00Z.
  * `Sunset` (RFC 8594) = 2027-07-01, prazo mais longo que o do contrato de
  * entrada porque mudar a versão depende do provedor externo, não do site.
- * DECISÃO DO DONO: a data de desligamento só vale depois de confirmada.
+ * Data confirmada pelo dono em 26/12/2026
+ * (`docs/decisoes/2026-12-26-sunset-v1-webhooks-de-entrada.md`); mudá-la de novo
+ * é decisão dele, não do agente. Desligar a v1 é PR própria, depois de conferir
+ * no log `site_webhook_version_used` que nenhum provedor ainda a usa.
  */
 const V1_DEPRECATION = '@1798761600';
 const V1_SUNSET = 'Thu, 01 Jul 2027 00:00:00 GMT';

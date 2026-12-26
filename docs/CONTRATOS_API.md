@@ -159,8 +159,10 @@ Toda resposta v1 — sucesso e erro, exceto o 400 de versão desconhecida — le
 (RFC 8594). A v2 não leva nenhum dos dois. O prazo é mais longo que o do contrato de entrada porque
 trocar a versão depende de reconfigurar o provedor externo, não do site.
 
-**A data de desligamento ainda não é decisão tomada** — está no código para que o aviso exista, e vale
-depois de confirmada pelo dono. Enquanto isso a v1 segue inteira: `tests/api/contracts/webhook-version.contract.test.ts`
+A data foi **confirmada pelo dono em 26/12/2026**
+(`docs/decisoes/2026-12-26-sunset-v1-webhooks-de-entrada.md`). Ela fixa o aviso, não o desligamento:
+tirar a v1 do ar é PR própria, depois de conferir no log `site_webhook_version_used` que nenhum
+provedor configurado ainda a usa. Até lá a v1 segue inteira: `tests/api/contracts/webhook-version.contract.test.ts`
 exige, em cada webhook, que os três apelidos da v1 respondam o mesmo status e o mesmo corpo de sempre,
 com o aviso nos cabeçalhos, e que o mesmo corpo defeituoso receba 400 na v1 e 200 `applied:false` na v2.
 
