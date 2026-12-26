@@ -1042,7 +1042,7 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 
 .quote-print-button { min-height: 42px; display: inline-flex; align-items:center; gap: 8px; margin-top: 8px; padding: 0 13px; color: #fff; background: transparent; border: 1px solid var(--line-dark); border-radius: 999px; font-size: 0.72rem; font-weight: 750; cursor: pointer; }
 
-.quote-steps__count { margin: 0 0 8px; color: var(--muted); font-size: .72rem; letter-spacing: .04em; text-transform: uppercase; }
+.quote-steps__count { margin: 16px 0 8px; color: var(--muted); font-size: .72rem; letter-spacing: .04em; text-transform: uppercase; }
 
 .quote-steps li > .quote-steps__label { width: auto; height: auto; display: block; z-index: auto; font-size: inherit; color: inherit; background: transparent; border-radius: 0; }
 
