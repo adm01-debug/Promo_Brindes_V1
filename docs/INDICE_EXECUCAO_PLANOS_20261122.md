@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-26 14:09 UTC · HEAD em `389e45565` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-26 16:26 UTC · HEAD em `d125e44be` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -14,8 +14,8 @@ anexos 11 e 12 da auditoria de 20/11 congelaram um placar de 29/11.
 |---|---:|---:|---:|
 | Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 190 | 0 |
 | Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 200 | 0 |
-| Plano Z — `docs/plano-z/` | 300 | 208 | 92 |
-| **Total** | **690** | **598** | **92** |
+| Plano Z — `docs/plano-z/` | 300 | 210 | 90 |
+| **Total** | **690** | **600** | **90** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -97,7 +97,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-051` | Orçamento de tempo do cron de notificações estoura o limite da função | `api/notifications.ts:27`<br>`api/notifications.ts:36`<br>`api/notifications.ts:40` |
 | `E-052` | Cron de retenção sem folga | `api/retention.ts:19`<br>`tests/api/maxDuration.test.ts:105` |
 | `E-053` | Gate de `maxDuration` somando o pior caso dos quatro crons | `tests/api/maxDuration.test.ts:101`<br>`tests/api/maxDuration.test.ts:105`<br>`tests/api/maxDuration.test.ts:110` |
-| `E-054` | Erro 500 de seleção compartilhada sem nenhum registro | `api/shared-selections.ts:138` |
+| `E-054` | Erro 500 de seleção compartilhada sem nenhum registro | `api/shared-selections.ts:150` |
 | `E-055` | Log de webhook não pode carregar mensagem de erro | `api/notification-events-resend.ts:189`<br>`api/notification-events-whatsapp.ts:125`<br>`tests/api/notification-events-resend.test.ts:247` |
 | `E-056` | `Cache-Control: no-store` em toda resposta de API | `api/notification-events-resend.ts:52`<br>`api/notification-events-whatsapp.ts:47`<br>`tests/api/notification-events-whatsapp.test.ts:38` |
 | `E-057` | Limitar a concorrência de RPC do webhook do WhatsApp | `api/notification-events-whatsapp.ts:24`<br>`api/notification-events-whatsapp.ts:139`<br>`tests/api/notification-events-whatsapp.test.ts:359` |
@@ -575,13 +575,15 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-203` | Ligar `VITE_MAGAZINE` | `site-supabase/supabase/migrations/20261217100000_magazine_open_days_to_customer_magazines.sql:1`<br>`site-supabase/supabase/migrations/20261217110000_list_my_magazines_open_days.sql:1`<br>`site-supabase/supabase/migrations/20261217110000_list_my_magazines_open_days.sql:47` |
 | `Z-206` | Página de aprovação a partir da seleção compartilhada (CA061) | `api/_lib/schemas/approvalToken.ts:4`<br>`api/_lib/schemas/pages.ts:50`<br>`api/approval-token.ts:11` |
 | `Z-207` | Nome da campanha e ideia como campos da seleção | `shared/approvalToken.ts:97`<br>`shared/campaignToken.test.ts:124`<br>`shared/campaignToken.ts:45` |
-| `Z-208` | Modo apresentação | `src/components/ApprovalPresentation.test.tsx:37`<br>`src/components/ApprovalPresentation.tsx:21`<br>`src/pages/ApprovalPage.tsx:66` |
+| `Z-208` | Modo apresentação | `src/components/ApprovalPresentation.test.tsx:37`<br>`src/components/ApprovalPresentation.tsx:21`<br>`src/pages/ApprovalPage.tsx:67` |
 | `Z-209` | PDF da aprovação | `src/pages/ApprovalPrintPage.test.tsx:71`<br>`src/pages/ApprovalPrintPage.tsx:43` |
 | `Z-210` | Motivos e índice de uso na aprovação | `src/lib/approvalUsage.test.ts:11`<br>`src/lib/approvalUsage.test.ts:38`<br>`src/lib/approvalUsage.ts:2` |
-| `Z-211` | Prazo honesto na aprovação | `src/lib/approvalLeadTime.test.ts:4`<br>`src/lib/approvalLeadTime.ts:2`<br>`src/pages/ApprovalPage.tsx:57` |
+| `Z-211` | Prazo honesto na aprovação | `src/lib/approvalLeadTime.test.ts:4`<br>`src/lib/approvalLeadTime.ts:2`<br>`src/pages/ApprovalPage.tsx:58` |
 | `Z-212` | OG da página de aprovação | `api/site-page.ts:250`<br>`scripts/generate-social-cards.mjs:48`<br>`shared/socialImages.ts:59` |
-| `Z-213` | "Aprovo" v1: sem persistência (respeita D17) | `src/components/approval/ApproveActions.test.tsx:38`<br>`src/components/approval/ApproveActions.tsx:2`<br>`src/lib/approvalMark.test.ts:9` |
+| `Z-213` | "Aprovo" v1: sem persistência (respeita D17) | `src/components/approval/ApproveActions.test.tsx:38`<br>`src/components/approval/ApproveActions.tsx:2`<br>`src/components/approval/ApproveActions.tsx:25` |
 | `Z-214` | "Pedir orçamento oficial" para quem recebe o link | `scripts/check-performance-budget.mjs:185`<br>`scripts/check-performance-budget.mjs:236`<br>`scripts/validate-voice.mjs:8` |
+| `Z-216` | DDL: eventos de aprovação (lote ZD-07) | `site-supabase/supabase/migrations/20261225190000_add_approval_events.sql:1`<br>`site-supabase/supabase/migrations/20261225190000_add_approval_events.sql:35`<br>`site-supabase/supabase/migrations/20261225190000_add_approval_events.sql:144` |
+| `Z-217` | "Aprovo" persistido e reação por item | `api/_lib/sharedSelections.ts:294`<br>`api/shared-selections.ts:113`<br>`src/components/approval/ApprovalResponses.test.tsx:13` |
 | `Z-219` | Conversa com contexto: mensagem pré-preenchida (CA088) | `docs/atendimento/ROTEIRO_BRIEFING_COM_CONTEXTO.md:3`<br>`e2e/contact-context.mobile.spec.ts:6`<br>`scripts/check-performance-budget.mjs:140` |
 | `Z-220` | Quem atende: rosto, nome, horário, prazo de resposta | `scripts/check-performance-budget.mjs:164`<br>`scripts/check-performance-budget.mjs:249`<br>`scripts/google-rating.mjs:3` |
 | `Z-222` | SLA visível no back-office | `scripts/check-performance-budget.mjs:705`<br>`scripts/check-performance-budget.mjs:709`<br>`scripts/check-performance-budget.mjs:890` |
@@ -590,7 +592,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-225` | Calendário de momentos da relação (CA030) | `site-supabase/supabase/migrations/20261216170000_add_customer_moment_rpcs.sql:1`<br>`site-supabase/supabase/migrations/20261216170000_add_customer_moment_rpcs.sql:37`<br>`site-supabase/supabase/migrations/20261216170000_add_customer_moment_rpcs.sql:70` |
 | `Z-226` | Lembrete por `.ics` e por WhatsApp | `scripts/check-performance-budget.mjs:251`<br>`src/lib/commemorativeDates.test.ts:66`<br>`src/lib/commemorativeDates.test.ts:148` |
 | `Z-227` | Datas comemorativas: mesma fonte do V4 | `content/datas/README.md:1`<br>`scripts/check-performance-budget.mjs:709`<br>`scripts/check-performance-budget.mjs:890` |
-| `Z-228` | Celebração com limite | `src/components/approval/ApproveActions.test.tsx:46`<br>`src/components/approval/ApproveActions.tsx:37`<br>`src/lib/celebration.test.ts:17` |
+| `Z-228` | Celebração com limite | `src/components/approval/ApproveActions.test.tsx:46`<br>`src/components/approval/ApproveActions.tsx:52`<br>`src/lib/celebration.test.ts:17` |
 | `Z-229` | Eventos de aprovação e conversa | `src/components/QuoteDrawer.test.tsx:172`<br>`src/components/RelationshipMoments.test.tsx:83`<br>`src/components/RelationshipMoments.tsx:166` |
 | `Z-230` | e2e da aprovação e da conversa | `e2e/approval.mobile.spec.ts:5`<br>`e2e/contact-context.mobile.spec.ts:6`<br>`scripts/check-performance-budget.mjs:297` |
 | `Z-231` | Acessibilidade do bloco | `e2e/rotas-novas-a11y.spec.ts:88` |
@@ -637,7 +639,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-287` | Novidades: "chegou esta semana" | `scripts/check-performance-budget.mjs:168`<br>`src/components/feed/feedItems.ts:64`<br>`src/components/feed/renderers/NoveltyFeedItem.tsx:7` |
 | `Z-288` | Prova social agregada: pedido de view (ZD-09) | `api/_lib/siteDatabase.ts:267`<br>`api/sector-demand.ts:4`<br>`site-supabase/supabase/migrations/20261217120000_add_v_site_demand_by_sector.sql:1` |
 | `Z-289` | "Empresas do seu setor pedem…" | `api/_lib/siteDatabase.ts:267`<br>`api/sector-demand.ts:2`<br>`site-supabase/supabase/migrations/20261217120000_add_v_site_demand_by_sector.sql:44` |
-| `Z-290` | Página do presente (QR no kit) | `api/_lib/presentTokenSecret.ts:4`<br>`api/present-page.ts:9`<br>`api/shared-selections.ts:113` |
+| `Z-290` | Página do presente (QR no kit) | `api/_lib/presentTokenSecret.ts:4`<br>`api/present-page.ts:9`<br>`api/shared-selections.ts:125` |
 | `Z-291` | Busca semântica e por foto (fase 3) | `api/_lib/aiProvider.ts:32`<br>`api/_lib/aiProvider.ts:39`<br>`api/_lib/fatorxAgents.ts:4` |
 | `Z-292` | Ligar `VITE_TRENDS_FEED` e relatório do bloco K | `docs/atendimento/ROTEIRO_BRIEFING_COM_CONTEXTO.md:127`<br>`src/components/feed/useFeedSource.test.tsx:101`<br>`src/components/feed/useFeedSource.test.tsx:102` |
 | `Z-295` | Auditoria de acessibilidade completa | `e2e/rotas-novas-a11y.spec.ts:6`<br>`e2e/rotas-novas-a11y.spec.ts:21` |
