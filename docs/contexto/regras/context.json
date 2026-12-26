@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "9290b9ed458fd7b2b2037c33def0338af55c628c",
+  "sha": "e5f33c349b05a7391406509353b6948834d218c9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-26 13:47 UTC",
-  "files_total": 1650,
+  "generated_at": "2026-12-26 15:53 UTC",
+  "files_total": 1651,
   "code_files": 1217,
   "code_lines": 172922,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
@@ -82623,10 +82623,21 @@
   }
  },
  "git": {
-  "sha": "9290b9ed458fd7b2b2037c33def0338af55c628c",
+  "sha": "e5f33c349b05a7391406509353b6948834d218c9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "e5f33c3",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "docs(zd-10): especifica a importacao da revista no briefing (Z-204) (#808)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/decisoes/2026-12-26-zd-10-rpc-importacao-revista.md",
+     "docs/execucao/PLANO_Z_PROGRESSO.md"
+    ]
+   },
    {
     "sha": "9290b9e",
     "date": "2026-12-26",
@@ -83024,28 +83035,16 @@
      "src/components/feed/renderers/IdeaFeedItem.tsx",
      "src/components/feed/renderers/KitFeedItem.tsx"
     ]
-   },
-   {
-    "sha": "fc927b5",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "chore: auditoria de design e plano de 150 etapas (#764)",
-    "files": [
-     "docs/auditoria-design/AUDITORIA.md",
-     "docs/auditoria-design/BRIEFING.md",
-     "docs/auditoria-design/PADRAO-ALVO.md",
-     "docs/auditoria-design/PLANO-150.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    17
+    18
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
-    8
+    9
    ],
    [
     "scripts/check-performance-budget.mjs",
@@ -83116,7 +83115,7 @@
     2
    ],
    [
-    "docs/audits/auditoria-z296-z297-z298-20261226.md",
+    "docs/decisoes/2026-12-26-zd-10-rpc-importacao-revista.md",
     1
    ]
   ]

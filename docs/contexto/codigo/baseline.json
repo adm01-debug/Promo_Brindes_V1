@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9290b9ed458fd7b2b2037c33def0338af55c628c",
+  "commit": "e5f33c349b05a7391406509353b6948834d218c9",
   "branch": "main",
-  "data_commit": "2026-12-26T12:57:23Z",
+  "data_commit": "2026-12-26T14:08:41Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "e5f33c3",
+    "data": "2026-12-26",
+    "assunto": "docs(zd-10): especifica a importacao da revista no briefing (Z-204) (#808)"
+   },
    {
     "sha": "9290b9e",
     "data": "2026-12-26",
@@ -126,18 +131,13 @@
     "sha": "de67e71",
     "data": "2026-12-24",
     "assunto": "fix(ci): instala os navegadores que o package-lock pede no cross-browser (#770)"
-   },
-   {
-    "sha": "325d7bf",
-    "data": "2026-12-24",
-    "assunto": "docs(z): Z-181 fechada — os cinco eventos do kit disparam na main (#771)"
    }
   ],
-  "arquivos_mudados_7d": 120,
+  "arquivos_mudados_7d": 121,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 203
+    "mudancas": 204
    },
    {
     "pasta": "src/components/feed",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 56
+    "mudancas": 57
    },
    {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 203
+    "mudancas": 204
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 56
+    "mudancas": 57
    },
    {
     "arquivo": "src/styles.css",
@@ -286,22 +286,22 @@
     "mudancas": 18
    },
    {
-    "arquivo": ".env.example",
-    "mudancas": 17
-   },
-   {
     "arquivo": "api/site-page.ts",
     "mudancas": 17
    },
    {
     "arquivo": "docs/DATABASE_SCHEMA.md",
     "mudancas": 17
+   },
+   {
+    "arquivo": "src/pages/QuotePage.context.test.tsx",
+    "mudancas": 17
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 322
+    "commits": 323
    },
    {
     "autor": "Claude",
@@ -318,7 +318,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1852,
+  "arquivos_total": 1853,
   "arquivos_codigo": 1035,
   "linhas_codigo": 142446,
   "rotas": 64,
@@ -335,7 +335,7 @@
   "testes": 587,
   "workflows": 22,
   "scripts": 62,
-  "docs_md": 244
+  "docs_md": 245
  },
  "por_pasta": {
   "api/_lib": {
