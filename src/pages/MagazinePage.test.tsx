@@ -1,8 +1,9 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import MagazinePage from './MagazinePage';
+import { STORAGE_KEYS } from '../lib/storageKeys';
 
 const mocks = vi.hoisted(() => ({ track: vi.fn(), fetchProductsByIds: vi.fn(), fetchAllCategories: vi.fn(), fetchPersistent: vi.fn() }));
 
@@ -168,6 +169,31 @@ describe('MagazinePage (Z-189)', () => {
     await waitFor(() => expect(screen.getByText('Link copiado.')).toBeInTheDocument());
     expect(writeText).toHaveBeenCalled();
     expect(mocks.track).toHaveBeenCalledWith('magazine_share', { mode: 'copy' });
+  });
+
+  it('o contador acompanha a rolagem da revista, não só os botões', async () => {
+    const observed: Element[] = [];
+    let notify: IntersectionObserverCallback = () => undefined;
+    let options: IntersectionObserverInit | undefined;
+    vi.stubGlobal('IntersectionObserver', class {
+      constructor(callback: IntersectionObserverCallback, init?: IntersectionObserverInit) { notify = callback; options = init; }
+      observe(node: Element) { observed.push(node); }
+      disconnect() {}
+    });
+    mocks.fetchPersistent.mockResolvedValue({ expiresAt: '', items: [{ id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', q: 10 }] });
+    mocks.fetchProductsByIds.mockResolvedValue([product('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', 'Mochila')]);
+    renderReader();
+    const counter = () => document.querySelector('.magazine-reader__counter')?.textContent?.replace(/\s+/g, ' ').trim();
+    await screen.findByRole('heading', { level: 1, name: /Revista Promo Brindes/i });
+    await waitFor(() => expect(observed).toHaveLength(3));
+    // Página mais alta que a tela nunca fica 60% visível: vale cruzar o meio da trilha.
+    expect(options).toMatchObject({ threshold: 0, rootMargin: '-50% 0px -50% 0px' });
+
+    act(() => notify([{ isIntersecting: true, target: observed[2]! } as IntersectionObserverEntry], {} as IntersectionObserver));
+
+    expect(counter()).toBe('3 / 3');
+    expect(window.sessionStorage.getItem(STORAGE_KEYS.magazineLastPage.name)).toBe(JSON.stringify({ token, index: 2 }));
+    vi.unstubAllGlobals();
   });
 
   it('leva a versão de impressão com o modelo atual', async () => {
