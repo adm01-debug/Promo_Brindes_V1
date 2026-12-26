@@ -85,7 +85,7 @@ test.describe('escolha no olho', () => {
     await decidir(page, 'Descartar', 5);
     await page.getByLabel('Nome da campanha').fill('Boas-vindas de janeiro');
 
-    const botao = page.getByRole('button', { name: /Baixar cart/ });
+    const botao = page.getByRole('button', { name: 'Baixar cartão' });
     await expect(botao).toBeVisible();
     await botao.click();
 
