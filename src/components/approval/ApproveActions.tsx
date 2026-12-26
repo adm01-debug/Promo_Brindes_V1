@@ -12,6 +12,7 @@ import { celebrate } from '../../lib/celebration';
 import { APPROVAL_MERGE_LABEL, APPROVAL_REQUEST_LABEL } from '../../lib/approvalRequest';
 import { approvalMarkMessage, approvalWhatsAppHref, type ApprovalMarkAction } from '../../lib/approvalMark';
 import { mergeSelectionItems } from '../../lib/handoffLink';
+import { approvalResponseLabel, recordApprovalResponse, type ApprovalResponseAction } from '../../lib/approvalResponse';
 import type { QuoteItem } from '../../types';
 
 interface ApproveActionsProps {
@@ -21,9 +22,11 @@ interface ApproveActionsProps {
   /** Itens completos: "Pedir preço" e "Juntar" precisam da seleção inteira. */
   selection?: readonly QuoteItem[];
   className?: string;
+  /** Z-217: token do link. Sem ele, nada e gravado e a tela segue como na Z-213. */
+  token?: string | null;
 }
 
-export default function ApproveActions({ campaignName, items, link, selection, className }: ApproveActionsProps) {
+export default function ApproveActions({ campaignName, items, link, selection, className, token }: ApproveActionsProps) {
   const cart = useQuoteCart();
   const navigate = useNavigate();
   const [mergeStatus, setMergeStatus] = useState('');
@@ -31,11 +34,24 @@ export default function ApproveActions({ campaignName, items, link, selection, c
   const [adjustment, setAdjustment] = useState('');
   const [copied, setCopied] = useState<ApprovalMarkAction | null>(null);
   const [copyFailed, setCopyFailed] = useState(false);
+  const [saved, setSaved] = useState<ApprovalResponseAction | null>(null);
+  const [saveFailed, setSaveFailed] = useState(false);
+
+  // Z-217: o gesto vale mesmo sem WhatsApp; o registro e best-effort e nunca
+  // atrasa a ida para o aplicativo ou para a area de transferencia.
+  function save(action: ApprovalResponseAction) {
+    if (!token) return;
+    setSaveFailed(false);
+    void recordApprovalResponse(token, action)
+      .then((ok) => { if (ok) setSaved(action); else setSaveFailed(true); })
+      .catch(() => setSaveFailed(true));
+  }
 
   function mark(action: ApprovalMarkAction) {
     trackFunnelEvent('approval_marked', { item_count: items.length, acao: action });
     // Z-228: só o "aprovo" celebra; ajuste e cópia são registros sem festa.
     if (action === 'aprovo') celebrate();
+    save(action === 'aprovo' ? 'aprovo' : 'quero-mudar');
   }
 
   const base = { campaignName, items, link };
@@ -66,6 +82,7 @@ export default function ApproveActions({ campaignName, items, link, selection, c
     try {
       await navigator.clipboard.writeText(message);
       trackFunnelEvent('approval_marked', { item_count: items.length, acao: action });
+      save(action === 'aprovo' ? 'aprovo' : 'quero-mudar');
       setCopied(action);
       setCopyFailed(false);
       window.setTimeout(() => setCopied(null), 4000);
@@ -118,6 +135,14 @@ export default function ApproveActions({ campaignName, items, link, selection, c
         </div>
       )}
       {mergeStatus ? <p className="approve-actions__merged" role="status">{mergeStatus}</p> : null}
+      {saved ? (
+        <p className="approve-actions__saved" role="status">
+          <Check size={15} /> {approvalResponseLabel(saved)} — quem montou a campanha já vê a sua resposta no link.
+        </p>
+      ) : null}
+      {saveFailed && !saved ? (
+        <p className="approve-actions__saved approve-actions__saved--off">Sua resposta não ficou registrada no link desta vez; a mensagem pelo WhatsApp continua valendo.</p>
+      ) : null}
       <p className="approve-actions__fallback">
         Sem WhatsApp aqui?
         <button type="button" onClick={() => void copy(adjusting ? 'ajuste' : 'aprovo')}>
