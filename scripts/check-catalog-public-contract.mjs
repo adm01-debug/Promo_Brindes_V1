@@ -130,6 +130,16 @@ function nestedForbiddenKeys(value, path = '') {
   });
 }
 
+// `colors` chega da origem em dois formatos: texto ("PRETO") ou objeto ({ nome, swatch_url }).
+// O filtro de cor do site casa os dois (src/lib/catalog.ts); qualquer outra forma é drift.
+function isPublicColor(item) {
+  if (typeof item === 'string') return true;
+  if (item === null || typeof item !== 'object' || Array.isArray(item)) return false;
+  return Object.keys(item).every((key) => key === 'nome' || key === 'swatch_url')
+    && typeof item.nome === 'string' && item.nome.trim().length > 0
+    && (item.swatch_url === undefined || item.swatch_url === null || typeof item.swatch_url === 'string');
+}
+
 export function validateCatalogPublicContract(rows, { seenProductIds = new Set() } = {}) {
   assert(Array.isArray(rows), 'Contrato inválido: a resposta do catálogo não é uma lista.');
   assert(rows.length > 0, 'Contrato inconclusivo: a origem não devolveu produto algum para inspeção.');
