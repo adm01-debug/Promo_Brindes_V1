@@ -2,6 +2,8 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
 select plan(59);
+-- A limpeza por prazo nasce pausada (20261226230000); aqui se prova o codigo dela ligado.
+set local site.apagamento_automatico = 'on';
 
 select has_table('site_private', 'customer_briefing_assets', 'metadados privados de arquivos existem');
 select has_column('site_private', 'customer_briefing_assets', 'verified_at', 'assinatura binária possui recibo de verificação');

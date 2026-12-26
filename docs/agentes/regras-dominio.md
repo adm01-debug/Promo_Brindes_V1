@@ -54,9 +54,11 @@ site. Qualquer tela que sugira preço, carrinho ou checkout está fora do produt
 - Link de seleção é **revogável** e expira (`20260911170000_add_revocable_shared_selections.sql`,
   `20260911180000_expand_shared_selection_retention.sql`); prioridade e integridade de anexo em
   `shared_selection_priorities` / `selection_asset_integrity`.
-- Retenção: cron diário `/api/retention` às 03:00 UTC apaga dado vencido, incluindo arquivo no Storage
-  (`20260911130000_add_site_data_retention.sql` e seguintes). Apagar dado por fora disso é item de
-  "chame o dono".
+- Retenção **em pausa** (regra do dono: nada é apagado por rotina). O cron diário `/api/retention` às 03:00 UTC
+  roda e bate ponto, mas só apaga o arquivo que a própria pessoa excluiu. A trava é
+  `site_private.apagamento_automatico_ligado()` (`20261226230000_pausar_apagamento_automatico.sql`); o código da
+  limpeza (`20260911130000_add_site_data_retention.sql` e seguintes) continua inteiro e testado. Link vencido
+  deixa de abrir pela data, não por ser apagado. Apagar dado por fora disso é item de "chame o dono".
 - Direito de exclusão do cliente é contrato de banco (`customer_data_erasure`), não rotina manual.
 
 ## Catálogo

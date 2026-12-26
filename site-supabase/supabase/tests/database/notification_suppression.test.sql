@@ -13,6 +13,8 @@ create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
 
 select plan(82);
+-- A limpeza por prazo nasce pausada (20261226230000); aqui se prova o codigo dela ligado.
+set local site.apagamento_automatico = 'on';
 
 -- === Estrutura ===================================================================
 

@@ -1702,6 +1702,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      apagamento_automatico_ligado: { Args: never; Returns: boolean }
       assert_site_operator: {
         Args: never
         Returns: {

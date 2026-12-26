@@ -7,6 +7,8 @@ create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
 
 select plan(12);
+-- A limpeza por prazo nasce pausada (20261226230000); aqui se prova o codigo dela ligado.
+set local site.apagamento_automatico = 'on';
 
 select ok(not pg_catalog.has_table_privilege('anon', 'site_private.admin_audit_log', 'select'), 'anon não lê a trilha de auditoria');
 select ok(not pg_catalog.has_table_privilege('authenticated', 'site_private.admin_audit_log', 'select'), 'authenticated não lê a trilha de auditoria');
