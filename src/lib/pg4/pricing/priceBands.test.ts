@@ -5,7 +5,7 @@ import {
   estimateForQuantity,
   fetchPriceBands,
   formatarMoeda,
-  parsePriceBand,
+  parsePriceBandRow,
   sortPriceBands,
   type PriceBand,
 } from './priceBands';
@@ -17,15 +17,22 @@ const faixas: PriceBand[] = [
 ];
 
 describe('priceBands (Z-154)', () => {
-  it('linha sem valor ou sem quantidade fica de fora', () => {
-    expect(parsePriceBand({ quantity: 100, from_unit_price: null })).toBeNull();
-    expect(parsePriceBand({ quantity: null, from_unit_price: 9.9 })).toBeNull();
-    expect(parsePriceBand({ quantity: 0, from_unit_price: 9.9 })).toBeNull();
+  it('volume sem valor fica de fora', () => {
+    expect(parsePriceBandRow({ a_partir_de_100: null, a_partir_de_300: 0, a_partir_de_500: '' })).toEqual([]);
+    expect(parsePriceBandRow({ a_partir_de_300: 9.9 }).map((f) => f.quantidade)).toEqual([300]);
   });
 
-  it('linha completa vira faixa com moeda padrao e data sem hora', () => {
-    expect(parsePriceBand({ quantity: '300', from_unit_price: '10.40', valid_until: '2026-12-31T00:00:00Z' }))
-      .toEqual({ quantidade: 300, moeda: 'BRL', aPartirDe: 10.4, validoAte: '2026-12-31' });
+  it('uma linha da view vira uma faixa por volume, com moeda padrao e data sem hora', () => {
+    expect(parsePriceBandRow({
+      a_partir_de_100: 20,
+      a_partir_de_300: '10.40',
+      a_partir_de_500: 8.7,
+      valid_until: '2026-12-31T00:00:00Z',
+    })).toEqual([
+      { quantidade: 100, moeda: 'BRL', aPartirDe: 20, validoAte: '2026-12-31' },
+      { quantidade: 300, moeda: 'BRL', aPartirDe: 10.4, validoAte: '2026-12-31' },
+      { quantidade: 500, moeda: 'BRL', aPartirDe: 8.7, validoAte: '2026-12-31' },
+    ]);
   });
 
   it('ordena por quantidade e descarta faixa repetida', () => {
@@ -46,18 +53,28 @@ describe('priceBands (Z-154)', () => {
     await expect(fetchPriceBands('03006', { fetcher })).resolves.toEqual([]);
   });
 
-  it('a busca filtra pelo SKU e ordena a resposta', async () => {
-    const fetcher = vi.fn().mockResolvedValue({
-      data: [
-        { quantity: 500, currency: 'BRL', from_unit_price: 8.7, valid_until: null },
-        { quantity: 100, currency: 'BRL', from_unit_price: 12.9, valid_until: null },
-      ],
-      total: 2,
+  it('a busca so pede colunas que a view tem', async () => {
+    // Colunas de public.v_site_price_bands no BD Gold (conferidas em 26/12/2026).
+    // Como o PostgREST, o dublê recusa coluna desconhecida.
+    const colunas = ['sku', 'a_partir_de_100', 'a_partir_de_300', 'a_partir_de_500', 'moeda', 'valid_until'];
+    const fetcher = vi.fn(async (_recurso: string, params: URLSearchParams) => {
+      const pedidas = [...params.get('select')!.split(','), ...(params.get('order')?.split(',') ?? [])];
+      const estranha = pedidas.find((coluna) => !colunas.includes(coluna.split('.')[0]!));
+      if (estranha) throw Object.assign(new Error(`column ${estranha} does not exist`), { status: 400 });
+      return {
+        data: [{ a_partir_de_100: 60, a_partir_de_300: 50, a_partir_de_500: 40, moeda: 'BRL', valid_until: null }],
+        total: 1,
+      };
     });
-    const lista = await fetchPriceBands('03006', { fetcher });
-    expect(lista.map((f) => f.quantidade)).toEqual([100, 500]);
+    const lista = await fetchPriceBands('01988', { fetcher: fetcher as never });
+    expect(lista.map((f) => [f.quantidade, f.aPartirDe])).toEqual([[100, 60], [300, 50], [500, 40]]);
     expect(fetcher.mock.calls[0]![0]).toBe('v_site_price_bands');
-    expect(fetcher.mock.calls[0]![1].get('sku')).toBe('eq.03006');
+    expect(fetcher.mock.calls[0]![1].get('sku')).toBe('eq.01988');
+  });
+
+  it('SKU fora da view nao mostra faixa', async () => {
+    const fetcher = vi.fn().mockResolvedValue({ data: [], total: 0 });
+    await expect(fetchPriceBands('03006', { fetcher })).resolves.toEqual([]);
   });
 
   it('SKU vazio nao consulta o banco', async () => {
