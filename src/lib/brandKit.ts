@@ -42,8 +42,8 @@ export type LogoRejection = 'tipo' | 'tamanho' | 'consentimento' | 'direitos';
 export const logoRejectionMessage: Record<LogoRejection, string> = {
   tipo: 'Use um arquivo PNG, JPG ou SVG.',
   tamanho: 'O arquivo passa de 2 MB. Reduza a imagem e envie de novo.',
-  consentimento: 'Marque a autorizacao para guardar o logo antes de continuar.',
-  direitos: 'Confirme que voce tem o direito de usar esta marca.',
+  consentimento: 'Marque a autorização para guardar o logo antes de continuar.',
+  direitos: 'Confirme que você tem o direito de usar esta marca.',
 };
 
 export function readBrandKitDraft(): BrandKitDraft | null {

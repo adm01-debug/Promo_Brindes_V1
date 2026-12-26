@@ -9,7 +9,7 @@ import { UsageQuickCheck } from './UsageQuickCheck';
 const DEGRAUS = [
   ['umDia', 'No primeiro dia'],
   ['umaSemana', 'Na primeira semana'],
-  ['umMes', 'Depois de um mes'],
+  ['umMes', 'Depois de um mês'],
 ] as const;
 
 interface ProductLifeProps {
