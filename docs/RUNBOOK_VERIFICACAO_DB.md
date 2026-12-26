@@ -88,8 +88,8 @@ SUPABASE_WORKDIR=site-supabase supabase db query --linked "
 Contagem aproximada (via `pg_stat_user_tables`, sem `count(*)` completo em todas as
 tabelas — mais barato e suficiente para detectar uma tabela vazia que deveria ter dados,
 ou um crescimento muito fora do esperado). A lista esperada é a de
-`docs/DATABASE_DICTIONARY.md` (gerado das migrations): 33 tabelas em `site_private` na
-versão de 12/12/2026 — `admin_audit_log`, `admin_ddl_log`, `commercial_audit_log`,
+`docs/DATABASE_DICTIONARY.md` (gerado das migrations): 34 tabelas em `site_private` na
+versão de 26/12/2026 — `admin_audit_log`, `admin_ddl_log`, `approval_events`, `commercial_audit_log`,
 `commercial_operators`, `consent_receipts`, `contact_requests`, `cron_heartbeats`,
 `customer_brand_kits`, `customer_briefing_assets`, `customer_kits`, `customer_magazines`,
 `customer_mockups`, `customer_moments`, `customer_occasion_favorites`, `customer_profiles`,
