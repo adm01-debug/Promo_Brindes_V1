@@ -52,9 +52,14 @@ function toHex(r: number, g: number, b: number): string {
 
 type Bucket = { r: number; g: number; b: number }[];
 
-function medianCut(pixels: Bucket, depth: number): Bucket[] {
-  if (depth === 0 || pixels.length === 0) return [pixels];
+// Variação por canal até aqui é ruído de compressão da mesma cor, não outra cor.
+const SAME_COLOR_RANGE = 24;
 
+/**
+ * Divide no meio da faixa do canal que mais varia (não na mediana: cortar dentro
+ * de um bloco da mesma cor repetia a cor na paleta); `null` quando é uma cor só.
+ */
+function splitBucket(pixels: Bucket): [Bucket, Bucket] | null {
   let minR = 255, maxR = 0, minG = 255, maxG = 0, minB = 255, maxB = 0;
   for (const p of pixels) {
     if (p.r < minR) minR = p.r; if (p.r > maxR) maxR = p.r;
@@ -65,17 +70,28 @@ function medianCut(pixels: Bucket, depth: number): Bucket[] {
   const rangeR = maxR - minR;
   const rangeG = maxG - minG;
   const rangeB = maxB - minB;
+  if (Math.max(rangeR, rangeG, rangeB) <= SAME_COLOR_RANGE) return null;
 
   let channel: 'r' | 'g' | 'b' = 'r';
-  if (rangeG >= rangeR && rangeG >= rangeB) channel = 'g';
-  else if (rangeB >= rangeR && rangeB >= rangeG) channel = 'b';
+  let middle = minR + rangeR / 2;
+  if (rangeG >= rangeR && rangeG >= rangeB) { channel = 'g'; middle = minG + rangeG / 2; }
+  else if (rangeB >= rangeR && rangeB >= rangeG) { channel = 'b'; middle = minB + rangeB / 2; }
 
-  pixels.sort((a, b) => a[channel] - b[channel]);
-  const mid = Math.floor(pixels.length / 2);
-  return [
-    ...medianCut(pixels.slice(0, mid), depth - 1),
-    ...medianCut(pixels.slice(mid), depth - 1),
-  ];
+  return [pixels.filter((p) => p[channel] <= middle), pixels.filter((p) => p[channel] > middle)];
+}
+
+/** Divide sempre o maior grupo que ainda mistura cores; devolve do mais ao menos presente. */
+function medianCut(pixels: Bucket, maxColors: number): Bucket[] {
+  const open: Bucket[] = [pixels];
+  const closed: Bucket[] = [];
+  while (open.length > 0 && open.length + closed.length < maxColors) {
+    open.sort((a, b) => b.length - a.length);
+    const bucket = open.shift()!;
+    const parts = splitBucket(bucket);
+    if (parts) open.push(...parts);
+    else closed.push(bucket);
+  }
+  return [...open, ...closed].sort((a, b) => b.length - a.length);
 }
 
 function bucketAverage(bucket: Bucket): { r: number; g: number; b: number } | null {
@@ -121,11 +137,9 @@ export function extractPalette(
 
   if (pixels.length === 0) return { colors: [] };
 
-  const depth = Math.ceil(Math.log2(maxColors));
-  const buckets = medianCut(pixels, depth);
-
-  const colors: PaletteColor[] = buckets
-    .slice(0, maxColors)
+  const colors: PaletteColor[] = medianCut(pixels, maxColors)
+    // Menos de 1% é borda suavizada, não cor do logo.
+    .filter((b) => b.length >= pixels.length * 0.01)
     .map((b) => bucketAverage(b))
     .filter((c): c is NonNullable<typeof c> => c !== null)
     .map(({ r, g, b }) => ({
