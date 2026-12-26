@@ -41,8 +41,8 @@ function tokenOf(request: PresentRequest): string {
 
 function notFoundMetadata(): PublicPageMetadata {
   return {
-    title: `Presente nao encontrado | ${SITE_NAME}`,
-    description: 'Este QR nao abre mais um presente. Peca o link de novo para quem mandou o kit.',
+    title: `Presente não encontrado | ${SITE_NAME}`,
+    description: 'Este QR não abre mais um presente. Peça o link de novo para quem mandou o kit.',
     canonicalUrl: `${configuredSiteOrigin()}/404`,
     imageUrl: `${configuredSiteOrigin()}/images/hero-gen-z-v2.webp`,
     noIndex: true,
@@ -61,7 +61,7 @@ function metadataFor(token: string, payload: PresentTokenPayload): PublicPageMet
     title: `${payload.c} | Presente da Promo Brindes`,
     description: payload.m
       ? `${payload.c}: ${payload.m}`
-      : `Um kit com ${total} ${total === 1 ? 'peca' : 'pecas'} preparado pela Promo Brindes para ${payload.c}.`,
+      : `Um kit com ${total} ${total === 1 ? 'peça' : 'peças'} preparado pela Promo Brindes para ${payload.c}.`,
     canonicalUrl: `${origin}/presente/${token}`,
     // K03: o cartao mostra a primeira peca do kit; sem imagem no envelope, a capa do site.
     imageUrl: imageUrlFor(origin, payload.i[0]?.i),

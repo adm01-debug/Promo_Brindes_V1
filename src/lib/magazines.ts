@@ -22,7 +22,7 @@ export function magazineLinkUrl(token: string, model = 'editorial', origin = win
 /** Os quatro modelos portados em Z-187; `template` e o numero usado no analytics. */
 export const MAGAZINE_MODELS = [
   { id: 'editorial', label: 'Editorial', template: 0 },
-  { id: 'grade', label: 'Grade de catalogo', template: 1 },
+  { id: 'grade', label: 'Grade de catálogo', template: 1 },
   { id: 'conjunto', label: 'Conjunto de presentes', template: 2 },
   { id: 'corporativo', label: 'Corporativo', template: 3 },
 ] as const;
@@ -68,22 +68,22 @@ function client() {
 }
 
 function rpcError(message?: string): Error {
-  if (message?.includes('magazine_name_invalid')) return new Error(`D? um nome de at? ${MAGAZINE_NAME_MAX} caracteres para a revista.`);
-  if (message?.includes('magazine_model_invalid')) return new Error('Escolha um dos modelos de revista dispon?veis.');
-  if (message?.includes('magazine_items_invalid')) return new Error(`A revista precisa de 1 a ${MAGAZINE_ITEMS_MAX} produtos v?lidos.`);
-  if (message?.includes('magazine_branding_invalid')) return new Error('A marca aplicada ? revista n?o ? v?lida. Gere a paleta de novo no est?dio.');
-  if (message?.includes('magazine_token_invalid')) return new Error('O link desta revista n?o ? v?lido.');
-  if (message?.includes('magazine_limit_reached')) return new Error(`Sua conta guarda at? ${MAX_MAGAZINES} revistas ativas. Arquive ou exclua uma para criar outra.`);
-  if (message?.includes('magazine_rate_limited')) return new Error('Muitas grava??es seguidas. Aguarde alguns minutos e tente de novo.');
+  if (message?.includes('magazine_name_invalid')) return new Error(`Dê um nome de até ${MAGAZINE_NAME_MAX} caracteres para a revista.`);
+  if (message?.includes('magazine_model_invalid')) return new Error('Escolha um dos modelos de revista disponíveis.');
+  if (message?.includes('magazine_items_invalid')) return new Error(`A revista precisa de 1 a ${MAGAZINE_ITEMS_MAX} produtos válidos.`);
+  if (message?.includes('magazine_branding_invalid')) return new Error('A marca aplicada à revista não é válida. Gere a paleta de novo no estúdio.');
+  if (message?.includes('magazine_token_invalid')) return new Error('O link desta revista não é válido.');
+  if (message?.includes('magazine_limit_reached')) return new Error(`Sua conta guarda até ${MAX_MAGAZINES} revistas ativas. Arquive ou exclua uma para criar outra.`);
+  if (message?.includes('magazine_rate_limited')) return new Error('Muitas gravações seguidas. Aguarde alguns minutos e tente de novo.');
   if (message?.includes('verified_email_required')) return new Error('Confirme seu e-mail para guardar a revista na conta.');
-  if (message?.includes('authentication_required')) return new Error('Sua sess?o expirou. Entre novamente.');
-  return new Error('N?o foi poss?vel guardar a revista agora. Tente de novo.');
+  if (message?.includes('authentication_required')) return new Error('Sua sessão expirou. Entre novamente.');
+  return new Error('Não foi possível guardar a revista agora. Tente de novo.');
 }
 
 export function magazineNameError(nome: string): string | null {
   const limpo = nome.trim();
-  if (!limpo) return 'D? um nome para a revista.';
-  if (limpo.length > MAGAZINE_NAME_MAX) return `O nome da revista vai at? ${MAGAZINE_NAME_MAX} caracteres.`;
+  if (!limpo) return 'Dê um nome para a revista.';
+  if (limpo.length > MAGAZINE_NAME_MAX) return `O nome da revista vai até ${MAGAZINE_NAME_MAX} caracteres.`;
   return null;
 }
 
@@ -173,7 +173,7 @@ export async function saveMyMagazine({ nome, modelo, items, branding, selectionT
   const nomeError = magazineNameError(nome);
   if (nomeError) throw new Error(nomeError);
   const itens = magazineItemsFrom(items);
-  if (!itens.length) throw new Error('Escolha uma sele??o com produtos para montar a revista.');
+  if (!itens.length) throw new Error('Escolha uma seleção com produtos para montar a revista.');
   const { data, error } = await runSiteRpc(client().rpc('save_my_magazine', {
     p_nome: nome.trim(),
     p_modelo: modelo,
@@ -183,7 +183,7 @@ export async function saveMyMagazine({ nome, modelo, items, branding, selectionT
   }));
   if (error) throw rpcError(error.message);
   const revista = normalizeMagazine(data);
-  if (!revista) throw new Error('A revista n?o voltou com um identificador v?lido.');
+  if (!revista) throw new Error('A revista não voltou com um identificador válido.');
   return revista;
 }
 
