@@ -1,6 +1,7 @@
 import { ChevronRight, Gift, Search, Sparkles } from 'lucide-react';
 import { type CSSProperties, type ReactNode, useEffect, useMemo, useState } from 'react';
 import { COLOR_FILTERS, MATERIAL_FILTERS, normalizeForSearch, PROFILE_OPTIONS, type ProfileParam } from '../lib/catalogFilters';
+import { useStatusAnnouncement } from '../lib/liveRegion';
 import type { Category } from '../types';
 
 interface CatalogFilterPanelProps {
@@ -51,6 +52,7 @@ export function CatalogFilterPanel({
   const [categorySearch, setCategorySearch] = useState('');
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
   const [showAllMaterials, setShowAllMaterials] = useState(false);
+  const categoriesAnnouncement = useStatusAnnouncement(categoriesLoading ? 'Carregando categorias…' : '');
   const selectedCategoryKey = selectedCategoryIds.join(',');
   const categoryById = useMemo(() => new Map(categories.map((category) => [category.id, category])), [categories]);
   const childrenByParent = useMemo(() => {
@@ -151,7 +153,10 @@ export function CatalogFilterPanel({
         </div>
       </section>
 
-      <section className="filter-group" aria-labelledby={`${instanceId}-categories-title`}>
+      {/* E-102: região sempre montada, que recebe o texto um quadro depois; fica fora da seção marcada como ocupada para o anúncio não ser retido. */}
+      <p className="sr-only" role="status" aria-live="polite">{categoriesAnnouncement}</p>
+
+      <section className="filter-group" aria-labelledby={`${instanceId}-categories-title`} aria-busy={categoriesLoading || undefined}>
         <div className="filter-group__heading">
           <h2 id={`${instanceId}-categories-title`}>Categorias</h2>
           {selectedCategoryIds.length > 0 && <button type="button" onClick={onClearCategories}>Limpar</button>}
@@ -172,7 +177,7 @@ export function CatalogFilterPanel({
           />
           {categorySearch && <button type="button" aria-label="Limpar busca de categoria" onClick={() => setCategorySearch('')}>×</button>}
         </label>
-        {categoriesLoading && <p className="filter-status" role="status" aria-live="polite" aria-busy="true">Carregando categorias…</p>}
+        {categoriesLoading && <p className="filter-status" aria-hidden="true">Carregando categorias…</p>}
         {!categoriesLoading && categories.length === 0 && (
           <div className="filter-status" role={categoriesError ? 'alert' : undefined}>
             <p>Categorias indisponíveis.</p>

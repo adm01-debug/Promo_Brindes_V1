@@ -62,7 +62,7 @@ describe('pedido de ajuste na Área do Cliente', () => {
     fireEvent.change(await screen.findByLabelText(/revisar/i), { target: { value: 'Trocar a cor para azul' } });
     fireEvent.click(screen.getByRole('button', { name: /ajuste/i }));
     const alerta = await screen.findByRole('alert');
-    expect(alerta).toHaveTextContent(/^N\u00e3o conseguimos carregar estas informa\u00e7\u00f5es agora\. Tente novamente em alguns instantes\.$/);
+    expect(alerta).toHaveTextContent(/^N\u00e3o conseguimos enviar o pedido de ajuste agora\. Tente novamente em alguns instantes\.$/);
     expect(alerta).not.toHaveTextContent(/quote_not_found|SQLSTATE|P0002/);
   });
 
@@ -74,5 +74,34 @@ describe('pedido de ajuste na Área do Cliente', () => {
     fireEvent.click(screen.getByRole('button', { name: /ajuste/i }));
     expect(await screen.findByRole('alert')).toHaveTextContent(ADJUSTMENT_PENDING_LIMIT_MESSAGE);
     expect(screen.getByRole('link', { name: 'Falar com a equipe' })).toHaveAttribute('href', '/contato');
+  });
+
+  it('E-067: falha de rede no envio diz que o pedido não foi enviado', async () => {
+    mocks.requestAdjustment.mockRejectedValue(new CustomerAreaError('unavailable', 'TypeError: Failed to fetch'));
+    renderPage();
+    fireEvent.change(await screen.findByLabelText(/revisar/i), { target: { value: 'Trocar a cor para azul' } });
+    fireEvent.click(screen.getByRole('button', { name: /ajuste/i }));
+    expect(await screen.findByRole('alert')).toHaveTextContent(/^Não conseguimos enviar o pedido de ajuste agora\. Tente novamente em alguns instantes\.$/);
+  });
+
+  it('E-067: motivo conhecido da RPC continua com a frase própria', async () => {
+    mocks.requestAdjustment.mockRejectedValue(new CustomerAreaError('rate_limit_exceeded', 'rate_limit_exceeded'));
+    renderPage();
+    fireEvent.change(await screen.findByLabelText(/revisar/i), { target: { value: 'Trocar a cor para azul' } });
+    fireEvent.click(screen.getByRole('button', { name: /ajuste/i }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('Você enviou 5 ajustes nesta última hora.');
+  });
+
+  it('imagem do item que nao carrega e trocada pela imagem de reserva (E-082)', async () => {
+    mocks.fetchQuote.mockResolvedValue({
+      ...pedidoCliente,
+      items: [{ key: 'item-1', name: 'Mochila', sku: 'MO-42', quantity: 100, imageUrl: '/x.webp' }],
+    });
+    renderPage();
+    await screen.findByText('Mochila');
+    const imagem = document.querySelector<HTMLImageElement>('.customer-detail-items img');
+    expect(imagem).toHaveAttribute('src', '/x.webp');
+    fireEvent.error(imagem!);
+    expect(imagem).toHaveAttribute('src', '/images/product-placeholder.svg');
   });
 });
