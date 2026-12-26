@@ -69,6 +69,6 @@ test.describe('camadas sem JavaScript', () => {
     await page.goto(`${remote}/produto/produto-03006`);
     const servidor = page.locator('#server-content');
     await expect(servidor.locator('h1')).not.toBeEmpty();
-    await expect(servidor.getByText(/Tecnicas de personalizacao/i)).toBeVisible();
+    await expect(servidor.getByText(/Técnicas de personalização/i)).toBeVisible();
   });
 });

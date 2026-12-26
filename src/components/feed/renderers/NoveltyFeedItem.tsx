@@ -33,7 +33,7 @@ export function NoveltyFeedItem({ item }: { item: FeedItem; context: FeedRenderC
         <ul className="feed-card__options">
           <li><Link className="button button--outline" to={item.href}>Ver as novidades</Link></li>
           {item.catalogHref && (
-            <li><Link className="button button--tertiary" to={item.catalogHref}>Ver o catalogo inteiro</Link></li>
+            <li><Link className="button button--tertiary" to={item.catalogHref}>Ver o catálogo inteiro</Link></li>
           )}
         </ul>
       </div>
