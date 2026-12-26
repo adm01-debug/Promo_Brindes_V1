@@ -1099,7 +1099,9 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 /* N-143: apagar o rascunho tem volta; o desfazer fica no proprio aviso. */
 .quote-draft-notice__undo { margin-left: 6px; font-size: .72rem; text-decoration: underline; }
 
-.conversation-form__draft { margin: 0 0 14px; color: var(--muted); font-size: .72rem; line-height: 1.55; }
+.conversation-form__draft { margin: 0 0 14px; color: rgb(255 255 255 / 0.78); font-size: .72rem; line-height: 1.55; }
+/* O formulário fica sobre o roxo: os botões de texto herdavam a tinta escura. */
+.conversation-form .text-button, .conversation-form .text-button:hover:not(:disabled) { color: #fff; }
 
 .conversation-form__discard { margin-top: 10px; font-size: .72rem; }
 
