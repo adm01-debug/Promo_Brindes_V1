@@ -2475,7 +2475,8 @@ form.catalog-search > .search-suggestions { display: none; pointer-events: none;
 
 .customer-auth-intro { position: relative; overflow: hidden; padding: clamp(70px, 9vw, 140px) clamp(28px, 8vw, 130px); color: var(--white); background: var(--blue); isolation: isolate; }
 
-.customer-auth-intro::after { position: absolute; right: -18%; bottom: -30%; z-index: -1; width: 70%; aspect-ratio: 1; border: clamp(50px, 7vw, 110px) solid var(--acid); border-radius: 50%; content: ''; transform: rotate(-14deg); }
+/* O arco ocupa só o respiro de baixo (mesma medida do padding), para não passar atrás do texto branco. */
+.customer-auth-intro::after { position: absolute; right: -18%; bottom: 0; translate: 0 calc(100% - clamp(70px, 9vw, 140px)); z-index: -1; width: 70%; aspect-ratio: 1; border: clamp(50px, 7vw, 110px) solid var(--acid); border-radius: 50%; content: ''; transform: rotate(-14deg); }
 
 .customer-auth-intro h1 { max-width: 820px; margin: 22px 0; font-size: clamp(4rem, 7vw, 8rem); letter-spacing: -0.085em; line-height: 0.82; }
 .customer-auth-intro > p { max-width: 650px; margin: 0; color: #fff; font-size: 1.05rem; line-height: 1.7; }
