@@ -13,6 +13,8 @@ export interface ProductContentMedia {
 export interface ProductContent {
   sku: string;
   atualizadoEm: string;
+  /** Z-169: dia (UTC) em que a primeira camada editorial do SKU ficou visível em produção. */
+  camadaNoArEm?: string;
   fimDeVida?: { material?: string; reciclavel: boolean; durabilidadeEsperada?: string; fonte: string };
   seo?: { titulo?: string; descricao?: string };
   videoUso?: { mp4?: string; poster?: string; posterOrigem?: 'promo' | 'cliente-autorizado'; legenda?: string; duracaoS?: number };
