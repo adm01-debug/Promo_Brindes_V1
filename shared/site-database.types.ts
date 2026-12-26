@@ -1357,7 +1357,10 @@ export type Database = {
           id: string
           image_url_snapshot: string | null
           item_key: string
+          kit_box_name_snapshot: string | null
+          kit_custom_packaging_snapshot: boolean
           kit_group_id: string | null
+          kit_message_snapshot: string | null
           kit_name_snapshot: string | null
           kit_quantity_snapshot: number | null
           minimum_quantity_snapshot: number
@@ -1379,7 +1382,10 @@ export type Database = {
           id?: string
           image_url_snapshot?: string | null
           item_key: string
+          kit_box_name_snapshot?: string | null
+          kit_custom_packaging_snapshot?: boolean
           kit_group_id?: string | null
+          kit_message_snapshot?: string | null
           kit_name_snapshot?: string | null
           kit_quantity_snapshot?: number | null
           minimum_quantity_snapshot: number
@@ -1401,7 +1407,10 @@ export type Database = {
           id?: string
           image_url_snapshot?: string | null
           item_key?: string
+          kit_box_name_snapshot?: string | null
+          kit_custom_packaging_snapshot?: boolean
           kit_group_id?: string | null
+          kit_message_snapshot?: string | null
           kit_name_snapshot?: string | null
           kit_quantity_snapshot?: number | null
           minimum_quantity_snapshot?: number
