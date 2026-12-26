@@ -6,7 +6,6 @@
  * e nada digitado a mao — so o link que a pessoa ja recebeu.
  */
 import { useId, useState } from 'react';
-import { MessageSquareQuote } from 'lucide-react';
 import {
   approvalResponseLabel,
   fetchApprovalResponses,
@@ -64,9 +63,9 @@ export function BackofficeApprovalActivity({ initialToken = '' }: { initialToken
   }
 
   return (
-    <section className="customer-detail-section approval-activity" aria-labelledby="backoffice-approval-title">
+    <section className="customer-detail-section" aria-labelledby="backoffice-approval-title">
       <h2 id="backoffice-approval-title">
-        <MessageSquareQuote aria-hidden="true" size={18} /> Respostas do link de aprovação
+        Respostas do link de aprovação
       </h2>
       <p className="customer-data-note">
         Cole o link que você enviou (ou só o código dele) para ver quem já respondeu, quando, e se pediu ajuste.
@@ -103,7 +102,7 @@ export function BackofficeApprovalActivity({ initialToken = '' }: { initialToken
           <p className="suppression-note">Ninguém respondeu este link ainda.</p>
         ) : null}
         {phase === 'ok' && entries.length ? (
-          <ul className="suppression-results approval-activity__list">
+          <ul className="suppression-results">
             {entries.map((entry, index) => (
               <li key={`${entry.em}-${index}`}>{approvalActivityLine(entry)}</li>
             ))}
