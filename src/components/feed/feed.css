@@ -237,7 +237,15 @@
 
 @media (prefers-color-scheme: dark) {
   .feed { background: #141614; color: #f2f4f1; }
-  .feed-bar { background: rgb(20 22 20 / 0.96); border-top-color: rgb(242 244 241 / 0.14); }
+  /* A barra é irmã de `.feed`: não herda a cor clara dele. */
+  .feed-bar { background: rgb(20 22 20 / 0.96); color: #f2f4f1; border-top-color: rgb(242 244 241 / 0.14); }
+  /* Os botões globais fixam `var(--ink)` ou herdam: no escuro o texto sumia. */
+  .feed .button--outline,
+  .feed .button--tertiary { color: #f2f4f1; }
+  /* O hover global do contorno pinta o fundo de branco. */
+  .feed .button--outline:hover:not(:disabled) { color: var(--ink); }
+  .feed .button--primary,
+  .feed-sheet__panel .button--primary { color: var(--ink); }
   .feed-product__media,
   .feed-skeleton__media,
   .feed-skeleton__line,
@@ -504,6 +512,11 @@
   background: #fff;
   font-size: 0.8rem;
   line-height: 1.2;
+}
+
+@media (prefers-color-scheme: dark) {
+  /* Aqui, depois da regra base, para o fundo branco não ganhar no escuro. */
+  .feed-journey-chip { background: #232622; border-color: rgb(242 244 241 / 0.14); }
 }
 
 .feed-journey-chip__actions {
