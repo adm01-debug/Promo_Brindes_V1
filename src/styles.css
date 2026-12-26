@@ -2951,6 +2951,7 @@ form.catalog-search > .search-suggestions { display: none; pointer-events: none;
 /* N-092/N-093: espera e nova tentativa explicadas, sem depender de cor isolada. */
 .catalog-slow-note,
 .quote-submit-note { margin: 0.75rem 0; font-size: 0.9rem; line-height: 1.45; }
+.quote-submit-note a { font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
 .catalog-message .button[aria-busy='true'] { cursor: progress; }
 
 /* N-077: silhueta da rota de destino durante a espera do chunk. */
