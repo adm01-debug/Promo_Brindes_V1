@@ -119,7 +119,8 @@ function identifierHash(ip: string, salt: string): string {
 
 // E-188: submittedAt e consent.acceptedAt são datados pelo servidor a cada
 // chamada. Se entrarem no hash, o reenvio do mesmo pedido vira 409 em vez de
-// duplicate:true. O hash cobre só o que a pessoa enviou.
+// duplicate:true. O hash cobre só o que a pessoa enviou: o chamador passa o
+// pedido de antes da conciliação com o catálogo, que pode mudar entre envios.
 function requestHash(payload: NormalizedLeadPayload): string {
   const { submittedAt: _enviado, consent: { acceptedAt: _aceito, ...consent }, ...content } = payload;
   return createHash('sha256').update(JSON.stringify({ ...content, consent })).digest('hex');
@@ -238,7 +239,7 @@ export async function enforceLeadPreflightRateLimit(
   }
 }
 
-export async function persistLead(kind: LeadKind, payload: NormalizedLeadPayload, metadata: RequestMetadata, externalSignal?: AbortSignal) {
+export async function persistLead(kind: LeadKind, payload: NormalizedLeadPayload, metadata: RequestMetadata, externalSignal?: AbortSignal, submitted: NormalizedLeadPayload = payload) {
   const config = getSiteDatabaseConfig();
   const rpcName = kind === 'quote' ? 'create_site_quote_request' : 'create_site_contact_request';
   const controller = new AbortController();
@@ -257,7 +258,7 @@ export async function persistLead(kind: LeadKind, payload: NormalizedLeadPayload
         p_payload: payload,
         p_request_meta: {
           identifierHash: identifierHash(metadata.ip, config.requestHashSalt),
-          requestHash: requestHash(payload),
+          requestHash: requestHash(submitted),
           userAgent: metadata.userAgent.slice(0, 500),
           origin: metadata.origin.slice(0, 300),
           ...(payload.source === 'site-promo-brindes' ? {

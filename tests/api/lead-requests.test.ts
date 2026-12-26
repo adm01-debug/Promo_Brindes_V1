@@ -302,6 +302,28 @@ describe('APIs de leads isoladas', () => {
     expect(hashes[2]).not.toBe(hashes[0]);
   });
 
+  it('mantém o hash quando o catálogo muda entre o envio e o reenvio do orçamento (E-188)', async () => {
+    configureSiteDatabase();
+    const sent: Array<{ hash: string; imageUrl: string }> = [];
+    let foto = 'https://catalogo-canonico.test/antes.webp';
+    vi.stubGlobal('fetch', vi.fn(async (url: string | URL, init?: RequestInit) => {
+      if (String(url).includes('/preflight_site_lead_request')) return new Response('true', { status: 200 });
+      if (String(url).includes('/v_site_products_public')) {
+        const [produto] = await catalogResponse().json();
+        produto.color_swatches[0].image_url = foto;
+        return new Response(JSON.stringify([produto]), { status: 200 });
+      }
+      const body = JSON.parse(String(init?.body));
+      sent.push({ hash: body.p_request_meta.requestHash, imageUrl: body.p_payload.items[0].imageUrl });
+      return new Response(JSON.stringify({ requestId: REQUEST_ID, duplicate: false }), { status: 200 });
+    }));
+    await quoteHandler(request(quotePayload), responseDouble().response);
+    foto = 'https://catalogo-canonico.test/depois.webp';
+    await quoteHandler(request(quotePayload), responseDouble().response);
+    expect(sent.map((envio) => envio.imageUrl)).toEqual(['https://catalogo-canonico.test/antes.webp', foto]);
+    expect(sent[1]?.hash).toBe(sent[0]?.hash);
+  });
+
   it('encerra uma dependência que não responde antes do limite da função', async () => {
     configureSiteDatabase();
     vi.stubGlobal('fetch', vi.fn((url: string | URL, init?: RequestInit) => String(url).includes('/preflight_site_lead_request')
