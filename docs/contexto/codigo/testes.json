@@ -3669,13 +3669,13 @@
   {
    "arquivo": "tests/api/lead-requests.test.ts",
    "tipo": "unit",
-   "linhas": 844,
+   "linhas": 894,
    "testa": [
     "api/_lib/leadHandler.ts",
     "api/contact-requests.ts",
     "api/quote-requests.ts"
    ],
-   "casos": 44
+   "casos": 46
   },
   {
    "arquivo": "tests/api/llms-full.test.ts",

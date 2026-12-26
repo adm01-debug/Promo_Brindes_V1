@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `123ffe150e` · branch `main` · 2026-12-25 23:27 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3aebd9c15e` · branch `main` · 2026-12-26 03:47 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2272,7 +2272,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (5734 testes em 571 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5736 testes em 571 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2292,7 +2292,7 @@ _nenhum item encontrado_
 | `site-supabase/supabase/tests/database/account_kits.test.sql` | 49 | list_my_kits existe · save_my_kit existe · duplicate_my_kit existe · set_my_kit_archived existe … |
 | `site-supabase/supabase/tests/database/pii_read_audit.test.sql` | 48 | anon não lê a trilha de leitura de PII · authenticated não lê a trilha de leitura de PII · site_api não lê a trilha de leitura de PII (só grava via RPC) · service_role lê a trilha de leitura de PII … |
 | `site-supabase/supabase/tests/database/notification_outbox.test.sql` | 47 | fila possui agenda de nova tentativa · fila identifica a reivindicação ativa (R04) · novo orçamento alimenta a fila na mesma transação · anon não reivindica notificações … |
-| `tests/api/lead-requests.test.ts` | 45 | APIs de leads isoladas · registra contato normalizado pelo RPC server-side · aceita  · exige telefone quando o canal escolhido é WhatsApp (D6) … |
+| `tests/api/lead-requests.test.ts` | 47 | APIs de leads isoladas · registra contato normalizado pelo RPC server-side · aceita  · exige telefone quando o canal escolhido é WhatsApp (D6) … |
 | `site-supabase/supabase/tests/database/contact_backoffice.test.sql` | 43 | trilha comercial tem contact_request_id · contact_request_id é opcional · quote_request_id deixa de ser NOT NULL · contact_request_id referencia contact_requests … |
 | `site-supabase/supabase/tests/database/storage_authenticated_rls.test.sql` | 43 | bucket privado tem exatamente 3 policies próprias (leitura, upload, exclusão) · as 3 policies valem só para authenticated (nem anon, nem service_role) · RLS está habilitada em storage.objects · authenticated não tem BYPASSRLS — o papel testado aqui é o que roda em produção … |
 | `site-supabase/supabase/tests/database/customer_portal.test.sql` | 41 | orçamento possui titular autenticado opcional · perfil do cliente existe no schema privado · linha do tempo existe no schema privado · metadados de propostas existem no schema privado … |

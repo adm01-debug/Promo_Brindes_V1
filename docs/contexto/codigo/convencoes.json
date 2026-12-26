@@ -53,11 +53,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: reenvio do mesmo pedido volta a devolver o protocolo em vez de erro (E-188) (#799)",
    "feat(z): gerador offline do SEO dos produtos a partir do catalogo (Z-025) (#793)",
    "feat(z): guia de voz e guarda do rascunho de vida do brinde (Z-151) (#792)",
    "feat(z): prazo na gaveta de selecao (Z-159) e verba no quiz (Z-155) (#790)",
-   "feat(z): camada vida do brinde vira componente proprio (Z-152) (#791)",
-   "docs(aprovacoes): registra a aprovação visual das miniaturas em pontos de \"Meus mockups\" (#796)"
+   "feat(z): camada vida do brinde vira componente proprio (Z-152) (#791)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "123ffe150edcf5c9d6a5e24b1d27c2ccf51f13d6",
+  "commit": "3aebd9c15e965c3f3fd25da1ad9eb48670f93f47",
   "branch": "main",
-  "data_commit": "2026-12-25T22:13:55Z",
+  "data_commit": "2026-12-26T01:16:10Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "3aebd9c",
+    "data": "2026-12-25",
+    "assunto": "fix: reenvio do mesmo pedido volta a devolver o protocolo em vez de erro (E-188) (#799)"
+   },
    {
     "sha": "123ffe1",
     "data": "2026-12-25",
@@ -126,18 +131,13 @@
     "sha": "609e837",
     "data": "2026-12-24",
     "assunto": "chore(deps): bump the actions-minor-and-patch group across 1 directory with 2 updates (#760)"
-   },
-   {
-    "sha": "2f857f5",
-    "data": "2026-12-24",
-    "assunto": "style(manutencao): aplica correcoes locais verificadas (#766)"
    }
   ],
-  "arquivos_mudados_7d": 114,
+  "arquivos_mudados_7d": 117,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 200
+    "mudancas": 201
    },
    {
     "pasta": "src/components/feed",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 200
+    "mudancas": 201
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
@@ -230,12 +230,12 @@
     "mudancas": 31
    },
    {
-    "arquivo": "package.json",
+    "arquivo": "tests/check-performance-budget.node.mjs",
     "mudancas": 30
    },
    {
-    "arquivo": "tests/check-performance-budget.node.mjs",
-    "mudancas": 30
+    "arquivo": "package.json",
+    "mudancas": 29
    },
    {
     "arquivo": "src/pages/ProductPage.tsx",
@@ -270,15 +270,15 @@
     "mudancas": 22
    },
    {
-    "arquivo": "scripts/automation.config.json",
-    "mudancas": 20
-   },
-   {
     "arquivo": "src/App.tsx",
     "mudancas": 20
    },
    {
     "arquivo": "docs/AUTOMACAO_LOCAL.md",
+    "mudancas": 19
+   },
+   {
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 19
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 318
+    "commits": 319
    },
    {
     "autor": "Claude",
@@ -320,7 +320,7 @@
  "contagens": {
   "arquivos_total": 1851,
   "arquivos_codigo": 1035,
-  "linhas_codigo": 142380,
+  "linhas_codigo": 142435,
   "rotas": 64,
   "rotas_http_backend": 27,
   "vistas_por_id": 0,
@@ -340,7 +340,7 @@
  "por_pasta": {
   "api/_lib": {
    "arquivos": 45,
-   "linhas": 5184
+   "linhas": 5189
   },
   "api/approval-token.ts": {
    "arquivos": 1,
@@ -1100,7 +1100,7 @@
   },
   "tests/api": {
    "arquivos": 61,
-   "linhas": 10717
+   "linhas": 10767
   },
   "tests/atendimento-roteiro.node.mjs": {
    "arquivos": 1,

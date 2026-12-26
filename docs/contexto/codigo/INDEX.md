@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `123ffe150edcf5c9d6a5e24b1d27c2ccf51f13d6` (2026-12-25T22:13:55Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3aebd9c15e965c3f3fd25da1ad9eb48670f93f47` (2026-12-26T01:16:10Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1851 |
 | arquivos_codigo | 1035 |
-| linhas_codigo | 142380 |
+| linhas_codigo | 142435 |
 | rotas | 64 |
 | rotas_http_backend | 27 |
 | vistas_por_id | 0 |
@@ -219,7 +219,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (200)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (201)
 - scripts/check-performance-budget.mjs (61)
 - docs/execucao/PLANO_Z_PROGRESSO.md (54)
 - src/styles.css (51)
@@ -227,8 +227,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/pages/QuotePage.tsx (36)
 - src/components/QuoteDrawer.tsx (32)
 - docs/inventario-afirmacoes/afirmacoes.json (31)
-- package.json (30)
 - tests/check-performance-budget.node.mjs (30)
+- package.json (29)
 - src/pages/ProductPage.tsx (29)
 - docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (28)
 - docs/inventario-afirmacoes/INVENTARIO.md (25)
@@ -425,7 +425,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/GRAPHIFY_0994_EVALUATION_20261027.md` — Avaliação isolada do Graphify 0.9.94 — 27/10/2026 (21 linhas)
 - `docs/GRAPHIFY_IMPLEMENTATION_20260911.md` — Execução da integração Graphify — 11/09/2026 (32 linhas)
 - `docs/GUIA_DE_VOZ.md` — Guia de voz da Promo Brindes (92 linhas)
-- `docs/INDICE_EXECUCAO_PLANOS_20261122.md` — Índice de execução dos planos de 22/11/2026 (654 linhas)
+- `docs/INDICE_EXECUCAO_PLANOS_20261122.md` — Índice de execução dos planos de 22/11/2026 (645 linhas)
 - `docs/LUKKA_BENCHMARK_PLANO_50_ETAPAS_20260909.md` — Promo Brindes: análise da Lukka e plano de melhorias em 50 etapas (335 linhas)
 - `docs/MATRIZ_INDEX.md` — Índice de planos e aceites (79 linhas)
 - `docs/MATRIZ_RISCO_CAMADA_TESTE.md` — Matriz risco → camada de teste — 18/11/2026, revista em 01/12/2026 (65 linhas)
@@ -482,6 +482,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-25 `3aebd9c` fix: reenvio do mesmo pedido volta a devolver o protocolo em vez de erro (E-188) (#799)
 - 2026-12-25 `123ffe1` feat(z): gerador offline do SEO dos produtos a partir do catalogo (Z-025) (#793)
 - 2026-12-25 `398fe6f` feat(z): guia de voz e guarda do rascunho de vida do brinde (Z-151) (#792)
 - 2026-12-25 `a9087dc` feat(z): prazo na gaveta de selecao (Z-159) e verba no quiz (Z-155) (#790)
@@ -496,7 +497,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-24 `ee75dc3` feat(produto): ficha de conteudo define titulo e descricao do SEO (Z-165) + conserta 2 guardas de UI (#776)
 - 2026-12-24 `caa950a` feat(produto): faixas de preço por volume (Z-154) (#775)
 - 2026-12-24 `ee97792` feat(produto): liga as camadas Z-146 (tamanho na mão) e Z-147 (textura) (#774)
-- 2026-12-24 `bfb7d0a` docs(aprovacoes): registra a aprovação visual da revelação em pontos (#780) (#781)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
