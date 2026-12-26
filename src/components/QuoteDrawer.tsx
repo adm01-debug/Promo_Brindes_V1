@@ -517,7 +517,7 @@ export function QuoteDrawer() {
                   aria-controls="quote-drawer-magazine-preview"
                   onClick={() => setShowMagazinePreview((current) => !current)}
                 >
-                  <BookOpen size={16} /> {showMagazinePreview ? 'Ocultar pr&eacute;via da revista' : 'Ver como revista'}
+                  <BookOpen size={16} /> {showMagazinePreview ? 'Ocultar prévia da revista' : 'Ver como revista'}
                 </button>
                 {showMagazinePreview && (
                   <div id="quote-drawer-magazine-preview">
