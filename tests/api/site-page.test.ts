@@ -530,6 +530,23 @@ describe('Z-093: HTML da campanha compartilhada', () => {
     expect(result.body).toContain('noindex');
   });
 
+  it('os convites do shell só apontam para /escolher com o Modo escolha ligado', async () => {
+    const { signCampaignToken } = await import('../../shared/campaignToken.js');
+    const { campaignShareSecret } = await import('../../api/_lib/campaignShareSecret.js');
+    const token = (await signCampaignToken({ n: 'Campanha real' }, campaignShareSecret()))!;
+    const cover = `${Buffer.from(JSON.stringify({ n: 'Kit Café da Manhã' }), 'utf-8').toString('base64url')}.assinatura`;
+    const pedidos: Record<string, string>[] = [{ page: 'campanha', token }, { page: 'aprovar', c: cover }];
+
+    for (const [flag, destino, ausente] of [['', '/montar-kit', '/escolher'], ['on', '/escolher', '/montar-kit']] as const) {
+      vi.stubEnv('VITE_SWIPE', flag);
+      for (const query of pedidos) {
+        const result = await call(query);
+        expect(result.body).toContain(`href="${destino}"`);
+        expect(result.body).not.toContain(`href="${ausente}"`);
+      }
+    }
+  });
+
   it('token adulterado ou ausente cai no 404 com noindex', async () => {
     const { signCampaignToken } = await import('../../shared/campaignToken.js');
     const { campaignShareSecret } = await import('../../api/_lib/campaignShareSecret.js');

@@ -1,6 +1,6 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import CampaignResultPage from './CampaignResultPage';
 import { signCampaignToken } from '../../shared/campaignToken';
 
@@ -33,7 +33,11 @@ describe('Z-093: página do resultado da campanha', () => {
   beforeEach(() => {
     mocks.fetchCatalog.mockReset();
     mocks.fetchCatalog.mockResolvedValue({ products: [product('SKU-1', 'Caneca térmica', 'caneca-termica')], total: 1, page: 1, pageSize: 1 });
+    vi.stubEnv('VITE_QUIZ_V2', 'on');
+    vi.stubEnv('VITE_SWIPE', 'on');
   });
+
+  afterEach(() => vi.unstubAllEnvs());
 
   it('mostra nome, estilo, rótulos e os produtos escolhidos a partir do token', async () => {
     const token = (await signCampaignToken({
@@ -60,5 +64,26 @@ describe('Z-093: página do resultado da campanha', () => {
     expect(screen.getByRole('heading', { name: 'Este link não abre mais' })).toBeTruthy();
     expect(screen.getByRole('link', { name: 'Montar a minha campanha' })).toHaveAttribute('href', '/quiz');
     expect(mocks.fetchCatalog).not.toHaveBeenCalled();
+  });
+
+  it('com quiz e Modo escolha desligados, nenhum convite leva a rota que não existe', async () => {
+    vi.stubEnv('VITE_QUIZ_V2', '');
+    vi.stubEnv('VITE_SWIPE', '');
+    const hrefs = () => screen.getAllByRole('link').map((link) => link.getAttribute('href'));
+    const invalido = renderAt('nao-e-um-token');
+    expect(screen.getByRole('link', { name: 'Montar a minha campanha' })).toHaveAttribute('href', '/montar-kit');
+    expect(hrefs()).toEqual(['/montar-kit', '/catalogo']);
+    invalido.unmount();
+
+    renderAt((await signCampaignToken({ n: 'Campanha', r: [], s: '', k: [] }, 'segredo-de-teste'))!);
+    expect(screen.getByRole('link', { name: 'Montar a minha campanha' })).toHaveAttribute('href', '/montar-kit');
+    expect(hrefs()).not.toContain('/quiz');
+    expect(hrefs()).not.toContain('/escolher');
+  });
+
+  it('só com o Modo escolha ligado, o convite principal vai para /escolher', () => {
+    vi.stubEnv('VITE_QUIZ_V2', '');
+    renderAt('nao-e-um-token');
+    expect(screen.getByRole('link', { name: 'Montar a minha campanha' })).toHaveAttribute('href', '/escolher');
   });
 });
