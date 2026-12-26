@@ -201,7 +201,13 @@ describe('shape golden das respostas dos POST públicos (E-032)', () => {
     it('shared-selections 422: referência inválida', async () => {
       const result = await call('shared-selections', { action: 'create', items: [{ ...SELECTION_ITEM, q: 0 }] }, []);
       expect(result.statusCode).toBe(422);
-      expect(result.body).toEqual({ error: 'invalid_shared_selection', message: 'Uma referência da seleção é inválida.' });
+      expect(result.body).toEqual({
+        error: 'invalid_shared_selection',
+        message: 'Uma referência da seleção é inválida.',
+        // E-004: recusa vinda de normalizeSharedSelectionReferences; o campo é a
+        // chave do topo que foi recusada, nomeada em _lib/schemas/sharedSelection.ts.
+        fields: [{ field: 'items', code: 'invalid_value', message: 'Uma referência da seleção é inválida.' }],
+      });
     });
 
     it('shared-selections read 404: envelope sem dados', async () => {

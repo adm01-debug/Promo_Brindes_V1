@@ -5,6 +5,14 @@ import { presentTokenSecret } from './_lib/presentTokenSecret.js';
 import { errorClass, logServerError } from './_lib/observability.js';
 import { SiteDatabaseError } from './_lib/siteDatabase.js';
 import { allowedSiteOrigins } from './_lib/siteOrigin.js';
+import type { FieldIssue } from './_lib/apiError.js';
+import { fieldsFromZodError } from './_lib/schemas/zodFields.js';
+import {
+  sharedSelectionActionSchema,
+  sharedSelectionCreateSchema,
+  sharedSelectionFields,
+  type SharedSelectionAction,
+} from './_lib/schemas/sharedSelection.js';
 
 // Cinquenta referências válidas com variantes e nomes de kit no limite ocupam
 // cerca de 18 KiB. A margem mantém o contrato público sem abrir payload irrestrito.
@@ -59,11 +67,31 @@ export default async function handler(request: ApiRequest, response: ApiResponse
     response.status(405).json({ error: 'method_not_allowed', message: 'Método não permitido.' });
     return;
   }
+  // E-004: `fields[]` da recusa. Quando ela vem do schema, os códigos são os de
+  // `zodFields`; quando vem de api/_lib/sharedSelections.ts, o `catch` deriva o
+  // campo pelo código do erro e pela ação em curso.
+  let fields: FieldIssue[] | undefined;
+  let action: SharedSelectionAction | null = null;
   try {
     requireOrigin(request);
     const payload = body(request);
-    const action = String(payload.action || '');
+    // A ação é a chave do despacho: recusá-la pelo schema distingue `required`
+    // (não veio) de `invalid_value` (veio outra), que o `String(... || '')` não
+    // conseguia. Status e código seguem os de antes.
+    const parsedAction = sharedSelectionActionSchema.safeParse(payload);
+    if (!parsedAction.success) {
+      fields = fieldsFromZodError(parsedAction.error, payload, 'action');
+      throw new SiteDatabaseError('Ação de compartilhamento inválida.', 'invalid_shared_selection_action', 422);
+    }
+    action = parsedAction.data.action;
     if (action === 'create') {
+      // Mesma recusa e mesma mensagem de normalizeSharedSelectionReferences
+      // (api/_lib/sharedSelections.ts:92-95), só que aqui o campo sai nomeado.
+      const parsedItems = sharedSelectionCreateSchema.safeParse(payload);
+      if (!parsedItems.success) {
+        fields = fieldsFromZodError(parsedItems.error, payload, 'items');
+        throw new SiteDatabaseError('Escolha entre 1 e 50 referências para compartilhar.', 'invalid_shared_selection', 422);
+      }
       const result = await createSharedSelection(payload.items, { ip: requestIp(request), userAgent: header(request, 'user-agent'), origin: header(request, 'origin') }, payload.branding, payload.logoConsent === true);
       response.status(201).json(result);
       return;
@@ -103,7 +131,8 @@ export default async function handler(request: ApiRequest, response: ApiResponse
     throw new SiteDatabaseError('Ação de compartilhamento inválida.', 'invalid_shared_selection_action', 422);
   } catch (error) {
     if (error instanceof SiteDatabaseError) {
-      response.status(error.status).json({ error: error.code, message: error.message });
+      const issues = fields ?? sharedSelectionFields(error.code, error.message, action);
+      response.status(error.status).json({ error: error.code, message: error.message, ...(issues ? { fields: issues } : {}) });
       return;
     }
     // E-054: o 500 deixa rastro no log (classe do erro, sem dados do visitante).
