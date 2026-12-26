@@ -37,7 +37,7 @@ describe('PairsWith', () => {
 
   it('acha os produtos pelo codigo, na ordem da curadoria, e leva os slugs para o kit', async () => {
     renderPairs(['00708P', '08004']);
-    expect(await screen.findByRole('heading', { name: /quem recebe costuma ganhar estes juntos/i })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: /sugest[ãa]o de pe[çc]as para o mesmo kit/i })).toBeInTheDocument();
     expect(screen.getAllByText(/^Cód\./).map((item) => item.textContent)).toEqual(['Cód. 00708P', 'Cód. 08004']);
     expect(screen.getByRole('link', { name: /montar kit com esses/i }))
       .toHaveAttribute('href', '/montar-kit?itens=caneta-base-p-celular,caixa-de-som-08004');
@@ -48,6 +48,6 @@ describe('PairsWith', () => {
     await waitFor(() => expect(productRest).toHaveBeenCalled());
     await act(async () => { await Promise.all(productRest.mock.results.map((result) => result.value)); });
     expect(screen.queryByText('Caixa')).not.toBeInTheDocument();
-    expect(screen.queryByRole('heading', { name: /quem recebe/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: /sugest[ãa]o de pe[çc]as/i })).not.toBeInTheDocument();
   });
 });
