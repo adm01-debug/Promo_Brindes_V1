@@ -11,9 +11,9 @@
   "tecnicas": [
     {
       "id": "hot-stamping",
-      "servePara": "Logo metalico com brilho de acabamento premium",
+      "servePara": "Logo metálico com brilho de acabamento premium",
       "prazoDias": 6,
-      "jargao": "Hot stamping e uma folha metalica prensada a quente sobre o couro.",
+      "jargao": "Hot stamping é uma folha metálica prensada a quente sobre o couro.",
       "serveParaLogoPequeno": true
     }
   ],
