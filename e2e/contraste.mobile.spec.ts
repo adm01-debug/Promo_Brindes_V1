@@ -76,3 +76,26 @@ test.describe('feed no modo escuro', () => {
     expect(await semContraste(page, '.feed-journey-chip')).toEqual([]);
   });
 });
+
+test.describe('feed com o catálogo fora do ar', () => {
+  for (const [nome, viewport] of [['retrato', { width: 390, height: 844 }], ['paisagem', { width: 844, height: 390 }]] as const) {
+    test(`as ações laterais não cobrem o texto em ${nome}`, async ({ page }) => {
+      await page.setViewportSize(viewport);
+      await mockCatalog(page, PRODUTOS);
+      await page.route(/\/rest\/v1\/v_(?:site_)?products_public\?/, (route) => route.abort());
+      await page.goto('/feed');
+      await expect(page.locator('.feed-offline__item').first()).toBeVisible({ timeout: 20_000 });
+
+      const cobertos = await page.evaluate(() => [...document.querySelectorAll('.feed-offline__item')].flatMap((item) => {
+        const acoes = [...item.querySelectorAll('.feed-actions__action')].map((no) => no.getBoundingClientRect());
+        return [...item.querySelectorAll('.feed-card__eyebrow, .feed-card__title, .feed-card__summary, .button')].filter((no) => {
+          const trecho = document.createRange();
+          trecho.selectNodeContents(no);
+          const caixas = no.matches('.button') ? [no.getBoundingClientRect()] : [...trecho.getClientRects()];
+          return caixas.some((a) => acoes.some((b) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top));
+        }).map((no) => (no.textContent || '').trim().slice(0, 40));
+      }));
+      expect(cobertos).toEqual([]);
+    });
+  }
+});
