@@ -145,6 +145,10 @@ describe('links persistentes de seleção', () => {
     ['quantidade divergente', [kitItem, { ...secondKitItem, q: 30, kq: 30 }]],
     ['colisão avulso-kit', [kitItem, secondKitItem, { id: kitItem.id, q: 20 }]],
     ['alternativa inválida', [{ ...item, d: 'urgent' }]],
+    // Z-174: o recado da caixa só anda junto da composição e respeita 140.
+    ['recado sem composição', [{ ...item, km: 'recado sem kit' }]],
+    ['recado longo demais', [{ ...kitItem, km: 'x'.repeat(141) }, { ...secondKitItem, km: 'x'.repeat(141) }]],
+    ['recado com tipo errado', [{ ...kitItem, km: 7 }, secondKitItem]],
   ])('recusa %s antes de consultar o banco', async (_label, items) => {
     configure();
     const fetchMock = vi.fn();
@@ -153,6 +157,24 @@ describe('links persistentes de seleção', () => {
     await handler(request({ action: 'create', items }), invalid.response);
     expect(invalid.result.statusCode).toBe(422); // E-008: referência inválida é erro de campo (422), não de forma (400)
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('Z-174: o recado da caixa chega ao banco junto da composição', async () => {
+    configure();
+    const fetchMock = vi.fn().mockResolvedValueOnce(new Response(JSON.stringify({ token, managementToken: manager, expiresAt: '2026-10-11T12:00:00.000Z' }), { status: 200 }));
+    vi.stubGlobal('fetch', fetchMock);
+    const created = responseDouble();
+    await handler(request({ action: 'create', items: [
+      { ...kitItem, km: '  Obrigado por 2026, equipe!  ' },
+      { ...secondKitItem, km: '  Obrigado por 2026, equipe!  ' },
+    ] }), created.response);
+
+    expect(created.result.statusCode).toBe(201);
+    const sent = JSON.parse(String((fetchMock.mock.calls[0]?.[1] as RequestInit).body)) as { p_items: Array<Record<string, unknown>> };
+    expect(sent.p_items.map((reference) => reference.km)).toEqual([
+      'Obrigado por 2026, equipe!',
+      'Obrigado por 2026, equipe!',
+    ]);
   });
 
   it('lê somente referências públicas e trata ausência como 404', async () => {
@@ -510,5 +532,69 @@ describe('logo do titular no link de revista (Z-194)', () => {
     expect(read.result.statusCode).toBe(200);
     expect(read.result.body).not.toHaveProperty('logoUrl');
     expect(JSON.stringify(read.result.body)).not.toContain('logo.png');
+  });
+});
+
+describe('reação de quem aprova o link (Z-217)', () => {
+  afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); });
+
+  it('grava o aprovo pelo token e devolve quando foi salvo', async () => {
+    configure();
+    const fetchMock = vi.fn<typeof fetch>(async (input) => {
+      const url = String(input);
+      if (url.includes('/rpc/record_approval_event')) return jsonResponse({ savedAt: '2026-12-25T22:00:00.000Z' }, 200);
+      throw new Error(`fetch inesperado: ${url}`);
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    const created = responseDouble();
+
+    await handler(request({ action: 'approval-response', token, acao: 'aprovo', nome: '  Ana  ' }), created.response);
+
+    expect(created.result.statusCode).toBe(201);
+    expect(created.result.body).toEqual({ savedAt: '2026-12-25T22:00:00.000Z' });
+    const call = fetchMock.mock.calls[0];
+    expect(String(call?.[0])).toContain('/rest/v1/rpc/record_approval_event');
+    expect(JSON.parse(String(call?.[1]?.body))).toEqual({ p_token: token, p_acao: 'aprovo', p_nome_opcional: 'Ana' });
+  });
+
+  it('recusa ação fora da lista antes de falar com o banco', async () => {
+    configure();
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+    const created = responseDouble();
+
+    await handler(request({ action: 'approval-response', token, acao: 'aprovado' }), created.response);
+
+    expect(created.result.statusCode).toBe(422);
+    expect(created.result.body).toMatchObject({ error: 'invalid_approval_action' });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('responde 404 quando o link não existe mais', async () => {
+    configure();
+    vi.stubGlobal('fetch', vi.fn<typeof fetch>(async () => jsonResponse({ code: 'P0002', message: 'unknown_selection' }, 404)));
+    const created = responseDouble();
+
+    await handler(request({ action: 'approval-response', token, acao: 'aprovo' }), created.response);
+
+    expect(created.result.statusCode).toBe(404);
+    expect(created.result.body).toMatchObject({ error: 'shared_selection_not_found' });
+  });
+
+  it('lê quem já respondeu pelo mesmo token', async () => {
+    configure();
+    const eventos = [{ acao: 'aprovo', nome: 'Ana', em: '2026-12-25T22:00:00.000Z' }];
+    const fetchMock = vi.fn<typeof fetch>(async (input) => {
+      const url = String(input);
+      if (url.includes('/rpc/approval_events_for_token')) return jsonResponse({ eventos }, 200);
+      throw new Error(`fetch inesperado: ${url}`);
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    const created = responseDouble();
+
+    await handler(request({ action: 'approval-responses', token }), created.response);
+
+    expect(created.result.statusCode).toBe(200);
+    expect(created.result.body).toEqual({ eventos });
   });
 });
