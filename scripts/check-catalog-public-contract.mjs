@@ -49,6 +49,20 @@ export const EXPECTED_CATEGORY_COLUMNS = Object.freeze(['id', 'name', 'parent_id
 const CATEGORY_PAGE_LIMIT = 1_000;
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
+// Z-148: técnicas por produto, view do BD Gold criada pela ZD-09. Colunas, origem e limites em
+// docs/decisoes/2026-12-26-views-bd-gold.md.
+export const EXPECTED_TECHNIQUE_COLUMNS = Object.freeze([
+  'area',
+  'area_nome',
+  'cores_maximas',
+  'minimo_unidades',
+  'nome_amigavel',
+  'prazo_dias_uteis',
+  'sku',
+  'tecnica',
+]);
+const TECHNIQUE_SAMPLE_SIZE = 1_000;
+
 const FORBIDDEN_COLUMN_PATTERNS = [
   /(^|_)cost($|_)/i,
   /(^|_)price($|_)/i,
@@ -241,6 +255,29 @@ export function validateCategoriesContract(rows) {
   const rootCategories = rows.filter((row) => row.parent_id === null).length;
   assert(rootCategories > 0, 'Contrato inválido: categories não tem categoria raiz ativa (parent_id nulo) para o menu do site.');
   return { inspectedCategories: rows.length, rootCategories };
+}
+
+export function validateTechniquesContract(rows) {
+  assert(Array.isArray(rows), 'Contrato inválido: a resposta de v_site_product_techniques não é uma lista.');
+  assert(rows.length > 0, 'Contrato inconclusivo: v_site_product_techniques não devolveu linha alguma.');
+  for (const [index, row] of rows.entries()) {
+    assert(row !== null && typeof row === 'object' && !Array.isArray(row), `Contrato inválido: técnica ${index + 1} não é um objeto.`);
+    const columns = Object.keys(row).sort((left, right) => left.localeCompare(right));
+    const forbidden = columns.filter(isForbiddenKey);
+    assert(forbidden.length === 0, `Contrato inseguro: técnica ${index + 1} expõe colunas proibidas: ${forbidden.join(', ')}.`);
+    assert(
+      sameValues(columns, EXPECTED_TECHNIQUE_COLUMNS),
+      `Drift no contrato de v_site_product_techniques: técnica ${index + 1} devolveu [${columns.join(', ')}]; esperado [${EXPECTED_TECHNIQUE_COLUMNS.join(', ')}].`,
+    );
+    for (const column of ['sku', 'tecnica', 'nome_amigavel', 'area']) {
+      assert(typeof row[column] === 'string' && row[column].trim().length > 0, `Contrato inválido: técnica ${index + 1} sem ${column}.`);
+    }
+    assert(row.area_nome === null || typeof row.area_nome === 'string', `Contrato inválido: area_nome da técnica ${index + 1} não é string/null.`);
+    for (const column of ['cores_maximas', 'minimo_unidades', 'prazo_dias_uteis']) {
+      assert(row[column] === null || (Number.isInteger(row[column]) && row[column] >= 0), `Contrato inválido: ${column} da técnica ${index + 1} não é inteiro não negativo/null.`);
+    }
+  }
+  return { inspectedTechniques: rows.length };
 }
 
 function isTransientStatus(status, { retryOnAuth401 = false } = {}) {
@@ -443,6 +480,26 @@ export async function checkCatalogCategoriesContract(fetchImplementation = fetch
   return result;
 }
 
+export async function checkCatalogTechniquesContract(fetchImplementation = fetch, { retryDelaysMs = DEFAULT_RETRY_DELAYS_MS } = {}) {
+  const { origin, key } = catalogConfig();
+  // Z-148: uma página basta, porque as colunas são as mesmas em todas as linhas; ler com a chave
+  // pública também prova o GRANT SELECT a anon.
+  const url = new URL('/rest/v1/v_site_product_techniques', origin);
+  url.searchParams.set('select', '*');
+  url.searchParams.set('limit', String(TECHNIQUE_SAMPLE_SIZE));
+  const response = await request(
+    fetchImplementation,
+    url,
+    { apikey: key, Authorization: `Bearer ${key}`, Accept: 'application/json', Prefer: 'count=exact' },
+    'v_site_product_techniques',
+    retryDelaysMs,
+    { retryOnAuth401: true },
+  );
+  if (!response.ok) throw new Error(`Contrato indisponível: v_site_product_techniques respondeu HTTP ${response.status}.`);
+  const totalTechniques = exactCount(response, 'v_site_product_techniques');
+  return { ...validateTechniquesContract(await response.json().catch(() => null)), totalTechniques };
+}
+
 async function runCli() {
   const result = await checkCatalogPublicContract();
   process.stdout.write(`Contrato público aprovado: ${result.columns} colunas, ${result.inspectedRows} produtos inspecionados, nenhuma coluna proibida.\n`);
@@ -451,6 +508,8 @@ async function runCli() {
   }
   const categories = await checkCatalogCategoriesContract();
   process.stdout.write(`Contrato de categories aprovado: ${categories.inspectedCategories} categorias ativas (${categories.rootCategories} raízes), colunas ${EXPECTED_CATEGORY_COLUMNS.join(', ')}.\n`);
+  const techniques = await checkCatalogTechniquesContract();
+  process.stdout.write(`Contrato de v_site_product_techniques aprovado: ${techniques.totalTechniques} linhas (${techniques.inspectedTechniques} inspecionadas), colunas ${EXPECTED_TECHNIQUE_COLUMNS.join(', ')}.\n`);
 }
 
 function isMainModule() {
