@@ -328,6 +328,7 @@ export default function QuizPage() {
                 state.deadline && formatDate(state.deadline),
               ].filter((label): label is string => Boolean(label))}
               skus={result.skus}
+              mechanics={result.mechanics}
               deadline={state.deadline}
               onNameChange={(value) => update({ campaignName: cleanCampaignName(value) })}
             />

@@ -115,7 +115,7 @@ export function CatalogEmpty({ onClear, filters, suggestion, onApplySuggestion, 
       )}
       {describePath && <Link className="text-button" to={describePath}>Descrever o que procuro</Link>}
       {onClear && <button type="button" className="button button--outline" onClick={onClear}>Limpar filtros</button>}
-      {briefingPath && <Link className="text-button" to={briefingPath}>Nao achou? Revise o seu briefing</Link>}
+      {briefingPath && <Link className="text-button" to={briefingPath}>Não achou? Revise o seu briefing</Link>}
     </div>
   );
 }

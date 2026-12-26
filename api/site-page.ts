@@ -116,6 +116,8 @@ const pages: Record<string, StaticPage> = {
   detalheOrcamento: { path: '/minha-conta/orcamentos', title: 'Detalhe do orçamento | Promo Brindes', description: 'Consulte o detalhe da sua solicitação.', noIndex: true },
   backoffice: { path: '/admin/orcamentos', title: 'Back-office comercial | Promo Brindes', description: 'Fila de orçamentos do time comercial.', noIndex: true },
   contatos: { path: '/admin/contatos', title: 'Contatos do site | Promo Brindes', description: 'Fila de pedidos de contato do site.', noIndex: true },
+  // Z-240: o mesmo par que StudioPage grava; a tela é pessoal e fica fora do buscador.
+  estudio: { path: '/estudio', title: 'Estúdio da marca | Promo Brindes', description: 'Envie o logo da sua empresa, veja a paleta que sai dele e aplique nas campanhas de brindes.', noIndex: true },
   marcarArea: { path: '/admin/marcar-area', title: 'Marcar área do logo | Promo Brindes', description: 'Ferramenta interna de marcação da área de gravação.', noIndex: true },
 };
 
@@ -185,6 +187,12 @@ function own<Value>(record: Record<string, Value>, key: string): Value | undefin
   return key && Object.hasOwn(record, key) ? record[key] : undefined;
 }
 
+/** `/escolher` só existe no app com `VITE_SWIPE` ligada; desligada, o convite leva ao montador de kit. */
+function campaignStartHref(): string {
+  const swipe = (process.env.VITE_SWIPE ?? '').trim().toLowerCase();
+  return ['on', 'true', '1', 'yes'].includes(swipe) ? '/escolher' : '/montar-kit';
+}
+
 /** Z-093: a pagina do resultado. O conteudo do cartao vem do token, nao do banco. */
 async function campaignPage(request: VercelRequest): Promise<StaticPage | null> {
   // O token e base64url + assinatura, com ponto no meio: nao cabe no schema de
@@ -223,7 +231,7 @@ seleção e mande para o time.`,
         { label: 'Ver as peças escolhidas', href: payload.k?.length
           ? `/catalogo?busca=${encodeURIComponent(payload.k.join(' '))}`
           : '/catalogo' },
-        { label: 'Montar a minha', href: '/escolher' },
+        { label: 'Montar a minha', href: campaignStartHref() },
       ],
     },
   };
@@ -258,7 +266,7 @@ function approvalPage(request: VercelRequest): StaticPage | null {
         ...(selection?.itemCount ? [{ label: 'Itens', value: String(selection.itemCount) }] : []),
         ...(cover?.d ? [{ label: 'Prazo pretendido', value: new Date(`${cover.d}T12:00:00`).toLocaleDateString('pt-BR') }] : []),
       ],
-      links: [{ label: 'Montar a minha campanha', href: '/escolher' }],
+      links: [{ label: 'Montar a minha campanha', href: campaignStartHref() }],
     },
   };
 }
