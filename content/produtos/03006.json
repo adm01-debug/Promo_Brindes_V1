@@ -3,10 +3,10 @@
   "atualizadoEm": "2026-12-17",
   "seo": {
     "titulo": "Copo personalizado de 350 ml",
-    "descricao": "Copo de 350 ml personalizado com a sua marca: agua e cafe o colocam na mao varias vezes por dia, no escritorio."
+    "descricao": "Copo de 350 ml personalizado com a sua marca: água e café o colocam na mão várias vezes por dia, no escritório."
   },
   "vidaDoBrinde": {
-    "umMes": "Copo de 350ml vira o copo do escritorio: agua e cafe o colocam na mao varias vezes por dia."
+    "umMes": "Copo de 350ml vira o copo do escritório: água e café o colocam na mão várias vezes por dia."
   },
   "tamanhoNaMao": {
     "foto": "content-media/03006-escala.png",
@@ -27,16 +27,16 @@
   "tecnicas": [
     {
       "id": "laser",
-      "servePara": "Marca discreta que nao sai com a lavagem",
+      "servePara": "Marca discreta que não sai com a lavagem",
       "prazoDias": 5,
       "jargao": "Gravação a laser queima a camada superficial e deixa o desenho definitivo.",
       "serveParaLogoPequeno": true
     },
     {
       "id": "silk",
-      "servePara": "Logo colorido em area chapada",
+      "servePara": "Logo colorido em área chapada",
       "prazoDias": 7,
-      "jargao": "Serigrafia e tinta peneirada sobre o produto, camada por camada.",
+      "jargao": "Serigrafia é tinta peneirada sobre o produto, camada por camada.",
       "serveParaLogoPequeno": false
     }
   ],
