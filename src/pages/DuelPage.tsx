@@ -7,9 +7,8 @@ import { useQuoteCart } from '../context/quoteCart';
 import { trackFunnelEvent, type PositionBand } from '../lib/analytics';
 import { loadCatalogComparison, saveCatalogComparison } from '../lib/catalogComparison';
 import { duelProducts, type DuelCriterion } from '../lib/duel';
-import { loadProductContent } from '../lib/productContent';
 import { replaceBrokenProductImage } from '../lib/images';
-import { usageIndex } from '../lib/usageIndex';
+import { useDuelUsage } from '../lib/useDuelUsage';
 import { publicPageMeta } from '../../shared/pageMeta';
 import type { CatalogProduct } from '../types';
 import './duel.css';
@@ -43,22 +42,16 @@ function faixaDaQuantidade(a: CatalogProduct, b: CatalogProduct): PositionBand {
 export default function DuelPage() {
   const cart = useQuoteCart();
   const [par, setPar] = useState<CatalogProduct[]>([]);
-  const [uso, setUso] = useState<{ a: number | null; b: number | null }>({ a: null, b: null });
   const [decidido, setDecidido] = useState<Decisao | null>(null);
 
   useEffect(() => {
     const escolhidos = loadCatalogComparison().slice(0, 2);
     setPar(escolhidos);
     if (escolhidos.length === 2) trackFunnelEvent('duel_open', { origem: 'catalogo' });
-    let ativo = true;
-    void Promise.all(escolhidos.map((item) => loadProductContent(item.sku))).then((fichas) => {
-      if (!ativo) return;
-      setUso({ a: usageIndex(fichas[0])?.valor ?? null, b: usageIndex(fichas[1])?.valor ?? null });
-    }).catch(() => { if (ativo) setUso({ a: null, b: null }); });
-    return () => { ativo = false; };
   }, []);
 
   const [a, b] = par;
+  const uso = useDuelUsage(a?.sku, b?.sku);
   const duelo = useMemo(
     () => (a && b ? duelProducts(a, b, { usage: uso }) : null),
     [a, b, uso],
