@@ -86,9 +86,9 @@ describe('api/notification-events-whatsapp (Etapa 30)', () => {
       configureEnv();
       const fetchMock = vi.fn();
       vi.stubGlobal('fetch', fetchMock);
-      const response = await handler.fetch(signedPostRequest(statusPayload([{ id: 'wamid.1', status: 'delivered' }]), { version: 'v2' }));
+      const response = await handler.fetch(signedPostRequest(statusPayload([{ id: 'wamid.1', status: 'delivered' }]), { version: 'v9' }));
       expect(response.status).toBe(400);
-      expect(await response.json()).toEqual({ error: 'unsupported_webhook_version', message: 'Versão de webhook não suportada. Use v1.' });
+      expect(await response.json()).toEqual({ error: 'unsupported_webhook_version', message: 'Versão de webhook não suportada. Use v1 ou v2.' });
       expect(fetchMock).not.toHaveBeenCalled();
     });
 

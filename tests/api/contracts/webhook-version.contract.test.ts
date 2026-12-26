@@ -45,13 +45,15 @@ const NOW_MS = Date.UTC(2026, 10, 22, 12, 0, 0);
 const NOW_SECONDS = Math.floor(NOW_MS / 1000);
 
 /** Texto exato do contrato, conferido em api/_lib/webhookVersion.ts e nos dois handlers. */
-const VERSAO_NAO_SUPORTADA = { error: 'unsupported_webhook_version', message: 'Versão de webhook não suportada. Use v1.' };
+const VERSAO_NAO_SUPORTADA = { error: 'unsupported_webhook_version', message: 'Versão de webhook não suportada. Use v1 ou v2.' };
 const ASSINATURA_INVALIDA = { error: 'invalid_signature' };
 /** O texto da recusa de formato não é o ponto aqui; o código e a presença de `message` são. */
 const PAYLOAD_FORA_DO_FORMATO = { error: 'invalid_payload', message: expect.any(String) as unknown as string };
 
 interface OpcoesRequisicao {
   readonly corpo: unknown;
+  /** Texto cru enviado e assinado tal e qual, para testar JSON que não parseia. */
+  readonly corpoBruto?: string;
   /** `undefined` = sem o cabeçalho `x-webhook-version`. */
   readonly version?: string;
   readonly assinaturaInvalida?: boolean;
@@ -78,8 +80,8 @@ function cabecalhoDeVersao(version: string | undefined): Record<string, string> 
 }
 
 /** Esquema Svix (Standard Webhooks): HMAC-SHA256 sobre `${id}.${timestamp}.${rawBody}`. */
-function requisicaoResend({ corpo, version, assinaturaInvalida }: OpcoesRequisicao): Request {
-  const rawBody = JSON.stringify(corpo);
+function requisicaoResend({ corpo, corpoBruto, version, assinaturaInvalida }: OpcoesRequisicao): Request {
+  const rawBody = corpoBruto ?? JSON.stringify(corpo);
   const id = 'msg_contrato_de_versao';
   const timestamp = String(NOW_SECONDS);
   const key = Buffer.from(RESEND_SECRET.slice('whsec_'.length), 'base64');
@@ -100,8 +102,8 @@ function requisicaoResend({ corpo, version, assinaturaInvalida }: OpcoesRequisic
 }
 
 /** Meta (WhatsApp Cloud API): HMAC-SHA256 hexadecimal sobre o corpo bruto. */
-function requisicaoWhatsapp({ corpo, version, assinaturaInvalida }: OpcoesRequisicao): Request {
-  const rawBody = JSON.stringify(corpo);
+function requisicaoWhatsapp({ corpo, corpoBruto, version, assinaturaInvalida }: OpcoesRequisicao): Request {
+  const rawBody = corpoBruto ?? JSON.stringify(corpo);
   const segredo = assinaturaInvalida ? 'outro-app-secret-qualquer' : WHATSAPP_APP_SECRET;
   return new Request('https://example.test/api/notification-events-whatsapp', {
     method: 'POST',
@@ -172,21 +174,33 @@ type CasoDesconhecida = [webhook: string, version: string, formatoDoCorpo: 'vál
 /**
  * Versões que o contrato não conhece. As linhas 'fora do formato' são a prova da
  * ORDEM corrigida: antes, o parse rodava primeiro e a resposta era
- * `invalid_payload`. A combinação `v2` + corpo válido já está nas suítes por
- * handler, então aqui ela só aparece no caso novo.
+ * `invalid_payload`. `v2` saiu desta tabela quando passou a ser suportada —
+ * está agora em CASOS_V2 e no bloco de descontinuação.
  */
 const CASOS_VERSAO_DESCONHECIDA: CasoDesconhecida[] = [
   ['resend', 'v9', 'válido'],
   ['resend', 'banana', 'válido'],
-  ['resend', 'v2', 'fora do formato'],
   ['resend', 'v9', 'fora do formato'],
   ['resend', 'banana', 'fora do formato'],
   ['whatsapp', 'v9', 'válido'],
   ['whatsapp', 'banana', 'válido'],
-  ['whatsapp', 'v2', 'fora do formato'],
   ['whatsapp', 'v9', 'fora do formato'],
   ['whatsapp', 'banana', 'fora do formato'],
 ];
+
+type CasoV2 = [webhook: string, rotulo: string, version: string];
+
+/** Os dois apelidos da v2, que devem responder igual entre si. */
+const CASOS_V2: CasoV2[] = [
+  ['resend', "cabeçalho 'v2'", 'v2'],
+  ['resend', "cabeçalho '2'", '2'],
+  ['whatsapp', "cabeçalho 'v2'", 'v2'],
+  ['whatsapp', "cabeçalho '2'", '2'],
+];
+
+/** Cabeçalhos de descontinuação da v1, conferidos em api/_lib/webhookVersion.ts. */
+const V1_DEPRECATION = '@1798761600';
+const V1_SUNSET = 'Thu, 01 Jul 2027 00:00:00 GMT';
 
 const NOMES_DOS_WEBHOOKS: Array<[webhook: string]> = [['resend'], ['whatsapp']];
 
@@ -285,10 +299,130 @@ describe('contrato de versão dos webhooks de entrada (E-042)', () => {
       { id: 'wamid.contrato.3', status: 'delivered', timestamp: '1700000002' },
     ]);
 
-    const response = await alvo.handler.fetch(alvo.requisicao({ corpo: lote, version: 'v2' }));
+    const response = await alvo.handler.fetch(alvo.requisicao({ corpo: lote, version: 'v9' }));
 
     expect(response.status).toBe(400);
     expect(await response.json()).toEqual(VERSAO_NAO_SUPORTADA);
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+  /**
+   * E-042/v2: a v2 existe para parar a reentrega infinita de defeito permanente.
+   * Svix e Meta reentregam qualquer resposta fora de 2xx em backoff; um corpo
+   * que nunca vai passar fica preso nessa fila para sempre. Na v2 o site
+   * confirma (200 `applied:false` + motivo) e registra no log.
+   *
+   * Enquanto isso a v1 continua **inteira**: mesmo status, mesmo corpo, mesma
+   * RPC. A única diferença visível na v1 são os cabeçalhos de descontinuação —
+   * é essa combinação (v1 funciona + v1 avisa + v2 disponível) que o bloco
+   * abaixo prova, caso a caso.
+   */
+  it.each(CASOS_V2)('%s · %s é aceito e responde o mesmo corpo de sucesso da v1', async (webhook, _rotulo, version) => {
+    const alvo = WEBHOOKS[webhook]!;
+    alvo.configurarAmbiente();
+    vi.stubGlobal('fetch', bancoFeliz());
+
+    const response = await alvo.handler.fetch(alvo.requisicao({ corpo: alvo.payloadValido, version }));
+
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual(alvo.corpoDeSucesso);
+  });
+
+  it.each(NOMES_DOS_WEBHOOKS)('%s · sucesso da v1 leva Deprecation e Sunset; o da v2 não leva nenhum', async (webhook) => {
+    const alvo = WEBHOOKS[webhook]!;
+    alvo.configurarAmbiente();
+    vi.stubGlobal('fetch', bancoFeliz());
+
+    const v1 = await alvo.handler.fetch(alvo.requisicao({ corpo: alvo.payloadValido }));
+    expect(v1.status).toBe(200);
+    expect(v1.headers.get('Deprecation')).toBe(V1_DEPRECATION);
+    expect(v1.headers.get('Sunset')).toBe(V1_SUNSET);
+
+    const v2 = await alvo.handler.fetch(alvo.requisicao({ corpo: alvo.payloadValido, version: 'v2' }));
+    expect(v2.status).toBe(200);
+    expect(v2.headers.has('Deprecation')).toBe(false);
+    expect(v2.headers.has('Sunset')).toBe(false);
+  });
+
+  it.each(CASOS_V1)('%s · %s continua recebendo o aviso de descontinuação, sem mudar o corpo', async (webhook, _rotulo, version) => {
+    const alvo = WEBHOOKS[webhook]!;
+    alvo.configurarAmbiente();
+    vi.stubGlobal('fetch', bancoFeliz());
+
+    const response = await alvo.handler.fetch(alvo.requisicao({ corpo: alvo.payloadValido, version }));
+
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual(alvo.corpoDeSucesso);
+    expect(response.headers.get('Deprecation')).toBe(V1_DEPRECATION);
+    expect(response.headers.get('Sunset')).toBe(V1_SUNSET);
+  });
+
+  it.each(NOMES_DOS_WEBHOOKS)('%s · o MESMO corpo fora do formato: v1 recusa com 400, v2 confirma com 200 applied:false', async (webhook) => {
+    const alvo = WEBHOOKS[webhook]!;
+    alvo.configurarAmbiente();
+    const fetchMock = bancoFeliz();
+    vi.stubGlobal('fetch', fetchMock);
+
+    const v1 = await alvo.handler.fetch(alvo.requisicao({ corpo: alvo.payloadForaDoFormato }));
+    expect(v1.status).toBe(400);
+    expect(await v1.json()).toEqual(PAYLOAD_FORA_DO_FORMATO);
+
+    const v2 = await alvo.handler.fetch(alvo.requisicao({ corpo: alvo.payloadForaDoFormato, version: 'v2' }));
+    expect(v2.status).toBe(200);
+    expect(await v2.json()).toEqual({ ok: true, applied: false, reason: 'invalid_payload' });
+
+    // Nem a recusa nem a confirmação tocam o banco: o corpo não virou evento.
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('resend · carimbo de hora inválido: v1 recusa com 400, v2 confirma com 200 applied:false', async () => {
+    const alvo = WEBHOOKS.resend!;
+    alvo.configurarAmbiente();
+    const fetchMock = bancoFeliz();
+    vi.stubGlobal('fetch', fetchMock);
+    // Evento bem formado, com `created_at` que não é data: defeito permanente —
+    // toda reentrega do mesmo corpo falharia igual.
+    const corpo = { type: 'email.delivered', created_at: 'não-é-data', data: { email_id: 'em_contrato_de_versao' } };
+
+    const v1 = await alvo.handler.fetch(alvo.requisicao({ corpo }));
+    expect(v1.status).toBe(400);
+    expect(await v1.json()).toEqual({ error: 'invalid_event_timestamp', message: expect.any(String) });
+
+    const v2 = await alvo.handler.fetch(alvo.requisicao({ corpo, version: 'v2' }));
+    expect(v2.status).toBe(200);
+    expect(await v2.json()).toEqual({ ok: true, applied: false, reason: 'invalid_event_timestamp' });
+
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it.each(NOMES_DOS_WEBHOOKS)('%s · JSON quebrado segue 400 nas duas versões: é defeito de transporte', async (webhook) => {
+    const alvo = WEBHOOKS[webhook]!;
+    alvo.configurarAmbiente();
+    const fetchMock = bancoFeliz();
+    vi.stubGlobal('fetch', fetchMock);
+    // `corpoBruto` é assinado tal e qual, então o 400 vem do parse e não da
+    // assinatura. JSON quebrado pode ser erro de envio, e o reenvio do mesmo
+    // evento pode chegar inteiro: por isso não entra na regra de defeito
+    // permanente da v2 e segue 400 nas duas versões.
+    const corpoBruto = '{"type":';
+
+    for (const version of [undefined, 'v2'] as const) {
+      const response = await alvo.handler.fetch(alvo.requisicao({ corpo: null, corpoBruto, version }));
+      expect(response.status).toBe(400);
+      expect(await response.json()).toEqual({ error: 'invalid_json', message: 'Envie um corpo JSON válido.' });
+    }
+
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it.each(NOMES_DOS_WEBHOOKS)('%s · versão desconhecida não ganha cabeçalho de descontinuação', async (webhook) => {
+    const alvo = WEBHOOKS[webhook]!;
+    alvo.configurarAmbiente();
+    vi.stubGlobal('fetch', bancoFeliz());
+
+    const response = await alvo.handler.fetch(alvo.requisicao({ corpo: alvo.payloadValido, version: 'v9' }));
+
+    expect(response.status).toBe(400);
+    expect(response.headers.has('Deprecation')).toBe(false);
+    expect(response.headers.has('Sunset')).toBe(false);
   });
 });
