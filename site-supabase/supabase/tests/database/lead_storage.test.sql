@@ -7,8 +7,8 @@ select plan(69);
 
 select is(
   (select count(*) from pg_catalog.pg_tables where schemaname = 'site_private'),
-  33::bigint,
-  'schema privado contém as tabelas planejadas, incluindo favoritos de datas sem PII, as duas do back-office (F-03), o heartbeat dos crons (F-87), a trilha de leitura de PII (F-34), as versões do aviso de privacidade (D8) e as 6 tabelas do brand studio (Z-239)'
+  34::bigint,
+  'schema privado contém as tabelas planejadas, incluindo favoritos de datas sem PII, as duas do back-office (F-03), o heartbeat dos crons (F-87), a trilha de leitura de PII (F-34), as versões do aviso de privacidade (D8) as 6 tabelas do brand studio (Z-239) e as respostas do link de aprovação (Z-216)'
 );
 
 select has_table('site_private', 'shared_selections', 'seleções persistentes ficam no schema privado');

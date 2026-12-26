@@ -64,6 +64,15 @@ export interface SiteQuoteItem {
   colorName: string | null;
   colorHex: string | null;
   decisionGroup: string | null;
+  /** Só no item que faz parte de um kit; o recado é o que o cliente escreveu para a caixa. */
+  kit: {
+    name: string | null;
+    quantity: number | null;
+    unitsPerKit: number | null;
+    boxName: string | null;
+    message: string | null;
+    customPackaging: boolean;
+  } | null;
 }
 
 export interface SiteQuoteEvent {
@@ -283,6 +292,14 @@ function parseItem(value: unknown): SiteQuoteItem {
     colorName: readNullableString(value.colorName),
     colorHex: readNullableString(value.colorHex),
     decisionGroup: readNullableString(value.decisionGroup),
+    kit: readNullableString(value.kitGroupId) ? {
+      name: readNullableString(value.kitName),
+      quantity: readNullableCount(value.kitQuantity),
+      unitsPerKit: readNullableCount(value.unitsPerKit),
+      boxName: readNullableString(value.kitBoxName),
+      message: readNullableString(value.kitMessage),
+      customPackaging: value.kitCustomPackaging === true,
+    } : null,
   };
 }
 

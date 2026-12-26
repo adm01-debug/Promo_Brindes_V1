@@ -31,6 +31,20 @@ export interface CustomerDataExport {
   contacts: unknown[];
   adjustments: unknown[];
   rights: Array<{ rightType: string; requestedAt: string }>;
+  /**
+   * E-188: o recibo de consentimento do titular. `recordedAt` é o instante
+   * oficial, do relógio do servidor; `declaredAt` é o que o navegador informou.
+   */
+  consent: Array<{
+    requestKind: 'quote' | 'contact';
+    purpose: string;
+    noticeVersion: string;
+    accepted: boolean;
+    recordedAt: string;
+    declaredAt: string;
+    quoteRequestId: string | null;
+    contactRequestId: string | null;
+  }>;
 }
 
 export interface CustomerProfileCorrection {

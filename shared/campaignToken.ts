@@ -28,6 +28,11 @@ export interface CampaignTokenPayload {
   m?: string;
   /** Z-243: cor de destaque `#rrggbb` da marca; sem ela, o cartao usa o padrao. */
   c?: string;
+  /**
+   * Z-218: codigo da selecao, para o link publicado apontar para a aprovacao
+   * dela (`/aprovar/<p>?c=<token>`). E o mesmo token que ja viaja no link.
+   */
+  p?: string;
   /** Emissao em segundos desde a epoca. */
   t: number;
 }
@@ -141,6 +146,9 @@ function sanitizePayload(input: unknown): CampaignTokenPayload | null {
     : '';
   const brand = campaignTokenText(raw.m, CAMPAIGN_TOKEN_MAX_BRAND);
   const brandColor = hexColor(raw.c);
+  const approval = typeof raw.p === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(raw.p.trim())
+    ? raw.p.trim().toLowerCase()
+    : '';
   const issuedAt = typeof raw.t === 'number' && Number.isFinite(raw.t)
     ? Math.floor(raw.t)
     : Math.floor(Date.now() / 1000);
@@ -153,6 +161,7 @@ function sanitizePayload(input: unknown): CampaignTokenPayload | null {
     ...(motives.some(Boolean) ? { e: motives } : {}),
     ...(brand ? { m: brand } : {}),
     ...(brandColor ? { c: brandColor } : {}),
+    ...(approval ? { p: approval } : {}),
     t: issuedAt,
   };
 }

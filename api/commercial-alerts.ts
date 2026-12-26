@@ -9,6 +9,7 @@ import {
 } from './_lib/commercialTeamAlerts.js';
 import { recordCronHeartbeat } from './_lib/cronHeartbeats.js';
 import { sendOperationalAlert } from './_lib/operationalAlerts.js';
+import { despacharEventos } from './_lib/eventosDespachante.js';
 
 /** Orçamento do cron abaixo do maxDuration de 15 s da Vercel. Exportado para
  * o gate de CI tests/api/maxDuration.test.ts. O sinal de deadline da rodada
@@ -78,6 +79,10 @@ export default async function handler(request: ApiRequest, response: ApiResponse
     return;
   }
 
+  // Os avisos para os outros sistemas pegam carona neste cron (5 min) e correm em paralelo:
+  // têm fila e orçamento de tempo próprios e nunca lançam.
+  const eventosPromise = despacharEventos();
+
   // Mesma trava do caminho sincrono (commercialTeamAlerts.ts: deliverCommercialTeamAlertNow):
   // sem destino configurado (webhook do time ou e-mail interno) ou em preview, reivindicar o job so consome attempts do lead sem
   // chance de entrega, levando a fila a exhausted sem nenhuma tentativa real. O cron roda a
@@ -87,7 +92,7 @@ export default async function handler(request: ApiRequest, response: ApiResponse
     // F-87: o cron rodou, so nao havia destino. Sem este heartbeat o vigia
     // confundiria "sem provedor" com "agendador parado" e alertaria sem motivo.
     await recordCronHeartbeat('commercial-alerts', true, 'skipped:not_configured');
-    response.status(200).json({ ok: true, skipped: 'not_configured', claimed: 0, delivered: 0, failed: 0, pending: 0 });
+    response.status(200).json({ ok: true, skipped: 'not_configured', claimed: 0, delivered: 0, failed: 0, pending: 0, eventos: await eventosPromise });
     return;
   }
 
@@ -137,8 +142,9 @@ export default async function handler(request: ApiRequest, response: ApiResponse
       failed,
       pending: pendingTotal,
     });
+    const eventos = await eventosPromise;
     await recordCronHeartbeat('commercial-alerts', true, failed ? `failed:${failed}` : undefined);
-    response.status(200).json({ ok: true, claimed: claimedJobs.length, delivered, failed, pending: pendingTotal });
+    response.status(200).json({ ok: true, claimed: claimedJobs.length, delivered, failed, pending: pendingTotal, eventos });
   } catch (error) {
     logServerError('commercial_alerts_cron_failed', { errorClass: errorClass(error) });
     await recordCronHeartbeat('commercial-alerts', false, errorClass(error));
@@ -149,5 +155,7 @@ export default async function handler(request: ApiRequest, response: ApiResponse
     response.status(503).json({ error: 'commercial_alerts_unavailable' });
   } finally {
     if (timeout) clearTimeout(timeout);
+    // Também no caminho de erro: a função não pode encerrar com uma entrega no meio.
+    await eventosPromise;
   }
 }

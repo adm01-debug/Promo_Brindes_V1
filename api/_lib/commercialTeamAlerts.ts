@@ -88,7 +88,18 @@ export interface CommercialAlertJob {
   contactName: string;
   company: string;
   submittedAt: string;
-  items: Array<{ name: string; sku: string; quantity: number; colorName: string | null }>;
+  /** Data de recebimento que o cliente pediu (AAAA-MM-DD); vazia quando não informou. */
+  desiredDeadline: string;
+  items: Array<{
+    name: string; sku: string; quantity: number; colorName: string | null;
+    /** Z-174: a personalização do kit. O TEXTO do recado não entra no envelope
+     * (minimização da migration 20261117010000, igual à mensagem do contato):
+     * vai só o ponteiro `kitHasMessage`, e o comercial lê o recado na fila do
+     * back-office. */
+    kitBoxName?: string;
+    kitHasMessage?: boolean;
+    kitCustomPackaging?: boolean;
+  }>;
   /** Só no contato: o orçamento não tem canal preferido nem página de origem
    * no envelope. O texto livre da mensagem fica fora, por minimização
    * (migration 20261117010000). */
@@ -111,22 +122,21 @@ export function parseCommercialAlertJob(value: unknown): CommercialAlertJob | nu
     || !Number.isInteger(job.attempt) || Number(job.attempt) < 1 || Number(job.attempt) > 5) {
     return null;
   }
-  const items: Array<{
-    name: string; sku: string; quantity: number; colorName: string | null;
-    kitMessage?: string;
-  }> = [];
+  const items: CommercialAlertJob['items'] = [];
   if (Array.isArray(job.items)) {
     for (const rawItem of job.items.slice(0, 50)) {
       if (!rawItem || typeof rawItem !== 'object' || Array.isArray(rawItem)) return null;
       const item = rawItem as Record<string, unknown>;
       if (!Number.isInteger(item.quantity) || Number(item.quantity) < 1) return null;
-      const kitMessage = safeText(item.kitMessage, 140);
+      const kitBoxName = safeText(item.kitBoxName, 60);
       items.push({
         name: safeText(item.name, 240),
         sku: safeText(item.sku, 120),
         quantity: Number(item.quantity),
         colorName: safeText(item.colorName, 120) || null,
-        ...(kitMessage ? { kitMessage } : {}),
+        ...(kitBoxName ? { kitBoxName } : {}),
+        ...(item.kitHasMessage === true ? { kitHasMessage: true } : {}),
+        ...(item.kitCustomPackaging === true ? { kitCustomPackaging: true } : {}),
       });
     }
   }
@@ -148,6 +158,7 @@ export function parseCommercialAlertJob(value: unknown): CommercialAlertJob | nu
     contactName: safeText(job.contactName, 100),
     company: safeText(job.company, 150),
     submittedAt: safeText(job.submittedAt, 50),
+    desiredDeadline: /^\d{4}-\d{2}-\d{2}$/.test(String(job.desiredDeadline)) ? String(job.desiredDeadline) : '',
     items,
     preferredChannel: safeText(job.preferredChannel, 20),
     pageUrl: safeText(job.pageUrl, 500),
@@ -204,6 +215,19 @@ async function finalize(job: CommercialAlertJob, status: 'sent' | 'failed', sign
 /** Corpo do alerta por e-mail: o mesmo envelope do lead em texto puro, com um
  * ponteiro para a fila no back-office. Nada de credencial nem de texto livre do
  * titular — a minimização da migration 20261117010000 vale para os dois canais. */
+/** Z-174: caixa e embalagem são do kit inteiro, não de cada componente —
+ * aparecem uma vez cada, no mesmo critério do `confirmationContext` da
+ * confirmação do cliente (api/_lib/notificationProviders.ts). */
+function kitPersonalizationLines(items: CommercialAlertJob['items']): string[] {
+  const boxes = [...new Set(items.map((item) => item.kitBoxName).filter((value): value is string => Boolean(value)))];
+  const lines = [
+    ...boxes.map((box) => `Caixa do kit: ${box}`),
+    items.some((item) => item.kitCustomPackaging) ? 'Embalagem personalizada: a combinar com o cliente' : '',
+    items.some((item) => item.kitHasMessage) ? 'Recado para a caixa: o cliente escreveu um — o texto está no orçamento no back-office.' : '',
+  ].filter((value): value is string => Boolean(value));
+  return lines.length > 0 ? ['', ...lines] : [];
+}
+
 function commercialAlertEmailBody(job: CommercialAlertJob): string {
   const lines = job.requestKind === 'contact'
     ? [
@@ -239,18 +263,20 @@ function commercialAlertEmailBody(job: CommercialAlertJob): string {
         `E-mail: ${job.recipientEmail || '-'}`,
         `Telefone: ${job.recipientPhone || '-'}`,
         `Recebido em: ${job.submittedAt || '-'}`,
+        `Cliente quer receber até: ${job.desiredDeadline ? job.desiredDeadline.split('-').reverse().join('/') : 'não informou'}`,
         '',
         'Itens:',
         ...(job.items.length > 0
           ? job.items.map((item) => `- ${item.quantity}x ${item.name || '-'} (${item.sku || '-'}${item.colorName ? `, ${item.colorName}` : ''})`)
           : ['- (sem itens)']),
+        ...kitPersonalizationLines(job.items),
       ];
   const origin = process.env.SITE_PUBLIC_ORIGIN?.trim();
   const queue = origin ? `${origin.replace(/\/+$/, '')}/admin/orcamentos` : '';
   // Contato não aparece no painel de orçamentos (src/pages/BackofficePage.tsx):
   // link para uma lista onde o lead não está só atrasaria o comercial.
   // nem o ajuste têm painel próprio: ambos vivem dentro do orçamento.
-  return [...lines, ...(job.requestKind === 'contact' || !queue ? [] : ['', `Fila e status: ${queue}`]), ''].join('\n');
+  return [...lines, ...(job.requestKind === 'contact' || !queue ? [] : ['', `Briefing completo, fila e status: ${job.requestKind === 'quote' ? `${queue}?pedido=${job.requestId}` : queue}`]), ''].join('\n');
 }
 
 /** Alerta comercial por e-mail (fallback sem webhook do time): usa o mesmo
