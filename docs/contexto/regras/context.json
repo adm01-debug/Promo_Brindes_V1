@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "d125e44be5ee99e35ba51e449e81d7d0ecd56d13",
+  "sha": "d388aacdc076a619b5b77ad7e693a9e7a33f8262",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-26 19:21 UTC",
+  "generated_at": "2026-12-26 20:38 UTC",
   "files_total": 1662,
   "code_files": 1227,
   "code_lines": 174503,
@@ -83125,10 +83125,19 @@
   }
  },
  "git": {
-  "sha": "d125e44be5ee99e35ba51e449e81d7d0ecd56d13",
+  "sha": "d388aacdc076a619b5b77ad7e693a9e7a33f8262",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "d388aac",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "feat(z): prazo na gaveta (Z-159) e verba no quiz (Z-155) — resgate da branch orfa da ex-790 (#819)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md"
+    ]
+   },
    {
     "sha": "d125e44",
     "date": "2026-12-26",
@@ -83541,22 +83550,12 @@
      "docs/audits/pendencias-docs-x-codigo-20261205/itens-nao-ok-bruto.csv",
      "docs/plano-z/04-blocos-G-H.md"
     ]
-   },
-   {
-    "sha": "2a6f0cd",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "feat(relacionamento): permite injetar a data de referencia no lembrete de momentos (#772)",
-    "files": [
-     "src/lib/momentReminder.test.ts",
-     "src/lib/momentReminder.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    19
+    20
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",

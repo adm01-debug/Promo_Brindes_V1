@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d125e44be5ee99e35ba51e449e81d7d0ecd56d13",
+  "commit": "d388aacdc076a619b5b77ad7e693a9e7a33f8262",
   "branch": "main",
-  "data_commit": "2026-12-26T16:03:31Z",
+  "data_commit": "2026-12-26T18:47:18Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "d388aac",
+    "data": "2026-12-26",
+    "assunto": "feat(z): prazo na gaveta (Z-159) e verba no quiz (Z-155) — resgate da branch orfa da ex-790 (#819)"
+   },
    {
     "sha": "d125e44",
     "data": "2026-12-26",
@@ -126,80 +131,75 @@
     "sha": "5a718e0",
     "data": "2026-12-24",
     "assunto": "feat(produto): prévia \"Ver com minha marca\" se forma em pontos antes de aparecer (#780)"
-   },
-   {
-    "sha": "a8f6ac0",
-    "data": "2026-12-24",
-    "assunto": "feat(quiz): verba escolhida vira numero e conversa com o alcance (Z-155) (#777)"
    }
   ],
   "arquivos_mudados_7d": 158,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 205
+    "mudancas": 206
    },
    {
     "pasta": "src/components/feed",
     "mudancas": 116
    },
    {
+    "pasta": "site-supabase/supabase/migrations",
+    "mudancas": 115
+   },
+   {
+    "pasta": "docs/audits/marketing-20260909",
+    "mudancas": 100
+   },
+   {
+    "pasta": "site-supabase/supabase/tests",
+    "mudancas": 84
+   },
+   {
+    "pasta": "docs/audits/planejado-x-implementado-20261120",
+    "mudancas": 61
+   },
+   {
     "pasta": "scripts/check-performance-budget.mjs",
-    "mudancas": 60
+    "mudancas": 61
    },
    {
     "pasta": "docs/execucao/PLANO_Z_PROGRESSO.md",
     "mudancas": 57
    },
    {
-    "pasta": "docs/audits/planejado-x-implementado-20261120",
-    "mudancas": 52
-   },
-   {
     "pasta": "src/styles.css",
-    "mudancas": 50
+    "mudancas": 51
    },
    {
-    "pasta": "site-supabase/supabase/tests",
-    "mudancas": 46
+    "pasta": "public/images/og",
+    "mudancas": 48
    },
    {
     "pasta": "e2e/smoke.spec.ts",
-    "mudancas": 41
+    "mudancas": 42
    },
    {
     "pasta": "tests/api/contracts",
     "mudancas": 40
    },
    {
-    "pasta": "site-supabase/supabase/migrations",
-    "mudancas": 38
-   },
-   {
     "pasta": "src/pages/QuotePage.tsx",
-    "mudancas": 35
+    "mudancas": 36
    },
    {
     "pasta": "src/components/QuoteDrawer.tsx",
-    "mudancas": 31
-   },
-   {
-    "pasta": "src/components/account",
-    "mudancas": 31
+    "mudancas": 32
    },
    {
     "pasta": "docs/inventario-afirmacoes/afirmacoes.json",
-    "mudancas": 30
-   },
-   {
-    "pasta": "src/components/product",
-    "mudancas": 30
+    "mudancas": 31
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 205
+    "mudancas": 206
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 326
+    "commits": 327
    },
    {
     "autor": "Claude",

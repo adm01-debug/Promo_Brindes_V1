@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d125e44be5ee99e35ba51e449e81d7d0ecd56d13` (2026-12-26T16:03:31Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d388aacdc076a619b5b77ad7e693a9e7a33f8262` (2026-12-26T18:47:18Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -219,7 +219,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (205)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (206)
 - scripts/check-performance-budget.mjs (61)
 - docs/execucao/PLANO_Z_PROGRESSO.md (57)
 - src/styles.css (51)
@@ -482,6 +482,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-26 `d388aac` feat(z): prazo na gaveta (Z-159) e verba no quiz (Z-155) — resgate da branch orfa da ex-790 (#819)
 - 2026-12-26 `d125e44` fix: faixa de preço lê as colunas reais de v_site_price_bands (Z-154) (#818)
 - 2026-12-26 `e72bd3c` feat: v2 dos webhooks de entrada e contrato Zod do shared-selections (rebase da #802) (#812)
 - 2026-12-26 `74310cf` infra(ci): crons saem do minuto 0 para a fila do GitHub parar de engolir o disparo (#809)
@@ -496,7 +497,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-25 `8820272` feat(z): camada vida do brinde vira componente proprio (Z-152) (#791)
 - 2026-12-25 `2b47a17` docs(aprovacoes): registra a aprovação visual das miniaturas em pontos de "Meus mockups" (#796)
 - 2026-12-25 `c4dc14d` fix(produto): prévia com marca não manda tentar de novo quando a foto bloqueia leitura (#795)
-- 2026-12-25 `8c91d0c` feat(conta): miniaturas de "Meus mockups" se formam em pontos (#794)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
