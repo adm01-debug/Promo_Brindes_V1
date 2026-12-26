@@ -4,7 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import {
@@ -187,7 +187,8 @@ test('com ffmpeg de verdade: saida H.264 720x1280, ate 2 MB, com moov no inicio'
   const [item] = await processBatch([{ sku: '02469', file }], { root, outDir: path.join(root, 'out'), caption: "Abre: d'água 100%", log: () => {} });
   const saida = JSON.parse(execFileSync('ffprobe', ['-v', 'error', '-print_format', 'json', '-show_streams', item.video], { encoding: 'utf8' }));
   assert.deepEqual(saida.streams.map((s) => [s.codec_name, s.width, s.height]), [['h264', 720, 1280], ['aac', undefined, undefined]]);
-  assert.ok(statSync(item.video).size <= VIDEO.maxBytes);
+  // Uma leitura só: conferir o tamanho e depois reler abre corrida entre os dois passos.
   const bytes = readFileSync(item.video);
+  assert.ok(bytes.length <= VIDEO.maxBytes);
   assert.ok(bytes.indexOf('moov') < bytes.indexOf('mdat'));
 });
