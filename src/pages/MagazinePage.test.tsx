@@ -148,9 +148,9 @@ describe('MagazinePage (Z-189)', () => {
     mocks.fetchProductsByIds.mockResolvedValue([product('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', 'Mochila')]);
     renderReader();
 
-    const favorite = await screen.findByRole('button', { name: /Favoritar a página 1/i });
+    const favorite = await screen.findByRole('button', { name: /Favoritar a página 2/i });
     await userEvent.click(favorite);
-    expect(screen.getByRole('button', { name: /Remover a página 1 dos favoritos/i })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: /Remover a página 2 dos favoritos/i })).toHaveAttribute('aria-pressed', 'true');
     const stored = JSON.parse(window.localStorage.getItem('promo-brindes:magazine-favorites:v1') ?? '{}');
     expect(stored[token]).toEqual([1]);
   });
