@@ -13,16 +13,18 @@ function loadSurfaceFor(pathname: string): LoadSurface {
 }
 
 // N-085..N-087: esqueleto da ficha com as três colunas reais e a linha da trilha
-// reservada; o contrato de anúncio vem da superfície única acima.
+// reservada. E-102: não é região viva — quem anuncia é a região fixa da ProductPage.
 export function ProductDetailSkeleton() {
   return (
     <div className="container product-loading-wrap">
       <div className="skeleton product-loading__trail" aria-hidden="true" />
-      <LoadingSurface label="Carregando produto" className="product-loading">
-        <div className="skeleton product-loading__heading" />
-        <div className="skeleton product-loading__gallery" />
-        <div className="skeleton product-loading__panel" />
-      </LoadingSurface>
+      <div className="product-loading" aria-busy="true">
+        <div aria-hidden="true" className="loading-surface__frames">
+          <div className="skeleton product-loading__heading" />
+          <div className="skeleton product-loading__gallery" />
+          <div className="skeleton product-loading__panel" />
+        </div>
+      </div>
     </div>
   );
 }
