@@ -379,7 +379,8 @@ export default function SwipePage() {
     const observer = new ResizeObserver(measure);
     observer.observe(element);
     return () => observer.disconnect();
-  }, [loading]);
+    // `done`: a pilha sai da tela no resultado e volta ao recomecar o baralho.
+  }, [loading, done]);
 
   useEffect(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return;
