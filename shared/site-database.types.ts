@@ -9,9 +9,328 @@ export type Json =
 export type Database = {
   public: {
     Tables: {
-      [_ in never]: never
+      contratos_produzidos: {
+        Row: {
+          chave_negocio: string | null
+          criado_em: string
+          dono: string
+          tipo: string
+          versao: number
+        }
+        Insert: {
+          chave_negocio?: string | null
+          criado_em?: string
+          dono: string
+          tipo: string
+          versao?: number
+        }
+        Update: {
+          chave_negocio?: string | null
+          criado_em?: string
+          dono?: string
+          tipo?: string
+          versao?: number
+        }
+        Relationships: []
+      }
+      evento_destinos: {
+        Row: {
+          ativo: boolean
+          criado_em: string
+          max_tentativas: number
+          nome: string
+          nome_chave: string
+          segredo_env: string
+          tipos: string[]
+          url: string
+        }
+        Insert: {
+          ativo?: boolean
+          criado_em?: string
+          max_tentativas?: number
+          nome: string
+          nome_chave?: string
+          segredo_env: string
+          tipos?: string[]
+          url: string
+        }
+        Update: {
+          ativo?: boolean
+          criado_em?: string
+          max_tentativas?: number
+          nome?: string
+          nome_chave?: string
+          segredo_env?: string
+          tipos?: string[]
+          url?: string
+        }
+        Relationships: []
+      }
+      evento_inbox: {
+        Row: {
+          dados: Json
+          evento_id: string
+          ids: Json
+          motivo: string | null
+          ocorrido_em: string | null
+          origem: string | null
+          processado_em: string | null
+          recebido_em: string
+          tipo: string
+        }
+        Insert: {
+          dados?: Json
+          evento_id: string
+          ids?: Json
+          motivo?: string | null
+          ocorrido_em?: string | null
+          origem?: string | null
+          processado_em?: string | null
+          recebido_em?: string
+          tipo: string
+        }
+        Update: {
+          dados?: Json
+          evento_id?: string
+          ids?: Json
+          motivo?: string | null
+          ocorrido_em?: string | null
+          origem?: string | null
+          processado_em?: string | null
+          recebido_em?: string
+          tipo?: string
+        }
+        Relationships: []
+      }
+      evento_inbox_erros: {
+        Row: {
+          erro: string
+          evento_id: string
+          primeiro_em: string
+          resolvido_em: string | null
+          tentativas: number
+          tipo: string
+          ultimo_em: string
+        }
+        Insert: {
+          erro: string
+          evento_id: string
+          primeiro_em?: string
+          resolvido_em?: string | null
+          tentativas?: number
+          tipo: string
+          ultimo_em?: string
+        }
+        Update: {
+          erro?: string
+          evento_id?: string
+          primeiro_em?: string
+          resolvido_em?: string | null
+          tentativas?: number
+          tipo?: string
+          ultimo_em?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "evento_inbox_erros_evento_id_fkey"
+            columns: ["evento_id"]
+            isOneToOne: true
+            referencedRelation: "evento_inbox"
+            referencedColumns: ["evento_id"]
+          },
+        ]
+      }
+      evento_publicacao_falha: {
+        Row: {
+          chave_negocio: string | null
+          criado_em: string
+          dados: Json | null
+          evento_id: string | null
+          id: number
+          ids: Json | null
+          motivo: string
+          origem: string | null
+          republicado_em: string | null
+          tipo: string
+          versao: number | null
+        }
+        Insert: {
+          chave_negocio?: string | null
+          criado_em?: string
+          dados?: Json | null
+          evento_id?: string | null
+          id?: number
+          ids?: Json | null
+          motivo: string
+          origem?: string | null
+          republicado_em?: string | null
+          tipo: string
+          versao?: number | null
+        }
+        Update: {
+          chave_negocio?: string | null
+          criado_em?: string
+          dados?: Json | null
+          evento_id?: string | null
+          id?: number
+          ids?: Json | null
+          motivo?: string
+          origem?: string | null
+          republicado_em?: string | null
+          tipo?: string
+          versao?: number | null
+        }
+        Relationships: []
+      }
+      outbox: {
+        Row: {
+          chave_unica: string
+          dados: Json
+          evento_id: string
+          ids: Json
+          ocorrido_em: string
+          origem: string
+          tipo: string
+          versao: number
+        }
+        Insert: {
+          chave_unica: string
+          dados?: Json
+          evento_id?: string
+          ids?: Json
+          ocorrido_em?: string
+          origem: string
+          tipo: string
+          versao?: number
+        }
+        Update: {
+          chave_unica?: string
+          dados?: Json
+          evento_id?: string
+          ids?: Json
+          ocorrido_em?: string
+          origem?: string
+          tipo?: string
+          versao?: number
+        }
+        Relationships: []
+      }
+      outbox_entregas: {
+        Row: {
+          destino: string
+          entregue_em: string | null
+          evento_id: string
+          proxima_tentativa_em: string
+          reservado_em: string | null
+          status: string
+          tentativas: number
+          ultimo_erro: string | null
+        }
+        Insert: {
+          destino: string
+          entregue_em?: string | null
+          evento_id: string
+          proxima_tentativa_em?: string
+          reservado_em?: string | null
+          status?: string
+          tentativas?: number
+          ultimo_erro?: string | null
+        }
+        Update: {
+          destino?: string
+          entregue_em?: string | null
+          evento_id?: string
+          proxima_tentativa_em?: string
+          reservado_em?: string | null
+          status?: string
+          tentativas?: number
+          ultimo_erro?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "outbox_entregas_destino_fkey"
+            columns: ["destino"]
+            isOneToOne: false
+            referencedRelation: "evento_destinos"
+            referencedColumns: ["nome"]
+          },
+          {
+            foreignKeyName: "outbox_entregas_destino_fkey"
+            columns: ["destino"]
+            isOneToOne: false
+            referencedRelation: "evento_fila_saude"
+            referencedColumns: ["destino"]
+          },
+          {
+            foreignKeyName: "outbox_entregas_destino_fkey"
+            columns: ["destino"]
+            isOneToOne: false
+            referencedRelation: "evento_rota_saude"
+            referencedColumns: ["destino"]
+          },
+          {
+            foreignKeyName: "outbox_entregas_evento_id_fkey"
+            columns: ["evento_id"]
+            isOneToOne: false
+            referencedRelation: "outbox"
+            referencedColumns: ["evento_id"]
+          },
+        ]
+      }
     }
     Views: {
+      evento_fila_motivos: {
+        Row: {
+          destino: string | null
+          mais_antiga: string | null
+          motivo: string | null
+          quantidade: number | null
+        }
+        Relationships: []
+      }
+      evento_fila_saude: {
+        Row: {
+          ativo: boolean | null
+          com_erro: number | null
+          destino: string | null
+          idade_minutos: number | null
+          mortos: number | null
+          pendentes: number | null
+          sem_destino: number | null
+        }
+        Relationships: []
+      }
+      evento_inbox_sem_tratador: {
+        Row: {
+          mais_antigo: string | null
+          mais_recente: string | null
+          origem: string | null
+          quantidade: number | null
+          tipo: string | null
+        }
+        Relationships: []
+      }
+      evento_rota_entrada: {
+        Row: {
+          origem: string | null
+          testes_recebidos: number | null
+          ultimo_teste_recebido_em: string | null
+        }
+        Relationships: []
+      }
+      evento_rota_saude: {
+        Row: {
+          ativo: boolean | null
+          destino: string | null
+          situacao: string | null
+          ultima_entrega_real_em: string | null
+          ultimo_teste_em: string | null
+          ultimo_teste_entregue_em: string | null
+          ultimo_teste_erro: string | null
+          ultimo_teste_status: string | null
+        }
+        Relationships: []
+      }
       v_site_demand_by_sector: {
         Row: {
           category: string | null
@@ -34,6 +353,7 @@ export type Database = {
         }
         Returns: Json
       }
+      approval_events_for_token: { Args: { p_token: string }; Returns: Json }
       attach_my_briefing_assets_to_quote: {
         Args: { p_asset_ids: string[]; p_request_id: string }
         Returns: number
@@ -151,6 +471,84 @@ export type Database = {
         Args: { p_email: string; p_user_id?: string }
         Returns: Json
       }
+      evento_inbox_processar: {
+        Args: { p_evento_id: string; p_processar?: string }
+        Returns: Json
+      }
+      eventos_cron_valido: { Args: { p_token: string }; Returns: boolean }
+      eventos_destino_ativar: {
+        Args: { p_ativo: boolean; p_nome: string }
+        Returns: boolean
+      }
+      eventos_destino_salvar: {
+        Args: {
+          p_ativo?: boolean
+          p_max_tentativas?: number
+          p_nome: string
+          p_segredo_env: string
+          p_tipos: string[]
+          p_url: string
+        }
+        Returns: string
+      }
+      eventos_finalizar: {
+        Args: {
+          p_destino: string
+          p_erro?: string
+          p_evento_id: string
+          p_ok: boolean
+        }
+        Returns: string
+      }
+      eventos_publicar: {
+        Args: {
+          p_chave_unica?: string
+          p_dados?: Json
+          p_ids?: Json
+          p_origem: string
+          p_tipo: string
+          p_versao?: number
+        }
+        Returns: string
+      }
+      eventos_receber: {
+        Args: {
+          p_dados: Json
+          p_evento_id: string
+          p_ids: Json
+          p_ocorrido_em: string
+          p_origem: string
+          p_processar?: string
+          p_tipo: string
+        }
+        Returns: boolean
+      }
+      eventos_reenfileirar: {
+        Args: { p_destino?: string; p_evento_id: string }
+        Returns: number
+      }
+      eventos_reenviar_janela: {
+        Args: { p_ate: string; p_de: string; p_destino: string }
+        Returns: number
+      }
+      eventos_reprocessar_entrada: {
+        Args: { p_evento_id: string }
+        Returns: boolean
+      }
+      eventos_reprocessar_sem_tratador: {
+        Args: { p_desde?: string; p_limite?: number; p_tipo?: string }
+        Returns: number
+      }
+      eventos_republicar_sem_destino: {
+        Args: { p_limite?: number; p_tipo?: string }
+        Returns: number
+      }
+      eventos_reservar_lote: { Args: { p_limite?: number }; Returns: Json }
+      eventos_rota_testar: {
+        Args: { p_destino?: string; p_origem: string }
+        Returns: Json
+      }
+      eventos_segredo_destino: { Args: { p_nome: string }; Returns: string }
       export_my_data: { Args: never; Returns: Json }
       finalize_briefing_asset_retention: {
         Args: { p_batch_size?: number; p_storage_paths: string[] }
@@ -306,6 +704,15 @@ export type Database = {
         Args: { p_batch_size?: number }
         Returns: Json
       }
+      record_approval_event: {
+        Args: {
+          p_acao: string
+          p_item_ref?: string
+          p_nome_opcional?: string
+          p_token: string
+        }
+        Returns: Json
+      }
       record_cron_heartbeat: {
         Args: { p_detail?: string; p_name: string; p_ok: boolean }
         Returns: undefined
@@ -422,6 +829,15 @@ export type Database = {
         Returns: Json
       }
       site_notification_queue_health: { Args: never; Returns: Json }
+      tarefas_processar_evento: {
+        Args: {
+          p_dados: Json
+          p_evento_id: string
+          p_origem: string
+          p_tipo: string
+        }
+        Returns: Json
+      }
       update_site_contact_status: {
         Args: { p_request_id: string; p_status: string }
         Returns: Json
@@ -502,6 +918,33 @@ export type Database = {
           occurred_at?: string
           performed_by?: string
           schema_name?: string | null
+        }
+        Relationships: []
+      }
+      approval_events: {
+        Row: {
+          acao: string
+          created_at: string
+          id: string
+          item_ref: string | null
+          nome_opcional: string | null
+          token: string
+        }
+        Insert: {
+          acao: string
+          created_at?: string
+          id?: string
+          item_ref?: string | null
+          nome_opcional?: string | null
+          token: string
+        }
+        Update: {
+          acao?: string
+          created_at?: string
+          id?: string
+          item_ref?: string | null
+          nome_opcional?: string | null
+          token?: string
         }
         Relationships: []
       }
@@ -1800,6 +2243,19 @@ export type Database = {
       }
       kit_identity_is_valid: { Args: { p_identity: Json }; Returns: boolean }
       kit_items_are_valid: { Args: { p_items: Json }; Returns: boolean }
+      lead_captado_dados: {
+        Args: {
+          p_campanha: string
+          p_captado_em: string
+          p_cidade: string
+          p_email: string
+          p_empresa: string
+          p_nome: string
+          p_pagina: string
+          p_telefone: string
+        }
+        Returns: Json
+      }
       log_pii_read: {
         Args: {
           p_actor_kind?: string

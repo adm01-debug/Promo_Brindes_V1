@@ -1,5 +1,5 @@
 import type { ApiRequest, ApiResponse } from './_lib/apiTypes.js';
-import { createSharedSelection, readSharedSelection, recordMagazineOpen, revokeSharedSelection } from './_lib/sharedSelections.js';
+import { createSharedSelection, readApprovalResponses, readSharedSelection, recordApprovalResponse, recordMagazineOpen, revokeSharedSelection } from './_lib/sharedSelections.js';
 import { encryptPresentPayload } from '../shared/presentToken.js';
 import { presentTokenSecret } from './_lib/presentTokenSecret.js';
 import { errorClass, logServerError } from './_lib/observability.js';
@@ -107,6 +107,18 @@ export default async function handler(request: ApiRequest, response: ApiResponse
       const revoked = await revokeSharedSelection(String(payload.token || ''), String(payload.managementToken || ''), { ip: requestIp(request), userAgent: header(request, 'user-agent'), origin: header(request, 'origin') });
       // E-029: 404 com o mesmo envelope de erro dos demais endpoints (mantém `revoked` por compatibilidade).
       response.status(revoked ? 200 : 404).json(revoked ? { revoked } : { error: 'shared_selection_not_found', message: 'Este link já foi revogado ou expirou.', revoked });
+      return;
+    }
+    if (action === 'approval-response') {
+      // Z-217: token invalido ou expirado responde o mesmo 404 da leitura — a
+      // RPC usa `unknown_selection` e o link nao revela se existiu.
+      const result = await recordApprovalResponse(String(payload.token || ''), payload.acao, payload.nome);
+      response.status(201).json(result);
+      return;
+    }
+    if (action === 'approval-responses') {
+      const result = await readApprovalResponses(String(payload.token || ''));
+      response.status(200).json(result);
       return;
     }
     if (action === 'present') {

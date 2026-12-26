@@ -530,6 +530,25 @@ describe('Z-093: HTML da campanha compartilhada', () => {
     expect(result.body).toContain('noindex');
   });
 
+  // Z-218: quem recebe o link precisa poder decidir, nao so ver o catalogo.
+  it('link com a selecao oferece a pagina de aprovacao', async () => {
+    const { signCampaignToken } = await import('../../shared/campaignToken.js');
+    const { campaignShareSecret } = await import('../../api/_lib/campaignShareSecret.js');
+    const selecao = '11111111-1111-4111-8111-111111111111';
+    const token = (await signCampaignToken({ n: 'Kit onboarding', p: selecao }, campaignShareSecret()))!;
+    const result = await call({ page: 'campanha', token });
+    expect(result.statusCode).toBe(200);
+    expect(result.body).toContain(`/aprovar/${selecao}?c=${encodeURIComponent(token)}`);
+  });
+
+  it('link sem selecao nao inventa pagina de aprovacao', async () => {
+    const { signCampaignToken } = await import('../../shared/campaignToken.js');
+    const { campaignShareSecret } = await import('../../api/_lib/campaignShareSecret.js');
+    const token = (await signCampaignToken({ n: 'Kit onboarding' }, campaignShareSecret()))!;
+    const result = await call({ page: 'campanha', token });
+    expect(result.body).not.toContain('/aprovar/');
+  });
+
   it('token adulterado ou ausente cai no 404 com noindex', async () => {
     const { signCampaignToken } = await import('../../shared/campaignToken.js');
     const { campaignShareSecret } = await import('../../api/_lib/campaignShareSecret.js');

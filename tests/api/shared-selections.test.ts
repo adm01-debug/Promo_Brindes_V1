@@ -534,3 +534,67 @@ describe('logo do titular no link de revista (Z-194)', () => {
     expect(JSON.stringify(read.result.body)).not.toContain('logo.png');
   });
 });
+
+describe('reação de quem aprova o link (Z-217)', () => {
+  afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); });
+
+  it('grava o aprovo pelo token e devolve quando foi salvo', async () => {
+    configure();
+    const fetchMock = vi.fn<typeof fetch>(async (input) => {
+      const url = String(input);
+      if (url.includes('/rpc/record_approval_event')) return jsonResponse({ savedAt: '2026-12-25T22:00:00.000Z' }, 200);
+      throw new Error(`fetch inesperado: ${url}`);
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    const created = responseDouble();
+
+    await handler(request({ action: 'approval-response', token, acao: 'aprovo', nome: '  Ana  ' }), created.response);
+
+    expect(created.result.statusCode).toBe(201);
+    expect(created.result.body).toEqual({ savedAt: '2026-12-25T22:00:00.000Z' });
+    const call = fetchMock.mock.calls[0];
+    expect(String(call?.[0])).toContain('/rest/v1/rpc/record_approval_event');
+    expect(JSON.parse(String(call?.[1]?.body))).toEqual({ p_token: token, p_acao: 'aprovo', p_nome_opcional: 'Ana' });
+  });
+
+  it('recusa ação fora da lista antes de falar com o banco', async () => {
+    configure();
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+    const created = responseDouble();
+
+    await handler(request({ action: 'approval-response', token, acao: 'aprovado' }), created.response);
+
+    expect(created.result.statusCode).toBe(422);
+    expect(created.result.body).toMatchObject({ error: 'invalid_approval_action' });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('responde 404 quando o link não existe mais', async () => {
+    configure();
+    vi.stubGlobal('fetch', vi.fn<typeof fetch>(async () => jsonResponse({ code: 'P0002', message: 'unknown_selection' }, 404)));
+    const created = responseDouble();
+
+    await handler(request({ action: 'approval-response', token, acao: 'aprovo' }), created.response);
+
+    expect(created.result.statusCode).toBe(404);
+    expect(created.result.body).toMatchObject({ error: 'shared_selection_not_found' });
+  });
+
+  it('lê quem já respondeu pelo mesmo token', async () => {
+    configure();
+    const eventos = [{ acao: 'aprovo', nome: 'Ana', em: '2026-12-25T22:00:00.000Z' }];
+    const fetchMock = vi.fn<typeof fetch>(async (input) => {
+      const url = String(input);
+      if (url.includes('/rpc/approval_events_for_token')) return jsonResponse({ eventos }, 200);
+      throw new Error(`fetch inesperado: ${url}`);
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    const created = responseDouble();
+
+    await handler(request({ action: 'approval-responses', token }), created.response);
+
+    expect(created.result.statusCode).toBe(200);
+    expect(created.result.body).toEqual({ eventos });
+  });
+});

@@ -38,6 +38,21 @@ site. Qualquer tela que sugira preço, carrinho ou checkout está fora do produt
   `Authorization: Bearer $CRON_SECRET`, comparado em tempo constante e com **mínimo de 32 caracteres**
   (`api/notifications.ts`). Secret curto = rota recusando tudo.
 
+## Aviso para os outros sistemas (`lead.captado`)
+
+- Todo pedido e todo contato (menos spam) publica `lead.captado@1`, do kit promo-tarefas 0.23.0, na mesma
+  transação (`20261226215500_publicar_lead_captado.sql`). Destino: Singu, dono do cadastro de clientes. Falha
+  no aviso nunca recusa o pedido.
+- O aviso leva só o que reconhece a pessoa. Itens, verba, prazo e observação ficam no site; quem atende abre
+  `/admin/orcamentos?pedido=<lead_captado_id>`.
+- Sem destino ativo nada sai: a tentativa espera em `public.evento_publicacao_falha`. Para ligar: guardar a
+  senha do par no cofre do banco como `promo_eventos_hmac_singu` (ou na variável `PROMO_EVENTOS_HMAC_SINGU`),
+  `eventos_destino_salvar(...)` e depois `eventos_republicar_sem_destino('lead.captado')`. Para desligar:
+  `eventos_destino_ativar('singu', false)`.
+- Quem entrega é `api/_lib/eventosDespachante.ts`, de carona no cron de `/api/commercial-alerts` (5 min). O
+  arquivo `20261226215000_promo_eventos.sql` é cópia do kit: não edite, suba de versão.
+- Fila: `public.evento_fila_saude` e `public.evento_fila_motivos`.
+
 ## Webhooks de provedor
 
 - E-mail: Resend (`api/notification-events-resend.ts`), assinatura Svix verificada com
