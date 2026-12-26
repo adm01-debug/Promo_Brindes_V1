@@ -89,7 +89,7 @@ test.describe('escolha no olho', () => {
     await expect(botao).toBeVisible();
     await botao.click();
 
-    await expect(page.getByText('Cart?o salvo ? pronto para o story.')).toBeVisible();
+    await expect(page.getByText('Cartão salvo — pronto para o story.')).toBeVisible();
     const baixados = await page.evaluate(() => (window as unknown as { __cartoes: string[] }).__cartoes);
     expect(baixados).toContain('promo-brindes-boas-vindas-de-janeiro-story.png');
   });
