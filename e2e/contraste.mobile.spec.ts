@@ -35,3 +35,44 @@ test.describe('botão principal do quiz', () => {
     });
   }
 });
+
+test.describe('feed no modo escuro', () => {
+  test.use({ colorScheme: 'dark', reducedMotion: 'reduce' });
+
+  test('botões, barra inferior e chip da jornada continuam legíveis', async ({ page }) => {
+    await mockCatalog(page, PRODUTOS);
+    await page.goto('/feed');
+    const posicao = page.locator('.feed__status');
+    await expect(posicao).toHaveText(/Item 1 de \d+/);
+    const total = Number(/de (\d+)/.exec((await posicao.textContent()) || '')?.[1] || 0);
+
+    const falhas = new Set<string>();
+    const vistos = new Set<string>();
+    for (let item = 1; item <= total; item += 1) {
+      await expect(posicao).toHaveText(new RegExp(`Item ${item} de`));
+      const atual = `.feed__item[aria-label^="Item ${item} de "]`;
+      // Só o que tem botão global ou texto herdado do tema; a foto do item fica fora.
+      for (const falha of await semContraste(page, '.feed-bar', `${atual} .button, ${atual} .feed-card__body`)) {
+        falhas.add(falha.replace(/Item \d+ de \d+/, 'Item'));
+      }
+      for (const variante of ['button--outline', 'button--tertiary']) {
+        if (await page.locator(`${atual} .${variante}`).count()) vistos.add(variante);
+      }
+      await page.getByRole('group', { name: 'Feed de brindes' }).focus();
+      await page.keyboard.press('ArrowDown');
+    }
+    expect([...falhas]).toEqual([]);
+    // O percurso tem de ter passado pelos dois botões que mais sumiam.
+    expect(vistos).toContain('button--outline');
+    expect(vistos).toContain('button--tertiary');
+
+    // Volta ao começo (o feed guarda a posição): a resposta da pergunta, no
+    // item 1, faz o chip aparecer no topo.
+    await page.evaluate(() => { window.sessionStorage.clear(); window.localStorage.clear(); });
+    await page.reload();
+    await expect(posicao).toHaveText(/Item 1 de \d+/);
+    await page.locator('.feed__item[aria-label^="Item 1 de "] .feed-card__options button').first().click();
+    await expect(page.locator('.feed-journey-chip')).toBeVisible();
+    expect(await semContraste(page, '.feed-journey-chip')).toEqual([]);
+  });
+});
