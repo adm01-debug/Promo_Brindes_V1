@@ -109,7 +109,7 @@ test.describe('escolha no olho', () => {
     await page.getByRole('button', { name: 'Recomeçar o baralho' }).click();
 
     const pilha = page.getByRole('region', { name: 'Pilha de cartas' });
-    await pilha.evaluate((element) => element.scrollIntoView({ block: 'center' }));
+    await pilha.evaluate((element) => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
     const caixa = (await pilha.boundingBox())!;
     const arrasto = Math.round(caixa.width * 0.35) - 30;
     expect(arrasto).toBeGreaterThan(112); // 35% dos 320 px iniciais
@@ -118,6 +118,8 @@ test.describe('escolha no olho', () => {
     await page.mouse.down();
     await page.mouse.move(x + arrasto, y, { steps: 8 });
     await page.mouse.up();
+    // Sem esta espera a asserção passa antes de a tela registrar o gesto.
+    await page.waitForTimeout(500);
 
     await expect(page.getByText(/cartas · \d+ na seleção/)).toHaveCount(0);
     await expect(page.getByRole('heading', { name: 'Brinde da rodada 1' })).toBeVisible();
