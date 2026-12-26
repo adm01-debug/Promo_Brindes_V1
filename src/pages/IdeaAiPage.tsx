@@ -274,7 +274,6 @@ export default function IdeaAiPage() {
           <fieldset className="idea-ai__bands">
             <legend>Prazo (opcional)</legend>
             <div className="idea-ai__chips">
-              <button type="button" className="idea-ai__chip" aria-pressed={prazo === 'a-definir'} onClick={() => setPrazo('a-definir')}>Ainda não sei</button>
               {IDEA_DEADLINE_BANDS.map((band) => (
                 <button key={band.value} type="button" className="idea-ai__chip" aria-pressed={prazo === band.value} onClick={() => setPrazo(band.value)}>{band.label}</button>
               ))}
