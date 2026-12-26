@@ -58,6 +58,26 @@ describe('extractPalette', () => {
     expect(colors.length).toBeLessThanOrEqual(3);
   });
 
+  it('logo de duas cores desiguais: traz as duas, sem repetir, da mais presente para a menos', () => {
+    // 75% vermelho e 25% azul-marinho: a paleta antiga repetia o vermelho e perdia o azul.
+    const pixels = [
+      ...Array(48).fill([200, 16, 46, 255]),
+      ...Array(16).fill([29, 52, 97, 255]),
+    ] as Array<[number, number, number, number]>;
+    const { colors } = extractPalette(makeFakeImg(pixels));
+    expect(colors.map((color) => color.hex)).toEqual(['#c8102e', '#1d3461']);
+  });
+
+  it('ruído de compressão e borda suavizada não viram cores extras', () => {
+    const pixels = [
+      ...Array(100).fill([200, 16, 46, 255]),
+      ...Array(99).fill([195, 20, 50, 255]),
+      [230, 140, 150, 255],
+    ] as Array<[number, number, number, number]>;
+    const { colors } = extractPalette(makeFakeImg(pixels));
+    expect(colors.map((color) => color.hex)).toEqual(['#c61230']);
+  });
+
   it('hex está no formato #rrggbb', () => {
     const img = makeFakeImg(Array(4).fill([128, 64, 32, 255]) as Array<[number, number, number, number]>);
     const { colors } = extractPalette(img, 1);
