@@ -13,8 +13,8 @@ import type { FieldIssue, FieldIssueCode } from '../apiError.js';
  * (declarado em tests/api/contracts/validation-matrix.contract.test.ts:284).
  */
 
-/** As quatro ações aceitas, na ordem em que o handler as despacha. */
-export const SHARED_SELECTION_ACTIONS = ['create', 'read', 'revoke', 'present'] as const;
+/** As ações aceitas, na ordem em que o handler as despacha. */
+export const SHARED_SELECTION_ACTIONS = ['create', 'read', 'revoke', 'approval-response', 'approval-responses', 'present'] as const;
 
 export type SharedSelectionAction = (typeof SHARED_SELECTION_ACTIONS)[number];
 

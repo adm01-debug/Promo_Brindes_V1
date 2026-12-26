@@ -34,6 +34,7 @@ import type { QuoteItem } from '../types';
 import { approvalSocialImage, kitBoxSocialImage } from '../../shared/socialImages';
 import ApprovalPresentation from '../components/ApprovalPresentation';
 import ApproveActions from '../components/approval/ApproveActions';
+import ApprovalResponses from '../components/approval/ApprovalResponses';
 import '../components/approval/approve-actions.css';
 import './approval.css';
 
@@ -343,9 +344,11 @@ export default function ApprovalPage() {
               campaignName={cover.name || 'a campanha'}
               items={items.map((item) => ({ name: item.name, quantity: item.quantity }))}
               selection={items}
+              token={token}
               link={typeof window !== 'undefined' ? window.location.href : null}
             />
           ) : null}
+          <ApprovalResponses token={token} />
           <aside className="approval__cta">
             <div>
               <h2>Gostou do caminho?</h2>

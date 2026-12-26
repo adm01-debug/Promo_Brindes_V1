@@ -48,6 +48,19 @@ function dayLabel(value: string | null): string {
   return new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeZone: 'UTC' }).format(parsed);
 }
 
+/** Uma linha por componente de kit: sem ela o comercial via itens soltos e nunca
+ * lia a caixa, o recado e a embalagem que o cliente escolheu (Z-174). */
+function kitItemLine(kit: NonNullable<SiteQuoteDetail['items'][number]['kit']>): string {
+  return [
+    `Kit ${kit.name ?? 'sem nome'}`,
+    kit.quantity ? `${kit.quantity} kits` : '',
+    kit.unitsPerKit ? `${kit.unitsPerKit} por kit` : '',
+    kit.boxName ? `Caixa: ${kit.boxName}` : '',
+    kit.customPackaging ? 'Embalagem personalizada a combinar' : '',
+    kit.message ? `Recado para a caixa: “${kit.message}”` : '',
+  ].filter(Boolean).join(' · ');
+}
+
 /**
  * Os tons existentes no CSS são new/progress/ready/closed. O banco tem seis
  * estados; `triaged` e `in_progress` são ambos "em andamento" do ponto de vista
@@ -509,6 +522,7 @@ function BackofficeDetail({
                 <li key={item.key}>
                   {item.name} · SKU {item.sku} · {item.quantity} un.
                   {item.colorName ? ` · ${item.colorName}` : ''}
+                  {item.kit ? <><br /><small>{kitItemLine(item.kit)}</small></> : null}
                 </li>
               ))}
             </ul>
