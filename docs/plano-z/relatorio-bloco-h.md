@@ -21,7 +21,7 @@ página de erro.
 | Z-207 | Entregue | Ideia até 140 caracteres no token assinado (`shared/campaignToken.ts:46`), sem DDL |
 | Z-208 | Entregue | `src/components/ApprovalPresentation.tsx`; evento em `ApprovalPage.tsx:143` |
 | Z-209 | Entregue | `src/pages/ApprovalPrintPage.tsx:24` e `:118` esperam as imagens antes de imprimir |
-| Z-210 | Parcial | O "Por que" vem da ficha do produto (`ApprovalPage.tsx:322`, `src/lib/approvalUsage.ts:32`). O motivo que a pessoa escreveu (Z-073) não viaja no link |
+| Z-210 | Parcial | O "Por que" vem da ficha do produto (`ApprovalPage.tsx:322`, `src/lib/approvalUsage.ts:32`). O motivo que a pessoa escreveu (Z-073) viaja no link gerado pela seleção e pelo WhatsApp (`src/components/QuoteDrawer.tsx:278`, `shared/campaignToken.ts`, `src/pages/SharedSelectionPage.tsx:47`), em base64 legível por quem o recebe, mas a página de aprovação o descarta (`src/lib/approval.ts:33`) e não o mostra. Só o link gerado pelo formulário da própria aprovação sai sem o motivo |
 | Z-211 | Entregue, com texto diferente | Sem prazo publicado, a página não mostra data (`src/lib/approvalLeadTime.ts:23`). A frase é "Pedindo hoje, a produção... chega por volta de" (`:52`), não "Pedindo até X" |
 | Z-212 | Parcial | A imagem social é fixa (`api/site-page.ts:251`, `/images/og/aprovacao-capa.png`), sem o nome da campanha nem 3 itens. O nome entra no título |
 | Z-213 | Entregue | `src/components/approval/ApproveActions.tsx:36`; o aceite vai só pelo WhatsApp |

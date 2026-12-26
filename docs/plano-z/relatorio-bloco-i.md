@@ -9,6 +9,9 @@ Estado de Z-236 a Z-264 em 26/12/2026, conferido na `main` `123ffe1`. A Z-265 de
   26/12, https://promo-brindes-v1.vercel.app/estudio mostrou "Página não encontrada".
 - As seções de revistas, kits, mockups e calendário da Área do Cliente não dependem dessa variável
   (`src/pages/CustomerAccountPage.tsx:117-126`; só o cartão da marca depende).
+- **Problema em produção em 26/12:** o botão "Ver com minha marca" aparece na ficha de qualquer
+  produto (`src/pages/ProductPage.tsx:249`, sem flag), mas o único lugar para enviar o logo é o
+  estúdio, que está desligado. Quem clica recebe o pedido de enviar o logo sem ter onde enviar.
 
 Antes de ligar (Z-264):
 
@@ -31,7 +34,7 @@ Antes de ligar (Z-264):
 | Z-240 a Z-242 | Entregues no código, desligadas | `src/lib/brandKit.ts:15`, `src/components/brand/LogoUpload.tsx:50` e `:155` (consentimento desmarcado), `src/lib/image/` |
 | Z-243 | Entregue, com o defeito 2 | Limite de 5 em `20261214033000...sql:161` |
 | Z-244 | Entregue | `src/lib/mockup/compose.ts:28` (1.200 px) |
-| Z-245 | Entregue, escopo maior que o plano | O botão aparece em todo produto, com área de peito quando a ficha não declara (`src/pages/ProductPage.tsx:250-253`), não só nos 40 |
+| Z-245 | Entregue no código, sem caminho de envio do logo em produção (ver Resumo); escopo maior que o plano | O botão aparece em todo produto, com área de peito quando a ficha não declara (`src/pages/ProductPage.tsx:250-253`), não só nos 40 |
 | Z-246 | Entregue | `src/components/feed/renderers/ProductFeedItem.tsx:98` |
 | Z-247 | Parcial | Galeria com "Refazer" e apagar (`src/components/account/MockupGallery.tsx:221-236`). Não há "levar para revista/aprovação" nem `api/customer-mockups.ts` (usa RPC). Defeito 3 |
 | Z-248, Z-249 | Entregues | `src/components/account/MyKits.tsx`, `MyMagazines.tsx` |
