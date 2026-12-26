@@ -116,6 +116,8 @@ const pages: Record<string, StaticPage> = {
   detalheOrcamento: { path: '/minha-conta/orcamentos', title: 'Detalhe do orçamento | Promo Brindes', description: 'Consulte o detalhe da sua solicitação.', noIndex: true },
   backoffice: { path: '/admin/orcamentos', title: 'Back-office comercial | Promo Brindes', description: 'Fila de orçamentos do time comercial.', noIndex: true },
   contatos: { path: '/admin/contatos', title: 'Contatos do site | Promo Brindes', description: 'Fila de pedidos de contato do site.', noIndex: true },
+  // Z-240: o mesmo par que StudioPage grava; a tela é pessoal e fica fora do buscador.
+  estudio: { path: '/estudio', title: 'Estúdio da marca | Promo Brindes', description: 'Envie o logo da sua empresa, veja a paleta que sai dele e aplique nas campanhas de brindes.', noIndex: true },
   marcarArea: { path: '/admin/marcar-area', title: 'Marcar área do logo | Promo Brindes', description: 'Ferramenta interna de marcação da área de gravação.', noIndex: true },
 };
 
