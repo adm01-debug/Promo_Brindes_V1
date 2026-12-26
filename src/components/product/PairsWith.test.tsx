@@ -1,44 +1,53 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import type { CatalogProduct } from '../../types';
 
-const { fetchProduct } = vi.hoisted(() => ({ fetchProduct: vi.fn() }));
-vi.mock('../../lib/catalog', () => ({ fetchProduct }));
+// So a rede e trocada: a consulta real do catalogo decide por qual coluna buscar.
+const { productRest } = vi.hoisted(() => ({ productRest: vi.fn() }));
+vi.mock('../../lib/catalogTransport', async (original) => ({
+  ...(await original<typeof import('../../lib/catalogTransport')>()),
+  productRest,
+}));
 
 const { PairsWith } = await import('./PairsWith');
-
-function produto(sku: string, name: string): CatalogProduct {
-  return {
-    id: `id-${sku}`, name, sku, slug: `slug-${sku}`, description: '', shortDescription: '',
-    imageUrl: `https://cdn.test/${sku}.png`, images: [], categoryId: null, mainCategoryId: null, brand: null,
-    minQuantity: 50, isNew: false, isFeatured: false, isBestseller: false, isKit: false, allowsPersonalization: false,
-    hasCommercialPackaging: false, engravingType: null, engravingDescription: null, packagingInfo: null, leadTimeDays: 10,
-    colors: [], materials: [], dimensions: {},
-  };
-}
 
 function renderPairs(skus: string[]) {
   return render(<MemoryRouter><PairsWith skus={skus} /></MemoryRouter>);
 }
 
-describe('PairsWith', () => {
-  beforeEach(() => fetchProduct.mockReset());
+/** Catalogo ficticio em que, como no real, o slug nunca e igual ao codigo. */
+const CATALOGO = [
+  { id: 'id-1', sku: '08004', slug: 'caixa-de-som-08004', name: 'Caixa' },
+  { id: 'id-2', sku: '00708P', slug: 'caneta-base-p-celular', name: 'Caneca' },
+];
 
-  it('mostra a curadoria e leva os SKUs vivos para o kit', async () => {
-    fetchProduct.mockImplementation(async (sku: string) => (sku === 'AAA-1' ? produto('AAA-1', 'Caneca') : produto('BBB-2', 'Caixa')));
-    renderPairs(['AAA-1', 'BBB-2']);
-    await waitFor(() => expect(screen.getByRole('heading', { name: /quem recebe costuma ganhar estes juntos/i })).toBeInTheDocument());
-    expect(screen.getByText('Caneca')).toBeInTheDocument();
-    expect(screen.getByText('Caixa')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /montar kit com esses/i })).toHaveAttribute('href', '/montar-kit?itens=AAA-1,BBB-2');
+function responderComoPostgrest(params: URLSearchParams) {
+  let data = CATALOGO;
+  for (const coluna of ['id', 'sku', 'slug'] as const) {
+    const filtro = params.get(coluna);
+    if (!filtro) continue;
+    const aceitos = filtro.startsWith('in.(') ? filtro.slice(4, -1).split(',') : [filtro.slice('eq.'.length)];
+    data = data.filter((row) => aceitos.includes(row[coluna]));
+  }
+  return Promise.resolve({ data, total: data.length });
+}
+
+describe('PairsWith', () => {
+  beforeEach(() => { productRest.mockReset().mockImplementation(responderComoPostgrest); });
+
+  it('acha os produtos pelo codigo, na ordem da curadoria, e leva os slugs para o kit', async () => {
+    renderPairs(['00708P', '08004']);
+    expect(await screen.findByRole('heading', { name: /quem recebe costuma ganhar estes juntos/i })).toBeInTheDocument();
+    expect(screen.getAllByText(/^Cód\./).map((item) => item.textContent)).toEqual(['Cód. 00708P', 'Cód. 08004']);
+    expect(screen.getByRole('link', { name: /montar kit com esses/i }))
+      .toHaveAttribute('href', '/montar-kit?itens=caneta-base-p-celular,caixa-de-som-08004');
   });
 
   it('SKU fora do catálogo some e, sobrando um, o bloco inteiro desaparece', async () => {
-    fetchProduct.mockImplementation(async (sku: string) => (sku === 'AAA-1' ? produto('AAA-1', 'Caneca') : null));
-    renderPairs(['AAA-1', 'MORTO-9']);
-    await waitFor(() => expect(fetchProduct).toHaveBeenCalledTimes(2));
-    await waitFor(() => expect(screen.queryByText('Caneca')).not.toBeInTheDocument());
-    expect(screen.queryByRole('heading', { name: /combina com/i })).not.toBeInTheDocument();
+    renderPairs(['08004', 'MORTO-9']);
+    await waitFor(() => expect(productRest).toHaveBeenCalled());
+    await act(async () => { await Promise.all(productRest.mock.results.map((result) => result.value)); });
+    expect(screen.queryByText('Caixa')).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: /quem recebe/i })).not.toBeInTheDocument();
   });
 });
