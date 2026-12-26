@@ -20,14 +20,14 @@ Do celular de quem grava até o Cloudflare R2 e a ficha do produto, com um coman
 Primeiro confira, sem publicar nada:
 
 ```bash
-node scripts/media/encode-and-upload.mjs 00708P=~/videos/garrafa.mov 02505=~/videos/mochila.mov
+node scripts/media/encode-and-upload.mjs 00708P="$HOME/videos/garrafa.mov" 02505="$HOME/videos/mochila.mov"
 ```
 
 Abra `content/midia/CONTATO.png` (miniatura com o SKU embaixo) e os arquivos em
 `.cache/media/produtos/<SKU>/`. Está certo? Publique:
 
 ```bash
-node --env-file=.env.local scripts/media/encode-and-upload.mjs 00708P=~/videos/garrafa.mov 02505=~/videos/mochila.mov --enviar
+node --env-file=.env.local scripts/media/encode-and-upload.mjs 00708P="$HOME/videos/garrafa.mov" 02505="$HOME/videos/mochila.mov" --enviar
 npm run content:check
 ```
 
