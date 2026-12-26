@@ -547,6 +547,17 @@ describe('Z-093: HTML da campanha compartilhada', () => {
     }
   });
 
+  it('serve /estudio no acesso direto, fora do buscador', async () => {
+    const config = JSON.parse(readFileSync(join(process.cwd(), 'vercel.json'), 'utf8')) as {
+      rewrites?: Array<{ source?: string; destination?: string }>;
+    };
+    expect(config.rewrites).toContainEqual({ source: '/estudio', destination: '/api/site-page?page=estudio' });
+    const result = await call({ page: 'estudio' });
+    expect(result.statusCode).toBe(200);
+    expect(result.body).toContain('<title>Estúdio da marca | Promo Brindes</title>');
+    expect(result.headers.get('X-Robots-Tag')).toContain('noindex');
+  });
+
   it('token adulterado ou ausente cai no 404 com noindex', async () => {
     const { signCampaignToken } = await import('../../shared/campaignToken.js');
     const { campaignShareSecret } = await import('../../api/_lib/campaignShareSecret.js');
