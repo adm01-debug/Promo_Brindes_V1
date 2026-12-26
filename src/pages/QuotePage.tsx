@@ -67,7 +67,7 @@ function validate(contact: QuoteContact) {
   if (!emailIsValid(contact.email)) errors.email = 'Confira o e-mail: é por ele que enviamos o orçamento e o protocolo.';
   if (!phoneIsValid(contact.phone)) errors.phone = 'Inclua o DDD: é por WhatsApp ou telefone que alinhamos os detalhes.';
   if (contact.deadline && contact.deadline < localDateInputValue()) errors.deadline = 'Escolha uma data de hoje em diante, para o prazo caber na sua campanha.';
-  if (!contact.privacyAccepted) errors.privacyAccepted = 'Marque a autorizacao de contato para podermos responder esta solicitacao.';
+  if (!contact.privacyAccepted) errors.privacyAccepted = 'Marque a autorização de contato para podermos responder esta solicitação.';
   return errors;
 }
 

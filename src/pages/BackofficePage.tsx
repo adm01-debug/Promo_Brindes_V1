@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowRight, BellRing, Clock, FileText, Mail, PackageOpen, RefreshCw, Search, ShieldAlert, ShieldCheck, Truck, UserRound } from 'lucide-react';
 import { type FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+import { BackofficeApprovalActivity } from '../components/BackofficeApprovalActivity';
 import { BackofficeSuppressionLookup } from '../components/BackofficeSuppressionLookup';
 import { CustomerRoute } from '../components/CustomerRoute';
 import { Seo } from '../components/Seo';
@@ -938,6 +939,8 @@ function BackofficeContent() {
             onReprocess={() => { void handleReprocess(); }}
             onRetry={() => setReportKey((key) => key + 1)}
           />
+          {/* Z-218: quem atende ve o que a pessoa do link de aprovacao respondeu. */}
+          <BackofficeApprovalActivity initialToken={params.get('aprovacao') || ''} />
           <BackofficeSuppressionLookup onOperatorError={() => setOperatorError(true)} />
         </>
       )}

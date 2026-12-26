@@ -57,3 +57,27 @@ describe('handoffLink', () => {
     expect(descartados).toBe(1);
   });
 });
+
+// Z-218: quem recebe o link ve o briefing e o link de aprovacao.
+describe('mensagem com briefing e aprovacao (Z-218)', () => {
+  const itens = [{ ...garrafa, quantity: 10 }];
+
+  it('poe a linha do briefing logo depois do link e o convite no fim', () => {
+    const message = handoffMessage({
+      url: 'https://site/s?s=abc', siteUrl: 'https://site', items: itens,
+      briefingLine: 'Verba de R$ 26 a R$ 50 por pessoa',
+      approvalUrl: 'https://site/aprovacao/abc?c=xyz',
+    });
+    const linhas = message.split('\n');
+    const posLink = linhas.indexOf('https://site/s?s=abc');
+    expect(posLink).toBeGreaterThan(-1);
+    expect(linhas[posLink + 1]).toBe('Verba de R$ 26 a R$ 50 por pessoa');
+    expect(linhas[linhas.length - 1]).toBe('Aprovar: https://site/aprovacao/abc?c=xyz');
+  });
+
+  it('sem briefing e sem aprovacao a mensagem nao muda', () => {
+    const message = handoffMessage({ url: 'https://site/s?s=abc', siteUrl: 'https://site', items: itens });
+    expect(message).not.toContain('Aprovar:');
+    expect(message.split('\n')[1]).toBe('https://site/s?s=abc');
+  });
+});

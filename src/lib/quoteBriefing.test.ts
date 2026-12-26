@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { EMPTY_QUOTE_BRIEFING, addBusinessDays, getQuoteBriefingValidationError, normalizeQuoteBriefing, quoteBriefingForm, quoteBriefingSummary, quoteBriefingChannelNotice, shortDeadlineNotice } from './quoteBriefing';
+import { EMPTY_QUOTE_BRIEFING, addBusinessDays, briefingFromToken, briefingToToken, getQuoteBriefingValidationError, normalizeQuoteBriefing, quoteBriefingForm, quoteBriefingSummary, quoteBriefingChannelNotice, shortDeadlineNotice } from './quoteBriefing';
 
 describe('contexto opcional do briefing', () => {
   it('preserva apenas escolhas reconhecidas e texto limitado', () => {
@@ -96,5 +96,39 @@ describe('explicacao do canal preferido (CA 081)', () => {
     expect(aviso?.message).toContain('15 dias úteis');
     expect(aviso?.message).toContain('confirma a viabilidade');
     expect(shortDeadlineNotice('2026-12-04', '2026-12-04', 1)?.message).toContain('1 dia útil');
+  });
+});
+
+// Z-218: o briefing do pedido viaja no link assinado da capa de aprovacao.
+describe('briefing no link de aprovacao (Z-218)', () => {
+  const briefing = {
+    actionName: 'Onboarding 2026',
+    budgetRange: '26-50' as const,
+    budgetScope: 'por-pessoa' as const,
+    eventDate: '2026-03-10',
+    deadlineFlexibility: 'data-fixa' as const,
+    responseChannel: 'whatsapp' as const,
+    brandAssetStatus: 'logo-pronto' as const,
+  };
+
+  it('leva e traz o briefing sem perder campo', () => {
+    const token = briefingToToken(briefing);
+    expect(token).toEqual({
+      a: 'Onboarding 2026', br: '26-50', bs: 'por-pessoa', d: '2026-03-10',
+      df: 'data-fixa', rc: 'whatsapp', ba: 'logo-pronto',
+    });
+    expect(briefingFromToken(token)).toEqual(briefing);
+  });
+
+  it('devolve indefinido para briefing vazio', () => {
+    expect(briefingToToken(undefined)).toBeUndefined();
+    expect(briefingToToken(normalizeQuoteBriefing(EMPTY_QUOTE_BRIEFING))).toBeUndefined();
+    expect(briefingFromToken(null)).toBeUndefined();
+    expect(briefingFromToken({})).toBeUndefined();
+  });
+
+  it('descarta codigo fora da lista aceita ao voltar do link', () => {
+    const volta = briefingFromToken({ a: 'Festa', br: 'milhoes', bs: 'por-pessoa', rc: 'telegram', d: '2026-13-45' });
+    expect(volta).toEqual({ actionName: 'Festa', budgetScope: 'por-pessoa' });
   });
 });

@@ -232,7 +232,7 @@ export default function SwipePage() {
   const downloadCard = useCallback(async () => {
     if (savingCard) return;
     setSavingCard(true);
-    setAnnouncement('Preparando o cart?o.');
+    setAnnouncement('Preparando o cartão.');
     try {
       const blob = await buildCampaignCard({
         name: styleName,
@@ -250,9 +250,9 @@ export default function SwipePage() {
       link.remove();
       URL.revokeObjectURL(href);
       trackFunnelEvent('swipe_campaign_link', { mode: 'copy' });
-      setAnnouncement('Cart?o salvo ? pronto para o story.');
+      setAnnouncement('Cartão salvo — pronto para o story.');
     } catch {
-      setAnnouncement('N?o consegui montar o cart?o agora. Use o link.');
+      setAnnouncement('Não consegui montar o cartão agora. Use o link.');
     } finally {
       setSavingCard(false);
     }
@@ -379,7 +379,8 @@ export default function SwipePage() {
     const observer = new ResizeObserver(measure);
     observer.observe(element);
     return () => observer.disconnect();
-  }, [loading]);
+    // `done`: a pilha sai da tela no resultado e volta ao recomecar o baralho.
+  }, [loading, done]);
 
   useEffect(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return;
@@ -580,7 +581,7 @@ export default function SwipePage() {
                   disabled={savingCard}
                 >
                   <Download size={16} aria-hidden="true" />
-                  {savingCard ? 'Gerando o cart?o...' : 'Baixar cart?o'}
+                  {savingCard ? 'Gerando o cartão...' : 'Baixar cartão'}
                 </button>
                 <button
                   type="button"
