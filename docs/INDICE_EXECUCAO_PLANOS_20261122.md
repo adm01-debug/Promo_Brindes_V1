@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-27 17:36 UTC · HEAD em `86ea37576` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-27 17:25 UTC · HEAD em `317551226` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -46,11 +46,11 @@ PR mergeada, deploy confirmado e comportamento verificado.
 |---|---|---|
 | `E-001` | Adicionar Zod como dependência direta e fixar a política de uso | `api/_lib/schemas/lead.ts:1` |
 | `E-002` | Criar o envelope único de erro de API | `api/_lib/apiError.ts:5`<br>`tests/api/contracts/backward-compatibility.contract.test.ts:9`<br>`tests/api/contracts/leadContractHarness.ts:96` |
-| `E-003` | Dar campo e código ao erro de validação do fluxo de lead | `api/_lib/contracts.ts:86` |
+| `E-003` | Dar campo e código ao erro de validação do fluxo de lead | `api/_lib/contracts.ts:89` |
 | `E-004` | Separar 400 (forma) de 422 (regra de campo) | `api/_lib/apiError.ts:7`<br>`api/_lib/apiError.ts:50`<br>`api/_lib/schemas/briefingAsset.ts:21` |
-| `E-005` | Acumular todos os erros de campo em uma resposta | `api/_lib/contracts.ts:421` |
-| `E-006` | Schema Zod do payload de orçamento | `api/_lib/contracts.ts:455`<br>`api/_lib/schemas/lead.ts:8`<br>`api/_lib/schemas/lead.ts:119` |
-| `E-007` | Schema Zod do payload de contato | `api/_lib/contracts.ts:455`<br>`api/_lib/schemas/lead.ts:8`<br>`api/_lib/schemas/lead.ts:140` |
+| `E-005` | Acumular todos os erros de campo em uma resposta | `api/_lib/contracts.ts:427` |
+| `E-006` | Schema Zod do payload de orçamento | `api/_lib/contracts.ts:461`<br>`api/_lib/schemas/lead.ts:8`<br>`api/_lib/schemas/lead.ts:119` |
+| `E-007` | Schema Zod do payload de contato | `api/_lib/contracts.ts:461`<br>`api/_lib/schemas/lead.ts:8`<br>`api/_lib/schemas/lead.ts:140` |
 | `E-008` | Schema Zod das referências de seleção compartilhada | `api/_lib/sharedSelections.ts:106`<br>`tests/api/shared-selections.test.ts:78`<br>`tests/api/shared-selections.test.ts:158` |
 | `E-009` | Schema Zod do pedido de ativo de briefing | `api/_lib/schemas/briefingAsset.ts:6`<br>`api/approval-token.ts:61`<br>`api/briefing-assets.ts:33` |
 | `E-010` | Schema Zod do pedido de proposta do cliente | `api/_lib/schemas/customerProposal.ts:4`<br>`api/customer-proposals.ts:33`<br>`api/customer-proposals.ts:107` |
@@ -95,8 +95,8 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-049` | Helpers HTTP compartilhados para os handlers | `api/_lib/httpRequest.ts:1`<br>`api/briefing-assets.ts:97`<br>`api/notification-events-resend.ts:63` |
 | `E-050` | Rejeitar corpo grande antes de lê-lo | `tests/api/notification-events-resend.test.ts:217`<br>`tests/api/notification-events-whatsapp.test.ts:345` |
 | `E-051` | Orçamento de tempo do cron de notificações estoura o limite da função | `api/notifications.ts:27`<br>`api/notifications.ts:36`<br>`api/notifications.ts:40` |
-| `E-052` | Cron de retenção sem folga | `api/retention.ts:19`<br>`tests/api/maxDuration.test.ts:106` |
-| `E-053` | Gate de `maxDuration` somando o pior caso dos quatro crons | `tests/api/maxDuration.test.ts:102`<br>`tests/api/maxDuration.test.ts:106`<br>`tests/api/maxDuration.test.ts:111` |
+| `E-052` | Cron de retenção sem folga | `api/retention.ts:19`<br>`tests/api/maxDuration.test.ts:107` |
+| `E-053` | Gate de `maxDuration` somando o pior caso dos quatro crons | `tests/api/maxDuration.test.ts:103`<br>`tests/api/maxDuration.test.ts:107`<br>`tests/api/maxDuration.test.ts:112` |
 | `E-054` | Erro 500 de seleção compartilhada sem nenhum registro | `api/shared-selections.ts:150` |
 | `E-055` | Log de webhook não pode carregar mensagem de erro | `api/notification-events-resend.ts:189`<br>`api/notification-events-whatsapp.ts:125`<br>`tests/api/notification-events-resend.test.ts:247` |
 | `E-056` | `Cache-Control: no-store` em toda resposta de API | `api/notification-events-resend.ts:52`<br>`api/notification-events-whatsapp.ts:47`<br>`tests/api/notification-events-whatsapp.test.ts:38` |
@@ -213,7 +213,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-167` | Origem pública fixa em oito arquivos, dois ignorando a variável | `api/_lib/publicProductPage.ts:12`<br>`shared/campaignCard.ts:48`<br>`shared/siteOrigin.ts:2` |
 | `E-168` | Variáveis de ambiente lidas em dez módulos do front | `src/lib/siteSupabase.test.ts:30`<br>`src/lib/siteSupabaseConfig.ts:42` |
 | `E-169` | Chave do catálogo resolvida de três formas diferentes | `api/_lib/catalogValidation.ts:62`<br>`api/_lib/publicProductPage.ts:10`<br>`api/sitemap.ts:154` |
-| `E-170` | Versão do aviso de privacidade literal em seis pontos | `shared/privacyNotice.ts:3`<br>`src/lib/privacyNotice.test.ts:6`<br>`tests/api/privacy-notice-version.test.ts:5` |
+| `E-170` | Versão do aviso de privacidade literal em seis pontos | `shared/privacyNotice.ts:3`<br>`src/lib/privacyNotice.test.ts:6`<br>`tests/api/privacy-notice-version.test.ts:7` |
 | `E-171` | Chaves de armazenamento local espalhadas em onze arquivos | `scripts/check-performance-budget.mjs:764`<br>`src/lib/personalDataReset.ts:39`<br>`src/lib/storageKeys.ts:1` |
 | `E-172` | Erro de uma página derruba o cabeçalho e a navegação | `src/App.tsx:209`<br>`tests/ui/app-route-boundary.test.tsx:5`<br>`tests/ui/app-route-boundary.test.tsx:19` |
 | `E-173` | Gate de qualidade enumera 25 testes à mão e esquece cinco suítes | `scripts/run-node-tests.mjs:2`<br>`tests/run-node-tests.node.mjs:9`<br>`tests/run-node-tests.node.mjs:18` |
@@ -230,8 +230,8 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-184` | Mensagem do servidor com nome técnico de campo chega ao visitante | `src/lib/http.test.ts:58`<br>`src/lib/http.test.ts:154`<br>`src/lib/http.ts:12` |
 | `E-185` | Erro bruto do banco e erro de configuração renderizados como texto da interface | `e2e/smoke.spec.ts:871`<br>`src/lib/catalog.requests.test.ts:100`<br>`src/lib/catalog.test.ts:117` |
 | `E-186` | Aviso de privacidade não nomeia controlador, encarregado nem base legal | `src/pages/PrivacyPage.tsx:52`<br>`tests/ui/aviso-privacidade.test.tsx:17`<br>`tests/ui/aviso-privacidade.test.tsx:21` |
-| `E-187` | Transferência internacional de dados não é informada | `src/pages/PrivacyPage.test.tsx:51`<br>`src/pages/PrivacyPage.test.tsx:67`<br>`src/pages/PrivacyPage.tsx:88` |
-| `E-188` | Recibo de consentimento datado pelo relógio do visitante | `api/_lib/contracts.ts:341`<br>`api/_lib/contracts.ts:477`<br>`api/_lib/schemas/lead.ts:35` |
+| `E-187` | Transferência internacional de dados não é informada | `src/pages/PrivacyPage.test.tsx:37`<br>`src/pages/PrivacyPage.test.tsx:53`<br>`src/pages/PrivacyPage.tsx:87` |
+| `E-188` | Recibo de consentimento datado pelo relógio do visitante | `api/_lib/contracts.ts:347`<br>`api/_lib/contracts.ts:483`<br>`api/_lib/schemas/lead.ts:35` |
 | `E-189` | Aviso de privacidade distante do ponto de coleta no acesso à conta | `src/pages/CustomerLoginPage.tsx:210`<br>`tests/ui/reenvio-acesso.test.tsx:45`<br>`tests/ui/reenvio-acesso.test.tsx:177` |
 | `E-190` | Data em formato técnico no e-mail, agenda no fuso do navegador e arquivo de calendário incompleto | `src/lib/commemorativeDates.test.ts:112`<br>`src/lib/commemorativeDates.test.ts:132`<br>`src/lib/commemorativeDates.ts:319` |
 | `N-001` | [alto · S] · Preservar a origem no link de produto | `e2e/smoke.spec.ts:1422`<br>`src/components/BackLink.tsx:9`<br>`src/components/ProductCard.tsx:28` |
@@ -527,7 +527,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-136` | Esquema final de `content/produtos/<SKU>.json` | `scripts/validate-product-content.mjs:3`<br>`shared/productContentTypes.ts:1` |
 | `Z-137` | Verificador de conteúdo de produto | `content/README.md:27`<br>`scripts/content/import-sheet.mjs:12`<br>`scripts/validate-product-content.mjs:2` |
 | `Z-138` | Leitura da camada no cliente e no servidor | `api/_lib/productContent.ts:1`<br>`api/_lib/publicProductPage.ts:185`<br>`shared/productContentTypes.ts:1` |
-| `Z-139` | Índice gerado no build | `api/_lib/productContent.ts:2`<br>`scripts/stage-content.mjs:2`<br>`tests/api/maxDuration.test.ts:155` |
+| `Z-139` | Índice gerado no build | `api/_lib/productContent.ts:2`<br>`scripts/stage-content.mjs:2`<br>`tests/api/maxDuration.test.ts:156` |
 | `Z-140` | Página de produto mostra só a camada que existe | `src/components/product/ProductLife.tsx:3` |
 | `Z-141` | Produto retirado do catálogo some com a camada | `api/_lib/publicProductPage.ts:185`<br>`content/README.md:49`<br>`scripts/check-content-orphans.mjs:8` |
 | `Z-143` | Pipeline de mídia (local → R2) | `scripts/media/encode-and-upload.mjs:2`<br>`tests/encode-and-upload.node.mjs:1` |
@@ -552,7 +552,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-171` | Modelos de kit por ocasião | `scripts/check-performance-budget.mjs:262`<br>`src/lib/kitBuilder.test.ts:165`<br>`src/lib/kitBuilder.test.ts:166` |
 | `Z-172` | Seletor de caixa | `src/lib/kitBuilder.test.ts:117`<br>`src/lib/kitBuilder.ts:106`<br>`src/pages/KitBuilderPage.tsx:259` |
 | `Z-173` | Caixa isométrica: cabe ou não cabe | `src/lib/kitBuilder.test.ts:117`<br>`src/lib/kitBuilder.ts:144`<br>`src/pages/KitBuilderPage.tsx:259` |
-| `Z-174` | Embalagem e mensagem no kit (CA067) | `api/_lib/commercialTeamAlerts.ts:95`<br>`api/_lib/commercialTeamAlerts.ts:218`<br>`api/_lib/contracts.ts:26` |
+| `Z-174` | Embalagem e mensagem no kit (CA067) | `api/_lib/commercialTeamAlerts.ts:95`<br>`api/_lib/commercialTeamAlerts.ts:218`<br>`api/_lib/contracts.ts:29` |
 | `Z-175` | Abertura da caixa (animação) | `src/components/kit/BoxOpening.tsx:16` |
 | `Z-176` | Link compartilhado do kit mostra a abertura | `api/_lib/schemas/pages.ts:39`<br>`api/_lib/sharedSelections.ts:279`<br>`api/site-page.ts:314` |
 | `Z-177` | Kit por uma frase: função `api/kit-ai.ts` | `api/_lib/kitCatalog.ts:2`<br>`api/_lib/kitPrompt.ts:2`<br>`api/_lib/kitPrompt.ts:6` |
@@ -616,10 +616,10 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-248` | Meus kits | `scripts/check-performance-budget.mjs:171`<br>`site-supabase/supabase/migrations/20261216140000_add_account_kit_rpcs.sql:1`<br>`site-supabase/supabase/migrations/20261216140000_add_account_kit_rpcs.sql:65` |
 | `Z-249` | Minhas revistas | `api/_lib/sharedSelections.ts:291`<br>`api/shared-selections.ts:101`<br>`scripts/check-performance-budget.mjs:37` |
 | `Z-250` | Identidade de quem está logado no feed e no quiz | `src/components/Layout.addNotice.test.tsx:16`<br>`src/components/Layout.mobileNav.test.tsx:13`<br>`src/components/Layout.scrollLock.test.tsx:13` |
-| `Z-251` | CNPJ preenche empresa e setor | `api/_lib/contracts.ts:131`<br>`api/_lib/contracts.ts:567`<br>`api/cnpj.test.ts:21` |
+| `Z-251` | CNPJ preenche empresa e setor | `api/_lib/contracts.ts:134`<br>`api/_lib/contracts.ts:573`<br>`api/cnpj.test.ts:21` |
 | `Z-252` | Calendário da empresa na conta | `src/components/account/CompanyCalendar.tsx:9`<br>`src/lib/momentCalendar.test.ts:15`<br>`src/lib/momentCalendar.ts:2` |
 | `Z-253` | Apagamento e exportação cobrem o estúdio | `site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql:21`<br>`site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql:22`<br>`site-supabase/supabase/migrations/20261212000000_add_brand_studio_tables.sql:422` |
-| `Z-254` | Aviso de privacidade: estúdio e flag de retorno | `site-supabase/supabase/migrations/20261212150000_bump_privacy_notice_brand_studio.sql:1` |
+| `Z-254` | Aviso de privacidade: estúdio e flag de retorno | `site-supabase/supabase/migrations/20261212150000_bump_privacy_notice_brand_studio.sql:1`<br>`site-supabase/supabase/tests/database/privacy_notice_versions.test.sql:6`<br>`site-supabase/supabase/tests/database/privacy_notice_versions.test.sql:10` |
 | `Z-255` | Estados vazios da conta | `src/components/account/MyMagazines.test.tsx:137`<br>`src/components/account/MyMagazines.tsx:297` |
 | `Z-256` | Eventos do estúdio | `src/components/feed/FeedShell.test.tsx:90`<br>`src/components/feed/FeedShell.test.tsx:131`<br>`src/components/feed/renderers/AccountFeedItem.tsx:9` |
 | `Z-257` | e2e do estúdio | `e2e/brand-studio.mobile.spec.ts:11`<br>`e2e/brand-studio.mobile.spec.ts:42`<br>`e2e/brand-studio.mobile.spec.ts:72` |
