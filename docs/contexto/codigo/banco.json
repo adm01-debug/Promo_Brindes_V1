@@ -6,7 +6,7 @@
   "shared/site-database.types.ts",
   "site-supabase/supabase/migrations"
  ],
- "migrations": 120,
+ "migrations": 121,
  "seeds": [],
  "avisos": [
   "6 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -129,6 +129,7 @@
   "set_my_selection_archived",
   "site_notification_queue_health",
   "site_private.anonimizar_lead_captado",
+  "site_private.apagamento_automatico_ligado",
   "site_private.assert_site_operator",
   "site_private.assign_quote_protocol",
   "site_private.audit_actor",

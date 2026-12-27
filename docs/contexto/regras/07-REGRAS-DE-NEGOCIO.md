@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0c8dd455dc` · branch `main` · 2026-12-27 16:46 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `095c53b239` · branch `main` · 2026-12-27 18:38 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -649,8 +649,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 
 | Função | Mensagem | Origem |
 |---|---|---|
-| `get_expired_site_data_candidates` | invalid_retention_batch_size | `site-supabase/supabase/migrations/20260911150000_fix_retention_storage_orchestration.sql` |
-| `finalize_expired_site_data` | invalid_retention_finalize_input | `site-supabase/supabase/migrations/20260911190000_harden_retention_metadata.sql` |
 | `record_site_notification_provider_acceptance` | invalid_notification_acceptance_input | `site-supabase/supabase/migrations/20260914120000_fix_notification_outbox_contract.sql` |
 | `enforce_status_transition` | (dinâmica) format('invalid_status_transition: %s.%s -> %s not allowed for %s', tg_table_name, old.status, new.status, old.id) | `site-supabase/supabase/migrations/20260916100000_add_quote_event_sequence_and_status_state_machine.sql` |
 | `next_retry_at` | invalid_retry_attempts | `site-supabase/supabase/migrations/20260916110000_add_notification_queue_policy_lease_and_backoff.sql` |
@@ -667,7 +665,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `set_my_selection_archived` | selection_version_conflict | `site-supabase/supabase/migrations/20260922130000_add_customer_selections.sql` |
 | `delete_my_selection` | authentication_required | `site-supabase/supabase/migrations/20260922130000_add_customer_selections.sql` |
 | `delete_my_selection` | selection_version_conflict | `site-supabase/supabase/migrations/20260922130000_add_customer_selections.sql` |
-| `purge_archived_customer_selections` | invalid_batch_size | `site-supabase/supabase/migrations/20260922130000_add_customer_selections.sql` |
 | `delete_my_briefing_asset` | authentication_required | `site-supabase/supabase/migrations/20260922150000_add_private_briefing_assets.sql` |
 | `delete_my_briefing_asset` | briefing_asset_not_deletable | `site-supabase/supabase/migrations/20260922150000_add_private_briefing_assets.sql` |
 | `finalize_briefing_asset_retention` | invalid_briefing_asset_retention_input | `site-supabase/supabase/migrations/20260922150000_add_private_briefing_assets.sql` |
@@ -686,13 +683,11 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `confirm_site_briefing_asset_verification` | briefing_asset_verification_conflict | `site-supabase/supabase/migrations/20260922220000_verify_briefing_asset_content.sql` |
 | `confirm_site_briefing_asset_verification` | invalid_briefing_asset_verification | `site-supabase/supabase/migrations/20260922220000_verify_briefing_asset_content.sql` |
 | `require_verified_briefing_asset_attachment` | briefing_asset_not_verified | `site-supabase/supabase/migrations/20260922220000_verify_briefing_asset_content.sql` |
-| `purge_site_admin_audit_logs` | invalid_audit_retention_input | `site-supabase/supabase/migrations/20260923120000_audit_security_reliability_hardening.sql` |
 | `request_my_quote_adjustment` | authentication_required | `site-supabase/supabase/migrations/20260923120000_audit_security_reliability_hardening.sql` |
 | `request_my_quote_adjustment` | quote_not_found | `site-supabase/supabase/migrations/20260923120000_audit_security_reliability_hardening.sql` |
 | `request_my_quote_adjustment` | adjustment_message_required | `site-supabase/supabase/migrations/20260923120000_audit_security_reliability_hardening.sql` |
 | `request_my_quote_adjustment` | invalid_client_request_id | `site-supabase/supabase/migrations/20260923120000_audit_security_reliability_hardening.sql` |
 | `request_my_quote_adjustment` | too_many_pending_adjustments | `site-supabase/supabase/migrations/20260923120000_audit_security_reliability_hardening.sql` |
-| `get_briefing_asset_retention_candidates` | invalid_batch_size | `site-supabase/supabase/migrations/20260923120000_audit_security_reliability_hardening.sql` |
 | `finalize_site_storage_retention` | invalid_site_storage_retention_input | `site-supabase/supabase/migrations/20260923120000_audit_security_reliability_hardening.sql` |
 | `list_my_occasion_favorites` | authentication_required | `site-supabase/supabase/migrations/20260923130000_add_customer_occasion_favorites.sql` |
 | `get_my_briefing_asset_verification` | authentication_required | `site-supabase/supabase/migrations/20260927161243_harden_briefing_assets_and_audits.sql` |
@@ -717,7 +712,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `apply_site_notification_provider_event` | invalid_notification_provider_event_input | `site-supabase/supabase/migrations/20261122050000_add_notification_suppression_and_reprocessing.sql` |
 | `get_site_notification_suppression` | invalid_notification_suppression_input | `site-supabase/supabase/migrations/20261122050000_add_notification_suppression_and_reprocessing.sql` |
 | `reconcile_site_notification_provider_events` | invalid_notification_reconciliation_input | `site-supabase/supabase/migrations/20261122050000_add_notification_suppression_and_reprocessing.sql` |
-| `purge_site_notification_provider_events` | invalid_notification_event_purge_input | `site-supabase/supabase/migrations/20261122050000_add_notification_suppression_and_reprocessing.sql` |
 | `cancel_site_notification_backlog` | invalid_notification_backlog_input | `site-supabase/supabase/migrations/20261122060000_add_notification_backlog_age_cutoff.sql` |
 | `claim_site_notification_deliveries` | invalid_notification_claim_input | `site-supabase/supabase/migrations/20261122060000_add_notification_backlog_age_cutoff.sql` |
 | `update_site_quote_status` | request_id_required | `site-supabase/supabase/migrations/20261122060000_add_notification_backlog_age_cutoff.sql` |
@@ -733,7 +727,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `reply_site_quote_adjustment` | response_too_long | `site-supabase/supabase/migrations/20261122070000_add_customer_message_events.sql` |
 | `reply_site_quote_adjustment` | invalid_adjustment_status | `site-supabase/supabase/migrations/20261122070000_add_customer_message_events.sql` |
 | `reply_site_quote_adjustment` | adjustment_not_found | `site-supabase/supabase/migrations/20261122070000_add_customer_message_events.sql` |
-| `purge_site_pii_read_audit_log` | invalid_pii_read_retention_input | `site-supabase/supabase/migrations/20261122110000_add_pii_read_audit.sql` |
 | `list_site_quote_requests` | invalid_status_filter | `site-supabase/supabase/migrations/20261122110000_add_pii_read_audit.sql` |
 | `claim_site_commercial_team_alerts` | invalid_notification_claim_input | `site-supabase/supabase/migrations/20261128160000_add_commercial_team_adjustment_alert.sql` |
 | `get_my_quote_requests` | authentication_required | `site-supabase/supabase/migrations/20261129100000_log_pii_read_on_customer_history.sql` |
@@ -850,6 +843,13 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `eventos_destino_ativar` | destino_inexistente: % | `site-supabase/supabase/migrations/20261226215000_promo_eventos.sql` |
 | `eventos_rota_testar` | origem_obrigatoria | `site-supabase/supabase/migrations/20261226215000_promo_eventos.sql` |
 | `eventos_rota_testar` | destino_inexistente: % | `site-supabase/supabase/migrations/20261226215000_promo_eventos.sql` |
+| `get_expired_site_data_candidates` | invalid_retention_batch_size | `site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql` |
+| `finalize_expired_site_data` | invalid_retention_finalize_input | `site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql` |
+| `purge_archived_customer_selections` | invalid_batch_size | `site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql` |
+| `purge_site_admin_audit_logs` | invalid_audit_retention_input | `site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql` |
+| `purge_site_pii_read_audit_log` | invalid_pii_read_retention_input | `site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql` |
+| `purge_site_notification_provider_events` | invalid_notification_event_purge_input | `site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql` |
+| `get_briefing_asset_retention_candidates` | invalid_batch_size | `site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql` |
 | `lead_captado_republicar` | limite_invalido | `site-supabase/supabase/migrations/20261227013000_lead_captado_respeita_retirada.sql` |
 
 ## E. Estados, máquinas de estado e transições
@@ -2013,6 +2013,10 @@ _nenhum item encontrado_
 | `or p_limit < 1 or p_window <= interval '0 seconds' then` | `site-supabase/supabase/migrations/20261226214000_add_approval_events.sql` |
 | `else now() + least(power(2, greatest(e.tentativas, 1) - 1)::int, 32) * interval '1 minute' end,` | `site-supabase/supabase/migrations/20261226215000_promo_eventos.sql` |
 | `or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')` | `site-supabase/supabase/migrations/20261226215000_promo_eventos.sql` |
+| `delete from site_private.rate_limit_buckets bucket where bucket.updated_at <= now() - interval '30 days';` | `site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql` |
+| `delete from site_private.shared_selection_rate_limits bucket where bucket.updated_at <= now() - interval '30 days';` | `site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql` |
+| `delete from site_private.shared_selections selection where selection.expires_at <= now() or (selection.revoked_at is not null and selection.revoked_at <= now() …` | `site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql` |
+| `where archived_at < now() - interval '90 days'` | `site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql` |
 | `cursorTimer.current = setTimeout(() => setCursorHidden(true), 3000);` | `src/components/ApprovalPresentation.tsx` |
 | `window.setTimeout(() => setCopied(null), 4000);` | `src/components/approval/ApproveActions.tsx` |
 | `const timer = window.setTimeout(() => setNotice(null), 2600);` | `src/components/feed/FeedShell.tsx` |
@@ -2351,7 +2355,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (6076 testes em 605 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6088 testes em 606 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2487,6 +2491,7 @@ _nenhum item encontrado_
 | `tests/api/contracts/payload-size.contract.test.ts` | 13 | declaredContentLength · lê um inteiro decimal · devolve null para ausente, vazio e formatos não confiáveis · devolve null acima do inteiro seguro em vez de um número impreciso … |
 | `shared/searchIntent.test.ts` | 12 | applySearchIntent · soma termos do léxico que o dicionário não achou · recusa termo fora do léxico e conta a recusa · nunca aceita número nem palavra de preço … |
 | `site-supabase/supabase/tests/database/admin_write_audit.test.sql` | 12 | anon não lê a trilha de auditoria · authenticated não lê a trilha de auditoria · site_api não lê a própria trilha de auditoria (não precisa para operar) · service_role lê a trilha de auditoria … |
+| `site-supabase/supabase/tests/database/apagamento_automatico_pausado.test.sql` | 12 | a limpeza por prazo nasce desligada · nenhum pedido entra na lista de apagar · mesmo com o id na mao, a rotina nao apaga · selecao arquivada fica … |
 | `site-supabase/supabase/tests/database/briefing_assets_sanitized.test.sql` | 12 | confirmação do anexo saneado existe com a assinatura do contrato · API limitada confirma o anexo saneado · service_role confirma o anexo saneado · cliente não confirma o próprio anexo: a limpeza é server-side … |
 | `src/components/BackofficeSuppressionLookup.test.tsx` | 12 | consulta de supressão de e-mail no back-office · mostra o estado vazio antes da primeira consulta · recusa e-mail inválido sem chamar o banco · consulta o e-mail aparado e em minúsculas e mostra o endereço suprimido com motivo, canal e data … |
 | `src/components/feed/FeedShell.test.tsx` | 12 | FeedShell (Z-051) · anuncia o carrossel vertical e a posição do item · avança e volta um item pelas setas e por PageDown/PageUp · devolve a posição salva na sessão ao voltar para o feed … |
@@ -2654,8 +2659,7 @@ _nenhum item encontrado_
 | `src/lib/customerOccasionFavorites.test.ts` | 6 | favoritos de datas na conta · lê apenas IDs editoriais e elimina duplicidades · normaliza a escrita e exige confirmação idempotente do servidor · rejeita payloads e identificadores que não podem representar uma data editorial … |
 | `src/lib/feedRanking.test.ts` | 6 | ranking local da visita (Z-074) · mantem a ordem inicial quando o historico esta vazio · sobe para a frente o item parecido com o que foi visto · nao deixa mais de 40% de itens parecidos na janela da frente … |
 | `src/lib/feedViews.test.ts` | 6 | memoria de visualizacao do feed (Z-075) · conta uma vez por item, mesmo chamando de novo · sobrevive ao remonte da mesma sessao, lendo o sessionStorage · guarda no maximo 200 itens e mantem os mais recentes … |
-| `src/lib/ics.test.ts` | 6 | ics (Z-226) · nenhuma linha passa de 75 octetos e toda linha usa CRLF · declara VTIMEZONE de Sao Paulo e eventos de dia inteiro com DTEND exclusivo · o titulo volta inteiro depois de desdobrar, mesmo com acento na quebra … |
-| … +305 linhas — lista completa em `context.json` | | |
+| … +306 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

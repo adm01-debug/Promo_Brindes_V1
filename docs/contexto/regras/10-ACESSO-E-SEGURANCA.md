@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0c8dd455dc` · branch `main` · 2026-12-27 16:46 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `095c53b239` · branch `main` · 2026-12-27 18:38 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -265,7 +265,7 @@ Middleware matcher (Next.js): nenhum
 | grant | service_role | select, insert, update | `site_private.erased_customer_identities`, `contratos_produzidos` |
 | grant | service_role | select, insert, update, delete | `site_private`, `site_private.quote_adjustment_requests`, `site_private.notification_provider_events`, `site_private.customer_selections`, `site_private.customer_occasion_favorites`, `site_private.subject_right_requests`, `site_private.commercial_operators`, `site_private.customer_brand_kits`, `site_private.customer_kits`, `site_private.customer_magazines`, `site_private.customer_mockups`, `site_private.site_rate_limits`, `site_private.customer_moments` |
 | grant | service_role | usage | `site_private.quote_protocol_seq`, `evento_publicacao_falha_id_seq` |
-| grant | service_role, site_api | execute | `claim_site_notification_deliveries`, `record_cron_heartbeat`, `check_cron_heartbeats`, `check_site_rate_limit`, `record_approval_event`, `approval_events_for_token` |
+| grant | service_role, site_api | execute | `claim_site_notification_deliveries`, `record_cron_heartbeat`, `check_cron_heartbeats`, `check_site_rate_limit`, `record_approval_event`, `approval_events_for_token`, `site_private.apagamento_automatico_ligado` |
 | grant | service_role, site_api | select | `site_private.cron_heartbeats` |
 | grant | service_role, site_api, anon, authenticated | execute | `increment_magazine_open`, `increment_magazine_open`, `increment_magazine_open` |
 | grant | site_api | delete | `site_private.quote_requests`, `site_private.notification_deliveries`, `site_private.rate_limit_buckets`, `site_private.shared_selections`, `site_private.shared_selection_rate_limits` |
@@ -284,7 +284,7 @@ Middleware matcher (Next.js): nenhum
 | revoke | public | all | `site_private.is_valid_proposal_storage_path`, `create_my_briefing_asset`, `v_site_demand_by_sector` |
 | revoke | public, anon | all | `claim_my_quote_requests`, `get_my_quote_requests`, `get_my_quote_request`, `get_my_proposal_document`, `get_my_quote_request`, `get_my_quote_requests`, `get_my_quote_request`, `request_my_quote_adjustment`, `get_my_quote_request`, `get_my_quote_request`, `get_my_quote_request`, `get_my_quote_requests`, `list_my_selections`, `save_my_selection`, `set_my_selection_archived` … +24 |
 | revoke | public, anon | execute | `get_site_notification_delivery_report`, `reprocess_site_notification_deliveries`, `cancel_site_notification_backlog`, `update_site_quote_status` |
-| revoke | public, anon, authenticated | all | `site_private`, `create_site_quote_request`, `create_site_contact_request`, `create_site_contact_request`, `create_site_quote_request`, `create_site_contact_request`, `site_private.quote_adjustment_requests`, `create_site_quote_request`, `site_private.purge_expired_site_data`, `run_site_data_retention`, `create_site_shared_selection`, `get_site_shared_selection`, `revoke_site_shared_selection`, `site_private.enqueue_quote_confirmations`, `claim_site_notification_deliveries` … +142 |
+| revoke | public, anon, authenticated | all | `site_private`, `create_site_quote_request`, `create_site_contact_request`, `create_site_contact_request`, `create_site_quote_request`, `create_site_contact_request`, `site_private.quote_adjustment_requests`, `create_site_quote_request`, `site_private.purge_expired_site_data`, `run_site_data_retention`, `create_site_shared_selection`, `get_site_shared_selection`, `revoke_site_shared_selection`, `site_private.enqueue_quote_confirmations`, `claim_site_notification_deliveries` … +143 |
 | revoke | public, anon, authenticated | execute | `increment_magazine_open` |
 | revoke | public, anon, authenticated, service_role | all | `rls_auto_enable` |
 | revoke | public, anon, authenticated, service_role, site_api | all | `site_private.queue_briefing_asset_deletion`, `site_private.erase_customer_assets_on_profile_change`, `site_private.enforce_valid_kit_reference_set`, `site_private.has_unsafe_display_controls`, `site_private.normalize_selection_references`, `site_private.require_verified_briefing_asset_attachment`, `site_private.audit_actor`, `site_private.erase_customer_occasion_favorites_on_profile_change`, `list_my_occasion_favorites`, `set_my_occasion_favorite`, `site_private.erase_titular_request_metadata`, `site_private.current_titular_verified_email`, `site_private.cancel_titular_withdrawn_notifications`, `site_private.brand_kit_colors_are_valid`, `site_private.magazine_items_are_valid` … +4 |

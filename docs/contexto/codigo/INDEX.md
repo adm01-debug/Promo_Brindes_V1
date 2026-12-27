@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0c8dd455dcfc52216e388d43d63184c0f829a44e` (2026-12-27T16:04:18Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `095c53b2395ec307407c767a53d084eb48ee7c36` (2026-12-27T17:23:51Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (957), Markdown (253), SQL (190), JavaScript (119), JSON (84), CSS (37), YAML (26), Python (8)
+- linguagens: TypeScript (957), Markdown (253), SQL (192), JavaScript (119), JSON (84), CSS (37), YAML (26), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: vercel-functions
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1918 |
+| arquivos_total | 1920 |
 | arquivos_codigo | 1082 |
-| linhas_codigo | 148946 |
+| linhas_codigo | 148954 |
 | rotas | 64 |
 | rotas_http_backend | 27 |
 | vistas_por_id | 0 |
@@ -46,9 +46,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 22 |
 | edge_functions | 0 |
 | tabelas | 42 |
-| migrations | 120 |
+| migrations | 121 |
 | cron_jobs | 0 |
-| testes | 622 |
+| testes | 623 |
 | workflows | 22 |
 | scripts | 64 |
 | docs_md | 253 |
@@ -219,21 +219,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (214)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (215)
 - scripts/check-performance-budget.mjs (76)
-- src/styles.css (65)
+- src/styles.css (62)
 - docs/execucao/PLANO_Z_PROGRESSO.md (58)
-- e2e/smoke.spec.ts (49)
-- src/pages/QuotePage.tsx (49)
+- e2e/smoke.spec.ts (47)
+- src/pages/QuotePage.tsx (46)
 - docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (44)
-- src/components/QuoteDrawer.tsx (42)
 - src/pages/ProductPage.tsx (42)
-- tests/check-performance-budget.node.mjs (42)
-- docs/inventario-afirmacoes/afirmacoes.json (41)
-- package.json (41)
+- tests/check-performance-budget.node.mjs (41)
+- docs/inventario-afirmacoes/afirmacoes.json (40)
+- src/components/QuoteDrawer.tsx (40)
 - src/lib/analytics.ts (40)
-- docs/DATABASE_DICTIONARY.md (38)
-- src/pages/KitBuilderPage.tsx (38)
+- package.json (39)
+- docs/DATABASE_DICTIONARY.md (37)
+- src/pages/KitBuilderPage.tsx (37)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -482,6 +482,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-27 `095c53b` [DDL] feat(banco): a limpeza por prazo nasce pausada e so liga por decisao do dono (#829)
 - 2026-12-27 `0c8dd45` chore(docs): indice de execucao dos planos volta a bater com o codigo (#833)
 - 2026-12-27 `6aa1f59` fix: publica as correções de tela que nunca tinham subido e tira a promessa de desconto por volume (#834)
 - 2026-12-27 `95af2f7` [DDL] fix(banco): aviso de lead acompanha o estado do pedido e a falha se refaz (#826)
@@ -496,7 +497,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-26 `e72bd3c` feat: v2 dos webhooks de entrada e contrato Zod do shared-selections (rebase da #802) (#812)
 - 2026-12-26 `74310cf` infra(ci): crons saem do minuto 0 para a fila do GitHub parar de engolir o disparo (#809)
 - 2026-12-26 `e5f33c3` docs(zd-10): especifica a importacao da revista no briefing (Z-204) (#808)
-- 2026-12-26 `9290b9e` docs(auditoria): rodada de desempenho, GEO/SEO e persuasao (Z-296, Z-297, Z-298) (#806)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

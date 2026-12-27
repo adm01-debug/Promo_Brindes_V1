@@ -5,7 +5,7 @@
   "vitest",
   "playwright"
  ],
- "total": 622,
+ "total": 623,
  "por_tipo": {
   "contrato": 18,
   "e2e": 58,
@@ -5267,6 +5267,7 @@
   "site-supabase/supabase/tests/database/adjustment_commercial_alert.test.sql",
   "site-supabase/supabase/tests/database/adjustment_limits.test.sql",
   "site-supabase/supabase/tests/database/admin_write_audit.test.sql",
+  "site-supabase/supabase/tests/database/apagamento_automatico_pausado.test.sql",
   "site-supabase/supabase/tests/database/approval_events.test.sql",
   "site-supabase/supabase/tests/database/brand_kit_account.test.sql",
   "site-supabase/supabase/tests/database/brand_studio.test.sql",

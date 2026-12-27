@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "0c8dd455dcfc52216e388d43d63184c0f829a44e",
+  "sha": "095c53b2395ec307407c767a53d084eb48ee7c36",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-27 16:46 UTC",
-  "files_total": 1716,
-  "code_files": 1274,
-  "code_lines": 182839,
+  "generated_at": "2026-12-27 18:38 UTC",
+  "files_total": 1718,
+  "code_files": 1276,
+  "code_lines": 183202,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "81505ba2786d956b",
+ "facts_hash": "c2b3687b9c441dcb",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -374,7 +374,7 @@
   "languages": {
    ".ts": 657,
    ".tsx": 300,
-   ".sql": 190,
+   ".sql": 192,
    ".mjs": 118,
    ".py": 8,
    ".js": 1
@@ -3731,13 +3731,13 @@
     ]
    },
    "get_expired_site_data_candidates": {
-    "args": "p_batch_size integer default 100",
+    "args": "p_batch_size integer DEFAULT 100",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "site-supabase/supabase/migrations/20260911150000_fix_retention_storage_orchestration.sql",
+    "src": "site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "declare v_quote_ids uuid[] := '{}'::uuid[]; v_storage_paths text[] := '{}'::text[]; begin if p_batch_size not between 1 and 100 then raise exception using errcode = '22023', message = 'invalid_retention_batch_size'; end if; select coalesce(array_agg(expired.id order by expired.retention_until, expired.id), '{}'::uuid[]) into v_quote_ids from ( select request.id, request.retention_until from site_private.quote_requests request where request.retention_until <= now() order by request.retention_until, request.id limit p_batch_size ) expired; select coalesce(array_agg(pending.storage_path order by pending.storage_path), '{}'::text[]) into v_storage_paths from ( select document.storage_path from s …",
+    "body": "declare v_quote_ids uuid[] := '{}'::uuid[]; v_storage_paths text[] := '{}'::text[]; begin if p_batch_size not between 1 and 100 then raise exception using errcode = '22023', message = 'invalid_retention_batch_size'; end if; if not site_private.apagamento_automatico_ligado() then return jsonb_build_object('quoteIds', '[]'::jsonb, 'storagePaths', '[]'::jsonb); end if; select coalesce(array_agg(expired.id order by expired.retention_until, expired.id), '{}'::uuid[]) into v_quote_ids from ( select request.id, request.retention_until from site_private.quote_requests request where request.retention_until <= now() order by request.retention_until, request.id limit p_batch_size ) expired; select coal …",
     "raises": [
      "invalid_retention_batch_size"
     ],
@@ -3748,10 +3748,10 @@
     ]
    },
    "finalize_expired_site_data": {
-    "args": "p_quote_ids uuid[] default '{}'::uuid[], p_storage_paths text[] default '{}'::text[], p_batch_size integer default 100",
+    "args": "p_quote_ids uuid[] DEFAULT '{}'::uuid[], p_storage_paths text[] DEFAULT '{}'::text[], p_batch_size integer DEFAULT 100",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "site-supabase/supabase/migrations/20260911190000_harden_retention_metadata.sql",
+    "src": "site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql",
     "security_definer": false,
     "search_path": true,
     "body": "declare v_deleted_quote_ids uuid[] := '{}'::uuid[]; v_contact_ids uuid[] := '{}'::uuid[]; v_quotes_deleted integer := 0; v_documents_deleted integer := 0; v_contacts_deleted integer := 0; v_notifications_deleted integer := 0; v_rate_limits_deleted integer := 0; v_shared_selections_deleted integer := 0; v_shared_rate_limits_deleted integer := 0; v_deleted integer := 0; begin if p_batch_size not between 1 and 100 or coalesce(cardinality(p_quote_ids), 0) > p_batch_size or coalesce(cardinality(p_storage_paths), 0) > p_batch_size * 20 or exists (select 1 from unnest(coalesce(p_storage_paths, '{}'::text[])) path where length(path) not between 2 and 500 or path ~ '(^|/)\\.\\.(/|$)') then raise except …",
@@ -4121,13 +4121,13 @@
     ]
    },
    "purge_archived_customer_selections": {
-    "args": "p_batch_size integer default 100",
+    "args": "p_batch_size integer DEFAULT 100",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "site-supabase/supabase/migrations/20260922130000_add_customer_selections.sql",
+    "src": "site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare v_count integer; begin if p_batch_size not between 1 and 500 then raise exception using errcode = '22023', message = 'invalid_batch_size'; end if; with old as ( select id from site_private.customer_selections where archived_at < now() - interval '90 days' order by archived_at, id limit p_batch_size for update skip locked ) delete from site_private.customer_selections selection using old where selection.id = old.id; get diagnostics v_count = row_count; return v_count; end;",
+    "body": "declare v_count integer; begin if p_batch_size not between 1 and 500 then raise exception using errcode = '22023', message = 'invalid_batch_size'; end if; if not site_private.apagamento_automatico_ligado() then return 0; end if; with old as ( select id from site_private.customer_selections where archived_at < now() - interval '90 days' order by archived_at, id limit p_batch_size for update skip locked ) delete from site_private.customer_selections selection using old where selection.id = old.id; get diagnostics v_count = row_count; return v_count; end;",
     "raises": [
      "invalid_batch_size"
     ],
@@ -4255,13 +4255,13 @@
     ]
    },
    "get_briefing_asset_retention_candidates": {
-    "args": "p_batch_size integer default 100",
+    "args": "p_batch_size integer DEFAULT 100",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "site-supabase/supabase/migrations/20260923120000_audit_security_reliability_hardening.sql",
+    "src": "site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare v_items jsonb; begin if p_batch_size not between 1 and 500 then raise exception using errcode = '22023', message = 'invalid_batch_size'; end if; with raw_candidates as ( select queued.bucket, queued.object_path, queued.queued_at from site_private.storage_deletion_queue queued union all select asset.storage_bucket, asset.storage_path, asset.expires_at from site_private.customer_briefing_assets asset where asset.expires_at <= now() ), candidates as ( select candidate.bucket, candidate.object_path, min(candidate.queued_at) as queued_at from raw_candidates candidate group by candidate.bucket, candidate.object_path order by min(candidate.queued_at), candidate.bucket, candidate.object_path …",
+    "body": "declare v_items jsonb; begin if p_batch_size not between 1 and 500 then raise exception using errcode = '22023', message = 'invalid_batch_size'; end if; with raw_candidates as ( select queued.bucket, queued.object_path, queued.queued_at from site_private.storage_deletion_queue queued union all select asset.storage_bucket, asset.storage_path, asset.expires_at from site_private.customer_briefing_assets asset where asset.expires_at <= now() and site_private.apagamento_automatico_ligado() ), candidates as ( select candidate.bucket, candidate.object_path, min(candidate.queued_at) as queued_at from raw_candidates candidate group by candidate.bucket, candidate.object_path order by min(candidate.que …",
     "raises": [
      "invalid_batch_size"
     ],
@@ -4447,13 +4447,13 @@
     "tables": []
    },
    "purge_site_admin_audit_logs": {
-    "args": "p_retention_days integer default 400, p_batch_size integer default 1000",
+    "args": "p_retention_days integer DEFAULT 400, p_batch_size integer DEFAULT 1000",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "site-supabase/supabase/migrations/20260923120000_audit_security_reliability_hardening.sql",
+    "src": "site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare v_writes integer; v_ddl integer; begin if p_retention_days not between 30 and 3650 or p_batch_size not between 1 and 5000 then raise exception using errcode = '22023', message = 'invalid_audit_retention_input'; end if; with candidates as ( select id from site_private.admin_audit_log where occurred_at < now() - make_interval(days => p_retention_days) order by occurred_at, id limit p_batch_size ) delete from site_private.admin_audit_log log using candidates where log.id = candidates.id; get diagnostics v_writes = row_count; with candidates as ( select id from site_private.admin_ddl_log where occurred_at < now() - make_interval(days => p_retention_days) order by occurred_at, id limit p_ …",
+    "body": "declare v_writes integer; v_ddl integer; begin if p_retention_days not between 30 and 3650 or p_batch_size not between 1 and 5000 then raise exception using errcode = '22023', message = 'invalid_audit_retention_input'; end if; if not site_private.apagamento_automatico_ligado() then return jsonb_build_object('writesDeleted', 0, 'ddlDeleted', 0); end if; with candidates as ( select id from site_private.admin_audit_log where occurred_at < now() - make_interval(days => p_retention_days) order by occurred_at, id limit p_batch_size ) delete from site_private.admin_audit_log log using candidates where log.id = candidates.id; get diagnostics v_writes = row_count; with candidates as ( select id from …",
     "raises": [
      "invalid_audit_retention_input"
     ],
@@ -5101,13 +5101,13 @@
     ]
    },
    "purge_site_notification_provider_events": {
-    "args": "p_retention_days integer default 180, p_batch_size integer default 1000",
+    "args": "p_retention_days integer DEFAULT 180, p_batch_size integer DEFAULT 1000",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "site-supabase/supabase/migrations/20261122050000_add_notification_suppression_and_reprocessing.sql",
+    "src": "site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare v_deleted integer; begin if p_retention_days is null or p_retention_days not between 7 and 3650 or p_batch_size is null or p_batch_size not between 1 and 5000 then raise exception using errcode = '22023', message = 'invalid_notification_event_purge_input'; end if; with candidates as ( select event.id from site_private.notification_provider_events event where event.delivery_id is null and event.received_at < now() - make_interval(days => p_retention_days) order by event.received_at, event.id limit p_batch_size ) delete from site_private.notification_provider_events event using candidates where event.id = candidates.id; get diagnostics v_deleted = row_count; return jsonb_build_object(' …",
+    "body": "declare v_deleted integer; begin if p_retention_days is null or p_retention_days not between 7 and 3650 or p_batch_size is null or p_batch_size not between 1 and 5000 then raise exception using errcode = '22023', message = 'invalid_notification_event_purge_input'; end if; if not site_private.apagamento_automatico_ligado() then return jsonb_build_object('orphanEventsDeleted', 0); end if; with candidates as ( select event.id from site_private.notification_provider_events event where event.delivery_id is null and event.received_at < now() - make_interval(days => p_retention_days) order by event.received_at, event.id limit p_batch_size ) delete from site_private.notification_provider_events even …",
     "raises": [
      "invalid_notification_event_purge_input"
     ],
@@ -5202,13 +5202,13 @@
     ]
    },
    "purge_site_pii_read_audit_log": {
-    "args": "p_retention_days integer default 400, p_batch_size integer default 1000",
+    "args": "p_retention_days integer DEFAULT 400, p_batch_size integer DEFAULT 1000",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "site-supabase/supabase/migrations/20261122110000_add_pii_read_audit.sql",
+    "src": "site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare v_reads integer; begin if p_retention_days not between 30 and 3650 or p_batch_size not between 1 and 5000 then raise exception using errcode = '22023', message = 'invalid_pii_read_retention_input'; end if; with candidates as ( select id from site_private.pii_read_audit_log where occurred_at < now() - make_interval(days => p_retention_days) order by occurred_at, id limit p_batch_size ) delete from site_private.pii_read_audit_log log using candidates where log.id = candidates.id; get diagnostics v_reads = row_count; return jsonb_build_object('readsDeleted', v_reads); end;",
+    "body": "declare v_reads integer; begin if p_retention_days not between 30 and 3650 or p_batch_size not between 1 and 5000 then raise exception using errcode = '22023', message = 'invalid_pii_read_retention_input'; end if; if not site_private.apagamento_automatico_ligado() then return jsonb_build_object('readsDeleted', 0); end if; with candidates as ( select id from site_private.pii_read_audit_log where occurred_at < now() - make_interval(days => p_retention_days) order by occurred_at, id limit p_batch_size ) delete from site_private.pii_read_audit_log log using candidates where log.id = candidates.id; get diagnostics v_reads = row_count; return jsonb_build_object('readsDeleted', v_reads); end;",
     "raises": [
      "invalid_pii_read_retention_input"
     ],
@@ -6238,6 +6238,17 @@
     "raises": [],
     "tables": []
    },
+   "apagamento_automatico_ligado": {
+    "args": "",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "select coalesce(current_setting('site.apagamento_automatico', true), 'off') = 'on'",
+    "raises": [],
+    "tables": []
+   },
    "lead_captado_pode_sair": {
     "args": "p_lead uuid",
     "returns": "boolean",
@@ -6976,6 +6987,7 @@
    "site-supabase/supabase/migrations/20261226214000_add_approval_events.sql",
    "site-supabase/supabase/migrations/20261226215000_promo_eventos.sql",
    "site-supabase/supabase/migrations/20261226215500_publicar_lead_captado.sql",
+   "site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql",
    "site-supabase/supabase/migrations/20261227013000_lead_captado_respeita_retirada.sql"
   ],
   "rls": {
@@ -11481,6 +11493,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "site_private.apagamento_automatico_ligado",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "site_private.apagamento_automatico_ligado",
+    "objkind": "function",
+    "roles": "service_role, site_api",
+    "src": "site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "site_private.lead_captado_pode_sair",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -11569,16 +11597,6 @@
   ],
   "raises": [
    {
-    "function": "get_expired_site_data_candidates",
-    "msg": "invalid_retention_batch_size",
-    "src": "site-supabase/supabase/migrations/20260911150000_fix_retention_storage_orchestration.sql"
-   },
-   {
-    "function": "finalize_expired_site_data",
-    "msg": "invalid_retention_finalize_input",
-    "src": "site-supabase/supabase/migrations/20260911190000_harden_retention_metadata.sql"
-   },
-   {
     "function": "record_site_notification_provider_acceptance",
     "msg": "invalid_notification_acceptance_input",
     "src": "site-supabase/supabase/migrations/20260914120000_fix_notification_outbox_contract.sql"
@@ -11656,11 +11674,6 @@
    {
     "function": "delete_my_selection",
     "msg": "selection_version_conflict",
-    "src": "site-supabase/supabase/migrations/20260922130000_add_customer_selections.sql"
-   },
-   {
-    "function": "purge_archived_customer_selections",
-    "msg": "invalid_batch_size",
     "src": "site-supabase/supabase/migrations/20260922130000_add_customer_selections.sql"
    },
    {
@@ -11754,11 +11767,6 @@
     "src": "site-supabase/supabase/migrations/20260922220000_verify_briefing_asset_content.sql"
    },
    {
-    "function": "purge_site_admin_audit_logs",
-    "msg": "invalid_audit_retention_input",
-    "src": "site-supabase/supabase/migrations/20260923120000_audit_security_reliability_hardening.sql"
-   },
-   {
     "function": "request_my_quote_adjustment",
     "msg": "authentication_required",
     "src": "site-supabase/supabase/migrations/20260923120000_audit_security_reliability_hardening.sql"
@@ -11781,11 +11789,6 @@
    {
     "function": "request_my_quote_adjustment",
     "msg": "too_many_pending_adjustments",
-    "src": "site-supabase/supabase/migrations/20260923120000_audit_security_reliability_hardening.sql"
-   },
-   {
-    "function": "get_briefing_asset_retention_candidates",
-    "msg": "invalid_batch_size",
     "src": "site-supabase/supabase/migrations/20260923120000_audit_security_reliability_hardening.sql"
    },
    {
@@ -11909,11 +11912,6 @@
     "src": "site-supabase/supabase/migrations/20261122050000_add_notification_suppression_and_reprocessing.sql"
    },
    {
-    "function": "purge_site_notification_provider_events",
-    "msg": "invalid_notification_event_purge_input",
-    "src": "site-supabase/supabase/migrations/20261122050000_add_notification_suppression_and_reprocessing.sql"
-   },
-   {
     "function": "cancel_site_notification_backlog",
     "msg": "invalid_notification_backlog_input",
     "src": "site-supabase/supabase/migrations/20261122060000_add_notification_backlog_age_cutoff.sql"
@@ -11987,11 +11985,6 @@
     "function": "reply_site_quote_adjustment",
     "msg": "adjustment_not_found",
     "src": "site-supabase/supabase/migrations/20261122070000_add_customer_message_events.sql"
-   },
-   {
-    "function": "purge_site_pii_read_audit_log",
-    "msg": "invalid_pii_read_retention_input",
-    "src": "site-supabase/supabase/migrations/20261122110000_add_pii_read_audit.sql"
    },
    {
     "function": "list_site_quote_requests",
@@ -12572,6 +12565,41 @@
     "function": "eventos_rota_testar",
     "msg": "destino_inexistente: %",
     "src": "site-supabase/supabase/migrations/20261226215000_promo_eventos.sql"
+   },
+   {
+    "function": "get_expired_site_data_candidates",
+    "msg": "invalid_retention_batch_size",
+    "src": "site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql"
+   },
+   {
+    "function": "finalize_expired_site_data",
+    "msg": "invalid_retention_finalize_input",
+    "src": "site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql"
+   },
+   {
+    "function": "purge_archived_customer_selections",
+    "msg": "invalid_batch_size",
+    "src": "site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql"
+   },
+   {
+    "function": "purge_site_admin_audit_logs",
+    "msg": "invalid_audit_retention_input",
+    "src": "site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql"
+   },
+   {
+    "function": "purge_site_pii_read_audit_log",
+    "msg": "invalid_pii_read_retention_input",
+    "src": "site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql"
+   },
+   {
+    "function": "purge_site_notification_provider_events",
+    "msg": "invalid_notification_event_purge_input",
+    "src": "site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql"
+   },
+   {
+    "function": "get_briefing_asset_retention_candidates",
+    "msg": "invalid_batch_size",
+    "src": "site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql"
    },
    {
     "function": "lead_captado_republicar",
@@ -15145,7 +15173,7 @@
   {
    "module": "scripts",
    "files": 70,
-   "lines": 28174,
+   "lines": 28181,
    "tables": [
     "a",
     "contacts",
@@ -15331,7 +15359,7 @@
   {
    "module": "shared",
    "files": 43,
-   "lines": 5684,
+   "lines": 5685,
    "tables": [],
    "exports": [
     "approvalToken.ts: APPROVAL_TOKEN_NAME_LIMIT, APPROVAL_TOKEN_IDEA_LIMIT, APPROVAL_TOKEN_AUTHOR_LIMIT, APPROVAL_TOKEN_TTL_SECONDS, ApprovalTokenPayload, approvalAuthorName",
@@ -15429,8 +15457,8 @@
   },
   {
    "module": "site-supabase",
-   "files": 182,
-   "lines": 33116,
+   "files": 184,
+   "lines": 33471,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -27141,6 +27169,22 @@
     "line": "or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')"
    },
    {
+    "file": "site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql",
+    "line": "delete from site_private.rate_limit_buckets bucket where bucket.updated_at <= now() - interval '30 days';"
+   },
+   {
+    "file": "site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql",
+    "line": "delete from site_private.shared_selection_rate_limits bucket where bucket.updated_at <= now() - interval '30 days';"
+   },
+   {
+    "file": "site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql",
+    "line": "delete from site_private.shared_selections selection where selection.expires_at <= now() or (selection.revoked_at is not null and selection.revoked_at <= now() …"
+   },
+   {
+    "file": "site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql",
+    "line": "where archived_at < now() - interval '90 days'"
+   },
+   {
     "file": "src/components/ApprovalPresentation.tsx",
     "line": "cursorTimer.current = setTimeout(() => setCursorHidden(true), 3000);"
    },
@@ -29503,6 +29547,54 @@
    {
     "file": "site-supabase/supabase/tests/database/admin_write_audit.test.sql",
     "name": "DDL comum continua funcionando com o event trigger instalado (Etapa 36)"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/apagamento_automatico_pausado.test.sql",
+    "name": "a limpeza por prazo nasce desligada"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/apagamento_automatico_pausado.test.sql",
+    "name": "nenhum pedido entra na lista de apagar"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/apagamento_automatico_pausado.test.sql",
+    "name": "mesmo com o id na mao, a rotina nao apaga"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/apagamento_automatico_pausado.test.sql",
+    "name": "selecao arquivada fica"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/apagamento_automatico_pausado.test.sql",
+    "name": "trilha administrativa fica"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/apagamento_automatico_pausado.test.sql",
+    "name": "trilha de leitura fica"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/apagamento_automatico_pausado.test.sql",
+    "name": "evento de provedor fica"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/apagamento_automatico_pausado.test.sql",
+    "name": "o pedido vencido continua guardado"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/apagamento_automatico_pausado.test.sql",
+    "name": "o contato vencido continua guardado"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/apagamento_automatico_pausado.test.sql",
+    "name": "link vencido e contador antigo continuam guardados"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/apagamento_automatico_pausado.test.sql",
+    "name": "link vencido continua sem abrir, mesmo guardado"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/apagamento_automatico_pausado.test.sql",
+    "name": "o arquivo que a propria pessoa mandou apagar continua saindo"
    },
    {
     "file": "site-supabase/supabase/tests/database/approval_events.test.sql",
@@ -52202,13 +52294,13 @@
     ]
    },
    "get_expired_site_data_candidates": {
-    "args": "p_batch_size integer default 100",
+    "args": "p_batch_size integer DEFAULT 100",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "site-supabase/supabase/migrations/20260911150000_fix_retention_storage_orchestration.sql",
+    "src": "site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "declare v_quote_ids uuid[] := '{}'::uuid[]; v_storage_paths text[] := '{}'::text[]; begin if p_batch_size not between 1 and 100 then raise exception using errcode = '22023', message = 'invalid_retention_batch_size'; end if; select coalesce(array_agg(expired.id order by expired.retention_until, expired.id), '{}'::uuid[]) into v_quote_ids from ( select request.id, request.retention_until from site_private.quote_requests request where request.retention_until <= now() order by request.retention_until, request.id limit p_batch_size ) expired; select coalesce(array_agg(pending.storage_path order by pending.storage_path), '{}'::text[]) into v_storage_paths from ( select document.storage_path from s …",
+    "body": "declare v_quote_ids uuid[] := '{}'::uuid[]; v_storage_paths text[] := '{}'::text[]; begin if p_batch_size not between 1 and 100 then raise exception using errcode = '22023', message = 'invalid_retention_batch_size'; end if; if not site_private.apagamento_automatico_ligado() then return jsonb_build_object('quoteIds', '[]'::jsonb, 'storagePaths', '[]'::jsonb); end if; select coalesce(array_agg(expired.id order by expired.retention_until, expired.id), '{}'::uuid[]) into v_quote_ids from ( select request.id, request.retention_until from site_private.quote_requests request where request.retention_until <= now() order by request.retention_until, request.id limit p_batch_size ) expired; select coal …",
     "raises": [
      "invalid_retention_batch_size"
     ],
@@ -52219,10 +52311,10 @@
     ]
    },
    "finalize_expired_site_data": {
-    "args": "p_quote_ids uuid[] default '{}'::uuid[], p_storage_paths text[] default '{}'::text[], p_batch_size integer default 100",
+    "args": "p_quote_ids uuid[] DEFAULT '{}'::uuid[], p_storage_paths text[] DEFAULT '{}'::text[], p_batch_size integer DEFAULT 100",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "site-supabase/supabase/migrations/20260911190000_harden_retention_metadata.sql",
+    "src": "site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql",
     "security_definer": false,
     "search_path": true,
     "body": "declare v_deleted_quote_ids uuid[] := '{}'::uuid[]; v_contact_ids uuid[] := '{}'::uuid[]; v_quotes_deleted integer := 0; v_documents_deleted integer := 0; v_contacts_deleted integer := 0; v_notifications_deleted integer := 0; v_rate_limits_deleted integer := 0; v_shared_selections_deleted integer := 0; v_shared_rate_limits_deleted integer := 0; v_deleted integer := 0; begin if p_batch_size not between 1 and 100 or coalesce(cardinality(p_quote_ids), 0) > p_batch_size or coalesce(cardinality(p_storage_paths), 0) > p_batch_size * 20 or exists (select 1 from unnest(coalesce(p_storage_paths, '{}'::text[])) path where length(path) not between 2 and 500 or path ~ '(^|/)\\.\\.(/|$)') then raise except …",
@@ -52592,13 +52684,13 @@
     ]
    },
    "purge_archived_customer_selections": {
-    "args": "p_batch_size integer default 100",
+    "args": "p_batch_size integer DEFAULT 100",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "site-supabase/supabase/migrations/20260922130000_add_customer_selections.sql",
+    "src": "site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare v_count integer; begin if p_batch_size not between 1 and 500 then raise exception using errcode = '22023', message = 'invalid_batch_size'; end if; with old as ( select id from site_private.customer_selections where archived_at < now() - interval '90 days' order by archived_at, id limit p_batch_size for update skip locked ) delete from site_private.customer_selections selection using old where selection.id = old.id; get diagnostics v_count = row_count; return v_count; end;",
+    "body": "declare v_count integer; begin if p_batch_size not between 1 and 500 then raise exception using errcode = '22023', message = 'invalid_batch_size'; end if; if not site_private.apagamento_automatico_ligado() then return 0; end if; with old as ( select id from site_private.customer_selections where archived_at < now() - interval '90 days' order by archived_at, id limit p_batch_size for update skip locked ) delete from site_private.customer_selections selection using old where selection.id = old.id; get diagnostics v_count = row_count; return v_count; end;",
     "raises": [
      "invalid_batch_size"
     ],
@@ -52726,13 +52818,13 @@
     ]
    },
    "get_briefing_asset_retention_candidates": {
-    "args": "p_batch_size integer default 100",
+    "args": "p_batch_size integer DEFAULT 100",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "site-supabase/supabase/migrations/20260923120000_audit_security_reliability_hardening.sql",
+    "src": "site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare v_items jsonb; begin if p_batch_size not between 1 and 500 then raise exception using errcode = '22023', message = 'invalid_batch_size'; end if; with raw_candidates as ( select queued.bucket, queued.object_path, queued.queued_at from site_private.storage_deletion_queue queued union all select asset.storage_bucket, asset.storage_path, asset.expires_at from site_private.customer_briefing_assets asset where asset.expires_at <= now() ), candidates as ( select candidate.bucket, candidate.object_path, min(candidate.queued_at) as queued_at from raw_candidates candidate group by candidate.bucket, candidate.object_path order by min(candidate.queued_at), candidate.bucket, candidate.object_path …",
+    "body": "declare v_items jsonb; begin if p_batch_size not between 1 and 500 then raise exception using errcode = '22023', message = 'invalid_batch_size'; end if; with raw_candidates as ( select queued.bucket, queued.object_path, queued.queued_at from site_private.storage_deletion_queue queued union all select asset.storage_bucket, asset.storage_path, asset.expires_at from site_private.customer_briefing_assets asset where asset.expires_at <= now() and site_private.apagamento_automatico_ligado() ), candidates as ( select candidate.bucket, candidate.object_path, min(candidate.queued_at) as queued_at from raw_candidates candidate group by candidate.bucket, candidate.object_path order by min(candidate.que …",
     "raises": [
      "invalid_batch_size"
     ],
@@ -52918,13 +53010,13 @@
     "tables": []
    },
    "purge_site_admin_audit_logs": {
-    "args": "p_retention_days integer default 400, p_batch_size integer default 1000",
+    "args": "p_retention_days integer DEFAULT 400, p_batch_size integer DEFAULT 1000",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "site-supabase/supabase/migrations/20260923120000_audit_security_reliability_hardening.sql",
+    "src": "site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare v_writes integer; v_ddl integer; begin if p_retention_days not between 30 and 3650 or p_batch_size not between 1 and 5000 then raise exception using errcode = '22023', message = 'invalid_audit_retention_input'; end if; with candidates as ( select id from site_private.admin_audit_log where occurred_at < now() - make_interval(days => p_retention_days) order by occurred_at, id limit p_batch_size ) delete from site_private.admin_audit_log log using candidates where log.id = candidates.id; get diagnostics v_writes = row_count; with candidates as ( select id from site_private.admin_ddl_log where occurred_at < now() - make_interval(days => p_retention_days) order by occurred_at, id limit p_ …",
+    "body": "declare v_writes integer; v_ddl integer; begin if p_retention_days not between 30 and 3650 or p_batch_size not between 1 and 5000 then raise exception using errcode = '22023', message = 'invalid_audit_retention_input'; end if; if not site_private.apagamento_automatico_ligado() then return jsonb_build_object('writesDeleted', 0, 'ddlDeleted', 0); end if; with candidates as ( select id from site_private.admin_audit_log where occurred_at < now() - make_interval(days => p_retention_days) order by occurred_at, id limit p_batch_size ) delete from site_private.admin_audit_log log using candidates where log.id = candidates.id; get diagnostics v_writes = row_count; with candidates as ( select id from …",
     "raises": [
      "invalid_audit_retention_input"
     ],
@@ -53572,13 +53664,13 @@
     ]
    },
    "purge_site_notification_provider_events": {
-    "args": "p_retention_days integer default 180, p_batch_size integer default 1000",
+    "args": "p_retention_days integer DEFAULT 180, p_batch_size integer DEFAULT 1000",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "site-supabase/supabase/migrations/20261122050000_add_notification_suppression_and_reprocessing.sql",
+    "src": "site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare v_deleted integer; begin if p_retention_days is null or p_retention_days not between 7 and 3650 or p_batch_size is null or p_batch_size not between 1 and 5000 then raise exception using errcode = '22023', message = 'invalid_notification_event_purge_input'; end if; with candidates as ( select event.id from site_private.notification_provider_events event where event.delivery_id is null and event.received_at < now() - make_interval(days => p_retention_days) order by event.received_at, event.id limit p_batch_size ) delete from site_private.notification_provider_events event using candidates where event.id = candidates.id; get diagnostics v_deleted = row_count; return jsonb_build_object(' …",
+    "body": "declare v_deleted integer; begin if p_retention_days is null or p_retention_days not between 7 and 3650 or p_batch_size is null or p_batch_size not between 1 and 5000 then raise exception using errcode = '22023', message = 'invalid_notification_event_purge_input'; end if; if not site_private.apagamento_automatico_ligado() then return jsonb_build_object('orphanEventsDeleted', 0); end if; with candidates as ( select event.id from site_private.notification_provider_events event where event.delivery_id is null and event.received_at < now() - make_interval(days => p_retention_days) order by event.received_at, event.id limit p_batch_size ) delete from site_private.notification_provider_events even …",
     "raises": [
      "invalid_notification_event_purge_input"
     ],
@@ -53673,13 +53765,13 @@
     ]
    },
    "purge_site_pii_read_audit_log": {
-    "args": "p_retention_days integer default 400, p_batch_size integer default 1000",
+    "args": "p_retention_days integer DEFAULT 400, p_batch_size integer DEFAULT 1000",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "site-supabase/supabase/migrations/20261122110000_add_pii_read_audit.sql",
+    "src": "site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare v_reads integer; begin if p_retention_days not between 30 and 3650 or p_batch_size not between 1 and 5000 then raise exception using errcode = '22023', message = 'invalid_pii_read_retention_input'; end if; with candidates as ( select id from site_private.pii_read_audit_log where occurred_at < now() - make_interval(days => p_retention_days) order by occurred_at, id limit p_batch_size ) delete from site_private.pii_read_audit_log log using candidates where log.id = candidates.id; get diagnostics v_reads = row_count; return jsonb_build_object('readsDeleted', v_reads); end;",
+    "body": "declare v_reads integer; begin if p_retention_days not between 30 and 3650 or p_batch_size not between 1 and 5000 then raise exception using errcode = '22023', message = 'invalid_pii_read_retention_input'; end if; if not site_private.apagamento_automatico_ligado() then return jsonb_build_object('readsDeleted', 0); end if; with candidates as ( select id from site_private.pii_read_audit_log where occurred_at < now() - make_interval(days => p_retention_days) order by occurred_at, id limit p_batch_size ) delete from site_private.pii_read_audit_log log using candidates where log.id = candidates.id; get diagnostics v_reads = row_count; return jsonb_build_object('readsDeleted', v_reads); end;",
     "raises": [
      "invalid_pii_read_retention_input"
     ],
@@ -54709,6 +54801,17 @@
     "raises": [],
     "tables": []
    },
+   "apagamento_automatico_ligado": {
+    "args": "",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "select coalesce(current_setting('site.apagamento_automatico', true), 'off') = 'on'",
+    "raises": [],
+    "tables": []
+   },
    "lead_captado_pode_sair": {
     "args": "p_lead uuid",
     "returns": "boolean",
@@ -54796,16 +54899,6 @@
   "db_enums": {},
   "db_raises": [
    {
-    "function": "get_expired_site_data_candidates",
-    "msg": "invalid_retention_batch_size",
-    "src": "site-supabase/supabase/migrations/20260911150000_fix_retention_storage_orchestration.sql"
-   },
-   {
-    "function": "finalize_expired_site_data",
-    "msg": "invalid_retention_finalize_input",
-    "src": "site-supabase/supabase/migrations/20260911190000_harden_retention_metadata.sql"
-   },
-   {
     "function": "record_site_notification_provider_acceptance",
     "msg": "invalid_notification_acceptance_input",
     "src": "site-supabase/supabase/migrations/20260914120000_fix_notification_outbox_contract.sql"
@@ -54883,11 +54976,6 @@
    {
     "function": "delete_my_selection",
     "msg": "selection_version_conflict",
-    "src": "site-supabase/supabase/migrations/20260922130000_add_customer_selections.sql"
-   },
-   {
-    "function": "purge_archived_customer_selections",
-    "msg": "invalid_batch_size",
     "src": "site-supabase/supabase/migrations/20260922130000_add_customer_selections.sql"
    },
    {
@@ -54981,11 +55069,6 @@
     "src": "site-supabase/supabase/migrations/20260922220000_verify_briefing_asset_content.sql"
    },
    {
-    "function": "purge_site_admin_audit_logs",
-    "msg": "invalid_audit_retention_input",
-    "src": "site-supabase/supabase/migrations/20260923120000_audit_security_reliability_hardening.sql"
-   },
-   {
     "function": "request_my_quote_adjustment",
     "msg": "authentication_required",
     "src": "site-supabase/supabase/migrations/20260923120000_audit_security_reliability_hardening.sql"
@@ -55008,11 +55091,6 @@
    {
     "function": "request_my_quote_adjustment",
     "msg": "too_many_pending_adjustments",
-    "src": "site-supabase/supabase/migrations/20260923120000_audit_security_reliability_hardening.sql"
-   },
-   {
-    "function": "get_briefing_asset_retention_candidates",
-    "msg": "invalid_batch_size",
     "src": "site-supabase/supabase/migrations/20260923120000_audit_security_reliability_hardening.sql"
    },
    {
@@ -55136,11 +55214,6 @@
     "src": "site-supabase/supabase/migrations/20261122050000_add_notification_suppression_and_reprocessing.sql"
    },
    {
-    "function": "purge_site_notification_provider_events",
-    "msg": "invalid_notification_event_purge_input",
-    "src": "site-supabase/supabase/migrations/20261122050000_add_notification_suppression_and_reprocessing.sql"
-   },
-   {
     "function": "cancel_site_notification_backlog",
     "msg": "invalid_notification_backlog_input",
     "src": "site-supabase/supabase/migrations/20261122060000_add_notification_backlog_age_cutoff.sql"
@@ -55214,11 +55287,6 @@
     "function": "reply_site_quote_adjustment",
     "msg": "adjustment_not_found",
     "src": "site-supabase/supabase/migrations/20261122070000_add_customer_message_events.sql"
-   },
-   {
-    "function": "purge_site_pii_read_audit_log",
-    "msg": "invalid_pii_read_retention_input",
-    "src": "site-supabase/supabase/migrations/20261122110000_add_pii_read_audit.sql"
    },
    {
     "function": "list_site_quote_requests",
@@ -55799,6 +55867,41 @@
     "function": "eventos_rota_testar",
     "msg": "destino_inexistente: %",
     "src": "site-supabase/supabase/migrations/20261226215000_promo_eventos.sql"
+   },
+   {
+    "function": "get_expired_site_data_candidates",
+    "msg": "invalid_retention_batch_size",
+    "src": "site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql"
+   },
+   {
+    "function": "finalize_expired_site_data",
+    "msg": "invalid_retention_finalize_input",
+    "src": "site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql"
+   },
+   {
+    "function": "purge_archived_customer_selections",
+    "msg": "invalid_batch_size",
+    "src": "site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql"
+   },
+   {
+    "function": "purge_site_admin_audit_logs",
+    "msg": "invalid_audit_retention_input",
+    "src": "site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql"
+   },
+   {
+    "function": "purge_site_pii_read_audit_log",
+    "msg": "invalid_pii_read_retention_input",
+    "src": "site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql"
+   },
+   {
+    "function": "purge_site_notification_provider_events",
+    "msg": "invalid_notification_event_purge_input",
+    "src": "site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql"
+   },
+   {
+    "function": "get_briefing_asset_retention_candidates",
+    "msg": "invalid_batch_size",
+    "src": "site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql"
    },
    {
     "function": "lead_captado_republicar",
@@ -61661,6 +61764,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "site_private.apagamento_automatico_ligado",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "site_private.apagamento_automatico_ligado",
+    "objkind": "function",
+    "roles": "service_role, site_api",
+    "src": "site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "site_private.lead_captado_pode_sair",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -65719,7 +65838,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "path": "scripts/check-performance-budget.mjs",
-   "lines": 964,
+   "lines": 971,
    "env": [
     "PERFORMANCE_BUDGET_PROFILE"
    ],
@@ -69148,7 +69267,7 @@
   },
   "shared/site-database.types.ts": {
    "path": "shared/site-database.types.ts",
-   "lines": 2495,
+   "lines": 2496,
    "exports": [
     "type Json",
     "type Database",
@@ -70029,6 +70148,17 @@
    "lines": 164,
    "uses_service_role": true
   },
+  "site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql": {
+   "path": "site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql",
+   "lines": 294,
+   "temporal": [
+    "delete from site_private.rate_limit_buckets bucket where bucket.updated_at <= now() - interval '30 days';",
+    "delete from site_private.shared_selection_rate_limits bucket where bucket.updated_at <= now() - interval '30 days';",
+    "delete from site_private.shared_selections selection where selection.expires_at <= now() or (selection.revoked_at is not null and selection.revoked_at <= now() …",
+    "where archived_at < now() - interval '90 days'"
+   ],
+   "uses_service_role": true
+  },
   "site-supabase/supabase/migrations/20261227013000_lead_captado_respeita_retirada.sql": {
    "path": "site-supabase/supabase/migrations/20261227013000_lead_captado_respeita_retirada.sql",
    "lines": 323,
@@ -70276,7 +70406,7 @@
   },
   "site-supabase/supabase/tests/database/admin_write_audit.test.sql": {
    "path": "site-supabase/supabase/tests/database/admin_write_audit.test.sql",
-   "lines": 98,
+   "lines": 100,
    "is_test": true,
    "temporal": [
     "values ('CREATE TABLE', 'table', 'site_private', 'postgres', now() - interval '401 days');",
@@ -70297,6 +70427,32 @@
     "DDL comum continua funcionando com o event trigger instalado (Etapa 36)"
    ],
    "uses_service_role": true
+  },
+  "site-supabase/supabase/tests/database/apagamento_automatico_pausado.test.sql": {
+   "path": "site-supabase/supabase/tests/database/apagamento_automatico_pausado.test.sql",
+   "lines": 49,
+   "is_test": true,
+   "temporal": [
+    "insert into site_private.admin_ddl_log (command_tag, performed_by, occurred_at) values ('ALTER TABLE', 'ensaio', now() - interval '500 days');",
+    "values ('11111111-1111-4111-8111-111111111111', repeat('a', 64), '[{\"id\":\"77777777-7777-4777-8777-777777777777\",\"q\":100}]', now() - interval '31 days', now() - …",
+    "values ('aaaa0000-0000-4000-8000-000000000001', 'pausa-pedido-1', repeat('a', 64), 'site-promo-brindes', 'Ana', 'Empresa', 'ana@example.test', '11955550001', no …",
+    "values ('pausa-contato-1', repeat('b', 64), 'site-promo-brindes-contact', 'Beto', 'beto@example.test', now(), now() - interval '1 day');",
+    "values ('quote', repeat('c', 64), now() - interval '40 days', 1, now() - interval '40 days');"
+   ],
+   "tests": [
+    "a limpeza por prazo nasce desligada",
+    "nenhum pedido entra na lista de apagar",
+    "mesmo com o id na mao, a rotina nao apaga",
+    "selecao arquivada fica",
+    "trilha administrativa fica",
+    "trilha de leitura fica",
+    "evento de provedor fica",
+    "o pedido vencido continua guardado",
+    "o contato vencido continua guardado",
+    "link vencido e contador antigo continuam guardados",
+    "link vencido continua sem abrir, mesmo guardado",
+    "o arquivo que a propria pessoa mandou apagar continua saindo"
+   ]
   },
   "site-supabase/supabase/tests/database/approval_events.test.sql": {
    "path": "site-supabase/supabase/tests/database/approval_events.test.sql",
@@ -70436,7 +70592,7 @@
   },
   "site-supabase/supabase/tests/database/briefing_assets.test.sql": {
    "path": "site-supabase/supabase/tests/database/briefing_assets.test.sql",
-   "lines": 202,
+   "lines": 204,
    "is_test": true,
    "temporal": [
     "update site_private.customer_briefing_assets set expires_at = now() - interval '1 minute'"
@@ -71035,7 +71191,7 @@
   },
   "site-supabase/supabase/tests/database/customer_selections.test.sql": {
    "path": "site-supabase/supabase/tests/database/customer_selections.test.sql",
-   "lines": 83,
+   "lines": 85,
    "is_test": true,
    "temporal": [
     "update site_private.customer_selections set archived_at = now() - interval '91 days'"
@@ -71304,7 +71460,7 @@
   },
   "site-supabase/supabase/tests/database/lead_storage.test.sql": {
    "path": "site-supabase/supabase/tests/database/lead_storage.test.sql",
-   "lines": 441,
+   "lines": 443,
    "is_test": true,
    "temporal": [
     "'Empresa expirada', 'quote-expirado@teste.com', '(11) 99999-9999', now() - interval '25 months', '{}'::jsonb, now() - interval '1 minute'",
@@ -71682,7 +71838,7 @@
   },
   "site-supabase/supabase/tests/database/notification_suppression.test.sql": {
    "path": "site-supabase/supabase/tests/database/notification_suppression.test.sql",
-   "lines": 759,
+   "lines": 761,
    "is_test": true,
    "temporal": [
     "set created_at = now() - interval '40 days'",
@@ -71806,7 +71962,7 @@
   },
   "site-supabase/supabase/tests/database/pii_read_audit.test.sql": {
    "path": "site-supabase/supabase/tests/database/pii_read_audit.test.sql",
-   "lines": 391,
+   "lines": 393,
    "is_test": true,
    "temporal": [
     "update site_private.pii_read_audit_log set occurred_at = now() - interval '500 days';"
@@ -89154,10 +89310,30 @@
   }
  },
  "git": {
-  "sha": "0c8dd455dcfc52216e388d43d63184c0f829a44e",
+  "sha": "095c53b2395ec307407c767a53d084eb48ee7c36",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "095c53b",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "[DDL] feat(banco): a limpeza por prazo nasce pausada e so liga por decisao do dono (#829)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/agentes/regras-dominio.md",
+     "scripts/check-performance-budget.mjs",
+     "shared/site-database.types.ts",
+     "site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql",
+     "site-supabase/supabase/tests/database/admin_write_audit.test.sql",
+     "site-supabase/supabase/tests/database/apagamento_automatico_pausado.test.sql",
+     "site-supabase/supabase/tests/database/briefing_assets.test.sql",
+     "site-supabase/supabase/tests/database/customer_selections.test.sql",
+     "site-supabase/supabase/tests/database/lead_storage.test.sql",
+     "site-supabase/supabase/tests/database/notification_suppression.test.sql",
+     "site-supabase/supabase/tests/database/pii_read_audit.test.sql"
+    ]
+   },
    {
     "sha": "0c8dd45",
     "date": "2026-12-27",
@@ -89784,19 +89960,6 @@
      "package.json",
      "src/lib/mockup/particleReveal.test.ts"
     ]
-   },
-   {
-    "sha": "ee75dc3",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "feat(produto): ficha de conteudo define titulo e descricao do SEO (Z-165) + conserta 2 guardas de UI (#776)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/inventario-afirmacoes/afirmacoes.json",
-     "src/lib/productSeo.test.ts",
-     "src/lib/productSeo.ts",
-     "src/pages/ProductPage.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -89810,7 +89973,15 @@
    ],
    [
     "scripts/check-performance-budget.mjs",
-    6
+    7
+   ],
+   [
+    "docs/agentes/regras-dominio.md",
+    3
+   ],
+   [
+    "shared/site-database.types.ts",
+    3
    ],
    [
     "src/components/product/SeeWithMyBrand.tsx",
@@ -89841,8 +90012,8 @@
     3
    ],
    [
-    "src/pages/ProductPage.tsx",
-    3
+    "site-supabase/supabase/tests/database/lead_storage.test.sql",
+    2
    ],
    [
     "src/components/CatalogComparisonTray.tsx",
@@ -89870,14 +90041,6 @@
    ],
    [
     "src/lib/image/palette.test.ts",
-    2
-   ],
-   [
-    "src/lib/image/palette.ts",
-    2
-   ],
-   [
-    "src/lib/quoteBriefing.test.ts",
     2
    ]
   ]
