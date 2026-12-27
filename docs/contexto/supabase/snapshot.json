@@ -19370,6 +19370,12 @@
         "statements": 9,
         "statements_sha": "6d9bab537fd195fc",
         "version": "20261227030000"
+      },
+      {
+        "name": "bump_privacy_notice_guarda_dos_dados",
+        "statements": 2,
+        "statements_sha": "8b6031a608e05b44",
+        "version": "20261227050000"
       }
     ],
     "policies": [

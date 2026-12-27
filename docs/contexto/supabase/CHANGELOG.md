@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-27 23:10 UTC
+
+- **migrations** adicionado (1): `20261227050000_bump_privacy_notice_guarda_dos_dados`
+
 ## 2026-12-27 20:00 UTC
 
 - **functions** adicionado (3): `public.eventos_cuidar()`, `site_private.apagamento_automatico_ligado()`, `site_private.lead_captado_removido()`

@@ -126,3 +126,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261226230000 | [pausar_apagamento_automatico](migrations/20261226230000_pausar_apagamento_automatico.sql) | 11 |
 | 20261227013000 | [lead_captado_respeita_retirada](migrations/20261227013000_lead_captado_respeita_retirada.sql) | 29 |
 | 20261227030000 | [fila_de_avisos_cuidada](migrations/20261227030000_fila_de_avisos_cuidada.sql) | 9 |
+| 20261227050000 | [bump_privacy_notice_guarda_dos_dados](migrations/20261227050000_bump_privacy_notice_guarda_dos_dados.sql) | 2 |
