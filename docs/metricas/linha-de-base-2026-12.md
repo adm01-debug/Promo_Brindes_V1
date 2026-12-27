@@ -95,3 +95,36 @@ são **duas sessões**, e o funil `ideia → briefing` não liga as duas sem ide
 Sem a tabela de status do Champions, "briefing que vira pedido" não é mensurável. Z-018 escreve
 aqui o de-para `status do Champions` → `briefing` / `orçamento enviado` / `pedido`, com a data
 em que cada status muda. Enquanto não existir, as duas últimas linhas do funil ficam `sem dado`.
+
+## 8. "O produto convence?" (Z-169)
+
+Pergunta: depois de ganhar a camada editorial, o **mesmo produto** é salvo na seleção por uma
+parte maior de quem o vê? Não se compara o grupo curado com o resto do catálogo: os curados já
+foram escolhidos por serem fortes, e a diferença seria da escolha, não da camada.
+
+| Item | Definição |
+| --- | --- |
+| Taxa produto → seleção | visitantes com `product_saved` ÷ visitantes com `product_viewed`, filtrando `product_id` |
+| Data da troca | `camadaNoArEm` em `content/produtos/<SKU>.json` (dia em UTC em que a primeira camada foi ao ar) |
+| Janelas | mesmo tamanho antes e depois, em semanas inteiras, até 28 dias; o dia da publicação fica fora das duas; só conta dia fechado |
+| Leitura | diferença em pontos percentuais; com menos de 30 visitantes com `product_viewed` numa das janelas, `amostra insuficiente` |
+
+```bash
+export VERCEL_ANALYTICS_TOKEN=... VERCEL_PROJECT_ID=prj_... VERCEL_TEAM_ID=team_...
+export CATALOG_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
+node scripts/metrics/convince.mjs   # opcional: --days 14 --min-viewers 50
+```
+
+O script só imprime a tabela (uma linha por SKU); ele não grava arquivo nem inventa número.
+As 10 fichas publicadas pelo PR #698 têm `camadaNoArEm: 2026-12-17` (deploy de produção do SHA
+`593ae76`, 17/12 às 19:16 UTC, só com a camada "vida do brinde").
+
+Limites que a tabela não resolve, para ler junto com ela:
+
+- É comparação antes × depois, **não experimento**: dezembro contra janeiro, campanha ou outra
+  mudança de tela no período também mexem na taxa. Indício, não prova.
+- `product_saved` também sai do card do catálogo e do feed, sem a pessoa abrir a página. Vale
+  para as duas janelas, mas a taxa não é um funil fechado e pode passar de 100%.
+- Camada acrescentada depois (vídeo, textura, técnica) não muda a data: o "depois" mede a página
+  do produto como ela foi evoluindo a partir da primeira camada.
+- Quem recusou medição (GPC, DNT ou a opção em `/privacidade`) fica fora das duas janelas.

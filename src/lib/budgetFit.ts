@@ -30,9 +30,9 @@ const SCALE_PEOPLE: Record<CampaignScale, number> = {
 };
 
 const SCALE_LABEL: Record<CampaignScale, string> = {
-  'ate-50': 'at? 50',
-  '51-200': '51?200',
-  '201-500': '201?500',
+  'ate-50': 'até 50',
+  '51-200': '51–200',
+  '201-500': '201–500',
   '500-mais': 'mais de 500',
 };
 
@@ -74,13 +74,13 @@ export function budgetFit(input: BudgetFitInput): BudgetFit | null {
       return {
         porPessoa: 0,
         alcanceQueCabe: 'ate-50',
-        mensagem: 'Com essa verba no total da a??o, o caminho ? uma sele??o menor ou uma lembran?a de entrada. O time ajuda a ajustar.',
+        mensagem: 'Com essa verba no total da ação, o caminho é uma seleção menor ou uma lembrança de entrada. O time ajuda a ajustar.',
       };
     }
     return {
       porPessoa,
       alcanceQueCabe: input.quantity as CampaignScale,
-      mensagem: `No total da a??o, essa verba deixa cerca de ${reais(porPessoa)} por pessoa para ${SCALE_LABEL[input.quantity as CampaignScale]} pessoas.`,
+      mensagem: `No total da ação, essa verba deixa cerca de ${reais(porPessoa)} por pessoa para ${SCALE_LABEL[input.quantity as CampaignScale]} pessoas.`,
     };
   }
 
@@ -91,8 +91,8 @@ export function budgetFit(input: BudgetFitInput): BudgetFit | null {
     porPessoa,
     alcanceQueCabe,
     mensagem: cabemPessoas
-      ? `Com essa verba, a pe?a fica em torno de ${reais(porPessoa)} por pessoa ? cabe para ${SCALE_LABEL[cabemPessoas]} pessoas.`
-      : `Com essa verba, a pe?a fica em torno de ${reais(porPessoa)} por pessoa.`,
+      ? `Com essa verba, a peça fica em torno de ${reais(porPessoa)} por pessoa — cabe para ${SCALE_LABEL[cabemPessoas]} pessoas.`
+      : `Com essa verba, a peça fica em torno de ${reais(porPessoa)} por pessoa.`,
   };
 }
 
