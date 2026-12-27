@@ -156,8 +156,9 @@ grant execute on function public.mark_site_quotes_reminded(uuid[]) to service_ro
 comment on function public.mark_site_quotes_reminded(uuid[]) is
   'Registra na linha do tempo interna que o comercial foi lembrado; o mesmo marco nao volta a ser lembrado.';
 
--- Os codigos de envio abaixo foram gerados pelos roteiros de teste (e2e-, qa-). Em outro banco
--- nao existem e nada acontece; na segunda vez ja estao encerrados.
+-- Trava dupla para nunca pegar pedido de cliente: o codigo de envio, gerado pelos roteiros de
+-- teste (e2e-, qa-), E o texto de teste escrito por eles. Em outro banco os codigos nao existem e
+-- nada acontece; na segunda vez ja estao encerrados.
 do $$
 declare
   r record;
@@ -165,6 +166,7 @@ begin
   for r in
     select id, status from site_private.quote_requests
      where client_request_id in ('e2e-09c534fbb20e', 'e2e-4b75ba74-2d1c-4523-a687-ecd3473d71b3', 'qa-sim-idem-1794671043133', 'qa-it-1794672042943')
+       and concat_ws(' | ', contact_name, company, notes) ~* '(teste e2e|teste automat|simulacao qa|qa simulacao|qa test)'
        and status in ('new', 'triaged', 'in_progress')
      for update
   loop
