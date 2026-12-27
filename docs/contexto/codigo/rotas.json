@@ -599,7 +599,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 35
+   "arquivos_puxados": 36
   },
   {
    "protegida": false,
@@ -1136,7 +1136,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 16
+   "arquivos_puxados": 17
   },
   {
    "protegida": false,
@@ -1171,13 +1171,14 @@
    "flags": [
     "CUSTOMER_ADJUSTMENTS_ENABLED",
     "EXPERIMENTS_ENABLED",
+    "FEATURE_FLAG_VALUES",
     "PERSISTENT_SHARED_SELECTIONS_ENABLED",
     "QUOTE_DECISION_GROUPS_ENABLED"
    ],
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 58
+   "arquivos_puxados": 60
   },
   {
    "protegida": false,
@@ -1286,7 +1287,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 22
+   "arquivos_puxados": 23
   },
   {
    "protegida": false,
@@ -1352,7 +1353,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 65
+   "arquivos_puxados": 66
   },
   {
    "protegida": false,
@@ -1389,12 +1390,13 @@
    "edges": [],
    "canais_realtime": [],
    "flags": [
-    "EXPERIMENTS_ENABLED"
+    "EXPERIMENTS_ENABLED",
+    "FEATURE_FLAG_VALUES"
    ],
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 35
+   "arquivos_puxados": 37
   },
   {
    "protegida": false,
@@ -1422,10 +1424,11 @@
    "edges": [],
    "canais_realtime": [],
    "flags": [
-    "EXPERIMENTS_ENABLED"
+    "EXPERIMENTS_ENABLED",
+    "FEATURE_FLAG_VALUES"
    ],
    "papeis": [],
-   "arquivos_puxados": 41
+   "arquivos_puxados": 43
   },
   {
    "protegida": false,
@@ -1469,12 +1472,13 @@
    "edges": [],
    "canais_realtime": [],
    "flags": [
-    "EXPERIMENTS_ENABLED"
+    "EXPERIMENTS_ENABLED",
+    "FEATURE_FLAG_VALUES"
    ],
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 46
+   "arquivos_puxados": 48
   },
   {
    "protegida": false,
@@ -1766,7 +1770,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 103
+   "arquivos_puxados": 104
   },
   {
    "protegida": false,
@@ -1797,10 +1801,11 @@
    "edges": [],
    "canais_realtime": [],
    "flags": [
-    "EXPERIMENTS_ENABLED"
+    "EXPERIMENTS_ENABLED",
+    "FEATURE_FLAG_VALUES"
    ],
    "papeis": [],
-   "arquivos_puxados": 31
+   "arquivos_puxados": 33
   },
   {
    "protegida": false,
@@ -1824,12 +1829,13 @@
    "edges": [],
    "canais_realtime": [],
    "flags": [
-    "EXPERIMENTS_ENABLED"
+    "EXPERIMENTS_ENABLED",
+    "FEATURE_FLAG_VALUES"
    ],
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 28
+   "arquivos_puxados": 30
   },
   {
    "protegida": false,
@@ -1870,12 +1876,13 @@
    "edges": [],
    "canais_realtime": [],
    "flags": [
-    "EXPERIMENTS_ENABLED"
+    "EXPERIMENTS_ENABLED",
+    "FEATURE_FLAG_VALUES"
    ],
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 42
+   "arquivos_puxados": 44
   },
   {
    "protegida": false,
@@ -1898,12 +1905,13 @@
    "edges": [],
    "canais_realtime": [],
    "flags": [
-    "EXPERIMENTS_ENABLED"
+    "EXPERIMENTS_ENABLED",
+    "FEATURE_FLAG_VALUES"
    ],
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 31
+   "arquivos_puxados": 33
   },
   {
    "protegida": false,
@@ -1992,7 +2000,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 78
+   "arquivos_puxados": 79
   },
   {
    "protegida": false,
@@ -2116,13 +2124,14 @@
    "flags": [
     "CUSTOMER_ADJUSTMENTS_ENABLED",
     "EXPERIMENTS_ENABLED",
+    "FEATURE_FLAG_VALUES",
     "PERSISTENT_SHARED_SELECTIONS_ENABLED",
     "QUOTE_DECISION_GROUPS_ENABLED"
    ],
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 58
+   "arquivos_puxados": 60
   },
   {
    "protegida": false,
@@ -2192,13 +2201,14 @@
    "flags": [
     "CUSTOMER_ADJUSTMENTS_ENABLED",
     "EXPERIMENTS_ENABLED",
+    "FEATURE_FLAG_VALUES",
     "PERSISTENT_SHARED_SELECTIONS_ENABLED",
     "QUOTE_DECISION_GROUPS_ENABLED"
    ],
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 110
+   "arquivos_puxados": 112
   },
   {
    "protegida": false,
@@ -2368,7 +2378,7 @@
     "anon",
     "papel"
    ],
-   "arquivos_puxados": 109
+   "arquivos_puxados": 110
   },
   {
    "protegida": false,
@@ -2425,13 +2435,14 @@
    "flags": [
     "CUSTOMER_ADJUSTMENTS_ENABLED",
     "EXPERIMENTS_ENABLED",
+    "FEATURE_FLAG_VALUES",
     "PERSISTENT_SHARED_SELECTIONS_ENABLED",
     "QUOTE_DECISION_GROUPS_ENABLED"
    ],
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 62
+   "arquivos_puxados": 64
   },
   {
    "protegida": false,
@@ -2584,10 +2595,11 @@
    "edges": [],
    "canais_realtime": [],
    "flags": [
-    "EXPERIMENTS_ENABLED"
+    "EXPERIMENTS_ENABLED",
+    "FEATURE_FLAG_VALUES"
    ],
    "papeis": [],
-   "arquivos_puxados": 19
+   "arquivos_puxados": 21
   },
   {
    "protegida": false,
@@ -2611,10 +2623,11 @@
    "edges": [],
    "canais_realtime": [],
    "flags": [
-    "EXPERIMENTS_ENABLED"
+    "EXPERIMENTS_ENABLED",
+    "FEATURE_FLAG_VALUES"
    ],
    "papeis": [],
-   "arquivos_puxados": 25
+   "arquivos_puxados": 27
   }
  ],
  "rotas_http_backend": [

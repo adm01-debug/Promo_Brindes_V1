@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "15b4fa3ad6eaade38ae54ab6e01e1ca1ce75a904",
+  "sha": "e3f1c9def6ed73c963d4c370b1e6f9d5f5fab1e2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-27 21:24 UTC",
-  "files_total": 1723,
-  "code_files": 1281,
-  "code_lines": 183521,
+  "generated_at": "2026-12-27 22:15 UTC",
+  "files_total": 1725,
+  "code_files": 1283,
+  "code_lines": 183810,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "c701ac03b6bf5afb",
+ "facts_hash": "cc38931bd689d63e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -372,8 +372,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 659,
-   ".tsx": 300,
+   ".ts": 660,
+   ".tsx": 301,
    ".sql": 195,
    ".mjs": 118,
    ".py": 8,
@@ -12997,7 +12997,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 59
+    "deps_count": 61
    },
    {
     "path": "",
@@ -13078,7 +13078,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 22
+    "deps_count": 23
    },
    {
     "path": "",
@@ -13102,7 +13102,7 @@
      "save_my_moment",
      "set_my_occasion_favorite"
     ],
-    "deps_count": 42
+    "deps_count": 44
    },
    {
     "path": "",
@@ -13117,7 +13117,7 @@
      "save_my_moment",
      "set_my_occasion_favorite"
     ],
-    "deps_count": 42
+    "deps_count": 44
    },
    {
     "path": "",
@@ -13132,7 +13132,7 @@
      "save_my_moment",
      "set_my_occasion_favorite"
     ],
-    "deps_count": 42
+    "deps_count": 44
    },
    {
     "path": "",
@@ -13202,7 +13202,7 @@
      "withdraw_my_quote_contact_consent",
      "withdraw_my_whatsapp_consent"
     ],
-    "deps_count": 70
+    "deps_count": 71
    },
    {
     "path": "",
@@ -13319,7 +13319,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 30
+    "deps_count": 32
    },
    {
     "path": "",
@@ -13328,7 +13328,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 42
+    "deps_count": 44
    },
    {
     "path": "",
@@ -13359,7 +13359,7 @@
      "withdraw_my_quote_contact_consent",
      "withdraw_my_whatsapp_consent"
     ],
-    "deps_count": 57
+    "deps_count": 59
    },
    {
     "path": "",
@@ -13390,7 +13390,7 @@
      "withdraw_my_quote_contact_consent",
      "withdraw_my_whatsapp_consent"
     ],
-    "deps_count": 57
+    "deps_count": 59
    },
    {
     "path": "",
@@ -13421,7 +13421,7 @@
      "withdraw_my_quote_contact_consent",
      "withdraw_my_whatsapp_consent"
     ],
-    "deps_count": 57
+    "deps_count": 59
    },
    {
     "path": "",
@@ -13508,7 +13508,7 @@
      "save_my_brand_kit",
      "save_my_mockup"
     ],
-    "deps_count": 110
+    "deps_count": 111
    },
    {
     "path": "",
@@ -13529,7 +13529,7 @@
      "save_my_brand_kit",
      "save_my_mockup"
     ],
-    "deps_count": 109
+    "deps_count": 110
    },
    {
     "path": "",
@@ -13550,7 +13550,7 @@
      "save_my_brand_kit",
      "save_my_mockup"
     ],
-    "deps_count": 109
+    "deps_count": 110
    },
    {
     "path": "",
@@ -13571,7 +13571,7 @@
      "save_my_brand_kit",
      "save_my_mockup"
     ],
-    "deps_count": 109
+    "deps_count": 110
    },
    {
     "path": "",
@@ -13590,7 +13590,7 @@
      "save_my_magazine",
      "set_my_magazine_archived"
     ],
-    "deps_count": 56
+    "deps_count": 58
    },
    {
     "path": "",
@@ -13613,7 +13613,7 @@
      "delete_my_briefing_asset",
      "list_my_briefing_assets"
     ],
-    "deps_count": 83
+    "deps_count": 85
    },
    {
     "path": "",
@@ -13660,7 +13660,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 27
+    "deps_count": 29
    },
    {
     "path": "",
@@ -13696,7 +13696,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 22
+    "deps_count": 24
    },
    {
     "path": "*",
@@ -13756,7 +13756,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 55
+    "deps_count": 57
    },
    {
     "path": "/aprovar/:token/imprimir",
@@ -13795,7 +13795,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 21
+    "deps_count": 22
    },
    {
     "path": "/catalogo",
@@ -13804,7 +13804,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 64
+    "deps_count": 65
    },
    {
     "path": "/catalogos",
@@ -13813,7 +13813,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 34
+    "deps_count": 36
    },
    {
     "path": "/contato",
@@ -13822,7 +13822,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 38
+    "deps_count": 40
    },
    {
     "path": "/datas-comemorativas",
@@ -13837,7 +13837,7 @@
      "save_my_moment",
      "set_my_occasion_favorite"
     ],
-    "deps_count": 44
+    "deps_count": 46
    },
    {
     "path": "/definir-senha",
@@ -13912,7 +13912,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 82
+    "deps_count": 83
    },
    {
     "path": "/ideia",
@@ -13921,7 +13921,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 29
+    "deps_count": 31
    },
    {
     "path": "/ideias",
@@ -13930,7 +13930,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 27
+    "deps_count": 29
    },
    {
     "path": "/ideias/:topic",
@@ -13939,7 +13939,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 41
+    "deps_count": 43
    },
    {
     "path": "/mapa-do-site",
@@ -13948,7 +13948,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 30
+    "deps_count": 32
    },
    {
     "path": "/minha-conta",
@@ -13997,7 +13997,7 @@
      "withdraw_my_quote_contact_consent",
      "withdraw_my_whatsapp_consent"
     ],
-    "deps_count": 72
+    "deps_count": 73
    },
    {
     "path": "/minha-conta/orcamentos/:id",
@@ -14049,7 +14049,7 @@
      "withdraw_my_quote_contact_consent",
      "withdraw_my_whatsapp_consent"
     ],
-    "deps_count": 56
+    "deps_count": 58
    },
    {
     "path": "/orcamento",
@@ -14063,7 +14063,7 @@
      "delete_my_briefing_asset",
      "list_my_briefing_assets"
     ],
-    "deps_count": 90
+    "deps_count": 92
    },
    {
     "path": "/orcamento/enviado/:protocol",
@@ -14116,7 +14116,7 @@
      "save_my_brand_kit",
      "save_my_mockup"
     ],
-    "deps_count": 103
+    "deps_count": 104
    },
    {
     "path": "/quiz",
@@ -14139,7 +14139,7 @@
      "save_my_magazine",
      "set_my_magazine_archived"
     ],
-    "deps_count": 60
+    "deps_count": 62
    },
    {
     "path": "/revista/:token",
@@ -14193,7 +14193,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 17
+    "deps_count": 19
    },
    {
     "path": "/tendencias",
@@ -14202,7 +14202,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 23
+    "deps_count": 25
    }
   ],
   "edge_functions": [],
@@ -14958,7 +14958,7 @@
   {
    "module": "api",
    "files": 80,
-   "lines": 10245,
+   "lines": 10250,
    "tables": [],
    "exports": [
     "approval-token.ts: handler, async",
@@ -14970,7 +14970,7 @@
     "cron-watchdog.ts: CRON_WATCHDOG_TIMEOUT_MS, isUnhealthy, handler, async",
     "customer-proposals.ts: REQUEST_TIMEOUT_MS, handler, async",
     "health.ts: handler, async",
-    "ideas.ts: IDEA_CLOSED_MESSAGE, IDEA_DAILY_LIMIT, IDEA_GLOBAL_DAILY_LIMIT, IDEA_GLOBAL_ALERT_PERCENT, ideaRequestSchema, IdeaRequest",
+    "ideas.ts: IDEA_DAILY_LIMIT, IDEA_GLOBAL_DAILY_LIMIT, IDEA_GLOBAL_ALERT_PERCENT, ideaRequestSchema, IdeaRequest, IdeaDeps",
     "kit-ai.ts: KIT_AI_DAILY_LIMIT, KIT_AI_GLOBAL_DAILY_LIMIT, kitAiRequestSchema, KitAiRequest, KitAiResponseBody, KitAiDeps",
     "llms-full.ts: llmsFullBody, handler",
     "not-found.ts: handler, async",
@@ -15434,8 +15434,8 @@
   },
   {
    "module": "shared",
-   "files": 43,
-   "lines": 5696,
+   "files": 44,
+   "lines": 5732,
    "tables": [],
    "exports": [
     "approvalToken.ts: APPROVAL_TOKEN_NAME_LIMIT, APPROVAL_TOKEN_IDEA_LIMIT, APPROVAL_TOKEN_AUTHOR_LIMIT, APPROVAL_TOKEN_TTL_SECONDS, ApprovalTokenPayload, approvalAuthorName",
@@ -15449,10 +15449,11 @@
     "catalogMeta.ts: CATALOGS_INDEX_TITLE, CATALOGS_INDEX_DESCRIPTION, catalogCollectionTitle",
     "contactRules.ts: EMAIL_PATTERN, PHONE_MIN_DIGITS, PHONE_MAX_CHARS, emailIsValid, phoneDigits, phoneIsValid",
     "dates.ts: parseLocalDate, toLocalDateKey",
+    "flagRoutes.ts: FLAG_ROUTES, flagValueOn, routePublished",
     "holidays.ts: nationalHolidays, isNationalHoliday",
     "ideaBands.ts: IDEA_TEXT_LIMIT, IdeaBand, IDEA_BUDGET_BANDS, IdeaBudgetBand, IDEA_QUANTITY_BANDS, IdeaQuantityBand",
     "ideaLandingPages.ts: IdeaLandingId, IdeaLandingMeta, ideaLandingMeta, IdeaLandingCatalogQuery, IdeaLandingContent, ideaLandingContent",
-    "ideaResult.ts: IdeaRequest, IdeaPathSku, IdeaPath, IdeaResponse, IDEAS_CLOSED_MESSAGE, IDEA_PRICE_NOTE",
+    "ideaResult.ts: IdeaRequest, IdeaPathSku, IdeaPath, IdeaResponse, IDEAS_CLOSED_MESSAGE, ideasClosedMessage",
     "kitAi.ts: KIT_AI_TEXT_LIMIT, KIT_IDENTITY_NAME_LIMIT, KIT_IDENTITY_SUGGESTIONS, KIT_IDENTITY_ICONS, KitIdentityIcon, KIT_IDENTITY_COLORS",
     "kitAiCatalog.ts: KitAiSlot, KitAiTemplate, KitAiBox, kitAiTemplates, kitAiBoxes",
     "knowledge.ts: KnowledgeKind, KnowledgeEntry, KnowledgeIndexFile, KNOWLEDGE_GENERATOR, sameTerm, buildKnowledgeIndex",
@@ -15502,6 +15503,7 @@
     "shared/contactRules.ts",
     "shared/dates.test.ts",
     "shared/dates.ts",
+    "shared/flagRoutes.ts",
     "shared/holidays.ts",
     "shared/ideaBands.ts",
     "shared/ideaLandingPages.ts",
@@ -15664,7 +15666,7 @@
   {
    "module": "src/components",
    "files": 188,
-   "lines": 19754,
+   "lines": 19778,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -15865,7 +15867,7 @@
   {
    "module": "src/lib",
    "files": 344,
-   "lines": 31655,
+   "lines": 31661,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, OverlayCloseVia, LoadSurface, LoadFailureReason",
@@ -16021,7 +16023,7 @@
   {
    "module": "src/pages",
    "files": 82,
-   "lines": 15605,
+   "lines": 15721,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -16203,8 +16205,8 @@
   },
   {
    "module": "tests",
-   "files": 186,
-   "lines": 26399,
+   "files": 187,
+   "lines": 26501,
    "tables": [
     "constructor",
     "quote_requests",
@@ -16247,6 +16249,7 @@
     "shared",
     "src/App",
     "src/components",
+    "src/context",
     "src/lib",
     "src/pages",
     "src/types"
@@ -37107,6 +37110,10 @@
    },
    {
     "file": "src/components/feed/FeedJourneyChip.test.tsx",
+    "name": "com o quiz desligado não oferece continuar o quiz"
+   },
+   {
+    "file": "src/components/feed/FeedJourneyChip.test.tsx",
     "name": "Z-102: oferece continuar o quiz sem repetir a pergunta do feed"
    },
    {
@@ -37244,6 +37251,10 @@
    {
     "file": "src/components/feed/useFeedSource.test.tsx",
     "name": "abre com a pergunta de campanha antes dos produtos"
+   },
+   {
+    "file": "src/components/feed/useFeedSource.test.tsx",
+    "name": "a pergunta só leva ao quiz quando a rota existe"
    },
    {
     "file": "src/components/feed/useFeedSource.test.tsx",
@@ -43371,6 +43382,18 @@
    },
    {
     "file": "src/pages/ApprovalPage.test.tsx",
+    "name": "saída com o Modo escolha %s"
+   },
+   {
+    "file": "src/pages/ApprovalPage.test.tsx",
+    "name": "o convite no fim da aprovação leva a uma página que existe"
+   },
+   {
+    "file": "src/pages/ApprovalPage.test.tsx",
+    "name": "os dois caminhos do link expirado também"
+   },
+   {
+    "file": "src/pages/ApprovalPage.test.tsx",
     "name": "Z-243: com marca no link, o hero mostra nome, acento e logo"
    },
    {
@@ -43792,6 +43815,26 @@
    {
     "file": "src/pages/IdeaAiPage.test.tsx",
     "name": "tem uma única resposta para "
+   },
+   {
+    "file": "src/pages/IdeaAiPage.test.tsx",
+    "name": "Me dá uma ideia — saídas para páginas com flag"
+   },
+   {
+    "file": "src/pages/IdeaAiPage.test.tsx",
+    "name": "com as flags desligadas, sobra o catálogo"
+   },
+   {
+    "file": "src/pages/IdeaAiPage.test.tsx",
+    "name": "sem caminho e com o quiz desligado, não oferece o quiz"
+   },
+   {
+    "file": "src/pages/IdeaAiPage.test.tsx",
+    "name": "com o Modo escolha ligado, oferece escolher produto a produto"
+   },
+   {
+    "file": "src/pages/IdeaAiPage.test.tsx",
+    "name": "sem caminho e com o quiz ligado, oferece o quiz"
    },
    {
     "file": "src/pages/IdeaLandingPage.test.tsx",
@@ -44246,6 +44289,18 @@
     "name": "sem canvas abre a capa publicada em tamanho de story (Z-092)"
    },
    {
+    "file": "src/pages/QuizPage.test.tsx",
+    "name": "quiz — convite para "
+   },
+   {
+    "file": "src/pages/QuizPage.test.tsx",
+    "name": "com a tela desligada, o resultado não leva a ela"
+   },
+   {
+    "file": "src/pages/QuizPage.test.tsx",
+    "name": "com a tela ligada, o resultado leva a ela com a faixa preenchida"
+   },
+   {
     "file": "src/pages/QuizPageMagazine.test.tsx",
     "name": "quiz — Ver como revista (Z-195)"
    },
@@ -44636,6 +44691,10 @@
    {
     "file": "src/pages/SiteMapPage.test.tsx",
     "name": "lista as rotas fixas na ordem do site e leva a cada uma"
+   },
+   {
+    "file": "src/pages/SiteMapPage.test.tsx",
+    "name": "com as flags desligadas não lista página que não existe"
    },
    {
     "file": "src/pages/SiteMapPage.test.tsx",
@@ -48031,7 +48090,11 @@
    },
    {
     "file": "tests/api/ideas.test.ts",
-    "name": "teto global fechado responde com o texto de hoje acabou, não com erro de provedor"
+    "name": "teto global fechado responde que hoje acabou e só cita o quiz publicado (VITE_QUIZ_V2="
+   },
+   {
+    "file": "tests/api/ideas.test.ts",
+    "name": "o pedido ao modelo só sugere o quiz publicado (VITE_QUIZ_V2="
    },
    {
     "file": "tests/api/ideas.test.ts",
@@ -49660,6 +49723,10 @@
    {
     "file": "tests/api/sitemap.test.ts",
     "name": "nunca ultrapassa 50 mil URLs incluindo páginas estáticas"
+   },
+   {
+    "file": "tests/api/sitemap.test.ts",
+    "name": "página atrás de flag só entra com a flag ligada (%j)"
    },
    {
     "file": "tests/api/sitemap.test.ts",
@@ -51664,6 +51731,30 @@
    {
     "file": "tests/ui/roles-e-nomes-de-navegacao.test.ts",
     "name": "o hook cobre cabeçalho, conteúdo e rodapé e é usado nas três camadas"
+   },
+   {
+    "file": "tests/ui/rotas-por-flag.test.tsx",
+    "name": "rotas que dependem de flag (shared/flagRoutes.ts)"
+   },
+   {
+    "file": "tests/ui/rotas-por-flag.test.tsx",
+    "name": "toda rota condicional do App está na tabela, e vice-versa"
+   },
+   {
+    "file": "tests/ui/rotas-por-flag.test.tsx",
+    "name": "usa as mesmas variáveis do registro de flags"
+   },
+   {
+    "file": "tests/ui/rotas-por-flag.test.tsx",
+    "name": "query e âncora não escapam da flag; rota fora da tabela está sempre publicada"
+   },
+   {
+    "file": "tests/ui/rotas-por-flag.test.tsx",
+    "name": "com as flags desligadas o rodapé não oferece página que não existe"
+   },
+   {
+    "file": "tests/ui/rotas-por-flag.test.tsx",
+    "name": "com as flags ligadas o rodapé volta a oferecer as duas"
    },
    {
     "file": "tests/ui/selecao-visivel.test.ts",
@@ -62913,7 +63004,6 @@
    "path": "api/ideas.ts",
    "lines": 229,
    "exports": [
-    "const IDEA_CLOSED_MESSAGE",
     "const IDEA_DAILY_LIMIT",
     "const IDEA_GLOBAL_DAILY_LIMIT",
     "const IDEA_GLOBAL_ALERT_PERCENT",
@@ -63481,7 +63571,7 @@
   },
   "api/sitemap.ts": {
    "path": "api/sitemap.ts",
-   "lines": 211,
+   "lines": 214,
    "exports": [
     "const REQUEST_TIMEOUT_MS",
     "function productLastModified",
@@ -63969,7 +64059,7 @@
   },
   "api/_lib/ideasPrompt.ts": {
    "path": "api/_lib/ideasPrompt.ts",
-   "lines": 88,
+   "lines": 90,
    "exports": [
     "interface IdeaCandidate",
     "interface IdeaPromptInput",
@@ -69084,6 +69174,16 @@
    ],
    "doc": "Z-281 (Y04): as datas AAAA-MM-DD do conteudo sao dias do calendario local. `new Date('2026-12-15')` seria meia-noite UTC e, a oeste de Greenwich, apareceria como 14/12 — por isso a conversao passa por aqui, sempre ao meio-dia local, longe das bordas de fuso."
   },
+  "shared/flagRoutes.ts": {
+   "path": "shared/flagRoutes.ts",
+   "lines": 31,
+   "exports": [
+    "const FLAG_ROUTES",
+    "function flagValueOn",
+    "function routePublished"
+   ],
+   "doc": "Fonte única das rotas que só existem com uma feature flag ligada. `src/App.tsx` monta a rota por aqui; rodapé, mapa do site, links soltos, `api/sitemap.ts` e `api/site-page.ts` consultam a mesma tabela. Com a flag desligada, o caminho não é oferecido nem responde como página publicada."
+  },
   "shared/holidays.ts": {
    "path": "shared/holidays.ts",
    "lines": 75,
@@ -69178,13 +69278,14 @@
   },
   "shared/ideaResult.ts": {
    "path": "shared/ideaResult.ts",
-   "lines": 106,
+   "lines": 111,
    "exports": [
     "interface IdeaRequest",
     "interface IdeaPathSku",
     "interface IdeaPath",
     "interface IdeaResponse",
     "const IDEAS_CLOSED_MESSAGE",
+    "function ideasClosedMessage",
     "const IDEA_PRICE_NOTE",
     "function parseIdeaResponse",
     "function ideaRequestError"
@@ -74736,19 +74837,20 @@
   },
   "src/components/feed/FeedJourneyChip.test.tsx": {
    "path": "src/components/feed/FeedJourneyChip.test.tsx",
-   "lines": 29,
+   "lines": 39,
    "is_test": true,
    "tests": [
     "FeedJourneyChip (Z-058)",
     "nao aparece antes de uma escolha",
     "mostra o nome da jornada escolhida",
+    "com o quiz desligado não oferece continuar o quiz",
     "Z-102: oferece continuar o quiz sem repetir a pergunta do feed",
     "trocar devolve a pergunta"
    ]
   },
   "src/components/feed/FeedJourneyChip.tsx": {
    "path": "src/components/feed/FeedJourneyChip.tsx",
-   "lines": 27,
+   "lines": 28,
    "exports": [
     "function FeedJourneyChip"
    ],
@@ -74969,11 +75071,12 @@
   },
   "src/components/feed/useFeedSource.test.tsx": {
    "path": "src/components/feed/useFeedSource.test.tsx",
-   "lines": 160,
+   "lines": 173,
    "is_test": true,
    "tests": [
     "useFeedSource (Z-052/Z-058)",
     "abre com a pergunta de campanha antes dos produtos",
+    "a pergunta só leva ao quiz quando a rota existe",
     "Z-066: produto curado abre o feed mesmo fora dos destaques",
     "depois da resposta a pergunta some e o feed segue reordenado pelo ranking",
     "Z-283: cartao de tendencia ativo vira item do feed e leva a /tendencias",
@@ -79022,7 +79125,7 @@
   },
   "src/lib/featureFlags.test.ts": {
    "path": "src/lib/featureFlags.test.ts",
-   "lines": 61,
+   "lines": 65,
    "is_test": true,
    "tests": [
     "flags de experiência (Z-007)",
@@ -79039,6 +79142,7 @@
     "type FeatureFlag",
     "const FEATURE_FLAG_VALUES",
     "function featureFlagEnabled",
+    "function isRoutePublished",
     "function featureFlagsSnapshot",
     "function allFeatureFlagsOff"
    ],
@@ -80494,7 +80598,7 @@
   },
   "src/lib/navigation.ts": {
    "path": "src/lib/navigation.ts",
-   "lines": 125,
+   "lines": 127,
    "exports": [
     "interface NavSection",
     "const navSections",
@@ -83632,9 +83736,15 @@
   },
   "src/pages/ApprovalPage.test.tsx": {
    "path": "src/pages/ApprovalPage.test.tsx",
-   "lines": 146,
+   "lines": 173,
    "is_test": true,
    "routes": [
+    {
+     "path": "/aprovar/:token",
+     "component": "ApprovalPage",
+     "guard": "",
+     "roles": []
+    },
     {
      "path": "/aprovar/:token",
      "component": "ApprovalPage",
@@ -83661,13 +83771,16 @@
     "lista as peças com o motivo da curadoria",
     "sem capa, oferece preparar o resumo em vez de inventar título",
     "link revogado ou fora do formato explica a saída",
+    "saída com o Modo escolha %s",
+    "o convite no fim da aprovação leva a uma página que existe",
+    "os dois caminhos do link expirado também",
     "Z-243: com marca no link, o hero mostra nome, acento e logo",
     "Z-243: sem marca, o hero segue no padrao do site"
    ]
   },
   "src/pages/ApprovalPage.tsx": {
    "path": "src/pages/ApprovalPage.tsx",
-   "lines": 379,
+   "lines": 383,
    "exports": [
     "function ApprovalPage"
    ],
@@ -84394,16 +84507,21 @@
   },
   "src/pages/IdeaAiPage.test.tsx": {
    "path": "src/pages/IdeaAiPage.test.tsx",
-   "lines": 21,
+   "lines": 61,
    "is_test": true,
    "tests": [
     "Me dá uma ideia — prazo",
-    "tem uma única resposta para "
+    "tem uma única resposta para ",
+    "Me dá uma ideia — saídas para páginas com flag",
+    "com as flags desligadas, sobra o catálogo",
+    "sem caminho e com o quiz desligado, não oferece o quiz",
+    "com o Modo escolha ligado, oferece escolher produto a produto",
+    "sem caminho e com o quiz ligado, oferece o quiz"
    ]
   },
   "src/pages/IdeaAiPage.tsx": {
    "path": "src/pages/IdeaAiPage.tsx",
-   "lines": 360,
+   "lines": 361,
    "exports": [
     "function IdeaAiPage"
    ],
@@ -85001,7 +85119,7 @@
   },
   "src/pages/QuizPage.test.tsx": {
    "path": "src/pages/QuizPage.test.tsx",
-   "lines": 242,
+   "lines": 268,
    "is_test": true,
    "tests": [
     "quiz de campanha (Z-089/Z-090)",
@@ -85013,12 +85131,15 @@
     "a verba escolhida vira numero na tela e conversa com o alcance (Z-155)",
     "baixa o cartao do resultado e anuncia quando termina (Z-094)",
     "o cartão baixado leva a etiqueta de quantidade que aparece no resultado",
-    "sem canvas abre a capa publicada em tamanho de story (Z-092)"
+    "sem canvas abre a capa publicada em tamanho de story (Z-092)",
+    "quiz — convite para ",
+    "com a tela desligada, o resultado não leva a ela",
+    "com a tela ligada, o resultado leva a ela com a faixa preenchida"
    ]
   },
   "src/pages/QuizPage.tsx": {
    "path": "src/pages/QuizPage.tsx",
-   "lines": 490,
+   "lines": 493,
    "exports": [
     "function QuizPage"
    ],
@@ -85459,17 +85580,18 @@
   },
   "src/pages/SiteMapPage.test.tsx": {
    "path": "src/pages/SiteMapPage.test.tsx",
-   "lines": 28,
+   "lines": 42,
    "is_test": true,
    "tests": [
     "mapa do site (N-068)",
     "lista as rotas fixas na ordem do site e leva a cada uma",
+    "com as flags desligadas não lista página que não existe",
     "reúne as landings de ideias, coleções e datas da mesma fonte do sitemap"
    ]
   },
   "src/pages/SiteMapPage.tsx": {
    "path": "src/pages/SiteMapPage.tsx",
-   "lines": 60,
+   "lines": 61,
    "exports": [
     "function SiteMapPage"
    ],
@@ -87430,7 +87552,7 @@
   },
   "tests/api/ideas.test.ts": {
    "path": "tests/api/ideas.test.ts",
-   "lines": 253,
+   "lines": 266,
    "is_test": true,
    "errors": [
     "proxy caiu",
@@ -87455,7 +87577,8 @@
     "só aceita POST",
     "sem IA configurada responde 503 ai_unavailable",
     "limite por visitante devolve 429 sem chamar o modelo",
-    "teto global fechado responde com o texto de hoje acabou, não com erro de provedor",
+    "teto global fechado responde que hoje acabou e só cita o quiz publicado (VITE_QUIZ_V2=",
+    "o pedido ao modelo só sugere o quiz publicado (VITE_QUIZ_V2=",
     "teto na faixa de 80% avisa o time e ainda responde",
     "teto longe de 80% não incomoda o time",
     "catálogo sem produto para a faixa responde 404 honesto",
@@ -88222,11 +88345,15 @@
   },
   "tests/api/sitemap.test.ts": {
    "path": "tests/api/sitemap.test.ts",
-   "lines": 218,
+   "lines": 241,
    "is_test": true,
+   "rule_comments": [
+    "Todas as páginas com flag ligadas: é o conjunto estático máximo."
+   ],
    "tests": [
     "sitemap público",
     "nunca ultrapassa 50 mil URLs incluindo páginas estáticas",
+    "página atrás de flag só entra com a flag ligada (%j)",
     "mantém o ano das datas no fuso editorial durante a virada UTC",
     "prioriza o host público configurado e remove a barra final",
     "usa só a origem validada: caminho ou http na variável não vazam para as URLs (E-063)",
@@ -89530,6 +89657,27 @@
     "o hook cobre cabeçalho, conteúdo e rodapé e é usado nas três camadas"
    ]
   },
+  "tests/ui/rotas-por-flag.test.tsx": {
+   "path": "tests/ui/rotas-por-flag.test.tsx",
+   "lines": 66,
+   "is_test": true,
+   "routes": [
+    {
+     "path": "([^",
+     "component": "",
+     "guard": "",
+     "roles": []
+    }
+   ],
+   "tests": [
+    "rotas que dependem de flag (shared/flagRoutes.ts)",
+    "toda rota condicional do App está na tabela, e vice-versa",
+    "usa as mesmas variáveis do registro de flags",
+    "query e âncora não escapam da flag; rota fora da tabela está sempre publicada",
+    "com as flags desligadas o rodapé não oferece página que não existe",
+    "com as flags ligadas o rodapé volta a oferecer as duas"
+   ]
+  },
   "tests/ui/selecao-visivel.test.ts": {
    "path": "tests/ui/selecao-visivel.test.ts",
    "lines": 23,
@@ -89688,10 +89836,46 @@
   }
  },
  "git": {
-  "sha": "15b4fa3ad6eaade38ae54ab6e01e1ca1ce75a904",
+  "sha": "e3f1c9def6ed73c963d4c370b1e6f9d5f5fab1e2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "e3f1c9d",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix: links para páginas desligadas somem do rodapé, do mapa do site e do sitemap (#838)",
+    "files": [
+     "api/_lib/ideasPrompt.ts",
+     "api/ideas.ts",
+     "api/sitemap.ts",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/agentes/vercel-deploy.md",
+     "docs/execucao/PLANO_Z_PROGRESSO.md",
+     "shared/flagRoutes.ts",
+     "shared/ideaResult.ts",
+     "src/App.tsx",
+     "src/components/feed/FeedJourneyChip.test.tsx",
+     "src/components/feed/FeedJourneyChip.tsx",
+     "src/components/feed/useFeedSource.test.tsx",
+     "src/components/feed/useFeedSource.ts",
+     "src/lib/featureFlags.test.ts",
+     "src/lib/featureFlags.ts",
+     "src/lib/navigation.ts",
+     "src/pages/ApprovalPage.test.tsx",
+     "src/pages/ApprovalPage.tsx",
+     "src/pages/CampaignResultPage.tsx",
+     "src/pages/IdeaAiPage.test.tsx",
+     "src/pages/IdeaAiPage.tsx",
+     "src/pages/QuizPage.test.tsx",
+     "src/pages/QuizPage.tsx",
+     "src/pages/SiteMapPage.test.tsx",
+     "src/pages/SiteMapPage.tsx",
+     "tests/api/ideas.test.ts",
+     "tests/api/sitemap.test.ts",
+     "tests/ui/rotas-por-flag.test.tsx"
+    ]
+   },
    {
     "sha": "15b4fa3",
     "date": "2026-12-27",
@@ -90349,16 +90533,6 @@
      "src/lib/mockup/particleReveal.test.ts",
      "src/lib/mockup/particleReveal.ts"
     ]
-   },
-   {
-    "sha": "8b33039",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "chore(z): corrige 54 linhas danificadas do plano Z (#787)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/execucao/PLANO_Z_PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
@@ -90377,6 +90551,10 @@
    [
     "shared/site-database.types.ts",
     4
+   ],
+   [
+    "src/pages/QuizPage.tsx",
+    3
    ],
    [
     "src/pages/BackofficePage.tsx",
@@ -90423,23 +90601,19 @@
     3
    ],
    [
-    "src/pages/CustomerQuotePage.tsx",
+    "api/ideas.ts",
     2
    ],
    [
-    "api/commercial-alerts.ts",
+    "src/App.tsx",
     2
    ],
    [
-    "tests/api/maxDuration.test.ts",
+    "src/pages/ApprovalPage.tsx",
     2
    ],
    [
-    "site-supabase/supabase/tests/database/lead_storage.test.sql",
-    2
-   ],
-   [
-    "src/components/CatalogComparisonTray.tsx",
+    "src/pages/CampaignResultPage.tsx",
     2
    ]
   ]

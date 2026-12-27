@@ -269,7 +269,7 @@
     "src/pages/QuizPage.tsx",
     "src/pages/SwipePage.tsx"
    ],
-   "coberto_por_testes": 13
+   "coberto_por_testes": 14
   },
   {
    "arquivo": "src/lib/liveRegion.ts",

@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 625,
+ "total": 626,
  "por_tipo": {
   "contrato": 18,
   "e2e": 58,
   "pytest": 4,
-  "unit": 481
+  "unit": 482
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "tests/",
-   "arquivos": 186
+   "arquivos": 187
   },
   {
    "padrao": "e2e/",
@@ -892,11 +892,11 @@
   {
    "arquivo": "src/components/feed/FeedJourneyChip.test.tsx",
    "tipo": "unit",
-   "linhas": 29,
+   "linhas": 39,
    "testa": [
     "src/components/feed/FeedJourneyChip.tsx"
    ],
-   "casos": 4
+   "casos": 5
   },
   {
    "arquivo": "src/components/feed/feedPreload.test.ts",
@@ -967,14 +967,14 @@
   {
    "arquivo": "src/components/feed/useFeedSource.test.tsx",
    "tipo": "unit",
-   "linhas": 160,
+   "linhas": 173,
    "testa": [
     "src/components/feed/useFeedSource.ts",
     "src/lib/catalogRanking.ts",
     "src/lib/feedCurados.ts",
     "src/types.ts"
    ],
-   "casos": 9
+   "casos": 10
   },
   {
    "arquivo": "src/components/gesture/useSwipeCard.test.ts",
@@ -2041,11 +2041,12 @@
   {
    "arquivo": "src/lib/featureFlags.test.ts",
    "tipo": "unit",
-   "linhas": 61,
+   "linhas": 65,
    "testa": [
+    "shared/flagRoutes.ts",
     "src/lib/featureFlags.ts"
    ],
-   "casos": 6
+   "casos": 7
   },
   {
    "arquivo": "src/lib/feedClassic.test.ts",
@@ -3085,7 +3086,7 @@
   {
    "arquivo": "src/pages/ApprovalPage.test.tsx",
    "tipo": "unit",
-   "linhas": 146,
+   "linhas": 173,
    "testa": [
     "shared/approvalToken.ts",
     "src/context/QuoteCartContext.tsx",
@@ -3095,7 +3096,7 @@
     "src/lib/siteFeatureFlags.ts",
     "src/pages/ApprovalPage.tsx"
    ],
-   "casos": 7
+   "casos": 9
   },
   {
    "arquivo": "src/pages/ApprovalPrintPage.test.tsx",
@@ -3282,11 +3283,11 @@
   {
    "arquivo": "src/pages/IdeaAiPage.test.tsx",
    "tipo": "unit",
-   "linhas": 21,
+   "linhas": 61,
    "testa": [
     "src/pages/IdeaAiPage.tsx"
    ],
-   "casos": 1
+   "casos": 5
   },
   {
    "arquivo": "src/pages/IdeaLandingPage.test.tsx",
@@ -3453,14 +3454,14 @@
   {
    "arquivo": "src/pages/QuizPage.test.tsx",
    "tipo": "unit",
-   "linhas": 242,
+   "linhas": 268,
    "testa": [
     "src/lib/analytics.ts",
     "src/lib/quoteDraft.ts",
     "src/lib/storageKeys.ts",
     "src/pages/QuizPage.tsx"
    ],
-   "casos": 9
+   "casos": 11
   },
   {
    "arquivo": "src/pages/QuizPageMagazine.test.tsx",
@@ -3535,13 +3536,14 @@
   {
    "arquivo": "src/pages/SiteMapPage.test.tsx",
    "tipo": "unit",
-   "linhas": 28,
+   "linhas": 42,
    "testa": [
+    "shared/flagRoutes.ts",
     "shared/ideaLandingPages.ts",
     "shared/siteMap.ts",
     "src/pages/SiteMapPage.tsx"
    ],
-   "casos": 2
+   "casos": 3
   },
   {
    "arquivo": "src/pages/StudioPage.test.tsx",
@@ -3920,7 +3922,7 @@
   {
    "arquivo": "tests/api/ideas.test.ts",
    "tipo": "unit",
-   "linhas": 253,
+   "linhas": 266,
    "testa": [
     "api/_lib/aiProvider.ts",
     "api/_lib/apiError.ts",
@@ -3929,7 +3931,7 @@
     "api/ideas.ts",
     "shared/knowledge.ts"
    ],
-   "casos": 16
+   "casos": 17
   },
   {
    "arquivo": "tests/api/image-metadata.test.ts",
@@ -4255,12 +4257,13 @@
   {
    "arquivo": "tests/api/sitemap.test.ts",
    "tipo": "unit",
-   "linhas": 218,
+   "linhas": 241,
    "testa": [
     "api/sitemap.ts",
-    "shared/campaignYears.ts"
+    "shared/campaignYears.ts",
+    "shared/flagRoutes.ts"
    ],
-   "casos": 12
+   "casos": 13
   },
   {
    "arquivo": "tests/api/validatedHandler.test.ts",
@@ -5065,6 +5068,19 @@
    "casos": 2
   },
   {
+   "arquivo": "tests/ui/rotas-por-flag.test.tsx",
+   "tipo": "unit",
+   "linhas": 66,
+   "testa": [
+    "shared/flagRoutes.ts",
+    "src/components/Layout.tsx",
+    "src/context/QuoteCartContext.tsx",
+    "src/lib/featureFlags.ts",
+    "src/lib/hooks.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "tests/ui/selecao-visivel.test.ts",
    "tipo": "unit",
    "linhas": 23,
@@ -5447,6 +5463,7 @@
   "shared/catalogMeta.ts": 2,
   "shared/contactRules.ts": 3,
   "shared/dates.ts": 1,
+  "shared/flagRoutes.ts": 4,
   "shared/holidays.ts": 1,
   "shared/ideaLandingPages.ts": 5,
   "shared/kitAi.ts": 1,
@@ -5481,7 +5498,7 @@
   "src/components/ConversationForm.tsx": 1,
   "src/components/GiftLoversSignature.tsx": 1,
   "src/components/InternalBreadcrumbs.tsx": 1,
-  "src/components/Layout.tsx": 5,
+  "src/components/Layout.tsx": 6,
   "src/components/MobileHomeGate.tsx": 1,
   "src/components/PrefetchLink.tsx": 1,
   "src/components/ProductCard.tsx": 2,
@@ -5544,7 +5561,7 @@
   "src/components/quiz/ShareResult.tsx": 1,
   "src/context/BrandKitContext.tsx": 2,
   "src/context/CustomerAuthContext.tsx": 1,
-  "src/context/QuoteCartContext.tsx": 22,
+  "src/context/QuoteCartContext.tsx": 23,
   "src/context/brandKit.ts": 1,
   "src/context/customerAuth.ts": 11,
   "src/context/quoteCart.ts": 9,
@@ -5599,7 +5616,7 @@
   "src/lib/customerSelections.ts": 3,
   "src/lib/duel.ts": 1,
   "src/lib/experiments.ts": 1,
-  "src/lib/featureFlags.ts": 1,
+  "src/lib/featureFlags.ts": 2,
   "src/lib/feedClassic.ts": 2,
   "src/lib/feedCurados.ts": 5,
   "src/lib/feedDeadline.ts": 1,
@@ -5608,7 +5625,7 @@
   "src/lib/feedRanking.ts": 1,
   "src/lib/feedViews.ts": 2,
   "src/lib/handoffLink.ts": 1,
-  "src/lib/hooks.ts": 13,
+  "src/lib/hooks.ts": 14,
   "src/lib/http.ts": 4,
   "src/lib/ics.ts": 1,
   "src/lib/ideaLandings.ts": 4,

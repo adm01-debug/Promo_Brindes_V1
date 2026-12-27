@@ -22,7 +22,7 @@
   ],
   "testes": [
    "co-localizado (*.test) (307)",
-   "tests/ (186)",
+   "tests/ (187)",
    "e2e/ (58)"
   ],
   "edge_functions": null,
@@ -53,11 +53,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: links para páginas desligadas somem do rodapé, do mapa do site e do sitemap (#838)",
    "[DDL] fix(privacidade): o aviso diz que guardamos os dados e como pedir exclusão ou bloqueio (#837)",
    "test(campanha): token adulterado do teste nunca coincide com o verdadeiro (#832)",
    "[DDL] fix(avisos): a fila entre sistemas não prende, se refaz e avisa quando precisa de gente (#831)",
-   "[DDL] feat(banco): a limpeza por prazo nasce pausada e so liga por decisao do dono (#829)",
-   "chore(docs): indice de execucao dos planos volta a bater com o codigo (#833)"
+   "[DDL] feat(banco): a limpeza por prazo nasce pausada e so liga por decisao do dono (#829)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

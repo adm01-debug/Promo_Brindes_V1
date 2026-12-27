@@ -238,6 +238,7 @@
    "api/_lib/rateLimit.ts",
    "api/_lib/schemas/zodFields.ts",
    "api/_lib/siteOrigin.ts",
+   "shared/flagRoutes.ts",
    "shared/ideaBands.ts",
    "shared/ideaResult.ts",
    "shared/knowledge.ts"
@@ -385,6 +386,7 @@
    "api/_lib/publicProductPage.ts",
    "shared/campaignYears.ts",
    "shared/catalogAccess.ts",
+   "shared/flagRoutes.ts",
    "shared/ideaLandingPages.ts",
    "shared/siteMap.ts"
   ],
@@ -891,6 +893,7 @@
    "src/types.ts"
   ],
   "src/components/feed/FeedJourneyChip.tsx": [
+   "src/lib/featureFlags.ts",
    "src/lib/journeyName.ts",
    "src/types.ts"
   ],
@@ -1369,6 +1372,9 @@
   "src/lib/experiments.ts": [
    "src/lib/storageKeys.ts"
   ],
+  "src/lib/featureFlags.ts": [
+   "shared/flagRoutes.ts"
+  ],
   "src/lib/feedClassic.ts": [
    "src/lib/storageKeys.ts"
   ],
@@ -1492,6 +1498,9 @@
   ],
   "src/lib/momentReminder.ts": [
    "src/lib/whatsappContact.ts"
+  ],
+  "src/lib/navigation.ts": [
+   "src/lib/featureFlags.ts"
   ],
   "src/lib/novelties.ts": [
    "src/components/feed/feedItems.ts",
@@ -1751,6 +1760,7 @@
    "src/lib/approvalLeadTime.ts",
    "src/lib/approvalUsage.ts",
    "src/lib/catalog.ts",
+   "src/lib/featureFlags.ts",
    "src/lib/images.ts",
    "src/lib/magazineAccent.ts",
    "src/lib/productContent.ts",
@@ -1981,6 +1991,7 @@
    "src/components/social/SectorDemand.tsx",
    "src/context/quoteCart.ts",
    "src/lib/analytics.ts",
+   "src/lib/featureFlags.ts",
    "src/lib/ideaCampaign.ts",
    "src/lib/navigation.ts",
    "src/lib/quoteDraft.ts",
@@ -2143,6 +2154,7 @@
    "src/lib/budgetFit.ts",
    "src/lib/campaignPresets.ts",
    "src/lib/campaignResult.ts",
+   "src/lib/featureFlags.ts",
    "src/lib/hooks.ts",
    "src/lib/ideaCampaign.ts",
    "src/lib/magazineModelPreference.ts",
@@ -2246,6 +2258,7 @@
    "shared/siteMap.ts",
    "src/components/InternalBreadcrumbs.tsx",
    "src/components/Seo.tsx",
+   "src/lib/featureFlags.ts",
    "src/lib/ideaLandings.ts",
    "src/lib/navigation.ts",
    "src/pages/idea.css"

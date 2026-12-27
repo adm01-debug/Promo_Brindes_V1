@@ -523,7 +523,7 @@
     "buildIdeaMessage"
    ],
    "export_default": null,
-   "linhas": 88,
+   "linhas": 90,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1765,7 +1765,6 @@
    "arquivo": "api/ideas.ts",
    "camada": "api",
    "exports": [
-    "IDEA_CLOSED_MESSAGE",
     "IDEA_DAILY_LIMIT",
     "IDEA_GLOBAL_ALERT_PERCENT",
     "IDEA_GLOBAL_DAILY_LIMIT",
@@ -2230,7 +2229,7 @@
     "productLastModified"
    ],
    "export_default": "handler",
-   "linhas": 211,
+   "linhas": 214,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -4415,7 +4414,8 @@
     "FeatureFlag",
     "allFeatureFlagsOff",
     "featureFlagEnabled",
-    "featureFlagsSnapshot"
+    "featureFlagsSnapshot",
+    "isRoutePublished"
    ],
    "export_default": null,
    "linhas": 55,
@@ -4429,14 +4429,15 @@
     "FEATURE_FLAG_VALUES"
    ],
    "papeis": [],
-   "usado_por": 8,
+   "usado_por": 14,
    "usado_por_modulos": [
     "components",
     "components/feed",
     "components/product",
+    "lib",
     "pages"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -4732,7 +4733,7 @@
     "lib",
     "pages"
    ],
-   "coberto_por_testes": 13,
+   "coberto_por_testes": 14,
    "orfao": false
   },
   {
@@ -5775,7 +5776,7 @@
     "navTaskByPath"
    ],
    "export_default": null,
-   "linhas": 125,
+   "linhas": 127,
    "tabelas": [],
    "rpcs": [],
    "edges": [],

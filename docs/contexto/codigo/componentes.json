@@ -475,7 +475,7 @@
     "FeedJourneyChip"
    ],
    "export_default": null,
-   "linhas": 27,
+   "linhas": 28,
    "dominio": "components/feed",
    "hooks_locais": [],
    "tabelas": [],
@@ -1531,7 +1531,7 @@
     "ApprovalPage"
    ],
    "export_default": "ApprovalPage",
-   "linhas": 379,
+   "linhas": 383,
    "dominio": "pages",
    "hooks_locais": [
     "useQuoteCart"
@@ -1790,7 +1790,7 @@
     "IdeaAiPage"
    ],
    "export_default": "IdeaAiPage",
-   "linhas": 360,
+   "linhas": 361,
    "dominio": "pages",
    "hooks_locais": [
     "useQuoteCart"
@@ -1944,7 +1944,7 @@
     "QuizPage"
    ],
    "export_default": "QuizPage",
-   "linhas": 490,
+   "linhas": 493,
    "dominio": "pages",
    "hooks_locais": [
     "useCatalog",
@@ -2030,7 +2030,7 @@
     "SiteMapPage"
    ],
    "export_default": "SiteMapPage",
-   "linhas": 60,
+   "linhas": 61,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],
