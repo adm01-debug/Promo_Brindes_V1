@@ -37,7 +37,7 @@ import {
 } from '../../shared/ideaBands';
 import { SectorDemand } from '../components/social/SectorDemand';
 import { rememberSector, rememberedSector } from '../lib/sectorMemory';
-import { IDEAS_CLOSED_MESSAGE, IDEA_PRICE_NOTE, ideaRequestError, parseIdeaResponse, type IdeaPath, type IdeaRequest, type IdeaResponse } from '../../shared/ideaResult';
+import { ideasClosedMessage, IDEA_PRICE_NOTE, ideaRequestError, parseIdeaResponse, type IdeaPath, type IdeaRequest, type IdeaResponse } from '../../shared/ideaResult';
 import { useQuoteCart } from '../context/quoteCart';
 import { trackFunnelEvent, type ExperienceOrigin, type IdeaErrorReason } from '../lib/analytics';
 import { isRoutePublished } from '../lib/featureFlags';
@@ -347,7 +347,7 @@ export default function IdeaAiPage() {
 
         {status === 'done' && (!resultado || caminhos.length === 0) ? (
           <div className="idea-ai__empty">
-            <p>{resultado === null && erro === null ? IDEAS_CLOSED_MESSAGE : IDEA_EMPTY_MESSAGE}</p>
+            <p>{resultado === null && erro === null ? ideasClosedMessage(isRoutePublished('/quiz')) : IDEA_EMPTY_MESSAGE}</p>
             <div className="idea-ai__empty-actions">
               <Link className="button button--primary" to="/catalogo">Ver o catálogo <ArrowRight size={16} aria-hidden="true" /></Link>
               {isRoutePublished('/quiz') ? <Link className="button button--outline" to="/quiz">Responder o quiz de campanha</Link> : null}

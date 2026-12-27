@@ -44,6 +44,7 @@ describe('Me dá uma ideia — saídas para páginas com flag', () => {
     const hrefs = await pedirIdeias([]);
     expect(hrefs).toContain('/catalogo');
     expect(hrefs).not.toContain('/quiz');
+    expect(screen.getByText(/limite de ideias/)).not.toHaveTextContent(/quiz/);
   });
 
   it('com o Modo escolha ligado, oferece escolher produto a produto', async () => {
@@ -54,5 +55,6 @@ describe('Me dá uma ideia — saídas para páginas com flag', () => {
   it('sem caminho e com o quiz ligado, oferece o quiz', async () => {
     vi.stubEnv('VITE_QUIZ_V2', 'on');
     expect(await pedirIdeias([])).toContain('/quiz');
+    expect(screen.getByText(/limite de ideias/)).toHaveTextContent('o quiz de campanha continuam abertos');
   });
 });
