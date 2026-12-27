@@ -14,6 +14,17 @@ function renderPage() {
 }
 
 describe('PrivacyPage', () => {
+  it('diz que guarda por tempo indeterminado, como pedir exclusão ou bloqueio, e não promete apagar por prazo', () => {
+    const { container } = renderPage();
+    const guarda = screen.getByRole('heading', { name: /armazenamento, prazo e segurança/i }).closest('section')?.textContent ?? '';
+    expect(guarda).toContain('por tempo indeterminado');
+    expect(guarda).toContain('Nenhum desses dados é apagado automaticamente por prazo');
+    const direitos = screen.getByRole('heading', { name: /seus direitos/i }).closest('section')?.textContent ?? '';
+    expect(direitos).toMatch(/exclusão ou o bloqueio, escreva para o encarregado: \S+@\S+/);
+    // A limpeza por prazo está pausada por regra: nenhuma frase pode voltar a dizer que apaga sozinha.
+    expect(container.textContent).not.toMatch(/(eliminad|apagad|expira)\w* (após|em|cerca de|depois de) \d+ dias/i);
+  });
+
   it('declara que a entrega pode estar indisponível em vez de prometer envio', () => {
     renderPage();
     const section = screen.getByRole('heading', { name: /confirmações por e-mail e whatsapp/i }).closest('section');
