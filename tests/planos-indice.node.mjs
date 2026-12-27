@@ -1,7 +1,7 @@
 import { strict as assert } from 'node:assert';
 import { test } from 'node:test';
 import { execFileSync } from 'node:child_process';
-import { readFileSync, copyFileSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync, copyFileSync, existsSync } from 'node:fs';
 
 const OUT = 'docs/INDICE_EXECUCAO_PLANOS_20261122.md';
 const SCRIPT = 'scripts/gerar-indice-etapas.mjs';
@@ -91,7 +91,7 @@ function linhasDoProgresso() {
   return tabela.split('\n').filter((l) => /^\| Z-\d{3} \|/.test(l)).map((l) => l.split('|').map((c) => c.trim()));
 }
 
-test('o progresso do plano tem uma linha própria para cada uma das 300 etapas (Z-002)', () => {
+test(`o progresso do plano tem uma linha própria para cada uma das 300 etapas (${idZ(2)})`, () => {
   assert.deepEqual(linhasDoProgresso().map((celulas) => celulas[1]).sort(), faixa(1, 300));
 });
 
@@ -127,4 +127,22 @@ test('o relatório do bloco H cobre cada etapa e cada decisão do bloco (Z-235)'
   for (const decisao of ['D4', 'D5', 'D7', 'D12', 'D13', 'ZD-08']) {
     assert.ok(primeiras.some((c) => c.trim().startsWith(`${decisao} (`)), `falta a situação de ${decisao}`);
   }
+});
+
+test('as linhas do lote 1 de conteúdo e do kit no feed fecham nas seis colunas da tabela', () => {
+  for (const id of [idZ(144), idZ(180)]) {
+    const celulas = linhasDoProgresso().find((linha) => linha[1] === id);
+    // `split('|')` deixa uma célula vazia antes da primeira e depois da última barra.
+    assert.equal(celulas.length, 8, `${id}: coluna a mais ou a menos`);
+    assert.equal(celulas.at(-1), '', `${id}: linha sem a barra final`);
+  }
+});
+
+test('o lote 1 de conteúdo só aparece entregue com 10 fichas com vídeo, tamanho na mão e texturas', () => {
+  const [, , , estado] = linhasDoProgresso().find((linha) => linha[1] === idZ(144));
+  const completas = readdirSync('content/produtos')
+    .filter((nome) => nome.endsWith('.json'))
+    .map((nome) => JSON.parse(readFileSync(`content/produtos/${nome}`, 'utf8')))
+    .filter((ficha) => ficha.videoUso && ficha.tamanhoNaMao && ficha.texturas?.length);
+  assert.ok(estado !== 'entregue' || completas.length >= 10, `${estado} com ${completas.length} ficha(s) completa(s)`);
 });
