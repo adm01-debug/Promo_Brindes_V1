@@ -17,7 +17,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 |---|---|---|---|---|---|---|---|---|
 | site_private.admin_ddl_log | ~1.1k | 248.0 KB | 104.0 KB | 104.0 KB | ~40 | ~20 | ~380 | 2026-09-27 |
 | site_private.quote_requests | 4 | 168.0 KB | 8.0 KB | 152.0 KB | ~20 | ~290 | ~220 |  |
-| site_private.notification_deliveries | 8 | 160.0 KB | 16.0 KB | 104.0 KB | ~50 | ~45k | ~99.7k | 2026-11-11 |
+| site_private.notification_deliveries | 8 | 160.0 KB | 16.0 KB | 104.0 KB | ~50 | ~45k | ~99.8k | 2026-11-11 |
 | site_private.contact_requests | 0 | 96.0 KB | 8.0 KB | 80.0 KB | 1 | ~40 | ~120 |  |
 | site_private.customer_briefing_assets | 0 | 88.0 KB | 8.0 KB | 72.0 KB | 1 | ~30 | ~120 |  |
 | site_private.consent_receipts | 0 | 72.0 KB | 8.0 KB | 56.0 KB | 5 | ~40 | 6 |  |
@@ -37,9 +37,9 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | site_private.quote_adjustment_requests | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~20 | ~10 |  |
 | public.contratos_produzidos | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | 3 | 1 |  |
 | public.evento_inbox | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | 6 | 0 |  |
-| public.evento_publicacao_falha | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~10 | 4 |  |
-| public.outbox | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~20 | 4 |  |
-| public.outbox_entregas | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~10 | ~260 |  |
+| public.evento_publicacao_falha | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~10 | 8 |  |
+| public.outbox | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~20 | 8 |  |
+| public.outbox_entregas | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~10 | ~270 |  |
 | site_private.customer_kits | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | 9 | 0 |  |
 | site_private.customer_magazines | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~10 | 1 |  |
 | site_private.customer_mockups | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | 9 | 0 |  |
@@ -84,19 +84,19 @@ _nenhum_
 ## Consultas mais custosas (pg_stat_statements, desde o último reset)
 | role | chamadas (~) | total ms (~) | média ms | query |
 |---|---|---|---|---|
-| postgres | ~390 | ~87.7k | 224.38 | `SELECT version, coalesce(name, $1) as name, statements FROM supabase_migrations.schema_migrations` |
+| postgres | ~390 | ~88.1k | 224.65 | `SELECT version, coalesce(name, $1) as name, statements FROM supabase_migrations.schema_migrations` |
 | authenticator | ~180 | ~61.8k | 345.38 | `SELECT name FROM pg_timezone_names` |
-| service_role | ~7.2k | ~42k | 5.81 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_batch_size" FROM json_to_record(pgrst_payload.json_data) AS _("p_batch_size" integer) LIMIT $4) pgrst_b` |
+| service_role | ~7.2k | ~42.1k | 5.82 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_batch_size" FROM json_to_record(pgrst_payload.json_data) AS _("p_batch_size" integer) LIMIT $4) pgrst_b` |
 | service_role | ~3.5k | ~23.5k | 6.68 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_channels", "p_batch_size" FROM json_to_record(pgrst_payload.json_data) AS _("p_channels" text[], "p_bat` |
-| postgres | ~910 | ~13.5k | 14.94 | `SELECT e.extname AS name, e.extversion AS version, n.nspname AS schema, (SELECT default_version FROM pg_available_extensions a WHERE a.name = e.extname) AS available_version FROM pg_extension e JOIN pg_namespace n ON n.o` |
+| postgres | ~910 | ~13.6k | 14.92 | `SELECT e.extname AS name, e.extversion AS version, n.nspname AS schema, (SELECT default_version FROM pg_available_extensions a WHERE a.name = e.extname) AS available_version FROM pg_extension e JOIN pg_namespace n ON n.o` |
 | postgres | ~90 | ~13.3k | 142.74 | `select m->>$1 as version, m->>$2 as name, case when pg_catalog.jsonb_typeof(m->$3) = $4 then array(select pg_catalog.jsonb_array_elements_text(m->$5)) else $6 end as statements from pg_catalog.jsonb_array_elements( coale` |
 | pgbouncer | ~1.9k | ~13.1k | 6.93 | `SELECT t.oid, t.typname, t.typsend, t.typreceive, t.typoutput, t.typinput, coalesce(d.typelem, t.typelem), coalesce(r.rngsubtype, $1), ARRAY ( SELECT a.atttypid FROM pg_attribute AS a WHERE a.attrelid = t.typrelid AND a.` |
-| postgres | ~910 | ~12.9k | 14.25 | `SELECT n.nspname AS schema, p.proname AS name, pg_get_function_identity_arguments(p.oid) AS args, pg_get_function_result(p.oid) AS returns, l.lanname AS language, CASE p.prokind WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 TH` |
+| postgres | ~910 | ~12.9k | 14.26 | `SELECT n.nspname AS schema, p.proname AS name, pg_get_function_identity_arguments(p.oid) AS args, pg_get_function_result(p.oid) AS returns, l.lanname AS language, CASE p.prokind WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 TH` |
 | postgres | ~50 | ~12.1k | 242.95 | `SELECT e.name, n.nspname AS schema, e.default_version, x.extversion AS installed_version, e.comment, ev.schema AS default_version_schema FROM pg_available_extensions e LEFT JOIN pg_extension x ON e.name = x.extname LEFT ` |
 | postgres | ~30 | ~10.8k | 373.07 | `with f as ( -- CTE with sane arg_modes, arg_names, and arg_types. -- All three are always of the same length. -- All three include all args, including OUT and TABLE args. with functions as ( select *, -- proargmodes is n` |
 | postgres | ~910 | ~10.2k | 11.22 | `SELECT n.nspname AS schema, c.relname AS "table", con.conname AS name, CASE con.contype WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 THEN $6 WHEN $7 THEN $8 WHEN $9 THEN $10 ELSE con.contype::text END AS type, pg_get_constrai` |
 | service_role | ~8.9k | ~9.7k | 1.09 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_name", "p_ok", "p_detail" FROM json_to_record(pgrst_payload.json_data) AS _("p_name" text, "p_ok" boole` |
-| postgres | ~910 | ~8.2k | 9.03 | `SELECT n.nspname AS schema, c.relname AS name, GREATEST(c.reltuples::bigint, $1) AS est_rows, pg_total_relation_size(c.oid) AS total_bytes, pg_relation_size(c.oid) AS heap_bytes, pg_indexes_size(c.oid) AS index_bytes, s.` |
+| postgres | ~910 | ~8.2k | 9.04 | `SELECT n.nspname AS schema, c.relname AS name, GREATEST(c.reltuples::bigint, $1) AS est_rows, pg_total_relation_size(c.oid) AS total_bytes, pg_relation_size(c.oid) AS heap_bytes, pg_indexes_size(c.oid) AS index_bytes, s.` |
 | postgres | ~910 | ~8.1k | 8.91 | `SELECT version, name, statements FROM supabase_migrations.schema_migrations ORDER BY version` |
 | postgres | ~910 | ~7.7k | 8.52 | `SELECT n.nspname AS schema, t.relname AS "table", ic.relname AS name, pg_get_indexdef(ix.indexrelid) AS definition, ix.indisunique AS is_unique, ix.indisprimary AS is_primary, ix.indisvalid AS is_valid, am.amname AS meth` |
 
@@ -104,8 +104,9 @@ _nenhum_
 ## Conexões
 | usuário | estado | n |
 |---|---|---|
-| authenticator | idle | 3 |
-| pgbouncer | idle | 1 |
+| authenticator | idle | 4 |
+| pgbouncer | idle | 2 |
 | postgres | active | 1 |
 | supabase_admin | idle | 3 |
 | supabase_admin |  | 1 |
+| supabase_storage_admin | idle | 1 |

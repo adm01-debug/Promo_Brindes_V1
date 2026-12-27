@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a156b03fa903d1ead91b3798734c88ed8ffafd4e` (2026-12-27T18:32:17Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `42d8454b24477e8f855acc3eb8778d95e9042be3` (2026-12-27T19:47:43Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1924 |
 | arquivos_codigo | 1084 |
-| linhas_codigo | 149060 |
+| linhas_codigo | 149064 |
 | rotas | 64 |
 | rotas_http_backend | 27 |
 | vistas_por_id | 0 |
@@ -219,21 +219,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (216)
-- scripts/check-performance-budget.mjs (74)
-- src/styles.css (60)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (217)
+- scripts/check-performance-budget.mjs (71)
 - docs/execucao/PLANO_Z_PROGRESSO.md (58)
-- src/pages/QuotePage.tsx (45)
-- e2e/smoke.spec.ts (44)
-- docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (43)
-- src/pages/ProductPage.tsx (40)
-- docs/inventario-afirmacoes/afirmacoes.json (39)
-- src/components/QuoteDrawer.tsx (39)
-- src/lib/analytics.ts (39)
-- tests/check-performance-budget.node.mjs (39)
-- package.json (38)
-- docs/DATABASE_DICTIONARY.md (36)
-- docs/inventario-afirmacoes/INVENTARIO.md (35)
+- src/styles.css (57)
+- src/pages/QuotePage.tsx (42)
+- docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (40)
+- e2e/smoke.spec.ts (40)
+- src/pages/ProductPage.tsx (37)
+- docs/inventario-afirmacoes/afirmacoes.json (36)
+- src/components/QuoteDrawer.tsx (36)
+- src/lib/analytics.ts (36)
+- tests/check-performance-budget.node.mjs (36)
+- package.json (35)
+- docs/inventario-afirmacoes/INVENTARIO.md (32)
+- src/App.tsx (32)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -482,6 +482,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-27 `42d8454` test(campanha): token adulterado do teste nunca coincide com o verdadeiro (#832)
 - 2026-12-27 `a156b03` [DDL] fix(avisos): a fila entre sistemas não prende, se refaz e avisa quando precisa de gente (#831)
 - 2026-12-27 `095c53b` [DDL] feat(banco): a limpeza por prazo nasce pausada e so liga por decisao do dono (#829)
 - 2026-12-27 `0c8dd45` chore(docs): indice de execucao dos planos volta a bater com o codigo (#833)
@@ -496,7 +497,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-26 `d388aac` feat(z): prazo na gaveta (Z-159) e verba no quiz (Z-155) — resgate da branch orfa da ex-790 (#819)
 - 2026-12-26 `d125e44` fix: faixa de preço lê as colunas reais de v_site_price_bands (Z-154) (#818)
 - 2026-12-26 `e72bd3c` feat: v2 dos webhooks de entrada e contrato Zod do shared-selections (rebase da #802) (#812)
-- 2026-12-26 `74310cf` infra(ci): crons saem do minuto 0 para a fila do GitHub parar de engolir o disparo (#809)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
