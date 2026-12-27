@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-27 03:57 UTC · HEAD em `1db615781` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-27 04:24 UTC · HEAD em `7cdf50cfa` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -261,7 +261,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-025` | [baixo · S] · Área de toque e espaçamento do retorno no celular | `src/components/BackLink.tsx:18` |
 | `N-026` | [baixo · S] · Ordem de tabulação do retorno | `src/components/BackLink.tsx:17` |
 | `N-027` | [baixo · S] · Evento de uso do retorno | `src/components/BackLink.tsx:20`<br>`src/components/BackLink.tsx:28`<br>`src/components/ReturnActions.tsx:33` |
-| `N-028` | [baixo · S] · Documentar a política de retorno | `docs/agentes/regras-dominio.md:84`<br>`src/components/Layout.tsx:153` |
+| `N-028` | [baixo · S] · Documentar a política de retorno | `docs/agentes/regras-dominio.md:90`<br>`src/components/Layout.tsx:153` |
 | `N-029` | [alto · M] · Ligar as sobreposições ao histórico | `src/components/Layout.tsx:216`<br>`src/components/ProductGallery.tsx:44`<br>`src/components/QuoteDrawer.tsx:195` |
 | `N-030` | [alto · S] · Comitar o que foi digitado antes de qualquer fechamento | `src/components/QuoteDrawer.test.tsx:208`<br>`src/components/QuoteDrawer.tsx:121` |
 | `N-031` | [alto · S] · Não abrir o painel a cada produto adicionado | `e2e/feed-to-briefing.mobile.spec.ts:60`<br>`src/components/Layout.addNotice.test.tsx:32`<br>`src/components/Layout.tsx:447` |
