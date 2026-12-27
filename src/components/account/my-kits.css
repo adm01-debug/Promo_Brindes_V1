@@ -25,6 +25,8 @@
 .my-kits__identity i { width: 12px; height: 12px; border-radius: 3px; border: 1px solid var(--line); }
 .my-kits__actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .my-kits__actions button, .my-kits__actions a { display: inline-flex; gap: 6px; align-items: center; font-size: 0.78rem; padding: 6px 10px; }
+.my-kits__actions button, .my-kits__actions a { min-height: 36px; border: 1px solid var(--ink); border-radius: 999px; background: var(--white); font-weight: 700; cursor: pointer; }
+.my-kits__actions button:disabled { opacity: 0.6; cursor: not-allowed; }
 .my-kits__actions button.is-danger { border-color: var(--red, #b42318); color: var(--red, #b42318); }
 @media (max-width: 620px) { .my-kits__actions button, .my-kits__actions a { flex: 1 1 auto; justify-content: center; } }
 

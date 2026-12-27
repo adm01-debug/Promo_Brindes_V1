@@ -4,6 +4,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { productLinkState } from '../lib/catalogReturn';
 import { duelProducts } from '../lib/duel';
 import { replaceBrokenProductImage } from '../lib/images';
+import { useDuelUsage } from '../lib/useDuelUsage';
 import type { CatalogProduct } from '../types';
 
 function comparisonDimensions(product: CatalogProduct): string {
@@ -26,7 +27,8 @@ interface CatalogComparisonTrayProps {
 export function CatalogComparisonTray({ comparison, expanded, notice, noticeAttempt, onToggleExpanded, onClear, onRemove }: CatalogComparisonTrayProps) {
   const location = useLocation();
   const [first, second] = comparison;
-  const duel = useMemo(() => (first && second ? duelProducts(first, second) : null), [first, second]);
+  const usage = useDuelUsage(first?.sku, second?.sku);
+  const duel = useMemo(() => (first && second ? duelProducts(first, second, { usage }) : null), [first, second, usage]);
   if (!comparison.length) return null;
   const linkState = productLinkState(location.pathname, location.search);
   return (
