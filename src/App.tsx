@@ -3,7 +3,7 @@ import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { Layout } from './components/Layout';
-import { featureFlagEnabled } from './lib/featureFlags';
+import { isRoutePublished } from './lib/featureFlags';
 import { RouteProgress } from './components/RouteProgress';
 import { trackRouteLoad } from './lib/routeLoad';
 import { RouteTransition } from './components/RouteTransition';
@@ -224,8 +224,8 @@ export default function App() {
                     <Route path="/montar-kit" element={<KitBuilderPage />} />
                     <Route path="/datas-comemorativas" element={<CommemorativeDatesPage />} />
                     <Route path="/tendencias" element={<TrendsPage />} />
-                    {featureFlagEnabled("quizV2") ? <Route path="/quiz" element={<QuizPage />} /> : null}
-                    {featureFlagEnabled("swipe") ? <Route path="/escolher" element={<SwipePage />} /> : null}
+                    {isRoutePublished("/quiz") ? <Route path="/quiz" element={<QuizPage />} /> : null}
+                    {isRoutePublished("/escolher") ? <Route path="/escolher" element={<SwipePage />} /> : null}
                     {/* Z-093: resultado da campanha compartilhado por link assinado. */}
                     <Route path="/campanha/:token" element={<CampaignResultPage />} />
                     <Route path="/duelo" element={<DuelPage />} />
@@ -243,7 +243,7 @@ export default function App() {
                     <Route path="/presente/:token" element={<PresentPage />} />
                     <Route path="/ideias" element={<IdeaIndexPage />} />
                     <Route path="/ideias/:topic" element={<IdeaLandingPage />} />
-                    {featureFlagEnabled("ideasAi") ? <Route path="/ideia" element={<IdeaAiPage />} /> : null}
+                    {isRoutePublished("/ideia") ? <Route path="/ideia" element={<IdeaAiPage />} /> : null}
                     <Route path="/sobre" element={<AboutPage />} />
                     <Route path="/contato" element={<ContactPage />} />
                     <Route path="/privacidade" element={<PrivacyPage />} />
@@ -254,7 +254,7 @@ export default function App() {
                     <Route path="/minha-conta" element={<CustomerAccountPage />} />
                     <Route path="/minha-conta/orcamentos/:id" element={<CustomerQuotePage />} />
                     {/* Z-240: estúdio da marca — logo, fundo branco e paleta sem sair do navegador. */}
-                    {featureFlagEnabled("brandStudio") ? <Route path="/estudio" element={<StudioPage />} /> : null}
+                    {isRoutePublished("/estudio") ? <Route path="/estudio" element={<StudioPage />} /> : null}
                     <Route path="/admin/orcamentos" element={<BackofficePage />} />
                     <Route path="/admin/contatos" element={<ContactBackofficePage />} />
                     {/* Z-162: marca a area do logo sobre a foto; noindex + login de cliente (mesma guarda do backoffice). */}
