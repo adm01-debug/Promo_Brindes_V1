@@ -2269,6 +2269,9 @@ export type Database = {
         }
         Returns: Json
       }
+      lead_captado_montar: { Args: { p_lead: string }; Returns: Json }
+      lead_captado_pode_sair: { Args: { p_lead: string }; Returns: boolean }
+      lead_captado_republicar: { Args: { p_limite?: number }; Returns: number }
       link_shared_selections: {
         Args: { p_email_sha256: string; p_links: Json }
         Returns: number
@@ -2357,6 +2360,10 @@ export type Database = {
           p_reason: string
         }
         Returns: Json
+      }
+      segurar_lead_captado: {
+        Args: { p_lead: string; p_motivo: string }
+        Returns: undefined
       }
       shared_selection_branding_is_valid: {
         Args: { p_branding: Json }

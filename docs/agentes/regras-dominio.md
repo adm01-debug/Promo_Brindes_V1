@@ -45,9 +45,15 @@ site. Qualquer tela que sugira preço, carrinho ou checkout está fora do produt
   no aviso nunca recusa o pedido.
 - O aviso leva só o que reconhece a pessoa. Itens, verba, prazo e observação ficam no site; quem atende abre
   `/admin/orcamentos?pedido=<lead_captado_id>`.
+- Só sai enquanto o pedido vale: consentimento de contato retirado, spam ou apagamento do titular encerram o
+  aviso guardado, na fila ou em nova tentativa, e nenhum reenvio o reabre
+  (`20261227013000_lead_captado_respeita_retirada.sql`). Não desfaça os gatilhos `*_segurar_lead`,
+  `*_lead_apagado` e `outbox_entregas_barrar_lead`, nem numa volta. Na fila, `entrega_morta` com motivo de
+  retirada é o esperado, não defeito.
 - Sem destino ativo nada sai: a tentativa espera em `public.evento_publicacao_falha`. Para ligar: guardar a
   senha do par no cofre do banco como `promo_eventos_hmac_singu` (ou na variável `PROMO_EVENTOS_HMAC_SINGU`),
-  `eventos_destino_salvar(...)` e depois `eventos_republicar_sem_destino('lead.captado')`. Para desligar:
+  `eventos_destino_salvar(...)` e depois `select site_private.lead_captado_republicar()`, que também refaz o
+  que falhou ao publicar (`erro_ao_publicar` em `evento_fila_motivos`). Para desligar:
   `eventos_destino_ativar('singu', false)`.
 - Quem entrega é `api/_lib/eventosDespachante.ts`, de carona no cron de `/api/commercial-alerts` (5 min). O
   arquivo `20261226215000_promo_eventos.sql` é cópia do kit: não edite, suba de versão.
