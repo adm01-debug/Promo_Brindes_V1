@@ -119,7 +119,7 @@ describe('BrandKitAccount', () => {
     fireEvent.click(screen.getByRole('button', { name: /apagar/i }));
 
     await waitFor(() => expect(deleteMyBrandKit).toHaveBeenCalledWith('kit-1'));
-    expect(await screen.findByText(/marca "aurora" apagada/i)).toBeInTheDocument();
+    expect(await screen.findByText(/marca "aurora" excluída da conta/i)).toBeInTheDocument();
     expect(screen.getByText(/nenhuma marca guardada na conta ainda/i)).toBeInTheDocument();
   });
 });

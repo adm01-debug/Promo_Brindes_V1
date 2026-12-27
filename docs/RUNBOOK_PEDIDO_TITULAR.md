@@ -39,7 +39,8 @@ A função, criada em `20260916200000_add_customer_data_erasure.sql` e redefinid
 `20261212000000_add_brand_studio_tables.sql`):
 
 - Devolve `protocol` e `blockedAt`: informe os dois ao titular.
-- É idempotente — rodar duas vezes com o mesmo e-mail não duplica efeito nem falha.
+- É idempotente — repetir sem dado novo devolve o mesmo protocolo. Se a pessoa voltou a usar o site
+  depois, o dado novo ganha outro protocolo; `erased_customer_identities.protocols` guarda todos.
 - Normaliza o e-mail internamente (`site_private.normalize_email`) — não precisa
   garantir maiúsculas/minúsculas ou espaços antes de chamar.
 - Anonimiza `quote_requests` e `contact_requests`, inclusive notas e texto livre —
@@ -81,7 +82,10 @@ select occurred_at, performed_by, filter, row_count from site_private.pii_read_a
 where table_name = 'customer_data_vault' order by occurred_at desc;
 ```
 
-Consulta direta à tabela não deixa esse registro; não use. A linha de menor `id` de cada registro,
+Consulta direta à tabela não deixa esse registro; não use. Isso vale também para os papéis de
+leitura geral do Supabase (`supabase_read_only_user`, usado pela consulta de leitura, e
+`supabase_etl_admin`): eles alcançam a tabela. O cofre não é cifrado de propósito, porque um backup
+restaurado sem a chave perderia os dados. A linha de menor `id` de cada registro,
 dentro do protocolo, é o estado original. Desfazer é pedido do titular ou ordem do jurídico:
 devolva as linhas com um roteiro ensaiado em banco descartável, nunca à mão em produção.
 

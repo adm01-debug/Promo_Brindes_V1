@@ -2,7 +2,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(35);
+select plan(43);
 
 insert into auth.users (id, email, email_confirmed_at, raw_user_meta_data) values
   ('aaaaaaaa-0000-4000-8000-00000000000a', 'dona@example.test', now(), '{"name":"Dona"}'),
@@ -13,7 +13,8 @@ $$;
 create temp table tabelas (t text primary key);
 insert into tabelas select unnest(array['quote_requests', 'quote_items', 'quote_adjustment_requests', 'quote_request_events', 'proposal_documents',
   'commercial_audit_log', 'contact_requests', 'consent_receipts', 'approval_events', 'subject_right_requests', 'customer_profiles', 'customer_selections',
-  'customer_briefing_assets', 'customer_brand_kits', 'customer_kits', 'customer_magazines', 'customer_mockups', 'customer_moments', 'customer_occasion_favorites', 'shared_selections']);
+  'customer_briefing_assets', 'customer_brand_kits', 'customer_kits', 'customer_magazines', 'customer_mockups', 'customer_moments', 'customer_occasion_favorites', 'shared_selections',
+  'commercial_operators', 'notification_deliveries']);
 create temp table foto (t text, linha jsonb);
 create function pg_temp.fotografar() returns void language plpgsql as $$
 declare v text; begin
@@ -55,6 +56,7 @@ insert into site_private.customer_magazines (id, owner_id, nome, modelo) values
 insert into site_private.customer_occasion_favorites (customer_user_id, occasion_id) values ('aaaaaaaa-0000-4000-8000-00000000000a', 'dia-das-maes');
 insert into site_private.shared_selections (management_token_hash, items, person_email_sha256)
 values (repeat('c', 64), '[{"id":"33333333-3333-4333-8333-333333333333","q":10}]', site_private.email_hash('dona@example.test'));
+insert into site_private.commercial_operators (user_id, display_name, is_active) values ('aaaaaaaa-0000-4000-8000-00000000000a', 'Dona tambem opera', true);
 insert into site_private.quote_requests (client_request_id, request_hash, source, contact_name, company, email, phone, client_submitted_at)
 values ('bloqueio-alheio-01', repeat('d', 64), 'site-promo-brindes', 'Outra Pessoa', 'Outra', 'outra@example.test', '(11) 95555-0002', now());
 
@@ -91,7 +93,9 @@ select is(pg_temp.em_uso(), '', 'nenhuma tabela em uso guarda dado da pessoa');
 select ok(not site_private.lead_captado_pode_sair((select id from pedido)), 'o pedido nao sai mais para outro sistema');
 select is((select count(*)::int from site_private.shared_selections where revoked_at is null and management_token_hash = repeat('c', 64)), 0, 'o link dela para de abrir');
 select ok((select title like 'Dados bloqueados a pedido do titular (protocolo BL%' from site_private.quote_request_events where event_type = 'data_erased'), 'a linha do tempo diz bloqueado, com o protocolo');
-select is((select protocol from site_private.erased_customer_identities where email_sha256 = site_private.email_hash('dona@example.test')), (select r ->> 'protocol' from resposta), 'a identidade aponta para o protocolo');
+select is((select protocols from site_private.erased_customer_identities where email_sha256 = site_private.email_hash('dona@example.test')), (select array[r ->> 'protocol'] from resposta), 'a identidade aponta para o protocolo');
+select ok(exists (select 1 from site_private.customer_data_vault where source_table = 'commercial_operators' and row_data ->> 'display_name' = 'Dona tambem opera'), 'quem tambem era operador nao perde o cadastro');
+select ok(exists (select 1 from site_private.customer_data_vault where source_table = 'public.evento_publicacao_falha' and row_data #>> '{dados,nome}' = 'Dona Fulana'), 'o conteudo do aviso que esperava tambem fica');
 select is((select contact_name from site_private.quote_requests where client_request_id = 'bloqueio-alheio-01'), 'Outra Pessoa', 'quem nao pediu nada nao e tocado');
 select ok(not exists (select 1 from site_private.customer_data_vault where row_data::text ~ 'Outra Pessoa'), 'nem entra no cofre');
 
@@ -108,7 +112,17 @@ select pg_temp.fotografar();
 create temp table atendimento as select public.erase_customer_data('outra@example.test') r;
 select is(pg_temp.perdidas((select r ->> 'protocol' from atendimento)), 0, 'pedido feito por fora tambem nao perde nada');
 select isnt((select r ->> 'protocol' from atendimento), (select r ->> 'protocol' from resposta), 'cada pedido tem o seu protocolo');
-select lives_ok($$ select public.erase_customer_data('outra@example.test') $$, 'repetir o pedido nao falha');
+create temp table repetido as select public.erase_customer_data('outra@example.test') r;
+select is((select r ->> 'protocol' from repetido), (select r ->> 'protocol' from atendimento), 'repetir o pedido devolve o MESMO protocolo, o que leva aos dados');
+select is((select (r ->> 'blockedAt')::timestamptz from repetido), (select (r ->> 'blockedAt')::timestamptz from atendimento), 'com a data do bloqueio de verdade');
+select is((select cardinality(protocols) from site_private.erased_customer_identities where email_sha256 = site_private.email_hash('outra@example.test')), 1, 'e a identidade nao ganha protocolo vazio');
+insert into site_private.quote_requests (client_request_id, request_hash, source, contact_name, company, email, phone, client_submitted_at)
+values ('bloqueio-voltou-01', repeat('f', 64), 'site-promo-brindes', 'Outra Pessoa', 'Outra', 'outra@example.test', '(11) 95555-0002', now());
+create temp table voltou as select public.erase_customer_data('outra@example.test') r;
+select isnt((select r ->> 'protocol' from voltou), (select r ->> 'protocol' from atendimento), 'quem voltou a usar o site e pede de novo ganha outro protocolo');
+select is((select protocols from site_private.erased_customer_identities where email_sha256 = site_private.email_hash('outra@example.test')),
+  array[(select r ->> 'protocol' from atendimento), (select r ->> 'protocol' from voltou)], 'e a identidade guarda os dois, sem esconder o primeiro');
+select matches((select public.erase_customer_data('nunca-usou@example.test') ->> 'protocol'), '^BL', 'pedido de quem nao tinha dado tambem ganha protocolo');
 select is(current_setting('site.titular_block_protocol', true), '', 'o protocolo nao vaza para a proxima operacao');
 select throws_ok($$ select public.erase_customer_data('nao-e-email') $$, '22023', 'invalid_erasure_email', 'e-mail invalido continua recusado');
 
@@ -129,7 +143,7 @@ select is((select count(*)::int from tabelas where not exists (select 1 from pg_
 select is((select string_agg(c.relname, ', ') from pg_class c join pg_namespace n on n.oid = c.relnamespace and n.nspname = 'site_private'
   where c.relkind = 'r' and exists (select 1 from pg_constraint f where f.contype = 'f' and f.conrelid = c.oid and f.confdeltype = 'c'
     and f.confrelid in ('auth.users'::regclass, 'site_private.quote_requests'::regclass, 'site_private.contact_requests'::regclass))
-    and c.relname not in (select t from tabelas) and c.relname <> 'commercial_operators'), null, 'tabela nova ligada a conta ou pedido precisa entrar no cofre');
+    and c.relname not in (select t from tabelas)), null, 'tabela nova ligada a conta ou pedido precisa entrar no cofre');
 
 select * from finish();
 rollback;

@@ -32,7 +32,7 @@ export interface AccountBlock { protocol: string; blockedAt: string }
  */
 export function accountBlockedMessage({ protocol, blockedAt }: AccountBlock): string {
   const dia = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo' }).format(new Date(blockedAt));
-  return `Seus dados foram bloqueados em ${dia} e esta conta foi encerrada. Protocolo ${protocol}: anote. Eles saem do atendimento e ficam guardados, com acesso restrito ao administrador. As mensagens que nossa equipe comercial já recebeu por e-mail ficam fora deste bloqueio. Para tratar delas ou pedir a exclusão definitiva, escreva para ${DPO_EMAIL} e informe o protocolo.`;
+  return `Seus dados foram bloqueados em ${dia} e esta conta foi encerrada. Protocolo ${protocol}: anote. Eles saem do atendimento e ficam guardados, com acesso restrito à administração do sistema. As mensagens que nossa equipe comercial já recebeu por e-mail ficam fora deste bloqueio. Para tratar delas ou pedir a exclusão definitiva, escreva para ${DPO_EMAIL} e informe o protocolo.`;
 }
 
 export const DATA_PROTECTION_AUTHORITY = 'Autoridade Nacional de Proteção de Dados (ANPD)';

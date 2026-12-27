@@ -2,9 +2,11 @@
 -- Decisao do dono de 27/12/2026, provisoria ate o juridico responder.
 --
 -- 1. site_private.customer_data_vault: cada linha que o pedido muda ou exclui e guardada
---    inteira antes, com protocolo e data. Ninguem le por API nem pelo painel; so o
---    administrador do banco, por site_private.open_customer_vault, que exige nome e motivo e
---    registra a abertura em pii_read_audit_log.
+--    inteira antes, com protocolo e data. Ninguem le por API nem pelo painel. Quem administra
+--    abre por site_private.open_customer_vault, que exige nome e motivo e registra a abertura.
+--    LIMITE: papeis administrativos com leitura geral (postgres, supabase_read_only_user,
+--    supabase_etl_admin) alcancam a tabela direto, sem esse registro. Nao foi cifrado de
+--    proposito: um backup restaurado sem a chave perderia os dados.
 -- 2. public.erase_customer_data (atendimento) e public.delete_my_data (a propria pessoa)
 --    guardam primeiro e depois tiram os dados das tabelas em uso, pelo mesmo caminho ja provado:
 --    painel, fila de avisos, lembrete, links e conta deixam de enxerga-los.
@@ -35,9 +37,9 @@ comment on table site_private.customer_data_vault is
 comment on column site_private.customer_data_vault.protocol is
   'Protocolo do pedido de apagamento; nulo quando foi exclusao comum na conta.';
 
-alter table site_private.erased_customer_identities add column if not exists protocol text;
-comment on column site_private.erased_customer_identities.protocol is
-  'Protocolo do ultimo bloqueio desta identidade; aponta para customer_data_vault.';
+alter table site_private.erased_customer_identities add column if not exists protocols text[] not null default '{}';
+comment on column site_private.erased_customer_identities.protocols is
+  'Todos os protocolos de bloqueio desta identidade, do primeiro ao ultimo; cada um aponta para customer_data_vault.';
 
 create or replace function site_private.keep_customer_row()
 returns trigger
@@ -47,7 +49,9 @@ set search_path = ''
 as $$
 begin
   insert into site_private.customer_data_vault (protocol, source_table, operation, row_data, actor_user_id)
-  values (nullif(current_setting('site.titular_block_protocol', true), ''), tg_table_name, tg_op, to_jsonb(old), auth.uid());
+  values (nullif(current_setting('site.titular_block_protocol', true), ''),
+    case tg_table_schema when 'site_private' then tg_table_name else tg_table_schema || '.' || tg_table_name end,
+    tg_op, to_jsonb(old), auth.uid());
   return null;
 end;
 $$;
@@ -84,18 +88,23 @@ revoke all on function site_private.open_customer_vault(text, text, text, uuid) 
 comment on function site_private.open_customer_vault(text, text, text, uuid) is
   'Unica porta de leitura do cofre: exige nome, motivo e um alvo (protocolo ou conta) e registra a abertura em pii_read_audit_log.';
 
+-- commercial_operators entra porque sai em cascata com a conta; os avisos e a fila de eventos,
+-- porque o bloqueio muda o estado deles e apaga o conteudo da copia.
 do $$
 declare
   t text;
 begin
   foreach t in array array[
-    'quote_requests', 'quote_items', 'quote_adjustment_requests', 'quote_request_events', 'proposal_documents',
+    'commercial_operators', 'notification_deliveries', 'quote_requests', 'quote_items', 'quote_adjustment_requests', 'quote_request_events', 'proposal_documents',
     'commercial_audit_log', 'contact_requests', 'consent_receipts', 'approval_events', 'subject_right_requests',
     'customer_profiles', 'customer_selections', 'customer_briefing_assets', 'customer_brand_kits', 'customer_kits',
     'customer_magazines', 'customer_mockups', 'customer_moments', 'customer_occasion_favorites', 'shared_selections'
   ] loop
     execute format('create or replace trigger %I after delete on site_private.%I for each row execute function site_private.keep_customer_row()', t || '_keep_deleted', t);
     execute format('create or replace trigger %I after update on site_private.%I for each row when (coalesce(current_setting(''site.titular_block_protocol'', true), '''') <> '''' and old is distinct from new) execute function site_private.keep_customer_row()', t || '_keep_blocked', t);
+  end loop;
+  foreach t in array array['outbox', 'outbox_entregas', 'evento_publicacao_falha'] loop
+    execute format('create or replace trigger %I after update on public.%I for each row when (coalesce(current_setting(''site.titular_block_protocol'', true), '''') <> '''' and old is distinct from new) execute function site_private.keep_customer_row()', t || '_keep_blocked', t);
   end loop;
 end;
 $$;
@@ -121,28 +130,52 @@ set search_path = ''
 as $$
 declare
   v_email text := site_private.normalize_email(p_email);
+  v_hash text := site_private.email_hash(p_email);
   v_protocol text := 'BL' || to_char(now() at time zone 'America/Sao_Paulo', 'YYMMDD') || '-'
     || upper(substr(md5(gen_random_uuid()::text), 1, 8));
+  v_previous text;
+  v_blocked_at timestamptz := now();
+  v_user_ids uuid[];
   v_result jsonb;
 begin
+  -- Dois pedidos da mesma pessoa ao mesmo tempo: o segundo espera e encontra tudo ja guardado.
+  perform pg_advisory_xact_lock(hashtextextended('titular_block:' || coalesce(v_hash, ''), 0));
   perform set_config('site.titular_block_protocol', v_protocol, true);
-  -- A conta e excluida no fim; a identidade dela fica no cofre (nunca a senha).
-  insert into site_private.customer_data_vault (protocol, source_table, operation, row_data, actor_user_id)
-  select v_protocol, 'auth.users', 'SNAPSHOT', jsonb_build_object(
-      'id', conta.id, 'email', conta.email, 'email_confirmed_at', conta.email_confirmed_at,
-      'raw_user_meta_data', conta.raw_user_meta_data, 'created_at', conta.created_at
-    ), auth.uid()
+
+  -- A conta e excluida no fim; tudo dela fica no cofre, menos senha e codigos de acesso.
+  select coalesce(array_agg(conta.id), '{}'::uuid[]) into v_user_ids
   from auth.users conta
   where (lower(conta.email) = v_email
       or conta.id in (select profile.user_id from site_private.customer_profiles profile where profile.verified_email = v_email))
     and (p_user_id is null or conta.id = p_user_id);
+  insert into site_private.customer_data_vault (protocol, source_table, operation, row_data, actor_user_id)
+  select v_protocol, 'auth.users', 'SNAPSHOT', to_jsonb(conta) - array['encrypted_password', 'confirmation_token', 'recovery_token',
+      'email_change_token_new', 'email_change_token_current', 'phone_change_token', 'reauthentication_token'], auth.uid()
+  from auth.users conta where conta.id = any(v_user_ids);
+  if to_regclass('auth.identities') is not null then
+    execute 'insert into site_private.customer_data_vault (protocol, source_table, operation, row_data, actor_user_id)
+      select $1, ''auth.identities'', ''SNAPSHOT'', to_jsonb(identidade), auth.uid() from auth.identities identidade where identidade.user_id = any($2)'
+      using v_protocol, v_user_ids;
+  end if;
 
   v_result := site_private.anonymize_customer_data(p_email, p_user_id);
   perform set_config('site.titular_block_protocol', '', true);
 
-  update site_private.erased_customer_identities
-     set protocol = v_protocol
-   where email_sha256 = site_private.email_hash(p_email);
+  -- Pedido repetido nao guarda linha nova: vale o protocolo que ja existe, o que leva aos dados.
+  if exists (select 1 from site_private.customer_data_vault where protocol = v_protocol) then
+    update site_private.erased_customer_identities set protocols = protocols || v_protocol where email_sha256 = v_hash;
+  else
+    select identidade.protocols[cardinality(identidade.protocols)] into v_previous
+    from site_private.erased_customer_identities identidade where identidade.email_sha256 = v_hash;
+    if v_previous is not null then
+      v_protocol := v_previous;
+      select min(guardado.stored_at) into v_blocked_at from site_private.customer_data_vault guardado where guardado.protocol = v_protocol;
+    else
+      -- Nada havia para guardar: o pedido fica registrado com protocolo proprio.
+      update site_private.erased_customer_identities set protocols = array[v_protocol] where email_sha256 = v_hash;
+    end if;
+  end if;
+
   update site_private.quote_request_events event
      set title = 'Dados bloqueados a pedido do titular (protocolo ' || v_protocol || ')'
     from site_private.customer_data_vault guardado
@@ -151,13 +184,32 @@ begin
      and event.event_type = 'data_erased' and event.created_at = now();
 
   -- Nenhum arquivo e para remover: a lista antiga orientava a exclusao manual no Storage.
-  return v_result || jsonb_build_object('protocol', v_protocol, 'blockedAt', now(), 'storagePathsToRemove', '[]'::jsonb);
+  return v_result || jsonb_build_object('protocol', v_protocol, 'blockedAt', v_blocked_at, 'storagePathsToRemove', '[]'::jsonb);
 end;
 $$;
 revoke all on function public.erase_customer_data(text, uuid) from public, anon, authenticated, service_role, site_api;
 grant execute on function public.erase_customer_data(text, uuid) to service_role;
 comment on function public.erase_customer_data(text, uuid) is
   'Pedido de apagamento do titular: BLOQUEIA. Guarda tudo em customer_data_vault com protocolo e tira os dados de uso. Nada e excluido de vez (decisao do dono de 27/12/2026, ate o juridico responder).';
+
+-- A propria pessoa: a trava vem antes de qualquer escrita, senao dois cliques se esperam em circulo.
+create or replace function public.delete_my_data()
+returns jsonb
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_user_id uuid := auth.uid();
+  v_email text := site_private.current_titular_verified_email();
+begin
+  perform pg_advisory_xact_lock(hashtextextended('titular_block:' || site_private.email_hash(v_email), 0));
+  -- Registra que o direito foi exercido pela propria pessoa. No segundo clique a conta ja saiu.
+  insert into site_private.subject_right_requests (subject_user_id, right_type)
+  select conta.id, 'delete' from auth.users conta where conta.id = v_user_id;
+  return public.erase_customer_data(v_email, v_user_id);
+end;
+$$;
 
 -- Arquivo excluido pela pessoa tambem fica: a fila so anda com a limpeza automatica ligada.
 create or replace function public.get_briefing_asset_retention_candidates(p_batch_size integer default 100)
