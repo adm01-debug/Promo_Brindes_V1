@@ -1,5 +1,5 @@
 # docs:
-#   gatilho: agendado a cada 15 minutos (4-59/15: fora do minuto 0, onde o GitHub atrasa ou
+#   gatilho: agendado a cada 20 minutos (4-59/20: fora do minuto 0, onde o GitHub atrasa ou
 #            descarta a execucao da fila) e dispatch manual
 #   prova: que `/api/notifications` e invocado com o `CRON_SECRET` mesmo com a Vercel no plano Hobby, que so aceita cron diario
 #   falha: o job fica vermelho quando a rota responde 401 (segredo divergente) ou status fora de 200 e 503
