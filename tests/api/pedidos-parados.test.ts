@@ -72,6 +72,16 @@ describe('lembrete de pedido sem andamento (E262)', () => {
       }
     });
 
+    it('se só esta consulta falha, os outros marcos continuam lembrando', async () => {
+      const { corpo } = rede(pedidos);
+      const original = globalThis.fetch;
+      vi.stubGlobal('fetch', vi.fn<typeof fetch>(async (input, init) => (
+        String(input).endsWith('/rpc/site_quotes_awaiting_first_reply') ? new Response('{}', { status: 500 }) : original(input, init)
+      )));
+      await lembrarPedidosParados(SEGUNDA_10H);
+      expect((corpo('resend.com') as { subject: string }).subject).toBe('2 pedidos do site sem andamento');
+    });
+
     it('pedido que já está em outro marco aparece uma vez só', async () => {
       const { corpo } = rede(pedidos, 200, [espera('2026-12-01T11:00:00Z', pedidos[1]!.id)]);
       await lembrarPedidosParados(SEGUNDA_10H);

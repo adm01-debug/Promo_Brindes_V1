@@ -50,7 +50,9 @@ export async function lembrarPedidosParados(agora = new Date()): Promise<void> {
     const sinal = AbortSignal.timeout(LISTAR_TIMEOUT_MS);
     const [parados, esperando] = await Promise.all([
       callSiteRpc<'site_quotes_without_progress', unknown>('site_quotes_without_progress', { p_limit: 50 }, sinal),
-      callSiteRpc<'site_quotes_awaiting_first_reply', unknown>('site_quotes_awaiting_first_reply', { p_limit: 50 }, sinal),
+      // Falhou só esta: os outros marcos seguem, e a próxima rodada tenta de novo.
+      callSiteRpc<'site_quotes_awaiting_first_reply', unknown>('site_quotes_awaiting_first_reply', { p_limit: 50 }, sinal)
+        .catch((error: unknown) => { logServerWarning('site_quotes_first_reply_failed', { errorClass: errorClass(error) }); return []; }),
     ]);
     const emMarco = (Array.isArray(parados) ? parados : []).map(lerPedido).filter((p): p is PedidoParado => p !== null);
     const jaListados = new Set(emMarco.map((p) => p.id));
