@@ -40,6 +40,8 @@
 @media (max-width: 700px) {
   .brand-logo-upload__preview { grid-template-columns: 1fr; }
   .brand-logo-upload__palette li { grid-template-columns: 36px 1fr; }
+  /* Sem isto o texto de contraste cai na coluna de 36px do quadrado de cor, uma palavra por linha. */
+  .brand-logo-upload__contrast,
   .brand-logo-upload__roles { grid-column: 1 / -1; }
   .brand-logo-upload__save .button { width: 100%; }
 }

@@ -17,7 +17,7 @@ export function RealLife({ fotos }: RealLifeProps) {
         <div className="section-heading">
           <span className="section-kicker">Na vida real</span>
           <h2 id="real-life-title">Onde ele fica depois da entrega.</h2>
-          <p>Fotos de quem ja recebeu o brinde, publicadas com autorizacao escrita.</p>
+          <p>Fotos de quem já recebeu o brinde, publicadas com autorização escrita.</p>
         </div>
         <ul className="real-life__grid">
           {lista.map((item) => (

@@ -24,13 +24,15 @@ interface ShareResultProps {
   /** Rotulos ja legiveis: momento, publico, escala, clima, data. */
   labels: readonly string[];
   skus: readonly string[];
+  /** As mecânicas mostradas na tela; vão impressas no cartão baixado. */
+  mechanics: readonly string[];
   deadline: string;
   onNameChange: (value: string) => void;
 }
 
 type ShareStatus = 'idle' | 'busy' | 'ready' | 'error';
 
-export function ShareResult({ name, suggestedName, labels, skus, deadline, onNameChange }: ShareResultProps) {
+export function ShareResult({ name, suggestedName, labels, skus, mechanics, deadline, onNameChange }: ShareResultProps) {
   // Z-243: com conta e kit, a campanha sai assinada com o nome e a cor da marca.
   const { active: marca } = useBrandKit();
   const [status, setStatus] = useState<ShareStatus>('idle');
@@ -108,7 +110,7 @@ export function ShareResult({ name, suggestedName, labels, skus, deadline, onNam
       const blob = await buildCampaignCard({
         name: displayName,
         chips: labels,
-        mechanics: [],
+        mechanics: [...mechanics],
         url,
         siteOrigin: publicSiteOrigin(),
         brand: marca ? { name: marca.nome, accent: marca.acento, logo } : null,
@@ -130,7 +132,7 @@ export function ShareResult({ name, suggestedName, labels, skus, deadline, onNam
     } finally {
       setSavingCard(false);
     }
-  }, [displayName, labels, marca, savingCard, url]);
+  }, [displayName, labels, marca, mechanics, savingCard, url]);
 
   const shareResult = useCallback(async () => {
     const url = await requestLink();
