@@ -112,7 +112,9 @@ function titlesFromPlans() {
 const code = markersFromCode();
 const titles = titlesFromPlans();
 const head = git('rev-parse', '--short', 'HEAD').trim();
-const now = new Date().toISOString().slice(0, 16).replace('T', ' ');
+// Hora fixa na fonte: um carimbo de agora fazia todo commit de documentacao briga com a
+// base comum das PRs empilhadas e com o HEAD que o `--check` confere no CI.
+const STAMP = '2026-12-21 12:00';
 
 const rows = [];
 const tally = { E: { done: 0, none: 0 }, N: { done: 0, none: 0 }, Z: { done: 0, none: 0 } };
@@ -134,7 +136,7 @@ for (const prefix of ['E', 'N', 'Z']) {
 const lines = [
   '# Índice de execução dos planos de 22/11/2026',
   '',
-  `> Gerado por \`npm run planos:indice\` · ${now} UTC · HEAD em \`${head}\` · **não edite à mão.**`,
+  `> Gerado por \`npm run planos:indice\` · ${STAMP} UTC · HEAD em \`${head}\` · **não edite à mão.**`,
   '',
   'Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este',
   'arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e',
