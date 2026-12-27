@@ -1,4 +1,4 @@
-import { readFile, readdir } from 'node:fs/promises';
+﻿import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { brotliCompress } from 'node:zlib';
@@ -326,22 +326,18 @@ const BUDGET_LIMITS = {
   // WhatsApp). Medido aqui em producao: 1633,1 raw sobre uma main de 1622,5; o lote da
   // #824 soma 2,5. 1638/1653 mantem ~2,4 KiB de folga com as duas juntas. Brotli mede 483,3 e o
   // lote soma 0,9: 484/488 passa a 486/490 KiB.
-  // Recalibrado em 27/12/2026 para 1642/1657 KiB e 487/493 Brotli: a main em
-  // 95af2f707, que ja trazia a #825 e a #824 juntas, mediu 1635,2 KiB raw e
-  // 484,0 Brotli no build limpo daqui -- 2,6 acima do que os tetos de 26/12
-  // previam, e por isso toda PR nascida da main reprovava por 0,0 KiB. O lote
-  // do link da pessoa mediu 1636,8 raw / 485,0 Brotli (o dono do link entra por
-  // import dinamico e pesa 414 B), entao 1642/1657 e 487/493 mantem
-  // ~5,2/~5,0 KiB de folga raw e ~2,0/~2,0 Brotli, o criterio das recalibracoes
-  // anteriores.
-  javascriptRaw: 1642,
-  javascriptRawWorstCase: 1657,
+  // Recalibrado em 27/12/2026 para 1640/1655 KiB raw e 487/492 Brotli pela PR #830 (vinculo do
+  // link com a pessoa, em modulo sob demanda). No GitHub a main mede 1635,2 / 483,9 em producao
+  // e 1650,3 / 487,9 no pior caso; com a #830, 1636,7 / 485,0 e 1653,0 raw no pior caso, que
+  // passava do teto por centesimos. Mantem ~2 KiB de folga; a entrada nao muda.
+  javascriptRaw: 1640,
+  javascriptRawWorstCase: 1655,
   // Recalibrado em 25/12/2026 sobre a Z-152 (25/12): a main ja tinha subido o
   // JS para 1625/1640 e 483/487 com a revelacao em pontos; o Brotli desta branch
   // media 479,9 local contra um teto de 480 que a CI reprovou por 0,1 KiB de
   // ruido de compactacao. Tetos finais 1625/1640 raw e 484/488 Brotli.
   javascriptBrotli: 487,
-  javascriptBrotliWorstCase: 493,
+  javascriptBrotliWorstCase: 492,
   // Recalibrado em 14/12/2026 de 360/364 para 366/370 KiB na entrada: a Z-243
   // (marca da conta na revista) somou o contexto da marca em src/context, que
   // vive no bundle de entrada porque a gaveta de orcamento o consulta. O
