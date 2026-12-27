@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-27 16:14 UTC · HEAD em `7b3805052` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-27 17:32 UTC · HEAD em `9401d27` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -106,7 +106,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-060` | Chamada "como usuário" não deve levar credencial de serviço | `api/_lib/siteDatabase.ts:31`<br>`api/briefing-assets.ts:57`<br>`api/briefing-assets.ts:180` |
 | `E-061` | Preview por URL de branch recebe 403 nos formulários | `api/_lib/siteOrigin.ts:4`<br>`tests/api/site-origin.test.ts:88` |
 | `E-062` | Canonical do 404 de produto não reflete a entrada | `api/product-page.ts:85`<br>`tests/api/product-page.test.ts:108` |
-| `E-063` | Sitemap passa a usar a origem validada | `api/sitemap.ts:150`<br>`tests/api/sitemap.test.ts:92` |
+| `E-063` | Sitemap passa a usar a origem validada | `api/sitemap.ts:151`<br>`tests/api/sitemap.test.ts:115` |
 | `E-064` | Campo "Nome da campanha" descarta o espaço digitado | `src/context/QuoteCartContext.test.ts:66`<br>`src/context/quoteCartReducer.ts:129` |
 | `E-065` | Quantidade de kits não aceita apagar nem valor intermediário | `src/pages/KitBuilderPage.test.tsx:108`<br>`src/pages/KitBuilderPage.tsx:203`<br>`src/pages/QuotePage.tsx:527` |
 | `E-066` | Sucesso do pedido de ajuste é apagado no mesmo instante | `src/pages/CustomerQuotePage.adjustment.test.tsx:48`<br>`src/pages/CustomerQuotePage.tsx:289` |
@@ -177,9 +177,9 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-131` | Dado estruturado do produto piora na hidratação | `shared/structuredData.ts:8`<br>`src/lib/productSeo.ts:7`<br>`src/pages/ProductPage.tsx:160` |
 | `E-132` | Descrição do produto cortada em tamanhos diferentes | `shared/structuredData.ts:8`<br>`shared/structuredData.ts:16`<br>`src/lib/productSeo.ts:7` |
 | `E-133` | Trilha de navegação não é publicada | `api/site-page.ts:40`<br>`shared/structuredData.ts:40`<br>`src/pages/CatalogsPage.tsx:115` |
-| `E-134` | Produtos sem data de última modificação | `api/sitemap.ts:39` |
+| `E-134` | Produtos sem data de última modificação | `api/sitemap.ts:40` |
 | `E-135` | URL com barra no fim responde 404 enquanto a página aparece | `tests/ui/seo-shell-infra.test.tsx:46` |
-| `E-136` | Landings de ideias listadas à mão | `api/sitemap.ts:71`<br>`tests/api/sitemap-idea-landings.test.ts:5`<br>`tests/api/sitemap-idea-landings.test.ts:24` |
+| `E-136` | Landings de ideias listadas à mão | `api/sitemap.ts:72`<br>`tests/api/sitemap-idea-landings.test.ts:5`<br>`tests/api/sitemap-idea-landings.test.ts:24` |
 | `E-137` | Caminho das funções não é bloqueado para rastreadores | `tests/ui/seo-shell-infra.test.tsx:52` |
 | `E-138` | Ano futuro das datas indexável sem estar no sitemap | `api/site-page.ts:332`<br>`src/pages/CommemorativeDatesPage.tsx:303`<br>`tests/api/site-page.test.ts:352` |
 | `E-139` | Dado da organização só existe no cliente | `src/pages/HomePage.tsx:127`<br>`tests/ui/seo-shell-infra.test.tsx:73` |
@@ -212,7 +212,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-166` | Validação de contato duplicada entre front e funções | `api/_lib/schemas/lead.ts:48`<br>`shared/contactRules.ts:1`<br>`src/lib/contactDraft.test.ts:44` |
 | `E-167` | Origem pública fixa em oito arquivos, dois ignorando a variável | `api/_lib/publicProductPage.ts:12`<br>`shared/campaignCard.ts:48`<br>`shared/siteOrigin.ts:2` |
 | `E-168` | Variáveis de ambiente lidas em dez módulos do front | `src/lib/siteSupabase.test.ts:30`<br>`src/lib/siteSupabaseConfig.ts:42` |
-| `E-169` | Chave do catálogo resolvida de três formas diferentes | `api/_lib/catalogValidation.ts:62`<br>`api/_lib/publicProductPage.ts:10`<br>`api/sitemap.ts:154` |
+| `E-169` | Chave do catálogo resolvida de três formas diferentes | `api/_lib/catalogValidation.ts:62`<br>`api/_lib/publicProductPage.ts:10`<br>`api/sitemap.ts:157` |
 | `E-170` | Versão do aviso de privacidade literal em seis pontos | `shared/privacyNotice.ts:3`<br>`src/lib/privacyNotice.test.ts:6`<br>`tests/api/privacy-notice-version.test.ts:7` |
 | `E-171` | Chaves de armazenamento local espalhadas em onze arquivos | `scripts/check-performance-budget.mjs:764`<br>`src/lib/personalDataReset.ts:39`<br>`src/lib/storageKeys.ts:1` |
 | `E-172` | Erro de uma página derruba o cabeçalho e a navegação | `src/App.tsx:209`<br>`tests/ui/app-route-boundary.test.tsx:5`<br>`tests/ui/app-route-boundary.test.tsx:19` |
@@ -291,17 +291,17 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-055` | [alto · S] · Anunciar a mudança de página para leitor de tela | `src/components/RouteAnnouncer.test.tsx:1`<br>`src/components/RouteAnnouncer.test.tsx:49`<br>`src/components/RouteAnnouncer.test.tsx:66` |
 | `N-056` | [alto · M] · Contexto de origem no catálogo | `e2e/smoke.spec.ts:632`<br>`e2e/smoke.spec.ts:681`<br>`src/lib/ideaLandings.test.ts:28` |
 | `N-057` | [alto · M] · Nome da data comemorativa visível no catálogo | `src/lib/useCatalogPageState.test.tsx:1`<br>`src/lib/useCatalogPageState.test.tsx:23`<br>`src/lib/useCatalogPageState.ts:493` |
-| `N-058` | [médio · S] · Vocabulário único de navegação | `e2e/journey.spec.ts:86`<br>`src/lib/navigation.ts:2`<br>`src/lib/navigation.ts:99` |
-| `N-059` | [médio · S] · Desambiguar "minha seleção" | `src/lib/navigation.ts:101`<br>`tests/ui/vocabulario-navegacao.test.ts:10`<br>`tests/ui/vocabulario-navegacao.test.ts:14` |
+| `N-058` | [médio · S] · Vocabulário único de navegação | `e2e/journey.spec.ts:86`<br>`src/lib/navigation.ts:2`<br>`src/lib/navigation.ts:101` |
+| `N-059` | [médio · S] · Desambiguar "minha seleção" | `src/lib/navigation.ts:103`<br>`tests/ui/vocabulario-navegacao.test.ts:10`<br>`tests/ui/vocabulario-navegacao.test.ts:14` |
 | `N-060` | [médio · S] · Indicador visível do item ativo no menu de celular | `src/components/Layout.tsx:357` |
 | `N-061` | [médio · S] · Trilha nas páginas de segundo nível | `tests/ui/trilha-segundo-nivel.test.ts:5`<br>`tests/ui/trilha-segundo-nivel.test.ts:17` |
 | `N-062` | [médio · S] · Primeiro título único e coerente com o menu | `tests/ui/vocabulario-navegacao.test.ts:44` |
 | `N-063` | [médio · S] · Home espelhando a hierarquia do menu | `e2e/smoke.spec.ts:646`<br>`src/pages/HomePage.tsx:324` |
 | `N-064` | [médio · S] · Botão de voltar ao topo e foco nos resultados ao paginar | `e2e/catalog-continuo.spec.ts:124`<br>`e2e/smoke.spec.ts:2334`<br>`e2e/smoke.spec.ts:2350` |
-| `N-065` | [médio · M] · Índice de ideias e entrada no menu | `api/site-page.ts:152`<br>`api/sitemap.ts:57`<br>`e2e/smoke.spec.ts:690` |
+| `N-065` | [médio · M] · Índice de ideias e entrada no menu | `api/site-page.ts:152`<br>`api/sitemap.ts:58`<br>`e2e/smoke.spec.ts:690` |
 | `N-066` | [médio · S] · Atalhos de pular para filtros e resultados | `e2e/skip-links.spec.ts:3`<br>`src/pages/CatalogPage.tsx:236`<br>`tests/ui/atalho-de-resultados.test.ts:8` |
 | `N-067` | [médio · S] · 404 com busca e caminhos populares | `e2e/account-journeys.spec.ts:199`<br>`src/pages/NotFoundPage.test.tsx:17`<br>`src/pages/NotFoundPage.tsx:30` |
-| `N-068` | [baixo · M] · Página de mapa do site | `api/site-page.ts:96`<br>`api/sitemap.ts:69`<br>`e2e/smoke.spec.ts:710` |
+| `N-068` | [baixo · M] · Página de mapa do site | `api/site-page.ts:96`<br>`api/sitemap.ts:70`<br>`e2e/smoke.spec.ts:710` |
 | `N-069` | [baixo · S] · Trilha e sessão na área do cliente | `src/pages/CustomerQuotePage.return.test.tsx:55` |
 | `N-070` | [médio · S] · Rótulos de seção coerentes nos painéis | `e2e/filter-labels.spec.ts:3` |
 | `N-071` | [baixo · S] · Rótulo do destino nos chips da home | `e2e/home-labels.spec.ts:3`<br>`src/pages/HomePage.tsx:197` |
@@ -338,7 +338,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-102` | [alto · M] · Reduzir as variantes de botão a quatro papéis declarados | `tests/ui/css-sem-alvo.test.ts:39`<br>`tests/ui/css-sem-alvo.test.ts:75`<br>`tests/ui/tokens-e-botoes-unicos.test.ts:40` |
 | `N-103` | [alto · M] · Eliminar a camada de design duplicada | `tests/ui/tokens-e-botoes-unicos.test.ts:16`<br>`tests/ui/tokens-e-botoes-unicos.test.ts:19` |
 | `N-104` | [alto · S] · Indicador de seção atual no menu de celular | `src/components/Layout.tsx:358`<br>`tests/ui/menu-celular-ativo.test.ts:9`<br>`tests/ui/menu-celular-ativo.test.ts:12` |
-| `N-105` | [alto · S] · Glossário de rótulos em um só arquivo | `src/lib/navigation.ts:99` |
+| `N-105` | [alto · S] · Glossário de rótulos em um só arquivo | `src/lib/navigation.ts:101` |
 | `N-106` | [alto · S] · Navegação principal enxugada | `src/components/Layout.tsx:409`<br>`tests/ui/vocabulario-navegacao.test.ts:70`<br>`tests/ui/vocabulario-navegacao.test.ts:89` |
 | `N-107` | [médio · S] · Acesso permanente à seleção no celular | `src/components/Layout.tsx:318`<br>`tests/ui/selecao-visivel.test.ts:9`<br>`tests/ui/selecao-visivel.test.ts:13` |
 | `N-108` | [médio · S] · Estado ativo e foco próprios nos botões | `tests/scripts/reduced-motion-feedback.test.ts:5` |
@@ -364,7 +364,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-128` | [médio · M] · Altura do cabeçalho medida de verdade | `src/components/Layout.tsx:153`<br>`src/components/Layout.tsx:233`<br>`tests/ui/altura-do-cabecalho.test.ts:8` |
 | `N-129` | [médio · S] · Aviso de desfazer com tempo suficiente e foco gerenciado | `src/components/Layout.tsx:203`<br>`src/context/QuoteCartContext.tsx:79`<br>`src/context/QuoteCartNotices.test.tsx:54` |
 | `N-130` | [médio · S] · Segundo atalho para os resultados do catálogo | `tests/ui/atalho-de-resultados.test.ts:8`<br>`tests/ui/atalho-de-resultados.test.ts:9` |
-| `N-131` | [médio · M] · Marcação de página atual além do menu principal | `src/lib/navigation.ts:108`<br>`src/lib/navigation.ts:118`<br>`tests/ui/alvos-e-rodape.test.ts:26` |
+| `N-131` | [médio · M] · Marcação de página atual além do menu principal | `src/lib/navigation.ts:110`<br>`src/lib/navigation.ts:120`<br>`tests/ui/alvos-e-rodape.test.ts:26` |
 | `N-132` | [médio · S] · Alvo de toque dos atalhos de atendimento | `tests/ui/pagina-atual-e-aviso.test.ts:32`<br>`tests/ui/pagina-atual-e-aviso.test.ts:33` |
 | `N-133` | [médio · S] · Trilha como lista ordenada | `src/components/Breadcrumbs.tsx:32` |
 | `N-134` | [baixo · L] · Pontos de quebra e alturas em unidades relativas | `tests/ui/pontos-de-quebra-relativos.test.ts:8`<br>`tests/ui/pontos-de-quebra-relativos.test.ts:9` |
@@ -436,7 +436,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-200` | [médio · S] · Dicionário de métricas e respeito à preferência de não rastrear | `src/lib/analytics.ts:516`<br>`src/lib/analyticsConsent.test.ts:15`<br>`src/lib/analyticsConsent.ts:1` |
 | `Z-004` | Pasta `content/` e esquema dos arquivos de conteúdo | `scripts/content/import-sheet.mjs:2`<br>`tests/planos-indice.node.mjs:67` |
 | `Z-005` | `src/lib/pg4/README.md` e política de porte | `tests/planos-indice.node.mjs:71`<br>`tests/vendor-pg4-headers.node.mjs:1` |
-| `Z-007` | Flags de experiência | `scripts/check-performance-budget.mjs:795`<br>`src/components/MobileHomeGate.tsx:12`<br>`src/lib/featureFlags.test.ts:4` |
+| `Z-007` | Flags de experiência | `scripts/check-performance-budget.mjs:795`<br>`src/components/MobileHomeGate.tsx:12`<br>`src/lib/featureFlags.test.ts:5` |
 | `Z-008` | Eventos de funil novos no mapa de analytics | `scripts/check-performance-budget.mjs:713`<br>`scripts/check-performance-budget.mjs:780`<br>`scripts/check-performance-budget.mjs:939` |
 | `Z-009` | Dois limites novos no verificador de persuasão | `api/_lib/persuasionGuard.ts:4`<br>`scripts/validate-persuasion-limits.mjs:21`<br>`scripts/validate-persuasion-limits.mjs:42` |
 | `Z-010` | Guia de voz de uma página | `scripts/validate-voice.mjs:3` |
@@ -470,7 +470,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-062` | Chips de filtro no topo do catálogo mobile | `e2e/catalog-continuo.spec.ts:131`<br>`src/components/feed/FilterChips.test.tsx:5`<br>`src/components/feed/FilterChips.tsx:18` |
 | `Z-063` | Busca por intenção no mobile (fase 1: sugestões locais) | `scripts/check-performance-budget.mjs:758`<br>`scripts/check-performance-budget.mjs:929`<br>`src/components/SearchAutocomplete.tsx:19` |
 | `Z-064` | Estado vazio inteligente | `scripts/check-performance-budget.mjs:759`<br>`scripts/check-performance-budget.mjs:929`<br>`src/components/CatalogFeedback.test.tsx:54` |
-| `Z-065` | Fim do feed com saída | `src/components/feed/feedItems.ts:133`<br>`src/components/feed/useFeedSource.test.tsx:124`<br>`src/components/feed/useFeedSource.ts:155` |
+| `Z-065` | Fim do feed com saída | `src/components/feed/feedItems.ts:133`<br>`src/components/feed/useFeedSource.test.tsx:137`<br>`src/components/feed/useFeedSource.ts:155` |
 | `Z-066` | Os 40 curados primeiro | `docs/atendimento/ROTEIRO_BRIEFING_COM_CONTEXTO.md:123`<br>`scripts/check-content-orphans.mjs:13`<br>`scripts/check-performance-budget.mjs:18` |
 | `Z-067` | Componente de vídeo curto | `scripts/check-performance-budget.mjs:730`<br>`scripts/check-performance-budget.mjs:911`<br>`src/components/feed/renderers/BehindTheScenesFeedItem.tsx:5` |
 | `Z-068` | Proxy de mídia e cache | `src/components/media/BlurImage.tsx:16`<br>`src/lib/images.ts:7`<br>`src/lib/productContent.test.ts:44` |
@@ -488,7 +488,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-080` | Link "versão completa" no mobile | `e2e/feed-shell.mobile.spec.ts:185`<br>`scripts/check-performance-budget.mjs:12`<br>`src/components/MobileHomeGate.test.tsx:97` |
 | `Z-081` | Spec e2e do fluxo feed → salvar → briefing | `e2e/feed-to-briefing.mobile.spec.ts:4`<br>`scripts/check-performance-budget.mjs:944` |
 | `Z-087` | Quinta pergunta: verba e quantidade | `e2e/quiz.mobile.spec.ts:18`<br>`scripts/check-performance-budget.mjs:301`<br>`src/lib/budgetFit.ts:2` |
-| `Z-088` | Sétima pergunta: prazo pretendido | `e2e/quiz.mobile.spec.ts:18`<br>`src/pages/QuizPage.test.tsx:45`<br>`src/pages/QuizPage.tsx:67` |
+| `Z-088` | Sétima pergunta: prazo pretendido | `e2e/quiz.mobile.spec.ts:18`<br>`src/pages/QuizPage.test.tsx:45`<br>`src/pages/QuizPage.tsx:68` |
 | `Z-089` | `QuizPage` mobile, uma pergunta por tela | `scripts/check-performance-budget.mjs:84`<br>`shared/pageMeta.ts:44`<br>`src/lib/storageKeys.ts:53` |
 | `Z-090` | Resultado do quiz: a cara da campanha | `scripts/check-performance-budget.mjs:84`<br>`shared/campaignToken.ts:19`<br>`shared/pageMeta.ts:44` |
 | `Z-091` | Resultado segue para catálogo, kit e briefing (sem repetir) | `docs/atendimento/ROTEIRO_BRIEFING_COM_CONTEXTO.md:120`<br>`e2e/quiz.desktop.spec.ts:4`<br>`e2e/quiz.desktop.spec.ts:8` |
@@ -496,12 +496,12 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-093` | Página pública do resultado (`/campanha/:token`) | `api/_lib/campaignShareSecret.ts:2`<br>`api/_lib/schemas/campaignToken.ts:4`<br>`api/campaign-token.ts:11` |
 | `Z-094` | Compartilhar no WhatsApp e no time | `e2e/quiz.mobile.spec.ts:77`<br>`e2e/quiz.mobile.spec.ts:89`<br>`e2e/swipe.mobile.spec.ts:5` |
 | `Z-095` | Nome da pessoa em pontos escolhidos | `src/components/QuoteDrawer.tsx:42`<br>`src/pages/KitBuilderPage.test.tsx:311`<br>`src/pages/KitBuilderPage.test.tsx:320` |
-| `Z-097` | Eventos do quiz | `src/pages/QuizPage.tsx:145` |
+| `Z-097` | Eventos do quiz | `src/pages/QuizPage.tsx:146` |
 | `Z-098` | Link de retorno pelo WhatsApp ("continuar em outro aparelho") | `scripts/check-performance-budget.mjs:130`<br>`scripts/check-performance-budget.mjs:151`<br>`scripts/check-performance-budget.mjs:365` |
 | `Z-099` | e2e do quiz | `e2e/quiz.mobile.spec.ts:70`<br>`scripts/check-performance-budget.mjs:187`<br>`scripts/check-performance-budget.mjs:240` |
 | `Z-102` | Item "pergunta" ligado ao quiz | `e2e/feed-shell.mobile.spec.ts:174`<br>`e2e/quiz.mobile.spec.ts:18`<br>`e2e/quiz.mobile.spec.ts:49` |
 | `Z-103` | Entradas por objetivo (CA022) | `e2e/home-labels.spec.ts:29`<br>`src/lib/analytics.ts:68`<br>`src/pages/CatalogPage.tsx:30` |
-| `Z-104` | Navegação e rodapé por tarefa (CA027) | `src/components/Layout.tsx:347`<br>`src/components/Layout.tsx:393`<br>`src/lib/navigation.ts:51` |
+| `Z-104` | Navegação e rodapé por tarefa (CA027) | `src/components/Layout.tsx:347`<br>`src/components/Layout.tsx:393`<br>`src/lib/navigation.ts:53` |
 | `Z-106` | Mensagens de falha que ajudam (CA089, D29) | `src/components/ConversationForm.test.tsx:60`<br>`src/components/ConversationForm.test.tsx:62` |
 | `Z-107` | Rascunho sobrevive à falha e ao fechamento | `api/cnpj.ts:11`<br>`e2e/errors-progress.mobile.spec.ts:9`<br>`src/lib/quoteDraft.test.ts:36` |
 | `Z-108` | Progresso que reconhece (Experiência 9) | `scripts/check-performance-budget.mjs:730`<br>`scripts/check-performance-budget.mjs:911`<br>`scripts/check-performance-budget.mjs:942` |
@@ -558,7 +558,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-177` | Kit por uma frase: função `api/kit-ai.ts` | `api/_lib/kitCatalog.ts:2`<br>`api/_lib/kitPrompt.ts:2`<br>`api/_lib/kitPrompt.ts:6` |
 | `Z-178` | Identidade do kit (nome, cor, ícone) | `api/_lib/kitPrompt.ts:2`<br>`api/kit-ai.ts:2`<br>`api/kit-ai.ts:13` |
 | `Z-179` | Tela "monte seu kit em uma frase" | `scripts/check-performance-budget.mjs:195`<br>`scripts/check-performance-budget.mjs:274`<br>`src/components/kit/KitPrompt.test.tsx:2` |
-| `Z-180` | Kit no feed e no quiz | `src/components/feed/useFeedSource.test.tsx:138`<br>`src/components/feed/useFeedSource.test.tsx:140`<br>`src/components/feed/useFeedSource.test.tsx:152` |
+| `Z-180` | Kit no feed e no quiz | `src/components/feed/useFeedSource.test.tsx:151`<br>`src/components/feed/useFeedSource.test.tsx:153`<br>`src/components/feed/useFeedSource.test.tsx:165` |
 | `Z-181` | Eventos do kit | `src/components/QuoteDrawer.tsx:319`<br>`src/components/kit/BoxOpening.tsx:11`<br>`src/components/kit/KitPrompt.test.tsx:50` |
 | `Z-182` | e2e do kit | `e2e/kit.mobile.spec.ts:4`<br>`e2e/kit.mobile.spec.ts:46`<br>`e2e/kit.mobile.spec.ts:65` |
 | `Z-183` | Verificador cobre o kit | `tests/validate-persuasion-limits.node.mjs:188` |
@@ -579,10 +579,10 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-203` | Ligar `VITE_MAGAZINE` | `site-supabase/supabase/migrations/20261217100000_magazine_open_days_to_customer_magazines.sql:1`<br>`site-supabase/supabase/migrations/20261217110000_list_my_magazines_open_days.sql:1`<br>`site-supabase/supabase/migrations/20261217110000_list_my_magazines_open_days.sql:47` |
 | `Z-206` | Página de aprovação a partir da seleção compartilhada (CA061) | `api/_lib/schemas/approvalToken.ts:4`<br>`api/_lib/schemas/pages.ts:50`<br>`api/approval-token.ts:11` |
 | `Z-207` | Nome da campanha e ideia como campos da seleção | `shared/approvalToken.ts:97`<br>`shared/campaignToken.test.ts:124`<br>`shared/campaignToken.ts:50` |
-| `Z-208` | Modo apresentação | `src/components/ApprovalPresentation.test.tsx:37`<br>`src/components/ApprovalPresentation.tsx:21`<br>`src/pages/ApprovalPage.tsx:67` |
+| `Z-208` | Modo apresentação | `src/components/ApprovalPresentation.test.tsx:37`<br>`src/components/ApprovalPresentation.tsx:21`<br>`src/pages/ApprovalPage.tsx:68` |
 | `Z-209` | PDF da aprovação | `src/pages/ApprovalPrintPage.test.tsx:71`<br>`src/pages/ApprovalPrintPage.tsx:43` |
 | `Z-210` | Motivos e índice de uso na aprovação | `src/lib/approvalUsage.test.ts:11`<br>`src/lib/approvalUsage.test.ts:38`<br>`src/lib/approvalUsage.ts:2` |
-| `Z-211` | Prazo honesto na aprovação | `src/lib/approvalLeadTime.test.ts:4`<br>`src/lib/approvalLeadTime.ts:2`<br>`src/pages/ApprovalPage.tsx:58` |
+| `Z-211` | Prazo honesto na aprovação | `src/lib/approvalLeadTime.test.ts:4`<br>`src/lib/approvalLeadTime.ts:2`<br>`src/pages/ApprovalPage.tsx:59` |
 | `Z-212` | OG da página de aprovação | `api/site-page.ts:260`<br>`scripts/generate-social-cards.mjs:48`<br>`shared/socialImages.ts:59` |
 | `Z-213` | "Aprovo" v1: sem persistência (respeita D17) | `src/components/approval/ApproveActions.test.tsx:38`<br>`src/components/approval/ApproveActions.tsx:2`<br>`src/components/approval/ApproveActions.tsx:26` |
 | `Z-214` | "Pedir orçamento oficial" para quem recebe o link | `scripts/check-performance-budget.mjs:185`<br>`scripts/check-performance-budget.mjs:240`<br>`scripts/validate-voice.mjs:8` |
@@ -632,8 +632,8 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-270` | Tela "Me dá uma ideia" (`/ideia`) | `api/_lib/ideasComposer.ts:57`<br>`api/_lib/ideasPrompt.ts:29`<br>`api/site-page.ts:162` |
 | `Z-271` | Ideia no briefing e no WhatsApp | `src/lib/ideaCampaign.ts:2`<br>`src/lib/whatsappContact.test.ts:96`<br>`src/lib/whatsappContact.ts:46` |
 | `Z-272` | Entrada de voz (Web Speech API, sem serviço) | `src/components/ideas/VoiceInput.tsx:2` |
-| `Z-273` | Ideia a partir do quiz e do swipe | `src/lib/ideaCampaign.ts:13`<br>`src/pages/IdeaAiPage.tsx:68`<br>`src/pages/QuizPage.tsx:298` |
-| `Z-275` | Custo e teto | `api/_lib/aiProvider.ts:56`<br>`api/ideas.ts:10`<br>`api/ideas.ts:41` |
+| `Z-273` | Ideia a partir do quiz e do swipe | `src/lib/ideaCampaign.ts:13`<br>`src/pages/IdeaAiPage.tsx:69`<br>`src/pages/QuizPage.tsx:299` |
+| `Z-275` | Custo e teto | `api/_lib/aiProvider.ts:56`<br>`api/ideas.ts:10`<br>`api/ideas.ts:44` |
 | `Z-277` | e2e e testes adversários | `e2e/ideas.mobile.spec.ts:4`<br>`tests/api/ideas.adversarial.test.ts:2` |
 | `Z-281` | Esquema e verificador dos cartões de tendência | `scripts/check-performance-budget.mjs:730`<br>`scripts/check-performance-budget.mjs:911`<br>`scripts/validate-product-content.mjs:273` |
 | `Z-282` | Lote inicial: 12 cartões | `scripts/check-performance-budget.mjs:114`<br>`scripts/generate-social-video.mjs:50`<br>`scripts/generate-social-video.mjs:240` |
@@ -646,6 +646,6 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-289` | "Empresas do seu setor pedem…" | `api/_lib/siteDatabase.ts:267`<br>`api/sector-demand.ts:2`<br>`site-supabase/supabase/migrations/20261217120000_add_v_site_demand_by_sector.sql:44` |
 | `Z-290` | Página do presente (QR no kit) | `api/_lib/presentTokenSecret.ts:4`<br>`api/present-page.ts:9`<br>`api/shared-selections.ts:125` |
 | `Z-291` | Busca semântica e por foto (fase 3) | `api/_lib/aiProvider.ts:32`<br>`api/_lib/aiProvider.ts:39`<br>`api/_lib/fatorxAgents.ts:4` |
-| `Z-292` | Ligar `VITE_TRENDS_FEED` e relatório do bloco K | `docs/atendimento/ROTEIRO_BRIEFING_COM_CONTEXTO.md:127`<br>`src/components/feed/useFeedSource.test.tsx:101`<br>`src/components/feed/useFeedSource.test.tsx:102` |
+| `Z-292` | Ligar `VITE_TRENDS_FEED` e relatório do bloco K | `docs/atendimento/ROTEIRO_BRIEFING_COM_CONTEXTO.md:127`<br>`src/components/feed/useFeedSource.test.tsx:114`<br>`src/components/feed/useFeedSource.test.tsx:115` |
 | `Z-295` | Auditoria de acessibilidade completa | `e2e/rotas-novas-a11y.spec.ts:6`<br>`e2e/rotas-novas-a11y.spec.ts:21` |
 | `Z-299` | Documentação para quem opera | `scripts/check-performance-budget.mjs:274`<br>`src/lib/usageIndex.ts:15` |
