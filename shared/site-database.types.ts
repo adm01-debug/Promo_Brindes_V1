@@ -2256,6 +2256,9 @@ export type Database = {
         }
         Returns: Json
       }
+      lead_captado_montar: { Args: { p_lead: string }; Returns: Json }
+      lead_captado_pode_sair: { Args: { p_lead: string }; Returns: boolean }
+      lead_captado_republicar: { Args: { p_limite?: number }; Returns: number }
       log_pii_read: {
         Args: {
           p_actor_kind?: string
@@ -2340,6 +2343,10 @@ export type Database = {
           p_reason: string
         }
         Returns: Json
+      }
+      segurar_lead_captado: {
+        Args: { p_lead: string; p_motivo: string }
+        Returns: undefined
       }
       shared_selection_branding_is_valid: {
         Args: { p_branding: Json }
