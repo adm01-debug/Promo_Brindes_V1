@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-27 18:42 UTC · HEAD em `90eeec980` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -83,8 +83,8 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-037` | Resolver a versão do contrato por requisição | `api/_lib/contractVersion.ts:4`<br>`tests/api/contracts/validation-matrix.contract.test.ts:255` |
 | `E-038` | `v1` continua com um erro por resposta | `api/_lib/apiError.ts:5` |
 | `E-039` | `v2` emite `fields` e 422 consistente | `api/_lib/apiError.ts:5`<br>`src/lib/http.ts:15`<br>`src/lib/http.ts:113` |
-| `E-040` | Versão no envelope do webhook comercial de saída | `api/_lib/commercialTeamAlerts.ts:395` |
-| `E-041` | Versão no envelope dos alertas operacionais | `api/_lib/operationalAlerts.ts:32` |
+| `E-040` | Versão no envelope do webhook comercial de saída | `api/_lib/commercialTeamAlerts.ts:413` |
+| `E-041` | Versão no envelope dos alertas operacionais | `api/_lib/operationalAlerts.ts:96` |
 | `E-042` | Despacho por versão nos webhooks de entrada | `api/_lib/webhookVersion.ts:4`<br>`api/notification-events-resend.ts:77`<br>`api/notification-events-resend.ts:115` |
 | `E-043` | Teste de compatibilidade retroativa com fixtures congelados | `tests/api/contracts/backward-compatibility.contract.test.ts:9`<br>`tests/api/contracts/backward-compatibility.contract.test.ts:17`<br>`tests/api/contracts/leadContractHarness.ts:96` |
 | `E-044` | Marcar `v1` como em descontinuação sem desligar | `api/_lib/apiError.ts:11`<br>`api/_lib/leadHandler.ts:100`<br>`tests/api/contracts/response-shapes.contract.test.ts:137` |
@@ -95,8 +95,8 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-049` | Helpers HTTP compartilhados para os handlers | `api/_lib/httpRequest.ts:1`<br>`api/briefing-assets.ts:97`<br>`api/notification-events-resend.ts:63` |
 | `E-050` | Rejeitar corpo grande antes de lê-lo | `tests/api/notification-events-resend.test.ts:217`<br>`tests/api/notification-events-whatsapp.test.ts:345` |
 | `E-051` | Orçamento de tempo do cron de notificações estoura o limite da função | `api/notifications.ts:27`<br>`api/notifications.ts:36`<br>`api/notifications.ts:40` |
-| `E-052` | Cron de retenção sem folga | `api/retention.ts:19`<br>`tests/api/maxDuration.test.ts:107` |
-| `E-053` | Gate de `maxDuration` somando o pior caso dos quatro crons | `tests/api/maxDuration.test.ts:103`<br>`tests/api/maxDuration.test.ts:107`<br>`tests/api/maxDuration.test.ts:112` |
+| `E-052` | Cron de retenção sem folga | `api/retention.ts:19`<br>`tests/api/maxDuration.test.ts:108` |
+| `E-053` | Gate de `maxDuration` somando o pior caso dos quatro crons | `tests/api/maxDuration.test.ts:104`<br>`tests/api/maxDuration.test.ts:108`<br>`tests/api/maxDuration.test.ts:113` |
 | `E-054` | Erro 500 de seleção compartilhada sem nenhum registro | `api/shared-selections.ts:156` |
 | `E-055` | Log de webhook não pode carregar mensagem de erro | `api/notification-events-resend.ts:189`<br>`api/notification-events-whatsapp.ts:125`<br>`tests/api/notification-events-resend.test.ts:247` |
 | `E-056` | `Cache-Control: no-store` em toda resposta de API | `api/notification-events-resend.ts:52`<br>`api/notification-events-whatsapp.ts:47`<br>`tests/api/notification-events-whatsapp.test.ts:38` |
@@ -178,14 +178,14 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-132` | Descrição do produto cortada em tamanhos diferentes | `shared/structuredData.ts:8`<br>`shared/structuredData.ts:16`<br>`src/lib/productSeo.ts:7` |
 | `E-133` | Trilha de navegação não é publicada | `api/site-page.ts:40`<br>`shared/structuredData.ts:40`<br>`src/pages/CatalogsPage.tsx:115` |
 | `E-134` | Produtos sem data de última modificação | `api/sitemap.ts:39` |
-| `E-135` | URL com barra no fim responde 404 enquanto a página aparece | `tests/ui/seo-shell-infra.test.tsx:46` |
+| `E-135` | URL com barra no fim responde 404 enquanto a página aparece | `tests/ui/seo-shell-infra.test.tsx:48` |
 | `E-136` | Landings de ideias listadas à mão | `api/sitemap.ts:71`<br>`tests/api/sitemap-idea-landings.test.ts:5`<br>`tests/api/sitemap-idea-landings.test.ts:24` |
-| `E-137` | Caminho das funções não é bloqueado para rastreadores | `tests/ui/seo-shell-infra.test.tsx:52` |
+| `E-137` | Caminho das funções não é bloqueado para rastreadores | `tests/ui/seo-shell-infra.test.tsx:54` |
 | `E-138` | Ano futuro das datas indexável sem estar no sitemap | `api/site-page.ts:332`<br>`src/pages/CommemorativeDatesPage.tsx:303`<br>`tests/api/site-page.test.ts:352` |
-| `E-139` | Dado da organização só existe no cliente | `src/pages/HomePage.tsx:127`<br>`tests/ui/seo-shell-infra.test.tsx:73` |
+| `E-139` | Dado da organização só existe no cliente | `src/pages/HomePage.tsx:127`<br>`tests/ui/seo-shell-infra.test.tsx:75` |
 | `E-140` | Metadados de compartilhamento incompletos | `api/_lib/pageShell.ts:144`<br>`shared/socialMeta.ts:4`<br>`src/components/Seo.tsx:58` |
 | `E-141` | Página não indexável publica canonical para si mesma | `api/_lib/pageShell.ts:142`<br>`src/components/Seo.tsx:69`<br>`tests/api/product-page.test.ts:108` |
-| `E-142` | Shell do servidor não tem texto nenhum no corpo | `api/_lib/pageShell.ts:68`<br>`tests/ui/seo-shell-infra.test.tsx:169` |
+| `E-142` | Shell do servidor não tem texto nenhum no corpo | `api/_lib/pageShell.ts:68`<br>`tests/ui/seo-shell-infra.test.tsx:177` |
 | `E-143` | Política explícita para o catálogo com parâmetros | `shared/catalogIndexing.ts:4`<br>`tests/ui/seo-route-parity.test.tsx:196` |
 | `E-144` | Menu móvel não rola e esconde os últimos links | `tests/ui/menu-movel-rolagem.test.tsx:14`<br>`tests/ui/menu-movel-rolagem.test.tsx:18` |
 | `E-145` | Campos com fonte pequena fazem o iOS dar zoom | `scripts/check-performance-budget.mjs:551` |
@@ -207,7 +207,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-161` | Nenhum teste cobre estouro horizontal nas rotas de conversão | `e2e/smoke.spec.ts:1556` |
 | `E-162` | Dependência circular entre o tratador de lead e o cron de notificações | `api/_lib/apiTypes.ts:3`<br>`api/_lib/leadHandler.ts:17`<br>`tests/api/architecture-boundaries.test.ts:38` |
 | `E-163` | Quatro implementações diferentes de chamada ao banco isolado | `api/_lib/siteDatabase.ts:308`<br>`tests/api/architecture-boundaries.test.ts:50` |
-| `E-164` | Duas chamadas de RPC fora do contrato tipado | `api/_lib/commercialTeamAlerts.ts:204`<br>`api/_lib/sharedSelections.ts:12`<br>`api/_lib/siteDatabase.ts:308` |
+| `E-164` | Duas chamadas de RPC fora do contrato tipado | `api/_lib/commercialTeamAlerts.ts:207`<br>`api/_lib/sharedSelections.ts:12`<br>`api/_lib/siteDatabase.ts:308` |
 | `E-165` | Padrão de identificador redefinido em cinco arquivos com duas formas | `api/_lib/identifiers.ts:2`<br>`tests/api/architecture-boundaries.test.ts:108` |
 | `E-166` | Validação de contato duplicada entre front e funções | `api/_lib/schemas/lead.ts:48`<br>`shared/contactRules.ts:1`<br>`src/lib/contactDraft.test.ts:44` |
 | `E-167` | Origem pública fixa em oito arquivos, dois ignorando a variável | `api/_lib/publicProductPage.ts:12`<br>`shared/campaignCard.ts:48`<br>`shared/siteOrigin.ts:2` |
@@ -527,7 +527,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-136` | Esquema final de `content/produtos/<SKU>.json` | `scripts/validate-product-content.mjs:3`<br>`shared/productContentTypes.ts:1` |
 | `Z-137` | Verificador de conteúdo de produto | `content/README.md:27`<br>`scripts/content/import-sheet.mjs:12`<br>`scripts/validate-product-content.mjs:2` |
 | `Z-138` | Leitura da camada no cliente e no servidor | `api/_lib/productContent.ts:1`<br>`api/_lib/publicProductPage.ts:185`<br>`shared/productContentTypes.ts:1` |
-| `Z-139` | Índice gerado no build | `api/_lib/productContent.ts:2`<br>`scripts/stage-content.mjs:2`<br>`tests/api/maxDuration.test.ts:156` |
+| `Z-139` | Índice gerado no build | `api/_lib/productContent.ts:2`<br>`scripts/stage-content.mjs:2`<br>`tests/api/maxDuration.test.ts:157` |
 | `Z-140` | Página de produto mostra só a camada que existe | `src/components/product/ProductLife.tsx:3` |
 | `Z-141` | Produto retirado do catálogo some com a camada | `api/_lib/publicProductPage.ts:185`<br>`content/README.md:49`<br>`scripts/check-content-orphans.mjs:8` |
 | `Z-143` | Pipeline de mídia (local → R2) | `scripts/media/encode-and-upload.mjs:2`<br>`tests/encode-and-upload.node.mjs:1` |
@@ -552,7 +552,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-171` | Modelos de kit por ocasião | `scripts/check-performance-budget.mjs:262`<br>`src/lib/kitBuilder.test.ts:165`<br>`src/lib/kitBuilder.test.ts:166` |
 | `Z-172` | Seletor de caixa | `src/lib/kitBuilder.test.ts:117`<br>`src/lib/kitBuilder.ts:106`<br>`src/pages/KitBuilderPage.tsx:259` |
 | `Z-173` | Caixa isométrica: cabe ou não cabe | `src/lib/kitBuilder.test.ts:117`<br>`src/lib/kitBuilder.ts:144`<br>`src/pages/KitBuilderPage.tsx:259` |
-| `Z-174` | Embalagem e mensagem no kit (CA067) | `api/_lib/commercialTeamAlerts.ts:95`<br>`api/_lib/commercialTeamAlerts.ts:218`<br>`api/_lib/contracts.ts:26` |
+| `Z-174` | Embalagem e mensagem no kit (CA067) | `api/_lib/commercialTeamAlerts.ts:94`<br>`api/_lib/commercialTeamAlerts.ts:221`<br>`api/_lib/contracts.ts:26` |
 | `Z-175` | Abertura da caixa (animação) | `src/components/kit/BoxOpening.tsx:16` |
 | `Z-176` | Link compartilhado do kit mostra a abertura | `api/_lib/schemas/pages.ts:39`<br>`api/_lib/sharedSelections.ts:279`<br>`api/site-page.ts:314` |
 | `Z-177` | Kit por uma frase: função `api/kit-ai.ts` | `api/_lib/kitCatalog.ts:2`<br>`api/_lib/kitPrompt.ts:2`<br>`api/_lib/kitPrompt.ts:6` |

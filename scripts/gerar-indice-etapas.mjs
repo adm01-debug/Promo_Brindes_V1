@@ -22,6 +22,7 @@
 // citar o id (o envelope de erro do bloco 1 é o caso conhecido). O arquivo diz
 // isso em vez de fingir precisão que não tem.
 import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { writeFileSync, readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -42,6 +43,9 @@ const PLANS = {
   Z: 'docs/plano-z/',
 };
 
+// git, grep, leitura e gravação valem na raiz do repositório, não na pasta de onde o comando foi
+// chamado: fora dela o índice sairia vazio.
+process.chdir(fileURLToPath(new URL('..', import.meta.url)));
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
 
 /** Fonte 1: marcadores no código, com arquivo e linha. */
@@ -112,7 +116,6 @@ function titlesFromPlans() {
 const code = markersFromCode();
 const titles = titlesFromPlans();
 const head = git('rev-parse', '--short', 'HEAD').trim();
-const now = new Date().toISOString().slice(0, 16).replace('T', ' ');
 
 const rows = [];
 const tally = { E: { done: 0, none: 0 }, N: { done: 0, none: 0 }, Z: { done: 0, none: 0 } };
@@ -134,7 +137,8 @@ for (const prefix of ['E', 'N', 'Z']) {
 const lines = [
   '# Índice de execução dos planos de 22/11/2026',
   '',
-  `> Gerado por \`npm run planos:indice\` · ${now} UTC · HEAD em \`${head}\` · **não edite à mão.**`,
+  // Sem data nem commit: essa linha mudava a cada geração e fazia toda PR aberta conflitar aqui.
+  '> Gerado por `npm run planos:indice` · **não edite à mão.**',
   '',
   'Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este',
   'arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e',

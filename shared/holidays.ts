@@ -2,7 +2,7 @@
  * Feriados nacionais brasileiros usados para contar horas e dias úteis
  * (Z-222, Z-227, Q07). A fonte é a lei: datas fixas abaixo, mais os feriados
  * móveis derivados da Páscoa. Feriados estaduais e municipais ficam fora —
- * o site promete "segunda a sexta, das 9h às 18h (feriados à parte)" com o
+ * o site promete "segunda a sexta, das 8h às 18h (feriados à parte)" com o
  * calendário nacional.
  */
 

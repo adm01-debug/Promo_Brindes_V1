@@ -670,6 +670,7 @@ export type Database = {
         Args: { p_email_hash: string }
         Returns: Json
       }
+      mark_site_quotes_reminded: { Args: { p_ids: string[] }; Returns: number }
       matches_my_briefing_asset_upload: {
         Args: { p_metadata: Json; p_path: string }
         Returns: boolean
@@ -840,6 +841,14 @@ export type Database = {
         Returns: Json
       }
       site_notification_queue_health: { Args: never; Returns: Json }
+      site_quotes_awaiting_first_reply: {
+        Args: { p_limit?: number }
+        Returns: Json
+      }
+      site_quotes_without_progress: {
+        Args: { p_limit?: number }
+        Returns: Json
+      }
       tarefas_processar_evento: {
         Args: {
           p_dados: Json
@@ -2410,6 +2419,10 @@ export type Database = {
           isOneToOne: false
           isSetofReturn: true
         }
+      }
+      quote_idle_milestone: {
+        Args: { p_idle: string; p_status: string }
+        Returns: number
       }
       quote_notification_payload: {
         Args: { p_delivery_id: string }

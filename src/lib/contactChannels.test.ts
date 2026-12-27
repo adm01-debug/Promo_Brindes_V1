@@ -11,8 +11,8 @@ describe('canais de contato comercial (CRIT-1-4)', () => {
 
   it('declara o horário de atendimento no texto e no schema.org', () => {
     expect(COMMERCIAL_HOURS).toContain('segunda a sexta');
-    expect(COMMERCIAL_OPENING_HOURS).toBe('Mo-Fr 09:00-18:00');
+    expect(COMMERCIAL_OPENING_HOURS).toBe('Mo-Fr 08:00-18:00');
     expect(URGENT_BRIEFING_LABEL).toContain('segunda a sexta');
-    expect(URGENT_BRIEFING_LABEL).toContain('9h');
+    expect(URGENT_BRIEFING_LABEL).toContain('8h');
   });
 });

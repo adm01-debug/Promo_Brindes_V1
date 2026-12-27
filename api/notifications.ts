@@ -6,9 +6,9 @@ import { CRON_HEARTBEAT_TIMEOUT_MS, recordCronHeartbeat } from './_lib/cronHeart
 import { OPERATIONAL_ALERT_TIMEOUT_MS, sendOperationalAlert } from './_lib/operationalAlerts.js';
 import type { SiteRpcArgs, SiteRpcName } from './_lib/siteRpcContract.js';
 import { UUID_PATTERN } from './_lib/identifiers.js';
-import type { NotificationBriefing, NotificationCampaign, NotificationJob } from './_lib/notificationTypes.js';
+import type { NotificationJob } from './_lib/notificationTypes.js';
 import {
-  configuredChannels, emailChannelConfigured, safeDate, safeMultilineText, safeText, sendEmail, sendWhatsApp,
+  configuredChannels, emailChannelConfigured, safeBriefing, safeCampaign, safeDate, safeEnum, safeMultilineText, safeText, sendEmail, sendWhatsApp,
   ProviderDeliveryError, whatsappChannelConfigured, whatsappRequestConfig,
 } from './_lib/notificationProviders.js';
 import type { WhatsAppRequestConfig } from './_lib/notificationProviders.js';
@@ -83,42 +83,6 @@ function matchesSecret(authorization: string, secret: string): boolean {
   const expected = Buffer.from(`Bearer ${secret}`);
   const received = Buffer.from(authorization);
   return expected.length === received.length && timingSafeEqual(expected, received);
-}
-
-function safeEnum<Value extends string>(value: unknown, values: readonly Value[]): Value | undefined {
-  return typeof value === 'string' && values.includes(value as Value) ? value as Value : undefined;
-}
-
-function safeCampaign(value: unknown): NotificationCampaign | undefined {
-  if (!value || typeof value !== 'object' || Array.isArray(value)) return undefined;
-  const raw = value as Record<string, unknown>;
-  const occasionRaw = raw.occasion;
-  const occasion = occasionRaw && typeof occasionRaw === 'object' && !Array.isArray(occasionRaw)
-    ? { name: safeText((occasionRaw as Record<string, unknown>).name, 120), date: safeDate((occasionRaw as Record<string, unknown>).date) }
-    : undefined;
-  const result: NotificationCampaign = {
-    moment: safeEnum(raw.moment, ['onboarding', 'evento', 'relacionamento', 'reconhecimento', 'sazonal']),
-    audience: safeEnum(raw.audience, ['clientes', 'colaboradores', 'lideranca', 'parceiros', 'publico-evento']),
-    scale: safeEnum(raw.scale, ['ate-50', '51-200', '201-500', '500-mais']),
-    mood: safeEnum(raw.mood, ['util', 'premium', 'sustentavel', 'tech', 'afetivo', 'divertido']),
-    ...(occasion?.name ? { occasion } : {}),
-  };
-  return Object.keys(result).length ? result : undefined;
-}
-
-function safeBriefing(value: unknown): NotificationBriefing | undefined {
-  if (!value || typeof value !== 'object' || Array.isArray(value)) return undefined;
-  const raw = value as Record<string, unknown>;
-  const result: NotificationBriefing = {
-    actionName: safeText(raw.actionName, 100) || undefined,
-    budgetRange: safeEnum(raw.budgetRange, ['ate-25', '26-50', '51-100', '101-200', 'acima-200', 'a-definir']),
-    budgetScope: safeEnum(raw.budgetScope, ['por-pessoa', 'total']),
-    eventDate: safeDate(raw.eventDate),
-    deadlineFlexibility: safeEnum(raw.deadlineFlexibility, ['flexivel', 'data-fixa']),
-    responseChannel: safeEnum(raw.responseChannel, ['whatsapp', 'email', 'telefone', 'sem-preferencia']),
-    brandAssetStatus: safeEnum(raw.brandAssetStatus, ['logo-pronto', 'identidade-em-criacao', 'preciso-de-ajuda']),
-  };
-  return Object.values(result).some(Boolean) ? result : undefined;
 }
 
 function parseJobs(value: unknown): NotificationJob[] {

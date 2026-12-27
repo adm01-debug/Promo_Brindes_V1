@@ -3,7 +3,7 @@
  * canais configurados. Extraído de api/notifications.ts no E-176: o handler e a
  * fila ficam lá; aqui só mora a conversa com o mundo externo.
  */
-import type { NotificationItem, NotificationJob } from './notificationTypes.js';
+import type { NotificationBriefing, NotificationCampaign, NotificationItem, NotificationJob } from './notificationTypes.js';
 
 export type { NotificationJob };
 
@@ -72,15 +72,45 @@ const briefingLabels = {
   brandAssetStatus: { 'logo-pronto': 'Logo pronto para compartilhar', 'identidade-em-criacao': 'Identidade visual em criação', 'preciso-de-ajuda': 'Preciso de ajuda com o direcionamento visual' },
 } as const;
 
-export function confirmationContext(job: NotificationJob): string[] {
-  const campaign = job.campaign;
-  const briefing = job.briefing;
-  // Z-174: o recado da caixa e um por kit, nao um por componente.
-  const kitMessages = [...new Set(job.items.map((item) => item.kitMessage).filter((value): value is string => 
-Boolean(value)))];
+export function safeEnum<Value extends string>(value: unknown, values: readonly Value[]): Value | undefined {
+  return typeof value === 'string' && values.includes(value as Value) ? value as Value : undefined;
+}
+
+export function safeCampaign(value: unknown): NotificationCampaign | undefined {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return undefined;
+  const raw = value as Record<string, unknown>;
+  const occasionRaw = raw.occasion;
+  const occasion = occasionRaw && typeof occasionRaw === 'object' && !Array.isArray(occasionRaw)
+    ? { name: safeText((occasionRaw as Record<string, unknown>).name, 120), date: safeDate((occasionRaw as Record<string, unknown>).date) }
+    : undefined;
+  const result: NotificationCampaign = {
+    moment: safeEnum(raw.moment, ['onboarding', 'evento', 'relacionamento', 'reconhecimento', 'sazonal']),
+    audience: safeEnum(raw.audience, ['clientes', 'colaboradores', 'lideranca', 'parceiros', 'publico-evento']),
+    scale: safeEnum(raw.scale, ['ate-50', '51-200', '201-500', '500-mais']),
+    mood: safeEnum(raw.mood, ['util', 'premium', 'sustentavel', 'tech', 'afetivo', 'divertido']),
+    ...(occasion?.name ? { occasion } : {}),
+  };
+  return Object.keys(result).length ? result : undefined;
+}
+
+export function safeBriefing(value: unknown): NotificationBriefing | undefined {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return undefined;
+  const raw = value as Record<string, unknown>;
+  const result: NotificationBriefing = {
+    actionName: safeText(raw.actionName, 100) || undefined,
+    budgetRange: safeEnum(raw.budgetRange, ['ate-25', '26-50', '51-100', '101-200', 'acima-200', 'a-definir']),
+    budgetScope: safeEnum(raw.budgetScope, ['por-pessoa', 'total']),
+    eventDate: safeDate(raw.eventDate),
+    deadlineFlexibility: safeEnum(raw.deadlineFlexibility, ['flexivel', 'data-fixa']),
+    responseChannel: safeEnum(raw.responseChannel, ['whatsapp', 'email', 'telefone', 'sem-preferencia']),
+    brandAssetStatus: safeEnum(raw.brandAssetStatus, ['logo-pronto', 'identidade-em-criacao', 'preciso-de-ajuda']),
+  };
+  return Object.values(result).some(Boolean) ? result : undefined;
+}
+
+/** Contexto da ação em frases curtas: o mesmo texto na confirmação do cliente e no aviso do comercial. */
+export function briefingContextLines(campaign?: NotificationCampaign, briefing?: NotificationBriefing): string[] {
   return [
-    ...kitMessages.map((message) => `Mensagem na caixa: "${message}"`),
-    job.desiredDeadline ? `Recebimento desejado: ${localizedDate(job.desiredDeadline)}` : '',
     campaign?.occasion?.name ? `Data especial: ${campaign.occasion.name}${localizedDate(campaign.occasion.date) ? ` (${localizedDate(campaign.occasion.date)})` : ''}` : '',
     campaign?.moment ? campaignLabels.moment[campaign.moment] : '',
     campaign?.audience ? campaignLabels.audience[campaign.audience] : '',
@@ -92,6 +122,17 @@ Boolean(value)))];
     briefing?.deadlineFlexibility ? briefingLabels.deadlineFlexibility[briefing.deadlineFlexibility] : '',
     briefing?.responseChannel ? briefingLabels.responseChannel[briefing.responseChannel] : '',
     briefing?.brandAssetStatus ? briefingLabels.brandAssetStatus[briefing.brandAssetStatus] : '',
+  ].filter((value): value is string => Boolean(value));
+}
+
+export function confirmationContext(job: NotificationJob): string[] {
+  // Z-174: o recado da caixa e um por kit, nao um por componente.
+  const kitMessages = [...new Set(job.items.map((item) => item.kitMessage).filter((value): value is string => 
+Boolean(value)))];
+  return [
+    ...kitMessages.map((message) => `Mensagem na caixa: "${message}"`),
+    job.desiredDeadline ? `Recebimento desejado: ${localizedDate(job.desiredDeadline)}` : '',
+    ...briefingContextLines(job.campaign, job.briefing),
   ].filter((value): value is string => Boolean(value));
 }
 
