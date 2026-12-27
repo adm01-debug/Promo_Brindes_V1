@@ -330,15 +330,11 @@ const BUDGET_LIMITS = {
   // WhatsApp). Medido aqui em producao: 1633,1 raw sobre uma main de 1622,5; o lote da
   // #824 soma 2,5. 1638/1653 mantem ~2,4 KiB de folga com as duas juntas. Brotli mede 483,3 e o
   // lote soma 0,9: 484/488 passa a 486/490 KiB.
-  // Recalibrado em 27/12/2026 para 1640/1655 KiB raw e 487/492 Brotli pela PR #830 (vinculo do
-  // link com a pessoa, em modulo sob demanda). No GitHub a main mede 1635,2 / 483,9 em producao
-  // e 1650,3 / 487,9 no pior caso; com a #830, 1636,7 / 485,0 e 1653,0 raw no pior caso, que
-  // passava do teto por centesimos. Mantem ~2 KiB de folga; a entrada nao muda.
-  // Rebase sobre a main de 95af2f707 (correcoes de tela da #834): a main ja subiu para
-  // 1641/1656 raw e 488/492 Brotli, entao este merge fica com o maior dos dois de cada
-  // numero e nao abre brecha para nenhum dos lados.
-  javascriptRaw: 1641,
-  javascriptRawWorstCase: 1656,
+  // Recalibrado em 27/12/2026 de 1641/1656 para 1643/1658 KiB raw pela PR #830 (vinculo do link
+  // com a pessoa, em modulo sob demanda). No GitHub a main com a #834 mede 1638,8 e 1654,0 no
+  // pior caso; a #830 somou 1,5 e 2,7. Mantem ~2 KiB de folga; Brotli e entrada nao mudam.
+  javascriptRaw: 1643,
+  javascriptRawWorstCase: 1658,
   // Recalibrado em 25/12/2026 sobre a Z-152 (25/12): a main ja tinha subido o
   // JS para 1625/1640 e 483/487 com a revelacao em pontos; o Brotli desta branch
   // media 479,9 local contra um teto de 480 que a CI reprovou por 0,1 KiB de
