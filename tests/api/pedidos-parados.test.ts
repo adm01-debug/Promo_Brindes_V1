@@ -48,7 +48,7 @@ describe('lembrete de pedido sem andamento (E262)', () => {
     expect(email.text).toContain('- PB-1: 45 dias parado. Passou dos 15 dias');
     expect(email.text).toContain('- PB-2: 26 horas sem ninguém assumir');
     expect(corpo('mark_site_quotes_reminded')).toEqual({ p_ids: pedidos.map((p) => p.id) });
-    expect(chamadas.filter(({ url }) => url.includes('resend.com'))).toHaveLength(1);
+    expect(chamadas.filter(({ url }) => url === 'https://api.resend.com/emails')).toHaveLength(1);
   });
 
   describe('primeira resposta em 4 horas úteis', () => {
