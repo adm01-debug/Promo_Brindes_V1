@@ -10,6 +10,7 @@ import {
 import { recordCronHeartbeat } from './_lib/cronHeartbeats.js';
 import { sendOperationalAlert } from './_lib/operationalAlerts.js';
 import { despacharEventos } from './_lib/eventosDespachante.js';
+import { cuidarDosEventos } from './_lib/eventosVigia.js';
 
 /** Orçamento do cron abaixo do maxDuration de 15 s da Vercel. Exportado para
  * o gate de CI tests/api/maxDuration.test.ts. O sinal de deadline da rodada
@@ -81,7 +82,7 @@ export default async function handler(request: ApiRequest, response: ApiResponse
 
   // Os avisos para os outros sistemas pegam carona neste cron (5 min) e correm em paralelo:
   // têm fila e orçamento de tempo próprios e nunca lançam.
-  const eventosPromise = despacharEventos();
+  const eventosPromise = Promise.all([despacharEventos(), cuidarDosEventos()]).then(([resumo]) => resumo);
 
   // Mesma trava do caminho sincrono (commercialTeamAlerts.ts: deliverCommercialTeamAlertNow):
   // sem destino configurado (webhook do time ou e-mail interno) ou em preview, reivindicar o job so consome attempts do lead sem

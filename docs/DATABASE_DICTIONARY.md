@@ -570,6 +570,7 @@ Trilha do exercicio dos direitos do titular (LGPD art. 18) na Area do Cliente: a
 | `evento_inbox_ao_receber` | `` | — |
 | `evento_inbox_processar` | `p_evento_id uuid, p_processar text` | — |
 | `eventos_cron_valido` | `p_token text` | — |
+| `eventos_cuidar` | `` | Rodada de cuidado da fila de avisos: encerra o que nao pode mais sair, refaz o que falhou ao publicar e devolve o que precisa de gente, sem dado de pessoa. |
 | `eventos_destino_ativar` | `p_nome text, p_ativo boolean` | — |
 | `eventos_destino_salvar` | `p_nome text, p_url text, p_tipos text[], p_segredo_env text, p_ativo boolean, p_max_tentativas integer` | — |
 | `eventos_finalizar` | `p_evento_id uuid, p_destino text, p_ok boolean, p_erro text` | — |
