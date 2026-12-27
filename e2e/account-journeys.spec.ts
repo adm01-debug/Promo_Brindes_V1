@@ -154,7 +154,7 @@ test('seleção salva: arquivar, desarquivar e excluir com confirmação', async
   await expect(card).toContainText('PRONTA PARA RETOMAR');
 
   await card.getByRole('button', { name: 'Arquivar' }).click();
-  await expect(section.getByRole('status').filter({ hasText: 'Seleção arquivada por até 90 dias.' })).toBeVisible();
+  await expect(section.getByRole('status').filter({ hasText: 'Seleção arquivada.' })).toBeVisible();
   await expect(card).toHaveCount(0);
 
   await section.getByRole('button', { name: 'Ver arquivadas' }).click();
