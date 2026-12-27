@@ -2,7 +2,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(42);
+select plan(48);
 
 insert into auth.users (id, email, email_confirmed_at, raw_user_meta_data) values
   ('aaaaaaaa-0000-4000-8000-00000000000a', 'dona@example.test', now(), '{"name":"Dona"}'),
@@ -123,6 +123,21 @@ select isnt((select r ->> 'protocol' from voltou), (select r ->> 'protocol' from
 select is((select protocols from site_private.erased_customer_identities where email_sha256 = site_private.email_hash('outra@example.test')),
   array[(select r ->> 'protocol' from atendimento), (select r ->> 'protocol' from voltou)], 'e a identidade guarda os dois, sem esconder o primeiro');
 select matches((select public.erase_customer_data('nunca-usou@example.test') ->> 'protocol'), '^BL', 'pedido de quem nao tinha dado tambem ganha protocolo');
+-- Quem ja tinha pedido antes deste cofre: a data daquele pedido e trocada, mas a anterior fica guardada.
+insert into site_private.erased_customer_identities (email_sha256, erased_at) values
+  (site_private.email_hash('antiga@example.test'), '2026-11-21 12:00+00'), (site_private.email_hash('antiga-vazia@example.test'), '2026-11-21 12:00+00');
+insert into site_private.quote_requests (client_request_id, request_hash, source, contact_name, company, email, phone, client_submitted_at)
+values ('bloqueio-antiga-01', repeat('9', 64), 'site-promo-brindes', 'Pessoa Antiga', 'Antiga', 'antiga@example.test', '(11) 95555-0003', now());
+create temp table antiga as select e, public.erase_customer_data(e) ->> 'protocol' p from unnest(array['antiga@example.test', 'antiga-vazia@example.test']) e;
+select is((select count(*)::int from antiga join site_private.customer_data_vault c on c.protocol = p and c.source_table = 'erased_customer_identities'
+  where (c.row_data ->> 'erased_at')::timestamptz = '2026-11-21 12:00+00' and c.row_data ->> 'email_sha256' = site_private.email_hash(e)), 2, 'a data do pedido antigo fica no cofre, com ou sem dado a guardar');
+select is((select count(*)::int from antiga join site_private.erased_customer_identities i on i.email_sha256 = site_private.email_hash(e) where i.protocols = array[p] and i.erased_at = now()), 2, 'e a identidade passa a valer pelo pedido novo');
+update site_private.erased_customer_identities set erased_at = now() - interval '2 days' where email_sha256 in (select site_private.email_hash(e) from antiga);
+create temp table antiga_repetida as select e, p, public.erase_customer_data(e) r2, public.erase_customer_data(e) r3 from antiga;
+select is((select count(*)::int from antiga_repetida where r2 ->> 'protocol' = p and r3 ->> 'protocol' = p), 2, 'tres pedidos seguidos continuam com um protocolo so');
+select is((select count(*)::int from antiga_repetida where (r2 ->> 'blockedAt')::timestamptz = now() - interval '2 days' and (r3 ->> 'blockedAt')::timestamptz = now() - interval '2 days'), 2, 'com a data do primeiro, mesmo de quem nao tinha dado nenhum');
+select is((select count(*)::int from antiga join site_private.erased_customer_identities i on i.email_sha256 = site_private.email_hash(e) where i.erased_at = now() - interval '2 days' and cardinality(i.protocols) = 1), 2, 'e a data registrada nao muda');
+select is((select count(*)::int from site_private.customer_data_vault where source_table = 'erased_customer_identities' and row_data ->> 'email_sha256' = site_private.email_hash('antiga-vazia@example.test')), 1, 'sem guardar a identidade de novo');
 select is(current_setting('site.titular_block_protocol', true), '', 'o protocolo nao vaza para a proxima operacao');
 select throws_ok($$ select public.erase_customer_data('nao-e-email') $$, '22023', 'invalid_erasure_email', 'e-mail invalido continua recusado');
 

@@ -137,6 +137,7 @@ declare
   v_blocked_at timestamptz := now();
   v_user_ids uuid[];
   v_identities regclass := to_regclass('auth.identities');
+  v_identity jsonb;
   v_result jsonb;
 begin
   -- Dois pedidos da mesma pessoa ao mesmo tempo: o segundo espera e encontra tudo ja guardado.
@@ -159,6 +160,10 @@ begin
       using v_protocol, v_user_ids;
   end if;
 
+  -- Quem ja tinha pedido antes: a data do pedido anterior e trocada a seguir, entao vai ao cofre.
+  select to_jsonb(identidade) into v_identity
+  from site_private.erased_customer_identities identidade where identidade.email_sha256 = v_hash;
+
   v_result := site_private.anonymize_customer_data(p_email, p_user_id);
   perform set_config('site.titular_block_protocol', '', true);
 
@@ -170,11 +175,17 @@ begin
     from site_private.erased_customer_identities identidade where identidade.email_sha256 = v_hash;
     if v_previous is not null then
       v_protocol := v_previous;
-      select min(guardado.stored_at) into v_blocked_at from site_private.customer_data_vault guardado where guardado.protocol = v_protocol;
+      -- Repetir nao muda a data: vale a do pedido que bloqueou.
+      v_blocked_at := (v_identity ->> 'erased_at')::timestamptz;
+      update site_private.erased_customer_identities set erased_at = v_blocked_at where email_sha256 = v_hash;
     else
       -- Nada havia para guardar: o pedido fica registrado com protocolo proprio.
       update site_private.erased_customer_identities set protocols = array[v_protocol] where email_sha256 = v_hash;
     end if;
+  end if;
+  if v_identity is not null and v_previous is null then
+    insert into site_private.customer_data_vault (protocol, source_table, operation, row_data, actor_user_id)
+    values (v_protocol, 'erased_customer_identities', 'SNAPSHOT', v_identity, auth.uid());
   end if;
 
   update site_private.quote_request_events event

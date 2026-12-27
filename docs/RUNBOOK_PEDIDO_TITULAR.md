@@ -89,6 +89,17 @@ restaurado sem a chave perderia os dados. A linha de menor `id` de cada registro
 dentro do protocolo, é o estado original. Desfazer é pedido do titular ou ordem do jurídico:
 devolva as linhas com um roteiro ensaiado em banco descartável, nunca à mão em produção.
 
+O roteiro de desfazer precisa cumprir:
+
+- Mais de um protocolo da mesma pessoa: do mais novo para o mais antigo.
+- Quem já tinha um pedido anterior ao cofre volta a ele, com a data de antes (linha
+  `erased_customer_identities` do protocolo). A data decide quais pedidos a pessoa pode reaver.
+- A pessoa já abriu outra conta com o mesmo e-mail: devolva para essa conta só se o e-mail dela
+  estiver confirmado, sem trocar o que ela já tem lá. Acesso de operador do painel não se transfere:
+  cadastre de novo.
+- Tire da `storage_deletion_queue` os arquivos devolvidos. Sem isso, a limpeza, se um dia for
+  ligada, apaga arquivo de quem já foi desbloqueado.
+
 ## 3. Verificação
 
 ```sql
