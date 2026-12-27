@@ -10,7 +10,6 @@ import { SITE_NAME } from '../../shared/siteName.js';
 import { publicPageMeta } from '../../shared/pageMeta.js';
 import { SITE_MAP_PATH } from '../../shared/siteMap.js';
 import { currentCampaignYear } from '../../shared/campaignYears.js';
-import { FLAG_ROUTES } from '../../shared/flagRoutes.js';
 
 function escapeHtml(value: string) {
   return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -282,7 +281,6 @@ describe('HTML inicial das páginas estáticas', () => {
     };
     expect(config.rewrites).toContainEqual({ source: '/ideia', destination: '/api/site-page?page=ideiaIa' });
 
-    vi.stubEnv('VITE_IDEAS_AI', 'on');
     const { result, response } = responseDouble();
     await handler({ method: 'GET', query: { page: 'ideiaIa' } }, response);
     expect(result.statusCode).toBe(200);
@@ -549,31 +547,11 @@ describe('Z-093: HTML da campanha compartilhada', () => {
     }
   });
 
-  it.each([
-    ['quiz', '/quiz'],
-    ['escolher', '/escolher'],
-    ['ideiaIa', '/ideia'],
-    ['estudio', '/estudio'],
-  ] as const)('page=%s responde como não encontrada com a flag desligada e 200 com ela ligada', async (page, rota) => {
-    vi.stubEnv(FLAG_ROUTES[rota], '');
-    const desligada = await call({ page });
-    expect(desligada.statusCode).toBe(404);
-    expect(desligada.body).toContain('<title>Página não encontrada | Promo Brindes</title>');
-    expect(desligada.headers.get('Cache-Control')).toBe('no-store');
-    expect(desligada.headers.get('X-Robots-Tag')).toContain('noindex');
-
-    vi.stubEnv(FLAG_ROUTES[rota], 'on');
-    const ligada = await call({ page });
-    expect(ligada.statusCode).toBe(200);
-    expect(ligada.body).not.toContain('Página não encontrada');
-  });
-
   it('serve /estudio no acesso direto, fora do buscador', async () => {
     const config = JSON.parse(readFileSync(join(process.cwd(), 'vercel.json'), 'utf8')) as {
       rewrites?: Array<{ source?: string; destination?: string }>;
     };
     expect(config.rewrites).toContainEqual({ source: '/estudio', destination: '/api/site-page?page=estudio' });
-    vi.stubEnv('VITE_BRAND_STUDIO', 'on');
     const result = await call({ page: 'estudio' });
     expect(result.statusCode).toBe(200);
     expect(result.body).toContain('<title>Estúdio da marca | Promo Brindes</title>');

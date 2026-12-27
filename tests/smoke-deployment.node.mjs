@@ -24,9 +24,7 @@ const llmsTxt = '# Promo Brindes\n\n> Brindes corporativos com curadoria.\n';
 const llmsFullTxt = '# Promo Brindes\n\n## Curadorias por ocasião\n\n- Onboarding\n';
 // O sitemap real aponta para o domínio público mesmo num candidato: o smoke usa só o caminho.
 const productPath = '/produto/squeeze-azul';
-const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?><urlset><url><loc>https://promo-brindes-v1.vercel.app/catalogo</loc></url><url><loc>https://promo-brindes-v1.vercel.app/quiz</loc></url><url><loc>https://promo-brindes-v1.vercel.app${productPath}</loc></url></urlset>`;
-// Com `VITE_QUIZ_V2` desligada o sitemap do deploy não lista /quiz.
-const sitemapWithoutQuiz = sitemapXml.replace('<url><loc>https://promo-brindes-v1.vercel.app/quiz</loc></url>', '');
+const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?><urlset><url><loc>https://promo-brindes-v1.vercel.app/catalogo</loc></url><url><loc>https://promo-brindes-v1.vercel.app${productPath}</loc></url></urlset>`;
 const approved = (origin) => `Smoke aprovado em ${origin}: páginas HTML (CSP+X-Frame em todas as rotas, ficha ${productPath} 200), conteúdo sem JavaScript em /, /ideias/onboarding e ficha, sitemap XML, robots e resumo para agentes, Analytics 200, rota desconhecida 404, crons sem credencial 401, configuração do banco saudável.`;
 
 const reply = (status, headers = security, body = '') => (request, response) => {
@@ -137,23 +135,6 @@ test('aprova um deployment saudável consultando cada rota uma única vez', asyn
     '/api/notifications': 1,
     '/api/health': 1,
   });
-});
-
-test('com o quiz fora do sitemap, /quiz precisa responder como não encontrada', async () => {
-  const sitemap = reply(200, { ...security, 'content-type': 'application/xml' }, sitemapWithoutQuiz);
-  const off = await smoke({ '/sitemap.xml': sitemap, '/quiz': notFound });
-  assert.equal(off.ok, true, off.message);
-  assert.equal(off.hits['/quiz'], 1);
-
-  const stillServed = await smoke({ '/sitemap.xml': sitemap });
-  assert.equal(stillServed.ok, false);
-  assert.match(stillServed.message, /\/quiz: fora do sitemap deveria responder 404, recebeu 200/);
-});
-
-test('com o quiz no sitemap, /quiz não pode responder 404', async () => {
-  const outcome = await smoke({ '/quiz': notFound });
-  assert.equal(outcome.ok, false);
-  assert.match(outcome.message, /\/quiz: esperado 200, recebido 404/);
 });
 
 test('reprova status inesperado sem repetir a rota', async () => {
