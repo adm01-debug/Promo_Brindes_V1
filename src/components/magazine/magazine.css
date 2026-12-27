@@ -64,6 +64,12 @@
   justify-content: flex-end;
 }
 
+/* No celular os botões espremiam o nome da revista até "Revi…": o nome ganha a própria linha. */
+@media (max-width: 47.5em) {
+  .magazine-reader__bar { flex-wrap: wrap; }
+  .magazine-reader__identity { flex-basis: 100%; }
+}
+
 .magazine-reader__button {
   font: inherit;
   font-size: 0.82rem;

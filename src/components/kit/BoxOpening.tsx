@@ -35,10 +35,12 @@ export default function BoxOpening({ kitName, items, message, onOpen }: BoxOpeni
       if (disposed || !rootRef.current) return;
       const lid = rootRef.current.querySelector('.box-opening__lid');
       const rows = rootRef.current.querySelectorAll('.box-opening__item');
-      const timeline = gsap.timeline();
+      // No fim, a tampa volta ao estado do CSS: a caixa aberta mostra o nome do kit, legível.
+      const timeline = gsap.timeline({ onComplete: () => { if (lid) gsap.set(lid, { clearProps: 'transform,transformOrigin' }); } });
       if (lid) timeline.to(lid, { rotateX: -110, transformOrigin: 'top center', duration: 0.7, ease: 'power2.out' }, 0.3);
       if (rows.length) timeline.fromTo(rows, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, stagger: 0.45, ease: 'power1.out' }, 1);
-      kill = () => { timeline.kill(); if (rows.length) gsap.killTweensOf(rows); };
+      // revert, não kill: tocar no meio da animação deixava os itens invisíveis.
+      kill = () => { timeline.revert(); };
     }).catch(() => {});
     return () => { disposed = true; kill(); };
   }, [opened, onOpen]);
