@@ -68,7 +68,6 @@ function kitItemLine(kit: NonNullable<SiteQuoteDetail['items'][number]['kit']>):
     kit.unitsPerKit ? `${kit.unitsPerKit} por kit` : '',
     kit.boxName ? `Caixa: ${kit.boxName}` : '',
     kit.customPackaging ? 'Embalagem personalizada a combinar' : '',
-    kit.message ? `Recado para a caixa: “${kit.message}”` : '',
   ].filter(Boolean).join(' · ');
 }
 
@@ -534,6 +533,7 @@ function BackofficeDetail({
                   {item.name} · SKU {item.sku} · {item.quantity} un.
                   {item.colorName ? ` · ${item.colorName}` : ''}
                   {item.kit ? <><br /><small>{kitItemLine(item.kit)}</small></> : null}
+                  {item.kit?.message ? <><br /><small>Recado para a caixa:</small><span className="kit-message-lines">“{item.kit.message}”</span></> : null}
                 </li>
               ))}
             </ul>

@@ -1,5 +1,5 @@
 import type { CatalogProduct, QuoteItem } from '../types';
-import { clampQuoteQuantity, normalizePublicLabel, normalizeQuoteItems, normalizeQuoteItemsForTransmission, UUID_PATTERN } from './quoteItems';
+import { clampQuoteQuantity, kitMessageFromReference, kitMessageToReference, normalizePublicLabel, normalizeQuoteItems, normalizeQuoteItemsForTransmission, UUID_PATTERN } from './quoteItems';
 import { publicSiteOrigin } from './siteOrigin';
 import { CUSTOMER_SESSION_STORAGE_KEY } from './siteSupabaseConfig';
 import { SiteRpcError } from './visitorErrors';
@@ -93,7 +93,7 @@ function normalizeSharedSelectionItems(value: unknown): SharedSelectionItem[] {
       ? { k: candidate.k, kn: normalizePublicLabel(candidate.kn, 100)!, kq: Number(candidate.kq), ku: Number(candidate.ku) }
       : undefined;
     if (hasKit && !kit) { invalid = true; return; }
-    const kitMessage = typeof candidate.km === 'string' ? normalizePublicLabel(candidate.km, 140) : undefined;
+    const kitMessage = kitMessageToReference(kitMessageFromReference(candidate.km));
     if (candidate.km !== undefined && !kitMessage) { invalid = true; return; }
     const key = `${id}:${variant || legacyColor || ''}:${kit?.k || ''}`;
     if (result.has(key)) { invalid = true; return; }
@@ -116,7 +116,7 @@ function referencesFromQuoteItems(items: QuoteItem[]): SharedSelectionItem[] {
       ...(item.decisionGroup === 'alternative' ? { d: 'alternative' as const } : {}),
       ...(item.kitGroupId ? { k: item.kitGroupId, kn: item.kitName, kq: item.kitQuantity, ku: item.unitsPerKit } : {}),
       // Z-174: o recado so anda junto com a composicao; km solto invalidaria o link.
-      ...(item.kitGroupId && item.kitMessage ? { km: item.kitMessage } : {}),
+      ...(item.kitGroupId && item.kitMessage ? { km: kitMessageToReference(item.kitMessage) } : {}),
     });
     if (unique.size >= MAX_SHARED_SELECTION_ITEMS) break;
   }
@@ -435,7 +435,7 @@ export function hydrateSharedSelectionDetails(payload: SharedSelectionItem[], pr
       ...(variantUnavailable ? { variantUnavailable: true } : {}),
       ...(shared.d === 'alternative' ? { decisionGroup: 'alternative' as const } : {}),
       ...(shared.k ? { kitGroupId: shared.k, kitName: shared.kn, kitQuantity: shared.kq, unitsPerKit: shared.ku } : {}),
-      ...(shared.km ? { kitMessage: shared.km } : {}),
+      ...(shared.km ? { kitMessage: kitMessageFromReference(shared.km) } : {}),
     }];
   }));
   const invalidKitReferences = payload.filter((reference) => reference.k && !items.some((item) =>

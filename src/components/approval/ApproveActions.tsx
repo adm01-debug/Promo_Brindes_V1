@@ -138,12 +138,13 @@ export default function ApproveActions({ campaignName, items, link, selection, c
       {mergeStatus ? <p className="approve-actions__merged" role="status">{mergeStatus}</p> : null}
       {saved ? (
         <p className="approve-actions__saved" role="status">
-          <Check size={15} /> {approvalResponseLabel(saved)} — quem montou a campanha já vê a sua resposta no link.
+          <Check size={15} /> {approvalResponseLabel(saved)} — a resposta aparece neste link para quem o abrir.
         </p>
       ) : null}
       {saveFailed && !saved ? (
         <p className="approve-actions__saved approve-actions__saved--off">Sua resposta não ficou registrada no link desta vez; a mensagem pelo WhatsApp continua valendo.</p>
       ) : null}
+      {token ? <p className="approve-actions__fallback">Sua resposta, sem o seu nome, fica visível para quem tiver este link.</p> : null}
       <p className="approve-actions__fallback">
         Sem WhatsApp aqui?
         <button type="button" onClick={() => void copy(adjusting ? 'ajuste' : 'aprovo')}>
