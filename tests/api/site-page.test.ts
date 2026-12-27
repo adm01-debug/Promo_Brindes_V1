@@ -581,7 +581,11 @@ describe('Z-093: HTML da campanha compartilhada', () => {
     const { signCampaignToken } = await import('../../shared/campaignToken.js');
     const { campaignShareSecret } = await import('../../api/_lib/campaignShareSecret.js');
     const token = (await signCampaignToken({ n: 'Campanha real' }, campaignShareSecret()))!;
-    const queries: Record<string, string>[] = [{ page: 'campanha' }, { page: 'campanha', token: `${token.slice(0, -2)}aa` }];
+    // Troca o primeiro caractere da assinatura: no fim sobram 2 bits que nao contam, e 1 em cada
+    // ~1000 trocas ali daria a mesma assinatura (a main falhou assim em 27/12).
+    const inicio = token.indexOf('.') + 1;
+    const adulterado = `${token.slice(0, inicio)}${token[inicio] === 'A' ? 'B' : 'A'}${token.slice(inicio + 1)}`;
+    const queries: Record<string, string>[] = [{ page: 'campanha' }, { page: 'campanha', token: adulterado }];
     for (const query of queries) {
       const result = await call(query);
       expect(result.statusCode).toBe(404);

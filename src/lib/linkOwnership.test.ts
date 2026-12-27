@@ -59,6 +59,7 @@ describe('de quem é o link compartilhado', () => {
     await createPersistentSharedSelectionFromReferences([{ id: PEDIDO, q: 1 }]);
     await new Promise((resolve) => { setTimeout(resolve, 20); });
     expect(supabase.rpc).not.toHaveBeenCalled();
+    window.localStorage.clear();
     window.localStorage.setItem('promo-brindes-customer-session', '{}');
     await createPersistentSharedSelectionFromReferences([{ id: PEDIDO, q: 1 }]);
     await vi.waitFor(() => expect(supabase.rpc).toHaveBeenCalledWith('link_my_shared_selections', { p_links: guardado }));
