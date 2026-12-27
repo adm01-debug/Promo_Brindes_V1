@@ -14,6 +14,7 @@ import { REQUEST_TIMEOUT_MS as BRIEFING_ASSETS_TIMEOUT_MS } from '../../api/brie
 import { REQUEST_TIMEOUT_MS as SITEMAP_TIMEOUT_MS } from '../../api/sitemap.js';
 import { COMMERCIAL_ALERTS_TIMEOUT_MS as COMMERCIAL_ALERTS_BUDGET_MS } from '../../api/commercial-alerts.js';
 import { EVENTOS_TIMEOUT_MS } from '../../api/_lib/eventosDespachante.js';
+import { EVENTOS_VIGIA_TIMEOUT_MS } from '../../api/_lib/eventosVigia.js';
 import { CRON_WATCHDOG_TIMEOUT_MS } from '../../api/cron-watchdog.js';
 import { LEAD_TOTAL_TIME_BUDGET_MS, MIN_CONFIRMATION_WINDOW_MS } from '../../api/_lib/leadHandler.js';
 import { COMMERCIAL_ALERT_TIMEOUT_MS } from '../../api/_lib/commercialTeamAlerts.js';
@@ -110,7 +111,7 @@ describe('Etapa 24: maxDuration em vercel.json cobre o pior caso real de cada ro
 
   it('api/commercial-alerts.ts (PF-01): pior caso com batimento e alerta (E-053)', () => {
     // Os avisos entre sistemas correm em paralelo: vale o maior dos dois orçamentos.
-    expect(Math.max(COMMERCIAL_ALERTS_BUDGET_MS, EVENTOS_TIMEOUT_MS) + cronTail).toBeLessThan(maxDurationMs('api/commercial-alerts.ts'));
+    expect(Math.max(COMMERCIAL_ALERTS_BUDGET_MS, EVENTOS_TIMEOUT_MS, EVENTOS_VIGIA_TIMEOUT_MS) + cronTail).toBeLessThan(maxDurationMs('api/commercial-alerts.ts'));
   });
 
   it('api/cron-watchdog.ts (F-87): leitura + batimento + alerta cabem no maxDuration (E-053)', () => {
