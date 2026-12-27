@@ -35,7 +35,7 @@ const emailJob = {
   submittedAt: '2026-09-12T12:00:00Z', desiredDeadline: '2026-10-20',
   campaign: { moment: 'onboarding', audience: 'clientes', occasion: { name: 'Dia do Cliente <Especial>', date: '2026-09-15' } },
   briefing: { actionName: 'Marca <Teste>', budgetRange: '51-100', budgetScope: 'por-pessoa', responseChannel: 'whatsapp' },
-  items: [{ name: 'Mochila <Premium>', sku: 'MO-1', quantity: 100, colorName: 'Azul', decisionGroup: 'alternative', kitGroupId: '33333333-3333-4333-8333-333333333333', kitName: 'Boas-vindas <2026>', kitQuantity: 100, unitsPerKit: 1 }],
+  items: [{ name: 'Mochila <Premium>', sku: 'MO-1', quantity: 100, colorName: 'Azul', decisionGroup: 'alternative', kitGroupId: '33333333-3333-4333-8333-333333333333', kitName: 'Boas-vindas <2026>', kitQuantity: 100, unitsPerKit: 1, kitMessage: 'Oi <time>\nAté já' }],
 };
 
 // A finalização e o registro de aceite do provedor caem aqui quando um teste
@@ -155,6 +155,9 @@ describe('worker de comprovantes do orçamento', () => {
     expect(resendPayload.html).not.toContain('Mochila <Premium>');
     expect(resendPayload.html).toContain('alternativa para comparar');
     expect(resendPayload.html).toContain('kit Boas-vindas &lt;2026&gt;: 100 kits × 1 un.');
+    // O recado da caixa chega com as linhas que a pessoa escreveu.
+    expect(resendPayload.text).toContain('Mensagem na caixa: "Oi <time>\nAté já"');
+    expect(resendPayload.html).toContain('Oi &lt;time&gt;<br>Até já');
     expect(resendPayload.html).toContain('Dia do Cliente &lt;Especial&gt;');
     expect(resendPayload.html).toContain('As observações livres e os dados de contato ficam apenas na área privada');
     expect(resendCall?.[1]?.headers).toMatchObject({ 'Idempotency-Key': `quote-${emailJob.requestId}-customer-email` });

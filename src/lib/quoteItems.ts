@@ -34,6 +34,34 @@ export function normalizePublicLabel(value: unknown, maxLength = 100): string | 
   return normalized && !hasUnsafeDisplayControls(normalized) ? normalized : null;
 }
 
+/** Teto do recado da caixa, o mesmo da API e do banco. */
+const KIT_MESSAGE_MAX = 140;
+
+/**
+ * Recado que vai dentro da caixa (Z-174). O campo aceita Enter, então a quebra de linha é
+ * texto válido; qualquer outro caractere invisível sai sozinho, sem levar o recado junto.
+ */
+export function normalizeKitMessage(value: unknown): string | undefined {
+  if (typeof value !== 'string') return undefined;
+  const lines = value.normalize('NFC').replace(/\r\n?|[\u2028\u2029]/g, '\n').replaceAll('\t', ' ');
+  const clean = Array.from(lines).filter((character) => character === '\n' || !hasUnsafeDisplayControls(character)).join('');
+  return clean.trim().slice(0, KIT_MESSAGE_MAX).trim() || undefined;
+}
+
+/**
+ * Na referência do link e da seleção salva (`km`) a quebra de linha viaja como ⏎: o servidor
+ * só aceita uma linha ali. `kitMessageFromReference` devolve as linhas na leitura.
+ */
+const REFERENCE_LINE_BREAK = '\u23ce';
+
+export function kitMessageToReference(message: string | undefined): string | undefined {
+  return normalizeKitMessage(message)?.replaceAll('\n', REFERENCE_LINE_BREAK);
+}
+
+export function kitMessageFromReference(value: unknown): string | undefined {
+  return typeof value === 'string' ? normalizeKitMessage(value.replaceAll(REFERENCE_LINE_BREAK, '\n')) : undefined;
+}
+
 function safeImageUrl(value: unknown): string {
   if (typeof value !== 'string') return '/images/product-placeholder.svg';
   const normalized = value.trim();
@@ -101,7 +129,7 @@ export function normalizeQuoteItems(values: unknown): QuoteItem[] {
     const unitsPerKit = Number(raw.unitsPerKit);
     const motivo = normalizeQuoteReason(raw.motivo);
     const kitBoxName = normalizePublicLabel(raw.kitBoxName, 60) || undefined;
-    const kitMessage = normalizePublicLabel(raw.kitMessage, 140) || undefined;
+    const kitMessage = normalizeKitMessage(raw.kitMessage);
     const kitCustomPackaging = raw.kitCustomPackaging === true;
     const hasValidKit = Boolean(
       kitGroupId && KIT_GROUP_PATTERN.test(kitGroupId) && kitName
