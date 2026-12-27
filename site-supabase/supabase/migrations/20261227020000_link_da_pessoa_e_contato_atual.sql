@@ -61,8 +61,9 @@ end;
 $$;
 revoke all on function site_private.link_shared_selections(text, jsonb) from public, anon, authenticated;
 
--- Quem entrou na conta: links deste navegador e os das revistas da propria conta.
-create or replace function public.link_my_shared_selections(p_links jsonb default '[]'::jsonb)
+-- Quem entrou na conta: os links criados neste navegador. Ter o link salvo numa revista nao
+-- prova nada (quem so o recebeu tambem consegue); por isso so a chave de gestao vale.
+create or replace function public.link_my_shared_selections(p_links jsonb)
 returns integer
 language plpgsql
 security definer
@@ -70,9 +71,7 @@ set search_path = ''
 as $$
 declare
   v_hash text := site_private.email_hash(site_private.current_titular_verified_email());
-  v_user_id uuid := auth.uid();
   v_links jsonb;
-  v_linked integer;
 begin
   if jsonb_typeof(coalesce(p_links, 'null'::jsonb)) <> 'array' or jsonb_array_length(p_links) > 50 then
     raise exception using errcode = '22023', message = 'invalid_shared_selection_links';
@@ -83,21 +82,13 @@ begin
     )), '[]'::jsonb)
     into v_links
     from jsonb_array_elements(p_links) link;
-  v_linked := site_private.link_shared_selections(v_hash, v_links);
-
-  update site_private.shared_selections selection
-     set person_email_sha256 = v_hash
-    from site_private.customer_magazines magazine
-   where magazine.owner_id = v_user_id
-     and selection.token::text = lower(magazine.selection_token)
-     and selection.person_email_sha256 is null;
-  return v_linked;
+  return site_private.link_shared_selections(v_hash, v_links);
 end;
 $$;
 revoke all on function public.link_my_shared_selections(jsonb) from public, anon, authenticated, service_role;
 grant execute on function public.link_my_shared_selections(jsonb) to authenticated;
 comment on function public.link_my_shared_selections(jsonb) is
-  'Liga a conta de quem chama os links que ela prova ter criado (chave de gestao) e os das revistas dela. Serve ao apagamento do titular.';
+  'Liga a conta de quem chama os links que ela prova ter criado (chave de gestao). Serve ao apagamento do titular.';
 
 -- Quem nao tem conta: o pedido ou contato que acabou de enviar diz quem e.
 create or replace function public.link_site_shared_selections(

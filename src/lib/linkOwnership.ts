@@ -7,6 +7,8 @@
  */
 import { managedSharedSelectionToken, managedSharedSelectionTokens } from './sharedSelection';
 import { runSiteRpc } from './siteRpc';
+// Fixo de propósito: o SDK já está na entrada, e importá-lo sob demanda daqui o separaria dela.
+import { siteSupabase } from './siteSupabase';
 
 const MAX_LINKS = 50;
 const TIMEOUT_MS = 5_000;
@@ -34,13 +36,14 @@ export async function linkSelectionsToRequest(requestId: string | undefined, cli
   } catch { /* melhor esforço */ }
 }
 
-/** Quem está na conta. Sem link neste navegador ainda vale: alcança os das revistas da conta. */
+/** Quem está na conta. */
 export async function linkSelectionsToAccount(): Promise<void> {
+  const links = managedLinks();
+  if (!links.length) return;
   try {
-    const { siteSupabase } = await import('./siteSupabase');
     if (!siteSupabase) return;
     const { data } = await siteSupabase.auth.getSession();
     if (!data.session) return;
-    await runSiteRpc(siteSupabase.rpc('link_my_shared_selections', { p_links: managedLinks() }), { timeoutMs: TIMEOUT_MS });
+    await runSiteRpc(siteSupabase.rpc('link_my_shared_selections', { p_links: links }), { timeoutMs: TIMEOUT_MS });
   } catch { /* melhor esforço */ }
 }

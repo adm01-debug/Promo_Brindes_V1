@@ -48,8 +48,8 @@ select pg_temp.como('dddddddd-0000-4000-8000-00000000000d');
 select throws_ok($$ select public.link_my_shared_selections('[]') $$, '42501', 'verified_email_required', 'e-mail nao confirmado nao liga nada');
 select pg_temp.como('aaaaaaaa-0000-4000-8000-00000000000a');
 insert into site_private.customer_magazines (owner_id, nome, modelo, selection_token) values ('aaaaaaaa-0000-4000-8000-00000000000a', 'Revista', 'editorial', pg_temp.tk(3)::text);
-select public.link_my_shared_selections();
-select is(pg_temp.dono(3), site_private.email_hash('dona@example.test'), 'o link da revista da conta liga sem a chave');
+select public.link_my_shared_selections('[]');
+select is(pg_temp.dono(3), null, 'link de outra pessoa salvo numa revista nao passa a ser de quem salvou');
 
 -- 2. Pedido e contato de quem nao tem conta.
 insert into site_private.quote_requests (id, client_request_id, request_hash, source, contact_name, company, email, phone, city, client_submitted_at)
@@ -80,7 +80,7 @@ select ok(pg_temp.texto(1) like '%Recado secreto%' and pg_temp.texto(4) like '%K
 select pg_temp.como('aaaaaaaa-0000-4000-8000-00000000000a');
 select lives_ok($$ select public.delete_my_data() $$, 'a dona apaga os proprios dados');
 select ok(pg_temp.texto(1) !~ 'Recado secreto|Fulana', 'conta: recado, nome do kit e marca saem do link');
-select ok(pg_temp.texto(3) !~ 'Recado secreto|Fulana', 'conta: o link da revista tambem');
+select ok(pg_temp.texto(3) like '%Recado secreto%', 'conta: o link alheio que estava numa revista dela segue inteiro');
 select is(pg_temp.dono(1), null, 'o vinculo com a pessoa tambem sai');
 select is(public.get_site_shared_selection(pg_temp.tk(1), repeat('8', 64)), null, 'o link para de abrir');
 select is((select jsonb_array_length(items) from site_private.shared_selections where token = pg_temp.tk(1)), 3, 'a linha fica, com os produtos');
