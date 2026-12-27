@@ -30,7 +30,8 @@ function decodeBase64Url(value: string): string | null {
 
 function previewText(value: unknown, max: number): string | undefined {
   if (typeof value !== 'string') return undefined;
-  const text = value.replaceAll(/\s+/g, ' ').trim();
+  // ⏎ é a quebra de linha do recado dentro do link (src/lib/quoteItems.ts).
+  const text = value.replaceAll(/[\s\u23ce]+/g, ' ').trim();
   return text ? text.slice(0, max) : undefined;
 }
 

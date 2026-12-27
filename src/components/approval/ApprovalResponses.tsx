@@ -1,7 +1,7 @@
 /**
- * Z-217: quem montou a campanha abre o proprio link e ve quem ja respondeu.
- * Sem conta e sem notificacao: a lista e lida pelo token, que so quem montou
- * tem. Enquanto ninguem respondeu, a tela nao aparece.
+ * Z-217: as respostas que este link ja recebeu. Sem conta e sem notificacao: a
+ * lista e lida pelo token, entao qualquer pessoa com o link ve o mesmo que quem
+ * montou a campanha, e a tela diz isso. Enquanto ninguem respondeu, nao aparece.
  */
 import { MessageSquareQuote } from 'lucide-react';
 import { useEffect, useState } from 'react';
@@ -37,6 +37,7 @@ export default function ApprovalResponses({ token }: ApprovalResponsesProps) {
   return (
     <aside className="approval__responses" aria-labelledby="approval-responses-title">
       <h2 id="approval-responses-title"><MessageSquareQuote size={18} /> Quem já respondeu</h2>
+      <p>Qualquer pessoa com este link vê esta lista.</p>
       <ul>
         {responses.map((response, index) => (
           <li key={`${response.em}-${index}`}>
