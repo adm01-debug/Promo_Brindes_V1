@@ -598,3 +598,38 @@ describe('reação de quem aprova o link (Z-217)', () => {
     expect(created.result.body).toEqual({ eventos });
   });
 });
+
+describe('de quem é o link (vínculo com o pedido)', () => {
+  afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); });
+  const chave = '99999999-9999-4999-8999-999999999999';
+  const corpo = { action: 'link-request', requestId: '55555555-5555-4555-8555-555555555555', clientRequestId: 'envio-000001', links: [{ token, managementToken: chave }] };
+
+  it('manda ao banco o hash da chave, nunca a chave, e responde sem contar nada', async () => {
+    configure();
+    const fetchMock = vi.fn<typeof fetch>(async () => jsonResponse(1, 200));
+    vi.stubGlobal('fetch', fetchMock);
+    const { response, result } = responseDouble();
+    await handler(request(corpo), response);
+    expect(result.statusCode).toBe(200);
+    expect(result.body).toEqual({ ok: true });
+    expect(String(fetchMock.mock.calls[0]?.[0])).toContain('/rpc/link_site_shared_selections');
+    const enviado = String(fetchMock.mock.calls[0]?.[1]?.body);
+    expect(enviado).not.toContain(chave);
+    expect(JSON.parse(enviado)).toMatchObject({ p_request_id: corpo.requestId, p_client_request_id: 'envio-000001', p_links: [{ token, managementTokenHash: expect.stringMatching(/^[0-9a-f]{64}$/) }] });
+  });
+
+  it.each([
+    ['sem links', { ...corpo, links: [] }],
+    ['chave malformada', { ...corpo, links: [{ token, managementToken: 'x' }] }],
+    ['pedido malformado', { ...corpo, requestId: 'x' }],
+    ['link nulo', { ...corpo, links: [null] }],
+  ])('recusa %s antes de falar com o banco', async (_caso, invalido) => {
+    configure();
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+    const { response, result } = responseDouble();
+    await handler(request(invalido), response);
+    expect(result.statusCode).toBe(422);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+});
