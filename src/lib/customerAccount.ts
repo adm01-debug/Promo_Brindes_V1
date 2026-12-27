@@ -1,6 +1,5 @@
 import { emailIsValid, phoneDigits } from '../../shared/contactRules';
 import { localDateInputValue } from './quoteCalendar';
-import { linkSelectionsToAccount } from './linkOwnership';
 import { siteSupabase } from './siteSupabase';
 import {
   parseCustomerQuoteDetail,
@@ -105,6 +104,13 @@ export function customerStatusTone(status: CustomerQuoteStatus): 'new' | 'progre
   return 'new';
 }
 
+/** Sob demanda: importado aqui de forma fixa, o módulo tiraria o SDK da entrada e pesaria no início. */
+async function linkDeviceSelections(): Promise<void> {
+  try {
+    await (await import('./linkOwnership')).linkSelectionsToAccount();
+  } catch { /* melhor esforço */ }
+}
+
 function requireClient() {
   if (!siteSupabase) throw customerAreaError('not_configured');
   return siteSupabase;
@@ -171,7 +177,7 @@ function rpcError(error: { message?: string } | null): never {
 
 export async function claimMyQuoteRequests(): Promise<number> {
   // Os links criados antes de entrar passam a ser da conta, como os pedidos.
-  void linkSelectionsToAccount();
+  void linkDeviceSelections();
   const { data, error } = await runSiteRpc(requireClient().rpc('claim_my_quote_requests'));
   if (error) rpcError(error);
   if (!data || typeof data !== 'object' || Array.isArray(data)) throw customerAreaError('unavailable');
@@ -333,7 +339,7 @@ export async function deleteMyData(confirmationEmail: string, accountEmail: stri
   // E-083: maiúscula não impede a exclusão prevista na política de privacidade.
   if (normalizedConfirmation !== accountEmail.trim().toLowerCase()) throw new SiteRpcError('invalid_email_confirmation');
   // Última chance de alcançar o que a pessoa escreveu nos links deste navegador.
-  await linkSelectionsToAccount();
+  await linkDeviceSelections();
   const { data, error } = await runSiteRpc(requireClient().rpc('delete_my_data'));
   if (error) rpcError(error);
   const payload = parseCustomerPayload<Record<string, unknown>>(data);
