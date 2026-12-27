@@ -13,13 +13,8 @@ export const EVENTOS_VIGIA_TIMEOUT_MS = CUIDAR_TIMEOUT_MS + OPERATIONAL_ALERT_TI
 
 interface Problema { motivo: string; destino: string | null; quantidade: number; mais_antiga: string | null }
 
-/** O cron roda a cada 5 minutos; o problema que dura avisa uma vez por hora, não doze. */
-function horaDeAvisar(agora: Date): boolean {
-  return agora.getUTCMinutes() < 5;
-}
-
 /** Nunca lança: roda junto do alerta comercial e não pode derrubá-lo. */
-export async function cuidarDosEventos(agora = new Date()): Promise<void> {
+export async function cuidarDosEventos(): Promise<void> {
   if (process.env.VERCEL_ENV === 'preview') return;
   try {
     const rodada = await callSiteRpc<'eventos_cuidar', { retidos?: number; republicados?: number; problemas?: Problema[] } | null>(
@@ -30,7 +25,8 @@ export async function cuidarDosEventos(agora = new Date()): Promise<void> {
     if (retidos || republicados) logServerInfo('site_events_cared', { retidos, republicados });
     if (!problemas.length) return;
     logServerWarning('site_events_need_attention', { problemas });
-    if (!horaDeAvisar(agora)) return;
+    // GUARD: tenta a cada rodada; quem limita a um aviso por hora é a chave do envio (Idempotency-Key).
+    // Não volte a olhar o minuto: o agendamento do GitHub atrasa e pularia a janela, calando o alerta.
     const avisado = await sendOperationalAlert('site_events_need_attention', { problemas });
     if (process.env.OPERATIONS_ALERT_WEBHOOK_URL?.trim() && !avisado) logServerWarning('site_events_alert_delivery_failed', {});
   } catch (error) {

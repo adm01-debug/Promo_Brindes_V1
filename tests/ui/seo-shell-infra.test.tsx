@@ -1,3 +1,5 @@
+import { BUSINESS_CLOSE_HOUR, BUSINESS_OPEN_HOUR } from '../../shared/businessHours';
+import { COMMERCIAL_OPENING_HOURS } from '../../src/lib/contactChannels';
 import { cleanup, render } from '@testing-library/react';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -86,7 +88,13 @@ describe('E-139: dado da organização no documento servido', () => {
     const hours = organization.openingHoursSpecification as Record<string, unknown>;
     expect(hours['@type']).toBe('OpeningHoursSpecification');
     expect(hours.dayOfWeek).toEqual(['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday']);
-    expect([hours.opens, hours.closes]).toEqual(['09:00', '18:00']);
+    const [abre, fecha] = [BUSINESS_OPEN_HOUR, BUSINESS_CLOSE_HOUR].map((hora) => `${String(hora).padStart(2, '0')}:00`);
+    expect([hours.opens, hours.closes]).toEqual([abre, fecha]);
+    // O mesmo horário em todo texto fixo que robô lê: um não pode contradizer o outro.
+    expect(indexShell).toContain(`Mo-Fr ${abre}-${fecha}`);
+    expect(indexShell).not.toContain('09:00');
+    expect(readFileSync('public/llms.txt', 'utf8')).toContain(`segunda a sexta, ${abre}–${fecha}`);
+    expect(COMMERCIAL_OPENING_HOURS).toBe(`Mo-Fr ${abre}-${fecha}`);
     expect(organization.telephone).toBe('+55 11 4637-5517');
   });
 

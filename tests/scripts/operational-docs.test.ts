@@ -144,14 +144,17 @@ describe('runbooks coerentes com o código', () => {
     expect(read('docs/RUNBOOK_RESTORE_SITE.md')).toContain(`${tables.length} tabelas em \`site_private\``);
   });
 
-  it('RUNBOOK_INCIDENTES: 503 sem provedor ainda mede a fila e o alerta depende do webhook configurado', () => {
+  it('RUNBOOK_INCIDENTES: 503 sem provedor ainda mede a fila e o alerta sai por webhook ou, sem ele, por e-mail', () => {
     const incidentes = read('docs/RUNBOOK_INCIDENTES.md');
     const notifications = read('api/notifications.ts');
     expect(notifications).toContain("response.status(503).json({ error: 'notification_provider_not_configured' })");
     expect(incidentes).not.toMatch(/responde 503 sem processar\s+nada/);
     expect(incidentes).toContain('`notification_provider_not_configured`');
     expect(incidentes).not.toMatch(/já dispara o alerta/);
-    expect(incidentes).toMatch(/\*\*somente se\*\* `OPERATIONS_ALERT_WEBHOOK_URL`/);
+    expect(incidentes).toMatch(/para `OPERATIONS_ALERT_WEBHOOK_URL`,\s+se for uma URL HTTPS; sem ela, por e-mail para `OPERATIONS_ALERT_EMAIL`/);
+    const alertas = read('api/_lib/operationalAlerts.ts');
+    expect(alertas).toContain('process.env.OPERATIONS_ALERT_WEBHOOK_URL');
+    expect(alertas).toContain("internalEmail('OPERATIONS_ALERT_EMAIL')");
   });
 
   it('RUNBOOK_PEDIDO_TITULAR: cita a migration que define erase_customer_data hoje e o plan() atual do pgTAP', () => {
