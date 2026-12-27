@@ -25,8 +25,10 @@ export async function cuidarDosEventos(): Promise<void> {
     if (retidos || republicados) logServerInfo('site_events_cared', { retidos, republicados });
     if (!problemas.length) return;
     logServerWarning('site_events_need_attention', { problemas });
-    // O problema que dura avisa uma vez por hora: quem limita é a chave do envio.
-    await sendOperationalAlert('site_events_need_attention', { problemas });
+    // GUARD: tenta a cada rodada; quem limita a um aviso por hora é a chave do envio (Idempotency-Key).
+    // Não volte a olhar o minuto: o agendamento do GitHub atrasa e pularia a janela, calando o alerta.
+    const avisado = await sendOperationalAlert('site_events_need_attention', { problemas });
+    if (process.env.OPERATIONS_ALERT_WEBHOOK_URL?.trim() && !avisado) logServerWarning('site_events_alert_delivery_failed', {});
   } catch (error) {
     logServerWarning('site_events_care_failed', { errorClass: errorClass(error) });
   }

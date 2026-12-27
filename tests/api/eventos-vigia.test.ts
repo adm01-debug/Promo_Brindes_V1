@@ -4,14 +4,14 @@ import { cuidarDosEventos } from '../../api/_lib/eventosVigia.js';
 const ALERTA = 'https://alerta.example.test/interno';
 const problema = { motivo: 'entrega_morta', destino: 'singu', quantidade: 2, mais_antiga: '2026-12-27T10:00:00+00:00' };
 
-function rede(rodada: unknown, status = 200) {
+function rede(rodada: unknown, status = 200, alerta = 204) {
   const chamadas: string[] = [];
   const corpos: unknown[] = [];
   vi.stubGlobal('fetch', vi.fn<typeof fetch>(async (input, init) => {
     const url = String(input);
     chamadas.push(url);
     if (url.endsWith('/rpc/eventos_cuidar')) return new Response(JSON.stringify(rodada), { status });
-    if (url === ALERTA) { corpos.push(JSON.parse(String(init?.body))); return new Response(null, { status: 204 }); }
+    if (url === ALERTA) { corpos.push(JSON.parse(String(init?.body))); return new Response(null, { status: alerta }); }
     throw new Error(`fetch inesperado: ${url}`);
   }));
   return { chamadas, corpos };
@@ -24,7 +24,7 @@ describe('vigia da fila de avisos entre sistemas', () => {
     vi.stubEnv('SITE_REQUEST_HASH_SALT', 'salt-de-testes-com-mais-de-32-caracteres');
     vi.stubEnv('OPERATIONS_ALERT_WEBHOOK_URL', ALERTA);
   });
-  afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
+  afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); vi.restoreAllMocks(); vi.useRealTimers(); });
 
   it('fila em ordem não avisa ninguém', async () => {
     const { chamadas } = rede({ retidos: 0, republicados: 3, problemas: [] });
@@ -45,6 +45,20 @@ describe('vigia da fila de avisos entre sistemas', () => {
     expect(aviso).toHaveBeenCalledWith('site_events_need_attention', expect.objectContaining({ problemas: [problema] }));
     const envio = vi.mocked(fetch).mock.calls.find(([url]) => String(url) === ALERTA);
     expect(envio?.[1]?.headers).toMatchObject({ 'Idempotency-Key': expect.stringMatching(/^ops-site_events_need_attention-\d{4}-\d{2}-\d{2}T\d{2}$/) });
+  });
+
+  it('avisa em qualquer minuto: rodada atrasada do cron não pode calar o alerta', async () => {
+    vi.useFakeTimers({ now: new Date('2026-12-27T13:35:00Z'), toFake: ['Date'] });
+    const { corpos } = rede({ problemas: [problema] });
+    await cuidarDosEventos();
+    expect(corpos).toHaveLength(1);
+  });
+
+  it('alerta que não chegou fica no registro', async () => {
+    rede({ problemas: [problema] }, 200, 500);
+    const aviso = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    await cuidarDosEventos();
+    expect(aviso).toHaveBeenCalledWith('site_events_alert_delivery_failed', expect.anything());
   });
 
   it.each([['banco fora do ar', { message: 'x' }, 500], ['resposta estranha', null, 200]])('%s não derruba o cron', async (_caso, corpo, status) => {
