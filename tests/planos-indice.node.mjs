@@ -62,7 +62,7 @@ test('o índice declara que "sem evidência" não é o mesmo que "não feita"', 
   assert.match(texto, /leia o código/i);
 });
 
-test('o plano Z entra no índice com as 300 etapas lidas da pasta docs/plano-z/', () => {
+test('o plano Z entra no índice com as 300 etapas lidas da pasta docs/plano-z/ (Z-006)', () => {
   const texto = readFileSync(OUT, 'utf8');
   // Ids montados em tempo de execução: escrever `Z-004` literal aqui viraria
   // marcador de entrega dessa etapa e o índice passaria a citar este teste.
@@ -77,4 +77,54 @@ test('o plano Z entra no índice com as 300 etapas lidas da pasta docs/plano-z/'
     .join('\n');
   const ids = new Set([...planos.matchAll(/^### (Z-\d{3})\b/gm)].map((m) => m[1]));
   assert.equal(ids.size, 300, 'docs/plano-z/ tem de descrever exatamente 300 etapas');
+});
+
+// Documentos do plano Z que os testes abaixo conferem. As faixas de id são montadas
+// em tempo de execução pelo mesmo motivo de cima: id literal vira marcador de entrega.
+const PROGRESSO = 'docs/execucao/PLANO_Z_PROGRESSO.md';
+const idZ = (n) => `Z-${String(n).padStart(3, '0')}`;
+const faixa = (de, ate) => Array.from({ length: ate - de + 1 }, (_, i) => idZ(de + i));
+
+/** Linhas da tabela principal do tracker (antes das seções de pendências). */
+function linhasDoProgresso() {
+  const tabela = readFileSync(PROGRESSO, 'utf8').split('\n## ')[0];
+  return tabela.split('\n').filter((l) => /^\| Z-\d{3} \|/.test(l)).map((l) => l.split('|').map((c) => c.trim()));
+}
+
+test('o progresso do plano tem uma linha própria para cada uma das 300 etapas (Z-002)', () => {
+  assert.deepEqual(linhasDoProgresso().map((celulas) => celulas[1]).sort(), faixa(1, 300));
+});
+
+test('o índice de planos declara o plano Z complementar, sem alterar o ledger (Z-003)', () => {
+  const secao = readFileSync('docs/MATRIZ_INDEX.md', 'utf8').split('\n## ').find((s) => s.startsWith('Plano Z'));
+  assert.match(secao ?? '', /complementar; não altera o ledger/);
+});
+
+test('no relatório do bloco A, nenhuma etapa aparece entregue sem PR (Z-030)', () => {
+  const blocoA = linhasDoProgresso().filter((celulas) => faixa(1, 29).includes(celulas[1]));
+  assert.equal(blocoA.length, 29);
+  const semPr = blocoA.filter(([, , , estado, pr]) => estado === 'entregue' && !/^#\d+$/.test(pr));
+  assert.deepEqual(semPr.map((celulas) => celulas[1]), []);
+});
+
+test('o relatório parcial do kit traz o estado de cada etapa do kit (Z-186)', () => {
+  const texto = readFileSync('docs/plano-z/relatorio-kit.md', 'utf8');
+  assert.deepEqual(faixa(171, 185).filter((id) => !texto.includes(`\n| ${id} |`)), []);
+});
+
+test('a RPC de importação está especificada e a versão antiga aponta para ela (Z-204)', () => {
+  const nova = readFileSync('docs/decisoes/2026-12-26-z204-rpc-importacao-revista.md', 'utf8');
+  assert.match(nova, /magazine_import_from_site\(p_payload jsonb\)[^\n]*SECURITY DEFINER/);
+  const antiga = readFileSync('docs/decisoes/2026-12-26-zd-10-rpc-importacao-revista.md', 'utf8');
+  assert.match(antiga, /\*\*Substituído\*\* por \[`2026-12-26-z204-rpc-importacao-revista\.md`\]/);
+});
+
+test('o relatório do bloco H cobre cada etapa e cada decisão do bloco (Z-235)', () => {
+  const texto = readFileSync('docs/plano-z/relatorio-bloco-h.md', 'utf8');
+  const linhas = texto.split('\n').filter((l) => l.startsWith('| '));
+  const primeiras = linhas.map((l) => l.split('|')[1]);
+  assert.deepEqual(faixa(206, 234).filter((id) => !primeiras.some((c) => c.includes(id))), []);
+  for (const decisao of ['D4', 'D5', 'D7', 'D12', 'D13', 'ZD-08']) {
+    assert.ok(primeiras.some((c) => c.trim().startsWith(`${decisao} (`)), `falta a situação de ${decisao}`);
+  }
 });
