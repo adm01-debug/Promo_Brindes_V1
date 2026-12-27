@@ -9,12 +9,17 @@ describe('leadTimePromise (Z-159)', () => {
   });
 
   it('diz a data de pedido e a de prontidao, pulando o fim de semana', () => {
-    // 18/12/2026 e sexta-feira: 10 dias uteis caem em 01/01/2027, que o calculo
-    // conta mesmo sendo feriado -- feriado e tratado pelo time comercial.
+    // 18/12/2026 e sexta-feira: no caminho ha Natal (25/12) e 01/01, que nao
+    // sao dia util; a decima data util e 05/01/2027.
     const promise = leadTimePromise(10, '2026-12-18');
-    expect(promise?.chegaAte).toBe('2027-01-01');
+    expect(promise?.chegaAte).toBe('2027-01-05');
     expect(promise?.texto).toContain('Pedindo até');
     expect(promise?.texto).toContain('10 dias úteis');
+  });
+
+  it('feriado nacional nao conta como dia util', () => {
+    // O caso da tela: pedido em 26/12/2026, 7 dias uteis, com 01/01 no meio.
+    expect(leadTimePromise(7, '2026-12-26')?.chegaAte).toBe('2027-01-06');
   });
 
   it('um dia util usa singular', () => {

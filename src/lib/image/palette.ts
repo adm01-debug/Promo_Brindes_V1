@@ -126,13 +126,29 @@ export function extractPalette(
   ctx.drawImage(source, 0, 0, canvas.width, canvas.height);
   const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height);
 
+  // Quanto o pixel se afasta do branco; `null` é fundo (transparente, quase-branco ou fora da imagem).
+  const ink = (x: number, y: number): number | null => {
+    if (x < 0 || y < 0 || x >= canvas.width || y >= canvas.height) return null;
+    const i = (y * canvas.width + x) * 4;
+    if (data[i + 3]! < 128) return null;
+    const lightest = Math.min(data[i]!, data[i + 1]!, data[i + 2]!);
+    return lightest >= 240 ? null : 255 - lightest;
+  };
+
   const pixels: Bucket = [];
-  for (let i = 0; i < data.length; i += 4) {
-    const a = data[i + 3]!;
-    if (a < 128) continue; // transparente
-    const r = data[i]!, g = data[i + 1]!, b = data[i + 2]!;
-    if (r >= 240 && g >= 240 && b >= 240) continue; // quase-branco
-    pixels.push({ r, g, b });
+  for (let y = 0; y < canvas.height; y++) {
+    for (let x = 0; x < canvas.width; x++) {
+      const own = ink(x, y);
+      if (own === null) continue;
+      const around = [
+        ink(x - 1, y - 1), ink(x, y - 1), ink(x + 1, y - 1), ink(x - 1, y),
+        ink(x + 1, y), ink(x - 1, y + 1), ink(x, y + 1), ink(x + 1, y + 1),
+      ];
+      // Borda suavizada: fica entre o fundo e um vizinho mais forte; é mistura, não cor do logo.
+      if (around.includes(null) && around.some((n) => n !== null && n - own > SAME_COLOR_RANGE)) continue;
+      const i = (y * canvas.width + x) * 4;
+      pixels.push({ r: data[i]!, g: data[i + 1]!, b: data[i + 2]! });
+    }
   }
 
   if (pixels.length === 0) return { colors: [] };

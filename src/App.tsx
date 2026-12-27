@@ -1,10 +1,11 @@
-import { StrictMode, type ReactNode, lazy, Suspense, useEffect, useRef } from 'react';
+import { StrictMode, type ReactNode, lazy as reactLazy, Suspense, useEffect, useRef } from 'react';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { featureFlagEnabled } from './lib/featureFlags';
 import { RouteProgress } from './components/RouteProgress';
+import { trackRouteLoad } from './lib/routeLoad';
 import { RouteTransition } from './components/RouteTransition';
 import { RouteSkeleton } from './components/RouteSkeleton';
 import { RouteAnnouncer } from './components/RouteAnnouncer';
@@ -19,6 +20,9 @@ import { redactAnalyticsUrl, redactSpeedInsightsUrl } from './lib/analytics';
 import { markSessionActivity, trackSessionStartOnce } from './lib/session';
 import { rememberShareOrigin, trackShareLandingOnce } from './lib/shareLanding';
 import { browserScrollRestorationAdapter, loadScrollPositions, restoreScrollPosition, saveScrollPositions } from './lib/scrollRestoration';
+
+// N-075: todo chunk de página avisa a barra de progresso enquanto baixa.
+const lazy: typeof reactLazy = (load) => reactLazy(() => trackRouteLoad(load()));
 
 // Etapa 1 do plano de 20260917: HomePage era a única rota carregada de forma
 // estática (import direto), arrastando QuoteDrawer/ConversationForm/
