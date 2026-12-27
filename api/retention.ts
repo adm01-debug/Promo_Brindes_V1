@@ -16,8 +16,8 @@ export const REQUEST_TIMEOUT_MS = 10_000;
  * passada: a sexta podia abortar por causa do tempo gasto pela primeira, e nao
  * sobrava como medir quanto ainda cabia.
  */
-// E-052: 11 s + batimento (2 s) + alerta operacional (1 s) = 14 s, abaixo do maxDuration de 15 s.
-export const TOTAL_TIME_BUDGET_MS = 11_000;
+// E-052: 10,5 s + batimento (2 s) + alerta operacional (1,8 s) = 14,3 s, abaixo do maxDuration de 15 s.
+export const TOTAL_TIME_BUDGET_MS = 10_500;
 /** Teto de passadas por execucao, para o laco nunca depender so do relogio. */
 export const MAX_RETENTION_PASSES = 5;
 /** So inicia outra passada com esta folga; abaixo disso, para e reporta. */

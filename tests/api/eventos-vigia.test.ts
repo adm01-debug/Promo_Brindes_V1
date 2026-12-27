@@ -54,6 +54,36 @@ describe('vigia da fila de avisos entre sistemas', () => {
     expect(corpos).toHaveLength(1);
   });
 
+  it('por e-mail, doze rodadas na mesma hora dão um aviso só, e a hora seguinte avisa de novo', async () => {
+    vi.stubEnv('VERCEL_ENV', 'production');
+    vi.stubEnv('OPERATIONS_ALERT_WEBHOOK_URL', '');
+    vi.stubEnv('RESEND_API_KEY', 're_teste');
+    vi.stubEnv('SITE_EMAIL_FROM', 'Promo Brindes <site@example.test>');
+    vi.stubEnv('OPERATIONS_ALERT_EMAIL', 'operacao@example.test');
+    vi.stubEnv('COMMERCIAL_TEAM_ALERT_EMAIL', 'comercial@example.test');
+    const aviso = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const entregues = new Map<string, string>();
+    // Como o provedor: chave nova envia; repetida com outro conteúdo responde 409.
+    vi.stubGlobal('fetch', vi.fn<typeof fetch>(async (input, init) => {
+      if (String(input).endsWith('/rpc/eventos_cuidar')) return new Response(JSON.stringify({ problemas: [problema] }));
+      const chave = new Headers(init?.headers).get('Idempotency-Key') ?? '';
+      const corpo = String(init?.body);
+      if (entregues.has(chave)) return new Response('{}', { status: entregues.get(chave) === corpo ? 200 : 409 });
+      entregues.set(chave, corpo);
+      return new Response('{"id":"1"}');
+    }));
+    vi.useFakeTimers({ now: new Date('2026-12-27T13:04:30Z'), toFake: ['Date'] });
+    for (let rodada = 0; rodada < 12; rodada += 1) {
+      vi.setSystemTime(new Date(Date.parse('2026-12-27T13:04:30Z') + rodada * 5 * 60_000));
+      await cuidarDosEventos();
+    }
+    expect([...entregues.keys()]).toEqual(['ops-site_events_need_attention-2026-12-27T13']);
+    vi.setSystemTime(new Date('2026-12-27T14:12:00Z'));
+    await cuidarDosEventos();
+    expect(entregues.size).toBe(2);
+    expect(aviso).not.toHaveBeenCalledWith('operational_alert_not_sent', expect.anything());
+  });
+
   it('alerta que não chegou fica no registro', async () => {
     rede({ problemas: [problema] }, 200, 500);
     const aviso = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
