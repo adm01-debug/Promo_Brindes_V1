@@ -51,7 +51,8 @@ function technicalDetails(details: Record<string, unknown>): string {
 async function sendAlertEmail(event: OperationalAlertEvent, details: Record<string, unknown>, now: Date, signal: AbortSignal): Promise<boolean> {
   const apiKey = process.env.RESEND_API_KEY?.trim();
   const from = process.env.SITE_EMAIL_FROM?.trim();
-  if (process.env.VERCEL_ENV !== 'production' || !apiKey || !from) return false;
+  if (process.env.VERCEL_ENV !== 'production') return false;
+  if (!apiKey || !from) return false;
   const to = internalEmail('OPERATIONS_ALERT_EMAIL');
   const reserve = internalEmailsOnReserve();
   const response = await fetch('https://api.resend.com/emails', {

@@ -4,7 +4,7 @@ import { Seo } from '../components/Seo';
 import { decodeCampaignToken } from '../../shared/campaignToken';
 import { campaignCardImage } from '../../shared/socialImages';
 import { fetchCatalog } from '../lib/catalog';
-import { featureFlagEnabled } from '../lib/featureFlags';
+import { isRoutePublished } from '../lib/featureFlags';
 import type { CatalogProduct } from '../types';
 import './campaign.css';
 
@@ -24,8 +24,8 @@ export default function CampaignResultPage() {
   const skuKey = skus.join('|');
   const [products, setProducts] = useState<CatalogProduct[] | null>(null);
   // /quiz e /escolher só existem com a flag ligada (App.tsx); sem elas, o caminho é o montador de kit.
-  const escolhaLigada = featureFlagEnabled('swipe');
-  const montarHref = featureFlagEnabled('quizV2') ? '/quiz' : escolhaLigada ? '/escolher' : '/montar-kit';
+  const escolhaLigada = isRoutePublished('/escolher');
+  const montarHref = isRoutePublished('/quiz') ? '/quiz' : escolhaLigada ? '/escolher' : '/montar-kit';
 
   useEffect(() => {
     const list = skuKey ? skuKey.split('|') : [];

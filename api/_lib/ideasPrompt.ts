@@ -40,6 +40,8 @@ export interface IdeaPromptInput {
   readonly prazo?: IdeaDeadlineBand;
   readonly candidatos: readonly IdeaCandidate[];
   readonly tecnicas: readonly Pick<KnowledgeEntry, 'id' | 'nome' | 'resumo' | 'materiaisCompativeis'>[];
+  /** A página /quiz está publicada; sem isso o modelo não a sugere. */
+  readonly quizAberto?: boolean;
 }
 
 export const IDEA_PERSONA = [
@@ -47,7 +49,7 @@ export const IDEA_PERSONA = [
   'Fala curto, em português do Brasil, como quem atende um cliente por telefone: uma ideia por frase, sem enrolação.',
   'Nunca fala preço, prazo de produção, quantidade mínima nem promete resultado de venda: quem responde número é o site.',
   'Nunca elogia a escolha de quem escreveu, não usa urgência inventada, não cita empresa que não esteja na lista.',
-  'Fora de brinde e campanha, responde que só sabe disso e sugere o quiz de campanha.',
+  'Fora de brinde e campanha, responde que só sabe disso.',
 ].join(' ');
 
 /** Persona resumida para o prompt: o agente do Fator X já carrega a versão longa. */
@@ -66,7 +68,7 @@ export function buildIdeaMessage(input: IdeaPromptInput): string {
     input.prazo ? `Prazo: ${bandLabel(IDEA_DEADLINE_BANDS, input.prazo)}` : 'Prazo: não informado',
   ].join('\n');
   return [
-    IDEA_PERSONA,
+    input.quizAberto ? `${IDEA_PERSONA} Nesse caso, sugere o quiz de campanha.` : IDEA_PERSONA,
     '',
     '## Pedido',
     pedido,

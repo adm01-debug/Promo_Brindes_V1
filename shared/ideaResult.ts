@@ -57,6 +57,11 @@ export interface IdeaResponse {
  */
 export const IDEAS_CLOSED_MESSAGE = 'Hoje o limite de ideias acabou; amanhã volta. Enquanto isso, o catálogo e o quiz de campanha continuam abertos.';
 
+/** O quiz só existe com a flag ligada (`shared/flagRoutes.ts`); sem ele, a frase não o promete. */
+export function ideasClosedMessage(quizAberto: boolean): string {
+  return quizAberto ? IDEAS_CLOSED_MESSAGE : 'Hoje o limite de ideias acabou; amanhã volta. Enquanto isso, o catálogo continua aberto.';
+}
+
 /** O navegador da pessoa não é lugar de prometer: número vai com a ressalva. */
 export const IDEA_PRICE_NOTE = 'O valor do caminho escolhido é confirmado no atendimento — aqui não há preço nem estoque prometidos.';
 
