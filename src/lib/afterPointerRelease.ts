@@ -3,8 +3,9 @@
 // ponteiro pressionado, a mudança espera soltar (o alvo do clique já está
 // decidido); sem ponteiro (teclado), vale na hora. `mousedown`, e não
 // `pointerdown`: no toque o `pointerup` vem antes do `blur`.
-// Lista suspensa fica de fora: ela abre no `mousedown` (não há clique a perder) e o
-// menu pode fechar sem `mouseup`, o que deixaria a fila presa.
+// Vale também para a lista suspensa: se o layout muda enquanto o menu abre, soltar o
+// botão pode escolher uma opção sozinho. Como o menu pode fechar sem `mouseup`, quem
+// chama calcula a mensagem só na hora de aplicar, com o estado daquele momento.
 let pressed = false;
 let pending: Array<() => void> = [];
 
@@ -16,13 +17,12 @@ function release() {
 }
 
 if (typeof window !== 'undefined') {
-  window.addEventListener('mousedown', (event) => {
-    const onSelect = event.target instanceof Element && event.target.closest('select') !== null;
-    if (event.button === 0 && !onSelect) pressed = true;
-  }, true);
+  window.addEventListener('mousedown', (event) => { if (event.button === 0) pressed = true; }, true);
   window.addEventListener('mouseup', release, true);
-  // Tecla pressionada depois de um clique sem `mouseup` (menu, diálogo) solta a fila.
+  // Sem `mouseup` (menu da lista, diálogo), a próxima tecla ou a escolha soltam a fila.
+  // Na escolha, espera o React gravar o valor novo antes de avaliar.
   window.addEventListener('keydown', release, true);
+  window.addEventListener('change', () => { if (pending.length) window.setTimeout(release, 0); }, true);
   // Arrastar uma seleção de texto encerra o clique sem `mouseup`.
   window.addEventListener('dragend', release, true);
 }

@@ -2,7 +2,7 @@ import { emailIsValid, formatPhone, phoneIsValid } from '../../shared/contactRul
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { buildDefaultWhatsAppHref } from '../lib/whatsappContact';
 import { STORAGE_KEYS } from '../lib/storageKeys';
-import { type FormEvent, useEffect, useRef, useState } from 'react';
+import { type FormEvent, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { afterPointerRelease } from '../lib/afterPointerRelease';
 import { trackFunnelEvent } from '../lib/analytics';
@@ -50,6 +50,8 @@ export function ConversationForm() {
   const dirty = !success && Object.entries(lead).some(([key, value]) => (key === 'privacyAccepted' ? value === true : String(value ?? '').trim().length > 0));
   useUnsavedExitGuard(dirty);
   const formRef = useRef<HTMLFormElement>(null);
+  const leadRef = useRef(lead);
+  useLayoutEffect(() => { leadRef.current = lead; }, [lead]);
   const submittingRef = useRef(false);
   const requestAttemptRef = useRef<{ id: string; submittedAt: string } | null>(null);
 
@@ -108,8 +110,11 @@ export function ConversationForm() {
   // quem limpa é a edição, então a recusa do servidor não some num Tab.
   function validateField(key: 'name' | 'email' | 'phone') {
     if (submittingRef.current) return;
-    const message = validate(lead)[key];
-    if (message) afterPointerRelease(() => setErrors((current) => ({ ...current, [key]: message })));
+    // Avalia só na hora de mostrar: entre o blur e o fim do clique o canal pode ter mudado.
+    afterPointerRelease(() => {
+      const message = validate(leadRef.current)[key];
+      if (message) setErrors((current) => ({ ...current, [key]: message }));
+    });
   }
 
   async function submit(event: FormEvent) {

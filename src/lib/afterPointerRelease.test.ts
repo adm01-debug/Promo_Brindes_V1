@@ -15,11 +15,25 @@ describe('afterPointerRelease (Z-105)', () => {
     expect(apply).toHaveBeenCalledTimes(1);
   });
 
-  it('aplica na hora quando o clique é numa lista suspensa, que pode não devolver mouseup', () => {
+  it('também espera na lista suspensa, para o layout não mudar com o menu abrindo', () => {
     const select = document.body.appendChild(document.createElement('select'));
     const apply = vi.fn();
     fire(select, 'mousedown');
     afterPointerRelease(apply);
+    expect(apply).not.toHaveBeenCalled();
+    fire(select, 'mouseup');
+    expect(apply).toHaveBeenCalledTimes(1);
+    select.remove();
+  });
+
+  it('a escolha na lista solta a fila, depois de o valor novo ser gravado', async () => {
+    const select = document.body.appendChild(document.createElement('select'));
+    const apply = vi.fn();
+    fire(select, 'mousedown');
+    afterPointerRelease(apply);
+    select.dispatchEvent(new Event('change', { bubbles: true }));
+    expect(apply).not.toHaveBeenCalled();
+    await new Promise((resolve) => window.setTimeout(resolve, 0));
     expect(apply).toHaveBeenCalledTimes(1);
     select.remove();
   });
