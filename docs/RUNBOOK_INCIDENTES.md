@@ -49,9 +49,9 @@ original já têm runbook dedicado:
 
 ## Aviso para outro sistema parado (`site_events_need_attention`)
 
-A cada 5 minutos o cron `/api/commercial-alerts` chama `public.eventos_cuidar()`, que encerra
-o que não pode mais sair e refaz o que falhou ao publicar. O alerta sai uma vez por hora
-enquanto o problema durar:
+A rotina `/api/commercial-alerts` (agendada no GitHub a cada 5 minutos, na prática cerca de 10)
+chama `public.eventos_cuidar()`, que encerra o que não pode mais sair e refaz o que falhou ao
+publicar. O alerta sai uma vez por hora enquanto o problema durar:
 
 - `erro_ao_publicar`: o pedido foi gravado, o aviso não. A rodada tenta de novo; se não some,
   o defeito está na montagem do aviso (`evento_publicacao_falha.motivo` traz o código).
@@ -208,9 +208,10 @@ morta depois de um bounce temporário.
 `oldestEligibleAgeSeconds` acima de 45 minutos (`QUEUE_AGE_ALERT_SECONDS` em
 `api/notifications.ts`), ou qualquer job esgotado (`exhaustedCount > 0`) ou incerto
 (`uncertainCount > 0`), grava `site_notifications_queue_alert` no log da função e dispara
-o alerta operacional **somente se** `OPERATIONS_ALERT_WEBHOOK_URL` estiver configurada
-na Vercel com uma URL HTTPS (`api/_lib/operationalAlerts.ts`); sem ela, o sinal fica só no
-log e ninguém é avisado. O limiar de idade é calibrado como 3x a cadência do cron
+o alerta operacional (`api/_lib/operationalAlerts.ts`): para `OPERATIONS_ALERT_WEBHOOK_URL`,
+se for uma URL HTTPS; sem ela, por e-mail para `OPERATIONS_ALERT_EMAIL` (ou para a reserva do
+código, e o próprio e-mail diz que a reserva está em uso), no máximo uma vez por hora por tipo.
+O limiar de idade é calibrado como 3x a cadência do cron
 (15 min), para tolerar até duas invocações perdidas sem soar o alarme por um atraso
 isolado. Confirmado por soak test (Etapa 38,
 `docs/RELATORIO_SOAK_TEST_FILA_20260916.md`, duas rodadas): sob 1000 jobs sintéticos e 10% de falha injetada, o p95 real de tempo de fila
