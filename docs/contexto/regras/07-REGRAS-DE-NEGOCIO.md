@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `42d8454b24` · branch `main` · 2026-12-27 20:31 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `15b4fa3ad6` · branch `main` · 2026-12-27 21:24 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1143,7 +1143,7 @@ Transições declaradas no banco — linhas que as migrations inserem em tabela 
   ```
 - **leadConsentSchema** (`api/_lib/schemas/lead.ts`, z.object):
   ```ts
-  { accepted: z.literal(true), // D8: a forma aceita a vigente e a anterior; a data-limite da anterior é // responsabilidade do normalizador (api/_lib/contracts.ts), não do schema. noticeVersion: z.enum([PRIVACY_NOTICE_VERSION, PREVIOUS_PRIVACY_NOTICE_VERSION]), acceptedAt: instanteEnviado.optional(), }
+  { accepted: z.literal(true), // D8: a forma aceita a vigente e as anteriores; a data-limite de cada uma é // responsabilidade do normalizador (api/_lib/contracts.ts), não do schema. noticeVersion: z.enum([PRIVACY_NOTICE_VERSION, ...(Object.keys(PREVIOUS_PRIVACY_NOTICE_VERSIONS) as PreviousPrivacyNoticeVersion[])]), acceptedAt: instanteEnviado.optional(), }
   ```
 - **campaignSchema** (`api/_lib/schemas/lead.ts`, z.object):
   ```ts
@@ -1741,9 +1741,7 @@ _nenhum item encontrado_
 | `ENVELOPE_VERSION` | `'v1'` | `shared/presentToken.ts` |
 | `IV_BYTES` | `12` | `shared/presentToken.ts` |
 | `TAG_BITS` | `128` | `shared/presentToken.ts` |
-| `PRIVACY_NOTICE_VERSION` | `'2026-12-12'` | `shared/privacyNotice.ts` |
-| `PREVIOUS_PRIVACY_NOTICE_VERSION` | `'2026-12-09'` | `shared/privacyNotice.ts` |
-| `PREVIOUS_PRIVACY_NOTICE_VERSION_ACCEPTED_UNTIL` | `'2027-01-11T00:00:00.000Z'` | `shared/privacyNotice.ts` |
+| `PRIVACY_NOTICE_VERSION` | `'2026-12-27'` | `shared/privacyNotice.ts` |
 | `SEARCH_INTENT_LIMIT` | `3` | `shared/searchIntent.ts` |
 | `DEFAULT_HEADLINE` | `'Seleção compartilhada'` | `shared/sharedSelectionPreview.ts` |
 | `DEFAULT_DESCRIPTION` | `'Referências de brindes compartilhadas pela Promo Brindes.'` | `shared/sharedSelectionPreview.ts` |
@@ -1921,7 +1919,9 @@ _nenhum item encontrado_
 | `SIMILAR_BRIEFING_WINDOW_MS` | `60 * 60 * 1_000` | `src/lib/similarBriefing.ts` |
 | `SITE_RPC_TIMEOUT_MS` | `12_000` | `src/lib/siteRpc.ts` |
 | `SWIPE_MIN_CARDS` | `8` | `src/lib/swipeDeck.ts` |
-| … +30 linhas — lista completa em `context.json` | | |
+| `SWIPE_MAX_CARDS` | `24` | `src/lib/swipeDeck.ts` |
+| `SWIPE_MIN_DISTANCE` | `40` | `src/lib/swipeGesture.ts` |
+| … +28 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -2573,6 +2573,7 @@ _nenhum item encontrado_
 | `tests/api/product-page.test.ts` | 9 | HTML inicial de fichas de produto · escapa conteúdo de catálogo no head e no JSON-LD · Z-021: entrega o conteúdo da rota dentro de #root, sem depender de JavaScript · entrega produto com metadados específicos e schema sem virar checkout … |
 | `tests/api/sectorDemand.test.ts` | 9 | normalizeSector · tira acento, baixa a caixa e colapsa espaço · GET /api/sector-demand · recusa origem fora da lista … |
 | `e2e/product-detail.spec.ts` | 8 | ficha compacta reúne seleção e especificações ao lado da galeria no desktop · galeria permite todas as fotos, volta ao início e amplia com foco contido · descrição completa formata marcadores sem perder conteúdo nem esconder especificações · cor e quantidade seguem para o orçamento, sem preço ou bloqueio por estoque … |
+| `site-supabase/supabase/tests/database/privacy_notice_versions.test.sql` | 8 | versão vigente está sem prazo de expiração · versão anterior (2026-12-12) tem data-limite de 30 dias após o merge · versão de 2026-12-09 mantém a data-limite original · versão de 2026-09-08 mantém a data-limite original … |
 | `src/components/BackofficeApprovalActivity.test.tsx` | 8 | respostas do link de aprovacao no back-office (Z-218) · aceita o link inteiro, o codigo solto, e recusa o resto · mostra quem respondeu, quando e o que respondeu · lista as respostas que o servidor devolveu … |
 | `src/components/ProgressTrail.test.tsx` | 8 | ProgressTrail (Z-108) · marca a etapa atual e as anteriores sem elogiar a escolha · diz quantas frentes a seleção cobre, com o nome real da categoria · vira kit a partir da terceira frente, nomeando até três e resumindo o resto … |
 | `src/components/SearchAutocomplete.test.tsx` | 8 | SearchAutocomplete · nomeia o landmark de busca %s de forma única · remove a opção ativa do leitor de tela quando o campo perde foco · abre o teclado de busca sem correção automática (E-155) … |
@@ -2594,6 +2595,7 @@ _nenhum item encontrado_
 | `src/lib/useInitialSuccessScroll.test.tsx` | 8 | rolagem inicial da confirmação · reposiciona apenas na entrada do sucesso, não em atualizações posteriores · respeita a interação %s antes das tentativas atrasadas · useInitialSuccessScroll (N-095) … |
 | `src/pages/ApprovalPage.test.tsx` | 8 | ApprovalPage (Z-206) · mostra o resumo de 30 s que veio na capa assinada · abre sem o token da capa como a própria pessoa que montou (Z-229) · lista as peças com o motivo da curadoria … |
 | `src/pages/CustomerQuotePage.adjustment.test.tsx` | 8 | pedido de ajuste na Área do Cliente · mensagem curta mostra o motivo, não um erro de conexão (E-068) · a confirmação de envio continua na tela depois de atualizar o orçamento (E-066) · E-067: falha desconhecida da RPC vira frase gen?rica em portugu?s, sem o texto do banco … |
+| `src/pages/PrivacyPage.test.tsx` | 8 | PrivacyPage · diz que guarda por tempo indeterminado, como pedir exclusão ou bloqueio, e não promete apagar por prazo · declara que a entrega pode estar indisponível em vez de prometer envio · não promete que a cópia por WhatsApp sempre será entregue … |
 | `src/pages/QuoteSentPage.test.tsx` | 8 | nova tentativa de vincular o arquivo do briefing (NV-099) · vincula o arquivo sem reenviar o briefing e troca o aviso por confirmação · grava o vínculo no recibo, então recarregar não volta para pendente · responder ao feedback depois do vínculo não desfaz o vínculo gravado … |
 | `tests/inventario-banco-sql.node.mjs` | 8 | banco.sql roda inteiro em transação somente leitura e passa na prova de origem · banco.sql: a transação somente leitura barra escrita, e a consulta não muda nada no banco · banco.sql: fila travada conta só o que ainda vai ser tentado; erro sai como código, nunca como texto · banco.sql: pg_cron sai com nome estável, só o nome das funções chamadas e as contas certas … |
 | `tests/metrics-convince.node.mjs` | 8 | o esquema aceita a data da camada e recusa formato errado · as janelas têm o mesmo tamanho, em semanas inteiras, sem o dia da publicação · sem uma semana completa depois não há comparação, e o teto vale · lê a data da ficha e recusa data inexistente … |
@@ -2602,7 +2604,6 @@ _nenhum item encontrado_
 | `tests/api/rateLimit.test.ts` | 8 | createRateLimiter — in-memory (db=null) · permite requisições dentro do limite · bloqueia quando ultrapassa o limite · keys diferentes não interferem entre si … |
 | `e2e/account-journeys.spec.ts` | 7 | criar conta pede confirmação do e-mail e manda o link de volta para a área do cliente · entrar com senha: erro de credencial é explicado e o acerto abre o histórico · esqueci minha senha envia o link para definir uma nova, sem revelar se a conta existe · troca de senha valida as regras, grava a nova senha e mostra o recibo na conta … |
 | `site-supabase/supabase/tests/database/default_privileges.test.sql` | 7 | anon não recebe nenhum privilégio implícito em futura tabela pública · authenticated não recebe nenhum privilégio implícito em futura tabela pública · anon não recebe privilégio implícito em futura sequência pública · authenticated não recebe privilégio implícito em futura sequência pública … |
-| `site-supabase/supabase/tests/database/privacy_notice_versions.test.sql` | 7 | versão vigente (Z-254) está sem prazo de expiração · versão anterior (2026-12-09) tem data-limite de 30 dias após o merge · versão de 2026-09-08 mantém a data-limite original · RPC aceita a versão vigente do aviso … |
 | `site-supabase/supabase/tests/database/shared_selection_branding.test.sql` | 7 | link compartilhado guarda a marca da revista · criacao aceita a marca opcional · anonimo nao cria link direto · marca chega normalizada a quem abre o link … |
 | `site-supabase/supabase/tests/database/storage_tuning.test.sql` | 7 | rate_limit_buckets é UNLOGGED (Etapa 30) · shared_selection_rate_limits é UNLOGGED (Etapa 30) · notification_deliveries continua persistente (não é efêmera como as tabelas de rate limit) · notification_deliveries tem fillfactor 80 (Etapa 40, espaço para HOT updates) … |
 | `src/components/ApprovalPresentation.test.tsx` | 7 | ApprovalPresentation (Z-208) · abre na capa com o resumo, sem preço · passa um item por slide com seta do teclado e mostra o porquê · volta e para no último item … |
@@ -2634,7 +2635,6 @@ _nenhum item encontrado_
 | `src/lib/realLife.test.ts` | 7 | realLifePhotos (Z-161) · sem fotos devolve lista vazia · foto com autorizacao registrada aparece · foto sem arquivo ou sem data de autorizacao nao aparece … |
 | `src/lib/usageIndex.test.ts` | 7 | indice de uso com fonte (Z-121) · o SKU que traz indiceDeUso manda, com a propria fonte · sem dado proprio, o indice sai do tempo de vida declarado, nunca inventado · o degrau mais longo vence quando o conteudo declara varios … |
 | `src/pages/KitBuilderPage.resumo.test.tsx` | 7 | resumo do montador de kit · o aviso de caber fala da caixa escolhida · caixa escolhida pequena demais diz qual serve · não recomenda a caixa ampla quando ela é a própria caixa apertada … |
-| `src/pages/PrivacyPage.test.tsx` | 7 | PrivacyPage · declara que a entrega pode estar indisponível em vez de prometer envio · não promete que a cópia por WhatsApp sempre será entregue · declara a transferência internacional de dados e a salvaguarda adotada (E-187) … |
 | `tests/catalog-select.test.ts` | 7 | consulta do catálogo × colunas reais de v_site_products_public · só pede colunas que existem na view do site · os filtros da listagem só usam colunas da view · as outras listas de colunas do canônico × contrato oficial … |
 | `tests/generate-product-seo.node.mjs` | 7 | titulo junta nome e diferencial curto, sem preco e sem prazo · titulo cai para o nome quando o resumo e longo · descricao respeita o teto de 160 caracteres da meta description · verificador reprova preco, prazo e promessa de resultado … |
 | `tests/api/cron-watchdog.test.ts` | 7 | vigia dos crons (F-87) · recusa chamadas sem o segredo da tarefa agendada · recusa métodos que não são GET · responde 200 quando todos os crons estão saudáveis … |
@@ -2734,7 +2734,7 @@ _nenhum item encontrado_
 | finalização. Não reenvia — apenas finaliza. | `api/_lib/commercialTeamAlerts.ts` |
 | próprio do alerta (quem tiver o prazo menor decide). */ | `api/_lib/commercialTeamAlerts.ts` |
 | `site_contract_version_used` só deve contar requisição de origem permitida | `api/_lib/contractVersion.ts` |
-| D8: a vigente é sempre aceita; a anterior só até a mesma data-limite que a | `api/_lib/contracts.ts` |
+| D8: a vigente é sempre aceita; cada anterior, só até a data-limite dela, a mesma | `api/_lib/contracts.ts` |
 | * E-005: acumula os erros de campo na ordem em que a validação sempre os | `api/_lib/contracts.ts` |
 | * Best-effort de proposito: o heartbeat e observabilidade, nao pode derrubar a | `api/_lib/cronHeartbeats.ts` |
 | E-059: status fora do contrato não pode passar por saudável no vigia. | `api/_lib/cronHeartbeats.ts` |
@@ -2785,7 +2785,7 @@ _nenhum item encontrado_
 | limite de tamanho, termo proibido, corte de lista e normalização de SKU | `api/_lib/schemas/campaignToken.ts` |
 | * Prazo em AAAA-MM-DD. */ | `api/_lib/schemas/campaignToken.ts` |
 | * E-001 — `zod` é dependência direta desde a E-011; toda validação de API usa `zod`. */ | `api/_lib/schemas/lead.ts` |
-| D8: a forma aceita a vigente e a anterior; a data-limite da anterior é | `api/_lib/schemas/lead.ts` |
+| D8: a forma aceita a vigente e as anteriores; a data-limite de cada uma é | `api/_lib/schemas/lead.ts` |
 | E-166: mesma regra do front (`shared/contactRules.ts`), senão o formulário | `api/_lib/schemas/lead.ts` |
 | de dentro dele para o preview; o limite e o mesmo do cliente. | `api/_lib/schemas/pages.ts` |
 | * O schema cobre **apenas** o que o handler lê no topo do corpo. A validação | `api/_lib/schemas/sharedSelection.ts` |
@@ -2817,7 +2817,8 @@ _nenhum item encontrado_
 | * Limite 7: experiência sem saída vira armadilha de navegação. */ | `shared/persuasionLimits.ts` |
 | * Limite 8: resultado de quiz/swipe não classifica a pessoa. "básico", | `shared/persuasionLimits.ts` |
 | "sem graça" e "errado" dizem que a escolha foi inferior — a regra é descrever | `shared/persuasionLimits.ts` |
-| data-limite do lado do banco (migration 20261209180000). | `shared/privacyNotice.ts` |
+| Duas trocas próximas convivem: a data-limite é de cada versão, a mesma que | `shared/privacyNotice.ts` |
+| * `true` para a versão vigente e para a anterior que ainda está dentro da data-limite. */ | `shared/privacyNotice.ts` |
 | do produto (mesma regra dos julgamentos de `searchRelevance.ts`). | `shared/searchLexicon.ts` |
 | `api/sitemap.ts` leem daqui: a lista de seções publicadas não pode divergir | `shared/siteMap.ts` |
 | * Normaliza espaços e corta na última palavra inteira dentro do limite (E-132). | `shared/structuredData.ts` |
@@ -2986,5 +2987,4 @@ _nenhum item encontrado_
 | 1080x1350. `items` é cortado em 8 para não passar do limite de 10 do Instagram. | `src/lib/productShareCard.ts` |
 | * E-150: quando o visitante digita uma quantidade abaixo do mínimo, o carrinho | `src/lib/quantityAdjustment.ts` |
 | eleva o valor ao mínimo. Esta frase diz o que aconteceu, em vez de corrigir em silêncio. | `src/lib/quantityAdjustment.ts` |
-| * Data em São Paulo (YYYY-MM-DD) — o prazo é comercial, não depende do fuso do navegador. */ | `src/lib/quoteBriefing.ts` |
-| … +99 linhas — lista completa em `context.json` | |
+| … +101 linhas — lista completa em `context.json` | |

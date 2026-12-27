@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "42d8454b24477e8f855acc3eb8778d95e9042be3",
+  "sha": "15b4fa3ad6eaade38ae54ab6e01e1ca1ce75a904",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-27 20:31 UTC",
-  "files_total": 1722,
-  "code_files": 1280,
-  "code_lines": 183490,
+  "generated_at": "2026-12-27 21:24 UTC",
+  "files_total": 1723,
+  "code_files": 1281,
+  "code_lines": 183521,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "7ad6ab1201a8afa6",
+ "facts_hash": "c701ac03b6bf5afb",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -374,7 +374,7 @@
   "languages": {
    ".ts": 659,
    ".tsx": 300,
-   ".sql": 194,
+   ".sql": 195,
    ".mjs": 118,
    ".py": 8,
    ".js": 1
@@ -7038,7 +7038,8 @@
    "site-supabase/supabase/migrations/20261226215500_publicar_lead_captado.sql",
    "site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql",
    "site-supabase/supabase/migrations/20261227013000_lead_captado_respeita_retirada.sql",
-   "site-supabase/supabase/migrations/20261227030000_fila_de_avisos_cuidada.sql"
+   "site-supabase/supabase/migrations/20261227030000_fila_de_avisos_cuidada.sql",
+   "site-supabase/supabase/migrations/20261227050000_bump_privacy_notice_guarda_dos_dados.sql"
   ],
   "rls": {
    "site_private.quote_requests": "forced",
@@ -14957,7 +14958,7 @@
   {
    "module": "api",
    "files": 80,
-   "lines": 10251,
+   "lines": 10245,
    "tables": [],
    "exports": [
     "approval-token.ts: handler, async",
@@ -15434,7 +15435,7 @@
   {
    "module": "shared",
    "files": 43,
-   "lines": 5686,
+   "lines": 5696,
    "tables": [],
    "exports": [
     "approvalToken.ts: APPROVAL_TOKEN_NAME_LIMIT, APPROVAL_TOKEN_IDEA_LIMIT, APPROVAL_TOKEN_AUTHOR_LIMIT, APPROVAL_TOKEN_TTL_SECONDS, ApprovalTokenPayload, approvalAuthorName",
@@ -15458,7 +15459,7 @@
     "pageMeta.ts: PageMeta, publicPageMeta",
     "persuasionLimits.ts: PersuasionLimit, TEXT_LIMITS, EXPERIENCE_ATTRIBUTE, EXPERIENCE_EXIT_ATTRIBUTE, EXPERIENCE_EXIT_VALUES, EXPERIENCE_EXIT_LIMIT",
     "presentToken.ts: PRESENT_TOKEN_MAX_NAME, PRESENT_TOKEN_MAX_MESSAGE, PRESENT_TOKEN_MAX_ITEMS, PRESENT_TOKEN_TTL_SECONDS, PRESENT_TOKEN_SECRET_MIN_LENGTH, PresentTokenItem",
-    "privacyNotice.ts: PRIVACY_NOTICE_VERSION, PrivacyNoticeVersion, PREVIOUS_PRIVACY_NOTICE_VERSION, PREVIOUS_PRIVACY_NOTICE_VERSION_ACCEPTED_UNTIL, AcceptedPrivacyNoticeVersion",
+    "privacyNotice.ts: PRIVACY_NOTICE_VERSION, PrivacyNoticeVersion, PREVIOUS_PRIVACY_NOTICE_VERSIONS, PreviousPrivacyNoticeVersion, AcceptedPrivacyNoticeVersion, acceptsPrivacyNoticeVersion",
     "productContentTypes.ts: ProductContentMedia, ProductContent",
     "searchIntent.ts: SearchIntentAnswer, SearchIntentPlan, SearchIntentResult, SEARCH_INTENT_LIMIT, buildSearchIntentMessage, normalizeIntentTerm",
     "searchLexicon.ts: SEARCH_INTENT_FILLERS, SEARCH_LEXICON, isSearchLexiconTerm, stripSearchIntentFillers, isSearchIntentNumber",
@@ -15532,8 +15533,8 @@
   },
   {
    "module": "site-supabase",
-   "files": 186,
-   "lines": 33649,
+   "files": 187,
+   "lines": 33669,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -16020,7 +16021,7 @@
   {
    "module": "src/pages",
    "files": 82,
-   "lines": 15590,
+   "lines": 15605,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -16203,7 +16204,7 @@
   {
    "module": "tests",
    "files": 186,
-   "lines": 26407,
+   "lines": 26399,
    "tables": [
     "constructor",
     "quote_requests",
@@ -17484,7 +17485,7 @@
     "file": "api/_lib/schemas/lead.ts",
     "name": "leadConsentSchema",
     "kind": "object",
-    "body": "{ accepted: z.literal(true), // D8: a forma aceita a vigente e a anterior; a data-limite da anterior é // responsabilidade do normalizador (api/_lib/contracts.ts), não do schema. noticeVersion: z.enum([PRIVACY_NOTICE_VERSION, PREVIOUS_PRIVACY_NOTICE_VERSION]), acceptedAt: instanteEnviado.optional(), }",
+    "body": "{ accepted: z.literal(true), // D8: a forma aceita a vigente e as anteriores; a data-limite de cada uma é // responsabilidade do normalizador (api/_lib/contracts.ts), não do schema. noticeVersion: z.enum([PRIVACY_NOTICE_VERSION, ...(Object.keys(PREVIOUS_PRIVACY_NOTICE_VERSIONS) as PreviousPrivacyNoticeVersion[])]), acceptedAt: instanteEnviado.optional(), }",
     "refines": [],
     "chain": []
    },
@@ -20224,7 +20225,7 @@
    },
    {
     "file": "api/_lib/contracts.ts",
-    "text": "D8: a vigente é sempre aceita; a anterior só até a mesma data-limite que a"
+    "text": "D8: a vigente é sempre aceita; cada anterior, só até a data-limite dela, a mesma"
    },
    {
     "file": "api/_lib/contracts.ts",
@@ -20428,7 +20429,7 @@
    },
    {
     "file": "api/_lib/schemas/lead.ts",
-    "text": "D8: a forma aceita a vigente e a anterior; a data-limite da anterior é"
+    "text": "D8: a forma aceita a vigente e as anteriores; a data-limite de cada uma é"
    },
    {
     "file": "api/_lib/schemas/lead.ts",
@@ -20556,7 +20557,11 @@
    },
    {
     "file": "shared/privacyNotice.ts",
-    "text": "data-limite do lado do banco (migration 20261209180000)."
+    "text": "Duas trocas próximas convivem: a data-limite é de cada versão, a mesma que"
+   },
+   {
+    "file": "shared/privacyNotice.ts",
+    "text": "* `true` para a versão vigente e para a anterior que ainda está dentro da data-limite. */"
    },
    {
     "file": "shared/searchLexicon.ts",
@@ -21525,6 +21530,10 @@
    {
     "file": "src/pages/KitBuilderPage.tsx",
     "text": "Destaque para a estrutura pedida enquanto o aviso espera a decisao: a tela nao pode"
+   },
+   {
+    "file": "src/pages/PrivacyPage.tsx",
+    "text": "Revisão jurídica pendente desde 27/12/2026: prazo de guarda (LGPD, arts. 15 e 16). */}"
    },
    {
     "file": "src/pages/QuizPage.tsx",
@@ -23872,17 +23881,7 @@
    {
     "file": "shared/privacyNotice.ts",
     "name": "PRIVACY_NOTICE_VERSION",
-    "value": "'2026-12-12'"
-   },
-   {
-    "file": "shared/privacyNotice.ts",
-    "name": "PREVIOUS_PRIVACY_NOTICE_VERSION",
-    "value": "'2026-12-09'"
-   },
-   {
-    "file": "shared/privacyNotice.ts",
-    "name": "PREVIOUS_PRIVACY_NOTICE_VERSION_ACCEPTED_UNTIL",
-    "value": "'2027-01-11T00:00:00.000Z'"
+    "value": "'2026-12-27'"
    },
    {
     "file": "shared/searchIntent.ts",
@@ -34416,11 +34415,15 @@
    },
    {
     "file": "site-supabase/supabase/tests/database/privacy_notice_versions.test.sql",
-    "name": "versão vigente (Z-254) está sem prazo de expiração"
+    "name": "versão vigente está sem prazo de expiração"
    },
    {
     "file": "site-supabase/supabase/tests/database/privacy_notice_versions.test.sql",
-    "name": "versão anterior (2026-12-09) tem data-limite de 30 dias após o merge"
+    "name": "versão anterior (2026-12-12) tem data-limite de 30 dias após o merge"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/privacy_notice_versions.test.sql",
+    "name": "versão de 2026-12-09 mantém a data-limite original"
    },
    {
     "file": "site-supabase/supabase/tests/database/privacy_notice_versions.test.sql",
@@ -44120,6 +44123,10 @@
    },
    {
     "file": "src/pages/PrivacyPage.test.tsx",
+    "name": "diz que guarda por tempo indeterminado, como pedir exclusão ou bloqueio, e não promete apagar por prazo"
+   },
+   {
+    "file": "src/pages/PrivacyPage.test.tsx",
     "name": "declara que a entrega pode estar indisponível em vez de prometer envio"
    },
    {
@@ -48996,15 +49003,7 @@
    },
    {
     "file": "tests/api/privacy-notice-version.test.ts",
-    "name": "janela de transição da versão anterior (D8)"
-   },
-   {
-    "file": "tests/api/privacy-notice-version.test.ts",
-    "name": "aceita a versão anterior ainda dentro da data-limite"
-   },
-   {
-    "file": "tests/api/privacy-notice-version.test.ts",
-    "name": "recusa a versão anterior depois da data-limite"
+    "name": "janela de transição das versões anteriores (D8)"
    },
    {
     "file": "tests/api/product-content-layers.test.ts",
@@ -63717,7 +63716,7 @@
   },
   "api/_lib/contracts.ts": {
    "path": "api/_lib/contracts.ts",
-   "lines": 606,
+   "lines": 600,
    "exports": [
     "type LeadKind",
     "interface NormalizedQuoteItem",
@@ -63741,7 +63740,7 @@
     }
    ],
    "rule_comments": [
-    "D8: a vigente é sempre aceita; a anterior só até a mesma data-limite que a",
+    "D8: a vigente é sempre aceita; cada anterior, só até a data-limite dela, a mesma",
     "* E-005: acumula os erros de campo na ordem em que a validação sempre os"
    ],
    "calc_fns": [
@@ -64710,7 +64709,7 @@
     {
      "name": "leadConsentSchema",
      "kind": "object",
-     "body": "{ accepted: z.literal(true), // D8: a forma aceita a vigente e a anterior; a data-limite da anterior é // responsabilidade do normalizador (api/_lib/contracts.ts), não do schema. noticeVersion: z.enum([PRIVACY_NOTICE_VERSION, PREVIOUS_PRIVACY_NOTICE_VERSION]), acceptedAt: instanteEnviado.optional(), }",
+     "body": "{ accepted: z.literal(true), // D8: a forma aceita a vigente e as anteriores; a data-limite de cada uma é // responsabilidade do normalizador (api/_lib/contracts.ts), não do schema. noticeVersion: z.enum([PRIVACY_NOTICE_VERSION, ...(Object.keys(PREVIOUS_PRIVACY_NOTICE_VERSIONS) as PreviousPrivacyNoticeVersion[])]), acceptedAt: instanteEnviado.optional(), }",
      "refines": [],
      "chain": []
     },
@@ -64742,7 +64741,7 @@
    ],
    "rule_comments": [
     "* E-001 — `zod` é dependência direta desde a E-011; toda validação de API usa `zod`. */",
-    "D8: a forma aceita a vigente e a anterior; a data-limite da anterior é",
+    "D8: a forma aceita a vigente e as anteriores; a data-limite de cada uma é",
     "E-166: mesma regra do front (`shared/contactRules.ts`), senão o formulário"
    ],
    "doc": "E-001 — `zod` é dependência direta desde a E-011; toda validação de API usa `zod`."
@@ -69447,30 +69446,24 @@
   },
   "shared/privacyNotice.ts": {
    "path": "shared/privacyNotice.ts",
-   "lines": 18,
+   "lines": 28,
    "exports": [
     "const PRIVACY_NOTICE_VERSION",
     "type PrivacyNoticeVersion",
-    "const PREVIOUS_PRIVACY_NOTICE_VERSION",
-    "const PREVIOUS_PRIVACY_NOTICE_VERSION_ACCEPTED_UNTIL",
-    "type AcceptedPrivacyNoticeVersion"
+    "const PREVIOUS_PRIVACY_NOTICE_VERSIONS",
+    "type PreviousPrivacyNoticeVersion",
+    "type AcceptedPrivacyNoticeVersion",
+    "function acceptsPrivacyNoticeVersion"
    ],
    "params": [
     {
      "name": "PRIVACY_NOTICE_VERSION",
-     "value": "'2026-12-12'"
-    },
-    {
-     "name": "PREVIOUS_PRIVACY_NOTICE_VERSION",
-     "value": "'2026-12-09'"
-    },
-    {
-     "name": "PREVIOUS_PRIVACY_NOTICE_VERSION_ACCEPTED_UNTIL",
-     "value": "'2027-01-11T00:00:00.000Z'"
+     "value": "'2026-12-27'"
     }
    ],
    "rule_comments": [
-    "data-limite do lado do banco (migration 20261209180000)."
+    "Duas trocas próximas convivem: a data-limite é de cada versão, a mesma que",
+    "* `true` para a versão vigente e para a anterior que ainda está dentro da data-limite. */"
    ],
    "doc": "Versão vigente do aviso de privacidade aceita no envio de orçamento e contato (E-170). Front e funções importam daqui: trocar a versão é uma edição só, e o tipo literal derivado impede um lado de enviar o que o outro recusa."
   },
@@ -70482,6 +70475,10 @@
     "where (e.status = 'morto' or (e.status in ('pendente', 'erro', 'enviando') and o.ocorrido_em < now() - interval '1 hour' and e.tentativas > 0))"
    ],
    "uses_service_role": true
+  },
+  "site-supabase/supabase/migrations/20261227050000_bump_privacy_notice_guarda_dos_dados.sql": {
+   "path": "site-supabase/supabase/migrations/20261227050000_bump_privacy_notice_guarda_dos_dados.sql",
+   "lines": 16
   },
   "site-supabase/supabase/tests/database/account_kits.test.sql": {
    "path": "site-supabase/supabase/tests/database/account_kits.test.sql",
@@ -72375,14 +72372,15 @@
   },
   "site-supabase/supabase/tests/database/privacy_notice_versions.test.sql": {
    "path": "site-supabase/supabase/tests/database/privacy_notice_versions.test.sql",
-   "lines": 71,
+   "lines": 75,
    "is_test": true,
    "temporal": [
     "values ('2000-01-01', now() - interval '1 day');"
    ],
    "tests": [
-    "versão vigente (Z-254) está sem prazo de expiração",
-    "versão anterior (2026-12-09) tem data-limite de 30 dias após o merge",
+    "versão vigente está sem prazo de expiração",
+    "versão anterior (2026-12-12) tem data-limite de 30 dias após o merge",
+    "versão de 2026-12-09 mantém a data-limite original",
     "versão de 2026-09-08 mantém a data-limite original",
     "RPC aceita a versão vigente do aviso",
     "RPC aceita a versão anterior do aviso, ainda dentro da data-limite",
@@ -84876,14 +84874,17 @@
   },
   "src/pages/PrivacyPage.test.tsx": {
    "path": "src/pages/PrivacyPage.test.tsx",
-   "lines": 92,
+   "lines": 106,
    "is_test": true,
    "rule_comments": [
+    "A limpeza por prazo está pausada por regra: nenhuma frase pode voltar a dizer que apaga sozinha.",
+    "Nem uma seção pode contradizer a outra: guardar sem prazo não é \"só o necessário\".",
     "navegador. A política precisa dizer o prazo que o código pratica — aqui a",
     "frase usa a própria constante, então mudar o prazo sem mudar a política"
    ],
    "tests": [
     "PrivacyPage",
+    "diz que guarda por tempo indeterminado, como pedir exclusão ou bloqueio, e não promete apagar por prazo",
     "declara que a entrega pode estar indisponível em vez de prometer envio",
     "não promete que a cópia por WhatsApp sempre será entregue",
     "declara a transferência internacional de dados e a salvaguarda adotada (E-187)",
@@ -84894,12 +84895,15 @@
   },
   "src/pages/PrivacyPage.tsx": {
    "path": "src/pages/PrivacyPage.tsx",
-   "lines": 96,
+   "lines": 97,
    "exports": [
     "function PrivacyPage"
    ],
    "navigates": [
     "/minha-conta"
+   ],
+   "rule_comments": [
+    "Revisão jurídica pendente desde 27/12/2026: prazo de guarda (LGPD, arts. 15 e 16). */}"
    ]
   },
   "src/pages/ProductPage.loading.test.tsx": {
@@ -87856,15 +87860,13 @@
   },
   "tests/api/privacy-notice-version.test.ts": {
    "path": "tests/api/privacy-notice-version.test.ts",
-   "lines": 47,
+   "lines": 39,
    "is_test": true,
    "tests": [
     "versão do aviso de privacidade (E-170)",
     "aceita a versão compartilhada e a devolve no payload normalizado",
     "recusa qualquer outra versão",
-    "janela de transição da versão anterior (D8)",
-    "aceita a versão anterior ainda dentro da data-limite",
-    "recusa a versão anterior depois da data-limite"
+    "janela de transição das versões anteriores (D8)"
    ]
   },
   "tests/api/product-content-layers.test.ts": {
@@ -89686,10 +89688,31 @@
   }
  },
  "git": {
-  "sha": "42d8454b24477e8f855acc3eb8778d95e9042be3",
+  "sha": "15b4fa3ad6eaade38ae54ab6e01e1ca1ce75a904",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "15b4fa3",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "[DDL] fix(privacidade): o aviso diz que guardamos os dados e como pedir exclusão ou bloqueio (#837)",
+    "files": [
+     "api/_lib/contracts.ts",
+     "api/_lib/schemas/lead.ts",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "e2e/account-journeys.spec.ts",
+     "shared/privacyNotice.ts",
+     "site-supabase/supabase/migrations/20261227050000_bump_privacy_notice_guarda_dos_dados.sql",
+     "site-supabase/supabase/tests/database/privacy_notice_versions.test.sql",
+     "src/components/SavedSelections.tsx",
+     "src/pages/BackofficePage.tsx",
+     "src/pages/CustomerQuotePage.tsx",
+     "src/pages/PrivacyPage.test.tsx",
+     "src/pages/PrivacyPage.tsx",
+     "tests/api/privacy-notice-version.test.ts"
+    ]
+   },
    {
     "sha": "42d8454",
     "date": "2026-12-27",
@@ -90336,21 +90359,12 @@
      "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
      "docs/execucao/PLANO_Z_PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "034711f",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): atualiza a auditoria técnica com nota nas 20 dimensões (6,4) (#789)",
-    "files": [
-     "AUDITORIA.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    24
+    25
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -90363,6 +90377,10 @@
    [
     "shared/site-database.types.ts",
     4
+   ],
+   [
+    "src/pages/BackofficePage.tsx",
+    3
    ],
    [
     "tests/api/site-page.test.ts",
@@ -90405,6 +90423,10 @@
     3
    ],
    [
+    "src/pages/CustomerQuotePage.tsx",
+    2
+   ],
+   [
     "api/commercial-alerts.ts",
     2
    ],
@@ -90418,14 +90440,6 @@
    ],
    [
     "src/components/CatalogComparisonTray.tsx",
-    2
-   ],
-   [
-    "src/components/account/mockup-gallery.css",
-    2
-   ],
-   [
-    "src/components/feed/feed.css",
     2
    ]
   ]

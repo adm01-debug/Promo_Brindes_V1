@@ -3397,13 +3397,13 @@
   {
    "arquivo": "src/pages/PrivacyPage.test.tsx",
    "tipo": "unit",
-   "linhas": 92,
+   "linhas": 106,
    "testa": [
     "src/lib/quoteConfirmation.ts",
     "src/lib/quoteDraft.ts",
     "src/pages/PrivacyPage.tsx"
    ],
-   "casos": 6
+   "casos": 7
   },
   {
    "arquivo": "src/pages/ProductPage.loading.test.tsx",
@@ -4080,12 +4080,12 @@
   {
    "arquivo": "tests/api/privacy-notice-version.test.ts",
    "tipo": "unit",
-   "linhas": 47,
+   "linhas": 39,
    "testa": [
     "api/_lib/contracts.ts",
     "shared/privacyNotice.ts"
    ],
-   "casos": 4
+   "casos": 3
   },
   {
    "arquivo": "tests/api/product-content-layers.test.ts",

@@ -53,11 +53,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "[DDL] fix(privacidade): o aviso diz que guardamos os dados e como pedir exclusão ou bloqueio (#837)",
    "test(campanha): token adulterado do teste nunca coincide com o verdadeiro (#832)",
    "[DDL] fix(avisos): a fila entre sistemas não prende, se refaz e avisa quando precisa de gente (#831)",
    "[DDL] feat(banco): a limpeza por prazo nasce pausada e so liga por decisao do dono (#829)",
-   "chore(docs): indice de execucao dos planos volta a bater com o codigo (#833)",
-   "fix: publica as correções de tela que nunca tinham subido e tira a promessa de desconto por volume (#834)"
+   "chore(docs): indice de execucao dos planos volta a bater com o codigo (#833)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",
