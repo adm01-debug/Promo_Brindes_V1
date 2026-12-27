@@ -239,3 +239,29 @@ describe('quiz de campanha (Z-089/Z-090)', () => {
     await waitFor(() => expect(screen.getByText(/Abrindo a capa/)).toBeInTheDocument());
   });
 });
+
+describe('quiz — convite para "Me dá uma ideia"', () => {
+  beforeEach(() => {
+    window.localStorage.clear();
+    window.sessionStorage.clear();
+    cartState.campaign = undefined;
+    window.localStorage.setItem(ANSWERS_KEY, JSON.stringify({
+      selection: { moment: 'evento', audience: 'clientes', scale: 'pequeno', mood: 'sofisticado' },
+      deadline: '', campaignName: 'Campanha Aurora', step: 5, done: true,
+    }));
+  });
+  afterEach(() => vi.unstubAllEnvs());
+
+  it('com a tela desligada, o resultado não leva a ela', () => {
+    vi.stubEnv('VITE_IDEAS_AI', '');
+    renderPage();
+    expect(screen.getByRole('link', { name: 'Montar um kit' })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /Quero caminhos de campanha/ })).toBeNull();
+  });
+
+  it('com a tela ligada, o resultado leva a ela com a faixa preenchida', () => {
+    vi.stubEnv('VITE_IDEAS_AI', 'on');
+    renderPage();
+    expect(screen.getByRole('link', { name: /Quero caminhos de campanha/ })).toHaveAttribute('href', expect.stringContaining('/ideia?origem=quiz'));
+  });
+});

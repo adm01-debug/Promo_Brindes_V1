@@ -155,7 +155,7 @@ export async function runSmoke(baseUrl, options = {}) {
   }
 
   // E-178: montar kit e orçamento são rotas de conversão servidas por função.
-  const htmlRoutes = ['/', '/catalogo', '/catalogos', '/datas-comemorativas', '/tendencias', '/quiz', '/montar-kit', '/orcamento', '/ideias/onboarding'];
+  const htmlRoutes = ['/', '/catalogo', '/catalogos', '/datas-comemorativas', '/tendencias', '/montar-kit', '/orcamento', '/ideias/onboarding'];
   const routesWithServerContent = new Set(['/', '/ideias/onboarding']);
   for (const path of htmlRoutes) await assertHtmlPage(path, { serverContent: routesWithServerContent.has(path) });
 
@@ -178,6 +178,14 @@ export async function runSmoke(baseUrl, options = {}) {
     throw new Error(`/sitemap.xml: endereço de ficha inválido: ${productLoc.slice(0, 160)}`);
   }
   await assertHtmlPage(productPath, { serverContent: true });
+
+  // /quiz só existe com `VITE_QUIZ_V2` ligada (shared/flagRoutes.ts). O sitemap do próprio deploy diz
+  // se ela está publicada: listada precisa responder como página; fora dele, como não encontrada.
+  if (/<loc>[^<]*\/quiz<\/loc>/.test(sitemap.body)) await assertHtmlPage('/quiz');
+  else {
+    const quiz = await fetchWithRetry('/quiz');
+    assert(quiz.status === 404, `/quiz: fora do sitemap deveria responder 404, recebeu ${quiz.status}`);
+  }
 
   // Z-024/Z-023: robôs e resumo para IA saem da função, com a origem oficial.
   const robots = await fetchWithRetry('/robots.txt', { readBody: true });

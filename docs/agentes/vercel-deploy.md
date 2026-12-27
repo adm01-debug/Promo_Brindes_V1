@@ -63,6 +63,9 @@ Ler quando for confirmar um deploy, mexer em env var do Vercel, domínio, cron o
 - Oito flags em `src/lib/featureFlags.ts` (`VITE_FEED_MOBILE`, `VITE_QUIZ_V2`, `VITE_SWIPE`, `VITE_IDEAS_AI`,
   `VITE_MAGAZINE`, `VITE_BRAND_STUDIO`, `VITE_TRENDS_FEED`, `VITE_CATALOGO_CONTINUO`), todas desligadas por padrão; `on`/`true`/`1`/`yes`
   ligam, qualquer outro valor desliga.
+- Rota que só existe com flag (`/quiz`, `/escolher`, `/ideia`, `/estudio`) é declarada em `shared/flagRoutes.ts`.
+  Desligada, o link some (ou vai ao destino alternativo), sai do sitemap e o servidor responde 404; o smoke
+  cobra 404 em `/quiz` quando ela não está no sitemap.
 - Flag só muda em produção de **terça a quinta, de manhã**, com o smoke e `/api/health` acompanhados por
   **60 min** (Q13). Mudança de flag é item de "chame o dono" (regra 8 do Fluxo Git).
 - Flag ligada que, em 30 dias, não move briefing por visita nem tempo por visita em 10% é desligada e volta

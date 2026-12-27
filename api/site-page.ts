@@ -3,6 +3,7 @@ import { configuredSiteOrigin, fetchCatalogPreview, loadAppShell } from './_lib/
 import { catalogPreviews, occasionPreviews } from './_lib/curatedPagePreviews.js';
 import { currentCampaignYear, normalizeCampaignYear } from '../shared/campaignYears.js';
 import { resolveCatalogEditorialId } from '../shared/catalogEditorial.js';
+import { routePublished } from '../shared/flagRoutes.js';
 import { ideaLandingContent, ideaLandingIds, ideaLandingMeta, IDEA_INDEX_PATH } from '../shared/ideaLandingPages.js';
 import { CATALOGS_INDEX_DESCRIPTION, CATALOGS_INDEX_TITLE, catalogCollectionTitle } from '../shared/catalogMeta.js';
 import { approvalSocialImage, campaignCardImage, catalogSocialImage, kitBoxSocialImage, magazineSocialImage, occasionSocialImage } from '../shared/socialImages.js';
@@ -189,8 +190,7 @@ function own<Value>(record: Record<string, Value>, key: string): Value | undefin
 
 /** `/escolher` só existe no app com `VITE_SWIPE` ligada; desligada, o convite leva ao montador de kit. */
 function campaignStartHref(): string {
-  const swipe = (process.env.VITE_SWIPE ?? '').trim().toLowerCase();
-  return ['on', 'true', '1', 'yes'].includes(swipe) ? '/escolher' : '/montar-kit';
+  return routePublished('/escolher', process.env) ? '/escolher' : '/montar-kit';
 }
 
 /** Z-093: a pagina do resultado. O conteudo do cartao vem do token, nao do banco. */
@@ -399,7 +399,9 @@ export default async function handler(request: VercelRequest, response: VercelRe
     return;
   }
 
-  const page = await pageFrom(request);
+  const resolved = await pageFrom(request);
+  // Rota atrás de flag desligada não existe no app: o servidor também responde 404.
+  const page = resolved && routePublished(resolved.path, process.env) ? resolved : null;
   const resolvedMetadata = page ? metadata(page, await serverContent(page)) : notFoundMetadata();
   const status = page ? 200 : 404;
   try {
