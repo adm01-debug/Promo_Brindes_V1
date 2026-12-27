@@ -14,6 +14,7 @@ erDiagram
   cron_heartbeats
   customer_brand_kits
   customer_briefing_assets
+  customer_data_vault
   customer_kits
   customer_magazines
   customer_mockups

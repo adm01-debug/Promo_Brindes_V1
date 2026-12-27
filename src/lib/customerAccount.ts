@@ -333,7 +333,7 @@ export async function withdrawMyWhatsappConsent(requestId: string | null = null)
   return { requests, preferencesUpdated, notificationsCancelled: cancelled };
 }
 
-export async function deleteMyData(confirmationEmail: string, accountEmail: string): Promise<string> {
+export async function deleteMyData(confirmationEmail: string, accountEmail: string): Promise<{ protocol: string; blockedAt: string }> {
   const normalizedConfirmation = confirmationEmail.trim().toLowerCase();
   if (!emailIsValid(normalizedConfirmation)) throw new SiteRpcError('invalid_email_confirmation');
   // E-083: maiúscula não impede a exclusão prevista na política de privacidade.
@@ -344,8 +344,8 @@ export async function deleteMyData(confirmationEmail: string, accountEmail: stri
   if (error) rpcError(error);
   const payload = parseCustomerPayload<Record<string, unknown>>(data);
   const deleted = readCount(payload.authUsersDeleted);
-  if (Number.isNaN(deleted)) throw customerAreaError('unavailable');
-  return 'Seus dados foram apagados deste site e esta conta foi encerrada.';
+  if (Number.isNaN(deleted) || typeof payload.protocol !== 'string' || typeof payload.blockedAt !== 'string') throw customerAreaError('unavailable');
+  return { protocol: payload.protocol, blockedAt: payload.blockedAt };
 }
 
 export function sanitizeCustomerNextPath(value: string | null): string {

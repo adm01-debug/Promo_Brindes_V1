@@ -4,11 +4,13 @@ create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
 
 select plan(69);
+-- A limpeza por prazo nasce pausada (20261226230000); aqui se prova o codigo dela ligado.
+set local site.apagamento_automatico = 'on';
 
 select is(
   (select count(*) from pg_catalog.pg_tables where schemaname = 'site_private'),
-  34::bigint,
-  'schema privado contém as tabelas planejadas, incluindo favoritos de datas sem PII, as duas do back-office (F-03), o heartbeat dos crons (F-87), a trilha de leitura de PII (F-34), as versões do aviso de privacidade (D8) as 6 tabelas do brand studio (Z-239) e as respostas do link de aprovação (Z-216)'
+  35::bigint,
+  'schema privado contém as tabelas planejadas, incluindo favoritos de datas sem PII, as duas do back-office (F-03), o heartbeat dos crons (F-87), a trilha de leitura de PII (F-34), as versões do aviso de privacidade (D8) as 6 tabelas do brand studio (Z-239) as respostas do link de aprovação (Z-216) e o cofre do titular'
 );
 
 select has_table('site_private', 'shared_selections', 'seleções persistentes ficam no schema privado');

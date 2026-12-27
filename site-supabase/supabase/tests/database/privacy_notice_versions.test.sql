@@ -1,17 +1,26 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(7);
+select plan(9);
 
--- D8: a versão seedada pela migration existe com o prazo esperado. Z-254
--- acrescentou '2026-12-12' como vigente e deu prazo à '2026-12-09'.
+-- D8: a versão seedada pela migration existe com o prazo esperado. A de 28/12
+-- (bloqueio em vez de apagamento) é a vigente; a de 27/12 (guarda por tempo
+-- indeterminado) ganhou prazo.
 select ok(
-  exists (select 1 from site_private.privacy_notice_versions where version = '2026-12-12' and accepted_until is null),
-  'versão vigente (Z-254) está sem prazo de expiração'
+  exists (select 1 from site_private.privacy_notice_versions where version = '2026-12-28' and accepted_until is null),
+  'versão vigente está sem prazo de expiração'
+);
+select ok(
+  exists (select 1 from site_private.privacy_notice_versions where version = '2026-12-27' and accepted_until = timestamptz '2027-01-29T00:00:00.000Z'),
+  'versão anterior (2026-12-27) tem data-limite de 30 dias após o merge'
+);
+select ok(
+  exists (select 1 from site_private.privacy_notice_versions where version = '2026-12-12' and accepted_until = timestamptz '2027-01-28T00:00:00.000Z'),
+  'versão de 2026-12-12 mantém a data-limite original'
 );
 select ok(
   exists (select 1 from site_private.privacy_notice_versions where version = '2026-12-09' and accepted_until = timestamptz '2027-01-11T00:00:00.000Z'),
-  'versão anterior (2026-12-09) tem data-limite de 30 dias após o merge'
+  'versão de 2026-12-09 mantém a data-limite original'
 );
 select ok(
   exists (select 1 from site_private.privacy_notice_versions where version = '2026-09-08' and accepted_until = timestamptz '2027-01-08T00:00:00.000Z'),
@@ -27,7 +36,7 @@ select is(
     jsonb_build_object(
       'source', 'site-promo-brindes', 'clientRequestId', 'privacy-notice-new-0001', 'submittedAt', now(),
       'pageUrl', 'https://promo.test/orcamento',
-      'consent', jsonb_build_object('accepted', true, 'noticeVersion', '2026-12-12', 'acceptedAt', now()),
+      'consent', jsonb_build_object('accepted', true, 'noticeVersion', '2026-12-28', 'acceptedAt', now()),
       'contact', jsonb_build_object('name', 'Cliente Aviso', 'company', 'Empresa Aviso', 'email', 'aviso@example.test', 'phone', '(11) 99999-9999', 'city', '', 'deadline', '', 'notes', ''),
       'items', jsonb_build_array(jsonb_build_object('productId', '11111111-1111-4111-8111-111111111111', 'key', '11111111-1111-4111-8111-111111111111::sem-cor', 'slug', 'produto-a', 'name', 'Produto A', 'sku', 'SKU-A', 'imageUrl', '/a.png', 'quantity', 10, 'minQuantity', 1))
     ),
@@ -42,7 +51,7 @@ select is(
     jsonb_build_object(
       'source', 'site-promo-brindes', 'clientRequestId', 'privacy-notice-prev-0001', 'submittedAt', now(),
       'pageUrl', 'https://promo.test/orcamento',
-      'consent', jsonb_build_object('accepted', true, 'noticeVersion', '2026-12-09', 'acceptedAt', now()),
+      'consent', jsonb_build_object('accepted', true, 'noticeVersion', '2026-12-27', 'acceptedAt', now()),
       'contact', jsonb_build_object('name', 'Cliente Aviso', 'company', 'Empresa Aviso', 'email', 'aviso@example.test', 'phone', '(11) 99999-9999', 'city', '', 'deadline', '', 'notes', ''),
       'items', jsonb_build_array(jsonb_build_object('productId', '11111111-1111-4111-8111-111111111111', 'key', '11111111-1111-4111-8111-111111111111::sem-cor', 'slug', 'produto-a', 'name', 'Produto A', 'sku', 'SKU-A', 'imageUrl', '/a.png', 'quantity', 10, 'minQuantity', 1))
     ),

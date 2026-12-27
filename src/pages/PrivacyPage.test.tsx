@@ -14,16 +14,31 @@ function renderPage() {
 }
 
 describe('PrivacyPage', () => {
-  it('ao encerrar a conta diz o que foi apagado e o que não alcança', () => {
+  it('ao encerrar a conta diz que bloqueou, com protocolo, e a quem recorrer', () => {
     render(
-      <MemoryRouter initialEntries={[{ pathname: '/privacidade', state: { lgpdAccountClosed: true } }]}>
+      <MemoryRouter initialEntries={[{ pathname: '/privacidade', state: { lgpdAccountClosed: { protocol: 'BL261227-0A1B2C3D', blockedAt: '2026-12-27T17:00:00Z' } } }]}>
         <PrivacyPage />
       </MemoryRouter>,
     );
     const aviso = screen.getByRole('status').textContent ?? '';
-    expect(aviso).toContain('apagados deste site');
-    expect(aviso).toContain('equipe comercial já recebeu não são apagadas');
-    expect(aviso).toMatch(/escreva para \S+@\S+/);
+    expect(aviso).toContain('bloqueados em 27/12/2026');
+    expect(aviso).toContain('Protocolo BL261227-0A1B2C3D');
+    expect(aviso).toMatch(/exclusão definitiva, escreva para \S+@\S+/);
+    expect(aviso).not.toMatch(/apagad/);
+  });
+
+  it('diz que guarda por tempo indeterminado, como pedir exclusão ou bloqueio, e não promete apagar por prazo', () => {
+    const { container } = renderPage();
+    const guarda = screen.getByRole('heading', { name: /armazenamento, prazo e segurança/i }).closest('section')?.textContent ?? '';
+    expect(guarda).toContain('por tempo indeterminado');
+    expect(guarda).toContain('Nenhum desses dados é apagado automaticamente por prazo');
+    expect(guarda).toContain('atendido pelo encarregado, por e-mail');
+    const direitos = screen.getByRole('heading', { name: /seus direitos/i }).closest('section')?.textContent ?? '';
+    expect(direitos).toMatch(/exclusão ou o bloqueio, escreva para o encarregado: \S+@\S+/);
+    // A limpeza por prazo está pausada por regra: nenhuma frase pode voltar a dizer que apaga sozinha.
+    expect(container.textContent).not.toMatch(/(eliminad|apagad|expira|purgad)\w* (após|em|cerca de|depois de) \d+ dias/i);
+    // Nem uma seção pode contradizer a outra: guardar sem prazo não é "só o necessário".
+    expect(container.textContent).not.toMatch(/(apenas|somente) (o necessário|pelo período necessário)|devem ser eliminad/i);
   });
 
   it('declara que a entrega pode estar indisponível em vez de prometer envio', () => {

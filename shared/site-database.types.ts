@@ -1262,6 +1262,36 @@ export type Database = {
           },
         ]
       }
+      customer_data_vault: {
+        Row: {
+          actor_user_id: string | null
+          id: number
+          operation: string
+          protocol: string | null
+          row_data: Json
+          source_table: string
+          stored_at: string
+        }
+        Insert: {
+          actor_user_id?: string | null
+          id?: never
+          operation: string
+          protocol?: string | null
+          row_data: Json
+          source_table: string
+          stored_at?: string
+        }
+        Update: {
+          actor_user_id?: string | null
+          id?: never
+          operation?: string
+          protocol?: string | null
+          row_data?: Json
+          source_table?: string
+          stored_at?: string
+        }
+        Relationships: []
+      }
       customer_kits: {
         Row: {
           archived: boolean
@@ -1516,16 +1546,19 @@ export type Database = {
           auth_users_deleted: number
           email_sha256: string
           erased_at: string
+          protocol: string | null
         }
         Insert: {
           auth_users_deleted?: number
           email_sha256: string
           erased_at?: string
+          protocol?: string | null
         }
         Update: {
           auth_users_deleted?: number
           email_sha256?: string
           erased_at?: string
+          protocol?: string | null
         }
         Relationships: []
       }
@@ -2167,6 +2200,11 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      anonymize_customer_data: {
+        Args: { p_email: string; p_user_id?: string }
+        Returns: Json
+      }
+      apagamento_automatico_ligado: { Args: never; Returns: boolean }
       assert_site_operator: {
         Args: never
         Returns: {
@@ -2348,6 +2386,29 @@ export type Database = {
       notification_request_suppressed: {
         Args: { p_request_id: string; p_request_kind: string }
         Returns: boolean
+      }
+      open_customer_vault: {
+        Args: {
+          p_protocol?: string
+          p_reason: string
+          p_user_id?: string
+          p_who: string
+        }
+        Returns: {
+          actor_user_id: string | null
+          id: number
+          operation: string
+          protocol: string | null
+          row_data: Json
+          source_table: string
+          stored_at: string
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "customer_data_vault"
+          isOneToOne: false
+          isSetofReturn: true
+        }
       }
       quote_notification_payload: {
         Args: { p_delivery_id: string }
