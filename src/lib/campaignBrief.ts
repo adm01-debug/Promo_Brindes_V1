@@ -12,7 +12,7 @@ const labels = {
   audience: { clientes: 'Clientes', colaboradores: 'Colaboradores', lideranca: 'Liderança', parceiros: 'Parceiros', 'publico-evento': 'Público de evento' },
   scale: { 'ate-50': 'Até 50 pessoas', '51-200': '51–200 pessoas', '201-500': '201–500 pessoas', '500-mais': '500+ pessoas' },
   mood: { util: 'Útil', premium: 'Premium', sustentavel: 'Sustentável', tech: 'Tech', afetivo: 'Afetivo', divertido: 'Divertido' },
-  quantity: { 'ate-50': 'Até 50 peças', '50-200': '50–200 peças', '200-1000': '200–1.000 peças', '1000-mais': 'Mais de 1.000 peças' },
+  quantity: { 'ate-50': 'Até 50 peças', '50-200': '51–200 peças', '200-1000': '201–1.000 peças', '1000-mais': 'Mais de 1.000 peças' },
 } as const;
 
 /** Z-224: os mesmos rótulos, campo a campo, para a nota compacta do briefing. */

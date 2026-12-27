@@ -6,15 +6,28 @@ import { ReturnActions } from '../components/ReturnActions';
 import { useQuoteCart } from '../context/quoteCart';
 import { trackFunnelEvent, type PositionBand } from '../lib/analytics';
 import { loadCatalogComparison, saveCatalogComparison } from '../lib/catalogComparison';
-import { duelProducts } from '../lib/duel';
-import { loadProductContent } from '../lib/productContent';
+import { duelProducts, type DuelCriterion } from '../lib/duel';
 import { replaceBrokenProductImage } from '../lib/images';
-import { usageIndex } from '../lib/usageIndex';
+import { useDuelUsage } from '../lib/useDuelUsage';
 import { publicPageMeta } from '../../shared/pageMeta';
 import type { CatalogProduct } from '../types';
 import './duel.css';
 
 type Decisao = 'a' | 'b' | 'ambos' | 'empate';
+
+/** A tabela mostra o que o catálogo publica; os pontos do cálculo só destacam a célula. */
+function valorPublicado(criterio: DuelCriterion, produto: CatalogProduct, pontos: number): string {
+  const contagem = (total: number) => (total ? total.toLocaleString('pt-BR') : 'A confirmar');
+  switch (criterio.id) {
+    case 'usage': return `${pontos} de 5`;
+    case 'minimum': return produto.minQuantity > 1 ? `${produto.minQuantity.toLocaleString('pt-BR')} un.` : 'A confirmar';
+    case 'customization':
+    case 'engraving': return pontos ? 'Publicada' : 'Não publicada';
+    case 'colors': return contagem(produto.colors.length);
+    case 'materials': return contagem(produto.materials.length);
+    default: return pontos ? 'Sim' : 'Não';
+  }
+}
 
 function faixaDaQuantidade(a: CatalogProduct, b: CatalogProduct): PositionBand {
   const menor = Math.min(a.minQuantity, b.minQuantity);
@@ -29,22 +42,16 @@ function faixaDaQuantidade(a: CatalogProduct, b: CatalogProduct): PositionBand {
 export default function DuelPage() {
   const cart = useQuoteCart();
   const [par, setPar] = useState<CatalogProduct[]>([]);
-  const [uso, setUso] = useState<{ a: number | null; b: number | null }>({ a: null, b: null });
   const [decidido, setDecidido] = useState<Decisao | null>(null);
 
   useEffect(() => {
     const escolhidos = loadCatalogComparison().slice(0, 2);
     setPar(escolhidos);
     if (escolhidos.length === 2) trackFunnelEvent('duel_open', { origem: 'catalogo' });
-    let ativo = true;
-    void Promise.all(escolhidos.map((item) => loadProductContent(item.sku))).then((fichas) => {
-      if (!ativo) return;
-      setUso({ a: usageIndex(fichas[0])?.valor ?? null, b: usageIndex(fichas[1])?.valor ?? null });
-    }).catch(() => { if (ativo) setUso({ a: null, b: null }); });
-    return () => { ativo = false; };
   }, []);
 
   const [a, b] = par;
+  const uso = useDuelUsage(a?.sku, b?.sku);
   const duelo = useMemo(
     () => (a && b ? duelProducts(a, b, { usage: uso }) : null),
     [a, b, uso],
@@ -99,7 +106,7 @@ export default function DuelPage() {
               <img src={item.imageUrl} alt="" width="200" height="200" referrerPolicy="no-referrer" onError={replaceBrokenProductImage} />
               {ganhou && <p className="duel__crown"><Sparkles size={14} aria-hidden="true" /> Leva para a sua campanha</p>}
               <h2><Link to={`/produto/${item.slug}`}>{item.name}</Link></h2>
-              <p className="duel__meta">Cód. {item.sku} · mín. {item.minQuantity.toLocaleString('pt-BR')} un.</p>
+              <p className="duel__meta">Cód. {item.sku} · {item.minQuantity > 1 ? `mín. ${item.minQuantity.toLocaleString('pt-BR')} un.` : 'quantidade a confirmar'}</p>
               <button type="button" className="duel__pick" onClick={() => decidir(lados)} aria-pressed={decidido === lados}>
                 Levar este
               </button>
@@ -115,8 +122,8 @@ export default function DuelPage() {
           {criteria.map((criterio) => (
             <tr key={criterio.id}>
               <th scope="row">{criterio.label}</th>
-              <td className={criterio.a > criterio.b ? 'is-best' : undefined}>{criterio.a}</td>
-              <td className={criterio.b > criterio.a ? 'is-best' : undefined}>{criterio.b}</td>
+              <td className={criterio.a > criterio.b ? 'is-best' : undefined}>{valorPublicado(criterio, a, criterio.a)}</td>
+              <td className={criterio.b > criterio.a ? 'is-best' : undefined}>{valorPublicado(criterio, b, criterio.b)}</td>
             </tr>
           ))}
         </tbody>

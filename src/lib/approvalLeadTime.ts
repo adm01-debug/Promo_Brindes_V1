@@ -3,7 +3,8 @@
  * prazo publicado de cada item (lead_time_days) e cobre o item mais lento; sem
  * prazo publicado na seleção, a página cala em vez de inventar data.
  */
-import { addBusinessDays, businessDay } from './quoteBriefing';
+import { addProductionDays } from './leadTime';
+import { businessDay } from './quoteBriefing';
 
 /** O produto hidratado (`QuoteItem`) ja carrega o prazo publicado. */
 export interface ApprovalLeadItem {
@@ -31,7 +32,7 @@ export function approvalLeadTime(
     .filter((days): days is number => typeof days === 'number' && Number.isFinite(days) && days >= 1);
   if (!publicados.length) return null;
   const diasUteis = Math.max(...publicados.map((days) => Math.trunc(days)));
-  const chegada = addBusinessDays(today, diasUteis);
+  const chegada = addProductionDays(today, diasUteis);
   const apertado = /^\d{4}-\d{2}-\d{2}$/.test(deadline ?? '') && (deadline as string) < chegada;
   return {
     diasUteis,

@@ -4,6 +4,13 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { CatalogProduct } from '../types';
 import { CatalogComparisonTray } from './CatalogComparisonTray';
 
+// A ficha do SKU-5 declara índice de uso 5; a do SKU-3, 3. Os demais não declaram.
+vi.mock('../lib/productContent', () => ({
+  loadProductContent: async (sku: string) => (
+    sku === 'SKU-5' || sku === 'SKU-3' ? { indiceDeUso: { valor: Number(sku.slice(-1)), fonte: 'interno' } } : null
+  ),
+}));
+
 function product(overrides: Partial<CatalogProduct> = {}): CatalogProduct {
   return {
     id: 'p1', name: 'Caneca A', sku: 'SKU-1', slug: 'caneca-a', description: '', shortDescription: '',
@@ -28,6 +35,11 @@ describe('duelo de brindes no painel de comparação (Z-127)', () => {
     renderTray([product(), product({ id: 'p2', name: 'Caneca B', slug: 'caneca-b', minQuantity: 900, allowsPersonalization: false })]);
     expect(screen.getByText(/Caneca A leva para a sua campanha/)).toBeInTheDocument();
     expect(screen.getByText(/tem personalização publicada no catálogo/)).toBeInTheDocument();
+  });
+
+  it('usa o índice de uso da ficha, como a tela do duelo', async () => {
+    renderTray([product({ sku: 'SKU-5' }), product({ id: 'p2', name: 'Caneca B', slug: 'caneca-b', sku: 'SKU-3' })]);
+    expect(await screen.findByText(/vive mais na rotina de quem recebe \(5 de 5 contra 3 de 5\)/)).toBeInTheDocument();
   });
 
   it('não anuncia duelo com uma referência só', () => {
