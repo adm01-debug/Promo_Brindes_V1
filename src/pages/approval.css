@@ -77,6 +77,7 @@
 /* Z-217: a resposta de quem recebeu o link, do lado de quem enviou. */
 .approval__responses { margin: 24px 0 0; padding: 18px 20px; border: 1px solid var(--line, #e2ded2); border-radius: 16px; background: #fff; }
 .approval__responses h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 1rem; }
+.approval__responses p { margin: 0 0 10px; font-size: .8rem; color: var(--muted, #6b6b63); }
 .approval__responses ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
 .approval__responses li { font-size: .88rem; color: var(--ink); }
 .approval__responses small { color: var(--muted, #6b6b63); }

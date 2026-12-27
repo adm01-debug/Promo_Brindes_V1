@@ -38,7 +38,7 @@
 .box-opening__hint { font-size: .78rem; opacity: .7; }
 .box-opening__items { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .box-opening__item { display: flex; justify-content: space-between; gap: 12px; padding: 8px 12px; border: 1px dashed var(--ink); border-radius: 10px; }
-.box-opening__message { margin: 0; padding: 12px 14px; border-left: 3px solid var(--ink); font-style: italic; }
+.box-opening__message { margin: 0; padding: 12px 14px; border-left: 3px solid var(--ink); font-style: italic; white-space: pre-line; }
 @media (prefers-reduced-motion: reduce) {
   .box-opening__lid, .box-opening__item { transition: none; }
 }

@@ -11,6 +11,11 @@ export function safeText(value: unknown, max: number): string {
   return typeof value === 'string' ? value.replace(/[\r\n]+/g, ' ').trim().slice(0, max) : '';
 }
 
+/** Como `safeText`, mas mantém as linhas: é o recado da caixa do kit, que o cliente escreve com Enter. */
+export function safeMultilineText(value: unknown, max: number): string {
+  return typeof value === 'string' ? value.replace(/\r\n?/g, '\n').trim().slice(0, max) : '';
+}
+
 export function safeDate(value: unknown): string | undefined {
   const date = safeText(value, 10);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return undefined;
@@ -120,7 +125,7 @@ export async function sendEmail(job: NotificationJob, signal: AbortSignal): Prom
     accountUrl ? `Acompanhe em: ${accountUrl}` : '', '', 'Promo Brindes · Conectando Marcas e Pessoas',
   ].filter(Boolean).join('\n');
   const itemHtml = job.items.map((item) => `<li>${html(itemDescription(item))}</li>`).join('');
-  const contextHtml = contextLines.length ? `<h2 style="font-size:18px">Contexto registrado</h2><ul>${contextLines.map((line) => `<li>${html(line)}</li>`).join('')}</ul>` : '';
+  const contextHtml = contextLines.length ? `<h2 style="font-size:18px">Contexto registrado</h2><ul>${contextLines.map((line) => `<li>${html(line).replaceAll('\n', '<br>')}</li>`).join('')}</ul>` : '';
   const emailHtml = `<div style="font-family:Arial,sans-serif;color:#151515;line-height:1.55"><p>Olá, ${html(job.contactName)}.</p><h1 style="font-size:24px">Recebemos sua solicitação.</h1><p>Protocolo <strong>#${html(job.protocol)}</strong> · ${html(job.company)}</p><h2 style="font-size:18px">Seleção enviada</h2><ul>${itemHtml}</ul>${contextHtml}<p>As observações livres e os dados de contato ficam apenas na área privada para preservar sua privacidade.</p><p>Nosso time de especialistas vai analisar o briefing e conversar com você antes de qualquer decisão.</p>${accountUrl ? `<p><a href="${html(accountUrl)}">Acompanhar meus orçamentos</a></p>` : ''}<p><strong>Promo Brindes</strong><br>Conectando Marcas e Pessoas</p></div>`;
   const response = await fetch('https://api.resend.com/emails', {
     method: 'POST', signal,
