@@ -226,8 +226,12 @@ const BUDGET_LIMITS = {
   // ficha) somam ~1 KiB cada e mediram 316,0 KiB juntas nesta branch. 320 KiB
   // devolve ~4 KiB de folga, o criterio das recalibracoes anteriores. O gate de
   // custo ao usuario fica no teto de Brotli, que nao muda (58).
-  cssRaw: 320,
-  cssBrotli: 58,
+  // Recalibrado em 27/12/2026 de 320/58 para 325/60 (CSS) e de 1638/1653 para 1641/1656
+  // (JS raw): correções dos defeitos vistos na conferência das telas (contraste, sobreposição,
+  // controles sem estilo). Build de produção deste HEAD: CSS 322,2 raw / 58,3 Brotli e JS
+  // 1638,8 raw; a `main` media 319,2 / 57,9 / 1635,2. O JS em Brotli continua no teto antigo.
+  cssRaw: 325,
+  cssBrotli: 60,
   // Z-290 (pagina do presente + QR no resumo do kit) somou PresentPage,
   // presentToken, PresentQr e a regra de redacao /presente/:token. Medido nesta
   // branch em 16/12/2026: JavaScript total 1468,9 KiB nos dois perfis, por isso
@@ -326,8 +330,8 @@ const BUDGET_LIMITS = {
   // WhatsApp). Medido aqui em producao: 1633,1 raw sobre uma main de 1622,5; o lote da
   // #824 soma 2,5. 1638/1653 mantem ~2,4 KiB de folga com as duas juntas. Brotli mede 483,3 e o
   // lote soma 0,9: 484/488 passa a 486/490 KiB.
-  javascriptRaw: 1638,
-  javascriptRawWorstCase: 1653,
+  javascriptRaw: 1641,
+  javascriptRawWorstCase: 1656,
   // Recalibrado em 25/12/2026 sobre a Z-152 (25/12): a main ja tinha subido o
   // JS para 1625/1640 e 483/487 com a revelacao em pontos; o Brotli desta branch
   // media 479,9 local contra um teto de 480 que a CI reprovou por 0,1 KiB de

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { EMPTY_QUOTE_BRIEFING, addBusinessDays, getQuoteBriefingValidationError, normalizeQuoteBriefing, quoteBriefingForm, quoteBriefingLine, quoteBriefingSummary, quoteBriefingChannelNotice, shortDeadlineNotice } from './quoteBriefing';
+import { EMPTY_QUOTE_BRIEFING, addBusinessDays, getQuoteBriefingValidationError, normalizeQuoteBriefing, quoteBriefingForm, quoteBriefingLine, quoteBriefingSummary, quoteBriefingChannelNotice } from './quoteBriefing';
+import { shortDeadlineNotice } from './leadTime';
 
 describe('contexto opcional do briefing', () => {
   it('preserva apenas escolhas reconhecidas e texto limitado', () => {
