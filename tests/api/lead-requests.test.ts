@@ -392,6 +392,8 @@ describe('APIs de leads isoladas', () => {
       kitName: 'Kit boas-vindas',
       kitQuantity: 50,
       unitsPerKit: 2,
+      // O recado aceita Enter: as linhas vão até a gravação.
+      kitMessage: 'Bem-vindo ao time!\nEquipe Promo',
     };
     const secondItem = {
       ...quotePayload.items[0],

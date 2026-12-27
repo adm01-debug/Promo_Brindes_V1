@@ -8,7 +8,7 @@ import type { SiteRpcArgs, SiteRpcName } from './_lib/siteRpcContract.js';
 import { UUID_PATTERN } from './_lib/identifiers.js';
 import type { NotificationBriefing, NotificationCampaign, NotificationJob } from './_lib/notificationTypes.js';
 import {
-  configuredChannels, emailChannelConfigured, safeDate, safeText, sendEmail, sendWhatsApp,
+  configuredChannels, emailChannelConfigured, safeDate, safeMultilineText, safeText, sendEmail, sendWhatsApp,
   ProviderDeliveryError, whatsappChannelConfigured, whatsappRequestConfig,
 } from './_lib/notificationProviders.js';
 import type { WhatsAppRequestConfig } from './_lib/notificationProviders.js';
@@ -140,7 +140,7 @@ function parseJobs(value: unknown): NotificationJob[] {
       const unitsPerKit = Number.isInteger(item.unitsPerKit) && Number(item.unitsPerKit) > 0 ? Number(item.unitsPerKit) : null;
       const completeKit = kitGroupId && kitName && kitQuantity && unitsPerKit;
       const kitBoxName = safeText(item.kitBoxName, 60) || null;
-      const kitMessage = safeText(item.kitMessage, 140) || null;
+      const kitMessage = safeMultilineText(item.kitMessage, 140) || null;
       return {
         name: safeText(item.name, 240), sku: safeText(item.sku, 120), quantity: Number(item.quantity),
         colorName: safeText(item.colorName, 120) || null,

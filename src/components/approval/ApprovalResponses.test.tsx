@@ -33,6 +33,7 @@ describe('quem já respondeu (Z-217)', () => {
     expect(await screen.findByText(/Aprovou/)).toBeInTheDocument();
     expect(screen.getByText(/Ana/)).toBeInTheDocument();
     expect(screen.getByText(/Pediu ajuste/)).toBeInTheDocument();
+    expect(screen.getByText('Qualquer pessoa com este link vê esta lista.')).toBeInTheDocument();
     expect(screen.queryByText(/inventado|Aprovou com ressalva/)).not.toBeInTheDocument();
     expect(screen.queryByText(/x{61}/)).not.toBeInTheDocument();
   });

@@ -2,7 +2,7 @@ import type { CampaignBrief, QuoteItem } from '../types';
 import type { Json } from '../../shared/site-database.types';
 import { normalizeCampaignBrief } from './campaignBrief';
 import { fetchProductsByIds } from './catalog';
-import { normalizePublicLabel, normalizeQuoteItemsForTransmission, UUID_PATTERN } from './quoteItems';
+import { kitMessageFromReference, kitMessageToReference, normalizePublicLabel, normalizeQuoteItemsForTransmission, UUID_PATTERN } from './quoteItems';
 import { hydrateSharedSelectionDetails, type SharedSelectionItem } from './sharedSelection';
 import { siteSupabase } from './siteSupabase';
 import { runSiteRpc } from './siteRpc';
@@ -40,6 +40,8 @@ export function referencesFromCart(items: QuoteItem[]): SavedSelectionReference[
     ...(!item.variantId && item.colorName ? { c: normalizePublicLabel(item.colorName, 100)! } : {}),
     ...(item.decisionGroup === 'alternative' ? { d: 'alternative' as const } : {}),
     ...(item.kitGroupId ? { k: item.kitGroupId, kn: item.kitName, kq: item.kitQuantity, ku: item.unitsPerKit } : {}),
+    // O recado da caixa acompanha a seleção salva; sem isto ele sumia ao retomar o kit.
+    ...(item.kitGroupId && item.kitMessage ? { km: kitMessageToReference(item.kitMessage) } : {}),
   }));
 }
 
@@ -58,6 +60,7 @@ function parseReferences(value: unknown): SavedSelectionReference[] {
       || !Number.isInteger(item.kq) || Number(item.kq) < 1 || Number(item.kq) > 999_999
       || !Number.isInteger(item.ku) || Number(item.ku) < 1 || Number(item.ku) > 100
       || Number(item.q) !== Number(item.kq) * Number(item.ku))) throw new Error('invalid_saved_selection');
+    const kitMessage = kitMessageToReference(kitMessageFromReference(item.km));
     return {
       id: item.id,
       q: Number(item.q),
@@ -65,6 +68,7 @@ function parseReferences(value: unknown): SavedSelectionReference[] {
       ...(typeof item.c === 'string' ? { c: normalizePublicLabel(item.c, 100)! } : {}),
       ...(item.d === 'alternative' ? { d: 'alternative' as const } : {}),
       ...(hasKit ? { k: String(item.k), kn: String(item.kn), kq: Number(item.kq), ku: Number(item.ku) } : {}),
+      ...(hasKit && kitMessage ? { km: kitMessage } : {}),
     };
   });
 }

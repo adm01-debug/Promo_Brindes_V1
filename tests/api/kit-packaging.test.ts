@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { confirmationContext, itemDescription } from '../../api/_lib/notificationProviders';
+import { normalizeSharedSelectionReferences } from '../../api/_lib/sharedSelections';
 import type { NotificationJob } from '../../api/_lib/notificationTypes';
 
 // Z-174: caixa, recado e embalagem personalizada são parte do pedido — a
@@ -46,5 +47,17 @@ describe('caixa e recado do kit na confirmação (Z-174)', () => {
     } as unknown as NotificationJob;
     expect(itemDescription(semKit.items[0]!)).toBe('100 un. · Mochila · cód. MO-1');
     expect(confirmationContext(semKit).some((line) => line.startsWith('Mensagem na caixa'))).toBe(false);
+  });
+});
+
+describe('recado com quebra de linha no servidor (Z-174)', () => {
+  const kit = { k: '33333333-3333-4333-8333-333333333333', kn: 'Boas-vindas', kq: 50, ku: 1 };
+
+  it('o link aceita o recado no formato em que o navegador o envia (⏎ no lugar da linha)', () => {
+    const [reference] = normalizeSharedSelectionReferences([
+      { id: '11111111-1111-4111-8111-111111111111', q: 50, ...kit, km: 'Bem-vindo!⏎Equipe Promo' },
+      { id: '22222222-2222-4222-8222-222222222222', q: 50, ...kit, km: 'Bem-vindo!⏎Equipe Promo' },
+    ]);
+    expect(reference?.km).toBe('Bem-vindo!⏎Equipe Promo');
   });
 });
