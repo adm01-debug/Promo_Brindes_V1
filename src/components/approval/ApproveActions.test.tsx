@@ -47,6 +47,16 @@ describe('ApproveActions (Z-213)', () => {
     expect(celebrate).toHaveBeenCalledTimes(1);
   });
 
+  it('avisa antes e depois que a resposta fica visível para quem tem o link', async () => {
+    vi.stubGlobal('fetch', vi.fn<typeof fetch>(async () => new Response('{"savedAt":"2026-12-27T00:00:00.000Z"}')));
+    renderActions({ campaignName: 'Kit Boas-vindas 2027', items, token: '11111111-1111-4111-8111-111111111111' });
+    expect(screen.getByText('Sua resposta, sem o seu nome, fica visível para quem tiver este link.')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('link', { name: /Aprovo/ }));
+    expect(await screen.findByText(/a resposta aparece neste link para quem o abrir/)).toBeInTheDocument();
+    vi.unstubAllGlobals();
+    celebrate.mockClear();
+  });
+
   it('pede o ajuste antes de abrir o WhatsApp', () => {
     renderActions();
     fireEvent.click(screen.getByRole('button', { name: /Pedir ajuste/ }));

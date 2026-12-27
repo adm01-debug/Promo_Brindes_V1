@@ -1,5 +1,5 @@
 import type { CampaignBrief, CatalogProduct, QuoteItem } from '../types';
-import { MAX_QUOTE_ITEMS, normalizeQuoteItems } from './quoteItems';
+import { MAX_QUOTE_ITEMS, normalizeKitMessage, normalizeQuoteItems } from './quoteItems';
 
 export interface KitSlotDefinition { id: string; label: string; optional?: boolean; }
 export interface KitTemplate {
@@ -175,7 +175,7 @@ export function buildKitQuoteItems(options: {
 }): QuoteItem[] {
   const name = options.name.trim().slice(0, 100);
   const boxName = options.boxName?.trim().slice(0, 60) || undefined;
-  const message = options.message?.trim().slice(0, 140) || undefined;
+  const message = normalizeKitMessage(options.message);
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(options.id)
     || !name || !Number.isInteger(options.quantity) || options.quantity < minimumKitQuantity(options.components)
     || options.quantity > 999_999 || options.components.length < 2 || options.components.length > 8) return [];
