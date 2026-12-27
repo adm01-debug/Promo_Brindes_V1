@@ -17,6 +17,7 @@ import { minimumQuantityNotice } from '../lib/quantityAdjustment';
 import { useQuoteCart } from '../context/quoteCart';
 import { useCustomerAuth } from '../context/customerAuth';
 import { buildQuotePayload, submitQuoteRequest } from '../lib/quoteRequest';
+import { afterPointerRelease } from '../lib/afterPointerRelease';
 import { draftAgeBand, trackFunnelEvent, type QuoteFormField } from '../lib/analytics';
 import { ClientRequestError, clearSubmissionAttempt, getOrCreateSubmissionAttempt } from '../lib/http';
 import { contactFieldErrors } from '../lib/serverFieldErrors';
@@ -485,19 +486,25 @@ export default function QuotePage() {
     requestAttemptRef.current = null;
     clearSubmissionAttempt(STORAGE_KEYS.quoteAttempt.name);
     if (errors[key]) setErrors((current) => ({ ...current, [key]: undefined }));
-    // Z-105: o conflito de datas pode ter sido resolvido pelo recebimento.
-    if (key === 'deadline' && briefingErrors.eventDate) setBriefingErrors((current) => ({ ...current, eventDate: undefined }));
+    // Z-105: o recebimento só resolve (ou mantém) o conflito de datas; reavalia o
+    // erro do evento com o novo valor em vez de apagá-lo.
+    if (key === 'deadline' && briefingErrors.eventDate) {
+      const error = getQuoteBriefingValidationError({ ...briefing, budgetScope: '', budgetRange: '' }, value as string, minimumDeadline);
+      setBriefingErrors((current) => ({ ...current, eventDate: error?.message }));
+    }
   }
 
   // N-147: valida uma única chave ao sair do campo, reaproveitando `validate`.
   function validateField<Key extends keyof QuoteContact>(key: Key, nextContact: QuoteContact) {
     if (submittingRef.current) return;
-    setTouchedFields((current) => (current[key] ? current : { ...current, [key]: true }));
     const message = validate(nextContact)[key];
     // N-160: o funil não via em qual campo o visitante para. Só o nome do
     // campo sai; nunca o valor digitado nem a mensagem.
     if (message) trackFunnelEvent('quote_validation_failed', { field: key });
-    setErrors((current) => (current[key] === message ? current : { ...current, [key]: message }));
+    afterPointerRelease(() => {
+      setTouchedFields((current) => (current[key] ? current : { ...current, [key]: true }));
+      setErrors((current) => (current[key] === message ? current : { ...current, [key]: message }));
+    });
   }
 
   // Z-105: data do evento e par de verba também avisam ao sair do campo, com a
@@ -511,10 +518,10 @@ export default function QuotePage() {
     const error = getQuoteBriefingValidationError(subject, contact.deadline, minimumDeadline);
     const failed = fields.find((field) => field === error?.field);
     if (failed) trackFunnelEvent('quote_validation_failed', { field: failed });
-    setBriefingErrors((current) => ({
+    afterPointerRelease(() => setBriefingErrors((current) => ({
       ...current,
       ...Object.fromEntries(fields.map((field) => [field, field === failed ? error?.message : undefined])),
-    }));
+    })));
   }
 
   // Passar de um campo de verba para o outro ainda é preencher o par.

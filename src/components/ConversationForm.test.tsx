@@ -247,4 +247,20 @@ describe('formulário de conversa', () => {
     fireEvent.blur(phone);
     expect(phone).toHaveAttribute('aria-invalid', 'false');
   });
+
+  it('reavalia o erro de telefone já exibido quando o canal muda (Z-105)', () => {
+    render(<MemoryRouter><ConversationForm /></MemoryRouter>);
+    const phone = screen.getByLabelText(/Telefone \/ WhatsApp/);
+    const channel = screen.getByLabelText(/Como prefere conversar/);
+
+    fireEvent.change(channel, { target: { value: 'telefone' } });
+    fireEvent.blur(phone);
+    expect(phone).toHaveAccessibleDescription(/conversarmos por telefone/);
+
+    fireEvent.change(channel, { target: { value: 'whatsapp' } });
+    expect(phone).toHaveAccessibleDescription(/conversarmos pelo WhatsApp/);
+
+    fireEvent.change(channel, { target: { value: 'email' } });
+    expect(phone).toHaveAttribute('aria-invalid', 'false');
+  });
 });

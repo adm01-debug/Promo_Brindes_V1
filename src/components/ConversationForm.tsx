@@ -4,6 +4,7 @@ import { buildDefaultWhatsAppHref } from '../lib/whatsappContact';
 import { STORAGE_KEYS } from '../lib/storageKeys';
 import { type FormEvent, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { afterPointerRelease } from '../lib/afterPointerRelease';
 import { trackFunnelEvent } from '../lib/analytics';
 import { CONTACT_DRAFT_RETENTION_LABEL, clearContactDraft, EMPTY_CONTACT_LEAD, loadContactDraft, saveContactDraft } from '../lib/contactDraft';
 import { buildContactPayload, submitContactRequest } from '../lib/contactRequest';
@@ -96,6 +97,11 @@ export function ConversationForm() {
     requestAttemptRef.current = null;
     clearSubmissionAttempt(STORAGE_KEYS.contactAttempt.name);
     if (errors[key]) setErrors((current) => ({ ...current, [key]: undefined }));
+    // Z-105: o canal decide se o telefone é obrigatório e o texto do aviso.
+    if (key === 'responseChannel' && errors.phone) {
+      const { phone } = validate({ ...lead, responseChannel: value as ContactLead['responseChannel'] });
+      setErrors((current) => ({ ...current, phone }));
+    }
   }
 
   // Z-105: ao sair do campo vale a mesma regra do envio. Só acrescenta o erro:
@@ -103,7 +109,7 @@ export function ConversationForm() {
   function validateField(key: 'name' | 'email' | 'phone') {
     if (submittingRef.current) return;
     const message = validate(lead)[key];
-    if (message) setErrors((current) => ({ ...current, [key]: message }));
+    if (message) afterPointerRelease(() => setErrors((current) => ({ ...current, [key]: message })));
   }
 
   async function submit(event: FormEvent) {

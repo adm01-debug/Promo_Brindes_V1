@@ -399,6 +399,32 @@ describe('validacao antecipada por campo (CA 075)', () => {
     expect(screen.queryByText(/para enviar:/)).toBeNull();
   });
 
+  it('mudar o recebimento não apaga o erro de evento no passado (Z-105)', () => {
+    renderPage();
+    const eventDate = screen.getByLabelText('Quando é o evento? opcional');
+    fireEvent.change(eventDate, { target: { value: '2020-01-01' } });
+    fireEvent.blur(eventDate);
+
+    fireEvent.change(screen.getByLabelText('Quando você precisa receber? opcional'), { target: { value: '2099-01-01' } });
+
+    expect(eventDate).toHaveAccessibleDescription('Escolha uma data de evento a partir de hoje.');
+  });
+
+  it('mudar o recebimento mantém o conflito que continua e limpa o resolvido (Z-105)', () => {
+    renderPage();
+    const eventDate = screen.getByLabelText('Quando é o evento? opcional');
+    const deadline = screen.getByLabelText('Quando você precisa receber? opcional');
+    fireEvent.change(deadline, { target: { value: '2099-03-10' } });
+    fireEvent.change(eventDate, { target: { value: '2099-03-01' } });
+    fireEvent.blur(eventDate);
+
+    fireEvent.change(deadline, { target: { value: '2099-03-05' } });
+    expect(eventDate).toHaveAccessibleDescription('A data de recebimento não pode ficar depois da data do evento.');
+
+    fireEvent.change(deadline, { target: { value: '2099-02-20' } });
+    expect(eventDate).toHaveAttribute('aria-invalid', 'false');
+  });
+
   it('só cobra o par de verba quando o foco sai dos dois campos (Z-105)', () => {
     renderPage();
     const scope = screen.getByLabelText('Investimento considerado opcional');
