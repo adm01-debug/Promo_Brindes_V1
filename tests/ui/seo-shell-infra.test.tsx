@@ -86,7 +86,7 @@ describe('E-139: dado da organização no documento servido', () => {
     const hours = organization.openingHoursSpecification as Record<string, unknown>;
     expect(hours['@type']).toBe('OpeningHoursSpecification');
     expect(hours.dayOfWeek).toEqual(['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday']);
-    expect([hours.opens, hours.closes]).toEqual(['09:00', '18:00']);
+    expect([hours.opens, hours.closes]).toEqual(['08:00', '18:00']);
     expect(organization.telephone).toBe('+55 11 4637-5517');
   });
 

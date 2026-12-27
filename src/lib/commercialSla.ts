@@ -1,11 +1,11 @@
-import { businessHoursElapsed } from '../../shared/businessHours';
+import { businessHoursElapsed, FIRST_REPLY_SLA_BUSINESS_HOURS } from '../../shared/businessHours';
 import type { SiteQuoteStatus } from './commercialBackofficeContract';
 
 /**
  * Primeira resposta a um pedido novo (D4 respondida em 02/12/2026, ZD-11):
  * 4 horas úteis. O alerta no back-office aparece em 3 horas úteis.
  */
-export const FIRST_REPLY_SLA_BUSINESS_HOURS = 4;
+export { FIRST_REPLY_SLA_BUSINESS_HOURS };
 export const FIRST_REPLY_WARNING_BUSINESS_HOURS = 3;
 
 export type QueueWaitTone = 'ok' | 'warning' | 'late';

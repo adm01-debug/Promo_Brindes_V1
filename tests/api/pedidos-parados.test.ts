@@ -7,12 +7,13 @@ const pedidos = [
   { id: '22222222-2222-4222-8222-222222222222', protocol: 'PB-2', milestone: 1, idleHours: 26 },
 ];
 
-function rede(lista: unknown, email = 200) {
+function rede(lista: unknown, email = 200, esperando: unknown = []) {
   const chamadas: Array<{ url: string; init: RequestInit | undefined }> = [];
   vi.stubGlobal('fetch', vi.fn<typeof fetch>(async (input, init) => {
     const url = String(input);
     chamadas.push({ url, init });
     if (url.endsWith('/rpc/site_quotes_without_progress')) return new Response(JSON.stringify(lista));
+    if (url.endsWith('/rpc/site_quotes_awaiting_first_reply')) return new Response(JSON.stringify(esperando));
     if (url.endsWith('/rpc/mark_site_quotes_reminded')) return new Response('2');
     if (url === 'https://api.resend.com/emails') return new Response('{"id":"1"}', { status: email });
     throw new Error(`fetch inesperado: ${url}`);
@@ -50,10 +51,38 @@ describe('lembrete de pedido sem andamento (E262)', () => {
     expect(chamadas.filter(({ url }) => url.includes('resend.com'))).toHaveLength(1);
   });
 
+  describe('primeira resposta em 4 horas úteis', () => {
+    const espera = (since: string, id = '33333333-3333-4333-8333-333333333333') => ({ id, protocol: 'PB-3', since });
+
+    it.each([
+      // [caso, chegada, agora, lembra?]; horários em UTC (São Paulo = UTC-3)
+      ['chegou às 8h, são 11h59', '2026-12-28T11:00:00Z', '2026-12-28T14:59:00Z', false],
+      ['chegou às 8h, são 12h', '2026-12-28T11:00:00Z', '2026-12-28T15:00:00Z', true],
+      ['chegou sexta às 17h, segunda às 10h59', '2027-01-08T20:00:00Z', '2027-01-11T13:59:00Z', false],
+      ['chegou sexta às 17h, segunda às 11h', '2027-01-08T20:00:00Z', '2027-01-11T14:00:00Z', true],
+      ['chegou 31/12 às 17h; 1º/1 é feriado e sexta', '2026-12-31T20:00:00Z', '2027-01-04T13:59:00Z', false],
+      ['data ilegível', 'x', '2026-12-28T15:00:00Z', false],
+    ])('%s', async (_caso, chegada, agora, lembra) => {
+      const { corpo } = rede([], 200, [espera(chegada)]);
+      await lembrarPedidosParados(new Date(agora));
+      expect(corpo('resend.com') !== undefined).toBe(lembra);
+      if (lembra) {
+        expect((corpo('resend.com') as { text: string }).text).toContain('- PB-3: 4 horas úteis sem primeira resposta. O prazo é de 4 horas úteis.');
+        expect(corpo('mark_site_quotes_reminded')).toEqual({ p_ids: ['33333333-3333-4333-8333-333333333333'] });
+      }
+    });
+
+    it('pedido que já está em outro marco aparece uma vez só', async () => {
+      const { corpo } = rede(pedidos, 200, [espera('2026-12-01T11:00:00Z', pedidos[1]!.id)]);
+      await lembrarPedidosParados(SEGUNDA_10H);
+      expect((corpo('resend.com') as { subject: string }).subject).toBe('2 pedidos do site sem andamento');
+    });
+  });
+
   it('sem pedido parado não manda nada', async () => {
     const { chamadas } = rede([]);
     await lembrarPedidosParados(SEGUNDA_10H);
-    expect(chamadas).toHaveLength(1);
+    expect(chamadas.map(({ url }) => url.split('/').pop())).toEqual(['site_quotes_without_progress', 'site_quotes_awaiting_first_reply']);
   });
 
   it('se o e-mail falha não registra, e a próxima rodada tenta de novo', async () => {
@@ -69,7 +98,7 @@ describe('lembrete de pedido sem andamento (E262)', () => {
   });
 
   it.each([
-    ['domingo', '2026-12-27T13:00:00Z'], ['antes das 9h', '2026-12-28T11:59:00Z'], ['depois das 18h', '2026-12-28T21:00:00Z'],
+    ['domingo', '2026-12-27T13:00:00Z'], ['antes das 8h', '2026-12-28T10:59:00Z'], ['depois das 18h', '2026-12-28T21:00:00Z'],
     ['1º de janeiro, uma sexta', '2027-01-01T13:00:00Z'], ['Sexta-feira Santa', '2027-03-26T13:00:00Z'],
   ])('%s fica quieto', async (_caso, hora) => {
     const { chamadas } = rede(pedidos);
