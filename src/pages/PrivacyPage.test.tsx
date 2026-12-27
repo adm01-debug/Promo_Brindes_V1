@@ -14,6 +14,18 @@ function renderPage() {
 }
 
 describe('PrivacyPage', () => {
+  it('ao encerrar a conta diz o que foi apagado e o que não alcança', () => {
+    render(
+      <MemoryRouter initialEntries={[{ pathname: '/privacidade', state: { lgpdAccountClosed: true } }]}>
+        <PrivacyPage />
+      </MemoryRouter>,
+    );
+    const aviso = screen.getByRole('status').textContent ?? '';
+    expect(aviso).toContain('apagados deste site');
+    expect(aviso).toContain('equipe comercial já recebeu não são apagadas');
+    expect(aviso).toMatch(/escreva para \S+@\S+/);
+  });
+
   it('declara que a entrega pode estar indisponível em vez de prometer envio', () => {
     renderPage();
     const section = screen.getByRole('heading', { name: /confirmações por e-mail e whatsapp/i }).closest('section');
