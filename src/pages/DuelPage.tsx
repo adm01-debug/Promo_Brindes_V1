@@ -106,7 +106,7 @@ export default function DuelPage() {
               <img src={item.imageUrl} alt="" width="200" height="200" referrerPolicy="no-referrer" onError={replaceBrokenProductImage} />
               {ganhou && <p className="duel__crown"><Sparkles size={14} aria-hidden="true" /> Leva para a sua campanha</p>}
               <h2><Link to={`/produto/${item.slug}`}>{item.name}</Link></h2>
-              <p className="duel__meta">Cód. {item.sku} · mín. {item.minQuantity.toLocaleString('pt-BR')} un.</p>
+              <p className="duel__meta">Cód. {item.sku} · {item.minQuantity > 1 ? `mín. ${item.minQuantity.toLocaleString('pt-BR')} un.` : 'quantidade a confirmar'}</p>
               <button type="button" className="duel__pick" onClick={() => decidir(lados)} aria-pressed={decidido === lados}>
                 Levar este
               </button>

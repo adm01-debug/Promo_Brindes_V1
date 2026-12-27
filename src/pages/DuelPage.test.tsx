@@ -44,4 +44,11 @@ describe('tabela do duelo', () => {
     expect(row('Cores publicadas')).toEqual(['2', 'A confirmar']);
     expect(row('Materiais publicados')).toEqual(['1', '1']);
   });
+
+  it('sem mínimo publicado, o cartão diz o mesmo que a tabela', () => {
+    pair.splice(0, 1, product({ minQuantity: 1 }));
+    render(<MemoryRouter><DuelPage /></MemoryRouter>);
+    expect(screen.getByText(/quantidade a confirmar/i)).toBeInTheDocument();
+    expect(screen.queryByText(/mín\. 1 un\./)).toBeNull();
+  });
 });

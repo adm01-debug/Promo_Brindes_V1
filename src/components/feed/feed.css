@@ -383,7 +383,8 @@
 
 /* A coluna de ações flutua no canto do item: o título não passa por baixo dela. */
 .feed__item .feed-card__eyebrow,
-.feed__item .feed-card__title { padding-right: 58px; }
+.feed__item .feed-card__title,
+.feed__item .feed-card__options { padding-right: 58px; }
 
 /* G14: o guardado por toque duplo pisca o ícone do site por ≤ 300 ms. */
 .feed-slot__saved {
@@ -479,6 +480,10 @@
 @media (orientation: landscape) and (max-height: 620px) {
   /* B03: em tela baixa a barra vira linha no canto inferior direito. */
   .feed-actions { top: auto; bottom: 8px; right: 4px; flex-direction: row; }
+  /* Deitado, as ações vão para baixo: o texto volta a usar a largura toda. */
+  .feed__item .feed-card__eyebrow,
+  .feed__item .feed-card__title,
+  .feed__item .feed-card__options { padding-right: 0; }
 }
 
 @media (prefers-color-scheme: dark) {

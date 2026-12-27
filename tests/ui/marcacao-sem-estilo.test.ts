@@ -49,7 +49,6 @@ const GANCHOS = [
 const COBERTAS = [
   'approval',
   'breadcrumbs__divider',
-  'button--paper',
   'company-calendar',
   'conversation-field--wide',
   'conversation-form__recovery',
@@ -129,6 +128,6 @@ describe('toda classe da marcação tem regra de estilo', () => {
   it('o inventário não repete nem mistura as três situações', () => {
     const todas = [...GANCHOS, ...COBERTAS, ...PENDENTES_DE_APROVACAO];
     expect(todas.length).toBe(new Set(todas).size);
-    expect(todas).toHaveLength(34);
+    expect(todas).toHaveLength(33);
   });
 });

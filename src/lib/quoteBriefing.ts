@@ -1,3 +1,4 @@
+import { isNationalHoliday } from '../../shared/holidays';
 import type { QuoteBriefingDetails, QuoteBriefingForm } from '../types';
 
 const budgetRanges = new Set<NonNullable<QuoteBriefingDetails['budgetRange']>>([
@@ -121,6 +122,16 @@ export function addBusinessDays(dateKey: string, days: number): string {
   return isoDay(cursor);
 }
 
+/** Dias úteis de produção: além do fim de semana, feriado nacional não conta. */
+export function addProductionDays(dateKey: string, days: number): string {
+  let cursor = dateKey;
+  for (let remaining = Math.max(0, Math.trunc(days)); remaining > 0;) {
+    cursor = addBusinessDays(cursor, 1);
+    if (!isNationalHoliday(cursor)) remaining -= 1;
+  }
+  return cursor;
+}
+
 export interface ShortDeadlineNotice {
   message: string;
   minimumDate: string;
@@ -142,7 +153,7 @@ export function shortDeadlineNotice(
   if (!dateKey || !/^\d{4}-\d{2}-\d{2}$/.test(dateKey)) return null;
   if (!productionBusinessDays || !Number.isFinite(productionBusinessDays) || productionBusinessDays < 1) return null;
   const minimumBusinessDays = Math.max(1, Math.trunc(productionBusinessDays));
-  const minimumDate = addBusinessDays(today, minimumBusinessDays);
+  const minimumDate = addProductionDays(today, minimumBusinessDays);
   if (dateKey >= minimumDate) return null;
   const businessDays = minimumBusinessDays === 1 ? '1 dia útil' : `${minimumBusinessDays} dias úteis`;
   return {

@@ -559,7 +559,7 @@ export default function KitBuilderPage() {
               setKitBoxId(event.target.value);
               trackFunnelEvent('kit_box_pick', { quantity: components.length });
             }}>
-              <option value="auto">{box.smallest ? `Deixar o time escolher (sugerimos a ${box.smallest.name.toLowerCase()})` : 'Deixar o time escolher'}</option>
+              <option value="auto">{box.smallest ? `Deixar o time escolher (sugerimos ${box.smallest.id === 'envelope' ? 'o' : 'a'} ${box.smallest.name.toLowerCase()})` : 'Deixar o time escolher'}</option>
               {kitBoxes.map((item) => <option key={item.id} value={item.id}>{`${item.name} — ${item.usableVolumeLiters.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} L úteis`}</option>)}
             </select></label>
             <label className="kit-builder__message"><span>Mensagem na caixa <small>{kitMessage.length}/140</small></span>

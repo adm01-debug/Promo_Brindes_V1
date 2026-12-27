@@ -1,15 +1,6 @@
-import { isNationalHoliday } from '../../shared/holidays';
-import { addBusinessDays, businessDay, localizedDate } from './quoteBriefing';
+import { addProductionDays, businessDay, localizedDate } from './quoteBriefing';
 
-/** Dias úteis de produção: além do fim de semana, feriado nacional não conta. */
-export function addProductionDays(dateKey: string, days: number): string {
-  let cursor = dateKey;
-  for (let remaining = Math.max(0, Math.trunc(days)); remaining > 0;) {
-    cursor = addBusinessDays(cursor, 1);
-    if (!isNationalHoliday(cursor)) remaining -= 1;
-  }
-  return cursor;
-}
+export { addProductionDays };
 
 export interface LeadTimePromise {
   /** Pedindo hoje, o time confirma a produção até aqui. */

@@ -5,7 +5,7 @@ import { scrollToTop } from '../lib/scrollBehavior';
 /** Rolagem a partir da qual o atalho compensa a viagem de volta. */
 const REVEAL_AT = 900;
 
-/** Campos em que se digita ou escolhe: enquanto um deles tem o foco, o botão sai da frente. */
+/** Campos em que se digita ou escolhe: com um deles focado e à vista, o botão sai da frente. */
 const TYPING_FIELDS = 'textarea, select, input:not([type="checkbox"], [type="radio"], [type="button"], [type="submit"])';
 
 /**
@@ -20,7 +20,14 @@ export function BackToTop() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const update = () => setVisible(window.scrollY > REVEAL_AT && !document.activeElement?.matches(TYPING_FIELDS));
+    // Campo que já saiu da tela não é coberto por nada: aí o atalho continua disponível.
+    const typing = () => {
+      const field = document.activeElement;
+      if (!field?.matches(TYPING_FIELDS)) return false;
+      const { top, bottom } = field.getBoundingClientRect();
+      return bottom >= 0 && top <= window.innerHeight;
+    };
+    const update = () => setVisible(window.scrollY > REVEAL_AT && !typing());
     update();
     window.addEventListener('scroll', update, { passive: true });
     document.addEventListener('focusin', update);

@@ -30,4 +30,13 @@ describe('BackToTop', () => {
     act(() => screen.getByRole('checkbox', { name: 'Aceito' }).focus());
     expect(atalho()).not.toBeNull();
   });
+
+  it('volta a aparecer quando o campo focado já saiu da tela', () => {
+    render(<><input aria-label="Ordem" /><BackToTop /></>);
+    const campo = screen.getByRole('textbox', { name: 'Ordem' });
+    campo.getBoundingClientRect = () => ({ top: -1900, bottom: -1850 } as DOMRect);
+    act(() => campo.focus());
+    act(() => rolar(2000));
+    expect(atalho()).not.toBeNull();
+  });
 });
