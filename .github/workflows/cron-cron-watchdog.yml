@@ -7,7 +7,12 @@ name: Cron watchdog
 
 on:
   schedule:
-    - cron: '*/30 * * * *'
+    # a cada 30 min, fora do minuto 0 (ver GUARD abaixo)
+# GUARD: nunca use '*/N' aqui. O passo precisa dividir 60 a partir de um minuto
+# que nao seja multiplo dele — '*/30' roda nos minutos 0 e 30 e '*/15' no 0, 15,
+# 30 e 45, e o minuto 0 e justamente onde o GitHub atrasa ou DESCARTA a execucao.
+# O minuto 0 nao esta coberto por outro cron, entao esse disparo se perde.
+    - cron: '3,33 * * * *'
   workflow_dispatch:
 
 concurrency:
