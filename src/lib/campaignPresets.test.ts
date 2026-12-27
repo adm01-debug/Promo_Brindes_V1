@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import { campaignBriefLabels } from './campaignBrief';
 import {
   buildCampaignCatalogUrl,
+  CAMPAIGN_QUANTITIES,
   campaignLabels,
   campaignSelectionCount,
   campaignSignalExplanations,
@@ -156,5 +158,13 @@ describe('ache pelo briefing', () => {
     expect(parseCampaignSelectionFromPath('/catalogo')).toBeUndefined();
     expect(parseCampaignSelectionFromPath('/catalogo?publico=inventado')).toBeUndefined();
     expect(parseCampaignSelectionFromPath(null)).toBeUndefined();
+  });
+});
+
+describe('faixas de quantidade (Z-087)', () => {
+  it('não se sobrepõem: 50 e 200 pertencem a uma faixa só', () => {
+    expect(CAMPAIGN_QUANTITIES.map((option) => option.label)).toEqual(['Até 50', '51–200', '201–1.000', 'Mais de 1.000']);
+    expect(campaignLabels({ quantity: '50-200' })).toEqual([{ key: 'quantity', label: 'Quantidade: 51–200 peças' }]);
+    expect(campaignBriefLabels({ source: 'finder', quantity: '200-1000' })).toContain('201–1.000 peças');
   });
 });

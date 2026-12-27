@@ -114,6 +114,12 @@
   font-size: 0.875rem;
 }
 
+.present-report a {
+  color: var(--color-green, #2f6b4f);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
 .present-status {
   margin: 0;
   color: var(--color-muted, #5d665f);

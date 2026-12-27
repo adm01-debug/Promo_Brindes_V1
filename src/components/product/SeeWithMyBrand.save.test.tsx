@@ -160,6 +160,13 @@ describe('SeeWithMyBrand — salvar na conta (Z-247)', () => {
     expect(trackFunnelEvent).not.toHaveBeenCalledWith('mockup_save', expect.anything());
   });
 
+  it('a instrução de ajuste serve a quem não tem teclado', async () => {
+    renderBrand();
+    fireEvent.click(screen.getByRole('button', { name: /Ver com minha marca/ }));
+    // No celular as setas da tela são o caminho; o teclado é só uma alternativa.
+    expect(await screen.findByText(/^Cada seta acima move o logo 1%/)).toHaveTextContent('Use as setas do teclado se preferir');
+  });
+
   it('sem conta mostra o caminho de login em vez do botão', async () => {
     renderBrand(null);
     // Sem conta a prévia ainda é possível com o logo deste aparelho; o botão de

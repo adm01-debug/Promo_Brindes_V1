@@ -197,6 +197,30 @@ describe('quiz de campanha (Z-089/Z-090)', () => {
     await waitFor(() => expect(screen.getByText(/Cartão salvo/)).toBeInTheDocument());
   });
 
+  it('o cartão baixado leva a etiqueta de quantidade que aparece no resultado', async () => {
+    const fillText = vi.fn();
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({
+      fillRect: vi.fn(),
+      fillText,
+      measureText: (text: string) => ({ width: text.length * 20 }),
+    } as unknown as CanvasRenderingContext2D);
+    vi.spyOn(HTMLCanvasElement.prototype, 'toBlob').mockImplementation((callback) => callback(new Blob(['png'])));
+    Object.assign(URL, { createObjectURL: vi.fn(() => 'blob:cartao'), revokeObjectURL: vi.fn() });
+    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => undefined);
+
+    renderPage();
+    for (const step of [1, 2, 3, 4, 5]) await responderate(step);
+    await userEvent.click(screen.getByRole('button', { name: /Pular esta pergunta/ }));
+    await userEvent.click(screen.getByRole('button', { name: /Sem data/ }));
+    await userEvent.click(screen.getByRole('button', { name: /Ver o resultado/ }));
+    const chips = screen.getByRole('list', { name: 'Resumo das respostas' });
+    expect(within(chips).getByText('Até 50 peças')).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('button', { name: /Baixar cartão/ }));
+    await waitFor(() => expect(screen.getByText(/Cartão salvo/)).toBeInTheDocument());
+    expect(fillText.mock.calls.map(([text]) => text)).toContain('Até 50 peças');
+  });
+
   it('sem canvas abre a capa publicada em tamanho de story (Z-092)', async () => {
     vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
     const open = vi.spyOn(window, 'open').mockImplementation(() => null);

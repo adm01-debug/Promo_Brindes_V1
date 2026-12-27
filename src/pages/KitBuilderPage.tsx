@@ -40,6 +40,11 @@ function escolhidosParaTroca(next: { slots: { id: string }[] }, escolhidos: stri
   return escolhidos.filter((slotId) => !kept.includes(slotId));
 }
 
+// As categorias sugeridas são termos sem acento (também vão ao servidor); na tela saem em português.
+const CATEGORY_LABELS: Record<string, string> = { acessorios: 'acessórios', eletronicos: 'eletrônicos' };
+
+const contar = (total: number, um: string, varios: string) => `${total.toLocaleString('pt-BR')} ${total === 1 ? um : varios}`;
+
 export default function KitBuilderPage() {
   const cart = useQuoteCart();
   const navigate = useNavigate();
@@ -257,6 +262,12 @@ export default function KitBuilderPage() {
   // Z-171: o modelo sugere CATEGORIA no espaco ativo, nunca um SKU.
   const suggestedCategories = template.suggests?.[activeSlotId] ?? [];
   const selectedBox = kitBoxes.find((item) => item.id === kitBoxId) ?? null;
+  // O aviso fala da caixa escolhida; sem escolha, da menor que serve.
+  const chosenBox = selectedBox ? kitBoxEstimate(components, [selectedBox]) : box;
+  const wideBox = kitBoxes.find((item) => item.id === 'ampla')!;
+  // Só recomenda a ampla quando ela é maior que a caixa apertada e sobra folga de verdade.
+  const wideBoxHelps = Boolean(chosenBox.smallest) && wideBox.usableVolumeLiters > chosenBox.smallest!.usableVolumeLiters
+    && chosenBox.usedLiters <= wideBox.usableVolumeLiters * 0.85;
 
   useEffect(() => {
     setKitQuantity((current) => Math.max(minimum, Math.min(maximum, Math.round(current) || minimum)));
@@ -548,7 +559,7 @@ export default function KitBuilderPage() {
               setKitBoxId(event.target.value);
               trackFunnelEvent('kit_box_pick', { quantity: components.length });
             }}>
-              <option value="auto">{box.smallest ? `Deixar o time escolher (sugerimos a ${box.smallest.name.toLowerCase()})` : 'Deixar o time escolher'}</option>
+              <option value="auto">{box.smallest ? `Deixar o time escolher (sugerimos ${box.smallest.id === 'envelope' ? 'o' : 'a'} ${box.smallest.name.toLowerCase()})` : 'Deixar o time escolher'}</option>
               {kitBoxes.map((item) => <option key={item.id} value={item.id}>{`${item.name} — ${item.usableVolumeLiters.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} L úteis`}</option>)}
             </select></label>
             <label className="kit-builder__message"><span>Mensagem na caixa <small>{kitMessage.length}/140</small></span>
@@ -561,7 +572,7 @@ export default function KitBuilderPage() {
         <section className="kit-builder__catalog" aria-labelledby="kit-catalog-title">
           <div className="section-heading"><span className="section-kicker">{filledSlots.length === template.slots.length ? <Check aria-hidden="true" size={13} /> : null} 02 · Produtos reais <small className="kit-step-state">{filledSlots.length} de {template.slots.length} espaços preenchidos</small></span><h2 id="kit-catalog-title">Escolha para “{template.slots.find((slot) => slot.id === activeSlotId)?.label}”.</h2></div>
           {suggestedCategories.length > 0 && (
-            <p className="kit-builder__suggestion">Para este espaço, este modelo costuma pedir {suggestedCategories.join(', ')}. A busca mostra o catálogo inteiro — o espaço aceita qualquer referência.</p>
+            <p className="kit-builder__suggestion">Para este espaço, este modelo costuma pedir {suggestedCategories.map((category) => CATEGORY_LABELS[category] ?? category).join(', ')}. A busca mostra o catálogo inteiro — o espaço aceita qualquer referência.</p>
           )}
           <form className="kit-builder-search" role="search" onSubmit={submitSearch}><Search aria-hidden="true" /><input aria-label="Buscar produtos para o kit" value={searchInput} onChange={(event) => setSearchInput(event.target.value)} placeholder="Busque caderno, garrafa, tech…" maxLength={80} /><button type="submit">Buscar</button></form>
           {catalog.loading && <div className="kit-builder-state" role="status">Buscando referências…</div>}
@@ -599,7 +610,7 @@ export default function KitBuilderPage() {
               <button type="button" className="text-button" onClick={() => { markKitDraftNoticeSeen(); setDraftRestoredAt(undefined); }}>Descartar aviso</button>
             </p>
           )}
-          <div><Sparkles aria-hidden="true" /><span><strong>{complete ? 'Composição pronta para revisar' : `${missingSlots.length} espaços obrigatórios para completar`}</strong><small>{components.length} componentes · mínimo calculado: {minimum.toLocaleString('pt-BR')} kits</small></span></div>
+          <div><Sparkles aria-hidden="true" /><span><strong>{complete ? 'Composição pronta para revisar' : `${contar(missingSlots.length, 'espaço obrigatório', 'espaços obrigatórios')} para completar`}</strong><small>{contar(components.length, 'componente', 'componentes')} · mínimo calculado: {contar(minimum, 'kit', 'kits')}</small></span></div>
           <dl><div><dt>Kits</dt><dd>{kitQuantity.toLocaleString('pt-BR')}</dd></div><div><dt>Unidades totais</dt><dd>{kitTotalUnits(kitQuantity, components).toLocaleString('pt-BR')}</dd></div></dl>
           {kitQuantity < minimum && <p>Aumente para pelo menos {minimum.toLocaleString('pt-BR')} kits para respeitar todos os mínimos.</p>}
           {components.length > 0 && (
@@ -608,12 +619,13 @@ export default function KitBuilderPage() {
               <p>Cada kit é uma embalagem: {packaging.individualPackages.toLocaleString('pt-BR')} embalagens para {packaging.piecesNeeded.toLocaleString('pt-BR')} peças no total, não uma caixa por item.</p>
               {packaging.packagedComponents.length > 0 && <p>Com embalagem própria: {packaging.packagedComponents.join(', ')}.</p>}
               {packaging.unpackagedComponents.length > 0 && <p>Embalagem a confirmar com nosso time: {packaging.unpackagedComponents.join(', ')}.</p>}
-              {box.fit === 'cabe' && box.smallest && <p role="status"><strong>Cabe {box.smallest.id === 'envelope' ? 'no' : 'na'} {box.smallest.name.toLowerCase()}.</strong> Os itens ocupam {box.usedLiters.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} L e sobram {box.spareLiters?.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} L.</p>}
-              {box.fit === 'apertado' && box.smallest && <p role="status"><strong>Fica apertado {box.smallest.id === 'envelope' ? 'no' : 'na'} {box.smallest.name.toLowerCase()}.</strong> Os itens ocupam {box.usedLiters.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} L de {box.smallest.usableVolumeLiters.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} L. Nossa caixa ampla acomoda com folga.</p>}
-              {box.fit === 'nao-cabe' && <p role="status"><strong>Nenhuma caixa padrão comporta esta composição.</strong> Nosso time monta a embalagem sob medida — ou divida em dois kits menores, com uma caixa para cada.</p>}
-              {box.fit === 'sem-medida' && <p role="status"><strong>Ainda não dá para dizer se cabe.</strong> Nenhum componente tem medida publicada no catálogo; nosso time monta a embalagem com você.</p>}
+              {chosenBox.fit === 'cabe' && chosenBox.smallest && <p role="status"><strong>Cabe {chosenBox.smallest.id === 'envelope' ? 'no' : 'na'} {chosenBox.smallest.name.toLowerCase()}.</strong> Os itens ocupam {chosenBox.usedLiters.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} L e sobram {chosenBox.spareLiters?.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} L.</p>}
+              {chosenBox.fit === 'apertado' && chosenBox.smallest && <p role="status"><strong>Fica apertado {chosenBox.smallest.id === 'envelope' ? 'no' : 'na'} {chosenBox.smallest.name.toLowerCase()}.</strong> Os itens ocupam {chosenBox.usedLiters.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} L de {chosenBox.smallest.usableVolumeLiters.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} L.{wideBoxHelps ? ' Nossa caixa ampla acomoda com folga.' : ''}</p>}
+              {chosenBox.fit === 'nao-cabe' && selectedBox && box.smallest && <p role="status"><strong>Não cabe {selectedBox.id === 'envelope' ? 'no' : 'na'} {selectedBox.name.toLowerCase()}.</strong> Os itens ocupam {chosenBox.usedLiters.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} L; a menor caixa que serve é a {box.smallest.name.toLowerCase()}.</p>}
+              {chosenBox.fit === 'nao-cabe' && !box.smallest && <p role="status"><strong>Nenhuma caixa padrão comporta esta composição.</strong> Nosso time monta a embalagem sob medida — ou divida em dois kits menores, com uma caixa para cada.</p>}
+              {chosenBox.fit === 'sem-medida' && <p role="status"><strong>Ainda não dá para dizer se cabe.</strong> Nenhum componente tem medida publicada no catálogo; nosso time monta a embalagem com você.</p>}
               {box.fit !== 'sem-medida' && box.unmeasured.length > 0 && <p>Sem medida no catálogo (fora do volume): {box.unmeasured.join(', ')}.</p>}
-              <p>O mínimo de cada componente dobra a conta: por isso os kits começam em {minimum.toLocaleString('pt-BR')}.</p>
+              <p>Os kits começam em {minimum.toLocaleString('pt-BR')} para respeitar o mínimo de cada componente.</p>
             </div>
           )}
           {error && <p className="kit-builder-summary__error" role="alert">{error}</p>}

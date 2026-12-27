@@ -325,6 +325,8 @@ export default function QuizPage() {
                 result.audienceLabel,
                 result.scaleLabel && `${result.scaleLabel} pessoas`,
                 result.moodLabel,
+                // O link leva só as quatro primeiras; a quantidade entra depois para o cartão.
+                result.quantityLabel && `${result.quantityLabel} peças`,
                 state.deadline && formatDate(state.deadline),
               ].filter((label): label is string => Boolean(label))}
               skus={result.skus}

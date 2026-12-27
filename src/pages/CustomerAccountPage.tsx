@@ -115,11 +115,13 @@ function AccountContent() {
       {/* Z-240: estúdio da marca na entrada da conta — a marca é do navegador, não da conta ainda.
           Z-007: só aparece com `VITE_BRAND_STUDIO=on`, senão o cartão levaria a uma rota desligada. */}
       {featureFlagEnabled('brandStudio') ? <BrandKitCard /> : null}
-      {/* Z-249: revistas guardadas na conta, com link publico e contagem de aberturas. */}
-      <MyMagazines key={`magazines:${auth.user?.id || ''}:${auth.identityEpoch}`} />
-      {/* Z-248: as composições que a pessoa guardou no montador, para reabrir e compartilhar. */}
-      <MyKits key={`kits:${auth.user?.id || ''}:${auth.identityEpoch}`} />
-      <MockupGallery key={`mockups:${auth.user?.id || ''}:${auth.identityEpoch}`} />
+      <div className="container customer-library">
+        {/* Z-249: revistas guardadas na conta, com link publico e contagem de aberturas. */}
+        <MyMagazines key={`magazines:${auth.user?.id || ''}:${auth.identityEpoch}`} />
+        {/* Z-248: as composições que a pessoa guardou no montador, para reabrir e compartilhar. */}
+        <MyKits key={`kits:${auth.user?.id || ''}:${auth.identityEpoch}`} />
+        <MockupGallery key={`mockups:${auth.user?.id || ''}:${auth.identityEpoch}`} />
+      </div>
       {/* Z-252: as datas guardadas no calendario de campanhas saem como arquivo de agenda. */}
       <CompanyCalendar key={`calendar:${auth.user?.id || ''}:${auth.identityEpoch}`} />
       <CustomerPrivacySection key={`privacy:${auth.user?.id || ''}:${auth.identityEpoch}`} />

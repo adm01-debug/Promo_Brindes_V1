@@ -214,7 +214,7 @@ export function SeeWithMyBrand({ photoUrl, area, sku, productName, techniqueId, 
                 <button type="button" onClick={() => void ajustar((current) => resizeLogoArea(current, -LOGO_STEP))}>Logo menor</button>
                 <button type="button" onClick={() => void ajustar((current) => resizeLogoArea(current, LOGO_STEP))}>Logo maior</button>
               </div>
-              <p className="see-brand__note">Use as setas do teclado para mover 1% (com Shift, 5%). O ajuste entra na imagem que você salva.</p>
+              <p className="see-brand__note">Cada seta acima move o logo 1%. Use as setas do teclado se preferir (com Shift, 5%). O ajuste entra na imagem que você salva.</p>
               <span className="see-brand__status" role="status" aria-live="polite">{ajuste}</span>
             </div>
           )}
