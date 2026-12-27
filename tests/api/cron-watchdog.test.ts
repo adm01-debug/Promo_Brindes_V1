@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import handler, { isUnhealthy } from '../../api/cron-watchdog.js';
+import handler, { isUnhealthy, mereceAviso } from '../../api/cron-watchdog.js';
 import type { ApiRequest, ApiResponse } from '../../api/_lib/leadHandler.js';
 import type { CronHeartbeatStatus } from '../../api/_lib/cronHeartbeats.js';
 
@@ -106,6 +106,29 @@ describe('vigia dos crons (F-87)', () => {
     expect(erro).toHaveBeenCalledWith('cron_watchdog_unhealthy', expect.anything());
     const alerta = fetchMock.mock.calls.find(([url]) => String(url) === 'https://alertas.test/hook');
     expect(alerta).toBeDefined();
+  });
+
+  it('atraso curto do agendador fica no registro, sem e-mail; a partir de 90 minutos avisa', () => {
+    const atraso = (minutos: number, extra = {}) => mereceAviso(beat({ status: 'late', isLate: true, expectedIntervalSeconds: 300, secondsSinceActivity: 300 + minutos * 60, ...extra }));
+    expect(atraso(26)).toBe(false);
+    expect(atraso(89)).toBe(false);
+    expect(atraso(90)).toBe(true);
+    expect(atraso(6 * 60)).toBe(true);
+    // Rotina diária: a tolerância dela (3 h) já passa da folga, então avisa no primeiro atraso.
+    expect(atraso(181, { name: 'retention', expectedIntervalSeconds: 86_400, secondsSinceActivity: 86_400 + 181 * 60 })).toBe(true);
+    // Falha da própria rotina não espera.
+    expect(mereceAviso(beat({ status: 'failing', secondsSinceActivity: 60 }))).toBe(true);
+  });
+
+  it('atraso curto responde 503 sem chamar o canal de alerta', async () => {
+    configure();
+    vi.stubEnv('OPERATIONS_ALERT_WEBHOOK_URL', 'https://alertas.test/hook');
+    const fetchMock = stubBeats([beat({ name: 'commercial-alerts', status: 'late', isLate: true, expectedIntervalSeconds: 300, secondsSinceActivity: 2_400 })]);
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    const { result, response } = responseDouble();
+    await handler(request(`Bearer ${CRON_SECRET}`), response);
+    expect(result.statusCode).toBe(503);
+    expect(fetchMock.mock.calls.some(([url]) => String(url) === 'https://alertas.test/hook')).toBe(false);
   });
 
   it('considera doente o cron que falhou repetidamente mesmo dentro da janela', () => {

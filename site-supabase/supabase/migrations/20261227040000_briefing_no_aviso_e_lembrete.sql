@@ -9,6 +9,9 @@
 --    (prazo de prioridade media, DEC-06), 10 e 15 dias parado (RN-20). O lembrete fica na linha
 --    do tempo interna do pedido, entao rodada atrasada ou repetida nao duplica nem pula.
 --
+-- 3. Os quatro pedidos criados por teste automatico em 11 e 14/11 sao encerrados, com registro
+--    na linha do tempo e na trilha do comercial, para nao virarem lembrete.
+--
 -- Nada e apagado e nada vai ao cliente. Aditiva e reaplicavel. Exclusiva do projeto isolado
 -- xlzmclcjdncjfdrjxclt. Voltar: estado anterior de commercial_team_alert_payload em
 -- 20261226211000 e revogar o execute das duas RPCs novas.
@@ -108,7 +111,10 @@ as $$
     cross join lateral (
       select greatest(request.created_at, max(event.created_at)) as desde
       from site_private.quote_request_events event
-      where event.quote_request_id = request.id and event.event_type <> 'followup_reminder'
+      -- So o que o comercial faz e andamento: correcao de telefone ou ajuste pedido pelo
+      -- cliente nao pode esconder que ninguem respondeu.
+      where event.quote_request_id = request.id
+        and event.event_type in ('status_changed', 'message', 'proposal_published')
     ) andamento
     where request.status in ('new', 'triaged', 'in_progress')
       and request.contact_name <> '[apagado a pedido do titular]'
@@ -149,3 +155,25 @@ revoke all on function public.mark_site_quotes_reminded(uuid[]) from public, ano
 grant execute on function public.mark_site_quotes_reminded(uuid[]) to service_role, site_api;
 comment on function public.mark_site_quotes_reminded(uuid[]) is
   'Registra na linha do tempo interna que o comercial foi lembrado; o mesmo marco nao volta a ser lembrado.';
+
+-- Os codigos de envio abaixo foram gerados pelos roteiros de teste (e2e-, qa-). Em outro banco
+-- nao existem e nada acontece; na segunda vez ja estao encerrados.
+do $$
+declare
+  r record;
+begin
+  for r in
+    select id, status from site_private.quote_requests
+     where client_request_id in ('e2e-09c534fbb20e', 'e2e-4b75ba74-2d1c-4523-a687-ecd3473d71b3', 'qa-sim-idem-1794671043133', 'qa-it-1794672042943')
+       and status in ('new', 'triaged', 'in_progress')
+     for update
+  loop
+    update site_private.quote_requests set status = 'closed' where id = r.id;
+    insert into site_private.quote_request_events (quote_request_id, event_type, title, audience)
+    values (r.id, 'status_changed', 'Pedido de teste automatico: encerrado sem atendimento', 'internal');
+    insert into site_private.commercial_audit_log (actor_label, action, quote_request_id, detail)
+    values ('Migration 20261227040000', 'status_changed', r.id,
+      jsonb_build_object('from', r.status, 'to', 'closed', 'reason', 'pedido de teste automatico'));
+  end loop;
+end;
+$$;

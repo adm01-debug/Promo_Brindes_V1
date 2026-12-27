@@ -2,7 +2,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(27);
+select plan(30);
 
 create function pg_temp.pedido(p_id text, p_idade interval, p_status text default 'new', p_meta jsonb default '{}'::jsonb, p_notes text default null) returns uuid language sql as $$
   insert into site_private.quote_requests (client_request_id, request_hash, source, contact_name, company, email, phone, city, client_submitted_at, status, request_metadata, notes, created_at)
@@ -66,6 +66,16 @@ update site_private.quote_request_events e set created_at = now() - interval '9 
 select is(pg_temp.marco('novo25h'), 2, 'chegou ao marco seguinte: lembra de novo');
 insert into site_private.quote_request_events (quote_request_id, event_type, title, audience, created_at) values ((select id from p where nome = 'quinze'), 'message', 'Retorno ao cliente', 'customer', now() - interval '1 hour');
 select is(pg_temp.marco('quinze'), null, 'andamento novo zera a contagem');
+
+-- O cliente mexer no proprio pedido nao e atendimento.
+insert into p select 'cliente', pg_temp.pedido('cliente', '25 hours');
+update site_private.quote_request_events e set created_at = now() - interval '25 hours' where e.quote_request_id = (select id from p where nome = 'cliente');
+insert into site_private.quote_request_events (quote_request_id, event_type, title, audience) select id, 'titular_action', 'Telefone corrigido pelo titular', 'internal' from p where nome = 'cliente';
+select is(pg_temp.marco('cliente'), 1, 'telefone corrigido pelo cliente nao zera a contagem');
+insert into site_private.quote_request_events (quote_request_id, event_type, title, audience) select id, 'adjustment_requested', 'Ajuste pedido', 'customer' from p where nome = 'cliente';
+select is(pg_temp.marco('cliente'), 1, 'ajuste pedido pelo cliente tambem nao');
+update site_private.quote_requests set status = 'triaged' where id = (select id from p where nome = 'cliente');
+select is(pg_temp.marco('cliente'), null, 'o comercial assumir, sim');
 
 -- 4. O lembrete e interno.
 select is((select count(*)::int from site_private.quote_request_events where event_type = 'followup_reminder' and audience <> 'internal'), 0, 'o cliente nao ve o lembrete');

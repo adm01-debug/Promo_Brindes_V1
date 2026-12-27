@@ -75,6 +75,12 @@ export function isBusinessDay(dateKey: string): boolean {
   return weekday !== 0 && weekday !== 6;
 }
 
+/** `true` quando o instante cai no expediente comercial (dia útil, das 9h às 18h). */
+export function isBusinessTime(ms: number): boolean {
+  const { year, month, day, hour } = localParts(ms);
+  return isBusinessDay(dayKey(year, month, day)) && hour >= BUSINESS_OPEN_HOUR && hour < BUSINESS_CLOSE_HOUR;
+}
+
 /**
  * Minutos úteis decorridos entre dois instantes, contando apenas o expediente
  * comercial. Criação fora do expediente começa a contar na próxima abertura.
