@@ -169,7 +169,7 @@ export function contentLayers(content: ProductContent | null): ServerContentSect
   const tecnicas = (content.tecnicas ?? [])
     .filter((tecnica) => Boolean(tecnica?.id))
     .map((tecnica) => tecnica.nomeAmigavel?.trim() || tecnica.id);
-  if (tecnicas.length) sections.push({ heading: 'Tecnicas de personalizacao', text: tecnicas.join(', ') });
+  if (tecnicas.length) sections.push({ heading: 'Técnicas de personalização', text: tecnicas.join(', ') });
   const combina = (content.combinaCom ?? []).map((sku) => sku.trim()).filter(Boolean);
   if (combina.length >= 2) sections.push({ heading: 'Combina com', text: combina.join(', ') });
   const vida = (content.naVidaReal ?? [])

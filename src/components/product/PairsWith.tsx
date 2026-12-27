@@ -5,7 +5,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import { fetchProduct } from '../../lib/catalog';
+import { fetchProductsBySkus } from '../../lib/catalog';
 import { replaceBrokenProductImage } from '../../lib/images';
 import type { CatalogProduct } from '../../types';
 
@@ -22,10 +22,12 @@ function usePairProducts(skus: string[]): { products: CatalogProduct[]; loading:
       return () => controller.abort();
     }
     setState({ products: [], loading: true });
-    void Promise.all(list.map((sku) => fetchProduct(sku, controller.signal).catch(() => null)))
+    // A ficha guarda o código (SKU), não o slug: uma consulta só, na ordem da curadoria.
+    void fetchProductsBySkus(list, controller.signal, MAX_PAIRS)
+      .catch((): CatalogProduct[] => [])
       .then((found) => {
         if (controller.signal.aborted) return;
-        setState({ products: found.filter((item): item is CatalogProduct => Boolean(item)), loading: false });
+        setState({ products: found.sort((a, b) => list.indexOf(a.sku) - list.indexOf(b.sku)), loading: false });
       });
     return () => controller.abort();
   }, [key]);
@@ -35,11 +37,12 @@ function usePairProducts(skus: string[]): { products: CatalogProduct[]; loading:
 export function PairsWith({ skus }: { skus: string[] }) {
   const { products, loading } = usePairProducts(skus.slice(0, MAX_PAIRS));
   if (loading || products.length < 2) return null;
-  const kitHref = `/montar-kit?itens=${products.map((product) => encodeURIComponent(product.sku)).join(',')}`;
+  // O montador resolve cada referência por slug (`fetchProduct`), não por código.
+  const kitHref = `/montar-kit?itens=${products.map((product) => encodeURIComponent(product.slug)).join(',')}`;
   return (
     <section className="pairs-with section" aria-labelledby="pairs-with-title">
       <div className="section-heading section-heading--split">
-        <div><span className="section-kicker">Combina com</span><h2 id="pairs-with-title">Quem recebe costuma ganhar estes juntos.</h2></div>
+        <div><span className="section-kicker">Combina com</span><h2 id="pairs-with-title">Sugestão de peças para o mesmo kit.</h2></div>
         <Link className="text-link" to={kitHref}>Montar kit com esses <ArrowRight size={17} aria-hidden="true" /></Link>
       </div>
       <ul className="pairs-with__grid">

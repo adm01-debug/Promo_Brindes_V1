@@ -64,6 +64,8 @@ describe('QuoteDrawer — Ver como revista (Z-193)', () => {
     expect(screen.getByRole('group', { name: 'Modelos da revista' })).toBeVisible();
     expect(screen.getAllByRole('button', { name: /^Modelo / })).toHaveLength(4);
     expect(screen.getByRole('button', { name: 'Abrir revista' })).toBeEnabled();
+    // O rotulo vem de um literal JS: entidade HTML ali sairia crua na tela.
+    expect(screen.getByRole('button', { name: 'Ocultar prévia da revista' })).toBeVisible();
   });
 
   it('guarda o modelo escolhido antes de abrir', () => {

@@ -147,15 +147,19 @@ export function useSwipeCard(
   const [dragging, setDragging] = useState(false);
   const commitRef = useRef(onCommit);
   commitRef.current = onCommit;
-  const trackerRef = useRef<SwipeCardTracker | null>(null);
-  if (!trackerRef.current) {
-    trackerRef.current = createSwipeCardTracker({ width, enabled }, (direction) => commitRef.current(direction));
-  }
-  const tracker = trackerRef.current;
   const widthRef = useRef(width);
   widthRef.current = width;
   const enabledRef = useRef(enabled);
   enabledRef.current = enabled;
+  const trackerRef = useRef<SwipeCardTracker | null>(null);
+  if (!trackerRef.current) {
+    // A tela só mede a carta depois da primeira renderização: o tracker lê o valor atual.
+    trackerRef.current = createSwipeCardTracker({
+      get width() { return widthRef.current; },
+      get enabled() { return enabledRef.current; },
+    }, (direction) => commitRef.current(direction));
+  }
+  const tracker = trackerRef.current;
 
   const onPointerDown = useCallback((event: React.PointerEvent) => {
     tracker.down({ clientX: event.clientX, clientY: event.clientY, time: event.timeStamp, pointerType: event.pointerType });

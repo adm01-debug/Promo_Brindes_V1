@@ -1,5 +1,6 @@
 ﻿import { expect, test, type Browser, type Page } from '@playwright/test';
 import { captureAnalytics, readAnalytics } from './helpers/analytics';
+import { SELECTION_STORAGE_KEY } from './helpers/customerAccount';
 import { mockCatalog } from './support/catalog-mocks';
 
 // Z-199: o leitor da revista nunca teve jornada automatizada. Este caso sai da
@@ -173,4 +174,29 @@ test('link revogado avisa quem recebeu em vez de mostrar a revista (Z-199)', asy
 
   await page.goto('/revista/' + token);
   await expect(page.getByRole('heading', { name: /não está mais disponível/i })).toBeVisible();
+});
+
+test('com 4 produtos a escolha do modelo não vira uma tira espremida', async ({ page }) => {
+  const quatro = [mochila, garrafa, { ...mochila, id: 'c3333333-3333-4333-8333-333333333333', slug: 'mochila-2', sku: 'MO-43' }, { ...garrafa, id: 'd4444444-4444-4444-8444-444444444444', slug: 'garrafa-2', sku: 'GT-08' }];
+  await mockCatalog(page, { categories, products: quatro });
+  await mockSelectionApi(page, quatro.map((product) => ({ id: product.id, q: 100 })));
+  await page.addInitScript(([key, items]) => localStorage.setItem(key as string, JSON.stringify({ items })), [SELECTION_STORAGE_KEY, quatro.map((product) => ({
+    key: `${product.id}::sem-cor`, productId: product.id, slug: product.slug, name: product.name, sku: product.sku, imageUrl: product.primary_image_url, minQuantity: 50, quantity: 100,
+  }))]);
+
+  await page.goto('/catalogo?selecao=1');
+  await page.getByRole('button', { name: 'Ver como revista' }).click();
+  const bloco = page.locator('.quote-drawer__magazine');
+  await expect(bloco.getByRole('button', { name: 'Abrir revista' })).toBeAttached();
+  // O bloco inteiro entra no corpo rolável do drawer: nada fica preso numa rolagem interna.
+  await expect.poll(() => bloco.evaluate((node) => node.scrollHeight - node.clientHeight)).toBeLessThanOrEqual(1);
+});
+
+test('o nome da revista aparece inteiro no celular', async ({ page }) => {
+  await mockCatalog(page, { categories, products });
+  await mockSelectionApi(page);
+  await page.goto('/revista/' + token);
+  const titulo = page.locator('.magazine-reader__title');
+  await expect(titulo).toHaveText('Revista Promo Brindes');
+  expect(await titulo.evaluate((node) => node.scrollWidth - node.clientWidth)).toBeLessThanOrEqual(0);
 });

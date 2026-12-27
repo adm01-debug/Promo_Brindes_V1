@@ -265,7 +265,7 @@ function safeCatalogId(value: string): string {
   return isCatalogCategoryId(value) ? value : '';
 }
 
-function jsonContains(column: 'colors' | 'materials', value: string): string {
+function jsonContains(column: 'colors' | 'materials', value: string | { nome: string }): string {
   const json = JSON.stringify([value]);
   const quoted = json.replaceAll('\\', '\\\\').replaceAll('"', '\\"');
   return `${column}.cs."${quoted}"`;
@@ -335,7 +335,10 @@ export function buildCatalogParams(query: CatalogQuery = {}): URLSearchParams {
 
   const colorValues = resolveColorValues(exactSku ? [] : query.colors ?? []);
   if (colorValues.length) {
-    andGroups.push(`or(${colorValues.map((value) => jsonContains('colors', value)).join(',')})`);
+    // A view publica `colors` como texto ("PRETO") ou como objeto ({ nome, swatch_url }),
+    // e a contenção jsonb de um formato não casa o outro.
+    const alternatives = colorValues.flatMap((value) => [jsonContains('colors', value), jsonContains('colors', { nome: value })]);
+    andGroups.push(`or(${alternatives.join(',')})`);
   }
 
   const materialValues = resolveMaterialValues(exactSku ? [] : query.materials ?? []);
