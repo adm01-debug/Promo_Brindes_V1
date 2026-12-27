@@ -6,6 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   LIMITS,
+  QUIZ_TEXT_FILE,
   findPersuasionViolations,
   listInterfaceFiles,
   persuasionSummary,
@@ -250,6 +251,24 @@ test('os textos do quiz entram na varredura (Z-096)', () => {
       files.some((file) => file.endsWith(relative)),
       `${relative} ficou fora da varredura do persuasion:check`,
     );
+  }
+});
+
+test('a regra de pergunta capciosa casa com os arquivos reais do quiz (Z-096)', () => {
+  const raiz = fileURLToPath(new URL('..', import.meta.url));
+  const varridos = new Set(listInterfaceFiles().map((file) => path.relative(raiz, file).split(path.sep).join('/')));
+  const componentes = [...varridos].filter((relative) => relative.startsWith('src/components/quiz/'));
+  assert.ok(componentes.length > 0, 'src/components/quiz vazio: o teste nao provaria nada');
+  const alvos = [
+    'src/pages/QuizPage.tsx',
+    'src/lib/campaignPresets.ts',
+    'src/lib/campaignResult.ts',
+    'src/components/CampaignFinder.tsx',
+    ...componentes,
+  ];
+  for (const relative of alvos) {
+    assert.ok(varridos.has(relative), `${relative} nao existe mais na varredura: atualize a lista do quiz`);
+    assert.match(relative, QUIZ_TEXT_FILE, `${relative} ficou sem a regra de pergunta capciosa`);
   }
 });
 

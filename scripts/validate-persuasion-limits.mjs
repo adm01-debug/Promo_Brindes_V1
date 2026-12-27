@@ -33,7 +33,7 @@ export const STRUCTURAL_LIMIT_IDS = [EXPERIENCE_EXIT_LIMIT.id, NEGATIVE_RESULT_L
 const RESULT_FILE = /(quiz|swipe).*(resultado|result)|(resultado|result).*(quiz|swipe)/i;
 
 // Z-096: onde moram as perguntas do quiz (tela, componentes e opcoes).
-const QUIZ_TEXT_FILE = /(quiz|campaign(result|presets))/i;
+export const QUIZ_TEXT_FILE = /(quiz|campaign(result|presets|finder))/i;
 
 const SKIP = /[\\/](node_modules|dist|build|coverage)[\\/]/;
 
