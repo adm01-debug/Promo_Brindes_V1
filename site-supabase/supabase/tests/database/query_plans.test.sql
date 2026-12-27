@@ -47,6 +47,9 @@ where request.client_request_id in (
 -- criou automaticamente para cada quote_request acima. Redistribuição direta de status
 -- para simular regime permanente (não uma sequência real de transições) — desabilita os
 -- dois triggers da Etapa 9 só para este setup, mesmo padrão de notification_outbox.test.sql.
+-- Sem estatística das linhas recém-criadas o planner pode cruzar 12 mil x 12 mil no UPDATE
+-- abaixo e o job estoura os 20 minutos; dependia de o autovacuum passar a tempo.
+analyze site_private.quote_requests, site_private.notification_deliveries;
 alter table site_private.notification_deliveries disable trigger notification_deliveries_enforce_status_transition;
 alter table site_private.notification_deliveries disable trigger notification_deliveries_enforce_lease_and_attempts;
 with numbered as (
