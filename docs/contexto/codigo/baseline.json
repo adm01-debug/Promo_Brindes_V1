@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6aa1f59a44debc96f3bb32757ac3e56cd5008cf4",
+  "commit": "0c8dd455dcfc52216e388d43d63184c0f829a44e",
   "branch": "main",
-  "data_commit": "2026-12-27T15:10:50Z",
+  "data_commit": "2026-12-27T16:04:18Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "0c8dd45",
+    "data": "2026-12-27",
+    "assunto": "chore(docs): indice de execucao dos planos volta a bater com o codigo (#833)"
+   },
    {
     "sha": "6aa1f59",
     "data": "2026-12-27",
@@ -126,88 +131,83 @@
     "sha": "8c91d0c",
     "data": "2026-12-25",
     "assunto": "feat(conta): miniaturas de \"Meus mockups\" se formam em pontos (#794)"
-   },
-   {
-    "sha": "8b33039",
-    "data": "2026-12-25",
-    "assunto": "chore(z): corrige 54 linhas danificadas do plano Z (#787)"
    }
   ],
   "arquivos_mudados_7d": 370,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/audits/marketing-20260909",
-    "mudancas": 1200
+    "mudancas": 1700
    },
    {
     "pasta": "site-supabase/supabase/migrations",
-    "mudancas": 1002
+    "mudancas": 1402
    },
    {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
-    "mudancas": 632
+    "mudancas": 826
    },
    {
     "pasta": "site-supabase/supabase/tests",
-    "mudancas": 542
+    "mudancas": 744
    },
    {
     "pasta": "public/images/og",
-    "mudancas": 521
+    "mudancas": 736
    },
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 213
+    "mudancas": 214
+   },
+   {
+    "pasta": "docs/audits/pending-features-20261011",
+    "mudancas": 153
+   },
+   {
+    "pasta": "docs/audits/plan-review-20260912",
+    "mudancas": 153
    },
    {
     "pasta": "src/components/feed",
     "mudancas": 121
    },
    {
-    "pasta": "docs/audits/pending-features-20261011",
-    "mudancas": 108
-   },
-   {
-    "pasta": "docs/audits/plan-review-20260912",
-    "mudancas": 108
-   },
-   {
     "pasta": "docs/audits/closure-review-20260912",
-    "mudancas": 72
+    "mudancas": 102
    },
    {
     "pasta": "scripts/check-performance-budget.mjs",
-    "mudancas": 72
+    "mudancas": 76
    },
    {
     "pasta": "tests/api/contracts",
+    "mudancas": 76
+   },
+   {
+    "pasta": "docs/sql/canonical-principal",
     "mudancas": 68
    },
    {
     "pasta": "src/styles.css",
-    "mudancas": 60
+    "mudancas": 65
    },
    {
     "pasta": "docs/execucao/PLANO_Z_PROGRESSO.md",
     "mudancas": 58
-   },
-   {
-    "pasta": "docs/sql/canonical-principal",
-    "mudancas": 48
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 213
+    "mudancas": 214
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
-    "mudancas": 72
+    "mudancas": 76
    },
    {
     "arquivo": "src/styles.css",
-    "mudancas": 60
+    "mudancas": 65
    },
    {
     "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -215,97 +215,97 @@
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
-    "mudancas": 47
+    "mudancas": 49
    },
    {
     "arquivo": "src/pages/QuotePage.tsx",
+    "mudancas": 49
+   },
+   {
+    "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
     "mudancas": 44
    },
    {
     "arquivo": "src/components/QuoteDrawer.tsx",
-    "mudancas": 40
-   },
-   {
-    "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
-    "mudancas": 39
+    "mudancas": 42
    },
    {
     "arquivo": "src/pages/ProductPage.tsx",
-    "mudancas": 38
+    "mudancas": 42
    },
    {
     "arquivo": "tests/check-performance-budget.node.mjs",
-    "mudancas": 38
+    "mudancas": 42
    },
    {
     "arquivo": "docs/inventario-afirmacoes/afirmacoes.json",
-    "mudancas": 37
+    "mudancas": 41
    },
    {
     "arquivo": "package.json",
-    "mudancas": 37
+    "mudancas": 41
    },
    {
     "arquivo": "src/lib/analytics.ts",
-    "mudancas": 35
+    "mudancas": 40
    },
    {
     "arquivo": "docs/DATABASE_DICTIONARY.md",
-    "mudancas": 34
-   },
-   {
-    "arquivo": "docs/inventario-afirmacoes/INVENTARIO.md",
-    "mudancas": 34
+    "mudancas": 38
    },
    {
     "arquivo": "src/pages/KitBuilderPage.tsx",
-    "mudancas": 33
+    "mudancas": 38
+   },
+   {
+    "arquivo": "docs/inventario-afirmacoes/INVENTARIO.md",
+    "mudancas": 37
    },
    {
     "arquivo": "src/App.tsx",
-    "mudancas": 31
-   },
-   {
-    "arquivo": "src/components/Layout.tsx",
-    "mudancas": 31
+    "mudancas": 36
    },
    {
     "arquivo": "docs/AUTOMACAO_LOCAL.md",
-    "mudancas": 30
+    "mudancas": 35
    },
    {
-    "arquivo": "scripts/automation.config.json",
-    "mudancas": 30
+    "arquivo": "src/components/Layout.tsx",
+    "mudancas": 35
    },
    {
     "arquivo": ".env.example",
-    "mudancas": 29
+    "mudancas": 34
    },
    {
-    "arquivo": "vercel.json",
-    "mudancas": 29
+    "arquivo": "scripts/automation.config.json",
+    "mudancas": 34
    },
    {
     "arquivo": "api/site-page.ts",
-    "mudancas": 28
+    "mudancas": 33
+   },
+   {
+    "arquivo": "vercel.json",
+    "mudancas": 33
    },
    {
     "arquivo": "docs/DATABASE_SCHEMA.md",
-    "mudancas": 28
+    "mudancas": 32
    },
    {
-    "arquivo": "src/pages/CommemorativeDatesPage.tsx",
-    "mudancas": 27
+    "arquivo": "tests/api/site-page.test.ts",
+    "mudancas": 31
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 316
+    "commits": 314
    },
    {
     "autor": "Claude",
-    "commits": 72
+    "commits": 63
    },
    {
     "autor": "dependabot[bot]",

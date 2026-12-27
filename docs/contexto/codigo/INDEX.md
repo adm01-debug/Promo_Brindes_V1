@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6aa1f59a44debc96f3bb32757ac3e56cd5008cf4` (2026-12-27T15:10:50Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0c8dd455dcfc52216e388d43d63184c0f829a44e` (2026-12-27T16:04:18Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -219,21 +219,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (213)
-- scripts/check-performance-budget.mjs (72)
-- src/styles.css (60)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (214)
+- scripts/check-performance-budget.mjs (76)
+- src/styles.css (65)
 - docs/execucao/PLANO_Z_PROGRESSO.md (58)
-- e2e/smoke.spec.ts (47)
-- src/pages/QuotePage.tsx (44)
-- src/components/QuoteDrawer.tsx (40)
-- docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (39)
-- src/pages/ProductPage.tsx (38)
-- tests/check-performance-budget.node.mjs (38)
-- docs/inventario-afirmacoes/afirmacoes.json (37)
-- package.json (37)
-- src/lib/analytics.ts (35)
-- docs/DATABASE_DICTIONARY.md (34)
-- docs/inventario-afirmacoes/INVENTARIO.md (34)
+- e2e/smoke.spec.ts (49)
+- src/pages/QuotePage.tsx (49)
+- docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (44)
+- src/components/QuoteDrawer.tsx (42)
+- src/pages/ProductPage.tsx (42)
+- tests/check-performance-budget.node.mjs (42)
+- docs/inventario-afirmacoes/afirmacoes.json (41)
+- package.json (41)
+- src/lib/analytics.ts (40)
+- docs/DATABASE_DICTIONARY.md (38)
+- src/pages/KitBuilderPage.tsx (38)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -482,6 +482,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-27 `0c8dd45` chore(docs): indice de execucao dos planos volta a bater com o codigo (#833)
 - 2026-12-27 `6aa1f59` fix: publica as correções de tela que nunca tinham subido e tira a promessa de desconto por volume (#834)
 - 2026-12-27 `95af2f7` [DDL] fix(banco): aviso de lead acompanha o estado do pedido e a falha se refaz (#826)
 - 2026-12-27 `6253299` test(banco): teste de planos não trava mais quando o autovacuum passa no meio (#828)
@@ -496,7 +497,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-26 `74310cf` infra(ci): crons saem do minuto 0 para a fila do GitHub parar de engolir o disparo (#809)
 - 2026-12-26 `e5f33c3` docs(zd-10): especifica a importacao da revista no briefing (Z-204) (#808)
 - 2026-12-26 `9290b9e` docs(auditoria): rodada de desempenho, GEO/SEO e persuasao (Z-296, Z-297, Z-298) (#806)
-- 2026-12-26 `0559526` fix(catalogo): contrato aceita colors heterogeneo em vez de reprovar produto valido (#811)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

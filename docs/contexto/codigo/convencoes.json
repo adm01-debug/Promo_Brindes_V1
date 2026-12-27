@@ -53,11 +53,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(docs): indice de execucao dos planos volta a bater com o codigo (#833)",
    "fix: publica as correções de tela que nunca tinham subido e tira a promessa de desconto por volume (#834)",
    "[DDL] fix(banco): aviso de lead acompanha o estado do pedido e a falha se refaz (#826)",
    "test(banco): teste de planos não trava mais quando o autovacuum passa no meio (#828)",
-   "fix: recado do kit chega com as linhas e a página de aprovação diz quem vê a resposta (#827)",
-   "fix: lote com #821, #817, #816 e #814 (textos, contraste, links, fichas e etapas Z) (#824)"
+   "fix: recado do kit chega com as linhas e a página de aprovação diz quem vê a resposta (#827)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

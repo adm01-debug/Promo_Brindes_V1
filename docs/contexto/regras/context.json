@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "6aa1f59a44debc96f3bb32757ac3e56cd5008cf4",
+  "sha": "0c8dd455dcfc52216e388d43d63184c0f829a44e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-27 15:54 UTC",
+  "generated_at": "2026-12-27 16:46 UTC",
   "files_total": 1716,
   "code_files": 1274,
   "code_lines": 182839,
@@ -89154,10 +89154,19 @@
   }
  },
  "git": {
-  "sha": "6aa1f59a44debc96f3bb32757ac3e56cd5008cf4",
+  "sha": "0c8dd455dcfc52216e388d43d63184c0f829a44e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "0c8dd45",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "chore(docs): indice de execucao dos planos volta a bater com o codigo (#833)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md"
+    ]
+   },
    {
     "sha": "6aa1f59",
     "date": "2026-12-27",
@@ -89788,22 +89797,6 @@
      "src/lib/productSeo.ts",
      "src/pages/ProductPage.tsx"
     ]
-   },
-   {
-    "sha": "caa950a",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "feat(produto): faixas de preço por volume (Z-154) (#775)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/inventario-afirmacoes/afirmacoes.json",
-     "src/components/product/PriceBands.test.tsx",
-     "src/components/product/PriceBands.tsx",
-     "src/lib/pg4/pricing/priceBands.test.ts",
-     "src/lib/pg4/pricing/priceBands.ts",
-     "src/pages/ProductPage.tsx",
-     "src/styles.css"
-    ]
    }
   ],
   "hot_files": [
@@ -89820,14 +89813,6 @@
     6
    ],
    [
-    "src/styles.css",
-    4
-   ],
-   [
-    "src/pages/ProductPage.tsx",
-    4
-   ],
-   [
     "src/components/product/SeeWithMyBrand.tsx",
     3
    ],
@@ -89840,6 +89825,10 @@
     3
    ],
    [
+    "src/styles.css",
+    3
+   ],
+   [
     "docs/AUTOMACAO_LOCAL.md",
     3
    ],
@@ -89849,6 +89838,10 @@
    ],
    [
     "src/components/QuoteDrawer.tsx",
+    3
+   ],
+   [
+    "src/pages/ProductPage.tsx",
     3
    ],
    [
@@ -89872,19 +89865,19 @@
     2
    ],
    [
-    "src/components/product/PriceBands.test.tsx",
-    2
-   ],
-   [
-    "src/components/product/PriceBands.tsx",
-    2
-   ],
-   [
     "src/components/product/SeeWithMyBrand.save.test.tsx",
     2
    ],
    [
     "src/lib/image/palette.test.ts",
+    2
+   ],
+   [
+    "src/lib/image/palette.ts",
+    2
+   ],
+   [
+    "src/lib/quoteBriefing.test.ts",
     2
    ]
   ]
