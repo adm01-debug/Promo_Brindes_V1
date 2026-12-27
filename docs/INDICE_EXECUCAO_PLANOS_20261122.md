@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-21 12:00 UTC · HEAD em `e15ee86b7` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -84,7 +84,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-038` | `v1` continua com um erro por resposta | `api/_lib/apiError.ts:5` |
 | `E-039` | `v2` emite `fields` e 422 consistente | `api/_lib/apiError.ts:5`<br>`src/lib/http.ts:15`<br>`src/lib/http.ts:113` |
 | `E-040` | Versão no envelope do webhook comercial de saída | `api/_lib/commercialTeamAlerts.ts:413` |
-| `E-041` | Versão no envelope dos alertas operacionais | `api/_lib/operationalAlerts.ts:92` |
+| `E-041` | Versão no envelope dos alertas operacionais | `api/_lib/operationalAlerts.ts:96` |
 | `E-042` | Despacho por versão nos webhooks de entrada | `api/_lib/webhookVersion.ts:4`<br>`api/notification-events-resend.ts:77`<br>`api/notification-events-resend.ts:115` |
 | `E-043` | Teste de compatibilidade retroativa com fixtures congelados | `tests/api/contracts/backward-compatibility.contract.test.ts:9`<br>`tests/api/contracts/backward-compatibility.contract.test.ts:17`<br>`tests/api/contracts/leadContractHarness.ts:96` |
 | `E-044` | Marcar `v1` como em descontinuação sem desligar | `api/_lib/apiError.ts:11`<br>`api/_lib/leadHandler.ts:100`<br>`tests/api/contracts/response-shapes.contract.test.ts:137` |
