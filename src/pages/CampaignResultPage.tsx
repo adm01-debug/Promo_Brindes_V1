@@ -4,6 +4,7 @@ import { Seo } from '../components/Seo';
 import { decodeCampaignToken } from '../../shared/campaignToken';
 import { campaignCardImage } from '../../shared/socialImages';
 import { fetchCatalog } from '../lib/catalog';
+import { featureFlagEnabled } from '../lib/featureFlags';
 import type { CatalogProduct } from '../types';
 import './campaign.css';
 
@@ -22,6 +23,9 @@ export default function CampaignResultPage() {
   const skus = useMemo(() => payload?.k ?? [], [payload]);
   const skuKey = skus.join('|');
   const [products, setProducts] = useState<CatalogProduct[] | null>(null);
+  // /quiz e /escolher só existem com a flag ligada (App.tsx); sem elas, o caminho é o montador de kit.
+  const escolhaLigada = featureFlagEnabled('swipe');
+  const montarHref = featureFlagEnabled('quizV2') ? '/quiz' : escolhaLigada ? '/escolher' : '/montar-kit';
 
   useEffect(() => {
     const list = skuKey ? skuKey.split('|') : [];
@@ -53,8 +57,10 @@ export default function CampaignResultPage() {
           <h1>Este link não abre mais</h1>
           <p>O link pode ter expirado (ele vale 30 dias) ou vindo incompleto. Monte a sua campanha em poucos minutos.</p>
           <div className="campaign-actions">
-            <Link className="campaign-button" to="/quiz">Montar a minha campanha</Link>
-            <Link className="campaign-link" to="/escolher">Ver produtos no Modo escolha</Link>
+            <Link className="campaign-button" to={montarHref}>Montar a minha campanha</Link>
+            {escolhaLigada
+              ? <Link className="campaign-link" to="/escolher">Ver produtos no Modo escolha</Link>
+              : <Link className="campaign-link" to="/catalogo">Ver tudo no catálogo</Link>}
           </div>
         </div>
       </main>
@@ -120,7 +126,7 @@ export default function CampaignResultPage() {
         <h2 id="campaign-next-title">Continue a partir daqui</h2>
         <p>Monte a sua versão, ajuste quantidades e envie o briefing — a gente responde com proposta.</p>
         <div className="campaign-actions">
-          <Link className="campaign-button" to="/quiz">Montar a minha campanha</Link>
+          <Link className="campaign-button" to={montarHref}>Montar a minha campanha</Link>
           <Link className="campaign-link" to="/catalogo">Ver tudo no catálogo</Link>
         </div>
       </section>

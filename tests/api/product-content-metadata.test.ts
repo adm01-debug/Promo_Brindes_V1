@@ -81,7 +81,7 @@ describe('productMetadata lê a camada de conteúdo por SKU (Z-138/Z-141)', () =
     }));
     const metadata = productMetadata(BASE_ROW, indexPath);
     const sections = metadata.serverContent?.sections ?? [];
-    expect(sections).toContainEqual({ heading: 'Tecnicas de personalizacao', text: 'Hot stamping' });
+    expect(sections).toContainEqual({ heading: 'Técnicas de personalização', text: 'Hot stamping' });
     expect(sections).toContainEqual({ heading: 'Combina com', text: '03006, 08004' });
     expect(sections).toContainEqual({ heading: 'Na vida real', text: 'Mesa de uma empresa de tecnologia' });
     const texto = JSON.stringify(sections);

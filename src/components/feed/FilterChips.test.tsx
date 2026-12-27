@@ -44,4 +44,26 @@ describe('FilterChips (Z-062)', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Limpar filtros' }));
     expect(onClear).toHaveBeenCalledTimes(1);
   });
+
+  // Z-051 (X12): imita a traducao automatica do Chrome, que troca cada no de
+  // texto por um <font> com texto novo, e confere que a tela ainda atualiza.
+  it('atualiza contagem e rotulo mesmo com a pagina traduzida pelo navegador', () => {
+    const view = render(<FilterChips filters={[filters[0]!]} count={1} onOpenFilters={() => {}} />);
+    traduzir(view.container);
+    view.rerender(<FilterChips filters={[{ ...filters[0]!, label: 'Cor: Azul' }]} count={3} onOpenFilters={() => {}} />);
+    expect(screen.getByRole('button', { name: /Mais filtros/ })).toHaveTextContent(/^Mais filtros \(3\)$/);
+    expect(screen.getByRole('button', { name: 'Remover filtro Cor: Azul' })).toHaveTextContent(/^Cor: Azul$/);
+  });
 });
+
+function traduzir(root: Node) {
+  for (const node of Array.from(root.childNodes)) {
+    if (node.nodeType !== Node.TEXT_NODE) {
+      traduzir(node);
+      continue;
+    }
+    const font = document.createElement('font');
+    font.textContent = node.textContent;
+    root.replaceChild(font, node);
+  }
+}

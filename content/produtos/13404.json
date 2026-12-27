@@ -1,6 +1,7 @@
 {
   "sku": "13404",
   "atualizadoEm": "2026-12-17",
+  "camadaNoArEm": "2026-12-17",
   "seo": {
     "titulo": "Porta-documento personalizado",
     "descricao": "Carteira porta-documento personalizada: vai para dentro da bolsa ou do bolso e sai de casa todo dia."
@@ -11,9 +12,9 @@
   "tecnicas": [
     {
       "id": "hot-stamping",
-      "servePara": "Logo metalico com brilho de acabamento premium",
+      "servePara": "Logo metálico com brilho de acabamento premium",
       "prazoDias": 6,
-      "jargao": "Hot stamping e uma folha metalica prensada a quente sobre o couro.",
+      "jargao": "Hot stamping é uma folha metálica prensada a quente sobre o couro.",
       "serveParaLogoPequeno": true
     }
   ],

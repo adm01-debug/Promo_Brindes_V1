@@ -50,8 +50,8 @@ export function noveltyFeedItem(products: CatalogProduct[], now = Date.now()): F
     id: 'novidade-semana',
     title: 'Chegou esta semana',
     summary: fresh.length === 1
-      ? 'Uma peca nova entrou no catalogo nos ultimos sete dias.'
-      : `${fresh.length} pecas novas entraram no catalogo nos ultimos sete dias.`,
+      ? 'Uma peça nova entrou no catálogo nos últimos sete dias.'
+      : `${fresh.length} peças novas entraram no catálogo nos últimos sete dias.`,
     products: fresh,
     href: '/catalogo?perfil=novos&origem=novidades',
     catalogHref: '/catalogo',
