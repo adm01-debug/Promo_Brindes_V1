@@ -43,6 +43,9 @@ export function PriceBands({ sku, faixas, quantidadeInicial }: PriceBandsProps) 
   const estimativa = useMemo(() => estimateForQuantity(carregadas ?? [], quantidade), [carregadas, quantidade]);
   if (!carregadas?.length) return null;
   const lista = carregadas;
+  // Só promete desconto por volume quando a tabela publicada o mostra: há faixas com o mesmo valor em todos os volumes.
+  const caiComVolume = new Set(lista.map((faixa) => faixa.aPartirDe)).size > 1
+    && lista.every((faixa, i) => faixa.aPartirDe <= (lista[i - 1]?.aPartirDe ?? Infinity));
 
   return (
     <section className="price-bands section" aria-labelledby="price-bands-title">
@@ -50,7 +53,7 @@ export function PriceBands({ sku, faixas, quantidadeInicial }: PriceBandsProps) 
         <div className="section-heading">
           <span className="section-kicker">Por volume</span>
           <h2 id="price-bands-title">Quanto custa, a partir de.</h2>
-          <p>Quanto maior a quantidade, menor o valor unitário. São faixas de referência.</p>
+          <p>{caiComVolume && 'Quanto maior a quantidade, menor o valor unitário. '}São faixas de referência.</p>
         </div>
 
         <ul className="price-bands__lista">
