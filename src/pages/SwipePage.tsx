@@ -19,6 +19,7 @@ import { campaignBriefLabels } from '../lib/campaignBrief';
 import { CAMPAIGN_NAME_LIMIT, cleanCampaignName } from '../lib/campaignResult';
 import { buildCampaignCard, campaignCardFileName } from '../lib/campaignShareCard';
 import { withShareOrigin } from '../lib/shareLanding';
+import { MAX_QUOTE_ITEMS } from '../lib/quoteItems';
 import { publicSiteOrigin } from '../lib/siteOrigin';
 import type { CatalogProduct } from '../types';
 import type { CatalogQuery } from '../lib/catalog';
@@ -303,6 +304,12 @@ export default function SwipePage() {
       return;
     }
     const wasInCart = cartItems.some((item) => item.productId === product.id);
+    if (direction === 'save' && !wasInCart && cartItems.length >= MAX_QUOTE_ITEMS) {
+      // `addProduct` não adiciona no limite, só abre a seleção com o aviso: a carta fica na pilha.
+      addProduct(product, undefined, undefined, { quiet: true });
+      setAnnouncement(`Sua seleção chegou ao limite de ${cartItems.length} produtos. Remova uma referência para incluir outra.`);
+      return;
+    }
     if (direction === 'save') {
       // Z-111: sem abrir a gaveta, salvar no baralho tem que dizer alguma coisa.
       if (!wasInCart) addProduct(product, undefined, undefined, { quiet: true });
@@ -517,7 +524,10 @@ export default function SwipePage() {
                 setItemReason(reasonItem.key, motivo);
                 setReasonFor(null);
               }}
-              onSkip={() => setReasonFor(null)}
+              onSkip={() => {
+                setItemReason(reasonItem.key, undefined);
+                setReasonFor(null);
+              }}
             />
           </div>
         )}
@@ -541,8 +551,9 @@ export default function SwipePage() {
           </aside>
         )}
 
-        {/* Z-116: seleção já na gaveta, "mandar para o time" e catálogo; o cartão do link sai de
-            `campaignCardImage` (api/site-page.ts), sem tipo `swipe` em api/og-card.ts. */}
+        {/* Z-116: seleção já na gaveta, "mandar para o time" e catálogo. O cartão do link /campanha/<token>
+            é gerado por api/og-card.ts (`campaignCardImage`, Z-243); a capa estática só vale sem token.
+            Não existe tipo `swipe`. */}
         {done && (
           <section className="swipe-result" aria-labelledby="swipe-result-title">
             <h2 id="swipe-result-title">

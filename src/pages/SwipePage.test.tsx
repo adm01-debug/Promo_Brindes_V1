@@ -2,6 +2,7 @@ import { cleanup, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { MAX_QUOTE_ITEMS } from '../lib/quoteItems';
 import type { CampaignBrief, CatalogProduct } from '../types';
 
 const cartState = vi.hoisted(() => ({
@@ -14,7 +15,8 @@ vi.mock('../context/quoteCart', () => ({
   useQuoteCart: () => ({
     items: cartState.items,
     campaign: cartState.campaign,
-    addProduct: (added: { id: string }) => { cartState.items = [...cartState.items, { key: `${added.id}::sem-cor`, productId: added.id }]; },
+    // Como o contexto: no limite da seleção não entra item novo.
+    addProduct: (added: { id: string }) => { if (cartState.items.length < MAX_QUOTE_ITEMS) cartState.items = [...cartState.items, { key: `${added.id}::sem-cor`, productId: added.id }]; },
     removeItem: vi.fn(),
     // Como o reducer: só grava na chave exata.
     setItemReason: (key: string, motivo?: string) => { cartState.items = cartState.items.map((item) => (item.key === key ? { ...item, motivo } : item)); },
@@ -48,7 +50,8 @@ vi.mock('../lib/hooks', () => ({
 
 import SwipePage from './SwipePage';
 
-const renderPage = () => render(<MemoryRouter initialEntries={['/escolher']}><SwipePage /></MemoryRouter>);
+const page = () => <MemoryRouter initialEntries={['/escolher']}><SwipePage /></MemoryRouter>;
+const renderPage = () => render(page());
 
 describe('modo escolha', () => {
   beforeEach(() => {
@@ -107,5 +110,35 @@ describe('modo escolha', () => {
     await userEvent.type(screen.getByRole('textbox', { name: 'Ou escreva com suas palavras' }), 'para a sacola');
     await userEvent.click(screen.getByRole('button', { name: /Guardar/ }));
     expect(screen.getByRole('textbox', { name: 'Ou escreva com suas palavras' })).toHaveValue('');
+  });
+
+  it('Z-114: "Remover motivo" apaga o motivo gravado; "Agora não" só fecha', async () => {
+    cartState.items = [{ key: 'p1::azul', productId: 'p1', motivo: 'Bonito de dar' }];
+    renderPage();
+    await userEvent.click(screen.getByRole('button', { name: /Guardar/ }));
+    await userEvent.click(screen.getByRole('button', { name: 'Remover motivo' }));
+    expect(cartState.items[0]?.motivo).toBeUndefined();
+    expect(screen.queryByText('Por que Sacola ecológica?')).toBeNull();
+
+    await userEvent.click(screen.getByRole('button', { name: /Guardar/ }));
+    await userEvent.click(screen.getByRole('button', { name: 'Agora não' }));
+    expect(screen.queryByText('Por que Caneca?')).toBeNull();
+    expect(cartState.items.map((item) => item.motivo)).toEqual([undefined, undefined]);
+  });
+
+  it('com a seleção no limite, guardar avisa o limite e a carta continua na pilha', async () => {
+    cartState.items = Array.from({ length: MAX_QUOTE_ITEMS }, (_, index) => ({ key: `x${index}::sem-cor`, productId: `x${index}` }));
+    const view = renderPage();
+    await userEvent.click(screen.getByRole('button', { name: /Guardar/ }));
+    expect(screen.getByText(`Sua seleção chegou ao limite de ${MAX_QUOTE_ITEMS} produtos. Remova uma referência para incluir outra.`)).toBeInTheDocument();
+    expect(screen.queryByText(/Item salvo/)).toBeNull();
+    expect(screen.queryByText(/na seleção$/)).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Desfazer a última carta' })).toBeNull();
+
+    // Aberta a vaga, a mesma carta entra.
+    cartState.items = cartState.items.slice(1);
+    view.rerender(page());
+    await userEvent.click(screen.getByRole('button', { name: /Guardar/ }));
+    expect(screen.getByText('Item salvo na seleção: Sacola ecológica.')).toBeInTheDocument();
   });
 });
