@@ -6,6 +6,7 @@ Gerado por `npm run db:site:schema-doc` a partir de `pg_constraint` no banco loc
 erDiagram
   admin_audit_log
   admin_ddl_log
+  approval_events
   commercial_audit_log
   commercial_operators
   consent_receipts

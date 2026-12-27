@@ -130,4 +130,20 @@ describe('token da campanha compartilhada (Z-093)', () => {
     expect(decoded.s).toBe(idea);
   });
 
+
+  // Z-218: a capa aponta para a aprovacao da propria selecao.
+  it('Z-218: capa leva o codigo da selecao e nunca a verba', async () => {
+    const selecao = '11111111-1111-4111-8111-111111111111';
+    const token = await signCampaignToken({ n: 'Kit onboarding', p: selecao, b: { br: '26-50' } } as never, SECRET);
+    const payload = await verifyCampaignToken(token!, { secret: SECRET });
+    expect(payload?.p).toBe(selecao);
+    // O link e publico e assinado, nao cifrado: o que entra nele qualquer um le.
+    expect(payload).not.toHaveProperty('b');
+  });
+
+  it('Z-218: descarta codigo que nao e UUID', async () => {
+    const token = await signCampaignToken({ n: 'Kit onboarding', p: 'nao-e-uuid' }, SECRET);
+    const payload = await verifyCampaignToken(token!, { secret: SECRET });
+    expect(payload?.p).toBeUndefined();
+  });
 });

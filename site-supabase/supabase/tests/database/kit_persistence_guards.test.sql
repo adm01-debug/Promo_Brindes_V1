@@ -1,7 +1,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(12);
+select plan(18);
 
 select ok(
   pg_catalog.to_regprocedure('site_private.enforce_valid_kit_reference_set()') is not null,
@@ -74,6 +74,55 @@ select throws_ok(
     {"id":"aaaaaaaa-1111-4111-8111-111111111111","q":50,"k":"aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee","kn":"Kit B","kq":50,"ku":1}
   ]'::jsonb, repeat('5', 64), repeat('6', 64)) $$,
   '22023', 'invalid_kit_reference_set', 'link compartilhado recusa metadados divergentes'
+);
+
+-- Z-174: o recado que vai dentro da caixa viaja na referência do kit. Antes
+-- desta guarda, `normalize_selection_references` reconstruía a referência com
+-- um conjunto fixo de chaves e `km` não estava nele: o link persistente e a
+-- seleção salva perdiam o recado em silêncio, enquanto o link curto `?s=` o
+-- preserva (decodado no próprio navegador).
+select is(
+  site_private.normalize_selection_references('[
+    {"id":"bbbbbbbb-1111-4111-8111-111111111111","q":200,"k":"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb","kn":"Kit Recado","kq":100,"ku":2,"km":"Obrigado por 2026, equipe!"},
+    {"id":"bbbbbbbb-2222-4222-8222-222222222222","q":100,"k":"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb","kn":"Kit Recado","kq":100,"ku":1,"km":"Obrigado por 2026, equipe!"}
+  ]'::jsonb) #>> '{0,km}',
+  'Obrigado por 2026, equipe!',
+  'o recado da caixa sobrevive à normalização da referência'
+);
+select is(
+  (select count(*) from pg_catalog.jsonb_array_elements(site_private.normalize_selection_references('[
+    {"id":"bbbbbbbb-1111-4111-8111-111111111111","q":200,"k":"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb","kn":"Kit Recado","kq":100,"ku":2,"km":"  Obrigado por 2026  "},
+    {"id":"bbbbbbbb-2222-4222-8222-222222222222","q":100,"k":"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb","kn":"Kit Recado","kq":100,"ku":1,"km":"  Obrigado por 2026  "}
+  ]'::jsonb)) item(value) where item.value ->> 'km' = 'Obrigado por 2026'),
+  2::bigint,
+  'o recado chega aparado nos dois componentes do kit'
+);
+select throws_ok(
+  $$ select site_private.normalize_selection_references('[
+    {"id":"bbbbbbbb-3333-4333-8333-333333333333","q":100,"km":"recado sem composição"}
+  ]'::jsonb) $$,
+  '22023', 'invalid_selection_reference', 'recado solto, sem composição de kit, é recusado'
+);
+select throws_ok(
+  $$ select site_private.normalize_selection_references(('[
+    {"id":"bbbbbbbb-4444-4444-8444-444444444444","q":200,"k":"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb","kn":"Kit Recado","kq":100,"ku":2,"km":"' || repeat('x', 141) || '"},
+    {"id":"bbbbbbbb-5555-4555-8555-555555555555","q":100,"k":"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb","kn":"Kit Recado","kq":100,"ku":1,"km":"' || repeat('x', 141) || '"}
+  ]')::jsonb) $$,
+  '22023', 'invalid_selection_reference', 'recado acima de 140 caracteres é recusado'
+);
+select throws_ok(
+  $$ select site_private.normalize_selection_references('[
+    {"id":"bbbbbbbb-6666-4666-8666-666666666666","q":200,"k":"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb","kn":"Kit Recado","kq":100,"ku":2,"km":"Recado A"},
+    {"id":"bbbbbbbb-7777-4777-8777-777777777777","q":100,"k":"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb","kn":"Kit Recado","kq":100,"ku":1,"km":"Recado B"}
+  ]'::jsonb) $$,
+  '22023', 'invalid_kit_reference_set', 'dois recados no mesmo kit são recusados'
+);
+select lives_ok(
+  $$ select public.create_site_shared_selection('[
+    {"id":"bbbbbbbb-8888-4888-8888-888888888888","q":200,"k":"bbbbbbbb-cccc-4ccc-8ccc-cccccccccccc","kn":"Kit Recado","kq":100,"ku":2,"km":"Obrigado por 2026, equipe!"},
+    {"id":"bbbbbbbb-9999-4999-8999-999999999999","q":100,"k":"bbbbbbbb-cccc-4ccc-8ccc-cccccccccccc","kn":"Kit Recado","kq":100,"ku":1,"km":"Obrigado por 2026, equipe!"}
+  ]'::jsonb, repeat('7', 64), repeat('8', 64)) $$,
+  'link compartilhado aceita kit com recado'
 );
 
 select * from finish();
