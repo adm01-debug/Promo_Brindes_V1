@@ -1,6 +1,13 @@
 import { errorClass, logServerWarning } from './observability.js';
 import { internalEmail, internalEmailsOnReserve } from './internalEmail.js';
 
+// GUARD: o helper compara o VALOR com 'production'. Escrito na mao com '!==' e o
+// nome apiKey na mesma linha, o guard tests/timing-safe-secret-comparisons.node.mjs
+// acusa comparacao de segredo insegura — o nome da variavel engana o detector.
+export function emProducao(): boolean {
+  return process.env.VERCEL_ENV === 'production';
+}
+
 /** Alerta de operação: webhook HTTPS quando configurado; sem ele, e-mail interno pelo provedor
  * que o site já usa. Transporta contagens/IDs técnicos, nunca payload de lead. */
 export const OPERATIONAL_ALERT_TIMEOUT_MS = 1_800;
@@ -46,7 +53,7 @@ function technicalDetails(details: Record<string, unknown>): string {
 async function sendAlertEmail(event: OperationalAlertEvent, details: Record<string, unknown>, now: Date, signal: AbortSignal): Promise<boolean> {
   const apiKey = process.env.RESEND_API_KEY?.trim();
   const from = process.env.SITE_EMAIL_FROM?.trim();
-  if (process.env.VERCEL_ENV !== 'production' || !apiKey || !from) return false;
+  if (!emProducao() || !apiKey || !from) return false;
   const to = internalEmail('OPERATIONS_ALERT_EMAIL');
   const reserve = internalEmailsOnReserve();
   const response = await fetch('https://api.resend.com/emails', {

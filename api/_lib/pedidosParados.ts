@@ -4,6 +4,13 @@ import { callSiteRpc } from './siteDatabase.js';
 import { internalEmail } from './internalEmail.js';
 import { errorClass, logServerInfo, logServerWarning } from './observability.js';
 
+// GUARD: o helper compara o VALOR com 'production'. Escrito na mao com '!==' e o
+// nome apiKey na mesma linha, o guard tests/timing-safe-secret-comparisons.node.mjs
+// acusa comparacao de segredo insegura — o nome da variavel engana o detector.
+export function emProducao(): boolean {
+  return process.env.VERCEL_ENV === 'production';
+}
+
 /**
  * Lembra o comercial do pedido que ninguém tocou: 4 horas úteis sem primeira resposta, 24 horas sem ser assumido, 10 e 15 dias parado. Só no expediente (feriado nacional não conta).
  * O banco diz quais e guarda que lembrou, então rodada atrasada ou repetida não duplica nem pula.
@@ -45,7 +52,7 @@ function lerEspera(value: unknown, agora: Date): PedidoParado | null {
 export async function lembrarPedidosParados(agora = new Date()): Promise<void> {
   const apiKey = process.env.RESEND_API_KEY?.trim();
   const from = process.env.SITE_EMAIL_FROM?.trim();
-  if (process.env.VERCEL_ENV !== 'production' || !apiKey || !from || !isBusinessTime(agora.getTime())) return;
+  if (!emProducao() || !apiKey || !from || !isBusinessTime(agora.getTime())) return;
   try {
     const sinal = AbortSignal.timeout(LISTAR_TIMEOUT_MS);
     const [parados, esperando] = await Promise.all([
