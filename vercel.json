@@ -74,6 +74,7 @@
     { "source": "/aprovar/:token", "destination": "/api/site-page?page=aprovar&s=:token" },
     { "source": "/duelo", "destination": "/api/site-page?page=duelo" },
     { "source": "/feed", "destination": "/api/site-page?page=feed" },
+    { "source": "/estudio", "destination": "/api/site-page?page=estudio" },
     { "source": "/:path((?!api/|_vercel/|assets/|images/|brand/|fonts/|sitemap\\.xml$|robots\\.txt$|favicon\\.svg$|manifest\\.webmanifest$|icons/).*)", "destination": "/api/not-found" }
   ],
   "headers": [

@@ -55,12 +55,12 @@ describe('noveltyFeedItem (Z-287/K07)', () => {
       title: 'Chegou esta semana',
       href: '/catalogo?perfil=novos&origem=novidades',
     });
-    expect(item?.summary).toContain('Uma peca nova');
+    expect(item?.summary).toContain('Uma peça nova');
     expect(item?.products.map((peca) => peca.id)).toEqual(['unica']);
   });
   it('a frase conta as pecas quando a semana trouxe mais de uma', () => {
     const item = noveltyFeedItem([product('a', daysAgo(1)), product('b', daysAgo(3))], NOW);
-    expect(item?.summary).toContain('2 pecas novas');
+    expect(item?.summary).toContain('2 peças novas');
     expect(item?.products.map((peca) => peca.id)).toEqual(['a', 'b']);
   });
 });

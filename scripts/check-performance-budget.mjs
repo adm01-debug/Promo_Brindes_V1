@@ -372,8 +372,11 @@ const BUDGET_LIMITS = {
   // worst-case`, ja sobre a main: entrada 615,7 raw / 153,4 Brotli (a main pura
   // no mesmo runner mediu 609,1 / 151,6). Os tetos novos mantem ~4,3 e ~4,4 KiB
   // de folga, o criterio das recalibracoes anteriores; o Brotli segue em 158.
-  entryRaw: 620,
-  entryRawWorstCase: 621,
+  // Recalibrado em 27/12/2026 de 620/621 para 622/624 KiB na entrada pelo lote da PR #824
+  // sobre a #825: o caminho da midia da ficha e o filtro de cor nos dois formatos moram em
+  // modulos da entrada. Medido: producao 618,0 aqui; pior caso 621,7 no runner da CI.
+  entryRaw: 622,
+  entryRawWorstCase: 624,
   // Brotli da entrada medido em 150,7 KiB nesta branch (104,1 na main pura);
   // 158 mantem ~7 KiB de folga.
   entryBrotli: 158,

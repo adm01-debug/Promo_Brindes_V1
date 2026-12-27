@@ -55,7 +55,7 @@ export const publicPageMeta = {
   // para leitores e buscadores, porque o conte?do do presente vem do token.
   presente: {
     title: 'Um presente da Promo Brindes',
-    description: 'Um kit de brindes montado para voc? ? abra para ver as pe?as, quem enviou e como pedir o seu.',
+    description: 'Um kit de brindes montado para você — abra para ver as peças, quem enviou e como pedir o seu.',
   },
   // Z-111: /escolher é o baralho de cartas, uma decisão por gesto.
   escolher: {

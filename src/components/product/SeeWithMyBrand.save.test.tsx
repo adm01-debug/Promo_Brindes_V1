@@ -160,11 +160,13 @@ describe('SeeWithMyBrand — salvar na conta (Z-247)', () => {
     expect(trackFunnelEvent).not.toHaveBeenCalledWith('mockup_save', expect.anything());
   });
 
-  it('sem conta mostra o caminho de login em vez do botão', () => {
+  it('sem conta mostra o caminho de login em vez do botão', async () => {
     renderBrand(null);
     // Sem conta a prévia ainda é possível com o logo deste aparelho; o botão de
     // guardar nunca aparece porque o mockup só existe dentro de uma conta.
     fireEvent.click(screen.getByRole('button', { name: /Ver com minha marca/ }));
     expect(screen.queryByRole('button', { name: 'Salvar na conta' })).toBeNull();
+    // `/entrar` é a rota de login do App.tsx; `/conta` nunca existiu.
+    expect(await screen.findByRole('link', { name: 'Entre na sua conta' })).toHaveAttribute('href', '/entrar');
   });
 });

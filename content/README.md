@@ -15,6 +15,13 @@ A planilha `planilha-modelo.csv` é o caminho curto: preencha as colunas, rode
 `node scripts/content/import-sheet.mjs content/planilha-modelo.csv` e a PR sai
 com os JSON gerados.
 
+## Data da camada (`camadaNoArEm`, Z-169)
+
+Ao publicar a primeira camada de um SKU, preencha `camadaNoArEm` com o dia
+(UTC) em que ela vai ao ar. É o que separa o antes do depois na métrica "o
+produto convence?". Editar a ficha depois muda `atualizadoEm`, nunca esta data.
+A planilha não tem essa coluna: reimportar um SKU apaga o campo, então reponha.
+
 ## O que o verificador barra
 
 `scripts/validate-product-content.mjs` (Z-137) e os schemas de `schema/`

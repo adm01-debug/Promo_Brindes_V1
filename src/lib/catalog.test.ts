@@ -164,6 +164,14 @@ describe('catálogo público', () => {
     expect(params.has('stock_quantity')).toBe(false);
   });
 
+  it('o filtro de cor casa os dois formatos de colors da view: texto e objeto { nome, swatch_url }', () => {
+    const and = buildCatalogParams({ colors: ['preto'] }).get('and') || '';
+
+    expect(and).toContain('colors.cs."[\\"PRETO\\"]"');
+    expect(and).toContain('colors.cs."[{\\"nome\\":\\"PRETO\\"}]"');
+    expect(and.match(/or\(/g)).toHaveLength(1);
+  });
+
   it('expande sinônimos dentro de OR sem transformar alternativas em exigências simultâneas', () => {
     const and = buildCatalogParams({ search: 'power bank' }).get('and') || '';
     expect(and).toContain('name.imatch.p[oóôõ]w[eéê]rb[aáàâã]nk');
