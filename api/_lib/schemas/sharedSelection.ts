@@ -14,7 +14,7 @@ import type { FieldIssue, FieldIssueCode } from '../apiError.js';
  */
 
 /** As ações aceitas, na ordem em que o handler as despacha. */
-export const SHARED_SELECTION_ACTIONS = ['create', 'read', 'revoke', 'approval-response', 'approval-responses', 'present'] as const;
+export const SHARED_SELECTION_ACTIONS = ['create', 'read', 'revoke', 'approval-response', 'approval-responses', 'link-request', 'present'] as const;
 
 export type SharedSelectionAction = (typeof SHARED_SELECTION_ACTIONS)[number];
 
@@ -53,6 +53,7 @@ const FIELD_BY_ACTION: Readonly<Record<SharedSelectionAction, { field: string; c
   revoke: { field: 'token', code: 'invalid_format' },
   'approval-response': { field: 'token', code: 'invalid_format' },
   'approval-responses': { field: 'token', code: 'invalid_format' },
+  'link-request': { field: 'links', code: 'invalid_value' },
   present: { field: 'items', code: 'invalid_value' },
 };
 

@@ -1,6 +1,6 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '../../shared/site-database.types';
-import { resolveSiteSupabaseRuntimeConfig } from './siteSupabaseConfig';
+import { CUSTOMER_SESSION_STORAGE_KEY, resolveSiteSupabaseRuntimeConfig } from './siteSupabaseConfig';
 
 const { url: configuredUrl, publishableKey: configuredKey } = resolveSiteSupabaseRuntimeConfig();
 
@@ -10,7 +10,7 @@ export const siteSupabase: SupabaseClient<Database> | null = configuredUrl && co
         persistSession: true,
         autoRefreshToken: true,
         detectSessionInUrl: true,
-        storageKey: 'promo-brindes-customer-session',
+        storageKey: CUSTOMER_SESSION_STORAGE_KEY,
       },
     })
   : null;

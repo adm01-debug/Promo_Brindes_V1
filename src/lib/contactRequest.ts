@@ -52,5 +52,6 @@ export async function submitContactRequest(payload: ContactRequestPayload): Prom
     return { mode: 'email', href: buildContactEmailHref(payload, email) };
   }
   const data = await postJson(endpoint, payload, 'contato', payload.clientRequestId);
+  void import('./linkOwnership').then(({ linkSelectionsToRequest }) => linkSelectionsToRequest(data.requestId, payload.clientRequestId)).catch(() => undefined);
   return { mode: 'endpoint', requestId: data.requestId };
 }
