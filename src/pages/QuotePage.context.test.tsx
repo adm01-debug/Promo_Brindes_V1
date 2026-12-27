@@ -425,6 +425,22 @@ describe('validacao antecipada por campo (CA 075)', () => {
     expect(eventDate).toHaveAttribute('aria-invalid', 'false');
   });
 
+  it('sair do recebimento volta a cobrar o conflito que uma data intermediária tinha apagado (Z-105)', () => {
+    renderPage();
+    const eventDate = screen.getByLabelText('Quando é o evento? opcional');
+    const deadline = screen.getByLabelText('Quando você precisa receber? opcional');
+    fireEvent.change(deadline, { target: { value: '2099-03-10' } });
+    fireEvent.change(eventDate, { target: { value: '2099-03-01' } });
+    fireEvent.blur(eventDate);
+
+    // digitar o dia no teclado passa por um valor sem conflito antes do final
+    fireEvent.change(deadline, { target: { value: '2099-03-01' } });
+    fireEvent.change(deadline, { target: { value: '2099-03-15' } });
+    fireEvent.blur(deadline);
+
+    expect(eventDate).toHaveAccessibleDescription('A data de recebimento não pode ficar depois da data do evento.');
+  });
+
   it('só cobra o par de verba quando o foco sai dos dois campos (Z-105)', () => {
     renderPage();
     const scope = screen.getByLabelText('Investimento considerado opcional');
