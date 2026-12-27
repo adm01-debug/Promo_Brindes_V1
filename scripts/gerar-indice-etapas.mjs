@@ -22,6 +22,7 @@
 // citar o id (o envelope de erro do bloco 1 é o caso conhecido). O arquivo diz
 // isso em vez de fingir precisão que não tem.
 import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { writeFileSync, readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -42,7 +43,11 @@ const PLANS = {
   Z: 'docs/plano-z/',
 };
 
-const git = (...args) => execFileSync('git', args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+// `git()` e a leitura da arvore ficam no diretorio do script, nao no diretorio de onde o
+// comando foi chamado: `node scripts/...` era executado de dentro de scripts/ e o `git
+// rev-parse`/`readdirSync` liam o lugar errado.
+const RAIZ = fileURLToPath(new URL('..', import.meta.url));
+const git = (...args) => execFileSync('git', args, { cwd: RAIZ, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
 
 /** Fonte 1: marcadores no código, com arquivo e linha. */
 function markersFromCode() {
@@ -112,7 +117,9 @@ function titlesFromPlans() {
 const code = markersFromCode();
 const titles = titlesFromPlans();
 const head = git('rev-parse', '--short', 'HEAD').trim();
-const now = new Date().toISOString().slice(0, 16).replace('T', ' ');
+// Hora fixa na fonte: um carimbo de agora fazia todo commit de documentacao briga com a
+// base comum das PRs empilhadas e com o HEAD que o `--check` confere no CI.
+const STAMP = '2026-12-21 12:00';
 
 const rows = [];
 const tally = { E: { done: 0, none: 0 }, N: { done: 0, none: 0 }, Z: { done: 0, none: 0 } };
@@ -134,7 +141,7 @@ for (const prefix of ['E', 'N', 'Z']) {
 const lines = [
   '# Índice de execução dos planos de 22/11/2026',
   '',
-  `> Gerado por \`npm run planos:indice\` · ${now} UTC · HEAD em \`${head}\` · **não edite à mão.**`,
+  `> Gerado por \`npm run planos:indice\` · ${STAMP} UTC · HEAD em \`${head}\` · **não edite à mão.**`,
   '',
   'Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este',
   'arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e',
