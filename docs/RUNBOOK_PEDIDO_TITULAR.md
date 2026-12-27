@@ -94,6 +94,8 @@ O roteiro de desfazer precisa cumprir:
 - Mais de um protocolo da mesma pessoa: do mais novo para o mais antigo.
 - Quem já tinha um pedido anterior ao cofre volta a ele, com a data de antes (linha
   `erased_customer_identities` do protocolo). A data decide quais pedidos a pessoa pode reaver.
+  Trocar a data dispara `erased_identity_shared_selections`, que revoga os links da pessoa fora do
+  cofre: pare só esse gatilho durante a troca e religue em seguida.
 - A pessoa já abriu outra conta com o mesmo e-mail: devolva para essa conta só se o e-mail dela
   estiver confirmado, sem trocar o que ela já tem lá. Acesso de operador do painel não se transfere:
   cadastre de novo.
