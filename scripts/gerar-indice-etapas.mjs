@@ -22,6 +22,7 @@
 // citar o id (o envelope de erro do bloco 1 é o caso conhecido). O arquivo diz
 // isso em vez de fingir precisão que não tem.
 import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { writeFileSync, readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -42,7 +43,11 @@ const PLANS = {
   Z: 'docs/plano-z/',
 };
 
-const git = (...args) => execFileSync('git', args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+// `git()` e a leitura da arvore ficam no diretorio do script, nao no diretorio de onde o
+// comando foi chamado: `node scripts/...` era executado de dentro de scripts/ e o `git
+// rev-parse`/`readdirSync` liam o lugar errado.
+const RAIZ = fileURLToPath(new URL('..', import.meta.url));
+const git = (...args) => execFileSync('git', args, { cwd: RAIZ, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
 
 /** Fonte 1: marcadores no código, com arquivo e linha. */
 function markersFromCode() {
