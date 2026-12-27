@@ -602,7 +602,7 @@ Trilha do exercicio dos direitos do titular (LGPD art. 18) na Area do Cliente: a
 | `get_site_shared_selection` | `p_token uuid, p_identifier_hash text` | — |
 | `get_site_shared_selection_logo` | `p_token uuid, p_identifier_hash text` | Z-194: devolve bucket e caminho do logo autorizado de um link, ou nulo quando nao ha consentimento ou o arquivo saiu da retencao. |
 | `increment_magazine_open` | `p_token text` | Incrementa open_count e grava last_open_at na revista via selection_token. So service_role/site_api (api/_lib/sharedSelections.ts); anon e authenticated nao chamam (issue #703). |
-| `link_my_shared_selections` | `p_links jsonb` | Liga a conta de quem chama os links que ela prova ter criado (chave de gestao) e os das revistas dela. Serve ao apagamento do titular. |
+| `link_my_shared_selections` | `p_links jsonb` | Liga a conta de quem chama os links que ela prova ter criado (chave de gestao). Serve ao apagamento do titular. |
 | `link_site_shared_selections` | `p_request_id uuid, p_client_request_id text, p_identifier_hash text, p_links jsonb` | Liga ao e-mail do pedido ou contato recem-enviado os links que o mesmo navegador prova ter criado. Pedido desconhecido devolve zero. |
 | `list_my_brand_kits` | `` | Z-243: kits de marca do auth.uid(), do mais novo para o mais antigo. Devolve [] quando a conta ainda nao guardou nenhum. Exige e-mail confirmado. |
 | `list_my_briefing_assets` | `` | — |

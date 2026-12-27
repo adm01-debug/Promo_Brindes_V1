@@ -623,7 +623,7 @@ export type Database = {
         Returns: Json
       }
       increment_magazine_open: { Args: { p_token: string }; Returns: undefined }
-      link_my_shared_selections: { Args: { p_links?: Json }; Returns: number }
+      link_my_shared_selections: { Args: { p_links: Json }; Returns: number }
       link_site_shared_selections: {
         Args: {
           p_client_request_id: string

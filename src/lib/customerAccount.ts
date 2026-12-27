@@ -104,7 +104,7 @@ export function customerStatusTone(status: CustomerQuoteStatus): 'new' | 'progre
   return 'new';
 }
 
-/** Sob demanda: importado aqui de forma fixa, o módulo tiraria o SDK da entrada e pesaria no início. */
+/** Sob demanda: quem só navega não baixa o módulo. */
 async function linkDeviceSelections(): Promise<void> {
   try {
     await (await import('./linkOwnership')).linkSelectionsToAccount();

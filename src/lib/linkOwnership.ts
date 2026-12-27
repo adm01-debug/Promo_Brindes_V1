@@ -7,6 +7,8 @@
  */
 import { managedSharedSelectionToken, managedSharedSelectionTokens } from './sharedSelection';
 import { runSiteRpc } from './siteRpc';
+// Fixo de propósito: o SDK já está na entrada, e importá-lo sob demanda daqui o separaria dela.
+import { siteSupabase } from './siteSupabase';
 
 const MAX_LINKS = 50;
 const TIMEOUT_MS = 5_000;
@@ -39,7 +41,6 @@ export async function linkSelectionsToAccount(): Promise<void> {
   const links = managedLinks();
   if (!links.length) return;
   try {
-    const { siteSupabase } = await import('./siteSupabase');
     if (!siteSupabase) return;
     const { data } = await siteSupabase.auth.getSession();
     if (!data.session) return;

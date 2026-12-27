@@ -225,7 +225,8 @@ export function managedSharedSelectionToken(token: string, now = Date.now()): st
 
 /**
  * Links criados neste navegador continuam revogáveis depois de recarregar.
- * A chave de gestão nunca sai deste dispositivo nem é apresentada na interface.
+ * A chave de gestão nunca é apresentada na interface; só vai ao site como prova de posse, para
+ * revogar o link ou ligá-lo à pessoa que o criou (linkOwnership).
  */
 export function managedSharedSelectionTokens(now = Date.now()): string[] {
   const storage = safeLocalStorage();
