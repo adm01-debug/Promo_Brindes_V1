@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 522,
- "arestas": 1582,
+ "nos": 523,
+ "arestas": 1586,
  "hubs": [
   {
    "arquivo": "src/types.ts",
@@ -42,7 +42,7 @@
   },
   {
    "arquivo": "api/_lib/observability.ts",
-   "importado_por": 26
+   "importado_por": 27
   },
   {
    "arquivo": "src/components/feed/feedItems.ts",
@@ -69,16 +69,16 @@
    "importado_por": 19
   },
   {
+   "arquivo": "api/_lib/siteDatabase.ts",
+   "importado_por": 19
+  },
+  {
    "arquivo": "src/lib/images.ts",
    "importado_por": 19
   },
   {
    "arquivo": "src/lib/quoteItems.ts",
    "importado_por": 19
-  },
-  {
-   "arquivo": "api/_lib/siteDatabase.ts",
-   "importado_por": 18
   },
   {
    "arquivo": "shared/pageMeta.ts",

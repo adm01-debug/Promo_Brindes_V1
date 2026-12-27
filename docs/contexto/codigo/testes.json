@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 623,
+ "total": 625,
  "por_tipo": {
   "contrato": 18,
   "e2e": 58,
   "pytest": 4,
-  "unit": 480
+  "unit": 481
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "tests/",
-   "arquivos": 185
+   "arquivos": 186
   },
   {
    "padrao": "e2e/",
@@ -3877,6 +3877,15 @@
    "casos": 9
   },
   {
+   "arquivo": "tests/api/eventos-vigia.test.ts",
+   "tipo": "unit",
+   "linhas": 63,
+   "testa": [
+    "api/_lib/eventosVigia.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "tests/api/fatorx-smoke.test.ts",
    "tipo": "unit",
    "linhas": 38,
@@ -3978,12 +3987,13 @@
   {
    "arquivo": "tests/api/maxDuration.test.ts",
    "tipo": "unit",
-   "linhas": 161,
+   "linhas": 162,
    "testa": [
     "api/_lib/catalogValidation.ts",
     "api/_lib/commercialTeamAlerts.ts",
     "api/_lib/cronHeartbeats.ts",
     "api/_lib/eventosDespachante.ts",
+    "api/_lib/eventosVigia.ts",
     "api/_lib/leadHandler.ts",
     "api/_lib/operationalAlerts.ts",
     "api/_lib/publicProductPage.ts",
@@ -5290,6 +5300,7 @@
   "site-supabase/supabase/tests/database/default_privileges.test.sql",
   "site-supabase/supabase/tests/database/demand_by_sector.test.sql",
   "site-supabase/supabase/tests/database/email_normalization.test.sql",
+  "site-supabase/supabase/tests/database/fila_de_avisos_cuidada.test.sql",
   "site-supabase/supabase/tests/database/force_rls_hygiene.test.sql",
   "site-supabase/supabase/tests/database/function_catalog_hygiene.test.sql",
   "site-supabase/supabase/tests/database/kit_composition.test.sql",
@@ -5335,6 +5346,7 @@
   "api/_lib/cronHeartbeats.ts": 3,
   "api/_lib/curatedPagePreviews.ts": 3,
   "api/_lib/eventosDespachante.ts": 2,
+  "api/_lib/eventosVigia.ts": 2,
   "api/_lib/fileSignatures.ts": 2,
   "api/_lib/httpRequest.ts": 1,
   "api/_lib/ideasPrompt.ts": 2,

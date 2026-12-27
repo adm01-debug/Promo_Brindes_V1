@@ -394,6 +394,7 @@
     "claim_site_quote_notification",
     "create_site_contact_request",
     "create_site_quote_request",
+    "eventos_cuidar",
     "eventos_finalizar",
     "eventos_reservar_lote",
     "eventos_segredo_destino",
@@ -410,7 +411,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 26
+   "arquivos_puxados": 27
   },
   {
    "protegida": false,
@@ -2899,6 +2900,7 @@
     "claim_site_quote_notification",
     "create_site_contact_request",
     "create_site_quote_request",
+    "eventos_cuidar",
     "eventos_finalizar",
     "eventos_reservar_lote",
     "eventos_segredo_destino",

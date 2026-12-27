@@ -6,7 +6,7 @@
   "shared/site-database.types.ts",
   "site-supabase/supabase/migrations"
  ],
- "migrations": 121,
+ "migrations": 122,
  "seeds": [],
  "avisos": [
   "6 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -55,6 +55,7 @@
   "evento_inbox_ao_receber",
   "evento_inbox_processar",
   "eventos_cron_valido",
+  "eventos_cuidar",
   "eventos_destino_ativar",
   "eventos_destino_salvar",
   "eventos_finalizar",
@@ -163,6 +164,7 @@
   "site_private.lead_captado_dados",
   "site_private.lead_captado_montar",
   "site_private.lead_captado_pode_sair",
+  "site_private.lead_captado_removido",
   "site_private.lead_captado_republicar",
   "site_private.lead_captado_retido",
   "site_private.log_admin_ddl",
@@ -241,6 +243,13 @@
    "evento": "update of contact_name",
    "tabela": "site_private.contact_requests",
    "funcao": "site_private.anonimizar_lead_captado"
+  },
+  {
+   "nome": "contact_requests_lead_removido",
+   "quando": "after",
+   "evento": "delete",
+   "tabela": "site_private.contact_requests",
+   "funcao": "site_private.lead_captado_removido"
   },
   {
    "nome": "contact_requests_publicar_lead",
@@ -388,6 +397,13 @@
    "evento": "update of contact_name",
    "tabela": "site_private.quote_requests",
    "funcao": "site_private.anonimizar_lead_captado"
+  },
+  {
+   "nome": "quote_requests_lead_removido",
+   "quando": "after",
+   "evento": "delete",
+   "tabela": "site_private.quote_requests",
+   "funcao": "site_private.lead_captado_removido"
   },
   {
    "nome": "quote_requests_publicar_lead",
@@ -1791,6 +1807,7 @@
     "contact_requests_enforce_status_transition",
     "contact_requests_enqueue_commercial_alert",
     "contact_requests_lead_apagado",
+    "contact_requests_lead_removido",
     "contact_requests_publicar_lead",
     "contact_requests_segurar_lead",
     "contact_requests_set_updated_at"
@@ -4066,6 +4083,7 @@
     "quote_requests_enforce_status_transition",
     "quote_requests_enqueue_confirmations",
     "quote_requests_lead_apagado",
+    "quote_requests_lead_removido",
     "quote_requests_publicar_lead",
     "quote_requests_record_customer_event",
     "quote_requests_segurar_lead",
@@ -4669,6 +4687,11 @@
   },
   {
    "nome": "duplicate_my_magazine",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "eventos_cuidar",
    "definida": true,
    "usada_em": 1
   },

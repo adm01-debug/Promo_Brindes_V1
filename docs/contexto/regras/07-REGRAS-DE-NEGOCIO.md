@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `095c53b239` · branch `main` · 2026-12-27 18:38 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a156b03fa9` · branch `main` · 2026-12-27 19:37 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -644,6 +644,8 @@ Nenhuma nova.
 | quote_requests_segurar_lead | AFTER UPDATE OF STATUS | `site_private.quote_requests` | `lead_captado_retido` | `new.status = 'spam' and old.status is distinct from new.status` |
 | contact_requests_segurar_lead | AFTER UPDATE OF STATUS | `site_private.contact_requests` | `lead_captado_retido` | `new.status = 'spam' and old.status is distinct from new.status` |
 | outbox_entregas_barrar_lead | BEFORE INSERT OR UPDATE OF STATUS | `outbox_entregas` | `barrar_lead_captado` | `new.status in ('pendente', 'enviando', 'erro')` |
+| quote_requests_lead_removido | AFTER DELETE | `site_private.quote_requests` | `lead_captado_removido` |  |
+| contact_requests_lead_removido | AFTER DELETE | `site_private.contact_requests` | `lead_captado_removido` |  |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -986,7 +988,7 @@ Transições declaradas no banco — linhas que as migrations inserem em tabela 
 | ContractVersion | v1 \| v2 | `api/_lib/contractVersion.ts` |
 | LeadKind | quote \| contact | `api/_lib/contracts.ts` |
 | CronName | retention \| notifications \| commercial-alerts | `api/_lib/cronHeartbeats.ts` |
-| OperationalAlertEvent | notification_queue_alert \| notification_cron_failed \| retention_cron_failed \| commercial_alerts_cron_failed \| public_catalog_unavailable \| retention_backlog_saturated \| cron_watchdog_unhealthy \| cron_watchdog_failed \| ideas_global_budget_near_limit | `api/_lib/operationalAlerts.ts` |
+| OperationalAlertEvent | notification_queue_alert \| notification_cron_failed \| retention_cron_failed \| commercial_alerts_cron_failed \| public_catalog_unavailable \| retention_backlog_saturated \| cron_watchdog_unhealthy \| cron_watchdog_failed \| ideas_global_budget_near_limit \| site_events_need_attention | `api/_lib/operationalAlerts.ts` |
 | ProviderEventApplyReason | duplicate \| delivery_not_found \| delivery_state_already_set | `api/_lib/siteDatabase.ts` |
 | WebhookEventVersion | v1 \| v2 | `api/_lib/webhookVersion.ts` |
 | SHARED_SELECTION_ACTIONS | 'create', 'read', 'revoke', 'approval-response', 'approval-responses', 'present' | `api/_lib/schemas/sharedSelection.ts` |
@@ -1683,6 +1685,7 @@ _nenhum item encontrado_
 | `POST_TIMEOUT_MS` | `4_000` | `api/_lib/eventosDespachante.ts` |
 | `FINALIZE_TIMEOUT_MS` | `2_000` | `api/_lib/eventosDespachante.ts` |
 | `LOTE` | `10` | `api/_lib/eventosDespachante.ts` |
+| `CUIDAR_TIMEOUT_MS` | `3_000` | `api/_lib/eventosVigia.ts` |
 | `IDEA_CATALOG_LIMIT` | `400` | `api/_lib/ideaCatalog.ts` |
 | `IDEA_PROMPT_CANDIDATES` | `24` | `api/_lib/ideaCatalog.ts` |
 | `REQUEST_TIMEOUT_MS` | `8_000` | `api/_lib/ideaCatalog.ts` |
@@ -1918,8 +1921,7 @@ _nenhum item encontrado_
 | `SIMILAR_BRIEFING_WINDOW_MS` | `60 * 60 * 1_000` | `src/lib/similarBriefing.ts` |
 | `SITE_RPC_TIMEOUT_MS` | `12_000` | `src/lib/siteRpc.ts` |
 | `SWIPE_MIN_CARDS` | `8` | `src/lib/swipeDeck.ts` |
-| `SWIPE_MAX_CARDS` | `24` | `src/lib/swipeDeck.ts` |
-| … +29 linhas — lista completa em `context.json` | | |
+| … +30 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -2017,6 +2019,7 @@ _nenhum item encontrado_
 | `delete from site_private.shared_selection_rate_limits bucket where bucket.updated_at <= now() - interval '30 days';` | `site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql` |
 | `delete from site_private.shared_selections selection where selection.expires_at <= now() or (selection.revoked_at is not null and selection.revoked_at <= now() …` | `site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql` |
 | `where archived_at < now() - interval '90 days'` | `site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql` |
+| `where (e.status = 'morto' or (e.status in ('pendente', 'erro', 'enviando') and o.ocorrido_em < now() - interval '1 hour' and e.tentativas > 0))` | `site-supabase/supabase/migrations/20261227030000_fila_de_avisos_cuidada.sql` |
 | `cursorTimer.current = setTimeout(() => setCursorHidden(true), 3000);` | `src/components/ApprovalPresentation.tsx` |
 | `window.setTimeout(() => setCopied(null), 4000);` | `src/components/approval/ApproveActions.tsx` |
 | `const timer = window.setTimeout(() => setNotice(null), 2600);` | `src/components/feed/FeedShell.tsx` |
@@ -2355,7 +2358,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (6088 testes em 606 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6118 testes em 608 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2410,6 +2413,7 @@ _nenhum item encontrado_
 | `src/lib/useOccasionFavorites.test.tsx` | 26 | useOccasionFavorites · preserva uma adição confirmada quando uma leitura iniciada antes dela retorna vazia · preserva uma remoção enquanto uma leitura antiga ainda contém o favorito · não deixa uma leitura antiga apagar a escrita anterior quando a intenção seguinte falha … |
 | `site-supabase/supabase/tests/database/account_moments.test.sql` | 25 | list_my_moments existe · save_my_moment existe · delete_my_moment existe · validador do titulo existe … |
 | `site-supabase/supabase/tests/database/customer_message_events.test.sql` | 24 | check de event_type aceita message · operador responde o ajuste · a resposta produziu exatamente um evento de mensagem · o titulo da mensagem e fixo, sem copiar o texto do cliente … |
+| `site-supabase/supabase/tests/database/fila_de_avisos_cuidada.test.sql` | 24 | sem destino cadastrado nada sai e nada vira alerta · o aviso guardado continua guardado · com destino, o que esperava entra na fila sozinho · o aviso do pedido removido e encerrado … |
 | `src/lib/commemorativeDates.test.ts` | 24 | commemorativeDates · calcula datas móveis brasileiras sem depender do fuso do navegador · mantem 29 de fevereiro em ano bissexto e nao desloca o dia seguinte · escapa virgula, ponto e virgula, barra invertida e quebra de linha no ICS … |
 | `tests/validate-commercial-claims.node.mjs` | 24 | inventario valido passa sem erros · inventario sem afirmacoes reprova · afirmacao sem localizacao reprova · campo obrigatorio ausente reprova … |
 | `tests/validate-env-example.node.mjs` | 24 | extrai só nomes em maiúsculas de process.env · acusa variável lida por api/ e ausente do exemplo · variável citada apenas em comentário conta como documentada · prefixo igual não cobre nome mais longo … |
@@ -2658,8 +2662,7 @@ _nenhum item encontrado_
 | `src/lib/commercialBackoffice.contacts.test.ts` | 6 | RPCs de contato do back-office · lista contatos com filtro, busca aparada e paginação · omite filtro e busca vazios e usa a página padrão · propaga o erro do banco sem traduzir … |
 | `src/lib/customerOccasionFavorites.test.ts` | 6 | favoritos de datas na conta · lê apenas IDs editoriais e elimina duplicidades · normaliza a escrita e exige confirmação idempotente do servidor · rejeita payloads e identificadores que não podem representar uma data editorial … |
 | `src/lib/feedRanking.test.ts` | 6 | ranking local da visita (Z-074) · mantem a ordem inicial quando o historico esta vazio · sobe para a frente o item parecido com o que foi visto · nao deixa mais de 40% de itens parecidos na janela da frente … |
-| `src/lib/feedViews.test.ts` | 6 | memoria de visualizacao do feed (Z-075) · conta uma vez por item, mesmo chamando de novo · sobrevive ao remonte da mesma sessao, lendo o sessionStorage · guarda no maximo 200 itens e mantem os mais recentes … |
-| … +306 linhas — lista completa em `context.json` | | |
+| … +308 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -2736,6 +2739,8 @@ _nenhum item encontrado_
 | * Best-effort de proposito: o heartbeat e observabilidade, nao pode derrubar a | `api/_lib/cronHeartbeats.ts` |
 | E-059: status fora do contrato não pode passar por saudável no vigia. | `api/_lib/cronHeartbeats.ts` |
 | * Nunca lança: aviso entre sistemas não pode derrubar o alerta por e-mail que roda junto. */ | `api/_lib/eventosDespachante.ts` |
+| não pode mais sair e refaz o que falhou ao publicar; aqui o que sobra vira alerta interno, | `api/_lib/eventosVigia.ts` |
+| * Nunca lança: roda junto do alerta comercial e não pode derrubá-lo. */ | `api/_lib/eventosVigia.ts` |
 | * O filtro por faixa de quantidade é do código, não do modelo: peça cujo mínimo | `api/_lib/ideaCatalog.ts` |
 | * Teto de linhas lidas; o prompt recebe no máximo IDEA_PROMPT_CANDIDATES. */ | `api/_lib/ideaCatalog.ts` |
 | O mínimo da peça precisa caber no pedido; mínimo desconhecido entra. | `api/_lib/ideaCatalog.ts` |
@@ -2982,6 +2987,4 @@ _nenhum item encontrado_
 | * E-150: quando o visitante digita uma quantidade abaixo do mínimo, o carrinho | `src/lib/quantityAdjustment.ts` |
 | eleva o valor ao mínimo. Esta frase diz o que aconteceu, em vez de corrigir em silêncio. | `src/lib/quantityAdjustment.ts` |
 | * Data em São Paulo (YYYY-MM-DD) — o prazo é comercial, não depende do fuso do navegador. */ | `src/lib/quoteBriefing.ts` |
-| em conversa. Mostra verba+praca, prazo e canal, nessa ordem de decisao. | `src/lib/quoteBriefing.ts` |
-| Z-107: o briefing é trabalho de vários minutos (prazo, verba, referências) e | `src/lib/quoteDraft.ts` |
-| … +97 linhas — lista completa em `context.json` | |
+| … +99 linhas — lista completa em `context.json` | |

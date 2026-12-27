@@ -1,9 +1,9 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 270,
+ "total": 271,
  "por_camada": {
-  "api": 78,
+  "api": 79,
   "context": 4,
   "lib": 185,
   "python": 3
@@ -337,6 +337,35 @@
    "externos": [
     "node:crypto"
    ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "api"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "api/_lib/eventosVigia.ts",
+   "camada": "api",
+   "exports": [
+    "EVENTOS_VIGIA_TIMEOUT_MS",
+    "cuidarDosEventos"
+   ],
+   "export_default": null,
+   "linhas": 40,
+   "tabelas": [],
+   "rpcs": [
+    "eventos_cuidar"
+   ],
+   "edges": [],
+   "env": [
+    "OPERATIONS_ALERT_WEBHOOK_URL",
+    "VERCEL_ENV"
+   ],
+   "externos": [],
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
@@ -754,7 +783,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 26,
+   "usado_por": 27,
    "usado_por_modulos": [
     "api",
     "api/_lib"
@@ -783,9 +812,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 6,
+   "usado_por": 7,
    "usado_por_modulos": [
-    "api"
+    "api",
+    "api/_lib"
    ],
    "coberto_por_testes": 2,
    "orfao": false
@@ -1362,7 +1392,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 15,
+   "usado_por": 16,
    "usado_por_modulos": [
     "api",
     "api/_lib"
@@ -1616,7 +1646,7 @@
     "handler"
    ],
    "export_default": "handler",
-   "linhas": 162,
+   "linhas": 163,
    "tabelas": [],
    "rpcs": [
     "claim_site_commercial_team_alerts"

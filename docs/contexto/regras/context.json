@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "095c53b2395ec307407c767a53d084eb48ee7c36",
+  "sha": "a156b03fa903d1ead91b3798734c88ed8ffafd4e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-27 18:38 UTC",
-  "files_total": 1718,
-  "code_files": 1276,
-  "code_lines": 183202,
+  "generated_at": "2026-12-27 19:37 UTC",
+  "files_total": 1722,
+  "code_files": 1280,
+  "code_lines": 183486,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "c2b3687b9c441dcb",
+ "facts_hash": "5a65b33bea62d5d4",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -372,9 +372,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 657,
+   ".ts": 659,
    ".tsx": 300,
-   ".sql": 192,
+   ".sql": 194,
    ".mjs": 118,
    ".py": 8,
    ".js": 1
@@ -3554,6 +3554,24 @@
     "condition": "new.status in ('pendente', 'enviando', 'erro')",
     "each": "row",
     "src": "site-supabase/supabase/migrations/20261227013000_lead_captado_respeita_retirada.sql"
+   },
+   {
+    "name": "quote_requests_lead_removido",
+    "when": "AFTER DELETE",
+    "table": "site_private.quote_requests",
+    "function": "lead_captado_removido",
+    "condition": "",
+    "each": "row",
+    "src": "site-supabase/supabase/migrations/20261227030000_fila_de_avisos_cuidada.sql"
+   },
+   {
+    "name": "contact_requests_lead_removido",
+    "when": "AFTER DELETE",
+    "table": "site_private.contact_requests",
+    "function": "lead_captado_removido",
+    "condition": "",
+    "each": "row",
+    "src": "site-supabase/supabase/migrations/20261227030000_fila_de_avisos_cuidada.sql"
    }
   ],
   "functions": {
@@ -6331,6 +6349,37 @@
      "evento_publicacao_falha",
      "of"
     ]
+   },
+   "lead_captado_removido": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "site-supabase/supabase/migrations/20261227030000_fila_de_avisos_cuidada.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_ids jsonb := jsonb_build_object('lead_captado_id', old.id::text); begin perform site_private.segurar_lead_captado(old.id, 'pedido ou contato removido'); update public.evento_publicacao_falha f set dados = null where f.tipo = 'lead.captado' and f.ids @> v_ids and f.dados is not null; update public.outbox o set dados = o.dados - array['nome', 'empresa', 'telefone', 'email', 'cidade'] where o.tipo = 'lead.captado' and o.ids @> v_ids; return null; end;",
+    "raises": [],
+    "tables": [
+     "evento_publicacao_falha",
+     "outbox"
+    ]
+   },
+   "eventos_cuidar": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "site-supabase/supabase/migrations/20261227030000_fila_de_avisos_cuidada.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare r record; v_retidos integer := 0; v_republicados integer; v_problemas jsonb; begin for r in select distinct (o.ids ->> 'lead_captado_id')::uuid as lead from public.outbox_entregas e join public.outbox o on o.evento_id = e.evento_id where o.tipo = 'lead.captado' and e.status in ('pendente', 'erro', 'enviando') loop if not site_private.lead_captado_pode_sair(r.lead) then perform site_private.segurar_lead_captado(r.lead, 'aviso nao pode mais sair'); v_retidos := v_retidos + 1; end if; end loop; v_republicados := site_private.lead_captado_republicar(50); select coalesce(jsonb_agg(to_jsonb(p) order by p.motivo, p.destino), '[]'::jsonb) into v_problemas from ( select 'erro_ao_publicar' as …",
+    "raises": [],
+    "tables": [
+     "evento_destinos",
+     "evento_publicacao_falha",
+     "outbox",
+     "outbox_entregas",
+     "v_problemas"
+    ]
    }
   },
   "enums": {},
@@ -6988,7 +7037,8 @@
    "site-supabase/supabase/migrations/20261226215000_promo_eventos.sql",
    "site-supabase/supabase/migrations/20261226215500_publicar_lead_captado.sql",
    "site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql",
-   "site-supabase/supabase/migrations/20261227013000_lead_captado_respeita_retirada.sql"
+   "site-supabase/supabase/migrations/20261227013000_lead_captado_respeita_retirada.sql",
+   "site-supabase/supabase/migrations/20261227030000_fila_de_avisos_cuidada.sql"
   ],
   "rls": {
    "site_private.quote_requests": "forced",
@@ -11593,6 +11643,30 @@
     "objkind": "table",
     "roles": "service_role",
     "src": "site-supabase/supabase/migrations/20261227013000_lead_captado_respeita_retirada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "site_private.lead_captado_removido",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261227030000_fila_de_avisos_cuidada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_cuidar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261227030000_fila_de_avisos_cuidada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_cuidar",
+    "objkind": "function",
+    "roles": "service_role, site_api",
+    "src": "site-supabase/supabase/migrations/20261227030000_fila_de_avisos_cuidada.sql"
    }
   ],
   "raises": [
@@ -14882,8 +14956,8 @@
   },
   {
    "module": "api",
-   "files": 79,
-   "lines": 10210,
+   "files": 80,
+   "lines": 10251,
    "tables": [],
    "exports": [
     "approval-token.ts: handler, async",
@@ -14924,8 +14998,8 @@
     "cronHeartbeats.ts: CronName, CRON_HEARTBEAT_TIMEOUT_MS, recordCronHeartbeat, CronHeartbeatStatus, readCronHeartbeats",
     "curatedPagePreviews.ts: CuratedPagePreview, catalogPreviews, occasionPreviews",
     "eventosDespachante.ts: EVENTOS_TIMEOUT_MS, ResumoDosEventos, chaveDoSegredo, cabecalhosDoAviso, despacharEventos",
-    "fatorxAgents.ts: searchIntentAgent",
-    "fileSignatures.ts: matchesDeclaredFileSignature, readSignaturePrefix"
+    "eventosVigia.ts: EVENTOS_VIGIA_TIMEOUT_MS, cuidarDosEventos",
+    "fatorxAgents.ts: searchIntentAgent"
    ],
    "docs": [
     "cnpj.ts: Z-251 · CNPJ preenche empresa e setor A pessoa digita o CNPJ no orçamento e recebe razão social, nome fantasia e o setor (descrição do CNAE principal) prontos e editáveis. A consulta é feita no servidor para não expor o visitante a provedores de terceiros e para caber no limite de uso: 20 consultas …",
@@ -14985,6 +15059,7 @@
     "api/_lib/cronHeartbeats.ts",
     "api/_lib/curatedPagePreviews.ts",
     "api/_lib/eventosDespachante.ts",
+    "api/_lib/eventosVigia.ts",
     "api/_lib/fatorxAgents.ts",
     "api/_lib/fileSignatures.ts",
     "api/_lib/httpRequest.ts",
@@ -15359,7 +15434,7 @@
   {
    "module": "shared",
    "files": 43,
-   "lines": 5685,
+   "lines": 5686,
    "tables": [],
    "exports": [
     "approvalToken.ts: APPROVAL_TOKEN_NAME_LIMIT, APPROVAL_TOKEN_IDEA_LIMIT, APPROVAL_TOKEN_AUTHOR_LIMIT, APPROVAL_TOKEN_TTL_SECONDS, ApprovalTokenPayload, approvalAuthorName",
@@ -15457,8 +15532,8 @@
   },
   {
    "module": "site-supabase",
-   "files": 184,
-   "lines": 33471,
+   "files": 186,
+   "lines": 33649,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -16127,8 +16202,8 @@
   },
   {
    "module": "tests",
-   "files": 185,
-   "lines": 26339,
+   "files": 186,
+   "lines": 26403,
    "tables": [
     "constructor",
     "quote_requests",
@@ -16243,6 +16318,7 @@
     "tests/api/curated-page-previews.test.ts",
     "tests/api/customer-proposals.test.ts",
     "tests/api/eventos-despachante.test.ts",
+    "tests/api/eventos-vigia.test.ts",
     "tests/api/fatorx-smoke.test.ts",
     "tests/api/health.test.ts",
     "tests/api/ideas.adversarial.test.ts",
@@ -16254,8 +16330,7 @@
     "tests/api/llms-full.test.ts",
     "tests/api/maxDuration.test.ts",
     "tests/api/notification-events-resend.test.ts",
-    "tests/api/notification-events-whatsapp.test.ts",
-    "tests/api/notifications.test.ts"
+    "tests/api/notification-events-whatsapp.test.ts"
    ]
   }
  ],
@@ -16572,6 +16647,7 @@
     "api/_lib/operationalAlerts.ts"
    ],
    "OPERATIONS_ALERT_WEBHOOK_URL": [
+    "api/_lib/eventosVigia.ts",
     "api/_lib/operationalAlerts.ts",
     "api/commercial-alerts.ts",
     "api/cron-watchdog.ts",
@@ -16780,6 +16856,7 @@
    "VERCEL_ENV": [
     "api/_lib/commercialTeamAlerts.ts",
     "api/_lib/eventosDespachante.ts",
+    "api/_lib/eventosVigia.ts",
     "api/_lib/notificationProviders.ts",
     "api/_lib/siteDatabase.ts",
     "api/_lib/siteOrigin.ts",
@@ -17686,7 +17763,7 @@
    {
     "file": "api/_lib/operationalAlerts.ts",
     "name": "OperationalAlertEvent",
-    "values": "notification_queue_alert | notification_cron_failed | retention_cron_failed | commercial_alerts_cron_failed | public_catalog_unavailable | retention_backlog_saturated | cron_watchdog_unhealthy | cron_watchdog_failed | ideas_global_budget_near_limit"
+    "values": "notification_queue_alert | notification_cron_failed | retention_cron_failed | commercial_alerts_cron_failed | public_catalog_unavailable | retention_backlog_saturated | cron_watchdog_unhealthy | cron_watchdog_failed | ideas_global_budget_near_limit | site_events_need_attention"
    },
    {
     "file": "api/_lib/siteDatabase.ts",
@@ -20164,6 +20241,14 @@
    {
     "file": "api/_lib/eventosDespachante.ts",
     "text": "* Nunca lança: aviso entre sistemas não pode derrubar o alerta por e-mail que roda junto. */"
+   },
+   {
+    "file": "api/_lib/eventosVigia.ts",
+    "text": "não pode mais sair e refaz o que falhou ao publicar; aqui o que sobra vira alerta interno,"
+   },
+   {
+    "file": "api/_lib/eventosVigia.ts",
+    "text": "* Nunca lança: roda junto do alerta comercial e não pode derrubá-lo. */"
    },
    {
     "file": "api/_lib/ideaCatalog.ts",
@@ -23503,6 +23588,11 @@
     "file": "api/_lib/eventosDespachante.ts",
     "name": "LOTE",
     "value": "10"
+   },
+   {
+    "file": "api/_lib/eventosVigia.ts",
+    "name": "CUIDAR_TIMEOUT_MS",
+    "value": "3_000"
    },
    {
     "file": "api/_lib/ideaCatalog.ts",
@@ -27183,6 +27273,10 @@
    {
     "file": "site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql",
     "line": "where archived_at < now() - interval '90 days'"
+   },
+   {
+    "file": "site-supabase/supabase/migrations/20261227030000_fila_de_avisos_cuidada.sql",
+    "line": "where (e.status = 'morto' or (e.status in ('pendente', 'erro', 'enviando') and o.ocorrido_em < now() - interval '1 hour' and e.tentativas > 0))"
    },
    {
     "file": "src/components/ApprovalPresentation.tsx",
@@ -32031,6 +32125,102 @@
    {
     "file": "site-supabase/supabase/tests/database/email_normalization.test.sql",
     "name": "backend chama normalize_email"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/fila_de_avisos_cuidada.test.sql",
+    "name": "sem destino cadastrado nada sai e nada vira alerta"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/fila_de_avisos_cuidada.test.sql",
+    "name": "o aviso guardado continua guardado"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/fila_de_avisos_cuidada.test.sql",
+    "name": "com destino, o que esperava entra na fila sozinho"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/fila_de_avisos_cuidada.test.sql",
+    "name": "o aviso do pedido removido e encerrado"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/fila_de_avisos_cuidada.test.sql",
+    "name": "e a copia perde os dados da pessoa"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/fila_de_avisos_cuidada.test.sql",
+    "name": "o pedido seguinte sai na sua vez"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/fila_de_avisos_cuidada.test.sql",
+    "name": "contato removido tambem"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/fila_de_avisos_cuidada.test.sql",
+    "name": "aviso encerrado de proposito nao vira alerta"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/fila_de_avisos_cuidada.test.sql",
+    "name": "preparo: o aviso ficou na vez"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/fila_de_avisos_cuidada.test.sql",
+    "name": "a rodada encerra o que nao pode mais sair"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/fila_de_avisos_cuidada.test.sql",
+    "name": "e libera a vez"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/fila_de_avisos_cuidada.test.sql",
+    "name": "enquanto o defeito dura, a falha aparece"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/fila_de_avisos_cuidada.test.sql",
+    "name": "tentar de novo nao multiplica a falha"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/fila_de_avisos_cuidada.test.sql",
+    "name": "corrigido o defeito, o aviso entra sozinho e o alerta some"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/fila_de_avisos_cuidada.test.sql",
+    "name": "e esta na fila"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/fila_de_avisos_cuidada.test.sql",
+    "name": "uma tentativa recusada agora ha pouco ainda nao e alerta"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/fila_de_avisos_cuidada.test.sql",
+    "name": "mais de uma hora sem entrar vira alerta"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/fila_de_avisos_cuidada.test.sql",
+    "name": "desistir de entregar vira alerta"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/fila_de_avisos_cuidada.test.sql",
+    "name": "dizendo para qual sistema"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/fila_de_avisos_cuidada.test.sql",
+    "name": "sem dado de pessoa no resultado"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/fila_de_avisos_cuidada.test.sql",
+    "name": "destino desligado de proposito nao vira alerta"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/fila_de_avisos_cuidada.test.sql",
+    "name": "a API pode cuidar da fila"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/fila_de_avisos_cuidada.test.sql",
+    "name": "o navegador nao"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/fila_de_avisos_cuidada.test.sql",
+    "name": "nenhum aviso foi apagado"
    },
    {
     "file": "site-supabase/supabase/tests/database/force_rls_hygiene.test.sql",
@@ -47673,6 +47863,30 @@
     "name": "lê a chave pelo nome, para trocar a senha sem parar"
    },
    {
+    "file": "tests/api/eventos-vigia.test.ts",
+    "name": "vigia da fila de avisos entre sistemas"
+   },
+   {
+    "file": "tests/api/eventos-vigia.test.ts",
+    "name": "fila em ordem não avisa ninguém"
+   },
+   {
+    "file": "tests/api/eventos-vigia.test.ts",
+    "name": "problema vira alerta interno com motivo, destino e contagem"
+   },
+   {
+    "file": "tests/api/eventos-vigia.test.ts",
+    "name": "problema que dura avisa uma vez por hora, mas fica no registro a cada rodada"
+   },
+   {
+    "file": "tests/api/eventos-vigia.test.ts",
+    "name": "%s não derruba o cron"
+   },
+   {
+    "file": "tests/api/eventos-vigia.test.ts",
+    "name": "prévia não mexe na fila de verdade"
+   },
+   {
     "file": "tests/api/fatorx-smoke.test.ts",
     "name": "responde ao agente de ideias com texto nao vazio dentro do timeout"
    },
@@ -52117,6 +52331,24 @@
     "condition": "new.status in ('pendente', 'enviando', 'erro')",
     "each": "row",
     "src": "site-supabase/supabase/migrations/20261227013000_lead_captado_respeita_retirada.sql"
+   },
+   {
+    "name": "quote_requests_lead_removido",
+    "when": "AFTER DELETE",
+    "table": "site_private.quote_requests",
+    "function": "lead_captado_removido",
+    "condition": "",
+    "each": "row",
+    "src": "site-supabase/supabase/migrations/20261227030000_fila_de_avisos_cuidada.sql"
+   },
+   {
+    "name": "contact_requests_lead_removido",
+    "when": "AFTER DELETE",
+    "table": "site_private.contact_requests",
+    "function": "lead_captado_removido",
+    "condition": "",
+    "each": "row",
+    "src": "site-supabase/supabase/migrations/20261227030000_fila_de_avisos_cuidada.sql"
    }
   ],
   "db_functions": {
@@ -54894,6 +55126,37 @@
      "evento_publicacao_falha",
      "of"
     ]
+   },
+   "lead_captado_removido": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "site-supabase/supabase/migrations/20261227030000_fila_de_avisos_cuidada.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_ids jsonb := jsonb_build_object('lead_captado_id', old.id::text); begin perform site_private.segurar_lead_captado(old.id, 'pedido ou contato removido'); update public.evento_publicacao_falha f set dados = null where f.tipo = 'lead.captado' and f.ids @> v_ids and f.dados is not null; update public.outbox o set dados = o.dados - array['nome', 'empresa', 'telefone', 'email', 'cidade'] where o.tipo = 'lead.captado' and o.ids @> v_ids; return null; end;",
+    "raises": [],
+    "tables": [
+     "evento_publicacao_falha",
+     "outbox"
+    ]
+   },
+   "eventos_cuidar": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "site-supabase/supabase/migrations/20261227030000_fila_de_avisos_cuidada.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare r record; v_retidos integer := 0; v_republicados integer; v_problemas jsonb; begin for r in select distinct (o.ids ->> 'lead_captado_id')::uuid as lead from public.outbox_entregas e join public.outbox o on o.evento_id = e.evento_id where o.tipo = 'lead.captado' and e.status in ('pendente', 'erro', 'enviando') loop if not site_private.lead_captado_pode_sair(r.lead) then perform site_private.segurar_lead_captado(r.lead, 'aviso nao pode mais sair'); v_retidos := v_retidos + 1; end if; end loop; v_republicados := site_private.lead_captado_republicar(50); select coalesce(jsonb_agg(to_jsonb(p) order by p.motivo, p.destino), '[]'::jsonb) into v_problemas from ( select 'erro_ao_publicar' as …",
+    "raises": [],
+    "tables": [
+     "evento_destinos",
+     "evento_publicacao_falha",
+     "outbox",
+     "outbox_entregas",
+     "v_problemas"
+    ]
    }
   },
   "db_enums": {},
@@ -57213,6 +57476,7 @@
    "evento_inbox_ao_receber",
    "evento_inbox_processar",
    "eventos_cron_valido",
+   "eventos_cuidar",
    "eventos_destino_ativar",
    "eventos_destino_salvar",
    "eventos_finalizar",
@@ -57242,6 +57506,7 @@
    "increment_magazine_open",
    "lead_captado_montar",
    "lead_captado_pode_sair",
+   "lead_captado_removido",
    "lead_captado_republicar",
    "lead_captado_retido",
    "list_my_brand_kits",
@@ -61864,6 +62129,30 @@
     "objkind": "table",
     "roles": "service_role",
     "src": "site-supabase/supabase/migrations/20261227013000_lead_captado_respeita_retirada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "site_private.lead_captado_removido",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261227030000_fila_de_avisos_cuidada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_cuidar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261227030000_fila_de_avisos_cuidada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_cuidar",
+    "objkind": "function",
+    "roles": "service_role, site_api",
+    "src": "site-supabase/supabase/migrations/20261227030000_fila_de_avisos_cuidada.sql"
    }
   ],
   "guards": [],
@@ -62501,7 +62790,7 @@
   },
   "api/commercial-alerts.ts": {
    "path": "api/commercial-alerts.ts",
-   "lines": 162,
+   "lines": 163,
    "exports": [
     "const COMMERCIAL_ALERTS_TIMEOUT_MS",
     "function handler",
@@ -63549,6 +63838,28 @@
     "* Nunca lança: aviso entre sistemas não pode derrubar o alerta por e-mail que roda junto. */"
    ]
   },
+  "api/_lib/eventosVigia.ts": {
+   "path": "api/_lib/eventosVigia.ts",
+   "lines": 40,
+   "exports": [
+    "const EVENTOS_VIGIA_TIMEOUT_MS",
+    "function cuidarDosEventos"
+   ],
+   "env": [
+    "OPERATIONS_ALERT_WEBHOOK_URL",
+    "VERCEL_ENV"
+   ],
+   "params": [
+    {
+     "name": "CUIDAR_TIMEOUT_MS",
+     "value": "3_000"
+    }
+   ],
+   "rule_comments": [
+    "não pode mais sair e refaz o que falhou ao publicar; aqui o que sobra vira alerta interno,",
+    "* Nunca lança: roda junto do alerta comercial e não pode derrubá-lo. */"
+   ]
+  },
   "api/_lib/fatorxAgents.ts": {
    "path": "api/_lib/fatorxAgents.ts",
    "lines": 14,
@@ -63916,7 +64227,7 @@
    "enums": [
     {
      "name": "OperationalAlertEvent",
-     "values": "notification_queue_alert | notification_cron_failed | retention_cron_failed | commercial_alerts_cron_failed | public_catalog_unavailable | retention_backlog_saturated | cron_watchdog_unhealthy | cron_watchdog_failed | ideas_global_budget_near_limit"
+     "values": "notification_queue_alert | notification_cron_failed | retention_cron_failed | commercial_alerts_cron_failed | public_catalog_unavailable | retention_backlog_saturated | cron_watchdog_unhealthy | cron_watchdog_failed | ideas_global_budget_near_limit | site_events_need_attention"
     }
    ],
    "params": [
@@ -69267,7 +69578,7 @@
   },
   "shared/site-database.types.ts": {
    "path": "shared/site-database.types.ts",
-   "lines": 2496,
+   "lines": 2497,
    "exports": [
     "type Json",
     "type Database",
@@ -70162,6 +70473,14 @@
   "site-supabase/supabase/migrations/20261227013000_lead_captado_respeita_retirada.sql": {
    "path": "site-supabase/supabase/migrations/20261227013000_lead_captado_respeita_retirada.sql",
    "lines": 323,
+   "uses_service_role": true
+  },
+  "site-supabase/supabase/migrations/20261227030000_fila_de_avisos_cuidada.sql": {
+   "path": "site-supabase/supabase/migrations/20261227030000_fila_de_avisos_cuidada.sql",
+   "lines": 94,
+   "temporal": [
+    "where (e.status = 'morto' or (e.status in ('pendente', 'erro', 'enviando') and o.ocorrido_em < now() - interval '1 hour' and e.tentativas > 0))"
+   ],
    "uses_service_role": true
   },
   "site-supabase/supabase/tests/database/account_kits.test.sql": {
@@ -71275,6 +71594,41 @@
     "backend chama normalize_email"
    ],
    "uses_service_role": true
+  },
+  "site-supabase/supabase/tests/database/fila_de_avisos_cuidada.test.sql": {
+   "path": "site-supabase/supabase/tests/database/fila_de_avisos_cuidada.test.sql",
+   "lines": 84,
+   "is_test": true,
+   "temporal": [
+    "update public.outbox o set ocorrido_em = now() - interval '2 hours' from alvo a where a.lead = o.ids ->> 'lead_captado_id' and a.nome = 'falhou';",
+    "update public.outbox_entregas set proxima_tentativa_em = now() - interval '1 hour' where status = 'pendente';"
+   ],
+   "tests": [
+    "sem destino cadastrado nada sai e nada vira alerta",
+    "o aviso guardado continua guardado",
+    "com destino, o que esperava entra na fila sozinho",
+    "o aviso do pedido removido e encerrado",
+    "e a copia perde os dados da pessoa",
+    "o pedido seguinte sai na sua vez",
+    "contato removido tambem",
+    "aviso encerrado de proposito nao vira alerta",
+    "preparo: o aviso ficou na vez",
+    "a rodada encerra o que nao pode mais sair",
+    "e libera a vez",
+    "enquanto o defeito dura, a falha aparece",
+    "tentar de novo nao multiplica a falha",
+    "corrigido o defeito, o aviso entra sozinho e o alerta some",
+    "e esta na fila",
+    "uma tentativa recusada agora ha pouco ainda nao e alerta",
+    "mais de uma hora sem entrar vira alerta",
+    "desistir de entregar vira alerta",
+    "dizendo para qual sistema",
+    "sem dado de pessoa no resultado",
+    "destino desligado de proposito nao vira alerta",
+    "a API pode cuidar da fila",
+    "o navegador nao",
+    "nenhum aviso foi apagado"
+   ]
   },
   "site-supabase/supabase/tests/database/force_rls_hygiene.test.sql": {
    "path": "site-supabase/supabase/tests/database/force_rls_hygiene.test.sql",
@@ -86983,6 +87337,28 @@
     "lê a chave pelo nome, para trocar a senha sem parar"
    ]
   },
+  "tests/api/eventos-vigia.test.ts": {
+   "path": "tests/api/eventos-vigia.test.ts",
+   "lines": 63,
+   "is_test": true,
+   "errors": [
+    "fetch inesperado: ${url}"
+   ],
+   "params": [
+    {
+     "name": "ALERTA",
+     "value": "'https://alerta.example.test/interno'"
+    }
+   ],
+   "tests": [
+    "vigia da fila de avisos entre sistemas",
+    "fila em ordem não avisa ninguém",
+    "problema vira alerta interno com motivo, destino e contagem",
+    "problema que dura avisa uma vez por hora, mas fica no registro a cada rodada",
+    "%s não derruba o cron",
+    "prévia não mexe na fila de verdade"
+   ]
+  },
   "tests/api/fatorx-smoke.test.ts": {
    "path": "tests/api/fatorx-smoke.test.ts",
    "lines": 38,
@@ -87251,7 +87627,7 @@
   },
   "tests/api/maxDuration.test.ts": {
    "path": "tests/api/maxDuration.test.ts",
-   "lines": 161,
+   "lines": 162,
    "is_test": true,
    "errors": [
     "Função ${path} não declarada."
@@ -89310,10 +89686,29 @@
   }
  },
  "git": {
-  "sha": "095c53b2395ec307407c767a53d084eb48ee7c36",
+  "sha": "a156b03fa903d1ead91b3798734c88ed8ffafd4e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "a156b03",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "[DDL] fix(avisos): a fila entre sistemas não prende, se refaz e avisa quando precisa de gente (#831)",
+    "files": [
+     "api/_lib/eventosVigia.ts",
+     "api/_lib/operationalAlerts.ts",
+     "api/commercial-alerts.ts",
+     "docs/DATABASE_DICTIONARY.md",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/RUNBOOK_INCIDENTES.md",
+     "shared/site-database.types.ts",
+     "site-supabase/supabase/migrations/20261227030000_fila_de_avisos_cuidada.sql",
+     "site-supabase/supabase/tests/database/fila_de_avisos_cuidada.test.sql",
+     "tests/api/eventos-vigia.test.ts",
+     "tests/api/maxDuration.test.ts"
+    ]
+   },
    {
     "sha": "095c53b",
     "date": "2026-12-27",
@@ -89949,23 +90344,12 @@
     "files": [
      "docs/execucao/PLANO_Z_PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "e1d9d88",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "chore(deps): bump the npm-minor-and-patch group with 8 updates (#784)",
-    "files": [
-     "package-lock.json",
-     "package.json",
-     "src/lib/mockup/particleReveal.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    22
+    23
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -89976,11 +90360,15 @@
     7
    ],
    [
-    "docs/agentes/regras-dominio.md",
+    "shared/site-database.types.ts",
+    4
+   ],
+   [
+    "docs/DATABASE_DICTIONARY.md",
     3
    ],
    [
-    "shared/site-database.types.ts",
+    "docs/agentes/regras-dominio.md",
     3
    ],
    [
@@ -90012,6 +90400,14 @@
     3
    ],
    [
+    "api/commercial-alerts.ts",
+    2
+   ],
+   [
+    "tests/api/maxDuration.test.ts",
+    2
+   ],
+   [
     "site-supabase/supabase/tests/database/lead_storage.test.sql",
     2
    ],
@@ -90029,18 +90425,6 @@
    ],
    [
     "src/components/kit/BoxOpening.tsx",
-    2
-   ],
-   [
-    "src/components/magazine/magazine.css",
-    2
-   ],
-   [
-    "src/components/product/SeeWithMyBrand.save.test.tsx",
-    2
-   ],
-   [
-    "src/lib/image/palette.test.ts",
     2
    ]
   ]
