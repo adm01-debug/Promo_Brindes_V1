@@ -1,6 +1,6 @@
 # Dicionário de dados — site_private (Etapa 35)
 
-Gerado por `npm run db:site:dictionary` a partir de `pg_description` no banco local, na versão do schema da migration mais recente (2026-12-26). Não editar à mão — a fonte de verdade é o comentário na migration (`comment on table`/`comment on column`); rode o script de novo depois de qualquer mudança de schema.
+Gerado por `npm run db:site:dictionary` a partir de `pg_description` no banco local, na versão do schema da migration mais recente (2026-12-27). Não editar à mão — a fonte de verdade é o comentário na migration (`comment on table`/`comment on column`); rode o script de novo depois de qualquer mudança de schema.
 
 ## Tabelas
 
@@ -489,6 +489,7 @@ Link de seleção compartilhada, opaco e revogável. Expira sozinho em até 30 d
 | `updated_at` | `timestamp with time zone` | — |
 | `logo_consent_at` | `timestamp with time zone` | Z-194: instante em que quem compartilhou declarou ter direito de usar o logo na revista publica. Sem este registro o logo nao e exibido. |
 | `branding` | `jsonb` | — |
+| `person_email_sha256` | `text` | Hash do e-mail de quem criou o link, para o apagamento do titular alcancar o recado e o nome do kit. Nulo enquanto a pessoa nao entrou na conta nem enviou pedido ou contato. |
 
 ### `site_private.site_rate_limits`
 
@@ -601,6 +602,8 @@ Trilha do exercicio dos direitos do titular (LGPD art. 18) na Area do Cliente: a
 | `get_site_shared_selection` | `p_token uuid, p_identifier_hash text` | — |
 | `get_site_shared_selection_logo` | `p_token uuid, p_identifier_hash text` | Z-194: devolve bucket e caminho do logo autorizado de um link, ou nulo quando nao ha consentimento ou o arquivo saiu da retencao. |
 | `increment_magazine_open` | `p_token text` | Incrementa open_count e grava last_open_at na revista via selection_token. So service_role/site_api (api/_lib/sharedSelections.ts); anon e authenticated nao chamam (issue #703). |
+| `link_my_shared_selections` | `p_links jsonb` | Liga a conta de quem chama os links que ela prova ter criado (chave de gestao) e os das revistas dela. Serve ao apagamento do titular. |
+| `link_site_shared_selections` | `p_request_id uuid, p_client_request_id text, p_identifier_hash text, p_links jsonb` | Liga ao e-mail do pedido ou contato recem-enviado os links que o mesmo navegador prova ter criado. Pedido desconhecido devolve zero. |
 | `list_my_brand_kits` | `` | Z-243: kits de marca do auth.uid(), do mais novo para o mais antigo. Devolve [] quando a conta ainda nao guardou nenhum. Exige e-mail confirmado. |
 | `list_my_briefing_assets` | `` | — |
 | `list_my_kits` | `p_include_archived boolean` | Z-248: kits do auth.uid(), do mais novo para o mais antigo, com itens, identidade, caixa e recado. Arquivados ficam fora por padrao. Exige e-mail confirmado. |

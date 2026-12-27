@@ -1,5 +1,5 @@
 import type { ApiRequest, ApiResponse } from './_lib/apiTypes.js';
-import { createSharedSelection, readApprovalResponses, readSharedSelection, recordApprovalResponse, recordMagazineOpen, revokeSharedSelection } from './_lib/sharedSelections.js';
+import { createSharedSelection, linkSharedSelectionsToRequest, readApprovalResponses, readSharedSelection, recordApprovalResponse, recordMagazineOpen, revokeSharedSelection } from './_lib/sharedSelections.js';
 import { encryptPresentPayload } from '../shared/presentToken.js';
 import { presentTokenSecret } from './_lib/presentTokenSecret.js';
 import { errorClass, logServerError } from './_lib/observability.js';
@@ -119,6 +119,12 @@ export default async function handler(request: ApiRequest, response: ApiResponse
     if (action === 'approval-responses') {
       const result = await readApprovalResponses(String(payload.token || ''));
       response.status(200).json(result);
+      return;
+    }
+    if (action === 'link-request') {
+      // Resposta neutra: não diz se o pedido existe nem quantos links eram dele.
+      await linkSharedSelectionsToRequest(payload, { ip: requestIp(request), userAgent: header(request, 'user-agent'), origin: header(request, 'origin') });
+      response.status(200).json({ ok: true });
       return;
     }
     if (action === 'present') {

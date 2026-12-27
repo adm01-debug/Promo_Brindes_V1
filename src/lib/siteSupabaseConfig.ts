@@ -52,6 +52,9 @@ export function resolveSiteSupabaseRuntimeConfig(
   return { url, projectRef, publishableKey };
 }
 
+/** Chave em que o SDK guarda a sessão; quem só precisa saber se há conta aberta lê daqui, sem baixar o SDK. */
+export const CUSTOMER_SESSION_STORAGE_KEY = 'promo-brindes-customer-session';
+
 export function hasSiteAuthConfiguration(): boolean {
   const { url, publishableKey } = resolveSiteSupabaseRuntimeConfig();
   return Boolean(url && publishableKey);
