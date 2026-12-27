@@ -2,10 +2,7 @@ import { ApiError, type FieldIssue, type FieldIssueCode } from './apiError.js';
 import { checkLeadShape } from './schemas/lead.js';
 import { allowedSiteOrigins } from './siteOrigin.js';
 import { isValidCnpj } from '../cnpj.js';
-import {
-  PRIVACY_NOTICE_VERSION, PREVIOUS_PRIVACY_NOTICE_VERSION, PREVIOUS_PRIVACY_NOTICE_VERSION_ACCEPTED_UNTIL,
-  type AcceptedPrivacyNoticeVersion,
-} from '../../shared/privacyNotice.js';
+import { acceptsPrivacyNoticeVersion, type AcceptedPrivacyNoticeVersion } from '../../shared/privacyNotice.js';
 
 export type LeadKind = 'quote' | 'contact';
 
@@ -336,12 +333,9 @@ function consent(value: unknown) {
   if (!boolean(receipt.accepted, 'consent.accepted')) {
     throw fieldError('consent', 'consent_required', 'O consentimento de privacidade é obrigatório.', 422, 'consent_required');
   }
-  // D8: a vigente é sempre aceita; a anterior só até a mesma data-limite que a
-  // migration 20261209180000 grava em site_private.privacy_notice_versions.
-  const noticeVersionAccepted = receipt.noticeVersion === PRIVACY_NOTICE_VERSION
-    || (receipt.noticeVersion === PREVIOUS_PRIVACY_NOTICE_VERSION
-      && Date.now() < new Date(PREVIOUS_PRIVACY_NOTICE_VERSION_ACCEPTED_UNTIL).getTime());
-  if (!noticeVersionAccepted) {
+  // D8: a vigente é sempre aceita; cada anterior, só até a data-limite dela, a mesma
+  // gravada em site_private.privacy_notice_versions.
+  if (!acceptsPrivacyNoticeVersion(receipt.noticeVersion)) {
     throw fieldError('consent', 'invalid_value', 'A versão do aviso de privacidade é inválida.');
   }
   // E-188: o recibo de consentimento é datado pela hora do servidor. Um

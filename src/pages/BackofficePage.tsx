@@ -346,7 +346,7 @@ function BackofficeQueuePanel({
           {report.orphanEventOldestAt ? (
             <p className="customer-data-note">
               Evento órfão mais antigo: {dateLabel(report.orphanEventOldestAt)}. Os reconciliáveis são
-              religados automaticamente pelo cron de retenção; os demais são purgados após o prazo.
+              religados automaticamente pelo cron de retenção; os demais continuam guardados (a limpeza por prazo está pausada).
             </p>
           ) : null}
         </>
