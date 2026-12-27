@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `95af2f7071e00d32d5fd2a769780f209a1fb1520` (2026-12-27T13:16:34Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6aa1f59a44debc96f3bb32757ac3e56cd5008cf4` (2026-12-27T15:10:50Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (948), Markdown (253), SQL (190), JavaScript (119), JSON (84), CSS (37), YAML (26), Python (8)
+- linguagens: TypeScript (957), Markdown (253), SQL (190), JavaScript (119), JSON (84), CSS (37), YAML (26), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: vercel-functions
@@ -34,21 +34,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1909 |
-| arquivos_codigo | 1073 |
-| linhas_codigo | 148242 |
+| arquivos_total | 1918 |
+| arquivos_codigo | 1082 |
+| linhas_codigo | 148946 |
 | rotas | 64 |
 | rotas_http_backend | 27 |
 | vistas_por_id | 0 |
 | itens_menu | 15 |
 | modulos | 27 |
 | componentes | 136 |
-| hooks | 21 |
+| hooks | 22 |
 | edge_functions | 0 |
 | tabelas | 42 |
 | migrations | 120 |
 | cron_jobs | 0 |
-| testes | 615 |
+| testes | 622 |
 | workflows | 22 |
 | scripts | 64 |
 | docs_md | 253 |
@@ -56,9 +56,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Onde ficam as coisas
 - telas: src/pages (37)
 - componentes: src/components (95), src/pages (37), src/context (3)
-- hooks: src/lib (15), src/components (3), src/context (3)
-- servicos_logica: src/lib (183), api/_lib (51), src/context (4)
-- testes: co-localizado (*.test) (300), tests/ (185), e2e/ (58)
+- hooks: src/lib (16), src/components (3), src/context (3)
+- servicos_logica: src/lib (185), api/_lib (51), src/context (4)
+- testes: co-localizado (*.test) (307), tests/ (185), e2e/ (58)
 - edge_functions: n/d
 - migrations: site-supabase/supabase/migrations
 - scripts: scripts/maintenance (4), scripts/inventario (3), scripts/regras_negocio (3)
@@ -71,13 +71,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|---|---|---|---|---|
 | api | 0 | 27 | 27 | 0 | 1 | 0 |
 | api/_lib | 0 | 0 | 51 | 0 | 1 | 0 |
-| components | 0 | 0 | 43 | 21 | 0 | 0 |
+| components | 0 | 0 | 43 | 22 | 0 | 0 |
 | components/account | 0 | 0 | 5 | 4 | 0 | 0 |
 | components/feed | 0 | 0 | 19 | 10 | 0 | 0 |
 | components/product | 0 | 0 | 13 | 3 | 0 | 0 |
 | context | 0 | 0 | 7 | 3 | 0 | 0 |
-| lib | 0 | 0 | 172 | 19 | 0 | 0 |
-| pages | 11 | 36 | 36 | 22 | 0 | 0 |
+| lib | 0 | 0 | 174 | 20 | 0 | 0 |
+| pages | 11 | 36 | 36 | 23 | 0 | 0 |
 | pages/admin | 0 | 1 | 1 | 1 | 0 | 0 |
 | shared | 0 | 0 | 34 | 0 | 0 | 0 |
 
@@ -219,21 +219,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (212)
-- scripts/check-performance-budget.mjs (71)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (213)
+- scripts/check-performance-budget.mjs (72)
 - src/styles.css (60)
 - docs/execucao/PLANO_Z_PROGRESSO.md (58)
-- e2e/smoke.spec.ts (49)
-- src/pages/QuotePage.tsx (43)
-- src/components/QuoteDrawer.tsx (39)
-- docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (38)
+- e2e/smoke.spec.ts (47)
+- src/pages/QuotePage.tsx (44)
+- src/components/QuoteDrawer.tsx (40)
+- docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (39)
 - src/pages/ProductPage.tsx (38)
 - tests/check-performance-budget.node.mjs (38)
 - docs/inventario-afirmacoes/afirmacoes.json (37)
-- package.json (36)
+- package.json (37)
+- src/lib/analytics.ts (35)
 - docs/DATABASE_DICTIONARY.md (34)
-- src/lib/analytics.ts (34)
-- docs/inventario-afirmacoes/INVENTARIO.md (33)
+- docs/inventario-afirmacoes/INVENTARIO.md (34)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -482,6 +482,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-27 `6aa1f59` fix: publica as correções de tela que nunca tinham subido e tira a promessa de desconto por volume (#834)
 - 2026-12-27 `95af2f7` [DDL] fix(banco): aviso de lead acompanha o estado do pedido e a falha se refaz (#826)
 - 2026-12-27 `6253299` test(banco): teste de planos não trava mais quando o autovacuum passa no meio (#828)
 - 2026-12-27 `807e3c3` fix: recado do kit chega com as linhas e a página de aprovação diz quem vê a resposta (#827)
@@ -496,7 +497,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-26 `e5f33c3` docs(zd-10): especifica a importacao da revista no briefing (Z-204) (#808)
 - 2026-12-26 `9290b9e` docs(auditoria): rodada de desempenho, GEO/SEO e persuasao (Z-296, Z-297, Z-298) (#806)
 - 2026-12-26 `0559526` fix(catalogo): contrato aceita colors heterogeneo em vez de reprovar produto valido (#811)
-- 2026-12-26 `08579d4` docs(plano-z): registra Z-216, Z-217 e Z-218 no progresso executavel (#805)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

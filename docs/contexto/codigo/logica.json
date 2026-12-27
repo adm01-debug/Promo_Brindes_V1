@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 268,
+ "total": 270,
  "por_camada": {
   "api": 78,
   "context": 4,
-  "lib": 183,
+  "lib": 185,
   "python": 3
  },
  "arquivos": [
@@ -2665,7 +2665,7 @@
     "lib/mockup",
     "pages"
    ],
-   "coberto_por_testes": 26,
+   "coberto_por_testes": 29,
    "orfao": false
   },
   {
@@ -2741,7 +2741,7 @@
     "approvalLeadTimeSentence"
    ],
    "export_default": null,
-   "linhas": 54,
+   "linhas": 55,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -3177,7 +3177,7 @@
     "lib",
     "pages"
    ],
-   "coberto_por_testes": 3,
+   "coberto_por_testes": 4,
    "orfao": false
   },
   {
@@ -4702,7 +4702,7 @@
     "lib",
     "pages"
    ],
-   "coberto_por_testes": 12,
+   "coberto_por_testes": 13,
    "orfao": false
   },
   {
@@ -4831,7 +4831,7 @@
     "extractPalette"
    ],
    "export_default": null,
-   "linhas": 154,
+   "linhas": 170,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -5052,7 +5052,7 @@
    "usado_por_modulos": [
     "pages"
    ],
-   "coberto_por_testes": 3,
+   "coberto_por_testes": 4,
    "orfao": false
   },
   {
@@ -5161,10 +5161,13 @@
     "LEAD_TIME_IMPOSSIBLE",
     "LEAD_TIME_SOURCE",
     "LeadTimePromise",
-    "leadTimePromise"
+    "ShortDeadlineNotice",
+    "addProductionDays",
+    "leadTimePromise",
+    "shortDeadlineNotice"
    ],
    "export_default": null,
-   "linhas": 34,
+   "linhas": 76,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -5173,11 +5176,13 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
+   "usado_por": 3,
    "usado_por_modulos": [
-    "components/product"
+    "components/product",
+    "lib",
+    "pages"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -6388,7 +6393,6 @@
     "BUDGET_SCOPE_OPTIONS",
     "EMPTY_QUOTE_BRIEFING",
     "QuoteBriefingValidationError",
-    "ShortDeadlineNotice",
     "addBusinessDays",
     "businessDay",
     "getQuoteBriefingValidationError",
@@ -6398,11 +6402,10 @@
     "quoteBriefingForm",
     "quoteBriefingLabels",
     "quoteBriefingLine",
-    "quoteBriefingSummary",
-    "shortDeadlineNotice"
+    "quoteBriefingSummary"
    ],
    "export_default": null,
-   "linhas": 246,
+   "linhas": 215,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -6798,6 +6801,30 @@
    "flags": [],
    "papeis": [],
    "usado_por": 2,
+   "usado_por_modulos": [
+    "components"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/routeLoad.ts",
+   "camada": "lib",
+   "exports": [
+    "subscribeRouteLoad",
+    "trackRouteLoad"
+   ],
+   "export_default": null,
+   "linhas": 25,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
    "usado_por_modulos": [
     "components"
    ],
@@ -7508,7 +7535,7 @@
     "lib",
     "pages"
    ],
-   "coberto_por_testes": 14,
+   "coberto_por_testes": 15,
    "orfao": false
   },
   {
@@ -7793,6 +7820,32 @@
     "pages"
    ],
    "coberto_por_testes": 3,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/useDuelUsage.ts",
+   "camada": "lib",
+   "exports": [
+    "useDuelUsage"
+   ],
+   "export_default": null,
+   "linhas": 29,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "react"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components",
+    "pages"
+   ],
+   "coberto_por_testes": 0,
    "orfao": false
   },
   {

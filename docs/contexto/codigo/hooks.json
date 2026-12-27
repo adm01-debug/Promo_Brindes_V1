@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 21,
+ "total": 22,
  "hooks": [
   {
    "arquivo": "src/components/feed/useFeedPosition.ts",
@@ -269,7 +269,7 @@
     "src/pages/QuizPage.tsx",
     "src/pages/SwipePage.tsx"
    ],
-   "coberto_por_testes": 12
+   "coberto_por_testes": 13
   },
   {
    "arquivo": "src/lib/liveRegion.ts",
@@ -367,6 +367,27 @@
     "src/pages/CatalogPage.tsx"
    ],
    "coberto_por_testes": 3
+  },
+  {
+   "arquivo": "src/lib/useDuelUsage.ts",
+   "hooks_exportados": [
+    "useDuelUsage"
+   ],
+   "linhas": 29,
+   "dominio": "lib",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useEffect"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/CatalogComparisonTray.tsx",
+    "src/pages/DuelPage.tsx"
+   ],
+   "coberto_por_testes": 0
   },
   {
    "arquivo": "src/lib/useInitialSuccessScroll.ts",

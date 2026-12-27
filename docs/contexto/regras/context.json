@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "95af2f7071e00d32d5fd2a769780f209a1fb1520",
+  "sha": "6aa1f59a44debc96f3bb32757ac3e56cd5008cf4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-27 14:20 UTC",
-  "files_total": 1707,
-  "code_files": 1265,
-  "code_lines": 182135,
+  "generated_at": "2026-12-27 15:54 UTC",
+  "files_total": 1716,
+  "code_files": 1274,
+  "code_lines": 182839,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "a6a0c30d2ebe653f",
+ "facts_hash": "81505ba2786d956b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -372,8 +372,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 655,
-   ".tsx": 293,
+   ".ts": 657,
+   ".tsx": 300,
    ".sql": 190,
    ".mjs": 118,
    ".py": 8,
@@ -12894,7 +12894,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 57
+    "deps_count": 59
    },
    {
     "path": "",
@@ -13175,6 +13175,15 @@
    },
    {
     "path": "",
+    "file": "src/pages/DuelPage.test.tsx",
+    "component": "DuelPage.test",
+    "tables_transitive": [],
+    "invokes_transitive": [],
+    "rpc_transitive": [],
+    "deps_count": 23
+   },
+   {
+    "path": "",
     "file": "src/pages/HomePage.loadFailure.test.tsx",
     "component": "HomePage.loadFailure.test",
     "tables_transitive": [],
@@ -13202,6 +13211,15 @@
    },
    {
     "path": "",
+    "file": "src/pages/IdeaAiPage.test.tsx",
+    "component": "IdeaAiPage.test",
+    "tables_transitive": [],
+    "invokes_transitive": [],
+    "rpc_transitive": [],
+    "deps_count": 30
+   },
+   {
+    "path": "",
     "file": "src/pages/IdeaLandingPage.test.tsx",
     "component": "IdeaLandingPage.test",
     "tables_transitive": [],
@@ -13213,6 +13231,37 @@
     "path": "",
     "file": "src/pages/KitBuilderPage.e089.test.tsx",
     "component": "KitBuilderPage.e089.test",
+    "tables_transitive": [],
+    "invokes_transitive": [],
+    "rpc_transitive": [
+     "claim_my_quote_requests",
+     "correct_my_data",
+     "correct_my_quote_phone",
+     "delete_my_data",
+     "delete_my_kit",
+     "delete_my_magazine",
+     "duplicate_my_kit",
+     "duplicate_my_magazine",
+     "export_my_data",
+     "get_my_data_access",
+     "get_my_quote_request",
+     "get_my_quote_requests",
+     "list_my_kits",
+     "list_my_magazines",
+     "request_my_quote_adjustment",
+     "save_my_kit",
+     "save_my_magazine",
+     "set_my_kit_archived",
+     "set_my_magazine_archived",
+     "withdraw_my_quote_contact_consent",
+     "withdraw_my_whatsapp_consent"
+    ],
+    "deps_count": 57
+   },
+   {
+    "path": "",
+    "file": "src/pages/KitBuilderPage.resumo.test.tsx",
+    "component": "KitBuilderPage.resumo.test",
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [
@@ -13356,7 +13405,7 @@
      "save_my_brand_kit",
      "save_my_mockup"
     ],
-    "deps_count": 109
+    "deps_count": 110
    },
    {
     "path": "",
@@ -13377,7 +13426,7 @@
      "save_my_brand_kit",
      "save_my_mockup"
     ],
-    "deps_count": 108
+    "deps_count": 109
    },
    {
     "path": "",
@@ -13398,7 +13447,7 @@
      "save_my_brand_kit",
      "save_my_mockup"
     ],
-    "deps_count": 108
+    "deps_count": 109
    },
    {
     "path": "",
@@ -13419,7 +13468,7 @@
      "save_my_brand_kit",
      "save_my_mockup"
     ],
-    "deps_count": 108
+    "deps_count": 109
    },
    {
     "path": "",
@@ -13461,7 +13510,7 @@
      "delete_my_briefing_asset",
      "list_my_briefing_assets"
     ],
-    "deps_count": 81
+    "deps_count": 83
    },
    {
     "path": "",
@@ -13530,6 +13579,15 @@
    },
    {
     "path": "",
+    "file": "src/pages/SwipePage.test.tsx",
+    "component": "SwipePage.test",
+    "tables_transitive": [],
+    "invokes_transitive": [],
+    "rpc_transitive": [],
+    "deps_count": 44
+   },
+   {
+    "path": "",
     "file": "src/pages/TrendsPage.test.tsx",
     "component": "TrendsPage.test",
     "tables_transitive": [],
@@ -13595,7 +13653,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 53
+    "deps_count": 55
    },
    {
     "path": "/aprovar/:token/imprimir",
@@ -13643,7 +13701,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 63
+    "deps_count": 64
    },
    {
     "path": "/catalogos",
@@ -13694,7 +13752,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 21
+    "deps_count": 22
    },
    {
     "path": "/entrar",
@@ -13902,7 +13960,7 @@
      "delete_my_briefing_asset",
      "list_my_briefing_assets"
     ],
-    "deps_count": 88
+    "deps_count": 90
    },
    {
     "path": "/orcamento/enviado/:protocol",
@@ -13955,7 +14013,7 @@
      "save_my_brand_kit",
      "save_my_mockup"
     ],
-    "deps_count": 102
+    "deps_count": 103
    },
    {
     "path": "/quiz",
@@ -14439,7 +14497,7 @@
     "file": ".github/workflows/stale-branches.yml"
    }
   ],
-  "components_count": 203,
+  "components_count": 206,
   "hooks": [
    {
     "name": "useFeedPosition",
@@ -14504,6 +14562,10 @@
    {
     "name": "useCatalogPageState",
     "file": "src/lib/useCatalogPageState.ts"
+   },
+   {
+    "name": "useDuelUsage",
+    "file": "src/lib/useDuelUsage.ts"
    },
    {
     "name": "useInitialSuccessScroll",
@@ -15083,7 +15145,7 @@
   {
    "module": "scripts",
    "files": 70,
-   "lines": 28168,
+   "lines": 28174,
    "tables": [
     "a",
     "contacts",
@@ -15460,7 +15522,7 @@
   {
    "module": "src",
    "files": 5,
-   "lines": 538,
+   "lines": 542,
    "tables": [],
    "exports": [
     "App.tsx: RouteFallback, App",
@@ -15497,8 +15559,8 @@
   },
   {
    "module": "src/components",
-   "files": 185,
-   "lines": 19513,
+   "files": 188,
+   "lines": 19754,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -15575,6 +15637,7 @@
     "src/components/ApprovalPresentation.test.tsx",
     "src/components/ApprovalPresentation.tsx",
     "src/components/BackLink.tsx",
+    "src/components/BackToTop.test.tsx",
     "src/components/BackToTop.tsx",
     "src/components/BackofficeApprovalActivity.test.tsx",
     "src/components/BackofficeApprovalActivity.tsx",
@@ -15607,6 +15670,7 @@
     "src/components/InternalBreadcrumbs.tsx",
     "src/components/Layout.addNotice.test.tsx",
     "src/components/Layout.mobileNav.test.tsx",
+    "src/components/Layout.presente.test.tsx",
     "src/components/Layout.scrollLock.test.tsx",
     "src/components/Layout.tsx",
     "src/components/Layout.viewportHeight.test.tsx",
@@ -15647,9 +15711,7 @@
     "src/components/SavedSelections.test.tsx",
     "src/components/SavedSelections.tsx",
     "src/components/SearchAutocomplete.recent.test.tsx",
-    "src/components/SearchAutocomplete.test.tsx",
-    "src/components/SearchAutocomplete.tsx",
-    "src/components/Seo.tsx"
+    "src/components/SearchAutocomplete.test.tsx"
    ]
   },
   {
@@ -15698,8 +15760,8 @@
   },
   {
    "module": "src/lib",
-   "files": 342,
-   "lines": 31519,
+   "files": 344,
+   "lines": 31655,
    "tables": [],
    "exports": [
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, OverlayCloseVia, LoadSurface, LoadFailureReason",
@@ -15854,8 +15916,8 @@
   },
   {
    "module": "src/pages",
-   "files": 78,
-   "lines": 15272,
+   "files": 82,
+   "lines": 15590,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -15950,16 +16012,19 @@
     "src/pages/CustomerQuotePage.dados.test.tsx",
     "src/pages/CustomerQuotePage.return.test.tsx",
     "src/pages/CustomerQuotePage.tsx",
+    "src/pages/DuelPage.test.tsx",
     "src/pages/DuelPage.tsx",
     "src/pages/FeedPage.tsx",
     "src/pages/HomePage.loadFailure.test.tsx",
     "src/pages/HomePage.loading.test.tsx",
     "src/pages/HomePage.tsx",
+    "src/pages/IdeaAiPage.test.tsx",
     "src/pages/IdeaAiPage.tsx",
     "src/pages/IdeaIndexPage.tsx",
     "src/pages/IdeaLandingPage.test.tsx",
     "src/pages/IdeaLandingPage.tsx",
     "src/pages/KitBuilderPage.e089.test.tsx",
+    "src/pages/KitBuilderPage.resumo.test.tsx",
     "src/pages/KitBuilderPage.test.tsx",
     "src/pages/KitBuilderPage.tsx",
     "src/pages/KitBuilderPageMagazine.test.tsx",
@@ -15994,10 +16059,9 @@
     "src/pages/SiteMapPage.tsx",
     "src/pages/StudioPage.test.tsx",
     "src/pages/StudioPage.tsx",
+    "src/pages/SwipePage.test.tsx",
     "src/pages/SwipePage.tsx",
-    "src/pages/TrendsPage.test.tsx",
-    "src/pages/TrendsPage.tsx",
-    "src/pages/admin/AreaMarkerPage.tsx"
+    "src/pages/TrendsPage.test.tsx"
    ]
   },
   {
@@ -16036,7 +16100,7 @@
   {
    "module": "tests",
    "files": 185,
-   "lines": 26340,
+   "lines": 26339,
    "tables": [
     "constructor",
     "quote_requests",
@@ -20622,6 +20686,10 @@
     "text": "* Data que o visitante quer receber, em AAAA-MM-DD. Quando cai antes do prazo, avisa sem bloquear. */"
    },
    {
+    "file": "src/components/product/PriceBands.tsx",
+    "text": "Só promete desconto por volume quando a tabela publicada o mostra: há faixas com o mesmo valor em todos os volumes."
+   },
+   {
     "file": "src/components/product/ShareProductSheet.tsx",
     "text": "* Mesma regra do arquivo único, agora para o carrossel: tudo de uma vez ou um a um. */"
    },
@@ -20959,6 +21027,22 @@
    },
    {
     "file": "src/lib/leadTime.ts",
+    "text": "* Aviso de prazo curto: não bloqueia o pedido (a viabilidade é confirmada pelo time),"
+   },
+   {
+    "file": "src/lib/leadTime.ts",
+    "text": "mas deixa claro que a data escolhida está abaixo do prazo de produção do item."
+   },
+   {
+    "file": "src/lib/leadTime.ts",
+    "text": "* UX63/ZD-11: o prazo vem do produto (lead_time_days), nunca de um número genérico."
+   },
+   {
+    "file": "src/lib/leadTime.ts",
+    "text": "Sem prazo publicado na seleção, não há aviso — inventar valor seria pior que calar."
+   },
+   {
+    "file": "src/lib/leadTime.ts",
     "text": "* Z-159: prazo dito como data, com a fonte ao lado. Sem `leadTimeDays` no"
    },
    {
@@ -21036,22 +21120,6 @@
    {
     "file": "src/lib/quoteBriefing.ts",
     "text": "* Data em São Paulo (YYYY-MM-DD) — o prazo é comercial, não depende do fuso do navegador. */"
-   },
-   {
-    "file": "src/lib/quoteBriefing.ts",
-    "text": "* Aviso de prazo curto: não bloqueia o pedido (a viabilidade é confirmada pelo time),"
-   },
-   {
-    "file": "src/lib/quoteBriefing.ts",
-    "text": "mas deixa claro que a data escolhida está abaixo do prazo de produção do item."
-   },
-   {
-    "file": "src/lib/quoteBriefing.ts",
-    "text": "* UX63/ZD-11: o prazo vem do produto (lead_time_days), nunca de um número genérico."
-   },
-   {
-    "file": "src/lib/quoteBriefing.ts",
-    "text": "Sem prazo publicado na seleção, não há aviso — inventar valor seria pior que calar."
    },
    {
     "file": "src/lib/quoteBriefing.ts",
@@ -26659,6 +26727,12 @@
     "body": "const updated = new URLSearchParams(params); if (next.q !== undefined) next.q ? updated.set('q', next.q) : updated.delete('q'); if (next.status !== undefined) next.status ? updated.set('status', next.status) : updated.delete('status'); if (next.page !== undefined && next.page > 1) updated.set('page', String(next.page)); else updated.delete('page'); setParams(updated, { replace: true });"
    },
    {
+    "file": "src/pages/DuelPage.tsx",
+    "name": "valorPublicado",
+    "params": "criterio: DuelCriterion, produto: CatalogProduct, pontos: number",
+    "body": "const contagem = (total: number) => (total ? total.toLocaleString('pt-BR') : 'A confirmar'); switch (criterio.id) { case 'usage': return `${pontos} de 5`; case 'minimum': return produto.minQuantity > 1 ? `${produto.minQuantity.toLocaleString('pt-BR')} un.` : 'A confirmar'; case 'customization': case 'engraving': return pontos ? 'Publicada' : 'Não publicada'; case 'colors': return contagem(produto.colors.length); case 'materials': return contagem(produto.materials.length); default: return pontos …"
+   },
+   {
     "file": "src/pages/FeedPage.tsx",
     "name": "FeedPage",
     "params": "{ asHome = false }: { asHome?: boolean }",
@@ -27099,6 +27173,10 @@
     "line": "const MAX_AGE_MS = 24 * 60 * 60 * 1_000;"
    },
    {
+    "file": "src/lib/leadTime.ts",
+    "line": "cursor = addBusinessDays(cursor, 1);"
+   },
+   {
     "file": "src/lib/localStore.ts",
     "line": "const TTL_MS = 30 * 24 * 60 * 60 * 1000;"
    },
@@ -27239,6 +27317,10 @@
    {
     "file": "src/pages/IdeaLandingPage.tsx",
     "line": "// idea_catalog_opened e a conversao passaria de 100% durante a queda."
+   },
+   {
+    "file": "src/pages/KitBuilderPage.tsx",
+    "line": "&& chosenBox.usedLiters <= wideBox.usableVolumeLiters * 0.85;"
    }
   ],
   "tests": [
@@ -35343,6 +35425,18 @@
     "name": "mostra a grade de itens e volta direto para o escolhido"
    },
    {
+    "file": "src/components/BackToTop.test.tsx",
+    "name": "BackToTop"
+   },
+   {
+    "file": "src/components/BackToTop.test.tsx",
+    "name": "sai da frente enquanto a pessoa preenche um campo e volta depois"
+   },
+   {
+    "file": "src/components/BackToTop.test.tsx",
+    "name": "volta a aparecer quando o campo focado já saiu da tela"
+   },
+   {
     "file": "src/components/BackofficeApprovalActivity.test.tsx",
     "name": "respostas do link de aprovacao no back-office (Z-218)"
    },
@@ -35612,6 +35706,10 @@
    },
    {
     "file": "src/components/CatalogComparisonTray.duel.test.tsx",
+    "name": "usa o índice de uso da ficha, como a tela do duelo"
+   },
+   {
+    "file": "src/components/CatalogComparisonTray.duel.test.tsx",
     "name": "não anuncia duelo com uma referência só"
    },
    {
@@ -35831,6 +35929,18 @@
     "name": "escolher um item do menu também fecha o menu"
    },
    {
+    "file": "src/components/Layout.presente.test.tsx",
+    "name": "Layout — barra de progresso e a página do presente (Z-290)"
+   },
+   {
+    "file": "src/components/Layout.presente.test.tsx",
+    "name": "quem abre o QR do presente não vê a barra de compra"
+   },
+   {
+    "file": "src/components/Layout.presente.test.tsx",
+    "name": "as demais páginas continuam com a barra"
+   },
+   {
     "file": "src/components/Layout.scrollLock.test.tsx",
     "name": "Layout — trava de rolagem entre menu do celular e painel de seleção (N-034)"
    },
@@ -35901,6 +36011,10 @@
    {
     "file": "src/components/ProductCard.compare.test.tsx",
     "name": "nao polui a descricao quando ainda ha vaga na comparacao"
+   },
+   {
+    "file": "src/components/ProductCard.compare.test.tsx",
+    "name": "apaga o botão quando o limite foi atingido, sem desabilitá-lo"
    },
    {
     "file": "src/components/ProductDescription.test.tsx",
@@ -36196,11 +36310,19 @@
    },
    {
     "file": "src/components/RouteProgress.test.tsx",
+    "name": "não fica presa no topo com a página pronta"
+   },
+   {
+    "file": "src/components/RouteProgress.test.tsx",
     "name": "não aparece numa troca rápida"
    },
    {
     "file": "src/components/RouteProgress.test.tsx",
-    "name": "aparece com papel de progresso depois do atraso e some ao trocar de rota"
+    "name": "aparece com papel de progresso depois do atraso e some quando a página carrega"
+   },
+   {
+    "file": "src/components/RouteProgress.test.tsx",
+    "name": "cobre a página que já estava baixando quando a barra foi montada"
    },
    {
     "file": "src/components/RouteSkeleton.test.tsx",
@@ -36967,6 +37089,22 @@
     "name": "o limiar de 35% acompanha a largura medida depois da primeira renderização"
    },
    {
+    "file": "src/components/kit/BoxOpening.test.tsx",
+    "name": "abertura da caixa do kit"
+   },
+   {
+    "file": "src/components/kit/BoxOpening.test.tsx",
+    "name": "a mensagem entra na animação depois dos itens"
+   },
+   {
+    "file": "src/components/kit/BoxOpening.test.tsx",
+    "name": "quando os itens saem sozinhos, a caixa para de pedir o toque e conta uma abertura só"
+   },
+   {
+    "file": "src/components/kit/BoxOpening.test.tsx",
+    "name": "sem movimento a caixa já aparece aberta"
+   },
+   {
     "file": "src/components/kit/KitIdentity.test.tsx",
     "name": "KitIdentity (Z-178)"
    },
@@ -37123,6 +37261,14 @@
     "name": "não erra o dia do prazo informado sem hora"
    },
    {
+    "file": "src/components/magazine/MagazineSheet.test.tsx",
+    "name": "MagazineSheet — numeração da folha"
+   },
+   {
+    "file": "src/components/magazine/MagazineSheet.test.tsx",
+    "name": "numera a folha como o contador do leitor, com a capa sendo a página 1"
+   },
+   {
     "file": "src/components/media/BlurImage.test.tsx",
     "name": "BlurImage"
    },
@@ -37276,6 +37422,10 @@
    },
    {
     "file": "src/components/product/PriceBands.test.tsx",
+    "name": "so promete valor menor por volume quando o valor publicado cai mesmo"
+   },
+   {
+    "file": "src/components/product/PriceBands.test.tsx",
     "name": "a calculadora usa a maior faixa cabivel"
    },
    {
@@ -37369,6 +37519,10 @@
    {
     "file": "src/components/product/SeeWithMyBrand.save.test.tsx",
     "name": "mostra o erro do banco sem fingir que salvou"
+   },
+   {
+    "file": "src/components/product/SeeWithMyBrand.save.test.tsx",
+    "name": "a instrução de ajuste serve a quem não tem teclado"
    },
    {
     "file": "src/components/product/SeeWithMyBrand.save.test.tsx",
@@ -37972,6 +38126,10 @@
    },
    {
     "file": "src/lib/approvalLeadTime.test.ts",
+    "name": "nao conta feriado nacional no prazo da selecao"
+   },
+   {
+    "file": "src/lib/approvalLeadTime.test.ts",
     "name": "frase normal fala de chegada, sem prometer data fixa"
    },
    {
@@ -38313,6 +38471,14 @@
    {
     "file": "src/lib/campaignPresets.test.ts",
     "name": "reaproveita a campanha carregada no caminho de origem"
+   },
+   {
+    "file": "src/lib/campaignPresets.test.ts",
+    "name": "faixas de quantidade (Z-087)"
+   },
+   {
+    "file": "src/lib/campaignPresets.test.ts",
+    "name": "não se sobrepõem: 50 e 200 pertencem a uma faixa só"
    },
    {
     "file": "src/lib/campaignResult.test.ts",
@@ -40208,6 +40374,10 @@
    },
    {
     "file": "src/lib/leadTime.test.ts",
+    "name": "feriado nacional nao conta como dia util"
+   },
+   {
+    "file": "src/lib/leadTime.test.ts",
     "name": "um dia util usa singular"
    },
    {
@@ -41013,6 +41183,10 @@
    {
     "file": "src/lib/quoteBriefing.test.ts",
     "name": "conta dias úteis pulando o fim de semana"
+   },
+   {
+    "file": "src/lib/quoteBriefing.test.ts",
+    "name": "o aviso de prazo curto conta feriado nacional como a ficha do produto"
    },
    {
     "file": "src/lib/quoteBriefing.test.ts",
@@ -42643,6 +42817,18 @@
     "name": "hex está no formato #rrggbb"
    },
    {
+    "file": "src/lib/image/palette.test.ts",
+    "name": "extractPalette e a borda suavizada"
+   },
+   {
+    "file": "src/lib/image/palette.test.ts",
+    "name": "logo de uma cor sobre fundo branco: a mistura da borda não vira segunda cor"
+   },
+   {
+    "file": "src/lib/image/palette.test.ts",
+    "name": "traço fino de outra cor continua na paleta, mesmo encostado no fundo"
+   },
+   {
     "file": "src/lib/image/whiteToAlpha.test.ts",
     "name": "whiteToAlpha"
    },
@@ -43279,6 +43465,18 @@
     "name": "sem busca válida o retorno cai no destino fixo da conta"
    },
    {
+    "file": "src/pages/DuelPage.test.tsx",
+    "name": "tabela do duelo"
+   },
+   {
+    "file": "src/pages/DuelPage.test.tsx",
+    "name": "mostra os valores publicados, não os pontos do cálculo"
+   },
+   {
+    "file": "src/pages/DuelPage.test.tsx",
+    "name": "sem mínimo publicado, o cartão diz o mesmo que a tabela"
+   },
+   {
     "file": "src/pages/HomePage.loadFailure.test.tsx",
     "name": "falha de carregamento na home (N-096/N-196)"
    },
@@ -43301,6 +43499,14 @@
    {
     "file": "src/pages/HomePage.loading.test.tsx",
     "name": "anuncia o carregamento na mesma região e marca a grade como ocupada"
+   },
+   {
+    "file": "src/pages/IdeaAiPage.test.tsx",
+    "name": "Me dá uma ideia — prazo"
+   },
+   {
+    "file": "src/pages/IdeaAiPage.test.tsx",
+    "name": "tem uma única resposta para "
    },
    {
     "file": "src/pages/IdeaLandingPage.test.tsx",
@@ -43341,6 +43547,34 @@
    {
     "file": "src/pages/KitBuilderPage.e089.test.tsx",
     "name": "carregar mais do mesmo termo mantém a contagem e o botão focado durante a busca"
+   },
+   {
+    "file": "src/pages/KitBuilderPage.resumo.test.tsx",
+    "name": "resumo do montador de kit"
+   },
+   {
+    "file": "src/pages/KitBuilderPage.resumo.test.tsx",
+    "name": "o aviso de caber fala da caixa escolhida"
+   },
+   {
+    "file": "src/pages/KitBuilderPage.resumo.test.tsx",
+    "name": "caixa escolhida pequena demais diz qual serve"
+   },
+   {
+    "file": "src/pages/KitBuilderPage.resumo.test.tsx",
+    "name": "não recomenda a caixa ampla quando ela é a própria caixa apertada"
+   },
+   {
+    "file": "src/pages/KitBuilderPage.resumo.test.tsx",
+    "name": "usa o singular quando há um só componente, espaço ou kit"
+   },
+   {
+    "file": "src/pages/KitBuilderPage.resumo.test.tsx",
+    "name": "explica o mínimo sem falar em dobrar a conta"
+   },
+   {
+    "file": "src/pages/KitBuilderPage.resumo.test.tsx",
+    "name": "a sugestão de categoria sai com acento"
    },
    {
     "file": "src/pages/KitBuilderPage.test.tsx",
@@ -43521,6 +43755,10 @@
    {
     "file": "src/pages/MagazinePage.test.tsx",
     "name": "compartilha copiando o endereço e registra o modo"
+   },
+   {
+    "file": "src/pages/MagazinePage.test.tsx",
+    "name": "o contador acompanha a rolagem da revista, não só os botões"
    },
    {
     "file": "src/pages/MagazinePage.test.tsx",
@@ -43709,6 +43947,10 @@
    {
     "file": "src/pages/QuizPage.test.tsx",
     "name": "baixa o cartao do resultado e anuncia quando termina (Z-094)"
+   },
+   {
+    "file": "src/pages/QuizPage.test.tsx",
+    "name": "o cartão baixado leva a etiqueta de quantidade que aparece no resultado"
    },
    {
     "file": "src/pages/QuizPage.test.tsx",
@@ -44125,6 +44367,22 @@
    {
     "file": "src/pages/StudioPage.test.tsx",
     "name": "diz onde a marca fica e como apagar"
+   },
+   {
+    "file": "src/pages/SwipePage.test.tsx",
+    "name": "modo escolha"
+   },
+   {
+    "file": "src/pages/SwipePage.test.tsx",
+    "name": "sem campanha não fala em filtro de campanha"
+   },
+   {
+    "file": "src/pages/SwipePage.test.tsx",
+    "name": "com campanha de poucos resultados avisa que o baralho foi completado"
+   },
+   {
+    "file": "src/pages/SwipePage.test.tsx",
+    "name": "guardar e descartar anunciam sem errar a concordância com o nome do produto"
    },
    {
     "file": "src/pages/TrendsPage.test.tsx",
@@ -51405,6 +51663,10 @@
    {
     "file": "src/components/Layout.tsx",
     "call": "publish("
+   },
+   {
+    "file": "src/lib/routeLoad.ts",
+    "call": "notify"
    }
   ],
   "db_policies": [
@@ -65457,7 +65719,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "path": "scripts/check-performance-budget.mjs",
-   "lines": 958,
+   "lines": 964,
    "env": [
     "PERFORMANCE_BUDGET_PROFILE"
    ],
@@ -72063,7 +72325,7 @@
   },
   "src/App.tsx": {
    "path": "src/App.tsx",
-   "lines": 270,
+   "lines": 274,
    "exports": [
     "function RouteFallback",
     "function App"
@@ -72459,9 +72721,19 @@
     "function BackLink"
    ]
   },
+  "src/components/BackToTop.test.tsx": {
+   "path": "src/components/BackToTop.test.tsx",
+   "lines": 43,
+   "is_test": true,
+   "tests": [
+    "BackToTop",
+    "sai da frente enquanto a pessoa preenche um campo e volta depois",
+    "volta a aparecer quando o campo focado já saiu da tela"
+   ]
+  },
   "src/components/BackToTop.tsx": {
    "path": "src/components/BackToTop.tsx",
-   "lines": 41,
+   "lines": 57,
    "exports": [
     "function BackToTop"
    ],
@@ -72719,11 +72991,12 @@
   },
   "src/components/CatalogComparisonTray.duel.test.tsx": {
    "path": "src/components/CatalogComparisonTray.duel.test.tsx",
-   "lines": 54,
+   "lines": 66,
    "is_test": true,
    "tests": [
     "duelo de brindes no painel de comparação (Z-127)",
     "anuncia quem leva quando há duas referências",
+    "usa o índice de uso da ficha, como a tela do duelo",
     "não anuncia duelo com uma referência só",
     "com duas referências abre a tela do duelo (Z-129)",
     "com três referências o duelo usa as duas primeiras e diz isso (Z-129)",
@@ -72732,7 +73005,7 @@
   },
   "src/components/CatalogComparisonTray.tsx": {
    "path": "src/components/CatalogComparisonTray.tsx",
-   "lines": 97,
+   "lines": 99,
    "exports": [
     "function CatalogComparisonTray"
    ],
@@ -72959,6 +73232,16 @@
     "escolher um item do menu também fecha o menu"
    ]
   },
+  "src/components/Layout.presente.test.tsx": {
+   "path": "src/components/Layout.presente.test.tsx",
+   "lines": 28,
+   "is_test": true,
+   "tests": [
+    "Layout — barra de progresso e a página do presente (Z-290)",
+    "quem abre o QR do presente não vê a barra de compra",
+    "as demais páginas continuam com a barra"
+   ]
+  },
   "src/components/Layout.scrollLock.test.tsx": {
    "path": "src/components/Layout.scrollLock.test.tsx",
    "lines": 43,
@@ -72970,7 +73253,7 @@
   },
   "src/components/Layout.tsx": {
    "path": "src/components/Layout.tsx",
-   "lines": 474,
+   "lines": 475,
    "exports": [
     "function Layout"
    ],
@@ -73024,7 +73307,7 @@
   },
   "src/components/MobileHomeGate.tsx": {
    "path": "src/components/MobileHomeGate.tsx",
-   "lines": 27,
+   "lines": 28,
    "exports": [
     "function MobileHomeGate"
    ],
@@ -73064,12 +73347,13 @@
   },
   "src/components/ProductCard.compare.test.tsx": {
    "path": "src/components/ProductCard.compare.test.tsx",
-   "lines": 38,
+   "lines": 45,
    "is_test": true,
    "tests": [
     "limite de comparacao acessivel (CA 048)",
     "explica o quarto item em texto ligado ao botao, nao so no title",
-    "nao polui a descricao quando ainda ha vaga na comparacao"
+    "nao polui a descricao quando ainda ha vaga na comparacao",
+    "apaga o botão quando o limite foi atingido, sem desabilitá-lo"
    ]
   },
   "src/components/ProductCard.tsx": {
@@ -73368,17 +73652,19 @@
   },
   "src/components/RouteProgress.test.tsx": {
    "path": "src/components/RouteProgress.test.tsx",
-   "lines": 35,
+   "lines": 54,
    "is_test": true,
    "tests": [
     "RouteProgress (N-075)",
+    "não fica presa no topo com a página pronta",
     "não aparece numa troca rápida",
-    "aparece com papel de progresso depois do atraso e some ao trocar de rota"
+    "aparece com papel de progresso depois do atraso e some quando a página carrega",
+    "cobre a página que já estava baixando quando a barra foi montada"
    ]
   },
   "src/components/RouteProgress.tsx": {
    "path": "src/components/RouteProgress.tsx",
-   "lines": 26,
+   "lines": 38,
    "exports": [
     "const ROUTE_PROGRESS_DELAY_MS",
     "function RouteProgress"
@@ -74440,9 +74726,20 @@
    ],
    "doc": "Z-272 · entrada de voz sem serviço. Usa a Web Speech API do próprio navegador; nada do áudio sai do aparelho e o texto final cai no campo editável, onde a pessoa corrige antes de enviar. Onde o navegador não suporta (Firefox, Safari) o botão simplesmente não aparece — sem erro, sem aviso."
   },
+  "src/components/kit/BoxOpening.test.tsx": {
+   "path": "src/components/kit/BoxOpening.test.tsx",
+   "lines": 58,
+   "is_test": true,
+   "tests": [
+    "abertura da caixa do kit",
+    "a mensagem entra na animação depois dos itens",
+    "quando os itens saem sozinhos, a caixa para de pedir o toque e conta uma abertura só",
+    "sem movimento a caixa já aparece aberta"
+   ]
+  },
   "src/components/kit/BoxOpening.tsx": {
    "path": "src/components/kit/BoxOpening.tsx",
-   "lines": 67,
+   "lines": 80,
    "exports": [
     "interface BoxOpeningProps",
     "function BoxOpening"
@@ -74600,7 +74897,7 @@
   },
   "src/components/magazine/MagazineSheet.test.tsx": {
    "path": "src/components/magazine/MagazineSheet.test.tsx",
-   "lines": 80,
+   "lines": 89,
    "is_test": true,
    "tests": [
     "MagazineSheet — capa e aprovação (Z-190)",
@@ -74608,7 +74905,9 @@
     "não mostra o aviso de exclusividade quando não há destinatário",
     "resume o que a pessoa aprova: itens, peças, prazo e contato",
     "esconde prazo e contato quando a edição não os tem",
-    "não erra o dia do prazo informado sem hora"
+    "não erra o dia do prazo informado sem hora",
+    "MagazineSheet — numeração da folha",
+    "numera a folha como o contador do leitor, com a capa sendo a página 1"
    ]
   },
   "src/components/magazine/MagazineSheet.tsx": {
@@ -74825,12 +75124,13 @@
   },
   "src/components/product/PriceBands.test.tsx": {
    "path": "src/components/product/PriceBands.test.tsx",
-   "lines": 42,
+   "lines": 52,
    "is_test": true,
    "tests": [
     "PriceBands (Z-154)",
     "sem faixa publicada a secao nao aparece",
     "mostra as faixas e a quantidade inicial",
+    "so promete valor menor por volume quando o valor publicado cai mesmo",
     "a calculadora usa a maior faixa cabivel",
     "quantidade abaixo da primeira faixa pede conversa em vez de inventar preco",
     "o aviso de orcamento em 4 h uteis esta sempre presente"
@@ -74838,7 +75138,7 @@
   },
   "src/components/product/PriceBands.tsx": {
    "path": "src/components/product/PriceBands.tsx",
-   "lines": 101,
+   "lines": 104,
    "exports": [
     "interface PriceBandsProps",
     "function PriceBands"
@@ -74848,6 +75148,9 @@
      "field": "price-bands-qtd",
      "rules": "type=number, min=1, step=1"
     }
+   ],
+   "rule_comments": [
+    "Só promete desconto por volume quando a tabela publicada o mostra: há faixas com o mesmo valor em todos os volumes."
    ],
    "doc": "Z-154: \"a partir de\" por volume, com o aviso aprovado (G04) sempre visível. A faixa menor nunca aparece como preço único: é referência de volume, não oferta. Sem faixa publicada para o SKU, a seção inteira desaparece.",
    "calc_fns": [
@@ -74920,13 +75223,14 @@
   },
   "src/components/product/SeeWithMyBrand.save.test.tsx": {
    "path": "src/components/product/SeeWithMyBrand.save.test.tsx",
-   "lines": 173,
+   "lines": 180,
    "is_test": true,
    "tests": [
     "SeeWithMyBrand — salvar na conta (Z-247)",
     "classifica o grupo da técnica sem expor a técnica exata",
     "envia a prévia como anexo, salva o mockup e emite mockup_save",
     "mostra o erro do banco sem fingir que salvou",
+    "a instrução de ajuste serve a quem não tem teclado",
     "sem conta mostra o caminho de login em vez do botão"
    ]
   },
@@ -75968,19 +76272,20 @@
   },
   "src/lib/approvalLeadTime.test.ts": {
    "path": "src/lib/approvalLeadTime.test.ts",
-   "lines": 31,
+   "lines": 35,
    "is_test": true,
    "tests": [
     "approvalLeadTime (Z-211)",
     "usa o prazo publicado mais longo da selecao",
     "cala quando nenhum item publica prazo",
     "marca data pretendida antes do prazo publicado",
+    "nao conta feriado nacional no prazo da selecao",
     "frase normal fala de chegada, sem prometer data fixa"
    ]
   },
   "src/lib/approvalLeadTime.ts": {
    "path": "src/lib/approvalLeadTime.ts",
-   "lines": 54,
+   "lines": 55,
    "exports": [
     "interface ApprovalLeadItem",
     "interface ApprovalLeadTime",
@@ -76522,7 +76827,7 @@
   },
   "src/lib/campaignPresets.test.ts": {
    "path": "src/lib/campaignPresets.test.ts",
-   "lines": 161,
+   "lines": 171,
    "is_test": true,
    "tests": [
     "ache pelo briefing",
@@ -76538,7 +76843,9 @@
     "suprime sinais do briefing substituídos por uma escolha explícita no catálogo (PF-40)",
     "mantem os sinais de cor e material do briefing porque a consulta soma as escolhas (PF-40)",
     "suprime a curadoria de boas-vindas quando a busca por SKU exato assume (PF-40)",
-    "reaproveita a campanha carregada no caminho de origem"
+    "reaproveita a campanha carregada no caminho de origem",
+    "faixas de quantidade (Z-087)",
+    "não se sobrepõem: 50 e 200 pertencem a uma faixa só"
    ]
   },
   "src/lib/campaignPresets.ts": {
@@ -79160,19 +79467,23 @@
   },
   "src/lib/leadTime.test.ts": {
    "path": "src/lib/leadTime.test.ts",
-   "lines": 24,
+   "lines": 29,
    "is_test": true,
    "tests": [
     "leadTimePromise (Z-159)",
     "sem prazo no catalogo nao promete nada",
     "diz a data de pedido e a de prontidao, pulando o fim de semana",
+    "feriado nacional nao conta como dia util",
     "um dia util usa singular"
    ]
   },
   "src/lib/leadTime.ts": {
    "path": "src/lib/leadTime.ts",
-   "lines": 34,
+   "lines": 76,
    "exports": [
+    "function addProductionDays",
+    "interface ShortDeadlineNotice",
+    "function shortDeadlineNotice",
     "interface LeadTimePromise",
     "function leadTimePromise",
     "const LEAD_TIME_SOURCE",
@@ -79185,9 +79496,16 @@
     }
    ],
    "rule_comments": [
+    "* Aviso de prazo curto: não bloqueia o pedido (a viabilidade é confirmada pelo time),",
+    "mas deixa claro que a data escolhida está abaixo do prazo de produção do item.",
+    "* UX63/ZD-11: o prazo vem do produto (lead_time_days), nunca de um número genérico.",
+    "Sem prazo publicado na seleção, não há aviso — inventar valor seria pior que calar.",
     "* Z-159: prazo dito como data, com a fonte ao lado. Sem `leadTimeDays` no",
     "catálogo não existe promessa: inventar prazo seria pior que omitir.",
     "* Prazo impossível: informa e deixa pedir (P02). */"
+   ],
+   "temporal": [
+    "cursor = addBusinessDays(cursor, 1);"
    ]
   },
   "src/lib/liveRegion.test.ts": {
@@ -80322,7 +80640,7 @@
   },
   "src/lib/quoteBriefing.test.ts": {
    "path": "src/lib/quoteBriefing.test.ts",
-   "lines": 115,
+   "lines": 123,
    "is_test": true,
    "rule_comments": [
     "UX63/ZD-11: o limite vem do prazo publicado do produto, não de um número genérico.",
@@ -80347,6 +80665,7 @@
     "explica o padrao quando nada foi escolhido",
     "ignora canal fora da lista aceita",
     "conta dias úteis pulando o fim de semana",
+    "o aviso de prazo curto conta feriado nacional como a ficha do produto",
     "UX63: avisa prazo curto apenas contra o prazo de produção do produto",
     "linha do briefing na mensagem (Z-218)",
     "junta verba, evento e nome da acao, nessa ordem",
@@ -80355,7 +80674,7 @@
   },
   "src/lib/quoteBriefing.ts": {
    "path": "src/lib/quoteBriefing.ts",
-   "lines": 246,
+   "lines": 215,
    "exports": [
     "const EMPTY_QUOTE_BRIEFING",
     "const quoteBriefingLabels",
@@ -80364,8 +80683,6 @@
     "interface QuoteBriefingValidationError",
     "function businessDay",
     "function addBusinessDays",
-    "interface ShortDeadlineNotice",
-    "function shortDeadlineNotice",
     "function localizedDate",
     "function normalizeQuoteBriefing",
     "function getQuoteBriefingValidationError",
@@ -80382,10 +80699,6 @@
    ],
    "rule_comments": [
     "* Data em São Paulo (YYYY-MM-DD) — o prazo é comercial, não depende do fuso do navegador. */",
-    "* Aviso de prazo curto: não bloqueia o pedido (a viabilidade é confirmada pelo time),",
-    "mas deixa claro que a data escolhida está abaixo do prazo de produção do item.",
-    "* UX63/ZD-11: o prazo vem do produto (lead_time_days), nunca de um número genérico.",
-    "Sem prazo publicado na seleção, não há aviso — inventar valor seria pior que calar.",
     "em conversa. Mostra verba+praca, prazo e canal, nessa ordem de decisao."
    ]
   },
@@ -80887,6 +81200,18 @@
     "componente para o arquivo do componente exportar só o componente (a regra"
    ],
    "doc": "N-055: contrato entre o `Seo`, que grava `document.title`, e o `RouteAnnouncer`, que anuncia a troca de rota a leitor de tela. Fica fora do componente para o arquivo do componente exportar só o componente (a regra react-refresh/only-export-components reclama de módulo misto)."
+  },
+  "src/lib/routeLoad.ts": {
+   "path": "src/lib/routeLoad.ts",
+   "lines": 25,
+   "exports": [
+    "function trackRouteLoad",
+    "function subscribeRouteLoad"
+   ],
+   "doc": "N-075: páginas que ainda estão baixando. A barra de progresso só existe enquanto há uma; a troca de rota em si não serve de sinal, porque o roteador só publica o novo endereço quando a página já está pronta.",
+   "side_effects": [
+    "notify"
+   ]
   },
   "src/lib/routePrefetch.test.ts": {
    "path": "src/lib/routePrefetch.test.ts",
@@ -82043,6 +82368,16 @@
     }
    ]
   },
+  "src/lib/useDuelUsage.ts": {
+   "path": "src/lib/useDuelUsage.ts",
+   "lines": 29,
+   "exports": [
+    "function useDuelUsage"
+   ],
+   "hooks": [
+    "useDuelUsage"
+   ]
+  },
   "src/lib/useInitialSuccessScroll.test.tsx": {
    "path": "src/lib/useInitialSuccessScroll.test.tsx",
    "lines": 101,
@@ -82390,7 +82725,7 @@
   },
   "src/lib/image/palette.test.ts": {
    "path": "src/lib/image/palette.test.ts",
-   "lines": 88,
+   "lines": 115,
    "is_test": true,
    "tests": [
     "extractPalette",
@@ -82400,12 +82735,15 @@
     "respeita o limite de maxColors",
     "logo de duas cores desiguais: traz as duas, sem repetir, da mais presente para a menos",
     "ruído de compressão e borda suavizada não viram cores extras",
-    "hex está no formato #rrggbb"
+    "hex está no formato #rrggbb",
+    "extractPalette e a borda suavizada",
+    "logo de uma cor sobre fundo branco: a mistura da borda não vira segunda cor",
+    "traço fino de outra cor continua na paleta, mesmo encostado no fundo"
    ]
   },
   "src/lib/image/palette.ts": {
    "path": "src/lib/image/palette.ts",
-   "lines": 154,
+   "lines": 170,
    "exports": [
     "interface PaletteColor",
     "interface PaletteResult",
@@ -83300,7 +83638,7 @@
   },
   "src/pages/CustomerAccountPage.tsx": {
    "path": "src/pages/CustomerAccountPage.tsx",
-   "lines": 358,
+   "lines": 360,
    "exports": [
     "function CustomerAccountPage"
    ],
@@ -83478,11 +83816,28 @@
     "\"em alguns instantes\" renova o limite em vez de abrir a proposta."
    ]
   },
+  "src/pages/DuelPage.test.tsx": {
+   "path": "src/pages/DuelPage.test.tsx",
+   "lines": 55,
+   "is_test": true,
+   "tests": [
+    "tabela do duelo",
+    "mostra os valores publicados, não os pontos do cálculo",
+    "sem mínimo publicado, o cartão diz o mesmo que a tabela"
+   ]
+  },
   "src/pages/DuelPage.tsx": {
    "path": "src/pages/DuelPage.tsx",
-   "lines": 144,
+   "lines": 151,
    "exports": [
     "function DuelPage"
+   ],
+   "calc_fns": [
+    {
+     "name": "valorPublicado",
+     "params": "criterio: DuelCriterion, produto: CatalogProduct, pontos: number",
+     "body": "const contagem = (total: number) => (total ? total.toLocaleString('pt-BR') : 'A confirmar'); switch (criterio.id) { case 'usage': return `${pontos} de 5`; case 'minimum': return produto.minQuantity > 1 ? `${produto.minQuantity.toLocaleString('pt-BR')} un.` : 'A confirmar'; case 'customization': case 'engraving': return pontos ? 'Publicada' : 'Não publicada'; case 'colors': return contagem(produto.colors.length); case 'materials': return contagem(produto.materials.length); default: return pontos …"
+    }
    ]
   },
   "src/pages/FeedPage.tsx": {
@@ -83529,9 +83884,18 @@
     "function HomePage"
    ]
   },
+  "src/pages/IdeaAiPage.test.tsx": {
+   "path": "src/pages/IdeaAiPage.test.tsx",
+   "lines": 21,
+   "is_test": true,
+   "tests": [
+    "Me dá uma ideia — prazo",
+    "tem uma única resposta para "
+   ]
+  },
   "src/pages/IdeaAiPage.tsx": {
    "path": "src/pages/IdeaAiPage.tsx",
-   "lines": 361,
+   "lines": 360,
    "exports": [
     "function IdeaAiPage"
    ],
@@ -83639,6 +84003,20 @@
     "carregar mais do mesmo termo mantém a contagem e o botão focado durante a busca"
    ]
   },
+  "src/pages/KitBuilderPage.resumo.test.tsx": {
+   "path": "src/pages/KitBuilderPage.resumo.test.tsx",
+   "lines": 96,
+   "is_test": true,
+   "tests": [
+    "resumo do montador de kit",
+    "o aviso de caber fala da caixa escolhida",
+    "caixa escolhida pequena demais diz qual serve",
+    "não recomenda a caixa ampla quando ela é a própria caixa apertada",
+    "usa o singular quando há um só componente, espaço ou kit",
+    "explica o mínimo sem falar em dobrar a conta",
+    "a sugestão de categoria sai com acento"
+   ]
+  },
   "src/pages/KitBuilderPage.test.tsx": {
    "path": "src/pages/KitBuilderPage.test.tsx",
    "lines": 372,
@@ -83686,7 +84064,7 @@
   },
   "src/pages/KitBuilderPage.tsx": {
    "path": "src/pages/KitBuilderPage.tsx",
-   "lines": 662,
+   "lines": 674,
    "exports": [
     "function KitBuilderPage"
    ],
@@ -83718,6 +84096,9 @@
      "params": "result: KitPromptResult",
      "body": "if (result.templateId && result.templateId !== templateId) selectTemplate(result.templateId); if (result.categorias.length) setQuery(result.categorias[0]!); if (result.caixa) setKitBoxId(result.caixa);"
     }
+   ],
+   "percents": [
+    "&& chosenBox.usedLiters <= wideBox.usableVolumeLiters * 0.85;"
    ]
   },
   "src/pages/KitBuilderPageMagazine.test.tsx": {
@@ -83745,7 +84126,7 @@
   },
   "src/pages/MagazinePage.test.tsx": {
    "path": "src/pages/MagazinePage.test.tsx",
-   "lines": 244,
+   "lines": 270,
    "is_test": true,
    "routes": [
     {
@@ -83765,16 +84146,20 @@
     "avisa quantas referências saíram do catálogo",
     "favorita a página e guarda a marcação no navegador",
     "compartilha copiando o endereço e registra o modo",
+    "o contador acompanha a rolagem da revista, não só os botões",
     "leva a versão de impressão com o modelo atual",
     "cresce e encolhe o texto do leitor pelo teclado, sem sair da revista (Z-197)",
     "abre folha de secao com o nome real da categoria no modelo de grade",
     "a última p\\u00e1gina diz o que a pessoa est\\u00e1 aprovando (Z-190)",
     "mostra o destinat\\u00e1rio na capa quando a edi\\u00e7\\u00e3o informa (Z-190)"
+   ],
+   "side_effects": [
+    "notify"
    ]
   },
   "src/pages/MagazinePage.tsx": {
    "path": "src/pages/MagazinePage.tsx",
-   "lines": 378,
+   "lines": 381,
    "exports": [
     "function MagazinePage"
    ],
@@ -84102,7 +84487,7 @@
   },
   "src/pages/QuizPage.test.tsx": {
    "path": "src/pages/QuizPage.test.tsx",
-   "lines": 218,
+   "lines": 242,
    "is_test": true,
    "tests": [
     "quiz de campanha (Z-089/Z-090)",
@@ -84113,12 +84498,13 @@
     "pular todas as perguntas entrega o resultado neutro e nao grava campanha",
     "a verba escolhida vira numero na tela e conversa com o alcance (Z-155)",
     "baixa o cartao do resultado e anuncia quando termina (Z-094)",
+    "o cartão baixado leva a etiqueta de quantidade que aparece no resultado",
     "sem canvas abre a capa publicada em tamanho de story (Z-092)"
    ]
   },
   "src/pages/QuizPage.tsx": {
    "path": "src/pages/QuizPage.tsx",
-   "lines": 488,
+   "lines": 490,
    "exports": [
     "function QuizPage"
    ],
@@ -84261,7 +84647,7 @@
   },
   "src/pages/QuotePage.tsx": {
    "path": "src/pages/QuotePage.tsx",
-   "lines": 1023,
+   "lines": 1024,
    "exports": [
     "function QuotePage"
    ],
@@ -84593,6 +84979,17 @@
    "lines": 139,
    "exports": [
     "function StudioPage"
+   ]
+  },
+  "src/pages/SwipePage.test.tsx": {
+   "path": "src/pages/SwipePage.test.tsx",
+   "lines": 70,
+   "is_test": true,
+   "tests": [
+    "modo escolha",
+    "sem campanha não fala em filtro de campanha",
+    "com campanha de poucos resultados avisa que o baralho foi completado",
+    "guardar e descartar anunciam sem errar a concordância com o nome do produto"
    ]
   },
   "src/pages/SwipePage.tsx": {
@@ -88429,7 +88826,7 @@
   },
   "tests/ui/marcacao-sem-estilo.test.ts": {
    "path": "tests/ui/marcacao-sem-estilo.test.ts",
-   "lines": 135,
+   "lines": 134,
    "is_test": true,
    "rule_comments": [
     "não tem regra em nenhum CSS. É a assinatura de trabalho pela metade — alguém",
@@ -88757,10 +89154,84 @@
   }
  },
  "git": {
-  "sha": "95af2f7071e00d32d5fd2a769780f209a1fb1520",
+  "sha": "6aa1f59a44debc96f3bb32757ac3e56cd5008cf4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "6aa1f59",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix: publica as correções de tela que nunca tinham subido e tira a promessa de desconto por volume (#834)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "scripts/check-performance-budget.mjs",
+     "src/App.tsx",
+     "src/components/BackToTop.test.tsx",
+     "src/components/BackToTop.tsx",
+     "src/components/CatalogComparisonTray.duel.test.tsx",
+     "src/components/CatalogComparisonTray.tsx",
+     "src/components/Layout.presente.test.tsx",
+     "src/components/Layout.tsx",
+     "src/components/MobileHomeGate.tsx",
+     "src/components/ProductCard.compare.test.tsx",
+     "src/components/ProductCard.tsx",
+     "src/components/RouteProgress.test.tsx",
+     "src/components/RouteProgress.tsx",
+     "src/components/account/MyMagazines.tsx",
+     "src/components/account/mockup-gallery.css",
+     "src/components/account/my-kits.css",
+     "src/components/account/my-magazines.css",
+     "src/components/approval-presentation.css",
+     "src/components/feed/feed.css",
+     "src/components/kit/BoxOpening.test.tsx",
+     "src/components/kit/BoxOpening.tsx",
+     "src/components/magazine/MagazineSheet.test.tsx",
+     "src/components/magazine/MagazineSheet.tsx",
+     "src/components/magazine/magazine.css",
+     "src/components/product/PriceBands.test.tsx",
+     "src/components/product/PriceBands.tsx",
+     "src/components/product/SeeWithMyBrand.save.test.tsx",
+     "src/components/product/SeeWithMyBrand.tsx",
+     "src/lib/approvalLeadTime.test.ts",
+     "src/lib/approvalLeadTime.ts",
+     "src/lib/campaignBrief.ts",
+     "src/lib/campaignPresets.test.ts",
+     "src/lib/campaignPresets.ts",
+     "src/lib/image/palette.test.ts",
+     "src/lib/image/palette.ts",
+     "src/lib/leadTime.test.ts",
+     "src/lib/leadTime.ts",
+     "src/lib/quoteBriefing.test.ts",
+     "src/lib/quoteBriefing.ts",
+     "src/lib/routeLoad.ts",
+     "src/lib/useDuelUsage.ts",
+     "src/pages/CustomerAccountPage.tsx",
+     "src/pages/DuelPage.test.tsx",
+     "src/pages/DuelPage.tsx",
+     "src/pages/IdeaAiPage.test.tsx",
+     "src/pages/IdeaAiPage.tsx",
+     "src/pages/KitBuilderPage.resumo.test.tsx",
+     "src/pages/KitBuilderPage.test.tsx",
+     "src/pages/KitBuilderPage.tsx",
+     "src/pages/MagazinePage.test.tsx",
+     "src/pages/MagazinePage.tsx",
+     "src/pages/QuizPage.test.tsx",
+     "src/pages/QuizPage.tsx",
+     "src/pages/QuotePage.tsx",
+     "src/pages/SwipePage.test.tsx",
+     "src/pages/SwipePage.tsx",
+     "src/pages/duel.css",
+     "src/pages/idea.css",
+     "src/pages/kit-builder.css",
+     "src/pages/present.css",
+     "src/pages/quiz.css",
+     "src/pages/studio.css",
+     "src/pages/swipe.css",
+     "src/styles.css",
+     "tests/ui/marcacao-sem-estilo.test.ts"
+    ]
+   },
    {
     "sha": "95af2f7",
     "date": "2026-12-27",
@@ -89333,29 +89804,6 @@
      "src/pages/ProductPage.tsx",
      "src/styles.css"
     ]
-   },
-   {
-    "sha": "ee97792",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "feat(produto): liga as camadas Z-146 (tamanho na mão) e Z-147 (textura) (#774)",
-    "files": [
-     "content/produtos/03006.json",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "e2e/product-layers.mobile.spec.ts",
-     "public/content-media/03006-escala.png",
-     "public/content-media/03006-textura-laser.png",
-     "public/content-media/03006-textura-silk.png",
-     "scripts/check-performance-budget.mjs",
-     "src/components/product/SizeInHand.test.tsx",
-     "src/components/product/SizeInHand.tsx",
-     "src/components/product/TextureCloseups.test.tsx",
-     "src/components/product/TextureCloseups.tsx",
-     "src/lib/productLayers.test.ts",
-     "src/lib/productLayers.ts",
-     "src/pages/ProductPage.tsx",
-     "src/styles.css"
-    ]
    }
   ],
   "hot_files": [
@@ -89372,12 +89820,24 @@
     6
    ],
    [
-    "src/pages/ProductPage.tsx",
-    5
-   ],
-   [
     "src/styles.css",
     4
+   ],
+   [
+    "src/pages/ProductPage.tsx",
+    4
+   ],
+   [
+    "src/components/product/SeeWithMyBrand.tsx",
+    3
+   ],
+   [
+    "src/pages/KitBuilderPage.tsx",
+    3
+   ],
+   [
+    "src/pages/QuotePage.tsx",
+    3
    ],
    [
     "docs/AUTOMACAO_LOCAL.md",
@@ -89392,51 +89852,39 @@
     3
    ],
    [
-    "docs/DATABASE_DICTIONARY.md",
+    "src/components/CatalogComparisonTray.tsx",
     2
    ],
    [
-    "docs/DATABASE_SCHEMA.md",
+    "src/components/account/mockup-gallery.css",
     2
    ],
    [
-    "docs/agentes/regras-dominio.md",
+    "src/components/feed/feed.css",
     2
    ],
    [
-    "shared/site-database.types.ts",
+    "src/components/kit/BoxOpening.tsx",
     2
    ],
    [
-    "src/components/approval/ApprovalResponses.test.tsx",
+    "src/components/magazine/magazine.css",
     2
    ],
    [
-    "src/components/approval/ApprovalResponses.tsx",
+    "src/components/product/PriceBands.test.tsx",
     2
    ],
    [
-    "src/components/approval/ApproveActions.tsx",
+    "src/components/product/PriceBands.tsx",
     2
    ],
    [
-    "src/lib/sharedSelection.ts",
+    "src/components/product/SeeWithMyBrand.save.test.tsx",
     2
    ],
    [
-    "src/pages/BackofficePage.test.tsx",
-    2
-   ],
-   [
-    "src/pages/BackofficePage.tsx",
-    2
-   ],
-   [
-    "src/pages/QuotePage.tsx",
-    2
-   ],
-   [
-    "src/pages/approval.css",
+    "src/lib/image/palette.test.ts",
     2
    ]
   ]

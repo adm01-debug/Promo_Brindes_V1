@@ -505,6 +505,7 @@
    "src/lib/analytics.ts",
    "src/lib/chunkFailure.ts",
    "src/lib/featureFlags.ts",
+   "src/lib/routeLoad.ts",
    "src/lib/scrollRestoration.ts",
    "src/lib/session.ts",
    "src/lib/shareLanding.ts",
@@ -588,6 +589,7 @@
    "src/lib/catalogReturn.ts",
    "src/lib/duel.ts",
    "src/lib/images.ts",
+   "src/lib/useDuelUsage.ts",
    "src/types.ts"
   ],
   "src/components/CatalogFeedback.tsx": [
@@ -661,6 +663,7 @@
   "src/components/MobileHomeGate.tsx": [
    "src/lib/featureFlags.ts",
    "src/lib/feedClassic.ts",
+   "src/lib/routeLoad.ts",
    "src/lib/useIsMobileViewport.ts",
    "src/pages/FeedPage.tsx"
   ],
@@ -750,6 +753,9 @@
   ],
   "src/components/RouteAnnouncer.tsx": [
    "src/lib/routeAnnouncement.ts"
+  ],
+  "src/components/RouteProgress.tsx": [
+   "src/lib/routeLoad.ts"
   ],
   "src/components/RouteSkeleton.tsx": [
    "src/components/LoadingSurface.tsx",
@@ -1165,6 +1171,7 @@
    "src/lib/localStore.ts"
   ],
   "src/lib/approvalLeadTime.ts": [
+   "src/lib/leadTime.ts",
    "src/lib/quoteBriefing.ts"
   ],
   "src/lib/approvalMark.ts": [
@@ -1432,6 +1439,7 @@
    "src/types.ts"
   ],
   "src/lib/leadTime.ts": [
+   "shared/holidays.ts",
    "src/lib/quoteBriefing.ts"
   ],
   "src/lib/localStateImport.ts": [
@@ -1702,6 +1710,10 @@
    "src/lib/useOverlayHistory.ts",
    "src/types.ts"
   ],
+  "src/lib/useDuelUsage.ts": [
+   "src/lib/productContent.ts",
+   "src/lib/usageIndex.ts"
+  ],
   "src/lib/useOccasionFavorites.ts": [
    "src/lib/customerOccasionFavorites.ts",
    "src/lib/storageKeys.ts",
@@ -1921,8 +1933,7 @@
    "src/lib/catalogComparison.ts",
    "src/lib/duel.ts",
    "src/lib/images.ts",
-   "src/lib/productContent.ts",
-   "src/lib/usageIndex.ts",
+   "src/lib/useDuelUsage.ts",
    "src/pages/duel.css",
    "src/types.ts"
   ],
@@ -2158,6 +2169,7 @@
    "src/lib/ideaCampaign.ts",
    "src/lib/images.ts",
    "src/lib/leadNotes.ts",
+   "src/lib/leadTime.ts",
    "src/lib/navigation.ts",
    "src/lib/personalDataReset.ts",
    "src/lib/quantityAdjustment.ts",

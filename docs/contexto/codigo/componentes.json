@@ -12,7 +12,7 @@
     "RouteFallback"
    ],
    "export_default": "App",
-   "linhas": 270,
+   "linhas": 274,
    "dominio": null,
    "hooks_locais": [],
    "tabelas": [],
@@ -192,7 +192,7 @@
     "BackToTop"
    ],
    "export_default": null,
-   "linhas": 41,
+   "linhas": 57,
    "dominio": "components",
    "hooks_locais": [],
    "tabelas": [],
@@ -313,9 +313,11 @@
     "CatalogComparisonTray"
    ],
    "export_default": null,
-   "linhas": 97,
+   "linhas": 99,
    "dominio": "components",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useDuelUsage"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -756,7 +758,7 @@
     "BoxOpeningProps"
    ],
    "export_default": "BoxOpening",
-   "linhas": 67,
+   "linhas": 80,
    "dominio": "components/kit",
    "hooks_locais": [],
    "tabelas": [],
@@ -815,7 +817,7 @@
     "Layout"
    ],
    "export_default": null,
-   "linhas": 474,
+   "linhas": 475,
    "dominio": "components",
    "hooks_locais": [
     "useBackgroundInert",
@@ -935,7 +937,7 @@
     "MobileHomeGate"
    ],
    "export_default": null,
-   "linhas": 27,
+   "linhas": 28,
    "dominio": "components",
    "hooks_locais": [
     "useIsMobileViewport"
@@ -1036,7 +1038,7 @@
     "PriceBandsProps"
    ],
    "export_default": null,
-   "linhas": 101,
+   "linhas": 104,
    "dominio": "components/product",
    "hooks_locais": [],
    "tabelas": [],
@@ -1354,7 +1356,7 @@
     "RouteProgress"
    ],
    "export_default": null,
-   "linhas": 26,
+   "linhas": 38,
    "dominio": "components",
    "hooks_locais": [],
    "tabelas": [],
@@ -1684,7 +1686,7 @@
     "CustomerAccountPage"
    ],
    "export_default": "CustomerAccountPage",
-   "linhas": 358,
+   "linhas": 360,
    "dominio": "pages",
    "hooks_locais": [
     "useCustomerAuth"
@@ -1735,9 +1737,10 @@
     "DuelPage"
    ],
    "export_default": "DuelPage",
-   "linhas": 144,
+   "linhas": 151,
    "dominio": "pages",
    "hooks_locais": [
+    "useDuelUsage",
     "useQuoteCart"
    ],
    "tabelas": [],
@@ -1787,7 +1790,7 @@
     "IdeaAiPage"
    ],
    "export_default": "IdeaAiPage",
-   "linhas": 361,
+   "linhas": 360,
    "dominio": "pages",
    "hooks_locais": [
     "useQuoteCart"
@@ -1833,7 +1836,7 @@
     "KitBuilderPage"
    ],
    "export_default": "KitBuilderPage",
-   "linhas": 662,
+   "linhas": 674,
    "dominio": "pages",
    "hooks_locais": [
     "useCatalog",
@@ -1851,7 +1854,7 @@
     "MagazinePage"
    ],
    "export_default": "MagazinePage",
-   "linhas": 378,
+   "linhas": 381,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],
@@ -1941,7 +1944,7 @@
     "QuizPage"
    ],
    "export_default": "QuizPage",
-   "linhas": 488,
+   "linhas": 490,
    "dominio": "pages",
    "hooks_locais": [
     "useCatalog",
@@ -1958,7 +1961,7 @@
     "QuotePage"
    ],
    "export_default": "QuotePage",
-   "linhas": 1023,
+   "linhas": 1024,
    "dominio": "pages",
    "hooks_locais": [
     "useCustomerAuth",

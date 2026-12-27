@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `95af2f7071` · branch `main` · 2026-12-27 14:20 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6aa1f59a44` · branch `main` · 2026-12-27 15:54 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1541,6 +1541,10 @@ _nenhum item encontrado_
   ```
   const updated = new URLSearchParams(params); if (next.q !== undefined) next.q ? updated.set('q', next.q) : updated.delete('q'); if (next.status !== undefined) next.status ? updated.set('status', next.status) : updated.delete('status'); if (next.page !== undefined && next.page > 1) updated.set('page', String(next.page)); else updated.delete('page'); setParams(updated, { replace: true });
   ```
+- **valorPublicado(criterio: DuelCriterion, produto: CatalogProduct, pontos: number)** — `src/pages/DuelPage.tsx`
+  ```
+  const contagem = (total: number) => (total ? total.toLocaleString('pt-BR') : 'A confirmar'); switch (criterio.id) { case 'usage': return `${pontos} de 5`; case 'minimum': return produto.minQuantity > 1 ? `${produto.minQuantity.toLocaleString('pt-BR')} un.` : 'A confirmar'; case 'customization': case 'engraving': return pontos ? 'Publicada' : 'Não publicada'; case 'colors': return contagem(produto.colors.length); case 'materials': return contagem(produto.materials.length); default: return pontos …
+  ```
 - **FeedPage({ asHome = false }: { asHome?: boolean })** — `src/pages/FeedPage.tsx`
   ```
   const source = useFeedSource(); const cart = useQuoteCart(); return ( <> {asHome ? ( <Seo path="/" /> ) : ( <Seo title={publicPageMeta.feed.title} description={publicPageMeta.feed.description} path="/feed" noIndex /> )} <FeedShell items={source.items} label="Feed de brindes" loading={source.loading} failed={Boolean(source.error)} onRetry={source.retry} campaign={cart.campaign} onAnswer={(audience) => { saveFirstQuizAnswer(audience); cart.setCampaign({ ...cart.campaign, source: 'feed', audience } …
@@ -1607,6 +1611,7 @@ _nenhum item encontrado_
 | `const raio = alcance * (0.3 + random() * 0.42);` | `src/lib/mockup/particleReveal.ts` |
 | `size: ehBorda ? 1.3 : 0.85 + random() * 0.45,` | `src/lib/mockup/particleReveal.ts` |
 | `// idea_catalog_opened e a conversao passaria de 100% durante a queda.` | `src/pages/IdeaLandingPage.tsx` |
+| `&& chosenBox.usedLiters <= wideBox.usableVolumeLiters * 0.85;` | `src/pages/KitBuilderPage.tsx` |
 
 ## H. Parâmetros de negócio (constantes, prazos, limites)
 
@@ -2016,6 +2021,7 @@ _nenhum item encontrado_
 | `const MAX_AGE_MS = 24 * 60 * 60 * 1_000;` | `src/lib/contactDraft.ts` |
 | `export const CLASSIC_PREFERENCE_MS = CLASSIC_PREFERENCE_DAYS * 24 * 60 * 60 * 1000;` | `src/lib/feedClassic.ts` |
 | `const MAX_AGE_MS = 24 * 60 * 60 * 1_000;` | `src/lib/kitDraft.ts` |
+| `cursor = addBusinessDays(cursor, 1);` | `src/lib/leadTime.ts` |
 | `const TTL_MS = 30 * 24 * 60 * 60 * 1000;` | `src/lib/localStore.ts` |
 | `setTimeout(() => URL.revokeObjectURL(href), 4000);` | `src/lib/productPackMedia.ts` |
 | `const MAX_AGE_MS = 7 * 24 * 60 * 60 * 1_000;` | `src/lib/quoteDraft.ts` |
@@ -2345,7 +2351,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (6032 testes em 598 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6076 testes em 605 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2447,20 +2453,20 @@ _nenhum item encontrado_
 | `tests/ui/vocabulario-navegacao.test.ts` | 17 | vocabulário único de navegação (N-058, N-059) · cada seção tem rótulo e descrição, sem repetir caminho · o layout não tem rótulo solto para os destinos da fonte única · resolve o rótulo de um caminho filho para a trilha … |
 | `site-supabase/supabase/tests/database/contact_commercial_alert.test.sql` | 16 | novo contato alimenta a fila do alerta comercial na mesma transação · contato enfileira exatamente uma entrega · a entrega é o alerta comercial pendente do contato · o envelope identifica o tipo do lead (a API não renderiza texto de orçamento) … |
 | `src/components/ConversationForm.test.tsx` | 16 | formulário de conversa · congela os dados enquanto o envio está em andamento para não apagar edições tardias · registra contact_submitted no canal do formulário quando a API aceita · quando o envio falha, avisa que o rascunho continua salvo e oferece o WhatsApp (Z-106) … |
+| `src/lib/campaignPresets.test.ts` | 16 | ache pelo briefing · gera URL compartilhável somente com escolhas válidas · expõe escolhas como contexto removível sem duplicar critérios ocultos · traduz apenas sinais confiáveis para o contrato público … |
+| `src/lib/quoteBriefing.test.ts` | 16 | contexto opcional do briefing · preserva apenas escolhas reconhecidas e texto limitado · descarta briefing vazio ou valores manipulados · gera um resumo humano para e-mail e área do cliente … |
 | `src/lib/whatsappContact.test.ts` | 16 | contato via WhatsApp (F-47) · monta link wa.me com mensagem codificada · usa o numero padrao quando nao ha mensagem personalizada · codifica espacos e caracteres especiais … |
 | `tests/validate-encoding.node.mjs` | 16 | acusa cedilha gravada como dois caracteres e diz qual era o certo · acusa as aspas curvas quebradas, abertura e fecho · acusa o ponto medial e o sinal de vezes do resumo do kit · acusa as reticências e o travessão … |
 | `tests/api/aiProvider.test.ts` | 16 | readAiConfig · exige URL, chave e os tres agentes · no preview usa a chave propria e nunca a de producao (Z-275) · remove a barra final da URL para nao duplicar o caminho … |
 | `site-supabase/supabase/tests/database/customer_kit_history.test.sql` | 15 | detalhe devolve os 3 itens da selecao · detalhe entrega o identificador do kit no primeiro componente · detalhe entrega o nome do kit · detalhe entrega quantos kits foram pedidos … |
-| `src/lib/quoteBriefing.test.ts` | 15 | contexto opcional do briefing · preserva apenas escolhas reconhecidas e texto limitado · descarta briefing vazio ou valores manipulados · gera um resumo humano para e-mail e área do cliente … |
 | `src/lib/trends.test.ts` | 15 | parseTrendDate · aceita AAAA-MM-DD e recusa o dia que nao existe · parseTrendCards · ignora JSON invalido e cartao sem campo obrigatorio … |
+| `src/pages/MagazinePage.test.tsx` | 15 | MagazinePage (Z-189) · mostra capa, páginas de itens e fecho a partir da seleção compartilhada · oferece o canal de denúncia com o link da revista dentro do e-mail (Z-194/T07) · abre no modelo pedido pela consulta e deixa trocar de modelo … |
 | `tests/api/architecture-boundaries.test.ts` | 15 | E-162: tipos HTTP fora do tratador de lead · o cron de notificações não importa o tratador de lead, então não há ciclo entre os dois · nenhum handler importa ApiRequest/ApiResponse do tratador de lead · E-163/E-164: uma única chamada de RPC ao banco isolado … |
 | `site-supabase/supabase/tests/database/adjustment_commercial_alert.test.sql` | 14 | novo ajuste alimenta a fila do alerta comercial na mesma transacao · a fila de entregas aceita request_kind = adjustment · o ajuste enfileira exatamente uma entrega · o ajuste usa o canal de e-mail do time comercial … |
 | `site-supabase/supabase/tests/database/customer_erasure_cascade.test.sql` | 14 | anonimizar o perfil dispara a exclusão das seleções salvas · anonimizar o perfil dispara a exclusão dos anexos de briefing · anonimizar o perfil dispara a exclusão dos favoritos de data · os três são AFTER UPDATE OF verified_email, por linha … |
 | `src/components/feed/FeedItemActions.test.tsx` | 14 | barra lateral do item (Z-054) · mostra guardar, compartilhar, abrir e ficha quando o item é produto · guardar usa o reducer do carrinho e registra feed_item_save · no limite de itens mostra o aviso e leva ao briefing sem guardar … |
 | `src/components/media/ShortVideo.test.tsx` | 14 | ShortVideo (Z-067) · não renderiza nada quando o conteúdo não tem vídeo · carrega sob demanda, sem som e com a legenda em texto · toca ao entrar 60% na tela e registra o play uma única vez … |
-| `src/lib/campaignPresets.test.ts` | 14 | ache pelo briefing · gera URL compartilhável somente com escolhas válidas · expõe escolhas como contexto removível sem duplicar critérios ocultos · traduz apenas sinais confiáveis para o contrato público … |
 | `src/lib/productApplications.test.ts` | 14 | product applications · omite razão de material quando a ficha não declara material · declara apenas os materiais presentes no cadastro, normalizados · descreve material durável sem prometer desempenho da campanha … |
-| `src/pages/MagazinePage.test.tsx` | 14 | MagazinePage (Z-189) · mostra capa, páginas de itens e fecho a partir da seleção compartilhada · oferece o canal de denúncia com o link da revista dentro do e-mail (Z-194/T07) · abre no modelo pedido pela consulta e deixa trocar de modelo … |
 | `tests/soak-test-notification-queue.node.mjs` | 14 | percentile usa o método nearest-rank e devolve null para lista vazia · parseSoakConfig aplica os padrões e recusa valores fora do contrato · isTerminalDelivery reconhece sent, exhausted e failed com tentativas esgotadas · maxBackoffBeforeAttemptMs soma a escada de next_retry_at com o jitter máximo … |
 | `tests/api/sitemap.test.ts` | 14 | sitemap público · nunca ultrapassa 50 mil URLs incluindo páginas estáticas · mantém o ano das datas no fuso editorial durante a virada UTC · prioriza o host público configurado e remove a barra final … |
 | `tests/api/contracts/webhook-version.contract.test.ts` | 14 | contrato de versão dos webhooks de entrada (E-042) · cobre os dois webhooks de entrada em todas as tabelas · %s · v1 retroativa: %s responde o mesmo sucesso · %s · versão  … |
@@ -2500,6 +2506,7 @@ _nenhum item encontrado_
 | `src/lib/approval.test.ts` | 11 | Z-206 approval · lê a capa assinada sem consultar o servidor · resume peças, tipos e kits sem contar duas vezes o mesmo produto · monta o link de aprovação com e sem capa … |
 | `src/lib/budgetFit.test.ts` | 11 | budgetFit (Z-155) · sem faixa ou com verba a definir nao inventa numero · usa o teto da faixa como preco por pessoa · acima de R$ 200 nao fecha teto: assume 200 sem prometer mais … |
 | `src/lib/contactBackofficeContract.test.ts` | 11 | contrato do back-office de contatos · le a pagina da fila no formato da RPC list_site_contact_requests · normaliza campos opcionais ausentes para null · nao inventa canal nem status fora do banco … |
+| `src/lib/image/palette.test.ts` | 11 | extractPalette · retorna vazio quando só há pixels brancos · retorna vazio quando só há pixels transparentes · extrai cor e marca contraste AA corretamente … |
 | `src/pages/BackofficePage.test.tsx` | 11 | formulário de publicação de proposta no back-office · não reaproveita caminho e validade da versão publicada quando o pedido volta para curadoria · mantém o rascunho da proposta quando outra ação recarrega o mesmo pedido (E-073) · back-office comercial … |
 | `src/pages/SharedSelectionPage.test.tsx` | 11 | SharedSelectionPage telemetria · registra a abertura do link compartilhado com a contagem de itens · nao registra a abertura quando a consulta falha · imagem de produto que nao carrega e trocada pela imagem de reserva (E-082) … |
 | `tests/ci-health-metrics.node.mjs` | 11 | não contabiliza cancelamento, timeout ou execução pendente como sucesso · separa conclusões neutras e ignoradas do denominador terminal · amostra sem conclusão terminal permanece inconclusiva · taxas arredondadas continuam somando exatamente 100 … |
@@ -2526,6 +2533,7 @@ _nenhum item encontrado_
 | `src/lib/quoteRequest.test.ts` | 10 | solicitação de orçamento · separa o consentimento do contato e registra versão e instante · gera um e-mail com produtos, quantidade, cor e contato · E-190: o prazo sai por extenso em português no e-mail, não em AAAA-MM-DD … |
 | `src/lib/shareLanding.test.ts` | 10 | shareLanding (Z-072) · le so as origens conhecidas · aceita as origens de video vertical · acrescenta a origem no link sem quebrar a query existente … |
 | `src/lib/pg4/pricing/priceBands.test.ts` | 10 | priceBands (Z-154) · volume sem valor fica de fora · uma linha da view vira uma faixa por volume, com moeda padrao e data sem hora · ordena por quantidade e descarta faixa repetida … |
+| `src/pages/QuizPage.test.tsx` | 10 | quiz de campanha (Z-089/Z-090) · mostra uma pergunta por tela com progresso e aceita pular para o catálogo · uma resposta avanca, guarda no navegador e o botao volta preserva a escolha · abre na pergunta 2 quando o público já veio do feed … |
 | `tests/check-content-orphans.node.mjs` | 10 | coleta SKU da ficha editorial e da curadoria, dizendo onde cada um aparece · sem chave do catalogo a conferencia e pulada com aviso, nunca dada por aprovada · SKU ausente da view vira orfao; SKU presente nao · alias mais novo e consultado no lugar do SKU antigo … |
 | `tests/generate-site-api-jwt.node.mjs` | 10 | falha com mensagem clara quando SITE_SUPABASE_JWT_SECRET não está definido · gera um JWT HS256 válido com role:site_api, verificável com o mesmo segredo (nunca um segredo real: fixture de teste) · permite TTL explícito apenas dentro do teto operacional de 90 dias · segredos diferentes produzem assinaturas diferentes para o mesmo payload (não é uma constante disfarçada) … |
 | `tests/api/eventos-despachante.test.ts` | 10 | despachante de avisos do site (kit promo-tarefas 0.23.0) · assina exatamente como o kit · entrega o envelope inteiro e registra a entrega · recusa do destino vira motivo legível e volta para a fila … |
@@ -2548,7 +2556,6 @@ _nenhum item encontrado_
 | `src/lib/magazinePages.test.ts` | 9 | paginateMagazine (Z-187/Z-189, G07) · capricha a revista com um único item · dois itens cabem numa folha do modelo editorial · sete itens viram duas folhas com cinco e dois … |
 | `src/lib/novelties.test.ts` | 9 | recentNovelties (Z-287) · a janela e a da semana, nao a dos 30 dias da badge · pega o limite exato da janela e recusa o instante seguinte · ordena da mais nova para a mais antiga e para em seis … |
 | `src/lib/searchIntent.test.ts` | 9 | buildIntentSuggestions (Z-063) · traduz o pedido falado no recorte de campanha · encontra o publico pelo nome · mantem codigo de produto como codigo e ignora texto curto … |
-| `src/pages/QuizPage.test.tsx` | 9 | quiz de campanha (Z-089/Z-090) · mostra uma pergunta por tela com progresso e aceita pular para o catálogo · uma resposta avanca, guarda no navegador e o botao volta preserva a escolha · abre na pergunta 2 quando o público já veio do feed … |
 | `src/pages/SetPasswordPage.test.tsx` | 9 | link vencido devolve a pessoa ao acesso com o motivo (N-012) · nova senha com erro por campo (N-148) · mostra a regra de tamanho só depois que a pessoa sai do campo · separa senhas diferentes da regra de tamanho … |
 | `tests/generate-database-docs.node.mjs` | 9 | ida e volta: com as mesmas linhas do banco, o dicionário gerado é idêntico ao versionado · ida e volta: com as mesmas linhas do banco, o ERD gerado é idêntico ao versionado · gerar duas vezes produz o mesmo arquivo e a data vem da migration mais recente, não do relógio · comentário com quebra de linha ou barra vertical não parte a tabela Markdown … |
 | `tests/normalize-vercel-deployment-url.node.mjs` | 9 | adiciona https somente quando a CLI devolve hostname · preserva URL https já completa sem duplicar o protocolo · recusa protocolo, credencial, porta, caminho e domínio inesperados · CLI imprime exatamente uma origem normalizada … |
@@ -2562,6 +2569,7 @@ _nenhum item encontrado_
 | `src/components/SearchAutocomplete.test.tsx` | 8 | SearchAutocomplete · nomeia o landmark de busca %s de forma única · remove a opção ativa do leitor de tela quando o campo perde foco · abre o teclado de busca sem correção automática (E-155) … |
 | `src/components/account/MockupGallery.reveal.test.tsx` | 8 | MockupGallery: miniaturas em pontos · cada miniatura toca uma vez, em fila, com o ritmo curto aprovado · com  · servidor que recusa CORS: pede a imagem de novo sem CORS e não anima … |
 | `src/components/approval/ApproveActions.test.tsx` | 8 | ApproveActions (Z-213) · abre o WhatsApp com a mensagem de aprovação e registra o evento sem conteúdo · avisa antes e depois que a resposta fica visível para quem tem o link · pede o ajuste antes de abrir o WhatsApp … |
+| `src/components/magazine/MagazineSheet.test.tsx` | 8 | MagazineSheet — capa e aprovação (Z-190) · anuncia o destinatário na capa quando a edição informa · não mostra o aviso de exclusividade quando não há destinatário · resume o que a pessoa aprova: itens, peças, prazo e contato … |
 | `src/context/QuoteCartNotices.test.tsx` | 8 | avisos de desfazer com pausa e piso de 10 s (N-039) · fica pelo menos 10 s (antes eram 8) · não expira enquanto pausado e recomeça a contagem ao sair · aviso da limpeza total (N-129) … |
 | `src/lib/analyticsConsent.test.ts` | 8 | N-200: recusa de medição · reconhece Global Privacy Control · reconhece Do Not Track 1 e  · sem sinal do navegador não bloqueia … |
 | `src/lib/catalogInfinite.test.tsx` | 8 | Z-061: useCatalogInfinite · Z-291: busca sem resultado pede a intencao uma unica vez e mostra o que ela achou · Z-291: intencao do dicionario nao dispara uma segunda consulta · carrega 12 no primeiro recorte e anexa o próximo sem repetir item … |
@@ -2575,7 +2583,6 @@ _nenhum item encontrado_
 | `src/lib/scrollRestoration.test.ts` | 8 | restauração de rolagem · aguarda uma rota assíncrona crescer antes de concluir a posição salva · para no limite de tempo quando a página não alcança a altura anterior · cancela frames pendentes quando a rota muda ou a pessoa interage … |
 | `src/lib/session.test.ts` | 8 | memória de retorno sem identificador (Z-019) · primeira visita grava só a data e não inventa faixa de dias · mesmo dia ainda é primeira visita; dias seguintes viram faixa · agrupa os dias em faixas fechadas nas bordas … |
 | `src/lib/useInitialSuccessScroll.test.tsx` | 8 | rolagem inicial da confirmação · reposiciona apenas na entrada do sucesso, não em atualizações posteriores · respeita a interação %s antes das tentativas atrasadas · useInitialSuccessScroll (N-095) … |
-| `src/lib/image/palette.test.ts` | 8 | extractPalette · retorna vazio quando só há pixels brancos · retorna vazio quando só há pixels transparentes · extrai cor e marca contraste AA corretamente … |
 | `src/pages/ApprovalPage.test.tsx` | 8 | ApprovalPage (Z-206) · mostra o resumo de 30 s que veio na capa assinada · abre sem o token da capa como a própria pessoa que montou (Z-229) · lista as peças com o motivo da curadoria … |
 | `src/pages/CustomerQuotePage.adjustment.test.tsx` | 8 | pedido de ajuste na Área do Cliente · mensagem curta mostra o motivo, não um erro de conexão (E-068) · a confirmação de envio continua na tela depois de atualizar o orçamento (E-066) · E-067: falha desconhecida da RPC vira frase gen?rica em portugu?s, sem o texto do banco … |
 | `src/pages/QuoteSentPage.test.tsx` | 8 | nova tentativa de vincular o arquivo do briefing (NV-099) · vincula o arquivo sem reenviar o briefing e troca o aviso por confirmação · grava o vínculo no recibo, então recarregar não volta para pendente · responder ao feedback depois do vínculo não desfaz o vínculo gravado … |
@@ -2591,10 +2598,12 @@ _nenhum item encontrado_
 | `site-supabase/supabase/tests/database/storage_tuning.test.sql` | 7 | rate_limit_buckets é UNLOGGED (Etapa 30) · shared_selection_rate_limits é UNLOGGED (Etapa 30) · notification_deliveries continua persistente (não é efêmera como as tabelas de rate limit) · notification_deliveries tem fillfactor 80 (Etapa 40, espaço para HOT updates) … |
 | `src/components/ApprovalPresentation.test.tsx` | 7 | ApprovalPresentation (Z-208) · abre na capa com o resumo, sem preço · passa um item por slide com seta do teclado e mostra o porquê · volta e para no último item … |
 | `src/components/Breadcrumbs.test.tsx` | 7 | trilha de navegação pública (N-051) · usa lista ordenada com Início no primeiro nível · marca o último nível como página corrente e sem link · separadores ficam escondidos do leitor de tela … |
+| `src/components/CatalogComparisonTray.duel.test.tsx` | 7 | duelo de brindes no painel de comparação (Z-127) · anuncia quem leva quando há duas referências · usa o índice de uso da ficha, como a tela do duelo · não anuncia duelo com uma referência só … |
 | `src/components/account/MockupGallery.test.tsx` | 7 | MockupGallery · mostra o produto pelo nome do catálogo e a contagem de 50 · mantém a prévia quando o produto saiu do catálogo (I11) · avisa quando a imagem expirou na retenção … |
 | `src/components/brand/BrandKitAccount.test.tsx` | 7 | BrandKitAccount · sem login convida a entrar e nao consulta a conta · lista vazia mostra o estado vazio e explica o limite da conta · so guarda depois do consentimento explicito … |
 | `src/components/feed/feedPreload.test.ts` | 7 | preloadFeedWindow (Z-070) · pede poster e video do item atual e do seguinte · nao passa de dois videos em memoria ao rolar 200 itens · mantem so a janela corrente, soltando o que ficou para tras … |
 | `src/components/magazine/MagazineModelPreview.test.tsx` | 7 | MagazineModelPreview · mostra os quatro modelos com a folha real de cada um · escolhe o modelo ao clicar no cart\u00e3o · abre a revista pelo bot\u00e3o do rodap\u00e9 … |
+| `src/components/product/PriceBands.test.tsx` | 7 | PriceBands (Z-154) · sem faixa publicada a secao nao aparece · mostra as faixas e a quantidade inicial · so promete valor menor por volume quando o valor publicado cai mesmo … |
 | `src/context/CustomerAuthContext.test.tsx` | 7 | inicialização da autenticação do cliente · sai do carregamento infinito, informa a falha e permite tentar novamente · trata o erro retornado pelo SDK mesmo quando a Promise é resolvida · não apaga a falha quando INITIAL_SESSION chega vazio após getSession falhar … |
 | `src/lib/catalogRanking.test.ts` | 7 | catalog ranking · prioriza intenção pesquisada sem usar preço ou estoque · intercala famílias equivalentes nos primeiros resultados · considera somente atributos publicados ao responder a um briefing … |
 | `src/lib/clientObservability.test.ts` | 7 | telemetria de erro da interface · envia apenas classe do erro e pathname, nunca mensagem ou query pessoal · não envia o identificador privado nem rotas arbitrárias ao reportar erros · passa pelo contrato tipado: chega ao gancho de teste e não derruba a tela se a telemetria falhar (PF-92) … |
@@ -2615,6 +2624,7 @@ _nenhum item encontrado_
 | `src/lib/quoteSubmission.test.ts` | 7 | reconciliação da seleção após o envio · considera inalterada uma seleção recriada por render sem edição · distingue edição de produto ou contexto da seleção enviada · remove somente os snapshots efetivamente enviados … |
 | `src/lib/realLife.test.ts` | 7 | realLifePhotos (Z-161) · sem fotos devolve lista vazia · foto com autorizacao registrada aparece · foto sem arquivo ou sem data de autorizacao nao aparece … |
 | `src/lib/usageIndex.test.ts` | 7 | indice de uso com fonte (Z-121) · o SKU que traz indiceDeUso manda, com a propria fonte · sem dado proprio, o indice sai do tempo de vida declarado, nunca inventado · o degrau mais longo vence quando o conteudo declara varios … |
+| `src/pages/KitBuilderPage.resumo.test.tsx` | 7 | resumo do montador de kit · o aviso de caber fala da caixa escolhida · caixa escolhida pequena demais diz qual serve · não recomenda a caixa ampla quando ela é a própria caixa apertada … |
 | `src/pages/PrivacyPage.test.tsx` | 7 | PrivacyPage · declara que a entrega pode estar indisponível em vez de prometer envio · não promete que a cópia por WhatsApp sempre será entregue · declara a transferência internacional de dados e a salvaguarda adotada (E-187) … |
 | `tests/catalog-select.test.ts` | 7 | consulta do catálogo × colunas reais de v_site_products_public · só pede colunas que existem na view do site · os filtros da listagem só usam colunas da view · as outras listas de colunas do canônico × contrato oficial … |
 | `tests/generate-product-seo.node.mjs` | 7 | titulo junta nome e diferencial curto, sem preco e sem prazo · titulo cai para o nome quando o resumo e longo · descricao respeita o teto de 160 caracteres da meta description · verificador reprova preco, prazo e promessa de resultado … |
@@ -2629,16 +2639,15 @@ _nenhum item encontrado_
 | `e2e/quiz.mobile.spec.ts` | 6 | quiz de campanha no celular (Z-091) · percorre as oito telas e leva ao catálogo com as três saídas no resultado · a escala respondida limita o catálogo pela quantidade mínima · copia o link do resultado e mostra o caminho para abrir (Z-099) … |
 | `shared/knowledge.test.ts` | 6 | Z-266: base de conhecimento própria da Promo · reconhece o material do catálogo sem acento e sem caixa · técnica vem do material e da aplicação, nunca do modelo de IA · mínimo de personalização sai da ficha da técnica e falta quando ela não declara … |
 | `shared/sharedSelectionPreview.test.ts` | 6 | preview do link de selecao compartilhada (Z-176) · le o nome do kit e o recado do token v2 · le o token v1 em Latin-1 · ignora token vazio, de versao desconhecida ou quebrado … |
-| `src/components/CatalogComparisonTray.duel.test.tsx` | 6 | duelo de brindes no painel de comparação (Z-127) · anuncia quem leva quando há duas referências · não anuncia duelo com uma referência só · com duas referências abre a tela do duelo (Z-129) … |
 | `src/components/QuoteDrawer.uso.test.tsx` | 6 | indice de uso na selecao (Z-122) · resume quantos itens vivem na rotina e aponta a vida do brinde do item mais fraco · nao mostra o bloco quando nenhum item declara vida do brinde · prazo publicado na selecao (Z-159) … |
 | `src/components/brand/BrandKitCard.test.tsx` | 6 | BrandKitCard · sem login nao oferece retirada de consentimento · marca sem consentimento registrado nao mostra a retirada · retirada em dois passos apaga a marca, limpa o rascunho e explica o que saiu … |
 | `src/components/feed/FilterChips.test.tsx` | 6 | FilterChips (Z-062) · mostra o painel completo pelo  · sem filtro aplicado a faixa continua com a entrada do painel · remove um filtro em um toque, sem mexer nos outros … |
 | `src/components/feed/feedItems.test.tsx` | 6 | registro do feed (Z-052) · todo tipo da união tem renderizador · tipo desconhecido não quebra: devolve undefined em vez de renderizador · todo tipo vira um dos três tipos do funil … |
 | `src/components/feed/renderers/QuestionFeedItem.test.tsx` | 6 | QuestionFeedItem (Z-058) · grava o publico escolhido sem sair do feed · opcao sem publico continua sendo link para o catalogo · oferece pular a pergunta … |
 | `src/components/kit/KitPrompt.test.tsx` | 6 | KitPrompt (Z-179) · mantém o botão desabilitado até a frase ter corpo · aplica a sugestão do modelo e avisa que é só uma sugestão · conta a tentativa em kit_ai_request com quantas categorias vieram (Z-181) … |
-| `src/components/magazine/MagazineSheet.test.tsx` | 6 | MagazineSheet — capa e aprovação (Z-190) · anuncia o destinatário na capa quando a edição informa · não mostra o aviso de exclusividade quando não há destinatário · resume o que a pessoa aprova: itens, peças, prazo e contato … |
 | `src/components/product/DownloadPackLink.test.tsx` | 6 | DownloadPackLink · busca o produto so no clique e monta o pack com a cor da selecao · usa o slug quando o item salvo nao tem id do catalogo · produto fora do catalogo vira tentativa de novo, sem baixar arquivo … |
-| `src/components/product/PriceBands.test.tsx` | 6 | PriceBands (Z-154) · sem faixa publicada a secao nao aparece · mostra as faixas e a quantidade inicial · a calculadora usa a maior faixa cabivel … |
+| `src/components/product/SeeWithMyBrand.save.test.tsx` | 6 | SeeWithMyBrand — salvar na conta (Z-247) · classifica o grupo da técnica sem expor a técnica exata · envia a prévia como anexo, salva o mockup e emite mockup_save · mostra o erro do banco sem fingir que salvou … |
+| `src/lib/approvalLeadTime.test.ts` | 6 | approvalLeadTime (Z-211) · usa o prazo publicado mais longo da selecao · cala quando nenhum item publica prazo · marca data pretendida antes do prazo publicado … |
 | `src/lib/campaignBrief.test.ts` | 6 | contexto de campanha · transforma uma data comemorativa em URL de catálogo sem perder o contexto · recusa dados de ocasião manipulados antes de gravá-los na seleção · contexto de publico e intencao da data especial (CA 030) … |
 | `src/lib/catalogFilters.test.ts` | 6 | estado do superfiltro público · apresenta o perfil de novidades como Novidades (D2: sem claim de curadoria/tendência) · aceita apenas IDs conhecidos e remove repetições da URL · traduz IDs amigáveis para as grafias existentes no catálogo … |
 | `src/lib/commercialBackoffice.contacts.test.ts` | 6 | RPCs de contato do back-office · lista contatos com filtro, busca aparada e paginação · omite filtro e busca vazios e usa a página padrão · propaga o erro do banco sem traduzir … |
@@ -2646,10 +2655,7 @@ _nenhum item encontrado_
 | `src/lib/feedRanking.test.ts` | 6 | ranking local da visita (Z-074) · mantem a ordem inicial quando o historico esta vazio · sobe para a frente o item parecido com o que foi visto · nao deixa mais de 40% de itens parecidos na janela da frente … |
 | `src/lib/feedViews.test.ts` | 6 | memoria de visualizacao do feed (Z-075) · conta uma vez por item, mesmo chamando de novo · sobrevive ao remonte da mesma sessao, lendo o sessionStorage · guarda no maximo 200 itens e mantem os mais recentes … |
 | `src/lib/ics.test.ts` | 6 | ics (Z-226) · nenhuma linha passa de 75 octetos e toda linha usa CRLF · declara VTIMEZONE de Sao Paulo e eventos de dia inteiro com DTEND exclusivo · o titulo volta inteiro depois de desdobrar, mesmo com acento na quebra … |
-| `src/lib/journeyIdentityStore.test.ts` | 6 | journeyIdentityStore (Z-250) · sem sessão, devolve só o que o aparelho guardou · com sessão, o perfil da conta tem precedência sobre o aparelho · o perfil é buscado uma vez só por aba … |
-| `src/lib/kitShare.test.ts` | 6 | kitShareItems (Z-176) · link sem kit nao abre caixa · nomeia o kit e lista os itens que saem da caixa · sem nome gravado usa um texto neutro em vez de undefined … |
-| `src/lib/localStateImport.test.ts` | 6 | estado local do visitante (Z-238) · conta os itens e o nome da campanha da seleção guardada · sem seleção não há nada a importar · respostas do quiz também contam como estado a importar … |
-| … +298 linhas — lista completa em `context.json` | | |
+| … +305 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -2668,6 +2674,7 @@ _nenhum item encontrado_
 | `sendEmail` | `api/_lib/notificationProviders.ts` |
 | `sendWhatsApp` | `api/_lib/notificationProviders.ts` |
 | `publish(` | `src/components/Layout.tsx` |
+| `notify` | `src/lib/routeLoad.ts` |
 
 ## N. Regras citadas em comentários do código
 
@@ -2862,6 +2869,7 @@ _nenhum item encontrado_
 | compartilhado, sem abrir a pagina do produto. O item salvo guarda apenas | `src/components/product/DownloadPackLink.tsx` |
 | Z-159: prazo em data, com a fonte ao lado. Sem prazo publicado no catálogo, | `src/components/product/LeadTime.tsx` |
 | * Data que o visitante quer receber, em AAAA-MM-DD. Quando cai antes do prazo, avisa sem bloquear. */ | `src/components/product/LeadTime.tsx` |
+| Só promete desconto por volume quando a tabela publicada o mostra: há faixas com o mesmo valor em todos os volumes. | `src/components/product/PriceBands.tsx` |
 | * Mesma regra do arquivo único, agora para o carrossel: tudo de uma vez ou um a um. */ | `src/components/product/ShareProductSheet.tsx` |
 | no prazo antes de mandar a arte. Sem técnica no conteúdo, a seção não aparece. | `src/components/product/Techniques.tsx` |
 | Import dinamico: o cliente do Supabase (~227 KiB) nao pode entrar no | `src/context/BrandKitContext.tsx` |
@@ -2946,6 +2954,10 @@ _nenhum item encontrado_
 | * Z-248: duplicar para outra campanha não pode perder nenhum item. | `src/lib/kitCopy.ts` |
 | * `contact.deadline` (AAAA-MM-DD): quando a pessoa precisa receber. */ | `src/lib/leadNotes.ts` |
 | verba, prazo, ideia, estilo, resultado do quiz, canal de resposta, link e, | `src/lib/leadNotes.ts` |
+| * Aviso de prazo curto: não bloqueia o pedido (a viabilidade é confirmada pelo time), | `src/lib/leadTime.ts` |
+| mas deixa claro que a data escolhida está abaixo do prazo de produção do item. | `src/lib/leadTime.ts` |
+| * UX63/ZD-11: o prazo vem do produto (lead_time_days), nunca de um número genérico. | `src/lib/leadTime.ts` |
+| Sem prazo publicado na seleção, não há aviso — inventar valor seria pior que calar. | `src/lib/leadTime.ts` |
 | * Z-159: prazo dito como data, com a fonte ao lado. Sem `leadTimeDays` no | `src/lib/leadTime.ts` |
 | catálogo não existe promessa: inventar prazo seria pior que omitir. | `src/lib/leadTime.ts` |
 | * Prazo impossível: informa e deixa pedir (P02). */ | `src/lib/leadTime.ts` |
@@ -2966,11 +2978,6 @@ _nenhum item encontrado_
 | * E-150: quando o visitante digita uma quantidade abaixo do mínimo, o carrinho | `src/lib/quantityAdjustment.ts` |
 | eleva o valor ao mínimo. Esta frase diz o que aconteceu, em vez de corrigir em silêncio. | `src/lib/quantityAdjustment.ts` |
 | * Data em São Paulo (YYYY-MM-DD) — o prazo é comercial, não depende do fuso do navegador. */ | `src/lib/quoteBriefing.ts` |
-| * Aviso de prazo curto: não bloqueia o pedido (a viabilidade é confirmada pelo time), | `src/lib/quoteBriefing.ts` |
-| mas deixa claro que a data escolhida está abaixo do prazo de produção do item. | `src/lib/quoteBriefing.ts` |
-| * UX63/ZD-11: o prazo vem do produto (lead_time_days), nunca de um número genérico. | `src/lib/quoteBriefing.ts` |
-| Sem prazo publicado na seleção, não há aviso — inventar valor seria pior que calar. | `src/lib/quoteBriefing.ts` |
 | em conversa. Mostra verba+praca, prazo e canal, nessa ordem de decisao. | `src/lib/quoteBriefing.ts` |
 | Z-107: o briefing é trabalho de vários minutos (prazo, verba, referências) e | `src/lib/quoteDraft.ts` |
-| no `localStorage` por sete dias; a decisão e o prazo estão em | `src/lib/quoteDraft.ts` |
-| … +96 linhas — lista completa em `context.json` | |
+| … +97 linhas — lista completa em `context.json` | |

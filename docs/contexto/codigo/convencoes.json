@@ -11,17 +11,17 @@
    "src/context (3)"
   ],
   "hooks": [
-   "src/lib (15)",
+   "src/lib (16)",
    "src/components (3)",
    "src/context (3)"
   ],
   "servicos_logica": [
-   "src/lib (183)",
+   "src/lib (185)",
    "api/_lib (51)",
    "src/context (4)"
   ],
   "testes": [
-   "co-localizado (*.test) (300)",
+   "co-localizado (*.test) (307)",
    "tests/ (185)",
    "e2e/ (58)"
   ],
@@ -53,11 +53,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: publica as correções de tela que nunca tinham subido e tira a promessa de desconto por volume (#834)",
    "[DDL] fix(banco): aviso de lead acompanha o estado do pedido e a falha se refaz (#826)",
    "test(banco): teste de planos não trava mais quando o autovacuum passa no meio (#828)",
    "fix: recado do kit chega com as linhas e a página de aprovação diz quem vê a resposta (#827)",
-   "fix: lote com #821, #817, #816 e #814 (textos, contraste, links, fichas e etapas Z) (#824)",
-   "[DDL] feat: kit completo no pedido, briefing para o comercial e aviso ao Singu (#797, #798, #804) (#825)"
+   "fix: lote com #821, #817, #816 e #814 (textos, contraste, links, fichas e etapas Z) (#824)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",
