@@ -51,6 +51,19 @@ describe('useFeedSource (Z-052/Z-058)', () => {
     expect(result.current.items.filter((item) => item.kind === 'produto')).toHaveLength(2);
   });
 
+  it('a pergunta só leva ao quiz quando a rota existe', () => {
+    mocks.campaign = undefined;
+    mocks.products = products;
+    const quizHref = () => {
+      const pergunta = renderHook(() => useFeedSource()).result.current.items[0];
+      return pergunta?.kind === 'pergunta' ? pergunta.quizHref : 'sem pergunta';
+    };
+    vi.stubEnv('VITE_QUIZ_V2', '');
+    expect(quizHref()).toBeUndefined();
+    vi.stubEnv('VITE_QUIZ_V2', 'on');
+    expect(quizHref()).toBe('/quiz');
+  });
+
   it('Z-066: produto curado abre o feed mesmo fora dos destaques', () => {
     mocks.campaign = undefined;
     mocks.products = products;

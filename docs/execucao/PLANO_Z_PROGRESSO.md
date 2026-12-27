@@ -288,7 +288,7 @@ Formato: `Z-NNN | estado | PR | SHA | evidência`. Estado inicial de todas as
 | Z-272 | Entrada de voz (Web Speech API, sem serviço) | entregue | `src/components/ideia/VoiceInput.tsx` | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-273 | Ideia a partir do quiz e do swipe | entregue | `src/lib/ideaPathFromCampaign.ts` | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-274 | Eventos da IA | entregue | `src/lib/analytics.ts` | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
-| Z-275 | Custo e teto | entregue | #683 | 69a4df45 | `api/ideas.ts:45` fixa `IDEA_GLOBAL_DAILY_LIMIT` em 200 pedidos por dia e alerta em 80%; o handler confere o teto global pelo `createRateLimiter`, devolve 429 com a `IDEA_CLOSED_MESSAGE` quando fecha e dispara `sendOperationalAlert` ao passar do alerta — reconfirmado nesta auditoria (18/12) |
+| Z-275 | Custo e teto | entregue | #683 | 69a4df45 | `api/ideas.ts:45` fixa `IDEA_GLOBAL_DAILY_LIMIT` em 200 pedidos por dia e alerta em 80%; o handler confere o teto global pelo `createRateLimiter`, devolve 429 com o texto de `ideasClosedMessage` quando fecha e dispara `sendOperationalAlert` ao passar do alerta — reconfirmado nesta auditoria (18/12) |
 | Z-276 | Qualidade: revisão semanal de 20 saídas | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-277 | e2e e testes adversários | entregue | `e2e/ideas.mobile.spec.ts` | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
 | Z-278 | Teste com os 5 analistas: ideia | planejada | — | — | plano em `docs/plano-z/05-blocos-I-J-K-L.md` |
