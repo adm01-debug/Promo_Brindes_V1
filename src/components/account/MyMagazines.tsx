@@ -278,7 +278,7 @@ export function MyMagazines() {
               marca={kitDaCampanha?.nome ?? null}
             />
           ) : null}
-          <button type="submit" className="my-magazines__submit" disabled={Boolean(busy) || !itensRevista.length}>
+          <button type="submit" className="button button--green my-magazines__submit" disabled={Boolean(busy) || !itensRevista.length}>
             <Archive aria-hidden="true" size={16} /> {busy === 'save' ? 'Guardando' : 'Guardar revista'}
           </button>
         </form>

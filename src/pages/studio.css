@@ -18,6 +18,8 @@
 .studio-kit__logo span { color: var(--muted); font-size: 0.82rem; }
 .studio-kit__colors { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
 .studio-kit__colors li { display: flex; gap: 14px; align-items: center; }
+/* Etiqueta em cima do código da cor: lado a lado ficavam coladas. */
+.studio-kit__colors li > div { display: grid; justify-items: start; }
 .studio-kit__chip { flex: 0 0 auto; width: 48px; height: 48px; border: 1px solid var(--ink); border-radius: 10px; }
 .studio-kit__colors code { font-size: 0.95rem; font-weight: 700; }
 .studio-kit__colors .section-kicker { margin-bottom: 4px; padding: 3px 7px; }

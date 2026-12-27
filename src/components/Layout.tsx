@@ -376,7 +376,8 @@ export function Layout({ children }: { children: ReactNode }) {
       </header>
 
       {/* Z-108: progresso ideia → seleção → kit → briefing, com frase calculada das categorias reais. */}
-      <ProgressTrail items={cart.items} campaign={cart.campaign} categories={categories.data} />
+      {/* Z-290: quem abre o QR do presente não está comprando; a barra do orçamento fica fora. */}
+      {location.pathname.startsWith('/presente/') ? null : <ProgressTrail items={cart.items} campaign={cart.campaign} categories={categories.data} />}
 
       <main id="conteudo" tabIndex={-1}>{children}</main>
       {/* N-064: atalho de volta ao topo, fora do fluxo para não deslocar a leitura. */}

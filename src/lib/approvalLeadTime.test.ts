@@ -22,6 +22,10 @@ describe('approvalLeadTime (Z-211)', () => {
     expect(approvalLeadTimeSentence(lead)).toContain('confirma a viabilidade');
   });
 
+  it('nao conta feriado nacional no prazo da selecao', () => {
+    expect(approvalLeadTime([{ leadTimeDays: 7 }], undefined, '2026-12-26')?.prazoLabel).toBe('6 de janeiro de 2027');
+  });
+
   it('frase normal fala de chegada, sem prometer data fixa', () => {
     const sentence = approvalLeadTimeSentence(approvalLeadTime([{ leadTimeDays: 3 }], '2027-03-01', '2026-12-07'));
     expect(sentence).toContain('Pedindo hoje');
