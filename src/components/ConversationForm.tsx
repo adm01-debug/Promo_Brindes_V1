@@ -98,6 +98,14 @@ export function ConversationForm() {
     if (errors[key]) setErrors((current) => ({ ...current, [key]: undefined }));
   }
 
+  // Z-105: ao sair do campo vale a mesma regra do envio. Só acrescenta o erro:
+  // quem limpa é a edição, então a recusa do servidor não some num Tab.
+  function validateField(key: 'name' | 'email' | 'phone') {
+    if (submittingRef.current) return;
+    const message = validate(lead)[key];
+    if (message) setErrors((current) => ({ ...current, [key]: message }));
+  }
+
   async function submit(event: FormEvent) {
     event.preventDefault();
     if (website || submittingRef.current) return;
@@ -171,17 +179,17 @@ export function ConversationForm() {
           <div className="conversation-form__fields">
             <div className="conversation-field">
               <label htmlFor="conversation-name">Seu nome *</label>
-              <input id="conversation-name" name="name" autoComplete="name" maxLength={100} value={lead.name} onChange={(event) => updateField('name', event.target.value)} aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? 'conversation-name-error' : undefined} />
+              <input id="conversation-name" name="name" autoComplete="name" maxLength={100} value={lead.name} onChange={(event) => updateField('name', event.target.value)} onBlur={() => validateField('name')} aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? 'conversation-name-error' : undefined} />
               {errors.name && <span id="conversation-name-error" className="conversation-field__error">{errors.name}</span>}
             </div>
             <div className="conversation-field">
               <label htmlFor="conversation-email">E-mail *</label>
-              <input id="conversation-email" name="email" type="email" inputMode="email" autoComplete="email" maxLength={160} value={lead.email} onChange={(event) => updateField('email', event.target.value)} aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? 'conversation-email-error' : undefined} />
+              <input id="conversation-email" name="email" type="email" inputMode="email" autoComplete="email" maxLength={160} value={lead.email} onChange={(event) => updateField('email', event.target.value)} onBlur={() => validateField('email')} aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? 'conversation-email-error' : undefined} />
               {errors.email && <span id="conversation-email-error" className="conversation-field__error">{errors.email}</span>}
             </div>
             <div className="conversation-field">
               <label htmlFor="conversation-phone">Telefone / WhatsApp <span>opcional</span></label>
-              <input id="conversation-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" maxLength={16} value={lead.phone} onChange={(event) => updateField('phone', formatPhone(event.target.value))} aria-invalid={Boolean(errors.phone)} aria-describedby={errors.phone ? 'conversation-phone-error' : undefined} />
+              <input id="conversation-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" maxLength={16} value={lead.phone} onChange={(event) => updateField('phone', formatPhone(event.target.value))} onBlur={() => validateField('phone')} aria-invalid={Boolean(errors.phone)} aria-describedby={errors.phone ? 'conversation-phone-error' : undefined} />
               {errors.phone && <span id="conversation-phone-error" className="conversation-field__error">{errors.phone}</span>}
             </div>
             <div className="conversation-field">

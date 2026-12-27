@@ -368,6 +368,55 @@ describe('validacao antecipada por campo (CA 075)', () => {
     expect(screen.getByRole('link', { name: 'Telefone / WhatsApp' })).toHaveAttribute('href', '#phone');
     expect(mocks.submitQuoteRequest).not.toHaveBeenCalled();
   });
+
+  it('aponta o CNPJ incompleto no próprio campo, uma única vez (Z-105)', () => {
+    renderPage();
+    const cnpj = screen.getByLabelText('CNPJ opcional');
+    fireEvent.change(cnpj, { target: { value: '11222333000100' } });
+    fireEvent.blur(cnpj);
+    fireEvent.click(screen.getByRole('button', { name: 'Buscar dados' }));
+
+    expect(cnpj).toHaveAttribute('aria-invalid', 'true');
+    expect(cnpj).toHaveAccessibleDescription('Esse CNPJ não confere; confira os números.');
+    expect(screen.getAllByText(/Esse CNPJ não confere/, { selector: 'span' })).toHaveLength(1);
+
+    fireEvent.change(cnpj, { target: { value: '' } });
+    fireEvent.blur(cnpj);
+    expect(cnpj).toHaveAttribute('aria-invalid', 'false');
+  });
+
+  it('aponta a data do evento no passado ao sair do campo (Z-105)', () => {
+    renderPage();
+    const eventDate = screen.getByLabelText('Quando é o evento? opcional');
+    fireEvent.change(eventDate, { target: { value: '2020-01-01' } });
+    fireEvent.blur(eventDate);
+
+    expect(eventDate).toHaveAttribute('aria-invalid', 'true');
+    expect(eventDate).toHaveAccessibleDescription('Escolha uma data de evento a partir de hoje.');
+    expect(mocks.track).toHaveBeenCalledWith('quote_validation_failed', { field: 'eventDate' });
+    expect(mocks.submitQuoteRequest).not.toHaveBeenCalled();
+    // O resumo do topo é do envio: aqui ele empurraria o formulário sob o clique.
+    expect(screen.queryByText(/para enviar:/)).toBeNull();
+  });
+
+  it('só cobra o par de verba quando o foco sai dos dois campos (Z-105)', () => {
+    renderPage();
+    const scope = screen.getByLabelText('Investimento considerado opcional');
+    const range = screen.getByLabelText('Faixa de investimento opcional');
+
+    fireEvent.change(scope, { target: { value: 'total' } });
+    fireEvent.blur(scope, { relatedTarget: range });
+    expect(range).toHaveAttribute('aria-invalid', 'false');
+
+    fireEvent.blur(range);
+    expect(range).toHaveAttribute('aria-invalid', 'true');
+    expect(range).toHaveAccessibleDescription(/Escolha também uma faixa de investimento/);
+
+    // Deixar os dois em branco também resolve: o aviso do outro campo some junto.
+    fireEvent.change(scope, { target: { value: '' } });
+    fireEvent.blur(scope);
+    expect(range).toHaveAttribute('aria-invalid', 'false');
+  });
 });
 
 describe('envio que estoura o tempo (CA 079)', () => {

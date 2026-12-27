@@ -218,4 +218,33 @@ describe('formulário de conversa', () => {
     expect(screen.getByLabelText('E-mail *')).toHaveAccessibleDescription('Informe um e-mail válido.');
     await waitFor(() => expect(screen.getByLabelText('E-mail *')).toHaveFocus());
   });
+
+  it('aponta nome, e-mail e telefone ao sair do campo, sem esperar o envio (Z-105)', () => {
+    render(<MemoryRouter><ConversationForm /></MemoryRouter>);
+    const name = screen.getByLabelText('Seu nome *');
+    const email = screen.getByLabelText('E-mail *');
+    const phone = screen.getByLabelText(/Telefone \/ WhatsApp/);
+
+    fireEvent.blur(name);
+    fireEvent.change(email, { target: { value: 'ana@' } });
+    fireEvent.blur(email);
+    fireEvent.change(phone, { target: { value: '11' } });
+    fireEvent.blur(phone);
+
+    expect(name).toHaveAccessibleDescription('Conte para a gente como chamar você.');
+    expect(email).toHaveAccessibleDescription('Informe um e-mail válido.');
+    expect(phone).toHaveAccessibleDescription('Inclua o DDD ou deixe o telefone em branco.');
+    expect(phone).toHaveAttribute('aria-invalid', 'true');
+
+    fireEvent.change(email, { target: { value: 'ana@example.test' } });
+    expect(email).toHaveAttribute('aria-invalid', 'false');
+    expect(mocks.submit).not.toHaveBeenCalled();
+  });
+
+  it('não cobra o telefone opcional deixado em branco ao sair do campo (Z-105)', () => {
+    render(<MemoryRouter><ConversationForm /></MemoryRouter>);
+    const phone = screen.getByLabelText(/Telefone \/ WhatsApp/);
+    fireEvent.blur(phone);
+    expect(phone).toHaveAttribute('aria-invalid', 'false');
+  });
 });
