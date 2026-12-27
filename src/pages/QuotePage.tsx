@@ -33,7 +33,8 @@ import {
   CAMPAIGN_MOODS,
   CAMPAIGN_SCALES,
 } from '../lib/campaignPresets';
-import { EMPTY_QUOTE_BRIEFING, getQuoteBriefingValidationError, localizedDate, normalizeQuoteBriefing, quoteBriefingChannelNotice, quoteBriefingLabels, shortDeadlineNotice } from '../lib/quoteBriefing';
+import { EMPTY_QUOTE_BRIEFING, getQuoteBriefingValidationError, localizedDate, normalizeQuoteBriefing, quoteBriefingChannelNotice, quoteBriefingLabels } from '../lib/quoteBriefing';
+import { shortDeadlineNotice } from '../lib/leadTime';
 import { fetchProductsByIds } from '../lib/catalog';
 import { readQuoteOrigin } from '../lib/quoteOrigin';
 import { clearQuoteRepeat, loadQuoteRepeat, repeatBriefingFields } from '../lib/quoteRepeat';

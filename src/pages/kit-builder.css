@@ -9,6 +9,8 @@
 .kit-builder-hero h1 em{ color: var(--acid); font-style: normal; }
 /* Kit builder — composição sem preço/estoque inventados */
 .kit-builder-hero { overflow: hidden; padding: clamp(100px, 13vw, 175px) 0 75px; color: var(--white); background: var(--ink); }
+/* O voltar ocupa a própria linha: ao lado do selo da seção os dois ficavam colados. */
+.kit-builder-hero .back-link { display: flex; width: fit-content; margin-bottom: 24px; }
 .kit-builder-hero h1 { max-width: 980px; margin: 12px 0 24px; font-size: clamp(4.2rem, 9vw, 9.5rem); letter-spacing: -.085em; line-height: .78; }
 .kit-builder-hero__saudacao { margin: -8px 0 20px; font-size: 1rem; letter-spacing: .01em; opacity: .8; }
 .kit-builder-hero p { max-width: 690px; margin: 0; color: #c8cbc7; font-size: 1rem; line-height: 1.7; }
@@ -73,7 +75,7 @@
 .kit-product-grid > button:disabled { cursor: not-allowed; opacity: .4; }
 .kit-product-grid img { width: 100%; aspect-ratio: 1; object-fit: contain; margin-bottom: 13px; border-radius: 10px; background: #f1efe8; }
 .kit-product-grid span { color: var(--muted); font-size: 0.625rem; font-weight: 850; letter-spacing: .06em; text-transform: uppercase; }
-.kit-product-grid strong { margin: 5px 0; overflow: hidden; font-size: .84rem; line-height: 1.25; text-overflow: ellipsis; white-space: nowrap; }
+.kit-product-grid strong { display: -webkit-box; margin: 5px 0; overflow: hidden; font-size: .84rem; line-height: 1.25; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .kit-product-grid small { color: var(--muted); font-size: 0.625rem; }
 .kit-product-grid em { display: flex; align-items:center; gap: 4px; margin-top: 15px; padding-top: 11px; border-top: 1px solid #d8d3c7; font-size: 0.625rem; font-style: normal; font-weight: 850; }
 .kit-product-grid em svg { width: 15px; }

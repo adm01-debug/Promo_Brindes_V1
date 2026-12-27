@@ -20,6 +20,16 @@ describe('PriceBands (Z-154)', () => {
     expect(screen.getAllByText(/^300 un\.$/i).length).toBeGreaterThan(0);
   });
 
+  it('so promete valor menor por volume quando o valor publicado cai mesmo', () => {
+    const promessa = /menor o valor unit/i;
+    const { unmount } = render(<PriceBands sku="03006" faixas={faixas} />);
+    expect(screen.getByText(promessa)).toBeInTheDocument();
+    unmount();
+    render(<PriceBands sku="01988" faixas={faixas.map((faixa) => ({ ...faixa, aPartirDe: 60 }))} />);
+    expect(screen.queryByText(promessa)).not.toBeInTheDocument();
+    expect(screen.getByText(/São faixas de referência/i)).toBeInTheDocument();
+  });
+
   it('a calculadora usa a maior faixa cabivel', () => {
     render(<PriceBands sku="03006" faixas={faixas} quantidadeInicial={100} />);
     const campo = screen.getByLabelText(/Quantas unidades/i);

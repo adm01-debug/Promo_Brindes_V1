@@ -33,7 +33,7 @@ function pageLabel(page: MagazinePage, total: number): string {
   if (page.kind === 'capa') return 'Capa da revista';
   if (page.kind === 'fecho') return 'Última página da revista';
   if (page.kind === 'secao') return `Seção ${page.sectionTitle ?? 'da revista'}`;
-  return `Página ${page.index} de ${total}`;
+  return `Página ${page.index + 1} de ${total}`;
 }
 
 export default function MagazineSheet({ page, edition, total, brand, logoSrc, favorite = false, onToggleFavorite }: MagazineSheetProps) {
@@ -104,7 +104,7 @@ export default function MagazineSheet({ page, edition, total, brand, logoSrc, fa
           <header className="magazine-sheet__folio">
             <span className="magazine-sheet__brand">{masthead}</span>
             <span className="magazine-sheet__count">
-              {page.index} / {total}
+              {page.index + 1} / {total}
             </span>
           </header>
           <ol className="magazine-sheet__grid">
@@ -182,7 +182,7 @@ export default function MagazineSheet({ page, edition, total, brand, logoSrc, fa
           type="button"
           className="magazine-sheet__favorite"
           aria-pressed={favorite}
-          aria-label={favorite ? `Remover a página ${page.index} dos favoritos` : `Favoritar a página ${page.index}`}
+          aria-label={favorite ? `Remover a página ${page.index + 1} dos favoritos` : `Favoritar a página ${page.index + 1}`}
           onClick={() => onToggleFavorite(page.index)}
         >
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">

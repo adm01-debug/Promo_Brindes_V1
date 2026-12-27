@@ -58,8 +58,8 @@ export const CAMPAIGN_SCALES: CampaignOption<CampaignScale>[] = [
  */
 export const CAMPAIGN_QUANTITIES: CampaignOption<CampaignQuantity>[] = [
   { value: 'ate-50', label: 'Até 50', description: 'Uma lembrança para poucos, com capricho no detalhe.' },
-  { value: '50-200', label: '50–200', description: 'O tamanho de um time ou de uma turma.' },
-  { value: '200-1000', label: '200–1.000', description: 'Ações de médio alcance e eventos.' },
+  { value: '50-200', label: '51–200', description: 'O tamanho de um time ou de uma turma.' },
+  { value: '200-1000', label: '201–1.000', description: 'Ações de médio alcance e eventos.' },
   { value: '1000-mais', label: 'Mais de 1.000', description: 'Grandes ativações e campanhas de escala.' },
 ];
 

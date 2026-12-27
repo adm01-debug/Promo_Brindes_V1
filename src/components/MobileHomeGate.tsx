@@ -3,8 +3,9 @@ import { useLocation } from 'react-router-dom';
 import { featureFlagEnabled } from '../lib/featureFlags';
 import { useIsMobileViewport } from '../lib/useIsMobileViewport';
 import { resolveClassicMode } from '../lib/feedClassic';
+import { trackRouteLoad } from '../lib/routeLoad';
 // Lazy para o feed não entrar no chunk de entrada da home: só quem abre a porta paga.
-const FeedPage = lazy(() => import('../pages/FeedPage'));
+const FeedPage = lazy(() => trackRouteLoad(import('../pages/FeedPage')));
 
 /**
  * Z-055: a raiz é a home em qualquer tela; no celular, com `VITE_FEED_MOBILE`
