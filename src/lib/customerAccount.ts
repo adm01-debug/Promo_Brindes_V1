@@ -345,7 +345,7 @@ export async function deleteMyData(confirmationEmail: string, accountEmail: stri
   const payload = parseCustomerPayload<Record<string, unknown>>(data);
   const deleted = readCount(payload.authUsersDeleted);
   if (Number.isNaN(deleted)) throw customerAreaError('unavailable');
-  return 'Seus dados foram apagados e esta conta foi encerrada. Obrigado por usar a Promo Brindes.';
+  return 'Seus dados foram apagados deste site e esta conta foi encerrada.';
 }
 
 export function sanitizeCustomerNextPath(value: string | null): string {

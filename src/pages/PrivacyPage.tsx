@@ -5,6 +5,7 @@ import { publicPageMeta } from '../../shared/pageMeta';
 import { InternalBreadcrumbs } from '../components/InternalBreadcrumbs';
 import {
   DATA_PROTECTION_AUTHORITY,
+  ACCOUNT_CLOSED_MESSAGE,
   DPO_EMAIL,
   describeDataController,
   describeDataProtectionOfficer,
@@ -64,7 +65,7 @@ export default function PrivacyPage() {
       <Seo title={publicPageMeta.privacidade.title} description={publicPageMeta.privacidade.description} path="/privacidade" />
       <div className="container"><InternalBreadcrumbs steps={[{ label: "Privacidade" }]} /></div>
       <header className="legal-hero"><div className="container"><span className="section-kicker">Transparência</span><h1>Aviso de privacidade</h1><p>Última atualização: dezembro de 2026</p></div></header>
-      {accountClosed && <div className="container"><div className="customer-data-note" role="status"><strong>Conta encerrada.</strong> Seus dados foram apagados e esta conta foi encerrada. Obrigado por usar a Promo Brindes.</div></div>}
+      {accountClosed && <div className="container"><div className="customer-data-note" role="status"><strong>Conta encerrada.</strong> {ACCOUNT_CLOSED_MESSAGE}</div></div>}
       <article className="container legal-content">
         <section>
           <h2>0. Quem trata os seus dados</h2>

@@ -25,4 +25,6 @@
 .mockup-gallery__info span { color: var(--muted); font-size: 0.76rem; }
 .mockup-gallery__actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .mockup-gallery__actions button, .mockup-gallery__actions a { display: inline-flex; gap: 5px; align-items: center; font-size: 0.76rem; padding: 5px 9px; }
+.mockup-gallery__actions button, .mockup-gallery__actions a { min-height: 36px; border: 1px solid var(--ink); border-radius: 999px; background: var(--white); font-weight: 700; cursor: pointer; }
+.mockup-gallery__actions button:disabled { opacity: 0.6; cursor: not-allowed; }
 @media (max-width: 620px) { .mockup-gallery__items { grid-template-columns: 1fr 1fr; } }

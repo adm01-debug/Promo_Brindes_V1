@@ -86,3 +86,29 @@ describe('extractPalette', () => {
     }
   });
 });
+
+describe('extractPalette e a borda suavizada', () => {
+  beforeEach(() => { vi.restoreAllMocks(); });
+
+  it('logo de uma cor sobre fundo branco: a mistura da borda não vira segunda cor', () => {
+    // 10x10: miolo marinho 6x6 com um anel de 1 px misturado ao branco, como num PNG suavizado.
+    const pixels = Array.from({ length: 100 }, (_, i): [number, number, number, number] => {
+      const x = i % 10, y = Math.floor(i / 10);
+      const layer = Math.min(x, y, 9 - x, 9 - y);
+      if (layer === 0) return [255, 255, 255, 255];
+      return layer === 1 ? [192, 191, 204, 255] : [33, 56, 100, 255];
+    });
+    const { colors } = extractPalette(makeFakeImg(pixels));
+    expect(colors.map((color) => color.hex)).toEqual(['#213864']);
+  });
+
+  it('traço fino de outra cor continua na paleta, mesmo encostado no fundo', () => {
+    const pixels = Array.from({ length: 100 }, (_, i): [number, number, number, number] => {
+      const x = i % 10, y = Math.floor(i / 10);
+      if (y === 8) return [201, 162, 39, 255];
+      return x < 6 && y < 6 ? [33, 56, 100, 255] : [255, 255, 255, 255];
+    });
+    const { colors } = extractPalette(makeFakeImg(pixels));
+    expect(colors.map((color) => color.hex)).toEqual(['#213864', '#c9a227']);
+  });
+});

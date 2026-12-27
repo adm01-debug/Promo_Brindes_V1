@@ -24,6 +24,12 @@ export const PRIVACY_CONTACT_EMAIL = CONTACT_EMAIL;
 export const DPO_NAME = readEnv('VITE_SITE_DPO_NAME');
 export const DPO_EMAIL = readEnv('VITE_SITE_DPO_EMAIL') || PRIVACY_CONTACT_EMAIL;
 
+/**
+ * O que o encerramento da conta de fato faz. O site apaga o que guarda; o aviso de pedido que o
+ * comercial já recebeu por e-mail não volta, e a frase diz isso em vez de prometer apagamento total.
+ */
+export const ACCOUNT_CLOSED_MESSAGE = `Seus dados foram apagados deste site e esta conta foi encerrada. As mensagens que nossa equipe comercial já recebeu não são apagadas por aqui: para tratar delas, escreva para ${DPO_EMAIL}.`;
+
 export const DATA_PROTECTION_AUTHORITY = 'Autoridade Nacional de Proteção de Dados (ANPD)';
 
 /** Descreve o controlador no texto corrido: razão social e inscrição fiscal quando configuradas. */

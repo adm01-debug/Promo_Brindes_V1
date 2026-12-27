@@ -12,6 +12,7 @@ import { Seo } from '../components/Seo';
 import { useCustomerAuth } from '../context/customerAuth';
 import { correctMyData, customerAreaErrorMessage, customerStatusLabel, customerStatusOptions, customerStatusTone, deleteMyData, downloadMyData, fetchMyDataAccess, fetchMyQuoteRequests, normalizeCustomerHistoryPage, withdrawMyWhatsappConsent, type CustomerAccessReport, type CustomerQuotePage, type CustomerQuoteStatus } from '../lib/customerAccount';
 import { trackFunnelEvent } from '../lib/analytics';
+import { ACCOUNT_CLOSED_MESSAGE } from '../lib/controllerIdentity';
 import { replaceBrokenProductImage } from '../lib/images';
 import { SiteRpcError } from '../lib/visitorErrors';
 import { featureFlagEnabled } from '../lib/featureFlags';
@@ -115,11 +116,13 @@ function AccountContent() {
       {/* Z-240: estúdio da marca na entrada da conta — a marca é do navegador, não da conta ainda.
           Z-007: só aparece com `VITE_BRAND_STUDIO=on`, senão o cartão levaria a uma rota desligada. */}
       {featureFlagEnabled('brandStudio') ? <BrandKitCard /> : null}
-      {/* Z-249: revistas guardadas na conta, com link publico e contagem de aberturas. */}
-      <MyMagazines key={`magazines:${auth.user?.id || ''}:${auth.identityEpoch}`} />
-      {/* Z-248: as composições que a pessoa guardou no montador, para reabrir e compartilhar. */}
-      <MyKits key={`kits:${auth.user?.id || ''}:${auth.identityEpoch}`} />
-      <MockupGallery key={`mockups:${auth.user?.id || ''}:${auth.identityEpoch}`} />
+      <div className="container customer-library">
+        {/* Z-249: revistas guardadas na conta, com link publico e contagem de aberturas. */}
+        <MyMagazines key={`magazines:${auth.user?.id || ''}:${auth.identityEpoch}`} />
+        {/* Z-248: as composições que a pessoa guardou no montador, para reabrir e compartilhar. */}
+        <MyKits key={`kits:${auth.user?.id || ''}:${auth.identityEpoch}`} />
+        <MockupGallery key={`mockups:${auth.user?.id || ''}:${auth.identityEpoch}`} />
+      </div>
       {/* Z-252: as datas guardadas no calendario de campanhas saem como arquivo de agenda. */}
       <CompanyCalendar key={`calendar:${auth.user?.id || ''}:${auth.identityEpoch}`} />
       <CustomerPrivacySection key={`privacy:${auth.user?.id || ''}:${auth.identityEpoch}`} />
@@ -300,7 +303,7 @@ function CustomerDataSection() {
           <div className="customer-data-card">
             <ShieldCheck size={34} aria-hidden="true" />
             <h2 id="customer-data-title">Conta encerrada</h2>
-            <p>Seus dados foram apagados e esta conta foi encerrada. Obrigado por usar a Promo Brindes.</p>
+            <p>{ACCOUNT_CLOSED_MESSAGE}</p>
             <Link to="/privacidade">Saiba mais sobre seus direitos na Área do Cliente</Link>
           </div>
         </div>
@@ -340,7 +343,7 @@ function CustomerDataSection() {
 
           <article className="customer-data-card customer-data-card--danger">
             <h3><UserX size={20} aria-hidden="true" /> Encerrar conta e apagar dados</h3>
-            <p>Ao confirmar, seus orçamentos são anonimizados, arquivos e seleções são removidos e esta conta é encerrada. Não há como desfazer.</p>
+            <p>Ao confirmar, seus orçamentos são anonimizados, arquivos e seleções são removidos, os links que você compartilhou com esta conta deixam de abrir e a conta é encerrada. Não há como desfazer.</p>
             {confirmingDelete
               ? <form onSubmit={(event) => { event.preventDefault(); confirmDelete(); }}>
                   <div className="form-field"><label htmlFor="customer-data-delete-email">Digite <strong>{auth.user?.email}</strong> para confirmar</label><input id="customer-data-delete-email" value={deleteEmail} onChange={(event) => setDeleteEmail(event.target.value)} autoComplete="off" disabled={busy} /></div>

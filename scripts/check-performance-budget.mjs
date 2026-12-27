@@ -1,4 +1,4 @@
-import { readFile, readdir } from 'node:fs/promises';
+﻿import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { brotliCompress } from 'node:zlib';
@@ -226,8 +226,12 @@ const BUDGET_LIMITS = {
   // ficha) somam ~1 KiB cada e mediram 316,0 KiB juntas nesta branch. 320 KiB
   // devolve ~4 KiB de folga, o criterio das recalibracoes anteriores. O gate de
   // custo ao usuario fica no teto de Brotli, que nao muda (58).
-  cssRaw: 320,
-  cssBrotli: 58,
+  // Recalibrado em 27/12/2026 de 320/58 para 325/60 (CSS) e de 1638/1653 para 1641/1656
+  // (JS raw): correções dos defeitos vistos na conferência das telas (contraste, sobreposição,
+  // controles sem estilo). Build de produção deste HEAD: CSS 322,2 raw / 58,3 Brotli e JS
+  // 1638,8 raw; a `main` media 319,2 / 57,9 / 1635,2.
+  cssRaw: 325,
+  cssBrotli: 60,
   // Z-290 (pagina do presente + QR no resumo do kit) somou PresentPage,
   // presentToken, PresentQr e a regra de redacao /presente/:token. Medido nesta
   // branch em 16/12/2026: JavaScript total 1468,9 KiB nos dois perfis, por isso
@@ -326,22 +330,19 @@ const BUDGET_LIMITS = {
   // WhatsApp). Medido aqui em producao: 1633,1 raw sobre uma main de 1622,5; o lote da
   // #824 soma 2,5. 1638/1653 mantem ~2,4 KiB de folga com as duas juntas. Brotli mede 483,3 e o
   // lote soma 0,9: 484/488 passa a 486/490 KiB.
-  // Recalibrado em 27/12/2026 para 1642/1657 KiB e 487/493 Brotli: a main em
-  // 95af2f707, que ja trazia a #825 e a #824 juntas, mediu 1635,2 KiB raw e
-  // 484,0 Brotli no build limpo daqui -- 2,6 acima do que os tetos de 26/12
-  // previam, e por isso toda PR nascida da main reprovava por 0,0 KiB. O lote
-  // do link da pessoa mediu 1636,8 raw / 485,0 Brotli (o dono do link entra por
-  // import dinamico e pesa 414 B), entao 1642/1657 e 487/493 mantem
-  // ~5,2/~5,0 KiB de folga raw e ~2,0/~2,0 Brotli, o criterio das recalibracoes
-  // anteriores.
-  javascriptRaw: 1642,
-  javascriptRawWorstCase: 1657,
+  // Recalibrado em 27/12/2026 de 1641/1656 para 1643/1658 KiB raw pela PR #830 (vinculo do link
+  // com a pessoa, em modulo sob demanda). No GitHub a main com a #834 mede 1638,8 e 1654,0 no
+  // pior caso; a #830 somou 1,5 e 2,7. Mantem ~2 KiB de folga; Brotli e entrada nao mudam.
+  javascriptRaw: 1643,
+  javascriptRawWorstCase: 1658,
   // Recalibrado em 25/12/2026 sobre a Z-152 (25/12): a main ja tinha subido o
   // JS para 1625/1640 e 483/487 com a revelacao em pontos; o Brotli desta branch
   // media 479,9 local contra um teto de 480 que a CI reprovou por 0,1 KiB de
   // ruido de compactacao. Tetos finais 1625/1640 raw e 484/488 Brotli.
-  javascriptBrotli: 487,
-  javascriptBrotliWorstCase: 493,
+  javascriptBrotli: 488,
+  // Recalibrado em 27/12/2026 (mesmas correções de tela) de 486/490 para 488/492 no Brotli e de
+  // 178 para 180 no inicial: o build mediu 485,9 / 489,9 e 178,0, a 0,1 KiB do teto.
+  javascriptBrotliWorstCase: 492,
   // Recalibrado em 14/12/2026 de 360/364 para 366/370 KiB na entrada: a Z-243
   // (marca da conta na revista) somou o contexto da marca em src/context, que
   // vive no bundle de entrada porque a gaveta de orcamento o consulta. O
@@ -391,7 +392,7 @@ const BUDGET_LIMITS = {
   // Mesma recalibracao: o JS que o visitante baixa antes da primeira pintura
   // passou de 150 para 172,1 KiB Brotli nesta branch (a entrada importa estes
   // modulos estaticamente); 178 mantem ~6 KiB de folga.
-  initialBrotli: 178,
+  initialBrotli: 180,
   // Z-111: o chunk da rota mais pesada subiu a 50,4 KiB com a pilha do swipe.
   largestAsyncBrotli: 53,
 };
