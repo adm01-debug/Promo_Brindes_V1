@@ -123,4 +123,6 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261226214000 | [add_approval_events](migrations/20261226214000_add_approval_events.sql) | 18 |
 | 20261226215000 | [promo_eventos](migrations/20261226215000_promo_eventos.sql) | 105 |
 | 20261226215500 | [publicar_lead_captado](migrations/20261226215500_publicar_lead_captado.sql) | 21 |
+| 20261226230000 | [pausar_apagamento_automatico](migrations/20261226230000_pausar_apagamento_automatico.sql) | 11 |
 | 20261227013000 | [lead_captado_respeita_retirada](migrations/20261227013000_lead_captado_respeita_retirada.sql) | 29 |
+| 20261227030000 | [fila_de_avisos_cuidada](migrations/20261227030000_fila_de_avisos_cuidada.sql) | 9 |

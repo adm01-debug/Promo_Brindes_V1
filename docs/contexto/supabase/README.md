@@ -22,15 +22,15 @@ Gerado automaticamente de hora em hora (minuto 7) pelo workflow `contexto` (job 
 | tabelas | 41 |
 | colunas | 377 |
 | views | 6 |
-| functions | 177 |
-| triggers | 64 |
+| functions | 180 |
+| triggers | 66 |
 | policies (RLS) | 3 |
 | índices | 116 |
 | tipos/enums | 0 |
 | extensões | 5 |
 | cron jobs | 0 |
 | filas pgmq | 0 |
-| migrations | 120 |
+| migrations | 122 |
 | buckets | 2 |
 | edge functions | n/d |
 | webhooks | 0 |

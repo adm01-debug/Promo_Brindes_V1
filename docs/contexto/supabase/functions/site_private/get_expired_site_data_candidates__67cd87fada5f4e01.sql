@@ -10,6 +10,9 @@ begin
   if p_batch_size not between 1 and 100 then
     raise exception using errcode = '22023', message = 'invalid_retention_batch_size';
   end if;
+  if not site_private.apagamento_automatico_ligado() then
+    return jsonb_build_object('quoteIds', '[]'::jsonb, 'storagePaths', '[]'::jsonb);
+  end if;
 
   select coalesce(array_agg(expired.id order by expired.retention_until, expired.id), '{}'::uuid[])
     into v_quote_ids

@@ -10206,6 +10206,41 @@
         "volatility": "stable"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "site-supabase/supabase/migrations/20261227030000_fila_de_avisos_cuidada.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Rodada de cuidado da fila de avisos: encerra o que nao pode mais sair, refaz o que falhou ao publicar e devolve o que precisa de gente, sem dado de pessoa.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "6292b839e71b54b7",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "eventos_cuidar",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_nome text, p_ativo boolean",
         "callers": {
           "code": [
@@ -10825,7 +10860,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "1891ccd499f8272e",
+        "definition_sha": "a6da0bda5ee29658",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -11813,7 +11848,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "acdd708aa7e53251",
+        "definition_sha": "409a1cbf12099dcf",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -11852,7 +11887,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "52237dedb56f9f25",
+        "definition_sha": "70d0170688a7871b",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -11882,7 +11917,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "1c09b9e91f39fcf7",
+        "definition_sha": "e903d32a0de6818c",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -11912,7 +11947,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "e270c3582d8b5538",
+        "definition_sha": "08334b2a80eddfd8",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -12985,6 +13020,49 @@
         "security_definer": true,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql",
+              "hits": 8
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.get_briefing_asset_retention_candidates",
+            "public.purge_archived_customer_selections",
+            "public.purge_site_admin_audit_logs",
+            "public.purge_site_notification_provider_events",
+            "public.purge_site_pii_read_audit_log",
+            "site_private.finalize_expired_site_data",
+            "site_private.get_expired_site_data_candidates"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Trava geral da limpeza por prazo. Desligada por regra do dono: nada e apagado por rotina.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "7544e1e94355f3f4",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "apagamento_automatico_ligado",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "site_private",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
       },
       {
         "args": "",
@@ -14215,7 +14293,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "96a3afee4dc74f46",
+        "definition_sha": "ca0b7f69456554fd",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -14252,7 +14330,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "31b02241de888118",
+        "definition_sha": "76d34e4969785ac5",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -14510,11 +14588,16 @@
             {
               "file": "site-supabase/supabase/migrations/20261227013000_lead_captado_respeita_retirada.sql",
               "hits": 3
+            },
+            {
+              "file": "site-supabase/supabase/migrations/20261227030000_fila_de_avisos_cuidada.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
+            "public.eventos_cuidar",
             "site_private.barrar_lead_captado",
             "site_private.lead_captado_montar"
           ],
@@ -14542,17 +14625,60 @@
         "volatility": "stable"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "site-supabase/supabase/migrations/20261227030000_fila_de_avisos_cuidada.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "site_private.contact_requests.contact_requests_lead_removido",
+            "site_private.quote_requests.quote_requests_lead_removido"
+          ],
+          "views": []
+        },
+        "comment": "Pedido ou contato removido: encerra o lead.captado que esperava e tira os dados da pessoa da copia.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "b68dd35671ba2451",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "lead_captado_removido",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "site_private",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_limite integer",
         "callers": {
           "code": [
             {
               "file": "site-supabase/supabase/migrations/20261227013000_lead_captado_respeita_retirada.sql",
               "hits": 1
+            },
+            {
+              "file": "site-supabase/supabase/migrations/20261227030000_fila_de_avisos_cuidada.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
+            "public.eventos_cuidar",
             "site_private.publicar_lead_captado"
           ],
           "triggers": [],
@@ -15794,12 +15920,18 @@
             {
               "file": "site-supabase/supabase/migrations/20261227013000_lead_captado_respeita_retirada.sql",
               "hits": 4
+            },
+            {
+              "file": "site-supabase/supabase/migrations/20261227030000_fila_de_avisos_cuidada.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
+            "public.eventos_cuidar",
             "site_private.anonimizar_lead_captado",
+            "site_private.lead_captado_removido",
             "site_private.lead_captado_retido"
           ],
           "triggers": [],
@@ -19222,10 +19354,22 @@
         "version": "20261226215500"
       },
       {
+        "name": "pausar_apagamento_automatico",
+        "statements": 11,
+        "statements_sha": "df87fec6bb2c38a7",
+        "version": "20261226230000"
+      },
+      {
         "name": "lead_captado_respeita_retirada",
         "statements": 29,
         "statements_sha": "f1c488bb886f8eb0",
         "version": "20261227013000"
+      },
+      {
+        "name": "fila_de_avisos_cuidada",
+        "statements": 9,
+        "statements_sha": "6d9bab537fd195fc",
+        "version": "20261227030000"
       }
     ],
     "policies": [
@@ -20365,6 +20509,17 @@
         "timing": "AFTER"
       },
       {
+        "definition": "CREATE TRIGGER contact_requests_lead_removido AFTER DELETE ON site_private.contact_requests FOR EACH ROW EXECUTE FUNCTION site_private.lead_captado_removido()",
+        "events": "DELETE",
+        "function": "site_private.lead_captado_removido",
+        "level": "ROW",
+        "name": "contact_requests_lead_removido",
+        "schema": "site_private",
+        "status": "enabled",
+        "table": "contact_requests",
+        "timing": "AFTER"
+      },
+      {
         "definition": "CREATE TRIGGER contact_requests_log_admin_write AFTER INSERT OR DELETE OR UPDATE ON site_private.contact_requests FOR EACH ROW EXECUTE FUNCTION site_private.log_admin_write()",
         "events": "INSERT OR DELETE OR UPDATE",
         "function": "site_private.log_admin_write",
@@ -20733,6 +20888,17 @@
         "function": "site_private.anonimizar_lead_captado",
         "level": "ROW",
         "name": "quote_requests_lead_apagado",
+        "schema": "site_private",
+        "status": "enabled",
+        "table": "quote_requests",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER quote_requests_lead_removido AFTER DELETE ON site_private.quote_requests FOR EACH ROW EXECUTE FUNCTION site_private.lead_captado_removido()",
+        "events": "DELETE",
+        "function": "site_private.lead_captado_removido",
+        "level": "ROW",
+        "name": "quote_requests_lead_removido",
         "schema": "site_private",
         "status": "enabled",
         "table": "quote_requests",

@@ -11,6 +11,9 @@ begin
   if p_retention_days not between 30 and 3650 or p_batch_size not between 1 and 5000 then
     raise exception using errcode = '22023', message = 'invalid_audit_retention_input';
   end if;
+  if not site_private.apagamento_automatico_ligado() then
+    return jsonb_build_object('writesDeleted', 0, 'ddlDeleted', 0);
+  end if;
   with candidates as (
     select id from site_private.admin_audit_log
     where occurred_at < now() - make_interval(days => p_retention_days)

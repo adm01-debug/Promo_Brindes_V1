@@ -21,6 +21,9 @@ begin
     or exists (select 1 from unnest(coalesce(p_storage_paths, '{}'::text[])) path where length(path) not between 2 and 500 or path ~ '(^|/)\.\.(/|$)') then
     raise exception using errcode = '22023', message = 'invalid_retention_finalize_input';
   end if;
+  if not site_private.apagamento_automatico_ligado() then
+    return jsonb_build_object('quotesDeleted', 0, 'proposalDocumentsDeleted', 0, 'contactsDeleted', 0, 'notificationsDeleted', 0, 'rateLimitBucketsDeleted', 0, 'sharedSelectionsDeleted', 0, 'sharedSelectionRateLimitsDeleted', 0);
+  end if;
 
   delete from site_private.proposal_documents document
   using site_private.quote_requests request

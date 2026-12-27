@@ -107,6 +107,7 @@
 | quote_requests_enforce_status_transition | BEFORE | UPDATE | ROW | enabled | site_private.enforce_status_transition |
 | quote_requests_enqueue_confirmations | AFTER | INSERT | ROW | enabled | site_private.enqueue_quote_confirmations |
 | quote_requests_lead_apagado | AFTER | UPDATE | ROW | enabled | site_private.anonimizar_lead_captado |
+| quote_requests_lead_removido | AFTER | DELETE | ROW | enabled | site_private.lead_captado_removido |
 | quote_requests_log_admin_write | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | site_private.log_admin_write |
 | quote_requests_publicar_lead | AFTER | INSERT | ROW | enabled | site_private.publicar_lead_captado |
 | quote_requests_record_customer_event | AFTER | INSERT OR UPDATE | ROW | enabled | site_private.record_quote_status_event |

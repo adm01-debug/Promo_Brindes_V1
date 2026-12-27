@@ -88,6 +88,7 @@
 | contact_requests_enforce_status_transition | BEFORE | UPDATE | ROW | enabled | site_private.enforce_status_transition |
 | contact_requests_enqueue_commercial_alert | AFTER | INSERT | ROW | enabled | site_private.enqueue_contact_commercial_alert |
 | contact_requests_lead_apagado | AFTER | UPDATE | ROW | enabled | site_private.anonimizar_lead_captado |
+| contact_requests_lead_removido | AFTER | DELETE | ROW | enabled | site_private.lead_captado_removido |
 | contact_requests_log_admin_write | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | site_private.log_admin_write |
 | contact_requests_publicar_lead | AFTER | INSERT | ROW | enabled | site_private.publicar_lead_captado |
 | contact_requests_segurar_lead | AFTER | UPDATE | ROW | enabled | site_private.lead_captado_retido |

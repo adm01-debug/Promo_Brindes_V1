@@ -7,6 +7,9 @@ AS $function$
 declare v_count integer;
 begin
   if p_batch_size not between 1 and 500 then raise exception using errcode = '22023', message = 'invalid_batch_size'; end if;
+  if not site_private.apagamento_automatico_ligado() then
+    return 0;
+  end if;
   with old as (
     select id from site_private.customer_selections
     where archived_at < now() - interval '90 days'

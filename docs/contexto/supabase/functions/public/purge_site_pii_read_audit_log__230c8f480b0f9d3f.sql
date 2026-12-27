@@ -10,6 +10,9 @@ begin
   if p_retention_days not between 30 and 3650 or p_batch_size not between 1 and 5000 then
     raise exception using errcode = '22023', message = 'invalid_pii_read_retention_input';
   end if;
+  if not site_private.apagamento_automatico_ligado() then
+    return jsonb_build_object('readsDeleted', 0);
+  end if;
   with candidates as (
     select id from site_private.pii_read_audit_log
     where occurred_at < now() - make_interval(days => p_retention_days)

@@ -11,6 +11,9 @@ begin
     or p_batch_size is null or p_batch_size not between 1 and 5000 then
     raise exception using errcode = '22023', message = 'invalid_notification_event_purge_input';
   end if;
+  if not site_private.apagamento_automatico_ligado() then
+    return jsonb_build_object('orphanEventsDeleted', 0);
+  end if;
 
   -- Só expurga órfão que a reconciliação não consegue mais religar: órfão COM
   -- provider_message_id e mais antigo que a retenção ainda não teve chance de ser
