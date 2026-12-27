@@ -18,6 +18,8 @@ Ficam fora do contrato: preço de custo ou venda, estoque, fornecedor, URL do fo
 
 Fora das views de produto, o site lê só a tabela `categories` do canônico, com as colunas `id`, `name` e `parent_id`, filtro `is_active` e ordem por `name` (até 1000 linhas). A sonda `scripts/check-catalog-public-contract.mjs` repete essa consulta (`EXPECTED_CATEGORY_COLUMNS`) e `tests/catalog-select.test.ts` trava o lado do site.
 
+A mesma sonda confere as colunas e a leitura anônima de `v_site_product_techniques` (Z-148), view que o site ainda não consome; detalhes em `docs/decisoes/2026-12-26-views-bd-gold.md`.
+
 ### Risco semântico conhecido
 
 Embora os campos explícitos acima não existam na view mínima, a auditoria de 08/09/2026 encontrou equivalências de origem: `brand` coincide com fornecedor, `sku` coincide com referências de fornecedor e parte das imagens usa domínios identificáveis. Portanto, “campo ausente” não significa anonimização comercial completa. Ocultar essa origem exige uma decisão de produto e um pipeline de normalização/proxy de mídia; não foi feita uma alteração silenciosa porque isso muda o conteúdo público e pode quebrar referências comerciais.
