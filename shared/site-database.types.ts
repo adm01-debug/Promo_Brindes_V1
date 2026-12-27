@@ -829,6 +829,15 @@ export type Database = {
         Returns: Json
       }
       site_notification_queue_health: { Args: never; Returns: Json }
+      tarefas_processar_evento: {
+        Args: {
+          p_dados: Json
+          p_evento_id: string
+          p_origem: string
+          p_tipo: string
+        }
+        Returns: Json
+      }
       update_site_contact_status: {
         Args: { p_request_id: string; p_status: string }
         Returns: Json

@@ -41,7 +41,7 @@ site. Qualquer tela que sugira preço, carrinho ou checkout está fora do produt
 ## Aviso para os outros sistemas (`lead.captado`)
 
 - Todo pedido e todo contato (menos spam) publica `lead.captado@1`, do kit promo-tarefas 0.23.0, na mesma
-  transação (`20261226216000_publicar_lead_captado.sql`). Destino: Singu, dono do cadastro de clientes. Falha
+  transação (`20261226215500_publicar_lead_captado.sql`). Destino: Singu, dono do cadastro de clientes. Falha
   no aviso nunca recusa o pedido.
 - O aviso leva só o que reconhece a pessoa. Itens, verba, prazo e observação ficam no site; quem atende abre
   `/admin/orcamentos?pedido=<lead_captado_id>`.

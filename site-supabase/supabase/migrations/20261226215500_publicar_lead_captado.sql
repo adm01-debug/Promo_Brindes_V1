@@ -137,6 +137,22 @@ create or replace trigger contact_requests_lead_apagado
   when (new.contact_name = '[apagado a pedido do titular]' and old.contact_name is distinct from new.contact_name)
   execute function site_private.anonimizar_lead_captado();
 
+-- O site ainda nao trata nenhum aviso que chega. O kit prevê esta resposta: o que chegar fica
+-- guardado com motivo 'sem_tratador' e aparece em public.evento_inbox_sem_tratador. Mesma
+-- assinatura do modulo de tarefas do kit, que a substitui se um dia for adotado aqui.
+create or replace function public.tarefas_processar_evento(
+  p_evento_id uuid, p_tipo text, p_origem text, p_dados jsonb
+)
+returns jsonb
+language sql
+immutable
+set search_path = ''
+as $$ select '{"sem_tratador": true}'::jsonb $$;
+revoke all on function public.tarefas_processar_evento(uuid, text, text, jsonb) from public, anon, authenticated;
+grant execute on function public.tarefas_processar_evento(uuid, text, text, jsonb) to service_role;
+comment on function public.tarefas_processar_evento(uuid, text, text, jsonb) is
+  'Kit promo-tarefas: o site nao trata aviso recebido; tudo o que chega fica visivel como sem tratador.';
+
 -- O despachante do site e uma funcao da API (papel site_api), nao uma edge do Supabase.
 grant execute on function public.eventos_reservar_lote(int) to site_api;
 grant execute on function public.eventos_finalizar(uuid, text, boolean, text) to site_api;

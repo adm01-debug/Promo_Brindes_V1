@@ -2,7 +2,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(19);
+select plan(20);
 
 create or replace function pg_temp.pedido(p_id text, p_pagina text default 'https://promo.test/selecoes/compartilhada?s=codigo-secreto')
 returns uuid language sql as $$
@@ -72,6 +72,8 @@ select is(
 );
 select is((select count(*) from public.evento_publicacao_falha where dados is not null and republicado_em is null), 0::bigint, 'nem fica copia esperando destino');
 
+select public.eventos_receber('99999999-9999-4999-8999-999999999999', 'lead.criado', 'singu', now(), '{}'::jsonb, '{}'::jsonb);
+
 -- 6. Erro no aviso nunca derruba o pedido.
 alter table public.outbox add constraint ensaio_quebra check (tipo <> 'lead.captado') not valid;
 select lives_ok($$ select pg_temp.pedido('lead-com-erro') $$, 'falha do aviso nao recusa o pedido do cliente');
@@ -87,6 +89,11 @@ select ok(
   and not has_function_privilege('site_api', 'public.eventos_destino_salvar(text,text,text[],text,boolean,int)', 'execute')
   and not has_function_privilege('anon', 'public.eventos_reservar_lote(int)', 'execute'),
   'a API do site so despacha: nao publica, nao cadastra destino; o navegador nao tem nada'
+);
+
+select is(
+  (select motivo from public.evento_inbox where evento_id = '99999999-9999-4999-8999-999999999999'),
+  'sem_tratador', 'aviso recebido que ninguem trata fica guardado e visivel'
 );
 
 select * from finish();

@@ -9,9 +9,6 @@ import { ClearSelectionConfirm } from './ClearSelectionConfirm';
 import { DownloadPackLink } from './product/DownloadPackLink';
 import { minimumQuantityNotice } from '../lib/quantityAdjustment';
 import { campaignBriefLabels } from '../lib/campaignBrief';
-import { normalizeQuoteBriefing, quoteBriefingLine } from '../lib/quoteBriefing';
-import { approvalUrl } from '../lib/approval';
-import { loadQuoteDraft } from '../lib/quoteDraft';
 import { replaceBrokenProductImage } from '../lib/images';
 import { createPersistentSharedSelection, managedSharedSelectionTokens, persistentTokenFromUrl, revokePersistentSharedSelection, sharedSelectionUrl, MAX_SHARED_SELECTION_ITEMS } from '../lib/sharedSelection';
 import { buildSelectionWhatsAppHref } from '../lib/whatsappContact';
@@ -343,6 +340,10 @@ export function QuoteDrawer() {
       if (!url) throw new Error('legacy_link_too_large');
       const cover = await requestCoverToken(url);
       const approvalToken = persistentTokenFromUrl(url);
+      // Sob demanda: a gaveta vive no bundle de entrada e estes modulos so servem a este clique.
+      const [{ normalizeQuoteBriefing, quoteBriefingLine }, { approvalUrl }, { loadQuoteDraft }] = await Promise.all([
+        import('../lib/quoteBriefing'), import('../lib/approval'), import('../lib/quoteDraft'),
+      ]);
       const message = handoffMessage({
         url: withCoverToken(url, cover),
         siteUrl: publicSiteOrigin(),

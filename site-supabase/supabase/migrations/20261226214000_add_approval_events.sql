@@ -101,7 +101,6 @@ as $$
 declare
   v_nome text;
   v_saved_at timestamptz;
-  v_selection site_private.shared_selections;
 begin
   if p_acao is null or p_acao not in ('aprovo', 'quero-mudar', 'aprovo-com-ressalva') then
     raise exception using errcode = '22023', message = 'invalid_approval_action';
@@ -115,7 +114,7 @@ begin
     raise exception using errcode = '22023', message = 'invalid_approval_name';
   end if;
 
-  select * into v_selection
+  perform 1
   from site_private.shared_selections selection
   where selection.token = p_token
     and selection.revoked_at is null
