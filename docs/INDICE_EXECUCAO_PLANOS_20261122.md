@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-27 12:15 UTC · HEAD em `fc86a1239` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · 2026-12-27 13:30 UTC · HEAD em `91c6abb7d` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -97,7 +97,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-051` | Orçamento de tempo do cron de notificações estoura o limite da função | `api/notifications.ts:27`<br>`api/notifications.ts:36`<br>`api/notifications.ts:40` |
 | `E-052` | Cron de retenção sem folga | `api/retention.ts:19`<br>`tests/api/maxDuration.test.ts:106` |
 | `E-053` | Gate de `maxDuration` somando o pior caso dos quatro crons | `tests/api/maxDuration.test.ts:102`<br>`tests/api/maxDuration.test.ts:106`<br>`tests/api/maxDuration.test.ts:111` |
-| `E-054` | Erro 500 de seleção compartilhada sem nenhum registro | `api/shared-selections.ts:150` |
+| `E-054` | Erro 500 de seleção compartilhada sem nenhum registro | `api/shared-selections.ts:156` |
 | `E-055` | Log de webhook não pode carregar mensagem de erro | `api/notification-events-resend.ts:189`<br>`api/notification-events-whatsapp.ts:125`<br>`tests/api/notification-events-resend.test.ts:247` |
 | `E-056` | `Cache-Control: no-store` em toda resposta de API | `api/notification-events-resend.ts:52`<br>`api/notification-events-whatsapp.ts:47`<br>`tests/api/notification-events-whatsapp.test.ts:38` |
 | `E-057` | Limitar a concorrência de RPC do webhook do WhatsApp | `api/notification-events-whatsapp.ts:24`<br>`api/notification-events-whatsapp.ts:139`<br>`tests/api/notification-events-whatsapp.test.ts:359` |
@@ -110,10 +110,10 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-064` | Campo "Nome da campanha" descarta o espaço digitado | `src/context/QuoteCartContext.test.ts:66`<br>`src/context/quoteCartReducer.ts:129` |
 | `E-065` | Quantidade de kits não aceita apagar nem valor intermediário | `src/pages/KitBuilderPage.test.tsx:108`<br>`src/pages/KitBuilderPage.tsx:198`<br>`src/pages/QuotePage.tsx:526` |
 | `E-066` | Sucesso do pedido de ajuste é apagado no mesmo instante | `src/pages/CustomerQuotePage.adjustment.test.tsx:48`<br>`src/pages/CustomerQuotePage.tsx:289` |
-| `E-067` | Mensagem técnica da RPC chega crua ao cliente | `src/lib/customerAccount.rpc.test.ts:67`<br>`src/lib/customerAccount.ts:129`<br>`src/lib/customerAccount.ts:150` |
+| `E-067` | Mensagem técnica da RPC chega crua ao cliente | `src/lib/customerAccount.rpc.test.ts:67`<br>`src/lib/customerAccount.ts:136`<br>`src/lib/customerAccount.ts:157` |
 | `E-068` | Validação local do ajuste mostra erro de rede | `src/pages/CustomerQuotePage.adjustment.test.tsx:39`<br>`src/pages/CustomerQuotePage.tsx:268` |
 | `E-069` | "Sair" ignora o erro e deixa a sessão ativa | `src/context/CustomerAuthContext.test.tsx:117`<br>`src/context/CustomerAuthContext.tsx:101` |
-| `E-070` | "Preparando link…" pode ficar para sempre | `src/lib/sharedSelection.test.ts:323`<br>`src/lib/sharedSelection.ts:266` |
+| `E-070` | "Preparando link…" pode ficar para sempre | `src/lib/sharedSelection.test.ts:323`<br>`src/lib/sharedSelection.ts:268` |
 | `E-071` | Envio falha com erro cru em Safari antigo | `src/lib/browserCompat.test.ts:4`<br>`src/lib/browserCompat.ts:3` |
 | `E-072` | Falha de ação no back-office apaga o pedido inteiro | `src/pages/BackofficePage.test.tsx:163`<br>`src/pages/BackofficePage.tsx:434` |
 | `E-073` | Rascunho de proposta é zerado a cada recarga do detalhe | `src/pages/BackofficePage.test.tsx:86`<br>`src/pages/BackofficePage.tsx:447` |
@@ -126,7 +126,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-080` | Data inválida derruba a página do cliente | `src/components/SavedSelections.tsx:12`<br>`src/pages/CustomerAccountPage.tsx:22`<br>`src/pages/CustomerQuotePage.tsx:28` |
 | `E-081` | Montar kit usa API de identificador sem alternativa | `src/lib/browserCompat.test.ts:4`<br>`src/lib/browserCompat.ts:4` |
 | `E-082` | Seleção compartilhada e orçamento histórico sem imagem de reserva | `src/lib/images.ts:18`<br>`src/pages/CustomerQuotePage.adjustment.test.tsx:95`<br>`src/pages/SharedSelectionPage.test.tsx:65` |
-| `E-083` | Confirmação de exclusão de conta é sensível a maiúsculas | `src/lib/customerAccount.delete.test.ts:8`<br>`src/lib/customerAccount.ts:330` |
+| `E-083` | Confirmação de exclusão de conta é sensível a maiúsculas | `src/lib/customerAccount.delete.test.ts:8`<br>`src/lib/customerAccount.ts:339` |
 | `E-084` | Back-office aceita página além do total | `src/pages/BackofficePage.test.tsx:183`<br>`src/pages/BackofficePage.test.tsx:190`<br>`src/pages/BackofficePage.tsx:723` |
 | `E-085` | Gravação do rascunho a cada tecla e a cada aviso | `src/pages/QuotePage.context.test.tsx:417`<br>`src/pages/QuotePage.tsx:57`<br>`src/pages/QuotePage.tsx:419` |
 | `E-086` | Rascunhos de quantidade não são limpos ao remover item | `src/components/QuoteDrawer.tsx:143`<br>`src/pages/QuotePage.tsx:167` |
@@ -237,7 +237,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-001` | [alto · S] · Preservar a origem no link de produto | `e2e/smoke.spec.ts:1422`<br>`src/components/BackLink.tsx:9`<br>`src/components/ProductCard.tsx:28` |
 | `N-002` | [alto · S] · "Voltar aos resultados" na ficha de produto | `e2e/smoke.spec.ts:1422`<br>`src/components/BackLink.tsx:9`<br>`src/lib/catalogReturn.test.ts:4` |
 | `N-003` | [alto · S] · Componente único de retorno | `src/components/BackLink.tsx:15` |
-| `N-004` | [alto · S] · Allowlist de rotas de retorno depois do login | `e2e/smoke.spec.ts:1460`<br>`src/lib/customerAccount.test.ts:27`<br>`src/lib/customerAccount.ts:347` |
+| `N-004` | [alto · S] · Allowlist de rotas de retorno depois do login | `e2e/smoke.spec.ts:1460`<br>`src/lib/customerAccount.test.ts:27`<br>`src/lib/customerAccount.ts:358` |
 | `N-005` | [alto · S] · Propagar o destino de retorno em todos os convites de login | `e2e/smoke.spec.ts:1460` |
 | `N-006` | [alto · S] · Memória da última lista vista | `e2e/journey.spec.ts:130`<br>`src/lib/catalogReturn.test.ts:4`<br>`src/lib/catalogReturn.ts:3` |
 | `N-007` | [alto · S] · "Voltar ao kit" quando a seleção nasceu no montar kit | `src/lib/quoteOrigin.test.ts:5`<br>`src/lib/quoteOrigin.test.ts:9`<br>`src/lib/quoteOrigin.ts:2` |
@@ -644,7 +644,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-287` | Novidades: "chegou esta semana" | `scripts/check-performance-budget.mjs:168`<br>`src/components/feed/feedItems.ts:64`<br>`src/components/feed/renderers/NoveltyFeedItem.tsx:7` |
 | `Z-288` | Prova social agregada: pedido de view (ZD-09) | `api/_lib/siteDatabase.ts:267`<br>`api/sector-demand.ts:4`<br>`site-supabase/supabase/migrations/20261217120000_add_v_site_demand_by_sector.sql:1` |
 | `Z-289` | "Empresas do seu setor pedem…" | `api/_lib/siteDatabase.ts:267`<br>`api/sector-demand.ts:2`<br>`site-supabase/supabase/migrations/20261217120000_add_v_site_demand_by_sector.sql:44` |
-| `Z-290` | Página do presente (QR no kit) | `api/_lib/presentTokenSecret.ts:4`<br>`api/present-page.ts:9`<br>`api/shared-selections.ts:125` |
+| `Z-290` | Página do presente (QR no kit) | `api/_lib/presentTokenSecret.ts:4`<br>`api/present-page.ts:9`<br>`api/shared-selections.ts:131` |
 | `Z-291` | Busca semântica e por foto (fase 3) | `api/_lib/aiProvider.ts:32`<br>`api/_lib/aiProvider.ts:39`<br>`api/_lib/fatorxAgents.ts:4` |
 | `Z-292` | Ligar `VITE_TRENDS_FEED` e relatório do bloco K | `docs/atendimento/ROTEIRO_BRIEFING_COM_CONTEXTO.md:127`<br>`src/components/feed/useFeedSource.test.tsx:101`<br>`src/components/feed/useFeedSource.test.tsx:102` |
 | `Z-295` | Auditoria de acessibilidade completa | `e2e/rotas-novas-a11y.spec.ts:6`<br>`e2e/rotas-novas-a11y.spec.ts:21` |
