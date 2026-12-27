@@ -1,11 +1,11 @@
 import { createHash } from 'node:crypto';
-import { isBusinessTime } from '../../shared/businessHours.js';
+import { businessHoursElapsed, FIRST_REPLY_SLA_BUSINESS_HOURS, isBusinessTime } from '../../shared/businessHours.js';
 import { callSiteRpc } from './siteDatabase.js';
 import { internalEmail } from './internalEmail.js';
 import { errorClass, logServerInfo, logServerWarning } from './observability.js';
 
 /**
- * Lembra o comercial do pedido que ninguém tocou: 24 horas sem ser assumido, 10 e 15 dias parado. Só no expediente (feriado nacional não conta).
+ * Lembra o comercial do pedido que ninguém tocou: 4 horas úteis sem primeira resposta, 24 horas sem ser assumido, 10 e 15 dias parado. Só no expediente (feriado nacional não conta).
  * O banco diz quais e guarda que lembrou, então rodada atrasada ou repetida não duplica nem pula.
  * Só protocolo e tempo no e-mail; nada vai ao cliente.
  */
@@ -28,7 +28,17 @@ function linha({ protocol, milestone, idleHours }: PedidoParado): string {
   const dias = Math.floor(idleHours / 24);
   if (milestone >= 3) return `- ${protocol}: ${dias} dias parado. Passou dos 15 dias: volta para a fila do gestor.`;
   if (milestone === 2) return `- ${protocol}: ${dias} dias parado. Com 15 dias volta para a fila do gestor.`;
+  if (milestone === 0) return `- ${protocol}: ${idleHours} horas úteis sem primeira resposta. O prazo é de ${FIRST_REPLY_SLA_BUSINESS_HOURS} horas úteis.`;
   return `- ${protocol}: ${idleHours} horas sem ninguém assumir. O prazo para montar o orçamento é de 24 horas.`;
+}
+
+/** Marco 0: passou das 4 horas úteis sem primeira resposta. A hora de chegada vem do banco. */
+function lerEspera(value: unknown, agora: Date): PedidoParado | null {
+  if (!value || typeof value !== 'object') return null;
+  const { id, protocol, since } = value as { id?: unknown; protocol?: unknown; since?: unknown };
+  if (typeof id !== 'string' || typeof protocol !== 'string' || typeof since !== 'string') return null;
+  const horas = businessHoursElapsed(Date.parse(since), agora.getTime());
+  return horas >= FIRST_REPLY_SLA_BUSINESS_HOURS ? { id, protocol, milestone: 0, idleHours: Math.floor(horas) } : null;
 }
 
 /** Nunca lança: roda junto do aviso de pedido novo e não pode derrubá-lo. */
@@ -37,10 +47,20 @@ export async function lembrarPedidosParados(agora = new Date()): Promise<void> {
   const from = process.env.SITE_EMAIL_FROM?.trim();
   if (process.env.VERCEL_ENV !== 'production' || !apiKey || !from || !isBusinessTime(agora.getTime())) return;
   try {
-    const lista = await callSiteRpc<'site_quotes_without_progress', unknown>(
-      'site_quotes_without_progress', { p_limit: 50 }, AbortSignal.timeout(LISTAR_TIMEOUT_MS),
-    );
-    const pedidos = (Array.isArray(lista) ? lista : []).map(lerPedido).filter((p): p is PedidoParado => p !== null);
+    const sinal = AbortSignal.timeout(LISTAR_TIMEOUT_MS);
+    const [parados, esperando] = await Promise.all([
+      callSiteRpc<'site_quotes_without_progress', unknown>('site_quotes_without_progress', { p_limit: 50 }, sinal),
+      // Falhou só esta: os outros marcos seguem, e a próxima rodada tenta de novo.
+      callSiteRpc<'site_quotes_awaiting_first_reply', unknown>('site_quotes_awaiting_first_reply', { p_limit: 50 }, sinal)
+        .catch((error: unknown) => { logServerWarning('site_quotes_first_reply_failed', { errorClass: errorClass(error) }); return []; }),
+    ]);
+    const emMarco = (Array.isArray(parados) ? parados : []).map(lerPedido).filter((p): p is PedidoParado => p !== null);
+    const jaListados = new Set(emMarco.map((p) => p.id));
+    const pedidos = [
+      ...emMarco,
+      ...(Array.isArray(esperando) ? esperando : []).map((item) => lerEspera(item, agora))
+        .filter((p): p is PedidoParado => p !== null && !jaListados.has(p.id)),
+    ];
     if (!pedidos.length) return;
     const origem = process.env.SITE_PUBLIC_ORIGIN?.trim().replace(/\/+$/, '');
     const resposta = await fetch('https://api.resend.com/emails', {
