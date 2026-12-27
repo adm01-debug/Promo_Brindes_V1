@@ -1546,19 +1546,19 @@ export type Database = {
           auth_users_deleted: number
           email_sha256: string
           erased_at: string
-          protocol: string | null
+          protocols: string[]
         }
         Insert: {
           auth_users_deleted?: number
           email_sha256: string
           erased_at?: string
-          protocol?: string | null
+          protocols?: string[]
         }
         Update: {
           auth_users_deleted?: number
           email_sha256?: string
           erased_at?: string
-          protocol?: string | null
+          protocols?: string[]
         }
         Relationships: []
       }

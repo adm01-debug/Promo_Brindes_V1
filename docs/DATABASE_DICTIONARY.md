@@ -287,7 +287,7 @@ Túmulos SHA-256 irreversíveis de identidades apagadas por solicitação LGPD; 
 | `email_sha256` | `text` | SHA-256 hexadecimal do e-mail normalizado; nunca armazena o endereço original. |
 | `erased_at` | `timestamp with time zone` | — |
 | `auth_users_deleted` | `integer` | Maior quantidade de contas Auth removidas nas execuções idempotentes deste apagamento. |
-| `protocol` | `text` | Protocolo do ultimo bloqueio desta identidade; aponta para customer_data_vault. |
+| `protocols` | `text[]` | Todos os protocolos de bloqueio desta identidade, do primeiro ao ultimo; cada um aponta para customer_data_vault. |
 
 ### `site_private.notification_deliveries`
 

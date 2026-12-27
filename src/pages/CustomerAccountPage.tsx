@@ -343,7 +343,7 @@ function CustomerDataSection() {
 
           <article className="customer-data-card customer-data-card--danger">
             <h3><UserX size={20} aria-hidden="true" /> Encerrar conta e bloquear dados</h3>
-            <p>Ao confirmar, seus pedidos, arquivos e seleções saem de uso e ficam guardados, com acesso restrito ao administrador. Os links que você compartilhou com esta conta deixam de abrir e a conta é encerrada. Você recebe um protocolo; por aqui não há como desfazer.</p>
+            <p>Ao confirmar, seus pedidos, arquivos e seleções saem de uso e ficam guardados, com acesso restrito à administração do sistema. Os links que você compartilhou com esta conta deixam de abrir e a conta é encerrada. Você recebe um protocolo; por aqui não há como desfazer.</p>
             {confirmingDelete
               ? <form onSubmit={(event) => { event.preventDefault(); confirmDelete(); }}>
                   <div className="form-field"><label htmlFor="customer-data-delete-email">Digite <strong>{auth.user?.email}</strong> para confirmar</label><input id="customer-data-delete-email" value={deleteEmail} onChange={(event) => setDeleteEmail(event.target.value)} autoComplete="off" disabled={busy} /></div>
