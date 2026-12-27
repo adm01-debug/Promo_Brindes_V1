@@ -2,6 +2,8 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
 select plan(26);
+-- A limpeza por prazo nasce pausada (20261226230000); aqui se prova o codigo dela ligado.
+set local site.apagamento_automatico = 'on';
 
 select has_table('site_private', 'customer_selections', 'seleções privadas por titular existem');
 select ok((select c.relrowsecurity and c.relforcerowsecurity from pg_catalog.pg_class c
