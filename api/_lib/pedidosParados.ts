@@ -1,10 +1,11 @@
 import { createHash } from 'node:crypto';
+import { isBusinessTime } from '../../shared/businessHours.js';
 import { callSiteRpc } from './siteDatabase.js';
 import { internalEmail } from './internalEmail.js';
 import { errorClass, logServerInfo, logServerWarning } from './observability.js';
 
 /**
- * Lembra o comercial do pedido que ninguém tocou: 24 horas sem ser assumido, 10 e 15 dias parado.
+ * Lembra o comercial do pedido que ninguém tocou: 24 horas sem ser assumido, 10 e 15 dias parado. Só no expediente (feriado nacional não conta).
  * O banco diz quais e guarda que lembrou, então rodada atrasada ou repetida não duplica nem pula.
  * Só protocolo e tempo no e-mail; nada vai ao cliente.
  */
@@ -23,14 +24,6 @@ function lerPedido(value: unknown): PedidoParado | null {
     ? p as PedidoParado : null;
 }
 
-/** Segunda a sexta, das 9h às 18h em São Paulo. */
-function horarioComercial(agora: Date): boolean {
-  const partes = Object.fromEntries(new Intl.DateTimeFormat('en-US', {
-    timeZone: 'America/Sao_Paulo', weekday: 'short', hour: 'numeric', hourCycle: 'h23',
-  }).formatToParts(agora).map(({ type, value }) => [type, value]));
-  return !['Sat', 'Sun'].includes(partes.weekday ?? '') && Number(partes.hour) >= 9 && Number(partes.hour) < 18;
-}
-
 function linha({ protocol, milestone, idleHours }: PedidoParado): string {
   const dias = Math.floor(idleHours / 24);
   if (milestone >= 3) return `- ${protocol}: ${dias} dias parado. Passou dos 15 dias: volta para a fila do gestor.`;
@@ -42,7 +35,7 @@ function linha({ protocol, milestone, idleHours }: PedidoParado): string {
 export async function lembrarPedidosParados(agora = new Date()): Promise<void> {
   const apiKey = process.env.RESEND_API_KEY?.trim();
   const from = process.env.SITE_EMAIL_FROM?.trim();
-  if (process.env.VERCEL_ENV !== 'production' || !apiKey || !from || !horarioComercial(agora)) return;
+  if (process.env.VERCEL_ENV !== 'production' || !apiKey || !from || !isBusinessTime(agora.getTime())) return;
   try {
     const lista = await callSiteRpc<'site_quotes_without_progress', unknown>(
       'site_quotes_without_progress', { p_limit: 50 }, AbortSignal.timeout(LISTAR_TIMEOUT_MS),

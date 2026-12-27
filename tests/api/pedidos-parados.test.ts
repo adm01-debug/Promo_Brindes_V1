@@ -70,6 +70,7 @@ describe('lembrete de pedido sem andamento (E262)', () => {
 
   it.each([
     ['domingo', '2026-12-27T13:00:00Z'], ['antes das 9h', '2026-12-28T11:59:00Z'], ['depois das 18h', '2026-12-28T21:00:00Z'],
+    ['1º de janeiro, uma sexta', '2027-01-01T13:00:00Z'], ['Sexta-feira Santa', '2027-03-26T13:00:00Z'],
   ])('%s fica quieto', async (_caso, hora) => {
     const { chamadas } = rede(pedidos);
     await lembrarPedidosParados(new Date(hora));
