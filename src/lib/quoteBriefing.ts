@@ -217,6 +217,21 @@ export function quoteBriefingChannelNotice(value: unknown): string {
   return `A equipe combina os detalhes por ${label} e registra essa preferência no seu orçamento.`;
 }
 
+/**
+ * Z-218: uma linha so, para a mensagem do WhatsApp — o resumo inteiro nao cabe
+ * em conversa. Mostra verba+praca, prazo e canal, nessa ordem de decisao.
+ */
+export function quoteBriefingLine(briefing?: QuoteBriefingDetails | QuoteBriefingForm): string {
+  if (!briefing) return '';
+  const verba = briefing.budgetRange
+    ? `${quoteBriefingLabels.budgetRange[briefing.budgetRange]}${briefing.budgetScope ? ` ${quoteBriefingLabels.budgetScope[briefing.budgetScope]}` : ''}`
+    : '';
+  const prazo = briefing.eventDate
+    ? `evento em ${localizedDate(briefing.eventDate)}`
+    : (briefing.deadlineFlexibility ? quoteBriefingLabels.deadlineFlexibility[briefing.deadlineFlexibility] : '');
+  return [verba, prazo, briefing.actionName ? `ação: ${briefing.actionName}` : ''].filter(Boolean).join(' · ');
+}
+
 export function quoteBriefingSummary(briefing?: QuoteBriefingDetails): string[] {
   if (!briefing) return [];
   return [

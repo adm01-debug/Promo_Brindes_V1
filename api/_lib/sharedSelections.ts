@@ -20,6 +20,10 @@ export type SharedSelectionReference = {
   kn?: string;
   kq?: number;
   ku?: number;
+  /** Z-174: o recado que vai dentro da caixa. Só anda junto da composição —
+   * `km` solto não é kit. O link curto `?s=` já o preservava porque é decodado
+   * no navegador; o link persistente o descartava em silêncio. */
+  km?: string;
 };
 
 // Z-243: marca que a revista leva no link; as mesmas quatro chaves aceitas em
@@ -103,12 +107,14 @@ export function normalizeSharedSelectionReferences(value: unknown): SharedSelect
     const wrongType = typeof record.id !== 'string' || typeof record.q !== 'number'
       || (record.v != null && typeof record.v !== 'string') || (record.c != null && typeof record.c !== 'string')
       || (record.k != null && typeof record.k !== 'string') || (record.kn != null && typeof record.kn !== 'string')
-      || (record.kq !== undefined && typeof record.kq !== 'number') || (record.ku !== undefined && typeof record.ku !== 'number');
+      || (record.kq !== undefined && typeof record.kq !== 'number') || (record.ku !== undefined && typeof record.ku !== 'number')
+      || (record.km != null && typeof record.km !== 'string');
     if (wrongType) throw new SiteDatabaseError('Uma referência da seleção é inválida.', 'invalid_shared_selection', 422);
     const id = String(record.id || '');
     const quantity = Number(record.q);
     const variant = record.v == null ? undefined : String(record.v);
     const hasKit = ['k', 'kn', 'kq', 'ku'].some((field) => record[field] !== undefined);
+    const kitMessage = record.km == null ? undefined : String(record.km).trim().normalize('NFC');
     const kitGroupId = record.k == null ? undefined : String(record.k);
     const colorName = record.c == null ? undefined : String(record.c).trim().normalize('NFC');
     const kitName = record.kn == null ? undefined : String(record.kn).trim().normalize('NFC');
@@ -126,7 +132,12 @@ export function normalizeSharedSelectionReferences(value: unknown): SharedSelect
       || quantity !== kitQuantity * unitsPerKit)) {
       throw new SiteDatabaseError('A composição de kit da seleção é inválida.', 'invalid_shared_selection', 422);
     }
-    const normalized: SharedSelectionReference = { id: id.toLowerCase(), q: quantity, ...(variant ? { v: variant } : colorName ? { c: colorName } : {}), ...(record.d === 'alternative' ? { d: 'alternative' as const } : {}), ...(hasKit ? { k: kitGroupId!.toLowerCase(), kn: kitName!, kq: kitQuantity, ku: unitsPerKit } : {}) };
+    // Z-174: mesmo teto de 140 da função de orçamento; recado sem composição
+    // não é kit, e o banco recusaria depois (normalize_selection_references).
+    if (kitMessage !== undefined && (!hasKit || !kitMessage || kitMessage.length > 140 || hasUnsafeDisplayControls(kitMessage))) {
+      throw new SiteDatabaseError('A composição de kit da seleção é inválida.', 'invalid_shared_selection', 422);
+    }
+    const normalized: SharedSelectionReference = { id: id.toLowerCase(), q: quantity, ...(variant ? { v: variant } : colorName ? { c: colorName } : {}), ...(record.d === 'alternative' ? { d: 'alternative' as const } : {}), ...(hasKit ? { k: kitGroupId!.toLowerCase(), kn: kitName!, kq: kitQuantity, ku: unitsPerKit } : {}), ...(hasKit && kitMessage ? { km: kitMessage } : {}) };
     const key = `${normalized.id}:${normalized.v || normalized.c || ''}`;
     if (unique.has(key)) throw new SiteDatabaseError('A seleção contém referências repetidas.', 'invalid_shared_selection', 422);
     unique.set(key, normalized);
@@ -150,8 +161,12 @@ async function rpc<Name extends SiteRpcName, T>(name: Name, payload: SiteRpcArgs
     return await requestSiteRpc(name, payload, async (response) => {
       const result = await response.json().catch(() => null) as T | { message?: string } | null;
       if (!response.ok) {
-        if ((result as { message?: string } | null)?.message?.includes('shared_selection_rate_limit_exceeded')) {
+        const message = (result as { message?: string } | null)?.message ?? '';
+        if (message.includes('rate_limit_exceeded')) {
           throw new SiteDatabaseError('Muitas tentativas em pouco tempo. Aguarde alguns minutos.', 'shared_selection_rate_limited', 429);
+        }
+        if (message === 'unknown_selection') {
+          throw new SiteDatabaseError('Este link já foi revogado ou expirou.', 'shared_selection_not_found', 404);
         }
         throw new SiteDatabaseError('Não conseguimos preparar este link agora.', 'shared_selection_unavailable');
       }
@@ -289,6 +304,41 @@ export async function recordMagazineOpen(token: string): Promise<void> {
   } catch (error) {
     logServerError('shared_selection_magazine_open_failed', { errorClass: errorClass(error) });
   }
+}
+
+// Z-217: a reacao de quem abriu o link. O token e publico, entao o unico
+// guarda-corpo e o limite por token (20 por hora) aplicado na propria RPC.
+const APPROVAL_ACTIONS = ['aprovo', 'quero-mudar', 'aprovo-com-ressalva'] as const;
+export type ApprovalResponseAction = (typeof APPROVAL_ACTIONS)[number];
+
+function approvalAction(value: unknown): ApprovalResponseAction {
+  const action = String(value || '');
+  if (!(APPROVAL_ACTIONS as readonly string[]).includes(action)) {
+    throw new SiteDatabaseError('Resposta de aprovação inválida.', 'invalid_approval_action', 422);
+  }
+  return action as ApprovalResponseAction;
+}
+
+export async function recordApprovalResponse(token: string, acao: unknown, nome?: unknown) {
+  if (!UUID_PATTERN.test(token)) throw new SiteDatabaseError('Este link não é válido.', 'invalid_shared_selection', 400);
+  const action = approvalAction(acao);
+  // O nome e opcional e nao pede cadastro: 60 caracteres no maximo, sem
+  // caractere de controle (o banco repete a limpeza, esta e a primeira barreira).
+  const name = typeof nome === 'string' && nome.trim()
+    ? Array.from(nome, (char) => (char.codePointAt(0) ?? 0) < 32 || char === '\u007f' ? ' ' : char).join('').trim().slice(0, 60)
+    : null;
+  const result = await rpc<'record_approval_event', { savedAt?: string } | null>('record_approval_event', {
+    p_token: token,
+    p_acao: action,
+    ...(name ? { p_nome_opcional: name } : {}),
+  });
+  return { savedAt: result?.savedAt ?? null };
+}
+
+export async function readApprovalResponses(token: string) {
+  if (!UUID_PATTERN.test(token)) throw new SiteDatabaseError('Este link não é válido.', 'invalid_shared_selection', 400);
+  const result = await rpc<'approval_events_for_token', { eventos?: unknown } | null>('approval_events_for_token', { p_token: token });
+  return { eventos: Array.isArray(result?.eventos) ? result.eventos : [] };
 }
 
 export async function revokeSharedSelection(token: string, managementToken: string, metadata: RequestMetadata) {

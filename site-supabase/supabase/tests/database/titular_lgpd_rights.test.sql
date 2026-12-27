@@ -8,7 +8,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
 
-select plan(143);
+select plan(154);
 
 -- === Estrutura da trilha =========================================================
 select has_table('site_private', 'subject_right_requests', 'trilha de exercicio de direito existe');
@@ -72,12 +72,12 @@ insert into site_private.quote_items (
   quote_request_id, position, source_product_id, item_key, product_slug, product_name_snapshot,
   sku_snapshot, image_url_snapshot, quantity, minimum_quantity_snapshot, variant_id_snapshot,
   color_name_snapshot, color_hex_snapshot, decision_group_snapshot, kit_group_id,
-  kit_name_snapshot, kit_quantity_snapshot, units_per_kit_snapshot
+  kit_name_snapshot, kit_quantity_snapshot, units_per_kit_snapshot, kit_box_name_snapshot, kit_message_snapshot
 ) values (
   '11111111-1111-4111-8111-111111111111', 1, 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
   'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa::sem-cor', 'produto-a', 'Produto A',
   'KIT-A', 'https://img.test/produto-a.png', 200, 100, 'azul-1', 'Azul', '#0000ff',
-  'primary', 'cccccccc-cccc-4ccc-8ccc-cccccccccccc', 'Kit da Fulana de Tal', 100, 2
+  'primary', 'cccccccc-cccc-4ccc-8ccc-cccccccccccc', 'Kit da Fulana de Tal', 100, 2, 'Caixa Media', 'Obrigado pela parceria'
 );
 
 
@@ -95,6 +95,25 @@ insert into site_private.contact_requests (
   'lgpd-test-contact-1', repeat('8', 64), 'site-promo-brindes-contact',
   'Fulano de Tal', 'fulano@example.test', '11977776666', 'Quero conhecer o catalogo', now()
 );
+
+-- E-188: recibos de consentimento do titular (um por orcamento, um por contato) e
+-- um de terceiro, para provar que a exportacao nao vaza recibo de outra pessoa.
+insert into site_private.quote_requests (
+  id, client_request_id, request_hash, source, contact_name, company, email, phone, city, client_submitted_at
+) values (
+  'e1880000-0000-4000-8000-000000000188', 'lgpd-test-quote-terceiro', repeat('e', 64), 'site-promo-brindes',
+  'Sicrano de Tal', 'Empresa Sicrano', 'sicrano@example.test', '11966665555', 'Campinas', now()
+);
+insert into site_private.consent_receipts (
+  request_kind, quote_request_id, accepted, notice_version, client_accepted_at, server_recorded_at
+) values
+  ('quote', '11111111-1111-4111-8111-111111111111', true, '2026-12-09', now() - interval '2 minutes', now() - interval '1 minute'),
+  ('quote', 'e1880000-0000-4000-8000-000000000188', true, '2026-12-09', now(), now());
+insert into site_private.consent_receipts (
+  request_kind, contact_request_id, accepted, notice_version, client_accepted_at, server_recorded_at
+)
+select 'contact', contact.id, true, '2026-12-09', now() - interval '10 minutes', now() - interval '9 minutes'
+from site_private.contact_requests contact where contact.client_request_id = 'lgpd-test-contact-1';
 
 insert into site_private.customer_selections (customer_user_id, title, product_references, campaign, version)
 values ('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', 'Minha selecao', '[{"id":"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa","q":20}]'::jsonb, '{"source":"commemorative_date"}'::jsonb, 1);
@@ -140,6 +159,7 @@ select ok(public.export_my_data() ? 'profile', 'export tem bloco de perfil');
 select is((public.export_my_data() #>> '{profile,displayName}'), 'Fulano de Tal', 'export inclui display_name');
 select is(jsonb_array_length(public.export_my_data() -> 'quotes'), 1, 'export inclui 1 orcamento');
 select is((public.export_my_data() #>> '{quotes,0,items,0,kitName}'), 'Kit da Fulana de Tal', 'export inclui kit_name_snapshot do item');
+select is((public.export_my_data() #>> '{quotes,0,items,0,kitMessage}'), 'Obrigado pela parceria', 'export inclui o recado da caixa');
 select is((public.export_my_data() #>> '{quotes,0,items,0,variantId}'), 'azul-1', 'export inclui a variante exata do item');
 select is(jsonb_array_length(public.export_my_data() -> 'quotes' -> 0 -> 'events'), 1, 'export inclui evento da linha do tempo');
 select is(jsonb_array_length(public.export_my_data() -> 'quotes' -> 0 -> 'proposals'), 1, 'export inclui proposta publicada');
@@ -150,6 +170,30 @@ select is(jsonb_array_length(public.export_my_data() -> 'favorites'), 1, 'export
 select is((public.export_my_data() -> 'favorites' -> 0)::text, '"natal-2026"', 'favorito exportado e o id estavel');
 select is(jsonb_array_length(public.export_my_data() -> 'contacts'), 1, 'export inclui o contato pelo e-mail');
 select is((public.export_my_data() #>> '{contacts,0,message}'), 'Quero conhecer o catalogo', 'export inclui o texto do contato');
+
+-- === E-188: recibo de consentimento na exportacao ================================
+select ok(public.export_my_data() ? 'consent', 'export tem bloco de consentimento');
+select is(jsonb_array_length(public.export_my_data() -> 'consent'), 2, 'export traz os 2 recibos do titular e nenhum de terceiro');
+select is((public.export_my_data() #>> '{consent,0,requestKind}'), 'quote', 'recibo mais recente primeiro e o do orcamento');
+select is((public.export_my_data() #>> '{consent,0,noticeVersion}'), '2026-12-09', 'recibo traz a versao do aviso aceita');
+select is((public.export_my_data() #>> '{consent,0,purpose}'), 'commercial_contact', 'recibo traz a finalidade declarada');
+select is((public.export_my_data() #>> '{consent,0,quoteRequestId}'), '11111111-1111-4111-8111-111111111111', 'recibo do orcamento aponta o pedido do titular');
+select is((public.export_my_data() #>> '{consent,1,requestKind}'), 'contact', 'o segundo recibo e o do contato, mais antigo');
+select ok(
+  (public.export_my_data() #>> '{consent,0,recordedAt}')::timestamptz
+    > (public.export_my_data() #>> '{consent,0,declaredAt}')::timestamptz,
+  'recordedAt e o instante do servidor, distinto do declarado pelo navegador'
+);
+select is(
+  (select count(*) from jsonb_array_elements(public.export_my_data() -> 'consent') recibo
+    where recibo ->> 'quoteRequestId' = 'e1880000-0000-4000-8000-000000000188')::text,
+  '0', 'export nao devolve o recibo de consentimento de outra pessoa'
+);
+select ok(
+  (select count(*) from site_private.pii_read_audit_log
+    where table_name = 'consent_receipts' and subject = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa') > 0,
+  'a leitura do recibo fica na trilha de auditoria de PII'
+);
 -- PF-34: exportar tambem e ler PII, entao cada tabela exportada entra na trilha.
 -- Medido por delta: o bloco acima ja chamou o export varias vezes, entao o que
 -- importa e que UMA chamada acrescente exatamente 1 registro por tabela.
