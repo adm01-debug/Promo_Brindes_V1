@@ -3,7 +3,7 @@ import { internalEmail, internalEmailsOnReserve } from './internalEmail.js';
 
 /** Alerta de operação: webhook HTTPS quando configurado; sem ele, e-mail interno pelo provedor
  * que o site já usa. Transporta contagens/IDs técnicos, nunca payload de lead. */
-export const OPERATIONAL_ALERT_TIMEOUT_MS = 2_000;
+export const OPERATIONAL_ALERT_TIMEOUT_MS = 1_800;
 
 const EVENT_LABELS = {
   notification_queue_alert: 'Fila de e-mails e WhatsApp com mensagem parada ou esgotada',
