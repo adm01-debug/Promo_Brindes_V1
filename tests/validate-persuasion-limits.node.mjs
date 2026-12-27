@@ -1,8 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, writeFileSync, mkdirSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import {
   LIMITS,
   findPersuasionViolations,
@@ -211,6 +212,58 @@ test('aprovacao e contato entram na varredura (Z-232)', () => {
       files.some((file) => file.endsWith(relative)),
       `${relative} ficou fora da varredura do persuasion:check`,
     );
+  }
+});
+
+for (const pergunta of [
+  'Você não acha que o premium impressiona mais?',
+  'Não seria melhor presentear a equipe toda?',
+  'Quem não quer um brinde que fica na mesa?',
+  'Por que não escolher o acabamento premium?',
+  'Você quer causar boa impressão, né?',
+]) {
+  test(`reprova pergunta capciosa no quiz (Z-096): ${pergunta}`, () => {
+    const file = fixture('quiz-pergunta.tsx', `export const A = () => <h2>${pergunta}</h2>;\n`);
+    const errors = findPersuasionViolations([file]);
+    assert.equal(errors.length, 1, errors.join('; '));
+    assert.match(errors[0], /pergunta capciosa/);
+  });
+}
+
+test('pergunta aberta do quiz passa, e a lista fica restrita ao quiz (Z-096)', () => {
+  const aberta = fixture('quiz-aberta.tsx', 'export const A = () => <h2>Que sensação a escolha deve passar?</h2>;\n');
+  assert.deepEqual(findPersuasionViolations([aberta]), []);
+  const foraDoQuiz = fixture('faq.tsx', 'export const A = () => <h2>Por que não mostramos preço?</h2>;\n');
+  assert.deepEqual(findPersuasionViolations([foraDoQuiz]), []);
+});
+
+test('os textos do quiz entram na varredura (Z-096)', () => {
+  const files = listInterfaceFiles().map((file) => file.split(path.sep).join('/'));
+  const alvos = [
+    'src/components/quiz/ShareResult.tsx',
+    'src/pages/QuizPage.tsx',
+    'src/lib/campaignResult.ts',
+    'src/lib/campaignPresets.ts',
+  ];
+  for (const relative of alvos) {
+    assert.ok(
+      files.some((file) => file.endsWith(relative)),
+      `${relative} ficou fora da varredura do persuasion:check`,
+    );
+  }
+});
+
+test('o estudio da marca entra na varredura (Z-261)', () => {
+  const files = new Set(listInterfaceFiles().map((file) => path.resolve(file)));
+  const raiz = fileURLToPath(new URL('..', import.meta.url));
+  const doDiretorio = (relative) => readdirSync(path.join(raiz, relative))
+    .filter((name) => /\.tsx?$/.test(name) && !/\.test\.tsx?$/.test(name))
+    .map((name) => `${relative}/${name}`);
+  const contas = doDiretorio('src/components/account');
+  const marca = doDiretorio('src/components/brand');
+  assert.ok(contas.length > 0 && marca.length > 0, 'diretorios do estudio vazios: o teste nao provaria nada');
+  for (const relative of [...contas, ...marca, 'src/components/product/SeeWithMyBrand.tsx']) {
+    assert.ok(files.has(path.join(raiz, relative)), `${relative} ficou fora da varredura do persuasion:check`);
   }
 });
 

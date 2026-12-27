@@ -298,7 +298,7 @@ Origem: `localStore` · Toca: `QuoteDrawer.tsx`, `KitBuilderPage.tsx`, `QuotePag
 ### Z-096 · Quiz respeita o verificador de persuasão
 Depende: Z-090 · Gate: T
 - [x] `persuasion:check` cobre `src/components/quiz/**` e `campaignResult.ts`; nenhuma pergunta capciosa (lista de padrões no verificador)
-- Evidência: `persuasion:check` varre `src/`, `api/` e `content/` — cobre `src/pages/QuizPage.tsx` e `src/lib/campaignResult.ts`; 323 arquivos aprovados.
+- Evidência: `persuasion:check` varre `src/`, `api/` e `content/` — cobre `src/pages/QuizPage.tsx` e `src/lib/campaignResult.ts`; 323 arquivos aprovados. A lista de perguntas capciosas é `LEADING_QUESTION_LIMIT` (`shared/persuasionLimits.ts`), aplicada aos textos do quiz.
 
 ### Z-097 · Eventos do quiz
 Toca: `analytics.ts` · Depende: Z-008, Z-089 · Gate: C
