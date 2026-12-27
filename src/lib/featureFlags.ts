@@ -5,6 +5,8 @@
 //
 // Q12: experiência ligada que não move briefing/visita nem tempo por visita em
 // 10% depois de 30 dias é desligada pela flag e volta para "adiada".
+import { flagValueOn, routePublished } from '../../shared/flagRoutes';
+
 export type FeatureFlag =
   | 'feedMobile'
   | 'quizV2'
@@ -27,18 +29,16 @@ export const FEATURE_FLAG_VALUES = {
   catalogoContinuo: 'VITE_CATALOGO_CONTINUO',
 } as const satisfies Record<FeatureFlag, string>;
 
-const TRUTHY = new Set(['on', 'true', '1', 'yes']);
-
-function readEnv(name: string): string | undefined {
-  const env = import.meta.env as unknown as Record<string, unknown>;
-  const value = env[name];
-  return typeof value === 'string' ? value.trim().toLowerCase() : undefined;
-}
+const buildEnv = () => import.meta.env as unknown as Record<string, unknown>;
 
 /** `on`, `true`, `1` e `yes` ligam; qualquer outro valor (inclusive vazio) desliga. */
 export function featureFlagEnabled(flag: FeatureFlag): boolean {
-  const value = readEnv(FEATURE_FLAG_VALUES[flag]);
-  return value !== undefined && TRUTHY.has(value);
+  return flagValueOn(buildEnv()[FEATURE_FLAG_VALUES[flag]]);
+}
+
+/** A rota existe neste build? Quem depende de flag está em `shared/flagRoutes.ts`. */
+export function isRoutePublished(to: string): boolean {
+  return routePublished(to, buildEnv());
 }
 
 /** Fotografia das oito flags para o painel interno e para os testes. */
