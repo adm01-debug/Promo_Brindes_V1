@@ -391,6 +391,9 @@ export default function SwipePage() {
     return () => query.removeEventListener('change', sync);
   }, []);
 
+  // Z-114: o item pode já estar na seleção com cor ou variante; o motivo vai na chave dele.
+  const reasonItem = reasonFor ? cartItems.find((item) => item.productId === reasonFor.id) : undefined;
+
   const savedCount = savedProducts.length;
   const reviewed = progress.decisions.length;
 
@@ -499,22 +502,24 @@ export default function SwipePage() {
                 <Undo2 size={16} aria-hidden="true" /> Desfazer a última carta
               </button>
             )}
-
-            {reasonFor && (
-              <div className="swipe-reason">
-                <QuoteReasonPicker
-                  itemName={reasonFor.name}
-                  value={cartItems.find((item) => item.productId === reasonFor.id)?.motivo}
-                  titleId="swipe-reason-title"
-                  onSave={(motivo) => {
-                    setItemReason(itemKeyFor(reasonFor.id), motivo);
-                    setReasonFor(null);
-                  }}
-                  onSkip={() => setReasonFor(null)}
-                />
-              </div>
-            )}
           </>
+        )}
+
+        {/* Z-114: fora do bloco da carta, para a última guardada também perguntar o motivo. */}
+        {reasonFor && reasonItem && (
+          <div className="swipe-reason">
+            <QuoteReasonPicker
+              key={reasonFor.id}
+              itemName={reasonFor.name}
+              value={reasonItem.motivo}
+              titleId="swipe-reason-title"
+              onSave={(motivo) => {
+                setItemReason(reasonItem.key, motivo);
+                setReasonFor(null);
+              }}
+              onSkip={() => setReasonFor(null)}
+            />
+          </div>
         )}
 
         {styleVisible && style && (
@@ -536,6 +541,8 @@ export default function SwipePage() {
           </aside>
         )}
 
+        {/* Z-116: seleção já na gaveta, "mandar para o time" e catálogo; o cartão do link sai de
+            `campaignCardImage` (api/site-page.ts), sem tipo `swipe` em api/og-card.ts. */}
         {done && (
           <section className="swipe-result" aria-labelledby="swipe-result-title">
             <h2 id="swipe-result-title">
@@ -619,6 +626,7 @@ rel="noreferrer">
               className="text-button swipe-undo"
               onClick={() => {
                 update({ ...EMPTY_PROGRESS, tutorialDone: true });
+                setReasonFor(null);
                 setShare({ status: 'idle' });
                 setLinkCopied(false);
                 setAnnouncement('Baralho reiniciado.');
