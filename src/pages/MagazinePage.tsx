@@ -134,7 +134,8 @@ export default function MagazinePage() {
     if (phase !== 'pronto' || !edition || !trackRef.current) return;
     // Navegador antigo sem IntersectionObserver: a revista continua navegável pelos botões.
     if (typeof IntersectionObserver === 'undefined') return;
-    const target = trackRef.current.querySelectorAll<HTMLElement>('.magazine-sheet');
+    // O `data-index` mora no invólucro de cada folha, não na folha.
+    const target = trackRef.current.querySelectorAll<HTMLElement>(':scope > [data-index]');
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -146,7 +147,9 @@ export default function MagazinePage() {
           }
         }
       },
-      { root: trackRef.current, threshold: 0.6 },
+      // A folha atual é a que cruza o meio da trilha: uma folha mais alta que a tela
+      // nunca atinge uma fração mínima visível.
+      { root: trackRef.current, rootMargin: '-50% 0px -50% 0px', threshold: 0 },
     );
     target.forEach((node) => observer.observe(node));
     return () => observer.disconnect();

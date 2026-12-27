@@ -34,4 +34,11 @@ describe('limite de comparacao acessivel (CA 048)', () => {
     expect(screen.getByRole('button', { name: /Comparar Mochila/ }).getAttribute('aria-describedby')).toBeNull();
     expect(screen.queryByText(/comporta at.? tr.s produtos/i)).toBeNull();
   });
+
+  it('apaga o botão quando o limite foi atingido, sem desabilitá-lo', () => {
+    renderCard({ selected: false, disabled: true, controlId: 'comparar-3', onToggle: vi.fn() });
+    const botao = screen.getByRole('button', { name: /Comparar Mochila/ });
+    expect(botao).toHaveClass('is-limit');
+    expect(botao).toBeEnabled();
+  });
 });
