@@ -476,6 +476,7 @@ export type Database = {
         Returns: Json
       }
       eventos_cron_valido: { Args: { p_token: string }; Returns: boolean }
+      eventos_cuidar: { Args: never; Returns: Json }
       eventos_destino_ativar: {
         Args: { p_ativo: boolean; p_nome: string }
         Returns: boolean
