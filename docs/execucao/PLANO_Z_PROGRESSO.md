@@ -15,13 +15,13 @@ Formato: `Z-NNN | estado | PR | SHA | evidência`. Estado inicial de todas as
 | Etapa | Título | Estado | PR | SHA | Evidência |
 | --- | --- | --- | --- | --- | --- |
 | Z-001 | Ler o contexto obrigatório antes de qualquer diff | parcial | #526 | 843510e5 | registro feito em 27/12, depois do fato: consulta ao grafo e PRs abertas na seção "Bloco A" no fim deste arquivo. Não se recupera o "antes do primeiro diff", e não há registro da leitura dos documentos listados no critério |
-| Z-002 | Registrar o SHA de partida e o lote em curso | parcial | #526 | 843510e5 | base `origin/main` b3110035 · branch `claude/chore-fundacao-plano-z-261209-2030`; regra no topo deste arquivo. Faltam o segundo e o terceiro critérios: o arquivo nem sempre foi atualizado a cada PR mergeada, e a marca `em execução` só aparece dentro dos próprios merges do lote L0 (843510e5) e da revista (ee15f447), sem registro de marca anterior à branch. Em 27/12 as linhas Z-153 e Z-156 (coladas na anterior) voltaram a ser linhas próprias; só tiveram estado ou evidência revistos Z-001, Z-003, Z-006, Z-025, Z-030, Z-134, Z-140, Z-143, Z-144, Z-148, Z-153, Z-158, Z-169, Z-180, Z-204, Z-206, Z-210, Z-212, Z-216..Z-218, Z-222, Z-235 e Z-296..Z-298. As demais linhas não foram relidas |
+| Z-002 | Registrar o SHA de partida e o lote em curso | parcial | #526 | 843510e5 | base `origin/main` b3110035 · branch `claude/chore-fundacao-plano-z-261209-2030`; regra no topo deste arquivo. Faltam o segundo e o terceiro critérios: o arquivo nem sempre foi atualizado a cada PR mergeada, e a marca `em execução` só aparece dentro dos próprios merges do lote L0 (843510e5) e da revista (ee15f447), sem registro de marca anterior à branch. Em 27/12 as linhas Z-153 e Z-156 (coladas na anterior) voltaram a ser linhas próprias; só tiveram estado ou evidência revistos Z-001, Z-003, Z-006, Z-025, Z-008, Z-029, Z-030, Z-105, Z-120, Z-134, Z-140, Z-143, Z-144, Z-148, Z-153, Z-158, Z-169, Z-180, Z-204, Z-206, Z-210, Z-212, Z-216..Z-218, Z-222, Z-235 e Z-296..Z-298. As demais linhas não foram relidas |
 | Z-003 | Branch e PR do próprio plano | entregue | #526 | 843510e5 | `docs/MATRIZ_INDEX.md`, seção "Plano Z" ("complementar; não altera o ledger", texto literal acrescentado em 27/12); `ledger:check` e `agents:instructions:check` verdes na `main` 6aa1f59 (Quality gate 52128049605); o CSV do ledger não mudou |
 | Z-004 | Pasta `content/` e esquema dos arquivos de conteúdo | entregue | #526 | 843510e5 | `content/schema/produto.schema.json`, `content/schema/tendencia.schema.json`, `scripts/content/import-sheet.mjs` |
 | Z-005 | `src/lib/pg4/README.md` e política de porte | entregue | #526 | 843510e5 | `src/lib/pg4/README.md` (política de porte, o que não se copia) |
 | Z-006 | Prefixo `Z` no índice de execução | entregue | #526 | 843510e5 | `scripts/gerar-indice-etapas.mjs` (`TOTAL.Z = 300`, pasta `docs/plano-z/`, `[ENZ]-\d{3}`, `content` e `src/vendor` em `DIRS`); `tests/planos-indice.node.mjs` verde em 27/12 |
 | Z-007 | Flags de experiência | entregue | #526 | 843510e5 | `src/lib/featureFlags.ts:18-22` (feedMobile, quizV2, swipe, ideasAi, magazine) |
-| Z-008 | Eventos de funil novos no mapa de analytics | entregue | #526 | 843510e5 | `src/lib/analytics.ts:186-187,303` (session_start) + `scripts/analytics-contract-baseline.json` (46 eventos do anexo C declarados) |
+| Z-008 | Eventos de funil novos no mapa de analytics | parcial | #526 | 843510e5 | `src/lib/analytics.ts:186-187,303` (session_start) + `scripts/analytics-contract-baseline.json` (46 eventos do anexo C declarados) · falta registrar a conferência do plano do Vercel Analytics no painel (2º critério) |
 | Z-009 | Dois limites novos no verificador de persuasão | entregue | #526 | 843510e5 | `shared/persuasionLimits.ts:17` + `scripts/validate-persuasion-limits.mjs` |
 | Z-010 | Guia de voz de uma página | entregue | #526 | 843510e5 | `docs/voz/exemplos-passa-falha.md` (20 passam / 20 falham) + `scripts/validate-voice.mjs` |
 | Z-011 | CSP: `media-src` e fontes próprias | entregue | #526 | 843510e5 | `vercel.json` (CSP com `media-src` próprio) + `scripts/smoke-deployment.mjs:27,108-111` |
@@ -42,7 +42,7 @@ Formato: `Z-NNN | estado | PR | SHA | evidência`. Estado inicial de todas as
 | Z-026 | Teste automático de leitura sem JavaScript | entregue | #530 | d0bfc21c | `e2e/geo-no-js.spec.ts` (`javaScriptEnabled: false`, `GEO_BASE_URL`) + `scripts/smoke-deployment.mjs` (`assertServerContent` em `/`, curadoria e ficha) |
 | Z-027 | Mandar o pack do produto (WhatsApp, Instagram) | entregue | #573 | ac3d790d | `src/components/product/ShareProductSheet.tsx` (folha + botao, link com a cor e copia, opcao de carrossel) + `src/lib/productShareCard.ts` (imagem 1080x1350, story 1080x1920 e carrossel de ate 10 slides com QR da pagina e sem preco) + `src/lib/productPackMedia.ts` (`loadPhoto`/`saveBlob` unicos, reusados pelo pack) + `src/pages/ProductPage.tsx:234` (`.product-share-actions` passa a selecao do orcamento) + `src/lib/analytics.ts` (`product_share`, `instagram_carrossel`) + `e2e/product-share.spec.ts` (9 casos nas 3 engines, QR conferido contra o link copiado e carrossel em 1080x1350) |
 | Z-028 | Orçamento de performance por rota nova | entregue | #575 | 5ea84109 | `scripts/check-performance-budget.mjs` (`ROUTE_BUDGETS`: teto por tela — home 30 KiB, feed 60, quiz 30, swipe 35, revista 120, estúdio 80 — medido no chunk dinâmico da rota mais os chunks exclusivos dela, ignorando rota que ainda não existe; home mediu 24,4 KiB Brotli) + `tests/check-performance-budget.node.mjs` (3 casos novos) |
-| Z-029 | Padrão de função Vercel com `zod` e limite de uso | entregue | #577 | 43509fe2 | `api/_lib/aiProvider.ts:25` (esquema `zod` da resposta) + `:49` (`readAiConfig`) + `:58` (`isAiConfigured`) + `:72` (`callAgent` com repeticao) + `:114` (`extractJsonObject`) + `:137` (`requestJson`) · `tests/api/aiProvider.test.ts` (8 casos) e `tests/api/fatorx-smoke.test.ts` |
+| Z-029 | Padrão de função Vercel com `zod` e limite de uso | parcial | #577 | 43509fe2 | `api/_lib/aiProvider.ts:25` (esquema `zod` da resposta) + `:49` (`readAiConfig`) + `:58` (`isAiConfigured`) + `:72` (`callAgent` com repeticao) + `:114` (`extractJsonObject`) + `:137` (`requestJson`) · `tests/api/aiProvider.test.ts` (8 casos) e `tests/api/fatorx-smoke.test.ts` · faltam os agentes, a chave e o orçamento no Fator X (4º critério, ver ZD-02) |
 | Z-030 | Relatório do bloco A | entregue | #578 | — | linhas Z-001..Z-029 acima; seção "Bloco A" no fim deste arquivo atualizada em 27/12 com o estado de `main` 0c8dd45 e as decisões ZD abertas |
 | Z-031 | Recrutar 5 analistas para testes de leitura | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |
 | Z-032 | Teste de voz com os 5 analistas | planejada | — | — | plano em `docs/plano-z/01-blocos-A-B.md` |
@@ -147,7 +147,7 @@ Formato: `Z-NNN | estado | PR | SHA | evidência`. Estado inicial de todas as
 | Z-131 | Verificador cobre swipe, índice e duelo | entregue | — | — | `CatalogComparisonTray.duel.test.tsx` e `analytics.test.ts` |
 | Z-132 | Teste com os 5 analistas: swipe e duelo | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
 | Z-133 | Ajustes do teste | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
-| Z-134 | Desempenho do swipe | entregue | #824 | 7923cbf | `e2e/swipe-performance.mobile.spec.ts` (CPU 4x, mediana do quadro ≤ 20 ms, margem do CI sobre os 16,7 ms) no Quality gate 52128049605, que passou; chunk do swipe 22,6 de 35 KiB (`check:performance-budget`) |
+| Z-134 | Desempenho do swipe | parcial | #824 | 7923cbf | `e2e/swipe-performance.mobile.spec.ts` (CPU 4x, mediana do quadro ≤ 20 ms, margem do CI sobre os 16,7 ms) no Quality gate 52128049605, que passou; chunk do swipe 22,6 de 35 KiB (`check:performance-budget`) · a mediana não garante os 60 fps do critério (metade dos quadros poderia cair) |
 | Z-135 | Ligar `VITE_SWIPE` e relatório do bloco E | planejada | — | — | plano em `docs/plano-z/03-blocos-E-F.md` |
 | Z-136 | Esquema final de `content/produtos/<SKU>.json` | entregue | #531 | eb6830f5 | `content/schema/produto.schema.json` com `fimDeVida`, `origem` obrigatória em imagens (G10), mídia restrita a `jpg/png/webp/mp4` (T13) |
 | Z-137 | Verificador de conteúdo de produto | entregue | #531 | eb6830f5 | `scripts/validate-product-content.mjs` + `content:check` no gate (`npm run check`); 14 testes em `tests/validate-product-content.node.mjs` |
@@ -319,9 +319,10 @@ Formato: `Z-NNN | estado | PR | SHA | evidência`. Estado inicial de todas as
 
 Estado em 27/12/2026, `main` em `0c8dd45`. Das 30 etapas do bloco A:
 
-- **entregues com PR mergeada:** Z-003..Z-014, Z-019..Z-024, Z-026..Z-030.
+- **entregues com PR mergeada:** Z-003..Z-007, Z-009..Z-014, Z-019..Z-024, Z-026..Z-028 e Z-030.
 - **parciais:** Z-001 (só há o registro posterior, abaixo), Z-002 (a marca `em execução` não foi usada em
-  todos os lotes) e Z-025 (10 das 40 fichas com `seo`).
+  todos os lotes), Z-008 (plano do Vercel Analytics sem conferência registrada), Z-025 (10 das 40 fichas
+  com `seo`) e Z-029 (agentes e chave do Fator X não criados).
 - **planejadas, à espera de tráfego real:** Z-015..Z-018 (14 e 21 dias de visitas de clientes).
 
 `content/curados.json` já tem 40 SKUs e o feed os usa, mas a lista é proposta de agente
