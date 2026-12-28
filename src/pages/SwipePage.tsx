@@ -19,6 +19,7 @@ import { campaignBriefLabels } from '../lib/campaignBrief';
 import { CAMPAIGN_NAME_LIMIT, cleanCampaignName } from '../lib/campaignResult';
 import { buildCampaignCard, campaignCardFileName } from '../lib/campaignShareCard';
 import { withShareOrigin } from '../lib/shareLanding';
+import { MAX_QUOTE_ITEMS } from '../lib/quoteItems';
 import { publicSiteOrigin } from '../lib/siteOrigin';
 import type { CatalogProduct } from '../types';
 import type { CatalogQuery } from '../lib/catalog';
@@ -303,6 +304,12 @@ export default function SwipePage() {
       return;
     }
     const wasInCart = cartItems.some((item) => item.productId === product.id);
+    if (direction === 'save' && !wasInCart && cartItems.length >= MAX_QUOTE_ITEMS) {
+      // `addProduct` não adiciona no limite, só abre a seleção com o aviso: a carta fica na pilha.
+      addProduct(product, undefined, undefined, { quiet: true });
+      setAnnouncement(`Sua seleção chegou ao limite de ${cartItems.length} produtos. Remova uma referência para incluir outra.`);
+      return;
+    }
     if (direction === 'save') {
       // Z-111: sem abrir a gaveta, salvar no baralho tem que dizer alguma coisa.
       if (!wasInCart) addProduct(product, undefined, undefined, { quiet: true });
@@ -390,6 +397,9 @@ export default function SwipePage() {
     query.addEventListener('change', sync);
     return () => query.removeEventListener('change', sync);
   }, []);
+
+  // Z-114: o item pode já estar na seleção com cor ou variante; o motivo vai na chave dele.
+  const reasonItem = reasonFor ? cartItems.find((item) => item.productId === reasonFor.id) : undefined;
 
   const savedCount = savedProducts.length;
   const reviewed = progress.decisions.length;
@@ -499,22 +509,27 @@ export default function SwipePage() {
                 <Undo2 size={16} aria-hidden="true" /> Desfazer a última carta
               </button>
             )}
-
-            {reasonFor && (
-              <div className="swipe-reason">
-                <QuoteReasonPicker
-                  itemName={reasonFor.name}
-                  value={cartItems.find((item) => item.productId === reasonFor.id)?.motivo}
-                  titleId="swipe-reason-title"
-                  onSave={(motivo) => {
-                    setItemReason(itemKeyFor(reasonFor.id), motivo);
-                    setReasonFor(null);
-                  }}
-                  onSkip={() => setReasonFor(null)}
-                />
-              </div>
-            )}
           </>
+        )}
+
+        {/* Z-114: fora do bloco da carta, para a última guardada também perguntar o motivo. */}
+        {reasonFor && reasonItem && (
+          <div className="swipe-reason">
+            <QuoteReasonPicker
+              key={reasonFor.id}
+              itemName={reasonFor.name}
+              value={reasonItem.motivo}
+              titleId="swipe-reason-title"
+              onSave={(motivo) => {
+                setItemReason(reasonItem.key, motivo);
+                setReasonFor(null);
+              }}
+              onSkip={() => {
+                setItemReason(reasonItem.key, undefined);
+                setReasonFor(null);
+              }}
+            />
+          </div>
         )}
 
         {styleVisible && style && (
@@ -536,6 +551,9 @@ export default function SwipePage() {
           </aside>
         )}
 
+        {/* Z-116: seleção já na gaveta, "mandar para o time" e catálogo. O cartão do link /campanha/<token>
+            é gerado por api/og-card.ts (`campaignCardImage`, Z-243); a capa estática só vale sem token.
+            Não existe tipo `swipe`. */}
         {done && (
           <section className="swipe-result" aria-labelledby="swipe-result-title">
             <h2 id="swipe-result-title">
@@ -619,6 +637,7 @@ rel="noreferrer">
               className="text-button swipe-undo"
               onClick={() => {
                 update({ ...EMPTY_PROGRESS, tutorialDone: true });
+                setReasonFor(null);
                 setShare({ status: 'idle' });
                 setLinkCopied(false);
                 setAnnouncement('Baralho reiniciado.');
