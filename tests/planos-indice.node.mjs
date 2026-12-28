@@ -17,8 +17,11 @@ test('o índice está regerado para o HEAD atual (nada de inventário apodrecido
     // A linha do cabeçalho carrega data e sha, e as linhas de placar carregam a
     // contagem do momento em que o arquivo foi gerado — ambos mudam a cada
     // execução, então ficam fora da comparação. O que se compara é a linha de
-    // etapa, que é a afirmação verificável: id, assunto e `arquivo:linha`.
-    const etapas = (texto) => texto.split('\n').filter((l) => /^\| `[ENZ]-\d{3}`/.test(l));
+    // etapa, que é a afirmação verificável: id, assunto e arquivo.
+    // O número da linha também fica fora: ele muda com qualquer edição acima do marcador, e exigir
+    // que batesse obrigava toda PR a regerar o índice e a conflitar com as outras.
+    const semLinha = (l) => l.replace(/(\.(?:tsx?|mjs|sql|md|yml)):\d+`/g, '$1`');
+    const etapas = (texto) => texto.split('\n').filter((l) => /^\| `[ENZ]-\d{3}`/.test(l)).map(semLinha);
     // O versionado pode ser um recorte do regenerado: a PR parte de uma `main`
     // anterior e não carrega etapas que outras PRs entregaram depois. Isso faz o
     // CI da PR (que roda no merge commit) ver etapas a mais — não é defeito.
