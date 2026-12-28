@@ -2291,6 +2291,41 @@ test('quarto produto na comparação explica o limite em vez de desabilitar o bo
   await quarto.click();
   await expect(page.getByText('A comparação comporta até três produtos. Remova um para incluir outro.')).toBeVisible();
 });
+test('a seta de voltar ao topo não cobre o link do duelo na bandeja', async ({ page }) => {
+  await page.unroute(/\/rest\/v1\/v_(?:site_)?products_public\?/);
+  await page.route(/\/rest\/v1\/v_(?:site_)?products_public\?/, (route) => route.fulfill({
+    contentType: 'application/json',
+    headers: { 'content-range': '0-1/2' },
+    body: JSON.stringify([product, { ...product, id: 'b74ae6e5-b462-4c9e-8108-663f7fd11e70', sku: 'CO-43', slug: 'copo-43', name: 'Copo térmico' }]),
+  }));
+  await page.setViewportSize({ width: 768, height: 1000 });
+  await page.goto('/catalogo');
+  for (const name of ['Mochila Executiva Sustentável', 'Copo térmico']) {
+    await page.getByRole('button', { name: `Comparar ${name}` }).click();
+  }
+  const duelo = page.getByRole('link', { name: /Abrir o duelo/ });
+  await duelo.scrollIntoViewIfNeeded();
+  const seta = page.getByRole('button', { name: /Voltar ao topo/ });
+  await expect(seta).toBeVisible();
+  const a = await duelo.boundingBox();
+  const b = await seta.boundingBox();
+  if (!a || !b) throw new Error('bandeja ou seta ausente');
+  expect(a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height).toBe(false);
+});
+
+test('a busca da estante de catálogos não põe o botão em cima do campo', async ({ page }) => {
+  for (const width of [360, 768, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/catalogos');
+    const campo = await page.locator('#catalog-library-search').boundingBox();
+    const botao = await page.locator('.catalog-toolbar').getByRole('button', { name: 'Buscar' }).boundingBox();
+    if (!campo || !botao) throw new Error('busca da estante ausente');
+    const sobrepostos = campo.x < botao.x + botao.width && botao.x < campo.x + campo.width
+      && campo.y < botao.y + botao.height && botao.y < campo.y + campo.height;
+    expect(sobrepostos, `largura ${width}`).toBe(false);
+    expect(campo.width, `largura ${width}`).toBeGreaterThan(150);
+  }
+});
 test('rótulos em inglês da home são declarados como inglês (E-104)', async ({ page }) => {
   await page.goto('/');
   const ingles = ['01 / PEOPLE', '01 / DISCOVERY', '05 / CALENDAR', '06 / COMBO'];
