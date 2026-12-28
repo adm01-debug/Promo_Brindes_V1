@@ -8,7 +8,7 @@
  */
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { createIdeasHandler, IDEA_CLOSED_MESSAGE, IDEA_DAILY_LIMIT, IDEA_GLOBAL_DAILY_LIMIT, ideaRequestSchema, type IdeaDeps } from '../../api/ideas.js';
+import { createIdeasHandler, IDEA_DAILY_LIMIT, IDEA_GLOBAL_DAILY_LIMIT, ideaRequestSchema, type IdeaDeps } from '../../api/ideas.js';
 import type { ApiRequest, ApiResponse } from '../../api/_lib/apiTypes.js';
 import { ApiError } from '../../api/_lib/apiError.js';
 import type { AiConfig } from '../../api/_lib/aiProvider.js';
@@ -177,11 +177,24 @@ describe('POST /api/ideas', () => {
     expect(askModel).not.toHaveBeenCalled();
   });
 
-  it('teto global fechado responde com o texto de hoje acabou, não com erro de provedor', async () => {
+  it.each([
+    ['on', 'o catálogo e o quiz de campanha continuam abertos.'],
+    ['', 'o catálogo continua aberto.'],
+  ])('teto global fechado responde que hoje acabou e só cita o quiz publicado (VITE_QUIZ_V2="%s")', async (flag, saidas) => {
+    vi.stubEnv('VITE_QUIZ_V2', flag);
     const { result, response } = responseDouble();
     await handlerWith({ globalLimit: { check: async () => ({ allowed: false, remaining: 0 }) } })(request(BODY), response);
     expect(result.statusCode).toBe(429);
-    expect(result.body).toMatchObject({ error: 'ideas_closed', message: IDEA_CLOSED_MESSAGE });
+    expect(result.body).toMatchObject({ error: 'ideas_closed', message: `Hoje o limite de ideias acabou; amanhã volta. Enquanto isso, ${saidas}` });
+  });
+
+  it.each([['on', true], ['', false]])('o pedido ao modelo só sugere o quiz publicado (VITE_QUIZ_V2="%s")', async (flag, sugere) => {
+    vi.stubEnv('VITE_QUIZ_V2', flag);
+    const askModel = vi.fn(async (_input: { message: string }) => modelOutput());
+    const { result, response } = responseDouble();
+    await handlerWith({ askModel: askModel as unknown as IdeaDeps['askModel'] })(request(BODY), response);
+    expect(result.statusCode).toBe(200);
+    expect(askModel.mock.calls[0]?.[0].message.includes('sugere o quiz de campanha')).toBe(sugere);
   });
 
   it('teto na faixa de 80% avisa o time e ainda responde', async () => {

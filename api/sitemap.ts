@@ -1,6 +1,7 @@
 import { ideaLandingIds, IDEA_INDEX_PATH } from '../shared/ideaLandingPages.js';
 import { SITE_MAP_PATH } from '../shared/siteMap.js';
 import { currentCampaignYear } from '../shared/campaignYears.js';
+import { routePublished } from '../shared/flagRoutes.js';
 import { catalogPreviews, occasionPreviews } from './_lib/curatedPagePreviews.js';
 import { configuredSiteOrigin } from './_lib/publicProductPage.js';
 import { LEGACY_PRODUCT_RESOURCE, resolveCatalogApiKey, resolveCatalogResource } from '../shared/catalogAccess.js';
@@ -150,7 +151,9 @@ export default async function handler(request: VercelRequest, response: VercelRe
   // E-063: mesma origem validada (https, sem caminho) usada no canonical das páginas.
   const siteUrl = configuredSiteOrigin();
   const currentCatalogPreviews = catalogPreviews();
-  const maxProductUrls = MAX_SITEMAP_URLS - STATIC_PAGES.length - Object.keys(currentCatalogPreviews).length - Object.keys(occasionPreviews).length;
+  // Página atrás de flag desligada não entra no sitemap (shared/flagRoutes.ts).
+  const publishedPages = STATIC_PAGES.filter((page) => routePublished(page.path, process.env));
+  const maxProductUrls = MAX_SITEMAP_URLS - publishedPages.length - Object.keys(currentCatalogPreviews).length - Object.keys(occasionPreviews).length;
   // E-169: ordem unica em shared/catalogAccess.ts.
   const apiKey = resolveCatalogApiKey(process.env as Record<string, string | undefined>);
   const preferredResource = resolveCatalogResource(process.env.VITE_PRODUCT_CATALOG_RESOURCE);
@@ -179,7 +182,7 @@ export default async function handler(request: VercelRequest, response: VercelRe
     return;
   }
 
-  const staticEntries = STATIC_PAGES.map((page) =>
+  const staticEntries = publishedPages.map((page) =>
     urlEntry(`${siteUrl}${page.path}`, page.changeFrequency, page.priority));
   const currentYear = currentCampaignYear();
   const curatedEntries = [

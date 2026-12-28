@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import handler from '../../api/sitemap.js';
 import { currentCampaignYear } from '../../shared/campaignYears.js';
+import { FLAG_ROUTES } from '../../shared/flagRoutes.js';
 
 function responseDouble() {
   const result = { headers: new Map<string, string>(), statusCode: 0, body: '' };
@@ -23,6 +24,8 @@ describe('sitemap público', () => {
 
   it('nunca ultrapassa 50 mil URLs incluindo páginas estáticas', async () => {
     vi.stubEnv('VITE_PUBLIC_URL', '');
+    // Todas as páginas com flag ligadas: é o conjunto estático máximo.
+    for (const nome of Object.values(FLAG_ROUTES)) vi.stubEnv(nome, 'on');
     const fetchMock = vi.fn(async (input: string | URL | Request) => {
       const url = new URL(String(input));
       const limit = Number(url.searchParams.get('limit'));
@@ -61,6 +64,26 @@ describe('sitemap público', () => {
     // /tendencias, a Z-089/Z-090 somou /quiz, a Z-111 somou /escolher e a Z-270 somou /ideia.
     expect(lastUrl.searchParams.get('limit')).toBe('939');
     expect(lastUrl.searchParams.get('order')).toBe('created_at.desc.nullslast,id.asc');
+  });
+
+  it.each([
+    ['', false],
+    ['on', true],
+  ])('página atrás de flag só entra com a flag ligada (%j)', async (valor, publicada) => {
+    vi.stubEnv('VITE_PUBLIC_URL', '');
+    for (const nome of Object.values(FLAG_ROUTES)) vi.stubEnv(nome, valor);
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('[]', { status: 200 })));
+    const { response, result } = responseDouble();
+
+    await handler({ method: 'GET' }, response);
+
+    expect(result.statusCode).toBe(200);
+    for (const rota of ['/quiz', '/escolher', '/ideia']) {
+      expect(result.body.includes(`<loc>https://promo-brindes-v1.vercel.app${rota}</loc>`), rota).toBe(publicada);
+    }
+    // /ideias não depende de flag, e /estudio nunca foi do sitemap.
+    expect(result.body).toContain('<loc>https://promo-brindes-v1.vercel.app/ideias</loc>');
+    expect(result.body).not.toContain('/estudio</loc>');
   });
 
   it('mantém o ano das datas no fuso editorial durante a virada UTC', async () => {
