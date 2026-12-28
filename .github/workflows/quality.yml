@@ -214,7 +214,20 @@ jobs:
       # A matriz so entra quando o escopo e completo: em `validacao-rapida` este
       # job termina aprovado, porque o comportamento essencial ja passou no
       # `validate`.
-      - run: npm run test:e2e:cross-browser
+      #
+      # 28/12/2026 (#849): o conjunto que reprovava mudava a cada execucao —
+      # 7 testes na primeira, 5 no re-run do mesmo commit, todos passando em
+      # suite limpa na `main` e na PR. Esse check era obrigatorio no merge, e um
+      # gate que falha sozinho trava todas as PRs. O Firefox ja carrega o peso
+      # de engine diferente e fica como check obrigatorio; o WebKit roda no
+      # mesmo job, mas so acusa problema (nao bloqueia) enquanto #849 nao
+      # estiver resolvido. Quando estiver, os dois voltam a rodar aqui e o
+      # `cross-firefox` sai.
+      - name: WebKit (informativo ate #849)
+        continue-on-error: true
+        run: npx playwright test --project=desktop-webkit --workers=1
+        if: needs.validate.outputs.completa == '1'
+      - run: npm run test:e2e:cross-firefox
         if: needs.validate.outputs.completa == '1'
       - name: Upload cross-browser evidence
         if: always()
