@@ -256,7 +256,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 29
+   "arquivos_puxados": 30
   },
   {
    "protegida": false,
@@ -296,7 +296,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 29
+   "arquivos_puxados": 30
   },
   {
    "protegida": false,
@@ -333,7 +333,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 28
+   "arquivos_puxados": 29
   },
   {
    "protegida": false,
@@ -370,7 +370,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 24
+   "arquivos_puxados": 25
   },
   {
    "protegida": false,
@@ -400,11 +400,14 @@
     "eventos_reservar_lote",
     "eventos_segredo_destino",
     "finalize_site_notification_delivery",
+    "mark_site_quotes_reminded",
     "preflight_site_lead_request",
     "record_cron_heartbeat",
     "record_site_notification_dispatch_started",
     "record_site_notification_provider_acceptance",
-    "site_notification_queue_health"
+    "site_notification_queue_health",
+    "site_quotes_awaiting_first_reply",
+    "site_quotes_without_progress"
    ],
    "edges": [],
    "canais_realtime": [],
@@ -412,7 +415,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 27
+   "arquivos_puxados": 31
   },
   {
    "protegida": false,
@@ -449,7 +452,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 25
+   "arquivos_puxados": 26
   },
   {
    "protegida": false,
@@ -486,7 +489,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 25
+   "arquivos_puxados": 26
   },
   {
    "protegida": false,
@@ -524,7 +527,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 26
+   "arquivos_puxados": 27
   },
   {
    "protegida": false,
@@ -561,7 +564,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 25
+   "arquivos_puxados": 26
   },
   {
    "protegida": false,
@@ -600,7 +603,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 36
+   "arquivos_puxados": 37
   },
   {
    "protegida": false,
@@ -639,7 +642,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 30
+   "arquivos_puxados": 31
   },
   {
    "protegida": false,
@@ -723,7 +726,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 29
+   "arquivos_puxados": 30
   },
   {
    "protegida": false,
@@ -761,7 +764,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 29
+   "arquivos_puxados": 30
   },
   {
    "protegida": false,
@@ -798,7 +801,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 24
+   "arquivos_puxados": 25
   },
   {
    "protegida": false,
@@ -865,7 +868,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 15
+   "arquivos_puxados": 16
   },
   {
    "protegida": false,
@@ -902,7 +905,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 25
+   "arquivos_puxados": 26
   },
   {
    "protegida": false,
@@ -948,7 +951,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 25
+   "arquivos_puxados": 26
   },
   {
    "protegida": false,
@@ -1010,7 +1013,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 30
+   "arquivos_puxados": 31
   },
   {
    "protegida": false,
@@ -1047,7 +1050,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 25
+   "arquivos_puxados": 26
   },
   {
    "protegida": false,
@@ -1091,7 +1094,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 29
+   "arquivos_puxados": 30
   },
   {
    "protegida": false,
@@ -2639,7 +2642,6 @@
    "arquivo": "api/approval-token.ts",
    "tabelas": [],
    "env": [
-    "COMMERCIAL_TEAM_ALERT_EMAIL",
     "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
     "COMMERCIAL_TEAM_WEBHOOK_URL",
     "CRON_SECRET",
@@ -2697,7 +2699,6 @@
    "arquivo": "api/briefing-assets.ts",
    "tabelas": [],
    "env": [
-    "COMMERCIAL_TEAM_ALERT_EMAIL",
     "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
     "COMMERCIAL_TEAM_WEBHOOK_URL",
     "CRON_SECRET",
@@ -2762,7 +2763,6 @@
    "arquivo": "api/campaign-token.ts",
    "tabelas": [],
    "env": [
-    "COMMERCIAL_TEAM_ALERT_EMAIL",
     "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
     "COMMERCIAL_TEAM_WEBHOOK_URL",
     "CRON_SECRET",
@@ -2822,7 +2822,6 @@
    "arquivo": "api/cnpj.ts",
    "tabelas": [],
    "env": [
-    "COMMERCIAL_TEAM_ALERT_EMAIL",
     "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
     "COMMERCIAL_TEAM_WEBHOOK_URL",
     "CRON_SECRET",
@@ -2882,7 +2881,6 @@
    "arquivo": "api/commercial-alerts.ts",
    "tabelas": [],
    "env": [
-    "COMMERCIAL_TEAM_ALERT_EMAIL",
     "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
     "COMMERCIAL_TEAM_WEBHOOK_URL",
     "CRON_SECRET",
@@ -2920,11 +2918,14 @@
     "eventos_reservar_lote",
     "eventos_segredo_destino",
     "finalize_site_notification_delivery",
+    "mark_site_quotes_reminded",
     "preflight_site_lead_request",
     "record_cron_heartbeat",
     "record_site_notification_dispatch_started",
     "record_site_notification_provider_acceptance",
-    "site_notification_queue_health"
+    "site_notification_queue_health",
+    "site_quotes_awaiting_first_reply",
+    "site_quotes_without_progress"
    ],
    "diretos": {
     "tabelas": [],
@@ -2948,7 +2949,6 @@
    "arquivo": "api/contact-requests.ts",
    "tabelas": [],
    "env": [
-    "COMMERCIAL_TEAM_ALERT_EMAIL",
     "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
     "COMMERCIAL_TEAM_WEBHOOK_URL",
     "CRON_SECRET",
@@ -3006,7 +3006,6 @@
    "arquivo": "api/cron-watchdog.ts",
    "tabelas": [],
    "env": [
-    "COMMERCIAL_TEAM_ALERT_EMAIL",
     "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
     "COMMERCIAL_TEAM_WEBHOOK_URL",
     "CRON_SECRET",
@@ -3065,7 +3064,6 @@
    "arquivo": "api/customer-proposals.ts",
    "tabelas": [],
    "env": [
-    "COMMERCIAL_TEAM_ALERT_EMAIL",
     "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
     "COMMERCIAL_TEAM_WEBHOOK_URL",
     "CRON_SECRET",
@@ -3126,7 +3124,6 @@
    "arquivo": "api/health.ts",
    "tabelas": [],
    "env": [
-    "COMMERCIAL_TEAM_ALERT_EMAIL",
     "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
     "COMMERCIAL_TEAM_WEBHOOK_URL",
     "CRON_SECRET",
@@ -3183,7 +3180,6 @@
    "tabelas": [],
    "env": [
     "CATALOG_BASE_URL",
-    "COMMERCIAL_TEAM_ALERT_EMAIL",
     "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
     "COMMERCIAL_TEAM_WEBHOOK_URL",
     "CRON_SECRET",
@@ -3243,7 +3239,6 @@
    "arquivo": "api/kit-ai.ts",
    "tabelas": [],
    "env": [
-    "COMMERCIAL_TEAM_ALERT_EMAIL",
     "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
     "COMMERCIAL_TEAM_WEBHOOK_URL",
     "CRON_SECRET",
@@ -3352,7 +3347,6 @@
    "arquivo": "api/notification-events-resend.ts",
    "tabelas": [],
    "env": [
-    "COMMERCIAL_TEAM_ALERT_EMAIL",
     "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
     "COMMERCIAL_TEAM_WEBHOOK_URL",
     "CRON_SECRET",
@@ -3414,7 +3408,6 @@
    "arquivo": "api/notification-events-whatsapp.ts",
    "tabelas": [],
    "env": [
-    "COMMERCIAL_TEAM_ALERT_EMAIL",
     "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
     "COMMERCIAL_TEAM_WEBHOOK_URL",
     "CRON_SECRET",
@@ -3478,7 +3471,6 @@
    "arquivo": "api/notifications.ts",
    "tabelas": [],
    "env": [
-    "COMMERCIAL_TEAM_ALERT_EMAIL",
     "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
     "COMMERCIAL_TEAM_WEBHOOK_URL",
     "CRON_SECRET",
@@ -3596,7 +3588,10 @@
     "NODE_ENV",
     "OPERATIONS_ALERT_WEBHOOK_TOKEN",
     "OPERATIONS_ALERT_WEBHOOK_URL",
+    "RESEND_API_KEY",
+    "SITE_EMAIL_FROM",
     "SITE_TEST_APP_SHELL",
+    "VERCEL_ENV",
     "VITE_PRODUCT_CATALOG_RESOURCE"
    ],
    "rpcs": [],
@@ -3621,7 +3616,6 @@
    "arquivo": "api/quote-requests.ts",
    "tabelas": [],
    "env": [
-    "COMMERCIAL_TEAM_ALERT_EMAIL",
     "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
     "COMMERCIAL_TEAM_WEBHOOK_URL",
     "CRON_SECRET",
@@ -3679,7 +3673,6 @@
    "arquivo": "api/retention.ts",
    "tabelas": [],
    "env": [
-    "COMMERCIAL_TEAM_ALERT_EMAIL",
     "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
     "COMMERCIAL_TEAM_WEBHOOK_URL",
     "CRON_SECRET",
@@ -3781,7 +3774,6 @@
    "arquivo": "api/search-intent.ts",
    "tabelas": [],
    "env": [
-    "COMMERCIAL_TEAM_ALERT_EMAIL",
     "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
     "COMMERCIAL_TEAM_WEBHOOK_URL",
     "CRON_SECRET",
@@ -3839,7 +3831,6 @@
    "arquivo": "api/sector-demand.ts",
    "tabelas": [],
    "env": [
-    "COMMERCIAL_TEAM_ALERT_EMAIL",
     "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
     "COMMERCIAL_TEAM_WEBHOOK_URL",
     "CRON_SECRET",
@@ -3897,7 +3888,6 @@
    "arquivo": "api/shared-selections.ts",
    "tabelas": [],
    "env": [
-    "COMMERCIAL_TEAM_ALERT_EMAIL",
     "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
     "COMMERCIAL_TEAM_WEBHOOK_URL",
     "CRON_SECRET",

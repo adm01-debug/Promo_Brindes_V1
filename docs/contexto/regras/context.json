@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "e5abb314f3de82b99181b933342db3de81172540",
+  "sha": "ccd3f5aec47253e15ab1da2be5ee1d083c381683",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-28 20:26 UTC",
-  "files_total": 1727,
-  "code_files": 1285,
-  "code_lines": 184454,
+  "generated_at": "2026-12-28 21:41 UTC",
+  "files_total": 1734,
+  "code_files": 1292,
+  "code_lines": 185368,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "bbf16b499825e310",
+ "facts_hash": "608bcdfa8d51ded6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -18,12 +18,12 @@
   ],
   "deps": {
    "@supabase/supabase-js": {
-    "version": "^2.120.0",
+    "version": "^2.120.1",
     "role": "Supabase (DB/Auth/Storage/Functions)",
     "in": "package.json"
    },
    "lucide-react": {
-    "version": "^1.91.0",
+    "version": "^1.94.0",
     "role": "Ícones Lucide",
     "in": "package.json"
    },
@@ -33,7 +33,7 @@
     "in": "package.json"
    },
    "react-router-dom": {
-    "version": "^7.18.7",
+    "version": "^7.18.8",
     "role": "Roteamento (React Router)",
     "in": "package.json"
    },
@@ -43,12 +43,12 @@
     "in": "package.json"
    },
    "@playwright/test": {
-    "version": "^1.66.0",
+    "version": "^1.66.1",
     "role": "E2E Playwright",
     "in": "package.json"
    },
    "vite": {
-    "version": "^8.4.2",
+    "version": "^8.4.4",
     "role": "Bundler Vite",
     "in": "package.json"
    },
@@ -372,9 +372,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 662,
+   ".ts": 665,
    ".tsx": 301,
-   ".sql": 195,
+   ".sql": 199,
    ".mjs": 118,
    ".py": 8,
    ".js": 1
@@ -1252,7 +1252,7 @@
     ],
     "constraints": [
      "constraint quote_request_events_sequence_key unique (sequence)",
-     "constraint quote_request_events_event_type_check check (event_type in ( 'received', 'status_changed', 'message', 'proposal_published', 'adjustment_requested', 'data_erased', 'titular_action' ))"
+     "constraint quote_request_events_event_type_check check (event_type in ('received', 'status_changed', 'message', 'proposal_published', 'adjustment_requested', 'data_erased', 'titular_action', 'followup_reminder'))"
     ],
     "src": "site-supabase/supabase/migrations/20260909180000_create_customer_quote_portal.sql",
     "comment": "Linha do tempo do pedido (recebido, mudança de status, mensagem, proposta publicada). Sem prazo próprio: a FK (on delete cascade) apaga os eventos junto com o pedido de orçamento.",
@@ -4599,10 +4599,10 @@
     "args": "p_delivery_id uuid",
     "returns": "jsonb",
     "lang": "sql",
-    "src": "site-supabase/supabase/migrations/20261226211000_add_kit_box_and_message_to_quote_items.sql",
+    "src": "site-supabase/supabase/migrations/20261227040000_briefing_no_aviso_e_lembrete.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "select jsonb_strip_nulls(jsonb_build_object( 'id', delivery.id, 'leaseToken', delivery.lease_token, 'existingProvider', delivery.provider, 'existingProviderMessageId', delivery.provider_message_id, 'requestId', request.id, 'attempt', delivery.attempts, 'protocol', request.protocol, 'recipientEmail', request.email, 'recipientPhone', request.phone, 'contactName', request.contact_name, 'company', request.company, 'submittedAt', request.client_submitted_at, 'desiredDeadline', request.desired_deadline, 'items', coalesce(( select jsonb_agg(jsonb_strip_nulls(jsonb_build_object( 'name', item.product_name_snapshot, 'sku', item.sku_snapshot, 'quantity', item.quantity, 'colorName', item.color_name_snap …",
+    "body": "select jsonb_strip_nulls(jsonb_build_object( 'id', delivery.id, 'leaseToken', delivery.lease_token, 'existingProvider', delivery.provider, 'existingProviderMessageId', delivery.provider_message_id, 'requestId', request.id, 'attempt', delivery.attempts, 'protocol', request.protocol, 'recipientEmail', request.email, 'recipientPhone', request.phone, 'contactName', request.contact_name, 'company', request.company, 'submittedAt', request.client_submitted_at, 'desiredDeadline', request.desired_deadline, 'city', request.city, 'campaign', case when jsonb_typeof(request.request_metadata -> 'campaign') = 'object' then jsonb_strip_nulls(jsonb_build_object( 'moment', request.request_metadata #> '{campai …",
     "raises": [],
     "tables": [
      "site_private"
@@ -6380,6 +6380,58 @@
      "outbox_entregas",
      "v_problemas"
     ]
+   },
+   "quote_idle_milestone": {
+    "args": "p_idle interval, p_status text",
+    "returns": "integer",
+    "lang": "sql",
+    "src": "site-supabase/supabase/migrations/20261227040000_briefing_no_aviso_e_lembrete.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "select case when p_idle >= interval '15 days' then 3 when p_idle >= interval '10 days' then 2 when p_idle >= interval '24 hours' and p_status = 'new' then 1 else 0 end;",
+    "raises": [],
+    "tables": []
+   },
+   "site_quotes_without_progress": {
+    "args": "p_limit integer default 50",
+    "returns": "jsonb",
+    "lang": "sql",
+    "src": "site-supabase/supabase/migrations/20261227040000_briefing_no_aviso_e_lembrete.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "select coalesce(jsonb_agg(jsonb_build_object( 'id', parado.id, 'protocol', parado.protocol, 'milestone', parado.marco, 'idleHours', floor(extract(epoch from now() - parado.desde) / 3600)::integer ) order by parado.desde), '[]'::jsonb) from ( select request.id, request.protocol, andamento.desde, site_private.quote_idle_milestone(now() - andamento.desde, request.status) as marco from site_private.quote_requests request cross join lateral ( select greatest(request.created_at, max(event.created_at)) as desde from site_private.quote_request_events event where event.quote_request_id = request.id and event.event_type in ('status_changed', 'message', 'proposal_published') ) andamento where request.s …",
+    "raises": [],
+    "tables": [
+     "lateral",
+     "now",
+     "site_private"
+    ]
+   },
+   "mark_site_quotes_reminded": {
+    "args": "p_ids uuid[]",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "site-supabase/supabase/migrations/20261227040000_briefing_no_aviso_e_lembrete.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_marked integer; begin insert into site_private.quote_request_events (quote_request_id, event_type, title, audience) select request.id, 'followup_reminder', 'Lembrete enviado ao comercial: pedido sem andamento', 'internal' from site_private.quote_requests request where request.id = any(coalesce(p_ids, '{}'::uuid[])) and request.status in ('new', 'triaged', 'in_progress'); get diagnostics v_marked = row_count; return v_marked; end;",
+    "raises": [],
+    "tables": [
+     "site_private"
+    ]
+   },
+   "site_quotes_awaiting_first_reply": {
+    "args": "p_limit integer default 50",
+    "returns": "jsonb",
+    "lang": "sql",
+    "src": "site-supabase/supabase/migrations/20261227070000_primeira_resposta_4h_uteis.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "select coalesce(jsonb_agg(jsonb_build_object( 'id', espera.id, 'protocol', espera.protocol, 'since', espera.created_at ) order by espera.created_at), '[]'::jsonb) from ( select request.id, request.protocol, request.created_at from site_private.quote_requests request where request.status in ('new', 'triaged') and request.contact_name <> '[apagado a pedido do titular]' and not exists ( select 1 from site_private.quote_request_events event where event.quote_request_id = request.id and event.event_type in ('message', 'proposal_published', 'followup_reminder') ) order by request.created_at limit least(greatest(coalesce(p_limit, 50), 1), 100) ) espera;",
+    "raises": [],
+    "tables": [
+     "site_private"
+    ]
    }
   },
   "enums": {},
@@ -7039,7 +7091,9 @@
    "site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql",
    "site-supabase/supabase/migrations/20261227013000_lead_captado_respeita_retirada.sql",
    "site-supabase/supabase/migrations/20261227030000_fila_de_avisos_cuidada.sql",
-   "site-supabase/supabase/migrations/20261227050000_bump_privacy_notice_guarda_dos_dados.sql"
+   "site-supabase/supabase/migrations/20261227040000_briefing_no_aviso_e_lembrete.sql",
+   "site-supabase/supabase/migrations/20261227050000_bump_privacy_notice_guarda_dos_dados.sql",
+   "site-supabase/supabase/migrations/20261227070000_primeira_resposta_4h_uteis.sql"
   ],
   "rls": {
    "site_private.quote_requests": "forced",
@@ -11668,6 +11722,62 @@
     "objkind": "function",
     "roles": "service_role, site_api",
     "src": "site-supabase/supabase/migrations/20261227030000_fila_de_avisos_cuidada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "site_private.quote_idle_milestone",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261227040000_briefing_no_aviso_e_lembrete.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "site_quotes_without_progress",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261227040000_briefing_no_aviso_e_lembrete.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "site_quotes_without_progress",
+    "objkind": "function",
+    "roles": "service_role, site_api",
+    "src": "site-supabase/supabase/migrations/20261227040000_briefing_no_aviso_e_lembrete.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "mark_site_quotes_reminded",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261227040000_briefing_no_aviso_e_lembrete.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "mark_site_quotes_reminded",
+    "objkind": "function",
+    "roles": "service_role, site_api",
+    "src": "site-supabase/supabase/migrations/20261227040000_briefing_no_aviso_e_lembrete.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "site_quotes_awaiting_first_reply",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261227070000_primeira_resposta_4h_uteis.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "site_quotes_awaiting_first_reply",
+    "objkind": "function",
+    "roles": "service_role, site_api",
+    "src": "site-supabase/supabase/migrations/20261227070000_primeira_resposta_4h_uteis.sql"
    }
   ],
   "raises": [
@@ -14957,8 +15067,8 @@
   },
   {
    "module": "api",
-   "files": 80,
-   "lines": 10250,
+   "files": 82,
+   "lines": 10476,
    "tables": [],
    "exports": [
     "approval-token.ts: handler, async",
@@ -14967,7 +15077,7 @@
     "cnpj.ts: CNPJ_DAILY_LIMIT, CNPJ_TIMEOUT_MS, cnpjRequestSchema, CnpjCompany, isValidCnpj, formatCnpj",
     "commercial-alerts.ts: COMMERCIAL_ALERTS_TIMEOUT_MS, handler, async",
     "contact-requests.ts: handler, async",
-    "cron-watchdog.ts: CRON_WATCHDOG_TIMEOUT_MS, isUnhealthy, handler, async",
+    "cron-watchdog.ts: CRON_WATCHDOG_TIMEOUT_MS, isUnhealthy, ATRASO_QUE_AVISA_SEGUNDOS, mereceAviso, handler, async",
     "customer-proposals.ts: REQUEST_TIMEOUT_MS, handler, async",
     "health.ts: handler, async",
     "ideas.ts: IDEA_DAILY_LIMIT, IDEA_GLOBAL_DAILY_LIMIT, IDEA_GLOBAL_ALERT_PERCENT, ideaRequestSchema, IdeaRequest, IdeaDeps",
@@ -14993,7 +15103,7 @@
     "apiTypes.ts: ApiRequest, ApiResponse",
     "campaignShareSecret.ts: campaignShareSecret",
     "catalogValidation.ts: REQUEST_TIMEOUT_MS, reconcileQuoteItems",
-    "commercialTeamAlerts.ts: COMMERCIAL_ALERT_TIMEOUT_MS, DEFAULT_COMMERCIAL_ALERT_EMAIL, CommercialAlertChannel, commercialAlertChannel, commercialAlertEmailDestination, resetCommercialAlertWarnings",
+    "commercialTeamAlerts.ts: COMMERCIAL_ALERT_TIMEOUT_MS, CommercialAlertChannel, commercialAlertChannel, resetCommercialAlertWarnings, commercialAlertsEnabled, CommercialAlertJob",
     "contractVersion.ts: ContractVersion, CONTRACT_VERSION_HEADER, contractVersionHeaders, resolveContractVersion",
     "contracts.ts: LeadKind, NormalizedQuoteItem, NormalizedCampaignBrief, NormalizedQuoteBriefing, NormalizedQuotePayload, NormalizedLeadPayload",
     "cronHeartbeats.ts: CronName, CRON_HEARTBEAT_TIMEOUT_MS, recordCronHeartbeat, CronHeartbeatStatus, readCronHeartbeats",
@@ -15069,6 +15179,7 @@
     "api/_lib/ideasPrompt.ts",
     "api/_lib/identifiers.ts",
     "api/_lib/imageMetadata.ts",
+    "api/_lib/internalEmail.ts",
     "api/_lib/kitCatalog.ts",
     "api/_lib/kitPrompt.ts",
     "api/_lib/knowledgeIndex.ts",
@@ -15078,6 +15189,7 @@
     "api/_lib/observability.ts",
     "api/_lib/operationalAlerts.ts",
     "api/_lib/pageShell.ts",
+    "api/_lib/pedidosParados.ts",
     "api/_lib/persuasionGuard.ts",
     "api/_lib/presentTokenSecret.ts",
     "api/_lib/productContent.ts",
@@ -15098,9 +15210,7 @@
     "api/_lib/schemas/pages.ts",
     "api/_lib/schemas/resendEvent.ts",
     "api/_lib/schemas/searchIntentRequest.ts",
-    "api/_lib/schemas/sharedSelection.ts",
-    "api/_lib/schemas/whatsappEvent.ts",
-    "api/_lib/schemas/zodFields.ts"
+    "api/_lib/schemas/sharedSelection.ts"
    ]
   },
   {
@@ -15249,7 +15359,7 @@
   {
    "module": "scripts",
    "files": 70,
-   "lines": 28198,
+   "lines": 28202,
    "tables": [
     "a",
     "contacts",
@@ -15435,11 +15545,11 @@
   {
    "module": "shared",
    "files": 44,
-   "lines": 5750,
+   "lines": 5772,
    "tables": [],
    "exports": [
     "approvalToken.ts: APPROVAL_TOKEN_NAME_LIMIT, APPROVAL_TOKEN_IDEA_LIMIT, APPROVAL_TOKEN_AUTHOR_LIMIT, APPROVAL_TOKEN_TTL_SECONDS, ApprovalTokenPayload, approvalAuthorName",
-    "businessHours.ts: BUSINESS_OPEN_HOUR, BUSINESS_CLOSE_HOUR, BUSINESS_TIME_ZONE, isBusinessDay, businessMinutesElapsed, businessHoursElapsed",
+    "businessHours.ts: BUSINESS_OPEN_HOUR, BUSINESS_CLOSE_HOUR, BUSINESS_TIME_ZONE, FIRST_REPLY_SLA_BUSINESS_HOURS, isBusinessDay, isBusinessTime",
     "campaignCard.ts: CAMPAIGN_CARD_WIDTH, CAMPAIGN_CARD_HEIGHT, campaignCardColor, CampaignCardInput, campaignCardSvg",
     "campaignToken.ts: CampaignTokenPayload, CAMPAIGN_TOKEN_MAX_BRAND, CAMPAIGN_TOKEN_MAX_SKUS, CAMPAIGN_TOKEN_MAX_LABELS, CAMPAIGN_TOKEN_MAX_TEXT, CAMPAIGN_TOKEN_MAX_IDEA",
     "campaignYears.ts: currentCampaignYear, supportedCampaignYears, normalizeCampaignYear",
@@ -15535,8 +15645,8 @@
   },
   {
    "module": "site-supabase",
-   "files": 187,
-   "lines": 33669,
+   "files": 191,
+   "lines": 34028,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -15906,7 +16016,7 @@
     "commemorativeDates.ts: OccasionAudience, OccasionKind, OccasionRule, OccasionIdea, CommemorativeOccasion, DatedOccasion",
     "commercialBackoffice.ts: SiteQuoteListQuery, listSiteQuoteRequests, fetchSiteQuoteDetail, updateSiteQuoteStatus, SiteContactListQuery, listContactRequests",
     "commercialBackofficeContract.ts: SITE_QUOTE_STATUSES, SiteQuoteStatus, SITE_QUOTE_STATUS_LABELS, SiteQuoteListItem, SiteQuoteListPage, SiteQuoteItem",
-    "commercialSla.ts: FIRST_REPLY_SLA_BUSINESS_HOURS, FIRST_REPLY_WARNING_BUSINESS_HOURS, QueueWaitTone, QueueWaitState, queueWaitState",
+    "commercialSla.ts: FIRST_REPLY_WARNING_BUSINESS_HOURS, QueueWaitTone, QueueWaitState, queueWaitState",
     "contactBackofficeContract.ts: SITE_CONTACT_STATUSES, SiteContactStatus, SITE_CONTACT_STATUS_LABELS, SITE_CONTACT_CHANNELS, SiteContactChannel, SiteContactListItem",
     "contactChannels.ts: COMMERCIAL_PHONE_E164, COMMERCIAL_PHONE_DISPLAY, COMMERCIAL_HOURS, commercialPhoneHref, URGENT_BRIEFING_LABEL, COMMERCIAL_OPENING_HOURS",
     "contactDraft.ts: CONTACT_DRAFT_RETENTION_LABEL, EMPTY_CONTACT_LEAD, loadContactDraft, saveContactDraft, clearContactDraft"
@@ -16205,8 +16315,8 @@
   },
   {
    "module": "tests",
-   "files": 187,
-   "lines": 26641,
+   "files": 188,
+   "lines": 26944,
    "tables": [
     "constructor",
     "quote_requests",
@@ -16526,9 +16636,6 @@
    "CODE_SCAN_DIRS": [
     "scripts/supabase_snapshot/snapshot.py"
    ],
-   "COMMERCIAL_TEAM_ALERT_EMAIL": [
-    "api/_lib/commercialTeamAlerts.ts"
-   ],
    "COMMERCIAL_TEAM_WEBHOOK_TOKEN": [
     "api/_lib/commercialTeamAlerts.ts"
    ],
@@ -16657,7 +16764,8 @@
     "api/cron-watchdog.ts",
     "api/notifications.ts",
     "api/product-page.ts",
-    "api/retention.ts"
+    "api/retention.ts",
+    "tests/scripts/operational-docs.test.ts"
    ],
    "OUTRA_COISA": [
     "tests/validate-env-example.node.mjs"
@@ -16710,6 +16818,8 @@
    "RESEND_API_KEY": [
     "api/_lib/commercialTeamAlerts.ts",
     "api/_lib/notificationProviders.ts",
+    "api/_lib/operationalAlerts.ts",
+    "api/_lib/pedidosParados.ts",
     "scripts/ai-context/gerar.unit.mjs",
     "tests/api/notifications.test.ts",
     "tests/validate-env-example.node.mjs"
@@ -16736,6 +16846,8 @@
    "SITE_EMAIL_FROM": [
     "api/_lib/commercialTeamAlerts.ts",
     "api/_lib/notificationProviders.ts",
+    "api/_lib/operationalAlerts.ts",
+    "api/_lib/pedidosParados.ts",
     "tests/api/notifications.test.ts"
    ],
    "SITE_PREVIEW_SUPABASE_PROJECT_REF": [
@@ -16745,6 +16857,7 @@
    "SITE_PUBLIC_ORIGIN": [
     "api/_lib/commercialTeamAlerts.ts",
     "api/_lib/notificationProviders.ts",
+    "api/_lib/pedidosParados.ts",
     "api/_lib/siteOrigin.ts",
     "tests/api/searchIntent.test.ts",
     "tests/api/sectorDemand.test.ts",
@@ -16862,6 +16975,8 @@
     "api/_lib/eventosDespachante.ts",
     "api/_lib/eventosVigia.ts",
     "api/_lib/notificationProviders.ts",
+    "api/_lib/operationalAlerts.ts",
+    "api/_lib/pedidosParados.ts",
     "api/_lib/siteDatabase.ts",
     "api/_lib/siteOrigin.ts",
     "scripts/ai-context/cenarios.mjs",
@@ -17278,6 +17393,8 @@
    "https://api.resend.com": [
     "api/_lib/commercialTeamAlerts.ts",
     "api/_lib/notificationProviders.ts",
+    "api/_lib/operationalAlerts.ts",
+    "api/_lib/pedidosParados.ts",
     "scripts/ai-context/gerar.unit.mjs"
    ],
    "https://api.x.com": [
@@ -17763,11 +17880,6 @@
     "file": "api/_lib/cronHeartbeats.ts",
     "name": "CronName",
     "values": "retention | notifications | commercial-alerts"
-   },
-   {
-    "file": "api/_lib/operationalAlerts.ts",
-    "name": "OperationalAlertEvent",
-    "values": "notification_queue_alert | notification_cron_failed | retention_cron_failed | commercial_alerts_cron_failed | public_catalog_unavailable | retention_backlog_saturated | cron_watchdog_unhealthy | cron_watchdog_failed | ideas_global_budget_near_limit | site_events_need_attention"
    },
    {
     "file": "api/_lib/siteDatabase.ts",
@@ -18573,6 +18685,10 @@
    {
     "file": "api/_lib/notificationProviders.ts",
     "msg": "whatsapp_provider_not_configured"
+   },
+   {
+    "file": "api/_lib/pedidosParados.ts",
+    "msg": "reminder_email_${resposta.status}"
    },
    {
     "file": "api/_lib/publicProductPage.ts",
@@ -20313,6 +20429,10 @@
    {
     "file": "api/_lib/notificationProviders.ts",
     "text": "linha não foi atualizada (lease expirado ou status já mudou) e nunca deve"
+   },
+   {
+    "file": "api/_lib/pedidosParados.ts",
+    "text": "* Nunca lança: roda junto do aviso de pedido novo e não pode derrubá-lo. */"
    },
    {
     "file": "api/_lib/persuasionGuard.ts",
@@ -22218,7 +22338,7 @@
    {
     "table": "site_private.quote_request_events",
     "column": "(tabela)",
-    "rule": "constraint quote_request_events_event_type_check check (event_type in ( 'received', 'status_changed', 'message', 'proposal_published', 'adjustment_requested', 'data_erased', 'titular_action' ))"
+    "rule": "constraint quote_request_events_event_type_check check (event_type in ('received', 'status_changed', 'message', 'proposal_published', 'adjustment_requested', 'data_erased', 'titular_action', 'followup_reminder'))"
    },
    {
     "table": "site_private.proposal_documents",
@@ -23353,6 +23473,11 @@
     "value": "8_000"
    },
    {
+    "file": "api/cron-watchdog.ts",
+    "name": "ATRASO_QUE_AVISA_SEGUNDOS",
+    "value": "90 * 60"
+   },
+   {
     "file": "api/customer-proposals.ts",
     "name": "PROPOSAL_BUCKET",
     "value": "'customer-proposals'"
@@ -23475,7 +23600,7 @@
    {
     "file": "api/retention.ts",
     "name": "TOTAL_TIME_BUDGET_MS",
-    "value": "11_000"
+    "value": "10_500"
    },
    {
     "file": "api/retention.ts",
@@ -23573,11 +23698,6 @@
     "value": "7_000"
    },
    {
-    "file": "api/_lib/commercialTeamAlerts.ts",
-    "name": "DEFAULT_COMMERCIAL_ALERT_EMAIL",
-    "value": "'adm01@promobrindes.com.br'"
-   },
-   {
     "file": "api/_lib/contractVersion.ts",
     "name": "CONTRACT_VERSION_HEADER",
     "value": "'x-contract-version'"
@@ -23653,6 +23773,11 @@
     "value": "3"
    },
    {
+    "file": "api/_lib/internalEmail.ts",
+    "name": "RESERVE_ADDRESS",
+    "value": "'adm01@promobrindes.com.br'"
+   },
+   {
     "file": "api/_lib/kitCatalog.ts",
     "name": "CATEGORY_RESOURCE",
     "value": "'categories'"
@@ -23680,12 +23805,27 @@
    {
     "file": "api/_lib/operationalAlerts.ts",
     "name": "OPERATIONAL_ALERT_TIMEOUT_MS",
-    "value": "1_000"
+    "value": "1_800"
    },
    {
     "file": "api/_lib/pageShell.ts",
     "name": "DEFAULT_TITLE",
     "value": "'Promo Brindes | Brindes corporativos personalizados'"
+   },
+   {
+    "file": "api/_lib/pedidosParados.ts",
+    "name": "LISTAR_TIMEOUT_MS",
+    "value": "2_000"
+   },
+   {
+    "file": "api/_lib/pedidosParados.ts",
+    "name": "ENVIAR_TIMEOUT_MS",
+    "value": "4_000"
+   },
+   {
+    "file": "api/_lib/pedidosParados.ts",
+    "name": "MARCAR_TIMEOUT_MS",
+    "value": "2_000"
    },
    {
     "file": "api/_lib/publicProductPage.ts",
@@ -23775,7 +23915,7 @@
    {
     "file": "shared/businessHours.ts",
     "name": "BUSINESS_OPEN_HOUR",
-    "value": "9"
+    "value": "8"
    },
    {
     "file": "shared/businessHours.ts",
@@ -23786,6 +23926,11 @@
     "file": "shared/businessHours.ts",
     "name": "BUSINESS_TIME_ZONE",
     "value": "'America/Sao_Paulo'"
+   },
+   {
+    "file": "shared/businessHours.ts",
+    "name": "FIRST_REPLY_SLA_BUSINESS_HOURS",
+    "value": "4"
    },
    {
     "file": "shared/businessHours.ts",
@@ -24234,11 +24379,6 @@
    },
    {
     "file": "src/lib/commercialSla.ts",
-    "name": "FIRST_REPLY_SLA_BUSINESS_HOURS",
-    "value": "4"
-   },
-   {
-    "file": "src/lib/commercialSla.ts",
     "name": "FIRST_REPLY_WARNING_BUSINESS_HOURS",
     "value": "3"
    },
@@ -24255,7 +24395,7 @@
    {
     "file": "src/lib/contactChannels.ts",
     "name": "COMMERCIAL_OPENING_HOURS",
-    "value": "'Mo-Fr 09:00-18:00'"
+    "value": "'Mo-Fr 08:00-18:00'"
    },
    {
     "file": "src/lib/contactDraft.ts",
@@ -25028,6 +25168,12 @@
     "file": "api/cron-watchdog.ts",
     "field": "status",
     "value": "late",
+    "kind": "compara"
+   },
+   {
+    "file": "api/cron-watchdog.ts",
+    "field": "status",
+    "value": "failing",
     "kind": "compara"
    },
    {
@@ -27313,6 +27459,18 @@
    {
     "file": "site-supabase/supabase/migrations/20261227030000_fila_de_avisos_cuidada.sql",
     "line": "where (e.status = 'morto' or (e.status in ('pendente', 'erro', 'enviando') and o.ocorrido_em < now() - interval '1 hour' and e.tentativas > 0))"
+   },
+   {
+    "file": "site-supabase/supabase/migrations/20261227040000_briefing_no_aviso_e_lembrete.sql",
+    "line": "when p_idle >= interval '10 days' then 2"
+   },
+   {
+    "file": "site-supabase/supabase/migrations/20261227040000_briefing_no_aviso_e_lembrete.sql",
+    "line": "when p_idle >= interval '15 days' then 3"
+   },
+   {
+    "file": "site-supabase/supabase/migrations/20261227040000_briefing_no_aviso_e_lembrete.sql",
+    "line": "when p_idle >= interval '24 hours' and p_status = 'new' then 1"
    },
    {
     "file": "src/components/ApprovalPresentation.tsx",
@@ -30445,6 +30603,126 @@
    {
     "file": "site-supabase/supabase/tests/database/briefing_assets_sanitized.test.sql",
     "name": "segunda confirmação devolve o mesmo recibo, sem reabrir o anexo"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/briefing_no_aviso_e_lembrete.test.sql",
+    "name": "verba"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/briefing_no_aviso_e_lembrete.test.sql",
+    "name": "canal de resposta"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/briefing_no_aviso_e_lembrete.test.sql",
+    "name": "publico"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/briefing_no_aviso_e_lembrete.test.sql",
+    "name": "ocasiao pelo codigo, nao pelo texto do navegador"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/briefing_no_aviso_e_lembrete.test.sql",
+    "name": "cidade"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/briefing_no_aviso_e_lembrete.test.sql",
+    "name": "diz que ha observacoes"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/briefing_no_aviso_e_lembrete.test.sql",
+    "name": "mas nao leva o texto livre"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/briefing_no_aviso_e_lembrete.test.sql",
+    "name": "pedido sem briefing continua como era"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/briefing_no_aviso_e_lembrete.test.sql",
+    "name": "briefing malformado nao derruba o aviso"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/briefing_no_aviso_e_lembrete.test.sql",
+    "name": "antes de 24 horas ninguem e lembrado"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/briefing_no_aviso_e_lembrete.test.sql",
+    "name": "24 horas sem ninguem assumir"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/briefing_no_aviso_e_lembrete.test.sql",
+    "name": "assumido ha 3 dias nao e lembrado"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/briefing_no_aviso_e_lembrete.test.sql",
+    "name": "10 dias parado"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/briefing_no_aviso_e_lembrete.test.sql",
+    "name": "mais de 15 dias parado, um lembrete so"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/briefing_no_aviso_e_lembrete.test.sql",
+    "name": "com proposta, encerrado e spam ficam de fora"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/briefing_no_aviso_e_lembrete.test.sql",
+    "name": "a lista nao leva dado de pessoa"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/briefing_no_aviso_e_lembrete.test.sql",
+    "name": "respeita o limite"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/briefing_no_aviso_e_lembrete.test.sql",
+    "name": "marca so os que seguem abertos"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/briefing_no_aviso_e_lembrete.test.sql",
+    "name": "lembrado uma vez, nao repete"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/briefing_no_aviso_e_lembrete.test.sql",
+    "name": "chegou ao marco seguinte: lembra de novo"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/briefing_no_aviso_e_lembrete.test.sql",
+    "name": "andamento novo zera a contagem"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/briefing_no_aviso_e_lembrete.test.sql",
+    "name": "telefone corrigido pelo cliente nao zera a contagem"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/briefing_no_aviso_e_lembrete.test.sql",
+    "name": "ajuste pedido pelo cliente tambem nao"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/briefing_no_aviso_e_lembrete.test.sql",
+    "name": "o comercial assumir, sim"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/briefing_no_aviso_e_lembrete.test.sql",
+    "name": "o cliente nao ve o lembrete"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/briefing_no_aviso_e_lembrete.test.sql",
+    "name": "a API pode"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/briefing_no_aviso_e_lembrete.test.sql",
+    "name": "o navegador nao"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/briefing_no_aviso_e_lembrete.test.sql",
+    "name": "lista vazia nao marca nada"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/briefing_no_aviso_e_lembrete.test.sql",
+    "name": "pedido apagado pelo titular nao e lembrado"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/briefing_no_aviso_e_lembrete.test.sql",
+    "name": "tipo de evento desconhecido continua recusado"
    },
    {
     "file": "site-supabase/supabase/tests/database/commercial_backoffice.test.sql",
@@ -34449,6 +34727,54 @@
    {
     "file": "site-supabase/supabase/tests/database/pii_read_audit.test.sql",
     "name": "trilha fica vazia depois da purga"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/primeira_resposta_4h_uteis.test.sql",
+    "name": "pedido novo espera a primeira resposta"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/primeira_resposta_4h_uteis.test.sql",
+    "name": "triado tambem: ninguem respondeu ao cliente ainda"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/primeira_resposta_4h_uteis.test.sql",
+    "name": "assumido, com proposta e spam ficam de fora"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/primeira_resposta_4h_uteis.test.sql",
+    "name": "a hora de chegada vai junto, para o site contar as horas uteis"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/primeira_resposta_4h_uteis.test.sql",
+    "name": "sem dado de pessoa"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/primeira_resposta_4h_uteis.test.sql",
+    "name": "respeita o limite"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/primeira_resposta_4h_uteis.test.sql",
+    "name": "o cliente mexer no pedido nao conta como resposta"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/primeira_resposta_4h_uteis.test.sql",
+    "name": "respondido sai da espera"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/primeira_resposta_4h_uteis.test.sql",
+    "name": "lembrado uma vez, nao repete neste marco"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/primeira_resposta_4h_uteis.test.sql",
+    "name": "com o lembrete de agora, o marco de 24 horas ja conta como lembrado"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/primeira_resposta_4h_uteis.test.sql",
+    "name": "lembrado nas 4 horas uteis e ainda parado: o marco de 24 horas lembra de novo"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/primeira_resposta_4h_uteis.test.sql",
+    "name": "so a API consulta"
    },
    {
     "file": "site-supabase/supabase/tests/database/privacy_notice_versions.test.sql",
@@ -47872,6 +48198,14 @@
    },
    {
     "file": "tests/api/commercial-team-alerts.test.ts",
+    "name": "E262: o briefing vai no próprio e-mail, sem o texto livre"
+   },
+   {
+    "file": "tests/api/commercial-team-alerts.test.ts",
+    "name": "E262: pedido sem briefing não ganha a seção"
+   },
+   {
+    "file": "tests/api/commercial-team-alerts.test.ts",
     "name": "entrega na caixa do time comercial quando o webhook não existe"
    },
    {
@@ -47993,6 +48327,14 @@
    {
     "file": "tests/api/cron-watchdog.test.ts",
     "name": "responde 503 e alerta quando algum cron está atrasado"
+   },
+   {
+    "file": "tests/api/cron-watchdog.test.ts",
+    "name": "atraso curto do agendador fica no registro, sem e-mail; a partir de 90 minutos avisa"
+   },
+   {
+    "file": "tests/api/cron-watchdog.test.ts",
+    "name": "atraso curto responde 503 sem chamar o canal de alerta"
    },
    {
     "file": "tests/api/cron-watchdog.test.ts",
@@ -48120,7 +48462,19 @@
    },
    {
     "file": "tests/api/eventos-vigia.test.ts",
-    "name": "problema que dura avisa uma vez por hora, mas fica no registro a cada rodada"
+    "name": "a cada rodada o problema fica no registro e o envio leva a mesma chave da hora"
+   },
+   {
+    "file": "tests/api/eventos-vigia.test.ts",
+    "name": "avisa em qualquer minuto: rodada atrasada do cron não pode calar o alerta"
+   },
+   {
+    "file": "tests/api/eventos-vigia.test.ts",
+    "name": "por e-mail, doze rodadas na mesma hora dão um aviso só, e a hora seguinte avisa de novo"
+   },
+   {
+    "file": "tests/api/eventos-vigia.test.ts",
+    "name": "alerta que não chegou fica no registro"
    },
    {
     "file": "tests/api/eventos-vigia.test.ts",
@@ -49171,6 +49525,38 @@
     "name": "envia somente o envelope técnico ao endpoint HTTPS configurado"
    },
    {
+    "file": "tests/api/operationalAlerts.test.ts",
+    "name": "webhook que descarta a chave repetida conta como avisado"
+   },
+   {
+    "file": "tests/api/operationalAlerts.test.ts",
+    "name": "sem webhook, por e-mail interno"
+   },
+   {
+    "file": "tests/api/operationalAlerts.test.ts",
+    "name": "manda para a caixa configurada, com o que houve em português e chave da hora"
+   },
+   {
+    "file": "tests/api/operationalAlerts.test.ts",
+    "name": "repetição na mesma hora conta como avisado"
+   },
+   {
+    "file": "tests/api/operationalAlerts.test.ts",
+    "name": "sem a variável usa a reserva e o próprio alerta diz qual falta"
+   },
+   {
+    "file": "tests/api/operationalAlerts.test.ts",
+    "name": "e-mail ou telefone que escape para os detalhes não sai"
+   },
+   {
+    "file": "tests/api/operationalAlerts.test.ts",
+    "name": "%s não manda e-mail"
+   },
+   {
+    "file": "tests/api/operationalAlerts.test.ts",
+    "name": "provedor fora do ar não derruba quem chamou"
+   },
+   {
     "file": "tests/api/page-shell-preload.test.ts",
     "name": "documento inicial (index.html)"
    },
@@ -49201,6 +49587,46 @@
    {
     "file": "tests/api/page-shell-preload.test.ts",
     "name": "E-116: a ficha pré-carrega a mesma foto que a galeria abre primeiro, não a de compartilhamento"
+   },
+   {
+    "file": "tests/api/pedidos-parados.test.ts",
+    "name": "lembrete de pedido sem andamento (E262)"
+   },
+   {
+    "file": "tests/api/pedidos-parados.test.ts",
+    "name": "manda um e-mail só, para o comercial, e registra os lembrados"
+   },
+   {
+    "file": "tests/api/pedidos-parados.test.ts",
+    "name": "primeira resposta em 4 horas úteis"
+   },
+   {
+    "file": "tests/api/pedidos-parados.test.ts",
+    "name": "se só esta consulta falha, os outros marcos continuam lembrando"
+   },
+   {
+    "file": "tests/api/pedidos-parados.test.ts",
+    "name": "pedido que já está em outro marco aparece uma vez só"
+   },
+   {
+    "file": "tests/api/pedidos-parados.test.ts",
+    "name": "sem pedido parado não manda nada"
+   },
+   {
+    "file": "tests/api/pedidos-parados.test.ts",
+    "name": "se o e-mail falha não registra, e a próxima rodada tenta de novo"
+   },
+   {
+    "file": "tests/api/pedidos-parados.test.ts",
+    "name": "se o lembrete já saiu e faltou registrar, só registra"
+   },
+   {
+    "file": "tests/api/pedidos-parados.test.ts",
+    "name": "%s fica quieto"
+   },
+   {
+    "file": "tests/api/pedidos-parados.test.ts",
+    "name": "prévia não lembra ninguém"
    },
    {
     "file": "tests/api/present-page.test.ts",
@@ -50912,7 +51338,7 @@
    },
    {
     "file": "tests/scripts/operational-docs.test.ts",
-    "name": "RUNBOOK_INCIDENTES: 503 sem provedor ainda mede a fila e o alerta depende do webhook configurado"
+    "name": "RUNBOOK_INCIDENTES: 503 sem provedor ainda mede a fila e o alerta sai por webhook ou, sem ele, por e-mail"
    },
    {
     "file": "tests/scripts/operational-docs.test.ts",
@@ -53644,10 +54070,10 @@
     "args": "p_delivery_id uuid",
     "returns": "jsonb",
     "lang": "sql",
-    "src": "site-supabase/supabase/migrations/20261226211000_add_kit_box_and_message_to_quote_items.sql",
+    "src": "site-supabase/supabase/migrations/20261227040000_briefing_no_aviso_e_lembrete.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "select jsonb_strip_nulls(jsonb_build_object( 'id', delivery.id, 'leaseToken', delivery.lease_token, 'existingProvider', delivery.provider, 'existingProviderMessageId', delivery.provider_message_id, 'requestId', request.id, 'attempt', delivery.attempts, 'protocol', request.protocol, 'recipientEmail', request.email, 'recipientPhone', request.phone, 'contactName', request.contact_name, 'company', request.company, 'submittedAt', request.client_submitted_at, 'desiredDeadline', request.desired_deadline, 'items', coalesce(( select jsonb_agg(jsonb_strip_nulls(jsonb_build_object( 'name', item.product_name_snapshot, 'sku', item.sku_snapshot, 'quantity', item.quantity, 'colorName', item.color_name_snap …",
+    "body": "select jsonb_strip_nulls(jsonb_build_object( 'id', delivery.id, 'leaseToken', delivery.lease_token, 'existingProvider', delivery.provider, 'existingProviderMessageId', delivery.provider_message_id, 'requestId', request.id, 'attempt', delivery.attempts, 'protocol', request.protocol, 'recipientEmail', request.email, 'recipientPhone', request.phone, 'contactName', request.contact_name, 'company', request.company, 'submittedAt', request.client_submitted_at, 'desiredDeadline', request.desired_deadline, 'city', request.city, 'campaign', case when jsonb_typeof(request.request_metadata -> 'campaign') = 'object' then jsonb_strip_nulls(jsonb_build_object( 'moment', request.request_metadata #> '{campai …",
     "raises": [],
     "tables": [
      "site_private"
@@ -55424,6 +55850,58 @@
      "outbox",
      "outbox_entregas",
      "v_problemas"
+    ]
+   },
+   "quote_idle_milestone": {
+    "args": "p_idle interval, p_status text",
+    "returns": "integer",
+    "lang": "sql",
+    "src": "site-supabase/supabase/migrations/20261227040000_briefing_no_aviso_e_lembrete.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "select case when p_idle >= interval '15 days' then 3 when p_idle >= interval '10 days' then 2 when p_idle >= interval '24 hours' and p_status = 'new' then 1 else 0 end;",
+    "raises": [],
+    "tables": []
+   },
+   "site_quotes_without_progress": {
+    "args": "p_limit integer default 50",
+    "returns": "jsonb",
+    "lang": "sql",
+    "src": "site-supabase/supabase/migrations/20261227040000_briefing_no_aviso_e_lembrete.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "select coalesce(jsonb_agg(jsonb_build_object( 'id', parado.id, 'protocol', parado.protocol, 'milestone', parado.marco, 'idleHours', floor(extract(epoch from now() - parado.desde) / 3600)::integer ) order by parado.desde), '[]'::jsonb) from ( select request.id, request.protocol, andamento.desde, site_private.quote_idle_milestone(now() - andamento.desde, request.status) as marco from site_private.quote_requests request cross join lateral ( select greatest(request.created_at, max(event.created_at)) as desde from site_private.quote_request_events event where event.quote_request_id = request.id and event.event_type in ('status_changed', 'message', 'proposal_published') ) andamento where request.s …",
+    "raises": [],
+    "tables": [
+     "lateral",
+     "now",
+     "site_private"
+    ]
+   },
+   "mark_site_quotes_reminded": {
+    "args": "p_ids uuid[]",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "site-supabase/supabase/migrations/20261227040000_briefing_no_aviso_e_lembrete.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_marked integer; begin insert into site_private.quote_request_events (quote_request_id, event_type, title, audience) select request.id, 'followup_reminder', 'Lembrete enviado ao comercial: pedido sem andamento', 'internal' from site_private.quote_requests request where request.id = any(coalesce(p_ids, '{}'::uuid[])) and request.status in ('new', 'triaged', 'in_progress'); get diagnostics v_marked = row_count; return v_marked; end;",
+    "raises": [],
+    "tables": [
+     "site_private"
+    ]
+   },
+   "site_quotes_awaiting_first_reply": {
+    "args": "p_limit integer default 50",
+    "returns": "jsonb",
+    "lang": "sql",
+    "src": "site-supabase/supabase/migrations/20261227070000_primeira_resposta_4h_uteis.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "select coalesce(jsonb_agg(jsonb_build_object( 'id', espera.id, 'protocol', espera.protocol, 'since', espera.created_at ) order by espera.created_at), '[]'::jsonb) from ( select request.id, request.protocol, request.created_at from site_private.quote_requests request where request.status in ('new', 'triaged') and request.contact_name <> '[apagado a pedido do titular]' and not exists ( select 1 from site_private.quote_request_events event where event.quote_request_id = request.id and event.event_type in ('message', 'proposal_published', 'followup_reminder') ) order by request.created_at limit least(greatest(coalesce(p_limit, 50), 1), 100) ) espera;",
+    "raises": [],
+    "tables": [
+     "site_private"
     ]
    }
   },
@@ -57791,6 +58269,7 @@
    "log_admin_write",
    "log_pii_read",
    "lookup_site_notification_suppression",
+   "mark_site_quotes_reminded",
    "matches_my_briefing_asset_upload",
    "notification_consent_withdrawn",
    "notification_delivery_is_claimable",
@@ -57827,6 +58306,8 @@
    "set_my_magazine_archived",
    "set_my_occasion_favorite",
    "set_my_selection_archived",
+   "site_quotes_awaiting_first_reply",
+   "site_quotes_without_progress",
    "suppress_notification_delivery",
    "update_site_contact_status",
    "update_site_quote_status",
@@ -62421,6 +62902,62 @@
     "objkind": "function",
     "roles": "service_role, site_api",
     "src": "site-supabase/supabase/migrations/20261227030000_fila_de_avisos_cuidada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "site_private.quote_idle_milestone",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261227040000_briefing_no_aviso_e_lembrete.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "site_quotes_without_progress",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261227040000_briefing_no_aviso_e_lembrete.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "site_quotes_without_progress",
+    "objkind": "function",
+    "roles": "service_role, site_api",
+    "src": "site-supabase/supabase/migrations/20261227040000_briefing_no_aviso_e_lembrete.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "mark_site_quotes_reminded",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261227040000_briefing_no_aviso_e_lembrete.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "mark_site_quotes_reminded",
+    "objkind": "function",
+    "roles": "service_role, site_api",
+    "src": "site-supabase/supabase/migrations/20261227040000_briefing_no_aviso_e_lembrete.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "site_quotes_awaiting_first_reply",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261227070000_primeira_resposta_4h_uteis.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "site_quotes_awaiting_first_reply",
+    "objkind": "function",
+    "roles": "service_role, site_api",
+    "src": "site-supabase/supabase/migrations/20261227070000_primeira_resposta_4h_uteis.sql"
    }
   ],
   "guards": [],
@@ -63058,7 +63595,7 @@
   },
   "api/commercial-alerts.ts": {
    "path": "api/commercial-alerts.ts",
-   "lines": 163,
+   "lines": 164,
    "exports": [
     "const COMMERCIAL_ALERTS_TIMEOUT_MS",
     "function handler",
@@ -63100,10 +63637,12 @@
   },
   "api/cron-watchdog.ts": {
    "path": "api/cron-watchdog.ts",
-   "lines": 86,
+   "lines": 98,
    "exports": [
     "const CRON_WATCHDOG_TIMEOUT_MS",
     "function isUnhealthy",
+    "const ATRASO_QUE_AVISA_SEGUNDOS",
+    "function mereceAviso",
     "function handler",
     "default async"
    ],
@@ -63115,6 +63654,10 @@
     {
      "name": "CRON_WATCHDOG_TIMEOUT_MS",
      "value": "8_000"
+    },
+    {
+     "name": "ATRASO_QUE_AVISA_SEGUNDOS",
+     "value": "90 * 60"
     }
    ],
    "status_values": [
@@ -63126,6 +63669,11 @@
     {
      "field": "status",
      "value": "late",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "failing",
      "kind": "compara"
     }
    ]
@@ -63422,7 +63970,7 @@
   },
   "api/notifications.ts": {
    "path": "api/notifications.ts",
-   "lines": 543,
+   "lines": 507,
    "exports": [
     "const OVERALL_TIME_BUDGET_MS",
     "const MIN_TIME_PER_JOB_MS",
@@ -63588,7 +64136,7 @@
     },
     {
      "name": "TOTAL_TIME_BUDGET_MS",
-     "value": "11_000"
+     "value": "10_500"
     },
     {
      "name": "MAX_RETENTION_PASSES",
@@ -63881,13 +64429,11 @@
   },
   "api/_lib/commercialTeamAlerts.ts": {
    "path": "api/_lib/commercialTeamAlerts.ts",
-   "lines": 461,
+   "lines": 479,
    "exports": [
     "const COMMERCIAL_ALERT_TIMEOUT_MS",
-    "const DEFAULT_COMMERCIAL_ALERT_EMAIL",
     "type CommercialAlertChannel",
     "function commercialAlertChannel",
-    "function commercialAlertEmailDestination",
     "function resetCommercialAlertWarnings",
     "function commercialAlertsEnabled",
     "interface CommercialAlertJob",
@@ -63901,7 +64447,6 @@
     "https://api.resend.com/emails"
    ],
    "env": [
-    "COMMERCIAL_TEAM_ALERT_EMAIL",
     "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
     "COMMERCIAL_TEAM_WEBHOOK_URL",
     "RESEND_API_KEY",
@@ -63927,10 +64472,6 @@
     {
      "name": "COMMERCIAL_ALERT_TIMEOUT_MS",
      "value": "7_000"
-    },
-    {
-     "name": "DEFAULT_COMMERCIAL_ALERT_EMAIL",
-     "value": "'adm01@promobrindes.com.br'"
     }
    ],
    "status_values": [
@@ -64107,7 +64648,7 @@
   },
   "api/_lib/eventosVigia.ts": {
    "path": "api/_lib/eventosVigia.ts",
-   "lines": 40,
+   "lines": 36,
    "exports": [
     "const EVENTOS_VIGIA_TIMEOUT_MS",
     "function cuidarDosEventos"
@@ -64298,6 +64839,21 @@
    ],
    "doc": "D11 / PF-35: remoção de metadados de imagem no servidor, direto nos bytes. Por que no servidor: o navegador não é confiável e o metadado pode estar no fim do arquivo, depois do trecho que a assinatura confere. Por que nos bytes, sem biblioteca: a decisão D11 recusou dependência nativa nova (`sharp`) …"
   },
+  "api/_lib/internalEmail.ts": {
+   "path": "api/_lib/internalEmail.ts",
+   "lines": 33,
+   "exports": [
+    "type InternalEmailName",
+    "function internalEmail",
+    "function internalEmailsOnReserve"
+   ],
+   "params": [
+    {
+     "name": "RESERVE_ADDRESS",
+     "value": "'adm01@promobrindes.com.br'"
+    }
+   ]
+  },
   "api/_lib/kitCatalog.ts": {
    "path": "api/_lib/kitCatalog.ts",
    "lines": 80,
@@ -64390,12 +64946,16 @@
   },
   "api/_lib/notificationProviders.ts": {
    "path": "api/_lib/notificationProviders.ts",
-   "lines": 223,
+   "lines": 264,
    "exports": [
     "function safeText",
     "function safeMultilineText",
     "function safeDate",
     "class ProviderDeliveryError",
+    "function safeEnum",
+    "function safeCampaign",
+    "function safeBriefing",
+    "function briefingContextLines",
     "function confirmationContext",
     "function itemDescription",
     "function sendEmail",
@@ -64481,29 +65041,28 @@
   },
   "api/_lib/operationalAlerts.ts": {
    "path": "api/_lib/operationalAlerts.ts",
-   "lines": 42,
+   "lines": 108,
    "exports": [
     "const OPERATIONAL_ALERT_TIMEOUT_MS",
     "type OperationalAlertEvent",
     "function sendOperationalAlert"
    ],
+   "external_urls": [
+    "https://api.resend.com/emails"
+   ],
    "env": [
     "OPERATIONS_ALERT_WEBHOOK_TOKEN",
-    "OPERATIONS_ALERT_WEBHOOK_URL"
-   ],
-   "enums": [
-    {
-     "name": "OperationalAlertEvent",
-     "values": "notification_queue_alert | notification_cron_failed | retention_cron_failed | commercial_alerts_cron_failed | public_catalog_unavailable | retention_backlog_saturated | cron_watchdog_unhealthy | cron_watchdog_failed | ideas_global_budget_near_limit | site_events_need_attention"
-    }
+    "OPERATIONS_ALERT_WEBHOOK_URL",
+    "RESEND_API_KEY",
+    "SITE_EMAIL_FROM",
+    "VERCEL_ENV"
    ],
    "params": [
     {
      "name": "OPERATIONAL_ALERT_TIMEOUT_MS",
-     "value": "1_000"
+     "value": "1_800"
     }
-   ],
-   "doc": "Canal opcional para alertas de operação (Slack, PagerDuty, e-mail gateway). Só aceita HTTPS e transporta contagens/IDs técnicos — nunca payload de lead."
+   ]
   },
   "api/_lib/pageShell.ts": {
    "path": "api/_lib/pageShell.ts",
@@ -64524,6 +65083,43 @@
      "name": "DEFAULT_TITLE",
      "value": "'Promo Brindes | Brindes corporativos personalizados'"
     }
+   ]
+  },
+  "api/_lib/pedidosParados.ts": {
+   "path": "api/_lib/pedidosParados.ts",
+   "lines": 95,
+   "exports": [
+    "const PEDIDOS_PARADOS_TIMEOUT_MS",
+    "function lembrarPedidosParados"
+   ],
+   "external_urls": [
+    "https://api.resend.com/emails"
+   ],
+   "env": [
+    "RESEND_API_KEY",
+    "SITE_EMAIL_FROM",
+    "SITE_PUBLIC_ORIGIN",
+    "VERCEL_ENV"
+   ],
+   "errors": [
+    "reminder_email_${resposta.status}"
+   ],
+   "params": [
+    {
+     "name": "LISTAR_TIMEOUT_MS",
+     "value": "2_000"
+    },
+    {
+     "name": "ENVIAR_TIMEOUT_MS",
+     "value": "4_000"
+    },
+    {
+     "name": "MARCAR_TIMEOUT_MS",
+     "value": "2_000"
+    }
+   ],
+   "rule_comments": [
+    "* Nunca lança: roda junto do aviso de pedido novo e não pode derrubá-lo. */"
    ]
   },
   "api/_lib/persuasionGuard.ts": {
@@ -66687,7 +67283,7 @@
   },
   "scripts/gerar-indice-etapas.mjs": {
    "path": "scripts/gerar-indice-etapas.mjs",
-   "lines": 187,
+   "lines": 191,
    "params": [
     {
      "name": "OUT",
@@ -69026,19 +69622,21 @@
   },
   "shared/businessHours.ts": {
    "path": "shared/businessHours.ts",
-   "lines": 110,
+   "lines": 119,
    "exports": [
     "const BUSINESS_OPEN_HOUR",
     "const BUSINESS_CLOSE_HOUR",
     "const BUSINESS_TIME_ZONE",
+    "const FIRST_REPLY_SLA_BUSINESS_HOURS",
     "function isBusinessDay",
+    "function isBusinessTime",
     "function businessMinutesElapsed",
     "function businessHoursElapsed"
    ],
    "params": [
     {
      "name": "BUSINESS_OPEN_HOUR",
-     "value": "9"
+     "value": "8"
     },
     {
      "name": "BUSINESS_CLOSE_HOUR",
@@ -69047,6 +69645,10 @@
     {
      "name": "BUSINESS_TIME_ZONE",
      "value": "'America/Sao_Paulo'"
+    },
+    {
+     "name": "FIRST_REPLY_SLA_BUSINESS_HOURS",
+     "value": "4"
     },
     {
      "name": "MINUTE_MS",
@@ -69372,7 +69974,7 @@
     "function nationalHolidays",
     "function isNationalHoliday"
    ],
-   "doc": "Feriados nacionais brasileiros usados para contar horas e dias úteis (Z-222, Z-227, Q07). A fonte é a lei: datas fixas abaixo, mais os feriados móveis derivados da Páscoa. Feriados estaduais e municipais ficam fora — o site promete \"segunda a sexta, das 9h às 18h (feriados à parte)\" com o calendário …"
+   "doc": "Feriados nacionais brasileiros usados para contar horas e dias úteis (Z-222, Z-227, Q07). A fonte é a lei: datas fixas abaixo, mais os feriados móveis derivados da Páscoa. Feriados estaduais e municipais ficam fora — o site promete \"segunda a sexta, das 8h às 18h (feriados à parte)\" com o calendário …"
   },
   "shared/ideaBands.ts": {
    "path": "shared/ideaBands.ts",
@@ -69854,7 +70456,7 @@
   },
   "shared/site-database.types.ts": {
    "path": "shared/site-database.types.ts",
-   "lines": 2497,
+   "lines": 2510,
    "exports": [
     "type Json",
     "type Database",
@@ -70759,9 +71361,24 @@
    ],
    "uses_service_role": true
   },
+  "site-supabase/supabase/migrations/20261227040000_briefing_no_aviso_e_lembrete.sql": {
+   "path": "site-supabase/supabase/migrations/20261227040000_briefing_no_aviso_e_lembrete.sql",
+   "lines": 182,
+   "temporal": [
+    "when p_idle >= interval '10 days' then 2",
+    "when p_idle >= interval '15 days' then 3",
+    "when p_idle >= interval '24 hours' and p_status = 'new' then 1"
+   ],
+   "uses_service_role": true
+  },
   "site-supabase/supabase/migrations/20261227050000_bump_privacy_notice_guarda_dos_dados.sql": {
    "path": "site-supabase/supabase/migrations/20261227050000_bump_privacy_notice_guarda_dos_dados.sql",
    "lines": 16
+  },
+  "site-supabase/supabase/migrations/20261227070000_primeira_resposta_4h_uteis.sql": {
+   "path": "site-supabase/supabase/migrations/20261227070000_primeira_resposta_4h_uteis.sql",
+   "lines": 39,
+   "uses_service_role": true
   },
   "site-supabase/supabase/tests/database/account_kits.test.sql": {
    "path": "site-supabase/supabase/tests/database/account_kits.test.sql",
@@ -71290,6 +71907,49 @@
     "segunda confirmação devolve o mesmo recibo, sem reabrir o anexo"
    ],
    "uses_service_role": true
+  },
+  "site-supabase/supabase/tests/database/briefing_no_aviso_e_lembrete.test.sql": {
+   "path": "site-supabase/supabase/tests/database/briefing_no_aviso_e_lembrete.test.sql",
+   "lines": 92,
+   "is_test": true,
+   "temporal": [
+    "insert into site_private.quote_request_events (quote_request_id, event_type, title, audience, created_at) values ((select id from p where nome = 'quinze'), 'mes …",
+    "update site_private.quote_request_events e set created_at = now() - interval '25 hours' where e.quote_request_id = (select id from p where nome = 'cliente');",
+    "update site_private.quote_request_events e set created_at = now() - interval '9 days' where e.quote_request_id = (select id from p where nome = 'novo25h') and e …",
+    "update site_private.quote_request_events e set created_at = q.created_at + interval '25 hours' from site_private.quote_requests q join p on p.id = q.id where e. …"
+   ],
+   "tests": [
+    "verba",
+    "canal de resposta",
+    "publico",
+    "ocasiao pelo codigo, nao pelo texto do navegador",
+    "cidade",
+    "diz que ha observacoes",
+    "mas nao leva o texto livre",
+    "pedido sem briefing continua como era",
+    "briefing malformado nao derruba o aviso",
+    "antes de 24 horas ninguem e lembrado",
+    "24 horas sem ninguem assumir",
+    "assumido ha 3 dias nao e lembrado",
+    "10 dias parado",
+    "mais de 15 dias parado, um lembrete so",
+    "com proposta, encerrado e spam ficam de fora",
+    "a lista nao leva dado de pessoa",
+    "respeita o limite",
+    "marca so os que seguem abertos",
+    "lembrado uma vez, nao repete",
+    "chegou ao marco seguinte: lembra de novo",
+    "andamento novo zera a contagem",
+    "telefone corrigido pelo cliente nao zera a contagem",
+    "ajuste pedido pelo cliente tambem nao",
+    "o comercial assumir, sim",
+    "o cliente nao ve o lembrete",
+    "a API pode",
+    "o navegador nao",
+    "lista vazia nao marca nada",
+    "pedido apagado pelo titular nao e lembrado",
+    "tipo de evento desconhecido continua recusado"
+   ]
   },
   "site-supabase/supabase/tests/database/commercial_backoffice.test.sql": {
    "path": "site-supabase/supabase/tests/database/commercial_backoffice.test.sql",
@@ -72652,6 +73312,30 @@
     "trilha fica vazia depois da purga"
    ],
    "uses_service_role": true
+  },
+  "site-supabase/supabase/tests/database/primeira_resposta_4h_uteis.test.sql": {
+   "path": "site-supabase/supabase/tests/database/primeira_resposta_4h_uteis.test.sql",
+   "lines": 46,
+   "is_test": true,
+   "temporal": [
+    "now() - interval '5 hours', 'a hora de chegada vai junto, para o site contar as horas uteis');",
+    "update site_private.quote_request_events set created_at = now() - interval '20 hours' where event_type = 'followup_reminder';",
+    "update site_private.quote_requests set created_at = now() - interval '25 hours' where client_request_id = 'resposta-novo';"
+   ],
+   "tests": [
+    "pedido novo espera a primeira resposta",
+    "triado tambem: ninguem respondeu ao cliente ainda",
+    "assumido, com proposta e spam ficam de fora",
+    "a hora de chegada vai junto, para o site contar as horas uteis",
+    "sem dado de pessoa",
+    "respeita o limite",
+    "o cliente mexer no pedido nao conta como resposta",
+    "respondido sai da espera",
+    "lembrado uma vez, nao repete neste marco",
+    "com o lembrete de agora, o marco de 24 horas ja conta como lembrado",
+    "lembrado nas 4 horas uteis e ainda parado: o marco de 24 horas lembra de novo",
+    "so a API consulta"
+   ]
   },
   "site-supabase/supabase/tests/database/privacy_notice_versions.test.sql": {
    "path": "site-supabase/supabase/tests/database/privacy_notice_versions.test.sql",
@@ -78661,7 +79345,6 @@
    "path": "src/lib/commercialSla.ts",
    "lines": 50,
    "exports": [
-    "const FIRST_REPLY_SLA_BUSINESS_HOURS",
     "const FIRST_REPLY_WARNING_BUSINESS_HOURS",
     "type QueueWaitTone",
     "interface QueueWaitState",
@@ -78674,10 +79357,6 @@
     }
    ],
    "params": [
-    {
-     "name": "FIRST_REPLY_SLA_BUSINESS_HOURS",
-     "value": "4"
-    },
     {
      "name": "FIRST_REPLY_WARNING_BUSINESS_HOURS",
      "value": "3"
@@ -78772,7 +79451,7 @@
     },
     {
      "name": "COMMERCIAL_OPENING_HOURS",
-     "value": "'Mo-Fr 09:00-18:00'"
+     "value": "'Mo-Fr 08:00-18:00'"
     }
    ],
    "doc": "Canais de contato comercial num único lugar (CRIT-1-4). Antes o telefone fixo estava repetido em Layout, ContactPage, PrivacyPage e no JSON-LD do index.html, sem horário de atendimento. Aqui ficam o número, o rótulo legível e o horário que acompanha a promessa de \"briefing urgente\"."
@@ -87553,7 +88232,7 @@
   },
   "tests/api/commercial-team-alerts.test.ts": {
    "path": "tests/api/commercial-team-alerts.test.ts",
-   "lines": 505,
+   "lines": 536,
    "is_test": true,
    "calc_fns": [
     {
@@ -87593,6 +88272,8 @@
     "canal de e-mail (sem webhook do time)",
     "Z-174: o corpo diz a caixa, a embalagem e que existe recado, sem o texto",
     "Z-174: pedido sem personalização de kit não ganha linha nenhuma",
+    "E262: o briefing vai no próprio e-mail, sem o texto livre",
+    "E262: pedido sem briefing não ganha a seção",
     "entrega na caixa do time comercial quando o webhook não existe",
     "o alerta de contato não aponta para a fila de orçamentos",
     "respeita COMMERCIAL_TEAM_ALERT_EMAIL como destino",
@@ -87640,7 +88321,7 @@
   },
   "tests/api/cron-watchdog.test.ts": {
    "path": "tests/api/cron-watchdog.test.ts",
-   "lines": 129,
+   "lines": 152,
    "is_test": true,
    "tests": [
     "vigia dos crons (F-87)",
@@ -87648,6 +88329,8 @@
     "recusa métodos que não são GET",
     "responde 200 quando todos os crons estão saudáveis",
     "responde 503 e alerta quando algum cron está atrasado",
+    "atraso curto do agendador fica no registro, sem e-mail; a partir de 90 minutos avisa",
+    "atraso curto responde 503 sem chamar o canal de alerta",
     "considera doente o cron que falhou repetidamente mesmo dentro da janela",
     "responde 503 sem vazar detalhe quando a leitura do banco falha"
    ]
@@ -87724,7 +88407,7 @@
   },
   "tests/api/eventos-vigia.test.ts": {
    "path": "tests/api/eventos-vigia.test.ts",
-   "lines": 63,
+   "lines": 106,
    "is_test": true,
    "errors": [
     "fetch inesperado: ${url}"
@@ -87739,7 +88422,10 @@
     "vigia da fila de avisos entre sistemas",
     "fila em ordem não avisa ninguém",
     "problema vira alerta interno com motivo, destino e contagem",
-    "problema que dura avisa uma vez por hora, mas fica no registro a cada rodada",
+    "a cada rodada o problema fica no registro e o envio leva a mesma chave da hora",
+    "avisa em qualquer minuto: rodada atrasada do cron não pode calar o alerta",
+    "por e-mail, doze rodadas na mesma hora dão um aviso só, e a hora seguinte avisa de novo",
+    "alerta que não chegou fica no registro",
     "%s não derruba o cron",
     "prévia não mexe na fila de verdade"
    ]
@@ -88013,7 +88699,7 @@
   },
   "tests/api/maxDuration.test.ts": {
    "path": "tests/api/maxDuration.test.ts",
-   "lines": 162,
+   "lines": 163,
    "is_test": true,
    "errors": [
     "Função ${path} não declarada."
@@ -88197,12 +88883,26 @@
   },
   "tests/api/operationalAlerts.test.ts": {
    "path": "tests/api/operationalAlerts.test.ts",
-   "lines": 29,
+   "lines": 97,
    "is_test": true,
+   "params": [
+    {
+     "name": "RESEND",
+     "value": "'https://api.resend.com/emails'"
+    }
+   ],
    "tests": [
     "alertas operacionais",
     "não abre conexão sem endpoint HTTPS explicitamente configurado",
-    "envia somente o envelope técnico ao endpoint HTTPS configurado"
+    "envia somente o envelope técnico ao endpoint HTTPS configurado",
+    "webhook que descarta a chave repetida conta como avisado",
+    "sem webhook, por e-mail interno",
+    "manda para a caixa configurada, com o que houve em português e chave da hora",
+    "repetição na mesma hora conta como avisado",
+    "sem a variável usa a reserva e o próprio alerta diz qual falta",
+    "e-mail ou telefone que escape para os detalhes não sai",
+    "%s não manda e-mail",
+    "provedor fora do ar não derruba quem chamou"
    ]
   },
   "tests/api/page-shell-preload.test.ts": {
@@ -88218,6 +88918,26 @@
     "E-111: rota que não é a home não herda o pré-carregamento da imagem da home",
     "E-116: pré-carrega só imagem https, escapada e sem referenciador",
     "E-116: a ficha pré-carrega a mesma foto que a galeria abre primeiro, não a de compartilhamento"
+   ]
+  },
+  "tests/api/pedidos-parados.test.ts": {
+   "path": "tests/api/pedidos-parados.test.ts",
+   "lines": 126,
+   "is_test": true,
+   "errors": [
+    "fetch inesperado: ${url}"
+   ],
+   "tests": [
+    "lembrete de pedido sem andamento (E262)",
+    "manda um e-mail só, para o comercial, e registra os lembrados",
+    "primeira resposta em 4 horas úteis",
+    "se só esta consulta falha, os outros marcos continuam lembrando",
+    "pedido que já está em outro marco aparece uma vez só",
+    "sem pedido parado não manda nada",
+    "se o e-mail falha não registra, e a próxima rodada tenta de novo",
+    "se o lembrete já saiu e faltou registrar, só registra",
+    "%s fica quieto",
+    "prévia não lembra ninguém"
    ]
   },
   "tests/api/present-page.test.ts": {
@@ -89212,13 +89932,13 @@
   },
   "tests/scripts/operational-docs.test.ts": {
    "path": "tests/scripts/operational-docs.test.ts",
-   "lines": 185,
+   "lines": 188,
    "is_test": true,
+   "env": [
+    "OPERATIONS_ALERT_WEBHOOK_URL"
+   ],
    "errors": [
     "${workflow} sem versão fixa da CLI do Supabase"
-   ],
-   "rule_comments": [
-    "\\*somente se\\*\\* `OPERATIONS_ALERT_WEBHOOK_URL`/);"
    ],
    "doc": "@vitest-environment node",
    "tests": [
@@ -89236,7 +89956,7 @@
     "RUNBOOK_ROTACAO_SEGREDOS: webhook comercial só é validado por entrega confirmada, não pela ausência de cron_failed",
     "RUNBOOK_ROTACAO_SEGREDOS: tem procedimento para todo secret que o release.yml usa",
     "RUNBOOK_VERIFICACAO_DB e RUNBOOK_RESTORE_SITE: mesmas tabelas do DATABASE_DICTIONARY.md",
-    "RUNBOOK_INCIDENTES: 503 sem provedor ainda mede a fila e o alerta depende do webhook configurado",
+    "RUNBOOK_INCIDENTES: 503 sem provedor ainda mede a fila e o alerta sai por webhook ou, sem ele, por e-mail",
     "RUNBOOK_PEDIDO_TITULAR: cita a migration que define erase_customer_data hoje e o plan() atual do pgTAP",
     "template de PR",
     "pede evidência real, checagem de migration, convenção de RPC e item da matriz"
@@ -90008,7 +90728,7 @@
   },
   "tests/ui/seo-shell-infra.test.tsx": {
    "path": "tests/ui/seo-shell-infra.test.tsx",
-   "lines": 194,
+   "lines": 202,
    "is_test": true,
    "navigates": [
     "/catalogo"
@@ -90020,7 +90740,8 @@
     }
    ],
    "rule_comments": [
-    "Regra mais longa vence (como no Google); empate favorece Allow."
+    "Regra mais longa vence (como no Google); empate favorece Allow.",
+    "O mesmo horário em todo texto fixo que robô lê: um não pode contradizer o outro."
    ],
    "tests": [
     "E-135: barra final redireciona em vez de cair no 404",
@@ -90095,10 +90816,81 @@
   }
  },
  "git": {
-  "sha": "e5abb314f3de82b99181b933342db3de81172540",
+  "sha": "ccd3f5aec47253e15ab1da2be5ee1d083c381683",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "ccd3f5a",
+    "date": "2026-12-28",
+    "author": "adm01-debug",
+    "subject": "[DDL] feat(comercial): o briefing chega no aviso e pedido sem resposta é lembrado (#835)",
+    "files": [
+     ".env.example",
+     "api/_lib/commercialTeamAlerts.ts",
+     "api/_lib/eventosVigia.ts",
+     "api/_lib/internalEmail.ts",
+     "api/_lib/notificationProviders.ts",
+     "api/_lib/operationalAlerts.ts",
+     "api/_lib/pedidosParados.ts",
+     "api/commercial-alerts.ts",
+     "api/cron-watchdog.ts",
+     "api/notifications.ts",
+     "api/retention.ts",
+     "docs/DATABASE_DICTIONARY.md",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/MATRIZ_RISCO_CAMADA_TESTE.md",
+     "docs/RUNBOOK_INCIDENTES.md",
+     "index.html",
+     "public/llms.txt",
+     "scripts/gerar-indice-etapas.mjs",
+     "shared/businessHours.test.ts",
+     "shared/businessHours.ts",
+     "shared/holidays.ts",
+     "shared/site-database.types.ts",
+     "site-supabase/supabase/migrations/20261227040000_briefing_no_aviso_e_lembrete.sql",
+     "site-supabase/supabase/migrations/20261227070000_primeira_resposta_4h_uteis.sql",
+     "site-supabase/supabase/tests/database/briefing_no_aviso_e_lembrete.test.sql",
+     "site-supabase/supabase/tests/database/primeira_resposta_4h_uteis.test.sql",
+     "src/components/Layout.tsx",
+     "src/lib/atendimento.test.ts",
+     "src/lib/commercialSla.test.ts",
+     "src/lib/commercialSla.ts",
+     "src/lib/contactChannels.test.ts",
+     "src/lib/contactChannels.ts",
+     "src/lib/productPack.test.ts",
+     "src/pages/ContactPage.tsx",
+     "src/pages/PrivacyPage.tsx",
+     "tests/api/commercial-team-alerts.test.ts",
+     "tests/api/cron-watchdog.test.ts",
+     "tests/api/eventos-vigia.test.ts",
+     "tests/api/maxDuration.test.ts",
+     "tests/api/operationalAlerts.test.ts",
+     "tests/api/pedidos-parados.test.ts",
+     "tests/scripts/operational-docs.test.ts",
+     "tests/ui/seo-shell-infra.test.tsx"
+    ]
+   },
+   {
+    "sha": "51e0136",
+    "date": "2026-12-28",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps): bump the actions-minor-and-patch group across 1 directory with 3 updates (#847)",
+    "files": [
+     ".github/workflows/codeql.yml",
+     ".github/workflows/inventario-estado-semanal.yml"
+    ]
+   },
+   {
+    "sha": "5c17497",
+    "date": "2026-12-28",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps): bump the npm-minor-and-patch group with 7 updates (#845)",
+    "files": [
+     "package-lock.json",
+     "package.json"
+    ]
+   },
    {
     "sha": "e5abb31",
     "date": "2026-12-28",
@@ -90766,61 +91558,28 @@
      "scripts/generate-product-seo.mjs",
      "tests/generate-product-seo.node.mjs"
     ]
-   },
-   {
-    "sha": "398fe6f",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "feat(z): guia de voz e guarda do rascunho de vida do brinde (Z-151) (#792)",
-    "files": [
-     "docs/AUTOMACAO_LOCAL.md",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/execucao/PLANO_Z_PROGRESSO.md",
-     "docs/voz/PROMPT_VIDA_DO_BRINDE.md",
-     "scripts/automation.config.json",
-     "scripts/content/draft-life-guard.mjs",
-     "tests/draft-life-guard.node.mjs"
-    ]
-   },
-   {
-    "sha": "a9087dc",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "feat(z): prazo na gaveta de selecao (Z-159) e verba no quiz (Z-155) (#790)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/execucao/PLANO_Z_PROGRESSO.md",
-     "scripts/check-performance-budget.mjs",
-     "src/components/QuoteDrawer.tsx",
-     "src/components/QuoteDrawer.uso.test.tsx"
-    ]
-   },
-   {
-    "sha": "8820272",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "feat(z): camada vida do brinde vira componente proprio (Z-152) (#791)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/execucao/PLANO_Z_PROGRESSO.md",
-     "scripts/check-performance-budget.mjs",
-     "src/components/product/ProductLife.tsx",
-     "src/pages/ProductPage.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    26
+    24
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
-    10
+    7
+   ],
+   [
+    "shared/site-database.types.ts",
+    5
    ],
    [
     "scripts/check-performance-budget.mjs",
-    7
+    5
+   ],
+   [
+    "docs/DATABASE_DICTIONARY.md",
+    4
    ],
    [
     "src/styles.css",
@@ -90831,8 +91590,16 @@
     4
    ],
    [
-    "shared/site-database.types.ts",
-    4
+    ".env.example",
+    3
+   ],
+   [
+    "api/commercial-alerts.ts",
+    3
+   ],
+   [
+    "tests/api/maxDuration.test.ts",
+    3
    ],
    [
     "src/pages/IdeaAiPage.test.tsx",
@@ -90859,10 +91626,6 @@
     3
    ],
    [
-    "docs/DATABASE_DICTIONARY.md",
-    3
-   ],
-   [
     "docs/agentes/regras-dominio.md",
     3
    ],
@@ -90871,23 +91634,11 @@
     3
    ],
    [
-    "docs/AUTOMACAO_LOCAL.md",
-    3
-   ],
-   [
-    "scripts/automation.config.json",
-    3
-   ],
-   [
-    "src/components/QuoteDrawer.tsx",
-    3
-   ],
-   [
-    "e2e/smoke.spec.ts",
+    "api/_lib/commercialTeamAlerts.ts",
     2
    ],
    [
-    "docs/decisoes/2026-12-26-zd-10-rpc-importacao-revista.md",
+    "api/_lib/eventosVigia.ts",
     2
    ]
   ]

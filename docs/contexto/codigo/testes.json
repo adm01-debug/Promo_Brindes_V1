@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 627,
+ "total": 630,
  "por_tipo": {
   "contrato": 18,
   "e2e": 58,
   "pytest": 4,
-  "unit": 483
+  "unit": 484
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "tests/",
-   "arquivos": 187
+   "arquivos": 188
   },
   {
    "padrao": "e2e/",
@@ -3676,11 +3676,11 @@
   {
    "arquivo": "tests/api/commercial-team-alerts.test.ts",
    "tipo": "unit",
-   "linhas": 505,
+   "linhas": 536,
    "testa": [
     "api/_lib/commercialTeamAlerts.ts"
    ],
-   "casos": 26
+   "casos": 28
   },
   {
    "arquivo": "tests/api/consent-server-clock.test.ts",
@@ -3851,13 +3851,13 @@
   {
    "arquivo": "tests/api/cron-watchdog.test.ts",
    "tipo": "unit",
-   "linhas": 129,
+   "linhas": 152,
    "testa": [
     "api/_lib/cronHeartbeats.ts",
     "api/_lib/leadHandler.ts",
     "api/cron-watchdog.ts"
    ],
-   "casos": 6
+   "casos": 8
   },
   {
    "arquivo": "tests/api/curated-page-previews.test.ts",
@@ -3891,11 +3891,11 @@
   {
    "arquivo": "tests/api/eventos-vigia.test.ts",
    "tipo": "unit",
-   "linhas": 63,
+   "linhas": 106,
    "testa": [
     "api/_lib/eventosVigia.ts"
    ],
-   "casos": 5
+   "casos": 8
   },
   {
    "arquivo": "tests/api/fatorx-smoke.test.ts",
@@ -3999,7 +3999,7 @@
   {
    "arquivo": "tests/api/maxDuration.test.ts",
    "tipo": "unit",
-   "linhas": 162,
+   "linhas": 163,
    "testa": [
     "api/_lib/catalogValidation.ts",
     "api/_lib/commercialTeamAlerts.ts",
@@ -4008,6 +4008,7 @@
     "api/_lib/eventosVigia.ts",
     "api/_lib/leadHandler.ts",
     "api/_lib/operationalAlerts.ts",
+    "api/_lib/pedidosParados.ts",
     "api/_lib/publicProductPage.ts",
     "api/_lib/sharedSelections.ts",
     "api/_lib/siteDatabase.ts",
@@ -4063,11 +4064,11 @@
   {
    "arquivo": "tests/api/operationalAlerts.test.ts",
    "tipo": "unit",
-   "linhas": 29,
+   "linhas": 97,
    "testa": [
     "api/_lib/operationalAlerts.ts"
    ],
-   "casos": 2
+   "casos": 9
   },
   {
    "arquivo": "tests/api/page-shell-preload.test.ts",
@@ -4078,6 +4079,15 @@
     "api/product-page.ts"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "tests/api/pedidos-parados.test.ts",
+   "tipo": "unit",
+   "linhas": 126,
+   "testa": [
+    "api/_lib/pedidosParados.ts"
+   ],
+   "casos": 9
   },
   {
    "arquivo": "tests/api/present-page.test.ts",
@@ -4627,7 +4637,7 @@
   {
    "arquivo": "tests/scripts/operational-docs.test.ts",
    "tipo": "unit",
-   "linhas": 185,
+   "linhas": 188,
    "testa": [],
    "casos": 15
   },
@@ -5133,12 +5143,14 @@
   {
    "arquivo": "tests/ui/seo-shell-infra.test.tsx",
    "tipo": "unit",
-   "linhas": 194,
+   "linhas": 202,
    "testa": [
     "api/_lib/pageShell.ts",
     "api/not-found.ts",
     "api/site-page.ts",
-    "src/components/Seo.tsx"
+    "shared/businessHours.ts",
+    "src/components/Seo.tsx",
+    "src/lib/contactChannels.ts"
    ],
    "casos": 12
   },
@@ -5310,6 +5322,7 @@
   "site-supabase/supabase/tests/database/briefing_assets.test.sql",
   "site-supabase/supabase/tests/database/briefing_assets_reservation.test.sql",
   "site-supabase/supabase/tests/database/briefing_assets_sanitized.test.sql",
+  "site-supabase/supabase/tests/database/briefing_no_aviso_e_lembrete.test.sql",
   "site-supabase/supabase/tests/database/commercial_backoffice.test.sql",
   "site-supabase/supabase/tests/database/commercial_backoffice_flow.test.sql",
   "site-supabase/supabase/tests/database/contact_backoffice.test.sql",
@@ -5344,6 +5357,7 @@
   "site-supabase/supabase/tests/database/notification_suppression.test.sql",
   "site-supabase/supabase/tests/database/operator_notification_suppression_lookup.test.sql",
   "site-supabase/supabase/tests/database/pii_read_audit.test.sql",
+  "site-supabase/supabase/tests/database/primeira_resposta_4h_uteis.test.sql",
   "site-supabase/supabase/tests/database/privacy_notice_versions.test.sql",
   "site-supabase/supabase/tests/database/query_plans.test.sql",
   "site-supabase/supabase/tests/database/quote_protocol.test.sql",
@@ -5383,6 +5397,7 @@
   "api/_lib/notificationTypes.ts": 1,
   "api/_lib/operationalAlerts.ts": 2,
   "api/_lib/pageShell.ts": 3,
+  "api/_lib/pedidosParados.ts": 2,
   "api/_lib/persuasionGuard.ts": 1,
   "api/_lib/productContent.ts": 1,
   "api/_lib/publicProductPage.ts": 5,
@@ -5463,7 +5478,7 @@
   "scripts/validate-visual-approvals.mjs": 1,
   "scripts/validate-voice.mjs": 1,
   "shared/approvalToken.ts": 3,
-  "shared/businessHours.ts": 1,
+  "shared/businessHours.ts": 2,
   "shared/campaignCard.ts": 1,
   "shared/campaignToken.ts": 4,
   "shared/campaignYears.ts": 4,
@@ -5614,7 +5629,7 @@
   "src/lib/commercialBackofficeContract.ts": 3,
   "src/lib/commercialSla.ts": 2,
   "src/lib/contactBackofficeContract.ts": 2,
-  "src/lib/contactChannels.ts": 1,
+  "src/lib/contactChannels.ts": 2,
   "src/lib/contactDraft.ts": 3,
   "src/lib/contactRequest.ts": 2,
   "src/lib/controllerIdentity.ts": 1,

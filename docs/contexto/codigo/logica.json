@@ -1,9 +1,9 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 272,
+ "total": 274,
  "por_camada": {
-  "api": 79,
+  "api": 81,
   "context": 4,
   "lib": 186,
   "python": 3
@@ -158,9 +158,7 @@
     "CommercialAlertJob",
     "CommercialAlertOptions",
     "CommercialAlertResult",
-    "DEFAULT_COMMERCIAL_ALERT_EMAIL",
     "commercialAlertChannel",
-    "commercialAlertEmailDestination",
     "commercialAlertsEnabled",
     "deliverCommercialAlertJob",
     "deliverCommercialTeamAlertNow",
@@ -168,7 +166,7 @@
     "resetCommercialAlertWarnings"
    ],
    "export_default": null,
-   "linhas": 461,
+   "linhas": 479,
    "tabelas": [],
    "rpcs": [
     "claim_site_commercial_team_alert",
@@ -177,7 +175,6 @@
    ],
    "edges": [],
    "env": [
-    "COMMERCIAL_TEAM_ALERT_EMAIL",
     "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
     "COMMERCIAL_TEAM_WEBHOOK_URL",
     "RESEND_API_KEY",
@@ -355,7 +352,7 @@
     "cuidarDosEventos"
    ],
    "export_default": null,
-   "linhas": 40,
+   "linhas": 36,
    "tabelas": [],
    "rpcs": [
     "eventos_cuidar"
@@ -591,6 +588,31 @@
    "orfao": false
   },
   {
+   "arquivo": "api/_lib/internalEmail.ts",
+   "camada": "api",
+   "exports": [
+    "InternalEmailName",
+    "internalEmail",
+    "internalEmailsOnReserve"
+   ],
+   "export_default": null,
+   "linhas": 33,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "api/_lib"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
    "arquivo": "api/_lib/kitCatalog.ts",
    "camada": "api",
    "exports": [
@@ -700,11 +722,15 @@
    "exports": [
     "ProviderDeliveryError",
     "WhatsAppRequestConfig",
+    "briefingContextLines",
     "configuredChannels",
     "confirmationContext",
     "emailChannelConfigured",
     "itemDescription",
+    "safeBriefing",
+    "safeCampaign",
     "safeDate",
+    "safeEnum",
     "safeMultilineText",
     "safeText",
     "sendEmail",
@@ -714,7 +740,7 @@
     "whatsappRequestConfig"
    ],
    "export_default": null,
-   "linhas": 223,
+   "linhas": 264,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -732,9 +758,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_modulos": [
-    "api"
+    "api",
+    "api/_lib"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -753,7 +780,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_modulos": [
     "api",
     "api/_lib"
@@ -783,7 +810,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 27,
+   "usado_por": 30,
    "usado_por_modulos": [
     "api",
     "api/_lib"
@@ -800,13 +827,16 @@
     "sendOperationalAlert"
    ],
    "export_default": null,
-   "linhas": 42,
+   "linhas": 108,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "env": [
     "OPERATIONS_ALERT_WEBHOOK_TOKEN",
-    "OPERATIONS_ALERT_WEBHOOK_URL"
+    "OPERATIONS_ALERT_WEBHOOK_URL",
+    "RESEND_API_KEY",
+    "SITE_EMAIL_FROM",
+    "VERCEL_ENV"
    ],
    "externos": [],
    "zod_schemas": 0,
@@ -847,6 +877,41 @@
     "api/_lib"
    ],
    "coberto_por_testes": 3,
+   "orfao": false
+  },
+  {
+   "arquivo": "api/_lib/pedidosParados.ts",
+   "camada": "api",
+   "exports": [
+    "PEDIDOS_PARADOS_TIMEOUT_MS",
+    "lembrarPedidosParados"
+   ],
+   "export_default": null,
+   "linhas": 95,
+   "tabelas": [],
+   "rpcs": [
+    "mark_site_quotes_reminded",
+    "site_quotes_awaiting_first_reply",
+    "site_quotes_without_progress"
+   ],
+   "edges": [],
+   "env": [
+    "RESEND_API_KEY",
+    "SITE_EMAIL_FROM",
+    "SITE_PUBLIC_ORIGIN",
+    "VERCEL_ENV"
+   ],
+   "externos": [
+    "node:crypto"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "api"
+   ],
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -1392,7 +1457,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 16,
+   "usado_por": 17,
    "usado_por_modulos": [
     "api",
     "api/_lib"
@@ -1646,7 +1711,7 @@
     "handler"
    ],
    "export_default": "handler",
-   "linhas": 163,
+   "linhas": 164,
    "tabelas": [],
    "rpcs": [
     "claim_site_commercial_team_alerts"
@@ -1692,12 +1757,14 @@
    "arquivo": "api/cron-watchdog.ts",
    "camada": "api",
    "exports": [
+    "ATRASO_QUE_AVISA_SEGUNDOS",
     "CRON_WATCHDOG_TIMEOUT_MS",
     "handler",
-    "isUnhealthy"
+    "isUnhealthy",
+    "mereceAviso"
    ],
    "export_default": "handler",
-   "linhas": 86,
+   "linhas": 98,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1943,7 +2010,7 @@
     "whatsappChannelConfigured"
    ],
    "export_default": "handler",
-   "linhas": 543,
+   "linhas": 507,
    "tabelas": [],
    "rpcs": [
     "claim_site_notification_deliveries",
@@ -3962,7 +4029,7 @@
     "lib",
     "pages"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {

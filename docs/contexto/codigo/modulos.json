@@ -7,7 +7,7 @@
    "modulo": "api",
    "arquivos": 27,
    "testes": 1,
-   "linhas": 4398,
+   "linhas": 4375,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [
@@ -73,6 +73,7 @@
     "get_site_shared_selection",
     "get_site_shared_selection_logo",
     "increment_magazine_open",
+    "mark_site_quotes_reminded",
     "preflight_site_lead_request",
     "purge_archived_customer_selections",
     "purge_site_admin_audit_logs",
@@ -85,13 +86,14 @@
     "record_site_notification_provider_acceptance",
     "reject_site_briefing_asset_verification",
     "revoke_site_shared_selection",
-    "site_notification_queue_health"
+    "site_notification_queue_health",
+    "site_quotes_awaiting_first_reply",
+    "site_quotes_without_progress"
    ],
    "buckets": [],
    "canais_realtime": [],
    "env": [
     "CATALOG_BASE_URL",
-    "COMMERCIAL_TEAM_ALERT_EMAIL",
     "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
     "COMMERCIAL_TEAM_WEBHOOK_URL",
     "CRON_SECRET",
@@ -167,9 +169,9 @@
   },
   {
    "modulo": "api/_lib",
-   "arquivos": 52,
+   "arquivos": 54,
    "testes": 0,
-   "linhas": 5749,
+   "linhas": 5998,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -198,19 +200,21 @@
     "get_site_shared_selection",
     "get_site_shared_selection_logo",
     "increment_magazine_open",
+    "mark_site_quotes_reminded",
     "preflight_site_lead_request",
     "record_approval_event",
     "record_cron_heartbeat",
     "record_site_notification_dispatch_started",
     "record_site_notification_provider_acceptance",
     "revoke_site_shared_selection",
-    "site_notification_queue_health"
+    "site_notification_queue_health",
+    "site_quotes_awaiting_first_reply",
+    "site_quotes_without_progress"
    ],
    "buckets": [],
    "canais_realtime": [],
    "env": [
     "CATALOG_BASE_URL",
-    "COMMERCIAL_TEAM_ALERT_EMAIL",
     "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
     "COMMERCIAL_TEAM_WEBHOOK_URL",
     "CRON_SECRET",
@@ -262,11 +266,14 @@
      "get_site_shared_selection",
      "get_site_shared_selection_logo",
      "increment_magazine_open",
+     "mark_site_quotes_reminded",
      "preflight_site_lead_request",
      "record_approval_event",
      "record_cron_heartbeat",
      "record_site_notification_provider_acceptance",
-     "revoke_site_shared_selection"
+     "revoke_site_shared_selection",
+     "site_quotes_awaiting_first_reply",
+     "site_quotes_without_progress"
     ]
    },
    "importado_por_outros_modulos": [
@@ -1858,7 +1865,7 @@
    "modulo": "shared",
    "arquivos": 35,
    "testes": 9,
-   "linhas": 5232,
+   "linhas": 5254,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

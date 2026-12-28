@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (963)",
+   "TypeScript (966)",
    "Markdown (253)",
-   "SQL (195)",
+   "SQL (199)",
    "JavaScript (119)",
    "JSON (84)",
    "CSS (37)",
@@ -170,10 +170,10 @@
   "dependencias": 13,
   "dev_dependencias": 22,
   "principais": {
-   "@supabase/supabase-js": "^2.120.0",
+   "@supabase/supabase-js": "^2.120.1",
    "react": "^19.3.1",
    "react-dom": "^19.3.1",
-   "react-router-dom": "^7.18.7",
+   "react-router-dom": "^7.18.8",
    "zod": "^4.6.7"
   },
   "engines": {
@@ -982,7 +982,7 @@
   {
    "arquivo": "docs/DATABASE_DICTIONARY.md",
    "titulo": "Dicionário de dados — site_private (Etapa 35)",
-   "linhas": 652
+   "linhas": 655
   },
   {
    "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
@@ -1282,7 +1282,7 @@
   {
    "arquivo": "docs/RUNBOOK_INCIDENTES.md",
    "titulo": "Runbooks de incidente (Etapa 49)",
-   "linhas": 221
+   "linhas": 226
   },
   {
    "arquivo": "docs/RUNBOOK_PEDIDO_TITULAR.md",
@@ -1438,6 +1438,7 @@
    "GOOGLE_PLACES_API_KEY",
    "GOOGLE_PLACE_ID",
    "LEAD_SCHEMA_STRICT",
+   "OPERATIONS_ALERT_EMAIL",
    "OPERATIONS_ALERT_WEBHOOK_TOKEN",
    "OPERATIONS_ALERT_WEBHOOK_URL",
    "PRESENT_TOKEN_SECRET",
@@ -1492,7 +1493,6 @@
   ],
   "usadas_no_front": [
    "CATALOG_BASE_URL",
-   "COMMERCIAL_TEAM_ALERT_EMAIL",
    "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
    "COMMERCIAL_TEAM_WEBHOOK_URL",
    "CRON_SECRET",
@@ -1594,7 +1594,7 @@
    {
     "pacote": "@supabase/supabase-js",
     "servico": "Supabase",
-    "versao": "^2.120.0"
+    "versao": "^2.120.1"
    },
    {
     "pacote": "@vercel/analytics",
@@ -1614,7 +1614,7 @@
    },
    {
     "host": "api.resend.com",
-    "arquivos": 2
+    "arquivos": 4
    },
    {
     "host": "cliente.sebraees.com.br",

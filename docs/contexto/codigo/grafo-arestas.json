@@ -16,6 +16,9 @@
   ],
   "api/_lib/commercialTeamAlerts.ts": [
    "api/_lib/identifiers.ts",
+   "api/_lib/internalEmail.ts",
+   "api/_lib/notificationProviders.ts",
+   "api/_lib/notificationTypes.ts",
    "api/_lib/observability.ts",
    "api/_lib/siteDatabase.ts",
    "api/_lib/siteRpcContract.ts"
@@ -65,6 +68,9 @@
    "shared/ideaBands.ts",
    "shared/knowledge.ts"
   ],
+  "api/_lib/internalEmail.ts": [
+   "api/_lib/observability.ts"
+  ],
   "api/_lib/kitCatalog.ts": [
    "shared/catalogAccess.ts",
    "shared/kitAi.ts",
@@ -91,9 +97,19 @@
   "api/_lib/notificationProviders.ts": [
    "api/_lib/notificationTypes.ts"
   ],
+  "api/_lib/operationalAlerts.ts": [
+   "api/_lib/internalEmail.ts",
+   "api/_lib/observability.ts"
+  ],
   "api/_lib/pageShell.ts": [
    "shared/siteName.ts",
    "shared/socialMeta.ts"
+  ],
+  "api/_lib/pedidosParados.ts": [
+   "api/_lib/internalEmail.ts",
+   "api/_lib/observability.ts",
+   "api/_lib/siteDatabase.ts",
+   "shared/businessHours.ts"
   ],
   "api/_lib/persuasionGuard.ts": [
    "shared/persuasionLimits.ts"
@@ -201,6 +217,7 @@
    "api/_lib/eventosVigia.ts",
    "api/_lib/observability.ts",
    "api/_lib/operationalAlerts.ts",
+   "api/_lib/pedidosParados.ts",
    "api/_lib/siteDatabase.ts"
   ],
   "api/contact-requests.ts": [

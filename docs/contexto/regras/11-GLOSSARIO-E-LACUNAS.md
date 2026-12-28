@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e5abb314f3` · branch `main` · 2026-12-28 20:26 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ccd3f5aec4` · branch `main` · 2026-12-28 21:41 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -55,7 +55,6 @@
 | `ContractVersion` (TS) | v1 \| v2 |  | `api/_lib/contractVersion.ts` |
 | `LeadKind` (TS) | quote \| contact |  | `api/_lib/contracts.ts` |
 | `CronName` (TS) | retention \| notifications \| commercial-alerts |  | `api/_lib/cronHeartbeats.ts` |
-| `OperationalAlertEvent` (TS) | notification_queue_alert \| notification_cron_failed \| retention_cron_failed \| commercial_alerts_cron_failed \| public_catalog_unavailable \| retention_backlog_saturated \| cron_watchdog_unhealthy \| cron_watchdog_failed \| ideas_global_budget_near_limit \| site_events_need_attention |  | `api/_lib/operationalAlerts.ts` |
 | `ProviderEventApplyReason` (TS) | duplicate \| delivery_not_found \| delivery_state_already_set |  | `api/_lib/siteDatabase.ts` |
 | `WebhookEventVersion` (TS) | v1 \| v2 |  | `api/_lib/webhookVersion.ts` |
 | `SHARED_SELECTION_ACTIONS` (TS) | 'create', 'read', 'revoke', 'approval-response', 'approval-responses', 'present' |  | `api/_lib/schemas/sharedSelection.ts` |

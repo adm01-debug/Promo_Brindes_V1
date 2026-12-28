@@ -311,7 +311,7 @@
   {
    "arquivo": "scripts/gerar-indice-etapas.mjs",
    "descricao": "Índice de execução dos planos de 22/11/2026 (E-001..E-190 e N-001..N-200). Por que existe: os dois planos declaravam no cabeçalho \"Nenhuma etapa deste",
-   "linhas": 187,
+   "linhas": 191,
    "env": [],
    "npm_scripts": [
     "planos:indice"

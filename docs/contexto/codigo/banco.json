@@ -6,7 +6,7 @@
   "shared/site-database.types.ts",
   "site-supabase/supabase/migrations"
  ],
- "migrations": 123,
+ "migrations": 125,
  "seeds": [],
  "avisos": [
   "6 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -98,6 +98,7 @@
   "list_site_contact_requests",
   "list_site_quote_requests",
   "lookup_site_notification_suppression",
+  "mark_site_quotes_reminded",
   "matches_my_briefing_asset_upload",
   "owns_my_briefing_asset_path",
   "preflight_site_lead_request",
@@ -187,6 +188,7 @@
   "site_private.notification_request_suppressed",
   "site_private.publicar_lead_captado",
   "site_private.queue_briefing_asset_deletion",
+  "site_private.quote_idle_milestone",
   "site_private.quote_notification_payload",
   "site_private.record_quote_status_event",
   "site_private.reprocess_notification_deliveries_core",
@@ -195,6 +197,8 @@
   "site_private.set_updated_at",
   "site_private.shared_selection_branding_is_valid",
   "site_private.suppress_notification_delivery",
+  "site_quotes_awaiting_first_reply",
+  "site_quotes_without_progress",
   "tarefas_processar_evento",
   "update_site_contact_status",
   "update_site_quote_status",
@@ -4846,6 +4850,11 @@
    "usada_em": 1
   },
   {
+   "nome": "mark_site_quotes_reminded",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "preflight_site_lead_request",
    "definida": true,
    "usada_em": 1
@@ -4982,6 +4991,16 @@
   },
   {
    "nome": "site_notification_queue_health",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "site_quotes_awaiting_first_reply",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "site_quotes_without_progress",
    "definida": true,
    "usada_em": 1
   },
