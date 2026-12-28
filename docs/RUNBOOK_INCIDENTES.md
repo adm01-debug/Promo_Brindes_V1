@@ -51,7 +51,8 @@ original já têm runbook dedicado:
 
 A rotina `/api/commercial-alerts` (agendada no GitHub a cada 5 minutos, na prática cerca de 10)
 chama `public.eventos_cuidar()`, que encerra o que não pode mais sair e refaz o que falhou ao
-publicar. O alerta sai uma vez por hora enquanto o problema durar:
+publicar. O alerta sai uma vez por hora enquanto o problema durar (por webhook, só se o destino
+descartar `Idempotency-Key` repetida):
 
 - `erro_ao_publicar`: o pedido foi gravado, o aviso não. A rodada tenta de novo; se não some,
   o defeito está na montagem do aviso (`evento_publicacao_falha.motivo` traz o código).
@@ -211,6 +212,9 @@ morta depois de um bounce temporário.
 o alerta operacional (`api/_lib/operationalAlerts.ts`): para `OPERATIONS_ALERT_WEBHOOK_URL`,
 se for uma URL HTTPS; sem ela, por e-mail para `OPERATIONS_ALERT_EMAIL` (ou para a reserva do
 código, e o próprio e-mail diz que a reserva está em uso), no máximo uma vez por hora por tipo.
+Quem garante o limite é a `Idempotency-Key`, que muda a cada hora: o provedor de e-mail descarta a
+repetida. Antes de ligar um webhook, confira que o destino também descarta; senão chegam cerca de
+12 avisos por hora.
 O limiar de idade é calibrado como 3x a cadência do cron
 (15 min), para tolerar até duas invocações perdidas sem soar o alarme por um atraso
 isolado. Confirmado por soak test (Etapa 38,

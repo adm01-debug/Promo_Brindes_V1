@@ -831,6 +831,10 @@ export type Database = {
         Returns: Json
       }
       site_notification_queue_health: { Args: never; Returns: Json }
+      site_quotes_awaiting_first_reply: {
+        Args: { p_limit?: number }
+        Returns: Json
+      }
       site_quotes_without_progress: {
         Args: { p_limit?: number }
         Returns: Json
@@ -2160,6 +2164,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      apagamento_automatico_ligado: { Args: never; Returns: boolean }
       assert_site_operator: {
         Args: never
         Returns: {

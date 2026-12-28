@@ -284,7 +284,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <aside className="utility-bar" aria-label="Atendimento rápido">
         <div className="container utility-bar__inner">
           <span><i aria-hidden="true" /> Estratégia de marca em forma de presente</span>
-          <div className="utility-bar__actions">{customerAreaEnabled && <Link to="/minha-conta"><UserRound size={14} /> {CUSTOMER_AREA_LABEL}</Link>}<a className="utility-bar__urgent" href={commercialPhoneHref()} title={`Briefing urgente? ${COMMERCIAL_HOURS.charAt(0).toUpperCase()}${COMMERCIAL_HOURS.slice(1)}`}>Briefing urgente? {COMMERCIAL_PHONE_DISPLAY} · seg–sex, 9h–18h</a><a href={buildDefaultWhatsAppHref()} target="_blank" rel="noopener noreferrer" onClick={() => trackFunnelEvent('whatsapp_opened', { placement: 'utility' })}>WhatsApp</a></div>
+          <div className="utility-bar__actions">{customerAreaEnabled && <Link to="/minha-conta"><UserRound size={14} /> {CUSTOMER_AREA_LABEL}</Link>}<a className="utility-bar__urgent" href={commercialPhoneHref()} title={`Briefing urgente? ${COMMERCIAL_HOURS.charAt(0).toUpperCase()}${COMMERCIAL_HOURS.slice(1)}`}>Briefing urgente? {COMMERCIAL_PHONE_DISPLAY} · seg–sex, 8h–18h</a><a href={buildDefaultWhatsAppHref()} target="_blank" rel="noopener noreferrer" onClick={() => trackFunnelEvent('whatsapp_opened', { placement: 'utility' })}>WhatsApp</a></div>
         </div>
       </aside>
       <header ref={headerRef} className="site-header">
@@ -376,7 +376,8 @@ export function Layout({ children }: { children: ReactNode }) {
       </header>
 
       {/* Z-108: progresso ideia → seleção → kit → briefing, com frase calculada das categorias reais. */}
-      <ProgressTrail items={cart.items} campaign={cart.campaign} categories={categories.data} />
+      {/* Z-290: quem abre o QR do presente não está comprando; a barra do orçamento fica fora. */}
+      {location.pathname.startsWith('/presente/') ? null : <ProgressTrail items={cart.items} campaign={cart.campaign} categories={categories.data} />}
 
       <main id="conteudo" tabIndex={-1}>{children}</main>
       {/* N-064: atalho de volta ao topo, fora do fluxo para não deslocar a leitura. */}

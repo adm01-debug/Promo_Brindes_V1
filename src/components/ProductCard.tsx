@@ -76,7 +76,7 @@ function ProductCardBase({ product, categoryName, priority = false, comparison }
         </div>
       )}
       <div className="product-card__body">
-        <p className="product-card__eyebrow">{categoryName || 'Brindes corporativos'} · Cód. {product.sku}</p>
+        <p className="product-card__eyebrow"><span className="product-card__category">{categoryName || 'Brindes corporativos'}</span><span className="product-card__sku"> · Cód. {product.sku}</span></p>
         <Link className="product-card__title" to={`/produto/${product.slug}`} state={linkState}>{product.name}</Link>
         <p className="product-card__description">
           {product.shortDescription || (product.allowsPersonalization ? 'Personalize este produto para sua próxima ação de marca.' : 'Consulte nosso time de especialistas para escolher este produto.')}
@@ -90,7 +90,7 @@ function ProductCardBase({ product, categoryName, priority = false, comparison }
           <div className="product-card__actions">
             {comparison && (
               <button
-                className={`product-card__compare ${comparison.selected ? 'is-selected' : ''}`}
+                className={`product-card__compare ${comparison.selected ? 'is-selected' : ''}${comparison.disabled && !comparison.selected ? ' is-limit' : ''}`}
                 type="button"
                 id={comparison.controlId}
                 ref={comparison.controlRef}

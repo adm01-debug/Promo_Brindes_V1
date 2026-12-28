@@ -30,7 +30,7 @@ Toca: `src/lib/swipeStyle.ts`, teste · Depende: Z-112 · Gate: C, T
 
 ### Z-116 · Resultado do swipe = seleção pronta + cartão
 Toca: `SwipePage.tsx`, `api/og-card.ts` (tipo `swipe`) · Depende: Z-115, Z-092 · Gate: C
-- [x] Seleção já na gaveta; "mandar para o time" (Z-094); "ver tudo no catálogo" — o cartão de imagem sai pela capa estática da campanha (Z-092), sem `api/og-card.ts`
+- [x] Seleção já na gaveta; "mandar para o time" (Z-094); "ver tudo no catálogo" — desvio: não há tipo `swipe`; o link `/campanha/<token>` usa o cartão que `api/og-card.ts` gera (`campaignCardImage`, evolução da Z-243), e a capa estática (Z-092) é só o fallback sem token
 
 ### Z-117 · Swipe fase 3: catálogo inteiro
 Depende: Z-116, sinal do Promo Gifts de banco pronto (ZD-09 anexo) · Gate: C, D

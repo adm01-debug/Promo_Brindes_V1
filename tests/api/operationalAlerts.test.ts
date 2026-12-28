@@ -26,6 +26,12 @@ describe('alertas operacionais', () => {
     }));
   });
 
+  it('webhook que descarta a chave repetida conta como avisado', async () => {
+    vi.stubEnv('OPERATIONS_ALERT_WEBHOOK_URL', 'https://alertas.example.test/hook');
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('', { status: 409 })));
+    await expect(sendOperationalAlert('notification_cron_failed', {})).resolves.toBe(true);
+  });
+
   describe('sem webhook, por e-mail interno', () => {
     const RESEND = 'https://api.resend.com/emails';
     const AGORA = new Date('2026-12-28T13:40:00Z');

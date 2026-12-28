@@ -36,6 +36,11 @@ function hourlyKey(event: OperationalAlertEvent, now: Date): string {
   return `ops-${event}-${now.toISOString().slice(0, 13)}`;
 }
 
+/** 409: esta hora já teve alerta deste tipo; quem recebe descartou a chave repetida. */
+function delivered(response: Response): boolean {
+  return response.ok || response.status === 409;
+}
+
 /** Os detalhes já são técnicos; isto impede que um e-mail ou telefone escape por engano. */
 function technicalDetails(details: Record<string, unknown>): string {
   return JSON.stringify(details, null, 2).slice(0, 4_000)
@@ -46,7 +51,8 @@ function technicalDetails(details: Record<string, unknown>): string {
 async function sendAlertEmail(event: OperationalAlertEvent, details: Record<string, unknown>, now: Date, signal: AbortSignal): Promise<boolean> {
   const apiKey = process.env.RESEND_API_KEY?.trim();
   const from = process.env.SITE_EMAIL_FROM?.trim();
-  if (process.env.VERCEL_ENV !== 'production' || !apiKey || !from) return false;
+  if (process.env.VERCEL_ENV !== 'production') return false;
+  if (!apiKey || !from) return false;
   const to = internalEmail('OPERATIONS_ALERT_EMAIL');
   const reserve = internalEmailsOnReserve();
   const response = await fetch('https://api.resend.com/emails', {
@@ -66,8 +72,7 @@ async function sendAlertEmail(event: OperationalAlertEvent, details: Record<stri
       ].join('\n'),
     }),
   });
-  // 409: esta hora já teve alerta deste tipo (a chave se repete com outro conteúdo).
-  return response.ok || response.status === 409;
+  return delivered(response);
 }
 
 export async function sendOperationalAlert(event: OperationalAlertEvent, details: Record<string, unknown>, now = new Date()): Promise<boolean> {
@@ -92,7 +97,7 @@ export async function sendOperationalAlert(event: OperationalAlertEvent, details
       // E-041: versão do contrato do alerta operacional (campo novo e aditivo).
       body: JSON.stringify({ version: 'v1', event, occurredAt: now.toISOString(), details }),
     });
-    return response.ok;
+    return delivered(response);
   } catch (error) {
     if (!endpoint) logServerWarning('operational_alert_not_sent', { event, errorClass: errorClass(error) });
     return false;

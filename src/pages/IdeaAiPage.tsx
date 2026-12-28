@@ -37,9 +37,10 @@ import {
 } from '../../shared/ideaBands';
 import { SectorDemand } from '../components/social/SectorDemand';
 import { rememberSector, rememberedSector } from '../lib/sectorMemory';
-import { IDEAS_CLOSED_MESSAGE, IDEA_PRICE_NOTE, ideaRequestError, parseIdeaResponse, type IdeaPath, type IdeaRequest, type IdeaResponse } from '../../shared/ideaResult';
+import { ideasClosedMessage, IDEA_PRICE_NOTE, ideaRequestError, parseIdeaResponse, type IdeaPath, type IdeaRequest, type IdeaResponse } from '../../shared/ideaResult';
 import { useQuoteCart } from '../context/quoteCart';
 import { trackFunnelEvent, type ExperienceOrigin, type IdeaErrorReason } from '../lib/analytics';
+import { isRoutePublished } from '../lib/featureFlags';
 import { combinedIdeaText, ideaCampaignText, ideaItemCount, IDEA_BRIEFING_PREFIX } from '../lib/ideaCampaign';
 import { buildSelectionWhatsAppHref } from '../lib/whatsappContact';
 import { navLabelFor } from '../lib/navigation';
@@ -104,7 +105,7 @@ export default function IdeaAiPage() {
     controllerRef.current = controller;
     setStatus('loading');
     setErro(null);
-    trackFunnelEvent('idea_request', { origem: (origem === 'quiz' || origem === 'swipe' ? origem : 'ideias') as ExperienceOrigin });
+    trackFunnelEvent('idea_request', { origem: (origem === 'quiz' || origem === 'swipe' ? origem : 'ideias') as ExperienceOrigin, faixa_verba_qtd: `${verba}/${quantidade}` });
     try {
       const response = await fetch('/api/ideas', {
         method: 'POST',
@@ -274,7 +275,6 @@ export default function IdeaAiPage() {
           <fieldset className="idea-ai__bands">
             <legend>Prazo (opcional)</legend>
             <div className="idea-ai__chips">
-              <button type="button" className="idea-ai__chip" aria-pressed={prazo === 'a-definir'} onClick={() => setPrazo('a-definir')}>Ainda não sei</button>
               {IDEA_DEADLINE_BANDS.map((band) => (
                 <button key={band.value} type="button" className="idea-ai__chip" aria-pressed={prazo === band.value} onClick={() => setPrazo(band.value)}>{band.label}</button>
               ))}
@@ -295,7 +295,7 @@ export default function IdeaAiPage() {
           <div className="idea-ai__loading" role="status" aria-live="polite">
             <Loader2 className="spin" size={20} aria-hidden="true" />
             <p>{IDEA_THINKING_MESSAGE}</p>
-            <button type="button" className="button" onClick={cancelar}>Cancelar</button>
+            <button type="button" className="button button--outline" onClick={cancelar}>Cancelar</button>
           </div>
         ) : null}
 
@@ -335,22 +335,22 @@ export default function IdeaAiPage() {
             {combinados.length > 1 ? (
               <div className="idea-ai__handoff">
                 <button type="button" className="button button--primary" onClick={levarParaBriefing}>Levar combinado para o briefing</button>
-                <button type="button" className="button" onClick={mandarParaAtendimento}>Mandar combinado para quem atende</button>
+                <button type="button" className="button button--outline" onClick={mandarParaAtendimento}>Mandar combinado para quem atende</button>
               </div>
             ) : null}
 
             <p className="idea-ai__note">{resultado.semTexto || caminhos.some((path) => path.semTexto) ? IDEA_GUARDED_NOTE : IDEA_AI_LABEL} {IDEA_PRICE_NOTE}</p>
             <SectorDemand sector={setor} />
-            <p className="idea-ai__note"><Link to="/catalogo">Abrir o catálogo completo</Link> · <Link to="/escolher">Escolher produto a produto</Link></p>
+            <p className="idea-ai__note"><Link to="/catalogo">Abrir o catálogo completo</Link>{isRoutePublished('/escolher') ? <> · <Link to="/escolher">Escolher produto a produto</Link></> : null}</p>
           </div>
         ) : null}
 
         {status === 'done' && (!resultado || caminhos.length === 0) ? (
           <div className="idea-ai__empty">
-            <p>{resultado === null && erro === null ? IDEAS_CLOSED_MESSAGE : IDEA_EMPTY_MESSAGE}</p>
+            <p>{resultado === null && erro === null ? ideasClosedMessage(isRoutePublished('/quiz')) : IDEA_EMPTY_MESSAGE}</p>
             <div className="idea-ai__empty-actions">
               <Link className="button button--primary" to="/catalogo">Ver o catálogo <ArrowRight size={16} aria-hidden="true" /></Link>
-              <Link className="button" to="/quiz">Responder o quiz de campanha</Link>
+              {isRoutePublished('/quiz') ? <Link className="button button--outline" to="/quiz">Responder o quiz de campanha</Link> : null}
             </div>
           </div>
         ) : null}

@@ -78,3 +78,11 @@ describe('MagazineSheet — capa e aprovação (Z-190)', () => {
     expect(screen.getByText('01/01/2026')).toBeInTheDocument();
   });
 });
+
+describe('MagazineSheet — numeração da folha', () => {
+  it('numera a folha como o contador do leitor, com a capa sendo a página 1', () => {
+    render(<MagazineSheet page={{ index: 1, kind: 'itens', items: [item()] }} edition={edition()} total={3} />);
+    expect(screen.getByText('2 / 3')).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'Página 2 de 3' })).toBeInTheDocument();
+  });
+});

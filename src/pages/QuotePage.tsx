@@ -17,6 +17,7 @@ import { minimumQuantityNotice } from '../lib/quantityAdjustment';
 import { useQuoteCart } from '../context/quoteCart';
 import { useCustomerAuth } from '../context/customerAuth';
 import { buildQuotePayload, submitQuoteRequest } from '../lib/quoteRequest';
+import { afterPointerRelease } from '../lib/afterPointerRelease';
 import { draftAgeBand, trackFunnelEvent, type QuoteFormField } from '../lib/analytics';
 import { ClientRequestError, clearSubmissionAttempt, getOrCreateSubmissionAttempt } from '../lib/http';
 import { contactFieldErrors } from '../lib/serverFieldErrors';
@@ -33,7 +34,8 @@ import {
   CAMPAIGN_MOODS,
   CAMPAIGN_SCALES,
 } from '../lib/campaignPresets';
-import { EMPTY_QUOTE_BRIEFING, getQuoteBriefingValidationError, localizedDate, normalizeQuoteBriefing, quoteBriefingChannelNotice, quoteBriefingLabels, shortDeadlineNotice } from '../lib/quoteBriefing';
+import { EMPTY_QUOTE_BRIEFING, getQuoteBriefingValidationError, localizedDate, normalizeQuoteBriefing, quoteBriefingChannelNotice, quoteBriefingLabels } from '../lib/quoteBriefing';
+import { shortDeadlineNotice } from '../lib/leadTime';
 import { fetchProductsByIds } from '../lib/catalog';
 import { readQuoteOrigin } from '../lib/quoteOrigin';
 import { clearQuoteRepeat, loadQuoteRepeat, repeatBriefingFields } from '../lib/quoteRepeat';
@@ -140,6 +142,9 @@ export default function QuotePage() {
   const [briefingErrors, setBriefingErrors] = useState<Partial<Record<keyof QuoteBriefingForm, string>>>({});
   // N-147: o campo só mostra erro depois que a pessoa tentou sair dele (ou tentou enviar).
   const [touchedFields, setTouchedFields] = useState<Partial<Record<keyof QuoteContact, boolean>>>({});
+  // Z-105: o resumo no topo é do envio. Se surgisse ao sair de um campo, empurraria
+  // o formulário e o clique seguinte (no aceite, no botão) se perderia.
+  const [submitAttempted, setSubmitAttempted] = useState(false);
   // Z-251: estado da consulta de CNPJ (enquanto consulta e o aviso do resultado).
   const [cnpjBusy, setCnpjBusy] = useState(false);
   const [cnpjNote, setCnpjNote] = useState('');
@@ -481,17 +486,53 @@ export default function QuotePage() {
     requestAttemptRef.current = null;
     clearSubmissionAttempt(STORAGE_KEYS.quoteAttempt.name);
     if (errors[key]) setErrors((current) => ({ ...current, [key]: undefined }));
+    // Z-105: o recebimento só resolve (ou mantém) o conflito de datas; reavalia o
+    // erro do evento com o novo valor em vez de apagá-lo.
+    if (key === 'deadline' && briefingErrors.eventDate) {
+      const error = getQuoteBriefingValidationError({ ...briefing, budgetScope: '', budgetRange: '' }, value as string, minimumDeadline);
+      setBriefingErrors((current) => ({ ...current, eventDate: error?.message }));
+    }
   }
 
   // N-147: valida uma única chave ao sair do campo, reaproveitando `validate`.
-  function validateField<Key extends keyof QuoteContact>(key: Key, nextContact: QuoteContact) {
+  // Avalia só na hora de mostrar (`latestDraftRef`): entre o blur e o fim do clique o
+  // valor pode ter mudado.
+  function validateField<Key extends keyof QuoteContact>(key: Key) {
     if (submittingRef.current) return;
-    setTouchedFields((current) => (current[key] ? current : { ...current, [key]: true }));
-    const message = validate(nextContact)[key];
-    // N-160: o funil não via em qual campo o visitante para. Só o nome do
-    // campo sai; nunca o valor digitado nem a mensagem.
-    if (message) trackFunnelEvent('quote_validation_failed', { field: key });
-    setErrors((current) => (current[key] === message ? current : { ...current, [key]: message }));
+    afterPointerRelease(() => {
+      const message = validate(latestDraftRef.current.contact)[key];
+      // N-160: o funil não via em qual campo o visitante para. Só o nome do
+      // campo sai; nunca o valor digitado nem a mensagem.
+      if (message) trackFunnelEvent('quote_validation_failed', { field: key });
+      setTouchedFields((current) => (current[key] ? current : { ...current, [key]: true }));
+      setErrors((current) => (current[key] === message ? current : { ...current, [key]: message }));
+    });
+  }
+
+  // Z-105: data do evento e par de verba também avisam ao sair do campo, com a
+  // mesma regra do envio. A data é avaliada sem a verba, e vice-versa, para o
+  // erro de um não esconder o do outro.
+  function validateBriefingFields(fields: Array<'eventDate' | 'budgetScope' | 'budgetRange'>) {
+    if (submittingRef.current) return;
+    afterPointerRelease(() => {
+      const latest = latestDraftRef.current;
+      const subject = fields.includes('eventDate')
+        ? { ...latest.briefing, budgetScope: '' as const, budgetRange: '' as const }
+        : { ...latest.briefing, eventDate: '' };
+      const error = getQuoteBriefingValidationError(subject, latest.contact.deadline, minimumDeadline);
+      const failed = fields.find((field) => field === error?.field);
+      if (failed) trackFunnelEvent('quote_validation_failed', { field: failed });
+      setBriefingErrors((current) => ({
+        ...current,
+        ...Object.fromEntries(fields.map((field) => [field, field === failed ? error?.message : undefined])),
+      }));
+    });
+  }
+
+  // Passar de um campo de verba para o outro ainda é preencher o par.
+  function validateBudgetPair(next: EventTarget | null) {
+    const id = next instanceof HTMLElement ? next.id : '';
+    if (id !== 'budgetScope' && id !== 'budgetRange') validateBriefingFields(['budgetScope', 'budgetRange']);
   }
 
   function updateBriefing<Key extends keyof QuoteBriefingForm>(key: Key, value: QuoteBriefingForm[Key]) {
@@ -624,6 +665,7 @@ export default function QuotePage() {
       return;
     }
     const nextErrors = validate(contact);
+    setSubmitAttempted(true);
     setErrors(nextErrors);
     setTouchedFields(
       Object.fromEntries(Object.keys(QUOTE_CONTACT_LABELS).map((field) => [field, true])) as Partial<
@@ -965,7 +1007,7 @@ export default function QuotePage() {
                     message: briefingErrors[field] as string,
                   })),
               ];
-              if (!summary.length) return null;
+              if (!submitAttempted || !summary.length) return null;
               return (
                 <div className="quote-form-errors" role="group" aria-labelledby="quote-form-errors-title">
                   <p id="quote-form-errors-title">
@@ -982,19 +1024,19 @@ export default function QuotePage() {
               );
             })()}
             <div className="form-grid">
-              <div className="form-field"><label htmlFor="name">Seu nome *</label><input id="name" name="name" autoComplete="name" maxLength={100} value={contact.name} onChange={(event) => updateField('name', event.target.value)} onBlur={() => validateField('name', contact)} aria-invalid={Boolean(touchedFields.name && errors.name)} aria-describedby={touchedFields.name && errors.name ? 'name-error' : undefined} />{touchedFields.name && errors.name && <span id="name-error" className="field-error">{errors.name}</span>}</div>
-              <div className="form-field form-field--wide"><label htmlFor="cnpj">CNPJ <span>opcional</span></label><div className="cnpj-field"><input id="cnpj" name="cnpj" inputMode="numeric" autoComplete="off" maxLength={18} placeholder="00.000.000/0000-00" value={contact.cnpj ? formatCnpj(contact.cnpj) : formatCnpj('')} onChange={(event) => { updateField('cnpj', event.target.value.replace(/\D/g, '')); setCnpjNote(''); }} onBlur={() => { if ((contact.cnpj || '').replace(/\D/g, '').length === 14) void fillFromCnpj(); }} /><button type="button" className="cnpj-field__button" onClick={() => void fillFromCnpj()} disabled={cnpjBusy || !(contact.cnpj || '').replace(/\D/g, '').length}>{cnpjBusy ? 'Consultando…' : 'Buscar dados'}</button></div><small>Com o CNPJ preenchemos a razão social e o setor — você pode corrigir o que quiser.</small>{cnpjNote && <span className="cnpj-field__note" role="status">{cnpjNote}</span>}</div>
-              <div className="form-field"><label htmlFor="company">Empresa *</label><input id="company" name="company" autoComplete="organization" maxLength={150} value={contact.company} onChange={(event) => updateField('company', event.target.value)} onBlur={() => validateField('company', contact)} aria-invalid={Boolean(touchedFields.company && errors.company)} aria-describedby={touchedFields.company && errors.company ? 'company-error' : undefined} />{touchedFields.company && errors.company && <span id="company-error" className="field-error">{errors.company}</span>}</div>
+              <div className="form-field"><label htmlFor="name">Seu nome *</label><input id="name" name="name" autoComplete="name" maxLength={100} value={contact.name} onChange={(event) => updateField('name', event.target.value)} onBlur={() => validateField('name')} aria-invalid={Boolean(touchedFields.name && errors.name)} aria-describedby={touchedFields.name && errors.name ? 'name-error' : undefined} />{touchedFields.name && errors.name && <span id="name-error" className="field-error">{errors.name}</span>}</div>
+              <div className="form-field form-field--wide"><label htmlFor="cnpj">CNPJ <span>opcional</span></label><div className="cnpj-field"><input id="cnpj" name="cnpj" inputMode="numeric" autoComplete="off" maxLength={18} placeholder="00.000.000/0000-00" value={contact.cnpj ? formatCnpj(contact.cnpj) : formatCnpj('')} onChange={(event) => { updateField('cnpj', event.target.value.replace(/\D/g, '')); setCnpjNote(''); }} onBlur={() => { validateField('cnpj'); if (isValidCnpj(contact.cnpj || '')) void fillFromCnpj(); }} aria-invalid={Boolean(touchedFields.cnpj && errors.cnpj)} aria-describedby={touchedFields.cnpj && errors.cnpj ? 'cnpj-error' : undefined} /><button type="button" className="cnpj-field__button" onClick={() => void fillFromCnpj()} disabled={cnpjBusy || !(contact.cnpj || '').replace(/\D/g, '').length}>{cnpjBusy ? 'Consultando…' : 'Buscar dados'}</button></div><small>Com o CNPJ preenchemos a razão social e o setor — você pode corrigir o que quiser.</small>{touchedFields.cnpj && errors.cnpj ? <span id="cnpj-error" className="field-error">{errors.cnpj}</span> : cnpjNote && <span className="cnpj-field__note" role="status">{cnpjNote}</span>}</div>
+              <div className="form-field"><label htmlFor="company">Empresa *</label><input id="company" name="company" autoComplete="organization" maxLength={150} value={contact.company} onChange={(event) => updateField('company', event.target.value)} onBlur={() => validateField('company')} aria-invalid={Boolean(touchedFields.company && errors.company)} aria-describedby={touchedFields.company && errors.company ? 'company-error' : undefined} />{touchedFields.company && errors.company && <span id="company-error" className="field-error">{errors.company}</span>}</div>
               <div className="form-field"><label htmlFor="sector">Setor <span>opcional</span></label><input id="sector" name="sector" maxLength={120} placeholder="Ex.: Fabricação de cosméticos" value={contact.sector || ''} onChange={(event) => updateField('sector', event.target.value)} /></div>
-              <div className="form-field"><label htmlFor="email">Seu e-mail *</label><input id="email" name="email" type="email" inputMode="email" autoComplete="email" maxLength={160} value={contact.email} onChange={(event) => updateField('email', event.target.value)} onBlur={() => validateField('email', contact)} aria-invalid={Boolean(touchedFields.email && errors.email)} aria-describedby={touchedFields.email && errors.email ? 'email-error' : undefined} />{touchedFields.email && errors.email && <span id="email-error" className="field-error">{errors.email}</span>}</div>
-              <div className="form-field"><label htmlFor="phone">Telefone / WhatsApp *</label><input id="phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" maxLength={16} placeholder="(11) 99999-9999" value={contact.phone} onChange={(event) => updateField('phone', formatPhone(event.target.value))} onBlur={() => validateField('phone', contact)} aria-invalid={Boolean(touchedFields.phone && errors.phone)} aria-describedby={touchedFields.phone && errors.phone ? 'phone-error' : undefined} />{touchedFields.phone && errors.phone && <span id="phone-error" className="field-error">{errors.phone}</span>}</div>
+              <div className="form-field"><label htmlFor="email">Seu e-mail *</label><input id="email" name="email" type="email" inputMode="email" autoComplete="email" maxLength={160} value={contact.email} onChange={(event) => updateField('email', event.target.value)} onBlur={() => validateField('email')} aria-invalid={Boolean(touchedFields.email && errors.email)} aria-describedby={touchedFields.email && errors.email ? 'email-error' : undefined} />{touchedFields.email && errors.email && <span id="email-error" className="field-error">{errors.email}</span>}</div>
+              <div className="form-field"><label htmlFor="phone">Telefone / WhatsApp *</label><input id="phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" maxLength={16} placeholder="(11) 99999-9999" value={contact.phone} onChange={(event) => updateField('phone', formatPhone(event.target.value))} onBlur={() => validateField('phone')} aria-invalid={Boolean(touchedFields.phone && errors.phone)} aria-describedby={touchedFields.phone && errors.phone ? 'phone-error' : undefined} />{touchedFields.phone && errors.phone && <span id="phone-error" className="field-error">{errors.phone}</span>}</div>
               <div className="form-field"><label htmlFor="city">Cidade / UF <span>opcional</span></label><input id="city" name="city" autoComplete="address-level2" maxLength={100} placeholder="Ex.: São Paulo / SP" value={contact.city} onChange={(event) => updateField('city', event.target.value)} /></div>
-              <div className="form-field"><label htmlFor="deadline">Quando você precisa receber? <span>opcional</span></label><input id="deadline" name="deadline" type="date" min={minimumDeadline} value={contact.deadline} onChange={(event) => updateField('deadline', event.target.value)} onBlur={() => validateField('deadline', contact)} aria-invalid={Boolean(touchedFields.deadline && errors.deadline)} aria-describedby={touchedFields.deadline && errors.deadline ? 'deadline-error' : deadlineNotice ? 'deadline-notice' : undefined} />{touchedFields.deadline && errors.deadline && <span id="deadline-error" className="field-error">{errors.deadline}</span>}{!errors.deadline && deadlineNotice && <small id="deadline-notice" className="field-hint" role="status">{deadlineNotice.message}</small>}</div>
+              <div className="form-field"><label htmlFor="deadline">Quando você precisa receber? <span>opcional</span></label><input id="deadline" name="deadline" type="date" min={minimumDeadline} value={contact.deadline} onChange={(event) => updateField('deadline', event.target.value)} onBlur={() => { validateField('deadline'); if (briefing.eventDate) validateBriefingFields(['eventDate']); }} aria-invalid={Boolean(touchedFields.deadline && errors.deadline)} aria-describedby={touchedFields.deadline && errors.deadline ? 'deadline-error' : deadlineNotice ? 'deadline-notice' : undefined} />{touchedFields.deadline && errors.deadline && <span id="deadline-error" className="field-error">{errors.deadline}</span>}{!errors.deadline && deadlineNotice && <small id="deadline-notice" className="field-hint" role="status">{deadlineNotice.message}</small>}</div>
               <div className="form-field form-field--wide"><label htmlFor="actionName">Como você chama esta ação? <span>opcional</span></label><input id="actionName" name="actionName" maxLength={100} placeholder="Ex.: Kit de boas-vindas do time 2026" value={briefing.actionName} onChange={(event) => updateBriefing('actionName', event.target.value)} /><small>Um nome ajuda nosso time de especialistas a reconhecer este briefing.</small></div>
-              <div className="form-field"><label htmlFor="eventDate">Quando é o evento? <span>opcional</span></label><input id="eventDate" name="eventDate" type="date" min={minimumDeadline} value={briefing.eventDate} onChange={(event) => updateBriefing('eventDate', event.target.value)} aria-invalid={Boolean(briefingErrors.eventDate)} aria-describedby={briefingErrors.eventDate ? 'event-date-error' : eventDateNotice ? 'event-date-help event-date-notice' : 'event-date-help'} />{briefingErrors.eventDate ? <span id="event-date-error" className="field-error">{briefingErrors.eventDate}</span> : <><small id="event-date-help">Se for diferente da data de recebimento.</small>{eventDateNotice && <small id="event-date-notice" className="field-hint" role="status">{eventDateNotice.message}</small>}</>}</div>
+              <div className="form-field"><label htmlFor="eventDate">Quando é o evento? <span>opcional</span></label><input id="eventDate" name="eventDate" type="date" min={minimumDeadline} value={briefing.eventDate} onChange={(event) => updateBriefing('eventDate', event.target.value)} onBlur={() => validateBriefingFields(['eventDate'])} aria-invalid={Boolean(briefingErrors.eventDate)} aria-describedby={briefingErrors.eventDate ? 'event-date-error' : eventDateNotice ? 'event-date-help event-date-notice' : 'event-date-help'} />{briefingErrors.eventDate ? <span id="event-date-error" className="field-error">{briefingErrors.eventDate}</span> : <><small id="event-date-help">Se for diferente da data de recebimento.</small>{eventDateNotice && <small id="event-date-notice" className="field-hint" role="status">{eventDateNotice.message}</small>}</>}</div>
               <div className="form-field"><label htmlFor="deadlineFlexibility">Recebimento <span>opcional</span></label><select id="deadlineFlexibility" name="deadlineFlexibility" value={briefing.deadlineFlexibility} onChange={(event) => updateBriefing('deadlineFlexibility', event.target.value as QuoteBriefingForm['deadlineFlexibility'])}><option value="">Ainda vou confirmar</option>{Object.entries(quoteBriefingLabels.deadlineFlexibility).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></div>
-              <div className="form-field"><label htmlFor="budgetScope">Investimento considerado <span>opcional</span></label><select id="budgetScope" name="budgetScope" value={briefing.budgetScope} onChange={(event) => updateBriefing('budgetScope', event.target.value as QuoteBriefingForm['budgetScope'])} aria-invalid={Boolean(briefingErrors.budgetScope)} aria-describedby={briefingErrors.budgetScope ? 'budget-scope-error' : undefined}><option value="">Prefiro conversar sobre isso</option>{Object.entries(quoteBriefingLabels.budgetScope).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select>{briefingErrors.budgetScope && <span id="budget-scope-error" className="field-error">{briefingErrors.budgetScope}</span>}</div>
-              <div className="form-field"><label htmlFor="budgetRange">Faixa de investimento <span>opcional</span></label><select id="budgetRange" name="budgetRange" value={briefing.budgetRange} onChange={(event) => updateBriefing('budgetRange', event.target.value as QuoteBriefingForm['budgetRange'])} aria-invalid={Boolean(briefingErrors.budgetRange)} aria-describedby={briefingErrors.budgetRange ? 'budget-range-error' : undefined}><option value="">Prefiro conversar sobre isso</option>{Object.entries(quoteBriefingLabels.budgetRange).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select>{briefingErrors.budgetRange && <span id="budget-range-error" className="field-error">{briefingErrors.budgetRange}</span>}</div>
+              <div className="form-field"><label htmlFor="budgetScope">Investimento considerado <span>opcional</span></label><select id="budgetScope" name="budgetScope" value={briefing.budgetScope} onChange={(event) => updateBriefing('budgetScope', event.target.value as QuoteBriefingForm['budgetScope'])} onBlur={(event) => validateBudgetPair(event.relatedTarget)} aria-invalid={Boolean(briefingErrors.budgetScope)} aria-describedby={briefingErrors.budgetScope ? 'budget-scope-error' : undefined}><option value="">Prefiro conversar sobre isso</option>{Object.entries(quoteBriefingLabels.budgetScope).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select>{briefingErrors.budgetScope && <span id="budget-scope-error" className="field-error">{briefingErrors.budgetScope}</span>}</div>
+              <div className="form-field"><label htmlFor="budgetRange">Faixa de investimento <span>opcional</span></label><select id="budgetRange" name="budgetRange" value={briefing.budgetRange} onChange={(event) => updateBriefing('budgetRange', event.target.value as QuoteBriefingForm['budgetRange'])} onBlur={(event) => validateBudgetPair(event.relatedTarget)} aria-invalid={Boolean(briefingErrors.budgetRange)} aria-describedby={briefingErrors.budgetRange ? 'budget-range-error' : undefined}><option value="">Prefiro conversar sobre isso</option>{Object.entries(quoteBriefingLabels.budgetRange).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select>{briefingErrors.budgetRange && <span id="budget-range-error" className="field-error">{briefingErrors.budgetRange}</span>}</div>
               <div className="form-field"><label htmlFor="responseChannel">Como prefere continuar a conversa? <span>opcional</span></label><select id="responseChannel" name="responseChannel" value={briefing.responseChannel} aria-describedby="response-channel-hint" onChange={(event) => updateBriefing('responseChannel', event.target.value as QuoteBriefingForm['responseChannel'])}><option value="">Selecione um canal</option>{Object.entries(quoteBriefingLabels.responseChannel).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select><small id="response-channel-hint">{quoteBriefingChannelNotice(briefing)}</small></div>
               <div className="form-field form-field--wide"><label htmlFor="brandAssetStatus">Identidade visual <span>opcional</span></label><select id="brandAssetStatus" name="brandAssetStatus" value={briefing.brandAssetStatus} onChange={(event) => updateBriefing('brandAssetStatus', event.target.value as QuoteBriefingForm['brandAssetStatus'])}><option value="">Conte para a gente em que ponto está</option>{Object.entries(quoteBriefingLabels.brandAssetStatus).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select><small>Se estiver conectado à sua conta, você pode anexar logo e referências no espaço privado abaixo.</small></div>
               <div className="form-field form-field--wide"><BriefingAssetUploader value={briefingAssetIds} onChange={setBriefingAssetIds} contactEmail={contact.email} onBusyChange={setAssetBusy} /></div>

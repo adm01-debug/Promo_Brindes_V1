@@ -94,7 +94,7 @@ describe('vigia dos crons (F-87)', () => {
     vi.stubEnv('OPERATIONS_ALERT_WEBHOOK_URL', 'https://alertas.test/hook');
     const fetchMock = stubBeats([
       beat({}),
-      beat({ name: 'notifications', status: 'late', isLate: true, secondsSinceActivity: 7_200, consecutiveFailures: 0 }),
+      beat({ name: 'notifications', status: 'late', isLate: true, expectedIntervalSeconds: 900, secondsSinceActivity: 7_200, consecutiveFailures: 0 }),
       beat({ name: 'commercial-alerts', expectedIntervalSeconds: 300 }),
     ]);
     const erro = vi.spyOn(console, 'error').mockImplementation(() => {});

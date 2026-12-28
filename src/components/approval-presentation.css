@@ -238,6 +238,13 @@
   color: rgba(248, 250, 252, 0.45);
 }
 
+/* Tela estreita: as setas no meio cobriam o texto do slide, e a dica de teclado
+   caía sobre as bolinhas. */
+@media (max-width: 899.98px) {
+  .presentation__nav { top: auto; bottom: 6px; transform: none; }
+  .presentation__hint { display: none; }
+}
+
 .presentation__grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));

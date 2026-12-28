@@ -46,7 +46,7 @@ const BASE: PackData = {
   contact: {
     phoneDisplay: '(11) 4637-5517',
     whatsappUrl: 'https://wa.me/551146375517',
-    hours: 'atendimento de segunda a sexta, das 9h às 18h',
+    hours: 'atendimento de segunda a sexta, das 8h às 18h',
   },
   noPriceNote: 'Preço sob consulta.',
   generatedAt: new Date('2026-12-13T12:00:00.000Z'),
