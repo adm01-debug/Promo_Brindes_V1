@@ -1612,6 +1612,33 @@ test('convite editorial de contato valida o essencial sem esconder labels', asyn
   await expect(page.getByLabel('O que você quer fazer acontecer? opcional')).toBeVisible();
 });
 
+// Z-105: o erro que surge ao sair do campo empurra o formulário; o clique que
+// tirou o foco (mouse no desktop, toque no celular) não pode se perder por isso.
+for (const { path, prepare, error } of [
+  { path: '/contato', prepare: (page: Page) => page.locator('#conversation-phone').fill('11'), error: 'Inclua o DDD ou deixe o telefone em branco.' },
+  {
+    path: '/orcamento',
+    prepare: async (page: Page) => {
+      await page.locator('#budgetScope').selectOption('total');
+      await page.locator('#budgetScope').focus();
+    },
+    error: 'Escolha também uma faixa de investimento',
+  },
+]) {
+  test(`sair de campo inválido direto na caixa de consentimento marca a caixa em ${path} (Z-105)`, async ({ page, isMobile }) => {
+    if (path === '/orcamento') await seedQuoteSelection(page);
+    await page.goto(path);
+    // Campo e caixa visíveis juntos: com o campo fora da tela, a ancoragem de rolagem esconde o salto.
+    await page.setViewportSize({ width: page.viewportSize()!.width, height: 1600 });
+    const consent = page.getByRole('checkbox', { name: /Li o aviso de privacidade/ });
+    await prepare(page);
+    await consent.evaluate((node) => node.scrollIntoView({ block: 'center' }));
+    await (isMobile ? consent.tap() : consent.click());
+    await expect(page.getByText(error)).toBeVisible();
+    await expect(consent).toBeChecked();
+  });
+}
+
 test('contato oferece CTA de WhatsApp iniciado pelo visitante', async ({ page }) => {
   await page.goto('/contato');
   const link = page.getByRole('link', { name: 'Chamar no WhatsApp' });

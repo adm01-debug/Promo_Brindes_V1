@@ -195,7 +195,7 @@ Depende: Z-090, Z-115, Z-270 · Gate: C
 
 ### Z-274 · Eventos da IA
 Depende: Z-008 · Gate: C
-- [x] `idea_request` (`faixa_verba`, `faixa_qtd`, `origem`), `idea_result`, `idea_combine`, `idea_to_briefing`, `idea_to_contact`, `idea_error`, mais `quiz_to_ideas` (Z-273) — todos fora da linha de base do contrato
+- [x] `idea_request` (`faixa_verba`, `faixa_qtd`, `origem`), `idea_result`, `idea_combine`, `idea_to_briefing`, `idea_to_contact`, `idea_error`, mais `quiz_to_ideas` (Z-273) — todos fora da linha de base do contrato. **Desvio:** pelo limite de 2 propriedades por evento (Z-008), `faixa_verba` e `faixa_qtd` viajam juntas em `faixa_verba_qtd` (`verba/quantidade`), ao lado de `origem`
 
 ### Z-275 · Custo e teto
 Toca: `api/ideas.ts`, `docs/agentes/vercel-deploy.md`, alerta em `api/commercial-alerts.ts` · Depende: ZD-02 · Gate: C, D
