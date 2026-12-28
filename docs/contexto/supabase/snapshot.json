@@ -9762,11 +9762,15 @@
               "hits": 1
             },
             {
+              "file": "site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql",
+              "hits": 1
+            },
+            {
               "file": "src/lib/customerAccount.ts",
               "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -10068,9 +10072,13 @@
             {
               "file": "site-supabase/supabase/migrations/20261122070000_add_customer_message_events.sql",
               "hits": 1
+            },
+            {
+              "file": "site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.delete_my_data"
@@ -13028,9 +13036,13 @@
             {
               "file": "site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql",
               "hits": 8
+            },
+            {
+              "file": "site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.get_briefing_asset_retention_candidates",
@@ -13662,9 +13674,13 @@
             {
               "file": "site-supabase/supabase/migrations/20261218110000_logo_do_link_security_definer.sql",
               "hits": 1
+            },
+            {
+              "file": "site-supabase/supabase/migrations/20261227020000_link_da_pessoa_e_contato_atual.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [
             "public.get_site_shared_selection",
@@ -13753,9 +13769,17 @@
             {
               "file": "site-supabase/supabase/migrations/20261226213000_include_consent_receipts_in_export.sql",
               "hits": 1
+            },
+            {
+              "file": "site-supabase/supabase/migrations/20261227020000_link_da_pessoa_e_contato_atual.sql",
+              "hits": 1
+            },
+            {
+              "file": "site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 14,
+          "code_total_files": 16,
           "cron": [],
           "db": [
             "public.correct_my_data",
@@ -13824,9 +13848,17 @@
             {
               "file": "site-supabase/supabase/migrations/20261128160000_add_commercial_team_adjustment_alert.sql",
               "hits": 4
+            },
+            {
+              "file": "site-supabase/supabase/migrations/20261227020000_link_da_pessoa_e_contato_atual.sql",
+              "hits": 2
+            },
+            {
+              "file": "site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.get_site_notification_delivery_report",
@@ -14513,9 +14545,13 @@
             {
               "file": "site-supabase/supabase/migrations/20261227013000_lead_captado_respeita_retirada.sql",
               "hits": 1
+            },
+            {
+              "file": "site-supabase/supabase/migrations/20261227020000_link_da_pessoa_e_contato_atual.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "site_private.lead_captado_montar"
@@ -15197,9 +15233,13 @@
             {
               "file": "site-supabase/supabase/migrations/20261226211000_add_kit_box_and_message_to_quote_items.sql",
               "hits": 1
+            },
+            {
+              "file": "site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 11,
+          "code_total_files": 12,
           "cron": [],
           "db": [
             "public.erase_customer_data",

@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-28 22:31 UTC
+
+- **functions** alterado (8): `public.delete_my_data()`, `public.erase_customer_data(p_email text, p_user_id uuid)`, `site_private.apagamento_automatico_ligado()`, `site_private.consume_shared_selection_action_limit(p_identifier_hash text, p_limit integer)`, `site_private.current_titular_verified_email()`, `site_private.email_hash(p_email text)`, `site_private.lead_captado_dados(p_captado_em timestamp with time zone, p_nome text, p_empresa text, p_telefone text, p_email text, p_cidade text, p_pagina text, p_campanha text)`, `site_private.normalize_email(p_email text)`
+
 ## 2026-12-27 23:10 UTC
 
 - **migrations** adicionado (1): `20261227050000_bump_privacy_notice_guarda_dos_dados`
