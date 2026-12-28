@@ -6,6 +6,8 @@
  * e título da página, e o visitante descobria que dois nomes levavam ao mesmo
  * lugar só depois de clicar.
  */
+import { isRoutePublished } from './featureFlags';
+
 export interface NavSection {
   /** Caminho canônico da seção, também usado como chave. */
   to: string;
@@ -45,7 +47,7 @@ export const navSections: NavSection[] = [
 ];
 
 /** Itens que aparecem no menu principal, na ordem. */
-export const navItems = navSections.filter((section) => section.inMenu);
+export const navItems = navSections.filter((section) => section.inMenu && isRoutePublished(section.to));
 
 /**
  * Z-104: a navegação por tarefa, não por estrutura do site.
@@ -85,9 +87,9 @@ export const navTaskByPath: Readonly<Record<string, NavTask>> = {
   '/privacidade': 'falar',
 };
 
-/** Destinos de uma tarefa, na ordem em que `navSections` os declara. */
+/** Destinos publicados de uma tarefa, na ordem em que `navSections` os declara. */
 export function navSectionsForTask(task: NavTask): NavSection[] {
-  return navSections.filter((section) => navTaskByPath[section.to] === task);
+  return navSections.filter((section) => navTaskByPath[section.to] === task && isRoutePublished(section.to));
 }
 
 /** Rótulo da seção dona de um caminho, para trilha e título de página. */

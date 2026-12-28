@@ -7,6 +7,7 @@ import { Seo } from '../components/Seo';
 import { ShareResult } from '../components/quiz/ShareResult';
 import { useQuoteCart } from '../context/quoteCart';
 import { positionBand, trackFunnelEvent } from '../lib/analytics';
+import { isRoutePublished } from '../lib/featureFlags';
 import { loadQuoteDraft, saveQuoteDraft } from '../lib/quoteDraft';
 import type { QuoteBriefingForm } from '../types';
 import {
@@ -297,13 +298,15 @@ export default function QuizPage() {
             <Link className="quiz-actions__secondary" to="/montar-kit">Montar um kit</Link>
             {/* Z-273: o resultado já sabe público e escala, então a tela de
                 ideias abre com a faixa preenchida em vez de perguntar de novo. */}
-            <Link
-              className="quiz-actions__secondary"
-              to={ideaPathFromCampaign(state.selection, 'quiz')}
-              onClick={() => trackFunnelEvent('quiz_to_ideas', { result_count: result.skus.length })}
-            >
-              <Sparkles aria-hidden /> Quero caminhos de campanha
-            </Link>
+            {isRoutePublished('/ideia') ? (
+              <Link
+                className="quiz-actions__secondary"
+                to={ideaPathFromCampaign(state.selection, 'quiz')}
+                onClick={() => trackFunnelEvent('quiz_to_ideas', { result_count: result.skus.length })}
+              >
+                <Sparkles aria-hidden /> Quero caminhos de campanha
+              </Link>
+            ) : null}
             {persistentSharedSelectionsEnabled && products.data.products.length > 0 && (
               <button
                 type="button"

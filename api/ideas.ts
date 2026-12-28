@@ -35,11 +35,9 @@ import {
 } from '../shared/ideaBands.js';
 import { techniquesForMaterial, type KnowledgeEntry } from '../shared/knowledge.js';
 import { readKnowledgeIndex } from './_lib/knowledgeIndex.js';
-import { IDEAS_CLOSED_MESSAGE } from '../shared/ideaResult.js';
+import { ideasClosedMessage } from '../shared/ideaResult.js';
+import { routePublished } from '../shared/flagRoutes.js';
 import { sendOperationalAlert } from './_lib/operationalAlerts.js';
-
-/** Z-275: mesmo texto do teto diário que a tela mostra quando a função recusa. */
-export const IDEA_CLOSED_MESSAGE = IDEAS_CLOSED_MESSAGE;
 
 /** Z-267: 10 pedidos por visitante por dia. */
 export const IDEA_DAILY_LIMIT = 10;
@@ -126,6 +124,7 @@ async function runIdeas(input: IdeaRequest, deps: IdeaDeps, signal?: AbortSignal
     prazo: input.prazo,
     candidatos: candidates,
     tecnicas,
+    quizAberto: routePublished('/quiz', process.env),
   });
   let modelFailed = false;
   for (let attempt = 1; attempt <= 2; attempt += 1) {
@@ -188,7 +187,8 @@ export function createIdeasHandler(deps: IdeaDeps = {}) {
       if (deps.globalLimit !== null) {
         const global = deps.globalLimit ?? createRateLimiter(null, 'ideas-global', 86_400, IDEA_GLOBAL_DAILY_LIMIT);
         const rate = await global.check('all');
-        if (!rate.allowed) throw new ApiError(IDEA_CLOSED_MESSAGE, 429, 'ideas_closed');
+        // Z-275: mesmo texto do teto diário que a tela usa.
+        if (!rate.allowed) throw new ApiError(ideasClosedMessage(routePublished('/quiz', process.env)), 429, 'ideas_closed');
         const alertFrom = Math.round(IDEA_GLOBAL_DAILY_LIMIT * ((100 - IDEA_GLOBAL_ALERT_PERCENT) / 100));
         // Z-275: o time é avisado ao passar dos 80%, não só no log.
         if (rate.remaining <= alertFrom) {
