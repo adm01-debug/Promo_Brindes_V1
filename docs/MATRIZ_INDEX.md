@@ -6,7 +6,7 @@ O [plano Carnegie de UX em 100 etapas](PLANO_CARNEGIE_UX_100_ETAPAS_20261005.md)
 
 ## Plano Z — 300 etapas (02 de dezembro de 2026)
 
-O [plano Z](plano-z/00-index.md) é o sucessor operacional dos planos de outubro e novembro: 300 etapas em 21 lotes (`L0`..`L20`), com gates de código (C), aprovação visual (V), banco do site (B), Gold do Promo Gifts (G), texto (T), decisão do dono (D) e serviço externo (S) declarados etapa por etapa. Ele nasceu **planejado e sem nenhuma etapa executada** — a ausência de marcador `Z-NNN` no código era a evidência. O acompanhamento vive em [progresso do plano Z](execucao/PLANO_Z_PROGRESSO.md), uma linha por etapa com estado, PR, SHA e evidência. Este índice não duplica esse placar nem promove estado do ledger: o plano Z é escopo novo, não reconciliação retroativa das 230 linhas de setembro.
+O [plano Z](plano-z/00-index.md) é complementar; não altera o ledger. É o sucessor operacional dos planos de outubro e novembro: 300 etapas em 21 lotes (`L0`..`L20`), com gates de código (C), aprovação visual (V), banco do site (B), Gold do Promo Gifts (G), texto (T), decisão do dono (D) e serviço externo (S) declarados etapa por etapa. Ele nasceu **planejado e sem nenhuma etapa executada** — a ausência de marcador `Z-NNN` no código era a evidência. O acompanhamento vive em [progresso do plano Z](execucao/PLANO_Z_PROGRESSO.md), uma linha por etapa com estado, PR, SHA e evidência. Este índice não duplica esse placar nem promove estado do ledger: o plano Z é escopo novo, não reconciliação retroativa das 230 linhas de setembro.
 
 ## Plano de fechamento de 01 de outubro de 2026
 

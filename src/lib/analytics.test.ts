@@ -267,6 +267,8 @@ describe('eventos das experiências novas (Z-008)', () => {
     'escolha',
     // Z-256: de onde veio o pedido da previa com a marca (produto/feed/catalogo).
     'superficie',
+    // Z-274: faixa de verba e de quantidade do pedido de ideia, par de enums fechados.
+    'faixa_verba_qtd',
   ]);
 
   // Z-094: `swipe_campaign_link` mede o link da campanha do Modo escolha. Ele
@@ -317,6 +319,11 @@ describe('eventos das experiências novas (Z-008)', () => {
     } as never);
     expect(trackMock).toHaveBeenCalledWith('feed_item_view', { item_tipo: 'produto', posicao_faixa: '6-20' });
     expect(JSON.stringify(trackMock.mock.calls)).not.toMatch(/Caneca|Empresa X|02469/);
+  });
+
+  it('pedido de ideia sai com as faixas em uma propriedade, sem o texto do visitante (Z-274)', () => {
+    trackFunnelEvent('idea_request', { origem: 'quiz', faixa_verba_qtd: '2-a-10-mil/201-500', texto: 'Empresa X' } as never);
+    expect(trackMock).toHaveBeenCalledWith('idea_request', { origem: 'quiz', faixa_verba_qtd: '2-a-10-mil/201-500' });
   });
 
   it('mede início de sessão uma vez, com retorno em booleano e faixa de dias', () => {

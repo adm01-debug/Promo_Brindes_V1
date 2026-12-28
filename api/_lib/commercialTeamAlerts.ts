@@ -2,6 +2,9 @@ import { requestSiteRpc } from './siteDatabase.js';
 import type { SiteRpcArgs, SiteRpcName } from './siteRpcContract.js';
 import { errorClass, logServerError, logServerWarning, logServerInfo } from './observability.js';
 import { UUID_PATTERN } from './identifiers.js';
+import { internalEmail } from './internalEmail.js';
+import { briefingContextLines, safeBriefing, safeCampaign } from './notificationProviders.js';
+import type { NotificationBriefing, NotificationCampaign } from './notificationTypes.js';
 
 /**
  * Alerta comercial (PF-01): quando um lead submete orçamento, o time vende
@@ -17,11 +20,6 @@ import { UUID_PATTERN } from './identifiers.js';
  */
 export const COMMERCIAL_ALERT_TIMEOUT_MS = 7_000;
 
-/** Caixa do time comercial usada pelo canal de e-mail. Mesmo endereço padrão do
- * "enviar orçamento por e-mail" do site (src/lib/contactRequest.ts,
- * src/lib/quoteRequest.ts), trocável por env sem deploy. */
-export const DEFAULT_COMMERCIAL_ALERT_EMAIL = 'adm01@promobrindes.com.br';
-
 export type CommercialAlertChannel = 'webhook' | 'email';
 
 /** Canal que vai entregar o alerta. Webhook do time quando configurado; e-mail
@@ -31,11 +29,6 @@ export function commercialAlertChannel(): CommercialAlertChannel | null {
   if (process.env.COMMERCIAL_TEAM_WEBHOOK_URL?.trim()) return 'webhook';
   if (process.env.RESEND_API_KEY?.trim() && process.env.SITE_EMAIL_FROM?.trim()) return 'email';
   return null;
-}
-
-/** Caixa que recebe o alerta comercial no canal de e-mail. */
-export function commercialAlertEmailDestination(): string {
-  return process.env.COMMERCIAL_TEAM_ALERT_EMAIL?.trim() || DEFAULT_COMMERCIAL_ALERT_EMAIL;
 }
 
 let missingChannelReported = false;
@@ -90,6 +83,12 @@ export interface CommercialAlertJob {
   submittedAt: string;
   /** Data de recebimento que o cliente pediu (AAAA-MM-DD); vazia quando não informou. */
   desiredDeadline: string;
+  /** E262: contexto da ação, só no orçamento. Texto livre (observações, nome da ação) não entra:
+   * vai a indicação `hasFreeText`, pela mesma minimização do recado do kit. */
+  city: string;
+  campaign?: NotificationCampaign;
+  briefing?: NotificationBriefing;
+  hasFreeText: boolean;
   items: Array<{
     name: string; sku: string; quantity: number; colorName: string | null;
     /** Z-174: a personalização do kit. O TEXTO do recado não entra no envelope
@@ -159,6 +158,10 @@ export function parseCommercialAlertJob(value: unknown): CommercialAlertJob | nu
     company: safeText(job.company, 150),
     submittedAt: safeText(job.submittedAt, 50),
     desiredDeadline: /^\d{4}-\d{2}-\d{2}$/.test(String(job.desiredDeadline)) ? String(job.desiredDeadline) : '',
+    city: safeText(job.city, 120),
+    campaign: safeCampaign(job.campaign),
+    briefing: safeBriefing(job.briefing),
+    hasFreeText: job.hasFreeText === true,
     items,
     preferredChannel: safeText(job.preferredChannel, 20),
     pageUrl: safeText(job.pageUrl, 500),
@@ -228,6 +231,16 @@ function kitPersonalizationLines(items: CommercialAlertJob['items']): string[] {
   return lines.length > 0 ? ['', ...lines] : [];
 }
 
+/** E262: o briefing vai no próprio e-mail, que é o canal que o comercial de fato abre. */
+function briefingLines(job: CommercialAlertJob): string[] {
+  const lines = [
+    ...briefingContextLines(job.campaign, job.briefing),
+    ...(job.city ? [`Cidade: ${job.city}`] : []),
+    ...(job.hasFreeText ? ['O cliente também escreveu observações: estão no painel de orçamentos.'] : []),
+  ];
+  return lines.length > 0 ? ['', 'Briefing:', ...lines.map((line) => `- ${line}`)] : [];
+}
+
 function commercialAlertEmailBody(job: CommercialAlertJob): string {
   const lines = job.requestKind === 'contact'
     ? [
@@ -270,6 +283,7 @@ function commercialAlertEmailBody(job: CommercialAlertJob): string {
           ? job.items.map((item) => `- ${item.quantity}x ${item.name || '-'} (${item.sku || '-'}${item.colorName ? `, ${item.colorName}` : ''})`)
           : ['- (sem itens)']),
         ...kitPersonalizationLines(job.items),
+        ...briefingLines(job),
       ];
   const origin = process.env.SITE_PUBLIC_ORIGIN?.trim();
   const queue = origin ? `${origin.replace(/\/+$/, '')}/admin/orcamentos` : '';
@@ -303,7 +317,7 @@ async function deliverCommercialAlertByEmail(job: CommercialAlertJob, signal: Ab
       },
       body: JSON.stringify({
         from,
-        to: [commercialAlertEmailDestination()],
+        to: [internalEmail('COMMERCIAL_TEAM_ALERT_EMAIL')],
         subject: subject.slice(0, 180),
         text: commercialAlertEmailBody(job),
       }),
@@ -381,6 +395,10 @@ export async function deliverCommercialAlertJob(job: CommercialAlertJob, signal:
         requestId: job.requestId,
         contact: { name: job.contactName, email: job.recipientEmail, phone: job.recipientPhone, company: job.company },
         items: job.items,
+        ...(job.city ? { city: job.city } : {}),
+        ...(job.campaign ? { campaign: job.campaign } : {}),
+        ...(job.briefing ? { briefing: job.briefing } : {}),
+        ...(job.hasFreeText ? { hasFreeText: true } : {}),
       };
   try {
     const response = await fetch(url, {

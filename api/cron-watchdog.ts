@@ -29,6 +29,17 @@ export function isUnhealthy(beat: CronHeartbeatStatus): boolean {
   return beat.isLate || beat.status === 'failing' || beat.status === 'late';
 }
 
+/**
+ * Atraso curto é rotina no agendamento do GitHub: em 62 horas medidas, 14 intervalos passaram da
+ * tolerância e só um passou desta folga. Ela equivale a mais de duas conferências seguidas
+ * (a cada 30 min) com atraso, bem antes de 6 horas. Falha da própria rotina avisa na hora.
+ */
+export const ATRASO_QUE_AVISA_SEGUNDOS = 90 * 60;
+
+export function mereceAviso(beat: CronHeartbeatStatus): boolean {
+  return beat.status === 'failing' || beat.secondsSinceActivity - beat.expectedIntervalSeconds >= ATRASO_QUE_AVISA_SEGUNDOS;
+}
+
 export default async function handler(request: ApiRequest, response: ApiResponse) {
   response.setHeader('Cache-Control', 'no-store');
   response.setHeader('Content-Type', 'application/json; charset=utf-8');
@@ -67,7 +78,8 @@ export default async function handler(request: ApiRequest, response: ApiResponse
     // pelo qual um cron silencioso (cron que a plataforma deixou de disparar,
     // ou que passou a falhar antes do próprio `try`) vira alerta.
     logServerError('cron_watchdog_unhealthy', detalhe);
-    const alerted = await sendOperationalAlert('cron_watchdog_unhealthy', detalhe);
+    // O registro e o 503 saem sempre; o e-mail, só quando o atraso deixa de ser do agendador.
+    const alerted = !unhealthy.some(mereceAviso) || await sendOperationalAlert('cron_watchdog_unhealthy', detalhe);
     if (process.env.OPERATIONS_ALERT_WEBHOOK_URL?.trim() && !alerted) {
       logServerWarning('cron_watchdog_alert_delivery_failed', {});
     }

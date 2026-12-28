@@ -51,9 +51,9 @@ pelos PRs #206 (`e2e/briefing-upload.spec.ts`), #199 (`e2e/journey.spec.ts`) e
 1. **Firefox e WebKit sem execução local.** O contêiner de agente só tem
    Chromium, então toda afirmação sobre esses dois motores depende do CI. Hoje
    o check `cross-browser` é também o mais frágil do repositório.
-2. **Alerta de fila depende de destino configurado.** `OPERATIONS_ALERT_WEBHOOK_URL`
-   e `COMMERCIAL_TEAM_WEBHOOK_URL` vivem na Vercel; sem elas o código avisa no
-   log, mas não há para onde avisar, e nenhum teste pode suprir isso.
+2. **Alerta depende do provedor de e-mail.** Sem `OPERATIONS_ALERT_WEBHOOK_URL` e
+   `COMMERCIAL_TEAM_WEBHOOK_URL`, os alertas saem por e-mail interno (Resend); se o
+   provedor cair, sobra o log. Só um envio real em produção prova o caminho.
 3. **`/montar-kit` só no smoke.** A composição do kit é coberta no banco, mas o
    único caminho em navegador é o passo de `e2e/smoke.spec.ts`.
 4. **`/minha-conta` sem spec dedicado.** O fluxo autenticado em navegador existe

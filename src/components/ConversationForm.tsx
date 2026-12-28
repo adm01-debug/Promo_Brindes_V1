@@ -2,8 +2,9 @@ import { emailIsValid, formatPhone, phoneIsValid } from '../../shared/contactRul
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { buildDefaultWhatsAppHref } from '../lib/whatsappContact';
 import { STORAGE_KEYS } from '../lib/storageKeys';
-import { type FormEvent, useEffect, useRef, useState } from 'react';
+import { type FormEvent, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { afterPointerRelease } from '../lib/afterPointerRelease';
 import { trackFunnelEvent } from '../lib/analytics';
 import { CONTACT_DRAFT_RETENTION_LABEL, clearContactDraft, EMPTY_CONTACT_LEAD, loadContactDraft, saveContactDraft } from '../lib/contactDraft';
 import { buildContactPayload, submitContactRequest } from '../lib/contactRequest';
@@ -49,6 +50,8 @@ export function ConversationForm() {
   const dirty = !success && Object.entries(lead).some(([key, value]) => (key === 'privacyAccepted' ? value === true : String(value ?? '').trim().length > 0));
   useUnsavedExitGuard(dirty);
   const formRef = useRef<HTMLFormElement>(null);
+  const leadRef = useRef(lead);
+  useLayoutEffect(() => { leadRef.current = lead; }, [lead]);
   const submittingRef = useRef(false);
   const requestAttemptRef = useRef<{ id: string; submittedAt: string } | null>(null);
 
@@ -96,6 +99,22 @@ export function ConversationForm() {
     requestAttemptRef.current = null;
     clearSubmissionAttempt(STORAGE_KEYS.contactAttempt.name);
     if (errors[key]) setErrors((current) => ({ ...current, [key]: undefined }));
+    // Z-105: o canal decide se o telefone é obrigatório e o texto do aviso.
+    if (key === 'responseChannel' && errors.phone) {
+      const { phone } = validate({ ...lead, responseChannel: value as ContactLead['responseChannel'] });
+      setErrors((current) => ({ ...current, phone }));
+    }
+  }
+
+  // Z-105: ao sair do campo vale a mesma regra do envio. Só acrescenta o erro:
+  // quem limpa é a edição, então a recusa do servidor não some num Tab.
+  function validateField(key: 'name' | 'email' | 'phone') {
+    if (submittingRef.current) return;
+    // Avalia só na hora de mostrar: entre o blur e o fim do clique o canal pode ter mudado.
+    afterPointerRelease(() => {
+      const message = validate(leadRef.current)[key];
+      if (message) setErrors((current) => ({ ...current, [key]: message }));
+    });
   }
 
   async function submit(event: FormEvent) {
@@ -171,17 +190,17 @@ export function ConversationForm() {
           <div className="conversation-form__fields">
             <div className="conversation-field">
               <label htmlFor="conversation-name">Seu nome *</label>
-              <input id="conversation-name" name="name" autoComplete="name" maxLength={100} value={lead.name} onChange={(event) => updateField('name', event.target.value)} aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? 'conversation-name-error' : undefined} />
+              <input id="conversation-name" name="name" autoComplete="name" maxLength={100} value={lead.name} onChange={(event) => updateField('name', event.target.value)} onBlur={() => validateField('name')} aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? 'conversation-name-error' : undefined} />
               {errors.name && <span id="conversation-name-error" className="conversation-field__error">{errors.name}</span>}
             </div>
             <div className="conversation-field">
               <label htmlFor="conversation-email">E-mail *</label>
-              <input id="conversation-email" name="email" type="email" inputMode="email" autoComplete="email" maxLength={160} value={lead.email} onChange={(event) => updateField('email', event.target.value)} aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? 'conversation-email-error' : undefined} />
+              <input id="conversation-email" name="email" type="email" inputMode="email" autoComplete="email" maxLength={160} value={lead.email} onChange={(event) => updateField('email', event.target.value)} onBlur={() => validateField('email')} aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? 'conversation-email-error' : undefined} />
               {errors.email && <span id="conversation-email-error" className="conversation-field__error">{errors.email}</span>}
             </div>
             <div className="conversation-field">
               <label htmlFor="conversation-phone">Telefone / WhatsApp <span>opcional</span></label>
-              <input id="conversation-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" maxLength={16} value={lead.phone} onChange={(event) => updateField('phone', formatPhone(event.target.value))} aria-invalid={Boolean(errors.phone)} aria-describedby={errors.phone ? 'conversation-phone-error' : undefined} />
+              <input id="conversation-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" maxLength={16} value={lead.phone} onChange={(event) => updateField('phone', formatPhone(event.target.value))} onBlur={() => validateField('phone')} aria-invalid={Boolean(errors.phone)} aria-describedby={errors.phone ? 'conversation-phone-error' : undefined} />
               {errors.phone && <span id="conversation-phone-error" className="conversation-field__error">{errors.phone}</span>}
             </div>
             <div className="conversation-field">

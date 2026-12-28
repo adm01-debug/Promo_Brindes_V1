@@ -27,11 +27,11 @@ describe('idade do pedido na fila do back-office', () => {
   });
 
   it('pedido criado no fim de semana não nasce atrasado', () => {
-    // sábado 06/03/2027 10:00 → segunda 08/03 10:00 = 1 h útil
+    // sábado 06/03/2027 10:00 → segunda 08/03 10:00 = 2 h úteis (abre às 8h)
     const saturday = Date.UTC(2027, 2, 6, 13);
     const monday = Date.UTC(2027, 2, 8, 13);
     const state = queueWaitState(new Date(saturday).toISOString(), 'new', monday);
-    expect(state?.businessHours).toBe(1);
+    expect(state?.businessHours).toBe(2);
     expect(state?.tone).toBe('ok');
   });
 

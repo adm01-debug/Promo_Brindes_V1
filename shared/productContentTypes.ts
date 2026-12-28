@@ -33,6 +33,7 @@ export interface ProductContent {
     jargao?: string;
   }>;
   vidaDoBrinde?: { resumo?: string; umDia?: string; umaSemana?: string; umMes?: string };
+  // Z-126: esquema pronto para dado próprio (`propria`); nenhuma ficha declara um ainda.
   indiceDeUso?: { valor: number; fonte: 'asi' | 'cliente' | 'interno' | 'propria' };
   combinaCom?: string[];
   naVidaReal?: Array<{ foto: string; origem: 'promo' | 'cliente-autorizado'; legenda: string; autorizacao: { arquivo: string; data: string } }>;
