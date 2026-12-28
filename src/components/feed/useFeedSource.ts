@@ -9,7 +9,7 @@ import { CAMPAIGN_FIRST_QUESTION, type CampaignSelection } from '../../lib/campa
 import { feedDeadline } from '../../lib/feedDeadline';
 import { CURADOS_SKUS, orderByCurados } from '../../lib/feedCurados';
 import { ideaFeedItem, kitFeedItem } from '../../lib/feedEditorial';
-import { featureFlagEnabled } from '../../lib/featureFlags';
+import { featureFlagEnabled, isRoutePublished } from '../../lib/featureFlags';
 import { noveltyFeedItem } from '../../lib/novelties';
 import { activeTrends, TREND_CARDS } from '../../lib/trends';
 import type { CampaignAudience, CampaignBrief } from '../../types';
@@ -44,7 +44,6 @@ const QUESTION_ITEM = {
     audience: option.value,
   })),
   skipHref: '/catalogo',
-  quizHref: '/quiz',
 };
 /** Z-052: o feed não é só produto — ideia e kit entram no meio da lista. */
 const EDITORIAL_IDEA = ideaLandings[0];
@@ -118,7 +117,8 @@ export function useFeedSource(): FeedSource {
     // Z-058: a pergunta só existe enquanto a pessoa não respondeu; responder
     // troca o item pelo feed já reordenado, sem recarregar a rota.
     if (!campaign?.audience) {
-      feedItems.unshift({ kind: 'pergunta', id: 'pergunta-campanha', ...QUESTION_ITEM });
+      const quizHref = isRoutePublished('/quiz') ? '/quiz' : undefined;
+      feedItems.unshift({ kind: 'pergunta', id: 'pergunta-campanha', ...QUESTION_ITEM, quizHref });
     }
     // Z-056/Q03: com a próxima data comemorativa a menos de 60 dias, o prazo
     // entra depois dos primeiros brindes — avisa antes de a pessoa se apegar a

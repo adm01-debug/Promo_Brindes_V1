@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import ApprovalPage from './ApprovalPage';
 import { QuoteCartProvider } from '../context/QuoteCartContext';
 
@@ -115,6 +115,33 @@ describe('ApprovalPage (Z-206)', () => {
       </MemoryRouter>,
     );
     expect(await screen.findByText(/não está mais disponível/)).toBeInTheDocument();
+  });
+
+  describe.each([
+    ['desligado', '', '/montar-kit'],
+    ['ligado', 'on', '/escolher'],
+  ])('saída com o Modo escolha %s', (_estado, flag, destino) => {
+    beforeEach(() => { vi.stubEnv('VITE_SWIPE', flag); });
+    afterEach(() => vi.unstubAllEnvs());
+
+    it('o convite no fim da aprovação leva a uma página que existe', async () => {
+      renderPage(`?c=${COVER}`);
+      expect(await screen.findByRole('link', { name: 'Montar a minha campanha' })).toHaveAttribute('href', destino);
+    });
+
+    it('os dois caminhos do link expirado também', async () => {
+      render(
+        <MemoryRouter initialEntries={['/aprovar/nao-e-token']}>
+          <QuoteCartProvider>
+            <Routes>
+              <Route path="/aprovar/:token" element={<ApprovalPage />} />
+            </Routes>
+          </QuoteCartProvider>
+        </MemoryRouter>,
+      );
+      const links = await screen.findAllByRole('link', { name: 'Montar a minha campanha' });
+      expect(links.map((link) => link.getAttribute('href'))).toEqual([destino, destino]);
+    });
   });
 
   it('Z-243: com marca no link, o hero mostra nome, acento e logo', async () => {

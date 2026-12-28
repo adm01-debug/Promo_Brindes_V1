@@ -4,6 +4,7 @@ import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { Seo } from '../components/Seo';
 import { ReturnActions } from '../components/ReturnActions';
 import { trackFunnelEvent } from '../lib/analytics';
+import { isRoutePublished } from '../lib/featureFlags';
 import {
   approvalReason,
   approvalSummary,
@@ -184,6 +185,9 @@ export default function ApprovalPage() {
     window.location.assign(approvalUrl(token, signed));
   }
 
+  // Sem a flag do Modo escolha, /escolher não existe: a saída vai para o montador de kit.
+  const montarHref = isRoutePublished('/escolher') ? '/escolher' : '/montar-kit';
+
   if (phase === 'carregando') {
     return (
       <div className="approval-state container" role="status">
@@ -206,9 +210,9 @@ export default function ApprovalPage() {
           ? 'Peça um novo link de aprovação a quem montou a campanha, ou monte a sua do zero.'
           : 'A seleção não respondeu desta vez. O link continua válido.'}</p>
         {terminal
-          ? <Link className="button button--dark" to="/escolher">Montar a minha campanha</Link>
+          ? <Link className="button button--dark" to={montarHref}>Montar a minha campanha</Link>
           : <button className="button button--dark" type="button" onClick={() => window.location.reload()}>Tentar novamente</button>}
-        <ReturnActions fallbackTo="/escolher" fallbackLabel="Montar a minha campanha" backLabel="Voltar à página anterior" />
+        <ReturnActions fallbackTo={montarHref} fallbackLabel="Montar a minha campanha" backLabel="Voltar à página anterior" />
       </div>
     );
   }
@@ -356,7 +360,7 @@ export default function ApprovalPage() {
             </div>
             <div className="approval__cta-actions">
               {items.length ? <button className="button button--light" type="button" onClick={() => setPresenting(true)}><Play size={17} /> Apresentar na sala</button> : null}
-              <Link className="button button--green" to="/escolher">Montar a minha campanha <ArrowRight size={17} /></Link>
+              <Link className="button button--green" to={montarHref}>Montar a minha campanha <ArrowRight size={17} /></Link>
             </div>
           </aside>
         </div>
