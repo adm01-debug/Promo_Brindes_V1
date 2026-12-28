@@ -223,11 +223,19 @@ jobs:
       # mesmo job, mas so acusa problema (nao bloqueia) enquanto #849 nao
       # estiver resolvido. Quando estiver, os dois voltam a rodar aqui e o
       # `cross-firefox` sai.
+      # Cada passo sobe o proprio preview e os dois usam a mesma porta padrao
+      # (4175): o segundo encontra o preview do primeiro e o `webServer` recusa
+      # com "Found another Vite preview process" (run 52372730215). Portas
+      # separadas isolam os dois passos.
       - name: WebKit (informativo ate #849)
         continue-on-error: true
+        env:
+          PLAYWRIGHT_PORT: '4176'
         run: npx playwright test --project=desktop-webkit --workers=1
         if: needs.validate.outputs.completa == '1'
       - run: npm run test:e2e:cross-firefox
+        env:
+          PLAYWRIGHT_PORT: '4175'
         if: needs.validate.outputs.completa == '1'
       - name: Upload cross-browser evidence
         if: always()
