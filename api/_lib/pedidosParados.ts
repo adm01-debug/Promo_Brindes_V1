@@ -45,7 +45,8 @@ function lerEspera(value: unknown, agora: Date): PedidoParado | null {
 export async function lembrarPedidosParados(agora = new Date()): Promise<void> {
   const apiKey = process.env.RESEND_API_KEY?.trim();
   const from = process.env.SITE_EMAIL_FROM?.trim();
-  if (process.env.VERCEL_ENV !== 'production' || !apiKey || !from || !isBusinessTime(agora.getTime())) return;
+  if (process.env.VERCEL_ENV !== 'production' || !isBusinessTime(agora.getTime())) return;
+  if (!apiKey || !from) return;
   try {
     const sinal = AbortSignal.timeout(LISTAR_TIMEOUT_MS);
     const [parados, esperando] = await Promise.all([

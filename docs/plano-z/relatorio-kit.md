@@ -8,9 +8,9 @@ Estado de Z-171 a Z-185 em 18/12/2026, tirado do tracker
 | Etapa | O que esta no ar | Onde |
 | --- | --- | --- |
 | Z-171 | Modelos de kit por ocasiao | `src/lib/kit*.ts` |
-| Z-172 | Seletor de caixa | `src/components/kit/` |
-| Z-173 | Caixa isometrica: cabe ou nao cabe | `src/components/kit/` |
-| Z-174 | Embalagem e mensagem no kit (CA067) | `src/components/kit/` |
+| Z-172 | Seletor de caixa | `src/lib/kitBuilder.ts`, `src/pages/KitBuilderPage.tsx` |
+| Z-173 | Caixa isometrica: cabe ou nao cabe | `src/lib/kitBuilder.ts`, `src/pages/KitBuilderPage.tsx` |
+| Z-174 | Embalagem e mensagem no kit (CA067); a gravacao no pedido so foi fechada depois deste relatorio (#825, migration `20261226211000`) | `src/lib/kitBuilder.ts`, `src/pages/KitBuilderPage.tsx` |
 | Z-175 | Abertura da caixa com toque, tampa, itens e mensagem; pulavel e com `prefers-reduced-motion` | `src/components/kit/BoxOpening.tsx`, usado em `src/pages/SharedSelectionPage.tsx:240` |
 | Z-176 | Link compartilhado mostra a abertura | `src/pages/SharedSelectionPage.tsx` |
 | Z-177 | Kit por uma frase | `api/kit-ai.ts` |

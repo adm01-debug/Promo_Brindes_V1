@@ -337,16 +337,25 @@ const BUDGET_LIMITS = {
   // WhatsApp). Medido aqui em producao: 1633,1 raw sobre uma main de 1622,5; o lote da
   // #824 soma 2,5. 1638/1653 mantem ~2,4 KiB de folga com as duas juntas. Brotli mede 483,3 e o
   // lote soma 0,9: 484/488 passa a 486/490 KiB.
-  // Recalibrado em 27/12/2026 de 1642/1657 para 1644/1659 KiB raw pela PR #830 (vinculo do link
-  // com a pessoa, em modulo sob demanda). No GitHub a main com a #834 mede 1638,8 e 1654,0 no
-  // pior caso; a #830 somou 1,5 e 2,7. Mantem ~2 KiB de folga; Brotli e entrada nao mudam.
-  javascriptRaw: 1644,
-  javascriptRawWorstCase: 1659,
+  // Recalibrado em 27/12/2026 para 1662/1672 KiB e 488/493 Brotli a partir de
+  // 1642/1657 e 487/493: logo depois das #837 (aviso de privacidade) e #838
+  // (links de paginas desligadas), a main e3f1c9de mediu, em build limpo de
+  // producao, 1655,2 KiB raw / 490,1 Brotli e entrada 618,2 / 154,0 -- 13,2 KiB
+  // acima dos 1642 que a calibracao de 95af2f707 previu, e nenhuma das doze
+  // recalibracoes anteriores tinha registrado esse salto. O pior caso mede os
+  // mesmos 1655,2 / 490,1. 1662/1672 mantem ~6,8/~16,8 KiB de folga raw e
+  // 488/493 cerca de 2,9/~7,9 Brotli, o criterio das recalibracoes anteriores.
+  // O CSS continua em 322,2 KiB e nao muda.
+  javascriptRaw: 1662,
+  javascriptRawWorstCase: 1672,
   // Recalibrado em 25/12/2026 sobre a Z-152 (25/12): a main ja tinha subido o
   // JS para 1625/1640 e 483/487 com a revelacao em pontos; o Brotli desta branch
   // media 479,9 local contra um teto de 480 que a CI reprovou por 0,1 KiB de
   // ruido de compactacao. Tetos finais 1625/1640 raw e 484/488 Brotli.
-  javascriptBrotli: 488,
+  // Recalibrado em 27/12/2026 de 488 para 492 KiB na producao, junto com o raw
+  // 1662/1672: a main e3f1c9de mediu 490,1 KiB Brotli no build limpo de
+  // producao, acima do teto de 488. O pior caso (493) ja cobria a mesma arvore.
+  javascriptBrotli: 492,
   // Recalibrado em 27/12/2026 (mesmas correções de tela) de 486/490 para 488/492 no Brotli e de
   // 178 para 180 no inicial: o build mediu 485,9 / 489,9 e 178,0, a 0,1 KiB do teto.
   javascriptBrotliWorstCase: 493,

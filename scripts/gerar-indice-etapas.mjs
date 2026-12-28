@@ -14,7 +14,7 @@
 // `git log` devolve conjuntos diferentes conforme o checkout — no CI a Action
 // confere o merge commit da PR, com profundidade rasa, e o índice regerado nunca
 // bateria com o versionado. O marcador no código é lido da árvore de trabalho,
-// é igual em qualquer máquina e ainda aponta arquivo e linha. Para saber qual PR
+// é igual em qualquer máquina e ainda aponta o arquivo. Para saber qual PR
 // entregou uma etapa, `git log --grep` responde na hora.
 //
 // Uma etapa com marcador conta como ENTREGUE. Sem ele, conta
@@ -48,12 +48,15 @@ const PLANS = {
 process.chdir(fileURLToPath(new URL('..', import.meta.url)));
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
 
-/** Fonte 1: marcadores no código, com arquivo e linha. */
+/**
+ * Fonte 1: marcadores no código, por arquivo. Sem o número da linha: ele mudava com qualquer edição
+ * acima do marcador e punha toda PR aberta em conflito. Para achar a linha: `git grep -n E-045`.
+ */
 function markersFromCode() {
   const byCode = new Map();
   let out;
   try {
-    out = execFileSync('grep', ['-rnoP', '--include=*.ts', '--include=*.tsx', '--include=*.mjs',
+    out = execFileSync('grep', ['-roP', '--include=*.ts', '--include=*.tsx', '--include=*.mjs',
       '--include=*.sql', '--include=*.md', '--include=*.yml',
       '--exclude=gerar-indice-etapas.mjs', `--exclude=${OUT.split('/').pop()}`,
       // `\b` do grep -P é ASCII: em arquivo UTF-8 ele conta byte e não acha
@@ -65,21 +68,17 @@ function markersFromCode() {
     out = error.stdout || '';
   }
   for (const line of out.split('\n').filter(Boolean)) {
-    const match = line.match(/^(.+?):(\d+):([ENZ]-\d{3})$/);
+    const match = line.match(/^(.+?):([ENZ]-\d{3})$/);
     if (!match) continue;
-    const [, file, lineNo, code] = match;
-    if (!byCode.has(code)) byCode.set(code, []);
-    byCode.get(code).push({ file, line: Number(lineNo) });
+    const [, file, code] = match;
+    if (!byCode.has(code)) byCode.set(code, new Set());
+    byCode.get(code).add(file);
   }
-  // `grep -rn` devolve os arquivos na ordem do sistema de arquivos, que muda de
+  // `grep -r` devolve os arquivos na ordem do sistema de arquivos, que muda de
   // máquina: sem esta ordenação as três primeiras referências de uma etapa saem
   // em ordem diferente no CI e o índice regerado não bate com o versionado.
-  // Ordena por caminho e, dentro do arquivo, por linha — e só então corta em três.
-  for (const [code, refs] of byCode) {
-    refs.sort((a, b) => (a.file < b.file ? -1 : a.file > b.file ? 1 : a.line - b.line));
-    byCode.set(code, refs.slice(0, 3).map((r) => `${r.file}:${r.line}`));
-  }
-  return byCode;
+  // Ordena por caminho e só então corta em três.
+  return new Map([...byCode].map(([code, files]) => [code, [...files].sort().slice(0, 3)]));
 }
 
 /** Texto do plano: arquivo único, ou pasta com os `0*.md` concatenados em ordem. */
@@ -180,7 +179,7 @@ const lines = [
   '',
   '## Etapas com evidência de entrega',
   '',
-  '| Etapa | Assunto | Marcador no código (arquivo:linha) |',
+  '| Etapa | Assunto | Marcador no código (arquivo) |',
   '|---|---|---|',
   ...rows.map((r) => `| \`${r.id}\` | ${r.titulo} | ${r.codigo} |`),
   '',

@@ -84,6 +84,23 @@ export const TEXT_LIMITS: readonly PersuasionLimit[] = [
   },
 ];
 
+/**
+ * Z-096: pergunta capciosa traz a resposta embutida. Vale só para os textos do
+ * quiz; fora dele "Por que não mostramos preço?" é título legítimo de ajuda.
+ */
+export const LEADING_QUESTION_LIMIT: PersuasionLimit = {
+  id: 'pergunta-capciosa',
+  title: 'pergunta capciosa',
+  why: 'pergunta do quiz nao pode empurrar a resposta do visitante',
+  patterns: [
+    /\bnao (voce )?(acha|concorda)\b[^?.!]*\?/i,
+    /\b(nao seria|nao e melhor|nao vale a pena)\b[^?.!]*\?/i,
+    /\b(quem|por que) nao\b[^?.!]*\?/i,
+    /\b(claro|obvio|com certeza) que\b[^?.!]*\?/i,
+    /,\s*(ne|certo|verdade|concorda|nao e( mesmo| verdade)?|nao acha|nao quer)\s*\?/i,
+  ],
+};
+
 /** Atributo que marca uma experiência nova (feed, quiz, swipe, revista, estúdio). */
 export const EXPERIENCE_ATTRIBUTE = 'data-experiencia';
 /** Toda experiência precisa de uma saída visível para o catálogo ou o contato. */
