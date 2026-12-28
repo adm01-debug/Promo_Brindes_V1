@@ -525,6 +525,11 @@ export function useCatalogPageState(options: { catalogoContinuo?: boolean } = {}
         setComparisonNoticeAttempt((attempt) => attempt + 1);
         // No celular o painel nasce recolhido e o aviso ficaria oculto.
         setComparisonExpanded(true);
+        // O painel aberto sobe e cobre os cartões: rolar até ele mostra o motivo
+        // onde o aviso aparece. Fora daqui o painel nasce recolhido no celular,
+        // e as asserções dos testes esperam o aviso, não um clique no painel.
+        if (!comparisonExpanded)
+          window.requestAnimationFrame(() => document.querySelector('.compare-tray')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }));
         return current;
       }
       setComparisonNotice('');
