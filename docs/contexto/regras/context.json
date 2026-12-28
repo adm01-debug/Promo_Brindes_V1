@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "98e178478288fc7443bcd7fb13a89072b1c5d203",
+  "sha": "d440cb22d080c59758830ca07f812d03d125f684",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-28 00:33 UTC",
-  "files_total": 1725,
-  "code_files": 1283,
-  "code_lines": 183822,
+  "generated_at": "2026-12-28 00:35 UTC",
+  "files_total": 1727,
+  "code_files": 1285,
+  "code_lines": 184419,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "0ac536b982527bf3",
+ "facts_hash": "6c2cd7e3c4383b31",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -372,7 +372,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 660,
+   ".ts": 662,
    ".tsx": 301,
    ".sql": 195,
    ".mjs": 118,
@@ -12997,7 +12997,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 61
+    "deps_count": 62
    },
    {
     "path": "",
@@ -13006,7 +13006,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 37
+    "deps_count": 38
    },
    {
     "path": "",
@@ -13102,7 +13102,7 @@
      "save_my_moment",
      "set_my_occasion_favorite"
     ],
-    "deps_count": 44
+    "deps_count": 45
    },
    {
     "path": "",
@@ -13117,7 +13117,7 @@
      "save_my_moment",
      "set_my_occasion_favorite"
     ],
-    "deps_count": 44
+    "deps_count": 45
    },
    {
     "path": "",
@@ -13132,7 +13132,7 @@
      "save_my_moment",
      "set_my_occasion_favorite"
     ],
-    "deps_count": 44
+    "deps_count": 45
    },
    {
     "path": "",
@@ -13202,7 +13202,7 @@
      "withdraw_my_quote_contact_consent",
      "withdraw_my_whatsapp_consent"
     ],
-    "deps_count": 71
+    "deps_count": 72
    },
    {
     "path": "",
@@ -13232,7 +13232,7 @@
      "withdraw_my_quote_contact_consent",
      "withdraw_my_whatsapp_consent"
     ],
-    "deps_count": 47
+    "deps_count": 48
    },
    {
     "path": "",
@@ -13253,7 +13253,7 @@
      "withdraw_my_quote_contact_consent",
      "withdraw_my_whatsapp_consent"
     ],
-    "deps_count": 47
+    "deps_count": 48
    },
    {
     "path": "",
@@ -13274,7 +13274,7 @@
      "withdraw_my_quote_contact_consent",
      "withdraw_my_whatsapp_consent"
     ],
-    "deps_count": 47
+    "deps_count": 48
    },
    {
     "path": "",
@@ -13283,7 +13283,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 23
+    "deps_count": 24
    },
    {
     "path": "",
@@ -13292,7 +13292,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 53
+    "deps_count": 55
    },
    {
     "path": "",
@@ -13301,7 +13301,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 54
+    "deps_count": 56
    },
    {
     "path": "",
@@ -13310,7 +13310,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 56
+    "deps_count": 58
    },
    {
     "path": "",
@@ -13328,7 +13328,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 44
+    "deps_count": 45
    },
    {
     "path": "",
@@ -13359,7 +13359,7 @@
      "withdraw_my_quote_contact_consent",
      "withdraw_my_whatsapp_consent"
     ],
-    "deps_count": 59
+    "deps_count": 60
    },
    {
     "path": "",
@@ -13390,7 +13390,7 @@
      "withdraw_my_quote_contact_consent",
      "withdraw_my_whatsapp_consent"
     ],
-    "deps_count": 59
+    "deps_count": 60
    },
    {
     "path": "",
@@ -13421,7 +13421,7 @@
      "withdraw_my_quote_contact_consent",
      "withdraw_my_whatsapp_consent"
     ],
-    "deps_count": 59
+    "deps_count": 60
    },
    {
     "path": "",
@@ -13445,7 +13445,7 @@
      "save_my_magazine",
      "set_my_magazine_archived"
     ],
-    "deps_count": 39
+    "deps_count": 40
    },
    {
     "path": "",
@@ -13460,7 +13460,7 @@
      "save_my_magazine",
      "set_my_magazine_archived"
     ],
-    "deps_count": 36
+    "deps_count": 37
    },
    {
     "path": "",
@@ -13469,7 +13469,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 12
+    "deps_count": 13
    },
    {
     "path": "",
@@ -13478,7 +13478,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 18
+    "deps_count": 19
    },
    {
     "path": "",
@@ -13487,7 +13487,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 21
+    "deps_count": 22
    },
    {
     "path": "",
@@ -13508,7 +13508,7 @@
      "save_my_brand_kit",
      "save_my_mockup"
     ],
-    "deps_count": 111
+    "deps_count": 112
    },
    {
     "path": "",
@@ -13529,7 +13529,7 @@
      "save_my_brand_kit",
      "save_my_mockup"
     ],
-    "deps_count": 110
+    "deps_count": 111
    },
    {
     "path": "",
@@ -13550,7 +13550,7 @@
      "save_my_brand_kit",
      "save_my_mockup"
     ],
-    "deps_count": 110
+    "deps_count": 111
    },
    {
     "path": "",
@@ -13571,7 +13571,7 @@
      "save_my_brand_kit",
      "save_my_mockup"
     ],
-    "deps_count": 110
+    "deps_count": 111
    },
    {
     "path": "",
@@ -13613,7 +13613,7 @@
      "delete_my_briefing_asset",
      "list_my_briefing_assets"
     ],
-    "deps_count": 85
+    "deps_count": 86
    },
    {
     "path": "",
@@ -13627,7 +13627,7 @@
      "delete_my_briefing_asset",
      "list_my_briefing_assets"
     ],
-    "deps_count": 23
+    "deps_count": 24
    },
    {
     "path": "",
@@ -13651,7 +13651,7 @@
      "save_my_magazine",
      "set_my_magazine_archived"
     ],
-    "deps_count": 51
+    "deps_count": 52
    },
    {
     "path": "",
@@ -13660,7 +13660,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 29
+    "deps_count": 30
    },
    {
     "path": "",
@@ -13678,7 +13678,7 @@
      "revoke_my_brand_kit_consent",
      "save_my_brand_kit"
     ],
-    "deps_count": 23
+    "deps_count": 24
    },
    {
     "path": "",
@@ -13687,7 +13687,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 44
+    "deps_count": 45
    },
    {
     "path": "",
@@ -13696,7 +13696,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 24
+    "deps_count": 25
    },
    {
     "path": "*",
@@ -13705,7 +13705,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 13
+    "deps_count": 14
    },
    {
     "path": "/admin/contatos",
@@ -13756,7 +13756,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 57
+    "deps_count": 58
    },
    {
     "path": "/aprovar/:token/imprimir",
@@ -13765,7 +13765,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 36
+    "deps_count": 37
    },
    {
     "path": "/auth/confirm",
@@ -13804,7 +13804,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 65
+    "deps_count": 66
    },
    {
     "path": "/catalogos",
@@ -13813,7 +13813,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 36
+    "deps_count": 37
    },
    {
     "path": "/contato",
@@ -13822,7 +13822,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 40
+    "deps_count": 42
    },
    {
     "path": "/datas-comemorativas",
@@ -13837,7 +13837,7 @@
      "save_my_moment",
      "set_my_occasion_favorite"
     ],
-    "deps_count": 46
+    "deps_count": 47
    },
    {
     "path": "/definir-senha",
@@ -13855,7 +13855,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 22
+    "deps_count": 23
    },
    {
     "path": "/entrar",
@@ -13876,7 +13876,7 @@
      "withdraw_my_quote_contact_consent",
      "withdraw_my_whatsapp_consent"
     ],
-    "deps_count": 26
+    "deps_count": 27
    },
    {
     "path": "/escolher",
@@ -13885,7 +13885,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 43
+    "deps_count": 44
    },
    {
     "path": "/estudio",
@@ -13903,7 +13903,7 @@
      "revoke_my_brand_kit_consent",
      "save_my_brand_kit"
     ],
-    "deps_count": 26
+    "deps_count": 27
    },
    {
     "path": "/feed",
@@ -13912,7 +13912,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 83
+    "deps_count": 84
    },
    {
     "path": "/ideia",
@@ -13930,7 +13930,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 29
+    "deps_count": 30
    },
    {
     "path": "/ideias/:topic",
@@ -13939,7 +13939,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 43
+    "deps_count": 44
    },
    {
     "path": "/mapa-do-site",
@@ -13948,7 +13948,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 32
+    "deps_count": 33
    },
    {
     "path": "/minha-conta",
@@ -13997,7 +13997,7 @@
      "withdraw_my_quote_contact_consent",
      "withdraw_my_whatsapp_consent"
     ],
-    "deps_count": 73
+    "deps_count": 74
    },
    {
     "path": "/minha-conta/orcamentos/:id",
@@ -14018,7 +14018,7 @@
      "withdraw_my_quote_contact_consent",
      "withdraw_my_whatsapp_consent"
     ],
-    "deps_count": 46
+    "deps_count": 47
    },
    {
     "path": "/montar-kit",
@@ -14049,7 +14049,7 @@
      "withdraw_my_quote_contact_consent",
      "withdraw_my_whatsapp_consent"
     ],
-    "deps_count": 58
+    "deps_count": 59
    },
    {
     "path": "/orcamento",
@@ -14063,7 +14063,7 @@
      "delete_my_briefing_asset",
      "list_my_briefing_assets"
     ],
-    "deps_count": 92
+    "deps_count": 93
    },
    {
     "path": "/orcamento/enviado/:protocol",
@@ -14077,7 +14077,7 @@
      "delete_my_briefing_asset",
      "list_my_briefing_assets"
     ],
-    "deps_count": 22
+    "deps_count": 23
    },
    {
     "path": "/presente/:token",
@@ -14086,7 +14086,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 17
+    "deps_count": 18
    },
    {
     "path": "/privacidade",
@@ -14095,7 +14095,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 19
+    "deps_count": 20
    },
    {
     "path": "/produto/:identifier",
@@ -14116,7 +14116,7 @@
      "save_my_brand_kit",
      "save_my_mockup"
     ],
-    "deps_count": 104
+    "deps_count": 105
    },
    {
     "path": "/quiz",
@@ -14154,7 +14154,7 @@
      "save_my_magazine",
      "set_my_magazine_archived"
     ],
-    "deps_count": 40
+    "deps_count": 41
    },
    {
     "path": "/revista/:token/imprimir",
@@ -14169,7 +14169,7 @@
      "save_my_magazine",
      "set_my_magazine_archived"
     ],
-    "deps_count": 37
+    "deps_count": 38
    },
    {
     "path": "/selecoes/compartilhada",
@@ -14184,7 +14184,7 @@
      "save_my_magazine",
      "set_my_magazine_archived"
     ],
-    "deps_count": 49
+    "deps_count": 50
    },
    {
     "path": "/sobre",
@@ -14193,7 +14193,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 19
+    "deps_count": 20
    },
    {
     "path": "/tendencias",
@@ -14202,7 +14202,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 25
+    "deps_count": 26
    }
   ],
   "edge_functions": [],
@@ -15166,7 +15166,7 @@
   {
    "module": "e2e",
    "files": 58,
-   "lines": 8567,
+   "lines": 8594,
    "tables": [],
    "exports": [
     "analytics.ts: CapturedAnalyticsEvent, captureAnalytics, readAnalytics, containsInOrder, expectFunnelSequence",
@@ -15249,7 +15249,7 @@
   {
    "module": "scripts",
    "files": 70,
-   "lines": 28193,
+   "lines": 28198,
    "tables": [
     "a",
     "contacts",
@@ -15298,7 +15298,7 @@
     "validate-env-example.mjs: extractEnvNames, extractViteConfigEnv, findUndocumentedConfigEnvVars, findUndocumentedWorkflowSecrets, findUndocumentedEnvVars",
     "validate-error-catalog.mjs: extractErrorMessagesFromSql, findUndocumentedErrorMessages",
     "validate-migration-names.mjs: MIGRATION_DIRS, isValidCalendarTimestamp, validateMigrationFileNames, validateMigrationDirsOnDisk, validateMigrationDirsNotEmpty, validateNoTopLevelSupabaseMigrationsDir",
-    "validate-persuasion-limits.mjs: LIMITS, STRUCTURAL_LIMIT_IDS, foldText, listInterfaceFiles, stripJsComments, findDefaultCheckedConsentInputs",
+    "validate-persuasion-limits.mjs: LIMITS, STRUCTURAL_LIMIT_IDS, QUIZ_TEXT_FILE, foldText, listInterfaceFiles, stripJsComments",
     "validate-product-content.mjs: validateProductSchema, checkMediaAndOrigin, checkRealLife, checkSustainabilityClaim, checkPairsWith, checkLogoArea",
     "validate-visual-approvals.mjs: REGISTRY_PATH, sha256OfBuffer, pngDimensions, validateRegistry, readRegistryFromDisk, trackedPaths",
     "validate-voice.mjs: VOICE_RULES, BUTTON_EMOJI, NON_VISIBLE_FILES, BUTTON_EMOJI_LIMIT, quotedStrings, jsxTexts",
@@ -15435,7 +15435,7 @@
   {
    "module": "shared",
    "files": 44,
-   "lines": 5732,
+   "lines": 5750,
    "tables": [],
    "exports": [
     "approvalToken.ts: APPROVAL_TOKEN_NAME_LIMIT, APPROVAL_TOKEN_IDEA_LIMIT, APPROVAL_TOKEN_AUTHOR_LIMIT, APPROVAL_TOKEN_TTL_SECONDS, ApprovalTokenPayload, approvalAuthorName",
@@ -15458,7 +15458,7 @@
     "kitAiCatalog.ts: KitAiSlot, KitAiTemplate, KitAiBox, kitAiTemplates, kitAiBoxes",
     "knowledge.ts: KnowledgeKind, KnowledgeEntry, KnowledgeIndexFile, KNOWLEDGE_GENERATOR, sameTerm, buildKnowledgeIndex",
     "pageMeta.ts: PageMeta, publicPageMeta",
-    "persuasionLimits.ts: PersuasionLimit, TEXT_LIMITS, EXPERIENCE_ATTRIBUTE, EXPERIENCE_EXIT_ATTRIBUTE, EXPERIENCE_EXIT_VALUES, EXPERIENCE_EXIT_LIMIT",
+    "persuasionLimits.ts: PersuasionLimit, TEXT_LIMITS, LEADING_QUESTION_LIMIT, EXPERIENCE_ATTRIBUTE, EXPERIENCE_EXIT_ATTRIBUTE, EXPERIENCE_EXIT_VALUES",
     "presentToken.ts: PRESENT_TOKEN_MAX_NAME, PRESENT_TOKEN_MAX_MESSAGE, PRESENT_TOKEN_MAX_ITEMS, PRESENT_TOKEN_TTL_SECONDS, PRESENT_TOKEN_SECRET_MIN_LENGTH, PresentTokenItem",
     "privacyNotice.ts: PRIVACY_NOTICE_VERSION, PrivacyNoticeVersion, PREVIOUS_PRIVACY_NOTICE_VERSIONS, PreviousPrivacyNoticeVersion, AcceptedPrivacyNoticeVersion, acceptsPrivacyNoticeVersion",
     "productContentTypes.ts: ProductContentMedia, ProductContent",
@@ -15666,7 +15666,7 @@
   {
    "module": "src/components",
    "files": 188,
-   "lines": 19778,
+   "lines": 19842,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -15866,10 +15866,11 @@
   },
   {
    "module": "src/lib",
-   "files": 344,
-   "lines": 31661,
+   "files": 346,
+   "lines": 31761,
    "tables": [],
    "exports": [
+    "afterPointerRelease.ts: afterPointerRelease",
     "analytics.ts: NavigationSurface, OverlayName, OverlayTrigger, OverlayCloseVia, LoadSurface, LoadFailureReason",
     "analyticsConsent.ts: navigationRefusesMeasurement, measurementRefused, setMeasurementRefused",
     "approval.ts: ApprovalCover, coverFromToken, readApprovalCover, hasApprovalCover, readApprovalVersion, rememberApprovalVersion",
@@ -15908,16 +15909,15 @@
     "commercialSla.ts: FIRST_REPLY_SLA_BUSINESS_HOURS, FIRST_REPLY_WARNING_BUSINESS_HOURS, QueueWaitTone, QueueWaitState, queueWaitState",
     "contactBackofficeContract.ts: SITE_CONTACT_STATUSES, SiteContactStatus, SITE_CONTACT_STATUS_LABELS, SITE_CONTACT_CHANNELS, SiteContactChannel, SiteContactListItem",
     "contactChannels.ts: COMMERCIAL_PHONE_E164, COMMERCIAL_PHONE_DISPLAY, COMMERCIAL_HOURS, commercialPhoneHref, URGENT_BRIEFING_LABEL, COMMERCIAL_OPENING_HOURS",
-    "contactDraft.ts: CONTACT_DRAFT_RETENTION_LABEL, EMPTY_CONTACT_LEAD, loadContactDraft, saveContactDraft, clearContactDraft",
-    "contactEmail.ts: CONTACT_EMAIL, contactEmailHref, misuseReportHref"
+    "contactDraft.ts: CONTACT_DRAFT_RETENTION_LABEL, EMPTY_CONTACT_LEAD, loadContactDraft, saveContactDraft, clearContactDraft"
    ],
    "docs": [
+    "afterPointerRelease.ts: Z-105: o `blur` acontece no meio do clique (depois do `mousedown`). Um erro desenhado ali empurra o formulário e o `mouseup` cai em outro lugar. Com o ponteiro pressionado, a mudança espera soltar (o alvo do clique já está decidido); sem ponteiro (teclado), vale na hora. `mousedown`, e não `pointerd …",
     "analyticsConsent.ts: N-200 / decisão D18 (lote L20-analytics-gpc): medir sem perguntar ignorava Global Privacy Control e Do Not Track. Esta é a única porta de saída: quem recusa não gera evento de funil nem erro de frontend, e a recusa sobrevive entre visitas porque fica no armazenamento local (não pessoal).",
     "approval.ts: Z-206: a página de aprovação (`/aprovar/:token`). O token é o mesmo da seleção compartilhada — nada de tabela nova. Os itens chegam de `fetchPersistentSharedSelection`; a capa assinada (`?c=`, de `api/approval-token`) diz o nome da campanha, a ideia em uma frase, quem montou e a versão local. Sem ca …",
     "approvalLeadTime.ts: Z-211 / ZD-11: o prazo da aprovação nunca é um número genérico. Ele sai do prazo publicado de cada item (lead_time_days) e cobre o item mais lento; sem prazo publicado na seleção, a página cala em vez de inventar data.",
     "approvalMark.ts: Z-213: \"Aprovo\" e \"pedir ajuste\" nao gravam nada (D17/ZD-08) — a pessoa abre o WhatsApp com a mensagem pronta e decide para quem mandar. Sem WhatsApp, a mesma mensagem vai para a area de transferencia (G23).",
-    "approvalRequest.ts: Z-214: quem recebe o link de aprovação também pode virar quem pede preço. A seleção já vista na página vira a seleção da pessoa; o destino é o mesmo `/orcamento` (nome interno da rota não muda, G01).",
-    "approvalResponse.ts: Z-217: grava a reacao de quem abriu o link de aprovacao (Z-216). A leitura mora em `approvalResponses.ts`, que o back-office tambem usa (Z-218). O link e publico e nao pede conta: a escrita e identificada pelo proprio token, e o servidor aceita 20 envios por token por hora. Falha aqui nunca trava a …"
+    "approvalRequest.ts: Z-214: quem recebe o link de aprovação também pode virar quem pede preço. A seleção já vista na página vira a seleção da pessoa; o destino é o mesmo `/orcamento` (nome interno da rota não muda, G01)."
    ],
    "deps": [
     "@supabase/supabase-js",
@@ -15938,6 +15938,8 @@
     "src/types"
    ],
    "file_list": [
+    "src/lib/afterPointerRelease.test.ts",
+    "src/lib/afterPointerRelease.ts",
     "src/lib/analytics.test.ts",
     "src/lib/analytics.ts",
     "src/lib/analyticsConsent.test.ts",
@@ -16015,15 +16017,13 @@
     "src/lib/contactBackofficeContract.ts",
     "src/lib/contactChannels.test.ts",
     "src/lib/contactChannels.ts",
-    "src/lib/contactDraft.test.ts",
-    "src/lib/contactDraft.ts",
-    "src/lib/contactEmail.ts"
+    "src/lib/contactDraft.test.ts"
    ]
   },
   {
    "module": "src/pages",
    "files": 82,
-   "lines": 15721,
+   "lines": 15964,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -16206,7 +16206,7 @@
   {
    "module": "tests",
    "files": 187,
-   "lines": 26501,
+   "lines": 26641,
    "tables": [
     "constructor",
     "quote_requests",
@@ -20675,6 +20675,10 @@
     "text": "Recupera somente o que o visitante estava digitando; a autorização de"
    },
    {
+    "file": "src/components/ConversationForm.tsx",
+    "text": "Z-105: ao sair do campo vale a mesma regra do envio. Só acrescenta o erro:"
+   },
+   {
     "file": "src/components/FoldText.tsx",
     "text": "decorativo: carregá-lo somente depois da pintura remove a biblioteca do"
    },
@@ -20849,6 +20853,10 @@
    {
     "file": "src/lib/analytics.ts",
     "text": "que nenhum lote posterior volte a editar este arquivo. Regra do contrato:"
+   },
+   {
+    "file": "src/lib/analytics.ts",
+    "text": "máximo duas propriedades (Z-008); as duas faixas viajam juntas."
    },
    {
     "file": "src/lib/analytics.ts",
@@ -21588,6 +21596,10 @@
    },
    {
     "file": "src/pages/QuotePage.tsx",
+    "text": "mesma regra do envio. A data é avaliada sem a verba, e vice-versa, para o"
+   },
+   {
+    "file": "src/pages/QuotePage.tsx",
     "text": "\"150\" não vira o mínimo no primeiro dígito; o limite é aplicado ao sair do campo."
    },
    {
@@ -21633,6 +21645,10 @@
    {
     "file": "src/pages/SwipePage.tsx",
     "text": "Z-119: quando o controle que agiu sai da tela com a carta, o foco nao pode"
+   },
+   {
+    "file": "src/pages/SwipePage.tsx",
+    "text": "`addProduct` não adiciona no limite, só abre a seleção com o aviso: a carta fica na pilha."
    },
    {
     "file": "src/pages/TrendsPage.tsx",
@@ -26481,6 +26497,12 @@
     "body": "const errors: Partial<Record<keyof ContactLead, string>> = {}; if (lead.name.trim().length < 2) errors.name = 'Conte para a gente como chamar você.'; if (!emailIsValid(lead.email)) errors.email = 'Informe um e-mail válido.'; if (lead.phone && !phoneIsValid(lead.phone)) errors.phone = 'Inclua o DDD ou deixe o telefone em branco.'; else if (!lead.phone && (lead.responseChannel === 'telefone' || lead.responseChannel === 'whatsapp')) { errors.phone = `Informe um telefone com DDD para conversarmos ${ …"
    },
    {
+    "file": "src/components/ConversationForm.tsx",
+    "name": "validateField",
+    "params": "key: 'name' | 'email' | 'phone'",
+    "body": "if (submittingRef.current) return; // Avalia só na hora de mostrar: entre o blur e o fim do clique o canal pode ter mudado. afterPointerRelease(() => { const message = validate(leadRef.current)[key]; if (message) setErrors((current) => ({ ...current, [key]: message })); });"
+   },
+   {
     "file": "src/components/feed/FeedBar.tsx",
     "name": "FeedBar",
     "params": "",
@@ -26875,6 +26897,18 @@
     "name": "validate",
     "params": "contact: QuoteContact",
     "body": "const errors: Partial<Record<keyof QuoteContact, string>> = {}; if (contact.name.trim().length < 2) errors.name = 'Precisamos do seu nome para responder pelo nome certo.'; // Z-251: CNPJ, quando preenchido, precisa ser válido — vazio passa. if (contact.cnpj && !isValidCnpj(contact.cnpj)) errors.cnpj = 'Esse CNPJ não confere; confira os números.'; if (contact.company.trim().length < 2) errors.company = 'Conte o nome da empresa para o orçamento sair no nome dela.'; if (!emailIsValid(contact.email) …"
+   },
+   {
+    "file": "src/pages/QuotePage.tsx",
+    "name": "validateBriefingFields",
+    "params": "fields: Array<'eventDate' | 'budgetScope' | 'budgetRange'>",
+    "body": "if (submittingRef.current) return; afterPointerRelease(() => { const latest = latestDraftRef.current; const subject = fields.includes('eventDate') ? { ...latest.briefing, budgetScope: '' as const, budgetRange: '' as const } : { ...latest.briefing, eventDate: '' }; const error = getQuoteBriefingValidationError(subject, latest.contact.deadline, minimumDeadline); const failed = fields.find((field) => field === error?.field); if (failed) trackFunnelEvent('quote_validation_failed', { field: failed }) …"
+   },
+   {
+    "file": "src/pages/QuotePage.tsx",
+    "name": "validateBudgetPair",
+    "params": "next: EventTarget | null",
+    "body": "const id = next instanceof HTMLElement ? next.id : ''; if (id !== 'budgetScope' && id !== 'budgetRange') validateBriefingFields(['budgetScope', 'budgetRange']);"
    },
    {
     "file": "src/pages/QuotePage.tsx",
@@ -28406,6 +28440,10 @@
    },
    {
     "file": "e2e/smoke.spec.ts",
+    "name": "sair de campo inválido direto na caixa de consentimento marca a caixa em ${path} (Z-105)"
+   },
+   {
+    "file": "e2e/smoke.spec.ts",
     "name": "contato oferece CTA de WhatsApp iniciado pelo visitante"
    },
    {
@@ -28511,10 +28549,6 @@
    {
     "file": "e2e/smoke.spec.ts",
     "name": "voltar ao catálogo restaura a leitura mesmo após conteúdo assíncrono"
-   },
-   {
-    "file": "e2e/smoke.spec.ts",
-    "name": "impressão mantém a seleção legível e gera PDF paginado"
    },
    {
     "file": "e2e/swipe-a11y.mobile.spec.ts",
@@ -36177,6 +36211,18 @@
     "name": "marca no próprio campo o erro que o servidor devolveu em fields (E-035)"
    },
    {
+    "file": "src/components/ConversationForm.test.tsx",
+    "name": "aponta nome, e-mail e telefone ao sair do campo, sem esperar o envio (Z-105)"
+   },
+   {
+    "file": "src/components/ConversationForm.test.tsx",
+    "name": "não cobra o telefone opcional deixado em branco ao sair do campo (Z-105)"
+   },
+   {
+    "file": "src/components/ConversationForm.test.tsx",
+    "name": "reavalia o erro de telefone já exibido quando o canal muda (Z-105)"
+   },
+   {
     "file": "src/components/InternalBreadcrumbs.test.tsx",
     "name": "trilha nomeada das paginas internas (NOVO-UX-02)"
    },
@@ -38125,6 +38171,30 @@
     "name": "fechar no X com o ponteiro no aviso também libera a pausa"
    },
    {
+    "file": "src/lib/afterPointerRelease.test.ts",
+    "name": "afterPointerRelease (Z-105)"
+   },
+   {
+    "file": "src/lib/afterPointerRelease.test.ts",
+    "name": "espera o mouseup quando o botão principal está pressionado"
+   },
+   {
+    "file": "src/lib/afterPointerRelease.test.ts",
+    "name": "também espera na lista suspensa, para o layout não mudar com o menu abrindo"
+   },
+   {
+    "file": "src/lib/afterPointerRelease.test.ts",
+    "name": "a escolha na lista solta a fila, depois de o valor novo ser gravado"
+   },
+   {
+    "file": "src/lib/afterPointerRelease.test.ts",
+    "name": "não segura nada depois de um clique com o botão direito"
+   },
+   {
+    "file": "src/lib/afterPointerRelease.test.ts",
+    "name": "o teclado solta a fila se o mouseup nunca chegou"
+   },
+   {
     "file": "src/lib/analytics.test.ts",
     "name": "instrumentação segura"
    },
@@ -38279,6 +38349,10 @@
    {
     "file": "src/lib/analytics.test.ts",
     "name": "descarta propriedade fora da lista branca e não vaza título nem nome de item"
+   },
+   {
+    "file": "src/lib/analytics.test.ts",
+    "name": "pedido de ideia sai com as faixas em uma propriedade, sem o texto do visitante (Z-274)"
    },
    {
     "file": "src/lib/analytics.test.ts",
@@ -43810,6 +43884,14 @@
    },
    {
     "file": "src/pages/IdeaAiPage.test.tsx",
+    "name": "Me dá uma ideia — medição"
+   },
+   {
+    "file": "src/pages/IdeaAiPage.test.tsx",
+    "name": "idea_request leva as faixas de verba e quantidade junto da origem (Z-274)"
+   },
+   {
+    "file": "src/pages/IdeaAiPage.test.tsx",
     "name": "Me dá uma ideia — prazo"
    },
    {
@@ -44410,6 +44492,30 @@
    },
    {
     "file": "src/pages/QuotePage.context.test.tsx",
+    "name": "aponta o CNPJ incompleto no próprio campo, uma única vez (Z-105)"
+   },
+   {
+    "file": "src/pages/QuotePage.context.test.tsx",
+    "name": "aponta a data do evento no passado ao sair do campo (Z-105)"
+   },
+   {
+    "file": "src/pages/QuotePage.context.test.tsx",
+    "name": "mudar o recebimento não apaga o erro de evento no passado (Z-105)"
+   },
+   {
+    "file": "src/pages/QuotePage.context.test.tsx",
+    "name": "mudar o recebimento mantém o conflito que continua e limpa o resolvido (Z-105)"
+   },
+   {
+    "file": "src/pages/QuotePage.context.test.tsx",
+    "name": "sair do recebimento volta a cobrar o conflito que uma data intermediária tinha apagado (Z-105)"
+   },
+   {
+    "file": "src/pages/QuotePage.context.test.tsx",
+    "name": "só cobra o par de verba quando o foco sai dos dois campos (Z-105)"
+   },
+   {
+    "file": "src/pages/QuotePage.context.test.tsx",
     "name": "envio que estoura o tempo (CA 079)"
    },
    {
@@ -44731,6 +44837,26 @@
    {
     "file": "src/pages/SwipePage.test.tsx",
     "name": "guardar e descartar anunciam sem errar a concordância com o nome do produto"
+   },
+   {
+    "file": "src/pages/SwipePage.test.tsx",
+    "name": "Z-114: a última carta guardada ainda pergunta o motivo, e recomeçar fecha a pergunta"
+   },
+   {
+    "file": "src/pages/SwipePage.test.tsx",
+    "name": "Z-114: item que já estava na seleção com cor recebe o motivo na própria chave"
+   },
+   {
+    "file": "src/pages/SwipePage.test.tsx",
+    "name": "Z-114: o texto digitado para um item não passa para o seguinte"
+   },
+   {
+    "file": "src/pages/SwipePage.test.tsx",
+    "name": "Z-114: "
+   },
+   {
+    "file": "src/pages/SwipePage.test.tsx",
+    "name": "com a seleção no limite, guardar avisa o limite e a carta continua na pilha"
    },
    {
     "file": "src/pages/TrendsPage.test.tsx",
@@ -45986,7 +46112,39 @@
    },
    {
     "file": "tests/planos-indice.node.mjs",
-    "name": "o plano Z entra no índice com as 300 etapas lidas da pasta docs/plano-z/"
+    "name": "o plano Z entra no índice com as 300 etapas lidas da pasta docs/plano-z/ (Z-006)"
+   },
+   {
+    "file": "tests/planos-indice.node.mjs",
+    "name": "o progresso do plano tem uma linha própria para cada uma das 300 etapas (${idZ(2)})"
+   },
+   {
+    "file": "tests/planos-indice.node.mjs",
+    "name": "o índice de planos declara o plano Z complementar, sem alterar o ledger (Z-003)"
+   },
+   {
+    "file": "tests/planos-indice.node.mjs",
+    "name": "no relatório do bloco A, nenhuma etapa aparece entregue sem PR (Z-030)"
+   },
+   {
+    "file": "tests/planos-indice.node.mjs",
+    "name": "o relatório parcial do kit traz o estado de cada etapa do kit (Z-186)"
+   },
+   {
+    "file": "tests/planos-indice.node.mjs",
+    "name": "a RPC de importação está especificada e a versão antiga aponta para ela (Z-204)"
+   },
+   {
+    "file": "tests/planos-indice.node.mjs",
+    "name": "o relatório do bloco H cobre cada etapa e cada decisão do bloco (Z-235)"
+   },
+   {
+    "file": "tests/planos-indice.node.mjs",
+    "name": "as linhas do lote 1 de conteúdo e do kit no feed fecham nas seis colunas da tabela"
+   },
+   {
+    "file": "tests/planos-indice.node.mjs",
+    "name": "o lote 1 de conteúdo só aparece entregue com 10 fichas com vídeo, tamanho na mão e texturas"
    },
    {
     "file": "tests/queue-concurrency.node.mjs",
@@ -47011,6 +47169,26 @@
    {
     "file": "tests/validate-persuasion-limits.node.mjs",
     "name": "aprovacao e contato entram na varredura (Z-232)"
+   },
+   {
+    "file": "tests/validate-persuasion-limits.node.mjs",
+    "name": "reprova pergunta capciosa no quiz (Z-096): ${pergunta}"
+   },
+   {
+    "file": "tests/validate-persuasion-limits.node.mjs",
+    "name": "pergunta aberta do quiz passa, e a lista fica restrita ao quiz (Z-096)"
+   },
+   {
+    "file": "tests/validate-persuasion-limits.node.mjs",
+    "name": "os textos do quiz entram na varredura (Z-096)"
+   },
+   {
+    "file": "tests/validate-persuasion-limits.node.mjs",
+    "name": "a regra de pergunta capciosa casa com os arquivos reais do quiz (Z-096)"
+   },
+   {
+    "file": "tests/validate-persuasion-limits.node.mjs",
+    "name": "o estudio da marca entra na varredura (Z-261)"
    },
    {
     "file": "tests/validate-persuasion-limits.node.mjs",
@@ -65753,7 +65931,7 @@
   },
   "e2e/smoke.spec.ts": {
    "path": "e2e/smoke.spec.ts",
-   "lines": 2409,
+   "lines": 2436,
    "is_test": true,
    "navigates": [
     "/catalogo?perfil=novos"
@@ -65778,8 +65956,8 @@
     "camada aberta (o conteúdo, que carrega o filtro) não pode ficar inerte:",
     "Z-127: o veredito do duelo não pode fazer a tray aberta cobrir as ações do",
     "Antes a regra de tela pequena zerava a fonte: o círculo aparecia sem nome",
-    "*/rest/v1/rpc/get_my_quote_requests', (route) => route.fulfill({ contentType: 'application/json', body: '{\"items\":[],\"total\":0,\"limit\":12,\"offset\":0}' }));",
-    "Mesmo botão, causa diferente: o estouro do limite de downloads precisa"
+    "tirou o foco (mouse no desktop, toque no celular) não pode se perder por isso.",
+    "*/rest/v1/rpc/get_my_quote_requests', (route) => route.fulfill({ contentType: 'application/json', body: '{\"items\":[],\"total\":0,\"limit\":12,\"offset\":0}' }));"
    ],
    "temporal": [
     "access_[REDACTED], refresh_[REDACTED], expires_in: 3600,",
@@ -65844,6 +66022,7 @@
     "rotas de conversão não estouram a largura em 360 px (E-161)",
     "indicador de etapas do briefing mantém o rótulo da etapa atual em 390 px (E-148)",
     "convite editorial de contato valida o essencial sem esconder labels",
+    "sair de campo inválido direto na caixa de consentimento marca a caixa em ${path} (Z-105)",
     "contato oferece CTA de WhatsApp iniciado pelo visitante",
     "limpeza da seleção oferece uma recuperação reversível",
     "aviso de desfazer e botão flutuante da seleção não se cobrem em 600 px (E-146)",
@@ -65870,8 +66049,7 @@
     "galeria com múltiplas fotos anuncia controles válidos e não cria violação de lista",
     "perfil de novidades apresenta Novidades em toda a interface",
     "navegação de catálogo por query fecha menu e reposiciona resultados",
-    "voltar ao catálogo restaura a leitura mesmo após conteúdo assíncrono",
-    "impressão mantém a seleção legível e gera PDF paginado"
+    "voltar ao catálogo restaura a leitura mesmo após conteúdo assíncrono"
    ],
    "webhook_events": [
     "revoke"
@@ -67183,10 +67361,11 @@
   },
   "scripts/validate-persuasion-limits.mjs": {
    "path": "scripts/validate-persuasion-limits.mjs",
-   "lines": 314,
+   "lines": 319,
    "exports": [
     "const LIMITS",
     "const STRUCTURAL_LIMIT_IDS",
+    "const QUIZ_TEXT_FILE",
     "function foldText",
     "function listInterfaceFiles",
     "function stripJsComments",
@@ -69452,10 +69631,11 @@
   },
   "shared/persuasionLimits.ts": {
    "path": "shared/persuasionLimits.ts",
-   "lines": 119,
+   "lines": 136,
    "exports": [
     "interface PersuasionLimit",
     "const TEXT_LIMITS",
+    "const LEADING_QUESTION_LIMIT",
     "const EXPERIENCE_ATTRIBUTE",
     "const EXPERIENCE_EXIT_ATTRIBUTE",
     "const EXPERIENCE_EXIT_VALUES",
@@ -69570,7 +69750,7 @@
   },
   "shared/productContentTypes.ts": {
    "path": "shared/productContentTypes.ts",
-   "lines": 44,
+   "lines": 45,
    "exports": [
     "interface ProductContentMedia",
     "interface ProductContent"
@@ -73710,7 +73890,7 @@
   },
   "src/components/ConversationForm.test.tsx": {
    "path": "src/components/ConversationForm.test.tsx",
-   "lines": 222,
+   "lines": 267,
    "is_test": true,
    "tests": [
     "formulário de conversa",
@@ -73728,12 +73908,15 @@
     "timeout no contato não cita a conta do cliente",
     "409 de conflito apaga a tentativa guardada",
     "lista cada canal uma única vez, com a opção vazia como instrução (E-152)",
-    "marca no próprio campo o erro que o servidor devolveu em fields (E-035)"
+    "marca no próprio campo o erro que o servidor devolveu em fields (E-035)",
+    "aponta nome, e-mail e telefone ao sair do campo, sem esperar o envio (Z-105)",
+    "não cobra o telefone opcional deixado em branco ao sair do campo (Z-105)",
+    "reavalia o erro de telefone já exibido quando o canal muda (Z-105)"
    ]
   },
   "src/components/ConversationForm.tsx": {
    "path": "src/components/ConversationForm.tsx",
-   "lines": 224,
+   "lines": 243,
    "exports": [
     "function ConversationForm"
    ],
@@ -73757,13 +73940,19 @@
    ],
    "rule_comments": [
     "com o aviso de que ele foi recuperado e o mesmo prazo mostrado abaixo.",
-    "Recupera somente o que o visitante estava digitando; a autorização de"
+    "Recupera somente o que o visitante estava digitando; a autorização de",
+    "Z-105: ao sair do campo vale a mesma regra do envio. Só acrescenta o erro:"
    ],
    "calc_fns": [
     {
      "name": "validate",
      "params": "lead: ContactLead",
      "body": "const errors: Partial<Record<keyof ContactLead, string>> = {}; if (lead.name.trim().length < 2) errors.name = 'Conte para a gente como chamar você.'; if (!emailIsValid(lead.email)) errors.email = 'Informe um e-mail válido.'; if (lead.phone && !phoneIsValid(lead.phone)) errors.phone = 'Inclua o DDD ou deixe o telefone em branco.'; else if (!lead.phone && (lead.responseChannel === 'telefone' || lead.responseChannel === 'whatsapp')) { errors.phone = `Informe um telefone com DDD para conversarmos ${ …"
+    },
+    {
+     "name": "validateField",
+     "params": "key: 'name' | 'email' | 'phone'",
+     "body": "if (submittingRef.current) return; // Avalia só na hora de mostrar: entre o blur e o fim do clique o canal pode ter mudado. afterPointerRelease(() => { const message = validate(leadRef.current)[key]; if (message) setErrors((current) => ({ ...current, [key]: message })); });"
     }
    ]
   },
@@ -76549,9 +76738,30 @@
     "* Z-207: a ideia da campanha em uma frase cabe no mesmo limite da capa (140). */"
    ]
   },
+  "src/lib/afterPointerRelease.test.ts": {
+   "path": "src/lib/afterPointerRelease.test.ts",
+   "lines": 56,
+   "is_test": true,
+   "tests": [
+    "afterPointerRelease (Z-105)",
+    "espera o mouseup quando o botão principal está pressionado",
+    "também espera na lista suspensa, para o layout não mudar com o menu abrindo",
+    "a escolha na lista solta a fila, depois de o valor novo ser gravado",
+    "não segura nada depois de um clique com o botão direito",
+    "o teclado solta a fila se o mouseup nunca chegou"
+   ]
+  },
+  "src/lib/afterPointerRelease.ts": {
+   "path": "src/lib/afterPointerRelease.ts",
+   "lines": 34,
+   "exports": [
+    "function afterPointerRelease"
+   ],
+   "doc": "Z-105: o `blur` acontece no meio do clique (depois do `mousedown`). Um erro desenhado ali empurra o formulário e o `mouseup` cai em outro lugar. Com o ponteiro pressionado, a mudança espera soltar (o alvo do clique já está decidido); sem ponteiro (teclado), vale na hora. `mousedown`, e não `pointerd …"
+  },
   "src/lib/analytics.test.ts": {
    "path": "src/lib/analytics.test.ts",
-   "lines": 400,
+   "lines": 407,
    "is_test": true,
    "routes": [
     {
@@ -76611,6 +76821,7 @@
     "nenhum evento novo aceita mais de duas propriedades",
     "nenhuma propriedade nova é texto livre",
     "descarta propriedade fora da lista branca e não vaza título nem nome de item",
+    "pedido de ideia sai com as faixas em uma propriedade, sem o texto do visitante (Z-274)",
     "mede início de sessão uma vez, com retorno em booleano e faixa de dias",
     "agrupa a posição em faixas fechadas nas bordas",
     "amostra feed_item_view: 20 primeiros itens sempre, resto em 20% das sessões",
@@ -76627,7 +76838,7 @@
   },
   "src/lib/analytics.ts": {
    "path": "src/lib/analytics.ts",
-   "lines": 531,
+   "lines": 534,
    "exports": [
     "type NavigationSurface",
     "type OverlayName",
@@ -76790,6 +77001,7 @@
    ],
    "rule_comments": [
     "que nenhum lote posterior volte a editar este arquivo. Regra do contrato:",
+    "máximo duas propriedades (Z-008); as duas faixas viajam juntas.",
     "Z-008: no máximo duas propriedades por evento — o plano de analytics cobra",
     "Faixa de tamanho, nunca o byte exato: o evento nao deve virar identificador",
     "('a' | 'b'), não dado do titular, e não pode ser descartado pelo filtro."
@@ -79215,7 +79427,7 @@
     "const CURADOS_SKUS",
     "function orderByCurados"
    ],
-   "doc": "Z-066: a curadoria do feed é uma ordem escrita à mão em `content/curados.json` (os 40 da Z-144). Lista vazia mantém o feed como estava — destaques do catálogo —, então o arquivo pode ser publicado antes da curadoria ficar pronta."
+   "doc": "Z-066: a curadoria do feed é uma ordem escrita à mão em `content/curados.json` (os 40 curados). Lista vazia mantém o feed como estava — destaques do catálogo —, então o arquivo pode ser publicado antes da curadoria ficar pronta."
   },
   "src/lib/feedDeadline.test.ts": {
    "path": "src/lib/feedDeadline.test.ts",
@@ -84507,9 +84719,11 @@
   },
   "src/pages/IdeaAiPage.test.tsx": {
    "path": "src/pages/IdeaAiPage.test.tsx",
-   "lines": 61,
+   "lines": 78,
    "is_test": true,
    "tests": [
+    "Me dá uma ideia — medição",
+    "idea_request leva as faixas de verba e quantidade junto da origem (Z-274)",
     "Me dá uma ideia — prazo",
     "tem uma única resposta para ",
     "Me dá uma ideia — saídas para páginas com flag",
@@ -85186,7 +85400,7 @@
   },
   "src/pages/QuotePage.context.test.tsx": {
    "path": "src/pages/QuotePage.context.test.tsx",
-   "lines": 782,
+   "lines": 873,
    "is_test": true,
    "routes": [
     {
@@ -85230,6 +85444,12 @@
     "avisa o e-mail invalido ao sair do campo, sem esperar o envio",
     "limpa o aviso assim que o valor fica valido",
     "mostra o resumo dos campos pendentes com atalho para cada um",
+    "aponta o CNPJ incompleto no próprio campo, uma única vez (Z-105)",
+    "aponta a data do evento no passado ao sair do campo (Z-105)",
+    "mudar o recebimento não apaga o erro de evento no passado (Z-105)",
+    "mudar o recebimento mantém o conflito que continua e limpa o resolvido (Z-105)",
+    "sair do recebimento volta a cobrar o conflito que uma data intermediária tinha apagado (Z-105)",
+    "só cobra o par de verba quando o foco sai dos dois campos (Z-105)",
     "envio que estoura o tempo (CA 079)",
     "diz que o recebimento e incerto (sem área do cliente, sem link de WhatsApp) e não oferece o botão de reenvio sem conferir",
     "com área do cliente, o texto de incerteza aponta para Meus orçamentos",
@@ -85282,7 +85502,7 @@
   },
   "src/pages/QuotePage.tsx": {
    "path": "src/pages/QuotePage.tsx",
-   "lines": 1024,
+   "lines": 1065,
    "exports": [
     "function QuotePage"
    ],
@@ -85366,6 +85586,7 @@
     "efeitos deste projeto); só a troca de titular deve disparar este reset.",
     "Preserva avisos de descarte; limpa apenas o aviso de falha de salvamento.",
     "O atraso acima não pode perder a última edição: sair da página, recarregar ou",
+    "mesma regra do envio. A data é avaliada sem a verba, e vice-versa, para o",
     "\"150\" não vira o mínimo no primeiro dígito; o limite é aplicado ao sair do campo.",
     "`contact.notes`, já dentro do limite de 800 do contrato.",
     "E-034: o campo recusado pelo servidor ganha o mesmo destaque da validação local.",
@@ -85376,6 +85597,16 @@
      "name": "validate",
      "params": "contact: QuoteContact",
      "body": "const errors: Partial<Record<keyof QuoteContact, string>> = {}; if (contact.name.trim().length < 2) errors.name = 'Precisamos do seu nome para responder pelo nome certo.'; // Z-251: CNPJ, quando preenchido, precisa ser válido — vazio passa. if (contact.cnpj && !isValidCnpj(contact.cnpj)) errors.cnpj = 'Esse CNPJ não confere; confira os números.'; if (contact.company.trim().length < 2) errors.company = 'Conte o nome da empresa para o orçamento sair no nome dela.'; if (!emailIsValid(contact.email) …"
+    },
+    {
+     "name": "validateBriefingFields",
+     "params": "fields: Array<'eventDate' | 'budgetScope' | 'budgetRange'>",
+     "body": "if (submittingRef.current) return; afterPointerRelease(() => { const latest = latestDraftRef.current; const subject = fields.includes('eventDate') ? { ...latest.briefing, budgetScope: '' as const, budgetRange: '' as const } : { ...latest.briefing, eventDate: '' }; const error = getQuoteBriefingValidationError(subject, latest.contact.deadline, minimumDeadline); const failed = fields.find((field) => field === error?.field); if (failed) trackFunnelEvent('quote_validation_failed', { field: failed }) …"
+    },
+    {
+     "name": "validateBudgetPair",
+     "params": "next: EventTarget | null",
+     "body": "const id = next instanceof HTMLElement ? next.id : ''; if (id !== 'budgetScope' && id !== 'budgetRange') validateBriefingFields(['budgetScope', 'budgetRange']);"
     },
     {
      "name": "operationIsStale",
@@ -85619,18 +85850,26 @@
   },
   "src/pages/SwipePage.test.tsx": {
    "path": "src/pages/SwipePage.test.tsx",
-   "lines": 70,
+   "lines": 145,
    "is_test": true,
+   "rule_comments": [
+    "Como o contexto: no limite da seleção não entra item novo."
+   ],
    "tests": [
     "modo escolha",
     "sem campanha não fala em filtro de campanha",
     "com campanha de poucos resultados avisa que o baralho foi completado",
-    "guardar e descartar anunciam sem errar a concordância com o nome do produto"
+    "guardar e descartar anunciam sem errar a concordância com o nome do produto",
+    "Z-114: a última carta guardada ainda pergunta o motivo, e recomeçar fecha a pergunta",
+    "Z-114: item que já estava na seleção com cor recebe o motivo na própria chave",
+    "Z-114: o texto digitado para um item não passa para o seguinte",
+    "Z-114: ",
+    "com a seleção no limite, guardar avisa o limite e a carta continua na pilha"
    ]
   },
   "src/pages/SwipePage.tsx": {
    "path": "src/pages/SwipePage.tsx",
-   "lines": 635,
+   "lines": 654,
    "exports": [
     "const SWIPE_STYLE_AFTER",
     "function SwipePage"
@@ -85729,7 +85968,8 @@
    "rule_comments": [
     "* O item já estava na seleção antes da carta: desfazer não pode apagar o anterior. */",
     "* A carta entra sem cor escolhida; a chave segue a regra do carrinho (`addProduct`). */",
-    "Z-119: quando o controle que agiu sai da tela com a carta, o foco nao pode"
+    "Z-119: quando o controle que agiu sai da tela com a carta, o foco nao pode",
+    "`addProduct` não adiciona no limite, só abre a seleção com o aviso: a carta fica na pilha."
    ],
    "calc_fns": [
     {
@@ -86449,7 +86689,7 @@
   },
   "tests/planos-indice.node.mjs": {
    "path": "tests/planos-indice.node.mjs",
-   "lines": 81,
+   "lines": 149,
    "is_test": true,
    "params": [
     {
@@ -86459,13 +86699,25 @@
     {
      "name": "SCRIPT",
      "value": "'scripts/gerar-indice-etapas.mjs'"
+    },
+    {
+     "name": "PROGRESSO",
+     "value": "'docs/execucao/PLANO_Z_PROGRESSO.md'"
     }
    ],
    "tests": [
     "o índice está regerado para o HEAD atual (nada de inventário apodrecido)",
     "os cabeçalhos dos dois planos não afirmam que nada foi executado",
     "o índice declara que ",
-    "o plano Z entra no índice com as 300 etapas lidas da pasta docs/plano-z/"
+    "o plano Z entra no índice com as 300 etapas lidas da pasta docs/plano-z/ (Z-006)",
+    "o progresso do plano tem uma linha própria para cada uma das 300 etapas (${idZ(2)})",
+    "o índice de planos declara o plano Z complementar, sem alterar o ledger (Z-003)",
+    "no relatório do bloco A, nenhuma etapa aparece entregue sem PR (Z-030)",
+    "o relatório parcial do kit traz o estado de cada etapa do kit (Z-186)",
+    "a RPC de importação está especificada e a versão antiga aponta para ela (Z-204)",
+    "o relatório do bloco H cobre cada etapa e cada decisão do bloco (Z-235)",
+    "as linhas do lote 1 de conteúdo e do kit no feed fecham nas seis colunas da tabela",
+    "o lote 1 de conteúdo só aparece entregue com 10 fichas com vídeo, tamanho na mão e texturas"
    ]
   },
   "tests/queue-concurrency.node.mjs": {
@@ -86954,7 +87206,7 @@
   },
   "tests/validate-persuasion-limits.node.mjs": {
    "path": "tests/validate-persuasion-limits.node.mjs",
-   "lines": 221,
+   "lines": 293,
    "is_test": true,
    "tests": [
     "os seis limites da etapa 009 estao declarados",
@@ -86974,6 +87226,11 @@
     "swipe, indice de uso e duelo entram na varredura (Z-131)",
     "componentes do kit entram na varredura (Z-183)",
     "aprovacao e contato entram na varredura (Z-232)",
+    "reprova pergunta capciosa no quiz (Z-096): ${pergunta}",
+    "pergunta aberta do quiz passa, e a lista fica restrita ao quiz (Z-096)",
+    "os textos do quiz entram na varredura (Z-096)",
+    "a regra de pergunta capciosa casa com os arquivos reais do quiz (Z-096)",
+    "o estudio da marca entra na varredura (Z-261)",
     "interface real do repositorio respeita os seis limites"
    ]
   },
@@ -89836,10 +90093,46 @@
   }
  },
  "git": {
-  "sha": "98e178478288fc7443bcd7fb13a89072b1c5d203",
+  "sha": "d440cb22d080c59758830ca07f812d03d125f684",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "d440cb2",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "feat: etapas do plano Z executáveis (formulários, modo escolha, verificador e progresso) (#840)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/MATRIZ_INDEX.md",
+     "docs/decisoes/2026-12-26-zd-10-rpc-importacao-revista.md",
+     "docs/execucao/PLANO_Z_PROGRESSO.md",
+     "docs/plano-z/02-blocos-C-D.md",
+     "docs/plano-z/03-blocos-E-F.md",
+     "docs/plano-z/05-blocos-I-J-K-L.md",
+     "docs/plano-z/relatorio-bloco-h.md",
+     "docs/plano-z/relatorio-kit.md",
+     "e2e/smoke.spec.ts",
+     "scripts/validate-persuasion-limits.mjs",
+     "shared/persuasionLimits.ts",
+     "shared/productContentTypes.ts",
+     "src/components/ConversationForm.test.tsx",
+     "src/components/ConversationForm.tsx",
+     "src/lib/afterPointerRelease.test.ts",
+     "src/lib/afterPointerRelease.ts",
+     "src/lib/analytics.test.ts",
+     "src/lib/analytics.ts",
+     "src/lib/feedCurados.ts",
+     "src/pages/IdeaAiPage.test.tsx",
+     "src/pages/IdeaAiPage.tsx",
+     "src/pages/QuotePage.context.test.tsx",
+     "src/pages/QuotePage.tsx",
+     "src/pages/SwipePage.test.tsx",
+     "src/pages/SwipePage.tsx",
+     "tests/planos-indice.node.mjs",
+     "tests/validate-persuasion-limits.node.mjs"
+    ]
+   },
    {
     "sha": "98e1784",
     "date": "2026-12-27",
@@ -90516,17 +90809,6 @@
      "docs/mockups-particulas-meus-mockups-20261225/meus-mockups-desktop-2-revelando.png",
      "docs/mockups-particulas-meus-mockups-20261225/meus-mockups-desktop-3-pronto.png"
     ]
-   },
-   {
-    "sha": "c4dc14d",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix(produto): prévia com marca não manda tentar de novo quando a foto bloqueia leitura (#795)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "src/components/product/SeeWithMyBrand.reveal.test.tsx",
-     "src/components/product/SeeWithMyBrand.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -90536,15 +90818,31 @@
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
-    9
+    10
    ],
    [
     "scripts/check-performance-budget.mjs",
     7
    ],
    [
+    "src/pages/QuotePage.tsx",
+    4
+   ],
+   [
     "shared/site-database.types.ts",
     4
+   ],
+   [
+    "src/pages/IdeaAiPage.test.tsx",
+    3
+   ],
+   [
+    "src/pages/IdeaAiPage.tsx",
+    3
+   ],
+   [
+    "src/pages/SwipePage.tsx",
+    3
    ],
    [
     "src/pages/QuizPage.tsx",
@@ -90567,15 +90865,7 @@
     3
    ],
    [
-    "src/components/product/SeeWithMyBrand.tsx",
-    3
-   ],
-   [
     "src/pages/KitBuilderPage.tsx",
-    3
-   ],
-   [
-    "src/pages/QuotePage.tsx",
     3
    ],
    [
@@ -90595,19 +90885,11 @@
     3
    ],
    [
-    "api/ideas.ts",
+    "docs/decisoes/2026-12-26-zd-10-rpc-importacao-revista.md",
     2
    ],
    [
-    "src/App.tsx",
-    2
-   ],
-   [
-    "src/pages/ApprovalPage.tsx",
-    2
-   ],
-   [
-    "src/pages/CampaignResultPage.tsx",
+    "docs/plano-z/05-blocos-I-J-K-L.md",
     2
    ]
   ]

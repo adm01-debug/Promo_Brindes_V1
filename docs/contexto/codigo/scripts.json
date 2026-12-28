@@ -749,8 +749,8 @@
   },
   {
    "arquivo": "scripts/validate-persuasion-limits.mjs",
-   "descricao": "Etapa 009 do plano Carnegie (limites de persuasao). O site nao pode usar urgencia ficticia, culpa ao recusar, elogio automatico, dado presumido, prova social",
-   "linhas": 314,
+   "descricao": "Etapa 009 do plano Carnegie (limites de persuasao). O site nao pode usar urgencia",
+   "linhas": 319,
    "env": [],
    "npm_scripts": [
     "persuasion:check"

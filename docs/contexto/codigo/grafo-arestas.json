@@ -618,6 +618,7 @@
   ],
   "src/components/ConversationForm.tsx": [
    "shared/contactRules.ts",
+   "src/lib/afterPointerRelease.ts",
    "src/lib/analytics.ts",
    "src/lib/contactDraft.ts",
    "src/lib/contactRequest.ts",
@@ -1167,6 +1168,7 @@
    "src/types.ts"
   ],
   "src/lib/analytics.ts": [
+   "shared/ideaBands.ts",
    "src/lib/analyticsConsent.ts",
    "src/lib/experiments.ts",
    "src/types.ts"
@@ -2176,6 +2178,7 @@
    "src/components/Seo.tsx",
    "src/context/customerAuth.ts",
    "src/context/quoteCart.ts",
+   "src/lib/afterPointerRelease.ts",
    "src/lib/analytics.ts",
    "src/lib/briefingAssets.ts",
    "src/lib/campaignBrief.ts",
@@ -2286,6 +2289,7 @@
    "src/lib/catalog.ts",
    "src/lib/feedCurados.ts",
    "src/lib/hooks.ts",
+   "src/lib/quoteItems.ts",
    "src/lib/shareLanding.ts",
    "src/lib/siteOrigin.ts",
    "src/lib/storageKeys.ts",

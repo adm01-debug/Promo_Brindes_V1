@@ -16,12 +16,12 @@
    "src/context (3)"
   ],
   "servicos_logica": [
-   "src/lib (185)",
+   "src/lib (186)",
    "api/_lib (52)",
    "src/context (4)"
   ],
   "testes": [
-   "co-localizado (*.test) (307)",
+   "co-localizado (*.test) (308)",
    "tests/ (187)",
    "e2e/ (58)"
   ],
@@ -53,11 +53,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: etapas do plano Z executáveis (formulários, modo escolha, verificador e progresso) (#840)",
    "fix(custo): o teto do JS acompanha o build da main e destrava o cross-browser (#844)",
    "fix: links para páginas desligadas somem do rodapé, do mapa do site e do sitemap (#838)",
    "[DDL] fix(privacidade): o aviso diz que guardamos os dados e como pedir exclusão ou bloqueio (#837)",
-   "test(campanha): token adulterado do teste nunca coincide com o verdadeiro (#832)",
-   "[DDL] fix(avisos): a fila entre sistemas não prende, se refaz e avisa quando precisa de gente (#831)"
+   "test(campanha): token adulterado do teste nunca coincide com o verdadeiro (#832)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

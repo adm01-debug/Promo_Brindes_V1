@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 524,
- "arestas": 1595,
+ "nos": 525,
+ "arestas": 1599,
  "hubs": [
   {
    "arquivo": "src/types.ts",
@@ -57,6 +57,10 @@
    "importado_por": 24
   },
   {
+   "arquivo": "src/lib/quoteItems.ts",
+   "importado_por": 21
+  },
+  {
    "arquivo": "src/lib/campaignBrief.ts",
    "importado_por": 20
   },
@@ -74,10 +78,6 @@
   },
   {
    "arquivo": "src/lib/images.ts",
-   "importado_por": 19
-  },
-  {
-   "arquivo": "src/lib/quoteItems.ts",
    "importado_por": 19
   },
   {

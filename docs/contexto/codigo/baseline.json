@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "98e178478288fc7443bcd7fb13a89072b1c5d203",
+  "commit": "d440cb22d080c59758830ca07f812d03d125f684",
   "branch": "main",
-  "data_commit": "2026-12-27T23:53:21Z",
+  "data_commit": "2026-12-28T00:34:45Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "d440cb2",
+    "data": "2026-12-27",
+    "assunto": "feat: etapas do plano Z executáveis (formulários, modo escolha, verificador e progresso) (#840)"
+   },
    {
     "sha": "98e1784",
     "data": "2026-12-27",
@@ -126,14 +131,9 @@
     "sha": "3aebd9c",
     "data": "2026-12-25",
     "assunto": "fix: reenvio do mesmo pedido volta a devolver o protocolo em vez de erro (E-188) (#799)"
-   },
-   {
-    "sha": "123ffe1",
-    "data": "2026-12-25",
-    "assunto": "feat(z): gerador offline do SEO dos produtos a partir do catalogo (Z-025) (#793)"
    }
   ],
-  "arquivos_mudados_7d": 411,
+  "arquivos_mudados_7d": 425,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/audits/marketing-20260909",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 220
+    "mudancas": 221
    },
    {
     "pasta": "site-supabase/supabase/tests",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 59
+    "mudancas": 60
    },
    {
     "pasta": "src/styles.css",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 220
+    "mudancas": 221
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 59
+    "mudancas": 60
    },
    {
     "arquivo": "src/styles.css",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "src/pages/QuotePage.tsx",
-    "mudancas": 32
+    "mudancas": 33
    },
    {
     "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
@@ -223,7 +223,7 @@
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
-    "mudancas": 29
+    "mudancas": 30
    },
    {
     "arquivo": "src/lib/analytics.ts",
@@ -243,7 +243,7 @@
    },
    {
     "arquivo": "docs/inventario-afirmacoes/afirmacoes.json",
-    "mudancas": 25
+    "mudancas": 24
    },
    {
     "arquivo": "docs/plano-z/04-blocos-G-H.md",
@@ -266,15 +266,11 @@
     "mudancas": 21
    },
    {
-    "arquivo": "docs/inventario-afirmacoes/INVENTARIO.md",
-    "mudancas": 21
-   },
-   {
     "arquivo": ".env.example",
     "mudancas": 20
    },
    {
-    "arquivo": "docs/AUTOMACAO_LOCAL.md",
+    "arquivo": "docs/inventario-afirmacoes/INVENTARIO.md",
     "mudancas": 20
    },
    {
@@ -286,6 +282,10 @@
     "mudancas": 19
    },
    {
+    "arquivo": "docs/AUTOMACAO_LOCAL.md",
+    "mudancas": 19
+   },
+   {
     "arquivo": "scripts/automation.config.json",
     "mudancas": 19
    },
@@ -294,7 +294,7 @@
     "mudancas": 19
    },
    {
-    "arquivo": "tests/api/site-page.test.ts",
+    "arquivo": "docs/plano-z/05-blocos-I-J-K-L.md",
     "mudancas": 18
    }
   ],
@@ -305,7 +305,7 @@
    },
    {
     "autor": "Claude",
-    "commits": 9
+    "commits": 6
    },
    {
     "autor": "dependabot[bot]",
@@ -318,9 +318,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1927,
-  "arquivos_codigo": 1086,
-  "linhas_codigo": 149376,
+  "arquivos_total": 1929,
+  "arquivos_codigo": 1088,
+  "linhas_codigo": 149973,
   "rotas": 64,
   "rotas_http_backend": 27,
   "vistas_por_id": 0,
@@ -332,7 +332,7 @@
   "tabelas": 42,
   "migrations": 123,
   "cron_jobs": 0,
-  "testes": 626,
+  "testes": 627,
   "workflows": 22,
   "scripts": 64,
   "docs_md": 253
@@ -652,7 +652,7 @@
   },
   "e2e/smoke.spec.ts": {
    "arquivos": 1,
-   "linhas": 2409
+   "linhas": 2436
   },
   "e2e/support": {
    "arquivos": 2,
@@ -884,7 +884,7 @@
   },
   "scripts/validate-persuasion-limits.mjs": {
    "arquivos": 1,
-   "linhas": 314
+   "linhas": 319
   },
   "scripts/validate-product-content.mjs": {
    "arquivos": 1,
@@ -1012,7 +1012,7 @@
   },
   "shared/persuasionLimits.ts": {
    "arquivos": 1,
-   "linhas": 119
+   "linhas": 136
   },
   "shared/presentToken.test.ts": {
    "arquivos": 1,
@@ -1028,7 +1028,7 @@
   },
   "shared/productContentTypes.ts": {
    "arquivos": 1,
-   "linhas": 44
+   "linhas": 45
   },
   "shared/searchIntent.test.ts": {
    "arquivos": 1,
@@ -1088,15 +1088,15 @@
   },
   "src/components": {
    "arquivos": 188,
-   "linhas": 19778
+   "linhas": 19842
   },
   "src/context": {
    "arquivos": 13,
    "linhas": 1462
   },
   "src/lib": {
-   "arquivos": 344,
-   "linhas": 31661
+   "arquivos": 346,
+   "linhas": 31761
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -1104,7 +1104,7 @@
   },
   "src/pages": {
    "arquivos": 82,
-   "linhas": 15721
+   "linhas": 15964
   },
   "src/repZ287.test.tsx": {
    "arquivos": 1,
@@ -1224,7 +1224,7 @@
   },
   "tests/planos-indice.node.mjs": {
    "arquivos": 1,
-   "linhas": 81
+   "linhas": 149
   },
   "tests/queue-concurrency.node.mjs": {
    "arquivos": 1,
@@ -1316,7 +1316,7 @@
   },
   "tests/validate-persuasion-limits.node.mjs": {
    "arquivos": 1,
-   "linhas": 221
+   "linhas": 293
   },
   "tests/validate-product-content-curados.node.mjs": {
    "arquivos": 1,
@@ -1378,7 +1378,7 @@
   },
   {
    "arquivo": "src/pages/QuotePage.tsx",
-   "linhas": 1024
+   "linhas": 1065
   },
   {
    "arquivo": "scripts/ai-context/gerar.mjs",
@@ -1414,7 +1414,7 @@
   },
   {
    "arquivo": "src/pages/SwipePage.tsx",
-   "linhas": 635
+   "linhas": 654
   },
   {
    "arquivo": "api/_lib/contracts.ts",
@@ -1446,7 +1446,7 @@
   },
   {
    "arquivo": "src/lib/analytics.ts",
-   "linhas": 531
+   "linhas": 534
   },
   {
    "arquivo": "src/lib/catalog.ts",

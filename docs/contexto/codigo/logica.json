@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 271,
+ "total": 272,
  "por_camada": {
   "api": 79,
   "context": 4,
-  "lib": 185,
+  "lib": 186,
   "python": 3
  },
  "arquivos": [
@@ -2619,6 +2619,30 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/afterPointerRelease.ts",
+   "camada": "lib",
+   "exports": [
+    "afterPointerRelease"
+   ],
+   "export_default": null,
+   "linhas": 34,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components",
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/analytics.ts",
    "camada": "lib",
    "exports": [
@@ -2667,7 +2691,7 @@
     "trackNavigationUsed"
    ],
    "export_default": null,
-   "linhas": 531,
+   "linhas": 534,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -6567,7 +6591,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 14,
+   "usado_por": 15,
    "usado_por_modulos": [
     "components",
     "components/feed",
@@ -6575,7 +6599,7 @@
     "lib",
     "pages"
    ],
-   "coberto_por_testes": 5,
+   "coberto_por_testes": 6,
    "orfao": false
   },
   {

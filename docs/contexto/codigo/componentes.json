@@ -408,7 +408,7 @@
     "ConversationForm"
    ],
    "export_default": null,
-   "linhas": 224,
+   "linhas": 243,
    "dominio": "components",
    "hooks_locais": [
     "useUnsavedExitGuard"
@@ -1961,7 +1961,7 @@
     "QuotePage"
    ],
    "export_default": "QuotePage",
-   "linhas": 1024,
+   "linhas": 1065,
    "dominio": "pages",
    "hooks_locais": [
     "useCustomerAuth",
@@ -2059,7 +2059,7 @@
     "SwipePage"
    ],
    "export_default": "SwipePage",
-   "linhas": 635,
+   "linhas": 654,
    "dominio": "pages",
    "hooks_locais": [
     "useAllCategories",

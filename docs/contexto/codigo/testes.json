@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 626,
+ "total": 627,
  "por_tipo": {
   "contrato": 18,
   "e2e": 58,
   "pytest": 4,
-  "unit": 482
+  "unit": 483
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 307
+   "arquivos": 308
   },
   {
    "padrao": "tests/",
@@ -394,9 +394,9 @@
   {
    "arquivo": "e2e/smoke.spec.ts",
    "tipo": "e2e",
-   "linhas": 2409,
+   "linhas": 2436,
    "testa": [],
-   "casos": 109
+   "casos": 110
   },
   {
    "arquivo": "e2e/support/axe.ts",
@@ -839,14 +839,14 @@
   {
    "arquivo": "src/components/ConversationForm.test.tsx",
    "tipo": "unit",
-   "linhas": 222,
+   "linhas": 267,
    "testa": [
     "src/components/ConversationForm.tsx",
     "src/lib/analytics.ts",
     "src/lib/contactDraft.ts",
     "src/lib/http.ts"
    ],
-   "casos": 15
+   "casos": 18
   },
   {
    "arquivo": "src/components/feed/ClosingFeedItem.test.tsx",
@@ -1559,13 +1559,22 @@
    "casos": 6
   },
   {
+   "arquivo": "src/lib/afterPointerRelease.test.ts",
+   "tipo": "unit",
+   "linhas": 56,
+   "testa": [
+    "src/lib/afterPointerRelease.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/lib/analytics.test.ts",
    "tipo": "unit",
-   "linhas": 400,
+   "linhas": 407,
    "testa": [
     "src/lib/analytics.ts"
    ],
-   "casos": 40
+   "casos": 41
   },
   {
    "arquivo": "src/lib/analyticsConsent.test.ts",
@@ -3283,11 +3292,11 @@
   {
    "arquivo": "src/pages/IdeaAiPage.test.tsx",
    "tipo": "unit",
-   "linhas": 61,
+   "linhas": 78,
    "testa": [
     "src/pages/IdeaAiPage.tsx"
    ],
-   "casos": 5
+   "casos": 6
   },
   {
    "arquivo": "src/pages/IdeaLandingPage.test.tsx",
@@ -3478,7 +3487,7 @@
   {
    "arquivo": "src/pages/QuotePage.context.test.tsx",
    "tipo": "unit",
-   "linhas": 782,
+   "linhas": 873,
    "testa": [
     "src/lib/analytics.ts",
     "src/lib/campaignBrief.ts",
@@ -3490,7 +3499,7 @@
     "src/pages/QuotePage.tsx",
     "src/pages/QuoteSentPage.tsx"
    ],
-   "casos": 43
+   "casos": 49
   },
   {
    "arquivo": "src/pages/QuotePage.test.ts",
@@ -3559,13 +3568,14 @@
   {
    "arquivo": "src/pages/SwipePage.test.tsx",
    "tipo": "unit",
-   "linhas": 70,
+   "linhas": 145,
    "testa": [
     "src/lib/analytics.ts",
+    "src/lib/quoteItems.ts",
     "src/pages/SwipePage.tsx",
     "src/types.ts"
    ],
-   "casos": 3
+   "casos": 8
   },
   {
    "arquivo": "src/pages/TrendsPage.test.tsx",
@@ -4522,9 +4532,9 @@
   {
    "arquivo": "tests/planos-indice.node.mjs",
    "tipo": "unit",
-   "linhas": 81,
+   "linhas": 149,
    "testa": [],
-   "casos": 6
+   "casos": 16
   },
   {
    "arquivo": "tests/queue-concurrency.node.mjs",
@@ -5221,11 +5231,11 @@
   {
    "arquivo": "tests/validate-persuasion-limits.node.mjs",
    "tipo": "unit",
-   "linhas": 221,
+   "linhas": 293,
    "testa": [
     "scripts/validate-persuasion-limits.mjs"
    ],
-   "casos": 18
+   "casos": 25
   },
   {
    "arquivo": "tests/validate-product-content-curados.node.mjs",
@@ -5566,6 +5576,7 @@
   "src/context/customerAuth.ts": 11,
   "src/context/quoteCart.ts": 9,
   "src/context/quoteCartReducer.ts": 1,
+  "src/lib/afterPointerRelease.ts": 1,
   "src/lib/analytics.ts": 29,
   "src/lib/analyticsConsent.ts": 1,
   "src/lib/approval.ts": 3,
@@ -5682,7 +5693,7 @@
   "src/lib/quoteCalendar.ts": 2,
   "src/lib/quoteConfirmation.ts": 2,
   "src/lib/quoteDraft.ts": 5,
-  "src/lib/quoteItems.ts": 5,
+  "src/lib/quoteItems.ts": 6,
   "src/lib/quoteOrigin.ts": 1,
   "src/lib/quoteReceipt.ts": 3,
   "src/lib/quoteRepeat.ts": 3,
