@@ -223,19 +223,16 @@ jobs:
       # mesmo job, mas so acusa problema (nao bloqueia) enquanto #849 nao
       # estiver resolvido. Quando estiver, os dois voltam a rodar aqui e o
       # `cross-firefox` sai.
-      # Cada passo sobe o proprio preview e os dois usam a mesma porta padrao
-      # (4175): o segundo encontra o preview do primeiro e o `webServer` recusa
-      # com "Found another Vite preview process" (run 52372730215). Portas
-      # separadas isolam os dois passos.
+      # Cada passo sobe o proprio preview. O Vite recusa um segundo preview do
+      # mesmo projeto vivo no mesmo checkout (`Found another Vite preview
+      # process`, run 52384493355). `sh -c` faz a flag chegar ao preview do
+      # Playwright, que precisa ser o ultimo passo e roda sozinho.
       - name: WebKit (informativo ate #849)
         continue-on-error: true
-        env:
-          PLAYWRIGHT_PORT: '4176'
         run: npx playwright test --project=desktop-webkit --workers=1
         if: needs.validate.outputs.completa == '1'
-      - run: npm run test:e2e:cross-firefox
-        env:
-          PLAYWRIGHT_PORT: '4175'
+      - name: Firefox (bloqueante)
+        run: sh -c 'npx playwright test --project=desktop-firefox --workers=1 -- --bypass-lock'
         if: needs.validate.outputs.completa == '1'
       - name: Upload cross-browser evidence
         if: always()
