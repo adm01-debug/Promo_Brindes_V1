@@ -1612,6 +1612,33 @@ test('convite editorial de contato valida o essencial sem esconder labels', asyn
   await expect(page.getByLabel('O que você quer fazer acontecer? opcional')).toBeVisible();
 });
 
+// Z-105: o erro que surge ao sair do campo empurra o formulário; o clique que
+// tirou o foco (mouse no desktop, toque no celular) não pode se perder por isso.
+for (const { path, prepare, error } of [
+  { path: '/contato', prepare: (page: Page) => page.locator('#conversation-phone').fill('11'), error: 'Inclua o DDD ou deixe o telefone em branco.' },
+  {
+    path: '/orcamento',
+    prepare: async (page: Page) => {
+      await page.locator('#budgetScope').selectOption('total');
+      await page.locator('#budgetScope').focus();
+    },
+    error: 'Escolha também uma faixa de investimento',
+  },
+]) {
+  test(`sair de campo inválido direto na caixa de consentimento marca a caixa em ${path} (Z-105)`, async ({ page, isMobile }) => {
+    if (path === '/orcamento') await seedQuoteSelection(page);
+    await page.goto(path);
+    // Campo e caixa visíveis juntos: com o campo fora da tela, a ancoragem de rolagem esconde o salto.
+    await page.setViewportSize({ width: page.viewportSize()!.width, height: 1600 });
+    const consent = page.getByRole('checkbox', { name: /Li o aviso de privacidade/ });
+    await prepare(page);
+    await consent.evaluate((node) => node.scrollIntoView({ block: 'center' }));
+    await (isMobile ? consent.tap() : consent.click());
+    await expect(page.getByText(error)).toBeVisible();
+    await expect(consent).toBeChecked();
+  });
+}
+
 test('contato oferece CTA de WhatsApp iniciado pelo visitante', async ({ page }) => {
   await page.goto('/contato');
   const link = page.getByRole('link', { name: 'Chamar no WhatsApp' });
@@ -2263,6 +2290,41 @@ test('quarto produto na comparação explica o limite em vez de desabilitar o bo
   await expect(quarto).toBeEnabled();
   await quarto.click();
   await expect(page.getByText('A comparação comporta até três produtos. Remova um para incluir outro.')).toBeVisible();
+});
+test('a seta de voltar ao topo não cobre o link do duelo na bandeja', async ({ page }) => {
+  await page.unroute(/\/rest\/v1\/v_(?:site_)?products_public\?/);
+  await page.route(/\/rest\/v1\/v_(?:site_)?products_public\?/, (route) => route.fulfill({
+    contentType: 'application/json',
+    headers: { 'content-range': '0-1/2' },
+    body: JSON.stringify([product, { ...product, id: 'b74ae6e5-b462-4c9e-8108-663f7fd11e70', sku: 'CO-43', slug: 'copo-43', name: 'Copo térmico' }]),
+  }));
+  await page.setViewportSize({ width: 768, height: 1000 });
+  await page.goto('/catalogo');
+  for (const name of ['Mochila Executiva Sustentável', 'Copo térmico']) {
+    await page.getByRole('button', { name: `Comparar ${name}` }).click();
+  }
+  const duelo = page.getByRole('link', { name: /Abrir o duelo/ });
+  await duelo.scrollIntoViewIfNeeded();
+  const seta = page.getByRole('button', { name: /Voltar ao topo/ });
+  await expect(seta).toBeVisible();
+  const a = await duelo.boundingBox();
+  const b = await seta.boundingBox();
+  if (!a || !b) throw new Error('bandeja ou seta ausente');
+  expect(a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height).toBe(false);
+});
+
+test('a busca da estante de catálogos não põe o botão em cima do campo', async ({ page }) => {
+  for (const width of [360, 768, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/catalogos');
+    const campo = await page.locator('#catalog-library-search').boundingBox();
+    const botao = await page.locator('.catalog-toolbar').getByRole('button', { name: 'Buscar' }).boundingBox();
+    if (!campo || !botao) throw new Error('busca da estante ausente');
+    const sobrepostos = campo.x < botao.x + botao.width && botao.x < campo.x + campo.width
+      && campo.y < botao.y + botao.height && botao.y < campo.y + campo.height;
+    expect(sobrepostos, `largura ${width}`).toBe(false);
+    expect(campo.width, `largura ${width}`).toBeGreaterThan(150);
+  }
 });
 test('rótulos em inglês da home são declarados como inglês (E-104)', async ({ page }) => {
   await page.goto('/');

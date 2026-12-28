@@ -46,6 +46,7 @@ import { parseCampaignSelectionFromPath, type CampaignSelection } from '../lib/c
 import { trackFunnelEvent } from '../lib/analytics';
 import { loadProductContent, type ProductContent } from '../lib/productContent';
 import { useCatalog, useCategories, useProduct } from '../lib/hooks';
+import { useStatusAnnouncement } from '../lib/liveRegion';
 import { useNearViewport } from '../lib/useNearViewport';
 import type { CatalogProduct, ProductColor } from '../types';
 import { productSeo } from '../lib/productSeo';
@@ -90,6 +91,7 @@ export default function ProductPage() {
   const [shareStatus, setShareStatus] = useState('');
   const trackedProductRef = useRef('');
   const [relatedRef, relatedNearViewport] = useNearViewport<HTMLElement>();
+  const loadAnnouncement = useStatusAnnouncement(productState.loading ? 'Carregando produto…' : '');
 
   useLayoutEffect(() => {
     setSelectedColor(undefined);
@@ -176,19 +178,23 @@ export default function ProductPage() {
     }
   }
 
+  // E-102: a mesma região acompanha todos os retornos; a ficha abre já carregando, então o texto entra um quadro depois.
+  const loadStatus = <p id="product-load-status" className="sr-only" role="status" aria-live="polite">{loadAnnouncement}</p>;
+
   if (productState.loading) {
-    // N-085/N-086: o esqueleto acompanha as três colunas reais e anuncia o carregamento (aria-busy).
-    return <ProductDetailSkeleton />;
+    // N-085/N-086: o esqueleto acompanha as três colunas reais (aria-busy); o anúncio é da região acima.
+    return <>{loadStatus}<ProductDetailSkeleton /></>;
   }
   if (productState.error) {
-    return <><Seo title="Produto temporariamente indisponível" path={`/produto/${encodeURIComponent(identifier)}`} noIndex /><div className="container standalone-message"><CatalogError message={productState.error} onRetry={() => setRetryKey((key) => key + 1)} /></div></>;
+    return <>{loadStatus}<Seo title="Produto temporariamente indisponível" path={`/produto/${encodeURIComponent(identifier)}`} noIndex /><div className="container standalone-message"><CatalogError message={productState.error} onRetry={() => setRetryKey((key) => key + 1)} /></div></>;
   }
   if (!product) {
-    return <><Seo title="Produto não encontrado" path={`/produto/${encodeURIComponent(identifier)}`} noIndex /><div className="container standalone-message"><CatalogError heading="Produto não encontrado." message="Não encontramos este produto. Ele pode ter saído do catálogo ou o endereço está incompleto." /><ReturnActions fallbackTo="/catalogo" fallbackLabel="Voltar ao catálogo" backLabel="Voltar aos resultados" /></div></>;
+    return <>{loadStatus}<Seo title="Produto não encontrado" path={`/produto/${encodeURIComponent(identifier)}`} noIndex /><div className="container standalone-message"><CatalogError heading="Produto não encontrado." message="Não encontramos este produto. Ele pode ter saído do catálogo ou o endereço está incompleto." /><ReturnActions fallbackTo="/catalogo" fallbackLabel="Voltar ao catálogo" backLabel="Voltar aos resultados" /></div></>;
   }
 
   return (
     <>
+      {loadStatus}
       <Seo title={seo?.title ?? product.name} description={seo?.description} path={`/produto/${product.slug}`} image={product.imageUrl} jsonLd={seo?.jsonLd} />
       <div className="container product-page">
         {/* N-051: trilha única das páginas públicas, com o nível atual marcado como página corrente.

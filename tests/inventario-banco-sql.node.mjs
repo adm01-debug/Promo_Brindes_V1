@@ -198,6 +198,10 @@ if (!pg.motivo) {
   }
 }
 
+const TABELAS_DO_KIT_DE_EVENTOS = ['contratos_produzidos', 'evento_destinos', 'evento_inbox', 'evento_inbox_erros', 'evento_publicacao_falha', 'outbox', 'outbox_entregas'];
+/** A consulta ordena por esquema e nome. */
+const nomesCompletos = (dado) => dado.tabelas.map((t) => `${t.esquema}.${t.nome}`);
+
 /** Roda o banco.sql como a Management API roda: uma transação somente leitura, papel de leitura. */
 function inventariar(banco, papel = 'leitor_com_bypass') {
   const saida = pg.psql(banco, `begin transaction read only;\n${SQL}\ncommit;`, papel);
@@ -212,8 +216,12 @@ test('banco.sql roda inteiro em transação somente leitura e passa na prova de 
   assert.equal(dado.resumo.leitura_filtrada_por_rls, 0);
   assert.equal(dado.resumo.postgres, pg.versao);
   assert.deepEqual(dado.resumo.schemas, ['public', 'site_private']);
-  assert.ok(dado.tabelas.every((t) => t.esquema === 'site_private' && t.linhas_exatas === true && Number.isInteger(t.linhas)));
-  assert.deepEqual(dado.tabelas.map((t) => t.nome), dado.tabelas.map((t) => t.nome).toSorted());
+  assert.ok(dado.tabelas.every((t) => t.linhas_exatas === true && Number.isInteger(t.linhas)));
+  // Tabela em `public` só a do kit de eventos (20261226215000_promo_eventos.sql), e fechada: RLS sem policy.
+  const publicas = dado.tabelas.filter((t) => t.esquema !== 'site_private');
+  assert.deepEqual(publicas.map((t) => t.nome), TABELAS_DO_KIT_DE_EVENTOS);
+  assert.ok(publicas.every((t) => t.esquema === 'public' && t.rls && t.policies === 0));
+  assert.deepEqual(nomesCompletos(dado), nomesCompletos(dado).toSorted());
   // status_transitions é populada pelas migrations e tem RLS forçado sem policy: prova que a contagem ignora RLS.
   const transicoes = dado.tabelas.find((t) => t.nome === 'status_transitions');
   assert.ok(transicoes.rls && transicoes.rls_forcado && transicoes.policies === 0 && transicoes.linhas > 0);
@@ -287,7 +295,7 @@ test('banco.sql: nome com aspas, acento, $, parêntese e tentativa de injeção 
   assert.equal(porNome['x(y'].citada_no_banco, false);
   assert.equal(porNome['t"; drop table site_private.quote_requests; --'].linhas, 0);
   assert.equal(porNome.quote_requests.linhas, 0, 'a tabela do "drop" continua lá');
-  assert.deepEqual(dado.tabelas.map((t) => t.nome), dado.tabelas.map((t) => t.nome).toSorted());
+  assert.deepEqual(nomesCompletos(dado), nomesCompletos(dado).toSorted());
   // Sobrecarga: ordem pelo tipo do argumento, não pela ordem de criação.
   assert.deepEqual(dado.funcoes.filter((f) => f.nome === 'sobrecarga').map((f) => f.security_definer), [false, true]);
   assert.equal(extrairInventario(dado).format_version, 1);

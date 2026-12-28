@@ -1,7 +1,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(14);
+select plan(17);
 
 select has_table('site_private', 'approval_events', 'eventos de aprovacao vivem no schema privado');
 select has_function('public', 'record_approval_event', array['uuid', 'text', 'text', 'text'], 'existe a RPC de escrita do evento');
@@ -42,11 +42,10 @@ select is(
   'Ana',
   'nome opcional gravado como veio'
 );
+select public.record_approval_event('11111111-1111-4111-8111-111111111111', 'quero-mudar', E'  Jo\u00e3o  ', null);
 select is(
-  (select btrim(nome_opcional) from (
-    select (public.record_approval_event('11111111-1111-4111-8111-111111111111', 'quero-mudar', '  Joao  ', null) )::text
-  ) x join site_private.approval_events e on e.acao = 'quero-mudar' limit 1),
-  'Joao',
+  (select nome_opcional from site_private.approval_events where acao = 'quero-mudar'),
+  'João',
   'nome entra sem espaco nas pontas'
 );
 select throws_ok(
@@ -74,10 +73,24 @@ select throws_ok(
   'P0002', 'unknown_selection',
   'token desconhecido nao entrega evento'
 );
+-- A API fala com o banco como site_api; sem este grant a rota responderia sempre 503.
+select ok(
+  pg_catalog.has_function_privilege('site_api', 'public.record_approval_event(uuid,text,text,text)', 'execute')
+  and pg_catalog.has_function_privilege('site_api', 'public.approval_events_for_token(uuid)', 'execute'),
+  'a API do site grava e le a resposta'
+);
+select ok(
+  not pg_catalog.has_function_privilege('anon', 'public.record_approval_event(uuid,text,text,text)', 'execute')
+  and not pg_catalog.has_function_privilege('authenticated', 'public.record_approval_event(uuid,text,text,text)', 'execute')
+  and not pg_catalog.has_function_privilege('anon', 'public.approval_events_for_token(uuid)', 'execute')
+  and not pg_catalog.has_function_privilege('authenticated', 'public.approval_events_for_token(uuid)', 'execute'),
+  'o navegador nao chama as funcoes direto'
+);
+delete from site_private.shared_selections where token = '11111111-1111-4111-8111-111111111111';
 select is(
-  site_private.expire_approval_events(now() + interval '31 days'),
-  2,
-  'retencao de 30 dias apaga os eventos'
+  (select count(*) from site_private.approval_events where token = '11111111-1111-4111-8111-111111111111'),
+  2::bigint,
+  'a resposta do cliente continua guardada depois que o link some'
 );
 
 select * from finish();

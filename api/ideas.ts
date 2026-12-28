@@ -16,6 +16,7 @@ import { createHash } from 'node:crypto';
 import { z } from 'zod';
 import type { ApiRequest, ApiResponse } from './_lib/apiTypes.js';
 import { ApiError, sendApiError } from './_lib/apiError.js';
+import { fieldsFromZodError } from './_lib/schemas/zodFields.js';
 import type { ContractVersion } from './_lib/contractVersion.js';
 import { isAiConfigured, requestJson, type AiConfig } from './_lib/aiProvider.js';
 import { errorClass, logServerError, logServerInfo, logServerWarning } from './_lib/observability.js';
@@ -34,11 +35,9 @@ import {
 } from '../shared/ideaBands.js';
 import { techniquesForMaterial, type KnowledgeEntry } from '../shared/knowledge.js';
 import { readKnowledgeIndex } from './_lib/knowledgeIndex.js';
-import { IDEAS_CLOSED_MESSAGE } from '../shared/ideaResult.js';
+import { ideasClosedMessage } from '../shared/ideaResult.js';
+import { routePublished } from '../shared/flagRoutes.js';
 import { sendOperationalAlert } from './_lib/operationalAlerts.js';
-
-/** Z-275: mesmo texto do teto diário que a tela mostra quando a função recusa. */
-export const IDEA_CLOSED_MESSAGE = IDEAS_CLOSED_MESSAGE;
 
 /** Z-267: 10 pedidos por visitante por dia. */
 export const IDEA_DAILY_LIMIT = 10;
@@ -125,6 +124,7 @@ async function runIdeas(input: IdeaRequest, deps: IdeaDeps, signal?: AbortSignal
     prazo: input.prazo,
     candidatos: candidates,
     tecnicas,
+    quizAberto: routePublished('/quiz', process.env),
   });
   let modelFailed = false;
   for (let attempt = 1; attempt <= 2; attempt += 1) {
@@ -174,11 +174,7 @@ export function createIdeasHandler(deps: IdeaDeps = {}) {
       requireOrigin(request);
       const parsed = ideaRequestSchema.safeParse(request.body ?? null);
       if (!parsed.success) {
-        throw new ApiError('Confira o pedido.', 422, 'validation_failed', parsed.error.issues.map((issue) => ({
-          field: issue.path.join('.') || 'body',
-          code: 'invalid_value' as const,
-          message: issue.message,
-        })));
+        throw new ApiError('Confira o pedido.', 422, 'validation_failed', fieldsFromZodError(parsed.error, request.body ?? null));
       }
       if (deps.aiConfig === null || (deps.aiConfig === undefined && !isAiConfigured())) {
         throw new ApiError('O assistente ainda não está ligado; fale com quem atende.', 503, 'ai_unavailable');
@@ -191,7 +187,8 @@ export function createIdeasHandler(deps: IdeaDeps = {}) {
       if (deps.globalLimit !== null) {
         const global = deps.globalLimit ?? createRateLimiter(null, 'ideas-global', 86_400, IDEA_GLOBAL_DAILY_LIMIT);
         const rate = await global.check('all');
-        if (!rate.allowed) throw new ApiError(IDEA_CLOSED_MESSAGE, 429, 'ideas_closed');
+        // Z-275: mesmo texto do teto diário que a tela usa.
+        if (!rate.allowed) throw new ApiError(ideasClosedMessage(routePublished('/quiz', process.env)), 429, 'ideas_closed');
         const alertFrom = Math.round(IDEA_GLOBAL_DAILY_LIMIT * ((100 - IDEA_GLOBAL_ALERT_PERCENT) / 100));
         // Z-275: o time é avisado ao passar dos 80%, não só no log.
         if (rate.remaining <= alertFrom) {

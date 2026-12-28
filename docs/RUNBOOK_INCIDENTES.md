@@ -47,6 +47,21 @@ original já têm runbook dedicado:
    curl -X GET https://promo-brindes-v1.vercel.app/api/notifications -H "Authorization: Bearer $CRON_SECRET"
    ```
 
+## Aviso para outro sistema parado (`site_events_need_attention`)
+
+A cada 5 minutos o cron `/api/commercial-alerts` chama `public.eventos_cuidar()`, que encerra
+o que não pode mais sair e refaz o que falhou ao publicar. O alerta sai uma vez por hora
+enquanto o problema durar:
+
+- `erro_ao_publicar`: o pedido foi gravado, o aviso não. A rodada tenta de novo; se não some,
+  o defeito está na montagem do aviso (`evento_publicacao_falha.motivo` traz o código).
+- `entrega_atrasada`: o sistema de destino recusa há mais de uma hora
+  (`outbox_entregas.ultimo_erro`).
+- `entrega_morta`: as tentativas acabaram. Corrigido o destino, use
+  `select public.eventos_reenfileirar('<evento_id>', '<destino>');`.
+
+Esperar destino (`sem_destino`) não gera alerta.
+
 ## Provedor de notificação fora do ar (Resend ou WhatsApp Cloud API)
 
 **Sintoma**: `notification_deliveries.status = 'failed'` acumulando para um canal

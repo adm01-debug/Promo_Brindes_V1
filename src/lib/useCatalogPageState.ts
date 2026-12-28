@@ -145,6 +145,8 @@ export function useCatalogPageState(options: { catalogoContinuo?: boolean } = {}
   const [comparison, setComparison] = useState<CatalogProduct[]>(() => loadComparisonIds(new URLSearchParams(window.location.search)));
   const [comparisonExpanded, setComparisonExpanded] = useState(() => typeof window === 'undefined' || window.innerWidth > 760);
   const [comparisonNotice, setComparisonNotice] = useState('');
+  // E-099: cada tentativa no limite troca o nó do aviso; texto igual não é reanunciado.
+  const [comparisonNoticeAttempt, setComparisonNoticeAttempt] = useState(0);
   const comparisonControlRefs = useRef(new Map<string, HTMLButtonElement>());
   // Uma revalidação anterior pode terminar depois de uma inclusão mais recente.
   // Sem este contador, a resposta menor (ex.: 1 item) removia silenciosamente
@@ -520,6 +522,7 @@ export function useCatalogPageState(options: { catalogoContinuo?: boolean } = {}
         // E-099: o botao fica acionavel mesmo no limite para explicar o motivo
         // em regiao de status; antes so o aria-describedby (invisivel) contava.
         setComparisonNotice('A comparação comporta até três produtos. Remova um para incluir outro.');
+        setComparisonNoticeAttempt((attempt) => attempt + 1);
         // No celular o painel nasce recolhido e o aviso ficaria oculto.
         setComparisonExpanded(true);
         return current;
@@ -550,7 +553,7 @@ export function useCatalogPageState(options: { catalogoContinuo?: boolean } = {}
 
   return {
     activeFilterCount, campaignCount, campaignSignals, catalogQueryKey, occasionLabel: occasionCampaign?.occasion?.name || '', catalog: rankedCatalog, catalogError, catalogLoading, categoryNameById, clearAll, clearComparison, comparison,
-    comparisonControlRefs, comparisonExpanded, comparisonNotice, effectiveColors, effectiveMaterials, filterPanelProfile, filterPanelProps,
+    comparisonControlRefs, comparisonExpanded, comparisonNotice, comparisonNoticeAttempt, effectiveColors, effectiveMaterials, filterPanelProfile, filterPanelProps,
     giftPackaging, isSkuQueryActive: Boolean(query) && isSkuQuery(query) && catalog.data.products.length === 0, mobileCloseRef, mobileDialogRef, mobileFiltersOpen,
     mobileTriggerRef, page, personalizable, profile, profileWasExplicitlySet, query, removeCampaignFilter, removeComparison, searchCorrection, searchInput,
     selectedCampaignLabels, activeFilters, occasionClear: clearOccasion, selectedCategoryIds, selectedCategoryName, selectedColors, selectedMaterials, setComparisonExpanded, setMobileFiltersOpen,

@@ -1,5 +1,6 @@
 # docs:
-#   gatilho: agendado a cada 5 minutos e dispatch manual
+#   gatilho: agendado a cada 5 minutos (2-59/5: fora do minuto 0, onde o GitHub atrasa ou
+#            descarta a execucao da fila) e dispatch manual
 #   prova: que `/api/commercial-alerts` e invocado com o `CRON_SECRET` mesmo com a Vercel no plano Hobby, que so aceita cron diario
 #   falha: o job fica vermelho quando a rota responde 401 (segredo divergente) ou status fora de 200 e 503
 #   avisa: aba Actions e o resumo do job, com o status HTTP e o corpo da resposta
@@ -7,7 +8,7 @@ name: Cron comercial-alerts
 
 on:
   schedule:
-    - cron: '*/5 * * * *'
+    - cron: '2-59/5 * * * *'
   workflow_dispatch:
 
 concurrency:

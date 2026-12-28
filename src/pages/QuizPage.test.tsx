@@ -197,6 +197,30 @@ describe('quiz de campanha (Z-089/Z-090)', () => {
     await waitFor(() => expect(screen.getByText(/Cartão salvo/)).toBeInTheDocument());
   });
 
+  it('o cartão baixado leva a etiqueta de quantidade que aparece no resultado', async () => {
+    const fillText = vi.fn();
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({
+      fillRect: vi.fn(),
+      fillText,
+      measureText: (text: string) => ({ width: text.length * 20 }),
+    } as unknown as CanvasRenderingContext2D);
+    vi.spyOn(HTMLCanvasElement.prototype, 'toBlob').mockImplementation((callback) => callback(new Blob(['png'])));
+    Object.assign(URL, { createObjectURL: vi.fn(() => 'blob:cartao'), revokeObjectURL: vi.fn() });
+    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => undefined);
+
+    renderPage();
+    for (const step of [1, 2, 3, 4, 5]) await responderate(step);
+    await userEvent.click(screen.getByRole('button', { name: /Pular esta pergunta/ }));
+    await userEvent.click(screen.getByRole('button', { name: /Sem data/ }));
+    await userEvent.click(screen.getByRole('button', { name: /Ver o resultado/ }));
+    const chips = screen.getByRole('list', { name: 'Resumo das respostas' });
+    expect(within(chips).getByText('Até 50 peças')).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('button', { name: /Baixar cartão/ }));
+    await waitFor(() => expect(screen.getByText(/Cartão salvo/)).toBeInTheDocument());
+    expect(fillText.mock.calls.map(([text]) => text)).toContain('Até 50 peças');
+  });
+
   it('sem canvas abre a capa publicada em tamanho de story (Z-092)', async () => {
     vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
     const open = vi.spyOn(window, 'open').mockImplementation(() => null);
@@ -213,5 +237,31 @@ describe('quiz de campanha (Z-089/Z-090)', () => {
     await userEvent.click(screen.getByRole('button', { name: /Baixar cartão/ }));
     await waitFor(() => expect(open).toHaveBeenCalledWith('/images/og/campanha-stories.png', '_blank', 'noopener'));
     await waitFor(() => expect(screen.getByText(/Abrindo a capa/)).toBeInTheDocument());
+  });
+});
+
+describe('quiz — convite para "Me dá uma ideia"', () => {
+  beforeEach(() => {
+    window.localStorage.clear();
+    window.sessionStorage.clear();
+    cartState.campaign = undefined;
+    window.localStorage.setItem(ANSWERS_KEY, JSON.stringify({
+      selection: { moment: 'evento', audience: 'clientes', scale: 'pequeno', mood: 'sofisticado' },
+      deadline: '', campaignName: 'Campanha Aurora', step: 5, done: true,
+    }));
+  });
+  afterEach(() => vi.unstubAllEnvs());
+
+  it('com a tela desligada, o resultado não leva a ela', () => {
+    vi.stubEnv('VITE_IDEAS_AI', '');
+    renderPage();
+    expect(screen.getByRole('link', { name: 'Montar um kit' })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /Quero caminhos de campanha/ })).toBeNull();
+  });
+
+  it('com a tela ligada, o resultado leva a ela com a faixa preenchida', () => {
+    vi.stubEnv('VITE_IDEAS_AI', 'on');
+    renderPage();
+    expect(screen.getByRole('link', { name: /Quero caminhos de campanha/ })).toHaveAttribute('href', expect.stringContaining('/ideia?origem=quiz'));
   });
 });

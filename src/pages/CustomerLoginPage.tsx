@@ -61,6 +61,8 @@ export default function CustomerLoginPage() {
   // E-156: contagem entre reenvios, o destino mostrado e o foco no código.
   const [cooldown, setCooldown] = useState(0);
   const [deliveredTo, setDeliveredTo] = useState('');
+  const [sends, setSends] = useState(0);
+  const [sendFailed, setSendFailed] = useState(false);
   const codeRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -69,9 +71,15 @@ export default function CustomerLoginPage() {
     return () => window.clearInterval(timer);
   }, [cooldown]);
 
+  // O aviso de espera mostra o número do clique; sai quando a contagem acaba.
   useEffect(() => {
-    if (codeSent) codeRef.current?.focus();
-  }, [codeSent]);
+    if (cooldown === 0) setMessage((atual) => (atual.startsWith('Reenvio disponível') ? '' : atual));
+  }, [cooldown]);
+
+  // A cada envio, inclusive reenvio: o botão fica desabilitado e o foco cairia no body.
+  useEffect(() => {
+    if (sends > 0) codeRef.current?.focus();
+  }, [sends]);
 
   if (auth.user) return <Navigate to={next} replace />;
 
@@ -83,6 +91,13 @@ export default function CustomerLoginPage() {
       setEmailInvalid(true);
       setError('Informe um e-mail válido para continuar.');
       emailRef.current?.focus();
+      return;
+    }
+    // E-156: com o código vazio o submit é um reenvio e respeita o mesmo intervalo do botão.
+    // Só para o mesmo e-mail: quem corrigiu o endereço não espera.
+    if (mode === 'email' && codeSent && !code.trim() && !sendFailed && cooldown > 0 && email.trim().toLowerCase() === deliveredTo) {
+      setError('');
+      setMessage(`Reenvio disponível em ${cooldown}s. Confira a caixa de entrada e o spam.`);
       return;
     }
     setSending(true);
@@ -107,6 +122,8 @@ export default function CustomerLoginPage() {
         setCodeSent(true);
         setDeliveredTo(destination);
         setCooldown(RESEND_COOLDOWN_SECONDS);
+        setSends((total) => total + 1);
+        setSendFailed(false);
         setMessage('Enviamos um link e, quando disponível, um código para o seu e-mail.');
         return;
       }
@@ -137,6 +154,8 @@ export default function CustomerLoginPage() {
       if (result.error) throw result.error;
       setMessage('Se houver uma conta com este e-mail, enviaremos as instruções de recuperação.');
     } catch (caught) {
+      // Reenvio que não saiu não conta: a pessoa pode tentar de novo pelo botão principal.
+      if (mode === 'email' && !code.trim()) setSendFailed(true);
       setError(authMessage(caught instanceof Error ? caught.message : ''));
     } finally {
       setSending(false);

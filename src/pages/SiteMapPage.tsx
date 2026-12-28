@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { InternalBreadcrumbs } from '../components/InternalBreadcrumbs';
 import { Seo } from '../components/Seo';
 import { ideaLandings } from '../lib/ideaLandings';
+import { isRoutePublished } from '../lib/featureFlags';
 import { navSections } from '../lib/navigation';
 import { catalogPreviews, occasionPreviews } from '../../api/_lib/curatedPagePreviews';
 import { currentCampaignYear } from '../../shared/campaignYears';
@@ -21,7 +22,7 @@ export default function SiteMapPage() {
   const year = currentCampaignYear();
   // `siteMapFixedLinks` é a mesma lista do `api/sitemap.ts`; o rótulo/descrição
   // vem do menu para o mapa não divergir do cabeçalho.
-  const fixedLinks = siteMapFixedLinks.map((link) => {
+  const fixedLinks = siteMapFixedLinks.filter((link) => isRoutePublished(link.path)).map((link) => {
     const section = navSections.find((item) => item.to === link.path);
     return { path: link.path, label: section?.label ?? link.label, description: section?.description };
   });

@@ -133,7 +133,7 @@ export async function handleLeadRequest(kind: LeadKind, request: ApiRequest, res
     const payload = normalizedPayload.source === 'site-promo-brindes'
       ? await reconcileQuoteItems(normalizedPayload, deadlineController.signal)
       : normalizedPayload;
-    const result = await persistLead(kind, payload, metadata, deadlineController.signal);
+    const result = await persistLead(kind, payload, metadata, deadlineController.signal, normalizedPayload);
     logServerInfo('site_lead_request_persisted', { kind, requestId: result.requestId, duplicate: result.duplicate, correlationId });
     const confirmations = payload.source === 'site-promo-brindes'
       ? result.duplicate || Date.now() > deadline - MIN_CONFIRMATION_WINDOW_MS

@@ -11,6 +11,7 @@
 import { z } from 'zod';
 import type { ApiRequest, ApiResponse } from './apiTypes.js';
 import { ApiError, sendApiError } from './apiError.js';
+import { fieldsFromZodError } from './schemas/zodFields.js';
 import { logServerError } from './observability.js';
 import type { ContractVersion } from './contractVersion.js';
 
@@ -52,12 +53,10 @@ export function validatedHandler<S extends z.ZodTypeAny>(
     try {
       const parsed = schema.safeParse(req.body);
       if (!parsed.success) {
-        const fields = parsed.error.issues.map((e) => ({
-          field: e.path.join('.'),
-          code: 'invalid_value' as const,
-          message: e.message,
-        }));
-        throw new ApiError('Dados inválidos na requisição.', 422, 'validation_failed', fields);
+        // `fieldsFromZodError` dá o código real de cada campo (required,
+        // invalid_type, out_of_range...); antes todos saíam como `invalid_value`,
+        // perdendo a distinção que o enum `FieldIssueCode` existe para fazer.
+        throw new ApiError('Dados inválidos na requisição.', 422, 'validation_failed', fieldsFromZodError(parsed.error, req.body));
       }
 
       await fn({ body: parsed.data, req, res, signal: controller.signal });

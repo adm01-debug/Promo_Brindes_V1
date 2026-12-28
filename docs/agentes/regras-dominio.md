@@ -38,6 +38,27 @@ site. Qualquer tela que sugira preço, carrinho ou checkout está fora do produt
   `Authorization: Bearer $CRON_SECRET`, comparado em tempo constante e com **mínimo de 32 caracteres**
   (`api/notifications.ts`). Secret curto = rota recusando tudo.
 
+## Aviso para os outros sistemas (`lead.captado`)
+
+- Todo pedido e todo contato (menos spam) publica `lead.captado@1`, do kit promo-tarefas 0.23.0, na mesma
+  transação (`20261226215500_publicar_lead_captado.sql`). Destino: Singu, dono do cadastro de clientes. Falha
+  no aviso nunca recusa o pedido.
+- O aviso leva só o que reconhece a pessoa. Itens, verba, prazo e observação ficam no site; quem atende abre
+  `/admin/orcamentos?pedido=<lead_captado_id>`.
+- Só sai enquanto o pedido vale: consentimento de contato retirado, spam ou apagamento do titular encerram o
+  aviso guardado, na fila ou em nova tentativa, e nenhum reenvio o reabre
+  (`20261227013000_lead_captado_respeita_retirada.sql`). Não desfaça os gatilhos `*_segurar_lead`,
+  `*_lead_apagado` e `outbox_entregas_barrar_lead`, nem numa volta. Na fila, `entrega_morta` com motivo de
+  retirada é o esperado, não defeito.
+- Sem destino ativo nada sai: a tentativa espera em `public.evento_publicacao_falha`. Para ligar: guardar a
+  senha do par no cofre do banco como `promo_eventos_hmac_singu` (ou na variável `PROMO_EVENTOS_HMAC_SINGU`),
+  `eventos_destino_salvar(...)` e depois `select site_private.lead_captado_republicar()`, que também refaz o
+  que falhou ao publicar (`erro_ao_publicar` em `evento_fila_motivos`). Para desligar:
+  `eventos_destino_ativar('singu', false)`.
+- Quem entrega é `api/_lib/eventosDespachante.ts`, de carona no cron de `/api/commercial-alerts` (5 min). O
+  arquivo `20261226215000_promo_eventos.sql` é cópia do kit: não edite, suba de versão.
+- Fila: `public.evento_fila_saude` e `public.evento_fila_motivos`.
+
 ## Webhooks de provedor
 
 - E-mail: Resend (`api/notification-events-resend.ts`), assinatura Svix verificada com
@@ -54,9 +75,11 @@ site. Qualquer tela que sugira preço, carrinho ou checkout está fora do produt
 - Link de seleção é **revogável** e expira (`20260911170000_add_revocable_shared_selections.sql`,
   `20260911180000_expand_shared_selection_retention.sql`); prioridade e integridade de anexo em
   `shared_selection_priorities` / `selection_asset_integrity`.
-- Retenção: cron diário `/api/retention` às 03:00 UTC apaga dado vencido, incluindo arquivo no Storage
-  (`20260911130000_add_site_data_retention.sql` e seguintes). Apagar dado por fora disso é item de
-  "chame o dono".
+- Retenção **em pausa** (regra do dono: nada é apagado por rotina). O cron diário `/api/retention` às 03:00 UTC
+  roda e bate ponto, mas só apaga o arquivo que a própria pessoa excluiu. A trava é
+  `site_private.apagamento_automatico_ligado()` (`20261226230000_pausar_apagamento_automatico.sql`); o código da
+  limpeza (`20260911130000_add_site_data_retention.sql` e seguintes) continua inteiro e testado. Link vencido
+  deixa de abrir pela data, não por ser apagado. Apagar dado por fora disso é item de "chame o dono".
 - Direito de exclusão do cliente é contrato de banco (`customer_data_erasure`), não rotina manual.
 
 ## Catálogo

@@ -43,3 +43,15 @@ describe('peopleFor (Z-155)', () => {
     expect(peopleFor(150)).toBe('500-mais');
   });
 });
+
+describe('texto do aviso de verba', () => {
+  it('sai com acento nas quatro frases', () => {
+    expect(budgetFit({ budgetRange: 'ate-25', budgetScope: 'total', quantity: '51-200' })?.mensagem)
+      .toBe('Com essa verba no total da ação, o caminho é uma seleção menor ou uma lembrança de entrada. O time ajuda a ajustar.');
+    expect(budgetFit({ budgetRange: '101-200', budgetScope: 'total', quantity: '51-200' })?.mensagem)
+      .toMatch(/^No total da ação, essa verba deixa cerca de .* por pessoa para 51–200 pessoas\.$/);
+    expect(budgetFit({ budgetRange: 'ate-25', quantity: 'ate-50' })?.mensagem)
+      .toMatch(/^Com essa verba, a peça fica em torno de .* por pessoa — cabe para até 50 pessoas\.$/);
+    expect(budgetFit({ budgetRange: '51-100' })?.mensagem).toMatch(/^Com essa verba, a peça fica/);
+  });
+});

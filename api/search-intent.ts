@@ -18,6 +18,7 @@ import { ApiError, sendApiError } from './_lib/apiError.js';
 import { AI_REQUEST_TIMEOUT_MS, isAiConfigured, readAiConfig, requestJson, type AiAgentName, type AiConfig } from './_lib/aiProvider.js';
 import { searchIntentAgent } from './_lib/fatorxAgents.js';
 import { createRateLimiter } from './_lib/rateLimit.js';
+import { searchIntentRequestSchema } from './_lib/schemas/searchIntentRequest.js';
 import { errorClass, logServerWarning } from './_lib/observability.js';
 import { allowedSiteOrigins } from './_lib/siteOrigin.js';
 import { applySearchIntent, buildSearchIntentMessage, type SearchIntentAnswer, type SearchIntentPlan } from '../shared/searchIntent.js';
@@ -66,10 +67,15 @@ function normalizeGroup(value: unknown): string[] {
 }
 
 /** Texto do corpo vira plano: dicionário do cliente + sobra por palavra. */
-export function planFromRequest(raw: { query?: unknown; knownGroups?: unknown }): { query: string; plan: SearchIntentPlan } | null {
-  const query = typeof raw.query === 'string' ? normalizeSearchText(raw.query).slice(0, SEARCH_INTENT_QUERY_LIMIT) : '';
+export function planFromRequest(raw: unknown): { query: string; plan: SearchIntentPlan } | null {
+  // A forma do corpo vem do schema (`searchIntentRequestSchema`); corpo fora do
+  // contrato devolve `null`, que o handler já traduz no plano do dicionário —
+  // mesma resposta 200 de antes, agora com o formato declarado num lugar só.
+  const parsed = searchIntentRequestSchema.safeParse(raw ?? {});
+  if (!parsed.success) return null;
+  const query = normalizeSearchText(parsed.data.query).slice(0, SEARCH_INTENT_QUERY_LIMIT);
   if (query.length < 3) return null;
-  const groups = Array.isArray(raw.knownGroups) ? raw.knownGroups.map(normalizeGroup).filter((group) => group.length) : [];
+  const groups = (parsed.data.knownGroups ?? []).map(normalizeGroup).filter((group) => group.length);
   const covered = new Set(groups.flat());
   const unknown = stripSearchIntentFillers(query.split(' ').filter(Boolean))
     .filter((token) => !covered.has(token) && !/^\d+$/.test(token));

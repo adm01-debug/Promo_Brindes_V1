@@ -530,11 +530,62 @@ describe('Z-093: HTML da campanha compartilhada', () => {
     expect(result.body).toContain('noindex');
   });
 
+  it('os convites do shell só apontam para /escolher com o Modo escolha ligado', async () => {
+    const { signCampaignToken } = await import('../../shared/campaignToken.js');
+    const { campaignShareSecret } = await import('../../api/_lib/campaignShareSecret.js');
+    const token = (await signCampaignToken({ n: 'Campanha real' }, campaignShareSecret()))!;
+    const cover = `${Buffer.from(JSON.stringify({ n: 'Kit Café da Manhã' }), 'utf-8').toString('base64url')}.assinatura`;
+    const pedidos: Record<string, string>[] = [{ page: 'campanha', token }, { page: 'aprovar', c: cover }];
+
+    for (const [flag, destino, ausente] of [['', '/montar-kit', '/escolher'], ['on', '/escolher', '/montar-kit']] as const) {
+      vi.stubEnv('VITE_SWIPE', flag);
+      for (const query of pedidos) {
+        const result = await call(query);
+        expect(result.body).toContain(`href="${destino}"`);
+        expect(result.body).not.toContain(`href="${ausente}"`);
+      }
+    }
+  });
+
+  it('serve /estudio no acesso direto, fora do buscador', async () => {
+    const config = JSON.parse(readFileSync(join(process.cwd(), 'vercel.json'), 'utf8')) as {
+      rewrites?: Array<{ source?: string; destination?: string }>;
+    };
+    expect(config.rewrites).toContainEqual({ source: '/estudio', destination: '/api/site-page?page=estudio' });
+    const result = await call({ page: 'estudio' });
+    expect(result.statusCode).toBe(200);
+    expect(result.body).toContain('<title>Estúdio da marca | Promo Brindes</title>');
+    expect(result.headers.get('X-Robots-Tag')).toContain('noindex');
+  });
+
+  // Z-218: quem recebe o link precisa poder decidir, nao so ver o catalogo.
+  it('link com a selecao oferece a pagina de aprovacao', async () => {
+    const { signCampaignToken } = await import('../../shared/campaignToken.js');
+    const { campaignShareSecret } = await import('../../api/_lib/campaignShareSecret.js');
+    const selecao = '11111111-1111-4111-8111-111111111111';
+    const token = (await signCampaignToken({ n: 'Kit onboarding', p: selecao }, campaignShareSecret()))!;
+    const result = await call({ page: 'campanha', token });
+    expect(result.statusCode).toBe(200);
+    expect(result.body).toContain(`/aprovar/${selecao}?c=${encodeURIComponent(token)}`);
+  });
+
+  it('link sem selecao nao inventa pagina de aprovacao', async () => {
+    const { signCampaignToken } = await import('../../shared/campaignToken.js');
+    const { campaignShareSecret } = await import('../../api/_lib/campaignShareSecret.js');
+    const token = (await signCampaignToken({ n: 'Kit onboarding' }, campaignShareSecret()))!;
+    const result = await call({ page: 'campanha', token });
+    expect(result.body).not.toContain('/aprovar/');
+  });
+
   it('token adulterado ou ausente cai no 404 com noindex', async () => {
     const { signCampaignToken } = await import('../../shared/campaignToken.js');
     const { campaignShareSecret } = await import('../../api/_lib/campaignShareSecret.js');
     const token = (await signCampaignToken({ n: 'Campanha real' }, campaignShareSecret()))!;
-    const queries: Record<string, string>[] = [{ page: 'campanha' }, { page: 'campanha', token: `${token.slice(0, -2)}aa` }];
+    // Troca o primeiro caractere da assinatura: no fim sobram 2 bits que nao contam, e 1 em cada
+    // ~1000 trocas ali daria a mesma assinatura (a main falhou assim em 27/12).
+    const inicio = token.indexOf('.') + 1;
+    const adulterado = `${token.slice(0, inicio)}${token[inicio] === 'A' ? 'B' : 'A'}${token.slice(inicio + 1)}`;
+    const queries: Record<string, string>[] = [{ page: 'campanha' }, { page: 'campanha', token: adulterado }];
     for (const query of queries) {
       const result = await call(query);
       expect(result.statusCode).toBe(404);

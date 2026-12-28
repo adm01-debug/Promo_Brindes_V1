@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { EMPTY_QUOTE_BRIEFING, addBusinessDays, getQuoteBriefingValidationError, normalizeQuoteBriefing, quoteBriefingForm, quoteBriefingSummary, quoteBriefingChannelNotice, shortDeadlineNotice } from './quoteBriefing';
+import { EMPTY_QUOTE_BRIEFING, addBusinessDays, getQuoteBriefingValidationError, normalizeQuoteBriefing, quoteBriefingForm, quoteBriefingLine, quoteBriefingSummary, quoteBriefingChannelNotice } from './quoteBriefing';
+import { shortDeadlineNotice } from './leadTime';
 
 describe('contexto opcional do briefing', () => {
   it('preserva apenas escolhas reconhecidas e texto limitado', () => {
@@ -79,6 +80,12 @@ describe('explicacao do canal preferido (CA 081)', () => {
     expect(addBusinessDays('2026-12-04', 0)).toBe('2026-12-04');
   });
 
+  it('o aviso de prazo curto conta feriado nacional como a ficha do produto', () => {
+    // 26/12/2026 + 7 dias úteis: 01/01 é feriado, então fica pronto em 06/01 e não em 05/01.
+    expect(shortDeadlineNotice('2027-01-05', '2026-12-26', 7)?.minimumDate).toBe('2027-01-06');
+    expect(shortDeadlineNotice('2027-01-06', '2026-12-26', 7)).toBeNull();
+  });
+
   // UX63/ZD-11: o limite vem do prazo publicado do produto, não de um número genérico.
   it('UX63: avisa prazo curto apenas contra o prazo de produção do produto', () => {
     expect(shortDeadlineNotice(undefined, '2026-12-04')).toBeNull();
@@ -92,9 +99,24 @@ describe('explicacao do canal preferido (CA 081)', () => {
     expect(shortDeadlineNotice('2026-12-21', '2026-12-04', 10)).toBeNull();
 
     const aviso = shortDeadlineNotice('2026-12-10', '2026-12-04', 15);
-    expect(aviso).toMatchObject({ minimumDate: '2026-12-25', businessDays: 15 });
+    // O 15º dia útil cairia no Natal: feriado não conta, passa para a segunda seguinte.
+    expect(aviso).toMatchObject({ minimumDate: '2026-12-28', businessDays: 15 });
     expect(aviso?.message).toContain('15 dias úteis');
     expect(aviso?.message).toContain('confirma a viabilidade');
     expect(shortDeadlineNotice('2026-12-04', '2026-12-04', 1)?.message).toContain('1 dia útil');
+  });
+});
+
+// Z-218: a mensagem que a pessoa manda para si mesma leva uma linha do briefing.
+describe('linha do briefing na mensagem (Z-218)', () => {
+  it('junta verba, evento e nome da acao, nessa ordem', () => {
+    expect(quoteBriefingLine({
+      actionName: 'Onboarding 2026', budgetRange: '26-50', budgetScope: 'por-pessoa', eventDate: '2026-03-10', deadlineFlexibility: 'data-fixa',
+    })).toMatch(/por pessoa · evento em .*2026.* · ação: Onboarding 2026$/);
+  });
+
+  it('sem briefing nao inventa linha', () => {
+    expect(quoteBriefingLine(undefined)).toBe('');
+    expect(quoteBriefingLine(normalizeQuoteBriefing(EMPTY_QUOTE_BRIEFING))).toBe('');
   });
 });

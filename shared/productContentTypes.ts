@@ -13,6 +13,8 @@ export interface ProductContentMedia {
 export interface ProductContent {
   sku: string;
   atualizadoEm: string;
+  /** Z-169: dia (UTC) em que a primeira camada editorial do SKU ficou visível em produção. */
+  camadaNoArEm?: string;
   fimDeVida?: { material?: string; reciclavel: boolean; durabilidadeEsperada?: string; fonte: string };
   seo?: { titulo?: string; descricao?: string };
   videoUso?: { mp4?: string; poster?: string; posterOrigem?: 'promo' | 'cliente-autorizado'; legenda?: string; duracaoS?: number };
@@ -31,6 +33,7 @@ export interface ProductContent {
     jargao?: string;
   }>;
   vidaDoBrinde?: { resumo?: string; umDia?: string; umaSemana?: string; umMes?: string };
+  // Z-126: esquema pronto para dado próprio (`propria`); nenhuma ficha declara um ainda.
   indiceDeUso?: { valor: number; fonte: 'asi' | 'cliente' | 'interno' | 'propria' };
   combinaCom?: string[];
   naVidaReal?: Array<{ foto: string; origem: 'promo' | 'cliente-autorizado'; legenda: string; autorizacao: { arquivo: string; data: string } }>;

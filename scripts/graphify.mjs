@@ -694,6 +694,11 @@ export function normalizeQuery(raw) {
     // desambiguação das demais entradas — não é bump no orçamento global.
     'mapa técnico': 'graphify.mjs build benchmark',
     'mapa tecnico': 'graphify.mjs build benchmark',
+    // GR40-09 (benchmark): com os schemas e testes de contrato novos em api/ (E-004,
+    // 2026-12), 'cliente' + 'orçamento' passou a puxar customerQuoteContract.ts e a
+    // src/lib/customerAccount.ts saiu da truncagem do orçamento padrão de consulta.
+    // Mesmo padrão de desambiguação das demais entradas — não é bump no orçamento global.
+    'portal do cliente': 'fetchMyQuoteRequests customerAccount',
   };
   const expanded = Object.entries(aliases)
     .filter(([term]) => text.toLocaleLowerCase('pt-BR').includes(term))

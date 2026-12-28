@@ -47,8 +47,8 @@ describe('contrato de crons da Vercel (FE 089)', () => {
   // cadencias curtas vivem em workflows do GitHub Actions. A garantia que importa
   // continua a mesma: a rota existe, aceita cron e valida o CRON_SECRET.
   it.each([
-    ['/api/notifications', '*/15 * * * *', 'cron-notifications.yml'],
-    ['/api/commercial-alerts', '*/5 * * * *', 'cron-commercial-alerts.yml'],
+    ['/api/notifications', '4-59/15 * * * *', 'cron-notifications.yml'],
+    ['/api/commercial-alerts', '2-59/5 * * * *', 'cron-commercial-alerts.yml'],
     ['/api/cron-watchdog', '*/30 * * * *', 'cron-cron-watchdog.yml'],
   ])('%s mantem a cadencia curta no workflow %s', (path, schedule, workflow) => {
     expect(readFileSync(join(repoRoot, '.github', 'workflows', workflow), 'utf8')).toContain(`- cron: '${schedule}'`);
@@ -142,10 +142,12 @@ describe('toda rota pública tem rewrite (sem cair no 404 do apanha-tudo)', () =
   const rewrites = config.rewrites ?? [];
   const apanhaTudo = rewrites.at(-1);
 
-  /** Rota atrás de feature flag não é pública: desligada, o 404 é a resposta certa. */
+  /**
+   * Rota atrás de feature flag também precisa do rewrite: o `vercel.json` não
+   * conhece a flag, e sem ele a tela ligada abre com 404 (`/estudio`, Z-240).
+   */
   const rotasDoApp = readFileSync(join(repoRoot, 'src/App.tsx'), 'utf8')
     .split('\n')
-    .filter((linha) => !linha.includes('featureFlagEnabled('))
     .flatMap((linha) => [...linha.matchAll(/path="([^"]+)"/g)].map((m) => m[1]))
     .filter((rota): rota is string => Boolean(rota) && rota !== '*');
 

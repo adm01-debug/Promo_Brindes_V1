@@ -121,37 +121,6 @@ export function addBusinessDays(dateKey: string, days: number): string {
   return isoDay(cursor);
 }
 
-export interface ShortDeadlineNotice {
-  message: string;
-  minimumDate: string;
-  businessDays: number;
-}
-
-/**
- * Aviso de prazo curto: não bloqueia o pedido (a viabilidade é confirmada pelo time),
- * mas deixa claro que a data escolhida está abaixo do prazo de produção do item.
- *
- * UX63/ZD-11: o prazo vem do produto (lead_time_days), nunca de um número genérico.
- * Sem prazo publicado na seleção, não há aviso — inventar valor seria pior que calar.
- */
-export function shortDeadlineNotice(
-  dateKey: string | undefined,
-  today = businessDay(),
-  productionBusinessDays?: number | null,
-): ShortDeadlineNotice | null {
-  if (!dateKey || !/^\d{4}-\d{2}-\d{2}$/.test(dateKey)) return null;
-  if (!productionBusinessDays || !Number.isFinite(productionBusinessDays) || productionBusinessDays < 1) return null;
-  const minimumBusinessDays = Math.max(1, Math.trunc(productionBusinessDays));
-  const minimumDate = addBusinessDays(today, minimumBusinessDays);
-  if (dateKey >= minimumDate) return null;
-  const businessDays = minimumBusinessDays === 1 ? '1 dia útil' : `${minimumBusinessDays} dias úteis`;
-  return {
-    message: `Prazo curto: o prazo de produção desta seleção é de ${businessDays}, então o time confirma a viabilidade e pode sugerir alternativas. O envio da solicitação continua garantido.`,
-    minimumDate,
-    businessDays: minimumBusinessDays,
-  };
-}
-
 export function localizedDate(value: string): string {
   return new Intl.DateTimeFormat('pt-BR', { timeZone: 'UTC', dateStyle: 'long' }).format(new Date(`${value}T12:00:00.000Z`));
 }
@@ -215,6 +184,21 @@ export function quoteBriefingChannelNotice(value: unknown): string {
   const label = quoteBriefingLabels.responseChannel[normalized.responseChannel];
   if (normalized.responseChannel === 'sem-preferencia') return 'Sem preferência de canal: a equipe responde pelo contato que você informou.';
   return `A equipe combina os detalhes por ${label} e registra essa preferência no seu orçamento.`;
+}
+
+/**
+ * Z-218: uma linha so, para a mensagem do WhatsApp — o resumo inteiro nao cabe
+ * em conversa. Mostra verba+praca, prazo e canal, nessa ordem de decisao.
+ */
+export function quoteBriefingLine(briefing?: QuoteBriefingDetails | QuoteBriefingForm): string {
+  if (!briefing) return '';
+  const verba = briefing.budgetRange
+    ? `${quoteBriefingLabels.budgetRange[briefing.budgetRange]}${briefing.budgetScope ? ` ${quoteBriefingLabels.budgetScope[briefing.budgetScope]}` : ''}`
+    : '';
+  const prazo = briefing.eventDate
+    ? `evento em ${localizedDate(briefing.eventDate)}`
+    : (briefing.deadlineFlexibility ? quoteBriefingLabels.deadlineFlexibility[briefing.deadlineFlexibility] : '');
+  return [verba, prazo, briefing.actionName ? `ação: ${briefing.actionName}` : ''].filter(Boolean).join(' · ');
 }
 
 export function quoteBriefingSummary(briefing?: QuoteBriefingDetails): string[] {

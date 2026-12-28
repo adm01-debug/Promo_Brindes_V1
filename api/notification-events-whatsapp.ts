@@ -10,7 +10,12 @@ import { verifyMetaSignature } from './_lib/webhookSignature.js';
 import { SiteDatabaseError, callSiteRpc, parseProviderEventApplyResponse } from './_lib/siteDatabase.js';
 import { errorClass, logServerError, logServerInfo } from './_lib/observability.js';
 import { readRawBodyWithLimit } from './_lib/httpRequest.js';
-import { resolveWebhookVersion, type WebhookEventVersion } from './_lib/webhookVersion.js';
+import {
+  UNSUPPORTED_WEBHOOK_VERSION_MESSAGE,
+  resolveWebhookVersion,
+  webhookVersionHeaders,
+  type WebhookEventVersion,
+} from './_lib/webhookVersion.js';
 import { whatsappBounceTitle, whatsappEventSchema, whatsappStatuses, type WhatsAppEvent } from './_lib/schemas/whatsappEvent.js';
 
 export const REQUEST_TIMEOUT_MS = 10_000;
@@ -76,7 +81,12 @@ function handleVerification(request: Request): Response {
 }
 
 async function applyStatus(status: WhatsAppStatus, version: WebhookEventVersion): Promise<'ignored' | 'applied' | 'failed' | 'rejected'> {
-  if (version !== 'v1') return 'ignored';
+  // A versão é decidida uma vez em `applyWhatsAppEvent`, no nível do lote. A
+  // guarda que existia aqui transformava versão não suportada em `'ignored'` →
+  // 200 `{ ok: true }`: a Meta marcaria o lote como entregue e nunca o
+  // reentregaria. Como só a v1 chega até aqui, o parâmetro fica para o dia em
+  // que o despacho por versão descer para o status.
+  void version;
   // E-012: status com tipo inesperado é ignorado (200), em vez de virar
   // TypeError → 500 → reentrega infinita da Meta. Os demais da lista seguem.
   if (typeof status.id !== 'string' || typeof status.status !== 'string') return 'ignored';
@@ -153,36 +163,64 @@ async function handlePost(request: Request): Promise<Response> {
     return json(401, { error: 'invalid_signature' });
   }
 
+  // E-042: a versão é resolvida ANTES do parse, pelo mesmo motivo do gêmeo
+  // `api/notification-events-resend.ts`: o schema aqui é o da v1, e rodá-lo num
+  // corpo declarado como outra versão respondia `invalid_payload` onde
+  // docs/CONTRATOS_API.md promete `unsupported_webhook_version`.
+  const version = resolveWebhookVersion(request.headers, 'meta-whatsapp-cloud');
+  if (!version) return json(400, { error: 'unsupported_webhook_version', message: UNSUPPORTED_WEBHOOK_VERSION_MESSAGE });
+  const versionHeaders = webhookVersionHeaders(version);
+
   let payload: WhatsAppEvent | undefined;
   try {
     payload = parsePayload(JSON.parse(rawBody));
   } catch {
-    return json(400, { error: 'invalid_json' });
+    // Defeito de transporte: 400 nas duas versões (ver o gêmeo do Resend).
+    return json(400, { error: 'invalid_json', message: 'Envie um corpo JSON válido.' }, versionHeaders);
   }
-  if (!payload) return json(400, { error: 'invalid_payload' });
-
-  // E-042: versão desconhecida é 400 e nada é aplicado.
-  const version = resolveWebhookVersion(request.headers, 'meta-whatsapp-cloud');
-  if (!version) return json(400, { error: 'unsupported_webhook_version' });
+  if (!payload) return acknowledgePermanentDefect(version, 'invalid_payload', 'O evento não segue o formato do provedor.');
 
   return applyWhatsAppEvent(payload, version);
 }
 
 /**
- * E-042: aplica os status do lote na versão pedida. Um formato `v2` da Meta vira
+ * E-042: defeito **permanente** do lote. Na v1 vira 400 e a Meta reentrega em
+ * backoff para sempre; na v2 vira 200 com `applied: false` e o motivo, e o
+ * defeito fica no log. Gêmeo de `api/notification-events-resend.ts`.
+ */
+function acknowledgePermanentDefect(version: WebhookEventVersion, reason: string, message: string): Response {
+  const headers = webhookVersionHeaders(version);
+  logServerInfo('site_notification_event_rejected', { provider: 'meta-whatsapp-cloud', version, reason });
+  if (version === 'v2') return json(200, { ok: true, applied: false, reason }, headers);
+  return json(400, { error: reason, message }, headers);
+}
+
+/**
+ * E-042: aplica os status do lote na versão pedida. Um formato novo da Meta vira
  * um caso novo aqui, sem duplicar assinatura, limite de corpo nem concorrência.
  */
 async function applyWhatsAppEvent(payload: WhatsAppEvent, version: WebhookEventVersion): Promise<Response> {
-  if (version !== 'v1') return json(400, { error: 'unsupported_webhook_version' });
+  // `switch` com `default` em vez de `version !== 'v1'`: quando a união
+  // `WebhookEventVersion` crescer, o compilador aponta o caso faltante aqui.
+  switch (version) {
+    case 'v1':
+    case 'v2':
+      // O lote é aplicado igual nas duas; só a resposta a defeito permanente
+      // muda, e isso é decidido em `acknowledgePermanentDefect`.
+      break;
+    default:
+      return json(400, { error: 'unsupported_webhook_version', message: UNSUPPORTED_WEBHOOK_VERSION_MESSAGE });
+  }
+  const versionHeaders = webhookVersionHeaders(version);
 
   const statuses = whatsappStatuses(payload);
-  if (statuses.length > MAX_STATUSES_PER_WEBHOOK) return json(413, { error: 'too_many_events' });
+  if (statuses.length > MAX_STATUSES_PER_WEBHOOK) return json(413, { error: 'too_many_events' }, versionHeaders);
 
   const outcomes = await applyStatusesWithLimit(statuses, MAX_CONCURRENT_STATUS_RPCS, version);
   // Só a falha transitória pede reentrega; status recusado pela RPC sai do lote.
-  if (outcomes.includes('failed')) return json(500, { error: 'apply_failed' });
+  if (outcomes.includes('failed')) return json(500, { error: 'apply_failed' }, versionHeaders);
 
-  return json(200, { ok: true });
+  return json(200, { ok: true }, versionHeaders);
 }
 
 export default {

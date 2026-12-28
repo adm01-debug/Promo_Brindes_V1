@@ -87,6 +87,93 @@ describe('E-156: bloco de reenvio do acesso por e-mail', () => {
     }
   });
 
+  it('submit com o código vazio não fura o intervalo nem reinicia a contagem', async () => {
+    vi.useFakeTimers();
+    try {
+      renderPage();
+      await requestAccess();
+      await act(async () => {
+        vi.advanceTimersByTime(10_000);
+      });
+      await act(async () => {
+        fireEvent.click(screen.getByRole('button', { name: /Enviar acesso por e-mail/ }));
+      });
+      expect(signInWithOtp).toHaveBeenCalledTimes(1);
+      expect(screen.getByRole('status').textContent).toContain(`Reenvio disponível em ${RESEND_COOLDOWN_SECONDS - 10}s.`);
+      expect(screen.getByRole('button', { name: `Reenviar em ${RESEND_COOLDOWN_SECONDS - 10}s` })).toBeTruthy();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('o aviso de espera sai quando a contagem termina', async () => {
+    vi.useFakeTimers();
+    try {
+      renderPage();
+      await requestAccess();
+      await act(async () => {
+        fireEvent.click(screen.getByRole('button', { name: /Enviar acesso por e-mail/ }));
+      });
+      expect(screen.getByRole('status').textContent).toContain('Reenvio disponível em');
+      await act(async () => {
+        vi.advanceTimersByTime(RESEND_COOLDOWN_SECONDS * 1000);
+      });
+      expect(screen.queryByText(/Reenvio disponível em/)).toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('reenvio que falhou não bloqueia a nova tentativa nem passa por enviado', async () => {
+    vi.useFakeTimers();
+    try {
+      renderPage();
+      await requestAccess();
+      await act(async () => {
+        vi.advanceTimersByTime(RESEND_COOLDOWN_SECONDS * 1000);
+      });
+      signInWithOtp.mockRejectedValueOnce(new Error('Failed to fetch'));
+      await act(async () => {
+        fireEvent.click(screen.getByRole('button', { name: 'Reenviar link e código' }));
+      });
+      expect(screen.getByRole('alert')).toBeTruthy();
+      await act(async () => {
+        fireEvent.click(screen.getByRole('button', { name: /Enviar acesso por e-mail/ }));
+      });
+      expect(signInWithOtp).toHaveBeenCalledTimes(3);
+      expect(screen.queryByText(/Reenvio disponível em/)).toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('quem corrige o e-mail envia na hora, sem esperar a contagem', async () => {
+    renderPage();
+    await requestAccess('clinete@empresa.com');
+    await requestAccess('cliente@empresa.com');
+    expect(signInWithOtp).toHaveBeenCalledTimes(2);
+    expect(screen.getByTestId('customer-auth-resend').textContent).toContain('cliente@empresa.com');
+  });
+
+  it('devolve o foco ao campo de código a cada reenvio', async () => {
+    vi.useFakeTimers();
+    try {
+      renderPage();
+      await requestAccess();
+      await act(async () => {
+        vi.advanceTimersByTime(RESEND_COOLDOWN_SECONDS * 1000);
+      });
+      const resend = screen.getByRole('button', { name: 'Reenviar link e código' });
+      resend.focus();
+      await act(async () => {
+        fireEvent.click(resend);
+      });
+      expect(document.activeElement).toBe(screen.getByLabelText(/Código recebido/));
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('E-189: o aviso de privacidade aparece junto do formulário', () => {
     renderPage();
     const link = screen.getByRole('link', { name: /aviso de privacidade/i });

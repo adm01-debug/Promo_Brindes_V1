@@ -24,6 +24,7 @@ import { createHash } from 'node:crypto';
 import { z } from 'zod';
 import type { ApiRequest, ApiResponse } from './_lib/apiTypes.js';
 import { ApiError, sendApiError } from './_lib/apiError.js';
+import { fieldsFromZodError } from './_lib/schemas/zodFields.js';
 import { AI_REQUEST_TIMEOUT_MS, isAiConfigured, readAiConfig, requestJson, type AiConfig } from './_lib/aiProvider.js';
 import { errorClass, logServerWarning } from './_lib/observability.js';
 import { createRateLimiter } from './_lib/rateLimit.js';
@@ -124,10 +125,12 @@ export function createKitAiHandler(deps: KitAiDeps = {}) {
         response.status(403).json({ error: 'origin_not_allowed', message: 'Origem não autorizada.' });
         return;
       }
-      const parsed = kitAiRequestSchema.safeParse((request as ApiRequest & { body?: unknown }).body ?? {});
+      const rawBody = (request as ApiRequest & { body?: unknown }).body ?? {};
+      const parsed = kitAiRequestSchema.safeParse(rawBody);
       if (!parsed.success) {
-        response.status(400).json({ error: 'invalid_request', message: parsed.error.issues[0]?.message ?? 'Pedido inválido.' });
-        return;
+        // E-004: erro de campo é 422 `validation_failed` com `fields[]`, como no
+        // resto da API; antes saía 400 com só a primeira mensagem do Zod.
+        throw new ApiError(parsed.error.issues[0]?.message ?? 'Pedido inválido.', 422, 'validation_failed', fieldsFromZodError(parsed.error, rawBody, 'mode'));
       }
       const input = parsed.data;
       const mode = input.mode;
@@ -184,6 +187,12 @@ export function createKitAiHandler(deps: KitAiDeps = {}) {
         clearTimeout(timeout);
       }
     } catch (error) {
+      // O erro de contrato (422/415/429) tem de chegar ao cliente como ele é; só
+      // falha inesperada vira a indisponibilidade genérica.
+      if (error instanceof ApiError) {
+        sendApiError(response, error, 'v2');
+        return;
+      }
       logServerWarning('kit_ai_failed', { errorClass: errorClass(error) });
       sendApiError(response, new ApiError('Não deu para sugerir o kit agora.', 503, 'kit_ai_unavailable'), 'v2');
     }

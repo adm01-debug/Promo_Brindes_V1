@@ -37,6 +37,7 @@ import { Seo } from '../components/Seo';
 import { trackFunnelEvent } from '../lib/analytics';
 import { categoryQueryIds } from '../lib/catalogFilters';
 import { useAllCategories, useCatalog, useCategories } from '../lib/hooks';
+import { useStatusAnnouncement } from '../lib/liveRegion';
 import { useNearViewport } from '../lib/useNearViewport';
 import type { Category } from '../types';
 import './home.css';
@@ -114,6 +115,7 @@ export default function HomePage() {
     [categories.data],
   );
   const homepageCategories = curatedCategories(categories.data);
+  const categoriesAnnouncement = useStatusAnnouncement(categories.loading ? 'Carregando categorias…' : '');
 
   const submitSearch = (query: string, suggestion = false) => {
     trackFunnelEvent('search_started', { source: 'home', query_length: query.length, suggestion });
@@ -274,7 +276,8 @@ export default function HomePage() {
             </div>
             <p>Você pensa em público, contexto e impacto. Nós aproximamos isso de produtos que fazem sentido.</p>
           </div>
-          <p className="sr-only" role="status" aria-live="polite" aria-busy={categories.loading || undefined}>{categories.loading ? 'Carregando categorias…' : ''}</p>
+          {/* E-102: o texto entra um quadro depois da região; quem fica marcada como ocupada é a grade. */}
+          <p className="sr-only" role="status" aria-live="polite">{categoriesAnnouncement}</p>
           <div className="category-grid" aria-busy={categories.loading || undefined}>
             {categories.error
               ? <CatalogError surface="categories" message={categories.error} onRetry={() => setCategoryRetryKey((key) => key + 1)} />

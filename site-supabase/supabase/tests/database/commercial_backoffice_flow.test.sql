@@ -11,7 +11,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
 
-select plan(54);
+select plan(55);
 
 -- === Fixtures ====================================================================
 
@@ -47,11 +47,12 @@ insert into site_private.quote_requests (
 
 insert into site_private.quote_items (
   quote_request_id, position, source_product_id, item_key, product_slug, product_name_snapshot,
-  sku_snapshot, quantity, minimum_quantity_snapshot
+  sku_snapshot, quantity, minimum_quantity_snapshot, kit_group_id, kit_name_snapshot,
+  kit_quantity_snapshot, units_per_kit_snapshot, kit_box_name_snapshot, kit_message_snapshot
 ) values (
   'cccccccc-cccc-4ccc-8ccc-cccccccccccc', 1, 'dddddddd-dddd-4ddd-8ddd-dddddddddddd',
   'cccccccc-cccc-4ccc-8ccc-cccccccccccc::sem-cor', 'garrafa-termica', 'Garrafa termica',
-  'PB-100', 100, 50
+  'PB-100', 100, 50, 'abababab-abab-4bab-8bab-abababababab', 'Boas-vindas', 50, 2, 'Caixa Media', 'Obrigado'
 );
 
 -- Publicar exige o PDF no bucket (MG10): os PDFs das tres versoes publicadas
@@ -182,6 +183,12 @@ select is(
   jsonb_array_length(public.get_site_quote_request('cccccccc-cccc-4ccc-8ccc-cccccccccccc') -> 'items'),
   1,
   'detalhe lista os itens'
+);
+
+select is(
+  public.get_site_quote_request('cccccccc-cccc-4ccc-8ccc-cccccccccccc') #>> '{items,0,kitMessage}',
+  'Obrigado',
+  'detalhe entrega ao comercial o recado que o alerta manda ler nesta tela'
 );
 
 -- new -> triaged e uma transicao valida da state machine.

@@ -191,7 +191,7 @@ export function SavedSelections() {
         {error && <div className="saved-selections__message saved-selections__message--error" role="alert">{error}<button type="button" onClick={() => setRetryKey((value) => value + 1)}>Recarregar lista</button></div>}
         {notice && <p className="saved-selections__message" role="status">{notice}</p>}
         {loading && <p className="saved-selections__message" role="status">Carregando suas seleções…</p>}
-        {!loading && !error && !selections.length && <div className="saved-selections__empty"><BookmarkPlus size={28} /><h3>{showArchived ? 'Nenhuma seleção arquivada.' : 'Sua próxima campanha pode começar aqui.'}</h3><p>{showArchived ? 'Quando você arquivar uma seleção, ela aparecerá aqui por até 90 dias.' : 'Salve os produtos que está comparando ou explore o catálogo para montar uma nova seleção.'}</p><Link to="/catalogo">Explorar catálogo <ArrowRight size={16} /></Link></div>}
+        {!loading && !error && !selections.length && <div className="saved-selections__empty"><BookmarkPlus size={28} /><h3>{showArchived ? 'Nenhuma seleção arquivada.' : 'Sua próxima campanha pode começar aqui.'}</h3><p>{showArchived ? 'Quando você arquivar uma seleção, ela aparecerá aqui até você excluí-la.' : 'Salve os produtos que está comparando ou explore o catálogo para montar uma nova seleção.'}</p><Link to="/catalogo">Explorar catálogo <ArrowRight size={16} /></Link></div>}
 
         {!loading && !error && Boolean(selections.length) && <div className="saved-selections__grid">{selections.map((selection) => <article className="saved-selections__card" key={selection.id}>
           <span>{selection.archivedAt ? 'ARQUIVADA' : 'PRONTA PARA RETOMAR'}</span>
@@ -200,7 +200,7 @@ export function SavedSelections() {
           <div className="saved-selections__actions">
             {!selection.archivedAt && <button type="button" disabled={busy} onClick={(event) => cart.itemCount ? openConfirmation('restore', selection, event.currentTarget) : void restoreSelection(selection)}>Retomar seleção <ArrowRight size={15} /></button>}
             {!selection.archivedAt && cart.itemCount > 0 && <button type="button" disabled={busy} onClick={(event) => void updateSavedSelection(selection, event.currentTarget)}>Atualizar com a seleção atual</button>}
-            <button type="button" disabled={busy} onClick={() => void act(() => setMySelectionArchived(selection, !selection.archivedAt), selection.archivedAt ? 'Seleção restaurada para a lista ativa.' : 'Seleção arquivada por até 90 dias.')}>
+            <button type="button" disabled={busy} onClick={() => void act(() => setMySelectionArchived(selection, !selection.archivedAt), selection.archivedAt ? 'Seleção restaurada para a lista ativa.' : 'Seleção arquivada.')}>
               {selection.archivedAt ? <RotateCcw size={15} /> : <Archive size={15} />}{selection.archivedAt ? 'Desarquivar' : 'Arquivar'}
             </button>
             <button type="button" disabled={busy} onClick={(event) => openConfirmation('delete', selection, event.currentTarget)}><Trash2 size={15} /> Excluir</button>

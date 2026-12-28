@@ -18,6 +18,11 @@
       "type": "string",
       "format": "date"
     },
+    "camadaNoArEm": {
+      "description": "Z-169: dia (UTC) em que a primeira camada editorial deste SKU ficou visível em produção. Divide o antes e o depois da métrica; editar a ficha depois não muda esta data.",
+      "type": "string",
+      "format": "date"
+    },
     "fimDeVida": {
       "type": "object",
       "additionalProperties": false,

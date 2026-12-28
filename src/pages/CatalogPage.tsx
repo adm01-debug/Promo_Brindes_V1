@@ -92,7 +92,7 @@ export default function CatalogPage() {
   useEffect(() => { rememberListLocation(`${location.pathname}${location.search}`); }, [location.pathname, location.search]);
   const {
     activeFilterCount, activeFilters, campaignCount, campaignSignals, catalog, catalogError, catalogLoading, categoryNameById, clearAll, clearComparison, comparison,
-    comparisonControlRefs, comparisonExpanded, comparisonNotice, exactSku, filterPanelProfile, filterPanelProps,
+    comparisonControlRefs, comparisonExpanded, comparisonNotice, comparisonNoticeAttempt, exactSku, filterPanelProfile, filterPanelProps,
     origin, isSkuQueryActive, mobileCloseRef, mobileDialogRef, mobileFiltersOpen, mobileTriggerRef, page,
     query, removeComparison, searchCorrection, searchInput, selectedCategoryIds, selectedCategoryName, setComparisonExpanded,
     setSearchInput, setRetryKey, skuQueryActive, sort, submitSearch, submitSkuExact, toggleComparison, totalPages, updateParams,
@@ -319,7 +319,7 @@ export default function CatalogPage() {
         </section>
       </div>
       <div className="container catalog-faq-wrap"><ContextualFaq scope="catalog" /></div>
-      <CatalogComparisonTray comparison={comparison} expanded={comparisonExpanded} notice={comparisonNotice} onToggleExpanded={() => setComparisonExpanded((current) => !current)} onClear={clearComparison} onRemove={removeComparison} />
+      <CatalogComparisonTray comparison={comparison} expanded={comparisonExpanded} notice={comparisonNotice} noticeAttempt={comparisonNoticeAttempt} onToggleExpanded={() => setComparisonExpanded((current) => !current)} onClear={clearComparison} onRemove={removeComparison} />
     </>
   );
 }

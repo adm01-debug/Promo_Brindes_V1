@@ -5,7 +5,7 @@ import { getSiteDatabaseConfig, responseErrorDetail } from './_lib/siteDatabase.
 import type { ApiRequest, ApiResponse } from './_lib/apiTypes.js';
 import { allowedSiteOrigins } from './_lib/siteOrigin.js';
 import { errorClass, logServerError, logServerWarning } from './_lib/observability.js';
-import { parseBriefingAssetRequest } from './_lib/schemas/briefingAsset.js';
+import { parseBriefingAssetRequest, type BriefingAssetRequestFailure } from './_lib/schemas/briefingAsset.js';
 
 export const REQUEST_TIMEOUT_MS = 10_000;
 const MAX_BODY_BYTES = 4 * 1024;
@@ -31,7 +31,7 @@ function header(request: ApiRequest, name: string): string {
 }
 
 /** E-009: separa as três falhas de entrada (415, 413, 422) que antes viravam 400 igual. */
-function assetIdFrom(request: ApiRequest): { assetId: string } | { status: 413 | 415 | 422; error: string; message: string } {
+function assetIdFrom(request: ApiRequest): { assetId: string } | BriefingAssetRequestFailure {
   if (header(request, 'content-type').split(';', 1)[0]?.trim().toLowerCase() !== 'application/json') {
     return { status: 415, error: 'unsupported_media_type', message: 'Envie o conteúdo como application/json.' };
   }
@@ -164,7 +164,9 @@ export default async function handler(request: ApiRequest, response: ApiResponse
   }
   const parsedAsset = assetIdFrom(request);
   if (!('assetId' in parsedAsset)) {
-    response.status(parsedAsset.status).json({ error: parsedAsset.error, message: parsedAsset.message });
+    response.status(parsedAsset.status).json(parsedAsset.fields?.length
+      ? { error: parsedAsset.error, message: parsedAsset.message, fields: parsedAsset.fields }
+      : { error: parsedAsset.error, message: parsedAsset.message });
     return;
   }
   const { assetId } = parsedAsset;

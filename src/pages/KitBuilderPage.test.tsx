@@ -190,7 +190,7 @@ it('devolve o componente removido pelo desfazer (N-155)', async () => {
   expect(document.querySelector('.kit-builder-summary__undo')?.textContent).toContain('Mochila Aurora saiu da composição');
   await comAct(() => fireEvent.click(screen.getByRole('button', { name: 'Desfazer' })));
   expect(document.querySelector('.kit-builder-summary__undo')).toBeNull();
-  expect(document.querySelector('.kit-builder-summary')?.textContent).toContain('1 componentes');
+  expect(document.querySelector('.kit-builder-summary')?.textContent).toContain('1 componente ·');
 });
 
 // N-157: as três causas do erro de saída têm frase própria — o produto repetido

@@ -9,30 +9,33 @@
 -- Privacidade (aviso D8, plano Z):
 --   - a linha NAO guarda o que a pessoa aprovou, so a acao e o "quando";
 --   - o nome e opcional, no maximo 60 caracteres, sem exigir cadastro;
---   - a retencao e a mesma do link (30 dias contados do evento mais
---     recente) e quem apaga e `purge_expired_site_data`, no cron que ja
---     roda.
+--   - a resposta NAO e apagada com o link: por isso a tabela guarda o token sem
+--     chave estrangeira. Quem confere se o link existe e a RPC de escrita. Regra
+--     do dono: nada e apagado por rotina, e um "aprovo" do cliente e registro
+--     comercial.
+--
+-- Aditiva e reaplicavel. Voltar: revogar o execute das duas RPCs; a tabela fica.
 
 -- 1. Tabela de eventos.
-create table site_private.approval_events (
+create table if not exists site_private.approval_events (
   id uuid primary key default gen_random_uuid(),
-  token uuid not null references site_private.shared_selections (token) on delete cascade,
+  token uuid not null,
   acao text not null check (acao in ('aprovo', 'quero-mudar', 'aprovo-com-ressalva')),
   nome_opcional text check (nome_opcional is null or char_length(nome_opcional) between 1 and 60),
   item_ref text check (item_ref is null or item_ref ~ '^[a-z0-9][a-z0-9:-]{0,63}$'),
   created_at timestamptz not null default now()
 );
 
-create index approval_events_token_created_idx
+create index if not exists approval_events_token_created_idx
   on site_private.approval_events (token, created_at desc);
 
 alter table site_private.approval_events enable row level security;
 alter table site_private.approval_events force row level security;
 revoke all on site_private.approval_events from public, anon, authenticated;
-grant select, insert, update, delete on site_private.approval_events to service_role;
+grant select, insert on site_private.approval_events to service_role;
 
 comment on table site_private.approval_events is
-  'Z-216: reacoes de quem abriu o link de aprovacao (aprovo, quero-mudar, aprovo-com-ressalva). Sem dado pessoal obrigatorio; some com o link.';
+  'Z-216: reacoes de quem abriu o link de aprovacao (aprovo, quero-mudar, aprovo-com-ressalva). Sem dado pessoal obrigatorio. O token nao tem chave estrangeira de proposito: a resposta fica mesmo depois que o link vence.';
 
 -- 2. Novo balde de limite: o link e publico, entao a RPC precisa do proprio
 --    contador por token, igual ao resto do site.
@@ -98,7 +101,6 @@ as $$
 declare
   v_nome text;
   v_saved_at timestamptz;
-  v_selection site_private.shared_selections;
 begin
   if p_acao is null or p_acao not in ('aprovo', 'quero-mudar', 'aprovo-com-ressalva') then
     raise exception using errcode = '22023', message = 'invalid_approval_action';
@@ -112,7 +114,7 @@ begin
     raise exception using errcode = '22023', message = 'invalid_approval_name';
   end if;
 
-  select * into v_selection
+  perform 1
   from site_private.shared_selections selection
   where selection.token = p_token
     and selection.revoked_at is null
@@ -138,7 +140,9 @@ end;
 $$;
 
 revoke all on function public.record_approval_event(uuid, text, text, text) from public, anon, authenticated;
-grant execute on function public.record_approval_event(uuid, text, text, text) to anon, authenticated;
+-- So a API do site chama (papel site_api): ela confere a origem antes. O navegador
+-- nunca fala direto com a funcao.
+grant execute on function public.record_approval_event(uuid, text, text, text) to service_role, site_api;
 
 comment on function public.record_approval_event(uuid, text, text, text) is
   'Z-216: grava a reacao de quem abriu o link de aprovacao. Token invalido responde unknown_selection.';
@@ -178,24 +182,7 @@ end;
 $$;
 
 revoke all on function public.approval_events_for_token(uuid) from public, anon, authenticated;
-grant execute on function public.approval_events_for_token(uuid) to anon, authenticated;
+grant execute on function public.approval_events_for_token(uuid) to service_role, site_api;
 
--- 5. Retencao: o evento vive enquanto o link vive. `purge_expired_site_data`
---    ja apaga `shared_selections` vencidos (e o cascade leva os eventos);
---    a limpeza extra cobre evento antigo cujo link foi prorrogado.
-create or replace function site_private.expire_approval_events(p_now timestamptz default now())
-returns integer
-language sql
-security definer
-set search_path = ''
-as $$
-  with removed as (
-    delete from site_private.approval_events event
-    where event.created_at <= p_now - interval '30 days'
-    returning 1
-  )
-  select count(*)::integer from removed;
-$$;
-
-revoke all on function site_private.expire_approval_events(timestamptz) from public, anon, authenticated;
-grant execute on function site_private.expire_approval_events(timestamptz) to service_role;
+comment on function public.approval_events_for_token(uuid) is
+  'Z-216: lista as respostas que o link recebeu, para quem enviou. Token invalido responde unknown_selection.';

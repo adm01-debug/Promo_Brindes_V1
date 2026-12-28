@@ -1,6 +1,9 @@
 import type { ApiRequest, ApiResponse } from './_lib/apiTypes.js';
 import { errorClass, logServerError } from './_lib/observability.js';
 import { allowedSiteOrigins } from './_lib/siteOrigin.js';
+import { ApiError, sendApiError } from './_lib/apiError.js';
+import { approvalTokenRequestSchema } from './_lib/schemas/approvalToken.js';
+import { fieldsFromZodError } from './_lib/schemas/zodFields.js';
 import { campaignShareSecret } from './_lib/campaignShareSecret.js';
 import { signApprovalToken } from '../shared/approvalToken.js';
 
@@ -55,16 +58,33 @@ export default async function handler(request: ApiRequest, response: ApiResponse
       });
       return;
     }
+    // E-009: schema antes da assinatura, pelo mesmo motivo do gêmeo
+    // `api/campaign-token.ts` — o corpo cru era espalhado dentro do payload
+    // assinado e só `approvalTokenPayload` olhava a forma, descartando em
+    // silêncio campo com tipo errado.
+    const rawBody = JSON.parse(serialized) as unknown;
+    const parsed = approvalTokenRequestSchema.safeParse(rawBody);
+    if (!parsed.success) {
+      throw new ApiError('A capa precisa do nome da campanha.', 422, 'validation_failed', fieldsFromZodError(parsed.error, rawBody, 'n'));
+    }
     const token = await signApprovalToken(
-      { ...(JSON.parse(serialized) as Record<string, unknown>), t: Math.floor(Date.now() / 1000) },
+      { ...parsed.data, t: Math.floor(Date.now() / 1000) },
       campaignShareSecret(),
     );
     if (!token) {
-      response.status(400).json({ error: 'invalid_approval', message: 'A capa precisa do nome da campanha.' });
-      return;
+      throw new ApiError('A capa precisa do nome da campanha.', 422, 'validation_failed', [
+        { field: 'n', code: 'invalid_value', message: 'A capa precisa do nome da campanha.' },
+      ]);
     }
     response.status(201).json({ token });
   } catch (error) {
+    // E-004: o erro de contrato chega ao cliente como ele é, com `fields[]`; só
+    // falha inesperada vira a mensagem genérica. Antes, o 422 do schema perdia
+    // `fields[]` e a mensagem aqui.
+    if (error instanceof ApiError) {
+      sendApiError(response, error, 'v2');
+      return;
+    }
     const status = (error as { status?: number }).status ?? 400;
     if (status >= 500) logServerError('approval_token_failed', { errorClass: errorClass(error) });
     response.status(status).json({

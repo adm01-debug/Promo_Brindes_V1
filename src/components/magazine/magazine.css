@@ -64,6 +64,12 @@
   justify-content: flex-end;
 }
 
+/* No celular os botões espremiam o nome da revista até "Revi…": o nome ganha a própria linha. */
+@media (max-width: 47.5em) {
+  .magazine-reader__bar { flex-wrap: wrap; }
+  .magazine-reader__identity { flex-basis: 100%; }
+}
+
 .magazine-reader__button {
   font: inherit;
   font-size: 0.82rem;
@@ -319,6 +325,8 @@
   border-radius: 0.6rem;
   background: #f1ebe2;
   display: grid;
+  /* Sem trilha definida, a foto quadrada cresce além da moldura e perde o pé. */
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
 }
 
@@ -475,6 +483,11 @@
 
   .magazine-sheet--editorial .magazine-card--hero {
     grid-row: auto;
+  }
+
+  /* Na miniatura a folha tem altura fixa: a foto 4:5 empurrava o texto para fora. */
+  .magazine-model-card__sheet .magazine-sheet--editorial .magazine-card--hero .magazine-card__media {
+    aspect-ratio: 1;
   }
 }
 

@@ -93,6 +93,16 @@ describe('contrato do back-office comercial', () => {
     expect(page.requests).toMatchObject([{ protocol: 'PB26123456-7', status: 'new', itemCount: 3, pendingAdjustments: 1 }]);
   });
 
+  it('lê o kit do item e deixa nulo o item avulso (Z-174)', () => {
+    const [avulso] = parseSiteQuoteDetail(detailPayload()).items;
+    expect(avulso?.kit).toBeNull();
+    const [item] = parseSiteQuoteDetail(detailPayload({ items: [{
+      key: 'a', name: 'Garrafa', sku: 'PB-100', quantity: 100, kitGroupId: requestId, kitName: 'Boas-vindas',
+      kitQuantity: 50, unitsPerKit: 2, kitBoxName: 'Caixa Média', kitMessage: 'Obrigado', kitCustomPackaging: null,
+    }] })).items;
+    expect(item?.kit).toEqual({ name: 'Boas-vindas', quantity: 50, unitsPerKit: 2, boxName: 'Caixa Média', message: 'Obrigado', customPackaging: false });
+  });
+
   it('trata payload que não é objeto como indisponibilidade, não como fila vazia', () => {
     expect(() => parseSiteQuoteListPage(null)).toThrow('commercial_backoffice_unavailable');
     expect(() => parseSiteQuoteListPage('erro')).toThrow('commercial_backoffice_unavailable');

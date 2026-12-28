@@ -219,6 +219,12 @@
   color: #fff;
 }
 
+/* No resultado os botões quebram de linha: empurrar o principal para a direita
+   deixava a lista em ziguezague. */
+.swipe-result .swipe-actions__primary {
+  margin-left: 0;
+}
+
 .swipe-undo {
   display: inline-flex;
   align-items: center;
@@ -329,3 +335,6 @@
   font-size: 0.875rem;
   color: var(--color-danger, #b42318);
 }
+
+/* O fim do baralho já oferece "Abrir a seleção"; o flutuante ficava em cima de "Mandar para o time". */
+body:has(.swipe-result) .mobile-selection-fab { display: none; }

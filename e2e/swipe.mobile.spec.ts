@@ -85,12 +85,43 @@ test.describe('escolha no olho', () => {
     await decidir(page, 'Descartar', 5);
     await page.getByLabel('Nome da campanha').fill('Boas-vindas de janeiro');
 
-    const botao = page.getByRole('button', { name: /Baixar cart/ });
+    const botao = page.getByRole('button', { name: 'Baixar cartão' });
     await expect(botao).toBeVisible();
     await botao.click();
 
-    await expect(page.getByText('Cart?o salvo ? pronto para o story.')).toBeVisible();
+    await expect(page.getByText('Cartão salvo — pronto para o story.')).toBeVisible();
     const baixados = await page.evaluate(() => (window as unknown as { __cartoes: string[] }).__cartoes);
     expect(baixados).toContain('promo-brindes-boas-vindas-de-janeiro-story.png');
+  });
+
+  // Z-111: o limiar e 35% da carta que esta na tela, tambem depois de recomecar
+  // um baralho que ja estava encerrado quando a pagina abriu.
+  test('recomecar o baralho encerrado mantem o limiar na largura real', async ({ page }, testInfo) => {
+    test.skip(!testInfo.project.name.includes('mobile'), 'o swipe é a experiência de celular');
+    await page.setViewportSize({ width: 600, height: 900 });
+    await mockCatalog(page, deck);
+    await page.goto('/escolher');
+    await page.evaluate(() => sessionStorage.setItem(
+      'promo-brindes:swipe-progress:v1',
+      JSON.stringify({ index: 8, decisions: [], tutorialDone: true }),
+    ));
+    await page.reload();
+    await page.getByRole('button', { name: 'Recomeçar o baralho' }).click();
+
+    const pilha = page.getByRole('region', { name: 'Pilha de cartas' });
+    await pilha.evaluate((element) => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    const caixa = (await pilha.boundingBox())!;
+    const arrasto = Math.round(caixa.width * 0.35) - 30;
+    expect(arrasto).toBeGreaterThan(112); // 35% dos 320 px iniciais
+    const [x, y] = [caixa.x + 60, caixa.y + caixa.height - 40];
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x + arrasto, y, { steps: 8 });
+    await page.mouse.up();
+    // Sem esta espera a asserção passa antes de a tela registrar o gesto.
+    await page.waitForTimeout(500);
+
+    await expect(page.getByText(/cartas · \d+ na seleção/)).toHaveCount(0);
+    await expect(page.getByRole('heading', { name: 'Brinde da rodada 1' })).toBeVisible();
   });
 });

@@ -18,6 +18,7 @@ const baseProps = {
   suggestedName: 'Boas-vindas de janeiro',
   labels: ['Onboarding', 'Time interno', '40 pessoas'],
   skus: ['MO-42', 'CA-10'],
+  mechanics: ['Caixa que abre devagar', 'Cartao com o nome', 'Surpresa no fundo'],
   deadline: '2027-03-10',
   onNameChange: vi.fn(),
 };
@@ -140,5 +141,22 @@ describe('Z-243: marca ativa no cartao baixado', () => {
     });
     await vi.waitFor(() => expect(fillText.mock.calls.some((call) => call[0] === 'Grupo Aurora')).toBe(true));
     expect(brandMocks.logoSource).toHaveBeenCalledWith(expect.objectContaining({ nome: 'Grupo Aurora' }));
+  });
+});
+
+describe('cartao baixado', () => {
+  it('imprime as mecanicas do resultado, nao so o titulo da secao', async () => {
+    const fillText = vi.fn();
+    const ctx = { fillRect: vi.fn(), fillText, drawImage: vi.fn(), measureText: (text: string) => ({ width: text.length * 20 }), fillStyle: '', font: '' };
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(ctx as unknown as CanvasRenderingContext2D);
+    vi.spyOn(HTMLCanvasElement.prototype, 'toBlob').mockImplementation((cb) => cb(new Blob(['png'], { type: 'image/png' })));
+    class FakeURL extends URL {}
+    vi.stubGlobal('URL', Object.assign(FakeURL, { createObjectURL: vi.fn(() => 'blob:card'), revokeObjectURL: vi.fn() }));
+    renderShare();
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: /Baixar cart.o/ }));
+    });
+    const textos = fillText.mock.calls.map((call) => String(call[0]));
+    for (const mecanica of baseProps.mechanics) expect(textos).toContain(mecanica);
   });
 });

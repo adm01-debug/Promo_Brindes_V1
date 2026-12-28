@@ -72,3 +72,27 @@ test('link com kit sem recado abre a caixa sem inventar mensagem (Z-174, Z-182)'
   await expect(page.locator('.box-opening__lid')).toHaveText('Kit Cultura');
   await expect(page.locator('.box-opening__message')).toHaveCount(0);
 });
+
+const grupoDaCaixa = '7a7a7a7a-7a7a-4a7a-8a7a-7a7a7a7a7a7a';
+const caixaComDoisItens = [
+  { id: catalogProduct.id, q: 100, k: grupoDaCaixa, kn: 'Kit Cultura', kq: 100, ku: 1 },
+  { id: bottle.id, q: 100, k: grupoDaCaixa, kn: 'Kit Cultura', kq: 100, ku: 1 },
+];
+
+test('ao fim da abertura o nome do kit volta a ficar em pé, legível', async ({ page }) => {
+  await abrirSelecaoCompartilhada(page, caixaComDoisItens);
+  const tampa = page.locator('.box-opening__lid');
+  // A tampa abre (ganha transform) e, no fim, volta ao estado do CSS.
+  await expect.poll(() => tampa.evaluate((node) => node.style.transform)).toContain('rotateX');
+  await expect.poll(() => tampa.evaluate((node) => getComputedStyle(node).transform), { timeout: 10_000 }).toBe('none');
+});
+
+test('tocar na caixa no meio da abertura não esconde os itens', async ({ page }) => {
+  await abrirSelecaoCompartilhada(page, caixaComDoisItens);
+  const tampa = page.locator('.box-opening__lid');
+  await expect.poll(() => tampa.evaluate((node) => node.style.transform)).toContain('rotateX');
+  await page.locator('.box-opening__box').click();
+  await expect(page.locator('.box-opening__hint')).toHaveText('Caixa aberta');
+  for (const item of await page.locator('.box-opening__item').all()) await expect(item).toHaveCSS('opacity', '1');
+  await expect(tampa).toHaveCSS('transform', 'none');
+});

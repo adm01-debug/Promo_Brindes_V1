@@ -1,9 +1,12 @@
+import type { PointerEvent as ReactPointerEvent } from 'react';
+import { act, renderHook } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import {
   SWIPE_AXIS_LOCK_PX,
   SWIPE_NON_TOUCH_MIN_PX,
   createSwipeCardTracker,
   swipeDirectionFor,
+  useSwipeCard,
 } from './useSwipeCard';
 
 const WIDTH = 320;
@@ -99,5 +102,28 @@ describe('gesto da carta (Z-111)', () => {
     expect(swipeDirectionFor('ArrowLeft')).toBe('discard');
     expect(swipeDirectionFor('ArrowUp')).toBe('open');
     expect(swipeDirectionFor('Enter')).toBeNull();
+  });
+});
+
+describe('useSwipeCard', () => {
+  it('o limiar de 35% acompanha a largura medida depois da primeira renderização', () => {
+    const onCommit = vi.fn();
+    const { result, rerender } = renderHook(({ width }) => useSwipeCard(width, onCommit), { initialProps: { width: 320 } });
+    rerender({ width: 480 });
+
+    const event = (clientX: number, timeStamp: number) => (
+      { clientX, clientY: 200, timeStamp, pointerType: 'touch' } as unknown as ReactPointerEvent
+    );
+    const drag = (distance: number) => act(() => {
+      result.current.handlers.onPointerDown(event(100, 0));
+      result.current.handlers.onPointerMove(event(100 + distance, 900));
+      result.current.handlers.onPointerUp(event(100 + distance, 1000));
+    });
+
+    // 130 px passa de 35% de 320 (112), mas não de 35% de 480 (168).
+    drag(130);
+    expect(onCommit).not.toHaveBeenCalled();
+    drag(180);
+    expect(onCommit).toHaveBeenCalledWith('save');
   });
 });

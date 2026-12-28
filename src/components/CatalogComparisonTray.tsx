@@ -4,6 +4,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { productLinkState } from '../lib/catalogReturn';
 import { duelProducts } from '../lib/duel';
 import { replaceBrokenProductImage } from '../lib/images';
+import { useDuelUsage } from '../lib/useDuelUsage';
 import type { CatalogProduct } from '../types';
 
 function comparisonDimensions(product: CatalogProduct): string {
@@ -16,16 +17,18 @@ interface CatalogComparisonTrayProps {
   comparison: CatalogProduct[];
   expanded: boolean;
   notice: string;
+  noticeAttempt?: number;
   onToggleExpanded(): void;
   onClear(): void;
   onRemove(product: CatalogProduct): void;
 }
 
 /** Painel local de decisão separado do radar para manter a página focada na busca. */
-export function CatalogComparisonTray({ comparison, expanded, notice, onToggleExpanded, onClear, onRemove }: CatalogComparisonTrayProps) {
+export function CatalogComparisonTray({ comparison, expanded, notice, noticeAttempt, onToggleExpanded, onClear, onRemove }: CatalogComparisonTrayProps) {
   const location = useLocation();
   const [first, second] = comparison;
-  const duel = useMemo(() => (first && second ? duelProducts(first, second) : null), [first, second]);
+  const usage = useDuelUsage(first?.sku, second?.sku);
+  const duel = useMemo(() => (first && second ? duelProducts(first, second, { usage }) : null), [first, second, usage]);
   if (!comparison.length) return null;
   const linkState = productLinkState(location.pathname, location.search);
   return (
@@ -38,8 +41,12 @@ export function CatalogComparisonTray({ comparison, expanded, notice, onToggleEx
             <button type="button" onClick={onClear}>Limpar comparação</button>
           </div>
         </div>
+        {/* E-099: a região viva fica sempre montada e fora do corpo recolhível; fora de uso, `sr-only` não ocupa a grade. */}
+        <div role="status" className={notice && expanded ? undefined : 'sr-only'}>
+          {/* -1px: soma com o vão de 13px da grade para manter os 12px de antes. */}
+          {notice && <p key={noticeAttempt} className="compare-tray__notice" style={{ marginBottom: -1 }}>{notice}</p>}
+        </div>
         <div id="compare-tray-body" className="compare-tray__body">
-          {notice && <p className="compare-tray__notice" role="status">{notice}</p>}
           <div className="compare-tray__items">
             {comparison.map((item) => (
               <article key={item.id} className="compare-tray__item">
