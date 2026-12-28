@@ -104,6 +104,13 @@ export function customerStatusTone(status: CustomerQuoteStatus): 'new' | 'progre
   return 'new';
 }
 
+/** Sob demanda: quem só navega não baixa o módulo. */
+async function linkDeviceSelections(): Promise<void> {
+  try {
+    await (await import('./linkOwnership')).linkSelectionsToAccount();
+  } catch { /* melhor esforço */ }
+}
+
 function requireClient() {
   if (!siteSupabase) throw customerAreaError('not_configured');
   return siteSupabase;
@@ -169,6 +176,8 @@ function rpcError(error: { message?: string } | null): never {
 }
 
 export async function claimMyQuoteRequests(): Promise<number> {
+  // Os links criados antes de entrar passam a ser da conta, como os pedidos.
+  void linkDeviceSelections();
   const { data, error } = await runSiteRpc(requireClient().rpc('claim_my_quote_requests'));
   if (error) rpcError(error);
   if (!data || typeof data !== 'object' || Array.isArray(data)) throw customerAreaError('unavailable');
@@ -324,17 +333,19 @@ export async function withdrawMyWhatsappConsent(requestId: string | null = null)
   return { requests, preferencesUpdated, notificationsCancelled: cancelled };
 }
 
-export async function deleteMyData(confirmationEmail: string, accountEmail: string): Promise<string> {
+export async function deleteMyData(confirmationEmail: string, accountEmail: string): Promise<{ protocol: string; blockedAt: string }> {
   const normalizedConfirmation = confirmationEmail.trim().toLowerCase();
   if (!emailIsValid(normalizedConfirmation)) throw new SiteRpcError('invalid_email_confirmation');
   // E-083: maiúscula não impede a exclusão prevista na política de privacidade.
   if (normalizedConfirmation !== accountEmail.trim().toLowerCase()) throw new SiteRpcError('invalid_email_confirmation');
+  // Última chance de alcançar o que a pessoa escreveu nos links deste navegador.
+  await linkDeviceSelections();
   const { data, error } = await runSiteRpc(requireClient().rpc('delete_my_data'));
   if (error) rpcError(error);
   const payload = parseCustomerPayload<Record<string, unknown>>(data);
   const deleted = readCount(payload.authUsersDeleted);
-  if (Number.isNaN(deleted)) throw customerAreaError('unavailable');
-  return 'Seus dados foram apagados e esta conta foi encerrada. Obrigado por usar a Promo Brindes.';
+  if (Number.isNaN(deleted) || typeof payload.protocol !== 'string' || typeof payload.blockedAt !== 'string') throw customerAreaError('unavailable');
+  return { protocol: payload.protocol, blockedAt: payload.blockedAt };
 }
 
 export function sanitizeCustomerNextPath(value: string | null): string {

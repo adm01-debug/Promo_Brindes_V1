@@ -24,6 +24,17 @@ export const PRIVACY_CONTACT_EMAIL = CONTACT_EMAIL;
 export const DPO_NAME = readEnv('VITE_SITE_DPO_NAME');
 export const DPO_EMAIL = readEnv('VITE_SITE_DPO_EMAIL') || PRIVACY_CONTACT_EMAIL;
 
+export interface AccountBlock { protocol: string; blockedAt: string }
+
+/**
+ * O que o encerramento da conta de fato faz: bloqueia. Os dados saem de uso e ficam guardados;
+ * a frase diz isso, em vez de prometer apagamento. Revisão jurídica pendente desde 27/12/2026.
+ */
+export function accountBlockedMessage({ protocol, blockedAt }: AccountBlock): string {
+  const dia = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo' }).format(new Date(blockedAt));
+  return `Seus dados foram bloqueados em ${dia} e esta conta foi encerrada. Protocolo ${protocol}: anote. Eles saem do atendimento e ficam guardados, com acesso restrito à administração do sistema. As mensagens que nossa equipe comercial já recebeu por e-mail ficam fora deste bloqueio. Para tratar delas ou pedir a exclusão definitiva, escreva para ${DPO_EMAIL} e informe o protocolo.`;
+}
+
 export const DATA_PROTECTION_AUTHORITY = 'Autoridade Nacional de Proteção de Dados (ANPD)';
 
 /** Descreve o controlador no texto corrido: razão social e inscrição fiscal quando configuradas. */

@@ -4,6 +4,12 @@ Escopo: projeto isolado `xlzmclcjdncjfdrjxclt`. Não há painel administrativo n
 projeto — até que exista um, todo pedido de apagamento (chegado por e-mail, WhatsApp ou
 qualquer outro canal) é atendido manualmente, seguindo este runbook.
 
+> **Desde 27/12/2026 o pedido de apagamento BLOQUEIA, não apaga** (decisão do dono, provisória até
+> o jurídico responder; migration `20261227060000_bloqueio_do_titular.sql`). A função guarda cada
+> linha inteira em `site_private.customer_data_vault`, com protocolo e data, e só então tira os
+> dados das tabelas em uso. Onde este roteiro diz "anonimiza", "remove" ou "apaga", leia "tira de
+> uso": a cópia fica no cofre.
+
 ## Pré-condições
 
 - [ ] Identidade do solicitante confirmada como titular dos dados (mesmo e-mail/telefone
@@ -22,7 +28,8 @@ select public.erase_customer_data('email-do-titular@exemplo.com');
 ```
 
 A função, criada em `20260916200000_add_customer_data_erasure.sql` e redefinida por
-último em `20261226211000_add_kit_box_and_message_to_quote_items.sql` (passando por
+último em `20261227060000_bloqueio_do_titular.sql` (passando por
+`20261226211000_add_kit_box_and_message_to_quote_items.sql`,
 `20260923120000_audit_security_reliability_hardening.sql`,
 `20261117030000_complete_customer_data_erasure.sql`,
 `20261121110000_add_titular_lgpd_rights_rpcs.sql`,
@@ -31,7 +38,9 @@ A função, criada em `20260916200000_add_customer_data_erasure.sql` e redefinid
 `20261202140000_erasure_quote_backlog_via_core.sql` e
 `20261212000000_add_brand_studio_tables.sql`):
 
-- É idempotente — rodar duas vezes com o mesmo e-mail não duplica efeito nem falha.
+- Devolve `protocol` e `blockedAt`: informe os dois ao titular.
+- É idempotente — repetir sem dado novo devolve o mesmo protocolo. Se a pessoa voltou a usar o site
+  depois, o dado novo ganha outro protocolo; `erased_customer_identities.protocols` guarda todos.
 - Normaliza o e-mail internamente (`site_private.normalize_email`) — não precisa
   garantir maiúsculas/minúsculas ou espaços antes de chamar.
 - Anonimiza `quote_requests` e `contact_requests`, inclusive notas e texto livre —
@@ -55,25 +64,43 @@ A função, criada em `20260916200000_add_customer_data_erasure.sql` e redefinid
 - Registra somente o SHA-256 do e-mail em `erased_customer_identities`, impedindo que
   uma nova conta com o mesmo e-mail reivindique novamente o histórico apagado.
 - Apaga (`delete`) as linhas de `proposal_documents` associadas.
-- Enfileira atomicamente os PDFs de proposta e anexos de briefing para remoção pela
-  Storage API no cron diário; também devolve `storagePathsToRemove` como evidência.
+- **Não remove nenhum arquivo.** Os caminhos entram em `storage_deletion_queue`, que só anda se a
+  limpeza automática for ligada (`site_private.apagamento_automatico_ligado()`), e
+  `storagePathsToRemove` volta sempre vazio. Não apague arquivo à mão no Storage.
 
-## 2. Confirmar a remoção assíncrona do Storage
+## 2. Abrir ou desfazer um bloqueio (só o administrador do banco)
 
-O cron `/api/retention` remove os objetos enfileirados nos buckets
-`customer-proposals` e `customer-briefing-assets` e só depois finaliza a fila. Acompanhe
-a execução seguinte; a operação é idempotente e trata objeto já ausente como sucesso.
+O cofre não é alcançado pela API, pelo painel nem pela chave de serviço. Abra sempre pela função:
+ela exige o seu nome e o motivo, e registra a abertura em `site_private.pii_read_audit_log`.
 
 ```sql
-select bucket, object_path, queued_at
-from site_private.storage_deletion_queue
-order by queued_at;
--- Esperado após um cron bem-sucedido: nenhum caminho devolvido no passo 1.
+select * from site_private.open_customer_vault('Seu nome', 'motivo do acesso', 'BL261227-0A1B2C3D');
+-- O que uma conta excluiu por conta própria (revista, kit, arquivo), pelo id dela:
+select * from site_private.open_customer_vault('Seu nome', 'motivo do acesso', null, 'id-da-conta');
+-- Quem abriu o cofre, quando e por quê:
+select occurred_at, performed_by, filter, row_count from site_private.pii_read_audit_log
+where table_name = 'customer_data_vault' order by occurred_at desc;
 ```
 
-Se a fila permanecer, não apague seu metadado manualmente. Verifique primeiro a
-credencial de Storage e os logs do cron; remover a fila sem confirmação do bucket pode
-deixar um blob órfão com dado pessoal.
+Consulta direta à tabela não deixa esse registro; não use. Isso vale também para os papéis de
+leitura geral do Supabase (`supabase_read_only_user`, usado pela consulta de leitura, e
+`supabase_etl_admin`): eles alcançam a tabela. O cofre não é cifrado de propósito, porque um backup
+restaurado sem a chave perderia os dados. A linha de menor `id` de cada registro,
+dentro do protocolo, é o estado original. Desfazer é pedido do titular ou ordem do jurídico:
+devolva as linhas com um roteiro ensaiado em banco descartável, nunca à mão em produção.
+
+O roteiro de desfazer precisa cumprir:
+
+- Mais de um protocolo da mesma pessoa: do mais novo para o mais antigo.
+- Quem já tinha um pedido anterior ao cofre volta a ele, com a data de antes (linha
+  `erased_customer_identities` do protocolo). A data decide quais pedidos a pessoa pode reaver.
+  Trocar a data dispara `erased_identity_shared_selections`, que revoga os links da pessoa fora do
+  cofre: pare só esse gatilho durante a troca e religue em seguida.
+- A pessoa já abriu outra conta com o mesmo e-mail: devolva para essa conta só se o e-mail dela
+  estiver confirmado, sem trocar o que ela já tem lá. Acesso de operador do painel não se transfere:
+  cadastre de novo.
+- Tire da `storage_deletion_queue` os arquivos devolvidos. Sem isso, a limpeza, se um dia for
+  ligada, apaga arquivo de quem já foi desbloqueado.
 
 ## 3. Verificação
 
@@ -97,7 +124,7 @@ o ticket jurídico/operacional. Guarde, fora do banco, como evidência de atendi
 - Data e canal do pedido original.
 - E-mail do titular (o dado, não o pedido em si, para permitir auditoria futura).
 - Saída completa do passo 1 (contagens afetadas).
-- Confirmação de que a fila de Storage (passo 2) foi drenada.
+- Protocolo do bloqueio.
 - Resposta enviada ao titular confirmando o atendimento.
 
 ## O que a redefinição de 01/12/2026 acrescentou (MG5 e D10)

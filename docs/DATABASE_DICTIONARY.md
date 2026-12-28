@@ -158,6 +158,20 @@ Logos e referências privadas em PNG, JPEG ou WebP. PDFs ficam bloqueados até e
 | `expires_at` | `timestamp with time zone` | — |
 | `verified_at` | `timestamp with time zone` | Preenchido somente pela API do site após ler o blob privado e validar sua assinatura binária. |
 
+### `site_private.customer_data_vault`
+
+Cofre: copia integral de cada linha mudada por pedido de apagamento (com protocolo) ou excluida pela pessoa na conta (sem protocolo). Sem acesso por API, painel ou service_role; so o administrador do banco.
+
+| Coluna | Tipo | Comentário |
+|---|---|---|
+| `id` | `bigint` | — |
+| `protocol` | `text` | Protocolo do pedido de apagamento; nulo quando foi exclusao comum na conta. |
+| `source_table` | `text` | — |
+| `operation` | `text` | — |
+| `row_data` | `jsonb` | — |
+| `actor_user_id` | `uuid` | — |
+| `stored_at` | `timestamp with time zone` | — |
+
 ### `site_private.customer_kits`
 
 Kit de brindes montado pelo titular. Limite 20/conta. Retencao: ate apagamento. Apagamento: cascade.
@@ -273,6 +287,7 @@ Túmulos SHA-256 irreversíveis de identidades apagadas por solicitação LGPD; 
 | `email_sha256` | `text` | SHA-256 hexadecimal do e-mail normalizado; nunca armazena o endereço original. |
 | `erased_at` | `timestamp with time zone` | — |
 | `auth_users_deleted` | `integer` | Maior quantidade de contas Auth removidas nas execuções idempotentes deste apagamento. |
+| `protocols` | `text[]` | Todos os protocolos de bloqueio desta identidade, do primeiro ao ultimo; cada um aponta para customer_data_vault. |
 
 ### `site_private.notification_deliveries`
 
@@ -489,6 +504,7 @@ Link de seleção compartilhada, opaco e revogável. Expira sozinho em até 30 d
 | `updated_at` | `timestamp with time zone` | — |
 | `logo_consent_at` | `timestamp with time zone` | Z-194: instante em que quem compartilhou declarou ter direito de usar o logo na revista publica. Sem este registro o logo nao e exibido. |
 | `branding` | `jsonb` | — |
+| `person_email_sha256` | `text` | Hash do e-mail de quem criou o link, para o apagamento do titular alcancar o recado e o nome do kit. Nulo enquanto a pessoa nao entrou na conta nem enviou pedido ou contato. |
 
 ### `site_private.site_rate_limits`
 
@@ -566,7 +582,7 @@ Trilha do exercicio dos direitos do titular (LGPD art. 18) na Area do Cliente: a
 | `delete_my_selection` | `p_id uuid, p_expected_version integer` | — |
 | `duplicate_my_kit` | `p_id uuid` | Z-248: copia um kit do auth.uid() com itens, identidade, caixa e recado, com " (copia)" no nome. Devolve null quando o id nao pertence a conta e respeita o limite de 20 kits ativos. |
 | `duplicate_my_magazine` | `p_id uuid` | Z-249: copia uma revista do auth.uid() com o snapshot, modelo e marca, sem o link compartilhado e comecando em zero aberturas. Devolve null quando o id nao pertence a conta e respeita o limite de 20 revistas ativas. |
-| `erase_customer_data` | `p_email text, p_user_id uuid` | Apagamento idempotente (F-31, F-30, F-05, MG5, D10) — desde 20261212 (Z-239) tambem apaga customer_brand_kits, customer_kits, customer_magazines, customer_mockups, customer_moments e site_rate_limits, devolvendo studioRowsDeleted:  anonimiza registros e texto livre do titular — inclusive as mensagens que a equipe escreveu na linha do tempo e a resposta guardada em commercial_audit_log.detail.response —, faz a limpeza imediata da fila de orcamento, de contato e de ajuste pelo nucleo cancel_ineligible_notification_backlog (com os guardas de envio incerto e trilha em admin_audit_log), registra um evento interno data_erased por pedido anonimizado na chamada, enfileira blobs, registra tombstone SHA-256 e remove Auth por cascade. Com p_user_id restringe ao auth.uid() do chamador (autoexclusao F-30); sem ele (service_role administrativo) reune todas as contas do e-mail. |
+| `erase_customer_data` | `p_email text, p_user_id uuid` | Pedido de apagamento do titular: BLOQUEIA. Guarda tudo em customer_data_vault com protocolo e tira os dados de uso. Nada e excluido de vez (decisao do dono de 27/12/2026, ate o juridico responder). |
 | `evento_inbox_ao_receber` | `` | — |
 | `evento_inbox_processar` | `p_evento_id uuid, p_processar text` | — |
 | `eventos_cron_valido` | `p_token text` | — |
@@ -602,6 +618,8 @@ Trilha do exercicio dos direitos do titular (LGPD art. 18) na Area do Cliente: a
 | `get_site_shared_selection` | `p_token uuid, p_identifier_hash text` | — |
 | `get_site_shared_selection_logo` | `p_token uuid, p_identifier_hash text` | Z-194: devolve bucket e caminho do logo autorizado de um link, ou nulo quando nao ha consentimento ou o arquivo saiu da retencao. |
 | `increment_magazine_open` | `p_token text` | Incrementa open_count e grava last_open_at na revista via selection_token. So service_role/site_api (api/_lib/sharedSelections.ts); anon e authenticated nao chamam (issue #703). |
+| `link_my_shared_selections` | `p_links jsonb` | Liga a conta de quem chama os links que ela prova ter criado (chave de gestao). Serve ao apagamento do titular. |
+| `link_site_shared_selections` | `p_request_id uuid, p_client_request_id text, p_identifier_hash text, p_links jsonb` | Liga ao e-mail do pedido ou contato recem-enviado os links que o mesmo navegador prova ter criado. Pedido desconhecido devolve zero. |
 | `list_my_brand_kits` | `` | Z-243: kits de marca do auth.uid(), do mais novo para o mais antigo. Devolve [] quando a conta ainda nao guardou nenhum. Exige e-mail confirmado. |
 | `list_my_briefing_assets` | `` | — |
 | `list_my_kits` | `p_include_archived boolean` | Z-248: kits do auth.uid(), do mais novo para o mais antigo, com itens, identidade, caixa e recado. Arquivados ficam fora por padrao. Exige e-mail confirmado. |
