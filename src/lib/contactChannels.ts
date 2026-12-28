@@ -9,7 +9,7 @@ export const COMMERCIAL_PHONE_E164 = '+551146375517';
 
 export const COMMERCIAL_PHONE_DISPLAY = '(11) 4637-5517';
 
-export const COMMERCIAL_HOURS = 'atendimento de segunda a sexta, das 9h às 18h (feriados à parte)';
+export const COMMERCIAL_HOURS = 'atendimento de segunda a sexta, das 8h às 18h (feriados à parte)';
 
 /** Link tel: do telefone comercial. */
 export function commercialPhoneHref(): string {
@@ -20,4 +20,4 @@ export function commercialPhoneHref(): string {
 export const URGENT_BRIEFING_LABEL = `Briefing urgente? ${COMMERCIAL_HOURS}`;
 
 /** Horário no formato que o schema.org espera (openingHoursSpecification). */
-export const COMMERCIAL_OPENING_HOURS = 'Mo-Fr 09:00-18:00';
+export const COMMERCIAL_OPENING_HOURS = 'Mo-Fr 08:00-18:00';
