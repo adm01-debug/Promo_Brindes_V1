@@ -1,6 +1,6 @@
 /**
  * Z-066: a curadoria do feed é uma ordem escrita à mão em `content/curados.json`
- * (os 40 da Z-144). Lista vazia mantém o feed como estava — destaques do
+ * (os 40 curados). Lista vazia mantém o feed como estava — destaques do
  * catálogo —, então o arquivo pode ser publicado antes da curadoria ficar pronta.
  */
 const CURADOS_FILES = import.meta.glob<string>('../../content/curados.json', { query: '?raw', import: 'default', eager: true });

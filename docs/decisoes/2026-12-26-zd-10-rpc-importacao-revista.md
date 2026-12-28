@@ -1,5 +1,9 @@
 # ZD-10: especificação da RPC que importa a revista do site (26/12/2026)
 
+> **Substituído** por [`2026-12-26-z204-rpc-importacao-revista.md`](2026-12-26-z204-rpc-importacao-revista.md)
+> (Z-204, #824), que pede `magazine_import_from_site` reaproveitando a função descrita aqui. Fica como
+> histórico: não seguir o contrato de chamada nem a chave de idempotência deste arquivo.
+
 A ZD-10 (respostas de 02/12) autoriza o agente a **preparar** a RPC de importação;
 a aplicação em produção é do dono do Promo Gifts. Esta é a especificação da etapa
 Z-204, escrita a partir do contrato que já existe no BD Gold — não de suposição.

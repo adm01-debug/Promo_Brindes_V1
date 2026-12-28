@@ -105,7 +105,7 @@ export default function IdeaAiPage() {
     controllerRef.current = controller;
     setStatus('loading');
     setErro(null);
-    trackFunnelEvent('idea_request', { origem: (origem === 'quiz' || origem === 'swipe' ? origem : 'ideias') as ExperienceOrigin });
+    trackFunnelEvent('idea_request', { origem: (origem === 'quiz' || origem === 'swipe' ? origem : 'ideias') as ExperienceOrigin, faixa_verba_qtd: `${verba}/${quantidade}` });
     try {
       const response = await fetch('/api/ideas', {
         method: 'POST',

@@ -6,6 +6,7 @@ import {
   EXPERIENCE_EXIT_ATTRIBUTE,
   EXPERIENCE_EXIT_LIMIT,
   EXPERIENCE_EXIT_VALUES,
+  LEADING_QUESTION_LIMIT,
   NEGATIVE_RESULT_LABELS,
   NEGATIVE_RESULT_LIMIT,
   TEXT_LIMITS,
@@ -30,6 +31,9 @@ export const STRUCTURAL_LIMIT_IDS = [EXPERIENCE_EXIT_LIMIT.id, NEGATIVE_RESULT_L
 // Limite 8 vale para o arquivo de resultado de quiz/swipe, em qualquer ordem
 // no nome do caminho ("quiz/resultado.tsx", "swipe/ResultCard.tsx").
 const RESULT_FILE = /(quiz|swipe).*(resultado|result)|(resultado|result).*(quiz|swipe)/i;
+
+// Z-096: onde moram as perguntas do quiz (tela, componentes e opcoes).
+export const QUIZ_TEXT_FILE = /(quiz|campaign(result|presets|finder))/i;
 
 const SKIP = /[\\/](node_modules|dist|build|coverage)[\\/]/;
 
@@ -262,11 +266,12 @@ export function findPersuasionViolations(files = listInterfaceFiles()) {
   for (const absolute of files) {
     const relative = path.relative(ROOT, absolute).split(path.sep).join('/');
     const lines = readFileSync(absolute, 'utf8').split('\n');
+    const limits = QUIZ_TEXT_FILE.test(relative) ? [...LIMITS, LEADING_QUESTION_LIMIT] : LIMITS;
     lines.forEach((line, index) => {
       // Comentario que cita o padrao (para documentar a regra) nao e promessa na tela.
       if (/^\s*(\/\/|\*|\/\*)/.test(line)) return;
       const folded = foldText(line);
-      for (const limit of LIMITS) {
+      for (const limit of limits) {
         const hit = limit.patterns.find((pattern) => pattern.test(folded));
         if (!hit) continue;
         errors.push(
@@ -291,7 +296,7 @@ export function findPersuasionViolations(files = listInterfaceFiles()) {
 }
 
 export function persuasionSummary() {
-  return [...LIMITS.map((limit) => limit.title), EXPERIENCE_EXIT_LIMIT.title, NEGATIVE_RESULT_LIMIT.title].join(', ');
+  return [...LIMITS.map((limit) => limit.title), EXPERIENCE_EXIT_LIMIT.title, NEGATIVE_RESULT_LIMIT.title, LEADING_QUESTION_LIMIT.title].join(', ');
 }
 
 function main() {
@@ -307,7 +312,7 @@ function main() {
     process.exit(1);
   }
   console.log(
-    `Limites de persuasao aprovados: ${LIMITS.length + STRUCTURAL_LIMIT_IDS.length} regras (${LIMITS.length} de texto + ${STRUCTURAL_LIMIT_IDS.length} estruturais) em ${files.length} arquivos de interface (${persuasionSummary()}).`,
+    `Limites de persuasao aprovados: ${LIMITS.length + STRUCTURAL_LIMIT_IDS.length + 1} regras (${LIMITS.length} de texto + ${STRUCTURAL_LIMIT_IDS.length} estruturais + 1 so do quiz) em ${files.length} arquivos de interface (${persuasionSummary()}).`,
   );
 }
 
