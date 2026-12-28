@@ -1,13 +1,16 @@
 import { isNationalHoliday } from './holidays.js';
 
 /**
- * Horas úteis do time comercial: segunda a sexta, 9h às 18h em São Paulo
+ * Horas úteis do time comercial: segunda a sexta, 8h às 18h em São Paulo, o
+ * expediente único do ecossistema (decisão de 27/12/2026; antes, 9h às 18h)
  * (mesmo expediente anunciado em `COMMERCIAL_HOURS`). Feriado nacional não
  * conta (Q07: feriado prolongado não vira atraso).
  */
-export const BUSINESS_OPEN_HOUR = 9;
+export const BUSINESS_OPEN_HOUR = 8;
 export const BUSINESS_CLOSE_HOUR = 18;
 export const BUSINESS_TIME_ZONE = 'America/Sao_Paulo';
+/** Primeira resposta a um pedido novo (D4, respondida pelo dono em 02/12/2026): 4 horas úteis. */
+export const FIRST_REPLY_SLA_BUSINESS_HOURS = 4;
 
 const MINUTE_MS = 60_000;
 const HOUR_MS = 3_600_000;
@@ -73,6 +76,12 @@ export function isBusinessDay(dateKey: string): boolean {
   if (isNationalHoliday(dateKey)) return false;
   const weekday = new Date(`${dateKey}T12:00:00.000Z`).getUTCDay();
   return weekday !== 0 && weekday !== 6;
+}
+
+/** `true` quando o instante cai no expediente comercial (dia útil, das 8h às 18h). */
+export function isBusinessTime(ms: number): boolean {
+  const { year, month, day, hour } = localParts(ms);
+  return isBusinessDay(dayKey(year, month, day)) && hour >= BUSINESS_OPEN_HOUR && hour < BUSINESS_CLOSE_HOUR;
 }
 
 /**

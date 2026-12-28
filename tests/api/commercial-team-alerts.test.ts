@@ -33,6 +33,8 @@ function validJob(overrides: Partial<CommercialAlertJob> = {}): CommercialAlertJ
     requestKind: 'quote',
     preferredChannel: '',
     pageUrl: '',
+    city: '',
+    hasFreeText: false,
     ...overrides,
   };
 }
@@ -349,6 +351,35 @@ describe('alerta comercial de orçamento (PF-01)', () => {
         expect(text).not.toContain('Caixa do kit');
         expect(text).not.toContain('Embalagem personalizada');
         expect(text).not.toContain('Recado para a caixa');
+      });
+
+      it('E262: o briefing vai no próprio e-mail, sem o texto livre', async () => {
+        configureEmailChannel();
+        vi.stubEnv('COMMERCIAL_TEAM_ALERT_EMAIL', 'comercial@example.test');
+        const fetchMock = emailFetchMock(validJob());
+        vi.stubGlobal('fetch', fetchMock);
+        const job = parseCommercialAlertJob({
+          ...validJob(), city: 'Campinas', hasFreeText: true,
+          campaign: { moment: 'evento', audience: 'colaboradores', scale: '51-200', occasion: { name: 'dia das maes', date: '2027-05-09' } },
+          briefing: { actionName: undefined, budgetRange: '51-100', budgetScope: 'por-pessoa', responseChannel: 'whatsapp', brandAssetStatus: 'inventado' },
+        });
+
+        await expect(deliverCommercialAlertJob(job!, new AbortController().signal)).resolves.toBe('sent');
+
+        const emailCall = fetchMock.mock.calls.find(([url]) => String(url) === RESEND_URL) as [string, RequestInit];
+        const { text, to } = JSON.parse(String(emailCall[1].body)) as { text: string; to: string[] };
+        expect(to).toEqual(['comercial@example.test']);
+        for (const trecho of ['Briefing:', '- De R$ 51 a R$ 100 por pessoa', '- Contato por WhatsApp', '- Colaboradores', '- Data especial: dia das maes (9 de maio de 2027)', '- Cidade: Campinas', 'O cliente também escreveu observações']) expect(text).toContain(trecho);
+        expect(text).not.toContain('inventado');
+      });
+
+      it('E262: pedido sem briefing não ganha a seção', async () => {
+        configureEmailChannel();
+        const fetchMock = emailFetchMock(validJob());
+        vi.stubGlobal('fetch', fetchMock);
+        await deliverCommercialAlertJob(validJob(), new AbortController().signal);
+        const emailCall = fetchMock.mock.calls.find(([url]) => String(url) === RESEND_URL) as [string, RequestInit];
+        expect(String(emailCall[1].body)).not.toContain('Briefing:');
       });
 
       it('entrega na caixa do time comercial quando o webhook não existe', async () => {

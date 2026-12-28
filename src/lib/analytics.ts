@@ -1,5 +1,6 @@
 import { track } from '@vercel/analytics';
 import type { BeforeSendEvent } from '@vercel/analytics/react';
+import type { IdeaBudgetBand, IdeaQuantityBand } from '../../shared/ideaBands';
 import type { QuoteBriefingForm, QuoteContact } from '../types';
 import { measurementRefused } from './analyticsConsent';
 import { experimentProperties } from './experiments';
@@ -207,7 +208,9 @@ export interface FunnelEventMap {
   moment_save: { origem: string; account: boolean };
   moment_ics: { total: number; account: boolean };
   approval_share: { acao: 'copiar' | 'imprimir' };
-  idea_request: { origem: ExperienceOrigin };
+  // Z-274: o plano pede `faixa_verba` e `faixa_qtd`, mas cada evento leva no
+  // máximo duas propriedades (Z-008); as duas faixas viajam juntas.
+  idea_request: { origem: ExperienceOrigin; faixa_verba_qtd: `${IdeaBudgetBand}/${IdeaQuantityBand}` };
   idea_result: { result_count: number };
   idea_combine: { item_count: number };
   idea_to_briefing: { item_count: number };
@@ -339,7 +342,7 @@ export const ALLOWED_PROPERTIES: { [Name in FunnelEventName]: ReadonlyArray<keyo
   moment_save: ['origem', 'account'],
   moment_ics: ['total', 'account'],
   approval_share: ['acao'],
-  idea_request: ['origem'],
+  idea_request: ['origem', 'faixa_verba_qtd'],
   idea_result: ['result_count'],
   idea_combine: ['item_count'],
   idea_to_briefing: ['item_count'],

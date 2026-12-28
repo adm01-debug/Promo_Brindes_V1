@@ -30,27 +30,27 @@ describe('feriados nacionais', () => {
 
 describe('horas úteis', () => {
   it('conta um dia cheio de expediente', () => {
-    // terça 09:00 → terça 18:00 = 9 h
-    expect(businessHoursElapsed(sp(2027, 3, 2, 9), sp(2027, 3, 2, 18))).toBe(9);
+    // terça 08:00 → terça 18:00 = 10 h; antes das 8h não conta
+    expect(businessHoursElapsed(sp(2027, 3, 2, 7), sp(2027, 3, 2, 18))).toBe(10);
   });
 
   it('ignora o intervalo fora do expediente e o fim de semana', () => {
-    // sexta 17:00 → segunda 10:00 = 1 h (sexta) + 1 h (segunda)
-    expect(businessHoursElapsed(sp(2027, 3, 5, 17), sp(2027, 3, 8, 10))).toBe(2);
+    // sexta 17:00 → segunda 10:00 = 1 h (sexta) + 2 h (segunda)
+    expect(businessHoursElapsed(sp(2027, 3, 5, 17), sp(2027, 3, 8, 10))).toBe(3);
   });
 
   it('feriado prolongado não vira atraso', () => {
     // 20/11/2028 (Consciência Negra) cai numa segunda: sexta 17/11 17:00 → terça
-    // 21/11 10:00 vale 1 h + 1 h. Sem o feriado, a segunda somaria 9 h.
+    // 21/11 10:00 vale 1 h + 2 h. Sem o feriado, a segunda somaria 10 h.
     expect(isBusinessDay('2028-11-20')).toBe(false);
-    expect(businessMinutesElapsed(sp(2028, 11, 17, 17), sp(2028, 11, 21, 10))).toBe(120);
+    expect(businessMinutesElapsed(sp(2028, 11, 17, 17), sp(2028, 11, 21, 10))).toBe(180);
   });
 
   it('criação fora do expediente começa a contar na próxima abertura', () => {
-    // sábado 12:00 → segunda 09:00 = 0 h
-    expect(businessMinutesElapsed(sp(2027, 3, 6, 12), sp(2027, 3, 8, 9))).toBe(0);
-    // sábado 12:00 → segunda 09:30 = 30 min
-    expect(businessMinutesElapsed(sp(2027, 3, 6, 12), sp(2027, 3, 8, 9, 30))).toBe(30);
+    // sábado 12:00 → segunda 08:00 = 0 h
+    expect(businessMinutesElapsed(sp(2027, 3, 6, 12), sp(2027, 3, 8, 8))).toBe(0);
+    // sábado 12:00 → segunda 08:30 = 30 min
+    expect(businessMinutesElapsed(sp(2027, 3, 6, 12), sp(2027, 3, 8, 8, 30))).toBe(30);
   });
 
   it('não conta nada antes do início ou com data inválida', () => {
