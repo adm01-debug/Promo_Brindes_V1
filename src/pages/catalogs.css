@@ -11,11 +11,6 @@
 .catalogs-hero__grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items:center; gap: clamp(50px, 7vw, 112px); min-height: 520px; }
 /* As consultas abaixo vieram de src/styles.css: a coluna minima de 470px
    transbordava em telas de 412px antes de a media query chegar ao bundle. */
-/* O formulário desta estante usa o mesmo nome de classe da busca grande do catálogo de
-   produtos e herdava a caixa dela. Aqui é rótulo em cima e a pílula embaixo. */
-.catalog-toolbar .catalog-search { display: block; flex-grow: 1; min-width: min(100%, 340px); width: auto; height: auto; min-height: 0; margin: 0; padding: 0; background: transparent; border: 0; border-radius: 0; box-shadow: none; }
-.catalog-toolbar .catalog-search > div:focus-within { box-shadow: var(--focus-halo); }
-
 @media (max-width: 1080px) {
   .catalogs-hero__grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
   .catalogs-hero__visual { min-height: 470px; }
@@ -40,9 +35,7 @@
   .catalog-library__heading, .catalog-toolbar { grid-template-columns: 1fr; }
   .catalog-toolbar { gap: 22px; box-shadow: 5px 5px 0 var(--ink); }
   .catalog-search > div { grid-template-columns: auto 1fr auto; }
-  .catalog-toolbar .catalog-search { width: 100%; }
-  .catalog-toolbar .catalog-search > div { padding: 2px 6px 6px 14px; border-radius: 24px; }
-  .catalog-toolbar .catalog-search button[type='submit'] { grid-column: 1 / -1; width: calc(100% + 8px); height: 44px; margin: 4px 0 0 -8px; border-radius: 999px; }
+  .catalog-search button[type='submit'] { grid-column: 1 / -1; width: calc(100% + 3px); height: 44px; margin: 5px 0 -1px -2px; border-radius: 0 0 20px 20px; }
   .catalog-library__grid { grid-template-columns: 1fr; }
   .catalog-card--featured { display: block; }
   .catalog-card--featured .catalog-cover { min-height: 430px; border-right: 0; border-bottom: 2px solid var(--ink); }
