@@ -68,10 +68,15 @@ describe('anúncio do limite de comparação (E-099)', () => {
     observer.disconnect();
   });
 
-  it('com a bandeja recolhida o aviso continua só para leitor de tela', async () => {
+  it('a bandeja aberta não sobe sobre a grade ao mostrar o aviso', async () => {
     render(<MemoryRouter initialEntries={['/catalogo']}><QuoteCartProvider><CatalogPage /></QuoteCartProvider></MemoryRouter>);
     for (const name of ['Alfa', 'Beta', 'Gama', 'Delta']) await comparar(name);
     const regiao = screen.getByText(AVISO).closest('[role="status"]')!;
+    // Abrir o painel subiria os 360px dele sobre as ações dos cartões (E-099); o
+    // aviso aparece na região de status sem cobrir o produto que a pessoa quis incluir.
+    expect(regiao).toHaveClass('sr-only');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Ver comparação' }));
     expect(regiao).not.toHaveClass('sr-only');
 
     fireEvent.click(screen.getByRole('button', { name: 'Ocultar comparação' }));
