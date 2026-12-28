@@ -6,5 +6,5 @@ export default defineConfig({
   workers: 1,
   reporter: 'line',
   use: { ...base.use, trace: 'off' },
-  webServer: { ...base.webServer!, url: 'http://127.0.0.1:4192', command: base.webServer!.command!.replace('${port}', '4192') },
+  webServer: { ...base.webServer!, url: 'http://127.0.0.1:4195', timeout: 300000, command: base.webServer!.command!.replace('${port}', '4195') },
 });
