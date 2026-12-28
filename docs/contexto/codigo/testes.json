@@ -394,9 +394,9 @@
   {
    "arquivo": "e2e/smoke.spec.ts",
    "tipo": "e2e",
-   "linhas": 2436,
+   "linhas": 2471,
    "testa": [],
-   "casos": 110
+   "casos": 112
   },
   {
    "arquivo": "e2e/support/axe.ts",

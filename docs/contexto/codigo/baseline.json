@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d440cb22d080c59758830ca07f812d03d125f684",
+  "commit": "e5abb314f3de82b99181b933342db3de81172540",
   "branch": "main",
-  "data_commit": "2026-12-28T00:34:45Z",
+  "data_commit": "2026-12-28T19:49:49Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "e5abb31",
+    "data": "2026-12-28",
+    "assunto": "fix: busca de Catálogos volta ao lugar e a seta de topo deixa de cobrir o duelo (#836)"
+   },
    {
     "sha": "d440cb2",
     "data": "2026-12-27",
@@ -126,38 +131,33 @@
     "sha": "08579d4",
     "data": "2026-12-26",
     "assunto": "docs(plano-z): registra Z-216, Z-217 e Z-218 no progresso executavel (#805)"
-   },
-   {
-    "sha": "3aebd9c",
-    "data": "2026-12-25",
-    "assunto": "fix: reenvio do mesmo pedido volta a devolver o protocolo em vez de erro (E-188) (#799)"
    }
   ],
-  "arquivos_mudados_7d": 425,
+  "arquivos_mudados_7d": 426,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/audits/marketing-20260909",
-    "mudancas": 400
+    "mudancas": 300
    },
    {
     "pasta": "site-supabase/supabase/migrations",
-    "mudancas": 363
-   },
-   {
-    "pasta": "docs/audits/planejado-x-implementado-20261120",
-    "mudancas": 226
+    "mudancas": 283
    },
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 221
+    "mudancas": 222
    },
    {
     "pasta": "site-supabase/supabase/tests",
-    "mudancas": 216
+    "mudancas": 175
+   },
+   {
+    "pasta": "docs/audits/planejado-x-implementado-20261120",
+    "mudancas": 170
    },
    {
     "pasta": "public/images/og",
-    "mudancas": 177
+    "mudancas": 134
    },
    {
     "pasta": "src/components/feed",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "scripts/check-performance-budget.mjs",
-    "mudancas": 62
+    "mudancas": 61
    },
    {
     "pasta": "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -176,34 +176,34 @@
     "mudancas": 47
    },
    {
-    "pasta": "tests/api/contracts",
-    "mudancas": 44
-   },
-   {
     "pasta": "src/components/product",
     "mudancas": 41
    },
    {
-    "pasta": "docs/audits/pending-features-20261011",
-    "mudancas": 36
-   },
-   {
-    "pasta": "docs/audits/plan-review-20260912",
-    "mudancas": 36
+    "pasta": "tests/api/contracts",
+    "mudancas": 41
    },
    {
     "pasta": "src/components/account",
     "mudancas": 35
+   },
+   {
+    "pasta": "src/pages/QuotePage.tsx",
+    "mudancas": 32
+   },
+   {
+    "pasta": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
+    "mudancas": 30
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 221
+    "mudancas": 222
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
-    "mudancas": 62
+    "mudancas": 61
    },
    {
     "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -215,11 +215,11 @@
    },
    {
     "arquivo": "src/pages/QuotePage.tsx",
-    "mudancas": 33
+    "mudancas": 32
    },
    {
     "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
-    "mudancas": 31
+    "mudancas": 30
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
@@ -227,74 +227,74 @@
    },
    {
     "arquivo": "src/lib/analytics.ts",
-    "mudancas": 27
-   },
-   {
-    "arquivo": "src/pages/ProductPage.tsx",
-    "mudancas": 27
-   },
-   {
-    "arquivo": "tests/check-performance-budget.node.mjs",
-    "mudancas": 27
-   },
-   {
-    "arquivo": "src/components/QuoteDrawer.tsx",
     "mudancas": 26
    },
    {
-    "arquivo": "docs/inventario-afirmacoes/afirmacoes.json",
-    "mudancas": 24
+    "arquivo": "src/pages/ProductPage.tsx",
+    "mudancas": 26
+   },
+   {
+    "arquivo": "tests/check-performance-budget.node.mjs",
+    "mudancas": 26
+   },
+   {
+    "arquivo": "src/components/QuoteDrawer.tsx",
+    "mudancas": 25
    },
    {
     "arquivo": "docs/plano-z/04-blocos-G-H.md",
     "mudancas": 24
    },
    {
+    "arquivo": "docs/inventario-afirmacoes/afirmacoes.json",
+    "mudancas": 23
+   },
+   {
     "arquivo": "package.json",
-    "mudancas": 24
+    "mudancas": 23
    },
    {
     "arquivo": "src/App.tsx",
-    "mudancas": 24
+    "mudancas": 23
    },
    {
     "arquivo": "src/pages/KitBuilderPage.tsx",
-    "mudancas": 22
-   },
-   {
-    "arquivo": "docs/DATABASE_DICTIONARY.md",
     "mudancas": 21
    },
    {
-    "arquivo": ".env.example",
+    "arquivo": "docs/DATABASE_DICTIONARY.md",
     "mudancas": 20
+   },
+   {
+    "arquivo": ".env.example",
+    "mudancas": 19
    },
    {
     "arquivo": "docs/inventario-afirmacoes/INVENTARIO.md",
-    "mudancas": 20
+    "mudancas": 19
    },
    {
     "arquivo": "src/components/Layout.tsx",
-    "mudancas": 20
+    "mudancas": 19
    },
    {
     "arquivo": "api/site-page.ts",
-    "mudancas": 19
+    "mudancas": 18
    },
    {
     "arquivo": "docs/AUTOMACAO_LOCAL.md",
-    "mudancas": 19
-   },
-   {
-    "arquivo": "scripts/automation.config.json",
-    "mudancas": 19
-   },
-   {
-    "arquivo": "vercel.json",
-    "mudancas": 19
+    "mudancas": 18
    },
    {
     "arquivo": "docs/plano-z/05-blocos-I-J-K-L.md",
+    "mudancas": 18
+   },
+   {
+    "arquivo": "scripts/automation.config.json",
+    "mudancas": 18
+   },
+   {
+    "arquivo": "vercel.json",
     "mudancas": 18
    }
   ],
@@ -304,12 +304,12 @@
     "commits": 293
    },
    {
-    "autor": "Claude",
-    "commits": 6
-   },
-   {
     "autor": "dependabot[bot]",
     "commits": 4
+   },
+   {
+    "autor": "Claude",
+    "commits": 3
    },
    {
     "autor": "claude",
@@ -320,7 +320,7 @@
  "contagens": {
   "arquivos_total": 1929,
   "arquivos_codigo": 1088,
-  "linhas_codigo": 149973,
+  "linhas_codigo": 150008,
   "rotas": 64,
   "rotas_http_backend": 27,
   "vistas_por_id": 0,
@@ -652,7 +652,7 @@
   },
   "e2e/smoke.spec.ts": {
    "arquivos": 1,
-   "linhas": 2436
+   "linhas": 2471
   },
   "e2e/support": {
    "arquivos": 2,
