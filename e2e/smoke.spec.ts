@@ -130,21 +130,7 @@ async function enableClipboardForTest(page: Page, projectName: string) {
   });
 }
 
-test.beforeEach(async ({ page }) => {
-  await mockCatalog(page);
-  // #849: a bandeja de comparação vive na `localStorage` e é regravada a cada
-  // mudança do catálogo; sem limpar, o que um teste comparou chega ao seguinte
-  // (e às abas abertas com `context.newPage()`, que herdam o storage). Cada
-  // teste aqui começa com a bandeja vazia, como um visitante novo.
-  await page.addInitScript(() => {
-    try {
-      window.localStorage.removeItem('promo-brindes:catalog-comparison:v1');
-      window.sessionStorage.removeItem('promo-brindes:catalog-comparison:v1');
-    } catch {
-      // armazenamento bloqueado: o app já trata o caso sem bandeja
-    }
-  });
-});
+test.beforeEach(async ({ page }) => mockCatalog(page));
 
 test('headline principal usa Fold Text sem perder acessibilidade', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
