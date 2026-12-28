@@ -6,10 +6,10 @@
   "shared/site-database.types.ts",
   "site-supabase/supabase/migrations"
  ],
- "migrations": 125,
+ "migrations": 127,
  "seeds": [],
  "avisos": [
-  "6 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "8 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [],
  "enums": {},
@@ -87,6 +87,8 @@
   "get_site_shared_selection",
   "get_site_shared_selection_logo",
   "increment_magazine_open",
+  "link_my_shared_selections",
+  "link_site_shared_selections",
   "list_my_brand_kits",
   "list_my_briefing_assets",
   "list_my_kits",
@@ -134,6 +136,7 @@
   "site_private.apagamento_automatico_ligado",
   "site_private.assert_site_operator",
   "site_private.assign_quote_protocol",
+  "site_private.atualizar_lead_captado",
   "site_private.audit_actor",
   "site_private.barrar_lead_captado",
   "site_private.brand_kit_colors_are_valid",
@@ -155,11 +158,13 @@
   "site_private.erase_customer_assets_on_profile_change",
   "site_private.erase_customer_occasion_favorites_on_profile_change",
   "site_private.erase_customer_selections_on_profile_change",
+  "site_private.erase_shared_selections_of_person",
   "site_private.erase_titular_request_metadata",
   "site_private.finalize_expired_site_data",
   "site_private.get_expired_site_data_candidates",
   "site_private.has_unsafe_display_controls",
   "site_private.is_valid_proposal_storage_path",
+  "site_private.keep_customer_row",
   "site_private.kit_identity_is_valid",
   "site_private.kit_items_are_valid",
   "site_private.lead_captado_dados",
@@ -168,6 +173,7 @@
   "site_private.lead_captado_removido",
   "site_private.lead_captado_republicar",
   "site_private.lead_captado_retido",
+  "site_private.link_shared_selections",
   "site_private.log_admin_ddl",
   "site_private.log_admin_write",
   "site_private.log_pii_read",
@@ -186,6 +192,7 @@
   "site_private.notification_policy",
   "site_private.notification_request_erased",
   "site_private.notification_request_suppressed",
+  "site_private.open_customer_vault",
   "site_private.publicar_lead_captado",
   "site_private.queue_briefing_asset_deletion",
   "site_private.quote_idle_milestone",
@@ -338,6 +345,13 @@
    "evento": "update of product_references",
    "tabela": "site_private.customer_selections",
    "funcao": "site_private.enforce_valid_kit_reference_set"
+  },
+  {
+   "nome": "erased_identity_shared_selections",
+   "quando": "after",
+   "evento": "insert or update of erased_at",
+   "tabela": "site_private.erased_customer_identities",
+   "funcao": "site_private.erase_shared_selections_of_person"
   },
   {
    "nome": "notification_deliveries_enforce_status_transition",
@@ -2127,6 +2141,88 @@
    "sem_rls": false,
    "nao_usada": true
   },
+  "site_private.customer_data_vault": {
+   "colunas": {
+    "actor_user_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "bigint",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "operation": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "protocol": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "row_data": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "source_table": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "stored_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [
+    {
+     "nome": "customer_data_vault_protocol_idx",
+     "colunas": "protocol, id",
+     "unico": false
+    }
+   ],
+   "fks": [],
+   "criada_em": "20261227060000_bloqueio_do_titular.sql",
+   "colunas_types": {
+    "actor_user_id": "string | null",
+    "id": "number",
+    "operation": "string",
+    "protocol": "string | null",
+    "row_data": "Json",
+    "source_table": "string",
+    "stored_at": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
   "site_private.customer_kits": {
    "colunas": {
     "archived": {
@@ -2831,6 +2927,13 @@
      "pk": false,
      "default": "now()",
      "ref": null
+    },
+    "protocols": {
+     "tipo": "text[]",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'",
+     "ref": null
     }
    },
    "rls": true,
@@ -2841,7 +2944,8 @@
    "colunas_types": {
     "auth_users_deleted": "number",
     "email_sha256": "string",
-    "erased_at": "string"
+    "erased_at": "string",
+    "protocols": "string[]"
    },
    "drift": {
     "so_na_migration": [],
@@ -2849,7 +2953,9 @@
    },
    "usada_no_front": 0,
    "usada_em_edges": [],
-   "triggers": [],
+   "triggers": [
+    "erased_identity_shared_selections"
+   ],
    "sem_rls": false,
    "nao_usada": true
   },
@@ -4260,6 +4366,13 @@
      "default": null,
      "ref": null
     },
+    "person_email_sha256": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "revoked_at": {
      "tipo": "timestamptz",
      "nn": false,
@@ -4289,6 +4402,11 @@
      "nome": "shared_selections_active_idx",
      "colunas": "expires_at",
      "unico": false
+    },
+    {
+     "nome": "shared_selections_person_idx",
+     "colunas": "person_email_sha256",
+     "unico": false
     }
    ],
    "fks": [],
@@ -4300,6 +4418,7 @@
     "items": "Json",
     "logo_consent_at": "string | null",
     "management_token_hash": "string",
+    "person_email_sha256": "string | null",
     "revoked_at": "string | null",
     "token": "string",
     "updated_at": "string"
@@ -4791,6 +4910,16 @@
   },
   {
    "nome": "increment_magazine_open",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "link_my_shared_selections",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "link_site_shared_selections",
    "definida": true,
    "usada_em": 1
   },

@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (966)",
+   "TypeScript (968)",
    "Markdown (253)",
-   "SQL (199)",
+   "SQL (203)",
    "JavaScript (119)",
    "JSON (84)",
    "CSS (37)",
@@ -982,12 +982,12 @@
   {
    "arquivo": "docs/DATABASE_DICTIONARY.md",
    "titulo": "Dicionário de dados — site_private (Etapa 35)",
-   "linhas": 655
+   "linhas": 673
   },
   {
    "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
    "titulo": "Contratos das funções do banco do site (Etapas 22 e 23)",
-   "linhas": 372
+   "linhas": 374
   },
   {
    "arquivo": "docs/DATABASE_INVENTORY_PRINCIPAL.md",
@@ -1002,7 +1002,7 @@
   {
    "arquivo": "docs/DATABASE_SCHEMA.md",
    "titulo": "Diagrama entidade-relacionamento — site_private (Etapa 48)",
-   "linhas": 74
+   "linhas": 75
   },
   {
    "arquivo": "docs/EXECUCAO_COMPLEMENTAR_20260922.md",
@@ -1287,7 +1287,7 @@
   {
    "arquivo": "docs/RUNBOOK_PEDIDO_TITULAR.md",
    "titulo": "Runbook — pedido de apagamento do titular (LGPD art. 18, Etapa 32)",
-   "linhas": 132
+   "linhas": 159
   },
   {
    "arquivo": "docs/RUNBOOK_PREVIEW_ISOLADO.md",

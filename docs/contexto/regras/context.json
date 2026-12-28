@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "ccd3f5aec47253e15ab1da2be5ee1d083c381683",
+  "sha": "f961dc1b393a6a11831cca523484adb3e8fa241b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-28 21:41 UTC",
-  "files_total": 1734,
-  "code_files": 1292,
-  "code_lines": 185368,
+  "generated_at": "2026-12-28 22:01 UTC",
+  "files_total": 1740,
+  "code_files": 1298,
+  "code_lines": 186458,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "608bcdfa8d51ded6",
+ "facts_hash": "aff7ff83212e32ef",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -372,9 +372,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 665,
+   ".ts": 667,
    ".tsx": 301,
-   ".sql": 199,
+   ".sql": 203,
    ".mjs": 118,
    ".py": 8,
    ".js": 1
@@ -1469,6 +1469,13 @@
       "fk": "",
       "generated": "",
       "src": "site-supabase/supabase/migrations/20261214183000_add_branding_to_shared_selection.sql"
+     },
+     {
+      "name": "person_email_sha256",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261227020000_link_da_pessoa_e_contato_atual.sql"
      }
     ],
     "constraints": [
@@ -1942,6 +1949,13 @@
       "fk": "",
       "generated": "",
       "src": "site-supabase/supabase/migrations/20260923120000_audit_security_reliability_hardening.sql"
+     },
+     {
+      "name": "protocols",
+      "type": "text[] not null default '{}'",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql"
      }
     ],
     "constraints": [],
@@ -3196,6 +3210,63 @@
     "src": "site-supabase/supabase/migrations/20261226215000_promo_eventos.sql",
     "comment": "",
     "origin": "migration"
+   },
+   "site_private.customer_data_vault": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "bigint generated always as identity primary key",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql"
+     },
+     {
+      "name": "protocol",
+      "type": "text check (protocol is null or protocol ~ '^BL[0-9]{6}-[0-9A-F]{8}$')",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql"
+     },
+     {
+      "name": "source_table",
+      "type": "text not null",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql"
+     },
+     {
+      "name": "operation",
+      "type": "text not null check (operation in ('UPDATE', 'DELETE', 'SNAPSHOT'))",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql"
+     },
+     {
+      "name": "row_data",
+      "type": "jsonb not null check (jsonb_typeof(row_data) = 'object')",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql"
+     },
+     {
+      "name": "actor_user_id",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql"
+     },
+     {
+      "name": "stored_at",
+      "type": "timestamptz not null default now()",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql",
+    "comment": "Cofre: copia integral de cada linha mudada por pedido de apagamento (com protocolo) ou excluida pela pessoa na conta (sem protocolo). Sem acesso por API, painel ou service_role; so o administrador do banco.",
+    "origin": "migration"
    }
   },
   "policies": [
@@ -3554,6 +3625,24 @@
     "condition": "new.status in ('pendente', 'enviando', 'erro')",
     "each": "row",
     "src": "site-supabase/supabase/migrations/20261227013000_lead_captado_respeita_retirada.sql"
+   },
+   {
+    "name": "erased_identity_shared_selections",
+    "when": "AFTER INSERT OR UPDATE OF ERASED_AT",
+    "table": "site_private.erased_customer_identities",
+    "function": "erase_shared_selections_of_person",
+    "condition": "",
+    "each": "row",
+    "src": "site-supabase/supabase/migrations/20261227020000_link_da_pessoa_e_contato_atual.sql"
+   },
+   {
+    "name": "quote_requests_atualizar_lead",
+    "when": "AFTER UPDATE OF CONTACT_NAME, COMPANY, EMAIL, PHONE, CITY",
+    "table": "site_private.quote_requests",
+    "function": "atualizar_lead_captado",
+    "condition": "new.contact_name <> '[apagado a pedido do titular]' and (old.contact_name, old.company, old.email, old.phone, old.city) is distinct from (new.contact_name, new.company, new.email, new.phone, new.city)",
+    "each": "row",
+    "src": "site-supabase/supabase/migrations/20261227020000_link_da_pessoa_e_contato_atual.sql"
    },
    {
     "name": "quote_requests_lead_removido",
@@ -4273,13 +4362,13 @@
     ]
    },
    "get_briefing_asset_retention_candidates": {
-    "args": "p_batch_size integer DEFAULT 100",
+    "args": "p_batch_size integer default 100",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql",
+    "src": "site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare v_items jsonb; begin if p_batch_size not between 1 and 500 then raise exception using errcode = '22023', message = 'invalid_batch_size'; end if; with raw_candidates as ( select queued.bucket, queued.object_path, queued.queued_at from site_private.storage_deletion_queue queued union all select asset.storage_bucket, asset.storage_path, asset.expires_at from site_private.customer_briefing_assets asset where asset.expires_at <= now() and site_private.apagamento_automatico_ligado() ), candidates as ( select candidate.bucket, candidate.object_path, min(candidate.queued_at) as queued_at from raw_candidates candidate group by candidate.bucket, candidate.object_path order by min(candidate.que …",
+    "body": "declare v_items jsonb; begin if p_batch_size not between 1 and 500 then raise exception using errcode = '22023', message = 'invalid_batch_size'; end if; if not site_private.apagamento_automatico_ligado() then return jsonb_build_object('objects', '[]'::jsonb); end if; with raw_candidates as ( select queued.bucket, queued.object_path, queued.queued_at from site_private.storage_deletion_queue queued union all select asset.storage_bucket, asset.storage_path, asset.expires_at from site_private.customer_briefing_assets asset where asset.expires_at <= now() ), candidates as ( select candidate.bucket, candidate.object_path, min(candidate.queued_at) as queued_at from raw_candidates candidate group by …",
     "raises": [
      "invalid_batch_size"
     ],
@@ -4764,41 +4853,30 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "site-supabase/supabase/migrations/20261121110000_add_titular_lgpd_rights_rpcs.sql",
+    "src": "site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare v_user_id uuid := auth.uid(); v_email text := site_private.current_titular_verified_email(); begin insert into site_private.subject_right_requests (subject_user_id, right_type) values (v_user_id, 'delete'); return public.erase_customer_data(v_email, v_user_id); end;",
+    "body": "declare v_user_id uuid := auth.uid(); v_email text := site_private.current_titular_verified_email(); begin perform pg_advisory_xact_lock(hashtextextended('titular_block:' || site_private.email_hash(v_email), 0)); insert into site_private.subject_right_requests (subject_user_id, right_type) select conta.id, 'delete' from auth.users conta where conta.id = v_user_id; return public.erase_customer_data(v_email, v_user_id); end;",
     "raises": [],
     "tables": [
+     "auth",
      "site_private"
     ]
    },
    "erase_customer_data": {
-    "args": "p_email text, p_user_id uuid DEFAULT NULL::uuid",
+    "args": "p_email text, p_user_id uuid default null",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "site-supabase/supabase/migrations/20261226211000_add_kit_box_and_message_to_quote_items.sql",
+    "src": "site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare v_email text := site_private.normalize_email(p_email); v_email_hash text; v_quote_ids uuid[]; v_user_ids uuid[]; v_erased_ids uuid[]; v_contact_ids uuid[]; v_adjustment_ids uuid[]; v_target_id uuid; v_storage_paths jsonb; v_quotes integer := 0; v_contacts integer := 0; v_profiles integer := 0; v_documents integer := 0; v_users integer := 0; v_kit_names integer := 0; v_notifications integer := 0; v_events integer := 0; v_studio_rows integer := 0; begin if length(v_email) not between 5 and 160 or v_email !~ '^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$' then raise exception using errcode = '22023', message = 'invalid_erasure_email'; end if; v_email_hash := encode(sha256(convert_to(v_email, 'UTF8')), 'he …",
-    "raises": [
-     "invalid_erasure_email"
-    ],
+    "body": "declare v_email text := site_private.normalize_email(p_email); v_hash text := site_private.email_hash(p_email); v_protocol text := 'BL' || to_char(now() at time zone 'America/Sao_Paulo', 'YYMMDD') || '-' || upper(substr(md5(gen_random_uuid()::text), 1, 8)); v_previous text; v_blocked_at timestamptz := now(); v_user_ids uuid[]; v_identities regclass := to_regclass('auth.identities'); v_identity jsonb; v_result jsonb; begin perform pg_advisory_xact_lock(hashtextextended('titular_block:' || coalesce(v_hash, ''), 0)); perform set_config('site.titular_block_protocol', v_protocol, true); select coalesce(array_agg(conta.id), '{}'::uuid[]) into v_user_ids from auth.users conta where (lower(conta.ema …",
+    "raises": [],
     "tables": [
      "auth",
-     "erased",
-     "queued",
-     "set",
      "site_private",
-     "studio",
-     "studio_assets",
-     "unnest",
-     "v_adjustment_ids",
-     "v_contact_ids",
-     "v_erased_ids",
-     "v_quote_ids",
-     "v_storage_paths",
-     "v_studio_rows",
+     "v_identity",
+     "v_previous",
      "v_user_ids"
     ]
    },
@@ -6350,6 +6428,81 @@
      "of"
     ]
    },
+   "link_shared_selections": {
+    "args": "p_email_sha256 text, p_links jsonb",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "site-supabase/supabase/migrations/20261227020000_link_da_pessoa_e_contato_atual.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_linked integer; begin if coalesce(p_email_sha256, '') !~ '^[0-9a-f]{64}$' or jsonb_typeof(coalesce(p_links, 'null'::jsonb)) <> 'array' or jsonb_array_length(p_links) > 50 or exists ( select 1 from jsonb_array_elements(p_links) link where jsonb_typeof(link) <> 'object' or coalesce(link ->> 'token', '') !~* '^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$' or coalesce(link ->> 'managementTokenHash', '') !~ '^[0-9a-f]{64}$' ) then raise exception using errcode = '22023', message = 'invalid_shared_selection_links'; end if; update site_private.shared_selections selection set person_email_sha256 = p_email_sha256 from jsonb_array_elements(p_links) link where selection.token = (link ->> 'token …",
+    "raises": [
+     "invalid_shared_selection_links"
+    ],
+    "tables": [
+     "jsonb_array_elements",
+     "site_private"
+    ]
+   },
+   "link_my_shared_selections": {
+    "args": "p_links jsonb",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "site-supabase/supabase/migrations/20261227020000_link_da_pessoa_e_contato_atual.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_hash text := site_private.email_hash(site_private.current_titular_verified_email()); v_links jsonb; begin if jsonb_typeof(coalesce(p_links, 'null'::jsonb)) <> 'array' or jsonb_array_length(p_links) > 50 then raise exception using errcode = '22023', message = 'invalid_shared_selection_links'; end if; select coalesce(jsonb_agg(jsonb_build_object( 'token', link ->> 'token', 'managementTokenHash', encode(sha256(convert_to(lower(coalesce(link ->> 'managementToken', '')), 'UTF8')), 'hex') )), '[]'::jsonb) into v_links from jsonb_array_elements(p_links) link; return site_private.link_shared_selections(v_hash, v_links); end;",
+    "raises": [
+     "invalid_shared_selection_links"
+    ],
+    "tables": [
+     "jsonb_array_elements",
+     "v_links"
+    ]
+   },
+   "link_site_shared_selections": {
+    "args": "p_request_id uuid, p_client_request_id text, p_identifier_hash text, p_links jsonb",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "site-supabase/supabase/migrations/20261227020000_link_da_pessoa_e_contato_atual.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_email text; begin perform site_private.consume_shared_selection_action_limit(p_identifier_hash, 30); select lead.email into v_email from ( select id, client_request_id, email, contact_name, created_at from site_private.quote_requests union all select id, client_request_id, email, contact_name, created_at from site_private.contact_requests ) lead where lead.id = p_request_id and lead.client_request_id = p_client_request_id and lead.created_at > now() - interval '1 day' and lead.contact_name <> '[apagado a pedido do titular]'; if not found then return 0; end if; return site_private.link_shared_selections(site_private.email_hash(v_email), p_links); end;",
+    "raises": [],
+    "tables": [
+     "site_private",
+     "v_email"
+    ]
+   },
+   "erase_shared_selections_of_person": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "site-supabase/supabase/migrations/20261227020000_link_da_pessoa_e_contato_atual.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "begin update site_private.shared_selections selection set items = ( select jsonb_agg(case when item ? 'k' then (item - 'km') || jsonb_build_object('kn', '[apagado a pedido do titular]') else item end order by position) from jsonb_array_elements(selection.items) with ordinality as entry(item, position) ), branding = null, logo_consent_at = null, revoked_at = coalesce(selection.revoked_at, now()), person_email_sha256 = null where selection.person_email_sha256 = new.email_sha256; return null; end;",
+    "raises": [],
+    "tables": [
+     "jsonb_array_elements",
+     "site_private"
+    ]
+   },
+   "atualizar_lead_captado": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "site-supabase/supabase/migrations/20261227020000_link_da_pessoa_e_contato_atual.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_ids jsonb := jsonb_build_object('lead_captado_id', new.id::text); v_dados jsonb; begin v_dados := site_private.lead_captado_dados( new.created_at, new.contact_name, new.company, new.phone, new.email, new.city, new.page_url, new.request_metadata #>> '{campaign,occasion,id}' ); update public.evento_publicacao_falha f set dados = v_dados where f.tipo = 'lead.captado' and f.ids @> v_ids and f.republicado_em is null and f.dados is not null; update public.outbox o set dados = v_dados where o.tipo = 'lead.captado' and o.ids @> v_ids and not exists ( select 1 from public.outbox_entregas e where e.evento_id = o.evento_id and e.status = 'entregue'); return null; exception when others then ra …",
+    "raises": [],
+    "tables": [
+     "evento_publicacao_falha",
+     "outbox",
+     "outbox_entregas"
+    ]
+   },
    "lead_captado_removido": {
     "args": "",
     "returns": "trigger",
@@ -6418,6 +6571,35 @@
     "raises": [],
     "tables": [
      "site_private"
+    ]
+   },
+   "keep_customer_row": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "begin insert into site_private.customer_data_vault (protocol, source_table, operation, row_data, actor_user_id) values (nullif(current_setting('site.titular_block_protocol', true), ''), case tg_table_schema when 'site_private' then tg_table_name else tg_table_schema || '.' || tg_table_name end, tg_op, to_jsonb(old), auth.uid()); return null; end;",
+    "raises": [],
+    "tables": [
+     "site_private"
+    ]
+   },
+   "open_customer_vault": {
+    "args": "p_who text, p_reason text, p_protocol text default null, p_user_id uuid default null",
+    "returns": "setof site_private.customer_data_vault",
+    "lang": "plpgsql",
+    "src": "site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_rows integer; begin if length(btrim(coalesce(p_who, ''))) < 3 or length(btrim(coalesce(p_reason, ''))) < 10 or (p_protocol is null) = (p_user_id is null) then raise exception using errcode = '22023', message = 'vault_access_requires_who_reason_and_target'; end if; select count(*) into v_rows from site_private.customer_data_vault guardado where guardado.protocol = p_protocol or guardado.actor_user_id = p_user_id; insert into site_private.pii_read_audit_log (table_name, subject, performed_by, actor_kind, filter, row_count, application_name) values ('customer_data_vault', p_user_id, btrim(p_who) || ' (' || session_user || ')', 'operador', coalesce('protocolo ' || p_protocol, 'conta') …",
+    "raises": [
+     "vault_access_requires_who_reason_and_target"
+    ],
+    "tables": [
+     "site_private",
+     "v_rows"
     ]
    },
    "site_quotes_awaiting_first_reply": {
@@ -6939,6 +7121,22 @@
     "unique": false,
     "where": "where republicado_em is null",
     "src": "site-supabase/supabase/migrations/20261226215000_promo_eventos.sql"
+   },
+   {
+    "name": "shared_selections_person_idx",
+    "table": "site_private.shared_selections",
+    "columns": "person_email_sha256",
+    "unique": false,
+    "where": "where person_email_sha256 is not null",
+    "src": "site-supabase/supabase/migrations/20261227020000_link_da_pessoa_e_contato_atual.sql"
+   },
+   {
+    "name": "customer_data_vault_protocol_idx",
+    "table": "site_private.customer_data_vault",
+    "columns": "protocol, id",
+    "unique": false,
+    "where": "where protocol is not null",
+    "src": "site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql"
    }
   ],
   "cron_jobs": [],
@@ -7090,9 +7288,11 @@
    "site-supabase/supabase/migrations/20261226215500_publicar_lead_captado.sql",
    "site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql",
    "site-supabase/supabase/migrations/20261227013000_lead_captado_respeita_retirada.sql",
+   "site-supabase/supabase/migrations/20261227020000_link_da_pessoa_e_contato_atual.sql",
    "site-supabase/supabase/migrations/20261227030000_fila_de_avisos_cuidada.sql",
    "site-supabase/supabase/migrations/20261227040000_briefing_no_aviso_e_lembrete.sql",
    "site-supabase/supabase/migrations/20261227050000_bump_privacy_notice_guarda_dos_dados.sql",
+   "site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql",
    "site-supabase/supabase/migrations/20261227070000_primeira_resposta_4h_uteis.sql"
   ],
   "rls": {
@@ -7136,7 +7336,8 @@
    "evento_inbox": "enabled",
    "evento_publicacao_falha": "enabled",
    "evento_inbox_erros": "enabled",
-   "contratos_produzidos": "enabled"
+   "contratos_produzidos": "enabled",
+   "site_private.customer_data_vault": "forced"
   },
   "grants": [
    {
@@ -11702,6 +11903,62 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "site_private.link_shared_selections",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261227020000_link_da_pessoa_e_contato_atual.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "link_my_shared_selections",
+    "objkind": "function",
+    "roles": "public, anon, authenticated, service_role",
+    "src": "site-supabase/supabase/migrations/20261227020000_link_da_pessoa_e_contato_atual.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "link_my_shared_selections",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "site-supabase/supabase/migrations/20261227020000_link_da_pessoa_e_contato_atual.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "link_site_shared_selections",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261227020000_link_da_pessoa_e_contato_atual.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "link_site_shared_selections",
+    "objkind": "function",
+    "roles": "service_role, site_api",
+    "src": "site-supabase/supabase/migrations/20261227020000_link_da_pessoa_e_contato_atual.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "site_private.erase_shared_selections_of_person",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261227020000_link_da_pessoa_e_contato_atual.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "site_private.atualizar_lead_captado",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261227020000_link_da_pessoa_e_contato_atual.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "site_private.lead_captado_removido",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -11762,6 +12019,54 @@
     "objkind": "function",
     "roles": "service_role, site_api",
     "src": "site-supabase/supabase/migrations/20261227040000_briefing_no_aviso_e_lembrete.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "site_private.customer_data_vault",
+    "objkind": "table",
+    "roles": "public, anon, authenticated, service_role, site_api",
+    "src": "site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "site_private.keep_customer_row",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "site_private.open_customer_vault",
+    "objkind": "function",
+    "roles": "public, anon, authenticated, service_role, site_api",
+    "src": "site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "site_private.anonymize_customer_data",
+    "objkind": "function",
+    "roles": "public, anon, authenticated, service_role, site_api",
+    "src": "site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "erase_customer_data",
+    "objkind": "function",
+    "roles": "public, anon, authenticated, service_role, site_api",
+    "src": "site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "erase_customer_data",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql"
    },
    {
     "kind": "revoke",
@@ -12612,11 +12917,6 @@
     "src": "site-supabase/supabase/migrations/20261226211000_add_kit_box_and_message_to_quote_items.sql"
    },
    {
-    "function": "erase_customer_data",
-    "msg": "invalid_erasure_email",
-    "src": "site-supabase/supabase/migrations/20261226211000_add_kit_box_and_message_to_quote_items.sql"
-   },
-   {
     "function": "get_my_quote_request",
     "msg": "authentication_required",
     "src": "site-supabase/supabase/migrations/20261226211000_add_kit_box_and_message_to_quote_items.sql"
@@ -12782,14 +13082,29 @@
     "src": "site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql"
    },
    {
-    "function": "get_briefing_asset_retention_candidates",
-    "msg": "invalid_batch_size",
-    "src": "site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql"
-   },
-   {
     "function": "lead_captado_republicar",
     "msg": "limite_invalido",
     "src": "site-supabase/supabase/migrations/20261227013000_lead_captado_respeita_retirada.sql"
+   },
+   {
+    "function": "link_shared_selections",
+    "msg": "invalid_shared_selection_links",
+    "src": "site-supabase/supabase/migrations/20261227020000_link_da_pessoa_e_contato_atual.sql"
+   },
+   {
+    "function": "link_my_shared_selections",
+    "msg": "invalid_shared_selection_links",
+    "src": "site-supabase/supabase/migrations/20261227020000_link_da_pessoa_e_contato_atual.sql"
+   },
+   {
+    "function": "open_customer_vault",
+    "msg": "vault_access_requires_who_reason_and_target",
+    "src": "site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql"
+   },
+   {
+    "function": "get_briefing_asset_retention_candidates",
+    "msg": "invalid_batch_size",
+    "src": "site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql"
    }
   ],
   "seed": [],
@@ -12860,7 +13175,11 @@
    "column:site_private.quote_items.kit_box_name_snapshot": "Z-174: nome da caixa escolhida no montador de kit, como o catalogo de caixas a publicou. Nulo em item avulso.",
    "column:site_private.quote_items.kit_message_snapshot": "Z-174: recado que o cliente escreveu para ir dentro da caixa. Texto livre do titular: o apagamento LGPD o anonimiza.",
    "column:site_private.quote_items.kit_custom_packaging_snapshot": "Z-174: o cliente pediu embalagem personalizada a combinar com o comercial.",
-   "table:site_private.approval_events": "Z-216: reacoes de quem abriu o link de aprovacao (aprovo, quero-mudar, aprovo-com-ressalva). Sem dado pessoal obrigatorio. O token nao tem chave estrangeira de proposito: a resposta fica mesmo depois que o link vence."
+   "table:site_private.approval_events": "Z-216: reacoes de quem abriu o link de aprovacao (aprovo, quero-mudar, aprovo-com-ressalva). Sem dado pessoal obrigatorio. O token nao tem chave estrangeira de proposito: a resposta fica mesmo depois que o link vence.",
+   "column:site_private.shared_selections.person_email_sha256": "Hash do e-mail de quem criou o link, para o apagamento do titular alcancar o recado e o nome do kit. Nulo enquanto a pessoa nao entrou na conta nem enviou pedido ou contato.",
+   "table:site_private.customer_data_vault": "Cofre: copia integral de cada linha mudada por pedido de apagamento (com protocolo) ou excluida pela pessoa na conta (sem protocolo). Sem acesso por API, painel ou service_role; so o administrador do banco.",
+   "column:site_private.customer_data_vault.protocol": "Protocolo do pedido de apagamento; nulo quando foi exclusao comum na conta.",
+   "column:site_private.erased_customer_identities.protocols": "Todos os protocolos de bloqueio desta identidade, do primeiro ao ultimo; cada um aponta para customer_data_vault."
   },
   "types_file": "",
   "transitions": [
@@ -13107,7 +13426,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 62
+    "deps_count": 63
    },
    {
     "path": "",
@@ -13116,7 +13435,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 38
+    "deps_count": 39
    },
    {
     "path": "",
@@ -13312,7 +13631,7 @@
      "withdraw_my_quote_contact_consent",
      "withdraw_my_whatsapp_consent"
     ],
-    "deps_count": 72
+    "deps_count": 74
    },
    {
     "path": "",
@@ -13555,7 +13874,7 @@
      "save_my_magazine",
      "set_my_magazine_archived"
     ],
-    "deps_count": 40
+    "deps_count": 41
    },
    {
     "path": "",
@@ -13570,7 +13889,7 @@
      "save_my_magazine",
      "set_my_magazine_archived"
     ],
-    "deps_count": 37
+    "deps_count": 38
    },
    {
     "path": "",
@@ -13700,7 +14019,7 @@
      "save_my_magazine",
      "set_my_magazine_archived"
     ],
-    "deps_count": 58
+    "deps_count": 59
    },
    {
     "path": "",
@@ -13761,7 +14080,7 @@
      "save_my_magazine",
      "set_my_magazine_archived"
     ],
-    "deps_count": 52
+    "deps_count": 53
    },
    {
     "path": "",
@@ -13866,7 +14185,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 58
+    "deps_count": 59
    },
    {
     "path": "/aprovar/:token/imprimir",
@@ -13875,7 +14194,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 37
+    "deps_count": 38
    },
    {
     "path": "/auth/confirm",
@@ -14107,7 +14426,7 @@
      "withdraw_my_quote_contact_consent",
      "withdraw_my_whatsapp_consent"
     ],
-    "deps_count": 74
+    "deps_count": 76
    },
    {
     "path": "/minha-conta/orcamentos/:id",
@@ -14249,7 +14568,7 @@
      "save_my_magazine",
      "set_my_magazine_archived"
     ],
-    "deps_count": 62
+    "deps_count": 63
    },
    {
     "path": "/revista/:token",
@@ -14294,7 +14613,7 @@
      "save_my_magazine",
      "set_my_magazine_archived"
     ],
-    "deps_count": 50
+    "deps_count": 51
    },
    {
     "path": "/sobre",
@@ -15068,7 +15387,7 @@
   {
    "module": "api",
    "files": 82,
-   "lines": 10476,
+   "lines": 10510,
    "tables": [],
    "exports": [
     "approval-token.ts: handler, async",
@@ -15359,7 +15678,7 @@
   {
    "module": "scripts",
    "files": 70,
-   "lines": 28202,
+   "lines": 28201,
    "tables": [
     "a",
     "contacts",
@@ -15545,7 +15864,7 @@
   {
    "module": "shared",
    "files": 44,
-   "lines": 5772,
+   "lines": 5850,
    "tables": [],
    "exports": [
     "approvalToken.ts: APPROVAL_TOKEN_NAME_LIMIT, APPROVAL_TOKEN_IDEA_LIMIT, APPROVAL_TOKEN_AUTHOR_LIMIT, APPROVAL_TOKEN_TTL_SECONDS, ApprovalTokenPayload, approvalAuthorName",
@@ -15645,8 +15964,8 @@
   },
   {
    "module": "site-supabase",
-   "files": 191,
-   "lines": 34028,
+   "files": 195,
+   "lines": 34803,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -15776,7 +16095,7 @@
   {
    "module": "src/components",
    "files": 188,
-   "lines": 19842,
+   "lines": 19844,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -15976,8 +16295,8 @@
   },
   {
    "module": "src/lib",
-   "files": 346,
-   "lines": 31761,
+   "files": 348,
+   "lines": 31912,
    "tables": [],
    "exports": [
     "afterPointerRelease.ts: afterPointerRelease",
@@ -16133,7 +16452,7 @@
   {
    "module": "src/pages",
    "files": 82,
-   "lines": 15964,
+   "lines": 15980,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -16316,7 +16635,7 @@
   {
    "module": "tests",
    "files": 188,
-   "lines": 26944,
+   "lines": 26979,
    "tables": [
     "constructor",
     "quote_requests",
@@ -17235,6 +17554,9 @@
    "is_admin": [
     "scripts/ai-context/gerar.unit.mjs"
    ],
+   "link_my_shared_selections": [
+    "src/lib/linkOwnership.ts"
+   ],
    "list_my_brand_kits": [
     "src/lib/brandKits.ts"
    ],
@@ -17462,6 +17784,7 @@
    "cron_heartbeats",
    "customer_brand_kits",
    "customer_briefing_assets",
+   "customer_data_vault",
    "customer_kits",
    "customer_magazines",
    "customer_mockups",
@@ -17894,7 +18217,7 @@
    {
     "file": "api/_lib/schemas/sharedSelection.ts",
     "name": "SHARED_SELECTION_ACTIONS",
-    "values": "'create', 'read', 'revoke', 'approval-response', 'approval-responses', 'present'"
+    "values": "'create', 'read', 'revoke', 'approval-response', 'approval-responses', 'link-request', 'present'"
    },
    {
     "file": "shared/catalogEditorial.ts",
@@ -18737,6 +19060,10 @@
    {
     "file": "api/_lib/sharedSelections.ts",
     "msg": "Não foi possível confirmar a propriedade deste link."
+   },
+   {
+    "file": "api/_lib/sharedSelections.ts",
+    "msg": "Não foi possível confirmar os links informados."
    },
    {
     "file": "api/_lib/sharedSelections.ts",
@@ -22756,6 +23083,11 @@
     "rule": "default 0; CHECK auth_users_deleted >= 0"
    },
    {
+    "table": "site_private.erased_customer_identities",
+    "column": "protocols",
+    "rule": "default '{}'"
+   },
+   {
     "table": "site_private.customer_occasion_favorites",
     "column": "customer_user_id",
     "rule": "obrigatório; FK → users.id on delete cascade"
@@ -23414,6 +23746,36 @@
     "table": "contratos_produzidos",
     "column": "criado_em",
     "rule": "default now()"
+   },
+   {
+    "table": "site_private.customer_data_vault",
+    "column": "id",
+    "rule": "PK"
+   },
+   {
+    "table": "site_private.customer_data_vault",
+    "column": "protocol",
+    "rule": "CHECK protocol is null or protocol ~ '^BL[0-9]{6}-[0-9A-F]{8}$'"
+   },
+   {
+    "table": "site_private.customer_data_vault",
+    "column": "source_table",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "site_private.customer_data_vault",
+    "column": "operation",
+    "rule": "obrigatório; CHECK operation in ('UPDATE', 'DELETE', 'SNAPSHOT')"
+   },
+   {
+    "table": "site_private.customer_data_vault",
+    "column": "row_data",
+    "rule": "obrigatório; CHECK jsonb_typeof(row_data) = 'object'"
+   },
+   {
+    "table": "site_private.customer_data_vault",
+    "column": "stored_at",
+    "rule": "default now()"
    }
   ],
   "params": [
@@ -24045,7 +24407,7 @@
    {
     "file": "shared/privacyNotice.ts",
     "name": "PRIVACY_NOTICE_VERSION",
-    "value": "'2026-12-27'"
+    "value": "'2026-12-28'"
    },
    {
     "file": "shared/searchIntent.ts",
@@ -24551,6 +24913,16 @@
     "file": "src/lib/leadTime.ts",
     "name": "LEAD_TIME_SOURCE",
     "value": "'Prazo de produção publicado no catálogo deste item.'"
+   },
+   {
+    "file": "src/lib/linkOwnership.ts",
+    "name": "MAX_LINKS",
+    "value": "50"
+   },
+   {
+    "file": "src/lib/linkOwnership.ts",
+    "name": "TIMEOUT_MS",
+    "value": "5_000"
    },
    {
     "file": "src/lib/localStore.ts",
@@ -27457,6 +27829,10 @@
     "line": "where archived_at < now() - interval '90 days'"
    },
    {
+    "file": "site-supabase/supabase/migrations/20261227020000_link_da_pessoa_e_contato_atual.sql",
+    "line": "and lead.created_at > now() - interval '1 day'"
+   },
+   {
     "file": "site-supabase/supabase/migrations/20261227030000_fila_de_avisos_cuidada.sql",
     "line": "where (e.status = 'morto' or (e.status in ('pendente', 'erro', 'enviando') and o.ocorrido_em < now() - interval '1 hour' and e.tentativas > 0))"
    },
@@ -29882,7 +30258,7 @@
    },
    {
     "file": "site-supabase/supabase/tests/database/apagamento_automatico_pausado.test.sql",
-    "name": "o arquivo que a propria pessoa mandou apagar continua saindo"
+    "name": "nem o arquivo que a propria pessoa excluiu sai do armazenamento (20261227060000)"
    },
    {
     "file": "site-supabase/supabase/tests/database/approval_events.test.sql",
@@ -29951,6 +30327,198 @@
    {
     "file": "site-supabase/supabase/tests/database/approval_events.test.sql",
     "name": "a resposta do cliente continua guardada depois que o link some"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/bloqueio_do_titular.test.sql",
+    "name": "a pessoa exclui uma revista"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/bloqueio_do_titular.test.sql",
+    "name": "ela some da conta"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/bloqueio_do_titular.test.sql",
+    "name": "e nenhuma linha se perde"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/bloqueio_do_titular.test.sql",
+    "name": "o cofre sabe quem excluiu"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/bloqueio_do_titular.test.sql",
+    "name": "exclusao comum nao tem protocolo"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/bloqueio_do_titular.test.sql",
+    "name": "mudanca do dia a dia nao vai para o cofre"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/bloqueio_do_titular.test.sql",
+    "name": "a pessoa recebe um protocolo"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/bloqueio_do_titular.test.sql",
+    "name": "e a data"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/bloqueio_do_titular.test.sql",
+    "name": "nenhum arquivo e para remover"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/bloqueio_do_titular.test.sql",
+    "name": "NADA se perde: cada linha mudada ou excluida esta inteira no cofre"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/bloqueio_do_titular.test.sql",
+    "name": "a identidade da conta tambem"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/bloqueio_do_titular.test.sql",
+    "name": "mas nunca a senha"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/bloqueio_do_titular.test.sql",
+    "name": "a conta e encerrada"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/bloqueio_do_titular.test.sql",
+    "name": "nenhuma tabela em uso guarda dado da pessoa"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/bloqueio_do_titular.test.sql",
+    "name": "o pedido nao sai mais para outro sistema"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/bloqueio_do_titular.test.sql",
+    "name": "o link dela para de abrir"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/bloqueio_do_titular.test.sql",
+    "name": "a linha do tempo diz bloqueado, com o protocolo"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/bloqueio_do_titular.test.sql",
+    "name": "a identidade aponta para o protocolo"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/bloqueio_do_titular.test.sql",
+    "name": "quem tambem era operador nao perde o cadastro"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/bloqueio_do_titular.test.sql",
+    "name": "o conteudo do aviso que esperava tambem fica"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/bloqueio_do_titular.test.sql",
+    "name": "quem nao pediu nada nao e tocado"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/bloqueio_do_titular.test.sql",
+    "name": "nem entra no cofre"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/bloqueio_do_titular.test.sql",
+    "name": "com a limpeza desligada nenhum arquivo e removido"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/bloqueio_do_titular.test.sql",
+    "name": "o codigo da limpeza segue inteiro para quando houver decisao"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/bloqueio_do_titular.test.sql",
+    "name": "pedido feito por fora tambem nao perde nada"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/bloqueio_do_titular.test.sql",
+    "name": "cada pedido tem o seu protocolo"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/bloqueio_do_titular.test.sql",
+    "name": "repetir o pedido devolve o MESMO protocolo, o que leva aos dados"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/bloqueio_do_titular.test.sql",
+    "name": "com a data do bloqueio de verdade"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/bloqueio_do_titular.test.sql",
+    "name": "e a identidade nao ganha protocolo vazio"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/bloqueio_do_titular.test.sql",
+    "name": "quem voltou a usar o site e pede de novo ganha outro protocolo"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/bloqueio_do_titular.test.sql",
+    "name": "e a identidade guarda os dois, sem esconder o primeiro"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/bloqueio_do_titular.test.sql",
+    "name": "pedido de quem nao tinha dado tambem ganha protocolo"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/bloqueio_do_titular.test.sql",
+    "name": "a data do pedido antigo fica no cofre, com ou sem dado a guardar"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/bloqueio_do_titular.test.sql",
+    "name": "e a identidade passa a valer pelo pedido novo"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/bloqueio_do_titular.test.sql",
+    "name": "tres pedidos seguidos continuam com um protocolo so"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/bloqueio_do_titular.test.sql",
+    "name": "com a data do primeiro, mesmo de quem nao tinha dado nenhum"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/bloqueio_do_titular.test.sql",
+    "name": "e a data registrada nao muda"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/bloqueio_do_titular.test.sql",
+    "name": "sem guardar a identidade de novo"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/bloqueio_do_titular.test.sql",
+    "name": "o protocolo nao vaza para a proxima operacao"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/bloqueio_do_titular.test.sql",
+    "name": "e-mail invalido continua recusado"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/bloqueio_do_titular.test.sql",
+    "name": "sem motivo o cofre nao abre"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/bloqueio_do_titular.test.sql",
+    "name": "sem alvo tambem nao"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/bloqueio_do_titular.test.sql",
+    "name": "com nome, motivo e protocolo abre"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/bloqueio_do_titular.test.sql",
+    "name": "e fica registrado quem, quando, por que e quantas linhas"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/bloqueio_do_titular.test.sql",
+    "name": "navegador, API e chave de servico nao alcancam o cofre"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/bloqueio_do_titular.test.sql",
+    "name": "as portas do pedido continuam as mesmas"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/bloqueio_do_titular.test.sql",
+    "name": "todas as tabelas com dado de pessoa estao cobertas"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/bloqueio_do_titular.test.sql",
+    "name": "tabela nova ligada a conta ou pedido precisa entrar no cofre"
    },
    {
     "file": "site-supabase/supabase/tests/database/brand_kit_account.test.sql",
@@ -31442,11 +32010,11 @@
    },
    {
     "file": "site-supabase/supabase/tests/database/customer_data_erasure.test.sql",
-    "name": "devolve 1 caminho de Storage para o chamador limpar"
+    "name": "nao manda o chamador remover arquivo: o pedido bloqueia (20261227060000)"
    },
    {
     "file": "site-supabase/supabase/tests/database/customer_data_erasure.test.sql",
-    "name": "caminho de Storage devolvido é o correto"
+    "name": "o caminho do arquivo fica no cofre, com o protocolo"
    },
    {
     "file": "site-supabase/supabase/tests/database/customer_data_erasure.test.sql",
@@ -33046,7 +33614,7 @@
    },
    {
     "file": "site-supabase/supabase/tests/database/lead_storage.test.sql",
-    "name": "schema privado contém as tabelas planejadas, incluindo favoritos de datas sem PII, as duas do back-office (F-03), o heartbeat dos crons (F-87), a trilha de leitura de PII (F-34), as versões do aviso de privacidade (D8) as 6 tabelas do brand studio (Z-239) e as respostas do link de aprovação (Z-216)"
+    "name": "schema privado contém as tabelas planejadas, incluindo favoritos de datas sem PII, as duas do back-office (F-03), o heartbeat dos crons (F-87), a trilha de leitura de PII (F-34), as versões do aviso de privacidade (D8) as 6 tabelas do brand studio (Z-239) as respostas do link de aprovação (Z-216) e o cofre do titular"
    },
    {
     "file": "site-supabase/supabase/tests/database/lead_storage.test.sql",
@@ -33319,6 +33887,146 @@
    {
     "file": "site-supabase/supabase/tests/database/lead_storage.test.sql",
     "name": "retenção remove limites de links compartilhados vencidos"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/link_da_pessoa.test.sql",
+    "name": "quem entrou na conta liga o link que criou"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/link_da_pessoa.test.sql",
+    "name": "o vinculo e o hash do e-mail"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/link_da_pessoa.test.sql",
+    "name": "o e-mail em claro nao vai para o link"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/link_da_pessoa.test.sql",
+    "name": "sem a chave de gestao certa nao liga"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/link_da_pessoa.test.sql",
+    "name": "e o link segue sem dono"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/link_da_pessoa.test.sql",
+    "name": "link que ja tem dono nao troca de pessoa"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/link_da_pessoa.test.sql",
+    "name": "continua da primeira"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/link_da_pessoa.test.sql",
+    "name": "e-mail nao confirmado nao liga nada"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/link_da_pessoa.test.sql",
+    "name": "link de outra pessoa salvo numa revista nao passa a ser de quem salvou"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/link_da_pessoa.test.sql",
+    "name": "o pedido enviado liga o link do mesmo navegador"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/link_da_pessoa.test.sql",
+    "name": "ao e-mail do pedido"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/link_da_pessoa.test.sql",
+    "name": "o contato tambem"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/link_da_pessoa.test.sql",
+    "name": "id do pedido sem o codigo do envio nao liga"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/link_da_pessoa.test.sql",
+    "name": "nem sem a chave do link"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/link_da_pessoa.test.sql",
+    "name": "o link 6 segue sem dono"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/link_da_pessoa.test.sql",
+    "name": "lista malformada e recusada"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/link_da_pessoa.test.sql",
+    "name": "cada porta com o seu papel; o navegador sem conta nao fala direto com o banco"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/link_da_pessoa.test.sql",
+    "name": "quem abre o link nao recebe o vinculo"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/link_da_pessoa.test.sql",
+    "name": "antes: o texto esta no link"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/link_da_pessoa.test.sql",
+    "name": "a dona apaga os proprios dados"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/link_da_pessoa.test.sql",
+    "name": "conta: recado, nome do kit e marca saem do link"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/link_da_pessoa.test.sql",
+    "name": "conta: o link alheio que estava numa revista dela segue inteiro"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/link_da_pessoa.test.sql",
+    "name": "o vinculo com a pessoa tambem sai"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/link_da_pessoa.test.sql",
+    "name": "o link para de abrir"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/link_da_pessoa.test.sql",
+    "name": "a linha fica, com os produtos"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/link_da_pessoa.test.sql",
+    "name": "link de outra pessoa nao e tocado"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/link_da_pessoa.test.sql",
+    "name": "apagamento por e-mail de quem nunca teve conta"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/link_da_pessoa.test.sql",
+    "name": "pedido: o link do visitante e alcancado"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/link_da_pessoa.test.sql",
+    "name": "contato: o link tambem"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/link_da_pessoa.test.sql",
+    "name": "aviso guardado leva o telefone corrigido"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/link_da_pessoa.test.sql",
+    "name": "aviso na fila sai com o corrigido"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/link_da_pessoa.test.sql",
+    "name": "a nova tentativa tambem"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/link_da_pessoa.test.sql",
+    "name": "o que ja chegou guarda o que foi enviado"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/link_da_pessoa.test.sql",
+    "name": "defeito no aviso nao impede a pessoa de corrigir o telefone"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/link_da_pessoa.test.sql",
+    "name": "e a correcao fica"
    },
    {
     "file": "site-supabase/supabase/tests/database/notification_backlog_cutoff.test.sql",
@@ -34782,7 +35490,11 @@
    },
    {
     "file": "site-supabase/supabase/tests/database/privacy_notice_versions.test.sql",
-    "name": "versão anterior (2026-12-12) tem data-limite de 30 dias após o merge"
+    "name": "versão anterior (2026-12-27) tem data-limite de 30 dias após o merge"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/privacy_notice_versions.test.sql",
+    "name": "versão de 2026-12-12 mantém a data-limite original"
    },
    {
     "file": "site-supabase/supabase/tests/database/privacy_notice_versions.test.sql",
@@ -41077,6 +41789,30 @@
     "name": "um dia util usa singular"
    },
    {
+    "file": "src/lib/linkOwnership.test.ts",
+    "name": "de quem é o link compartilhado"
+   },
+   {
+    "file": "src/lib/linkOwnership.test.ts",
+    "name": "sem link neste navegador, o envio do pedido não chama nada a mais"
+   },
+   {
+    "file": "src/lib/linkOwnership.test.ts",
+    "name": "o pedido aceito liga os links deste navegador, com a prova de posse"
+   },
+   {
+    "file": "src/lib/linkOwnership.test.ts",
+    "name": "falha de rede não aparece para quem enviou o pedido"
+   },
+   {
+    "file": "src/lib/linkOwnership.test.ts",
+    "name": "na conta, liga pela sessão; sem sessão não fala com o banco"
+   },
+   {
+    "file": "src/lib/linkOwnership.test.ts",
+    "name": "link criado com a conta aberta já nasce ligado; sem conta espera"
+   },
+   {
     "file": "src/lib/liveRegion.test.ts",
     "name": "useStatusAnnouncement (E-102)"
    },
@@ -44571,6 +45307,10 @@
    {
     "file": "src/pages/PrivacyPage.test.tsx",
     "name": "PrivacyPage"
+   },
+   {
+    "file": "src/pages/PrivacyPage.test.tsx",
+    "name": "ao encerrar a conta diz que bloqueou, com protocolo, e a quem recorrer"
    },
    {
     "file": "src/pages/PrivacyPage.test.tsx",
@@ -50145,6 +50885,18 @@
     "name": "lê quem já respondeu pelo mesmo token"
    },
    {
+    "file": "tests/api/shared-selections.test.ts",
+    "name": "de quem é o link (vínculo com o pedido)"
+   },
+   {
+    "file": "tests/api/shared-selections.test.ts",
+    "name": "manda ao banco o hash da chave, nunca a chave, e responde sem contar nada"
+   },
+   {
+    "file": "tests/api/shared-selections.test.ts",
+    "name": "recusa %s antes de falar com o banco"
+   },
+   {
     "file": "tests/api/site-origin.test.ts",
     "name": "allowedSiteOrigins"
    },
@@ -53027,6 +53779,24 @@
     "src": "site-supabase/supabase/migrations/20261227013000_lead_captado_respeita_retirada.sql"
    },
    {
+    "name": "erased_identity_shared_selections",
+    "when": "AFTER INSERT OR UPDATE OF ERASED_AT",
+    "table": "site_private.erased_customer_identities",
+    "function": "erase_shared_selections_of_person",
+    "condition": "",
+    "each": "row",
+    "src": "site-supabase/supabase/migrations/20261227020000_link_da_pessoa_e_contato_atual.sql"
+   },
+   {
+    "name": "quote_requests_atualizar_lead",
+    "when": "AFTER UPDATE OF CONTACT_NAME, COMPANY, EMAIL, PHONE, CITY",
+    "table": "site_private.quote_requests",
+    "function": "atualizar_lead_captado",
+    "condition": "new.contact_name <> '[apagado a pedido do titular]' and (old.contact_name, old.company, old.email, old.phone, old.city) is distinct from (new.contact_name, new.company, new.email, new.phone, new.city)",
+    "each": "row",
+    "src": "site-supabase/supabase/migrations/20261227020000_link_da_pessoa_e_contato_atual.sql"
+   },
+   {
     "name": "quote_requests_lead_removido",
     "when": "AFTER DELETE",
     "table": "site_private.quote_requests",
@@ -53744,13 +54514,13 @@
     ]
    },
    "get_briefing_asset_retention_candidates": {
-    "args": "p_batch_size integer DEFAULT 100",
+    "args": "p_batch_size integer default 100",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql",
+    "src": "site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare v_items jsonb; begin if p_batch_size not between 1 and 500 then raise exception using errcode = '22023', message = 'invalid_batch_size'; end if; with raw_candidates as ( select queued.bucket, queued.object_path, queued.queued_at from site_private.storage_deletion_queue queued union all select asset.storage_bucket, asset.storage_path, asset.expires_at from site_private.customer_briefing_assets asset where asset.expires_at <= now() and site_private.apagamento_automatico_ligado() ), candidates as ( select candidate.bucket, candidate.object_path, min(candidate.queued_at) as queued_at from raw_candidates candidate group by candidate.bucket, candidate.object_path order by min(candidate.que …",
+    "body": "declare v_items jsonb; begin if p_batch_size not between 1 and 500 then raise exception using errcode = '22023', message = 'invalid_batch_size'; end if; if not site_private.apagamento_automatico_ligado() then return jsonb_build_object('objects', '[]'::jsonb); end if; with raw_candidates as ( select queued.bucket, queued.object_path, queued.queued_at from site_private.storage_deletion_queue queued union all select asset.storage_bucket, asset.storage_path, asset.expires_at from site_private.customer_briefing_assets asset where asset.expires_at <= now() ), candidates as ( select candidate.bucket, candidate.object_path, min(candidate.queued_at) as queued_at from raw_candidates candidate group by …",
     "raises": [
      "invalid_batch_size"
     ],
@@ -54235,41 +55005,30 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "site-supabase/supabase/migrations/20261121110000_add_titular_lgpd_rights_rpcs.sql",
+    "src": "site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare v_user_id uuid := auth.uid(); v_email text := site_private.current_titular_verified_email(); begin insert into site_private.subject_right_requests (subject_user_id, right_type) values (v_user_id, 'delete'); return public.erase_customer_data(v_email, v_user_id); end;",
+    "body": "declare v_user_id uuid := auth.uid(); v_email text := site_private.current_titular_verified_email(); begin perform pg_advisory_xact_lock(hashtextextended('titular_block:' || site_private.email_hash(v_email), 0)); insert into site_private.subject_right_requests (subject_user_id, right_type) select conta.id, 'delete' from auth.users conta where conta.id = v_user_id; return public.erase_customer_data(v_email, v_user_id); end;",
     "raises": [],
     "tables": [
+     "auth",
      "site_private"
     ]
    },
    "erase_customer_data": {
-    "args": "p_email text, p_user_id uuid DEFAULT NULL::uuid",
+    "args": "p_email text, p_user_id uuid default null",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "site-supabase/supabase/migrations/20261226211000_add_kit_box_and_message_to_quote_items.sql",
+    "src": "site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare v_email text := site_private.normalize_email(p_email); v_email_hash text; v_quote_ids uuid[]; v_user_ids uuid[]; v_erased_ids uuid[]; v_contact_ids uuid[]; v_adjustment_ids uuid[]; v_target_id uuid; v_storage_paths jsonb; v_quotes integer := 0; v_contacts integer := 0; v_profiles integer := 0; v_documents integer := 0; v_users integer := 0; v_kit_names integer := 0; v_notifications integer := 0; v_events integer := 0; v_studio_rows integer := 0; begin if length(v_email) not between 5 and 160 or v_email !~ '^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$' then raise exception using errcode = '22023', message = 'invalid_erasure_email'; end if; v_email_hash := encode(sha256(convert_to(v_email, 'UTF8')), 'he …",
-    "raises": [
-     "invalid_erasure_email"
-    ],
+    "body": "declare v_email text := site_private.normalize_email(p_email); v_hash text := site_private.email_hash(p_email); v_protocol text := 'BL' || to_char(now() at time zone 'America/Sao_Paulo', 'YYMMDD') || '-' || upper(substr(md5(gen_random_uuid()::text), 1, 8)); v_previous text; v_blocked_at timestamptz := now(); v_user_ids uuid[]; v_identities regclass := to_regclass('auth.identities'); v_identity jsonb; v_result jsonb; begin perform pg_advisory_xact_lock(hashtextextended('titular_block:' || coalesce(v_hash, ''), 0)); perform set_config('site.titular_block_protocol', v_protocol, true); select coalesce(array_agg(conta.id), '{}'::uuid[]) into v_user_ids from auth.users conta where (lower(conta.ema …",
+    "raises": [],
     "tables": [
      "auth",
-     "erased",
-     "queued",
-     "set",
      "site_private",
-     "studio",
-     "studio_assets",
-     "unnest",
-     "v_adjustment_ids",
-     "v_contact_ids",
-     "v_erased_ids",
-     "v_quote_ids",
-     "v_storage_paths",
-     "v_studio_rows",
+     "v_identity",
+     "v_previous",
      "v_user_ids"
     ]
    },
@@ -55821,6 +56580,81 @@
      "of"
     ]
    },
+   "link_shared_selections": {
+    "args": "p_email_sha256 text, p_links jsonb",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "site-supabase/supabase/migrations/20261227020000_link_da_pessoa_e_contato_atual.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_linked integer; begin if coalesce(p_email_sha256, '') !~ '^[0-9a-f]{64}$' or jsonb_typeof(coalesce(p_links, 'null'::jsonb)) <> 'array' or jsonb_array_length(p_links) > 50 or exists ( select 1 from jsonb_array_elements(p_links) link where jsonb_typeof(link) <> 'object' or coalesce(link ->> 'token', '') !~* '^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$' or coalesce(link ->> 'managementTokenHash', '') !~ '^[0-9a-f]{64}$' ) then raise exception using errcode = '22023', message = 'invalid_shared_selection_links'; end if; update site_private.shared_selections selection set person_email_sha256 = p_email_sha256 from jsonb_array_elements(p_links) link where selection.token = (link ->> 'token …",
+    "raises": [
+     "invalid_shared_selection_links"
+    ],
+    "tables": [
+     "jsonb_array_elements",
+     "site_private"
+    ]
+   },
+   "link_my_shared_selections": {
+    "args": "p_links jsonb",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "site-supabase/supabase/migrations/20261227020000_link_da_pessoa_e_contato_atual.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_hash text := site_private.email_hash(site_private.current_titular_verified_email()); v_links jsonb; begin if jsonb_typeof(coalesce(p_links, 'null'::jsonb)) <> 'array' or jsonb_array_length(p_links) > 50 then raise exception using errcode = '22023', message = 'invalid_shared_selection_links'; end if; select coalesce(jsonb_agg(jsonb_build_object( 'token', link ->> 'token', 'managementTokenHash', encode(sha256(convert_to(lower(coalesce(link ->> 'managementToken', '')), 'UTF8')), 'hex') )), '[]'::jsonb) into v_links from jsonb_array_elements(p_links) link; return site_private.link_shared_selections(v_hash, v_links); end;",
+    "raises": [
+     "invalid_shared_selection_links"
+    ],
+    "tables": [
+     "jsonb_array_elements",
+     "v_links"
+    ]
+   },
+   "link_site_shared_selections": {
+    "args": "p_request_id uuid, p_client_request_id text, p_identifier_hash text, p_links jsonb",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "site-supabase/supabase/migrations/20261227020000_link_da_pessoa_e_contato_atual.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_email text; begin perform site_private.consume_shared_selection_action_limit(p_identifier_hash, 30); select lead.email into v_email from ( select id, client_request_id, email, contact_name, created_at from site_private.quote_requests union all select id, client_request_id, email, contact_name, created_at from site_private.contact_requests ) lead where lead.id = p_request_id and lead.client_request_id = p_client_request_id and lead.created_at > now() - interval '1 day' and lead.contact_name <> '[apagado a pedido do titular]'; if not found then return 0; end if; return site_private.link_shared_selections(site_private.email_hash(v_email), p_links); end;",
+    "raises": [],
+    "tables": [
+     "site_private",
+     "v_email"
+    ]
+   },
+   "erase_shared_selections_of_person": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "site-supabase/supabase/migrations/20261227020000_link_da_pessoa_e_contato_atual.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "begin update site_private.shared_selections selection set items = ( select jsonb_agg(case when item ? 'k' then (item - 'km') || jsonb_build_object('kn', '[apagado a pedido do titular]') else item end order by position) from jsonb_array_elements(selection.items) with ordinality as entry(item, position) ), branding = null, logo_consent_at = null, revoked_at = coalesce(selection.revoked_at, now()), person_email_sha256 = null where selection.person_email_sha256 = new.email_sha256; return null; end;",
+    "raises": [],
+    "tables": [
+     "jsonb_array_elements",
+     "site_private"
+    ]
+   },
+   "atualizar_lead_captado": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "site-supabase/supabase/migrations/20261227020000_link_da_pessoa_e_contato_atual.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_ids jsonb := jsonb_build_object('lead_captado_id', new.id::text); v_dados jsonb; begin v_dados := site_private.lead_captado_dados( new.created_at, new.contact_name, new.company, new.phone, new.email, new.city, new.page_url, new.request_metadata #>> '{campaign,occasion,id}' ); update public.evento_publicacao_falha f set dados = v_dados where f.tipo = 'lead.captado' and f.ids @> v_ids and f.republicado_em is null and f.dados is not null; update public.outbox o set dados = v_dados where o.tipo = 'lead.captado' and o.ids @> v_ids and not exists ( select 1 from public.outbox_entregas e where e.evento_id = o.evento_id and e.status = 'entregue'); return null; exception when others then ra …",
+    "raises": [],
+    "tables": [
+     "evento_publicacao_falha",
+     "outbox",
+     "outbox_entregas"
+    ]
+   },
    "lead_captado_removido": {
     "args": "",
     "returns": "trigger",
@@ -55889,6 +56723,35 @@
     "raises": [],
     "tables": [
      "site_private"
+    ]
+   },
+   "keep_customer_row": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "begin insert into site_private.customer_data_vault (protocol, source_table, operation, row_data, actor_user_id) values (nullif(current_setting('site.titular_block_protocol', true), ''), case tg_table_schema when 'site_private' then tg_table_name else tg_table_schema || '.' || tg_table_name end, tg_op, to_jsonb(old), auth.uid()); return null; end;",
+    "raises": [],
+    "tables": [
+     "site_private"
+    ]
+   },
+   "open_customer_vault": {
+    "args": "p_who text, p_reason text, p_protocol text default null, p_user_id uuid default null",
+    "returns": "setof site_private.customer_data_vault",
+    "lang": "plpgsql",
+    "src": "site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_rows integer; begin if length(btrim(coalesce(p_who, ''))) < 3 or length(btrim(coalesce(p_reason, ''))) < 10 or (p_protocol is null) = (p_user_id is null) then raise exception using errcode = '22023', message = 'vault_access_requires_who_reason_and_target'; end if; select count(*) into v_rows from site_private.customer_data_vault guardado where guardado.protocol = p_protocol or guardado.actor_user_id = p_user_id; insert into site_private.pii_read_audit_log (table_name, subject, performed_by, actor_kind, filter, row_count, application_name) values ('customer_data_vault', p_user_id, btrim(p_who) || ' (' || session_user || ')', 'operador', coalesce('protocolo ' || p_protocol, 'conta') …",
+    "raises": [
+     "vault_access_requires_who_reason_and_target"
+    ],
+    "tables": [
+     "site_private",
+     "v_rows"
     ]
    },
    "site_quotes_awaiting_first_reply": {
@@ -56738,11 +57601,6 @@
     "src": "site-supabase/supabase/migrations/20261226211000_add_kit_box_and_message_to_quote_items.sql"
    },
    {
-    "function": "erase_customer_data",
-    "msg": "invalid_erasure_email",
-    "src": "site-supabase/supabase/migrations/20261226211000_add_kit_box_and_message_to_quote_items.sql"
-   },
-   {
     "function": "get_my_quote_request",
     "msg": "authentication_required",
     "src": "site-supabase/supabase/migrations/20261226211000_add_kit_box_and_message_to_quote_items.sql"
@@ -56908,14 +57766,29 @@
     "src": "site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql"
    },
    {
-    "function": "get_briefing_asset_retention_candidates",
-    "msg": "invalid_batch_size",
-    "src": "site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql"
-   },
-   {
     "function": "lead_captado_republicar",
     "msg": "limite_invalido",
     "src": "site-supabase/supabase/migrations/20261227013000_lead_captado_respeita_retirada.sql"
+   },
+   {
+    "function": "link_shared_selections",
+    "msg": "invalid_shared_selection_links",
+    "src": "site-supabase/supabase/migrations/20261227020000_link_da_pessoa_e_contato_atual.sql"
+   },
+   {
+    "function": "link_my_shared_selections",
+    "msg": "invalid_shared_selection_links",
+    "src": "site-supabase/supabase/migrations/20261227020000_link_da_pessoa_e_contato_atual.sql"
+   },
+   {
+    "function": "open_customer_vault",
+    "msg": "vault_access_requires_who_reason_and_target",
+    "src": "site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql"
+   },
+   {
+    "function": "get_briefing_asset_retention_candidates",
+    "msg": "invalid_batch_size",
+    "src": "site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql"
    }
   ],
   "db_generated": [],
@@ -57770,6 +58643,13 @@
     "UPDATE": [],
     "DELETE": []
    },
+   "site_private.customer_data_vault": {
+    "rls": "forced",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "site_private.customer_kits": {
     "rls": "forced",
     "SELECT": [],
@@ -58189,6 +59069,7 @@
    "approval_events_for_token",
    "assert_site_operator",
    "attach_my_briefing_assets_to_quote",
+   "atualizar_lead_captado",
    "barrar_lead_captado",
    "can_delete_my_unverified_briefing_asset_path",
    "cancel_ineligible_notification_backlog",
@@ -58219,6 +59100,7 @@
    "erase_customer_data",
    "erase_customer_occasion_favorites_on_profile_change",
    "erase_customer_selections_on_profile_change",
+   "erase_shared_selections_of_person",
    "evento_inbox_ao_receber",
    "evento_inbox_processar",
    "eventos_cron_valido",
@@ -58250,11 +59132,15 @@
    "get_site_quote_request",
    "get_site_shared_selection_logo",
    "increment_magazine_open",
+   "keep_customer_row",
    "lead_captado_montar",
    "lead_captado_pode_sair",
    "lead_captado_removido",
    "lead_captado_republicar",
    "lead_captado_retido",
+   "link_my_shared_selections",
+   "link_shared_selections",
+   "link_site_shared_selections",
    "list_my_brand_kits",
    "list_my_briefing_assets",
    "list_my_kits",
@@ -58276,6 +59162,7 @@
    "notification_delivery_is_reopenable",
    "notification_request_erased",
    "notification_request_suppressed",
+   "open_customer_vault",
    "owns_my_briefing_asset_path",
    "publicar_lead_captado",
    "publish_site_quote_proposal",
@@ -62882,6 +63769,62 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "site_private.link_shared_selections",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261227020000_link_da_pessoa_e_contato_atual.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "link_my_shared_selections",
+    "objkind": "function",
+    "roles": "public, anon, authenticated, service_role",
+    "src": "site-supabase/supabase/migrations/20261227020000_link_da_pessoa_e_contato_atual.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "link_my_shared_selections",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "site-supabase/supabase/migrations/20261227020000_link_da_pessoa_e_contato_atual.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "link_site_shared_selections",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261227020000_link_da_pessoa_e_contato_atual.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "link_site_shared_selections",
+    "objkind": "function",
+    "roles": "service_role, site_api",
+    "src": "site-supabase/supabase/migrations/20261227020000_link_da_pessoa_e_contato_atual.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "site_private.erase_shared_selections_of_person",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261227020000_link_da_pessoa_e_contato_atual.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "site_private.atualizar_lead_captado",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261227020000_link_da_pessoa_e_contato_atual.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "site_private.lead_captado_removido",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -62942,6 +63885,54 @@
     "objkind": "function",
     "roles": "service_role, site_api",
     "src": "site-supabase/supabase/migrations/20261227040000_briefing_no_aviso_e_lembrete.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "site_private.customer_data_vault",
+    "objkind": "table",
+    "roles": "public, anon, authenticated, service_role, site_api",
+    "src": "site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "site_private.keep_customer_row",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "site_private.open_customer_vault",
+    "objkind": "function",
+    "roles": "public, anon, authenticated, service_role, site_api",
+    "src": "site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "site_private.anonymize_customer_data",
+    "objkind": "function",
+    "roles": "public, anon, authenticated, service_role, site_api",
+    "src": "site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "erase_customer_data",
+    "objkind": "function",
+    "roles": "public, anon, authenticated, service_role, site_api",
+    "src": "site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "erase_customer_data",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql"
    },
    {
     "kind": "revoke",
@@ -63099,7 +64090,8 @@
    "evento_inbox_erros": [],
    "contratos_produzidos": [
     "criado_em"
-   ]
+   ],
+   "site_private.customer_data_vault": []
   },
   "pii": [
    [
@@ -63311,7 +64303,7 @@
   "gaps": [
    "`site_private.status_transitions.from_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`site_private.status_transitions.to_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "7/41 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `evento_destinos`, `outbox`, `outbox_entregas`, `evento_inbox`, `evento_publicacao_falha`, `evento_inbox_erros`, `contratos_produzidos`"
+   "7/42 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `evento_destinos`, `outbox`, `outbox_entregas`, `evento_inbox`, `evento_publicacao_falha`, `evento_inbox_erros`, `contratos_produzidos`"
   ]
  },
  "manual": [
@@ -64248,7 +65240,7 @@
   },
   "api/shared-selections.ts": {
    "path": "api/shared-selections.ts",
-   "lines": 155,
+   "lines": 161,
    "exports": [
     "function handler",
     "default async"
@@ -65228,7 +66220,7 @@
   },
   "api/_lib/sharedSelections.ts": {
    "path": "api/_lib/sharedSelections.ts",
-   "lines": 356,
+   "lines": 383,
    "exports": [
     "const TIMEOUT_MS",
     "type SharedSelectionReference",
@@ -65242,6 +66234,7 @@
     "type ApprovalResponseAction",
     "function recordApprovalResponse",
     "function readApprovalResponses",
+    "function linkSharedSelectionsToRequest",
     "function revokeSharedSelection"
    ],
    "errors": [
@@ -65255,6 +66248,7 @@
     "Muitas tentativas em pouco tempo. Aguarde alguns minutos.",
     "Não conseguimos preparar este link agora.",
     "Não foi possível confirmar a propriedade deste link.",
+    "Não foi possível confirmar os links informados.",
     "O serviço não confirmou um link válido.",
     "Resposta de aprovação inválida.",
     "Revise os componentes e as quantidades do kit antes de compartilhar.",
@@ -65659,7 +66653,7 @@
   },
   "api/_lib/schemas/sharedSelection.ts": {
    "path": "api/_lib/schemas/sharedSelection.ts",
-   "lines": 81,
+   "lines": 82,
    "exports": [
     "const SHARED_SELECTION_ACTIONS",
     "type SharedSelectionAction",
@@ -65670,7 +66664,7 @@
    "enums": [
     {
      "name": "SHARED_SELECTION_ACTIONS",
-     "values": "'create', 'read', 'revoke', 'approval-response', 'approval-responses', 'present'"
+     "values": "'create', 'read', 'revoke', 'approval-response', 'approval-responses', 'link-request', 'present'"
     }
    ],
    "params": [
@@ -67283,7 +68277,7 @@
   },
   "scripts/gerar-indice-etapas.mjs": {
    "path": "scripts/gerar-indice-etapas.mjs",
-   "lines": 191,
+   "lines": 190,
    "params": [
     {
      "name": "OUT",
@@ -70331,7 +71325,7 @@
   },
   "shared/privacyNotice.ts": {
    "path": "shared/privacyNotice.ts",
-   "lines": 28,
+   "lines": 29,
    "exports": [
     "const PRIVACY_NOTICE_VERSION",
     "type PrivacyNoticeVersion",
@@ -70343,7 +71337,7 @@
    "params": [
     {
      "name": "PRIVACY_NOTICE_VERSION",
-     "value": "'2026-12-27'"
+     "value": "'2026-12-28'"
     }
    ],
    "rule_comments": [
@@ -70456,7 +71450,7 @@
   },
   "shared/site-database.types.ts": {
    "path": "shared/site-database.types.ts",
-   "lines": 2510,
+   "lines": 2587,
    "exports": [
     "type Json",
     "type Database",
@@ -71353,6 +72347,14 @@
    "lines": 323,
    "uses_service_role": true
   },
+  "site-supabase/supabase/migrations/20261227020000_link_da_pessoa_e_contato_atual.sql": {
+   "path": "site-supabase/supabase/migrations/20261227020000_link_da_pessoa_e_contato_atual.sql",
+   "lines": 203,
+   "temporal": [
+    "and lead.created_at > now() - interval '1 day'"
+   ],
+   "uses_service_role": true
+  },
   "site-supabase/supabase/migrations/20261227030000_fila_de_avisos_cuidada.sql": {
    "path": "site-supabase/supabase/migrations/20261227030000_fila_de_avisos_cuidada.sql",
    "lines": 94,
@@ -71374,6 +72376,11 @@
   "site-supabase/supabase/migrations/20261227050000_bump_privacy_notice_guarda_dos_dados.sql": {
    "path": "site-supabase/supabase/migrations/20261227050000_bump_privacy_notice_guarda_dos_dados.sql",
    "lines": 16
+  },
+  "site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql": {
+   "path": "site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql",
+   "lines": 271,
+   "uses_service_role": true
   },
   "site-supabase/supabase/migrations/20261227070000_primeira_resposta_4h_uteis.sql": {
    "path": "site-supabase/supabase/migrations/20261227070000_primeira_resposta_4h_uteis.sql",
@@ -71667,7 +72674,7 @@
     "o contato vencido continua guardado",
     "link vencido e contador antigo continuam guardados",
     "link vencido continua sem abrir, mesmo guardado",
-    "o arquivo que a propria pessoa mandou apagar continua saindo"
+    "nem o arquivo que a propria pessoa excluiu sai do armazenamento (20261227060000)"
    ]
   },
   "site-supabase/supabase/tests/database/approval_events.test.sql": {
@@ -71697,6 +72704,68 @@
     "o navegador nao chama as funcoes direto",
     "a resposta do cliente continua guardada depois que o link some"
    ]
+  },
+  "site-supabase/supabase/tests/database/bloqueio_do_titular.test.sql": {
+   "path": "site-supabase/supabase/tests/database/bloqueio_do_titular.test.sql",
+   "lines": 165,
+   "is_test": true,
+   "temporal": [
+    "select is((select count(*)::int from antiga join site_private.erased_customer_identities i on i.email_sha256 = site_private.email_hash(e) where i.erased_at = no …",
+    "select is((select count(*)::int from antiga_repetida where (r2 ->> 'blockedAt')::timestamptz = now() - interval '2 days' and (r3 ->> 'blockedAt')::timestamptz = …",
+    "update site_private.erased_customer_identities set erased_at = now() - interval '2 days' where email_sha256 in (select site_private.email_hash(e) from antiga);",
+    "values ('d0000000-0000-4000-8000-00000000000d', 'aaaaaaaa-0000-4000-8000-00000000000a', 'logo', 'customer-briefing-assets', 'aaaaaaaa-0000-4000-8000-00000000000 …"
+   ],
+   "tests": [
+    "a pessoa exclui uma revista",
+    "ela some da conta",
+    "e nenhuma linha se perde",
+    "o cofre sabe quem excluiu",
+    "exclusao comum nao tem protocolo",
+    "mudanca do dia a dia nao vai para o cofre",
+    "a pessoa recebe um protocolo",
+    "e a data",
+    "nenhum arquivo e para remover",
+    "NADA se perde: cada linha mudada ou excluida esta inteira no cofre",
+    "a identidade da conta tambem",
+    "mas nunca a senha",
+    "a conta e encerrada",
+    "nenhuma tabela em uso guarda dado da pessoa",
+    "o pedido nao sai mais para outro sistema",
+    "o link dela para de abrir",
+    "a linha do tempo diz bloqueado, com o protocolo",
+    "a identidade aponta para o protocolo",
+    "quem tambem era operador nao perde o cadastro",
+    "o conteudo do aviso que esperava tambem fica",
+    "quem nao pediu nada nao e tocado",
+    "nem entra no cofre",
+    "com a limpeza desligada nenhum arquivo e removido",
+    "o codigo da limpeza segue inteiro para quando houver decisao",
+    "pedido feito por fora tambem nao perde nada",
+    "cada pedido tem o seu protocolo",
+    "repetir o pedido devolve o MESMO protocolo, o que leva aos dados",
+    "com a data do bloqueio de verdade",
+    "e a identidade nao ganha protocolo vazio",
+    "quem voltou a usar o site e pede de novo ganha outro protocolo",
+    "e a identidade guarda os dois, sem esconder o primeiro",
+    "pedido de quem nao tinha dado tambem ganha protocolo",
+    "a data do pedido antigo fica no cofre, com ou sem dado a guardar",
+    "e a identidade passa a valer pelo pedido novo",
+    "tres pedidos seguidos continuam com um protocolo so",
+    "com a data do primeiro, mesmo de quem nao tinha dado nenhum",
+    "e a data registrada nao muda",
+    "sem guardar a identidade de novo",
+    "o protocolo nao vaza para a proxima operacao",
+    "e-mail invalido continua recusado",
+    "sem motivo o cofre nao abre",
+    "sem alvo tambem nao",
+    "com nome, motivo e protocolo abre",
+    "e fica registrado quem, quando, por que e quantas linhas",
+    "navegador, API e chave de servico nao alcancam o cofre",
+    "as portas do pedido continuam as mesmas",
+    "todas as tabelas com dado de pessoa estao cobertas",
+    "tabela nova ligada a conta ou pedido precisa entrar no cofre"
+   ],
+   "uses_service_role": true
   },
   "site-supabase/supabase/tests/database/brand_kit_account.test.sql": {
    "path": "site-supabase/supabase/tests/database/brand_kit_account.test.sql",
@@ -72189,8 +73258,8 @@
     "apaga 1 proposal_document",
     "remove a conta Auth e invalida as sessões por cascade",
     "enfileira o blob da proposta antes de apagar o metadado",
-    "devolve 1 caminho de Storage para o chamador limpar",
-    "caminho de Storage devolvido é o correto",
+    "nao manda o chamador remover arquivo: o pedido bloqueia (20261227060000)",
+    "o caminho do arquivo fica no cofre, com o protocolo",
     "proposta fica na fila transacional de exclusão do bucket correto",
     "quote_requests.contact_name anonimizado",
     "quote_requests.city removido (não é preservado, ao contrário de id/protocol/created_at)",
@@ -72768,7 +73837,7 @@
     "values (repeat('8', 64), now() - interval '31 days', 1, now() - interval '31 days');"
    ],
    "tests": [
-    "schema privado contém as tabelas planejadas, incluindo favoritos de datas sem PII, as duas do back-office (F-03), o heartbeat dos crons (F-87), a trilha de leitura de PII (F-34), as versões do aviso de privacidade (D8) as 6 tabelas do brand studio (Z-239) e as respostas do link de aprovação (Z-216)",
+    "schema privado contém as tabelas planejadas, incluindo favoritos de datas sem PII, as duas do back-office (F-03), o heartbeat dos crons (F-87), a trilha de leitura de PII (F-34), as versões do aviso de privacidade (D8) as 6 tabelas do brand studio (Z-239) as respostas do link de aprovação (Z-216) e o cofre do titular",
     "seleções persistentes ficam no schema privado",
     "criação de links recebe rate limit próprio",
     "máquina de estados administrativa vive em tabela dedicada (Etapa 8)",
@@ -72839,6 +73908,51 @@
     "retenção remove limites de links compartilhados vencidos"
    ],
    "uses_service_role": true
+  },
+  "site-supabase/supabase/tests/database/link_da_pessoa.test.sql": {
+   "path": "site-supabase/supabase/tests/database/link_da_pessoa.test.sql",
+   "lines": 131,
+   "is_test": true,
+   "temporal": [
+    "update public.outbox_entregas set proxima_tentativa_em = now() - interval '1 minute' where status = 'erro';"
+   ],
+   "tests": [
+    "quem entrou na conta liga o link que criou",
+    "o vinculo e o hash do e-mail",
+    "o e-mail em claro nao vai para o link",
+    "sem a chave de gestao certa nao liga",
+    "e o link segue sem dono",
+    "link que ja tem dono nao troca de pessoa",
+    "continua da primeira",
+    "e-mail nao confirmado nao liga nada",
+    "link de outra pessoa salvo numa revista nao passa a ser de quem salvou",
+    "o pedido enviado liga o link do mesmo navegador",
+    "ao e-mail do pedido",
+    "o contato tambem",
+    "id do pedido sem o codigo do envio nao liga",
+    "nem sem a chave do link",
+    "o link 6 segue sem dono",
+    "lista malformada e recusada",
+    "cada porta com o seu papel; o navegador sem conta nao fala direto com o banco",
+    "quem abre o link nao recebe o vinculo",
+    "antes: o texto esta no link",
+    "a dona apaga os proprios dados",
+    "conta: recado, nome do kit e marca saem do link",
+    "conta: o link alheio que estava numa revista dela segue inteiro",
+    "o vinculo com a pessoa tambem sai",
+    "o link para de abrir",
+    "a linha fica, com os produtos",
+    "link de outra pessoa nao e tocado",
+    "apagamento por e-mail de quem nunca teve conta",
+    "pedido: o link do visitante e alcancado",
+    "contato: o link tambem",
+    "aviso guardado leva o telefone corrigido",
+    "aviso na fila sai com o corrigido",
+    "a nova tentativa tambem",
+    "o que ja chegou guarda o que foi enviado",
+    "defeito no aviso nao impede a pessoa de corrigir o telefone",
+    "e a correcao fica"
+   ]
   },
   "site-supabase/supabase/tests/database/notification_backlog_cutoff.test.sql": {
    "path": "site-supabase/supabase/tests/database/notification_backlog_cutoff.test.sql",
@@ -73339,14 +74453,15 @@
   },
   "site-supabase/supabase/tests/database/privacy_notice_versions.test.sql": {
    "path": "site-supabase/supabase/tests/database/privacy_notice_versions.test.sql",
-   "lines": 75,
+   "lines": 80,
    "is_test": true,
    "temporal": [
     "values ('2000-01-01', now() - interval '1 day');"
    ],
    "tests": [
     "versão vigente está sem prazo de expiração",
-    "versão anterior (2026-12-12) tem data-limite de 30 dias após o merge",
+    "versão anterior (2026-12-27) tem data-limite de 30 dias após o merge",
+    "versão de 2026-12-12 mantém a data-limite original",
     "versão de 2026-12-09 mantém a data-limite original",
     "versão de 2026-09-08 mantém a data-limite original",
     "RPC aceita a versão vigente do aviso",
@@ -75558,7 +76673,7 @@
   },
   "src/components/brand/BrandKitCard.tsx": {
    "path": "src/components/brand/BrandKitCard.tsx",
-   "lines": 186,
+   "lines": 188,
    "exports": [
     "function BrandKitCard"
    ],
@@ -79527,7 +80642,7 @@
   },
   "src/lib/contactRequest.ts": {
    "path": "src/lib/contactRequest.ts",
-   "lines": 57,
+   "lines": 58,
    "exports": [
     "function buildContactPayload",
     "function buildContactEmailHref",
@@ -79552,7 +80667,7 @@
   },
   "src/lib/controllerIdentity.ts": {
    "path": "src/lib/controllerIdentity.ts",
-   "lines": 55,
+   "lines": 66,
    "exports": [
     "const DATA_CONTROLLER_NAME",
     "const DATA_CONTROLLER_LEGAL_NAME",
@@ -79561,6 +80676,8 @@
     "const PRIVACY_CONTACT_EMAIL",
     "const DPO_NAME",
     "const DPO_EMAIL",
+    "interface AccountBlock",
+    "function accountBlockedMessage",
     "const DATA_PROTECTION_AUTHORITY",
     "function describeDataController",
     "function describeDataProtectionOfficer",
@@ -79621,7 +80738,7 @@
   },
   "src/lib/customerAccount.ts": {
    "path": "src/lib/customerAccount.ts",
-   "lines": 359,
+   "lines": 370,
    "exports": [
     "interface CustomerAccessReport",
     "interface CustomerDataExport",
@@ -81012,6 +82129,54 @@
    "temporal": [
     "cursor = addBusinessDays(cursor, 1);"
    ]
+  },
+  "src/lib/linkOwnership.test.ts": {
+   "path": "src/lib/linkOwnership.test.ts",
+   "lines": 68,
+   "is_test": true,
+   "errors": [
+    "offline"
+   ],
+   "params": [
+    {
+     "name": "CHAVE",
+     "value": "'22222222-2222-4222-8222-222222222222'"
+    },
+    {
+     "name": "PEDIDO",
+     "value": "'33333333-3333-4333-8333-333333333333'"
+    }
+   ],
+   "tests": [
+    "de quem é o link compartilhado",
+    "sem link neste navegador, o envio do pedido não chama nada a mais",
+    "o pedido aceito liga os links deste navegador, com a prova de posse",
+    "falha de rede não aparece para quem enviou o pedido",
+    "na conta, liga pela sessão; sem sessão não fala com o banco",
+    "link criado com a conta aberta já nasce ligado; sem conta espera"
+   ]
+  },
+  "src/lib/linkOwnership.ts": {
+   "path": "src/lib/linkOwnership.ts",
+   "lines": 50,
+   "exports": [
+    "function linkSelectionsToRequest",
+    "function linkSelectionsToAccount"
+   ],
+   "rpc": [
+    "link_my_shared_selections"
+   ],
+   "params": [
+    {
+     "name": "MAX_LINKS",
+     "value": "50"
+    },
+    {
+     "name": "TIMEOUT_MS",
+     "value": "5_000"
+    }
+   ],
+   "doc": "Diz ao site de quem são os links criados neste navegador, para que o pedido de apagamento da pessoa alcance o que ela escreveu neles (recado da caixa, nome do kit, marca). A prova de posse é a chave de gestão guardada aqui ao criar o link. Tudo é melhor esforço: falhar não atrapalha o envio do pedid …"
   },
   "src/lib/liveRegion.test.ts": {
    "path": "src/lib/liveRegion.test.ts",
@@ -82545,7 +83710,7 @@
   },
   "src/lib/quoteRequest.ts": {
    "path": "src/lib/quoteRequest.ts",
-   "lines": 117,
+   "lines": 118,
    "exports": [
     "function sanitizeLeadPageUrl",
     "function buildQuotePayload",
@@ -83227,7 +84392,7 @@
   },
   "src/lib/sharedSelection.ts": {
    "path": "src/lib/sharedSelection.ts",
-   "lines": 443,
+   "lines": 449,
    "exports": [
     "const MAX_SHARED_SELECTION_ITEMS",
     "interface SharedSelectionItem",
@@ -83388,12 +84553,13 @@
   },
   "src/lib/siteSupabaseConfig.ts": {
    "path": "src/lib/siteSupabaseConfig.ts",
-   "lines": 59,
+   "lines": 62,
    "exports": [
     "const SITE_SUPABASE_URL",
     "function resolveSiteSupabaseUrl",
     "function resolveSitePublishableKey",
     "function resolveSiteSupabaseRuntimeConfig",
+    "const CUSTOMER_SESSION_STORAGE_KEY",
     "function hasSiteAuthConfiguration"
    ],
    "env": [
@@ -85152,7 +86318,7 @@
   },
   "src/pages/CustomerAccountPage.tsx": {
    "path": "src/pages/CustomerAccountPage.tsx",
-   "lines": 360,
+   "lines": 361,
    "exports": [
     "function CustomerAccountPage"
    ],
@@ -85887,7 +87053,7 @@
   },
   "src/pages/PrivacyPage.test.tsx": {
    "path": "src/pages/PrivacyPage.test.tsx",
-   "lines": 106,
+   "lines": 119,
    "is_test": true,
    "rule_comments": [
     "A limpeza por prazo está pausada por regra: nenhuma frase pode voltar a dizer que apaga sozinha.",
@@ -85897,6 +87063,7 @@
    ],
    "tests": [
     "PrivacyPage",
+    "ao encerrar a conta diz que bloqueou, com protocolo, e a quem recorrer",
     "diz que guarda por tempo indeterminado, como pedir exclusão ou bloqueio, e não promete apagar por prazo",
     "declara que a entrega pode estar indisponível em vez de prometer envio",
     "não promete que a cópia por WhatsApp sempre será entregue",
@@ -85908,7 +87075,7 @@
   },
   "src/pages/PrivacyPage.tsx": {
    "path": "src/pages/PrivacyPage.tsx",
-   "lines": 97,
+   "lines": 99,
    "exports": [
     "function PrivacyPage"
    ],
@@ -89202,7 +90369,7 @@
   },
   "tests/api/shared-selections.test.ts": {
    "path": "tests/api/shared-selections.test.ts",
-   "lines": 601,
+   "lines": 636,
    "is_test": true,
    "errors": [
     "A assinatura do logo nao foi pedida.",
@@ -89242,7 +90409,10 @@
     "grava o aprovo pelo token e devolve quando foi salvo",
     "recusa ação fora da lista antes de falar com o banco",
     "responde 404 quando o link não existe mais",
-    "lê quem já respondeu pelo mesmo token"
+    "lê quem já respondeu pelo mesmo token",
+    "de quem é o link (vínculo com o pedido)",
+    "manda ao banco o hash da chave, nunca a chave, e responde sem contar nada",
+    "recusa %s antes de falar com o banco"
    ]
   },
   "tests/api/site-origin.test.ts": {
@@ -90816,10 +91986,59 @@
   }
  },
  "git": {
-  "sha": "ccd3f5aec47253e15ab1da2be5ee1d083c381683",
+  "sha": "f961dc1b393a6a11831cca523484adb3e8fa241b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "f961dc1",
+    "date": "2026-12-28",
+    "author": "adm01-debug",
+    "subject": "[DDL] feat(privacidade): pedido de apagamento bloqueia e guarda tudo, inclusive nos links da pessoa (#830)",
+    "files": [
+     "api/_lib/schemas/sharedSelection.ts",
+     "api/_lib/sharedSelections.ts",
+     "api/shared-selections.ts",
+     "docs/DATABASE_DICTIONARY.md",
+     "docs/DATABASE_FUNCTION_CONTRACTS.md",
+     "docs/DATABASE_SCHEMA.md",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/RUNBOOK_PEDIDO_TITULAR.md",
+     "docs/RUNBOOK_RESTORE_SITE.md",
+     "docs/RUNBOOK_VERIFICACAO_DB.md",
+     "scripts/gerar-indice-etapas.mjs",
+     "shared/privacyNotice.ts",
+     "shared/site-database.types.ts",
+     "site-supabase/supabase/migrations/20261227020000_link_da_pessoa_e_contato_atual.sql",
+     "site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql",
+     "site-supabase/supabase/tests/database/apagamento_automatico_pausado.test.sql",
+     "site-supabase/supabase/tests/database/bloqueio_do_titular.test.sql",
+     "site-supabase/supabase/tests/database/customer_data_erasure.test.sql",
+     "site-supabase/supabase/tests/database/lead_storage.test.sql",
+     "site-supabase/supabase/tests/database/link_da_pessoa.test.sql",
+     "site-supabase/supabase/tests/database/privacy_notice_versions.test.sql",
+     "src/components/brand/BrandKitAccount.test.tsx",
+     "src/components/brand/BrandKitAccount.tsx",
+     "src/components/brand/BrandKitCard.test.tsx",
+     "src/components/brand/BrandKitCard.tsx",
+     "src/lib/contactRequest.ts",
+     "src/lib/controllerIdentity.ts",
+     "src/lib/customerAccount.delete.test.ts",
+     "src/lib/customerAccount.ts",
+     "src/lib/linkOwnership.test.ts",
+     "src/lib/linkOwnership.ts",
+     "src/lib/quoteRequest.ts",
+     "src/lib/sharedSelection.ts",
+     "src/lib/siteSupabase.ts",
+     "src/lib/siteSupabaseConfig.ts",
+     "src/pages/CustomerAccountPage.tsx",
+     "src/pages/CustomerQuotePage.tsx",
+     "src/pages/PrivacyPage.test.tsx",
+     "src/pages/PrivacyPage.tsx",
+     "tests/api/shared-selections.test.ts",
+     "tests/planos-indice.node.mjs"
+    ]
+   },
    {
     "sha": "ccd3f5a",
     "date": "2026-12-28",
@@ -91543,21 +92762,6 @@
      "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
      "tests/api/lead-requests.test.ts"
     ]
-   },
-   {
-    "sha": "123ffe1",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "feat(z): gerador offline do SEO dos produtos a partir do catalogo (Z-025) (#793)",
-    "files": [
-     "docs/AUTOMACAO_LOCAL.md",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/conteudo/CATALOGO_SEO_SNAPSHOT.json",
-     "docs/execucao/PLANO_Z_PROGRESSO.md",
-     "scripts/automation.config.json",
-     "scripts/generate-product-seo.mjs",
-     "tests/generate-product-seo.node.mjs"
-    ]
    }
   ],
   "hot_files": [
@@ -91566,20 +92770,20 @@
     24
    ],
    [
-    "docs/execucao/PLANO_Z_PROGRESSO.md",
-    7
+    "shared/site-database.types.ts",
+    6
    ],
    [
-    "shared/site-database.types.ts",
+    "docs/execucao/PLANO_Z_PROGRESSO.md",
+    6
+   ],
+   [
+    "docs/DATABASE_DICTIONARY.md",
     5
    ],
    [
     "scripts/check-performance-budget.mjs",
     5
-   ],
-   [
-    "docs/DATABASE_DICTIONARY.md",
-    4
    ],
    [
     "src/styles.css",
@@ -91588,6 +92792,34 @@
    [
     "src/pages/QuotePage.tsx",
     4
+   ],
+   [
+    "api/_lib/schemas/sharedSelection.ts",
+    3
+   ],
+   [
+    "api/shared-selections.ts",
+    3
+   ],
+   [
+    "docs/DATABASE_SCHEMA.md",
+    3
+   ],
+   [
+    "site-supabase/supabase/tests/database/lead_storage.test.sql",
+    3
+   ],
+   [
+    "src/lib/sharedSelection.ts",
+    3
+   ],
+   [
+    "src/pages/CustomerQuotePage.tsx",
+    3
+   ],
+   [
+    "src/pages/PrivacyPage.tsx",
+    3
    ],
    [
     ".env.example",
@@ -91612,34 +92844,6 @@
    [
     "src/pages/SwipePage.tsx",
     3
-   ],
-   [
-    "src/pages/QuizPage.tsx",
-    3
-   ],
-   [
-    "src/pages/BackofficePage.tsx",
-    3
-   ],
-   [
-    "tests/api/site-page.test.ts",
-    3
-   ],
-   [
-    "docs/agentes/regras-dominio.md",
-    3
-   ],
-   [
-    "src/pages/KitBuilderPage.tsx",
-    3
-   ],
-   [
-    "api/_lib/commercialTeamAlerts.ts",
-    2
-   ],
-   [
-    "api/_lib/eventosVigia.ts",
-    2
    ]
   ]
  }

@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ccd3f5aec4` · branch `main` · 2026-12-28 21:41 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f961dc1b39` · branch `main` · 2026-12-28 22:01 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -24,6 +24,7 @@
 | `site_private.cron_heartbeats` | Heartbeat dos crons do site (F-87). Uma linha por cron agendado em vercel.json; escrita so pela RPC record_cron_heartbeat. | 7 colunas | migration |
 | `site_private.customer_brand_kits` | Identidade visual da empresa do titular: logotipo e cores. Limite 5/conta.  | 8 colunas | migration |
 | `site_private.customer_briefing_assets` | Logos e referências privadas em PNG, JPEG ou WebP. PDFs ficam bloqueados até existir análise estrutural/CDR isolada e antimalware. | 12 colunas | migration |
+| `site_private.customer_data_vault` | Cofre: copia integral de cada linha mudada por pedido de apagamento (com protocolo) ou excluida pela pessoa na conta (sem protocolo). Sem acesso por API, painel ou service_role; so o administrador do banco. | 7 colunas | migration |
 | `site_private.customer_kits` | Kit de brindes montado pelo titular. Limite 20/conta.  | 10 colunas | migration |
 | `site_private.customer_magazines` | Revista digital gerada pelo titular. Limite 20/conta.  | 13 colunas | migration |
 | `site_private.customer_mockups` | Mockup "ver com minha marca" salvo. Limite 50/conta.  | 7 colunas | migration |
@@ -31,7 +32,7 @@
 | `site_private.customer_occasion_favorites` | IDs de datas comemorativas escolhidas pelo titular. A lista editorial fica no frontend; a conta guarda somente o ID e o vínculo é apagado com auth.users. | 4 colunas | migration |
 | `site_private.customer_profiles` | Perfil do titular na Área do Cliente (nome e empresa). Sem purga automática por inatividade hoje; sai quando a conta é excluída (FK on delete cascade de auth.users) ou quando o titular pede o apagamento dos seus dados (public.erase_customer_data). | 6 colunas | migration |
 | `site_private.customer_selections` | Rascunhos privados do titular, sem preço nem estoque. A FK apaga ao excluir a conta; pedido de apagamento do titular remove via trigger do perfil; arquivados são purgados após 90 dias. | 9 colunas | migration |
-| `site_private.erased_customer_identities` | Túmulos SHA-256 irreversíveis de identidades apagadas por solicitação LGPD; impedem a reapropriação posterior do histórico sem preservar o e-mail. | 3 colunas | migration |
+| `site_private.erased_customer_identities` | Túmulos SHA-256 irreversíveis de identidades apagadas por solicitação LGPD; impedem a reapropriação posterior do histórico sem preservar o e-mail. | 4 colunas | migration |
 | `site_private.notification_deliveries` | Auditoria de entregas futuras. WhatsApp exige consentimento específico antes da criação do registro. Etapa 40: fillfactor 80 deixa espaço para HOT updates nos vários updates por linha (claim, aceite, finalização, webhook); autovacuum mais agressivo que o padrão (20%) evita acúmulo de tuplas mortas. | 23 colunas | migration |
 | `site_private.notification_provider_events` | Deduplicação de eventos de webhook de entrega/devolução (Etapa 30). Sem conteúdo pessoal — apenas ids de correlação do provedor. | 8 colunas | migration |
 | `site_private.pii_read_audit_log` | PF-34: audita leituras (SELECT) de colunas de contato do titular em tabelas de PII. Não armazena o valor lido, só que uma leitura aconteceu, para quem, quando, quantas linhas e com qual filtro. | 10 colunas | migration |
@@ -43,7 +44,7 @@
 | `site_private.quote_requests` | Pedido de orçamento (LGPD art. 7º V/IX). Guardado por 24 meses a partir do envio (coluna retention_until); depois é apagado pelo cron de retenção (public.finalize_site_data_retention). | 20 colunas | migration |
 | `site_private.rate_limit_buckets` | Etapa 30: UNLOGGED de propósito — só hash + contador efêmero, purgado pela retenção diária. Perda em crash reseta uma janela de rate limit, não é um problema de integridade. | 5 colunas | migration |
 | `site_private.shared_selection_rate_limits` | Etapa 30: UNLOGGED de propósito — mesmo racional de rate_limit_buckets. | 4 colunas | migration |
-| `site_private.shared_selections` | Link de seleção compartilhada, opaco e revogável. Expira sozinho em até 30 dias (coluna expires_at) ou antes, se revogado. | 9 colunas | migration |
+| `site_private.shared_selections` | Link de seleção compartilhada, opaco e revogável. Expira sozinho em até 30 dias (coluna expires_at) ou antes, se revogado. | 10 colunas | migration |
 | `site_private.site_rate_limits` | Contadores de uso por chave e janela deslizante.  | 4 colunas | migration |
 | `site_private.status_transitions` | Transições administrativas válidas por entidade (Etapa 8). Fonte única de verdade para os triggers enforce_status_transition; qualquer update de status fora desta tabela é rejeitado com 22023. | 3 colunas | migration |
 | `site_private.storage_deletion_queue` | Fila mínima de objetos privados para remoção pela Storage API; não contém conteúdo do arquivo. | 3 colunas | migration |
@@ -57,7 +58,7 @@
 | `CronName` (TS) | retention \| notifications \| commercial-alerts |  | `api/_lib/cronHeartbeats.ts` |
 | `ProviderEventApplyReason` (TS) | duplicate \| delivery_not_found \| delivery_state_already_set |  | `api/_lib/siteDatabase.ts` |
 | `WebhookEventVersion` (TS) | v1 \| v2 |  | `api/_lib/webhookVersion.ts` |
-| `SHARED_SELECTION_ACTIONS` (TS) | 'create', 'read', 'revoke', 'approval-response', 'approval-responses', 'present' |  | `api/_lib/schemas/sharedSelection.ts` |
+| `SHARED_SELECTION_ACTIONS` (TS) | 'create', 'read', 'revoke', 'approval-response', 'approval-responses', 'link-request', 'present' |  | `api/_lib/schemas/sharedSelection.ts` |
 | `CatalogEditorialStatus` (TS) | published \| draft \| retired |  | `shared/catalogEditorial.ts` |
 | `IDEA_BUDGET_BANDS` (TS) | { value: 'ate-2-mil', label: 'Até R$ 2 mil' }, { value: '2-a-10-mil', label: 'R$ 2 mil a 10 mil' }, { value: '10-a-30-mil', label: 'R$ 10 mil a 30 mil' }, { value: 'acima-30-mil', label: 'Acima de R$ 30 mil' }, { value: 'a-definir', label: 'Ainda não sei' }, |  | `shared/ideaBands.ts` |
 | `IDEA_QUANTITY_BANDS` (TS) | { value: 'ate-50', label: 'Até 50 peças' }, { value: '51-200', label: '51 a 200 peças' }, { value: '201-500', label: '201 a 500 peças' }, { value: '501-2-mil', label: '501 a 2 mil peças' }, { value: 'acima-2-mil', label: 'Mais de 2 mil peças' }, { value: 'a-definir', label: 'Ainda não sei' }, |  | `shared/ideaBands.ts` |
@@ -193,7 +194,7 @@ _nenhum item encontrado_
 
 - `site_private.status_transitions.from_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `site_private.status_transitions.to_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 7/41 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `evento_destinos`, `outbox`, `outbox_entregas`, `evento_inbox`, `evento_publicacao_falha`, `evento_inbox_erros`, `contratos_produzidos`
+- 7/42 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `evento_destinos`, `outbox`, `outbox_entregas`, `evento_inbox`, `evento_publicacao_falha`, `evento_inbox_erros`, `contratos_produzidos`
 
 ## Regras manuais presentes
 

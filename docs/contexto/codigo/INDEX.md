@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ccd3f5aec47253e15ab1da2be5ee1d083c381683` (2026-12-28T20:45:39Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f961dc1b393a6a11831cca523484adb3e8fa241b` (2026-12-28T21:29:35Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (966), Markdown (253), SQL (199), JavaScript (119), JSON (84), CSS (37), YAML (26), Python (8)
+- linguagens: TypeScript (968), Markdown (253), SQL (203), JavaScript (119), JSON (84), CSS (37), YAML (26), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: vercel-functions
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1936 |
-| arquivos_codigo | 1091 |
-| linhas_codigo | 150563 |
+| arquivos_total | 1942 |
+| arquivos_codigo | 1093 |
+| linhas_codigo | 150878 |
 | rotas | 64 |
 | rotas_http_backend | 27 |
 | vistas_por_id | 0 |
@@ -45,10 +45,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | componentes | 136 |
 | hooks | 22 |
 | edge_functions | 0 |
-| tabelas | 42 |
-| migrations | 125 |
+| tabelas | 43 |
+| migrations | 127 |
 | cron_jobs | 0 |
-| testes | 630 |
+| testes | 633 |
 | workflows | 22 |
 | scripts | 64 |
 | docs_md | 253 |
@@ -57,8 +57,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - telas: src/pages (37)
 - componentes: src/components (95), src/pages (37), src/context (3)
 - hooks: src/lib (16), src/components (3), src/context (3)
-- servicos_logica: src/lib (186), api/_lib (54), src/context (4)
-- testes: co-localizado (*.test) (308), tests/ (188), e2e/ (58)
+- servicos_logica: src/lib (187), api/_lib (54), src/context (4)
+- testes: co-localizado (*.test) (309), tests/ (188), e2e/ (58)
 - edge_functions: n/d
 - migrations: site-supabase/supabase/migrations
 - scripts: scripts/maintenance (4), scripts/inventario (3), scripts/regras_negocio (3)
@@ -76,7 +76,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/feed | 0 | 0 | 19 | 10 | 0 | 0 |
 | components/product | 0 | 0 | 13 | 3 | 0 | 0 |
 | context | 0 | 0 | 7 | 3 | 0 | 0 |
-| lib | 0 | 0 | 175 | 20 | 0 | 0 |
+| lib | 0 | 0 | 176 | 20 | 0 | 0 |
 | pages | 11 | 36 | 36 | 23 | 0 | 0 |
 | pages/admin | 0 | 1 | 1 | 1 | 0 | 0 |
 | shared | 0 | 0 | 35 | 0 | 0 | 0 |
@@ -212,27 +212,27 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes_com_nome_duplicado: 0
 - scripts_orfaos: 0
 - env_usadas_nao_declaradas: 1 — ex.: SITE_TEST_APP_SHELL
-- ciclos_de_import: 4
+- ciclos_de_import: 5
 - possiveis_segredos_no_codigo: 3 — ex.: src/lib/approval.test.ts:14, src/pages/ApprovalPage.test.tsx:26, src/pages/ApprovalPrintPage.test.tsx:24
 
 ## Grafo de código (graphify)
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (223)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (224)
 - docs/execucao/PLANO_Z_PROGRESSO.md (60)
 - scripts/check-performance-budget.mjs (59)
 - src/styles.css (45)
 - src/pages/QuotePage.tsx (30)
-- docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (28)
 - e2e/smoke.spec.ts (28)
+- docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (27)
 - docs/plano-z/04-blocos-G-H.md (24)
 - src/lib/analytics.ts (24)
-- src/pages/ProductPage.tsx (24)
 - tests/check-performance-budget.node.mjs (24)
 - src/components/QuoteDrawer.tsx (23)
-- package.json (22)
+- src/pages/ProductPage.tsx (23)
 - docs/inventario-afirmacoes/afirmacoes.json (21)
+- package.json (21)
 - src/App.tsx (21)
 
 ## Workflows
@@ -404,11 +404,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/AUTOMACAO_LOCAL.md` — Automação local — Promo_Brindes_V1 (157 linhas)
 - `docs/CONTRATOS_API.md` — Contratos da API do site — versões e envelope de erro (180 linhas)
 - `docs/CUSTOMER_PORTAL_IMPLEMENTATION_20260909.md` — Área do Cliente — implementação e critérios de aceite (92 linhas)
-- `docs/DATABASE_DICTIONARY.md` — Dicionário de dados — site_private (Etapa 35) (655 linhas)
-- `docs/DATABASE_FUNCTION_CONTRACTS.md` — Contratos das funções do banco do site (Etapas 22 e 23) (372 linhas)
+- `docs/DATABASE_DICTIONARY.md` — Dicionário de dados — site_private (Etapa 35) (673 linhas)
+- `docs/DATABASE_FUNCTION_CONTRACTS.md` — Contratos das funções do banco do site (Etapas 22 e 23) (374 linhas)
 - `docs/DATABASE_INVENTORY_PRINCIPAL.md` — Inventário de tabelas — banco principal (`doufsxqlfjyuvxuezpln`) (415 linhas)
 - `docs/DATABASE_PUBLIC_CONTRACT.md` — Contrato público de dados do Site Promo Brindes (89 linhas)
-- `docs/DATABASE_SCHEMA.md` — Diagrama entidade-relacionamento — site_private (Etapa 48) (74 linhas)
+- `docs/DATABASE_SCHEMA.md` — Diagrama entidade-relacionamento — site_private (Etapa 48) (75 linhas)
 - `docs/EXECUCAO_COMPLEMENTAR_20260922.md` — Execução complementar e correção das evidências — 22/09/2026 (50 linhas)
 - `docs/EXECUCAO_CORRECOES_20260912.md` — Execução das correções prioritárias — 12/09/2026 (68 linhas)
 - `docs/EXECUCAO_FECHAMENTO_TECNICO_20260922.md` — Fechamento das lacunas técnicas priorizadas — 22/09/2026 (54 linhas)
@@ -465,7 +465,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/RUNBOOK_BANCO_PRINCIPAL.md` — Runbook — banco principal (`doufsxqlfjyuvxuezpln`) (99 linhas)
 - `docs/RUNBOOK_FEED_E_ESTUDIO.md` — Runbook — feed, conteúdo e estúdio (Z-299) (199 linhas)
 - `docs/RUNBOOK_INCIDENTES.md` — Runbooks de incidente (Etapa 49) (226 linhas)
-- `docs/RUNBOOK_PEDIDO_TITULAR.md` — Runbook — pedido de apagamento do titular (LGPD art. 18, Etapa 32) (132 linhas)
+- `docs/RUNBOOK_PEDIDO_TITULAR.md` — Runbook — pedido de apagamento do titular (LGPD art. 18, Etapa 32) (159 linhas)
 - `docs/RUNBOOK_PREVIEW_ISOLADO.md` — Preview isolado do Site Promo Brindes (19 linhas)
 - `docs/RUNBOOK_RECONCILIACAO_LEDGER.md` — Runbook — reconciliação do ledger de migrations (Etapa 1 / Etapa 49) (70 linhas)
 - `docs/RUNBOOK_RELEASE.md` — Runbook — release banco isolado → aplicação → smoke (58 linhas)
@@ -482,6 +482,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-28 `f961dc1` [DDL] feat(privacidade): pedido de apagamento bloqueia e guarda tudo, inclusive nos links da pessoa (#830)
 - 2026-12-28 `ccd3f5a` [DDL] feat(comercial): o briefing chega no aviso e pedido sem resposta é lembrado (#835)
 - 2026-12-28 `51e0136` chore(deps): bump the actions-minor-and-patch group across 1 directory with 3 updates (#847)
 - 2026-12-28 `5c17497` chore(deps): bump the npm-minor-and-patch group with 7 updates (#845)
@@ -496,7 +497,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-27 `0c8dd45` chore(docs): indice de execucao dos planos volta a bater com o codigo (#833)
 - 2026-12-27 `6aa1f59` fix: publica as correções de tela que nunca tinham subido e tira a promessa de desconto por volume (#834)
 - 2026-12-27 `95af2f7` [DDL] fix(banco): aviso de lead acompanha o estado do pedido e a falha se refaz (#826)
-- 2026-12-27 `6253299` test(banco): teste de planos não trava mais quando o autovacuum passa no meio (#828)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

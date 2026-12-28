@@ -52,7 +52,9 @@
     "useUnsavedExitGuard"
    ],
    "tabelas": [],
-   "rpcs": [],
+   "rpcs": [
+    "link_my_shared_selections"
+   ],
    "edges": [],
    "canais_realtime": [],
    "flags": [
@@ -61,7 +63,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 63
+   "arquivos_puxados": 69
   },
   {
    "protegida": false,
@@ -1080,6 +1082,7 @@
     "get_site_shared_selection",
     "get_site_shared_selection_logo",
     "increment_magazine_open",
+    "link_site_shared_selections",
     "preflight_site_lead_request",
     "record_approval_event",
     "record_cron_heartbeat",
@@ -1169,7 +1172,9 @@
     "useQuoteCart"
    ],
    "tabelas": [],
-   "rpcs": [],
+   "rpcs": [
+    "link_my_shared_selections"
+   ],
    "edges": [],
    "canais_realtime": [],
    "flags": [
@@ -1182,7 +1187,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 61
+   "arquivos_puxados": 66
   },
   {
    "protegida": false,
@@ -1204,7 +1209,9 @@
    ],
    "hooks_locais": [],
    "tabelas": [],
-   "rpcs": [],
+   "rpcs": [
+    "link_my_shared_selections"
+   ],
    "edges": [],
    "canais_realtime": [],
    "flags": [
@@ -1216,7 +1223,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 38
+   "arquivos_puxados": 43
   },
   {
    "protegida": false,
@@ -1252,6 +1259,7 @@
     "get_my_data_access",
     "get_my_quote_request",
     "get_my_quote_requests",
+    "link_my_shared_selections",
     "request_my_quote_adjustment",
     "withdraw_my_quote_contact_consent",
     "withdraw_my_whatsapp_consent"
@@ -1262,7 +1270,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 20
+   "arquivos_puxados": 22
   },
   {
    "protegida": false,
@@ -1425,15 +1433,19 @@
     "useUnsavedExitGuard"
    ],
    "tabelas": [],
-   "rpcs": [],
+   "rpcs": [
+    "link_my_shared_selections"
+   ],
    "edges": [],
    "canais_realtime": [],
    "flags": [
     "EXPERIMENTS_ENABLED",
     "FEATURE_FLAG_VALUES"
    ],
-   "papeis": [],
-   "arquivos_puxados": 45
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 51
   },
   {
    "protegida": false,
@@ -1586,6 +1598,7 @@
     "get_my_data_access",
     "get_my_quote_request",
     "get_my_quote_requests",
+    "link_my_shared_selections",
     "request_my_quote_adjustment",
     "withdraw_my_quote_contact_consent",
     "withdraw_my_whatsapp_consent"
@@ -1598,7 +1611,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 27
+   "arquivos_puxados": 29
   },
   {
    "protegida": false,
@@ -1752,6 +1765,7 @@
     "get_my_data_access",
     "get_my_quote_request",
     "get_my_quote_requests",
+    "link_my_shared_selections",
     "list_my_brand_kits",
     "list_my_briefing_assets",
     "list_my_magazines",
@@ -1775,7 +1789,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 105
+   "arquivos_puxados": 106
   },
   {
    "protegida": false,
@@ -1975,6 +1989,7 @@
     "get_my_data_access",
     "get_my_quote_request",
     "get_my_quote_requests",
+    "link_my_shared_selections",
     "list_my_brand_kits",
     "list_my_briefing_assets",
     "list_my_kits",
@@ -2005,7 +2020,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 80
+   "arquivos_puxados": 83
   },
   {
    "protegida": false,
@@ -2047,6 +2062,7 @@
     "get_my_data_access",
     "get_my_quote_request",
     "get_my_quote_requests",
+    "link_my_shared_selections",
     "request_my_quote_adjustment",
     "withdraw_my_quote_contact_consent",
     "withdraw_my_whatsapp_consent"
@@ -2062,7 +2078,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 48
+   "arquivos_puxados": 50
   },
   {
    "protegida": false,
@@ -2114,6 +2130,7 @@
     "get_my_data_access",
     "get_my_quote_request",
     "get_my_quote_requests",
+    "link_my_shared_selections",
     "list_my_kits",
     "list_my_magazines",
     "request_my_quote_adjustment",
@@ -2136,7 +2153,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 61
+   "arquivos_puxados": 62
   },
   {
    "protegida": false,
@@ -2190,6 +2207,7 @@
     "get_my_data_access",
     "get_my_quote_request",
     "get_my_quote_requests",
+    "link_my_shared_selections",
     "list_my_brand_kits",
     "list_my_briefing_assets",
     "list_my_magazines",
@@ -2213,7 +2231,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 113
+   "arquivos_puxados": 114
   },
   {
    "protegida": false,
@@ -2427,6 +2445,7 @@
     "delete_my_briefing_asset",
     "delete_my_magazine",
     "duplicate_my_magazine",
+    "link_my_shared_selections",
     "list_my_brand_kits",
     "list_my_briefing_assets",
     "list_my_magazines",
@@ -2447,7 +2466,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 64
+   "arquivos_puxados": 65
   },
   {
    "protegida": false,
@@ -2474,6 +2493,7 @@
    "rpcs": [
     "delete_my_magazine",
     "duplicate_my_magazine",
+    "link_my_shared_selections",
     "list_my_magazines",
     "save_my_magazine",
     "set_my_magazine_archived"
@@ -2489,7 +2509,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 42
+   "arquivos_puxados": 43
   },
   {
    "protegida": false,
@@ -2513,6 +2533,7 @@
    "rpcs": [
     "delete_my_magazine",
     "duplicate_my_magazine",
+    "link_my_shared_selections",
     "list_my_magazines",
     "save_my_magazine",
     "set_my_magazine_archived"
@@ -2528,7 +2549,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 39
+   "arquivos_puxados": 40
   },
   {
    "protegida": false,
@@ -2562,6 +2583,7 @@
    "rpcs": [
     "delete_my_magazine",
     "duplicate_my_magazine",
+    "link_my_shared_selections",
     "list_my_magazines",
     "save_my_magazine",
     "set_my_magazine_archived"
@@ -2577,7 +2599,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 60
+   "arquivos_puxados": 61
   },
   {
    "protegida": false,
@@ -3925,6 +3947,7 @@
     "get_site_shared_selection",
     "get_site_shared_selection_logo",
     "increment_magazine_open",
+    "link_site_shared_selections",
     "preflight_site_lead_request",
     "record_approval_event",
     "record_cron_heartbeat",
@@ -3945,6 +3968,7 @@
    "chamada_por": [
     "src/lib/approvalResponse.ts",
     "src/lib/approvalResponses.ts",
+    "src/lib/linkOwnership.ts",
     "src/lib/presentLink.ts",
     "src/lib/sharedSelection.ts"
    ]

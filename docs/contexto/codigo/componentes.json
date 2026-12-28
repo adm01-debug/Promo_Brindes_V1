@@ -222,7 +222,7 @@
     "BrandKitCard"
    ],
    "export_default": "BrandKitCard",
-   "linhas": 186,
+   "linhas": 188,
    "dominio": "components/brand",
    "hooks_locais": [
     "useCustomerAuth"
@@ -1686,7 +1686,7 @@
     "CustomerAccountPage"
    ],
    "export_default": "CustomerAccountPage",
-   "linhas": 360,
+   "linhas": 361,
    "dominio": "pages",
    "hooks_locais": [
     "useCustomerAuth"
@@ -1910,7 +1910,7 @@
     "PrivacyPage"
    ],
    "export_default": "PrivacyPage",
-   "linhas": 97,
+   "linhas": 99,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],

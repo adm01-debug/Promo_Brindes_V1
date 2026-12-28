@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 274,
+ "total": 275,
  "por_camada": {
   "api": 81,
   "context": 4,
-  "lib": 186,
+  "lib": 187,
   "python": 3
  },
  "arquivos": [
@@ -1295,7 +1295,7 @@
     "sharedSelectionFields"
    ],
    "export_default": null,
-   "linhas": 81,
+   "linhas": 82,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1378,6 +1378,7 @@
     "TIMEOUT_MS",
     "createSharedSelection",
     "hasSharedSelectionLogo",
+    "linkSharedSelectionsToRequest",
     "normalizeSharedSelectionBranding",
     "normalizeSharedSelectionReferences",
     "readApprovalResponses",
@@ -1387,7 +1388,7 @@
     "revokeSharedSelection"
    ],
    "export_default": null,
-   "linhas": 356,
+   "linhas": 383,
    "tabelas": [],
    "rpcs": [
     "approval_events_for_token",
@@ -1395,6 +1396,7 @@
     "get_site_shared_selection",
     "get_site_shared_selection_logo",
     "increment_magazine_open",
+    "link_site_shared_selections",
     "record_approval_event",
     "revoke_site_shared_selection"
    ],
@@ -2250,7 +2252,7 @@
     "handler"
    ],
    "export_default": "handler",
-   "linhas": 155,
+   "linhas": 161,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -4097,7 +4099,7 @@
     "submitContactRequest"
    ],
    "export_default": null,
-   "linhas": 57,
+   "linhas": 58,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -4120,6 +4122,7 @@
    "arquivo": "src/lib/controllerIdentity.ts",
    "camada": "lib",
    "exports": [
+    "AccountBlock",
     "DATA_CONTROLLER_ADDRESS",
     "DATA_CONTROLLER_LEGAL_NAME",
     "DATA_CONTROLLER_NAME",
@@ -4128,12 +4131,13 @@
     "DPO_EMAIL",
     "DPO_NAME",
     "PRIVACY_CONTACT_EMAIL",
+    "accountBlockedMessage",
     "describeDataController",
     "describeDataProtectionOfficer",
     "isControllerIdentityComplete"
    ],
    "export_default": null,
-   "linhas": 55,
+   "linhas": 66,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -4142,7 +4146,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_modulos": [
     "pages"
    ],
@@ -4181,7 +4185,7 @@
     "withdrawMyWhatsappConsent"
    ],
    "export_default": null,
-   "linhas": 359,
+   "linhas": 370,
    "tabelas": [],
    "rpcs": [
     "claim_my_quote_requests",
@@ -5305,6 +5309,32 @@
     "pages"
    ],
    "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/linkOwnership.ts",
+   "camada": "lib",
+   "exports": [
+    "linkSelectionsToAccount",
+    "linkSelectionsToRequest"
+   ],
+   "export_default": null,
+   "linhas": 50,
+   "tabelas": [],
+   "rpcs": [
+    "link_my_shared_selections"
+   ],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 4,
+   "usado_por_modulos": [
+    "lib"
+   ],
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -6763,7 +6793,7 @@
     "submitQuoteRequest"
    ],
    "export_default": null,
-   "linhas": 117,
+   "linhas": 118,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -6780,7 +6810,7 @@
     "lib",
     "pages"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {
@@ -7367,7 +7397,7 @@
     "sharedSelectionUrl"
    ],
    "export_default": null,
-   "linhas": 443,
+   "linhas": 449,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -7376,7 +7406,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 17,
+   "usado_por": 18,
    "usado_por_modulos": [
     "components",
     "components/account",
@@ -7384,7 +7414,7 @@
     "lib",
     "pages"
    ],
-   "coberto_por_testes": 15,
+   "coberto_por_testes": 16,
    "orfao": false
   },
   {
@@ -7530,7 +7560,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 10,
+   "usado_por": 11,
    "usado_por_modulos": [
     "lib"
    ],
@@ -7558,7 +7588,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 16,
+   "usado_por": 17,
    "usado_por_modulos": [
     "components/product",
     "context",
@@ -7572,6 +7602,7 @@
    "arquivo": "src/lib/siteSupabaseConfig.ts",
    "camada": "lib",
    "exports": [
+    "CUSTOMER_SESSION_STORAGE_KEY",
     "SITE_SUPABASE_URL",
     "hasSiteAuthConfiguration",
     "resolveSitePublishableKey",
@@ -7579,7 +7610,7 @@
     "resolveSiteSupabaseUrl"
    ],
    "export_default": null,
-   "linhas": 59,
+   "linhas": 62,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -7595,7 +7626,7 @@
    "papeis": [
     "anon"
    ],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_modulos": [
     "components",
     "context",

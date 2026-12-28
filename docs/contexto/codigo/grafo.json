@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 527,
- "arestas": 1610,
+ "nos": 528,
+ "arestas": 1619,
  "hubs": [
   {
    "arquivo": "src/types.ts",
@@ -29,12 +29,12 @@
    "importado_por": 36
   },
   {
-   "arquivo": "src/context/quoteCart.ts",
-   "importado_por": 33
+   "arquivo": "src/lib/sharedSelection.ts",
+   "importado_por": 34
   },
   {
-   "arquivo": "src/lib/sharedSelection.ts",
-   "importado_por": 32
+   "arquivo": "src/context/quoteCart.ts",
+   "importado_por": 33
   },
   {
    "arquivo": "api/_lib/observability.ts",
@@ -89,6 +89,10 @@
    "importado_por": 17
   },
   {
+   "arquivo": "src/lib/siteSupabase.ts",
+   "importado_por": 17
+  },
+  {
    "arquivo": "src/components/InternalBreadcrumbs.tsx",
    "importado_por": 16
   },
@@ -106,10 +110,6 @@
   },
   {
    "arquivo": "src/lib/productContent.ts",
-   "importado_por": 16
-  },
-  {
-   "arquivo": "src/lib/siteSupabase.ts",
    "importado_por": 16
   },
   {
@@ -161,12 +161,12 @@
    "importado_por": 12
   },
   {
-   "arquivo": "src/lib/whatsappContact.ts",
+   "arquivo": "src/lib/siteRpc.ts",
    "importado_por": 12
   }
  ],
  "ciclos": {
-  "total": 4,
+  "total": 5,
   "maiores": [
    {
     "tamanho": 12,
@@ -213,6 +213,13 @@
     "arquivos": [
      "src/lib/kitBuilder.ts",
      "src/lib/quoteItems.ts"
+    ]
+   },
+   {
+    "tamanho": 2,
+    "arquivos": [
+     "src/lib/linkOwnership.ts",
+     "src/lib/sharedSelection.ts"
     ]
    }
   ]

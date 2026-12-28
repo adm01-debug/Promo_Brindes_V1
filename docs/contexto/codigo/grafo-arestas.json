@@ -1333,6 +1333,7 @@
    "shared/privacyNotice.ts",
    "src/lib/contactEmail.ts",
    "src/lib/http.ts",
+   "src/lib/linkOwnership.ts",
    "src/lib/quoteRequest.ts",
    "src/types.ts"
   ],
@@ -1342,6 +1343,7 @@
   "src/lib/customerAccount.ts": [
    "shared/contactRules.ts",
    "src/lib/customerQuoteContract.ts",
+   "src/lib/linkOwnership.ts",
    "src/lib/quoteCalendar.ts",
    "src/lib/siteRpc.ts",
    "src/lib/siteSupabase.ts",
@@ -1472,6 +1474,11 @@
   "src/lib/leadTime.ts": [
    "shared/holidays.ts",
    "src/lib/quoteBriefing.ts"
+  ],
+  "src/lib/linkOwnership.ts": [
+   "src/lib/sharedSelection.ts",
+   "src/lib/siteRpc.ts",
+   "src/lib/siteSupabase.ts"
   ],
   "src/lib/localStateImport.ts": [
    "src/lib/campaignBrief.ts",
@@ -1621,6 +1628,7 @@
    "src/lib/campaignBrief.ts",
    "src/lib/contactEmail.ts",
    "src/lib/http.ts",
+   "src/lib/linkOwnership.ts",
    "src/lib/quoteBriefing.ts",
    "src/lib/quoteConfirmation.ts",
    "src/lib/quoteItems.ts",
@@ -1686,8 +1694,10 @@
    "src/lib/sharedSelection.ts"
   ],
   "src/lib/sharedSelection.ts": [
+   "src/lib/linkOwnership.ts",
    "src/lib/quoteItems.ts",
    "src/lib/siteOrigin.ts",
+   "src/lib/siteSupabaseConfig.ts",
    "src/lib/visitorErrors.ts",
    "src/types.ts"
   ],
@@ -1921,6 +1931,7 @@
    "src/components/brand/BrandKitCard.tsx",
    "src/context/customerAuth.ts",
    "src/lib/analytics.ts",
+   "src/lib/controllerIdentity.ts",
    "src/lib/customerAccount.ts",
    "src/lib/featureFlags.ts",
    "src/lib/images.ts",
