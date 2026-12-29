@@ -548,7 +548,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-152` | Camada "vida do brinde" na página | `scripts/check-performance-budget.mjs:351`<br>`src/components/product/ProductLife.tsx:1` |
 | `Z-154` | Calculadora por quantidade | `scripts/check-performance-budget.mjs:225`<br>`scripts/check-performance-budget.mjs:324`<br>`src/components/approval/ApprovalPriceSum.tsx:33` |
 | `Z-155` | Verba no quiz vira número | `scripts/check-performance-budget.mjs:317`<br>`src/lib/budgetFit.test.ts:4`<br>`src/lib/budgetFit.test.ts:38` |
-| `Z-156` | Preço no card e na carta | `src/components/product/FeedPriceLine.test.tsx:13`<br>`src/components/product/FeedPriceLine.tsx:1`<br>`src/lib/pg4/pricing/usePriceBands.ts:1` |
+| `Z-156` | Preço no card e na carta | `src/components/product/FeedPriceLine.test.tsx:13`<br>`src/components/product/FeedPriceLine.tsx:1`<br>`src/lib/usePriceBands.ts:1` |
 | `Z-157` | Preço na página de aprovação e na revista | `src/components/approval/ApprovalPriceSum.tsx:1` |
 | `Z-158` | Prazo de produção: view criada pelo agente (ZD-09 autorizada) e regra | `src/lib/techniques.ts:11` |
 | `Z-159` | Prazo honesto na página, na seleção e na aprovação | `scripts/check-performance-budget.mjs:278`<br>`scripts/check-performance-budget.mjs:393`<br>`scripts/content/draft-life-guard.mjs:19` |
