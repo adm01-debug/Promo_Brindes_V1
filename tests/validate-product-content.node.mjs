@@ -309,5 +309,13 @@ test('Z-163: SKU da curadoria sem ficha reprova o validador, nao so avisa', asyn
     assert.match(faltas[0], /Z-163/);
   } finally {
     writeFileSync(curadosPath, original);
+    // Z-163: o validador precisa respeitar o dir injetado, nao so o PRODUCTS_DIR fixo.
+    const dirVazio = mkdtempSync(path.join(tmpdir(), 'produtos-'));
+    try {
+      const { errors: errsDir } = await validateAll({ skipNetwork: true, dir: dirVazio });
+      assert.ok(errsDir.some((e) => /ainda nao tem ficha/.test(e)), 'sem fichas no dir injetado, a curadoria precisa bater');
+    } finally {
+      rmSync(dirVazio, { recursive: true, force: true });
+    }
   }
 });
