@@ -1,7 +1,7 @@
-import { z } from 'zod';
-import { requestSiteRpc } from './_lib/siteDatabase.js';
-import type { ApiRequest, ApiResponse } from './_lib/leadHandler.js';
-import type { Json } from '../shared/site-database.types.js';
+import { z } from "zod";
+import { requestSiteRpc } from "./_lib/siteDatabase.js";
+import type { ApiRequest, ApiResponse } from "./_lib/leadHandler.js";
+import type { Json } from "../shared/site-database.types.js";
 
 /**
  * E140: recebe o erro que o navegador capturou e grava em
@@ -22,7 +22,7 @@ const eventSchema = z
     errorClass: z.string().min(1).max(80).optional(),
     route: z.string().max(200).optional(),
     // `unknown` existe: navegador que n?o se declara ainda precisa ser contado.
-    userAgentKind: z.enum(['desktop', 'mobile', 'tablet', 'bot', 'unknown']),
+    userAgentKind: z.enum(["desktop", "mobile", "tablet", "bot", "unknown"]),
     incidentId: z.string().min(1).max(16).optional(),
     reason: z.string().regex(REASON).optional(),
     commit: z.string().min(7).max(40).optional(),
@@ -41,7 +41,7 @@ function origemPermitida(request: ApiRequest): boolean {
   const raw = request.headers.origin ?? request.headers.Origin;
   const origin = Array.isArray(raw) ? raw[0] : raw;
   if (!origin) return true;
-  return origin === 'http://localhost:5173' || ALLOWED_ORIGIN.test(origin);
+  return origin === "http://localhost:5173" || ALLOWED_ORIGIN.test(origin);
 }
 
 export type ClientErrorsDeps = {
@@ -50,20 +50,20 @@ export type ClientErrorsDeps = {
 
 export function createClientErrorsHandler(deps: ClientErrorsDeps) {
   return async function handler(request: ApiRequest, response: ApiResponse): Promise<void> {
-    response.setHeader('Cache-Control', 'no-store');
-    response.setHeader('X-Content-Type-Options', 'nosniff');
-    if (request.method !== 'POST') {
-      response.setHeader('Allow', 'POST');
-      response.status(405).json({ ok: false, code: 'method_not_allowed' });
+    response.setHeader("Cache-Control", "no-store");
+    response.setHeader("X-Content-Type-Options", "nosniff");
+    if (request.method !== "POST") {
+      response.setHeader("Allow", "POST");
+      response.status(405).json({ ok: false, code: "method_not_allowed" });
       return;
     }
     if (!origemPermitida(request)) {
-      response.status(403).json({ ok: false, code: 'forbidden_origin' });
+      response.status(403).json({ ok: false, code: "forbidden_origin" });
       return;
     }
     const parsed = bodySchema.safeParse(request.body);
     if (!parsed.success) {
-      response.status(400).json({ ok: false, code: 'invalid_body' });
+      response.status(400).json({ ok: false, code: "invalid_body" });
       return;
     }
 
@@ -86,8 +86,8 @@ function toRow(event: z.infer<typeof eventSchema>): Json {
   return {
     occurrence: event.occurrence,
     occurred_at: event.occurredAt ?? new Date().toISOString(),
-    error_class: event.errorClass ?? 'UnknownError',
-    route: event.route ?? '',
+    error_class: event.errorClass ?? "UnknownError",
+    route: event.route ?? "",
     user_agent_kind: event.userAgentKind,
     error_reason: event.reason ?? null,
     incident_id: event.incidentId ?? null,
@@ -97,12 +97,12 @@ function toRow(event: z.infer<typeof eventSchema>): Json {
 
 async function recordInDatabase(events: Json[]): Promise<number> {
   return requestSiteRpc(
-    'record_site_client_errors',
+    "record_site_client_errors",
     { p_events: events },
     async (res) => {
       if (!res.ok) throw new Error(`record_site_client_errors_${res.status}`);
       const gravados = (await res.json()) as number | null;
-      return typeof gravados === 'number' ? gravados : 0;
+      return typeof gravados === "number" ? gravados : 0;
     },
     { timeoutMs: 3_000 },
   );
