@@ -85,6 +85,26 @@ export function isBusinessTime(ms: number): boolean {
 }
 
 /**
+ * Instante em que o expediente abre de novo, contado do instante dado quando
+ * ele esta fora do horario util. Dentro do expediente devolve o proprio
+ * instante, porque nao ha espera pela abertura (Z-221/A15).
+ */
+export function nextBusinessOpening(ms: number): number {
+  if (!Number.isFinite(ms) || isBusinessTime(ms)) return ms;
+  const start = localParts(ms);
+  const cursor = new Date(Date.UTC(start.year, start.month - 1, start.day));
+  for (let guard = 0; guard < MAX_DAYS; guard += 1) {
+    const year = cursor.getUTCFullYear();
+    const month = cursor.getUTCMonth() + 1;
+    const day = cursor.getUTCDate();
+    const open = localMidnightMs(year, month, day) + BUSINESS_OPEN_HOUR * HOUR_MS;
+    if (open > ms && isBusinessDay(dayKey(year, month, day))) return open;
+    cursor.setUTCDate(day + 1);
+  }
+  return ms;
+}
+
+/**
  * Minutos úteis decorridos entre dois instantes, contando apenas o expediente
  * comercial. Criação fora do expediente começa a contar na próxima abertura.
  */
