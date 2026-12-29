@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f961dc1b393a6a11831cca523484adb3e8fa241b",
+  "commit": "2483d4ebb7395009901cfcf72b44a32b01751a46",
   "branch": "main",
-  "data_commit": "2026-12-28T21:29:35Z",
+  "data_commit": "2026-12-29T01:13:28Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "2483d4e",
+    "data": "2026-12-28",
+    "assunto": "fix(catalogo): o motivo do limite aparece quando a bandeja de decisao sobe (#851)"
+   },
    {
     "sha": "f961dc1",
     "data": "2026-12-28",
@@ -126,18 +131,13 @@
     "sha": "e72bd3c",
     "data": "2026-12-26",
     "assunto": "feat: v2 dos webhooks de entrada e contrato Zod do shared-selections (rebase da #802) (#812)"
-   },
-   {
-    "sha": "74310cf",
-    "data": "2026-12-26",
-    "assunto": "infra(ci): crons saem do minuto 0 para a fila do GitHub parar de engolir o disparo (#809)"
    }
   ],
-  "arquivos_mudados_7d": 469,
+  "arquivos_mudados_7d": 470,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 224
+    "mudancas": 223
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/styles.css",
-    "mudancas": 45
+    "mudancas": 46
    },
    {
     "pasta": "src/components/product",
@@ -188,18 +188,18 @@
     "mudancas": 35
    },
    {
-    "pasta": "src/pages/QuotePage.tsx",
-    "mudancas": 30
+    "pasta": "e2e/smoke.spec.ts",
+    "mudancas": 29
    },
    {
-    "pasta": "e2e/smoke.spec.ts",
-    "mudancas": 28
+    "pasta": "src/pages/QuotePage.tsx",
+    "mudancas": 29
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 224
+    "mudancas": 223
    },
    {
     "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -211,15 +211,15 @@
    },
    {
     "arquivo": "src/styles.css",
-    "mudancas": 45
-   },
-   {
-    "arquivo": "src/pages/QuotePage.tsx",
-    "mudancas": 30
+    "mudancas": 46
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
-    "mudancas": 28
+    "mudancas": 29
+   },
+   {
+    "arquivo": "src/pages/QuotePage.tsx",
+    "mudancas": 29
    },
    {
     "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 1942,
   "arquivos_codigo": 1093,
-  "linhas_codigo": 150878,
+  "linhas_codigo": 150886,
   "rotas": 64,
   "rotas_http_backend": 27,
   "vistas_por_id": 0,
@@ -648,7 +648,7 @@
   },
   "e2e/smoke.spec.ts": {
    "arquivos": 1,
-   "linhas": 2471
+   "linhas": 2474
   },
   "e2e/support": {
    "arquivos": 2,
@@ -1092,7 +1092,7 @@
   },
   "src/lib": {
    "arquivos": 348,
-   "linhas": 31912
+   "linhas": 31913
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -1100,7 +1100,7 @@
   },
   "src/pages": {
    "arquivos": 82,
-   "linhas": 15980
+   "linhas": 15985
   },
   "src/repZ287.test.tsx": {
    "arquivos": 1,
@@ -1280,7 +1280,7 @@
   },
   "tests/ui": {
    "arquivos": 50,
-   "linhas": 2908
+   "linhas": 2907
   },
   "tests/validate-agent-instructions.node.mjs": {
    "arquivos": 1,
@@ -1426,7 +1426,7 @@
   },
   {
    "arquivo": "src/lib/useCatalogPageState.ts",
-   "linhas": 574
+   "linhas": 575
   },
   {
    "arquivo": "src/lib/commercialBackofficeContract.ts",

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f961dc1b393a6a11831cca523484adb3e8fa241b` (2026-12-28T21:29:35Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2483d4ebb7395009901cfcf72b44a32b01751a46` (2026-12-29T01:13:28Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1942 |
 | arquivos_codigo | 1093 |
-| linhas_codigo | 150878 |
+| linhas_codigo | 150886 |
 | rotas | 64 |
 | rotas_http_backend | 27 |
 | vistas_por_id | 0 |
@@ -219,12 +219,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (224)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (223)
 - docs/execucao/PLANO_Z_PROGRESSO.md (60)
 - scripts/check-performance-budget.mjs (59)
-- src/styles.css (45)
-- src/pages/QuotePage.tsx (30)
-- e2e/smoke.spec.ts (28)
+- src/styles.css (46)
+- e2e/smoke.spec.ts (29)
+- src/pages/QuotePage.tsx (29)
 - docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (27)
 - docs/plano-z/04-blocos-G-H.md (24)
 - src/lib/analytics.ts (24)
@@ -482,6 +482,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-28 `2483d4e` fix(catalogo): o motivo do limite aparece quando a bandeja de decisao sobe (#851)
 - 2026-12-28 `f961dc1` [DDL] feat(privacidade): pedido de apagamento bloqueia e guarda tudo, inclusive nos links da pessoa (#830)
 - 2026-12-28 `ccd3f5a` [DDL] feat(comercial): o briefing chega no aviso e pedido sem resposta é lembrado (#835)
 - 2026-12-28 `51e0136` chore(deps): bump the actions-minor-and-patch group across 1 directory with 3 updates (#847)
@@ -496,7 +497,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-27 `095c53b` [DDL] feat(banco): a limpeza por prazo nasce pausada e so liga por decisao do dono (#829)
 - 2026-12-27 `0c8dd45` chore(docs): indice de execucao dos planos volta a bater com o codigo (#833)
 - 2026-12-27 `6aa1f59` fix: publica as correções de tela que nunca tinham subido e tira a promessa de desconto por volume (#834)
-- 2026-12-27 `95af2f7` [DDL] fix(banco): aviso de lead acompanha o estado do pedido e a falha se refaz (#826)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -394,7 +394,7 @@
   {
    "arquivo": "e2e/smoke.spec.ts",
    "tipo": "e2e",
-   "linhas": 2471,
+   "linhas": 2474,
    "testa": [],
    "casos": 112
   },
@@ -3173,7 +3173,7 @@
   {
    "arquivo": "src/pages/CatalogPage.compare.test.tsx",
    "tipo": "unit",
-   "linhas": 82,
+   "linhas": 87,
    "testa": [
     "src/context/QuoteCartContext.tsx",
     "src/lib/catalog.ts",
@@ -4875,7 +4875,7 @@
   {
    "arquivo": "tests/ui/classe-so-dentro-de-media.test.ts",
    "tipo": "unit",
-   "linhas": 93,
+   "linhas": 92,
    "testa": [],
    "casos": 2
   },

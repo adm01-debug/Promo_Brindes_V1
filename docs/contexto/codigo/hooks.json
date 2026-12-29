@@ -342,7 +342,7 @@
    "hooks_exportados": [
     "useCatalogPageState"
    ],
-   "linhas": 574,
+   "linhas": 575,
    "dominio": "lib",
    "tabelas": [],
    "rpcs": [],

@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "f961dc1b393a6a11831cca523484adb3e8fa241b",
+  "sha": "2483d4ebb7395009901cfcf72b44a32b01751a46",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-28 22:01 UTC",
+  "generated_at": "2026-12-29 01:21 UTC",
   "files_total": 1740,
   "code_files": 1298,
-  "code_lines": 186458,
+  "code_lines": 186466,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "aff7ff83212e32ef",
+ "facts_hash": "f7268196cc2bdc88",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -15595,7 +15595,7 @@
   {
    "module": "e2e",
    "files": 58,
-   "lines": 8629,
+   "lines": 8632,
    "tables": [],
    "exports": [
     "analytics.ts: CapturedAnalyticsEvent, captureAnalytics, readAnalytics, containsInOrder, expectFunnelSequence",
@@ -16296,7 +16296,7 @@
   {
    "module": "src/lib",
    "files": 348,
-   "lines": 31912,
+   "lines": 31913,
    "tables": [],
    "exports": [
     "afterPointerRelease.ts: afterPointerRelease",
@@ -16452,7 +16452,7 @@
   {
    "module": "src/pages",
    "files": 82,
-   "lines": 15980,
+   "lines": 15985,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -16635,7 +16635,7 @@
   {
    "module": "tests",
    "files": 188,
-   "lines": 26979,
+   "lines": 26978,
    "tables": [
     "constructor",
     "quote_requests",
@@ -44674,7 +44674,7 @@
    },
    {
     "file": "src/pages/CatalogPage.compare.test.tsx",
-    "name": "com a bandeja recolhida o aviso continua só para leitor de tela"
+    "name": "a bandeja aberta não sobe sobre a grade ao mostrar o aviso"
    },
    {
     "file": "src/pages/CommemorativeDatesPage.calendar.test.tsx",
@@ -67521,7 +67521,7 @@
   },
   "e2e/smoke.spec.ts": {
    "path": "e2e/smoke.spec.ts",
-   "lines": 2471,
+   "lines": 2474,
    "is_test": true,
    "navigates": [
     "/catalogo?perfil=novos"
@@ -84998,7 +84998,7 @@
   },
   "src/lib/useCatalogPageState.ts": {
    "path": "src/lib/useCatalogPageState.ts",
-   "lines": 574,
+   "lines": 575,
    "exports": [
     "interface ActiveFilter",
     "type CatalogHistoryPolicy",
@@ -86130,7 +86130,7 @@
   },
   "src/pages/CatalogPage.compare.test.tsx": {
    "path": "src/pages/CatalogPage.compare.test.tsx",
-   "lines": 82,
+   "lines": 87,
    "is_test": true,
    "rule_comments": [
     "E-099: o aviso do limite de comparação precisa chegar ao leitor de tela a cada tentativa."
@@ -86139,7 +86139,7 @@
    "tests": [
     "anúncio do limite de comparação (E-099)",
     "a região viva já existe fora do corpo recolhível e muda a cada tentativa no quarto produto",
-    "com a bandeja recolhida o aviso continua só para leitor de tela"
+    "a bandeja aberta não sobe sobre a grade ao mostrar o aviso"
    ]
   },
   "src/pages/CatalogPage.tsx": {
@@ -91432,7 +91432,7 @@
   },
   "tests/ui/classe-so-dentro-de-media.test.ts": {
    "path": "tests/ui/classe-so-dentro-de-media.test.ts",
-   "lines": 93,
+   "lines": 92,
    "is_test": true,
    "rule_comments": [
     "regras-base para tras — e ainda anunciou \"Nenhuma regra removida\" no commit.",
@@ -91986,10 +91986,23 @@
   }
  },
  "git": {
-  "sha": "f961dc1b393a6a11831cca523484adb3e8fa241b",
+  "sha": "2483d4ebb7395009901cfcf72b44a32b01751a46",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "2483d4e",
+    "date": "2026-12-28",
+    "author": "adm01-debug",
+    "subject": "fix(catalogo): o motivo do limite aparece quando a bandeja de decisao sobe (#851)",
+    "files": [
+     "e2e/smoke.spec.ts",
+     "src/lib/useCatalogPageState.ts",
+     "src/pages/CatalogPage.compare.test.tsx",
+     "src/styles.css",
+     "tests/ui/classe-so-dentro-de-media.test.ts"
+    ]
+   },
    {
     "sha": "f961dc1",
     "date": "2026-12-28",
@@ -92750,24 +92763,12 @@
      "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
      "docs/execucao/PLANO_Z_PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "3aebd9c",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix: reenvio do mesmo pedido volta a devolver o protocolo em vez de erro (E-188) (#799)",
-    "files": [
-     "api/_lib/leadHandler.ts",
-     "api/_lib/siteDatabase.ts",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "tests/api/lead-requests.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    24
+    23
    ],
    [
     "shared/site-database.types.ts",
@@ -92778,6 +92779,10 @@
     6
    ],
    [
+    "src/styles.css",
+    5
+   ],
+   [
     "docs/DATABASE_DICTIONARY.md",
     5
    ],
@@ -92786,12 +92791,12 @@
     5
    ],
    [
-    "src/styles.css",
+    "src/pages/QuotePage.tsx",
     4
    ],
    [
-    "src/pages/QuotePage.tsx",
-    4
+    "e2e/smoke.spec.ts",
+    3
    ],
    [
     "api/_lib/schemas/sharedSelection.ts",
@@ -92839,10 +92844,6 @@
    ],
    [
     "src/pages/IdeaAiPage.tsx",
-    3
-   ],
-   [
-    "src/pages/SwipePage.tsx",
     3
    ]
   ]
