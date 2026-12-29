@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowRight, BellRing, Clock, FileText, Mail, PackageOpen, Re
 import { type FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { BackofficeApprovalActivity } from '../components/BackofficeApprovalActivity';
+import { BackofficeQuoteApproval } from '../components/BackofficeQuoteApproval';
 import { BackofficeSuppressionLookup } from '../components/BackofficeSuppressionLookup';
 import { CustomerRoute } from '../components/CustomerRoute';
 import { Seo } from '../components/Seo';
@@ -551,6 +552,9 @@ function BackofficeDetail({
           <div className="customer-briefing-data__wide"><dt>Observação do cliente</dt><dd>{detail.notes || 'Nenhuma observação adicional foi informada.'}</dd></div>
         </dl>
       </section>
+
+      {/* Z-218: a resposta do link de aprovação chega aqui, no pedido -- antes só colando o token à mão. */}
+      <BackofficeQuoteApproval email={detail.email} />
 
       <section className="customer-detail-section" aria-labelledby="backoffice-proposals">
         <h2 id="backoffice-proposals">Propostas</h2>
