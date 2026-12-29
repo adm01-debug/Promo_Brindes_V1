@@ -40,7 +40,7 @@ export default async function handler(request: CardRequest, response: CardRespon
     const cover = decodeApprovalToken(token);
     if (!cover?.n) {
       response.setHeader('Cache-Control', 'no-store');
-      response.status(404).json({ error: 'invalid_approval', message: 'Cart?o n?o encontrado.' });
+      response.status(404).json({ error: 'invalid_approval', message: 'Cartão não encontrado.' });
       return;
     }
     response.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=604800, immutable');

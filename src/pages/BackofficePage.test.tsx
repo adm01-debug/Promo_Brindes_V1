@@ -18,6 +18,7 @@ vi.mock('../context/customerAuth', () => ({
 vi.mock('../components/CustomerRoute', () => ({ CustomerRoute: ({ children }: { children: React.ReactNode }) => <>{children}</> }));
 vi.mock('../components/Seo', () => ({ Seo: () => null }));
 vi.mock('../lib/commercialBackoffice', () => ({
+  fetchApprovalActivityByEmail: vi.fn(async () => ({ eventos: [], links: 0 })),
   cancelNotificationBacklog: vi.fn(),
   fetchSiteNotificationDeliveryReport: mocks.report,
   fetchSiteQuoteDetail: mocks.fetchSiteQuoteDetail,
