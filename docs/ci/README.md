@@ -26,7 +26,7 @@
 | Production drift detector | [`production-drift.yml`](../../.github/workflows/production-drift.yml) | agendado e dispatch manual | que o SHA publicado na Vercel e o da main (deploy parado ou rollback acidental aparece aqui) | issue de drift de producao com os dois SHAs | issue de drift de producao | — | — |
 | Quality gate | [`quality.yml`](../../.github/workflows/quality.yml) | pull_request e push em main | lint, typecheck, testes com cobertura, e2e, performance budget, ledger de fechamento e os contratos estaticos (env, migration names, claims, persuasao); a segunda etapa repete o e2e em firefox e webkit | a PR fica vermelha e nao entra; push em main fica vermelho e o Release nao roda | aba Actions e o resumo do job; nenhuma notificacao ativa | — | — |
 | Observação pós-release (60 min) | [`release-observation.yml`](../../.github/workflows/release-observation.yml) | workflow_run depois do Release terminar | que /api/health da producao responde em 60 min de janela depois de cada release | falha de health abre issue de incidente com o SHA e os codigos de status observados | issue de incidente pos-release | — | — |
-| Release isolated database then Vercel | [`release.yml`](../../.github/workflows/release.yml) | push em main e dispatch manual | que o SHA da main no isolado do site bate com a URL publicada na Vercel e que as migrations estao aplicadas | a producao nao recebe o deploy e a issue de release fica aberta com o motivo | comentario na conclusao do job e a Observacao pos-release | — | — |
+| Release isolated database then Vercel | [`release.yml`](../../.github/workflows/release.yml) | dispatch manual (site pausado por decisao do dono) | que o SHA da main no isolado do site bate com a URL publicada na Vercel e que as migrations estao aplicadas | a producao nao recebe o deploy e a issue de release fica aberta com o motivo | comentario na conclusao do job e a Observacao pos-release | — | — |
 | Secrets rotation reminder | [`secrets-rotation-reminder.yml`](../../.github/workflows/secrets-rotation-reminder.yml) | agendado e dispatch manual | a issue de rotacao de segredos existe com a data da ultima troca de cada secret | a issue nao e aberta e a rotacao fica esquecida | issue de rotacao de segredos | — | — |
 | Branches e refs órfãs (semanal) | [`stale-branches.yml`](../../.github/workflows/stale-branches.yml) | semanal agendado | quais branches paradas e refs orfas existem, com o commit de cada uma (nunca apaga: o relatorio e a prova de que o trabalho existe antes de qualquer limpeza) | o relatorio nao e publicado e a limpeza do mes seguinte fica sem base | issue de branches orfas | — | — |
 | Workflow lint | [`workflows-lint.yml`](../../.github/workflows/workflows-lint.yml) | pull_request que toca .github/workflows | que os workflows passam no actionlint (sintaxe, expressoes e nomes de contexto validos) | a PR fica vermelha e o workflow quebrado nao entra na main | aba Actions e o resumo do job | — | — |
@@ -161,7 +161,7 @@
 
 ### Release isolated database then Vercel (`release.yml`)
 
-- **Gatilho:** push em main e dispatch manual
+- **Gatilho:** dispatch manual (o site esta pausado por decisao do dono; sem gasto de runner por push)
 - **O que prova:** que o SHA da main no isolado do site bate com a URL publicada na Vercel e que as migrations estao aplicadas
 - **Quando falha:** a producao nao recebe o deploy e a issue de release fica aberta com o motivo
 - **Quem é avisado:** comentario na conclusao do job e a Observacao pos-release
