@@ -36,6 +36,7 @@ import { approvalSocialImage, kitBoxSocialImage } from '../../shared/socialImage
 import ApprovalPresentation from '../components/ApprovalPresentation';
 import ApproveActions from '../components/approval/ApproveActions';
 import ApprovalResponses from '../components/approval/ApprovalResponses';
+import ApprovalPriceSum from '../components/approval/ApprovalPriceSum';
 import '../components/approval/approve-actions.css';
 import './approval.css';
 
@@ -352,6 +353,7 @@ export default function ApprovalPage() {
               link={typeof window !== 'undefined' ? window.location.href : null}
             />
           ) : null}
+          <ApprovalPriceSum items={items.map((item) => ({ sku: item.sku, name: item.name, quantity: item.quantity }))} />
           <ApprovalResponses token={token} />
           <aside className="approval__cta">
             <div>
