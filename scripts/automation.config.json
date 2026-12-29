@@ -40,7 +40,8 @@
     "claims:check": "node scripts/validate-commercial-claims.mjs",
     "test:claims": "node --test tests/validate-commercial-claims.node.mjs",
     "persuasion:check": "node scripts/validate-persuasion-limits.mjs",
-    "test:persuasion": "node --test tests/validate-persuasion-limits.node.mjs"
+    "test:persuasion": "node --test tests/validate-persuasion-limits.node.mjs",
+    "e2e:liberar-preview": "bash scripts/liberar-preview-e2e.sh"
   },
   "registrations": [
     {
@@ -1055,6 +1056,39 @@
         "manual"
       ],
       "reason": "Z-143 do plano Z: converte o video de uso gravado, envia ao R2 e grava a ficha do SKU. Roda na mao de quem grava (precisa de ffmpeg e credencial R2), nunca em producao nem CI. Teste em tests/encode-and-upload.node.mjs, dentro de npm run test:node."
+    },
+    {
+      "id": "preview-e2e-sh",
+      "kind": "helper",
+      "files": [
+        "scripts/liberar-preview-e2e.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/liberar-preview-e2e.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Encerra o dono da porta do `vite preview` antes do Playwright; roda na imagem do navegador, onde so bash e ss existem.",
+      "callers": [
+        "scripts/liberar-preview-e2e.mjs"
+      ]
+    },
+    {
+      "id": "preview-e2e",
+      "kind": "legacy",
+      "files": [
+        "scripts/liberar-preview-e2e.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/liberar-preview-e2e.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Encadeia o script de porta em Node, chamado pelo passo do navegador em .github/workflows/quality.yml; tambem funciona no Windows."
     }
   ],
   "ci": [
