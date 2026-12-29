@@ -29,7 +29,7 @@ afterEach(() => vi.unstubAllEnvs());
 describe('rotas que dependem de flag (shared/flagRoutes.ts)', () => {
   it('toda rota condicional do App está na tabela, e vice-versa', () => {
     const app = readFileSync(join(process.cwd(), 'src/App.tsx'), 'utf8');
-    const condicionais = [...app.matchAll(/\{isRoutePublished\("([^"]+)"\) \? <Route path="([^"]+)"/g)];
+    const condicionais = [...app.matchAll(/\{isRoutePublished\("([^"]+)"\)[^\n]*?<Route path="([^"]+)"/gs)];
     expect(condicionais.filter(([, consultada, montada]) => consultada !== montada)).toEqual([]);
     expect(condicionais.map(([, rota]) => rota).sort()).toEqual(Object.keys(FLAG_ROUTES).sort());
     expect(app).not.toContain('featureFlagEnabled');
