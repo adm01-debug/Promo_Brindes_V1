@@ -19,10 +19,10 @@ function request(body: unknown, method = 'POST'): ApiRequest {
 function evento(over: Record<string, unknown> = {}) {
   return {
     occurrence: '11111111-1111-4111-8111-111111111111',
-    error_class: 'TypeError',
+    errorClass: 'TypeError',
     route: '/catalogo',
-    user_agent_kind: 'desktop',
-    occurred_at: '2026-12-30T12:00:00.000Z',
+    userAgentKind: 'desktop',
+    occurredAt: '2026-12-30T12:00:00.000Z',
     ...over,
   };
 }
@@ -68,6 +68,18 @@ describe('POST /api/client-errors (E140)', () => {
     await handler(request({ events: [] }, 'GET'), response);
 
     expect(result.statusCode).toBe(405);
+  });
+
+  it('aceita o formato exato que a fila do navegador envia', async () => {
+    const record = vi.fn().mockResolvedValue(1);
+    const handler = createClientErrorsHandler({ record });
+    const { result, response } = responseDouble();
+
+    await handler(request({ events: [evento({ route: undefined, errorClass: undefined })] }), response);
+
+    expect(result.statusCode).toBe(204);
+    const [linha] = (record.mock.calls[0]?.[0] ?? []) as Record<string, unknown>[];
+    expect(linha?.error_class).toBe('UnknownError');
   });
 
   it('responde 204 mesmo quando o banco falha: coletor nunca piora a tela', async () => {

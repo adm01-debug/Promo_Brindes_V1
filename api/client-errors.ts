@@ -18,10 +18,11 @@ const REASON = /^[a-z][a-z0-9_]{2,60}$/;
 const eventSchema = z
   .object({
     occurrence: z.string().uuid(),
-    occurredAt: z.string().datetime({ offset: true }),
-    errorClass: z.string().min(1).max(80),
-    route: z.string().max(200),
-    userAgentKind: z.enum(['desktop', 'mobile', 'tablet', 'bot']),
+    occurredAt: z.string().datetime({ offset: true }).optional(),
+    errorClass: z.string().min(1).max(80).optional(),
+    route: z.string().max(200).optional(),
+    // `unknown` existe: navegador que n?o se declara ainda precisa ser contado.
+    userAgentKind: z.enum(['desktop', 'mobile', 'tablet', 'bot', 'unknown']),
     incidentId: z.string().min(1).max(16).optional(),
     reason: z.string().regex(REASON).optional(),
     commit: z.string().min(7).max(40).optional(),
@@ -84,9 +85,9 @@ export function createClientErrorsHandler(deps: ClientErrorsDeps) {
 function toRow(event: z.infer<typeof eventSchema>): Json {
   return {
     occurrence: event.occurrence,
-    occurred_at: event.occurredAt,
-    error_class: event.errorClass,
-    route: event.route,
+    occurred_at: event.occurredAt ?? new Date().toISOString(),
+    error_class: event.errorClass ?? 'UnknownError',
+    route: event.route ?? '',
     user_agent_kind: event.userAgentKind,
     error_reason: event.reason ?? null,
     incident_id: event.incidentId ?? null,
