@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "1a52c0060c311002905f269b5094b99d4688e778",
+  "sha": "f9c57be8f31b36d2b9171eba8d6040f0bc211268",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-29 05:37 UTC",
+  "generated_at": "2026-12-29 07:14 UTC",
   "files_total": 1740,
   "code_files": 1298,
-  "code_lines": 186495,
+  "code_lines": 186497,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "5470d5b82350e431",
+ "facts_hash": "c3d83ed1854c7456",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -15678,7 +15678,7 @@
   {
    "module": "scripts",
    "files": 70,
-   "lines": 28201,
+   "lines": 28203,
    "tables": [
     "a",
     "contacts",
@@ -68285,7 +68285,7 @@
   },
   "scripts/gerar-indice-etapas.mjs": {
    "path": "scripts/gerar-indice-etapas.mjs",
-   "lines": 190,
+   "lines": 192,
    "params": [
     {
      "name": "OUT",
@@ -91998,10 +91998,20 @@
   }
  },
  "git": {
-  "sha": "1a52c0060c311002905f269b5094b99d4688e778",
+  "sha": "f9c57be8f31b36d2b9171eba8d6040f0bc211268",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "f9c57be",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "chore(planos): o indice marca arquivo e linha sem depender do diretorio de chamada (#854)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "scripts/gerar-indice-etapas.mjs"
+    ]
+   },
    {
     "sha": "1a52c00",
     "date": "2026-12-29",
@@ -92769,22 +92779,12 @@
      "docs/audits/auditoria-z296-z297-z298-20261226.md",
      "docs/execucao/PLANO_Z_PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "0559526",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(catalogo): contrato aceita colors heterogeneo em vez de reprovar produto valido (#811)",
-    "files": [
-     "scripts/check-catalog-public-contract.mjs",
-     "tests/catalog-public-contract.node.mjs"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    23
+    24
    ],
    [
     "src/styles.css",
@@ -92813,6 +92813,10 @@
    [
     "src/pages/QuotePage.tsx",
     4
+   ],
+   [
+    "scripts/gerar-indice-etapas.mjs",
+    3
    ],
    [
     "src/components/CatalogComparisonTray.tsx",
@@ -92856,10 +92860,6 @@
    ],
    [
     "api/commercial-alerts.ts",
-    3
-   ],
-   [
-    "tests/api/maxDuration.test.ts",
     3
    ]
   ]
