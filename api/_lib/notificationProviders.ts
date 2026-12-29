@@ -4,6 +4,7 @@
  * fila ficam lá; aqui só mora a conversa com o mundo externo.
  */
 import type { NotificationBriefing, NotificationCampaign, NotificationItem, NotificationJob } from './notificationTypes.js';
+import { firstReplyPromise } from './replyPromise.js';
 
 export type { NotificationJob };
 
@@ -163,11 +164,12 @@ export async function sendEmail(job: NotificationJob, signal: AbortSignal): Prom
     ...(contextLines.length ? ['Contexto registrado:', ...contextLines.map((line) => `• ${line}`)] : []),
     '', 'As observações livres e os dados de contato ficam apenas na área privada para preservar sua privacidade.',
     'Nosso time de especialistas vai analisar o briefing e conversar com você antes de qualquer decisão.',
+    firstReplyPromise(Date.now()),
     accountUrl ? `Acompanhe em: ${accountUrl}` : '', '', 'Promo Brindes · Conectando Marcas e Pessoas',
   ].filter(Boolean).join('\n');
   const itemHtml = job.items.map((item) => `<li>${html(itemDescription(item))}</li>`).join('');
   const contextHtml = contextLines.length ? `<h2 style="font-size:18px">Contexto registrado</h2><ul>${contextLines.map((line) => `<li>${html(line).replaceAll('\n', '<br>')}</li>`).join('')}</ul>` : '';
-  const emailHtml = `<div style="font-family:Arial,sans-serif;color:#151515;line-height:1.55"><p>Olá, ${html(job.contactName)}.</p><h1 style="font-size:24px">Recebemos sua solicitação.</h1><p>Protocolo <strong>#${html(job.protocol)}</strong> · ${html(job.company)}</p><h2 style="font-size:18px">Seleção enviada</h2><ul>${itemHtml}</ul>${contextHtml}<p>As observações livres e os dados de contato ficam apenas na área privada para preservar sua privacidade.</p><p>Nosso time de especialistas vai analisar o briefing e conversar com você antes de qualquer decisão.</p>${accountUrl ? `<p><a href="${html(accountUrl)}">Acompanhar meus orçamentos</a></p>` : ''}<p><strong>Promo Brindes</strong><br>Conectando Marcas e Pessoas</p></div>`;
+  const emailHtml = `<div style="font-family:Arial,sans-serif;color:#151515;line-height:1.55"><p>Olá, ${html(job.contactName)}.</p><h1 style="font-size:24px">Recebemos sua solicitação.</h1><p>Protocolo <strong>#${html(job.protocol)}</strong> · ${html(job.company)}</p><h2 style="font-size:18px">Seleção enviada</h2><ul>${itemHtml}</ul>${contextHtml}<p>As observações livres e os dados de contato ficam apenas na área privada para preservar sua privacidade.</p><p>Nosso time de especialistas vai analisar o briefing e conversar com você antes de qualquer decisão.</p><p>${html(firstReplyPromise(Date.now()))}</p>${accountUrl ? `<p><a href="${html(accountUrl)}">Acompanhar meus orçamentos</a></p>` : ''}<p><strong>Promo Brindes</strong><br>Conectando Marcas e Pessoas</p></div>`;
   const response = await fetch('https://api.resend.com/emails', {
     method: 'POST', signal,
     headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json', 'Idempotency-Key': `quote-${job.requestId}-customer-email` },
