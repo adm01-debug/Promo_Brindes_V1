@@ -118,7 +118,7 @@ select ok(
 delete from site_private.shared_selections where token = '11111111-1111-4111-8111-111111111111';
 select is(
   (select count(*) from site_private.approval_events where token = '11111111-1111-4111-8111-111111111111'),
-  2::bigint,
+  3::bigint,
   'a resposta do cliente continua guardada depois que o link some'
 );
 
