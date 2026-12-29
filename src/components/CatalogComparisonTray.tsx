@@ -1,5 +1,5 @@
 import { X } from 'lucide-react';
-import { useMemo } from 'react';
+import { useLayoutEffect, useMemo, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { productLinkState } from '../lib/catalogReturn';
 import { duelProducts } from '../lib/duel';
@@ -26,13 +26,28 @@ interface CatalogComparisonTrayProps {
 /** Painel local de decisão separado do radar para manter a página focada na busca. */
 export function CatalogComparisonTray({ comparison, expanded, notice, noticeAttempt, onToggleExpanded, onClear, onRemove }: CatalogComparisonTrayProps) {
   const location = useLocation();
+  // E-100: a página desconta esta altura no fim. Observa o contêiner da rota, não a
+  // bandeja: o ::after dela absorve a medida e observá-la criaria laço.
+  const trayRef = useRef<HTMLElement | null>(null);
+  useLayoutEffect(() => {
+    const element = trayRef.current;
+    const container = element?.parentElement;
+    if (!(element instanceof HTMLElement) || !(container instanceof HTMLElement)) return undefined;
+    const publish = () => document.documentElement.style.setProperty('--compare-tray-height', `${Math.ceil(element.getBoundingClientRect().height)}px`);
+    publish();
+    if (typeof ResizeObserver === 'undefined') return undefined;
+    const observer = new ResizeObserver(publish);
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, [expanded, comparison.length]);
+  useLayoutEffect(() => () => { document.documentElement.style.removeProperty('--compare-tray-height'); }, []);
   const [first, second] = comparison;
   const usage = useDuelUsage(first?.sku, second?.sku);
   const duel = useMemo(() => (first && second ? duelProducts(first, second, { usage }) : null), [first, second, usage]);
   if (!comparison.length) return null;
   const linkState = productLinkState(location.pathname, location.search);
   return (
-    <aside className={`compare-tray ${expanded ? 'is-expanded' : ''}`} aria-labelledby="compare-tray-title">
+    <aside ref={trayRef} className={`compare-tray ${expanded ? 'is-expanded' : ''}`} aria-labelledby="compare-tray-title">
       <div className="container compare-tray__inner">
         <div className="compare-tray__header">
           <div><span>Comparação local</span><h2 id="compare-tray-title">{comparison.length} de 3 referências lado a lado</h2></div>

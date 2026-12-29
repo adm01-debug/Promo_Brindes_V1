@@ -3,7 +3,7 @@
  * contato (E-170). Front e funções importam daqui: trocar a versão é uma edição
  * só, e o tipo literal derivado impede um lado de enviar o que o outro recusa.
  */
-export const PRIVACY_NOTICE_VERSION = '2026-12-27';
+export const PRIVACY_NOTICE_VERSION = '2026-12-28';
 export type PrivacyNoticeVersion = typeof PRIVACY_NOTICE_VERSION;
 
 /**
@@ -13,6 +13,7 @@ export type PrivacyNoticeVersion = typeof PRIVACY_NOTICE_VERSION;
  * `site_private.privacy_notice_versions` guarda do lado do banco.
  */
 export const PREVIOUS_PRIVACY_NOTICE_VERSIONS = {
+  '2026-12-27': '2027-01-29T00:00:00.000Z',
   '2026-12-12': '2027-01-28T00:00:00.000Z',
   '2026-12-09': '2027-01-11T00:00:00.000Z',
 } as const;

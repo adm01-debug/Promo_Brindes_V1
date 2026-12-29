@@ -1,6 +1,6 @@
 # Índice de execução dos planos de 22/11/2026
 
-> Gerado por `npm run planos:indice` · 2026-12-28 00:45 UTC · HEAD em `cda398131` · **não edite à mão.**
+> Gerado por `npm run planos:indice` · **não edite à mão.**
 
 Os dois planos de 22/11/2026 e o plano Z de 02/12/2026 descrevem 690 etapas. Este
 arquivo responde uma única pergunta — **quais delas já têm evidência de entrega** — e
@@ -83,8 +83,8 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-037` | Resolver a versão do contrato por requisição | `api/_lib/contractVersion.ts:4`<br>`tests/api/contracts/validation-matrix.contract.test.ts:255` |
 | `E-038` | `v1` continua com um erro por resposta | `api/_lib/apiError.ts:5` |
 | `E-039` | `v2` emite `fields` e 422 consistente | `api/_lib/apiError.ts:5`<br>`src/lib/http.ts:15`<br>`src/lib/http.ts:113` |
-| `E-040` | Versão no envelope do webhook comercial de saída | `api/_lib/commercialTeamAlerts.ts:395` |
-| `E-041` | Versão no envelope dos alertas operacionais | `api/_lib/operationalAlerts.ts:32` |
+| `E-040` | Versão no envelope do webhook comercial de saída | `api/_lib/commercialTeamAlerts.ts:413` |
+| `E-041` | Versão no envelope dos alertas operacionais | `api/_lib/operationalAlerts.ts:97` |
 | `E-042` | Despacho por versão nos webhooks de entrada | `api/_lib/webhookVersion.ts:4`<br>`api/notification-events-resend.ts:77`<br>`api/notification-events-resend.ts:115` |
 | `E-043` | Teste de compatibilidade retroativa com fixtures congelados | `tests/api/contracts/backward-compatibility.contract.test.ts:9`<br>`tests/api/contracts/backward-compatibility.contract.test.ts:17`<br>`tests/api/contracts/leadContractHarness.ts:96` |
 | `E-044` | Marcar `v1` como em descontinuação sem desligar | `api/_lib/apiError.ts:11`<br>`api/_lib/leadHandler.ts:100`<br>`tests/api/contracts/response-shapes.contract.test.ts:137` |
@@ -95,9 +95,9 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-049` | Helpers HTTP compartilhados para os handlers | `api/_lib/httpRequest.ts:1`<br>`api/briefing-assets.ts:97`<br>`api/notification-events-resend.ts:63` |
 | `E-050` | Rejeitar corpo grande antes de lê-lo | `tests/api/notification-events-resend.test.ts:217`<br>`tests/api/notification-events-whatsapp.test.ts:345` |
 | `E-051` | Orçamento de tempo do cron de notificações estoura o limite da função | `api/notifications.ts:27`<br>`api/notifications.ts:36`<br>`api/notifications.ts:40` |
-| `E-052` | Cron de retenção sem folga | `api/retention.ts:19`<br>`tests/api/maxDuration.test.ts:107` |
-| `E-053` | Gate de `maxDuration` somando o pior caso dos quatro crons | `tests/api/maxDuration.test.ts:103`<br>`tests/api/maxDuration.test.ts:107`<br>`tests/api/maxDuration.test.ts:112` |
-| `E-054` | Erro 500 de seleção compartilhada sem nenhum registro | `api/shared-selections.ts:150` |
+| `E-052` | Cron de retenção sem folga | `api/retention.ts:19`<br>`tests/api/maxDuration.test.ts:108` |
+| `E-053` | Gate de `maxDuration` somando o pior caso dos quatro crons | `tests/api/maxDuration.test.ts:104`<br>`tests/api/maxDuration.test.ts:108`<br>`tests/api/maxDuration.test.ts:113` |
+| `E-054` | Erro 500 de seleção compartilhada sem nenhum registro | `api/shared-selections.ts:156` |
 | `E-055` | Log de webhook não pode carregar mensagem de erro | `api/notification-events-resend.ts:189`<br>`api/notification-events-whatsapp.ts:125`<br>`tests/api/notification-events-resend.test.ts:247` |
 | `E-056` | `Cache-Control: no-store` em toda resposta de API | `api/notification-events-resend.ts:52`<br>`api/notification-events-whatsapp.ts:47`<br>`tests/api/notification-events-whatsapp.test.ts:38` |
 | `E-057` | Limitar a concorrência de RPC do webhook do WhatsApp | `api/notification-events-whatsapp.ts:24`<br>`api/notification-events-whatsapp.ts:139`<br>`tests/api/notification-events-whatsapp.test.ts:359` |
@@ -110,47 +110,47 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-064` | Campo "Nome da campanha" descarta o espaço digitado | `src/context/QuoteCartContext.test.ts:66`<br>`src/context/quoteCartReducer.ts:129` |
 | `E-065` | Quantidade de kits não aceita apagar nem valor intermediário | `src/pages/KitBuilderPage.test.tsx:108`<br>`src/pages/KitBuilderPage.tsx:203`<br>`src/pages/QuotePage.tsx:567` |
 | `E-066` | Sucesso do pedido de ajuste é apagado no mesmo instante | `src/pages/CustomerQuotePage.adjustment.test.tsx:48`<br>`src/pages/CustomerQuotePage.tsx:289` |
-| `E-067` | Mensagem técnica da RPC chega crua ao cliente | `src/lib/customerAccount.rpc.test.ts:67`<br>`src/lib/customerAccount.ts:129`<br>`src/lib/customerAccount.ts:150` |
+| `E-067` | Mensagem técnica da RPC chega crua ao cliente | `src/lib/customerAccount.rpc.test.ts:67`<br>`src/lib/customerAccount.ts:136`<br>`src/lib/customerAccount.ts:157` |
 | `E-068` | Validação local do ajuste mostra erro de rede | `src/pages/CustomerQuotePage.adjustment.test.tsx:39`<br>`src/pages/CustomerQuotePage.tsx:268` |
 | `E-069` | "Sair" ignora o erro e deixa a sessão ativa | `src/context/CustomerAuthContext.test.tsx:117`<br>`src/context/CustomerAuthContext.tsx:101` |
-| `E-070` | "Preparando link…" pode ficar para sempre | `src/lib/sharedSelection.test.ts:323`<br>`src/lib/sharedSelection.ts:266` |
+| `E-070` | "Preparando link…" pode ficar para sempre | `src/lib/sharedSelection.test.ts:323`<br>`src/lib/sharedSelection.ts:268` |
 | `E-071` | Envio falha com erro cru em Safari antigo | `src/lib/browserCompat.test.ts:4`<br>`src/lib/browserCompat.ts:3` |
 | `E-072` | Falha de ação no back-office apaga o pedido inteiro | `src/pages/BackofficePage.test.tsx:163`<br>`src/pages/BackofficePage.tsx:434` |
 | `E-073` | Rascunho de proposta é zerado a cada recarga do detalhe | `src/pages/BackofficePage.test.tsx:86`<br>`src/pages/BackofficePage.tsx:447` |
 | `E-074` | "Link copiado" permanece depois de a seleção mudar | `src/components/QuoteDrawer.tsx:152` |
-| `E-075` | Área do cliente mostra "Carregando…" e erro ao mesmo tempo | `src/pages/CustomerAccountPage.test.tsx:55`<br>`src/pages/CustomerAccountPage.test.tsx:66`<br>`src/pages/CustomerAccountPage.tsx:244` |
-| `E-076` | Histórico refaz uma RPC de escrita a cada filtro e a cada mudança de sessão | `src/pages/CustomerAccountPage.test.tsx:41`<br>`src/pages/CustomerAccountPage.tsx:52` |
+| `E-075` | Área do cliente mostra "Carregando…" e erro ao mesmo tempo | `src/pages/CustomerAccountPage.test.tsx:55`<br>`src/pages/CustomerAccountPage.test.tsx:66`<br>`src/pages/CustomerAccountPage.tsx:245` |
+| `E-076` | Histórico refaz uma RPC de escrita a cada filtro e a cada mudança de sessão | `src/pages/CustomerAccountPage.test.tsx:41`<br>`src/pages/CustomerAccountPage.tsx:53` |
 | `E-077` | Validade da proposta usa o fuso do dispositivo | `src/lib/customerAccount.test.ts:63`<br>`src/lib/customerAccount.ts:70` |
 | `E-078` | Nova tentativa de categorias não volta ao carregamento | `src/lib/hooks.categories.test.tsx:9`<br>`src/lib/hooks.ts:109`<br>`src/lib/hooks.ts:125` |
 | `E-079` | "Apagar rascunho" não apaga o nome da seleção | `src/pages/QuotePage.tsx:606` |
-| `E-080` | Data inválida derruba a página do cliente | `src/components/SavedSelections.tsx:12`<br>`src/pages/CustomerAccountPage.tsx:22`<br>`src/pages/CustomerQuotePage.tsx:28` |
+| `E-080` | Data inválida derruba a página do cliente | `src/components/SavedSelections.tsx:12`<br>`src/pages/CustomerAccountPage.tsx:23`<br>`src/pages/CustomerQuotePage.tsx:28` |
 | `E-081` | Montar kit usa API de identificador sem alternativa | `src/lib/browserCompat.test.ts:4`<br>`src/lib/browserCompat.ts:4` |
 | `E-082` | Seleção compartilhada e orçamento histórico sem imagem de reserva | `src/lib/images.ts:18`<br>`src/pages/CustomerQuotePage.adjustment.test.tsx:95`<br>`src/pages/SharedSelectionPage.test.tsx:65` |
-| `E-083` | Confirmação de exclusão de conta é sensível a maiúsculas | `src/lib/customerAccount.delete.test.ts:8`<br>`src/lib/customerAccount.ts:330` |
+| `E-083` | Confirmação de exclusão de conta é sensível a maiúsculas | `src/lib/customerAccount.delete.test.ts:8`<br>`src/lib/customerAccount.ts:339` |
 | `E-084` | Back-office aceita página além do total | `src/pages/BackofficePage.test.tsx:183`<br>`src/pages/BackofficePage.test.tsx:190`<br>`src/pages/BackofficePage.tsx:723` |
 | `E-085` | Gravação do rascunho a cada tecla e a cada aviso | `src/pages/QuotePage.context.test.tsx:508`<br>`src/pages/QuotePage.tsx:59`<br>`src/pages/QuotePage.tsx:424` |
 | `E-086` | Rascunhos de quantidade não são limpos ao remover item | `src/components/QuoteDrawer.tsx:143`<br>`src/pages/QuotePage.tsx:172` |
 | `E-087` | Proposta assinada abre em nova aba em vez de sair da aplicação | `src/pages/CustomerQuotePage.tsx:244` |
 | `E-088` | Nova tentativa da seleção compartilhada recarrega a página inteira | `src/pages/SharedSelectionPage.tsx:60` |
 | `E-089` | Monte seu kit mostra 12 resultados sem "carregar mais" | `e2e/smoke.spec.ts:2258`<br>`src/pages/KitBuilderPage.e089.test.tsx:16`<br>`src/pages/KitBuilderPage.e089.test.tsx:57` |
-| `E-090` | Título da home é lido duas vezes pelo leitor de tela | `e2e/smoke.spec.ts:2355` |
+| `E-090` | Título da home é lido duas vezes pelo leitor de tela | `e2e/smoke.spec.ts:2360` |
 | `E-091` | Atributo de nome proibido em 14 elementos sem papel | `e2e/smoke.spec.ts:267` |
 | `E-092` | Campo de arquivo oculto continua na ordem de tabulação | `src/components/BriefingAssetUploader.test.tsx:128` |
 | `E-093` | Alerta de indisponibilidade recebe foco sem indicador visível | `src/pages/QuotePage.context.test.tsx:684` |
 | `E-094` | Passo futuro do briefing com contraste abaixo do mínimo | `e2e/smoke.spec.ts:180`<br>`e2e/smoke.spec.ts:221`<br>`src/pages/QuotePage.context.test.tsx:668` |
-| `E-095` | Diferença na tabela de comparação indicada só por cor | `e2e/smoke.spec.ts:1379`<br>`src/components/CatalogComparisonTray.tsx:76` |
+| `E-095` | Diferença na tabela de comparação indicada só por cor | `e2e/smoke.spec.ts:1379`<br>`src/components/CatalogComparisonTray.tsx:91` |
 | `E-096` | Chips de filtro não dizem que removem o filtro | `e2e/smoke.spec.ts:1383` |
 | `E-097` | Avisos montados já com conteúdo não são anunciados | `e2e/smoke.spec.ts:1729`<br>`src/components/Layout.tsx:445`<br>`src/lib/liveRegion.ts:4` |
 | `E-098` | Rolagem suave ignora a preferência por menos movimento | `src/lib/useCatalogPageState.ts:476` |
-| `E-099` | Botão de comparar desabilitado esconde o motivo | `e2e/smoke.spec.ts:2273`<br>`src/components/CatalogComparisonTray.tsx:44`<br>`src/lib/useCatalogPageState.test.tsx:168` |
-| `E-100` | Calendário de datas sem nome completo e com tipo só por cor | `src/pages/CommemorativeDatesPage.calendar.test.tsx:16`<br>`src/pages/CommemorativeDatesPage.tsx:46` |
+| `E-099` | Botão de comparar desabilitado esconde o motivo | `e2e/smoke.spec.ts:2273`<br>`src/components/CatalogComparisonTray.tsx:59`<br>`src/lib/useCatalogPageState.test.tsx:168` |
+| `E-100` | Calendário de datas sem nome completo e com tipo só por cor | `e2e/smoke.spec.ts:2289`<br>`src/components/CatalogComparisonTray.tsx:29`<br>`src/pages/CatalogPage.compare.test.tsx:88` |
 | `E-101` | Erro de e-mail no login sem marcação nem foco | `e2e/smoke.spec.ts:1383`<br>`src/pages/CustomerLoginPage.tsx:90` |
 | `E-102` | Estados de carregamento não são anunciados | `src/components/CatalogFeedback.tsx:16`<br>`src/components/CatalogFilterPanel.loading.test.tsx:8`<br>`src/components/CatalogFilterPanel.loading.test.tsx:32` |
 | `E-103` | Envio de arquivo desabilita o conjunto e derruba o foco | `src/components/BriefingAssetUploader.tsx:141` |
-| `E-104` | Rótulos em inglês sem marcação de idioma | `e2e/smoke.spec.ts:2329` |
-| `E-105` | Estado da cor é anunciado duas vezes | `e2e/smoke.spec.ts:2340` |
+| `E-104` | Rótulos em inglês sem marcação de idioma | `e2e/smoke.spec.ts:2334` |
+| `E-105` | Estado da cor é anunciado duas vezes | `e2e/smoke.spec.ts:2345` |
 | `E-106` | Bordas de controles abaixo de 3:1 | `tests/ui/estilos-legibilidade.test.ts:53`<br>`tests/ui/estilos-legibilidade.test.ts:56` |
-| `E-107` | Estado "ativo" desaparece no modo de alto contraste | `e2e/smoke.spec.ts:2376` |
+| `E-107` | Estado "ativo" desaparece no modo de alto contraste | `e2e/smoke.spec.ts:2381` |
 | `E-108` | Varredura automática não cobre tamanho de alvo nem casos indeterminados | `e2e/smoke.spec.ts:234`<br>`tests/ui/estilos-legibilidade.test.ts:24` |
 | `E-109` | Varredura em sobreposições e nas rotas hoje ignoradas | `e2e/smoke.spec.ts:241`<br>`e2e/smoke.spec.ts:1768` |
 | `E-110` | Home dispara até oito consultas ao catálogo para usar só a imagem | `e2e/performance-network.spec.ts:3`<br>`e2e/performance-network.spec.ts:53`<br>`e2e/performance-network.spec.ts:70` |
@@ -178,14 +178,14 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-132` | Descrição do produto cortada em tamanhos diferentes | `shared/structuredData.ts:8`<br>`shared/structuredData.ts:16`<br>`src/lib/productSeo.ts:7` |
 | `E-133` | Trilha de navegação não é publicada | `api/site-page.ts:40`<br>`shared/structuredData.ts:40`<br>`src/pages/CatalogsPage.tsx:115` |
 | `E-134` | Produtos sem data de última modificação | `api/sitemap.ts:40` |
-| `E-135` | URL com barra no fim responde 404 enquanto a página aparece | `tests/ui/seo-shell-infra.test.tsx:46` |
+| `E-135` | URL com barra no fim responde 404 enquanto a página aparece | `tests/ui/seo-shell-infra.test.tsx:48` |
 | `E-136` | Landings de ideias listadas à mão | `api/sitemap.ts:72`<br>`tests/api/sitemap-idea-landings.test.ts:5`<br>`tests/api/sitemap-idea-landings.test.ts:24` |
-| `E-137` | Caminho das funções não é bloqueado para rastreadores | `tests/ui/seo-shell-infra.test.tsx:52` |
+| `E-137` | Caminho das funções não é bloqueado para rastreadores | `tests/ui/seo-shell-infra.test.tsx:54` |
 | `E-138` | Ano futuro das datas indexável sem estar no sitemap | `api/site-page.ts:332`<br>`src/pages/CommemorativeDatesPage.tsx:303`<br>`tests/api/site-page.test.ts:352` |
-| `E-139` | Dado da organização só existe no cliente | `src/pages/HomePage.tsx:127`<br>`tests/ui/seo-shell-infra.test.tsx:73` |
+| `E-139` | Dado da organização só existe no cliente | `src/pages/HomePage.tsx:127`<br>`tests/ui/seo-shell-infra.test.tsx:75` |
 | `E-140` | Metadados de compartilhamento incompletos | `api/_lib/pageShell.ts:144`<br>`shared/socialMeta.ts:4`<br>`src/components/Seo.tsx:58` |
 | `E-141` | Página não indexável publica canonical para si mesma | `api/_lib/pageShell.ts:142`<br>`src/components/Seo.tsx:69`<br>`tests/api/product-page.test.ts:108` |
-| `E-142` | Shell do servidor não tem texto nenhum no corpo | `api/_lib/pageShell.ts:68`<br>`tests/ui/seo-shell-infra.test.tsx:169` |
+| `E-142` | Shell do servidor não tem texto nenhum no corpo | `api/_lib/pageShell.ts:68`<br>`tests/ui/seo-shell-infra.test.tsx:177` |
 | `E-143` | Política explícita para o catálogo com parâmetros | `shared/catalogIndexing.ts:4`<br>`tests/ui/seo-route-parity.test.tsx:196` |
 | `E-144` | Menu móvel não rola e esconde os últimos links | `tests/ui/menu-movel-rolagem.test.tsx:14`<br>`tests/ui/menu-movel-rolagem.test.tsx:18` |
 | `E-145` | Campos com fonte pequena fazem o iOS dar zoom | `scripts/check-performance-budget.mjs:560` |
@@ -207,7 +207,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-161` | Nenhum teste cobre estouro horizontal nas rotas de conversão | `e2e/smoke.spec.ts:1556` |
 | `E-162` | Dependência circular entre o tratador de lead e o cron de notificações | `api/_lib/apiTypes.ts:3`<br>`api/_lib/leadHandler.ts:17`<br>`tests/api/architecture-boundaries.test.ts:38` |
 | `E-163` | Quatro implementações diferentes de chamada ao banco isolado | `api/_lib/siteDatabase.ts:308`<br>`tests/api/architecture-boundaries.test.ts:50` |
-| `E-164` | Duas chamadas de RPC fora do contrato tipado | `api/_lib/commercialTeamAlerts.ts:204`<br>`api/_lib/sharedSelections.ts:12`<br>`api/_lib/siteDatabase.ts:308` |
+| `E-164` | Duas chamadas de RPC fora do contrato tipado | `api/_lib/commercialTeamAlerts.ts:207`<br>`api/_lib/sharedSelections.ts:12`<br>`api/_lib/siteDatabase.ts:308` |
 | `E-165` | Padrão de identificador redefinido em cinco arquivos com duas formas | `api/_lib/identifiers.ts:2`<br>`tests/api/architecture-boundaries.test.ts:108` |
 | `E-166` | Validação de contato duplicada entre front e funções | `api/_lib/schemas/lead.ts:48`<br>`shared/contactRules.ts:1`<br>`src/lib/contactDraft.test.ts:44` |
 | `E-167` | Origem pública fixa em oito arquivos, dois ignorando a variável | `api/_lib/publicProductPage.ts:12`<br>`shared/campaignCard.ts:48`<br>`shared/siteOrigin.ts:2` |
@@ -229,19 +229,19 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-183` | Build do empacotador roda três vezes e a suíte roda duas **[regra 8]** | `.github/workflows/quality.yml:132`<br>`scripts/check-performance-budget.mjs:210` |
 | `E-184` | Mensagem do servidor com nome técnico de campo chega ao visitante | `src/lib/http.test.ts:58`<br>`src/lib/http.test.ts:154`<br>`src/lib/http.ts:12` |
 | `E-185` | Erro bruto do banco e erro de configuração renderizados como texto da interface | `e2e/smoke.spec.ts:871`<br>`src/lib/catalog.requests.test.ts:100`<br>`src/lib/catalog.test.ts:117` |
-| `E-186` | Aviso de privacidade não nomeia controlador, encarregado nem base legal | `src/pages/PrivacyPage.tsx:52`<br>`tests/ui/aviso-privacidade.test.tsx:17`<br>`tests/ui/aviso-privacidade.test.tsx:21` |
-| `E-187` | Transferência internacional de dados não é informada | `src/pages/PrivacyPage.test.tsx:51`<br>`src/pages/PrivacyPage.test.tsx:67`<br>`src/pages/PrivacyPage.tsx:88` |
+| `E-186` | Aviso de privacidade não nomeia controlador, encarregado nem base legal | `src/pages/PrivacyPage.tsx:54`<br>`tests/ui/aviso-privacidade.test.tsx:17`<br>`tests/ui/aviso-privacidade.test.tsx:21` |
+| `E-187` | Transferência internacional de dados não é informada | `src/pages/PrivacyPage.test.tsx:64`<br>`src/pages/PrivacyPage.test.tsx:80`<br>`src/pages/PrivacyPage.tsx:90` |
 | `E-188` | Recibo de consentimento datado pelo relógio do visitante | `api/_lib/contracts.ts:341`<br>`api/_lib/contracts.ts:477`<br>`api/_lib/schemas/lead.ts:35` |
 | `E-189` | Aviso de privacidade distante do ponto de coleta no acesso à conta | `src/pages/CustomerLoginPage.tsx:210`<br>`tests/ui/reenvio-acesso.test.tsx:45`<br>`tests/ui/reenvio-acesso.test.tsx:177` |
 | `E-190` | Data em formato técnico no e-mail, agenda no fuso do navegador e arquivo de calendário incompleto | `src/lib/commemorativeDates.test.ts:112`<br>`src/lib/commemorativeDates.test.ts:132`<br>`src/lib/commemorativeDates.ts:319` |
 | `N-001` | [alto · S] · Preservar a origem no link de produto | `e2e/smoke.spec.ts:1422`<br>`src/components/BackLink.tsx:9`<br>`src/components/ProductCard.tsx:28` |
 | `N-002` | [alto · S] · "Voltar aos resultados" na ficha de produto | `e2e/smoke.spec.ts:1422`<br>`src/components/BackLink.tsx:9`<br>`src/lib/catalogReturn.test.ts:4` |
 | `N-003` | [alto · S] · Componente único de retorno | `src/components/BackLink.tsx:15` |
-| `N-004` | [alto · S] · Allowlist de rotas de retorno depois do login | `e2e/smoke.spec.ts:1460`<br>`src/lib/customerAccount.test.ts:27`<br>`src/lib/customerAccount.ts:347` |
+| `N-004` | [alto · S] · Allowlist de rotas de retorno depois do login | `e2e/smoke.spec.ts:1460`<br>`src/lib/customerAccount.test.ts:27`<br>`src/lib/customerAccount.ts:358` |
 | `N-005` | [alto · S] · Propagar o destino de retorno em todos os convites de login | `e2e/smoke.spec.ts:1460` |
 | `N-006` | [alto · S] · Memória da última lista vista | `e2e/journey.spec.ts:130`<br>`src/lib/catalogReturn.test.ts:4`<br>`src/lib/catalogReturn.ts:3` |
 | `N-007` | [alto · S] · "Voltar ao kit" quando a seleção nasceu no montar kit | `src/lib/quoteOrigin.test.ts:5`<br>`src/lib/quoteOrigin.test.ts:9`<br>`src/lib/quoteOrigin.ts:2` |
-| `N-008` | [médio · S] · Preservar os filtros da lista ao abrir e voltar do detalhe do orçamento | `src/pages/CustomerAccountPage.tsx:144`<br>`src/pages/CustomerQuotePage.return.test.tsx:28`<br>`src/pages/CustomerQuotePage.return.test.tsx:39` |
+| `N-008` | [médio · S] · Preservar os filtros da lista ao abrir e voltar do detalhe do orçamento | `src/pages/CustomerAccountPage.tsx:145`<br>`src/pages/CustomerQuotePage.return.test.tsx:28`<br>`src/pages/CustomerQuotePage.return.test.tsx:39` |
 | `N-009` | [médio · S] · Ações de retorno nas telas de "não encontrado" | `src/components/ReturnActions.tsx:14`<br>`src/pages/NotFoundPage.test.tsx:19`<br>`src/pages/NotFoundPage.test.tsx:24` |
 | `N-010` | [médio · S] · Vocabulário único de direção | `src/components/BackLink.tsx:17`<br>`src/components/ReturnActions.tsx:17` |
 | `N-011` | [médio · S] · Retorno na área do cliente com sessão visível | `src/pages/CustomerQuotePage.return.test.tsx:46` |
@@ -297,7 +297,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-061` | [médio · S] · Trilha nas páginas de segundo nível | `tests/ui/trilha-segundo-nivel.test.ts:5`<br>`tests/ui/trilha-segundo-nivel.test.ts:17` |
 | `N-062` | [médio · S] · Primeiro título único e coerente com o menu | `tests/ui/vocabulario-navegacao.test.ts:44` |
 | `N-063` | [médio · S] · Home espelhando a hierarquia do menu | `e2e/smoke.spec.ts:646`<br>`src/pages/HomePage.tsx:324` |
-| `N-064` | [médio · S] · Botão de voltar ao topo e foco nos resultados ao paginar | `e2e/catalog-continuo.spec.ts:124`<br>`e2e/smoke.spec.ts:2396`<br>`e2e/smoke.spec.ts:2412` |
+| `N-064` | [médio · S] · Botão de voltar ao topo e foco nos resultados ao paginar | `e2e/catalog-continuo.spec.ts:124`<br>`e2e/smoke.spec.ts:2401`<br>`e2e/smoke.spec.ts:2417` |
 | `N-065` | [médio · M] · Índice de ideias e entrada no menu | `api/site-page.ts:152`<br>`api/sitemap.ts:58`<br>`e2e/smoke.spec.ts:690` |
 | `N-066` | [médio · S] · Atalhos de pular para filtros e resultados | `e2e/skip-links.spec.ts:3`<br>`src/pages/CatalogPage.tsx:236`<br>`tests/ui/atalho-de-resultados.test.ts:8` |
 | `N-067` | [médio · S] · 404 com busca e caminhos populares | `e2e/account-journeys.spec.ts:199`<br>`src/pages/NotFoundPage.test.tsx:17`<br>`src/pages/NotFoundPage.tsx:30` |
@@ -332,7 +332,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-096` | [médio · S] · Instrumentar falha de carregamento | `src/components/AppErrorBoundary.tsx:6`<br>`src/components/AppErrorBoundary.tsx:37`<br>`src/components/CatalogFeedback.tsx:51` |
 | `N-097` | [baixo · S] · Transição de entrada do painel respeitando a preferência | `tests/scripts/sobreposicao-transicao.test.ts:5`<br>`tests/scripts/sobreposicao-transicao.test.ts:8` |
 | `N-098` | [baixo · S] · Transição de hover e foco somente onde há ponteiro | `tests/scripts/reduced-motion-feedback.test.ts:54`<br>`tests/scripts/reduced-motion-feedback.test.ts:55`<br>`tests/scripts/reduced-motion-feedback.test.ts:57` |
-| `N-099` | [médio · S] · Testes de feedback de navegação | `e2e/smoke.spec.ts:2427`<br>`e2e/smoke.spec.ts:2430`<br>`e2e/smoke.spec.ts:2449` |
+| `N-099` | [médio · S] · Testes de feedback de navegação | `e2e/smoke.spec.ts:2432`<br>`e2e/smoke.spec.ts:2435`<br>`e2e/smoke.spec.ts:2454` |
 | `N-100` | [médio · S] · Orçamento de deslocamento de layout nas rotas principais | `e2e/web-vitals.spec.ts:4` |
 | `N-101` | [alto · S] · Botões do back-office sem estilo nenhum | `tests/ui/botoes-backoffice.test.ts:9`<br>`tests/ui/botoes-backoffice.test.ts:12` |
 | `N-102` | [alto · M] · Reduzir as variantes de botão a quatro papéis declarados | `tests/ui/css-sem-alvo.test.ts:39`<br>`tests/ui/css-sem-alvo.test.ts:75`<br>`tests/ui/tokens-e-botoes-unicos.test.ts:40` |
@@ -468,7 +468,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-057` | Card-quadro de produto | `scripts/check-performance-budget.mjs:14` |
 | `Z-058` | Item "pergunta" (Experiência 1, CA016/CA021) | `e2e/feed-a11y.mobile.spec.ts:22`<br>`e2e/feed-shell.mobile.spec.ts:12`<br>`e2e/feed-shell.mobile.spec.ts:161` |
 | `Z-059` | Item "ideia" e item "kit" | `e2e/feed-editorial.mobile.spec.ts:4`<br>`e2e/feed-to-briefing.mobile.spec.ts:38`<br>`src/components/feed/feedItems.ts:45` |
-| `Z-060` | Catálogo mobile vira rolagem contínua (atrás da flag) | `e2e/catalog-continuo.spec.ts:4`<br>`e2e/performance-network.spec.ts:95`<br>`e2e/smoke.spec.ts:2413` |
+| `Z-060` | Catálogo mobile vira rolagem contínua (atrás da flag) | `e2e/catalog-continuo.spec.ts:4`<br>`e2e/performance-network.spec.ts:95`<br>`e2e/smoke.spec.ts:2418` |
 | `Z-061` | Cursor em vez de página no `useCatalog` | `e2e/catalog-continuo.spec.ts:87`<br>`e2e/catalog-continuo.spec.ts:101`<br>`e2e/catalog-continuo.spec.ts:114` |
 | `Z-062` | Chips de filtro no topo do catálogo mobile | `e2e/catalog-continuo.spec.ts:131`<br>`src/components/feed/FilterChips.test.tsx:5`<br>`src/components/feed/FilterChips.tsx:18` |
 | `Z-063` | Busca por intenção no mobile (fase 1: sugestões locais) | `scripts/check-performance-budget.mjs:770`<br>`scripts/check-performance-budget.mjs:941`<br>`src/components/SearchAutocomplete.tsx:19` |
@@ -535,7 +535,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-136` | Esquema final de `content/produtos/<SKU>.json` | `scripts/validate-product-content.mjs:3`<br>`shared/productContentTypes.ts:1` |
 | `Z-137` | Verificador de conteúdo de produto | `content/README.md:27`<br>`scripts/content/import-sheet.mjs:12`<br>`scripts/validate-product-content.mjs:2` |
 | `Z-138` | Leitura da camada no cliente e no servidor | `api/_lib/productContent.ts:1`<br>`api/_lib/publicProductPage.ts:185`<br>`shared/productContentTypes.ts:1` |
-| `Z-139` | Índice gerado no build | `api/_lib/productContent.ts:2`<br>`scripts/stage-content.mjs:2`<br>`tests/api/maxDuration.test.ts:156` |
+| `Z-139` | Índice gerado no build | `api/_lib/productContent.ts:2`<br>`scripts/stage-content.mjs:2`<br>`tests/api/maxDuration.test.ts:157` |
 | `Z-140` | Página de produto mostra só a camada que existe | `src/components/product/ProductLife.tsx:3` |
 | `Z-141` | Produto retirado do catálogo some com a camada | `api/_lib/publicProductPage.ts:185`<br>`content/README.md:49`<br>`scripts/check-content-orphans.mjs:8` |
 | `Z-143` | Pipeline de mídia (local → R2) | `scripts/media/encode-and-upload.mjs:2`<br>`tests/encode-and-upload.node.mjs:1` |
@@ -559,7 +559,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-171` | Modelos de kit por ocasião | `scripts/check-performance-budget.mjs:262`<br>`src/lib/kitBuilder.test.ts:165`<br>`src/lib/kitBuilder.test.ts:166` |
 | `Z-172` | Seletor de caixa | `src/lib/kitBuilder.test.ts:117`<br>`src/lib/kitBuilder.ts:106`<br>`src/pages/KitBuilderPage.tsx:259` |
 | `Z-173` | Caixa isométrica: cabe ou não cabe | `src/lib/kitBuilder.test.ts:117`<br>`src/lib/kitBuilder.ts:144`<br>`src/pages/KitBuilderPage.tsx:259` |
-| `Z-174` | Embalagem e mensagem no kit (CA067) | `api/_lib/commercialTeamAlerts.ts:95`<br>`api/_lib/commercialTeamAlerts.ts:218`<br>`api/_lib/contracts.ts:26` |
+| `Z-174` | Embalagem e mensagem no kit (CA067) | `api/_lib/commercialTeamAlerts.ts:94`<br>`api/_lib/commercialTeamAlerts.ts:221`<br>`api/_lib/contracts.ts:26` |
 | `Z-175` | Abertura da caixa (animação) | `src/components/kit/BoxOpening.tsx:16` |
 | `Z-176` | Link compartilhado do kit mostra a abertura | `api/_lib/schemas/pages.ts:39`<br>`api/_lib/sharedSelections.ts:279`<br>`api/site-page.ts:314` |
 | `Z-177` | Kit por uma frase: função `api/kit-ai.ts` | `api/_lib/kitCatalog.ts:2`<br>`api/_lib/kitPrompt.ts:2`<br>`api/_lib/kitPrompt.ts:6` |
@@ -656,7 +656,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-287` | Novidades: "chegou esta semana" | `scripts/check-performance-budget.mjs:168`<br>`src/components/feed/feedItems.ts:64`<br>`src/components/feed/renderers/NoveltyFeedItem.tsx:7` |
 | `Z-288` | Prova social agregada: pedido de view (ZD-09) | `api/_lib/siteDatabase.ts:267`<br>`api/sector-demand.ts:4`<br>`site-supabase/supabase/migrations/20261217120000_add_v_site_demand_by_sector.sql:1` |
 | `Z-289` | "Empresas do seu setor pedem…" | `api/_lib/siteDatabase.ts:267`<br>`api/sector-demand.ts:2`<br>`site-supabase/supabase/migrations/20261217120000_add_v_site_demand_by_sector.sql:44` |
-| `Z-290` | Página do presente (QR no kit) | `api/_lib/presentTokenSecret.ts:4`<br>`api/present-page.ts:9`<br>`api/shared-selections.ts:125` |
+| `Z-290` | Página do presente (QR no kit) | `api/_lib/presentTokenSecret.ts:4`<br>`api/present-page.ts:9`<br>`api/shared-selections.ts:131` |
 | `Z-291` | Busca semântica e por foto (fase 3) | `api/_lib/aiProvider.ts:32`<br>`api/_lib/aiProvider.ts:39`<br>`api/_lib/fatorxAgents.ts:4` |
 | `Z-292` | Ligar `VITE_TRENDS_FEED` e relatório do bloco K | `docs/atendimento/ROTEIRO_BRIEFING_COM_CONTEXTO.md:127`<br>`src/components/feed/useFeedSource.test.tsx:114`<br>`src/components/feed/useFeedSource.test.tsx:115` |
 | `Z-295` | Auditoria de acessibilidade completa | `e2e/rotas-novas-a11y.spec.ts:6`<br>`e2e/rotas-novas-a11y.spec.ts:21` |

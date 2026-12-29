@@ -40,8 +40,8 @@ select ok(
   'link vencido continua sem abrir, mesmo guardado'
 );
 select is(
-  public.get_briefing_asset_retention_candidates(100) #>> '{objects,0,path}', 'pessoa/arquivo-que-ela-apagou.png',
-  'o arquivo que a propria pessoa mandou apagar continua saindo'
+  public.get_briefing_asset_retention_candidates(100) -> 'objects', '[]'::jsonb,
+  'nem o arquivo que a propria pessoa excluiu sai do armazenamento (20261227060000)'
 );
 
 select * from finish();

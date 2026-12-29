@@ -1,10 +1,10 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(17);
+select plan(21);
 
 select has_table('site_private', 'approval_events', 'eventos de aprovacao vivem no schema privado');
-select has_function('public', 'record_approval_event', array['uuid', 'text', 'text', 'text'], 'existe a RPC de escrita do evento');
+select has_function('public', 'record_approval_event', array['uuid', 'text', 'text', 'text', 'text'], 'existe a RPC de escrita do evento');
 select has_function('public', 'approval_events_for_token', array['uuid'], 'existe a RPC de leitura do evento');
 select ok(
   not pg_catalog.has_table_privilege('anon', 'site_private.approval_events', 'select,insert,update,delete'),
@@ -63,6 +63,35 @@ select throws_ok(
   '22023', 'invalid_approval_name',
   'nome acima de 60 caracteres e recusado'
 );
+-- Z-210: o "o que precisa mudar" acompanha o pedido de ajuste.
+select public.record_approval_event(
+  '11111111-1111-4111-8111-111111111111', 'quero-mudar', null, null, E'  trocar a cor da garrafa  '
+);
+select is(
+  (select recado from site_private.approval_events where acao = 'quero-mudar' and recado is not null order by created_at desc limit 1),
+  'trocar a cor da garrafa',
+  'o recado do ajuste e gravado sem espaco nas pontas'
+);
+select is(
+  (public.approval_events_for_token('11111111-1111-4111-8111-111111111111') -> 'eventos' -> 0),
+  (select jsonb_build_object(
+     'acao', event.acao, 'nome', event.nome_opcional, 'item', event.item_ref,
+     'recado', event.recado, 'em', event.created_at)
+   from site_private.approval_events event
+   where event.token = '11111111-1111-4111-8111-111111111111'
+   order by event.created_at desc limit 1),
+  'a leitura devolve o recado junto com a acao'
+);
+select throws_ok(
+  $$ select public.record_approval_event('11111111-1111-4111-8111-111111111111', 'quero-mudar', null, null, repeat('x', 281)) $$,
+  '22023', 'invalid_approval_note',
+  'recado acima de 280 caracteres e recusado'
+);
+select is(
+  (select count(*) from site_private.approval_events where acao = 'aprovo' and recado is not null),
+  0::bigint,
+  'o aprovo sem recado continua gravando recado nulo'
+);
 select is(
   (public.approval_events_for_token('11111111-1111-4111-8111-111111111111') -> 'eventos' ->> 0) is not null,
   true,
@@ -75,13 +104,13 @@ select throws_ok(
 );
 -- A API fala com o banco como site_api; sem este grant a rota responderia sempre 503.
 select ok(
-  pg_catalog.has_function_privilege('site_api', 'public.record_approval_event(uuid,text,text,text)', 'execute')
+  pg_catalog.has_function_privilege('site_api', 'public.record_approval_event(uuid,text,text,text,text)', 'execute')
   and pg_catalog.has_function_privilege('site_api', 'public.approval_events_for_token(uuid)', 'execute'),
   'a API do site grava e le a resposta'
 );
 select ok(
-  not pg_catalog.has_function_privilege('anon', 'public.record_approval_event(uuid,text,text,text)', 'execute')
-  and not pg_catalog.has_function_privilege('authenticated', 'public.record_approval_event(uuid,text,text,text)', 'execute')
+  not pg_catalog.has_function_privilege('anon', 'public.record_approval_event(uuid,text,text,text,text)', 'execute')
+  and not pg_catalog.has_function_privilege('authenticated', 'public.record_approval_event(uuid,text,text,text,text)', 'execute')
   and not pg_catalog.has_function_privilege('anon', 'public.approval_events_for_token(uuid)', 'execute')
   and not pg_catalog.has_function_privilege('authenticated', 'public.approval_events_for_token(uuid)', 'execute'),
   'o navegador nao chama as funcoes direto'

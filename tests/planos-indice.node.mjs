@@ -17,13 +17,13 @@ test('o índice está regerado para o HEAD atual (nada de inventário apodrecido
     // A linha do cabeçalho carrega data e sha, e as linhas de placar carregam a
     // contagem do momento em que o arquivo foi gerado — ambos mudam a cada
     // execução, então ficam fora da comparação. O que se compara é a linha de
-    // etapa, que é a afirmação verificável: id, assunto e `arquivo:linha`.
+    // etapa, que é a afirmação verificável: id, assunto e arquivo.
     const etapas = (texto) => texto.split('\n').filter((l) => /^\| `[ENZ]-\d{3}`/.test(l));
     // O versionado pode ser um recorte do regenerado: a PR parte de uma `main`
     // anterior e não carrega etapas que outras PRs entregaram depois. Isso faz o
     // CI da PR (que roda no merge commit) ver etapas a mais — não é defeito.
     // Defeito é o contrário: linha do versionado que o código não produz (etapa
-    // citada com arquivo/linha que não existe, ou inventário apodrecido).
+    // citada em arquivo que não a tem, ou inventário apodrecido).
     // Completude é responsabilidade de `npm run planos:indice` na `main`.
     const produzidas = new Set(etapas(depois));
     const intrusas = etapas(antes).filter((linha) => !produzidas.has(linha));

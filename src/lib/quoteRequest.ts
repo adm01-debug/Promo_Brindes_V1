@@ -108,6 +108,7 @@ export async function submitQuoteRequest(payload: QuoteRequestPayload, signal?: 
     return { mode: 'email', href: buildEmailHref(payload, email) };
   }
   const data = await postJson(endpoint, payload, 'orçamento', payload.clientRequestId, signal);
+  void import('./linkOwnership').then(({ linkSelectionsToRequest }) => linkSelectionsToRequest(data.requestId, payload.clientRequestId)).catch(() => undefined);
   return {
     mode: 'endpoint',
     requestId: data.requestId,

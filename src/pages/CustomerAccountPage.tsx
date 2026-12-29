@@ -12,6 +12,7 @@ import { Seo } from '../components/Seo';
 import { useCustomerAuth } from '../context/customerAuth';
 import { correctMyData, customerAreaErrorMessage, customerStatusLabel, customerStatusOptions, customerStatusTone, deleteMyData, downloadMyData, fetchMyDataAccess, fetchMyQuoteRequests, normalizeCustomerHistoryPage, withdrawMyWhatsappConsent, type CustomerAccessReport, type CustomerQuotePage, type CustomerQuoteStatus } from '../lib/customerAccount';
 import { trackFunnelEvent } from '../lib/analytics';
+import { accountBlockedMessage, type AccountBlock } from '../lib/controllerIdentity';
 import { replaceBrokenProductImage } from '../lib/images';
 import { SiteRpcError } from '../lib/visitorErrors';
 import { featureFlagEnabled } from '../lib/featureFlags';
@@ -239,7 +240,7 @@ function CustomerDataSection() {
   const [error, setError] = useState('');
   const [confirmingDelete, setConfirmingDelete] = useState(false);
   const [deleteEmail, setDeleteEmail] = useState('');
-  const [deleted, setDeleted] = useState(false);
+  const [deleted, setDeleted] = useState<AccountBlock | null>(null);
   const [loadKey, setLoadKey] = useState(0);
   // E-075: carregamento e falha do resumo têm estado próprio, com nova tentativa.
   const [accessLoading, setAccessLoading] = useState(true);
@@ -280,16 +281,16 @@ function CustomerDataSection() {
     setError('');
     setNotice('');
     void deleteMyData(deleteEmail, auth.user?.email ?? '')
-      .then(() => {
-        setDeleted(true);
+      .then((bloqueio) => {
+        setDeleted(bloqueio);
         // A conta ja foi excluida no banco; encerrar a sessao local e navegar para
         // uma rota publica. O signOut pode falhar por rede e, ainda assim, a
         // confirmacao precisa aparecer (BUG 0004).
         void auth.signOut().catch(() => { /* sessao local encerrada abaixo */ });
-        void navigate('/privacidade', { replace: true, state: { lgpdAccountClosed: true } });
+        void navigate('/privacidade', { replace: true, state: { lgpdAccountClosed: bloqueio } });
       })
       .catch((failure: unknown) => {
-        if (failure instanceof SiteRpcError && failure.code === 'invalid_email_confirmation') setError('Digite o e-mail da conta exatamente como exibido para confirmar a exclusão.');
+        if (failure instanceof SiteRpcError && failure.code === 'invalid_email_confirmation') setError('Digite o e-mail da conta exatamente como exibido para confirmar o encerramento.');
         else setError('Não conseguimos concluir esta ação agora.');
       })
       .finally(() => setBusy(false));
@@ -302,7 +303,7 @@ function CustomerDataSection() {
           <div className="customer-data-card">
             <ShieldCheck size={34} aria-hidden="true" />
             <h2 id="customer-data-title">Conta encerrada</h2>
-            <p>Seus dados foram apagados e esta conta foi encerrada. Obrigado por usar a Promo Brindes.</p>
+            <p>{accountBlockedMessage(deleted)}</p>
             <Link to="/privacidade">Saiba mais sobre seus direitos na Área do Cliente</Link>
           </div>
         </div>
@@ -341,14 +342,14 @@ function CustomerDataSection() {
           </article>
 
           <article className="customer-data-card customer-data-card--danger">
-            <h3><UserX size={20} aria-hidden="true" /> Encerrar conta e apagar dados</h3>
-            <p>Ao confirmar, seus orçamentos são anonimizados, arquivos e seleções são removidos e esta conta é encerrada. Não há como desfazer.</p>
+            <h3><UserX size={20} aria-hidden="true" /> Encerrar conta e bloquear dados</h3>
+            <p>Ao confirmar, seus pedidos, arquivos e seleções saem de uso e ficam guardados, com acesso restrito à administração do sistema. Os links que você compartilhou com esta conta deixam de abrir e a conta é encerrada. Você recebe um protocolo; por aqui não há como desfazer.</p>
             {confirmingDelete
               ? <form onSubmit={(event) => { event.preventDefault(); confirmDelete(); }}>
                   <div className="form-field"><label htmlFor="customer-data-delete-email">Digite <strong>{auth.user?.email}</strong> para confirmar</label><input id="customer-data-delete-email" value={deleteEmail} onChange={(event) => setDeleteEmail(event.target.value)} autoComplete="off" disabled={busy} /></div>
-                  <div className="customer-data-actions"><button className="button button--dark" type="submit" disabled={busy || deleteEmail.trim().toLowerCase() !== (auth.user?.email || '').toLowerCase()}>Confirmar exclusão</button><button className="button" type="button" disabled={busy} onClick={() => { setConfirmingDelete(false); setDeleteEmail(''); }}>Cancelar</button></div>
+                  <div className="customer-data-actions"><button className="button button--dark" type="submit" disabled={busy || deleteEmail.trim().toLowerCase() !== (auth.user?.email || '').toLowerCase()}>Confirmar encerramento</button><button className="button" type="button" disabled={busy} onClick={() => { setConfirmingDelete(false); setDeleteEmail(''); }}>Cancelar</button></div>
                 </form>
-              : <button className="button button--dark" type="button" disabled={busy} onClick={() => setConfirmingDelete(true)}>Excluir minha conta</button>}
+              : <button className="button button--dark" type="button" disabled={busy} onClick={() => setConfirmingDelete(true)}>Encerrar minha conta</button>}
           </article>
         </div>
       </div>

@@ -83,7 +83,7 @@ describe('BrandKitCard', () => {
     expect(await screen.findByText('Aurora')).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: /retirar consentimento do estúdio/i }));
-    expect(screen.getByText(/apaga 1 marca guardada/i)).toBeInTheDocument();
+    expect(screen.getByText(/tira de uso 1 marca guardada/i)).toBeInTheDocument();
     expect(screen.getByText(/Não dá para desfazer/i)).toBeInTheDocument();
     expect(revokeMyBrandKitConsent).not.toHaveBeenCalled();
 

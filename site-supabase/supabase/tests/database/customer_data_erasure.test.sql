@@ -118,11 +118,11 @@ select is((select (result ->> 'profilesAnonymized')::integer from erasure_result
 select is((select (result ->> 'proposalDocumentsDeleted')::integer from erasure_result), 1, 'apaga 1 proposal_document');
 select is((select (result ->> 'authUsersDeleted')::integer from erasure_result), 1, 'remove a conta Auth e invalida as sessões por cascade');
 select is((select (result ->> 'storagePathsQueued')::integer from erasure_result), 1, 'enfileira o blob da proposta antes de apagar o metadado');
-select is((select jsonb_array_length(result -> 'storagePathsToRemove') from erasure_result), 1, 'devolve 1 caminho de Storage para o chamador limpar');
+select is((select jsonb_array_length(result -> 'storagePathsToRemove') from erasure_result), 0, 'nao manda o chamador remover arquivo: o pedido bloqueia (20261227060000)');
 select is(
-  (select result -> 'storagePathsToRemove' -> 0 ->> 'path' from erasure_result),
+  (select row_data ->> 'storage_path' from site_private.customer_data_vault where source_table = 'proposal_documents' and protocol = (select result ->> 'protocol' from erasure_result)),
   'fulano/proposta-1.pdf',
-  'caminho de Storage devolvido é o correto'
+  'o caminho do arquivo fica no cofre, com o protocolo'
 );
 select is(
   (select bucket from site_private.storage_deletion_queue where object_path = 'fulano/proposta-1.pdf'),
@@ -278,7 +278,7 @@ select is(
 );
 select ok(
   (select bool_and(event.audience = 'internal' and event.description is null
-     and event.title = 'Dados pessoais apagados a pedido do titular')
+     and event.title ~ '^Dados bloqueados a pedido do titular \(protocolo BL[0-9]{6}-[0-9A-F]{8}\)$')
    from site_private.quote_request_events event
    join site_private.quote_requests request on request.id = event.quote_request_id
    where request.client_request_id = 'erasure-test-quote-1' and event.event_type = 'data_erased'),

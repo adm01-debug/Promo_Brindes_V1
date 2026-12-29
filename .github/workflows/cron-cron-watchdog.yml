@@ -1,13 +1,18 @@
 # docs:
-#   gatilho: agendado a cada 30 minutos e dispatch manual
+#   gatilho: agendado a cada 30 minutos (3,33: fora do minuto 0, que o GitHub descarta) e dispatch manual
 #   prova: que `/api/cron-watchdog` e invocado com o `CRON_SECRET` mesmo com a Vercel no plano Hobby, que so aceita cron diario
-#   falha: o job fica vermelho quando a rota responde 401 (segredo divergente) ou status fora de 200 e 503
+#   falha: o job fica vermelho quando a rota responde 401 (segredo divergente), 503 ou outro status fora de 200; com o site pausado na Vercel (DEPLOYMENT_PAUSED) sai aviso amarelo e a rotina nao rodou
 #   avisa: aba Actions e o resumo do job, com o status HTTP e o corpo da resposta
 name: Cron watchdog
 
 on:
   schedule:
-    - cron: '*/30 * * * *'
+    # a cada 30 min, fora do minuto 0 (ver GUARD abaixo)
+# GUARD: nunca use '*/N' aqui. O passo precisa dividir 60 a partir de um minuto
+# que nao seja multiplo dele — '*/30' roda nos minutos 0 e 30 e '*/15' no 0, 15,
+# 30 e 45, e o minuto 0 e justamente onde o GitHub atrasa ou DESCARTA a execucao.
+# O minuto 0 nao esta coberto por outro cron, entao esse disparo se perde.
+    - cron: '3,33 * * * *'
   workflow_dispatch:
 
 concurrency:
@@ -37,7 +42,8 @@ jobs:
             exit 1
           fi
           corpo=$(mktemp)
-          status=$(curl -sS -o "$corpo" -w '%{http_code}' \
+          cabecalho=$(mktemp)
+          status=$(curl -sS -o "$corpo" -D "$cabecalho" -w '%{http_code}' \
             -H "Authorization: Bearer $CRON_SECRET" \
             --max-time 120 \
             "$BASE_URL/api/cron-watchdog")
@@ -54,7 +60,15 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
           case "$status" in
             200) echo "ok" ;;
-            503) echo "ok - a propria rota registrou indisponibilidade (provedor nao configurado ou entrega falhando)" ;;
+            503)
+              # O cabecalho e da Vercel: a rota nao chegou a rodar. Outro 503 e resposta da propria rota.
+              if grep -qiE '^x-vercel-error:[[:space:]]*DEPLOYMENT_PAUSED' "$cabecalho"; then
+                echo "::warning title=Rotina nao rodou::site pausado pelo dono, rotina nao rodou"
+                echo '**Site pausado pelo dono: a rotina nao rodou.**' >> "$GITHUB_STEP_SUMMARY"
+              else
+                echo "::error::503 - a rota registrou indisponibilidade (provedor nao configurado ou entrega falhando)"
+                exit 1
+              fi ;;
             401) echo "::error::401 - o CRON_SECRET do repositorio divergiu do configurado na Vercel"; exit 1 ;;
             *) echo "::error::resposta inesperada $status"; exit 1 ;;
           esac

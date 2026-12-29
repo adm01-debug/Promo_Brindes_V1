@@ -523,8 +523,9 @@ export function useCatalogPageState(options: { catalogoContinuo?: boolean } = {}
         // em regiao de status; antes so o aria-describedby (invisivel) contava.
         setComparisonNotice('A comparação comporta até três produtos. Remova um para incluir outro.');
         setComparisonNoticeAttempt((attempt) => attempt + 1);
-        // No celular o painel nasce recolhido e o aviso ficaria oculto.
-        setComparisonExpanded(true);
+        // O painel aberto subiria sobre a grade e passaria a cobrir as ações dos
+        // cartões: a bandeja nasce recolhida e o aviso fica na região de status.
+        setComparisonExpanded(false);
         return current;
       }
       setComparisonNotice('');

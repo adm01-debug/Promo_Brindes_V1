@@ -107,7 +107,7 @@ export function BrandKitAccount({ draft }: { draft: BrandKitDraft | null }) {
       if (!apagou) {
         setError('Esta marca não está mais na sua conta.');
       } else {
-        setAviso(`Marca "${kit.nome}" apagada.`);
+        setAviso(`Marca "${kit.nome}" excluída da conta.`);
       }
       setKits((atuais) => atuais.filter((item) => item.id !== kit.id));
     } catch (falha) {

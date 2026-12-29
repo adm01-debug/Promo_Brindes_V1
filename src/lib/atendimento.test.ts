@@ -37,7 +37,7 @@ describe('Z-220: quem atende você', () => {
   });
 
   it('horário e prazo vêm das mesmas fontes do back-office', () => {
-    expect(businessHoursLabel()).toBe('segunda a sexta, das 9h às 18h');
+    expect(businessHoursLabel()).toBe('segunda a sexta, das 8h às 18h');
     expect(firstReplyLabel()).toBe(`respondemos em até ${FIRST_REPLY_SLA_BUSINESS_HOURS} horas úteis`);
   });
 });

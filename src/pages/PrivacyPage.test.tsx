@@ -14,6 +14,19 @@ function renderPage() {
 }
 
 describe('PrivacyPage', () => {
+  it('ao encerrar a conta diz que bloqueou, com protocolo, e a quem recorrer', () => {
+    render(
+      <MemoryRouter initialEntries={[{ pathname: '/privacidade', state: { lgpdAccountClosed: { protocol: 'BL261227-0A1B2C3D', blockedAt: '2026-12-27T17:00:00Z' } } }]}>
+        <PrivacyPage />
+      </MemoryRouter>,
+    );
+    const aviso = screen.getByRole('status').textContent ?? '';
+    expect(aviso).toContain('bloqueados em 27/12/2026');
+    expect(aviso).toContain('Protocolo BL261227-0A1B2C3D');
+    expect(aviso).toMatch(/exclusão definitiva, escreva para \S+@\S+/);
+    expect(aviso).not.toMatch(/apagad/);
+  });
+
   it('diz que guarda por tempo indeterminado, como pedir exclusão ou bloqueio, e não promete apagar por prazo', () => {
     const { container } = renderPage();
     const guarda = screen.getByRole('heading', { name: /armazenamento, prazo e segurança/i }).closest('section')?.textContent ?? '';

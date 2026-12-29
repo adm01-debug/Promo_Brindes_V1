@@ -1,6 +1,7 @@
 import type { CatalogProduct, QuoteItem } from '../types';
 import { clampQuoteQuantity, kitMessageFromReference, kitMessageToReference, normalizePublicLabel, normalizeQuoteItems, normalizeQuoteItemsForTransmission, UUID_PATTERN } from './quoteItems';
 import { publicSiteOrigin } from './siteOrigin';
+import { CUSTOMER_SESSION_STORAGE_KEY } from './siteSupabaseConfig';
 import { SiteRpcError } from './visitorErrors';
 
 const VERSION = 2;
@@ -224,7 +225,8 @@ export function managedSharedSelectionToken(token: string, now = Date.now()): st
 
 /**
  * Links criados neste navegador continuam revogáveis depois de recarregar.
- * A chave de gestão nunca sai deste dispositivo nem é apresentada na interface.
+ * A chave de gestão nunca é apresentada na interface; só vai ao site como prova de posse, para
+ * revogar o link ou ligá-lo à pessoa que o criou (linkOwnership).
  */
 export function managedSharedSelectionTokens(now = Date.now()): string[] {
   const storage = safeLocalStorage();
@@ -347,6 +349,10 @@ export async function createPersistentSharedSelectionFromReferences(
     throw new Error('O serviço não confirmou um link válido.');
   }
   saveManagementToken(payload.token, payload.managementToken, payload.expiresAt);
+  // Com a conta aberta o link já nasce ligado a ela; sem conta, liga no envio do pedido ou na entrada.
+  if (safeLocalStorage()?.getItem(CUSTOMER_SESSION_STORAGE_KEY)) {
+    void import('./linkOwnership').then(({ linkSelectionsToAccount }) => linkSelectionsToAccount()).catch(() => undefined);
+  }
   return { token: payload.token, expiresAt: payload.expiresAt, url: persistentSelectionUrl(payload.token) };
 }
 

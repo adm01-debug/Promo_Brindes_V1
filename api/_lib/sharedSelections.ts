@@ -341,6 +341,33 @@ export async function readApprovalResponses(token: string) {
   return { eventos: Array.isArray(result?.eventos) ? result.eventos : [] };
 }
 
+/**
+ * Liga ao pedido ou contato recém-enviado os links que o mesmo navegador prova ter criado, para
+ * o apagamento da pessoa alcançar o recado e o nome do kit. O banco confere o par id + código do
+ * envio e o hash da chave de gestão; a chave em claro não sai daqui.
+ */
+export async function linkSharedSelectionsToRequest(payload: Record<string, unknown>, metadata: RequestMetadata): Promise<void> {
+  const { requestId, clientRequestId, links } = payload;
+  const valid = typeof requestId === 'string' && UUID_PATTERN.test(requestId)
+    && typeof clientRequestId === 'string' && clientRequestId.length >= 8 && clientRequestId.length <= 100
+    && Array.isArray(links) && links.length >= 1 && links.length <= MAX_SHARED_SELECTION_ITEMS;
+  const proofs = valid ? links.map((link) => {
+    const { token, managementToken } = (link ?? {}) as Record<string, unknown>;
+    return typeof token === 'string' && UUID_PATTERN.test(token) && typeof managementToken === 'string' && UUID_PATTERN.test(managementToken)
+      ? { token: token.toLowerCase(), managementTokenHash: hash(managementToken) } : null;
+  }) : [];
+  if (!valid || proofs.includes(null)) {
+    throw new SiteDatabaseError('Não foi possível confirmar os links informados.', 'invalid_shared_selection', 422);
+  }
+  const config = getSiteDatabaseConfig();
+  await rpc<'link_site_shared_selections', number>('link_site_shared_selections', {
+    p_request_id: requestId,
+    p_client_request_id: clientRequestId,
+    p_identifier_hash: identifierHash(`${metadata.ip}:link`, config.requestHashSalt),
+    p_links: proofs,
+  });
+}
+
 export async function revokeSharedSelection(token: string, managementToken: string, metadata: RequestMetadata) {
   if (!UUID_PATTERN.test(token) || !UUID_PATTERN.test(managementToken)) {
     throw new SiteDatabaseError('Não foi possível confirmar a propriedade deste link.', 'invalid_shared_selection_management_token', 400);

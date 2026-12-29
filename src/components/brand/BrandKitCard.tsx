@@ -16,7 +16,8 @@ import './brand-kit-card.css';
  * Z-243: quando a conta já tem marcas guardadas, mostra o que está na conta
  * (nãao apenas o rascunho deste navegador) e leva para a tela do estúdio.
  * Z-253 (MG6/I21): o consentimento que autoriza guardar a marca pode ser
- * retirado aqui; a retirada apaga as marcas, os mockups e os arquivos enviados.
+ * retirado aqui; a retirada tira de uso as marcas, os mockups e os arquivos
+ * enviados, que ficam guardados com acesso restrito (20261227060000).
  */
 
 function plural(quantidade: number, singular: string, muitos: string): string {
@@ -27,7 +28,7 @@ function recadoDaRetirada({ brandKitsDeleted, mockupsDeleted }: BrandKitConsentR
   if (brandKitsDeleted === 0 && mockupsDeleted === 0) {
     return 'Consentimento retirado. Não havia marca guardada nesta conta; nada mais é usado pelo estúdio.';
   }
-  return `Consentimento retirado: ${plural(brandKitsDeleted, 'marca', 'marcas')} e ${plural(mockupsDeleted, 'mockup', 'mockups')} apagados, e os arquivos saem do armazenamento em instantes.`;
+  return `Consentimento retirado: ${plural(brandKitsDeleted, 'marca', 'marcas')} e ${plural(mockupsDeleted, 'mockup', 'mockups')} saíram da sua conta e não são mais usados. Ficam guardados, com acesso restrito, como explica o aviso de privacidade.`;
 }
 
 export function BrandKitCard() {
@@ -142,8 +143,9 @@ export function BrandKitCard() {
             ) : (
               <div className="customer-brand-consent__confirm">
                 <p>
-                  Retirar o consentimento apaga {plural(marcasNaConta, 'marca guardada', 'marcas guardadas')} e os
-                  mockups feitos com elas, junto com os arquivos enviados. Não dá para desfazer.
+                  Retirar o consentimento tira de uso {plural(marcasNaConta, 'marca guardada', 'marcas guardadas')} e os
+                  mockups feitos com elas, junto com os arquivos enviados. Tudo sai da sua conta e fica guardado,
+                  com acesso restrito. Por aqui não dá para desfazer.
                 </p>
                 <div className="customer-brand-consent__actions">
                   <button
