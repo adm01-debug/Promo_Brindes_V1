@@ -394,7 +394,7 @@
   {
    "arquivo": "e2e/smoke.spec.ts",
    "tipo": "e2e",
-   "linhas": 2474,
+   "linhas": 2476,
    "testa": [],
    "casos": 112
   },
@@ -3173,14 +3173,14 @@
   {
    "arquivo": "src/pages/CatalogPage.compare.test.tsx",
    "tipo": "unit",
-   "linhas": 87,
+   "linhas": 96,
    "testa": [
     "src/context/QuoteCartContext.tsx",
     "src/lib/catalog.ts",
     "src/lib/hooks.ts",
     "src/pages/CatalogPage.tsx"
    ],
-   "casos": 2
+   "casos": 3
   },
   {
    "arquivo": "src/pages/CommemorativeDatesPage.calendar.test.tsx",

@@ -298,7 +298,7 @@
    "modulo": "components",
    "arquivos": 43,
    "testes": 39,
-   "linhas": 5213,
+   "linhas": 5228,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1626,7 +1626,7 @@
    "modulo": "pages",
    "arquivos": 36,
    "testes": 45,
-   "linhas": 10294,
+   "linhas": 10297,
    "itens_menu": [
     "Catálogos",
     "Como funciona",

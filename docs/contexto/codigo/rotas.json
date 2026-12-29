@@ -1327,6 +1327,7 @@
     "useEffect",
     "useId",
     "useIsMobileViewport",
+    "useLayoutEffect",
     "useLocation",
     "useMemo",
     "useOverlayHistory",

@@ -313,7 +313,7 @@
     "CatalogComparisonTray"
    ],
    "export_default": null,
-   "linhas": 99,
+   "linhas": 114,
    "dominio": "components",
    "hooks_locais": [
     "useDuelUsage"
@@ -1605,7 +1605,7 @@
     "CatalogPage"
    ],
    "export_default": "CatalogPage",
-   "linhas": 326,
+   "linhas": 329,
    "dominio": "pages",
    "hooks_locais": [
     "useBackgroundInert",

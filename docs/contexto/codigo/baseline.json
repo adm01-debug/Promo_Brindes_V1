@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2483d4ebb7395009901cfcf72b44a32b01751a46",
+  "commit": "1a52c0060c311002905f269b5094b99d4688e778",
   "branch": "main",
-  "data_commit": "2026-12-29T01:13:28Z",
+  "data_commit": "2026-12-29T05:32:03Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "1a52c00",
+    "data": "2026-12-29",
+    "assunto": "fix(catalogo): a bandeja de comparação reserva a altura e deixa de cobrir o botão dos cartões (#853)"
+   },
    {
     "sha": "2483d4e",
     "data": "2026-12-28",
@@ -126,11 +131,6 @@
     "sha": "d125e44",
     "data": "2026-12-26",
     "assunto": "fix: faixa de preço lê as colunas reais de v_site_price_bands (Z-154) (#818)"
-   },
-   {
-    "sha": "e72bd3c",
-    "data": "2026-12-26",
-    "assunto": "feat: v2 dos webhooks de entrada e contrato Zod do shared-selections (rebase da #802) (#812)"
    }
   ],
   "arquivos_mudados_7d": 470,
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/styles.css",
-    "mudancas": 46
+    "mudancas": 47
    },
    {
     "pasta": "src/components/product",
@@ -189,11 +189,11 @@
    },
    {
     "pasta": "e2e/smoke.spec.ts",
-    "mudancas": 29
+    "mudancas": 30
    },
    {
     "pasta": "src/pages/QuotePage.tsx",
-    "mudancas": 29
+    "mudancas": 28
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -211,15 +211,15 @@
    },
    {
     "arquivo": "src/styles.css",
-    "mudancas": 46
+    "mudancas": 47
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
-    "mudancas": 29
+    "mudancas": 30
    },
    {
     "arquivo": "src/pages/QuotePage.tsx",
-    "mudancas": 29
+    "mudancas": 28
    },
    {
     "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
@@ -250,20 +250,16 @@
     "mudancas": 21
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 21
-   },
-   {
-    "arquivo": "src/App.tsx",
-    "mudancas": 21
-   },
-   {
     "arquivo": "docs/DATABASE_DICTIONARY.md",
     "mudancas": 20
    },
    {
-    "arquivo": "src/pages/KitBuilderPage.tsx",
-    "mudancas": 19
+    "arquivo": "package.json",
+    "mudancas": 20
+   },
+   {
+    "arquivo": "src/App.tsx",
+    "mudancas": 20
    },
    {
     "arquivo": "docs/plano-z/05-blocos-I-J-K-L.md",
@@ -274,12 +270,16 @@
     "mudancas": 18
    },
    {
-    "arquivo": ".env.example",
-    "mudancas": 17
+    "arquivo": "src/pages/KitBuilderPage.tsx",
+    "mudancas": 18
    },
    {
     "arquivo": "docs/inventario-afirmacoes/INVENTARIO.md",
     "mudancas": 17
+   },
+   {
+    "arquivo": ".env.example",
+    "mudancas": 16
    },
    {
     "arquivo": "api/site-page.ts",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 1942,
   "arquivos_codigo": 1093,
-  "linhas_codigo": 150886,
+  "linhas_codigo": 150915,
   "rotas": 64,
   "rotas_http_backend": 27,
   "vistas_por_id": 0,
@@ -648,7 +648,7 @@
   },
   "e2e/smoke.spec.ts": {
    "arquivos": 1,
-   "linhas": 2474
+   "linhas": 2476
   },
   "e2e/support": {
    "arquivos": 2,
@@ -1084,7 +1084,7 @@
   },
   "src/components": {
    "arquivos": 188,
-   "linhas": 19844
+   "linhas": 19859
   },
   "src/context": {
    "arquivos": 13,
@@ -1100,7 +1100,7 @@
   },
   "src/pages": {
    "arquivos": 82,
-   "linhas": 15985
+   "linhas": 15997
   },
   "src/repZ287.test.tsx": {
    "arquivos": 1,

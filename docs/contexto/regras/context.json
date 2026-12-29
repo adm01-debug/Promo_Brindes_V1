@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "2483d4ebb7395009901cfcf72b44a32b01751a46",
+  "sha": "1a52c0060c311002905f269b5094b99d4688e778",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-29 01:21 UTC",
+  "generated_at": "2026-12-29 05:37 UTC",
   "files_total": 1740,
   "code_files": 1298,
-  "code_lines": 186466,
+  "code_lines": 186495,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "f7268196cc2bdc88",
+ "facts_hash": "5470d5b82350e431",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -15595,7 +15595,7 @@
   {
    "module": "e2e",
    "files": 58,
-   "lines": 8632,
+   "lines": 8634,
    "tables": [],
    "exports": [
     "analytics.ts: CapturedAnalyticsEvent, captureAnalytics, readAnalytics, containsInOrder, expectFunnelSequence",
@@ -16095,7 +16095,7 @@
   {
    "module": "src/components",
    "files": 188,
-   "lines": 19844,
+   "lines": 19859,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -16452,7 +16452,7 @@
   {
    "module": "src/pages",
    "files": 82,
-   "lines": 15985,
+   "lines": 15997,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -44677,6 +44677,10 @@
     "name": "a bandeja aberta não sobe sobre a grade ao mostrar o aviso"
    },
    {
+    "file": "src/pages/CatalogPage.compare.test.tsx",
+    "name": "a altura medida da bandeja vira espaço no fim da página"
+   },
+   {
     "file": "src/pages/CommemorativeDatesPage.calendar.test.tsx",
     "name": "calendário de datas acessível (E-100)"
    },
@@ -53411,6 +53415,10 @@
    {
     "file": "api/_lib/notificationProviders.ts",
     "call": "sendWhatsApp"
+   },
+   {
+    "file": "src/components/CatalogComparisonTray.tsx",
+    "call": "publish("
    },
    {
     "file": "src/components/Layout.tsx",
@@ -67521,7 +67529,7 @@
   },
   "e2e/smoke.spec.ts": {
    "path": "e2e/smoke.spec.ts",
-   "lines": 2474,
+   "lines": 2476,
    "is_test": true,
    "navigates": [
     "/catalogo?perfil=novos"
@@ -75595,12 +75603,15 @@
   },
   "src/components/CatalogComparisonTray.tsx": {
    "path": "src/components/CatalogComparisonTray.tsx",
-   "lines": 99,
+   "lines": 114,
    "exports": [
     "function CatalogComparisonTray"
    ],
    "rule_comments": [
     "Z-129: com três referências, o duelo usa as duas primeiras (limite de 3 preservado). */}"
+   ],
+   "side_effects": [
+    "publish("
    ]
   },
   "src/components/CatalogFeedback.test.tsx": {
@@ -86130,7 +86141,7 @@
   },
   "src/pages/CatalogPage.compare.test.tsx": {
    "path": "src/pages/CatalogPage.compare.test.tsx",
-   "lines": 87,
+   "lines": 96,
    "is_test": true,
    "rule_comments": [
     "E-099: o aviso do limite de comparação precisa chegar ao leitor de tela a cada tentativa."
@@ -86139,12 +86150,13 @@
    "tests": [
     "anúncio do limite de comparação (E-099)",
     "a região viva já existe fora do corpo recolhível e muda a cada tentativa no quarto produto",
-    "a bandeja aberta não sobe sobre a grade ao mostrar o aviso"
+    "a bandeja aberta não sobe sobre a grade ao mostrar o aviso",
+    "a altura medida da bandeja vira espaço no fim da página"
    ]
   },
   "src/pages/CatalogPage.tsx": {
    "path": "src/pages/CatalogPage.tsx",
-   "lines": 326,
+   "lines": 329,
    "exports": [
     "function CatalogPage"
    ],
@@ -91986,10 +91998,24 @@
   }
  },
  "git": {
-  "sha": "2483d4ebb7395009901cfcf72b44a32b01751a46",
+  "sha": "1a52c0060c311002905f269b5094b99d4688e778",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "1a52c00",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "fix(catalogo): a bandeja de comparação reserva a altura e deixa de cobrir o botão dos cartões (#853)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "e2e/smoke.spec.ts",
+     "src/components/CatalogComparisonTray.tsx",
+     "src/pages/CatalogPage.compare.test.tsx",
+     "src/pages/CatalogPage.tsx",
+     "src/styles.css"
+    ]
+   },
    {
     "sha": "2483d4e",
     "date": "2026-12-28",
@@ -92753,16 +92779,6 @@
      "scripts/check-catalog-public-contract.mjs",
      "tests/catalog-public-contract.node.mjs"
     ]
-   },
-   {
-    "sha": "08579d4",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "docs(plano-z): registra Z-216, Z-217 e Z-218 no progresso executavel (#805)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/execucao/PLANO_Z_PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
@@ -92771,19 +92787,19 @@
     23
    ],
    [
+    "src/styles.css",
+    6
+   ],
+   [
     "shared/site-database.types.ts",
     6
    ],
    [
-    "docs/execucao/PLANO_Z_PROGRESSO.md",
-    6
-   ],
-   [
-    "src/styles.css",
+    "docs/DATABASE_DICTIONARY.md",
     5
    ],
    [
-    "docs/DATABASE_DICTIONARY.md",
+    "docs/execucao/PLANO_Z_PROGRESSO.md",
     5
    ],
    [
@@ -92791,11 +92807,19 @@
     5
    ],
    [
+    "e2e/smoke.spec.ts",
+    4
+   ],
+   [
     "src/pages/QuotePage.tsx",
     4
    ],
    [
-    "e2e/smoke.spec.ts",
+    "src/components/CatalogComparisonTray.tsx",
+    3
+   ],
+   [
+    "src/pages/CatalogPage.compare.test.tsx",
     3
    ],
    [
@@ -92836,14 +92860,6 @@
    ],
    [
     "tests/api/maxDuration.test.ts",
-    3
-   ],
-   [
-    "src/pages/IdeaAiPage.test.tsx",
-    3
-   ],
-   [
-    "src/pages/IdeaAiPage.tsx",
     3
    ]
   ]
