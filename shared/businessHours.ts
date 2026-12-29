@@ -117,3 +117,23 @@ export function businessMinutesElapsed(fromMs: number, toMs: number): number {
 export function businessHoursElapsed(fromMs: number, toMs: number): number {
   return businessMinutesElapsed(fromMs, toMs) / 60;
 }
+
+/**
+ * Quando o SLA de primeira resposta vence, em ISO (Z-222). É o mesmo prazo das
+ * 4 horas úteis do back-office, para o alerta e a tela não divergirem. Conta a
+ * partir do instante de chegada e só dentro do expediente, então um pedido que
+ * entra na véspera de feriado prolongado vence depois do feriado (Q07).
+ */
+export function firstReplyDueAt(fromMs: number): string {
+  if (!Number.isFinite(fromMs)) return new Date(Number.NaN).toISOString();
+  const alvoMinutos = FIRST_REPLY_SLA_BUSINESS_HOURS * 60;
+  // Busca binária em 32 dias: cobre feriado prolongado e ponte sem depender de adivinhar quantos.
+  let low = fromMs;
+  let high = fromMs + (32 * 24 * HOUR_MS);
+  for (let i = 0; i < 40 && high - low > MINUTE_MS; i += 1) {
+    const middle = Math.floor((low + high) / 2);
+    if (businessMinutesElapsed(fromMs, middle) >= alvoMinutos) high = middle;
+    else low = middle;
+  }
+  return new Date(high).toISOString();
+}
