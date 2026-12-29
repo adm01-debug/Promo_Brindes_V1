@@ -353,6 +353,10 @@ export type Database = {
         }
         Returns: Json
       }
+      approval_activity_for_email_hash: {
+        Args: { p_email_hash: string }
+        Returns: Json
+      }
       approval_events_for_token: { Args: { p_token: string }; Returns: Json }
       attach_my_briefing_assets_to_quote: {
         Args: { p_asset_ids: string[]; p_request_id: string }
