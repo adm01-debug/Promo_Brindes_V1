@@ -1,5 +1,5 @@
 # docs:
-#   gatilho: agendado a cada 15 minutos (4-59/15: fora do minuto 0, onde o GitHub atrasa ou
+#   gatilho: agendado a cada 20 minutos (4-59/20: fora do minuto 0, onde o GitHub atrasa ou
 #            descarta a execucao da fila) e dispatch manual
 #   prova: que `/api/notifications` e invocado com o `CRON_SECRET` mesmo com a Vercel no plano Hobby, que so aceita cron diario
 #   falha: o job fica vermelho quando a rota responde 401 (segredo divergente) ou status fora de 200 e 503
@@ -8,7 +8,12 @@ name: Cron notifications
 
 on:
   schedule:
-    - cron: '4-59/15 * * * *'
+    # a cada 20 min, fora do minuto 0 (ver GUARD abaixo)
+# GUARD: nunca use '*/N' aqui. O passo precisa dividir 60 a partir de um minuto
+# que nao seja multiplo dele — '*/30' roda nos minutos 0 e 30 e '*/15' no 0, 15,
+# 30 e 45, e o minuto 0 e justamente onde o GitHub atrasa ou DESCARTA a execucao.
+# O minuto 0 nao esta coberto por outro cron, entao esse disparo se perde.
+    - cron: '4-59/20 * * * *'
   workflow_dispatch:
 
 concurrency:
