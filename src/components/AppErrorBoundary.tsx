@@ -1,5 +1,5 @@
-import { Component, type ReactNode } from 'react';
-import { reportClientError } from '../lib/clientObservability';
+import { Component, type ReactNode } from "react";
+import { reportClientError } from "../lib/clientObservability";
 
 interface Props {
   children: ReactNode;
@@ -18,16 +18,16 @@ interface State {
  * print de tela nem dados do navegador.
  */
 export function createIncidentId(random = Math.random): string {
-  const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  let id = '';
+  const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let id = "";
   for (let index = 0; index < 8; index += 1) {
-    id += alphabet[Math.floor(random() * alphabet.length)] || 'A';
+    id += alphabet[Math.floor(random() * alphabet.length)] || "A";
   }
   return id;
 }
 
 export class AppErrorBoundary extends Component<Props, State> {
-  state: State = { failed: false, incidentId: '' };
+  state: State = { failed: false, incidentId: "" };
 
   static getDerivedStateFromError(): Partial<State> {
     return { failed: true };
@@ -42,7 +42,7 @@ export class AppErrorBoundary extends Component<Props, State> {
     // O stack completo pode conter texto de dados renderizados: o coletor
     // recebe apenas classe e rota. Sem registro próprio no console (E-174): o
     // React já registra o erro capturado, e o detalhe fica com ele.
-    reportClientError(error);
+    reportClientError(error, incidentId);
   }
 
   render() {
@@ -54,15 +54,32 @@ export class AppErrorBoundary extends Component<Props, State> {
       <section className="app-error" aria-labelledby="app-error-title" role="alert">
         <span className="section-kicker">Pausa técnica</span>
         <h1 id="app-error-title">Essa página não carregou como deveria.</h1>
-        <p>Sua seleção continua salva neste navegador. Recarregue para tentar novamente. Se o problema voltar, é uma <strong>manutenção programada</strong> ou uma falha nossa — avise a equipe com o código abaixo e não é preciso reenviar nada.</p>
-        <p className="app-error__incident">Código do incidente: <strong>{this.state.incidentId || '—'}</strong></p>
+        <p>
+          Sua seleção continua salva neste navegador. Recarregue para tentar novamente. Se o
+          problema voltar, é uma <strong>manutenção programada</strong> ou uma falha nossa — avise a
+          equipe com o código abaixo e não é preciso reenviar nada.
+        </p>
+        <p className="app-error__incident">
+          Código do incidente: <strong>{this.state.incidentId || "—"}</strong>
+        </p>
         <div className="app-error__actions">
-          <button className="button button--dark" type="button" onClick={() => window.location.reload()}>
+          <button
+            className="button button--dark"
+            type="button"
+            onClick={() => window.location.reload()}
+          >
             Recarregar página
           </button>
-          <a className="button button--outline" href={`/contato?incidente=${encodeURIComponent(this.state.incidentId)}`}>Falar com a equipe</a>
+          <a
+            className="button button--outline"
+            href={`/contato?incidente=${encodeURIComponent(this.state.incidentId)}`}
+          >
+            Falar com a equipe
+          </a>
           {/* N-084: recarregar pode devolver o mesmo erro; a volta é a saída. */}
-          <a className="button button--outline" href="/">Voltar ao início</a>
+          <a className="button button--outline" href="/">
+            Voltar ao início
+          </a>
         </div>
       </section>
     );
