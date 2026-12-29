@@ -288,3 +288,15 @@ test('foto na vida real exige autorizacao e legenda anonima (Z-161/D15)', () => 
   assert.deepEqual(comNome.errors, []);
   assert.match(comNome.warnings[0], /ZD-11/);
 });
+
+test('Z-163: SKU da curadoria sem ficha reprova o validador, nao so avisa', async () => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'produtos-'));
+  try {
+    const { errors } = await validateAll({ skipNetwork: true, dir });
+    const faltas = errors.filter((e) => /ainda nao tem ficha/.test(e));
+    assert.ok(faltas.length > 0, 'a curadoria sem ficha precisa barrar o CI');
+    assert.match(faltas[0], /Z-163/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
