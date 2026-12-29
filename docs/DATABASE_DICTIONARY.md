@@ -44,6 +44,23 @@ Z-216: reacoes de quem abriu o link de aprovacao (aprovo, quero-mudar, aprovo-co
 | `item_ref` | `text` | — |
 | `created_at` | `timestamp with time zone` | — |
 
+### `site_private.client_errors`
+
+Erros do cliente sem dado pessoal (só classe, rota redigida, motivo técnico e código do incidente). Alimenta o aviso de falha do E140.
+
+| Coluna | Tipo | Comentário |
+|---|---|---|
+| `id` | `bigint` | — |
+| `occurrence` | `uuid` | — |
+| `occurred_at` | `timestamp with time zone` | — |
+| `incident_id` | `text` | — |
+| `error_class` | `text` | — |
+| `route` | `text` | — |
+| `error_reason` | `text` | — |
+| `user_agent_kind` | `text` | — |
+| `app_commit` | `text` | — |
+| `created_at` | `timestamp with time zone` | — |
+
 ### `site_private.commercial_audit_log`
 
 Trilha append-only das escritas feitas pelo back-office (F-03): quem mudou o quê e quando. Não é permanente: a FK (on delete cascade, em quote_request_id e em contact_request_id) apaga a linha junto com o pedido a que pertence, ao vencer a retenção dele. Sem policy para anon/authenticated; leitura só por service_role.
@@ -564,6 +581,7 @@ Trilha do exercicio dos direitos do titular (LGPD art. 18) na Area do Cliente: a
 | `claim_site_commercial_team_alerts` | `p_batch_size integer` | F-11/F-12: claim em lote dos alertas ao comercial (orçamento, contato e ajuste). Antes de reivindicar, cancela as entregas de pedido apagado (F-12), as inelegíveis por spam/anonimização/idade acima de max_age (F-11) e aposenta as que estouraram as tentativas. |
 | `claim_site_notification_deliveries` | `p_channels text[], p_batch_size integer` | F-11/F-12: claim em lote das confirmações ao cliente. Antes de reivindicar, cancela as entregas de destinatário suprimido ou pedido apagado (F-12), as inelegíveis por spam/anonimização/idade acima de max_age (F-11) e aposenta as que estouraram as tentativas. |
 | `claim_site_quote_notification` | `p_request_id uuid, p_channel text` | F-11/F-12: claim pontual de uma confirmacao ao cliente. Devolve null quando o destinatario esta suprimido (bounce/complaint) ou o pedido foi apagado — cancela a entrega sem trilha em admin_audit_log (motivo fica em last_error_code). Quando o job e inelegivel por spam, anonimizacao ou idade acima de max_age, cancela COM trilha em admin_audit_log via cancel_ineligible_notification_backlog. A entrega nunca fica pending para sempre. |
+| `client_errors_since` | `p_minutes integer` | Erros do cliente agrupados por classe e rota desde N minutos atras (E140). |
 | `confirm_site_briefing_asset_sanitized` | `p_id uuid, p_storage_path text, p_mime_type text, p_sanitized_size_bytes integer` | D11/PF-35: confirma o anexo de briefing DEPOIS da remocao de metadados no servidor. Atualiza size_bytes para o tamanho do arquivo limpo e marca verified_at na mesma transacao, conferindo mimetype e tamanho em storage.objects. Aceita apenas tamanho menor ou igual ao reservado no upload: a limpeza remove bytes, nunca acrescenta. Substitui confirm_site_briefing_asset_verification, que exigia tamanho identico e por isso recusaria todo anexo com metadado. |
 | `confirm_site_briefing_asset_verification` | `p_id uuid, p_storage_path text, p_mime_type text, p_size_bytes integer` | LEGADA, SEM EXECUTE PARA NENHUM PAPEL (D11/PF-35, revogação completada aqui). Substituída por public.confirm_site_briefing_asset_sanitized, a única que api/briefing-assets.ts chama. Mantida no catálogo porque dropar seria mudança destrutiva de schema; reverter é um grant execute. Exigia tamanho idêntico ao reservado, sem a remoção de metadados que a D11 passou a exigir antes da confirmação. |
 | `correct_my_data` | `p_display_name text, p_company text` | F-30: correcao — atualiza display_name (2 a 100) e/ou company (2 a 150) do perfil do titular autenticado; campos em branco preservam o valor anterior. Pelo menos um campo deve ser fornecido; entradas invalidas levantam invalid_profile_fields. Registra o exercicio do direito na trilha. |
@@ -643,6 +661,7 @@ Trilha do exercicio dos direitos do titular (LGPD art. 18) na Area do Cliente: a
 | `reconcile_site_notification_provider_events` | `p_batch_size integer` | F-12: religa eventos de webhook que chegaram antes do aceite do provedor (delivery_id NULL) e reaplica delivery_state/complained_at com a mesma precedência de apply_site_notification_provider_event. Idempotente: evento já vinculado nunca é reprocessado. |
 | `record_approval_event` | `p_token uuid, p_acao text, p_nome_opcional text, p_item_ref text` | Z-216: grava a reacao de quem abriu o link de aprovacao. Token invalido responde unknown_selection. |
 | `record_cron_heartbeat` | `p_name text, p_ok boolean, p_detail text` | Grava o desfecho de uma rodada de cron (F-87). Chamada com a credencial de servico no fim de cada execucao. |
+| `record_site_client_errors` | `p_events jsonb` | Grava o lote de erros do cliente (idempotente por occurrence) e aplica a retenção de 90 dias (E140). |
 | `record_site_notification_dispatch_started` | `p_delivery_id uuid, p_lease_token uuid` | Persiste intenção WhatsApp antes da chamada externa; sem confirmação do marcador, a Meta não é chamada. Um envio incerto exige reconciliação humana e nunca é reenviado cegamente. |
 | `record_site_notification_provider_acceptance` | `p_delivery_id uuid, p_lease_token uuid, p_provider text, p_provider_message_id text` | Registra o aceite do provedor antes da finalização, para reconciliação em caso de falha na etapa seguinte (R01, R02). |
 | `reject_site_briefing_asset_verification` | `p_id uuid, p_storage_path text` | Caminho server-side idempotente para remover uma reserva não vinculada cuja verificação de conteúdo falhou; o trigger enfileira a exclusão do blob privado. |
