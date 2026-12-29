@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `259c4ceb7d` · branch `main` · 2026-12-29 11:37 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bd9580969e` · branch `main` · 2026-12-29 15:51 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2379,7 +2379,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (6343 testes em 616 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6346 testes em 616 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2500,6 +2500,7 @@ _nenhum item encontrado_
 | `src/components/feed/FeedItemActions.test.tsx` | 14 | barra lateral do item (Z-054) · mostra guardar, compartilhar, abrir e ficha quando o item é produto · guardar usa o reducer do carrinho e registra feed_item_save · no limite de itens mostra o aviso e leva ao briefing sem guardar … |
 | `src/components/media/ShortVideo.test.tsx` | 14 | ShortVideo (Z-067) · não renderiza nada quando o conteúdo não tem vídeo · carrega sob demanda, sem som e com a legenda em texto · toca ao entrar 60% na tela e registra o play uma única vez … |
 | `src/lib/productApplications.test.ts` | 14 | product applications · omite razão de material quando a ficha não declara material · declara apenas os materiais presentes no cadastro, normalizados · descreve material durável sem prometer desempenho da campanha … |
+| `src/pages/SharedSelectionPage.test.tsx` | 14 | SharedSelectionPage telemetria · registra a abertura do link compartilhado com a contagem de itens · nao registra a abertura quando a consulta falha · imagem de produto que nao carrega e trocada pela imagem de reserva (E-082) … |
 | `tests/soak-test-notification-queue.node.mjs` | 14 | percentile usa o método nearest-rank e devolve null para lista vazia · parseSoakConfig aplica os padrões e recusa valores fora do contrato · isTerminalDelivery reconhece sent, exhausted e failed com tentativas esgotadas · maxBackoffBeforeAttemptMs soma a escada de next_retry_at com o jitter máximo … |
 | `tests/api/contracts/webhook-version.contract.test.ts` | 14 | contrato de versão dos webhooks de entrada (E-042) · cobre os dois webhooks de entrada em todas as tabelas · %s · v1 retroativa: %s responde o mesmo sucesso · %s · versão  … |
 | `tests/scripts/areas-seguras-e-camadas.test.ts` | 14 | área segura nos elementos fixos (N-184) · o aviso de desfazer respeita os insets lateral e inferior · a bandeja de comparação reserva os insets no próprio preenchimento · o botão flutuante e o voltar ao topo respeitam o lado do recorte … |
@@ -2546,7 +2547,6 @@ _nenhum item encontrado_
 | `src/lib/image/palette.test.ts` | 11 | extractPalette · retorna vazio quando só há pixels brancos · retorna vazio quando só há pixels transparentes · extrai cor e marca contraste AA corretamente … |
 | `src/pages/ApprovalPage.test.tsx` | 11 | ApprovalPage (Z-206) · mostra o resumo de 30 s que veio na capa assinada · abre sem o token da capa como a própria pessoa que montou (Z-229) · lista as peças com o motivo da curadoria … |
 | `src/pages/BackofficePage.test.tsx` | 11 | formulário de publicação de proposta no back-office · não reaproveita caminho e validade da versão publicada quando o pedido volta para curadoria · mantém o rascunho da proposta quando outra ação recarrega o mesmo pedido (E-073) · back-office comercial … |
-| `src/pages/SharedSelectionPage.test.tsx` | 11 | SharedSelectionPage telemetria · registra a abertura do link compartilhado com a contagem de itens · nao registra a abertura quando a consulta falha · imagem de produto que nao carrega e trocada pela imagem de reserva (E-082) … |
 | `tests/ci-health-metrics.node.mjs` | 11 | não contabiliza cancelamento, timeout ou execução pendente como sucesso · separa conclusões neutras e ignoradas do denominador terminal · amostra sem conclusão terminal permanece inconclusiva · taxas arredondadas continuam somando exatamente 100 … |
 | `tests/encode-and-upload.node.mjs` | 11 | E02: recusa video deitado e aceita o vertical marcado com rotacao pelo celular · G08: legenda de 1 linha e ate 40 caracteres · conversao: H.264 720x1280, faststart, loudnorm, sem metadados e legenda por arquivo · assinatura SigV4 confere com o vetor publicado pela AWS para o S3 … |
 | `tests/site-operator.node.mjs` | 11 | validateEmail aceita e-mail bem formado e recusa o resto · validateDisplayName aceita 2 a 120 caracteres sem caractere de controle · buildAddSql e buildDeactivateSql dollar-quotam nome e e-mail com aspas, sem quebrar o literal · cada chamada sorteia uma tag de dollar-quoting diferente … |

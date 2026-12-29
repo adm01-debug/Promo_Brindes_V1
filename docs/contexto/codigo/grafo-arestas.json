@@ -2272,6 +2272,7 @@
    "src/lib/approval.ts",
    "src/lib/catalog.ts",
    "src/lib/dialogLayer.ts",
+   "src/lib/featureFlags.ts",
    "src/lib/handoffLink.ts",
    "src/lib/images.ts",
    "src/lib/kitShare.ts",

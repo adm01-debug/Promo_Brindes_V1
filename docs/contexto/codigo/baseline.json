@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "259c4ceb7dfba519725df51ac1f530c2ac51ac3d",
+  "commit": "bd9580969e4b2138bf24a7266f2bcad1373beb2c",
   "branch": "main",
-  "data_commit": "2026-12-29T11:19:53Z",
+  "data_commit": "2026-12-29T15:29:23Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "bd95809",
+    "data": "2026-12-29",
+    "assunto": "feat(selecao): quem recebe o link compartilhado tem a saida para montar a propria campanha (Z-206) (#859)"
+   },
    {
     "sha": "259c4ce",
     "data": "2026-12-29",
@@ -126,14 +131,9 @@
     "sha": "c666c48",
     "data": "2026-12-26",
     "assunto": "[DDL] feat: kit completo no pedido, briefing para o comercial e aviso ao Singu (#797, #798, #804) (#825)"
-   },
-   {
-    "sha": "47c4332",
-    "data": "2026-12-26",
-    "assunto": "fix: lacunas de interface do plano (rebase da #803: E-067, E-082, E-089, E-099, E-102, E-156) (#815)"
    }
   ],
-  "arquivos_mudados_7d": 474,
+  "arquivos_mudados_7d": 475,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 60
+    "mudancas": 61
    },
    {
     "pasta": "scripts/check-performance-budget.mjs",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "tests/api/contracts",
-    "mudancas": 35
+    "mudancas": 34
    },
    {
     "pasta": "e2e/smoke.spec.ts",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 60
+    "mudancas": 61
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
@@ -227,7 +227,7 @@
    },
    {
     "arquivo": "docs/plano-z/04-blocos-G-H.md",
-    "mudancas": 24
+    "mudancas": 25
    },
    {
     "arquivo": "src/lib/analytics.ts",
@@ -250,16 +250,16 @@
     "mudancas": 21
    },
    {
-    "arquivo": "docs/DATABASE_DICTIONARY.md",
-    "mudancas": 20
-   },
-   {
     "arquivo": "package.json",
     "mudancas": 20
    },
    {
     "arquivo": "src/App.tsx",
     "mudancas": 20
+   },
+   {
+    "arquivo": "docs/DATABASE_DICTIONARY.md",
+    "mudancas": 19
    },
    {
     "arquivo": "docs/plano-z/05-blocos-I-J-K-L.md",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 1944,
   "arquivos_codigo": 1093,
-  "linhas_codigo": 150917,
+  "linhas_codigo": 150941,
   "rotas": 64,
   "rotas_http_backend": 27,
   "vistas_por_id": 0,
@@ -1100,7 +1100,7 @@
   },
   "src/pages": {
    "arquivos": 82,
-   "linhas": 15997
+   "linhas": 16021
   },
   "src/repZ287.test.tsx": {
    "arquivos": 1,

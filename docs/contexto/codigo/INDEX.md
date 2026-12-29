@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `259c4ceb7dfba519725df51ac1f530c2ac51ac3d` (2026-12-29T11:19:53Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `bd9580969e4b2138bf24a7266f2bcad1373beb2c` (2026-12-29T15:29:23Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1944 |
 | arquivos_codigo | 1093 |
-| linhas_codigo | 150917 |
+| linhas_codigo | 150941 |
 | rotas | 64 |
 | rotas_http_backend | 27 |
 | vistas_por_id | 0 |
@@ -220,20 +220,20 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/INDICE_EXECUCAO_PLANOS_20261122.md (223)
-- docs/execucao/PLANO_Z_PROGRESSO.md (60)
+- docs/execucao/PLANO_Z_PROGRESSO.md (61)
 - scripts/check-performance-budget.mjs (59)
 - src/styles.css (47)
 - e2e/smoke.spec.ts (30)
 - src/pages/QuotePage.tsx (28)
 - docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (27)
-- docs/plano-z/04-blocos-G-H.md (24)
+- docs/plano-z/04-blocos-G-H.md (25)
 - src/lib/analytics.ts (24)
 - tests/check-performance-budget.node.mjs (24)
 - src/components/QuoteDrawer.tsx (23)
 - src/pages/ProductPage.tsx (23)
 - docs/inventario-afirmacoes/afirmacoes.json (21)
-- docs/DATABASE_DICTIONARY.md (20)
 - package.json (20)
+- src/App.tsx (20)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -482,6 +482,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-29 `bd95809` feat(selecao): quem recebe o link compartilhado tem a saida para montar a propria campanha (Z-206) (#859)
 - 2026-12-29 `259c4ce` [DDL] fix(vigia): retenção volta à janela de 24 h e site pausado vira aviso (#858)
 - 2026-12-29 `234ad39` chore(ci): os crons do site saem do minuto zero (#855)
 - 2026-12-29 `f9c57be` chore(planos): o indice marca arquivo e linha sem depender do diretorio de chamada (#854)
@@ -496,7 +497,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-27 `98e1784` fix(custo): o teto do JS acompanha o build da main e destrava o cross-browser (#844)
 - 2026-12-27 `e3f1c9d` fix: links para páginas desligadas somem do rodapé, do mapa do site e do sitemap (#838)
 - 2026-12-27 `15b4fa3` [DDL] fix(privacidade): o aviso diz que guardamos os dados e como pedir exclusão ou bloqueio (#837)
-- 2026-12-27 `42d8454` test(campanha): token adulterado do teste nunca coincide com o verdadeiro (#832)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
