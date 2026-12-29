@@ -132,3 +132,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261227060000 | [bloqueio_do_titular](migrations/20261227060000_bloqueio_do_titular.sql) | 27 |
 | 20261227070000 | [primeira_resposta_4h_uteis](migrations/20261227070000_primeira_resposta_4h_uteis.sql) | 4 |
 | 20261229090000 | [vigia_acompanha_novos_intervalos](migrations/20261229090000_vigia_acompanha_novos_intervalos.sql) | 4 |
+| 20261229110000 | [vigia_retencao_diaria](migrations/20261229110000_vigia_retencao_diaria.sql) | 4 |

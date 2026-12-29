@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-29 12:28 UTC
+
+- **functions** alterado (1): `public.check_cron_heartbeats()`
+- **migrations** adicionado (1): `20261229110000_vigia_retencao_diaria`
+
 ## 2026-12-29 11:22 UTC
 
 - **functions** alterado (1): `public.check_cron_heartbeats()`

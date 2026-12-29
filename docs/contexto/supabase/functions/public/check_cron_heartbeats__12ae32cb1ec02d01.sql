@@ -6,7 +6,7 @@ CREATE OR REPLACE FUNCTION public.check_cron_heartbeats()
 AS $function$
   with esperado(name, intervalo, tolerancia_minutos) as (
     values
-      ('retention', 12 * 60 * 60 + 30 * 60, 180),
+      ('retention', 24 * 60 * 60, 180),
       ('notifications', 20 * 60, 30),
       ('commercial-alerts', 10 * 60, 20)
   ),

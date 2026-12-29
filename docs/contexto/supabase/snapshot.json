@@ -9350,9 +9350,13 @@
             {
               "file": "site-supabase/supabase/migrations/20261122040000_add_cron_heartbeat_and_watchdog.sql",
               "hits": 1
+            },
+            {
+              "file": "site-supabase/supabase/migrations/20261229090000_vigia_acompanha_novos_intervalos.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -9363,7 +9367,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "edd84441dcde72a1",
+        "definition_sha": "dbe888c082c4d696",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -20158,6 +20162,12 @@
         "statements": 4,
         "statements_sha": "389505d21ca9be7c",
         "version": "20261229090000"
+      },
+      {
+        "name": "vigia_retencao_diaria",
+        "statements": 4,
+        "statements_sha": "eda14868c5d4631a",
+        "version": "20261229110000"
       }
     ],
     "policies": [
