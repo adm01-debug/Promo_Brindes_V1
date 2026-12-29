@@ -8,8 +8,9 @@
 name: Release isolated database then Vercel
 
 on:
-  push:
-    branches: [main]
+  # Sem disparo por push: o site esta pausado por decisao do dono (economia), e
+  # cada push na main ainda gastava ~45 min de runner (verify-db 16 min + 20 min
+  # de deploy morrendo no timeout). Volta a publicar pelo botao "Run workflow".
   workflow_dispatch:
 
 concurrency:
