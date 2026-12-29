@@ -18,6 +18,7 @@ import { BrandKitProvider } from './context/BrandKitContext';
 import { LocalStateImport } from './components/account/LocalStateImport';
 import { redactAnalyticsUrl, redactSpeedInsightsUrl } from './lib/analytics';
 import { markSessionActivity, trackSessionStartOnce } from './lib/session';
+import { flushClientErrorQueue } from './lib/clientErrorReporter';
 import { rememberShareOrigin, trackShareLandingOnce } from './lib/shareLanding';
 import { browserScrollRestorationAdapter, loadScrollPositions, restoreScrollPosition, saveScrollPositions } from './lib/scrollRestoration';
 
@@ -168,12 +169,18 @@ function RouteBoundary({ children }: { children: ReactNode }) {
 function SessionStartTracker() {
   useEffect(() => {
     trackSessionStartOnce();
+    // E140: erro capturado na visita anterior que n?o conseguiu sair (rede
+    // fora) sai agora, e de novo quando a conex?o voltar.
+    void flushClientErrorQueue();
+    const onOnline = () => void flushClientErrorQueue();
+    window.addEventListener('online', onOnline);
     const onActivity = () => markSessionActivity();
     document.addEventListener('pointerdown', onActivity, { passive: true });
     document.addEventListener('keydown', onActivity);
     return () => {
       document.removeEventListener('pointerdown', onActivity);
       document.removeEventListener('keydown', onActivity);
+      window.removeEventListener('online', onOnline);
     };
   }, []);
   return null;
