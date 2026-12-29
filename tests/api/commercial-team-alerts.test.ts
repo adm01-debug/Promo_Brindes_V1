@@ -317,6 +317,21 @@ describe('alerta comercial de orçamento (PF-01)', () => {
         vi.stubEnv('SITE_EMAIL_FROM', 'Promo Brindes <atendimento@promobrindes.com.br>');
       }
 
+    it('o e-mail do time diz quanto resta do prazo de primeira resposta', async () => {
+      configureEmailChannel();
+      vi.useFakeTimers({ toFake: ['Date'] });
+      vi.setSystemTime(new Date('2026-09-08T12:00:30.000Z'));
+      const fetchMock = emailFetchMock(validJob());
+      vi.stubGlobal('fetch', fetchMock);
+
+      await expect(deliverCommercialAlertJob(validJob(), new AbortController().signal)).resolves.toBe('sent');
+
+      const [, init] = fetchMock.mock.calls.find(([url]) => String(url) === 'https://api.resend.com/emails') as [unknown, RequestInit];
+      const body = JSON.parse(String(init.body)) as { text: string };
+      expect(body.text).toContain('Primeira resposta');
+      expect(body.text).toContain('Primeira resposta até 4 h úteis a partir do envio');
+    });
+
       it('Z-174: o corpo diz a caixa, a embalagem e que existe recado, sem o texto', async () => {
         configureEmailChannel();
         const kitJob = validJob({
@@ -483,6 +498,41 @@ describe('alerta comercial de orçamento (PF-01)', () => {
         await expect(deliverCommercialAlertJob(validJob(), new AbortController().signal)).resolves.toBe('pending');
         expect(fetchMock).not.toHaveBeenCalled();
       });
+    });
+  });
+
+  describe('prazo de primeira resposta no alerta (Z-222)', () => {
+    it('leva as horas uteis restantes do prazo no envelope do webhook', async () => {
+      configureSiteDatabase();
+      vi.stubEnv('COMMERCIAL_TEAM_WEBHOOK_URL', WEBHOOK_URL);
+      // Submetido numa terca-feira as 9h de Brasilia; o alerta sai no mesmo
+      // minuto, entao o prazo de 4 h uteis esta inteiro.
+      vi.useFakeTimers({ toFake: ['Date'] });
+      vi.setSystemTime(new Date('2026-09-08T12:00:30.000Z'));
+      const fetchMock = commercialFetchMock(validJob());
+      vi.stubGlobal('fetch', fetchMock);
+
+      await expect(deliverCommercialAlertJob(validJob(), new AbortController().signal)).resolves.toBe('sent');
+
+      const webhookCall = fetchMock.mock.calls.find(([url]) => String(url) === WEBHOOK_URL);
+      const [, init] = webhookCall as [unknown, RequestInit];
+      const envelope = JSON.parse(String(init.body)) as Record<string, unknown>;
+      expect(envelope.firstReplyDeadlineBusinessHours).toBeGreaterThan(3.9);
+      expect(envelope.firstReplyDeadlineBusinessHours).toBeLessThanOrEqual(4);
+    });
+
+    it('nao promete prazo para contato, que nao tem primeira resposta medida', async () => {
+      configureSiteDatabase();
+      vi.stubEnv('COMMERCIAL_TEAM_WEBHOOK_URL', WEBHOOK_URL);
+      const fetchMock = commercialFetchMock(validContactJob());
+      vi.stubGlobal('fetch', fetchMock);
+
+      await expect(deliverCommercialAlertJob(validContactJob(), new AbortController().signal)).resolves.toBe('sent');
+
+      const webhookCall = fetchMock.mock.calls.find(([url]) => String(url) === WEBHOOK_URL);
+      const [, init] = webhookCall as [unknown, RequestInit];
+      const envelope = JSON.parse(String(init.body)) as Record<string, unknown>;
+      expect(envelope).not.toHaveProperty('firstReplyDeadlineBusinessHours');
     });
   });
 
