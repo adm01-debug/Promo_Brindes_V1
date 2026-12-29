@@ -53,11 +53,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(ci): os crons do site saem do minuto zero (#855)",
    "chore(planos): o indice marca arquivo e linha sem depender do diretorio de chamada (#854)",
    "fix(catalogo): a bandeja de comparação reserva a altura e deixa de cobrir o botão dos cartões (#853)",
    "fix(catalogo): o motivo do limite aparece quando a bandeja de decisao sobe (#851)",
-   "[DDL] feat(privacidade): pedido de apagamento bloqueia e guarda tudo, inclusive nos links da pessoa (#830)",
-   "[DDL] feat(comercial): o briefing chega no aviso e pedido sem resposta é lembrado (#835)"
+   "[DDL] feat(privacidade): pedido de apagamento bloqueia e guarda tudo, inclusive nos links da pessoa (#830)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

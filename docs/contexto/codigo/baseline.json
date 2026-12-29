@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f9c57be8f31b36d2b9171eba8d6040f0bc211268",
+  "commit": "234ad390090d5b459dd2b16ffaa1a9043067ff81",
   "branch": "main",
-  "data_commit": "2026-12-29T06:57:54Z",
+  "data_commit": "2026-12-29T10:28:14Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "234ad39",
+    "data": "2026-12-29",
+    "assunto": "chore(ci): os crons do site saem do minuto zero (#855)"
+   },
    {
     "sha": "f9c57be",
     "data": "2026-12-29",
@@ -126,18 +131,13 @@
     "sha": "188ef70",
     "data": "2026-12-26",
     "assunto": "ci: automação local e revisão de dependências só quando a mudança as alcança (#822)"
-   },
-   {
-    "sha": "d388aac",
-    "data": "2026-12-26",
-    "assunto": "feat(z): prazo na gaveta (Z-159) e verba no quiz (Z-155) — resgate da branch orfa da ex-790 (#819)"
    }
   ],
-  "arquivos_mudados_7d": 470,
+  "arquivos_mudados_7d": 471,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 224
+    "mudancas": 223
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 224
+    "mudancas": 223
    },
    {
     "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",

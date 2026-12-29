@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f9c57be8f31b36d2b9171eba8d6040f0bc211268` (2026-12-29T06:57:54Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `234ad390090d5b459dd2b16ffaa1a9043067ff81` (2026-12-29T10:28:14Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -219,7 +219,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (224)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (223)
 - docs/execucao/PLANO_Z_PROGRESSO.md (60)
 - scripts/check-performance-budget.mjs (59)
 - src/styles.css (47)
@@ -241,10 +241,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `ci-health.yml` — CI health report (schedule, workflow_dispatch; cron 0 6 * * *)
 - `codeql.yml` — CodeQL security (pull_request, push, schedule; cron 23 4 * * 1)
 - `contexto.yml` — Contexto para agentes de IA (de hora em hora) (push, schedule, workflow_dispatch; cron 7 * * * *)
-- `cron-commercial-alerts.yml` — Cron comercial-alerts (schedule, workflow_dispatch; cron 2-59/5 * * * *)
-- `cron-cron-watchdog.yml` — Cron watchdog (schedule, workflow_dispatch; cron */30 * * * *)
+- `cron-commercial-alerts.yml` — Cron comercial-alerts (schedule, workflow_dispatch; cron 2-59/10 * * * *)
+- `cron-cron-watchdog.yml` — Cron watchdog (schedule, workflow_dispatch; cron 3,33 * * * *)
 - `cron-external-check.yml` — Vigia externo dos crons (de hora em hora) (schedule, workflow_dispatch; cron 41 * * * *)
-- `cron-notifications.yml` — Cron notifications (schedule, workflow_dispatch; cron 4-59/15 * * * *)
+- `cron-notifications.yml` — Cron notifications (schedule, workflow_dispatch; cron 4-59/20 * * * *)
 - `database-drift.yml` — Database drift (Advisor + grants/policies) (schedule, workflow_dispatch; cron 37 5 * * *)
 - `database.yml` — Isolated site database (pull_request, push)
 - `dependency-review.yml` — Dependency review (pull_request)
@@ -482,6 +482,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-29 `234ad39` chore(ci): os crons do site saem do minuto zero (#855)
 - 2026-12-29 `f9c57be` chore(planos): o indice marca arquivo e linha sem depender do diretorio de chamada (#854)
 - 2026-12-29 `1a52c00` fix(catalogo): a bandeja de comparação reserva a altura e deixa de cobrir o botão dos cartões (#853)
 - 2026-12-28 `2483d4e` fix(catalogo): o motivo do limite aparece quando a bandeja de decisao sobe (#851)
@@ -496,7 +497,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-27 `15b4fa3` [DDL] fix(privacidade): o aviso diz que guardamos os dados e como pedir exclusão ou bloqueio (#837)
 - 2026-12-27 `42d8454` test(campanha): token adulterado do teste nunca coincide com o verdadeiro (#832)
 - 2026-12-27 `a156b03` [DDL] fix(avisos): a fila entre sistemas não prende, se refaz e avisa quando precisa de gente (#831)
-- 2026-12-27 `095c53b` [DDL] feat(banco): a limpeza por prazo nasce pausada e so liga por decisao do dono (#829)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
