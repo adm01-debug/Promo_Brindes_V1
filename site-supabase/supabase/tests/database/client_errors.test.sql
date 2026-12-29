@@ -1,6 +1,6 @@
 -- E140: coletor de erros do cliente.
--- O navegador reenvia a fila quando a rede volta; reenvio nao pode duplicar,
--- erro antigo nao pode ficar para sempre e quem nao e o site nao le nem escreve.
+-- O navegador reenvia a fila quando a rede volta; reenvio nao pode duplicar.
+-- Nada e apagado: a regra do dono e guardar todo o historico de erro.
 begin;
 select plan(13);
 
@@ -59,13 +59,12 @@ select is(
   'lote vazio nao grava nada'
 );
 
--- Retencao: erro de 91 dias nao pode sobrar
-insert into site_private.client_errors (occurrence, occurred_at, error_class, route)
-values ('22222222-2222-4222-8222-222222222222', now() - interval '91 days', 'TypeError', '/velho');
+-- Regra do dono: nada e apagado. A migration nao pode criar funcao de limpeza.
 select is(
-  site_private.purge_client_errors(90) >= 1,
-  true,
-  'a purga remove o que passou de 90 dias'
+  (select count(*)::integer from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+    where n.nspname = 'site_private' and p.proname = 'purge_client_errors'),
+  0,
+  'nao existe funcao que apague erro do cliente'
 );
 
 select * from finish();
