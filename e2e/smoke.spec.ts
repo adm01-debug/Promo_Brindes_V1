@@ -2304,12 +2304,12 @@ test('a seta de voltar ao topo não cobre o link do duelo na bandeja', async ({ 
     await page.getByRole('button', { name: `Comparar ${name}` }).click();
   }
   const duelo = page.getByRole('link', { name: /Abrir o duelo/ });
+  // Rolar até o fim do documento garante passar do limite em que a seta aparece;
+  // no Firefox do CI a rolagem até o link sozinha pode parar abaixo desse limite.
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await expect(page.getByRole('button', { name: /Voltar ao topo/ })).toBeVisible();
   await duelo.scrollIntoViewIfNeeded();
   const seta = page.getByRole('button', { name: /Voltar ao topo/ });
-  // A seta so aparece acima de 900px de rolagem e a rolagem suave do duelo pode
-  // levar mais que os 5s padrao de assercao para assentar no Firefox do CI.
-  await page.waitForFunction(() => window.scrollY > 900);
-  await expect(seta).toBeVisible({ timeout: 15_000 });
   const a = await duelo.boundingBox();
   const b = await seta.boundingBox();
   if (!a || !b) throw new Error('bandeja ou seta ausente');
