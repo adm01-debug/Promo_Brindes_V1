@@ -233,15 +233,25 @@ jobs:
       # `vite:command-lock` sobrevive e o passo seguinte morre com `Found
       # another Vite preview process (PID 971)`. Por isso o preparo procura o
       # dono da porta e so devolve o controle quando a porta esta livre.
+      #
+      # 29/12/2026 (run 52565151852): liberar a porta nao bastou, porque o
+      # `vite:command-lock` e por projeto e nao por porta - o preview do passo
+      # anterior estava morto na porta 4175 mas com o lock gravado, e o Firefox
+      # morreu com `Found another Vite preview process (PID 977)`. Cada passo
+      # passa a ter porta propria, que o Playwright ja aceita por `PLAYWRIGHT_PORT`.
       - name: WebKit (informativo ate #849)
+        env:
+          PLAYWRIGHT_PORT: 4175
         continue-on-error: true
         run: |
           bash scripts/liberar-preview-e2e.sh 4175
           npx playwright test --project=desktop-webkit --workers=1
         if: needs.validate.outputs.completa == '1'
       - name: Firefox (bloqueante)
+        env:
+          PLAYWRIGHT_PORT: 4176
         run: |
-          bash scripts/liberar-preview-e2e.sh 4175
+          bash scripts/liberar-preview-e2e.sh 4176
           npm run test:e2e:cross-firefox
         if: needs.validate.outputs.completa == '1'
       - name: Upload cross-browser evidence
