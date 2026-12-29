@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { businessHoursElapsed, FIRST_REPLY_SLA_BUSINESS_HOURS, isBusinessTime } from '../../shared/businessHours.js';
+import { BUSINESS_TIME_ZONE, businessHoursElapsed, FIRST_REPLY_SLA_BUSINESS_HOURS, firstReplyDueAt, isBusinessTime } from '../../shared/businessHours.js';
 import { callSiteRpc } from './siteDatabase.js';
 import { internalEmail } from './internalEmail.js';
 import { errorClass, logServerInfo, logServerWarning } from './observability.js';
@@ -15,7 +15,7 @@ const MARCAR_TIMEOUT_MS = 2_000;
 /** Pior caso de uma rodada; conferido em tests/api/maxDuration.test.ts. */
 export const PEDIDOS_PARADOS_TIMEOUT_MS = LISTAR_TIMEOUT_MS + ENVIAR_TIMEOUT_MS + MARCAR_TIMEOUT_MS;
 
-interface PedidoParado { id: string; protocol: string; milestone: number; idleHours: number }
+interface PedidoParado { id: string; protocol: string; milestone: number; idleHours: number; since?: string }
 
 function lerPedido(value: unknown): PedidoParado | null {
   if (!value || typeof value !== 'object') return null;
@@ -24,11 +24,28 @@ function lerPedido(value: unknown): PedidoParado | null {
     ? p as PedidoParado : null;
 }
 
-function linha({ protocol, milestone, idleHours }: PedidoParado): string {
+/** Vencimento do SLA no fuso de São Paulo, dd/mm às hh:mm; quem lê o e-mail confere sem converter. */
+function vencimento(since: string, agora: Date): string {
+  const due = new Date(firstReplyDueAt(Date.parse(since)));
+  const partes = new Intl.DateTimeFormat('pt-BR', {
+    timeZone: BUSINESS_TIME_ZONE, day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit',
+  }).formatToParts(due);
+  const valor = (tipo: string) => partes.find((parte) => parte.type === tipo)?.value ?? '';
+  const quando = `${valor('day')}/${valor('month')} às ${valor('hour')}:${valor('minute')}`;
+  return due.getTime() < agora.getTime() ? quando : `${quando} (dentro do prazo)`;
+}
+
+function linha(pedido: PedidoParado, agora: Date): string {
+  const { protocol, milestone, idleHours, since } = pedido;
   const dias = Math.floor(idleHours / 24);
   if (milestone >= 3) return `- ${protocol}: ${dias} dias parado. Passou dos 15 dias: volta para a fila do gestor.`;
   if (milestone === 2) return `- ${protocol}: ${dias} dias parado. Com 15 dias volta para a fila do gestor.`;
-  if (milestone === 0) return `- ${protocol}: ${idleHours} horas úteis sem primeira resposta. O prazo é de ${FIRST_REPLY_SLA_BUSINESS_HOURS} horas úteis.`;
+  if (milestone === 0) {
+    const quando = since
+      ? ` O prazo de ${FIRST_REPLY_SLA_BUSINESS_HOURS} horas úteis venceu em ${vencimento(since, agora)}.`
+      : ` O prazo é de ${FIRST_REPLY_SLA_BUSINESS_HOURS} horas úteis.`;
+    return `- ${protocol}: ${idleHours} horas úteis sem primeira resposta.${quando}`;
+  }
   return `- ${protocol}: ${idleHours} horas sem ninguém assumir. O prazo para montar o orçamento é de 24 horas.`;
 }
 
@@ -38,7 +55,7 @@ function lerEspera(value: unknown, agora: Date): PedidoParado | null {
   const { id, protocol, since } = value as { id?: unknown; protocol?: unknown; since?: unknown };
   if (typeof id !== 'string' || typeof protocol !== 'string' || typeof since !== 'string') return null;
   const horas = businessHoursElapsed(Date.parse(since), agora.getTime());
-  return horas >= FIRST_REPLY_SLA_BUSINESS_HOURS ? { id, protocol, milestone: 0, idleHours: Math.floor(horas) } : null;
+  return horas >= FIRST_REPLY_SLA_BUSINESS_HOURS ? { id, protocol, milestone: 0, idleHours: Math.floor(horas), since } : null;
 }
 
 /** Nunca lança: roda junto do aviso de pedido novo e não pode derrubá-lo. */
@@ -78,7 +95,7 @@ export async function lembrarPedidosParados(agora = new Date()): Promise<void> {
         to: [internalEmail('COMMERCIAL_TEAM_ALERT_EMAIL')],
         subject: pedidos.length === 1 ? `Pedido do site sem andamento: ${pedidos[0]!.protocol}` : `${pedidos.length} pedidos do site sem andamento`,
         text: [
-          'Pedidos do site sem andamento registrado:', '', ...pedidos.map(linha), '',
+          'Pedidos do site sem andamento registrado:', '', ...pedidos.map((p) => linha(p, agora)), '',
           'O contato e o briefing estão no e-mail de cada pedido, pelo protocolo.',
           ...(origem ? [`Fila de orçamentos: ${origem}/admin/orcamentos`] : []),
         ].join('\n'),
