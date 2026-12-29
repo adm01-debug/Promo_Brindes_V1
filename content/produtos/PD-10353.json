@@ -1,0 +1,29 @@
+{
+  "sku": "PD-10353",
+  "atualizadoEm": "2026-12-29",
+  "camadaNoArEm": "2026-12-29",
+  "seo": {
+    "titulo": "Conj. Para pizza em bambu/madeira/inox 35 cm personalizado",
+    "descricao": "Conjunto para Pizza em Bambu/Madeira/Inox Personalizado com a sua marca."
+  },
+  "tecnicas": [
+    {
+      "id": "silk",
+      "servePara": "Logo colorido em area chapada",
+      "prazoDias": 7,
+      "jargao": "Serigrafia e tinta peneirada sobre o produto, camada por camada.",
+      "serveParaLogoPequeno": false
+    }
+  ],
+  "combinaCom": [
+    "14190",
+    "02505"
+  ],
+  "areaLogo": {
+    "x": 30,
+    "y": 33,
+    "w": 40,
+    "h": 20,
+    "superficie": "plana"
+  }
+}

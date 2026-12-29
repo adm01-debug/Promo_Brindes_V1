@@ -1,0 +1,29 @@
+{
+  "sku": "PD-80043",
+  "atualizadoEm": "2026-12-29",
+  "camadaNoArEm": "2026-12-29",
+  "seo": {
+    "titulo": "Conj. Para queijo em bambu / madeira / inox personalizado",
+    "descricao": "Composto por 1 tábua quadrada para Queijo/Petisco em Bambu e 1 conjunto para Queijo – 4 peças... Personalizado com a sua marca."
+  },
+  "tecnicas": [
+    {
+      "id": "laser",
+      "servePara": "Marca discreta que nao sai com a lavagem",
+      "prazoDias": 5,
+      "jargao": "Gravacao a laser queima a camada superficial e deixa o desenho definitivo.",
+      "serveParaLogoPequeno": true
+    }
+  ],
+  "combinaCom": [
+    "03006",
+    "CH-00060"
+  ],
+  "areaLogo": {
+    "x": 30,
+    "y": 33,
+    "w": 40,
+    "h": 20,
+    "superficie": "plana"
+  }
+}
