@@ -227,12 +227,22 @@ jobs:
       # do mesmo projeto vivo no mesmo checkout (`Found another Vite preview
       # process`, runs 52372730215 e 52384493355). Matar o preview antes de
       # cada passo garante que ninguem herde o servidor do passo anterior.
+      #
+      # 29/12/2026 (run 52397471978): `pkill -f 'vite preview'` nao bastava. Ele
+      # acerta o `npm`/`sh` do webServer, mas o processo `node` que segura o
+      # `vite:command-lock` sobrevive e o passo seguinte morre com `Found
+      # another Vite preview process (PID 971)`. Por isso o preparo procura o
+      # dono da porta e so devolve o controle quando a porta esta livre.
       - name: WebKit (informativo ate #849)
         continue-on-error: true
-        run: pkill -f 'vite preview' || true; npx playwright test --project=desktop-webkit --workers=1
+        run: |
+          bash scripts/liberar-preview-e2e.sh 4175
+          npx playwright test --project=desktop-webkit --workers=1
         if: needs.validate.outputs.completa == '1'
       - name: Firefox (bloqueante)
-        run: pkill -f 'vite preview' || true; npm run test:e2e:cross-firefox
+        run: |
+          bash scripts/liberar-preview-e2e.sh 4175
+          npm run test:e2e:cross-firefox
         if: needs.validate.outputs.completa == '1'
       - name: Upload cross-browser evidence
         if: always()
