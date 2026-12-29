@@ -2314,7 +2314,6 @@ export type Database = {
           isSetofReturn: true;
         };
       };
-      purge_client_errors: { Args: { dias?: number }; Returns: number };
       quote_idle_milestone: { Args: { p_idle: string; p_status: string }; Returns: number };
       quote_notification_payload: { Args: { p_delivery_id: string }; Returns: Json };
       reprocess_notification_deliveries_core: {

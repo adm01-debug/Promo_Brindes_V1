@@ -33,36 +33,14 @@ create index if not exists client_errors_occurred_at_idx
 comment on table site_private.client_errors is
   'Erros do cliente sem dado pessoal (só classe, rota redigida, motivo técnico e código do incidente). Alimenta o aviso de falha do E140.';
 
--- Retenção: mesmo caminho dos limites do estúdio (Z-239). Erro velho não ajuda
--- a operar e guarda rota de quem navegou; 90 dias é o bastante para investigar.
-create or replace function site_private.purge_client_errors(dias integer default 90)
-returns bigint
-language plpgsql
-security definer
-set search_path = pg_catalog, site_private
-as $$
-declare
-  apagados bigint;
-begin
-  if dias is null or dias < 1 or dias > 3650 then
-    raise exception 'janela de retencao invalida: %', dias using errcode = '22023';
-  end if;
-  delete from site_private.client_errors c
-   where c.occurred_at < now() - make_interval(days => dias);
-  get diagnostics apagados = row_count;
-  return apagados;
-end;
-$$;
-
-comment on function site_private.purge_client_errors(integer) is
-  'Apaga erros do cliente mais antigos que a janela (padrão 90 dias) e devolve quantos saíram.';
+-- Regra do dono (30/12/2026): guardar para sempre. Nada aqui apaga erro velho;
+-- a tabela so cresce. Se algum dia houver limpeza, ela nasce em migration
+-- propria e com autorizacao explicita.
 
 revoke all on site_private.client_errors from public, anon, authenticated;
 revoke all on sequence site_private.client_errors_id_seq from public, anon, authenticated;
-revoke all on function site_private.purge_client_errors(integer) from public, anon, authenticated;
 grant select, insert on site_private.client_errors to site_api;
 grant usage on sequence site_private.client_errors_id_seq to site_api;
-grant execute on function site_private.purge_client_errors(integer) to site_api, service_role;
 
 -- Quantos erros por classe/rota numa janela: e o que o aviso le.
 create or replace function public.client_errors_since(p_minutes integer default 60)
@@ -117,8 +95,6 @@ begin
   )
   select count(*)::integer into entrada from novos;
 
-  -- Mantem a tabela pequena sem depender de cron: a cada lote grava a limpeza.
-  perform site_private.purge_client_errors(90);
   return entrada;
 end;
 $$;
