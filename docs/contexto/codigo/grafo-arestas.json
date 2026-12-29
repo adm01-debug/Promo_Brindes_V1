@@ -14,6 +14,10 @@
    "api/_lib/contracts.ts",
    "shared/catalogAccess.ts"
   ],
+  "api/_lib/clientErrorAlerts.ts": [
+   "api/_lib/operationalAlerts.ts",
+   "api/_lib/siteDatabase.ts"
+  ],
   "api/_lib/commercialTeamAlerts.ts": [
    "api/_lib/identifiers.ts",
    "api/_lib/internalEmail.ts",
@@ -200,6 +204,11 @@
    "api/_lib/siteOrigin.ts",
    "shared/campaignToken.ts"
   ],
+  "api/client-errors.ts": [
+   "api/_lib/leadHandler.ts",
+   "api/_lib/siteDatabase.ts",
+   "shared/site-database.types.ts"
+  ],
   "api/cnpj.ts": [
    "api/_lib/apiError.ts",
    "api/_lib/apiTypes.ts",
@@ -226,6 +235,7 @@
   ],
   "api/cron-watchdog.ts": [
    "api/_lib/apiTypes.ts",
+   "api/_lib/clientErrorAlerts.ts",
    "api/_lib/cronHeartbeats.ts",
    "api/_lib/observability.ts",
    "api/_lib/operationalAlerts.ts"
@@ -529,6 +539,7 @@
    "src/context/QuoteCartContext.tsx",
    "src/lib/analytics.ts",
    "src/lib/chunkFailure.ts",
+   "src/lib/clientErrorReporter.ts",
    "src/lib/featureFlags.ts",
    "src/lib/routeLoad.ts",
    "src/lib/scrollRestoration.ts",
@@ -1300,7 +1311,8 @@
    "src/lib/analytics.ts"
   ],
   "src/lib/clientObservability.ts": [
-   "src/lib/analytics.ts"
+   "src/lib/analytics.ts",
+   "src/lib/clientErrorReporter.ts"
   ],
   "src/lib/commemorativeDates.ts": [
    "src/lib/handoffLink.ts",

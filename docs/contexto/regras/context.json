@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "bd9580969e4b2138bf24a7266f2bcad1373beb2c",
+  "sha": "3aaa4bc05cbebb724bb9a744daff748eb291e871",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-29 15:51 UTC",
-  "files_total": 1742,
-  "code_files": 1300,
-  "code_lines": 186721,
+  "generated_at": "2026-12-29 22:31 UTC",
+  "files_total": 1752,
+  "code_files": 1309,
+  "code_lines": 187719,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "e1d68ef9a651f70f",
+ "facts_hash": "029985c9af202732",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -372,9 +372,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 667,
+   ".ts": 673,
    ".tsx": 301,
-   ".sql": 205,
+   ".sql": 208,
    ".mjs": 118,
    ".py": 8,
    ".js": 1
@@ -3266,6 +3266,90 @@
     "constraints": [],
     "src": "site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql",
     "comment": "Cofre: copia integral de cada linha mudada por pedido de apagamento (com protocolo) ou excluida pela pessoa na conta (sem protocolo). Sem acesso por API, painel ou service_role; so o administrador do banco.",
+    "origin": "migration"
+   },
+   "site_private.client_errors": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "bigint generated always as identity primary key",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261229200000_client_errors.sql"
+     },
+     {
+      "name": "occurrence",
+      "type": "uuid not null",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261229200000_client_errors.sql"
+     },
+     {
+      "name": "occurred_at",
+      "type": "timestamptz not null default now()",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261229200000_client_errors.sql"
+     },
+     {
+      "name": "incident_id",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261229200000_client_errors.sql"
+     },
+     {
+      "name": "error_class",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261229200000_client_errors.sql"
+     },
+     {
+      "name": "route",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261229200000_client_errors.sql"
+     },
+     {
+      "name": "error_reason",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261229200000_client_errors.sql"
+     },
+     {
+      "name": "user_agent_kind",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261229200000_client_errors.sql"
+     },
+     {
+      "name": "app_commit",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261229200000_client_errors.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz not null default now()",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261229200000_client_errors.sql"
+     }
+    ],
+    "constraints": [
+     "constraint client_errors_occurrence_key unique (occurrence)",
+     "constraint client_errors_incident_len check (incident_id is null or char_length(incident_id) <= 16)",
+     "constraint client_errors_class_len check (error_class is null or char_length(error_class) <= 80)",
+     "constraint client_errors_route_len check (route is null or char_length(route) <= 200)",
+     "constraint client_errors_reason_len check (error_reason is null or char_length(error_reason) <= 120)"
+    ],
+    "src": "site-supabase/supabase/migrations/20261229200000_client_errors.sql",
+    "comment": "Erros do cliente sem dado pessoal (só classe, rota redigida, motivo técnico e código do incidente). Alimenta o aviso de falha do E140.",
     "origin": "migration"
    }
   },
@@ -6614,6 +6698,37 @@
     "tables": [
      "site_private"
     ]
+   },
+   "client_errors_since": {
+    "args": "p_minutes integer default 60",
+    "returns": "table (error_class text, route text, total bigint, last_at timestamptz)",
+    "lang": "sql",
+    "src": "site-supabase/supabase/migrations/20261229200000_client_errors.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "select c.error_class, c.route, count(*)::bigint, max(c.occurred_at) from site_private.client_errors c where c.occurred_at >= now() - make_interval(mins => greatest(coalesce(p_minutes, 60), 1)) group by c.error_class, c.route order by count(*) desc;",
+    "raises": [],
+    "tables": [
+     "site_private"
+    ]
+   },
+   "record_site_client_errors": {
+    "args": "p_events jsonb",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "site-supabase/supabase/migrations/20261229200000_client_errors.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare entrada integer := 0; begin if p_events is null or jsonb_typeof(p_events) <> 'array' then raise exception 'p_events precisa ser um array' using errcode = '22023'; end if; with novos as ( insert into site_private.client_errors (occurrence, occurred_at, incident_id, error_class, route, error_reason, user_agent_kind, app_commit) select (e->>'occurrence')::uuid, coalesce(nullif(e->>'occurredAt', '')::timestamptz, now()), left(nullif(e->>'incidentId', ''), 16), left(nullif(e->>'errorClass', ''), 80), left(nullif(e->>'route', ''), 200), left(nullif(e->>'reason', ''), 120), left(nullif(e->>'userAgentKind', ''), 16), left(nullif(e->>'commit', ''), 40) from jsonb_array_elements(p_events) e wh …",
+    "raises": [
+     "p_events precisa ser um array"
+    ],
+    "tables": [
+     "entrada",
+     "jsonb_array_elements",
+     "novos",
+     "site_private"
+    ]
    }
   },
   "enums": {},
@@ -7137,6 +7252,14 @@
     "unique": false,
     "where": "where protocol is not null",
     "src": "site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql"
+   },
+   {
+    "name": "client_errors_occurred_at_idx",
+    "table": "site_private.client_errors",
+    "columns": "occurred_at desc",
+    "unique": false,
+    "where": "",
+    "src": "site-supabase/supabase/migrations/20261229200000_client_errors.sql"
    }
   ],
   "cron_jobs": [],
@@ -7295,7 +7418,8 @@
    "site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql",
    "site-supabase/supabase/migrations/20261227070000_primeira_resposta_4h_uteis.sql",
    "site-supabase/supabase/migrations/20261229090000_vigia_acompanha_novos_intervalos.sql",
-   "site-supabase/supabase/migrations/20261229110000_vigia_retencao_diaria.sql"
+   "site-supabase/supabase/migrations/20261229110000_vigia_retencao_diaria.sql",
+   "site-supabase/supabase/migrations/20261229200000_client_errors.sql"
   ],
   "rls": {
    "site_private.quote_requests": "forced",
@@ -7339,7 +7463,8 @@
    "evento_publicacao_falha": "enabled",
    "evento_inbox_erros": "enabled",
    "contratos_produzidos": "enabled",
-   "site_private.customer_data_vault": "forced"
+   "site_private.customer_data_vault": "forced",
+   "site_private.client_errors": "forced"
   },
   "grants": [
    {
@@ -12117,6 +12242,70 @@
     "objkind": "function",
     "roles": "service_role, site_api",
     "src": "site-supabase/supabase/migrations/20261229110000_vigia_retencao_diaria.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "site_private.client_errors",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261229200000_client_errors.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "site_private.client_errors_id_seq",
+    "objkind": "sequence",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261229200000_client_errors.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert",
+    "object": "site_private.client_errors",
+    "objkind": "table",
+    "roles": "site_api",
+    "src": "site-supabase/supabase/migrations/20261229200000_client_errors.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "usage",
+    "object": "site_private.client_errors_id_seq",
+    "objkind": "sequence",
+    "roles": "site_api",
+    "src": "site-supabase/supabase/migrations/20261229200000_client_errors.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "client_errors_since",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261229200000_client_errors.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "client_errors_since",
+    "objkind": "function",
+    "roles": "site_api, service_role",
+    "src": "site-supabase/supabase/migrations/20261229200000_client_errors.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "record_site_client_errors",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261229200000_client_errors.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "record_site_client_errors",
+    "objkind": "function",
+    "roles": "site_api, service_role",
+    "src": "site-supabase/supabase/migrations/20261229200000_client_errors.sql"
    }
   ],
   "raises": [
@@ -13139,6 +13328,11 @@
     "function": "get_briefing_asset_retention_candidates",
     "msg": "invalid_batch_size",
     "src": "site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql"
+   },
+   {
+    "function": "record_site_client_errors",
+    "msg": "p_events precisa ser um array",
+    "src": "site-supabase/supabase/migrations/20261229200000_client_errors.sql"
    }
   ],
   "seed": [],
@@ -13213,7 +13407,8 @@
    "column:site_private.shared_selections.person_email_sha256": "Hash do e-mail de quem criou o link, para o apagamento do titular alcancar o recado e o nome do kit. Nulo enquanto a pessoa nao entrou na conta nem enviou pedido ou contato.",
    "table:site_private.customer_data_vault": "Cofre: copia integral de cada linha mudada por pedido de apagamento (com protocolo) ou excluida pela pessoa na conta (sem protocolo). Sem acesso por API, painel ou service_role; so o administrador do banco.",
    "column:site_private.customer_data_vault.protocol": "Protocolo do pedido de apagamento; nulo quando foi exclusao comum na conta.",
-   "column:site_private.erased_customer_identities.protocols": "Todos os protocolos de bloqueio desta identidade, do primeiro ao ultimo; cada um aponta para customer_data_vault."
+   "column:site_private.erased_customer_identities.protocols": "Todos os protocolos de bloqueio desta identidade, do primeiro ao ultimo; cada um aponta para customer_data_vault.",
+   "table:site_private.client_errors": "Erros do cliente sem dado pessoal (só classe, rota redigida, motivo técnico e código do incidente). Alimenta o aviso de falha do E140."
   },
   "types_file": "",
   "transitions": [
@@ -14348,7 +14543,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 44
+    "deps_count": 45
    },
    {
     "path": "/estudio",
@@ -14375,7 +14570,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 84
+    "deps_count": 85
    },
    {
     "path": "/ideia",
@@ -14579,7 +14774,7 @@
      "save_my_brand_kit",
      "save_my_mockup"
     ],
-    "deps_count": 105
+    "deps_count": 106
    },
    {
     "path": "/quiz",
@@ -15194,6 +15389,14 @@
     ]
    },
    {
+    "route": "/api/client-errors",
+    "file": "api/client-errors.ts",
+    "cron": "",
+    "methods": [
+     "POST"
+    ]
+   },
+   {
     "route": "/api/cnpj",
     "file": "api/cnpj.ts",
     "cron": "",
@@ -15420,13 +15623,14 @@
   },
   {
    "module": "api",
-   "files": 82,
-   "lines": 10510,
+   "files": 84,
+   "lines": 10761,
    "tables": [],
    "exports": [
     "approval-token.ts: handler, async",
     "briefing-assets.ts: REQUEST_TIMEOUT_MS, handler, async",
     "campaign-token.ts: handler, async",
+    "client-errors.ts: ClientErrorsDeps, createClientErrorsHandler",
     "cnpj.ts: CNPJ_DAILY_LIMIT, CNPJ_TIMEOUT_MS, cnpjRequestSchema, CnpjCompany, isValidCnpj, formatCnpj",
     "commercial-alerts.ts: COMMERCIAL_ALERTS_TIMEOUT_MS, handler, async",
     "contact-requests.ts: handler, async",
@@ -15456,14 +15660,13 @@
     "apiTypes.ts: ApiRequest, ApiResponse",
     "campaignShareSecret.ts: campaignShareSecret",
     "catalogValidation.ts: REQUEST_TIMEOUT_MS, reconcileQuoteItems",
+    "clientErrorAlerts.ts: LIMITE_DE_ERROS_POR_JANELA, JANELA_DE_MINUTOS, ErroDoClienteAgrupado, readClientErrors, errosQueAvisam, alertarErrosDoCliente",
     "commercialTeamAlerts.ts: COMMERCIAL_ALERT_TIMEOUT_MS, CommercialAlertChannel, commercialAlertChannel, resetCommercialAlertWarnings, commercialAlertsEnabled, CommercialAlertJob",
     "contractVersion.ts: ContractVersion, CONTRACT_VERSION_HEADER, contractVersionHeaders, resolveContractVersion",
     "contracts.ts: LeadKind, NormalizedQuoteItem, NormalizedCampaignBrief, NormalizedQuoteBriefing, NormalizedQuotePayload, NormalizedLeadPayload",
     "cronHeartbeats.ts: CronName, CRON_HEARTBEAT_TIMEOUT_MS, recordCronHeartbeat, CronHeartbeatStatus, readCronHeartbeats",
     "curatedPagePreviews.ts: CuratedPagePreview, catalogPreviews, occasionPreviews",
-    "eventosDespachante.ts: EVENTOS_TIMEOUT_MS, ResumoDosEventos, chaveDoSegredo, cabecalhosDoAviso, despacharEventos",
-    "eventosVigia.ts: EVENTOS_VIGIA_TIMEOUT_MS, cuidarDosEventos",
-    "fatorxAgents.ts: searchIntentAgent"
+    "eventosDespachante.ts: EVENTOS_TIMEOUT_MS, ResumoDosEventos, chaveDoSegredo, cabecalhosDoAviso, despacharEventos"
    ],
    "docs": [
     "cnpj.ts: Z-251 · CNPJ preenche empresa e setor A pessoa digita o CNPJ no orçamento e recebe razão social, nome fantasia e o setor (descrição do CNAE principal) prontos e editáveis. A consulta é feita no servidor para não expor o visitante a provedores de terceiros e para caber no limite de uso: 20 consultas …",
@@ -15487,6 +15690,7 @@
     "api/approval-token.ts",
     "api/briefing-assets.ts",
     "api/campaign-token.ts",
+    "api/client-errors.ts",
     "api/cnpj.test.ts",
     "api/cnpj.ts",
     "api/commercial-alerts.ts",
@@ -15517,6 +15721,7 @@
     "api/_lib/apiTypes.ts",
     "api/_lib/campaignShareSecret.ts",
     "api/_lib/catalogValidation.ts",
+    "api/_lib/clientErrorAlerts.ts",
     "api/_lib/commercialTeamAlerts.ts",
     "api/_lib/contractVersion.ts",
     "api/_lib/contracts.ts",
@@ -15561,15 +15766,13 @@
     "api/_lib/schemas/customerProposal.ts",
     "api/_lib/schemas/lead.ts",
     "api/_lib/schemas/pages.ts",
-    "api/_lib/schemas/resendEvent.ts",
-    "api/_lib/schemas/searchIntentRequest.ts",
-    "api/_lib/schemas/sharedSelection.ts"
+    "api/_lib/schemas/resendEvent.ts"
    ]
   },
   {
    "module": "docs",
-   "files": 18,
-   "lines": 1400,
+   "files": 19,
+   "lines": 1452,
    "tables": [],
    "exports": [
     "vitest.config.ts: mergeConfig",
@@ -15623,7 +15826,8 @@
     "docs/sql/canonical-principal/aplicado_etapa39_mcp_kv_vault.sql",
     "docs/sql/canonical-principal/aplicado_etapa41_indices_fk_kit.sql",
     "docs/sql/canonical-principal/aplicado_etapa42_policy_system_settings.sql",
-    "docs/sql/canonical-principal/decidido_etapa40_manter_pg_graphql.sql"
+    "docs/sql/canonical-principal/decidido_etapa40_manter_pg_graphql.sql",
+    "docs/volta/E140_purge_client_errors.sql"
    ]
   },
   {
@@ -15898,7 +16102,7 @@
   {
    "module": "shared",
    "files": 44,
-   "lines": 5850,
+   "lines": 5899,
    "tables": [],
    "exports": [
     "approvalToken.ts: APPROVAL_TOKEN_NAME_LIMIT, APPROVAL_TOKEN_IDEA_LIMIT, APPROVAL_TOKEN_AUTHOR_LIMIT, APPROVAL_TOKEN_TTL_SECONDS, ApprovalTokenPayload, approvalAuthorName",
@@ -15998,8 +16202,8 @@
   },
   {
    "module": "site-supabase",
-   "files": 197,
-   "lines": 35003,
+   "files": 199,
+   "lines": 35186,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -16091,7 +16295,7 @@
   {
    "module": "src",
    "files": 5,
-   "lines": 542,
+   "lines": 574,
    "tables": [],
    "exports": [
     "App.tsx: RouteFallback, App",
@@ -16129,7 +16333,7 @@
   {
    "module": "src/components",
    "files": 188,
-   "lines": 19859,
+   "lines": 19876,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -16329,8 +16533,8 @@
   },
   {
    "module": "src/lib",
-   "files": 348,
-   "lines": 31913,
+   "files": 350,
+   "lines": 32167,
    "tables": [],
    "exports": [
     "afterPointerRelease.ts: afterPointerRelease",
@@ -16364,6 +16568,7 @@
     "catalogTransport.ts: activeProductResource, setActiveProductResource, isPublicProductResource, parseContentRange, CATALOG_REQUEST_TIMEOUT_MS, fetchRestResponse",
     "celebration.ts: CelebrationOptions, celebrate",
     "chunkFailure.ts: reportChunkFailure",
+    "clientErrorReporter.ts: CLIENT_ERROR_QUEUE_KEY, CLIENT_ERROR_QUEUE_LIMIT, CLIENT_ERROR_BATCH_SIZE, QueuedClientError, readClientErrorQueue, enqueueClientError",
     "clientObservability.ts: describeErrorReason, reportClientError",
     "cnpjLookup.ts: CnpjCompany, CnpjResult, formatCnpj, isValidCnpj, lookupCnpj",
     "commemorativeDates.ts: OccasionAudience, OccasionKind, OccasionRule, OccasionIdea, CommemorativeOccasion, DatedOccasion",
@@ -16371,8 +16576,7 @@
     "commercialBackofficeContract.ts: SITE_QUOTE_STATUSES, SiteQuoteStatus, SITE_QUOTE_STATUS_LABELS, SiteQuoteListItem, SiteQuoteListPage, SiteQuoteItem",
     "commercialSla.ts: FIRST_REPLY_WARNING_BUSINESS_HOURS, QueueWaitTone, QueueWaitState, queueWaitState",
     "contactBackofficeContract.ts: SITE_CONTACT_STATUSES, SiteContactStatus, SITE_CONTACT_STATUS_LABELS, SITE_CONTACT_CHANNELS, SiteContactChannel, SiteContactListItem",
-    "contactChannels.ts: COMMERCIAL_PHONE_E164, COMMERCIAL_PHONE_DISPLAY, COMMERCIAL_HOURS, commercialPhoneHref, URGENT_BRIEFING_LABEL, COMMERCIAL_OPENING_HOURS",
-    "contactDraft.ts: CONTACT_DRAFT_RETENTION_LABEL, EMPTY_CONTACT_LEAD, loadContactDraft, saveContactDraft, clearContactDraft"
+    "contactChannels.ts: COMMERCIAL_PHONE_E164, COMMERCIAL_PHONE_DISPLAY, COMMERCIAL_HOURS, commercialPhoneHref, URGENT_BRIEFING_LABEL, COMMERCIAL_OPENING_HOURS"
    ],
    "docs": [
     "afterPointerRelease.ts: Z-105: o `blur` acontece no meio do clique (depois do `mousedown`). Um erro desenhado ali empurra o formulário e o `mouseup` cai em outro lugar. Com o ponteiro pressionado, a mudança espera soltar (o alvo do clique já está decidido); sem ponteiro (teclado), vale na hora. `mousedown`, e não `pointerd …",
@@ -16463,6 +16667,8 @@
     "src/lib/celebration.ts",
     "src/lib/chunkFailure.test.ts",
     "src/lib/chunkFailure.ts",
+    "src/lib/clientErrorReporter.test.ts",
+    "src/lib/clientErrorReporter.ts",
     "src/lib/clientObservability.test.ts",
     "src/lib/clientObservability.ts",
     "src/lib/cnpjLookup.test.ts",
@@ -16478,9 +16684,7 @@
     "src/lib/commercialSla.ts",
     "src/lib/contactBackofficeContract.test.ts",
     "src/lib/contactBackofficeContract.ts",
-    "src/lib/contactChannels.test.ts",
-    "src/lib/contactChannels.ts",
-    "src/lib/contactDraft.test.ts"
+    "src/lib/contactChannels.test.ts"
    ]
   },
   {
@@ -16668,8 +16872,8 @@
   },
   {
    "module": "tests",
-   "files": 188,
-   "lines": 26978,
+   "files": 190,
+   "lines": 27138,
    "tables": [
     "constructor",
     "quote_requests",
@@ -16777,6 +16981,8 @@
     "tests/api/briefing-assets.test.ts",
     "tests/api/campaign-years.test.ts",
     "tests/api/catalog-validation.test.ts",
+    "tests/api/client-error-alerts.test.ts",
+    "tests/api/client-errors.test.ts",
     "tests/api/commercial-alerts-cron.test.ts",
     "tests/api/commercial-team-alerts.test.ts",
     "tests/api/consent-server-clock.test.ts",
@@ -16795,9 +17001,7 @@
     "tests/api/kit-packaging.test.ts",
     "tests/api/lead-requests.test.ts",
     "tests/api/llms-full.test.ts",
-    "tests/api/maxDuration.test.ts",
-    "tests/api/notification-events-resend.test.ts",
-    "tests/api/notification-events-whatsapp.test.ts"
+    "tests/api/maxDuration.test.ts"
    ]
   }
  ],
@@ -17810,6 +18014,7 @@
    "admin_audit_log",
    "admin_ddl_log",
    "approval_events",
+   "client_errors",
    "commercial_audit_log",
    "commercial_operators",
    "consent_receipts",
@@ -17854,6 +18059,22 @@
  },
  "rules": {
   "validation_schemas": [
+   {
+    "file": "api/client-errors.ts",
+    "name": "eventSchema",
+    "kind": "object",
+    "body": "{ occurrence: z.string().uuid(), occurredAt: z.string().datetime({ offset: true }).optional(), errorClass: z.string().min(1).max(80).optional(), route: z.string().max(200).optional(), // `unknown` existe: navegador que n?o se declara ainda precisa ser contado. userAgentKind: z.enum([\"desktop\", \"mobile\", \"tablet\", \"bot\", \"unknown\"]), incidentId: z.string().min(1).max(16).optional(), reason: z.string().regex(REASON).optional(), commit: z.string().min(7).max(40).optional(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "api/client-errors.ts",
+    "name": "bodySchema",
+    "kind": "object",
+    "body": "{ events: z.array(eventSchema).min(1).max(MAX_EVENTS), }",
+    "refines": [],
+    "chain": []
+   },
    {
     "file": "api/cnpj.ts",
     "name": "cnpjRequestSchema",
@@ -18760,6 +18981,10 @@
     "msg": "A campanha precisa de um nome."
    },
    {
+    "file": "api/client-errors.ts",
+    "msg": "record_site_client_errors_${res.status}"
+   },
+   {
     "file": "api/cnpj.ts",
     "msg": "Confira o CNPJ."
    },
@@ -18962,6 +19187,10 @@
    {
     "file": "api/_lib/catalogValidation.ts",
     "msg": "O produto ${index + 1} não está mais disponível para briefing. Atualize sua seleção."
+   },
+   {
+    "file": "api/_lib/clientErrorAlerts.ts",
+    "msg": "client_errors_since_${response.status}"
    },
    {
     "file": "api/_lib/commercialTeamAlerts.ts",
@@ -20686,6 +20915,14 @@
    {
     "file": "api/_lib/catalogValidation.ts",
     "text": "mensagens de negócio: não os esconda atrás de uma falha genérica."
+   },
+   {
+    "file": "api/_lib/clientErrorAlerts.ts",
+    "text": "do limite, por uma rota do site."
+   },
+   {
+    "file": "api/_lib/clientErrorAlerts.ts",
+    "text": "* S? o que passou do limite; vazio = nada a avisar. */"
    },
    {
     "file": "api/_lib/commercialTeamAlerts.ts",
@@ -23810,6 +24047,51 @@
     "table": "site_private.customer_data_vault",
     "column": "stored_at",
     "rule": "default now()"
+   },
+   {
+    "table": "site_private.client_errors",
+    "column": "id",
+    "rule": "PK"
+   },
+   {
+    "table": "site_private.client_errors",
+    "column": "occurrence",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "site_private.client_errors",
+    "column": "occurred_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "site_private.client_errors",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "site_private.client_errors",
+    "column": "(tabela)",
+    "rule": "constraint client_errors_occurrence_key unique (occurrence)"
+   },
+   {
+    "table": "site_private.client_errors",
+    "column": "(tabela)",
+    "rule": "constraint client_errors_incident_len check (incident_id is null or char_length(incident_id) <= 16)"
+   },
+   {
+    "table": "site_private.client_errors",
+    "column": "(tabela)",
+    "rule": "constraint client_errors_class_len check (error_class is null or char_length(error_class) <= 80)"
+   },
+   {
+    "table": "site_private.client_errors",
+    "column": "(tabela)",
+    "rule": "constraint client_errors_route_len check (route is null or char_length(route) <= 200)"
+   },
+   {
+    "table": "site_private.client_errors",
+    "column": "(tabela)",
+    "rule": "constraint client_errors_reason_len check (error_reason is null or char_length(error_reason) <= 120)"
    }
   ],
   "params": [
@@ -23842,6 +24124,11 @@
     "file": "api/campaign-token.ts",
     "name": "MAX_BODY_BYTES",
     "value": "8 * 1024"
+   },
+   {
+    "file": "api/client-errors.ts",
+    "name": "MAX_EVENTS",
+    "value": "10"
    },
    {
     "file": "api/cnpj.ts",
@@ -24087,6 +24374,16 @@
     "file": "api/_lib/catalogValidation.ts",
     "name": "REQUEST_TIMEOUT_MS",
     "value": "5_000"
+   },
+   {
+    "file": "api/_lib/clientErrorAlerts.ts",
+    "name": "LIMITE_DE_ERROS_POR_JANELA",
+    "value": "25"
+   },
+   {
+    "file": "api/_lib/clientErrorAlerts.ts",
+    "name": "JANELA_DE_MINUTOS",
+    "value": "60"
    },
    {
     "file": "api/_lib/commercialTeamAlerts.ts",
@@ -24752,6 +25049,16 @@
     "file": "src/lib/celebration.ts",
     "name": "PREFERE_MENOS_MOVIMENTO",
     "value": "'(prefers-reduced-motion: reduce)'"
+   },
+   {
+    "file": "src/lib/clientErrorReporter.ts",
+    "name": "CLIENT_ERROR_QUEUE_LIMIT",
+    "value": "20"
+   },
+   {
+    "file": "src/lib/clientErrorReporter.ts",
+    "name": "CLIENT_ERROR_BATCH_SIZE",
+    "value": "10"
    },
    {
     "file": "src/lib/clientObservability.ts",
@@ -31333,6 +31640,58 @@
    {
     "file": "site-supabase/supabase/tests/database/briefing_no_aviso_e_lembrete.test.sql",
     "name": "tipo de evento desconhecido continua recusado"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/client_errors.test.sql",
+    "name": "tabela de erros do cliente existe"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/client_errors.test.sql",
+    "name": "chave primaria e o id"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/client_errors.test.sql",
+    "name": "guarda a ocorrencia para idempotencia"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/client_errors.test.sql",
+    "name": "guarda a classe do erro"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/client_errors.test.sql",
+    "name": "guarda a rota (sem query string)"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/client_errors.test.sql",
+    "name": "lote novo grava uma linha"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/client_errors.test.sql",
+    "name": "reenvio da mesma ocorrencia nao duplica"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/client_errors.test.sql",
+    "name": "continua existindo exatamente uma linha"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/client_errors.test.sql",
+    "name": "o agrupado por rota devolve o erro recente"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/client_errors.test.sql",
+    "name": "e conta so uma vez"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/client_errors.test.sql",
+    "name": "corpo que nao e array e recusado"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/client_errors.test.sql",
+    "name": "lote vazio nao grava nada"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/client_errors.test.sql",
+    "name": "nao existe funcao que apague erro do cliente"
    },
    {
     "file": "site-supabase/supabase/tests/database/commercial_backoffice.test.sql",
@@ -40411,6 +40770,30 @@
     "name": "ignora erro que não é de carregamento"
    },
    {
+    "file": "src/lib/clientErrorReporter.test.ts",
+    "name": "fila de erros do cliente (E140)"
+   },
+   {
+    "file": "src/lib/clientErrorReporter.test.ts",
+    "name": "guarda o erro no storage e respeita o limite da fila"
+   },
+   {
+    "file": "src/lib/clientErrorReporter.test.ts",
+    "name": "nao grava dado pessoal nem stack na entrada"
+   },
+   {
+    "file": "src/lib/clientErrorReporter.test.ts",
+    "name": "reenvia o lote e esvazia a fila quando o servidor aceita"
+   },
+   {
+    "file": "src/lib/clientErrorReporter.test.ts",
+    "name": "mantem a fila quando o envio falha, para a proxima visita tentar de novo"
+   },
+   {
+    "file": "src/lib/clientErrorReporter.test.ts",
+    "name": "nao entra em laco: falha de rede guarda tudo e para"
+   },
+   {
     "file": "src/lib/clientObservability.test.ts",
     "name": "telemetria de erro da interface"
    },
@@ -48891,6 +49274,50 @@
     "name": "recusa swatches públicos ambíguos em vez de escolher uma cor por suposição"
    },
    {
+    "file": "tests/api/client-error-alerts.test.ts",
+    "name": "alerta de erros do cliente (E140)"
+   },
+   {
+    "file": "tests/api/client-error-alerts.test.ts",
+    "name": "so considera aviso quem passou do limite"
+   },
+   {
+    "file": "tests/api/client-error-alerts.test.ts",
+    "name": "avisa o operador com a rota e a classe"
+   },
+   {
+    "file": "tests/api/client-error-alerts.test.ts",
+    "name": "sem erro acima do limite nao incomoda o operador"
+   },
+   {
+    "file": "tests/api/client-errors.test.ts",
+    "name": "POST /api/client-errors (E140)"
+   },
+   {
+    "file": "tests/api/client-errors.test.ts",
+    "name": "grava o lote valido e responde 204"
+   },
+   {
+    "file": "tests/api/client-errors.test.ts",
+    "name": "rejeita campo desconhecido no evento (nada de dado pessoal de fora)"
+   },
+   {
+    "file": "tests/api/client-errors.test.ts",
+    "name": "recusa lote acima do teto"
+   },
+   {
+    "file": "tests/api/client-errors.test.ts",
+    "name": "so aceita POST"
+   },
+   {
+    "file": "tests/api/client-errors.test.ts",
+    "name": "aceita o formato exato que a fila do navegador envia"
+   },
+   {
+    "file": "tests/api/client-errors.test.ts",
+    "name": "responde 204 mesmo quando o banco falha: coletor nunca piora a tela"
+   },
+   {
     "file": "tests/api/commercial-alerts-cron.test.ts",
     "name": "cron do alerta comercial (PF-01)"
    },
@@ -56848,6 +57275,37 @@
     "tables": [
      "site_private"
     ]
+   },
+   "client_errors_since": {
+    "args": "p_minutes integer default 60",
+    "returns": "table (error_class text, route text, total bigint, last_at timestamptz)",
+    "lang": "sql",
+    "src": "site-supabase/supabase/migrations/20261229200000_client_errors.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "select c.error_class, c.route, count(*)::bigint, max(c.occurred_at) from site_private.client_errors c where c.occurred_at >= now() - make_interval(mins => greatest(coalesce(p_minutes, 60), 1)) group by c.error_class, c.route order by count(*) desc;",
+    "raises": [],
+    "tables": [
+     "site_private"
+    ]
+   },
+   "record_site_client_errors": {
+    "args": "p_events jsonb",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "site-supabase/supabase/migrations/20261229200000_client_errors.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare entrada integer := 0; begin if p_events is null or jsonb_typeof(p_events) <> 'array' then raise exception 'p_events precisa ser um array' using errcode = '22023'; end if; with novos as ( insert into site_private.client_errors (occurrence, occurred_at, incident_id, error_class, route, error_reason, user_agent_kind, app_commit) select (e->>'occurrence')::uuid, coalesce(nullif(e->>'occurredAt', '')::timestamptz, now()), left(nullif(e->>'incidentId', ''), 16), left(nullif(e->>'errorClass', ''), 80), left(nullif(e->>'route', ''), 200), left(nullif(e->>'reason', ''), 120), left(nullif(e->>'userAgentKind', ''), 16), left(nullif(e->>'commit', ''), 40) from jsonb_array_elements(p_events) e wh …",
+    "raises": [
+     "p_events precisa ser um array"
+    ],
+    "tables": [
+     "entrada",
+     "jsonb_array_elements",
+     "novos",
+     "site_private"
+    ]
    }
   },
   "db_enums": {},
@@ -57871,6 +58329,11 @@
     "function": "get_briefing_asset_retention_candidates",
     "msg": "invalid_batch_size",
     "src": "site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql"
+   },
+   {
+    "function": "record_site_client_errors",
+    "msg": "p_events precisa ser um array",
+    "src": "site-supabase/supabase/migrations/20261229200000_client_errors.sql"
    }
   ],
   "db_generated": [],
@@ -58676,6 +59139,13 @@
     "UPDATE": [],
     "DELETE": []
    },
+   "site_private.client_errors": {
+    "rls": "forced",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "site_private.commercial_audit_log": {
     "rls": "forced",
     "SELECT": [],
@@ -58955,6 +59425,14 @@
     ]
    },
    {
+    "route": "/api/client-errors",
+    "file": "api/client-errors.ts",
+    "cron": "",
+    "methods": [
+     "POST"
+    ]
+   },
+   {
     "route": "/api/cnpj",
     "file": "api/cnpj.ts",
     "cron": "",
@@ -59160,6 +59638,7 @@
    "check_cron_heartbeats",
    "check_site_rate_limit",
    "claim_my_quote_requests",
+   "client_errors_since",
    "confirm_site_briefing_asset_sanitized",
    "confirm_site_briefing_asset_verification",
    "correct_my_data",
@@ -59256,6 +59735,7 @@
    "reconcile_site_notification_provider_events",
    "record_approval_event",
    "record_cron_heartbeat",
+   "record_site_client_errors",
    "reject_site_briefing_asset_verification",
    "reply_site_quote_adjustment",
    "reprocess_notification_deliveries_core",
@@ -64063,6 +64543,70 @@
     "objkind": "function",
     "roles": "service_role, site_api",
     "src": "site-supabase/supabase/migrations/20261229110000_vigia_retencao_diaria.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "site_private.client_errors",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261229200000_client_errors.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "site_private.client_errors_id_seq",
+    "objkind": "sequence",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261229200000_client_errors.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert",
+    "object": "site_private.client_errors",
+    "objkind": "table",
+    "roles": "site_api",
+    "src": "site-supabase/supabase/migrations/20261229200000_client_errors.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "usage",
+    "object": "site_private.client_errors_id_seq",
+    "objkind": "sequence",
+    "roles": "site_api",
+    "src": "site-supabase/supabase/migrations/20261229200000_client_errors.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "client_errors_since",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261229200000_client_errors.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "client_errors_since",
+    "objkind": "function",
+    "roles": "site_api, service_role",
+    "src": "site-supabase/supabase/migrations/20261229200000_client_errors.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "record_site_client_errors",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261229200000_client_errors.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "record_site_client_errors",
+    "objkind": "function",
+    "roles": "site_api, service_role",
+    "src": "site-supabase/supabase/migrations/20261229200000_client_errors.sql"
    }
   ],
   "guards": [],
@@ -64205,7 +64749,10 @@
    "contratos_produzidos": [
     "criado_em"
    ],
-   "site_private.customer_data_vault": []
+   "site_private.customer_data_vault": [],
+   "site_private.client_errors": [
+    "created_at"
+   ]
   },
   "pii": [
    [
@@ -64417,7 +64964,7 @@
   "gaps": [
    "`site_private.status_transitions.from_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`site_private.status_transitions.to_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "7/42 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `evento_destinos`, `outbox`, `outbox_entregas`, `evento_inbox`, `evento_publicacao_falha`, `evento_inbox_erros`, `contratos_produzidos`"
+   "7/43 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `evento_destinos`, `outbox`, `outbox_entregas`, `evento_inbox`, `evento_publicacao_falha`, `evento_inbox_erros`, `contratos_produzidos`"
   ]
  },
  "manual": [
@@ -64622,6 +65169,39 @@
     }
    ]
   },
+  "api/client-errors.ts": {
+   "path": "api/client-errors.ts",
+   "lines": 112,
+   "exports": [
+    "type ClientErrorsDeps",
+    "function createClientErrorsHandler"
+   ],
+   "errors": [
+    "record_site_client_errors_${res.status}"
+   ],
+   "zod": [
+    {
+     "name": "eventSchema",
+     "kind": "object",
+     "body": "{ occurrence: z.string().uuid(), occurredAt: z.string().datetime({ offset: true }).optional(), errorClass: z.string().min(1).max(80).optional(), route: z.string().max(200).optional(), // `unknown` existe: navegador que n?o se declara ainda precisa ser contado. userAgentKind: z.enum([\"desktop\", \"mobile\", \"tablet\", \"bot\", \"unknown\"]), incidentId: z.string().min(1).max(16).optional(), reason: z.string().regex(REASON).optional(), commit: z.string().min(7).max(40).optional(), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "bodySchema",
+     "kind": "object",
+     "body": "{ events: z.array(eventSchema).min(1).max(MAX_EVENTS), }",
+     "refines": [],
+     "chain": []
+    }
+   ],
+   "params": [
+    {
+     "name": "MAX_EVENTS",
+     "value": "10"
+    }
+   ]
+  },
   "api/cnpj.test.ts": {
    "path": "api/cnpj.test.ts",
    "lines": 103,
@@ -64743,7 +65323,7 @@
   },
   "api/cron-watchdog.ts": {
    "path": "api/cron-watchdog.ts",
-   "lines": 98,
+   "lines": 144,
    "exports": [
     "const CRON_WATCHDOG_TIMEOUT_MS",
     "function isUnhealthy",
@@ -65533,6 +66113,36 @@
     "mensagens de negócio: não os esconda atrás de uma falha genérica."
    ]
   },
+  "api/_lib/clientErrorAlerts.ts": {
+   "path": "api/_lib/clientErrorAlerts.ts",
+   "lines": 70,
+   "exports": [
+    "const LIMITE_DE_ERROS_POR_JANELA",
+    "const JANELA_DE_MINUTOS",
+    "type ErroDoClienteAgrupado",
+    "function readClientErrors",
+    "function errosQueAvisam",
+    "function alertarErrosDoCliente",
+    "function clientErrorsConfigurado"
+   ],
+   "errors": [
+    "client_errors_since_${response.status}"
+   ],
+   "params": [
+    {
+     "name": "LIMITE_DE_ERROS_POR_JANELA",
+     "value": "25"
+    },
+    {
+     "name": "JANELA_DE_MINUTOS",
+     "value": "60"
+    }
+   ],
+   "rule_comments": [
+    "do limite, por uma rota do site.",
+    "* S? o que passou do limite; vazio = nada a avisar. */"
+   ]
+  },
   "api/_lib/commercialTeamAlerts.ts": {
    "path": "api/_lib/commercialTeamAlerts.ts",
    "lines": 479,
@@ -66147,7 +66757,7 @@
   },
   "api/_lib/operationalAlerts.ts": {
    "path": "api/_lib/operationalAlerts.ts",
-   "lines": 108,
+   "lines": 131,
    "exports": [
     "const OPERATIONAL_ALERT_TIMEOUT_MS",
     "type OperationalAlertEvent",
@@ -66943,6 +67553,11 @@
   "docs/sql/canonical-principal/decidido_etapa40_manter_pg_graphql.sql": {
    "path": "docs/sql/canonical-principal/decidido_etapa40_manter_pg_graphql.sql",
    "lines": 48
+  },
+  "docs/volta/E140_purge_client_errors.sql": {
+   "path": "docs/volta/E140_purge_client_errors.sql",
+   "lines": 52,
+   "uses_service_role": true
   },
   "e2e/account-a11y.spec.ts": {
    "path": "e2e/account-a11y.spec.ts",
@@ -71564,7 +72179,7 @@
   },
   "shared/site-database.types.ts": {
    "path": "shared/site-database.types.ts",
-   "lines": 2587,
+   "lines": 2636,
    "exports": [
     "type Json",
     "type Database",
@@ -72517,6 +73132,11 @@
    ],
    "uses_service_role": true
   },
+  "site-supabase/supabase/migrations/20261229200000_client_errors.sql": {
+   "path": "site-supabase/supabase/migrations/20261229200000_client_errors.sql",
+   "lines": 111,
+   "uses_service_role": true
+  },
   "site-supabase/supabase/tests/database/account_kits.test.sql": {
    "path": "site-supabase/supabase/tests/database/account_kits.test.sql",
    "lines": 171,
@@ -73148,6 +73768,26 @@
     "lista vazia nao marca nada",
     "pedido apagado pelo titular nao e lembrado",
     "tipo de evento desconhecido continua recusado"
+   ]
+  },
+  "site-supabase/supabase/tests/database/client_errors.test.sql": {
+   "path": "site-supabase/supabase/tests/database/client_errors.test.sql",
+   "lines": 72,
+   "is_test": true,
+   "tests": [
+    "tabela de erros do cliente existe",
+    "chave primaria e o id",
+    "guarda a ocorrencia para idempotencia",
+    "guarda a classe do erro",
+    "guarda a rota (sem query string)",
+    "lote novo grava uma linha",
+    "reenvio da mesma ocorrencia nao duplica",
+    "continua existindo exatamente uma linha",
+    "o agrupado por rota devolve o erro recente",
+    "e conta so uma vez",
+    "corpo que nao e array e recusado",
+    "lote vazio nao grava nada",
+    "nao existe funcao que apague erro do cliente"
    ]
   },
   "site-supabase/supabase/tests/database/commercial_backoffice.test.sql": {
@@ -75056,7 +75696,7 @@
   },
   "src/App.tsx": {
    "path": "src/App.tsx",
-   "lines": 274,
+   "lines": 306,
    "exports": [
     "function RouteFallback",
     "function App"
@@ -75409,7 +76049,7 @@
   },
   "src/components/AppErrorBoundary.tsx": {
    "path": "src/components/AppErrorBoundary.tsx",
-   "lines": 71,
+   "lines": 88,
    "exports": [
     "function createIncidentId",
     "class AppErrorBoundary"
@@ -80178,6 +80818,44 @@
     "function reportChunkFailure"
    ]
   },
+  "src/lib/clientErrorReporter.test.ts": {
+   "path": "src/lib/clientErrorReporter.test.ts",
+   "lines": 90,
+   "is_test": true,
+   "tests": [
+    "fila de erros do cliente (E140)",
+    "guarda o erro no storage e respeita o limite da fila",
+    "nao grava dado pessoal nem stack na entrada",
+    "reenvia o lote e esvazia a fila quando o servidor aceita",
+    "mantem a fila quando o envio falha, para a proxima visita tentar de novo",
+    "nao entra em laco: falha de rede guarda tudo e para"
+   ]
+  },
+  "src/lib/clientErrorReporter.ts": {
+   "path": "src/lib/clientErrorReporter.ts",
+   "lines": 152,
+   "exports": [
+    "const CLIENT_ERROR_QUEUE_KEY",
+    "const CLIENT_ERROR_QUEUE_LIMIT",
+    "const CLIENT_ERROR_BATCH_SIZE",
+    "interface QueuedClientError",
+    "function readClientErrorQueue",
+    "function enqueueClientError",
+    "function clientErrorEntry",
+    "function flushClientErrorQueue"
+   ],
+   "params": [
+    {
+     "name": "CLIENT_ERROR_QUEUE_LIMIT",
+     "value": "20"
+    },
+    {
+     "name": "CLIENT_ERROR_BATCH_SIZE",
+     "value": "10"
+    }
+   ],
+   "doc": "E140 ? fila local de erros do cliente. O Analytics da Vercel est? pausado, ent?o `reportClientError` n?o avisava ningu?m. Aqui o erro sai do navegador e vira linha em `site_private.client_errors` (via /api/client-errors) para quem opera ver. Regras que o produto exige: - nada de dado pessoal: s? cla …"
+  },
   "src/lib/clientObservability.test.ts": {
    "path": "src/lib/clientObservability.test.ts",
    "lines": 73,
@@ -80197,7 +80875,7 @@
   },
   "src/lib/clientObservability.ts": {
    "path": "src/lib/clientObservability.ts",
-   "lines": 40,
+   "lines": 52,
    "exports": [
     "function describeErrorReason",
     "function reportClientError"
@@ -89521,6 +90199,31 @@
     "recusa swatches públicos ambíguos em vez de escolher uma cor por suposição"
    ]
   },
+  "tests/api/client-error-alerts.test.ts": {
+   "path": "tests/api/client-error-alerts.test.ts",
+   "lines": 49,
+   "is_test": true,
+   "tests": [
+    "alerta de erros do cliente (E140)",
+    "so considera aviso quem passou do limite",
+    "avisa o operador com a rota e a classe",
+    "sem erro acima do limite nao incomoda o operador"
+   ]
+  },
+  "tests/api/client-errors.test.ts": {
+   "path": "tests/api/client-errors.test.ts",
+   "lines": 109,
+   "is_test": true,
+   "tests": [
+    "POST /api/client-errors (E140)",
+    "grava o lote valido e responde 204",
+    "rejeita campo desconhecido no evento (nada de dado pessoal de fora)",
+    "recusa lote acima do teto",
+    "so aceita POST",
+    "aceita o formato exato que a fila do navegador envia",
+    "responde 204 mesmo quando o banco falha: coletor nunca piora a tela"
+   ]
+  },
   "tests/api/commercial-alerts-cron.test.ts": {
    "path": "tests/api/commercial-alerts-cron.test.ts",
    "lines": 249,
@@ -90959,7 +91662,7 @@
   },
   "tests/api/contracts/schema-coverage.contract.test.ts": {
    "path": "tests/api/contracts/schema-coverage.contract.test.ts",
-   "lines": 127,
+   "lines": 129,
    "is_test": true,
    "rule_comments": [
     "* Guarda de cobertura de validação dos endpoints HTTP.",
@@ -92134,10 +92837,45 @@
   }
  },
  "git": {
-  "sha": "bd9580969e4b2138bf24a7266f2bcad1373beb2c",
+  "sha": "3aaa4bc05cbebb724bb9a744daff748eb291e871",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "3aaa4bc",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "feat(observabilidade): o erro que aparece na tela do visitante passa a ser registrado e avisado (E140) (#865)",
+    "files": [
+     ".env.example",
+     "api/_lib/clientErrorAlerts.ts",
+     "api/_lib/operationalAlerts.ts",
+     "api/client-errors.ts",
+     "api/cron-watchdog.ts",
+     "docs/DATABASE_DICTIONARY.md",
+     "docs/DATABASE_SCHEMA.md",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/RUNBOOK_RESTORE_SITE.md",
+     "docs/RUNBOOK_VERIFICACAO_DB.md",
+     "docs/execucao/PLANO_Z_PROGRESSO.md",
+     "docs/volta/E140_purge_client_errors.sql",
+     "docs/volta/README.md",
+     "shared/site-database.types.ts",
+     "site-supabase/supabase/migrations/20261229200000_client_errors.sql",
+     "site-supabase/supabase/tests/database/client_errors.test.sql",
+     "site-supabase/supabase/tests/database/lead_storage.test.sql",
+     "src/App.tsx",
+     "src/components/AppErrorBoundary.tsx",
+     "src/lib/clientErrorReporter.test.ts",
+     "src/lib/clientErrorReporter.ts",
+     "src/lib/clientObservability.ts",
+     "tests/api/client-error-alerts.test.ts",
+     "tests/api/client-errors.test.ts",
+     "tests/api/contracts/schema-coverage.contract.test.ts",
+     "tests/scripts/operational-docs.test.ts",
+     "tests/ui/rotas-por-flag.test.tsx"
+    ]
+   },
    {
     "sha": "bd95809",
     "date": "2026-12-29",
@@ -92884,47 +93622,6 @@
      "src/lib/pg4/pricing/priceBands.test.ts",
      "src/lib/pg4/pricing/priceBands.ts"
     ]
-   },
-   {
-    "sha": "e72bd3c",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "feat: v2 dos webhooks de entrada e contrato Zod do shared-selections (rebase da #802) (#812)",
-    "files": [
-     "api/_lib/schemas/approvalToken.ts",
-     "api/_lib/schemas/briefingAsset.ts",
-     "api/_lib/schemas/campaignToken.ts",
-     "api/_lib/schemas/searchIntentRequest.ts",
-     "api/_lib/schemas/sharedSelection.ts",
-     "api/_lib/schemas/zodFields.ts",
-     "api/_lib/validatedHandler.ts",
-     "api/_lib/webhookVersion.ts",
-     "api/approval-token.ts",
-     "api/briefing-assets.ts",
-     "api/campaign-token.ts",
-     "api/cnpj.ts",
-     "api/customer-proposals.ts",
-     "api/ideas.ts",
-     "api/kit-ai.ts",
-     "api/notification-events-resend.ts",
-     "api/notification-events-whatsapp.ts",
-     "api/search-intent.ts",
-     "api/shared-selections.ts",
-     "docs/CONTRATOS_API.md",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/decisoes/2026-12-26-sunset-v1-webhooks-de-entrada.md",
-     "scripts/graphify.mjs",
-     "tests/api/contracts/ai-endpoints.contract.test.ts",
-     "tests/api/contracts/invalid-json.contract.test.ts",
-     "tests/api/contracts/response-shapes.contract.test.ts",
-     "tests/api/contracts/schema-coverage.contract.test.ts",
-     "tests/api/contracts/signed-tokens.contract.test.ts",
-     "tests/api/contracts/validation-matrix.contract.test.ts",
-     "tests/api/contracts/webhook-version.contract.test.ts",
-     "tests/api/contracts/zod-fields.contract.test.ts",
-     "tests/api/notification-events-resend.test.ts",
-     "tests/api/notification-events-whatsapp.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -92934,26 +93631,34 @@
    ],
    [
     "docs/DATABASE_DICTIONARY.md",
-    6
+    7
+   ],
+   [
+    "shared/site-database.types.ts",
+    7
    ],
    [
     "src/styles.css",
     6
    ],
    [
-    "shared/site-database.types.ts",
-    6
+    "docs/DATABASE_SCHEMA.md",
+    5
+   ],
+   [
+    "docs/execucao/PLANO_Z_PROGRESSO.md",
+    5
    ],
    [
     "scripts/check-performance-budget.mjs",
     5
    ],
    [
-    "docs/execucao/PLANO_Z_PROGRESSO.md",
+    ".env.example",
     4
    ],
    [
-    "docs/DATABASE_SCHEMA.md",
+    "site-supabase/supabase/tests/database/lead_storage.test.sql",
     4
    ],
    [
@@ -92963,6 +93668,26 @@
    [
     "src/pages/QuotePage.tsx",
     4
+   ],
+   [
+    "api/_lib/operationalAlerts.ts",
+    3
+   ],
+   [
+    "docs/RUNBOOK_RESTORE_SITE.md",
+    3
+   ],
+   [
+    "docs/RUNBOOK_VERIFICACAO_DB.md",
+    3
+   ],
+   [
+    "src/App.tsx",
+    3
+   ],
+   [
+    "tests/scripts/operational-docs.test.ts",
+    3
    ],
    [
     "src/pages/sharedselection.css",
@@ -92978,34 +93703,6 @@
    ],
    [
     "src/pages/CatalogPage.compare.test.tsx",
-    3
-   ],
-   [
-    "api/_lib/schemas/sharedSelection.ts",
-    3
-   ],
-   [
-    "api/shared-selections.ts",
-    3
-   ],
-   [
-    "site-supabase/supabase/tests/database/lead_storage.test.sql",
-    3
-   ],
-   [
-    "src/lib/sharedSelection.ts",
-    3
-   ],
-   [
-    "src/pages/CustomerQuotePage.tsx",
-    3
-   ],
-   [
-    "src/pages/PrivacyPage.tsx",
-    3
-   ],
-   [
-    ".env.example",
     3
    ]
   ]

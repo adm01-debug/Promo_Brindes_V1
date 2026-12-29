@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (968)",
-   "Markdown (253)",
-   "SQL (205)",
+   "TypeScript (974)",
+   "Markdown (254)",
+   "SQL (208)",
    "JavaScript (119)",
    "JSON (84)",
    "CSS (37)",
@@ -982,7 +982,7 @@
   {
    "arquivo": "docs/DATABASE_DICTIONARY.md",
    "titulo": "Dicionário de dados — site_private (Etapa 35)",
-   "linhas": 673
+   "linhas": 692
   },
   {
    "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
@@ -1002,7 +1002,7 @@
   {
    "arquivo": "docs/DATABASE_SCHEMA.md",
    "titulo": "Diagrama entidade-relacionamento — site_private (Etapa 48)",
-   "linhas": 75
+   "linhas": 76
   },
   {
    "arquivo": "docs/EXECUCAO_COMPLEMENTAR_20260922.md",
@@ -1418,6 +1418,10 @@
   {
    "pasta": "docs/metricas",
    "arquivos_md": 1
+  },
+  {
+   "pasta": "docs/volta",
+   "arquivos_md": 1
   }
  ],
  "changelog_topo": null,
@@ -1484,6 +1488,7 @@
    "VITE_SUPABASE_URL",
    "VITE_SWIPE",
    "VITE_TRENDS_FEED",
+   "VITE_VERCEL_GIT_COMMIT_SHA",
    "WHATSAPP_ACCESS_TOKEN",
    "WHATSAPP_APP_SECRET",
    "WHATSAPP_GRAPH_API_VERSION",

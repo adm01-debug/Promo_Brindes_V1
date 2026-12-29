@@ -12,7 +12,7 @@
     "RouteFallback"
    ],
    "export_default": "App",
-   "linhas": 274,
+   "linhas": 306,
    "dominio": null,
    "hooks_locais": [],
    "tabelas": [],
@@ -92,7 +92,7 @@
     "AppErrorBoundary"
    ],
    "export_default": null,
-   "linhas": 71,
+   "linhas": 88,
    "dominio": "components",
    "hooks_locais": [],
    "tabelas": [],

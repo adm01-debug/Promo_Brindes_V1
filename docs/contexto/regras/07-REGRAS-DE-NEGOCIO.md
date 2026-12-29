@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bd9580969e` · branch `main` · 2026-12-29 15:51 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3aaa4bc05c` · branch `main` · 2026-12-29 22:31 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -602,7 +602,7 @@ Nenhuma nova.
 | `outbox` | `versao` | default 1 |
 | `outbox` | `origem` | obrigatório |
 | `outbox` | `ocorrido_em` | default now() |
-| … +34 linhas — lista completa em `context.json` | | |
+| … +43 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -857,6 +857,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `link_my_shared_selections` | invalid_shared_selection_links | `site-supabase/supabase/migrations/20261227020000_link_da_pessoa_e_contato_atual.sql` |
 | `open_customer_vault` | vault_access_requires_who_reason_and_target | `site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql` |
 | `get_briefing_asset_retention_candidates` | invalid_batch_size | `site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql` |
+| `record_site_client_errors` | p_events precisa ser um array | `site-supabase/supabase/migrations/20261229200000_client_errors.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -1096,6 +1097,14 @@ Transições declaradas no banco — linhas que as migrations inserem em tabela 
 
 ### F.1 Schemas Zod
 
+- **eventSchema** (`api/client-errors.ts`, z.object):
+  ```ts
+  { occurrence: z.string().uuid(), occurredAt: z.string().datetime({ offset: true }).optional(), errorClass: z.string().min(1).max(80).optional(), route: z.string().max(200).optional(), // `unknown` existe: navegador que n?o se declara ainda precisa ser contado. userAgentKind: z.enum(["desktop", "mobile", "tablet", "bot", "unknown"]), incidentId: z.string().min(1).max(16).optional(), reason: z.string().regex(REASON).optional(), commit: z.string().min(7).max(40).optional(), }
+  ```
+- **bodySchema** (`api/client-errors.ts`, z.object):
+  ```ts
+  { events: z.array(eventSchema).min(1).max(MAX_EVENTS), }
+  ```
 - **cnpjRequestSchema** (`api/cnpj.ts`, z.object):
   ```ts
   { cnpj: z.string().trim(), }
@@ -1642,6 +1651,7 @@ _nenhum item encontrado_
 | `MAX_ASSET_BYTES` | `10 * 1024 * 1024` | `api/briefing-assets.ts` |
 | `BUCKET` | `'customer-briefing-assets'` | `api/briefing-assets.ts` |
 | `MAX_BODY_BYTES` | `8 * 1024` | `api/campaign-token.ts` |
+| `MAX_EVENTS` | `10` | `api/client-errors.ts` |
 | `CNPJ_DAILY_LIMIT` | `20` | `api/cnpj.ts` |
 | `CNPJ_TIMEOUT_MS` | `6_000` | `api/cnpj.ts` |
 | `COMMERCIAL_ALERTS_TIMEOUT_MS` | `10_000` | `api/commercial-alerts.ts` |
@@ -1691,6 +1701,8 @@ _nenhum item encontrado_
 | `AI_REQUEST_TIMEOUT_MS` | `20_000` | `api/_lib/aiProvider.ts` |
 | `AI_JSON_ATTEMPTS` | `3` | `api/_lib/aiProvider.ts` |
 | `REQUEST_TIMEOUT_MS` | `5_000` | `api/_lib/catalogValidation.ts` |
+| `LIMITE_DE_ERROS_POR_JANELA` | `25` | `api/_lib/clientErrorAlerts.ts` |
+| `JANELA_DE_MINUTOS` | `60` | `api/_lib/clientErrorAlerts.ts` |
 | `COMMERCIAL_ALERT_TIMEOUT_MS` | `7_000` | `api/_lib/commercialTeamAlerts.ts` |
 | `CONTRACT_VERSION_HEADER` | `'x-contract-version'` | `api/_lib/contractVersion.ts` |
 | `V1_DEPRECATION` | `'@1796083200'` | `api/_lib/contractVersion.ts` |
@@ -1824,6 +1836,8 @@ _nenhum item encontrado_
 | `MAX_CATALOG_PAGE` | `10_000` | `src/lib/catalogFilters.ts` |
 | `CATALOG_REQUEST_TIMEOUT_MS` | `12_000` | `src/lib/catalogTransport.ts` |
 | `PREFERE_MENOS_MOVIMENTO` | `'(prefers-reduced-motion: reduce)'` | `src/lib/celebration.ts` |
+| `CLIENT_ERROR_QUEUE_LIMIT` | `20` | `src/lib/clientErrorReporter.ts` |
+| `CLIENT_ERROR_BATCH_SIZE` | `10` | `src/lib/clientErrorReporter.ts` |
 | `MAX_REASON_LENGTH` | `120` | `src/lib/clientObservability.ts` |
 | `AGENDA_CLOSING_WARNING_DAYS` | `60` | `src/lib/commemorativeDates.ts` |
 | `DAY_MS` | `86_400_000` | `src/lib/commemorativeDates.ts` |
@@ -1931,12 +1945,7 @@ _nenhum item encontrado_
 | `SESSION_IDLE_MS` | `30 * 60 * 1000` | `src/lib/session.ts` |
 | `RETURNING_TTL_MS` | `365 * 24 * 60 * 60 * 1000` | `src/lib/session.ts` |
 | `ACTIVITY_WRITE_MS` | `60 * 1000` | `src/lib/session.ts` |
-| `DAY_MS` | `24 * 60 * 60 * 1000` | `src/lib/session.ts` |
-| `SHARE_ORIGIN_PARAM` | `'o'` | `src/lib/shareLanding.ts` |
-| `VERSION` | `2` | `src/lib/sharedSelection.ts` |
-| `MAX_SHARED_SELECTION_ITEMS` | `50` | `src/lib/sharedSelection.ts` |
-| `MAX_LEGACY_SHARED_SELECTION_PAYLOAD_LENGTH` | `8_000` | `src/lib/sharedSelection.ts` |
-| … +34 linhas — lista completa em `context.json` | | |
+| … +39 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -2075,6 +2084,7 @@ _nenhum item encontrado_
 | storage_credential_missing | `api/briefing-assets.ts` |
 | verification_confirmation_failed | `api/briefing-assets.ts` |
 | A campanha precisa de um nome. | `api/campaign-token.ts` |
+| record_site_client_errors_${res.status} | `api/client-errors.ts` |
 | Confira o CNPJ. | `api/cnpj.ts` |
 | Envie o conteúdo como application/json. | `api/cnpj.ts` |
 | Esse CNPJ não confere; confira os números. | `api/cnpj.ts` |
@@ -2126,6 +2136,7 @@ _nenhum item encontrado_
 | A variante do produto ${index + 1} não está mais disponível. Revise a cor escolhida. | `api/_lib/catalogValidation.ts` |
 | Não foi possível validar os produtos agora. Tente novamente em alguns instantes. | `api/_lib/catalogValidation.ts` |
 | O produto ${index + 1} não está mais disponível para briefing. Atualize sua seleção. | `api/_lib/catalogValidation.ts` |
+| client_errors_since_${response.status} | `api/_lib/clientErrorAlerts.ts` |
 | commercial_alert_${name}_failed | `api/_lib/commercialTeamAlerts.ts` |
 | commercial_alert_invalid_${name}_response | `api/_lib/commercialTeamAlerts.ts` |
 | Versão de contrato não suportada. Use v1 ou v2. | `api/_lib/contractVersion.ts` |
@@ -2367,9 +2378,7 @@ _nenhum item encontrado_
 | pending_patch | `scripts/maintenance/run.mjs` |
 | ${sku} e ${twin}: SKU ou arquivo repetido no lote (U08) | `scripts/media/encode-and-upload.mjs` |
 | ${sku}: ${error.message} | `scripts/media/encode-and-upload.mjs` |
-| --enviar exige as variaveis ${missing.join( | `scripts/media/encode-and-upload.mjs` |
-| --legenda vale para um SKU por vez; no lote, escreva videoUso.legenda em cada ficha | `scripts/media/encode-and-upload.mjs` |
-| … +141 linhas — lista completa em `context.json` | |
+| … +143 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2379,7 +2388,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (6346 testes em 616 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6376 testes em 620 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2507,6 +2516,7 @@ _nenhum item encontrado_
 | `tests/ui/aviso-de-rascunho.test.ts` | 14 | N-139 · aviso de rascunho recuperado com data e saída · anuncia o rascunho recuperado com papel amigável e nome próprio · mostra a data no formato brasileiro e a retenção · dá uma saída explícita sem apagar o formulário … |
 | `e2e/feed-shell.mobile.spec.ts` | 13 | feed de tela cheia · mostra um item por tela, anuncia a posição e avança pelas setas · a barra inferior tem as cinco saídas e o contador da seleção · o feed não rola na horizontal no celular … |
 | `shared/campaignToken.test.ts` | 13 | token da campanha compartilhada (Z-093) · assina e verifica o mesmo conteudo · recusa token adulterado, com outro segredo e com formato invalido · vence depois de 30 dias e ignora emissao no futuro … |
+| `site-supabase/supabase/tests/database/client_errors.test.sql` | 13 | tabela de erros do cliente existe · chave primaria e o id · guarda a ocorrencia para idempotencia · guarda a classe do erro … |
 | `src/lib/customerAccount.rpc.test.ts` | 13 | RPCs da Área do Cliente · aceita somente o contrato de leitura esperado para o histórico · não mascara JSON malformado como um histórico vazio · rejeita detalhe e confirmação de ajuste com identificadores ou datas inválidas … |
 | `src/lib/search.test.ts` | 13 | busca assistida · normaliza acentos, caixa e espaços sem transportar operadores · expande sinônimos como alternativas da mesma dimensão · descarta linguagem de preço e contexto quando há um objeto pesquisável … |
 | `src/pages/CustomerQuotePage.dados.test.tsx` | 13 | Seus dados neste pedido (Área do Cliente) · mostra a seção com o pedido em aberto (%s) · esconde a seção quando o pedido está encerrado · telefone inválido mostra a frase do contrato e a página não recarrega … |
@@ -2669,6 +2679,7 @@ _nenhum item encontrado_
 | `src/pages/KitBuilderPage.resumo.test.tsx` | 7 | resumo do montador de kit · o aviso de caber fala da caixa escolhida · caixa escolhida pequena demais diz qual serve · não recomenda a caixa ampla quando ela é a própria caixa apertada … |
 | `tests/catalog-select.test.ts` | 7 | consulta do catálogo × colunas reais de v_site_products_public · só pede colunas que existem na view do site · os filtros da listagem só usam colunas da view · as outras listas de colunas do canônico × contrato oficial … |
 | `tests/generate-product-seo.node.mjs` | 7 | titulo junta nome e diferencial curto, sem preco e sem prazo · titulo cai para o nome quando o resumo e longo · descricao respeita o teto de 160 caracteres da meta description · verificador reprova preco, prazo e promessa de resultado … |
+| `tests/api/client-errors.test.ts` | 7 | POST /api/client-errors (E140) · grava o lote valido e responde 204 · rejeita campo desconhecido no evento (nada de dado pessoal de fora) · recusa lote acima do teto … |
 | `tests/api/og-card.test.ts` | 7 | Z-243: /api/og-card desenha o cartão com a marca do link · usa o nome e a cor da marca enviados no token · sem marca no token cai no fundo padrão do site · escapa o texto do token: nada de HTML nem script no SVG … |
 | `tests/api/present-page.test.ts` | 7 | Z-290: rota do presente · devolve o envelope so pelo JSON, com noindex e sem cache · explica o 404 em JSON quando o token nao abre · recusa metodo que nao seja GET ou HEAD … |
 | `tests/api/validatedHandler.test.ts` | 7 | validatedHandler · chama fn com body válido · retorna 422 quando body inválido · retorna 422 com fields quando campo ausente … |
@@ -2681,9 +2692,7 @@ _nenhum item encontrado_
 | `shared/sharedSelectionPreview.test.ts` | 6 | preview do link de selecao compartilhada (Z-176) · le o nome do kit e o recado do token v2 · le o token v1 em Latin-1 · ignora token vazio, de versao desconhecida ou quebrado … |
 | `src/components/QuoteDrawer.uso.test.tsx` | 6 | indice de uso na selecao (Z-122) · resume quantos itens vivem na rotina e aponta a vida do brinde do item mais fraco · nao mostra o bloco quando nenhum item declara vida do brinde · prazo publicado na selecao (Z-159) … |
 | `src/components/brand/BrandKitCard.test.tsx` | 6 | BrandKitCard · sem login nao oferece retirada de consentimento · marca sem consentimento registrado nao mostra a retirada · retirada em dois passos apaga a marca, limpa o rascunho e explica o que saiu … |
-| `src/components/feed/FeedJourneyChip.test.tsx` | 6 | FeedJourneyChip (Z-058) · nao aparece antes de uma escolha · mostra o nome da jornada escolhida · com o quiz desligado não oferece continuar o quiz … |
-| `src/components/feed/FilterChips.test.tsx` | 6 | FilterChips (Z-062) · mostra o painel completo pelo  · sem filtro aplicado a faixa continua com a entrada do painel · remove um filtro em um toque, sem mexer nos outros … |
-| … +316 linhas — lista completa em `context.json` | | |
+| … +320 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -2752,6 +2761,8 @@ _nenhum item encontrado_
 | valida com Zod e repete até duas vezes antes de desistir (regra de Z-267). | `api/_lib/aiProvider.ts` |
 | * Formato mínimo de requisição e resposta HTTP usado pelas funções de api/. | `api/_lib/apiTypes.ts` |
 | mensagens de negócio: não os esconda atrás de uma falha genérica. | `api/_lib/catalogValidation.ts` |
+| do limite, por uma rota do site. | `api/_lib/clientErrorAlerts.ts` |
+| * S? o que passou do limite; vazio = nada a avisar. */ | `api/_lib/clientErrorAlerts.ts` |
 | existingProvider/existingProviderMessageId e apenas finaliza, sem | `api/_lib/commercialTeamAlerts.ts` |
 | finalização. Não reenvia — apenas finaliza. | `api/_lib/commercialTeamAlerts.ts` |
 | próprio do alerta (quem tiver o prazo menor decide). */ | `api/_lib/commercialTeamAlerts.ts` |
@@ -3007,6 +3018,4 @@ _nenhum item encontrado_
 | * Closes de textura (Z-147). O schema exige `alt` com no mínimo 3 caracteres | `src/lib/productLayers.ts` |
 | quantidade, personalização (onde e como), embalagem e prazo. | `src/lib/productLimits.ts` |
 | lugar de um limite esconde que o dado falta e sugere restrição inexistente. | `src/lib/productLimits.ts` |
-| * Texto no lugar da foto quando ela nao pode ser buscada (aviso, nunca trava). */ | `src/lib/productPack.ts` |
-| de api/_lib/publicProductPage.ts: a hidratação não pode trocar o dado do | `src/lib/productSeo.ts` |
-| … +106 linhas — lista completa em `context.json` | |
+| … +108 linhas — lista completa em `context.json` | |

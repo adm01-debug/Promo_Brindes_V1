@@ -16,13 +16,13 @@
    "src/context (3)"
   ],
   "servicos_logica": [
-   "src/lib (187)",
-   "api/_lib (54)",
+   "src/lib (188)",
+   "api/_lib (55)",
    "src/context (4)"
   ],
   "testes": [
-   "co-localizado (*.test) (309)",
-   "tests/ (188)",
+   "co-localizado (*.test) (310)",
+   "tests/ (190)",
    "e2e/ (58)"
   ],
   "edge_functions": null,
@@ -41,7 +41,7 @@
  "nomenclatura": {
   "componentes": "PascalCase (100%)",
   "hooks": "use + PascalCase",
-  "servicos": "camelCase (93%)",
+  "servicos": "camelCase (92%)",
   "edge_functions": null,
   "tabelas": "snake_case (95%)"
  },
@@ -53,11 +53,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(observabilidade): o erro que aparece na tela do visitante passa a ser registrado e avisado (E140) (#865)",
    "feat(selecao): quem recebe o link compartilhado tem a saida para montar a propria campanha (Z-206) (#859)",
    "[DDL] fix(vigia): retenção volta à janela de 24 h e site pausado vira aviso (#858)",
    "chore(ci): os crons do site saem do minuto zero (#855)",
-   "chore(planos): o indice marca arquivo e linha sem depender do diretorio de chamada (#854)",
-   "fix(catalogo): a bandeja de comparação reserva a altura e deixa de cobrir o botão dos cartões (#853)"
+   "chore(planos): o indice marca arquivo e linha sem depender do diretorio de chamada (#854)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 275,
+ "total": 278,
  "por_camada": {
-  "api": 81,
+  "api": 83,
   "context": 4,
-  "lib": 187,
+  "lib": 188,
   "python": 3
  },
  "arquivos": [
@@ -147,6 +147,37 @@
     "api/_lib"
    ],
    "coberto_por_testes": 3,
+   "orfao": false
+  },
+  {
+   "arquivo": "api/_lib/clientErrorAlerts.ts",
+   "camada": "api",
+   "exports": [
+    "ErroDoClienteAgrupado",
+    "JANELA_DE_MINUTOS",
+    "LIMITE_DE_ERROS_POR_JANELA",
+    "alertarErrosDoCliente",
+    "clientErrorsConfigurado",
+    "errosQueAvisam",
+    "readClientErrors"
+   ],
+   "export_default": null,
+   "linhas": 70,
+   "tabelas": [],
+   "rpcs": [
+    "client_errors_since"
+   ],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "api"
+   ],
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -708,12 +739,12 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_modulos": [
     "api",
     "api/_lib"
    ],
-   "coberto_por_testes": 12,
+   "coberto_por_testes": 13,
    "orfao": false
   },
   {
@@ -827,7 +858,7 @@
     "sendOperationalAlert"
    ],
    "export_default": null,
-   "linhas": 108,
+   "linhas": 131,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -842,12 +873,12 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 7,
+   "usado_por": 8,
    "usado_por_modulos": [
     "api",
     "api/_lib"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {
@@ -1459,7 +1490,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 17,
+   "usado_por": 19,
    "usado_por_modulos": [
     "api",
     "api/_lib"
@@ -1670,6 +1701,32 @@
    "orfao": false
   },
   {
+   "arquivo": "api/client-errors.ts",
+   "camada": "api",
+   "exports": [
+    "ClientErrorsDeps",
+    "createClientErrorsHandler"
+   ],
+   "export_default": "createClientErrorsHandler",
+   "linhas": 112,
+   "tabelas": [],
+   "rpcs": [
+    "record_site_client_errors"
+   ],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "zod"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "api/cnpj.ts",
    "camada": "api",
    "exports": [
@@ -1766,7 +1823,7 @@
     "mereceAviso"
    ],
    "export_default": "handler",
-   "linhas": 98,
+   "linhas": 144,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -3729,6 +3786,36 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/clientErrorReporter.ts",
+   "camada": "lib",
+   "exports": [
+    "CLIENT_ERROR_BATCH_SIZE",
+    "CLIENT_ERROR_QUEUE_KEY",
+    "CLIENT_ERROR_QUEUE_LIMIT",
+    "QueuedClientError",
+    "clientErrorEntry",
+    "enqueueClientError",
+    "flushClientErrorQueue",
+    "readClientErrorQueue"
+   ],
+   "export_default": null,
+   "linhas": 152,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "lib"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/clientObservability.ts",
    "camada": "lib",
    "exports": [
@@ -3736,7 +3823,7 @@
     "reportClientError"
    ],
    "export_default": null,
-   "linhas": 40,
+   "linhas": 52,
    "tabelas": [],
    "rpcs": [],
    "edges": [],

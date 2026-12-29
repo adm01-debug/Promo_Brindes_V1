@@ -6,7 +6,7 @@
   "shared/site-database.types.ts",
   "site-supabase/supabase/migrations"
  ],
- "migrations": 129,
+ "migrations": 130,
  "seeds": [],
  "avisos": [
   "8 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -34,6 +34,7 @@
   "claim_site_commercial_team_alerts",
   "claim_site_notification_deliveries",
   "claim_site_quote_notification",
+  "client_errors_since",
   "confirm_site_briefing_asset_sanitized",
   "confirm_site_briefing_asset_verification",
   "correct_my_data",
@@ -112,6 +113,7 @@
   "reconcile_site_notification_provider_events",
   "record_approval_event",
   "record_cron_heartbeat",
+  "record_site_client_errors",
   "record_site_notification_dispatch_started",
   "record_site_notification_provider_acceptance",
   "reject_site_briefing_asset_verification",
@@ -1365,6 +1367,112 @@
     "item_ref": "string | null",
     "nome_opcional": "string | null",
     "token": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "site_private.client_errors": {
+   "colunas": {
+    "app_commit": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "error_class": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "error_reason": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "bigint",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "incident_id": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "occurred_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "occurrence": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "route": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "user_agent_kind": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [
+    {
+     "nome": "client_errors_occurred_at_idx",
+     "colunas": "occurred_at desc",
+     "unico": false
+    }
+   ],
+   "fks": [],
+   "criada_em": "20261229200000_client_errors.sql",
+   "colunas_types": {
+    "app_commit": "string | null",
+    "created_at": "string",
+    "error_class": "string | null",
+    "error_reason": "string | null",
+    "id": "number",
+    "incident_id": "string | null",
+    "occurred_at": "string",
+    "occurrence": "string",
+    "route": "string | null",
+    "user_agent_kind": "string | null"
    },
    "drift": {
     "so_na_migration": [],
@@ -4729,6 +4837,11 @@
    "usada_em": 1
   },
   {
+   "nome": "client_errors_since",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "confirm_site_briefing_asset_sanitized",
    "definida": true,
    "usada_em": 1
@@ -5025,6 +5138,11 @@
   },
   {
    "nome": "record_cron_heartbeat",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "record_site_client_errors",
    "definida": true,
    "usada_em": 1
   },

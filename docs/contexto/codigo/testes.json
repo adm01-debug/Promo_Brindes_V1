@@ -5,21 +5,21 @@
   "vitest",
   "playwright"
  ],
- "total": 633,
+ "total": 637,
  "por_tipo": {
   "contrato": 18,
   "e2e": 58,
   "pytest": 4,
-  "unit": 485
+  "unit": 488
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 309
+   "arquivos": 310
   },
   {
    "padrao": "tests/",
-   "arquivos": 188
+   "arquivos": 190
   },
   {
    "padrao": "e2e/",
@@ -1860,6 +1860,15 @@
    "casos": 3
   },
   {
+   "arquivo": "src/lib/clientErrorReporter.test.ts",
+   "tipo": "unit",
+   "linhas": 90,
+   "testa": [
+    "src/lib/clientErrorReporter.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/lib/clientObservability.test.ts",
    "tipo": "unit",
    "linhas": 73,
@@ -3674,6 +3683,26 @@
    "casos": 5
   },
   {
+   "arquivo": "tests/api/client-error-alerts.test.ts",
+   "tipo": "unit",
+   "linhas": 49,
+   "testa": [
+    "api/_lib/clientErrorAlerts.ts",
+    "api/_lib/operationalAlerts.ts"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "tests/api/client-errors.test.ts",
+   "tipo": "unit",
+   "linhas": 109,
+   "testa": [
+    "api/_lib/leadHandler.ts",
+    "api/client-errors.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "tests/api/commercial-alerts-cron.test.ts",
    "tipo": "unit",
    "linhas": 249,
@@ -3814,7 +3843,7 @@
   {
    "arquivo": "tests/api/contracts/schema-coverage.contract.test.ts",
    "tipo": "contrato",
-   "linhas": 127,
+   "linhas": 129,
    "testa": [],
    "casos": 7
   },
@@ -5335,6 +5364,7 @@
   "site-supabase/supabase/tests/database/briefing_assets_reservation.test.sql",
   "site-supabase/supabase/tests/database/briefing_assets_sanitized.test.sql",
   "site-supabase/supabase/tests/database/briefing_no_aviso_e_lembrete.test.sql",
+  "site-supabase/supabase/tests/database/client_errors.test.sql",
   "site-supabase/supabase/tests/database/commercial_backoffice.test.sql",
   "site-supabase/supabase/tests/database/commercial_backoffice_flow.test.sql",
   "site-supabase/supabase/tests/database/contact_backoffice.test.sql",
@@ -5394,6 +5424,7 @@
   "api/_lib/apiTypes.ts": 8,
   "api/_lib/campaignShareSecret.ts": 1,
   "api/_lib/catalogValidation.ts": 3,
+  "api/_lib/clientErrorAlerts.ts": 1,
   "api/_lib/commercialTeamAlerts.ts": 3,
   "api/_lib/contracts.ts": 5,
   "api/_lib/cronHeartbeats.ts": 3,
@@ -5405,10 +5436,10 @@
   "api/_lib/ideasPrompt.ts": 2,
   "api/_lib/identifiers.ts": 1,
   "api/_lib/imageMetadata.ts": 1,
-  "api/_lib/leadHandler.ts": 12,
+  "api/_lib/leadHandler.ts": 13,
   "api/_lib/notificationProviders.ts": 1,
   "api/_lib/notificationTypes.ts": 1,
-  "api/_lib/operationalAlerts.ts": 2,
+  "api/_lib/operationalAlerts.ts": 3,
   "api/_lib/pageShell.ts": 3,
   "api/_lib/pedidosParados.ts": 2,
   "api/_lib/persuasionGuard.ts": 1,
@@ -5426,6 +5457,7 @@
   "api/approval-token.ts": 1,
   "api/briefing-assets.ts": 3,
   "api/campaign-token.ts": 1,
+  "api/client-errors.ts": 1,
   "api/cnpj.ts": 2,
   "api/commercial-alerts.ts": 2,
   "api/contact-requests.ts": 4,
@@ -5635,6 +5667,7 @@
   "src/lib/catalogTransport.ts": 2,
   "src/lib/celebration.ts": 1,
   "src/lib/chunkFailure.ts": 1,
+  "src/lib/clientErrorReporter.ts": 1,
   "src/lib/clientObservability.ts": 1,
   "src/lib/cnpjLookup.ts": 1,
   "src/lib/commemorativeDates.ts": 4,
