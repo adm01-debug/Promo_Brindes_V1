@@ -83,4 +83,13 @@ describe('anúncio do limite de comparação (E-099)', () => {
     expect(regiao).toHaveClass('sr-only');
     expect(regiao.textContent).toBe(AVISO);
   });
+
+  it('a altura medida da bandeja vira espaço no fim da página', async () => {
+    // E-100: sem isso a página não consegue rolar até deixar o cartão acima da
+    // bandeja, e o botão "Comparar" da última linha fica permanentemente coberto.
+    render(<MemoryRouter initialEntries={['/catalogo']}><QuoteCartProvider><CatalogPage /></QuoteCartProvider></MemoryRouter>);
+    await comparar('Alfa');
+    const bandeja = screen.getByRole('complementary', { name: /referências lado a lado/ });
+    expect(document.documentElement.style.getPropertyValue('--compare-tray-height')).toBe(`${Math.ceil(bandeja.getBoundingClientRect().height)}px`);
+  });
 });

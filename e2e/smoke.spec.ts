@@ -2286,6 +2286,8 @@ test('quarto produto na comparação explica o limite em vez de desabilitar o bo
   for (const name of ['Mochila Executiva Sustentável', 'Copo térmico', 'Caderno de campanha']) {
     await page.getByRole('button', { name: `Comparar ${name}` }).click();
   }
+  // E-100: o quarto cartão precisa rolar até acima da bandeja, que ocupa o rodapé.
+  await page.getByRole('button', { name: 'Comparar Garrafa inox' }).scrollIntoViewIfNeeded();
   const quarto = page.getByRole('button', { name: 'Comparar Garrafa inox' });
   await expect(quarto).toBeEnabled();
   await quarto.click();
