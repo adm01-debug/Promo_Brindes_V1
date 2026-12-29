@@ -62,6 +62,7 @@ Registros do próprio pipeline (`kind` diferente de `legacy`), executados pelo d
 | `scripts/maintenance/lib.mjs`         | `motor`  | idem                                            |
 | `scripts/maintenance/typecheck.mjs`   | `motor`  | idem                                            |
 | `scripts/graphify-local.mjs`          | `graph`  | `node scripts/automation.mjs graph status`      |
+| `scripts/liberar-preview-e2e.mjs`     | `preview-e2e` | `node scripts/liberar-preview-e2e.mjs <porta>` |
 
 `tests/scripts/docs-inventarios.test.ts` reprova arquivo registrado no perfil (ou suíte de `testSuites`) que falte neste documento.
 
@@ -75,7 +76,8 @@ Os registros `legacy` abaixo preservam ferramentas anteriores e seus chamadores;
 | `scripts/ai-context/gerar.mjs`                | `node scripts/ai-context/gerar.mjs`                  | package.json:scripts, .github/workflows/contexto.yml                                 |
 | `scripts/ai-context/gerar.unit.mjs`           | `node --test scripts/ai-context/gerar.unit.mjs`      | package.json:scripts, .github/workflows/contexto.yml                                 |
 | `scripts/check-catalog-public-contract.mjs`   | `node scripts/check-catalog-public-contract.mjs`     | package.json:scripts, .github/workflows/catalog-contract.yml                         |
-| `scripts/content/draft-life-guard.mjs`      | `node scripts/content/draft-life-guard.mjs`          | Z-151: confere o rascunho de vida do brinde pelo guia de voz; guia em `docs/voz/PROMPT_VIDA_DO_BRINDE.md`, teste em `tests/draft-life-guard.node.mjs` |
+| `scripts/content/draft-life-guard.mjs`      | `node scripts/content/draft-life-guard.mjs`          | Z-151: confere o rascunho de vida do brinde pelo guia de voz; guia em `docs/v
+| `scripts/liberar-preview-e2e.sh`             | `bash scripts/liberar-preview-e2e.sh <porta>`        | chamado por `scripts/liberar-preview-e2e.mjs` e pelos passos do job `cross-browser` em `.github/workflows/quality.yml` (run 52565151852: o preview anterior morre na porta mas o command-lock do Vite fica gravado e derruba o proximo) |oz/PROMPT_VIDA_DO_BRINDE.md`, teste em `tests/draft-life-guard.node.mjs` |
 | `scripts/check-content-orphans.mjs`           | `node scripts/check-content-orphans.mjs`             | package.json:scripts (`npm run content:orphans`); teste em `tests/check-content-orphans.node.mjs` (Z-284/Q18) |
 | `scripts/google-rating.mjs`                   | `node scripts/google-rating.mjs`                     | package.json:scripts (`npm run google:rating`); teste em `tests/google-rating.node.mjs` (Z-220) |
 | `scripts/check-content-pr-sla.mjs`            | `node scripts/check-content-pr-sla.mjs`              | package.json:scripts (`npm run conteudo:pendencias`); teste em `tests/check-content-pr-sla.node.mjs` (Z-284/L07) |
