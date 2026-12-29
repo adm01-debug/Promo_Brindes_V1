@@ -37,6 +37,10 @@ comment on table site_private.client_errors is
 -- a tabela so cresce. Se algum dia houver limpeza, ela nasce em migration
 -- propria e com autorizacao explicita.
 
+-- Etapa 26: toda tabela privada tem RLS habilitada E forcada, mesmo para o dono.
+alter table site_private.client_errors enable row level security;
+alter table site_private.client_errors force row level security;
+
 revoke all on site_private.client_errors from public, anon, authenticated;
 revoke all on sequence site_private.client_errors_id_seq from public, anon, authenticated;
 grant select, insert on site_private.client_errors to site_api;
