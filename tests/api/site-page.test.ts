@@ -364,7 +364,8 @@ describe('HTML inicial das páginas estáticas', () => {
     const approval = responseDouble();
     await handler({ method: 'GET', query: { page: 'aprovar', c: cover } }, approval.response);
     expect(approval.result.statusCode).toBe(200);
-    expect(approval.result.body).toContain('content="https://promo-brindes-v1.vercel.app/images/og/aprovacao-capa.png"');
+    // Z-212: com capa assinada, o card e desenhado com o nome e os itens; nunca o autor.
+    expect(approval.result.body).toContain('content="https://promo-brindes-v1.vercel.app/api/og-card?tipo=aprovacao&amp;token=');
     expect(approval.result.body).not.toContain('name="author"');
     expect(approval.result.body).not.toContain('Ana Souza');
   });

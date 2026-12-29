@@ -3,6 +3,8 @@ import { pageParam } from './_lib/schemas/pages.js';
 import { campaignShareSecret } from './_lib/campaignShareSecret.js';
 import { CAMPAIGN_TOKEN_MAX_LENGTH, verifyCampaignToken } from '../shared/campaignToken.js';
 import { campaignCardSvg } from '../shared/campaignCard.js';
+import { approvalCardSvg } from '../shared/approvalCard.js';
+import { decodeApprovalToken } from '../shared/approvalToken.js';
 
 /**
  * Z-243: cartao social da campanha com o nome e a cor da marca da conta.
@@ -31,6 +33,22 @@ export default async function handler(request: CardRequest, response: CardRespon
     return;
   }
   const token = pageParam(request.query, 'token');
+  // Z-212: `tipo=aprovacao` monta o card da pagina de aprovacao a partir da capa
+  // assinada (`?c=`). O token aqui nao e o da campanha: e o mesmo `decodeApprovalToken`
+  // que `api/site-page.ts` usa, entao o card nunca mostra o que a pagina nao mostra.
+  if (pageParam(request.query, 'tipo') === 'aprovacao') {
+    const cover = decodeApprovalToken(token);
+    if (!cover?.n) {
+      response.setHeader('Cache-Control', 'no-store');
+      response.status(404).json({ error: 'invalid_approval', message: 'Cart?o n?o encontrado.' });
+      return;
+    }
+    response.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=604800, immutable');
+    response.setHeader('Content-Type', 'image/svg+xml; charset=utf-8');
+    response.status(200);
+    response.send(approvalCardSvg(cover));
+    return;
+  }
   const payload = token.length <= CAMPAIGN_TOKEN_MAX_LENGTH && token
     ? await verifyCampaignToken(token, { secret: campaignShareSecret() })
     : null;
