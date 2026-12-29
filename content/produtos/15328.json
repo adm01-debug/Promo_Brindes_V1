@@ -1,0 +1,29 @@
+{
+  "sku": "15328",
+  "atualizadoEm": "2026-12-29",
+  "camadaNoArEm": "2026-12-29",
+  "seo": {
+    "titulo": "Porta-pratos poliéster personalizado",
+    "descricao": "Bolsa porta-pratos confeccionada em poliéster 600 impermeável, com fechamento em zíper e... Personalizado com a sua marca."
+  },
+  "tecnicas": [
+    {
+      "id": "laser",
+      "servePara": "Marca discreta que nao sai com a lavagem",
+      "prazoDias": 5,
+      "jargao": "Gravacao a laser queima a camada superficial e deixa o desenho definitivo.",
+      "serveParaLogoPequeno": true
+    }
+  ],
+  "combinaCom": [
+    "05048",
+    "51752"
+  ],
+  "areaLogo": {
+    "x": 30,
+    "y": 33,
+    "w": 40,
+    "h": 20,
+    "superficie": "plana"
+  }
+}

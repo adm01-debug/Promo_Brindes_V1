@@ -1,0 +1,29 @@
+{
+  "sku": "14614",
+  "atualizadoEm": "2026-12-29",
+  "camadaNoArEm": "2026-12-29",
+  "seo": {
+    "titulo": "Kit banho ecológico c/ 6 pçs personalizado",
+    "descricao": "Kit banho em caixa de madeira com 6 peças, contém: toalha esfoliante, escova de cabelo, esponja... Personalizado com a sua marca."
+  },
+  "tecnicas": [
+    {
+      "id": "laser",
+      "servePara": "Marca discreta que nao sai com a lavagem",
+      "prazoDias": 5,
+      "jargao": "Gravacao a laser queima a camada superficial e deixa o desenho definitivo.",
+      "serveParaLogoPequeno": true
+    }
+  ],
+  "combinaCom": [
+    "09144",
+    "09010"
+  ],
+  "areaLogo": {
+    "x": 30,
+    "y": 33,
+    "w": 40,
+    "h": 20,
+    "superficie": "plana"
+  }
+}
