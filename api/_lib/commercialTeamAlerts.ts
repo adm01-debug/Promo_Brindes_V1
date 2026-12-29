@@ -5,6 +5,7 @@ import { UUID_PATTERN } from './identifiers.js';
 import { internalEmail } from './internalEmail.js';
 import { briefingContextLines, safeBriefing, safeCampaign } from './notificationProviders.js';
 import type { NotificationBriefing, NotificationCampaign } from './notificationTypes.js';
+import { FIRST_REPLY_SLA_BUSINESS_HOURS, businessHoursElapsed } from '../../shared/businessHours.js';
 
 /**
  * Alerta comercial (PF-01): quando um lead submete orçamento, o time vende
@@ -232,6 +233,37 @@ function kitPersonalizationLines(items: CommercialAlertJob['items']): string[] {
 }
 
 /** E262: o briefing vai no próprio e-mail, que é o canal que o comercial de fato abre. */
+/** Z-222: prazo de primeira resposta visível para quem recebe o alerta. O
+ * back-office já mostra a idade em horas úteis (`queueWaitState`); o time que
+ * recebe por e-mail ou webhook não tinha como saber quanto ainda restava.
+ * Só aparece quando o prazo vale (orçamento recém-submetido), porque a
+ * mensagem do cron pode chegar horas depois do lead — aí o texto diria
+ * "faltam X" para um prazo já vencido. */
+function firstReplyDeadlineLine(job: CommercialAlertJob, nowMs: number): string[] {
+  const remaining = firstReplyDeadlineHours(job, nowMs);
+  if (remaining === null) return [];
+  return [`Primeira resposta até ${formatBusinessHours(remaining)} úteis a partir do envio`];
+}
+
+/** Horas úteis que ainda restam do prazo de primeira resposta, ou `null`
+ * quando o prazo não se aplica (contato, ajuste, data inválida) ou já venceu. */
+function firstReplyDeadlineHours(job: CommercialAlertJob, nowMs: number): number | null {
+  if (job.requestKind !== 'quote' || !job.submittedAt) return null;
+  const submitted = Date.parse(job.submittedAt);
+  if (Number.isNaN(submitted)) return null;
+  const elapsed = businessHoursElapsed(submitted, nowMs);
+  if (elapsed >= FIRST_REPLY_SLA_BUSINESS_HOURS) return null;
+  return FIRST_REPLY_SLA_BUSINESS_HOURS - elapsed;
+}
+
+function formatBusinessHours(hours: number): string {
+  // Arredonda para cima: quem corre contra o prazo não pode ler "3 h" quando
+  // ainda restam 3 h 48 min.
+  const whole = Math.ceil(hours);
+  if (whole < 1) return 'menos de 1 h';
+  return `${whole} h`;
+}
+
 function briefingLines(job: CommercialAlertJob): string[] {
   const lines = [
     ...briefingContextLines(job.campaign, job.briefing),
@@ -276,6 +308,7 @@ function commercialAlertEmailBody(job: CommercialAlertJob): string {
         `E-mail: ${job.recipientEmail || '-'}`,
         `Telefone: ${job.recipientPhone || '-'}`,
         `Recebido em: ${job.submittedAt || '-'}`,
+        ...firstReplyDeadlineLine(job, Date.now()),
         `Cliente quer receber até: ${job.desiredDeadline ? job.desiredDeadline.split('-').reverse().join('/') : 'não informou'}`,
         '',
         'Itens:',
@@ -395,6 +428,12 @@ export async function deliverCommercialAlertJob(job: CommercialAlertJob, signal:
         requestId: job.requestId,
         contact: { name: job.contactName, email: job.recipientEmail, phone: job.recipientPhone, company: job.company },
         items: job.items,
+        // Z-222: prazo de primeira resposta em horas úteis restantes, para o
+        // destino do webhook medir o mesmo prazo que o back-office mostra.
+        ...(() => {
+          const remaining = firstReplyDeadlineHours(job, Date.now());
+          return remaining === null ? {} : { firstReplyDeadlineBusinessHours: remaining };
+        })(),
         ...(job.city ? { city: job.city } : {}),
         ...(job.campaign ? { campaign: job.campaign } : {}),
         ...(job.briefing ? { briefing: job.briefing } : {}),
