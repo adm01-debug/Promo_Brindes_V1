@@ -80,4 +80,5 @@
 .approval__responses p { margin: 0 0 10px; font-size: .8rem; color: var(--muted, #6b6b63); }
 .approval__responses ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
 .approval__responses li { font-size: .88rem; color: var(--ink); }
+.approval__responses li p { margin: 2px 0 0; font-size: .85rem; color: var(--ink); white-space: pre-wrap; }
 .approval__responses small { color: var(--muted, #6b6b63); }

@@ -319,18 +319,27 @@ function approvalAction(value: unknown): ApprovalResponseAction {
   return action as ApprovalResponseAction;
 }
 
-export async function recordApprovalResponse(token: string, acao: unknown, nome?: unknown) {
+/** Texto livre curto: sem caractere de controle, aparado e no teto. */
+function cleanFreeText(value: unknown, max: number): string | null {
+  return typeof value === 'string' && value.trim()
+    ? Array.from(value, (char) => (char.codePointAt(0) ?? 0) < 32 || char === '\u007f' ? ' ' : char).join('').trim().slice(0, max)
+    : null;
+}
+
+export async function recordApprovalResponse(token: string, acao: unknown, nome?: unknown, recado?: unknown) {
   if (!UUID_PATTERN.test(token)) throw new SiteDatabaseError('Este link não é válido.', 'invalid_shared_selection', 400);
   const action = approvalAction(acao);
   // O nome e opcional e nao pede cadastro: 60 caracteres no maximo, sem
   // caractere de controle (o banco repete a limpeza, esta e a primeira barreira).
-  const name = typeof nome === 'string' && nome.trim()
-    ? Array.from(nome, (char) => (char.codePointAt(0) ?? 0) < 32 || char === '\u007f' ? ' ' : char).join('').trim().slice(0, 60)
-    : null;
+  const name = cleanFreeText(nome, 60);
+  // Z-210: o "o que precisa mudar?" que a pessoa escreve antes de mandar pelo
+  // WhatsApp. Sem isso o texto existia so na conversa e sumia do sistema.
+  const note = cleanFreeText(recado, 280);
   const result = await rpc<'record_approval_event', { savedAt?: string } | null>('record_approval_event', {
     p_token: token,
     p_acao: action,
     ...(name ? { p_nome_opcional: name } : {}),
+    ...(note ? { p_recado: note } : {}),
   });
   return { savedAt: result?.savedAt ?? null };
 }

@@ -67,6 +67,33 @@ describe('ApproveActions (Z-213)', () => {
     expect(mensagem.getAttribute('aria-disabled')).toBeNull();
   });
 
+  it('Z-210: o texto do ajuste vai no mesmo pedido que registra a resposta', async () => {
+    const fetchMock = vi.fn<typeof fetch>(async () => new Response('{"savedAt":"2026-12-29T00:00:00.000Z"}'));
+    vi.stubGlobal('fetch', fetchMock);
+    renderActions({ campaignName: 'Kit Boas-vindas 2027', items, token: '11111111-1111-4111-8111-111111111111' });
+    fireEvent.click(screen.getByRole('button', { name: /Pedir ajuste/ }));
+    fireEvent.change(screen.getByLabelText('O que precisa mudar?'), { target: { value: 'trocar a cor da garrafa' } });
+    fireEvent.click(screen.getByRole('link', { name: /Mandar no WhatsApp/ }));
+    await screen.findByText(/a resposta aparece neste link/);
+    const body = JSON.parse(String(fetchMock.mock.calls[0]?.[1]?.body));
+    expect(body).toMatchObject({ action: 'approval-response', acao: 'quero-mudar', recado: 'trocar a cor da garrafa' });
+    vi.unstubAllGlobals();
+    celebrate.mockClear();
+  });
+
+  it('Z-210: o "aprovo" nao carrega recado nenhum', async () => {
+    const fetchMock = vi.fn<typeof fetch>(async () => new Response('{"savedAt":"2026-12-29T00:00:00.000Z"}'));
+    vi.stubGlobal('fetch', fetchMock);
+    renderActions({ campaignName: 'Kit Boas-vindas 2027', items, token: '11111111-1111-4111-8111-111111111111' });
+    fireEvent.click(screen.getByRole('link', { name: /Aprovo/ }));
+    await screen.findByText(/a resposta aparece neste link/);
+    const body = JSON.parse(String(fetchMock.mock.calls[0]?.[1]?.body));
+    expect(body.acao).toBe('aprovo');
+    expect(body).not.toHaveProperty('recado');
+    vi.unstubAllGlobals();
+    celebrate.mockClear();
+  });
+
   it('Z-214: "Pedir preço" leva a seleção para o orçamento', async () => {
     window.localStorage.clear();
     renderActions({ campaignName: 'Kit Boas-vindas 2027', items, selection, link: null });

@@ -21,8 +21,8 @@ describe('respostas do link de aprovacao (Z-218)', () => {
       'texto',
     ]);
     expect(entries).toEqual([
-      { acao: 'aprovo', nome: 'Ana', em: '2026-12-25T14:30:00Z' },
-      { acao: 'quero-mudar', nome: null, em: '' },
+      { acao: 'aprovo', nome: 'Ana', em: '2026-12-25T14:30:00Z', recado: null },
+      { acao: 'quero-mudar', nome: null, em: '', recado: null },
     ]);
     expect(normalizeApprovalResponses({ eventos: [] })).toEqual([]);
   });
@@ -31,7 +31,7 @@ describe('respostas do link de aprovacao (Z-218)', () => {
     const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ eventos: [{ acao: 'aprovo', nome: 'Ana', em: '2026-12-25T14:30:00Z' }] }) });
     vi.stubGlobal('fetch', fetchMock);
     const result = await fetchApprovalResponses('token-1');
-    expect(result).toEqual({ status: 'ok', entries: [{ acao: 'aprovo', nome: 'Ana', em: '2026-12-25T14:30:00Z' }] });
+    expect(result).toEqual({ status: 'ok', entries: [{ acao: 'aprovo', nome: 'Ana', em: '2026-12-25T14:30:00Z', recado: null }] });
     const body = JSON.parse(String((fetchMock.mock.calls[0]?.[1] as { body?: string }).body));
     expect(body).toEqual({ action: 'approval-responses', token: 'token-1' });
   });
@@ -43,5 +43,15 @@ describe('respostas do link de aprovacao (Z-218)', () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, json: async () => ({}) }));
     await expect(fetchApprovalResponses('token-1')).resolves.toEqual({ status: 'unavailable' });
     await expect(fetchApprovalResponses('')).resolves.toEqual({ status: 'unavailable' });
+  });
+  it('Z-210: leva o recado do ajuste e descarta o que passa do teto', () => {
+    const entries = normalizeApprovalResponses([
+      { acao: 'quero-mudar', nome: null, em: '2026-12-29T12:00:00.000Z', recado: '  trocar a cor  ' },
+      { acao: 'quero-mudar', nome: null, em: '2026-12-29T12:00:00.000Z', recado: 'x'.repeat(281) },
+      { acao: 'aprovo', nome: null, em: '2026-12-29T12:00:00.000Z' },
+    ]);
+    expect(entries[0]?.recado).toBe('trocar a cor');
+    expect(entries[1]?.recado).toBeNull();
+    expect(entries[2]?.recado).toBeNull();
   });
 });
