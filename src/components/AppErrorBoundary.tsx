@@ -42,7 +42,7 @@ export class AppErrorBoundary extends Component<Props, State> {
     // O stack completo pode conter texto de dados renderizados: o coletor
     // recebe apenas classe e rota. Sem registro próprio no console (E-174): o
     // React já registra o erro capturado, e o detalhe fica com ele.
-    reportClientError(error);
+    reportClientError(error, incidentId);
   }
 
   render() {

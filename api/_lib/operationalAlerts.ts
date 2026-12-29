@@ -16,6 +16,7 @@ const EVENT_LABELS = {
   cron_watchdog_failed: 'O vigia das rotinas do site falhou',
   ideas_global_budget_near_limit: 'O uso de IA da página de ideias está perto do limite',
   site_events_need_attention: 'Aviso para outro sistema da Promo parado',
+  client_errors_high: 'O site está gerando muitos erros numa mesma página',
 } as const;
 export type OperationalAlertEvent = keyof typeof EVENT_LABELS;
 

@@ -3,6 +3,7 @@ import type { ApiRequest, ApiResponse } from './_lib/apiTypes.js';
 import { readCronHeartbeats, type CronHeartbeatStatus } from './_lib/cronHeartbeats.js';
 import { errorClass, logServerError, logServerWarning, logServerInfo } from './_lib/observability.js';
 import { sendOperationalAlert } from './_lib/operationalAlerts.js';
+import { alertarErrosDoCliente, clientErrorsConfigurado, LIMITE_DE_ERROS_POR_JANELA, readClientErrors } from './_lib/clientErrorAlerts.js';
 
 /** Orçamento abaixo do maxDuration de 15 s declarado em vercel.json. */
 export const CRON_WATCHDOG_TIMEOUT_MS = 8_000;
@@ -40,6 +41,25 @@ export function mereceAviso(beat: CronHeartbeatStatus): boolean {
   return beat.status === 'failing' || beat.secondsSinceActivity - beat.expectedIntervalSeconds >= ATRASO_QUE_AVISA_SEGUNDOS;
 }
 
+/**
+ * E140: l? os erros de cliente da janela e avisa. Falha na leitura n?o pode
+ * derrubar o vigia das rotinas: vira registro e o vigia segue.
+ */
+async function checarErrosDoCliente(signal: AbortSignal): Promise<{ route: string; errorClass: string; total: number }[]> {
+  if (!clientErrorsConfigurado()) return [];
+  try {
+    const rows = await readClientErrors(signal);
+    const alerted = await alertarErrosDoCliente(rows);
+    if (!alerted) logServerWarning('client_errors_alert_delivery_failed', {});
+    return rows
+      .filter((row) => row.total >= LIMITE_DE_ERROS_POR_JANELA)
+      .map((row) => ({ route: row.route, errorClass: row.error_class, total: row.total }));
+  } catch (error) {
+    logServerWarning('client_errors_check_failed', { errorClass: errorClass(error) });
+    return [];
+  }
+}
+
 export default async function handler(request: ApiRequest, response: ApiResponse) {
   response.setHeader('Cache-Control', 'no-store');
   response.setHeader('Content-Type', 'application/json; charset=utf-8');
@@ -60,7 +80,10 @@ export default async function handler(request: ApiRequest, response: ApiResponse
   try {
     const beats = await readCronHeartbeats(controller.signal);
     const unhealthy = beats.filter(isUnhealthy);
-    if (!unhealthy.length) {
+    // E140: mesmo com as rotinas em dia, o site pode estar quebrado para quem
+    // visita. O erro do cliente agora vai para o banco e vira aviso aqui.
+    const clientErrors = await checarErrosDoCliente(controller.signal);
+    if (!unhealthy.length && !clientErrors.length) {
       logServerInfo('cron_watchdog_ok', { checked: beats.length });
       response.status(200).json({ ok: true, checked: beats.length, unhealthy: [] });
       return;
@@ -83,7 +106,7 @@ export default async function handler(request: ApiRequest, response: ApiResponse
     if (process.env.OPERATIONS_ALERT_WEBHOOK_URL?.trim() && !alerted) {
       logServerWarning('cron_watchdog_alert_delivery_failed', {});
     }
-    response.status(503).json({ ok: false, checked: beats.length, ...detalhe });
+    response.status(503).json({ ok: false, checked: beats.length, clientErrors, ...detalhe });
   } catch (error) {
     logServerError('cron_watchdog_failed', { errorClass: errorClass(error) });
     const alerted = await sendOperationalAlert('cron_watchdog_failed', { errorClass: errorClass(error) });
