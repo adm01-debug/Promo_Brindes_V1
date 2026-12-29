@@ -256,8 +256,8 @@ Toca: `ContactPage.tsx`, `src/components/contact/WhoAnswers.tsx`, `content/atend
 
 ### Z-221 · Confirmação automática no WhatsApp
 Origem: `api/notification-events-whatsapp.ts`, fila `add_quote_notification_outbox` · Toca: `api/notification-events-whatsapp.ts`, texto da confirmação (D5) · Depende: D7 (função ligada), D5, Z-219 · Gate: C, T, D
-- [ ] Ao receber briefing com telefone e consentimento, mensagem "recebemos, <nome> responde até <prazo>" pela Evolution API já configurada; sem D7, `bloqueada`
-- [ ] Fora do horário oficial (D12), a confirmação diz quando a resposta começa (A15)
+- [x] Ao receber briefing com telefone e consentimento, mensagem "recebemos, <nome> responde até <prazo>" (D7 já ligada): `site_private.enqueue_quote_confirmations()` (20261106150448) enfileira a entrega de WhatsApp só com `notificationPreferences.whatsappCopy`, `api/notifications.ts` a reclama e `api/_lib/notificationProviders.ts > sendWhatsApp` envia pelo **Meta WhatsApp Cloud**, não pela Evolution. O prazo vai no e-mail (`replyPromise.ts`); no WhatsApp ele depende de template novo aprovado pela Meta, porque o template atual tem 3 parâmetros fixos (nome, protocolo, empresa)
+- [x] Fora do horário oficial (D12), a confirmação diz quando a resposta começa (A15): `shared/businessHours.ts > nextBusinessOpening` e `api/_lib/replyPromise.ts > firstReplyPromise` ("…até 4 horas úteis contadas a partir de quarta-feira, 30/12, às 08:00, quando o time volta ao horário comercial"). 4 testes em `tests/api/reply-promise.test.ts`
 
 ### Z-222 · SLA visível no back-office
 Toca: `BackofficePage.tsx`, `commercialBackofficeContract.ts` · Depende: D4 · Gate: C

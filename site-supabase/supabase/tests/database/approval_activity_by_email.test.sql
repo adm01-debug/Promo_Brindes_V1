@@ -11,7 +11,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
 
-select plan(16);
+select plan(20);
 
 -- === Estrutura e grants ==========================================================
 
@@ -39,14 +39,19 @@ insert into site_private.commercial_operators (user_id, display_name)
 values ('f1f1f1f1-f1f1-4f1f-8f1f-f1f1f1f1f1f1', 'Comercial Aprovacao');
 
 -- Dois links: um do cliente da fixture, outro de outra pessoa (para provar o isolamento).
-insert into site_private.shared_selections (token, management_token_hash, items, person_email_sha256)
+-- O formato de `items` e o do contrato do link ({id, q} — 20260922210000): item em {sku, quantity} e recusado com invalid_kit_reference_set.
+insert into site_private.shared_selections (token, management_token_hash, items, person_email_sha256, expires_at)
 values
-  ('c1c1c1c1-c1c1-4c1c-8c1c-c1c1c1c1c1c1', repeat('a', 64), '[{"sku":"SKU-1","quantity":10}]'::jsonb,
-   site_private.email_hash('cliente-aprovacao@teste.invalid')),
-  ('c2c2c2c2-c2c2-4c2c-8c2c-c2c2c2c2c2c2', repeat('b', 64), '[{"sku":"SKU-2","quantity":5}]'::jsonb,
-   site_private.email_hash('outra-pessoa@teste.invalid')),
+  ('c1c1c1c1-c1c1-4c1c-8c1c-c1c1c1c1c1c1', repeat('a', 64),
+   jsonb_build_array(jsonb_build_object('id', '11111111-1111-4111-8111-111111111111', 'q', 10)),
+   site_private.email_hash('cliente-aprovacao@teste.invalid'), now() + interval '7 days'),
+  ('c2c2c2c2-c2c2-4c2c-8c2c-c2c2c2c2c2c2', repeat('b', 64),
+   jsonb_build_array(jsonb_build_object('id', '22222222-2222-4222-8222-222222222222', 'q', 5)),
+   site_private.email_hash('outra-pessoa@teste.invalid'), now() + interval '7 days'),
   -- Link sem dono: existe, mas nao esta ligado a e-mail nenhum.
-  ('c3c3c3c3-c3c3-4c3c-8c3c-c3c3c3c3c3c3', repeat('c', 64), '[{"sku":"SKU-3","quantity":1}]'::jsonb, null);
+  ('c3c3c3c3-c3c3-4c3c-8c3c-c3c3c3c3c3c3', repeat('c', 64),
+   jsonb_build_array(jsonb_build_object('id', '33333333-3333-4333-8333-333333333333', 'q', 1)),
+   null, now() + interval '7 days');
 
 insert into site_private.approval_events (token, acao, nome_opcional, item_ref, created_at)
 values
@@ -101,21 +106,21 @@ select
   public.approval_activity_for_email_hash(site_private.email_hash('  Cliente-Aprovacao@Teste.Invalid ')) as cliente_result,
   public.approval_activity_for_email_hash(site_private.email_hash('ninguem@teste.invalid')) as vazio_result;
 
-select is(jsonb_array_length((select cliente_result ->> 'eventos')::jsonb), 2,
+select is(jsonb_array_length((select cliente_result ->> 'eventos' from approval_probe)::jsonb), 2,
   'acha as duas respostas do link do cliente');
-select is((select cliente_result ->> 'links')::integer, 1,
+select is((select cliente_result ->> 'links' from approval_probe)::integer, 1,
   'conta so o link ligado a este e-mail');
-select is((select cliente_result -> 'eventos' -> 0 ->> 'acao'), 'aprovo-com-ressalva',
+select is((select cliente_result -> 'eventos' -> 0 ->> 'acao' from approval_probe), 'aprovo-com-ressalva',
   'evento mais recente vem primeiro');
-select is((select cliente_result -> 'eventos' -> 0 ->> 'item'), 'sku-1',
+select is((select cliente_result -> 'eventos' -> 0 ->> 'item' from approval_probe), 'sku-1',
   'guarda o item da ressalva');
-select is((select cliente_result -> 'eventos' -> 1 ->> 'nome'), 'Ana Souza',
+select is((select cliente_result -> 'eventos' -> 1 ->> 'nome' from approval_probe), 'Ana Souza',
   'guarda o nome de quem aprovou');
-select is((select cliente_result -> 'eventos' -> 0 ->> 'selecao'), 'c1c1c1c1-c1c1-4c1c-8c1c-c1c1c1c1c1c1',
+select is((select cliente_result -> 'eventos' -> 0 ->> 'selecao' from approval_probe), 'c1c1c1c1-c1c1-4c1c-8c1c-c1c1c1c1c1c1',
   'identifica a selecao respondida');
-select is(jsonb_array_length((select vazio_result ->> 'eventos')::jsonb), 0,
+select is(jsonb_array_length((select vazio_result ->> 'eventos' from approval_probe)::jsonb), 0,
   'e-mail sem link nao recebe resposta de ninguem');
-select is((select vazio_result ->> 'links')::integer, 0,
+select is((select vazio_result ->> 'links' from approval_probe)::integer, 0,
   'e-mail sem link conta zero links');
 
 select is(
