@@ -49,9 +49,9 @@ describe('instruções de agente batem com os workflows e o vercel.json', () => 
     const crons = (JSON.parse(read('vercel.json')) as { crons: Array<{ schedule: string }> }).crons;
     for (const cron of crons) expect(cron.schedule).toMatch(/^\d+ \d+ \* \* \*$/);
     const esperado: Array<[string, string]> = [
-      ['cron-notifications.yml', '4-59/15 * * * *'],
-      ['cron-commercial-alerts.yml', '2-59/5 * * * *'],
-      ['cron-cron-watchdog.yml', '*/30 * * * *'],
+      ['cron-notifications.yml', '4-59/20 * * * *'],
+      ['cron-commercial-alerts.yml', '2-59/10 * * * *'],
+      ['cron-cron-watchdog.yml', '3,33 * * * *'],
     ];
     for (const [file, schedule] of esperado) {
       expect(read(`.github/workflows/${file}`), file).toContain(`- cron: '${schedule}'`);
