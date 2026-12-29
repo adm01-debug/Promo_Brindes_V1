@@ -89,28 +89,28 @@
           "total_ms": 23548
         },
         {
-          "calls": 942,
-          "mean_ms": 14.58,
-          "query": "SELECT e.extname AS name, e.extversion AS version, n.nspname AS schema, (SELECT default_version FROM pg_available_extensions a WHERE a.name = e.extname) AS available_version FROM pg_extension e JOIN pg_namespace n ON n.o",
-          "role": "postgres",
-          "rows": 4710,
-          "total_ms": 13736
-        },
-        {
-          "calls": 942,
-          "mean_ms": 14.58,
+          "calls": 943,
+          "mean_ms": 14.59,
           "query": "SELECT n.nspname AS schema, p.proname AS name, pg_get_function_identity_arguments(p.oid) AS args, pg_get_function_result(p.oid) AS returns, l.lanname AS language, CASE p.prokind WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 TH",
           "role": "postgres",
-          "rows": 104544,
-          "total_ms": 13732
+          "rows": 104736,
+          "total_ms": 13756
         },
         {
-          "calls": 1980,
+          "calls": 943,
+          "mean_ms": 14.57,
+          "query": "SELECT e.extname AS name, e.extversion AS version, n.nspname AS schema, (SELECT default_version FROM pg_available_extensions a WHERE a.name = e.extname) AS available_version FROM pg_extension e JOIN pg_namespace n ON n.o",
+          "role": "postgres",
+          "rows": 4715,
+          "total_ms": 13740
+        },
+        {
+          "calls": 1982,
           "mean_ms": 6.93,
           "query": "SELECT t.oid, t.typname, t.typsend, t.typreceive, t.typoutput, t.typinput, coalesce(d.typelem, t.typelem), coalesce(r.rngsubtype, $1), ARRAY ( SELECT a.atttypid FROM pg_attribute AS a WHERE a.attrelid = t.typrelid AND a.",
           "role": "pgbouncer",
-          "rows": 433614,
-          "total_ms": 13717
+          "rows": 434052,
+          "total_ms": 13731
         },
         {
           "calls": 93,
@@ -137,12 +137,12 @@
           "total_ms": 10819
         },
         {
-          "calls": 942,
+          "calls": 943,
           "mean_ms": 11.34,
           "query": "SELECT n.nspname AS schema, c.relname AS \"table\", con.conname AS name, CASE con.contype WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 THEN $6 WHEN $7 THEN $8 WHEN $9 THEN $10 ELSE con.contype::text END AS type, pg_get_constrai",
           "role": "postgres",
-          "rows": 165480,
-          "total_ms": 10681
+          "rows": 165716,
+          "total_ms": 10696
         },
         {
           "calls": 8908,
@@ -153,28 +153,28 @@
           "total_ms": 9701
         },
         {
-          "calls": 942,
+          "calls": 943,
           "mean_ms": 9.15,
           "query": "SELECT n.nspname AS schema, c.relname AS name, GREATEST(c.reltuples::bigint, $1) AS est_rows, pg_total_relation_size(c.oid) AS total_bytes, pg_relation_size(c.oid) AS heap_bytes, pg_indexes_size(c.oid) AS index_bytes, s.",
           "role": "postgres",
-          "rows": 25810,
-          "total_ms": 8619
+          "rows": 25852,
+          "total_ms": 8631
         },
         {
-          "calls": 942,
-          "mean_ms": 9.11,
+          "calls": 943,
+          "mean_ms": 9.12,
           "query": "SELECT version, name, statements FROM supabase_migrations.schema_migrations ORDER BY version",
           "role": "postgres",
-          "rows": 81992,
-          "total_ms": 8584
+          "rows": 82119,
+          "total_ms": 8600
         },
         {
-          "calls": 942,
+          "calls": 943,
           "mean_ms": 8.64,
           "query": "SELECT n.nspname AS schema, t.relname AS \"table\", ic.relname AS name, pg_get_indexdef(ix.indexrelid) AS definition, ix.indisunique AS is_unique, ix.indisprimary AS is_primary, ix.indisvalid AS is_valid, am.amname AS meth",
           "role": "postgres",
-          "rows": 78699,
-          "total_ms": 8137
+          "rows": 78818,
+          "total_ms": 8148
         }
       ]
     },
@@ -1379,7 +1379,7 @@
         "last_autovacuum": "2026-12-27T21:46:09.294243+00:00",
         "name": "cron_heartbeats",
         "schema": "site_private",
-        "seq_scan": 10599,
+        "seq_scan": 10600,
         "total_bytes": 65536
       },
       {
