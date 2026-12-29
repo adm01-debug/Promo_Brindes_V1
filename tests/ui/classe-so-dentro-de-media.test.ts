@@ -24,7 +24,6 @@ const RAIZ = join(process.cwd(), 'src');
  *  delas e o do elemento ou da classe-pai, e nada falta fora do @media. */
 const SO_RESPONSIVAS = [
   '.compare-tray__body', // esconde o corpo da bandeja recolhida em tela estreita
-  '.is-expanded', // modificador de estado, usado junto da classe do bloco
   '.quiz-products', // entra num grupo de ajuste de espacamento em tela estreita
   '.selection-button--empty', // so reduz o botao sem rotulo em tela estreita
   '.selection-button__label', // esconde o rotulo "Minha selecao" em tela estreita
