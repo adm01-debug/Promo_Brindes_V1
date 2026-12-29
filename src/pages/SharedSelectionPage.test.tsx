@@ -144,3 +144,24 @@ describe('SharedSelectionPage retorno pelo WhatsApp (Z-098)', () => {
     expect(screen.getByRole('listitem')).toHaveTextContent('MO-42: uso diário');
   });
 });
+describe('SharedSelectionPage saida de conversao (Z-206/A02)', () => {
+  beforeEach(() => {
+    mocks.fetchProductsByIds.mockReset();
+    mocks.fetchProductsByIds.mockResolvedValue([product]);
+  });
+  afterEach(() => vi.clearAllMocks());
+
+  it('quem recebe o link tem a saida para montar a propria campanha', async () => {
+    const { container } = render(<MemoryRouter initialEntries={[`/selecao?s=${token}`]}><QuoteCartProvider><SharedSelectionPage /></QuoteCartProvider></MemoryRouter>);
+    await screen.findByRole('button', { name: 'Duplicar e ajustar' });
+    expect(container.querySelector('.shared-selection-cta')).not.toBeNull();
+    expect(screen.getByRole('link', { name: /Monte a sua campanha/ })).toHaveAttribute('href', '/catalogo');
+  });
+
+  it('link expirado continua sem a saida para nao sugerir campanha nova a quem ja saiu', async () => {
+    mocks.fetchProductsByIds.mockRejectedValue(new Error('offline'));
+    const { container } = render(<MemoryRouter initialEntries={[`/selecao?s=${token}`]}><QuoteCartProvider><SharedSelectionPage /></QuoteCartProvider></MemoryRouter>);
+    await screen.findByText(/Nao deu para abrir agora|N.o deu para abrir agora/i);
+    expect(container.querySelector('.shared-selection-cta')).toBeNull();
+  });
+});

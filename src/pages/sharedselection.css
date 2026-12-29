@@ -31,6 +31,12 @@
   .shared-selection__grid { grid-template-columns: 1fr; }
 }
 
+/* Z-206: a saida de conversao fecha a pagina do link compartilhado. */
+.shared-selection-cta { border-top: 1px solid var(--line, #e6e2da); }
+.shared-selection-cta .container { display: grid; justify-items: start; gap: 12px; }
+.shared-selection-cta h2 { margin: 0; font-size: clamp(1.5rem, 3vw, 2.2rem); letter-spacing: -.04em; }
+.shared-selection-cta p { max-width: 570px; margin: 0; color: var(--muted); line-height: 1.6; }
+
 /* Z-175/Z-176: a caixa do link compartilhado abre no lugar, sem tirar o foco do conteudo. */
 .box-opening { display: grid; gap: 12px; margin: 0 0 20px; }
 .box-opening__box { position: relative; display: grid; justify-items: start; gap: 4px; width: 100%; padding: 18px 20px; border: 1.5px solid var(--ink); border-radius: 16px; background: var(--white); text-align: left; cursor: pointer; }
