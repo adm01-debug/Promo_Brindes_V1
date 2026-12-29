@@ -1,0 +1,29 @@
+{
+  "sku": "30510",
+  "atualizadoEm": "2026-12-29",
+  "camadaNoArEm": "2026-12-29",
+  "seo": {
+    "titulo": "Camiseta feminina personalizado",
+    "descricao": "Camiseta feminina de corte cinturado em malha 100% algodão (135 g/m2) com fio 30/1 misto Personalizado com a sua marca."
+  },
+  "tecnicas": [
+    {
+      "id": "hot-stamping",
+      "servePara": "Logo metalico com brilho de acabamento premium",
+      "prazoDias": 6,
+      "jargao": "Hot stamping e uma folha metalica prensada a quente sobre o material.",
+      "serveParaLogoPequeno": true
+    }
+  ],
+  "combinaCom": [
+    "KT-90512",
+    "PD-10353"
+  ],
+  "areaLogo": {
+    "x": 30,
+    "y": 33,
+    "w": 40,
+    "h": 20,
+    "superficie": "plana"
+  }
+}

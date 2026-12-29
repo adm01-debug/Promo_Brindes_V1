@@ -1,0 +1,29 @@
+{
+  "sku": "LE-33500",
+  "atualizadoEm": "2026-12-29",
+  "camadaNoArEm": "2026-12-29",
+  "seo": {
+    "titulo": "Caderno espiral com capa dura e caneta reciclados personalizado",
+    "descricao": "Caderno com 100 folhas brancas pautadas e espiral wire-o em metal cromado. Personalizado com a sua marca."
+  },
+  "tecnicas": [
+    {
+      "id": "hot-stamping",
+      "servePara": "Logo metalico com brilho de acabamento premium",
+      "prazoDias": 6,
+      "jargao": "Hot stamping e uma folha metalica prensada a quente sobre o material.",
+      "serveParaLogoPequeno": true
+    }
+  ],
+  "combinaCom": [
+    "06070M",
+    "14867"
+  ],
+  "areaLogo": {
+    "x": 30,
+    "y": 33,
+    "w": 40,
+    "h": 20,
+    "superficie": "plana"
+  }
+}
