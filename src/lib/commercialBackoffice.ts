@@ -10,6 +10,7 @@
 import { siteSupabase } from './siteSupabase';
 import { runSiteRpc } from './siteRpc';
 import {
+  parseSiteApprovalActivity,
   parseSiteNotificationBacklogCut,
   parseSiteNotificationDeliveryReport,
   parseSiteNotificationReprocessingResult,
@@ -18,6 +19,7 @@ import {
   parseSiteQuoteListPage,
   parseSiteQuoteProposalPublication,
   parseSiteQuoteStatusChange,
+  type SiteApprovalActivity,
   type SiteNotificationBacklogCut,
   type SiteNotificationDeliveryReport,
   type SiteNotificationReprocessingResult,
@@ -212,4 +214,19 @@ export async function lookupSiteNotificationSuppression(email: string): Promise<
   // O banco ecoa o hash consultado: resposta de outro endereço seria atribuída ao e-mail digitado.
   if (result.emailHash !== emailHash) throw new Error('commercial_backoffice_invalid_suppression');
   return result;
+}
+
+/**
+ * Z-218: o que a pessoa do link de aprovação respondeu, achado pelo e-mail do pedido que o
+ * operador já tem na tela -- sem colar token. O e-mail nunca sai do navegador: vai só o sha256,
+ * o mesmo de `hashSiteEmail` (e o mesmo que o banco guardou em `shared_selections.person_email_sha256`).
+ * Exige operador ativo; a leitura é registrada na trilha de PII pelo banco.
+ */
+export async function fetchApprovalActivityByEmail(email: string): Promise<SiteApprovalActivity> {
+  const emailHash = await hashSiteEmail(email);
+  const { data, error } = await runSiteRpc(
+    siteClient().rpc('approval_activity_for_email_hash', { p_email_hash: emailHash }),
+  );
+  if (error) throw error;
+  return parseSiteApprovalActivity(data);
 }
