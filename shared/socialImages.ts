@@ -62,6 +62,13 @@ export const campaignStoriesSocialImage = '/images/og/campanha-stories.png';
 // O arquivo sai de scripts/generate-social-cards.mjs (lista `approvals`).
 export const approvalSocialImage = '/images/og/aprovacao-capa.png';
 
+// Z-212: card da pagina de aprovacao desenhado na hora a partir da capa
+// assinada (`?c=`): nome da campanha e ate 3 itens, nunca nome de pessoa. Sem
+// capa valida o card responde 404 e a pagina volta para a capa fixa.
+export function approvalCardImage(coverToken: string | null | undefined): string {
+  return coverToken ? `/api/og-card?tipo=aprovacao&token=${encodeURIComponent(coverToken)}` : approvalSocialImage;
+}
+
 // Z-176: capa social do link de selecao compartilhada com kit. O card e a caixa
 // fechada — o mesmo desenho que o visitante ve antes de tocar — e o nome do kit
 // chega no <title>, lido do token pelo shell. O arquivo sai de
