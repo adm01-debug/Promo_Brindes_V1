@@ -78,6 +78,8 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| customer_briefing_assets_keep_blocked | AFTER | UPDATE | ROW | enabled | site_private.keep_customer_row |
+| customer_briefing_assets_keep_deleted | AFTER | DELETE | ROW | enabled | site_private.keep_customer_row |
 | customer_briefing_assets_log_admin_write | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | site_private.log_admin_write |
 | customer_briefing_assets_queue_deletion | BEFORE | DELETE | ROW | enabled | site_private.queue_briefing_asset_deletion |
 | customer_briefing_assets_require_verification | BEFORE | UPDATE | ROW | enabled | site_private.require_verified_briefing_asset_attachment |

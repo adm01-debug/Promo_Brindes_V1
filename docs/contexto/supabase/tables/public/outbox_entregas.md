@@ -57,6 +57,7 @@
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | outbox_entregas_barrar_lead | BEFORE | INSERT OR UPDATE | ROW | enabled | site_private.barrar_lead_captado |
+| outbox_entregas_keep_blocked | AFTER | UPDATE | ROW | enabled | site_private.keep_customer_row |
 
 
 ## Grants

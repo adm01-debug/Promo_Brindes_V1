@@ -59,6 +59,8 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| customer_selections_keep_blocked | AFTER | UPDATE | ROW | enabled | site_private.keep_customer_row |
+| customer_selections_keep_deleted | AFTER | DELETE | ROW | enabled | site_private.keep_customer_row |
 | customer_selections_log_admin_write | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | site_private.log_admin_write |
 | customer_selections_validate_kit_insert | BEFORE | INSERT | ROW | enabled | site_private.enforce_valid_kit_reference_set |
 | customer_selections_validate_kit_update | BEFORE | UPDATE | ROW | enabled | site_private.enforce_valid_kit_reference_set |

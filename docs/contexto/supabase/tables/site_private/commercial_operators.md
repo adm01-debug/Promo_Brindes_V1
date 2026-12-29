@@ -52,6 +52,8 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| commercial_operators_keep_blocked | AFTER | UPDATE | ROW | enabled | site_private.keep_customer_row |
+| commercial_operators_keep_deleted | AFTER | DELETE | ROW | enabled | site_private.keep_customer_row |
 | commercial_operators_set_updated_at | BEFORE | UPDATE | ROW | enabled | site_private.set_updated_at |
 
 

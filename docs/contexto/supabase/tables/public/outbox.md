@@ -61,7 +61,9 @@
 
 ## Triggers
 
-_nenhum_
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| outbox_keep_blocked | AFTER | UPDATE | ROW | enabled | site_private.keep_customer_row |
 
 
 ## Grants

@@ -93,6 +93,8 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| quote_items_keep_blocked | AFTER | UPDATE | ROW | enabled | site_private.keep_customer_row |
+| quote_items_keep_deleted | AFTER | DELETE | ROW | enabled | site_private.keep_customer_row |
 | quote_items_log_admin_write | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | site_private.log_admin_write |
 
 

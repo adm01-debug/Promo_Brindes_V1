@@ -21,6 +21,7 @@
 | 1 | `email_sha256` | `text` | não |  |  | SHA-256 hexadecimal do e-mail normalizado; nunca armazena o endereço original. |
 | 2 | `erased_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 3 | `auth_users_deleted` | `integer` | não | `0` |  | Maior quantidade de contas Auth removidas nas execuções idempotentes deste apagamento. |
+| 4 | `protocols` | `text[]` | não | `'{}'::text[]` |  | Todos os protocolos de bloqueio desta identidade, do primeiro ao ultimo; cada um aponta para customer_data_vault. |
 
 
 ## Constraints
@@ -50,6 +51,7 @@
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | erased_customer_identities_log_admin_write | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | site_private.log_admin_write |
+| erased_identity_shared_selections | AFTER | INSERT OR UPDATE | ROW | enabled | site_private.erase_shared_selections_of_person |
 
 
 ## Grants

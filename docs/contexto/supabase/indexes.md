@@ -50,6 +50,8 @@ Uso e tamanho em `stats.md`.
 | site_private.customer_briefing_assets | customer_briefing_assets_pkey | btree | id | sim | sim |  |
 | site_private.customer_briefing_assets | customer_briefing_assets_quote_idx | btree | quote_request_id | não | sim | `(quote_request_id IS NOT NULL)` |
 | site_private.customer_briefing_assets | customer_briefing_assets_storage_path_key | btree | storage_path | sim | sim |  |
+| site_private.customer_data_vault | customer_data_vault_pkey | btree | id | sim | sim |  |
+| site_private.customer_data_vault | customer_data_vault_protocol_idx | btree | protocol, id | não | sim | `(protocol IS NOT NULL)` |
 | site_private.customer_kits | customer_kits_owner_active_idx | btree | owner_id, created_at, id | não | sim | `(NOT archived)` |
 | site_private.customer_kits | customer_kits_owner_archived_idx | btree | owner_id, created_at | não | sim | `archived` |
 | site_private.customer_kits | customer_kits_pkey | btree | id | sim | sim |  |
@@ -113,6 +115,7 @@ Uso e tamanho em `stats.md`.
 | site_private.rate_limit_buckets | rate_limit_buckets_updated_at_idx | btree | updated_at | não | sim |  |
 | site_private.shared_selection_rate_limits | shared_selection_rate_limits_pkey | btree | identifier_hash | sim | sim |  |
 | site_private.shared_selections | shared_selections_active_idx | btree | expires_at | não | sim | `(revoked_at IS NULL)` |
+| site_private.shared_selections | shared_selections_person_idx | btree | person_email_sha256 | não | sim | `(person_email_sha256 IS NOT NULL)` |
 | site_private.shared_selections | shared_selections_pkey | btree | token | sim | sim |  |
 | site_private.site_rate_limits | site_rate_limits_pkey | btree | key | sim | sim |  |
 | site_private.site_rate_limits | site_rate_limits_window_idx | btree | window_start | não | sim | `(used > 0)` |

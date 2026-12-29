@@ -54,7 +54,9 @@
 
 ## Triggers
 
-_nenhum_
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| evento_publicacao_falha_keep_blocked | AFTER | UPDATE | ROW | enabled | site_private.keep_customer_row |
 
 
 ## Grants

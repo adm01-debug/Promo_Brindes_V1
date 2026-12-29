@@ -125,5 +125,9 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261226215500 | [publicar_lead_captado](migrations/20261226215500_publicar_lead_captado.sql) | 21 |
 | 20261226230000 | [pausar_apagamento_automatico](migrations/20261226230000_pausar_apagamento_automatico.sql) | 11 |
 | 20261227013000 | [lead_captado_respeita_retirada](migrations/20261227013000_lead_captado_respeita_retirada.sql) | 29 |
+| 20261227020000 | [link_da_pessoa_e_contato_atual](migrations/20261227020000_link_da_pessoa_e_contato_atual.sql) | 22 |
 | 20261227030000 | [fila_de_avisos_cuidada](migrations/20261227030000_fila_de_avisos_cuidada.sql) | 9 |
+| 20261227040000 | [briefing_no_aviso_e_lembrete](migrations/20261227040000_briefing_no_aviso_e_lembrete.sql) | 14 |
 | 20261227050000 | [bump_privacy_notice_guarda_dos_dados](migrations/20261227050000_bump_privacy_notice_guarda_dos_dados.sql) | 2 |
+| 20261227060000 | [bloqueio_do_titular](migrations/20261227060000_bloqueio_do_titular.sql) | 27 |
+| 20261227070000 | [primeira_resposta_4h_uteis](migrations/20261227070000_primeira_resposta_4h_uteis.sql) | 4 |

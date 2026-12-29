@@ -17,6 +17,21 @@ AS $function$
     'company', request.company,
     'submittedAt', request.client_submitted_at,
     'desiredDeadline', request.desired_deadline,
+    'city', request.city,
+    'campaign', case when jsonb_typeof(request.request_metadata -> 'campaign') = 'object' then
+      jsonb_strip_nulls(jsonb_build_object(
+        'moment', request.request_metadata #> '{campaign,moment}',
+        'audience', request.request_metadata #> '{campaign,audience}',
+        'scale', request.request_metadata #> '{campaign,scale}',
+        'mood', request.request_metadata #> '{campaign,mood}',
+        'occasion', case when request.request_metadata #>> '{campaign,occasion,id}' is not null then jsonb_build_object(
+          'name', replace(request.request_metadata #>> '{campaign,occasion,id}', '-', ' '),
+          'date', request.request_metadata #> '{campaign,occasion,date}') end
+      )) end,
+    'briefing', case when jsonb_typeof(request.request_metadata -> 'briefing') = 'object'
+      then (request.request_metadata -> 'briefing') - 'actionName' end,
+    'hasFreeText', nullif(coalesce(btrim(request.notes), '') <> ''
+      or coalesce(btrim(request.request_metadata #>> '{briefing,actionName}'), '') <> '', false),
     'items', coalesce((
       select jsonb_agg(jsonb_strip_nulls(jsonb_build_object(
         'name', item.product_name_snapshot,

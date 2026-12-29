@@ -51,6 +51,8 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| customer_occasion_favorites_keep_blocked | AFTER | UPDATE | ROW | enabled | site_private.keep_customer_row |
+| customer_occasion_favorites_keep_deleted | AFTER | DELETE | ROW | enabled | site_private.keep_customer_row |
 | customer_occasion_favorites_log_admin_write | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | site_private.log_admin_write |
 
 

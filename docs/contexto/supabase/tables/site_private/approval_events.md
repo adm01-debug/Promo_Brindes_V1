@@ -52,7 +52,10 @@
 
 ## Triggers
 
-_nenhum_
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| approval_events_keep_blocked | AFTER | UPDATE | ROW | enabled | site_private.keep_customer_row |
+| approval_events_keep_deleted | AFTER | DELETE | ROW | enabled | site_private.keep_customer_row |
 
 
 ## Grants

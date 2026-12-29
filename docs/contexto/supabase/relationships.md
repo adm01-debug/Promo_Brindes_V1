@@ -214,6 +214,15 @@ erDiagram
         timestamp_with_time_zone expires_at
         timestamp_with_time_zone verified_at
     }
+    site_private_customer_data_vault {
+        bigint id PK
+        text protocol
+        text source_table
+        text operation
+        jsonb row_data
+        uuid actor_user_id
+        timestamp_with_time_zone stored_at
+    }
     site_private_customer_kits {
         uuid id PK
         uuid owner_id FK
@@ -289,6 +298,7 @@ erDiagram
         text email_sha256 PK
         timestamp_with_time_zone erased_at
         integer auth_users_deleted
+        text__ protocols
     }
     site_private_notification_deliveries {
         uuid id PK
@@ -445,6 +455,7 @@ erDiagram
         timestamp_with_time_zone updated_at
         timestamp_with_time_zone logo_consent_at
         jsonb branding
+        text person_email_sha256
     }
     site_private_site_rate_limits {
         text key PK

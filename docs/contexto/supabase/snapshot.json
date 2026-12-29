@@ -2230,6 +2230,97 @@
       },
       {
         "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": "a",
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "site_private",
+        "table": "customer_data_vault",
+        "type": "bigint"
+      },
+      {
+        "comment": "Protocolo do pedido de apagamento; nulo quando foi exclusao comum na conta.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "protocol",
+        "nullable": true,
+        "position": 2,
+        "schema": "site_private",
+        "table": "customer_data_vault",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "source_table",
+        "nullable": false,
+        "position": 3,
+        "schema": "site_private",
+        "table": "customer_data_vault",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "operation",
+        "nullable": false,
+        "position": 4,
+        "schema": "site_private",
+        "table": "customer_data_vault",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "row_data",
+        "nullable": false,
+        "position": 5,
+        "schema": "site_private",
+        "table": "customer_data_vault",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "actor_user_id",
+        "nullable": true,
+        "position": 6,
+        "schema": "site_private",
+        "table": "customer_data_vault",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "stored_at",
+        "nullable": false,
+        "position": 7,
+        "schema": "site_private",
+        "table": "customer_data_vault",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
         "identity": null,
@@ -3007,6 +3098,19 @@
         "schema": "site_private",
         "table": "erased_customer_identities",
         "type": "integer"
+      },
+      {
+        "comment": "Todos os protocolos de bloqueio desta identidade, do primeiro ao ultimo; cada um aponta para customer_data_vault.",
+        "default": "'{}'::text[]",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "protocols",
+        "nullable": false,
+        "position": 4,
+        "schema": "site_private",
+        "table": "erased_customer_identities",
+        "type": "text[]"
       },
       {
         "comment": null,
@@ -4725,6 +4829,19 @@
         "type": "jsonb"
       },
       {
+        "comment": "Hash do e-mail de quem criou o link, para o apagamento do titular alcancar o recado e o nome do kit. Nulo enquanto a pessoa nao entrou na conta nem enviou pedido ou contato.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "person_email_sha256",
+        "nullable": true,
+        "position": 10,
+        "schema": "site_private",
+        "table": "shared_selections",
+        "type": "text"
+      },
+      {
         "comment": null,
         "default": null,
         "generated": null,
@@ -6262,6 +6379,74 @@
         "schema": "site_private",
         "table": "customer_briefing_assets",
         "type": "UNIQUE",
+        "validated": true
+      },
+      {
+        "columns": [
+          "operation"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (operation = ANY (ARRAY['UPDATE'::text, 'DELETE'::text, 'SNAPSHOT'::text]))",
+        "name": "customer_data_vault_operation_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "site_private",
+        "table": "customer_data_vault",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "customer_data_vault_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "site_private",
+        "table": "customer_data_vault",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "protocol"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (protocol IS NULL OR protocol ~ '^BL[0-9]{6}-[0-9A-F]{8}$'::text)",
+        "name": "customer_data_vault_protocol_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "site_private",
+        "table": "customer_data_vault",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "row_data"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (jsonb_typeof(row_data) = 'object'::text)",
+        "name": "customer_data_vault_row_data_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "site_private",
+        "table": "customer_data_vault",
+        "type": "CHECK",
         "validated": true
       },
       {
@@ -8118,7 +8303,7 @@
           "event_type"
         ],
         "deferrable": false,
-        "definition": "CHECK (event_type = ANY (ARRAY['received'::text, 'status_changed'::text, 'message'::text, 'proposal_published'::text, 'adjustment_requested'::text, 'data_erased'::text, 'titular_action'::text]))",
+        "definition": "CHECK (event_type = ANY (ARRAY['received'::text, 'status_changed'::text, 'message'::text, 'proposal_published'::text, 'adjustment_requested'::text, 'data_erased'::text, 'titular_action'::text, 'followup_reminder'::text]))",
         "name": "quote_request_events_event_type_check",
         "on_delete": null,
         "on_update": null,
@@ -8705,6 +8890,23 @@
         "deferrable": false,
         "definition": "CHECK (management_token_hash ~ '^[0-9a-f]{64}$'::text)",
         "name": "shared_selections_management_token_hash_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "site_private",
+        "table": "shared_selections",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "person_email_sha256"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (person_email_sha256 IS NULL OR person_email_sha256 ~ '^[0-9a-f]{64}$'::text)",
+        "name": "shared_selections_person_hash_check",
         "on_delete": null,
         "on_update": null,
         "ref_columns": [],
@@ -9781,7 +9983,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "ea3416b02ce1360f",
+        "definition_sha": "0a715d062f62a2a6",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -10086,12 +10288,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": "Apagamento idempotente (F-31, F-30, F-05, MG5, D10) — desde 20261212 (Z-239) tambem apaga customer_brand_kits, customer_kits, customer_magazines, customer_mockups, customer_moments e site_rate_limits, devolvendo studioRowsDeleted:  anonimiza registros e texto livre do titular — inclusive as mensagens que a equipe escreveu na linha do tempo e a resposta guardada em commercial_audit_log.detail.response —, faz a limpeza imediata da fila de orcamento, de contato e de ajuste pelo nucleo cancel_ineligible_notification_backlog (com os guardas de envio incerto e trilha em admin_audit_log), registra um evento interno data_erased por pedido anonimizado na chamada, enfileira blobs, registra tombstone SHA-256 e remove Auth por cascade. Com p_user_id restringe ao auth.uid() do chamador (autoexclusao F-30); sem ele (service_role administrativo) reune todas as contas do e-mail.",
+        "comment": "Pedido de apagamento do titular: BLOQUEIA. Guarda tudo em customer_data_vault com protocolo e tira os dados de uso. Nada e excluido de vez (decisao do dono de 27/12/2026, ate o juridico responder).",
         "config": [
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "2be78d830ce41e3d",
+        "definition_sha": "97fb2dae3d2fafa3",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -10868,7 +11070,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "a6da0bda5ee29658",
+        "definition_sha": "4866f5217202b0b3",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -11302,6 +11504,71 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_links jsonb",
+        "callers": {
+          "code": [
+            {
+              "file": "src/lib/linkOwnership.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Liga a conta de quem chama os links que ela prova ter criado (chave de gestao). Serve ao apagamento do titular.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "5a776c6bfa6a0fc7",
+        "execute_api_roles": "authenticated",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "link_my_shared_selections",
+        "owner": "postgres",
+        "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_request_id uuid, p_client_request_id text, p_identifier_hash text, p_links jsonb",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Liga ao e-mail do pedido ou contato recem-enviado os links que o mesmo navegador prova ter criado. Pedido desconhecido devolve zero.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "b8e4cc405565a804",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "link_site_shared_selections",
+        "owner": "postgres",
+        "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "",
         "callers": {
           "code": [
@@ -11697,6 +11964,36 @@
         "name": "lookup_site_notification_suppression",
         "owner": "postgres",
         "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_ids uuid[]",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Registra na linha do tempo interna que o comercial foi lembrado; o mesmo marco nao volta a ser lembrado.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "6742b18294422c6f",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "mark_site_quotes_reminded",
+        "owner": "postgres",
+        "returns": "integer",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -12799,6 +13096,71 @@
         "volatility": "stable"
       },
       {
+        "args": "p_limit integer",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Pedidos sem primeira resposta e nunca lembrados, com a hora de chegada. O site decide pelo prazo de 4 horas uteis. Sem dado de pessoa.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "4917bc632ba6d1b9",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "site_quotes_awaiting_first_reply",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_limit integer",
+        "callers": {
+          "code": [
+            {
+              "file": "site-supabase/supabase/migrations/20261227070000_primeira_resposta_4h_uteis.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Pedidos abertos que passaram de um marco (24 h sem ninguem assumir, 10 ou 15 dias parados) e ainda nao foram lembrados nele. So protocolo, marco e horas: sem dado de pessoa.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "02d876ca70e09f95",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "site_quotes_without_progress",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "p_evento_id uuid, p_tipo text, p_origem text, p_dados jsonb",
         "callers": {
           "code": [
@@ -13030,6 +13392,43 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_email text, p_user_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.erase_customer_data"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Tira os dados do titular das tabelas em uso. Interna: chamar por public.erase_customer_data, que guarda tudo no cofre antes.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "8cb9976c6c109cb5",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "anonymize_customer_data",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "site_private",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "",
         "callers": {
           "code": [
@@ -13205,6 +13604,43 @@
         "callers": {
           "code": [
             {
+              "file": "site-supabase/supabase/migrations/20261227020000_link_da_pessoa_e_contato_atual.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "site_private.quote_requests.quote_requests_atualizar_lead"
+          ],
+          "views": []
+        },
+        "comment": "O lead.captado que ainda espera sai com os dados de contato de agora.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "67cd6587c03822d4",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "atualizar_lead_captado",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "site_private",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
               "file": "site-supabase/supabase/migrations/20260923120000_audit_security_reliability_hardening.sql",
               "hits": 2
             },
@@ -13361,9 +13797,9 @@
             "public.cancel_site_notification_backlog",
             "public.claim_site_commercial_team_alert",
             "public.claim_site_quote_notification",
-            "public.erase_customer_data",
             "public.update_site_contact_status",
-            "public.update_site_quote_status"
+            "public.update_site_quote_status",
+            "site_private.anonymize_customer_data"
           ],
           "triggers": [],
           "views": []
@@ -13503,7 +13939,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "9134379c40649cdb",
+        "definition_sha": "262ed476c99da21d",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -13685,6 +14121,7 @@
           "db": [
             "public.get_site_shared_selection",
             "public.get_site_shared_selection_logo",
+            "public.link_site_shared_selections",
             "public.revoke_site_shared_selection"
           ],
           "triggers": [],
@@ -13794,6 +14231,7 @@
             "public.duplicate_my_magazine",
             "public.export_my_data",
             "public.get_my_data_access",
+            "public.link_my_shared_selections",
             "public.list_my_brand_kits",
             "public.list_my_kits",
             "public.list_my_magazines",
@@ -13861,8 +14299,12 @@
           "code_total_files": 5,
           "cron": [],
           "db": [
+            "public.delete_my_data",
+            "public.erase_customer_data",
             "public.get_site_notification_delivery_report",
             "public.get_site_notification_suppression",
+            "public.link_my_shared_selections",
+            "public.link_site_shared_selections",
             "site_private.notification_request_suppressed"
           ],
           "triggers": [],
@@ -14239,6 +14681,43 @@
         "volatility": "volatile"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "site-supabase/supabase/migrations/20261227020000_link_da_pessoa_e_contato_atual.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "site_private.erased_customer_identities.erased_identity_shared_selections"
+          ],
+          "views": []
+        },
+        "comment": "Direito do titular: tira recado, nome do kit e marca dos links da pessoa, revoga e desfaz o vinculo. A linha fica, so com os produtos.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "ecd556cf6aee84fc",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "erase_shared_selections_of_person",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "site_private",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_metadata jsonb",
         "callers": {
           "code": [
@@ -14278,7 +14757,7 @@
           "code_total_files": 8,
           "cron": [],
           "db": [
-            "public.erase_customer_data"
+            "site_private.anonymize_customer_data"
           ],
           "triggers": [],
           "views": []
@@ -14461,6 +14940,89 @@
         "volatility": "immutable"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.evento_publicacao_falha.evento_publicacao_falha_keep_blocked",
+            "public.outbox.outbox_keep_blocked",
+            "public.outbox_entregas.outbox_entregas_keep_blocked",
+            "site_private.approval_events.approval_events_keep_blocked",
+            "site_private.approval_events.approval_events_keep_deleted",
+            "site_private.commercial_audit_log.commercial_audit_log_keep_blocked",
+            "site_private.commercial_audit_log.commercial_audit_log_keep_deleted",
+            "site_private.commercial_operators.commercial_operators_keep_blocked",
+            "site_private.commercial_operators.commercial_operators_keep_deleted",
+            "site_private.consent_receipts.consent_receipts_keep_blocked",
+            "site_private.consent_receipts.consent_receipts_keep_deleted",
+            "site_private.contact_requests.contact_requests_keep_blocked",
+            "site_private.contact_requests.contact_requests_keep_deleted",
+            "site_private.customer_brand_kits.customer_brand_kits_keep_blocked",
+            "site_private.customer_brand_kits.customer_brand_kits_keep_deleted",
+            "site_private.customer_briefing_assets.customer_briefing_assets_keep_blocked",
+            "site_private.customer_briefing_assets.customer_briefing_assets_keep_deleted",
+            "site_private.customer_kits.customer_kits_keep_blocked",
+            "site_private.customer_kits.customer_kits_keep_deleted",
+            "site_private.customer_magazines.customer_magazines_keep_blocked",
+            "site_private.customer_magazines.customer_magazines_keep_deleted",
+            "site_private.customer_mockups.customer_mockups_keep_blocked",
+            "site_private.customer_mockups.customer_mockups_keep_deleted",
+            "site_private.customer_moments.customer_moments_keep_blocked",
+            "site_private.customer_moments.customer_moments_keep_deleted",
+            "site_private.customer_occasion_favorites.customer_occasion_favorites_keep_blocked",
+            "site_private.customer_occasion_favorites.customer_occasion_favorites_keep_deleted",
+            "site_private.customer_profiles.customer_profiles_keep_blocked",
+            "site_private.customer_profiles.customer_profiles_keep_deleted",
+            "site_private.customer_selections.customer_selections_keep_blocked",
+            "site_private.customer_selections.customer_selections_keep_deleted",
+            "site_private.notification_deliveries.notification_deliveries_keep_blocked",
+            "site_private.notification_deliveries.notification_deliveries_keep_deleted",
+            "site_private.proposal_documents.proposal_documents_keep_blocked",
+            "site_private.proposal_documents.proposal_documents_keep_deleted",
+            "site_private.quote_adjustment_requests.quote_adjustment_requests_keep_blocked",
+            "site_private.quote_adjustment_requests.quote_adjustment_requests_keep_deleted",
+            "site_private.quote_items.quote_items_keep_blocked",
+            "site_private.quote_items.quote_items_keep_deleted",
+            "site_private.quote_request_events.quote_request_events_keep_blocked",
+            "site_private.quote_request_events.quote_request_events_keep_deleted",
+            "site_private.quote_requests.quote_requests_keep_blocked",
+            "site_private.quote_requests.quote_requests_keep_deleted",
+            "site_private.shared_selections.shared_selections_keep_blocked",
+            "site_private.shared_selections.shared_selections_keep_deleted",
+            "site_private.subject_right_requests.subject_right_requests_keep_blocked",
+            "site_private.subject_right_requests.subject_right_requests_keep_deleted"
+          ],
+          "views": []
+        },
+        "comment": "Guarda no cofre a linha como estava: toda exclusao, e toda mudanca feita por um bloqueio em curso.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "7a0537614f878948",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "keep_customer_row",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "site_private",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_identity jsonb",
         "callers": {
           "code": [
@@ -14554,6 +15116,7 @@
           "code_total_files": 3,
           "cron": [],
           "db": [
+            "site_private.atualizar_lead_captado",
             "site_private.lead_captado_montar"
           ],
           "triggers": [],
@@ -14774,6 +15337,44 @@
         "name": "lead_captado_retido",
         "owner": "postgres",
         "returns": "trigger",
+        "schema": "site_private",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_email_sha256 text, p_links jsonb",
+        "callers": {
+          "code": [
+            {
+              "file": "site-supabase/supabase/migrations/20261227020000_link_da_pessoa_e_contato_atual.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.link_my_shared_selections",
+            "public.link_site_shared_selections"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "c83a39770e00ab7a",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "link_shared_selections",
+        "owner": "postgres",
+        "returns": "integer",
         "schema": "site_private",
         "security_definer": true,
         "strict": false,
@@ -15243,6 +15844,7 @@
           "cron": [],
           "db": [
             "public.erase_customer_data",
+            "site_private.anonymize_customer_data",
             "site_private.email_hash"
           ],
           "triggers": [],
@@ -15713,6 +16315,36 @@
         "volatility": "stable"
       },
       {
+        "args": "p_who text, p_reason text, p_protocol text, p_user_id uuid",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Unica porta de leitura do cofre: exige nome, motivo e um alvo (protocolo ou conta) e registra a abertura em pii_read_audit_log.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "d835003f866336e1",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "open_customer_vault",
+        "owner": "postgres",
+        "returns": "SETOF site_private.customer_data_vault",
+        "schema": "site_private",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "",
         "callers": {
           "code": [
@@ -15786,6 +16418,43 @@
         "security_definer": true,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "p_idle interval, p_status text",
+        "callers": {
+          "code": [
+            {
+              "file": "site-supabase/supabase/migrations/20261227040000_briefing_no_aviso_e_lembrete.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.site_quotes_without_progress"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "d420b6b6896381d1",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "quote_idle_milestone",
+        "owner": "postgres",
+        "returns": "integer",
+        "schema": "site_private",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "immutable"
       },
       {
         "args": "p_delivery_id uuid",
@@ -17590,6 +18259,35 @@
       },
       {
         "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX customer_data_vault_pkey ON site_private.customer_data_vault USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "customer_data_vault_pkey",
+        "predicate": null,
+        "schema": "site_private",
+        "table": "customer_data_vault"
+      },
+      {
+        "columns": [
+          "protocol",
+          "id"
+        ],
+        "definition": "CREATE INDEX customer_data_vault_protocol_idx ON site_private.customer_data_vault USING btree (protocol, id) WHERE (protocol IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "customer_data_vault_protocol_idx",
+        "predicate": "(protocol IS NOT NULL)",
+        "schema": "site_private",
+        "table": "customer_data_vault"
+      },
+      {
+        "columns": [
           "owner_id",
           "created_at",
           "id"
@@ -18506,6 +19204,20 @@
       },
       {
         "columns": [
+          "person_email_sha256"
+        ],
+        "definition": "CREATE INDEX shared_selections_person_idx ON site_private.shared_selections USING btree (person_email_sha256) WHERE (person_email_sha256 IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "shared_selections_person_idx",
+        "predicate": "(person_email_sha256 IS NOT NULL)",
+        "schema": "site_private",
+        "table": "shared_selections"
+      },
+      {
+        "columns": [
           "token"
         ],
         "definition": "CREATE UNIQUE INDEX shared_selections_pkey ON site_private.shared_selections USING btree (token)",
@@ -19406,16 +20118,40 @@
         "version": "20261227013000"
       },
       {
+        "name": "link_da_pessoa_e_contato_atual",
+        "statements": 22,
+        "statements_sha": "6b4aac9e4af5e94a",
+        "version": "20261227020000"
+      },
+      {
         "name": "fila_de_avisos_cuidada",
         "statements": 9,
         "statements_sha": "6d9bab537fd195fc",
         "version": "20261227030000"
       },
       {
+        "name": "briefing_no_aviso_e_lembrete",
+        "statements": 14,
+        "statements_sha": "40c8473f8fe37ff4",
+        "version": "20261227040000"
+      },
+      {
         "name": "bump_privacy_notice_guarda_dos_dados",
         "statements": 2,
         "statements_sha": "8b6031a608e05b44",
         "version": "20261227050000"
+      },
+      {
+        "name": "bloqueio_do_titular",
+        "statements": 27,
+        "statements_sha": "271fb0f17d7ca01b",
+        "version": "20261227060000"
+      },
+      {
+        "name": "primeira_resposta_4h_uteis",
+        "statements": 4,
+        "statements_sha": "7f1e4d0a04761e4c",
+        "version": "20261227070000"
       }
     ],
     "policies": [
@@ -19793,6 +20529,15 @@
         "cycle": false,
         "data_type": "bigint",
         "increment": 1,
+        "name": "customer_data_vault_id_seq",
+        "owned_by": "site_private.customer_data_vault.id",
+        "schema": "site_private",
+        "start_value": 1
+      },
+      {
+        "cycle": false,
+        "data_type": "bigint",
+        "increment": 1,
         "name": "pii_read_audit_log_id_seq",
         "owned_by": "site_private.pii_read_audit_log.id",
         "schema": "site_private",
@@ -20106,6 +20851,21 @@
         "is_partition": false,
         "kind": "table",
         "name": "customer_briefing_assets",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": true,
+        "schema": "site_private"
+      },
+      {
+        "comment": "Cofre: copia integral de cada linha mudada por pedido de apagamento (com protocolo) ou excluida pela pessoa na conta (sem protocolo). Sem acesso por API, painel ou service_role; so o administrador do banco.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "customer_data_vault",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,
@@ -20489,6 +21249,28 @@
         "timing": "AFTER"
       },
       {
+        "definition": "CREATE TRIGGER evento_publicacao_falha_keep_blocked AFTER UPDATE ON evento_publicacao_falha FOR EACH ROW WHEN (COALESCE(current_setting('site.titular_block_protocol'::text, true), ''::text) <> ''::text AND old.* IS DISTINCT FROM new.*) EXECUTE FUNCTION site_private.keep_customer_row()",
+        "events": "UPDATE",
+        "function": "site_private.keep_customer_row",
+        "level": "ROW",
+        "name": "evento_publicacao_falha_keep_blocked",
+        "schema": "public",
+        "status": "enabled",
+        "table": "evento_publicacao_falha",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER outbox_keep_blocked AFTER UPDATE ON outbox FOR EACH ROW WHEN (COALESCE(current_setting('site.titular_block_protocol'::text, true), ''::text) <> ''::text AND old.* IS DISTINCT FROM new.*) EXECUTE FUNCTION site_private.keep_customer_row()",
+        "events": "UPDATE",
+        "function": "site_private.keep_customer_row",
+        "level": "ROW",
+        "name": "outbox_keep_blocked",
+        "schema": "public",
+        "status": "enabled",
+        "table": "outbox",
+        "timing": "AFTER"
+      },
+      {
         "definition": "CREATE TRIGGER outbox_entregas_barrar_lead BEFORE INSERT OR UPDATE OF status ON outbox_entregas FOR EACH ROW WHEN (new.status = ANY (ARRAY['pendente'::text, 'enviando'::text, 'erro'::text])) EXECUTE FUNCTION site_private.barrar_lead_captado()",
         "events": "INSERT OR UPDATE",
         "function": "site_private.barrar_lead_captado",
@@ -20500,6 +21282,83 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER outbox_entregas_keep_blocked AFTER UPDATE ON outbox_entregas FOR EACH ROW WHEN (COALESCE(current_setting('site.titular_block_protocol'::text, true), ''::text) <> ''::text AND old.* IS DISTINCT FROM new.*) EXECUTE FUNCTION site_private.keep_customer_row()",
+        "events": "UPDATE",
+        "function": "site_private.keep_customer_row",
+        "level": "ROW",
+        "name": "outbox_entregas_keep_blocked",
+        "schema": "public",
+        "status": "enabled",
+        "table": "outbox_entregas",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER approval_events_keep_blocked AFTER UPDATE ON site_private.approval_events FOR EACH ROW WHEN (COALESCE(current_setting('site.titular_block_protocol'::text, true), ''::text) <> ''::text AND old.* IS DISTINCT FROM new.*) EXECUTE FUNCTION site_private.keep_customer_row()",
+        "events": "UPDATE",
+        "function": "site_private.keep_customer_row",
+        "level": "ROW",
+        "name": "approval_events_keep_blocked",
+        "schema": "site_private",
+        "status": "enabled",
+        "table": "approval_events",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER approval_events_keep_deleted AFTER DELETE ON site_private.approval_events FOR EACH ROW EXECUTE FUNCTION site_private.keep_customer_row()",
+        "events": "DELETE",
+        "function": "site_private.keep_customer_row",
+        "level": "ROW",
+        "name": "approval_events_keep_deleted",
+        "schema": "site_private",
+        "status": "enabled",
+        "table": "approval_events",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER commercial_audit_log_keep_blocked AFTER UPDATE ON site_private.commercial_audit_log FOR EACH ROW WHEN (COALESCE(current_setting('site.titular_block_protocol'::text, true), ''::text) <> ''::text AND old.* IS DISTINCT FROM new.*) EXECUTE FUNCTION site_private.keep_customer_row()",
+        "events": "UPDATE",
+        "function": "site_private.keep_customer_row",
+        "level": "ROW",
+        "name": "commercial_audit_log_keep_blocked",
+        "schema": "site_private",
+        "status": "enabled",
+        "table": "commercial_audit_log",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER commercial_audit_log_keep_deleted AFTER DELETE ON site_private.commercial_audit_log FOR EACH ROW EXECUTE FUNCTION site_private.keep_customer_row()",
+        "events": "DELETE",
+        "function": "site_private.keep_customer_row",
+        "level": "ROW",
+        "name": "commercial_audit_log_keep_deleted",
+        "schema": "site_private",
+        "status": "enabled",
+        "table": "commercial_audit_log",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER commercial_operators_keep_blocked AFTER UPDATE ON site_private.commercial_operators FOR EACH ROW WHEN (COALESCE(current_setting('site.titular_block_protocol'::text, true), ''::text) <> ''::text AND old.* IS DISTINCT FROM new.*) EXECUTE FUNCTION site_private.keep_customer_row()",
+        "events": "UPDATE",
+        "function": "site_private.keep_customer_row",
+        "level": "ROW",
+        "name": "commercial_operators_keep_blocked",
+        "schema": "site_private",
+        "status": "enabled",
+        "table": "commercial_operators",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER commercial_operators_keep_deleted AFTER DELETE ON site_private.commercial_operators FOR EACH ROW EXECUTE FUNCTION site_private.keep_customer_row()",
+        "events": "DELETE",
+        "function": "site_private.keep_customer_row",
+        "level": "ROW",
+        "name": "commercial_operators_keep_deleted",
+        "schema": "site_private",
+        "status": "enabled",
+        "table": "commercial_operators",
+        "timing": "AFTER"
+      },
+      {
         "definition": "CREATE TRIGGER commercial_operators_set_updated_at BEFORE UPDATE ON site_private.commercial_operators FOR EACH ROW EXECUTE FUNCTION site_private.set_updated_at()",
         "events": "UPDATE",
         "function": "site_private.set_updated_at",
@@ -20509,6 +21368,28 @@
         "status": "enabled",
         "table": "commercial_operators",
         "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER consent_receipts_keep_blocked AFTER UPDATE ON site_private.consent_receipts FOR EACH ROW WHEN (COALESCE(current_setting('site.titular_block_protocol'::text, true), ''::text) <> ''::text AND old.* IS DISTINCT FROM new.*) EXECUTE FUNCTION site_private.keep_customer_row()",
+        "events": "UPDATE",
+        "function": "site_private.keep_customer_row",
+        "level": "ROW",
+        "name": "consent_receipts_keep_blocked",
+        "schema": "site_private",
+        "status": "enabled",
+        "table": "consent_receipts",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER consent_receipts_keep_deleted AFTER DELETE ON site_private.consent_receipts FOR EACH ROW EXECUTE FUNCTION site_private.keep_customer_row()",
+        "events": "DELETE",
+        "function": "site_private.keep_customer_row",
+        "level": "ROW",
+        "name": "consent_receipts_keep_deleted",
+        "schema": "site_private",
+        "status": "enabled",
+        "table": "consent_receipts",
+        "timing": "AFTER"
       },
       {
         "definition": "CREATE TRIGGER consent_receipts_log_admin_write AFTER INSERT OR DELETE OR UPDATE ON site_private.consent_receipts FOR EACH ROW EXECUTE FUNCTION site_private.log_admin_write()",
@@ -20538,6 +21419,28 @@
         "function": "site_private.enqueue_contact_commercial_alert",
         "level": "ROW",
         "name": "contact_requests_enqueue_commercial_alert",
+        "schema": "site_private",
+        "status": "enabled",
+        "table": "contact_requests",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER contact_requests_keep_blocked AFTER UPDATE ON site_private.contact_requests FOR EACH ROW WHEN (COALESCE(current_setting('site.titular_block_protocol'::text, true), ''::text) <> ''::text AND old.* IS DISTINCT FROM new.*) EXECUTE FUNCTION site_private.keep_customer_row()",
+        "events": "UPDATE",
+        "function": "site_private.keep_customer_row",
+        "level": "ROW",
+        "name": "contact_requests_keep_blocked",
+        "schema": "site_private",
+        "status": "enabled",
+        "table": "contact_requests",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER contact_requests_keep_deleted AFTER DELETE ON site_private.contact_requests FOR EACH ROW EXECUTE FUNCTION site_private.keep_customer_row()",
+        "events": "DELETE",
+        "function": "site_private.keep_customer_row",
+        "level": "ROW",
+        "name": "contact_requests_keep_deleted",
         "schema": "site_private",
         "status": "enabled",
         "table": "contact_requests",
@@ -20610,6 +21513,50 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER customer_brand_kits_keep_blocked AFTER UPDATE ON site_private.customer_brand_kits FOR EACH ROW WHEN (COALESCE(current_setting('site.titular_block_protocol'::text, true), ''::text) <> ''::text AND old.* IS DISTINCT FROM new.*) EXECUTE FUNCTION site_private.keep_customer_row()",
+        "events": "UPDATE",
+        "function": "site_private.keep_customer_row",
+        "level": "ROW",
+        "name": "customer_brand_kits_keep_blocked",
+        "schema": "site_private",
+        "status": "enabled",
+        "table": "customer_brand_kits",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER customer_brand_kits_keep_deleted AFTER DELETE ON site_private.customer_brand_kits FOR EACH ROW EXECUTE FUNCTION site_private.keep_customer_row()",
+        "events": "DELETE",
+        "function": "site_private.keep_customer_row",
+        "level": "ROW",
+        "name": "customer_brand_kits_keep_deleted",
+        "schema": "site_private",
+        "status": "enabled",
+        "table": "customer_brand_kits",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER customer_briefing_assets_keep_blocked AFTER UPDATE ON site_private.customer_briefing_assets FOR EACH ROW WHEN (COALESCE(current_setting('site.titular_block_protocol'::text, true), ''::text) <> ''::text AND old.* IS DISTINCT FROM new.*) EXECUTE FUNCTION site_private.keep_customer_row()",
+        "events": "UPDATE",
+        "function": "site_private.keep_customer_row",
+        "level": "ROW",
+        "name": "customer_briefing_assets_keep_blocked",
+        "schema": "site_private",
+        "status": "enabled",
+        "table": "customer_briefing_assets",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER customer_briefing_assets_keep_deleted AFTER DELETE ON site_private.customer_briefing_assets FOR EACH ROW EXECUTE FUNCTION site_private.keep_customer_row()",
+        "events": "DELETE",
+        "function": "site_private.keep_customer_row",
+        "level": "ROW",
+        "name": "customer_briefing_assets_keep_deleted",
+        "schema": "site_private",
+        "status": "enabled",
+        "table": "customer_briefing_assets",
+        "timing": "AFTER"
+      },
+      {
         "definition": "CREATE TRIGGER customer_briefing_assets_log_admin_write AFTER INSERT OR DELETE OR UPDATE ON site_private.customer_briefing_assets FOR EACH ROW EXECUTE FUNCTION site_private.log_admin_write()",
         "events": "INSERT OR DELETE OR UPDATE",
         "function": "site_private.log_admin_write",
@@ -20652,6 +21599,116 @@
         "status": "enabled",
         "table": "customer_briefing_assets",
         "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER customer_kits_keep_blocked AFTER UPDATE ON site_private.customer_kits FOR EACH ROW WHEN (COALESCE(current_setting('site.titular_block_protocol'::text, true), ''::text) <> ''::text AND old.* IS DISTINCT FROM new.*) EXECUTE FUNCTION site_private.keep_customer_row()",
+        "events": "UPDATE",
+        "function": "site_private.keep_customer_row",
+        "level": "ROW",
+        "name": "customer_kits_keep_blocked",
+        "schema": "site_private",
+        "status": "enabled",
+        "table": "customer_kits",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER customer_kits_keep_deleted AFTER DELETE ON site_private.customer_kits FOR EACH ROW EXECUTE FUNCTION site_private.keep_customer_row()",
+        "events": "DELETE",
+        "function": "site_private.keep_customer_row",
+        "level": "ROW",
+        "name": "customer_kits_keep_deleted",
+        "schema": "site_private",
+        "status": "enabled",
+        "table": "customer_kits",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER customer_magazines_keep_blocked AFTER UPDATE ON site_private.customer_magazines FOR EACH ROW WHEN (COALESCE(current_setting('site.titular_block_protocol'::text, true), ''::text) <> ''::text AND old.* IS DISTINCT FROM new.*) EXECUTE FUNCTION site_private.keep_customer_row()",
+        "events": "UPDATE",
+        "function": "site_private.keep_customer_row",
+        "level": "ROW",
+        "name": "customer_magazines_keep_blocked",
+        "schema": "site_private",
+        "status": "enabled",
+        "table": "customer_magazines",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER customer_magazines_keep_deleted AFTER DELETE ON site_private.customer_magazines FOR EACH ROW EXECUTE FUNCTION site_private.keep_customer_row()",
+        "events": "DELETE",
+        "function": "site_private.keep_customer_row",
+        "level": "ROW",
+        "name": "customer_magazines_keep_deleted",
+        "schema": "site_private",
+        "status": "enabled",
+        "table": "customer_magazines",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER customer_mockups_keep_blocked AFTER UPDATE ON site_private.customer_mockups FOR EACH ROW WHEN (COALESCE(current_setting('site.titular_block_protocol'::text, true), ''::text) <> ''::text AND old.* IS DISTINCT FROM new.*) EXECUTE FUNCTION site_private.keep_customer_row()",
+        "events": "UPDATE",
+        "function": "site_private.keep_customer_row",
+        "level": "ROW",
+        "name": "customer_mockups_keep_blocked",
+        "schema": "site_private",
+        "status": "enabled",
+        "table": "customer_mockups",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER customer_mockups_keep_deleted AFTER DELETE ON site_private.customer_mockups FOR EACH ROW EXECUTE FUNCTION site_private.keep_customer_row()",
+        "events": "DELETE",
+        "function": "site_private.keep_customer_row",
+        "level": "ROW",
+        "name": "customer_mockups_keep_deleted",
+        "schema": "site_private",
+        "status": "enabled",
+        "table": "customer_mockups",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER customer_moments_keep_blocked AFTER UPDATE ON site_private.customer_moments FOR EACH ROW WHEN (COALESCE(current_setting('site.titular_block_protocol'::text, true), ''::text) <> ''::text AND old.* IS DISTINCT FROM new.*) EXECUTE FUNCTION site_private.keep_customer_row()",
+        "events": "UPDATE",
+        "function": "site_private.keep_customer_row",
+        "level": "ROW",
+        "name": "customer_moments_keep_blocked",
+        "schema": "site_private",
+        "status": "enabled",
+        "table": "customer_moments",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER customer_moments_keep_deleted AFTER DELETE ON site_private.customer_moments FOR EACH ROW EXECUTE FUNCTION site_private.keep_customer_row()",
+        "events": "DELETE",
+        "function": "site_private.keep_customer_row",
+        "level": "ROW",
+        "name": "customer_moments_keep_deleted",
+        "schema": "site_private",
+        "status": "enabled",
+        "table": "customer_moments",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER customer_occasion_favorites_keep_blocked AFTER UPDATE ON site_private.customer_occasion_favorites FOR EACH ROW WHEN (COALESCE(current_setting('site.titular_block_protocol'::text, true), ''::text) <> ''::text AND old.* IS DISTINCT FROM new.*) EXECUTE FUNCTION site_private.keep_customer_row()",
+        "events": "UPDATE",
+        "function": "site_private.keep_customer_row",
+        "level": "ROW",
+        "name": "customer_occasion_favorites_keep_blocked",
+        "schema": "site_private",
+        "status": "enabled",
+        "table": "customer_occasion_favorites",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER customer_occasion_favorites_keep_deleted AFTER DELETE ON site_private.customer_occasion_favorites FOR EACH ROW EXECUTE FUNCTION site_private.keep_customer_row()",
+        "events": "DELETE",
+        "function": "site_private.keep_customer_row",
+        "level": "ROW",
+        "name": "customer_occasion_favorites_keep_deleted",
+        "schema": "site_private",
+        "status": "enabled",
+        "table": "customer_occasion_favorites",
+        "timing": "AFTER"
       },
       {
         "definition": "CREATE TRIGGER customer_occasion_favorites_log_admin_write AFTER INSERT OR DELETE OR UPDATE ON site_private.customer_occasion_favorites FOR EACH ROW EXECUTE FUNCTION site_private.log_admin_write()",
@@ -20698,6 +21755,28 @@
         "timing": "AFTER"
       },
       {
+        "definition": "CREATE TRIGGER customer_profiles_keep_blocked AFTER UPDATE ON site_private.customer_profiles FOR EACH ROW WHEN (COALESCE(current_setting('site.titular_block_protocol'::text, true), ''::text) <> ''::text AND old.* IS DISTINCT FROM new.*) EXECUTE FUNCTION site_private.keep_customer_row()",
+        "events": "UPDATE",
+        "function": "site_private.keep_customer_row",
+        "level": "ROW",
+        "name": "customer_profiles_keep_blocked",
+        "schema": "site_private",
+        "status": "enabled",
+        "table": "customer_profiles",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER customer_profiles_keep_deleted AFTER DELETE ON site_private.customer_profiles FOR EACH ROW EXECUTE FUNCTION site_private.keep_customer_row()",
+        "events": "DELETE",
+        "function": "site_private.keep_customer_row",
+        "level": "ROW",
+        "name": "customer_profiles_keep_deleted",
+        "schema": "site_private",
+        "status": "enabled",
+        "table": "customer_profiles",
+        "timing": "AFTER"
+      },
+      {
         "definition": "CREATE TRIGGER customer_profiles_log_admin_write AFTER INSERT OR DELETE OR UPDATE ON site_private.customer_profiles FOR EACH ROW EXECUTE FUNCTION site_private.log_admin_write()",
         "events": "INSERT OR DELETE OR UPDATE",
         "function": "site_private.log_admin_write",
@@ -20718,6 +21797,28 @@
         "status": "enabled",
         "table": "customer_profiles",
         "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER customer_selections_keep_blocked AFTER UPDATE ON site_private.customer_selections FOR EACH ROW WHEN (COALESCE(current_setting('site.titular_block_protocol'::text, true), ''::text) <> ''::text AND old.* IS DISTINCT FROM new.*) EXECUTE FUNCTION site_private.keep_customer_row()",
+        "events": "UPDATE",
+        "function": "site_private.keep_customer_row",
+        "level": "ROW",
+        "name": "customer_selections_keep_blocked",
+        "schema": "site_private",
+        "status": "enabled",
+        "table": "customer_selections",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER customer_selections_keep_deleted AFTER DELETE ON site_private.customer_selections FOR EACH ROW EXECUTE FUNCTION site_private.keep_customer_row()",
+        "events": "DELETE",
+        "function": "site_private.keep_customer_row",
+        "level": "ROW",
+        "name": "customer_selections_keep_deleted",
+        "schema": "site_private",
+        "status": "enabled",
+        "table": "customer_selections",
+        "timing": "AFTER"
       },
       {
         "definition": "CREATE TRIGGER customer_selections_log_admin_write AFTER INSERT OR DELETE OR UPDATE ON site_private.customer_selections FOR EACH ROW EXECUTE FUNCTION site_private.log_admin_write()",
@@ -20764,6 +21865,17 @@
         "timing": "AFTER"
       },
       {
+        "definition": "CREATE TRIGGER erased_identity_shared_selections AFTER INSERT OR UPDATE OF erased_at ON site_private.erased_customer_identities FOR EACH ROW EXECUTE FUNCTION site_private.erase_shared_selections_of_person()",
+        "events": "INSERT OR UPDATE",
+        "function": "site_private.erase_shared_selections_of_person",
+        "level": "ROW",
+        "name": "erased_identity_shared_selections",
+        "schema": "site_private",
+        "status": "enabled",
+        "table": "erased_customer_identities",
+        "timing": "AFTER"
+      },
+      {
         "definition": "CREATE TRIGGER notification_deliveries_enforce_lease_and_attempts BEFORE UPDATE OF status, attempts ON site_private.notification_deliveries FOR EACH ROW EXECUTE FUNCTION site_private.enforce_notification_delivery_lease_and_attempts()",
         "events": "UPDATE",
         "function": "site_private.enforce_notification_delivery_lease_and_attempts",
@@ -20784,6 +21896,28 @@
         "status": "enabled",
         "table": "notification_deliveries",
         "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER notification_deliveries_keep_blocked AFTER UPDATE ON site_private.notification_deliveries FOR EACH ROW WHEN (COALESCE(current_setting('site.titular_block_protocol'::text, true), ''::text) <> ''::text AND old.* IS DISTINCT FROM new.*) EXECUTE FUNCTION site_private.keep_customer_row()",
+        "events": "UPDATE",
+        "function": "site_private.keep_customer_row",
+        "level": "ROW",
+        "name": "notification_deliveries_keep_blocked",
+        "schema": "site_private",
+        "status": "enabled",
+        "table": "notification_deliveries",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER notification_deliveries_keep_deleted AFTER DELETE ON site_private.notification_deliveries FOR EACH ROW EXECUTE FUNCTION site_private.keep_customer_row()",
+        "events": "DELETE",
+        "function": "site_private.keep_customer_row",
+        "level": "ROW",
+        "name": "notification_deliveries_keep_deleted",
+        "schema": "site_private",
+        "status": "enabled",
+        "table": "notification_deliveries",
+        "timing": "AFTER"
       },
       {
         "definition": "CREATE TRIGGER notification_deliveries_log_admin_write AFTER INSERT OR DELETE OR UPDATE ON site_private.notification_deliveries FOR EACH ROW EXECUTE FUNCTION site_private.log_admin_write()",
@@ -20819,6 +21953,28 @@
         "timing": "AFTER"
       },
       {
+        "definition": "CREATE TRIGGER proposal_documents_keep_blocked AFTER UPDATE ON site_private.proposal_documents FOR EACH ROW WHEN (COALESCE(current_setting('site.titular_block_protocol'::text, true), ''::text) <> ''::text AND old.* IS DISTINCT FROM new.*) EXECUTE FUNCTION site_private.keep_customer_row()",
+        "events": "UPDATE",
+        "function": "site_private.keep_customer_row",
+        "level": "ROW",
+        "name": "proposal_documents_keep_blocked",
+        "schema": "site_private",
+        "status": "enabled",
+        "table": "proposal_documents",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER proposal_documents_keep_deleted AFTER DELETE ON site_private.proposal_documents FOR EACH ROW EXECUTE FUNCTION site_private.keep_customer_row()",
+        "events": "DELETE",
+        "function": "site_private.keep_customer_row",
+        "level": "ROW",
+        "name": "proposal_documents_keep_deleted",
+        "schema": "site_private",
+        "status": "enabled",
+        "table": "proposal_documents",
+        "timing": "AFTER"
+      },
+      {
         "definition": "CREATE TRIGGER proposal_documents_log_admin_write AFTER INSERT OR DELETE OR UPDATE ON site_private.proposal_documents FOR EACH ROW EXECUTE FUNCTION site_private.log_admin_write()",
         "events": "INSERT OR DELETE OR UPDATE",
         "function": "site_private.log_admin_write",
@@ -20835,6 +21991,28 @@
         "function": "site_private.enqueue_adjustment_commercial_alert",
         "level": "ROW",
         "name": "quote_adjustment_requests_enqueue_commercial_alert",
+        "schema": "site_private",
+        "status": "enabled",
+        "table": "quote_adjustment_requests",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER quote_adjustment_requests_keep_blocked AFTER UPDATE ON site_private.quote_adjustment_requests FOR EACH ROW WHEN (COALESCE(current_setting('site.titular_block_protocol'::text, true), ''::text) <> ''::text AND old.* IS DISTINCT FROM new.*) EXECUTE FUNCTION site_private.keep_customer_row()",
+        "events": "UPDATE",
+        "function": "site_private.keep_customer_row",
+        "level": "ROW",
+        "name": "quote_adjustment_requests_keep_blocked",
+        "schema": "site_private",
+        "status": "enabled",
+        "table": "quote_adjustment_requests",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER quote_adjustment_requests_keep_deleted AFTER DELETE ON site_private.quote_adjustment_requests FOR EACH ROW EXECUTE FUNCTION site_private.keep_customer_row()",
+        "events": "DELETE",
+        "function": "site_private.keep_customer_row",
+        "level": "ROW",
+        "name": "quote_adjustment_requests_keep_deleted",
         "schema": "site_private",
         "status": "enabled",
         "table": "quote_adjustment_requests",
@@ -20863,6 +22041,28 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER quote_items_keep_blocked AFTER UPDATE ON site_private.quote_items FOR EACH ROW WHEN (COALESCE(current_setting('site.titular_block_protocol'::text, true), ''::text) <> ''::text AND old.* IS DISTINCT FROM new.*) EXECUTE FUNCTION site_private.keep_customer_row()",
+        "events": "UPDATE",
+        "function": "site_private.keep_customer_row",
+        "level": "ROW",
+        "name": "quote_items_keep_blocked",
+        "schema": "site_private",
+        "status": "enabled",
+        "table": "quote_items",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER quote_items_keep_deleted AFTER DELETE ON site_private.quote_items FOR EACH ROW EXECUTE FUNCTION site_private.keep_customer_row()",
+        "events": "DELETE",
+        "function": "site_private.keep_customer_row",
+        "level": "ROW",
+        "name": "quote_items_keep_deleted",
+        "schema": "site_private",
+        "status": "enabled",
+        "table": "quote_items",
+        "timing": "AFTER"
+      },
+      {
         "definition": "CREATE TRIGGER quote_items_log_admin_write AFTER INSERT OR DELETE OR UPDATE ON site_private.quote_items FOR EACH ROW EXECUTE FUNCTION site_private.log_admin_write()",
         "events": "INSERT OR DELETE OR UPDATE",
         "function": "site_private.log_admin_write",
@@ -20871,6 +22071,28 @@
         "schema": "site_private",
         "status": "enabled",
         "table": "quote_items",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER quote_request_events_keep_blocked AFTER UPDATE ON site_private.quote_request_events FOR EACH ROW WHEN (COALESCE(current_setting('site.titular_block_protocol'::text, true), ''::text) <> ''::text AND old.* IS DISTINCT FROM new.*) EXECUTE FUNCTION site_private.keep_customer_row()",
+        "events": "UPDATE",
+        "function": "site_private.keep_customer_row",
+        "level": "ROW",
+        "name": "quote_request_events_keep_blocked",
+        "schema": "site_private",
+        "status": "enabled",
+        "table": "quote_request_events",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER quote_request_events_keep_deleted AFTER DELETE ON site_private.quote_request_events FOR EACH ROW EXECUTE FUNCTION site_private.keep_customer_row()",
+        "events": "DELETE",
+        "function": "site_private.keep_customer_row",
+        "level": "ROW",
+        "name": "quote_request_events_keep_deleted",
+        "schema": "site_private",
+        "status": "enabled",
+        "table": "quote_request_events",
         "timing": "AFTER"
       },
       {
@@ -20907,6 +22129,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER quote_requests_atualizar_lead AFTER UPDATE OF contact_name, company, email, phone, city ON site_private.quote_requests FOR EACH ROW WHEN (new.contact_name <> '[apagado a pedido do titular]'::text AND (old.contact_name IS DISTINCT FROM new.contact_name OR old.company IS DISTINCT FROM new.company OR old.email IS DISTINCT FROM new.email OR old.phone IS DISTINCT FROM new.phone OR old.city IS DISTINCT FROM new.city)) EXECUTE FUNCTION site_private.atualizar_lead_captado()",
+        "events": "UPDATE",
+        "function": "site_private.atualizar_lead_captado",
+        "level": "ROW",
+        "name": "quote_requests_atualizar_lead",
+        "schema": "site_private",
+        "status": "enabled",
+        "table": "quote_requests",
+        "timing": "AFTER"
+      },
+      {
         "definition": "CREATE TRIGGER quote_requests_enforce_status_transition BEFORE UPDATE OF status ON site_private.quote_requests FOR EACH ROW EXECUTE FUNCTION site_private.enforce_status_transition()",
         "events": "UPDATE",
         "function": "site_private.enforce_status_transition",
@@ -20923,6 +22156,28 @@
         "function": "site_private.enqueue_quote_confirmations",
         "level": "ROW",
         "name": "quote_requests_enqueue_confirmations",
+        "schema": "site_private",
+        "status": "enabled",
+        "table": "quote_requests",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER quote_requests_keep_blocked AFTER UPDATE ON site_private.quote_requests FOR EACH ROW WHEN (COALESCE(current_setting('site.titular_block_protocol'::text, true), ''::text) <> ''::text AND old.* IS DISTINCT FROM new.*) EXECUTE FUNCTION site_private.keep_customer_row()",
+        "events": "UPDATE",
+        "function": "site_private.keep_customer_row",
+        "level": "ROW",
+        "name": "quote_requests_keep_blocked",
+        "schema": "site_private",
+        "status": "enabled",
+        "table": "quote_requests",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER quote_requests_keep_deleted AFTER DELETE ON site_private.quote_requests FOR EACH ROW EXECUTE FUNCTION site_private.keep_customer_row()",
+        "events": "DELETE",
+        "function": "site_private.keep_customer_row",
+        "level": "ROW",
+        "name": "quote_requests_keep_deleted",
         "schema": "site_private",
         "status": "enabled",
         "table": "quote_requests",
@@ -21028,6 +22283,28 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER shared_selections_keep_blocked AFTER UPDATE ON site_private.shared_selections FOR EACH ROW WHEN (COALESCE(current_setting('site.titular_block_protocol'::text, true), ''::text) <> ''::text AND old.* IS DISTINCT FROM new.*) EXECUTE FUNCTION site_private.keep_customer_row()",
+        "events": "UPDATE",
+        "function": "site_private.keep_customer_row",
+        "level": "ROW",
+        "name": "shared_selections_keep_blocked",
+        "schema": "site_private",
+        "status": "enabled",
+        "table": "shared_selections",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER shared_selections_keep_deleted AFTER DELETE ON site_private.shared_selections FOR EACH ROW EXECUTE FUNCTION site_private.keep_customer_row()",
+        "events": "DELETE",
+        "function": "site_private.keep_customer_row",
+        "level": "ROW",
+        "name": "shared_selections_keep_deleted",
+        "schema": "site_private",
+        "status": "enabled",
+        "table": "shared_selections",
+        "timing": "AFTER"
+      },
+      {
         "definition": "CREATE TRIGGER shared_selections_log_admin_write AFTER INSERT OR DELETE OR UPDATE ON site_private.shared_selections FOR EACH ROW EXECUTE FUNCTION site_private.log_admin_write()",
         "events": "INSERT OR DELETE OR UPDATE",
         "function": "site_private.log_admin_write",
@@ -21080,6 +22357,28 @@
         "schema": "site_private",
         "status": "enabled",
         "table": "storage_deletion_queue",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER subject_right_requests_keep_blocked AFTER UPDATE ON site_private.subject_right_requests FOR EACH ROW WHEN (COALESCE(current_setting('site.titular_block_protocol'::text, true), ''::text) <> ''::text AND old.* IS DISTINCT FROM new.*) EXECUTE FUNCTION site_private.keep_customer_row()",
+        "events": "UPDATE",
+        "function": "site_private.keep_customer_row",
+        "level": "ROW",
+        "name": "subject_right_requests_keep_blocked",
+        "schema": "site_private",
+        "status": "enabled",
+        "table": "subject_right_requests",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER subject_right_requests_keep_deleted AFTER DELETE ON site_private.subject_right_requests FOR EACH ROW EXECUTE FUNCTION site_private.keep_customer_row()",
+        "events": "DELETE",
+        "function": "site_private.keep_customer_row",
+        "level": "ROW",
+        "name": "subject_right_requests_keep_deleted",
+        "schema": "site_private",
+        "status": "enabled",
+        "table": "subject_right_requests",
         "timing": "AFTER"
       },
       {

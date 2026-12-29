@@ -54,7 +54,10 @@
 
 ## Triggers
 
-_nenhum_
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| customer_moments_keep_blocked | AFTER | UPDATE | ROW | enabled | site_private.keep_customer_row |
+| customer_moments_keep_deleted | AFTER | DELETE | ROW | enabled | site_private.keep_customer_row |
 
 
 ## Grants

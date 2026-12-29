@@ -104,8 +104,11 @@
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | quote_requests_assign_protocol | BEFORE | INSERT | ROW | enabled | site_private.assign_quote_protocol |
+| quote_requests_atualizar_lead | AFTER | UPDATE | ROW | enabled | site_private.atualizar_lead_captado |
 | quote_requests_enforce_status_transition | BEFORE | UPDATE | ROW | enabled | site_private.enforce_status_transition |
 | quote_requests_enqueue_confirmations | AFTER | INSERT | ROW | enabled | site_private.enqueue_quote_confirmations |
+| quote_requests_keep_blocked | AFTER | UPDATE | ROW | enabled | site_private.keep_customer_row |
+| quote_requests_keep_deleted | AFTER | DELETE | ROW | enabled | site_private.keep_customer_row |
 | quote_requests_lead_apagado | AFTER | UPDATE | ROW | enabled | site_private.anonimizar_lead_captado |
 | quote_requests_lead_removido | AFTER | DELETE | ROW | enabled | site_private.lead_captado_removido |
 | quote_requests_log_admin_write | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | site_private.log_admin_write |

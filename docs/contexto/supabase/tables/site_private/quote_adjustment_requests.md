@@ -62,6 +62,8 @@
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | quote_adjustment_requests_enqueue_commercial_alert | AFTER | INSERT | ROW | enabled | site_private.enqueue_adjustment_commercial_alert |
+| quote_adjustment_requests_keep_blocked | AFTER | UPDATE | ROW | enabled | site_private.keep_customer_row |
+| quote_adjustment_requests_keep_deleted | AFTER | DELETE | ROW | enabled | site_private.keep_customer_row |
 | quote_adjustment_requests_log_admin_write | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | site_private.log_admin_write |
 | quote_adjustment_requests_set_updated_at | BEFORE | UPDATE | ROW | enabled | site_private.set_updated_at |
 

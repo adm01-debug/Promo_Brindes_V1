@@ -49,7 +49,10 @@
 
 ## Triggers
 
-_nenhum_
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| subject_right_requests_keep_blocked | AFTER | UPDATE | ROW | enabled | site_private.keep_customer_row |
+| subject_right_requests_keep_deleted | AFTER | DELETE | ROW | enabled | site_private.keep_customer_row |
 
 
 ## Grants

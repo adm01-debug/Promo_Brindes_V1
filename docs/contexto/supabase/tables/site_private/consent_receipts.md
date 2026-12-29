@@ -63,6 +63,8 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| consent_receipts_keep_blocked | AFTER | UPDATE | ROW | enabled | site_private.keep_customer_row |
+| consent_receipts_keep_deleted | AFTER | DELETE | ROW | enabled | site_private.keep_customer_row |
 | consent_receipts_log_admin_write | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | site_private.log_admin_write |
 
 

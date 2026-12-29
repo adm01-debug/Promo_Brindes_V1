@@ -59,6 +59,8 @@
 | customer_profile_asset_erasure | AFTER | UPDATE | ROW | enabled | site_private.erase_customer_assets_on_profile_change |
 | customer_profile_occasion_favorite_erasure | AFTER | UPDATE | ROW | enabled | site_private.erase_customer_occasion_favorites_on_profile_change |
 | customer_profile_selection_erasure | AFTER | UPDATE | ROW | enabled | site_private.erase_customer_selections_on_profile_change |
+| customer_profiles_keep_blocked | AFTER | UPDATE | ROW | enabled | site_private.keep_customer_row |
+| customer_profiles_keep_deleted | AFTER | DELETE | ROW | enabled | site_private.keep_customer_row |
 | customer_profiles_log_admin_write | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | site_private.log_admin_write |
 | customer_profiles_set_updated_at | BEFORE | UPDATE | ROW | enabled | site_private.set_updated_at |
 
