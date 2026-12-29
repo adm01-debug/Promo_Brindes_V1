@@ -462,7 +462,7 @@ describe('worker de comprovantes do orçamento', () => {
     vi.stubEnv('WHATSAPP_QUOTE_TEMPLATE', 'confirmacao_orcamento');
     vi.stubEnv('WHATSAPP_GRAPH_API_VERSION', 'v23.0');
     const whatsappJob = { ...emailJob, channel: 'whatsapp' };
-    const fetchMock = vi.fn(async (url: string | URL) => {
+    const fetchMock = vi.fn(async (url: string | URL, _init?: RequestInit) => {
       if (String(url).includes('/claim_site_notification_deliveries')) return new Response(JSON.stringify([whatsappJob]), { status: 200 });
       if (String(url).includes('/record_site_notification_dispatch_started')) return new Response('true', { status: 200 });
       if (new URL(String(url)).hostname === 'graph.facebook.com') return new Response('{"messages":[{"id":"wamid-test"}]}', { status: 200 });
@@ -520,7 +520,7 @@ describe('worker de comprovantes do orçamento', () => {
     vi.stubEnv('WHATSAPP_QUOTE_TEMPLATE', 'confirmacao_orcamento');
     vi.stubEnv('WHATSAPP_GRAPH_API_VERSION', 'v23.0');
     const whatsappJob = { ...emailJob, channel: 'whatsapp' };
-    const fetchMock = vi.fn(async (url: string | URL) => {
+    const fetchMock = vi.fn(async (url: string | URL, _init?: RequestInit) => {
       if (String(url).includes('/claim_site_notification_deliveries')) return new Response(JSON.stringify([whatsappJob]), { status: 200 });
       if (String(url).includes('/record_site_notification_dispatch_started')) return new Response('{}', { status: 500 });
       return notMocked();
@@ -541,7 +541,7 @@ describe('worker de comprovantes do orçamento', () => {
     vi.stubEnv('WHATSAPP_QUOTE_TEMPLATE', 'confirmacao_orcamento');
     vi.stubEnv('WHATSAPP_GRAPH_API_VERSION', 'v23.0');
     const whatsappJob = { ...emailJob, channel: 'whatsapp' };
-    const fetchMock = vi.fn(async (url: string | URL) => {
+    const fetchMock = vi.fn(async (url: string | URL, _init?: RequestInit) => {
       if (String(url).includes('/claim_site_notification_deliveries')) return new Response(JSON.stringify([whatsappJob]), { status: 200 });
       // Uma string truthy nunca pode liberar uma chamada externa sem marcador durável.
       if (String(url).includes('/record_site_notification_dispatch_started')) return new Response('"true"', { status: 200 });
@@ -563,7 +563,7 @@ describe('worker de comprovantes do orçamento', () => {
     vi.stubEnv('WHATSAPP_QUOTE_TEMPLATE', 'confirmacao_orcamento');
     vi.stubEnv('WHATSAPP_GRAPH_API_VERSION', 'v23.0');
     const whatsappJob = { ...emailJob, channel: 'whatsapp' };
-    const fetchMock = vi.fn(async (url: string | URL) => {
+    const fetchMock = vi.fn(async (url: string | URL, _init?: RequestInit) => {
       if (String(url).includes('/claim_site_notification_deliveries')) return new Response(JSON.stringify([whatsappJob]), { status: 200 });
       if (String(url).includes('/record_site_notification_dispatch_started')) return new Response('true', { status: 200 });
       if (new URL(String(url)).hostname === 'graph.facebook.com') return new Response('{}', { status: 200 });
