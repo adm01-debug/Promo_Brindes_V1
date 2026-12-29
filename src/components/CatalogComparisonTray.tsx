@@ -32,7 +32,7 @@ export function CatalogComparisonTray({ comparison, expanded, notice, noticeAtte
   const trayRef = useRef<HTMLElement | null>(null);
   useLayoutEffect(() => {
     const element = trayRef.current;
-    const ancora = element?.closest('.catalog-compare-tail')?.querySelector('.compare-tray-anchor');
+    const ancora = element?.parentElement?.querySelector('.compare-tray-anchor');
     if (!(element instanceof HTMLElement) || !(ancora instanceof HTMLElement)) return undefined;
     const publish = () => document.documentElement.style.setProperty('--compare-tray-height', `${Math.ceil(element.getBoundingClientRect().height)}px`);
     publish();
