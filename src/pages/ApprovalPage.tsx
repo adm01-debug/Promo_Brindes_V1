@@ -32,7 +32,7 @@ import { usageIndex } from '../lib/usageIndex';
 import { approvalUsageLine, approvalUsageSummary, type ApprovalUsageLine } from '../lib/approvalUsage';
 import { approvalLeadTime, approvalLeadTimeSentence } from '../lib/approvalLeadTime';
 import type { QuoteItem } from '../types';
-import { approvalSocialImage, kitBoxSocialImage } from '../../shared/socialImages';
+import { approvalCardImage, kitBoxSocialImage } from '../../shared/socialImages';
 import ApprovalPresentation from '../components/ApprovalPresentation';
 import ApproveActions from '../components/approval/ApproveActions';
 import ApprovalResponses from '../components/approval/ApprovalResponses';
@@ -226,7 +226,7 @@ export default function ApprovalPage() {
       <Seo
         title={cover.name ? `${cover.name} | Aprovação` : 'Aprovação de campanha'}
         description={cover.idea || 'Confira e aprove a campanha montada para o seu time.'}
-        image={items.length ? kitBoxSocialImage : approvalSocialImage}
+        image={items.length ? kitBoxSocialImage : approvalCardImage(coverToken)}
         path="/aprovar"
         noIndex
       />
