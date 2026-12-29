@@ -13,6 +13,13 @@ export default defineConfig({
   reporter: process.env.CI
     ? [['github'], ['html', { open: 'never', outputFolder: 'playwright-report' }]]
     : 'list',
+  // #849: o padrão do Playwright para espera de asserção é 5 s, e a suíte roda
+  // um worker num runner de 4 GB com rotas lazy — o mesmo teste passa em 2 s
+  // numa máquina rápida e estoura em 14 s no runner. No CI, dos 5 testes
+  // reprovados, 3 eram `Timeout: 5000ms` e 2 `click` estourando os 30 s do
+  // teste; o conjunto mudava a cada execução. 15 s dá folga sem esconder
+  // regressão: esperar não muda o que a asserção aceita, só por quanto tempo.
+  expect: { timeout: 15000 },
   use: {
     baseURL,
     trace: 'on-first-retry',
