@@ -6,9 +6,9 @@ CREATE OR REPLACE FUNCTION public.check_cron_heartbeats()
 AS $function$
   with esperado(name, intervalo, tolerancia_minutos) as (
     values
-      ('retention', 24 * 60 * 60, 180),
-      ('notifications', 15 * 60, 30),
-      ('commercial-alerts', 5 * 60, 20)
+      ('retention', 12 * 60 * 60 + 30 * 60, 180),
+      ('notifications', 20 * 60, 30),
+      ('commercial-alerts', 10 * 60, 20)
   ),
   base as (
     select h.name,
@@ -27,9 +27,6 @@ AS $function$
       join esperado e on e.name = h.name
   )
   select b.name,
-         -- 'never_ran' vale enquanto a tolerancia pos-instalacao nao vence: antes disso
-         -- o cron simplesmente ainda nao teve a primeira janela, e acusa-lo seria alarme
-         -- falso logo apos o deploy da migration.
          case
            when b.last_ok_at is null and b.last_failed_at is null
                 and now() - b.installed_at <= make_interval(secs => b.intervalo + b.tolerancia_minutos * 60) then 'never_ran'

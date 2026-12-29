@@ -9358,12 +9358,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": "Devolve o estado de cada cron do site e se ele esta atrasado segundo o intervalo esperado mais a tolerancia (F-87).",
+        "comment": "Devolve o estado de cada cron do site e se ele esta atrasado segundo o intervalo esperado mais a tolerancia (F-87). Janelas alinhadas ao cron: real dos workflows desde 27/12.",
         "config": [
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "7fa658d604b7519f",
+        "definition_sha": "edd84441dcde72a1",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -20152,6 +20152,12 @@
         "statements": 4,
         "statements_sha": "7f1e4d0a04761e4c",
         "version": "20261227070000"
+      },
+      {
+        "name": "vigia_acompanha_novos_intervalos",
+        "statements": 4,
+        "statements_sha": "389505d21ca9be7c",
+        "version": "20261229090000"
       }
     ],
     "policies": [

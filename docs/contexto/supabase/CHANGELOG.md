@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-29 11:22 UTC
+
+- **functions** alterado (1): `public.check_cron_heartbeats()`
+- **migrations** adicionado (1): `20261229090000_vigia_acompanha_novos_intervalos`
+
 ## 2026-12-29 02:27 UTC
 
 - **colunas** adicionado (9): `site_private.customer_data_vault.actor_user_id`, `site_private.customer_data_vault.id`, `site_private.customer_data_vault.operation`, `site_private.customer_data_vault.protocol`, `site_private.customer_data_vault.row_data`, `site_private.customer_data_vault.source_table`, `site_private.customer_data_vault.stored_at`, `site_private.erased_customer_identities.protocols`, `site_private.shared_selections.person_email_sha256`
