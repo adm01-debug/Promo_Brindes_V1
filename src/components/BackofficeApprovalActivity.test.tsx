@@ -29,13 +29,13 @@ describe('respostas do link de aprovacao no back-office (Z-218)', () => {
   });
 
   it('mostra quem respondeu, quando e o que respondeu', () => {
-    const line = approvalActivityLine({ acao: 'aprovo', nome: 'Ana', em: '2026-12-25T17:30:00Z' });
+    const line = approvalActivityLine({ acao: 'aprovo', nome: 'Ana', em: '2026-12-25T17:30:00Z', recado: null });
     expect(line).toContain('Aprovou por Ana em');
-    expect(approvalActivityLine({ acao: 'quero-mudar', nome: null, em: '' })).toBe('Pediu ajuste');
+    expect(approvalActivityLine({ acao: 'quero-mudar', nome: null, em: '', recado: null })).toBe('Pediu ajuste');
   });
 
   it('lista as respostas que o servidor devolveu', async () => {
-    mocks.fetch.mockResolvedValue({ status: 'ok', entries: [{ acao: 'aprovo', nome: 'Ana', em: '2026-12-25T17:30:00Z' }] });
+    mocks.fetch.mockResolvedValue({ status: 'ok', entries: [{ acao: 'aprovo', nome: 'Ana', em: '2026-12-25T17:30:00Z', recado: null }] });
     render(<BackofficeApprovalActivity />);
     await consult(`/aprovar/${TOKEN}?c=xyz`);
     await waitFor(() => expect(screen.getByText(/Aprovou por Ana em/)).toBeTruthy());

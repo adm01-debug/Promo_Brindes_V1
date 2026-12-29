@@ -557,6 +557,38 @@ describe('reação de quem aprova o link (Z-217)', () => {
     expect(JSON.parse(String(call?.[1]?.body))).toEqual({ p_token: token, p_acao: 'aprovo', p_nome_opcional: 'Ana' });
   });
 
+  it('Z-210: o recado do ajuste chega a RPC junto da acao', async () => {
+    configure();
+    const fetchMock = vi.fn<typeof fetch>(async (input) => {
+      const url = String(input);
+      if (url.includes('/rpc/record_approval_event')) return jsonResponse({ savedAt: '2026-12-29T10:00:00.000Z' }, 200);
+      throw new Error(`fetch inesperado: ${url}`);
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    const created = responseDouble();
+
+    await handler(request({ action: 'approval-response', token, acao: 'quero-mudar', recado: '  trocar a cor da garrafa  ' }), created.response);
+
+    expect(created.result.statusCode).toBe(201);
+    const body = JSON.parse(String(fetchMock.mock.calls[0]?.[1]?.body));
+    expect(body).toEqual({ p_token: token, p_acao: 'quero-mudar', p_recado: 'trocar a cor da garrafa' });
+  });
+
+  it('Z-210: recado em branco nao vira parametro', async () => {
+    configure();
+    const fetchMock = vi.fn<typeof fetch>(async (input) => {
+      const url = String(input);
+      if (url.includes('/rpc/record_approval_event')) return jsonResponse({ savedAt: '2026-12-29T10:00:00.000Z' }, 200);
+      throw new Error(`fetch inesperado: ${url}`);
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    const created = responseDouble();
+
+    await handler(request({ action: 'approval-response', token, acao: 'aprovo', recado: '   ' }), created.response);
+
+    expect(JSON.parse(String(fetchMock.mock.calls[0]?.[1]?.body))).not.toHaveProperty('p_recado');
+  });
+
   it('recusa ação fora da lista antes de falar com o banco', async () => {
     configure();
     const fetchMock = vi.fn();
