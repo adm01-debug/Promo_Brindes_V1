@@ -143,7 +143,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-097` | Avisos montados já com conteúdo não são anunciados | `e2e/smoke.spec.ts`<br>`src/components/Layout.tsx`<br>`src/lib/liveRegion.ts` |
 | `E-098` | Rolagem suave ignora a preferência por menos movimento | `src/lib/useCatalogPageState.ts` |
 | `E-099` | Botão de comparar desabilitado esconde o motivo | `e2e/smoke.spec.ts`<br>`src/components/CatalogComparisonTray.tsx`<br>`src/lib/useCatalogPageState.test.tsx` |
-| `E-100` | Calendário de datas sem nome completo e com tipo só por cor | `src/pages/CommemorativeDatesPage.calendar.test.tsx`<br>`src/pages/CommemorativeDatesPage.tsx` |
+| `E-100` | Calendário de datas sem nome completo e com tipo só por cor | `e2e/smoke.spec.ts`<br>`src/components/CatalogComparisonTray.tsx`<br>`src/pages/CatalogPage.compare.test.tsx` |
 | `E-101` | Erro de e-mail no login sem marcação nem foco | `e2e/smoke.spec.ts`<br>`src/pages/CustomerLoginPage.tsx` |
 | `E-102` | Estados de carregamento não são anunciados | `src/components/CatalogFeedback.tsx`<br>`src/components/CatalogFilterPanel.loading.test.tsx`<br>`src/components/CatalogFilterPanel.tsx` |
 | `E-103` | Envio de arquivo desabilita o conjunto e derruba o foco | `src/components/BriefingAssetUploader.tsx` |
