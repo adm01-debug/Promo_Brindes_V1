@@ -11,7 +11,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
 
-select plan(28);
+select plan(33);
 
 -- === Estrutura ===================================================================
 
@@ -119,8 +119,8 @@ select is(
 
 -- === Fim da tolerancia da primeira execucao ====================================
 -- Sem execucao registrada, o limite e `installed_at` + intervalo + tolerancia.
--- 10 min instalado e nunca executado ainda cabe na janela de 5+20 min;
--- 26 min instalado ja passou dela e o cron vira "atrasado".
+-- 10 min instalado e nunca executado ainda cabe na janela de 10+20 min;
+-- 31 min instalado ja passou dela e o cron vira "atrasado".
 
 update site_private.cron_heartbeats
    set installed_at = now() - interval '10 minutes'
@@ -133,7 +133,7 @@ select is(
 );
 
 update site_private.cron_heartbeats
-   set installed_at = now() - interval '26 minutes'
+   set installed_at = now() - interval '31 minutes'
  where name = 'commercial-alerts';
 
 select is(
@@ -144,8 +144,8 @@ select is(
 
 -- === Atraso por janela ==========================================================
 
--- Um cron que so executou na instalacao, ha 40 minutos, com intervalo de 5 e
--- tolerancia de 20, esta atrasado: 40 > 5 + 20. E o cenario de "a plataforma
+-- Um cron que so executou na instalacao, ha 40 minutos, com intervalo de 10 e
+-- tolerancia de 20, esta atrasado: 40 > 10 + 20. E o cenario de "a plataforma
 -- parou de disparar". `installed_at` tambem recua porque a janela do
 -- `never_ran` conta a partir dele — sem isso o cron ainda estaria "recem
 -- instalado" e o atraso ficaria escondido.
@@ -170,6 +170,57 @@ select is(
   (select status from public.check_cron_heartbeats() where name = 'notifications'),
   'ok'::text,
   'cron dentro da janela continua ok depois da atualizacao de outro'
+);
+
+-- === Janela igual ao disparo real ==============================================
+-- Os tres numeros andam junto com o `cron:` de `.github/workflows/cron-*.yml` e com o
+-- `vercel.json`. Janela mais curta que o disparo acusa atraso todo dia sem haver atraso.
+
+select results_eq(
+  $$select name, expected_interval_seconds from public.check_cron_heartbeats() order by name$$,
+  $$values ('commercial-alerts'::text, 10 * 60), ('notifications'::text, 20 * 60), ('retention'::text, 24 * 60 * 60)$$,
+  'a janela de cada cron e o intervalo do seu disparo real'
+);
+
+update site_private.cron_heartbeats
+   set installed_at = now() - interval '10 days', last_failed_at = null, consecutive_failures = 0,
+       last_ok_at = now() - interval '16 hours'
+ where name = 'retention';
+
+select is(
+  (select is_late from public.check_cron_heartbeats() where name = 'retention'),
+  false,
+  'retencao de uma vez por dia nao esta atrasada 16 h depois da ultima rodada'
+);
+
+update site_private.cron_heartbeats
+   set last_ok_at = now() - interval '26 hours'
+ where name = 'retention';
+
+select is(
+  (select is_late from public.check_cron_heartbeats() where name = 'retention'),
+  false,
+  'retencao que escorregou 2 h cabe na tolerancia de 3 h'
+);
+
+update site_private.cron_heartbeats
+   set last_ok_at = now() - interval '28 hours'
+ where name = 'retention';
+
+select is(
+  (select is_late from public.check_cron_heartbeats() where name = 'retention'),
+  true,
+  'retencao que perdeu a rodada do dia e atraso'
+);
+
+update site_private.cron_heartbeats
+   set installed_at = now() - interval '10 days', last_ok_at = now() - interval '29 minutes'
+ where name = 'commercial-alerts';
+
+select is(
+  (select is_late from public.check_cron_heartbeats() where name = 'commercial-alerts'),
+  false,
+  'cron de 10 em 10 minutos dentro da tolerancia nao esta atrasado'
 );
 
 select * from finish();
