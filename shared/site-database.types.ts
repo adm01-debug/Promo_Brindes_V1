@@ -2626,6 +2626,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
+    Enums: {},
+  },
   site_private: {
     Enums: {},
   },
