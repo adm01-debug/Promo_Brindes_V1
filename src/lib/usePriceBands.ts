@@ -3,7 +3,7 @@
 // compartilhada (promessa em cache) para a rolagem não repetir a consulta; sem
 // faixa publicada, devolve `null` e a linha de preço simplesmente não existe.
 import { useEffect, useState } from 'react';
-import { fetchPriceBands, type PriceBand } from './priceBands';
+import { fetchPriceBands, type PriceBand } from './pg4/pricing/priceBands';
 
 const cache = new Map<string, Promise<PriceBand[]>>();
 
