@@ -41,6 +41,14 @@ describe('PrivacyPage', () => {
     expect(container.textContent).not.toMatch(/(apenas|somente) (o necessário|pelo período necessário)|devem ser eliminad/i);
   });
 
+  it('conta que as respostas do link de aprovação ficam guardadas com a seleção', () => {
+    const { container } = renderPage();
+    const texto = container.textContent ?? '';
+    expect(texto).toContain('Quando você responde por esse link');
+    expect(texto).toContain('o item ressalvado');
+    expect(texto).toContain('o nome que informar');
+  });
+
   it('declara que a entrega pode estar indisponível em vez de prometer envio', () => {
     renderPage();
     const section = screen.getByRole('heading', { name: /confirmações por e-mail e whatsapp/i }).closest('section');

@@ -257,7 +257,9 @@ function firstReplyDeadlineHours(job: CommercialAlertJob, nowMs: number): number
 }
 
 function formatBusinessHours(hours: number): string {
-  const whole = Math.floor(hours);
+  // Arredonda para cima: quem corre contra o prazo não pode ler "3 h" quando
+  // ainda restam 3 h 48 min.
+  const whole = Math.ceil(hours);
   if (whole < 1) return 'menos de 1 h';
   return `${whole} h`;
 }
