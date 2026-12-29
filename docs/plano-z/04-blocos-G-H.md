@@ -185,6 +185,7 @@ Origem: `SharedSelectionPage.tsx`, `api/shared-selections.ts`, mockup Z-041 · T
 - [x] Token = o mesmo da seleção compartilhada (sem DDL)
 - [x] Rota `/aprovar/:token` (e `/imprimir`): rewrite em `vercel.json`, `X-Robots-Tag: noindex`, `shared/pageMeta.ts` com OG dinâmico
 - [x] Toda página por token (`/aprovar`, `/revista`, `/presente`, seleção compartilhada) traz CTA "monte a sua campanha" para o feed/quiz: quem recebe o link é o próximo visitante (cenário A02)
+  - Nota 29/12: as quatro estavam marcadas, mas a seleção compartilhada não tinha a saída — a pessoa que recebia o link só podia duplicar a seleção alheia. Agora a página fecha com "Gostou desta direção?" e a saída (quiz com Modo escolha ligado, catálogo sem ele), escondida em carregamento e erro. `SharedSelectionPage.tsx` + `.shared-selection-cta` + 2 testes.
 - [x] Capa mostra "gerada em <data e hora>" e "versão N" (contador local por campanha); quem recebe dois links sabe qual é o mais novo (S03)
 - [x] Capa traz "montado por <primeiro nome, opcional>" e "por que escolhi" em primeira pessoa: a página é a proposta de quem montou, não um catálogo (G23)
 
