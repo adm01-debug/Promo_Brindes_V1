@@ -2,7 +2,7 @@
 // referência de volume — nunca em destaque, nunca sozinha como oferta. Quando a
 // view `v_site_price_bands` não cobre o SKU, o componente não renderiza nada.
 import { formatarMoeda } from '../../lib/pg4/pricing/priceBands';
-import { useMenorPriceBand } from '../../lib/pg4/pricing/usePriceBands';
+import { useMenorPriceBand } from '../../lib/usePriceBands';
 
 export interface FeedPriceLineProps {
   sku: string | null | undefined;
