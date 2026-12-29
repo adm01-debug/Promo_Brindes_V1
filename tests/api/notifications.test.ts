@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import handler, { deliverQuoteConfirmationsNow, emailChannelConfigured, QUEUE_AGE_ALERT_SECONDS } from '../../api/notifications.js';
+import { primeiraResposta } from '../../api/_lib/notificationProviders.js';
 import type { ApiRequest, ApiResponse } from '../../api/_lib/leadHandler.js';
 
 function responseDouble() {
@@ -450,6 +451,46 @@ describe('worker de comprovantes do orçamento', () => {
     const payload = JSON.parse(String(metaCall?.[1]?.body));
     expect(payload.to).toBe('5511999999999');
     expect(payload.template.name).toBe('confirmacao_orcamento');
+  });
+
+  it('Z-221: o template de confirma??o diz quando a primeira resposta come?a', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2027-01-11T17:00:00Z')); // segunda, 14:00 em S?o Paulo
+    configure();
+    vi.stubEnv('WHATSAPP_ACCESS_TOKEN', 'meta-synthetic-token');
+    vi.stubEnv('WHATSAPP_PHONE_NUMBER_ID', '1234567890');
+    vi.stubEnv('WHATSAPP_QUOTE_TEMPLATE', 'confirmacao_orcamento');
+    vi.stubEnv('WHATSAPP_GRAPH_API_VERSION', 'v23.0');
+    const whatsappJob = { ...emailJob, channel: 'whatsapp' };
+    const fetchMock = vi.fn(async (url: string | URL) => {
+      if (String(url).includes('/claim_site_notification_deliveries')) return new Response(JSON.stringify([whatsappJob]), { status: 200 });
+      if (String(url).includes('/record_site_notification_dispatch_started')) return new Response('true', { status: 200 });
+      if (new URL(String(url)).hostname === 'graph.facebook.com') return new Response('{"messages":[{"id":"wamid-test"}]}', { status: 200 });
+      if (String(url).includes('/record_site_notification_provider_acceptance')) return new Response('true', { status: 200 });
+      if (String(url).includes('/finalize_site_notification_delivery')) return new Response('true', { status: 200 });
+      return notMocked();
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    try {
+      const { result, response } = responseDouble();
+      await handler(request(`Bearer ${process.env.CRON_SECRET}`), response);
+      expect(result.body).toEqual({ ok: true, claimed: 1, delivered: 1, failed: 0, inconclusive: 0 });
+      const metaCall = fetchMock.mock.calls.find(([url]) => new URL(String(url)).hostname === 'graph.facebook.com');
+      const payload = JSON.parse(String(metaCall?.[1]?.body));
+      const parametros = payload.template.components[0].parameters as Array<{ text: string }>;
+      // Nome, protocolo, empresa e o in?cio da resposta: o template declara quatro.
+      expect(parametros).toHaveLength(4);
+      expect(parametros[3]!.text).toBe('hoje, 11/01 \u00e0s 14:00');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('Z-221/A15: fora do expediente, a confirma??o aponta a pr?xima abertura ?til', () => {
+    // sexta 22:00 em S?o Paulo: a resposta come?a segunda 08:00, n?o no fim de semana.
+    expect(primeiraResposta(Date.parse('2027-01-09T01:00:00Z'))).toBe('11/01 \u00e0s 08:00');
+    // v?spera de Natal (24/12 ? ponto facultativo, 25/12 ? feriado): segunda 08:00.
+    expect(primeiraResposta(Date.parse('2026-12-25T02:00:00Z'))).toBe('28/12 \u00e0s 08:00');
   });
 
   it('WhatsApp com retomada não reenvia quando um aceite anterior já foi persistido (R19/R21)', async () => {
