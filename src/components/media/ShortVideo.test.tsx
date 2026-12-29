@@ -94,6 +94,33 @@ describe('ShortVideo (Z-067)', () => {
     expect(trackFunnelEvent).toHaveBeenCalledWith('product_video_play', { product_id: 'prod-1' });
   });
 
+  it('a faixa de duracao assistida fecha quando o video pausa (Z-145)', async () => {
+    renderVideo();
+    const video = screen.getByLabelText('Vídeo de uso: Caneca Térmica') as HTMLVideoElement;
+    Object.defineProperty(video, 'duration', { configurable: true, get: () => 20 });
+    Object.defineProperty(video, 'currentTime', { configurable: true, writable: true, value: 0 });
+    Object.defineProperty(video, 'paused', { configurable: true, get: () => true });
+    fireEvent.play(video);
+    video.currentTime = 11;
+    fireEvent.pause(video);
+    expect(trackFunnelEvent).toHaveBeenLastCalledWith('product_video_play', { product_id: 'prod-1', faixa: '50-75' });
+  });
+
+  it('quem ve o video inteiro cai na faixa 75+ e conta uma vez', async () => {
+    renderVideo();
+    const video = screen.getByLabelText('Vídeo de uso: Caneca Térmica') as HTMLVideoElement;
+    Object.defineProperty(video, 'duration', { configurable: true, get: () => 10 });
+    Object.defineProperty(video, 'currentTime', { configurable: true, writable: true, value: 0 });
+    Object.defineProperty(video, 'paused', { configurable: true, get: () => true });
+    fireEvent.play(video);
+    video.currentTime = 9.5;
+    fireEvent.ended(video);
+    fireEvent.pause(video);
+    const chamadas = trackFunnelEvent.mock.calls.filter(([nome]) => nome === 'product_video_play');
+    expect(chamadas.at(-1)).toEqual(['product_video_play', { product_id: 'prod-1', faixa: '75+' }]);
+    expect(chamadas.some(([, dados]) => dados.faixa === '75+')).toBe(true);
+  });
+
   it('pausa ao sair da tela', async () => {
     renderVideo();
     const video = screen.getByLabelText('Vídeo de uso: Caneca Térmica') as HTMLVideoElement;
