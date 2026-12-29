@@ -13,6 +13,8 @@ export interface ApprovalResponseEntry {
   acao: ApprovalResponseAction;
   nome: string | null;
   em: string;
+  /** Z-210: o "o que precisa mudar" que a pessoa escreveu ao pedir ajuste. */
+  recado: string | null;
 }
 
 const ACTIONS: readonly ApprovalResponseAction[] = ['aprovo', 'quero-mudar', 'aprovo-com-ressalva'];
@@ -36,11 +38,12 @@ export function normalizeApprovalResponses(value: unknown): ApprovalResponseEntr
   const entries: ApprovalResponseEntry[] = [];
   for (const raw of value) {
     if (!raw || typeof raw !== 'object') continue;
-    const entry = raw as { acao?: unknown; nome?: unknown; em?: unknown };
+    const entry = raw as { acao?: unknown; nome?: unknown; em?: unknown; recado?: unknown };
     if (!isAction(entry.acao)) continue;
     const em = typeof entry.em === 'string' && !Number.isNaN(Date.parse(entry.em)) ? entry.em : '';
     const nome = typeof entry.nome === 'string' && entry.nome.trim() && entry.nome.length <= 60 ? entry.nome.trim() : null;
-    entries.push({ acao: entry.acao, nome, em });
+    const recado = typeof entry.recado === 'string' && entry.recado.trim() && entry.recado.length <= 280 ? entry.recado.trim() : null;
+    entries.push({ acao: entry.acao, nome, em, recado });
   }
   return entries.slice(0, 50);
 }
