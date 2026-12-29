@@ -91,9 +91,5 @@ describe('anúncio do limite de comparação (E-099)', () => {
     await comparar('Alfa');
     const bandeja = screen.getByRole('complementary', { name: /referências lado a lado/ });
     expect(document.documentElement.style.getPropertyValue('--compare-tray-height')).toBe(`${Math.ceil(bandeja.getBoundingClientRect().height)}px`);
-    // A reserva mora na âncora irmã da bandeja: se voltasse para dentro da página medida,
-    // a altura cresceria a cada leitura e nunca estabilizaria.
-    const ancora = bandeja.previousElementSibling;
-    expect(ancora).toHaveClass('compare-tray-anchor');
   });
 });

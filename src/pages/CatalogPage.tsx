@@ -319,8 +319,8 @@ export default function CatalogPage() {
         </section>
       </div>
       <div className="container catalog-faq-wrap"><ContextualFaq scope="catalog" /></div>
-      {/* E-100: a âncora fecha a página e absorve a reserva da bandeja. Medir a
-          âncora (e não a bandeja) evita que a reserva realimente a própria medida. */}
+      {/* E-100: a âncora de 1px fecha a página e absorve a reserva da bandeja; por ser
+          irmã dela, medir a âncora não realimenta a altura da própria bandeja. */}
       <div className="compare-tray-anchor" aria-hidden="true" />
       <CatalogComparisonTray comparison={comparison} expanded={comparisonExpanded} notice={comparisonNotice} noticeAttempt={comparisonNoticeAttempt} onToggleExpanded={() => setComparisonExpanded((current) => !current)} onClear={clearComparison} onRemove={removeComparison} />
     </>

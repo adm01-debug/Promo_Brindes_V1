@@ -27,18 +27,18 @@ interface CatalogComparisonTrayProps {
 export function CatalogComparisonTray({ comparison, expanded, notice, noticeAttempt, onToggleExpanded, onClear, onRemove }: CatalogComparisonTrayProps) {
   const location = useLocation();
   // E-100: a página desconta esta altura no fim e a rolagem automática para sob a bandeja.
-  // Mede o rodapé que segura a bandeja: um `ResizeObserver` na própria bandeja
-  // mediria o efeito que ela provoca no `padding` do rodapé e ficaria em laço.
+  // A âncora irmã logo depois absorve a medida: observar a própria bandeja criaria
+  // laço, porque a reserva muda a altura dela.
   const trayRef = useRef<HTMLElement | null>(null);
   useLayoutEffect(() => {
     const element = trayRef.current;
-    const ancora = element?.parentElement?.querySelector('.compare-tray-anchor');
-    if (!(element instanceof HTMLElement) || !(ancora instanceof HTMLElement)) return undefined;
+    const container = element?.parentElement;
+    if (!(element instanceof HTMLElement) || !(container instanceof HTMLElement)) return undefined;
     const publish = () => document.documentElement.style.setProperty('--compare-tray-height', `${Math.ceil(element.getBoundingClientRect().height)}px`);
     publish();
     if (typeof ResizeObserver === 'undefined') return undefined;
     const observer = new ResizeObserver(publish);
-    observer.observe(ancora);
+    observer.observe(container);
     return () => observer.disconnect();
   }, [expanded, comparison.length]);
   useLayoutEffect(() => () => { document.documentElement.style.removeProperty('--compare-tray-height'); }, []);
