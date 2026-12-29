@@ -7,6 +7,7 @@ erDiagram
   admin_audit_log
   admin_ddl_log
   approval_events
+  client_errors
   commercial_audit_log
   commercial_operators
   consent_receipts
