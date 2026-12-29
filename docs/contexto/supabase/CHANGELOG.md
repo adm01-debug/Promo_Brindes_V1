@@ -2,6 +2,16 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-29 23:17 UTC
+
+- **colunas** adicionado (10): `site_private.client_errors.app_commit`, `site_private.client_errors.created_at`, `site_private.client_errors.error_class`, `site_private.client_errors.error_reason`, `site_private.client_errors.id`, `site_private.client_errors.incident_id`, `site_private.client_errors.occurred_at`, `site_private.client_errors.occurrence`, `site_private.client_errors.route`, `site_private.client_errors.user_agent_kind`
+- **constraints** adicionado (6): `site_private.client_errors.client_errors_class_len`, `site_private.client_errors.client_errors_incident_len`, `site_private.client_errors.client_errors_occurrence_key`, `site_private.client_errors.client_errors_pkey`, `site_private.client_errors.client_errors_reason_len`, `site_private.client_errors.client_errors_route_len`
+- **functions** adicionado (2): `public.client_errors_since(p_minutes integer)`, `public.record_site_client_errors(p_events jsonb)`
+- **grants** adicionado (2): `site_private.client_errors:service_role`, `site_private.client_errors:site_api`
+- **indexes** adicionado (3): `site_private.client_errors_occurred_at_idx`, `site_private.client_errors_occurrence_key`, `site_private.client_errors_pkey`
+- **migrations** adicionado (1): `20261229200000_client_errors`
+- **tabelas** adicionado (1): `site_private.client_errors`
+
 ## 2026-12-29 12:28 UTC
 
 - **functions** alterado (1): `public.check_cron_heartbeats()`

@@ -26,6 +26,9 @@ Uso e tamanho em `stats.md`.
 | site_private.admin_ddl_log | admin_ddl_log_pkey | btree | id | sim | sim |  |
 | site_private.approval_events | approval_events_pkey | btree | id | sim | sim |  |
 | site_private.approval_events | approval_events_token_created_idx | btree | token, created_at | não | sim |  |
+| site_private.client_errors | client_errors_occurred_at_idx | btree | occurred_at | não | sim |  |
+| site_private.client_errors | client_errors_occurrence_key | btree | occurrence | sim | sim |  |
+| site_private.client_errors | client_errors_pkey | btree | id | sim | sim |  |
 | site_private.commercial_audit_log | commercial_audit_log_actor_user_id_idx | btree | actor_user_id | não | sim |  |
 | site_private.commercial_audit_log | commercial_audit_log_contact_created_idx | btree | contact_request_id, created_at | não | sim | `(contact_request_id IS NOT NULL)` |
 | site_private.commercial_audit_log | commercial_audit_log_pkey | btree | id | sim | sim |  |

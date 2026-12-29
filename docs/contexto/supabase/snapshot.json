@@ -1393,6 +1393,136 @@
         "nullable": false,
         "position": 1,
         "schema": "site_private",
+        "table": "client_errors",
+        "type": "bigint"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "occurrence",
+        "nullable": false,
+        "position": 2,
+        "schema": "site_private",
+        "table": "client_errors",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "occurred_at",
+        "nullable": false,
+        "position": 3,
+        "schema": "site_private",
+        "table": "client_errors",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "incident_id",
+        "nullable": true,
+        "position": 4,
+        "schema": "site_private",
+        "table": "client_errors",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "error_class",
+        "nullable": true,
+        "position": 5,
+        "schema": "site_private",
+        "table": "client_errors",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "route",
+        "nullable": true,
+        "position": 6,
+        "schema": "site_private",
+        "table": "client_errors",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "error_reason",
+        "nullable": true,
+        "position": 7,
+        "schema": "site_private",
+        "table": "client_errors",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "user_agent_kind",
+        "nullable": true,
+        "position": 8,
+        "schema": "site_private",
+        "table": "client_errors",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "app_commit",
+        "nullable": true,
+        "position": 9,
+        "schema": "site_private",
+        "table": "client_errors",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 10,
+        "schema": "site_private",
+        "table": "client_errors",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": "a",
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "site_private",
         "table": "commercial_audit_log",
         "type": "bigint"
       },
@@ -5489,6 +5619,108 @@
         "schema": "site_private",
         "table": "approval_events",
         "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "error_class"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (error_class IS NULL OR char_length(error_class) <= 80)",
+        "name": "client_errors_class_len",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "site_private",
+        "table": "client_errors",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "incident_id"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (incident_id IS NULL OR char_length(incident_id) <= 16)",
+        "name": "client_errors_incident_len",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "site_private",
+        "table": "client_errors",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "occurrence"
+        ],
+        "deferrable": false,
+        "definition": "UNIQUE (occurrence)",
+        "name": "client_errors_occurrence_key",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "site_private",
+        "table": "client_errors",
+        "type": "UNIQUE",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "client_errors_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "site_private",
+        "table": "client_errors",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "error_reason"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (error_reason IS NULL OR char_length(error_reason) <= 120)",
+        "name": "client_errors_reason_len",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "site_private",
+        "table": "client_errors",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "route"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (route IS NULL OR char_length(route) <= 200)",
+        "name": "client_errors_route_len",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "site_private",
+        "table": "client_errors",
+        "type": "CHECK",
         "validated": true
       },
       {
@@ -9612,6 +9844,36 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_minutes integer",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Erros do cliente agrupados por classe e rota desde N minutos atras (E140).",
+        "config": [
+          "search_path=pg_catalog, site_private"
+        ],
+        "definition": null,
+        "definition_sha": "ec01fea304fc4dec",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "client_errors_since",
+        "owner": "postgres",
+        "returns": "TABLE(error_class text, route text, total bigint, last_at timestamp with time zone)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "p_id uuid, p_storage_path text, p_mime_type text, p_sanitized_size_bytes integer",
         "callers": {
           "code": [],
@@ -12373,6 +12635,36 @@
         "name": "record_cron_heartbeat",
         "owner": "postgres",
         "returns": "void",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_events jsonb",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Grava o lote de erros do cliente (idempotente por occurrence) e aplica a retenção de 90 dias (E140).",
+        "config": [
+          "search_path=pg_catalog, public, site_private"
+        ],
+        "definition": null,
+        "definition_sha": "30ec96cef2a3fb99",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "record_site_client_errors",
+        "owner": "postgres",
+        "returns": "integer",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -17198,6 +17490,18 @@
         },
         {
           "grantee": "service_role",
+          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "schema": "site_private",
+          "table": "client_errors"
+        },
+        {
+          "grantee": "site_api",
+          "privileges": "INSERT, SELECT",
+          "schema": "site_private",
+          "table": "client_errors"
+        },
+        {
+          "grantee": "service_role",
           "privileges": "INSERT, SELECT",
           "schema": "site_private",
           "table": "commercial_audit_log"
@@ -17918,6 +18222,48 @@
         "predicate": null,
         "schema": "site_private",
         "table": "approval_events"
+      },
+      {
+        "columns": [
+          "occurred_at"
+        ],
+        "definition": "CREATE INDEX client_errors_occurred_at_idx ON site_private.client_errors USING btree (occurred_at DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "client_errors_occurred_at_idx",
+        "predicate": null,
+        "schema": "site_private",
+        "table": "client_errors"
+      },
+      {
+        "columns": [
+          "occurrence"
+        ],
+        "definition": "CREATE UNIQUE INDEX client_errors_occurrence_key ON site_private.client_errors USING btree (occurrence)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "client_errors_occurrence_key",
+        "predicate": null,
+        "schema": "site_private",
+        "table": "client_errors"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX client_errors_pkey ON site_private.client_errors USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "client_errors_pkey",
+        "predicate": null,
+        "schema": "site_private",
+        "table": "client_errors"
       },
       {
         "columns": [
@@ -20168,6 +20514,12 @@
         "statements": 4,
         "statements_sha": "eda14868c5d4631a",
         "version": "20261229110000"
+      },
+      {
+        "name": "client_errors",
+        "statements": 17,
+        "statements_sha": "00dd8f364c13f133",
+        "version": "20261229200000"
       }
     ],
     "policies": [
@@ -20536,6 +20888,15 @@
         "cycle": false,
         "data_type": "bigint",
         "increment": 1,
+        "name": "client_errors_id_seq",
+        "owned_by": "site_private.client_errors.id",
+        "schema": "site_private",
+        "start_value": 1
+      },
+      {
+        "cycle": false,
+        "data_type": "bigint",
+        "increment": 1,
         "name": "commercial_audit_log_id_seq",
         "owned_by": "site_private.commercial_audit_log.id",
         "schema": "site_private",
@@ -20762,6 +21123,21 @@
         "is_partition": false,
         "kind": "table",
         "name": "approval_events",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": true,
+        "schema": "site_private"
+      },
+      {
+        "comment": "Erros do cliente sem dado pessoal (só classe, rota redigida, motivo técnico e código do incidente). Alimenta o aviso de falha do E140.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "client_errors",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,

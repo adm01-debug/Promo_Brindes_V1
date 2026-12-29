@@ -135,6 +135,18 @@ erDiagram
         text item_ref
         timestamp_with_time_zone created_at
     }
+    site_private_client_errors {
+        bigint id PK
+        uuid occurrence
+        timestamp_with_time_zone occurred_at
+        text incident_id
+        text error_class
+        text route
+        text error_reason
+        text user_agent_kind
+        text app_commit
+        timestamp_with_time_zone created_at
+    }
     site_private_commercial_audit_log {
         bigint id PK
         uuid actor_user_id FK
