@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `234ad390090d5b459dd2b16ffaa1a9043067ff81` (2026-12-29T10:28:14Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `259c4ceb7dfba519725df51ac1f530c2ac51ac3d` (2026-12-29T11:19:53Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (968), Markdown (253), SQL (203), JavaScript (119), JSON (84), CSS (37), YAML (26), Python (8)
+- linguagens: TypeScript (968), Markdown (253), SQL (205), JavaScript (119), JSON (84), CSS (37), YAML (26), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: vercel-functions
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1942 |
+| arquivos_total | 1944 |
 | arquivos_codigo | 1093 |
 | linhas_codigo | 150917 |
 | rotas | 64 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 22 |
 | edge_functions | 0 |
 | tabelas | 43 |
-| migrations | 127 |
+| migrations | 129 |
 | cron_jobs | 0 |
 | testes | 633 |
 | workflows | 22 |
@@ -482,6 +482,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-29 `259c4ce` [DDL] fix(vigia): retenção volta à janela de 24 h e site pausado vira aviso (#858)
 - 2026-12-29 `234ad39` chore(ci): os crons do site saem do minuto zero (#855)
 - 2026-12-29 `f9c57be` chore(planos): o indice marca arquivo e linha sem depender do diretorio de chamada (#854)
 - 2026-12-29 `1a52c00` fix(catalogo): a bandeja de comparação reserva a altura e deixa de cobrir o botão dos cartões (#853)
@@ -496,7 +497,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-27 `e3f1c9d` fix: links para páginas desligadas somem do rodapé, do mapa do site e do sitemap (#838)
 - 2026-12-27 `15b4fa3` [DDL] fix(privacidade): o aviso diz que guardamos os dados e como pedir exclusão ou bloqueio (#837)
 - 2026-12-27 `42d8454` test(campanha): token adulterado do teste nunca coincide com o verdadeiro (#832)
-- 2026-12-27 `a156b03` [DDL] fix(avisos): a fila entre sistemas não prende, se refaz e avisa quando precisa de gente (#831)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

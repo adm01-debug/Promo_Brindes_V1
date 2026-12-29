@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "234ad390090d5b459dd2b16ffaa1a9043067ff81",
+  "commit": "259c4ceb7dfba519725df51ac1f530c2ac51ac3d",
   "branch": "main",
-  "data_commit": "2026-12-29T10:28:14Z",
+  "data_commit": "2026-12-29T11:19:53Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "259c4ce",
+    "data": "2026-12-29",
+    "assunto": "[DDL] fix(vigia): retenção volta à janela de 24 h e site pausado vira aviso (#858)"
+   },
    {
     "sha": "234ad39",
     "data": "2026-12-29",
@@ -126,14 +131,9 @@
     "sha": "47c4332",
     "data": "2026-12-26",
     "assunto": "fix: lacunas de interface do plano (rebase da #803: E-067, E-082, E-089, E-099, E-102, E-156) (#815)"
-   },
-   {
-    "sha": "188ef70",
-    "data": "2026-12-26",
-    "assunto": "ci: automação local e revisão de dependências só quando a mudança as alcança (#822)"
    }
   ],
-  "arquivos_mudados_7d": 471,
+  "arquivos_mudados_7d": 474,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "site-supabase/supabase/migrations",
-    "mudancas": 127
+    "mudancas": 129
    },
    {
     "pasta": "src/components/feed",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1942,
+  "arquivos_total": 1944,
   "arquivos_codigo": 1093,
   "linhas_codigo": 150917,
   "rotas": 64,
@@ -326,7 +326,7 @@
   "hooks": 22,
   "edge_functions": 0,
   "tabelas": 43,
-  "migrations": 127,
+  "migrations": 129,
   "cron_jobs": 0,
   "testes": 633,
   "workflows": 22,

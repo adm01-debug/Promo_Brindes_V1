@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "234ad390090d5b459dd2b16ffaa1a9043067ff81",
+  "sha": "259c4ceb7dfba519725df51ac1f530c2ac51ac3d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-29 10:45 UTC",
-  "files_total": 1740,
-  "code_files": 1298,
-  "code_lines": 186497,
+  "generated_at": "2026-12-29 11:37 UTC",
+  "files_total": 1742,
+  "code_files": 1300,
+  "code_lines": 186697,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "1ff1fea96671bcb4",
+ "facts_hash": "1eb82d42b5770be1",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -374,7 +374,7 @@
   "languages": {
    ".ts": 667,
    ".tsx": 301,
-   ".sql": 203,
+   ".sql": 205,
    ".mjs": 118,
    ".py": 8,
    ".js": 1
@@ -5037,10 +5037,10 @@
     "args": "",
     "returns": "table (\n  name text,\n  status text,\n  last_ok_at timestamptz,\n  last_failed_at timestamptz,\n  last_failure_detail text,\n  consecutive_failures integer,\n  expected_interval_seconds integer,\n  seconds_since_activity bigint,\n  is_late boolean\n)",
     "lang": "sql",
-    "src": "site-supabase/supabase/migrations/20261122040000_add_cron_heartbeat_and_watchdog.sql",
+    "src": "site-supabase/supabase/migrations/20261229110000_vigia_retencao_diaria.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "with esperado(name, intervalo, tolerancia_minutos) as ( values ('retention', 24 * 60 * 60, 180), ('notifications', 15 * 60, 30), ('commercial-alerts', 5 * 60, 20) ), base as ( select h.name, h.installed_at, h.last_ok_at, h.last_failed_at, h.last_failure_detail, h.consecutive_failures, e.intervalo, e.tolerancia_minutos, greatest( coalesce(h.last_ok_at, h.installed_at), coalesce(h.last_failed_at, h.installed_at) ) as ultima_atividade from site_private.cron_heartbeats h join esperado e on e.name = h.name ) select b.name, case when b.last_ok_at is null and b.last_failed_at is null and now() - b.installed_at <= make_interval(secs => b.intervalo + b.tolerancia_minutos * 60) then 'never_ran' when b …",
+    "body": "with esperado(name, intervalo, tolerancia_minutos) as ( values ('retention', 24 * 60 * 60, 180), ('notifications', 20 * 60, 30), ('commercial-alerts', 10 * 60, 20) ), base as ( select h.name, h.installed_at, h.last_ok_at, h.last_failed_at, h.last_failure_detail, h.consecutive_failures, e.intervalo, e.tolerancia_minutos, greatest( coalesce(h.last_ok_at, h.installed_at), coalesce(h.last_failed_at, h.installed_at) ) as ultima_atividade from site_private.cron_heartbeats h join esperado e on e.name = h.name ) select b.name, case when b.last_ok_at is null and b.last_failed_at is null and now() - b.installed_at <= make_interval(secs => b.intervalo + b.tolerancia_minutos * 60) then 'never_ran' when …",
     "raises": [],
     "tables": [
      "base",
@@ -7293,7 +7293,9 @@
    "site-supabase/supabase/migrations/20261227040000_briefing_no_aviso_e_lembrete.sql",
    "site-supabase/supabase/migrations/20261227050000_bump_privacy_notice_guarda_dos_dados.sql",
    "site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql",
-   "site-supabase/supabase/migrations/20261227070000_primeira_resposta_4h_uteis.sql"
+   "site-supabase/supabase/migrations/20261227070000_primeira_resposta_4h_uteis.sql",
+   "site-supabase/supabase/migrations/20261229090000_vigia_acompanha_novos_intervalos.sql",
+   "site-supabase/supabase/migrations/20261229110000_vigia_retencao_diaria.sql"
   ],
   "rls": {
    "site_private.quote_requests": "forced",
@@ -12083,6 +12085,38 @@
     "objkind": "function",
     "roles": "service_role, site_api",
     "src": "site-supabase/supabase/migrations/20261227070000_primeira_resposta_4h_uteis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "check_cron_heartbeats",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261229090000_vigia_acompanha_novos_intervalos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "check_cron_heartbeats",
+    "objkind": "function",
+    "roles": "service_role, site_api",
+    "src": "site-supabase/supabase/migrations/20261229090000_vigia_acompanha_novos_intervalos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "check_cron_heartbeats",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261229110000_vigia_retencao_diaria.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "check_cron_heartbeats",
+    "objkind": "function",
+    "roles": "service_role, site_api",
+    "src": "site-supabase/supabase/migrations/20261229110000_vigia_retencao_diaria.sql"
    }
   ],
   "raises": [
@@ -15964,8 +15998,8 @@
   },
   {
    "module": "site-supabase",
-   "files": 195,
-   "lines": 34803,
+   "files": 197,
+   "lines": 35003,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -27849,6 +27883,14 @@
     "line": "when p_idle >= interval '24 hours' and p_status = 'new' then 1"
    },
    {
+    "file": "site-supabase/supabase/migrations/20261229090000_vigia_acompanha_novos_intervalos.sql",
+    "line": "('retention', 12 * 60 * 60 + 30 * 60, 180),"
+   },
+   {
+    "file": "site-supabase/supabase/migrations/20261229110000_vigia_retencao_diaria.sql",
+    "line": "('retention', 24 * 60 * 60, 180),"
+   },
+   {
     "file": "src/components/ApprovalPresentation.tsx",
     "line": "cursorTimer.current = setTimeout(() => setCursorHidden(true), 3000);"
    },
@@ -31971,6 +32013,26 @@
    {
     "file": "site-supabase/supabase/tests/database/cron_heartbeat.test.sql",
     "name": "cron dentro da janela continua ok depois da atualizacao de outro"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/cron_heartbeat.test.sql",
+    "name": "a janela de cada cron e o intervalo do seu disparo real"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/cron_heartbeat.test.sql",
+    "name": "retencao de uma vez por dia nao esta atrasada 16 h depois da ultima rodada"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/cron_heartbeat.test.sql",
+    "name": "retencao que escorregou 2 h cabe na tolerancia de 3 h"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/cron_heartbeat.test.sql",
+    "name": "retencao que perdeu a rodada do dia e atraso"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/cron_heartbeat.test.sql",
+    "name": "cron de 10 em 10 minutos dentro da tolerancia nao esta atrasado"
    },
    {
     "file": "site-supabase/supabase/tests/database/customer_data_erasure.test.sql",
@@ -55197,10 +55259,10 @@
     "args": "",
     "returns": "table (\n  name text,\n  status text,\n  last_ok_at timestamptz,\n  last_failed_at timestamptz,\n  last_failure_detail text,\n  consecutive_failures integer,\n  expected_interval_seconds integer,\n  seconds_since_activity bigint,\n  is_late boolean\n)",
     "lang": "sql",
-    "src": "site-supabase/supabase/migrations/20261122040000_add_cron_heartbeat_and_watchdog.sql",
+    "src": "site-supabase/supabase/migrations/20261229110000_vigia_retencao_diaria.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "with esperado(name, intervalo, tolerancia_minutos) as ( values ('retention', 24 * 60 * 60, 180), ('notifications', 15 * 60, 30), ('commercial-alerts', 5 * 60, 20) ), base as ( select h.name, h.installed_at, h.last_ok_at, h.last_failed_at, h.last_failure_detail, h.consecutive_failures, e.intervalo, e.tolerancia_minutos, greatest( coalesce(h.last_ok_at, h.installed_at), coalesce(h.last_failed_at, h.installed_at) ) as ultima_atividade from site_private.cron_heartbeats h join esperado e on e.name = h.name ) select b.name, case when b.last_ok_at is null and b.last_failed_at is null and now() - b.installed_at <= make_interval(secs => b.intervalo + b.tolerancia_minutos * 60) then 'never_ran' when b …",
+    "body": "with esperado(name, intervalo, tolerancia_minutos) as ( values ('retention', 24 * 60 * 60, 180), ('notifications', 20 * 60, 30), ('commercial-alerts', 10 * 60, 20) ), base as ( select h.name, h.installed_at, h.last_ok_at, h.last_failed_at, h.last_failure_detail, h.consecutive_failures, e.intervalo, e.tolerancia_minutos, greatest( coalesce(h.last_ok_at, h.installed_at), coalesce(h.last_failed_at, h.installed_at) ) as ultima_atividade from site_private.cron_heartbeats h join esperado e on e.name = h.name ) select b.name, case when b.last_ok_at is null and b.last_failed_at is null and now() - b.installed_at <= make_interval(secs => b.intervalo + b.tolerancia_minutos * 60) then 'never_ran' when …",
     "raises": [],
     "tables": [
      "base",
@@ -63957,6 +64019,38 @@
     "objkind": "function",
     "roles": "service_role, site_api",
     "src": "site-supabase/supabase/migrations/20261227070000_primeira_resposta_4h_uteis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "check_cron_heartbeats",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261229090000_vigia_acompanha_novos_intervalos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "check_cron_heartbeats",
+    "objkind": "function",
+    "roles": "service_role, site_api",
+    "src": "site-supabase/supabase/migrations/20261229090000_vigia_acompanha_novos_intervalos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "check_cron_heartbeats",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261229110000_vigia_retencao_diaria.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "check_cron_heartbeats",
+    "objkind": "function",
+    "roles": "service_role, site_api",
+    "src": "site-supabase/supabase/migrations/20261229110000_vigia_retencao_diaria.sql"
    }
   ],
   "guards": [],
@@ -72395,6 +72489,22 @@
    "lines": 39,
    "uses_service_role": true
   },
+  "site-supabase/supabase/migrations/20261229090000_vigia_acompanha_novos_intervalos.sql": {
+   "path": "site-supabase/supabase/migrations/20261229090000_vigia_acompanha_novos_intervalos.sql",
+   "lines": 72,
+   "temporal": [
+    "('retention', 12 * 60 * 60 + 30 * 60, 180),"
+   ],
+   "uses_service_role": true
+  },
+  "site-supabase/supabase/migrations/20261229110000_vigia_retencao_diaria.sql": {
+   "path": "site-supabase/supabase/migrations/20261229110000_vigia_retencao_diaria.sql",
+   "lines": 77,
+   "temporal": [
+    "('retention', 24 * 60 * 60, 180),"
+   ],
+   "uses_service_role": true
+  },
   "site-supabase/supabase/tests/database/account_kits.test.sql": {
    "path": "site-supabase/supabase/tests/database/account_kits.test.sql",
    "lines": 171,
@@ -73206,13 +73316,19 @@
   },
   "site-supabase/supabase/tests/database/cron_heartbeat.test.sql": {
    "path": "site-supabase/supabase/tests/database/cron_heartbeat.test.sql",
-   "lines": 177,
+   "lines": 228,
    "is_test": true,
    "temporal": [
+    "$$values ('commercial-alerts'::text, 10 * 60), ('notifications'::text, 20 * 60), ('retention'::text, 24 * 60 * 60)$$,",
+    "last_ok_at = now() - interval '16 hours'",
     "last_ok_at = now() - interval '40 minutes'",
+    "set installed_at = now() - interval '10 days', last_failed_at = null, consecutive_failures = 0,",
+    "set installed_at = now() - interval '10 days', last_ok_at = now() - interval '29 minutes'",
     "set installed_at = now() - interval '10 minutes'",
-    "set installed_at = now() - interval '26 minutes'",
-    "set installed_at = now() - interval '40 minutes',"
+    "set installed_at = now() - interval '31 minutes'",
+    "set installed_at = now() - interval '40 minutes',",
+    "set last_ok_at = now() - interval '26 hours'",
+    "set last_ok_at = now() - interval '28 hours'"
    ],
    "tests": [
     "tabela de heartbeat existe",
@@ -73242,7 +73358,12 @@
     "sem execucao e instalado alem de intervalo mais tolerancia aparece como atrasado",
     "cron silencioso alem da tolerancia e marcado como atrasado",
     "somente o cron atrasado conta como doente",
-    "cron dentro da janela continua ok depois da atualizacao de outro"
+    "cron dentro da janela continua ok depois da atualizacao de outro",
+    "a janela de cada cron e o intervalo do seu disparo real",
+    "retencao de uma vez por dia nao esta atrasada 16 h depois da ultima rodada",
+    "retencao que escorregou 2 h cabe na tolerancia de 3 h",
+    "retencao que perdeu a rodada do dia e atraso",
+    "cron de 10 em 10 minutos dentro da tolerancia nao esta atrasado"
    ]
   },
   "site-supabase/supabase/tests/database/customer_data_erasure.test.sql": {
@@ -91998,10 +92119,27 @@
   }
  },
  "git": {
-  "sha": "234ad390090d5b459dd2b16ffaa1a9043067ff81",
+  "sha": "259c4ceb7dfba519725df51ac1f530c2ac51ac3d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "259c4ce",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "[DDL] fix(vigia): retenção volta à janela de 24 h e site pausado vira aviso (#858)",
+    "files": [
+     ".github/workflows/cron-commercial-alerts.yml",
+     ".github/workflows/cron-cron-watchdog.yml",
+     ".github/workflows/cron-notifications.yml",
+     "docs/DATABASE_DICTIONARY.md",
+     "docs/DATABASE_SCHEMA.md",
+     "docs/ci/README.md",
+     "site-supabase/supabase/migrations/20261229090000_vigia_acompanha_novos_intervalos.sql",
+     "site-supabase/supabase/migrations/20261229110000_vigia_retencao_diaria.sql",
+     "site-supabase/supabase/tests/database/cron_heartbeat.test.sql"
+    ]
+   },
    {
     "sha": "234ad39",
     "date": "2026-12-29",
@@ -92771,23 +92909,16 @@
      "tests/api/vercelContract.test.ts",
      "tests/scripts/operational-docs.test.ts"
     ]
-   },
-   {
-    "sha": "e5f33c3",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "docs(zd-10): especifica a importacao da revista no briefing (Z-204) (#808)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/decisoes/2026-12-26-zd-10-rpc-importacao-revista.md",
-     "docs/execucao/PLANO_Z_PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    23
+    22
+   ],
+   [
+    "docs/DATABASE_DICTIONARY.md",
+    6
    ],
    [
     "src/styles.css",
@@ -92798,24 +92929,32 @@
     6
    ],
    [
-    "docs/DATABASE_DICTIONARY.md",
+    "scripts/check-performance-budget.mjs",
     5
    ],
    [
-    "scripts/check-performance-budget.mjs",
-    5
+    "docs/DATABASE_SCHEMA.md",
+    4
    ],
    [
     "e2e/smoke.spec.ts",
     4
    ],
    [
-    "docs/execucao/PLANO_Z_PROGRESSO.md",
+    "src/pages/QuotePage.tsx",
     4
    ],
    [
-    "src/pages/QuotePage.tsx",
-    4
+    ".github/workflows/cron-commercial-alerts.yml",
+    3
+   ],
+   [
+    ".github/workflows/cron-notifications.yml",
+    3
+   ],
+   [
+    "docs/ci/README.md",
+    3
    ],
    [
     "tests/api/vercelContract.test.ts",
@@ -92846,23 +92985,11 @@
     3
    ],
    [
-    "docs/DATABASE_SCHEMA.md",
-    3
-   ],
-   [
     "site-supabase/supabase/tests/database/lead_storage.test.sql",
     3
    ],
    [
     "src/lib/sharedSelection.ts",
-    3
-   ],
-   [
-    "src/pages/CustomerQuotePage.tsx",
-    3
-   ],
-   [
-    "src/pages/PrivacyPage.tsx",
     3
    ]
   ]
