@@ -1,0 +1,29 @@
+{
+  "sku": "CC-87708",
+  "atualizadoEm": "2026-12-29",
+  "camadaNoArEm": "2026-12-29",
+  "seo": {
+    "titulo": "Caneta chaveiro em metal retangular personalizado",
+    "descricao": "Caneta esferográfica em alumínio preto com acabamento fosco, clipe e ponteira Touch em silicone... Personalizado com a sua marca."
+  },
+  "tecnicas": [
+    {
+      "id": "uv",
+      "servePara": "Logo colorido e fino em peca pequena",
+      "prazoDias": 6,
+      "jargao": "Impressao UV cura a tinta na hora e imprime direto na superficie.",
+      "serveParaLogoPequeno": true
+    }
+  ],
+  "combinaCom": [
+    "TE-01053",
+    "PD-80043"
+  ],
+  "areaLogo": {
+    "x": 30,
+    "y": 33,
+    "w": 40,
+    "h": 20,
+    "superficie": "plana"
+  }
+}

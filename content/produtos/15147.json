@@ -1,0 +1,29 @@
+{
+  "sku": "15147",
+  "atualizadoEm": "2026-12-29",
+  "camadaNoArEm": "2026-12-29",
+  "seo": {
+    "titulo": "Bloco de anotações ecológico personalizado",
+    "descricao": "Bloco de anotações Ecológico em MDF com porta caneta e detalhes em couro sintético. Personalizado com a sua marca."
+  },
+  "tecnicas": [
+    {
+      "id": "uv",
+      "servePara": "Logo colorido e fino em peca pequena",
+      "prazoDias": 6,
+      "jargao": "Impressao UV cura a tinta na hora e imprime direto na superficie.",
+      "serveParaLogoPequeno": true
+    }
+  ],
+  "combinaCom": [
+    "15328",
+    "05048"
+  ],
+  "areaLogo": {
+    "x": 30,
+    "y": 33,
+    "w": 40,
+    "h": 20,
+    "superficie": "tecido"
+  }
+}

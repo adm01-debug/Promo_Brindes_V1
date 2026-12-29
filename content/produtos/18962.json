@@ -1,0 +1,29 @@
+{
+  "sku": "18962",
+  "atualizadoEm": "2026-12-29",
+  "camadaNoArEm": "2026-12-29",
+  "seo": {
+    "titulo": "Mochila térmica 18L personalizado",
+    "descricao": "Mochila térmica confeccionada em poliéster catiônico 300D resistente à água e capacidade máxima... Personalizado com a sua marca."
+  },
+  "tecnicas": [
+    {
+      "id": "uv",
+      "servePara": "Logo colorido e fino em peca pequena",
+      "prazoDias": 6,
+      "jargao": "Impressao UV cura a tinta na hora e imprime direto na superficie.",
+      "serveParaLogoPequeno": true
+    }
+  ],
+  "combinaCom": [
+    "18877",
+    "05045"
+  ],
+  "areaLogo": {
+    "x": 30,
+    "y": 33,
+    "w": 40,
+    "h": 20,
+    "superficie": "plana"
+  }
+}

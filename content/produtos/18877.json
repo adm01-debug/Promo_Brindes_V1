@@ -1,0 +1,29 @@
+{
+  "sku": "18877",
+  "atualizadoEm": "2026-12-29",
+  "camadaNoArEm": "2026-12-29",
+  "seo": {
+    "titulo": "Kit pincel 8 peças personalizado",
+    "descricao": "O nosso kit de pincéis para sombra é a combinação perfeita de elegância e funcionalidade. Personalizado com a sua marca."
+  },
+  "tecnicas": [
+    {
+      "id": "laser",
+      "servePara": "Marca discreta que nao sai com a lavagem",
+      "prazoDias": 5,
+      "jargao": "Gravacao a laser queima a camada superficial e deixa o desenho definitivo.",
+      "serveParaLogoPequeno": true
+    }
+  ],
+  "combinaCom": [
+    "05045",
+    "13404"
+  ],
+  "areaLogo": {
+    "x": 30,
+    "y": 33,
+    "w": 40,
+    "h": 20,
+    "superficie": "plana"
+  }
+}
