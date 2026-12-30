@@ -115,3 +115,85 @@ menos o que existe hoje, menos `*.snap`/`*.lock`/`*types.ts` (= 7 arquivos). Tod
 | Item | Fonte | Entrega | Veredito | Evidência |
 | --- | --- | --- | --- | --- |
 | G051 | F5 | código chama tabela/coluna inexistente e vice-versa | NÃO VERIFICADO | exige banco de teste `pg-descartavel`; sem ele não há prova. Próxima varredura |
+
+---
+
+## F1 — entregas fechadas sem juntar (PRs)
+
+Metodo de prova: `git fetch refs/pull/*/head` + `git merge-tree --write-tree origin/main <ref>`.
+Depois, para cada arquivo da arvore resultante, comparacao **blob a blob** com `origin/main`.
+Veredito **B** = sucessor ja vivo na main. Para ramos ainda existentes a prova e direta:
+`git diff origin/main:$f origin/pr/N:$f` tem de dar **0 linhas** em todos os arquivos.
+
+| Item | Fonte | Entrega | Veredito | Evidencia |
+| --- | --- | --- | --- | --- |
+| G010 | F1 | #767 momentReminder recebe data de referencia | B | correcao ja viva na main |
+| G011 | F1 | #768 estrutura da tabela e status de Z-223/Z-284 | B | so documentacao; main ja traz a estrutura corrigida |
+| G012 | F1 | #759 bump typescript 6.0.3 -> 7.0.2 | B | #846 mantem o mesmo bump aberto |
+| G013 | F1 | #758 bump grupo npm minor/patch | B | dependencias superadas pela main |
+| G014 | F1 | #785 #752 #797 quatro migrations da regra 8 | A | migrations exclusivas do ramo, nao incorporadas; regra 8 exige decisao do dono |
+| G015 | F1 | #839 lembrete de primeira resposta em 4 h uteis | B | blob a blob identicos a main; SLA de 4 h uteis ja roda em pedidosParados.ts:31,41 |
+| G016 | F1 | #856 janelas do heartbeat acompanham os crons reais | B | 0 exclusivos, 0 linhas diferentes |
+| G017 | F1 | #842 janela esperada dos crons acompanha a frequencia | B | idem |
+| G018 | F1 | #841 crons do site param de ocupar toda a fila do Actions | B | idem |
+| G019 | F1 | #852 espera de assercao sobe para 15 s no e2e | B | idem |
+| G020 | F1 | #804 aprovacao chega ao vendedor com o briefing | B | os 20 arquivos sao iguais a main |
+| G021 | F1 | #798 link de aprovacao guarda quem respondeu (Z-216 e Z-217) | B | os 30 arquivos sao iguais a main |
+| G022 | F1 | #821 titulo do combina com deixa de prometer comportamento | B | idem |
+| G023 | F1 | #817 estudio, convite da campanha e ver com minha marca | B | idem |
+| G024 | F1 | #816 devolve acentos e o texto do botao de previa | B | 0 arquivos fora da main |
+| G025 | F1 | #814 lote de etapas Z construiveis | B | idem |
+| G026 | F1 | #813 defeitos visiveis das telas do plano Z | B | idem |
+| G027 | F1 | #810 achados na conferencia das telas do plano Z | B | idem |
+| G028 | F1 | #807 lote de etapas sem dependencia do dono | B | idem |
+| G029 | F1 | #867 o comercial e avisado do que espera decisao (E262) | A | perda real: vigiaDoComercial.ts e a migration nao existiam na main. Recuperado em #876 |
+| G030 | F1 | #850 preview unico no cross-browser | A | perda real: liberar-preview-e2e.mjs e .sh so existiam no ramo. Recuperado em #875 |
+
+## F2 — Git
+
+| Item | Fonte | Entrega | Veredito | Evidencia |
+| --- | --- | --- | --- | --- |
+| G031 | F2 | stash 27/12 linha Gerado por do indice | B | conteudo ja refeito na main |
+| G032 | F2 | stash 27/12 segunda entrada | E | zero linhas reais, so modos de arquivo |
+| G033 | F2 | stash 13/12 z069-blurhash | A | ja incorporado: BlurImage.tsx, generate-blurhashes.mjs e 6 renderizadores |
+| G034 | F2 | 1634 refs/arquivo e 842 refs/pull | A | refs/arquivo intacto por ordem do dono; refs/pull varrido em G010 a G030 |
+
+## F3 — arquivos apagados na historia e ausentes hoje
+
+Fonte: `git log origin/main --diff-filter=D --name-only -- src supabase api server apps packages`
+menos o que existe hoje, menos `.snap`, `.lock` e `types.ts` = 7 arquivos. Todos auditados.
+
+| Item | Fonte | Entrega | Veredito | Evidencia |
+| --- | --- | --- | --- | --- |
+| G035 | F3 | OfflineBanner.tsx | B | #638 removeu o aviso duplicado; substituto useOnlineStatus.ts e chunkFailure.ts |
+| G036 | F3 | connection.ts | B | mesmo substituto de G035 |
+| G037 | F3 | OfflineBanner.test.tsx | B | teste do componente removido em #638 |
+| G038 | F3 | OfflineBanner.css | B | estilos migraram para src/styles.css, usados por Layout.tsx |
+| G039 | F3 | hero-preload.js | B | preload nativo em index.html:33-35 |
+| G040 | F3 | promo-brindes-logo-v1-360.webp | B | substituido por logo-v2-400.webp e logo-v2-800.webp |
+| G041 | F3 | api/lead-requests.test.ts | B | movido para tests/api/lead-requests.test.ts, ampliado de 8 para 44 testes; zero descricoes perdidas |
+| G042 | F3 | api/sitemap.test.ts | B | movido para tests/api/sitemap.test.ts, ampliado de 5 para 12 testes; zero descricoes perdidas |
+| G043 | F3 | 20260908_190000_create_site_products_public_contract.sql | B | pasta antiga; o mesmo contrato vive em site-supabase/supabase/migrations |
+
+## F4 — funcionalidade desligada
+
+| Item | Fonte | Entrega | Veredito | Evidencia |
+| --- | --- | --- | --- | --- |
+| G044 | F4 | 5 ocorrencias de em breve | B | mensagens de erro legitimas, nao telas desligadas |
+| G045 | F4 | 62 test.skip | B | todos condicionais com motivo declarado; nenhum .only |
+| G046 | F4 | rota desligada (Z-206) | B | nao e bug: ApprovalPage.tsx:188-189 desvia para montar-kit; flag em shared/flagRoutes.ts |
+
+## F6 — planejado
+
+| Item | Fonte | Entrega | Veredito | Evidencia |
+| --- | --- | --- | --- | --- |
+| G047 | F6 | Plano Z: 300 etapas | B | 228 entregues, 72 pendentes, em docs/execucao/PLANO_Z_PROGRESSO.md |
+| G048 | F6 | Z-025 fichas com SEO | B | ja resolvido: 40 de 40 fichas tem seo; o progresso estava desatualizado |
+| G049 | F6 | Z-144 video, tamanho na mao e texturas | C | lacuna de midia, nao de codigo: componentes ligados em ProductPage.tsx:305-322 degradam com seguranca; 0 de 40 fichas tem o material |
+| G050 | F6 | 57 etapas planejadas | C | dependem de pessoas ou de ligar flags em shared/flagRoutes.ts |
+
+## F5 — banco
+
+| Item | Fonte | Entrega | Veredito | Evidencia |
+| --- | --- | --- | --- | --- |
+| G051 | F5 | codigo chama tabela ou coluna inexistente e vice-versa | NAO VERIFICADO | exige banco de teste pg-descartavel; sem ele nao ha prova |
