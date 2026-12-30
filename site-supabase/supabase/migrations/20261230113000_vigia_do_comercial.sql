@@ -111,9 +111,9 @@ as $$
     select p.kind, p.id, p.protocol, 'aguardando_assumir'::text as motivo, p.created_at as desde
     from pedidos p cross join espera
     where p.status = 'new' and p.created_at <= now() - espera.prazo
-      and coalesce((select a.desde from andamento a where a.id = p.id), p.created_at) <= now() - espera.prazo
+      and not exists (select 1 from andamento a where a.id = p.id)
       and coalesce((select s.avisado_em from sinais s where s.id = p.id), '-infinity'::timestamptz)
-          < coalesce((select a.desde from andamento a where a.id = p.id), p.created_at)
+          < p.created_at
     union all
     -- b) contato novo esperando alguem assumir
     select c.kind, c.id, c.protocol, 'aguardando_assumir', c.created_at
@@ -133,9 +133,13 @@ as $$
     cross join espera
     where p.status = 'spam'
       and v.spam_em <= now() - espera.prazo
-      and not exists (select 1 from andamento a where a.id = p.id)
       and coalesce((select s.desfecho_em from sinais s where s.id = p.id), '-infinity'::timestamptz) < v.spam_em
       and coalesce((select s.avisado_em from sinais s where s.id = p.id), '-infinity'::timestamptz) < v.spam_em
+      and not exists (
+        -- se o pedido chegou a ser respondido, spam nao e novidade: quem trata e o sem_desfecho
+        select 1 from site_private.quote_request_events evento
+        where evento.quote_request_id = p.id and evento.event_type = 'proposal_published'
+      )
     union all
     -- e) ja foi respondido (proposta publicada) e continua aberto: falta o desfecho
     select p.kind, p.id, p.protocol, 'sem_desfecho', a.desde

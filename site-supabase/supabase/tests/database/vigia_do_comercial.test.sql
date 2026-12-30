@@ -57,12 +57,9 @@ select is(pg_temp.espera('novo50h'), null, 'quem assumiu o pedido nao precisa se
 select pg_temp.pedido('retira', '50 hours');
 select is(pg_temp.espera('retira') ->> 'reason', 'aguardando_assumir', 'ainda nao retirou: espera assumir');
 select public.mark_site_commercial_watch_seen(array[(select id from p where nome = 'retira')]);
-select pg_temp.como_operador();
 insert into site_private.quote_request_events (quote_request_id, event_type, status, title, audience)
 values ((select id from p where nome = 'retira'), 'titular_action', 'closed', 'Titular retirou o consentimento de contato', 'internal');
 -- a retirada nao esta na lista do check de status, mas o andamento sobe para a hora dela
-update site_private.quote_requests set updated_at = now() where id = (select id from p where nome = 'retira');
-select (select count(*) from site_private.quote_request_events e where e.quote_request_id = (select id from p where nome = 'retira') and e.event_type in ('status_changed','message','proposal_published')) as ev_anda, (select request.status <> 'new' from site_private.quote_requests request where request.id = (select id from p where nome = 'retira')) as st_anda;
 select is(pg_temp.espera('retira') ->> 'reason', 'titular_retirou_consentimento', 'retirou depois do aviso: o comercial precisa registrar o retorno');
 select public.mark_site_commercial_watch_seen(array[(select id from p where nome = 'retira')]);
 select is(pg_temp.espera('retira'), null, 'registrado o retorno, a cobranca para');
@@ -72,9 +69,8 @@ values ((select id from p where nome = 'retira'), 'commercial_outcome', 'closed'
 select is(pg_temp.espera('retira'), null, 'com desfecho registrado nada mais e cobrado');
 
 -- 5. Virou spam antes de ser respondido.
--- A troca de status passa pelo caminho real: o trigger de transicao grava o status_changed
--- com o status antigo, entao o par status_changed + quote_requests.status e que diz "spam".
-select pg_temp.como_operador();
+-- O status_changed do caminho real carrega o status anterior (o check de status nao aceita
+-- spam), entao quem diz que o pedido virou spam e a propria linha dele.
 select pg_temp.pedido('spam', '50 hours');
 select public.mark_site_commercial_watch_seen(array[(select id from p where nome = 'spam')]);
 update site_private.quote_requests set status = 'spam' where id = (select id from p where nome = 'spam');
