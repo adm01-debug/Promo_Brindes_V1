@@ -319,7 +319,7 @@ function approvalAction(value: unknown): ApprovalResponseAction {
   return action as ApprovalResponseAction;
 }
 
-export async function recordApprovalResponse(token: string, acao: unknown, nome?: unknown) {
+export async function recordApprovalResponse(token: string, acao: unknown, nome?: unknown, recado?: unknown) {
   if (!UUID_PATTERN.test(token)) throw new SiteDatabaseError('Este link não é válido.', 'invalid_shared_selection', 400);
   const action = approvalAction(acao);
   // O nome e opcional e nao pede cadastro: 60 caracteres no maximo, sem
@@ -327,10 +327,17 @@ export async function recordApprovalResponse(token: string, acao: unknown, nome?
   const name = typeof nome === 'string' && nome.trim()
     ? Array.from(nome, (char) => (char.codePointAt(0) ?? 0) < 32 || char === '\u007f' ? ' ' : char).join('').trim().slice(0, 60)
     : null;
+  // Z-210: o que a pessoa escreveu ao pedir ajuste. Mesma limpeza do nome, 280
+  // caracteres (o banco repete a regra). Sem isso o texto existia so na conversa
+  // do WhatsApp e sumia do sistema.
+  const note = typeof recado === 'string' && recado.trim()
+    ? Array.from(recado, (char) => (char.codePointAt(0) ?? 0) < 32 || char === '\u007f' ? ' ' : char).join('').trim().slice(0, 280)
+    : null;
   const result = await rpc<'record_approval_event', { savedAt?: string } | null>('record_approval_event', {
     p_token: token,
     p_acao: action,
     ...(name ? { p_nome_opcional: name } : {}),
+    ...(note ? { p_recado: note } : {}),
   });
   return { savedAt: result?.savedAt ?? null };
 }
