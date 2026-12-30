@@ -42,7 +42,7 @@ security definer
 set search_path = ''
 as $$
   with espera as (
-    select least(greatest(coalesce(p_hours, 24), 1), 720)::interval as prazo
+    select make_interval(hours => least(greatest(coalesce(p_hours, 24), 1), 720)) as prazo
   ),
   pedidos as (
     select 'quote'::text as kind, request.id, request.protocol, request.status, request.created_at
