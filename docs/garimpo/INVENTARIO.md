@@ -496,3 +496,35 @@ Apareceram como "SÓ EM PR FECHADA" (nenhuma PR aberta as carrega). Medicao arqu
 | `20261229120000_aprovacao_chega_ao_vendedor.sql` | **C** | viva em **#874** |
 
 **Resultado: nenhuma migration ficou perdida em PR fechada.** As 3 restantes nao tinham conteudo real.
+
+### G051 (F5) — medido contra banco real, nao mais "NAO VERIFICADO"
+
+Subi `pg-descartavel` (memoria, sem volume), apliquei **as 130 migrations da main: 130/130 sem erro**.
+Depois cruzei o codigo contra o schema real. Resultado:
+
+**Tabelas:** zero ausentes. O codigo pede `public.*` e `site_private.*`; o banco tem 30 tabelas e todas as
+chamadas resolvem.
+
+**Funcoes:** 67 nomes chamados via `.rpc()`. Descontando os falsos positivos (`__proto__`, `constructor`,
+nomes de fixture), **sobram 9 RPCs que o backoffice comercial chama e que NAO existem em nenhuma migration**:
+
+| RPC ausente | Chamada em |
+|---|---|
+| `list_site_quote_requests` | `src/lib/commercialBackoffice.ts:53` |
+| `get_site_quote_request` | `:65` |
+| `update_site_quote_status` | `:75` |
+| `list_site_contact_requests` | `:91` |
+| `update_site_contact_status` | `:107` |
+| `cancel_site_notification_backlog` | `:115` |
+| `reply_site_quote_adjustment` | `:127` |
+| `publish_site_quote_proposal` | `:143` |
+| `reprocess_site_notification_deliveries` | `:177` |
+
+**Causa:** as telas (`BackofficePage`, `ContactBackofficePage`) e os testes existem, mas **a camada de banco
+nunca foi escrita**. Toda acao do comercial no painel responde erro de funcao inexistente.
+
+**Nao e perda de branch:** procurei essas 9 funcoes em todas as 130 migrations da main e em toda a historia
+do repositorio; nenhuma foi escrita e depois removida. **E trabalho que nunca existiu**, nao trabalho apagado.
+
+**Consequencia para o criterio de aceite:** G051 deixa de ser "NAO VERIFICADO" — foi medido. Mas o item
+continua **aberto**: o banco nao tem as 9 funcoes que o codigo chama.
