@@ -60,7 +60,7 @@ select public.mark_site_commercial_watch_seen(array[(select id from p where nome
 insert into site_private.quote_request_events (quote_request_id, event_type, status, title, audience)
 values ((select id from p where nome = 'retira'), 'titular_action', 'closed', 'Titular retirou o consentimento de contato', 'internal');
 -- a retirada nao esta na lista do check de status, mas o andamento sobe para a hora dela
-update site_private.quote_requests set updated_at = now() - interval '1 hour' where id = (select id from p where nome = 'retira');
+update site_private.quote_requests set updated_at = now() where id = (select id from p where nome = 'retira');
 select is(pg_temp.espera('retira') ->> 'reason', 'titular_retirou_consentimento', 'retirou depois do aviso: o comercial precisa registrar o retorno');
 select public.mark_site_commercial_watch_seen(array[(select id from p where nome = 'retira')]);
 select is(pg_temp.espera('retira'), null, 'registrado o retorno, a cobranca para');
@@ -74,7 +74,7 @@ select pg_temp.pedido('spam', '50 hours');
 select public.mark_site_commercial_watch_seen(array[(select id from p where nome = 'spam')]);
 insert into site_private.quote_request_events (quote_request_id, event_type, title, audience)
 values ((select id from p where nome = 'spam'), 'status_changed', 'Pedido marcado como spam', 'internal');
-update site_private.quote_requests set status = 'spam', updated_at = now() - interval '1 hour' where id = (select id from p where nome = 'spam');
+update site_private.quote_requests set status = 'spam' where id = (select id from p where nome = 'spam');
 select is(pg_temp.espera('spam') ->> 'reason', 'marcado_como_spam', 'spam sem resposta pede confirmacao');
 select public.mark_site_commercial_watch_seen(array[(select id from p where nome = 'spam')]);
 select is(pg_temp.espera('spam'), null, 'confirmado, nao volta');

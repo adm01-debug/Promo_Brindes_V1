@@ -45,7 +45,8 @@ as $$
     select make_interval(hours => least(greatest(coalesce(p_hours, 24), 1), 720)) as prazo
   ),
   pedidos as (
-    select 'quote'::text as kind, request.id, request.protocol, request.status, request.created_at
+    select 'quote'::text as kind, request.id, request.protocol, request.status, request.created_at,
+           request.updated_at
     from site_private.quote_requests request
     where request.contact_name <> '[apagado a pedido do titular]'
   ),
@@ -63,11 +64,13 @@ as $$
       select event.quote_request_id as id, event.created_at as desde
       from site_private.quote_request_events event
       where event.event_type in ('status_changed', 'message', 'proposal_published')
-        and event.status is distinct from 'spam'
+       
       union all
+      -- o status pode ser alterado pelo back-office sem deixar evento: nesse caso a propria
+      -- linha do pedido e o sinal de vida, e a mudanca de status ja e andamento
       select request.id, request.updated_at
       from site_private.quote_requests request
-      where request.status <> 'new'
+      where request.status not in ('new', 'spam')
     ) sinal
     group by sinal.id
   ),
