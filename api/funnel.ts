@@ -1,3 +1,4 @@
+import { timingSafeEqual } from "node:crypto";
 import { requestSiteRpc } from "./_lib/siteDatabase.js";
 import { sendOperationalAlert } from "./_lib/operationalAlerts.js";
 import { errorClass, logServerInfo, logServerWarning } from "./_lib/observability.js";
@@ -37,19 +38,15 @@ export function janelaValida(valor: unknown): number {
   return Math.min(Math.max(Math.trunc(dias), 1), JANELA_MAXIMA_DIAS);
 }
 
-function matchesSecret(recebido: string | undefined, esperado: string): boolean {
-  if (!recebido || recebido.length !== esperado.length) return false;
-  let diferenca = 0;
-  for (let i = 0; i < esperado.length; i += 1) {
-    diferenca |= recebido.charCodeAt(i) ^ esperado.charCodeAt(i);
-  }
-  return diferenca === 0;
+function header(request: ApiRequest, nome: string): string {
+  const raw = request.headers[nome] ?? request.headers[nome.toLowerCase()];
+  return (Array.isArray(raw) ? raw[0] || "" : raw || "").trim();
 }
 
-function header(request: ApiRequest, nome: string): string | undefined {
-  const raw = request.headers[nome] ?? request.headers[nome.toLowerCase()];
-  const valor = Array.isArray(raw) ? raw[0] : raw;
-  return typeof valor === "string" ? valor.trim() : undefined;
+function matchesSecret(authorization: string, secret: string): boolean {
+  const esperado = Buffer.from(`Bearer ${secret}`);
+  const recebido = Buffer.from(authorization);
+  return esperado.length === recebido.length && timingSafeEqual(esperado, recebido);
 }
 
 export async function lerFunil(signal: AbortSignal, dias: number): Promise<FunilDoSite> {
