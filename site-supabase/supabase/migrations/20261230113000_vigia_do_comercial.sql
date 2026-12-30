@@ -92,24 +92,25 @@ begin
     where evento.event_type in ('titular_action', 'data_erased', 'commercial_watch_alert', 'commercial_outcome', 'received')
     group by evento.quote_request_id
   ),
-  -- o que o comercial ja tratou: instante do ultimo retorno registrado
+  -- o que o comercial ja tratou: instante do ultimo retorno registrado, por motivo.
+  -- Instante identico nao basta: a espera de assumir e o spam podem cair no mesmo microssegundo
   vistos as (
-    select evento.quote_request_id as id, max(evento.created_at) as visto_em
+    select evento.quote_request_id as id,
+           split_part(evento.title, '|', 1) as motivo,
+           max(evento.created_at) as visto_em
     from site_private.quote_request_events evento
     where evento.event_type = 'commercial_watch_alert'
       and evento.audience = 'internal'
-    group by evento.quote_request_id
+      and evento.title like '%|%'
+    group by evento.quote_request_id, split_part(evento.title, '|', 1)
   ),
   pendente as (
     select p.kind, p.id, p.protocol, 'aguardando_assumir'::text as motivo, p.created_at as desde
     from pedidos p cross join espera
     where p.status = 'new' and p.created_at <= espera.agora - espera.prazo
       and not exists (select 1 from andamento a where a.id = p.id)
-      and coalesce(
-            (select max(v.visto_em) from vistos v
-             where v.id = p.id
-               and (select s.avisado_em from sinais s where s.id = p.id) = v.visto_em),
-            '-infinity'::timestamptz) < p.created_at
+      and coalesce((select v.visto_em from vistos v where v.id = p.id and v.motivo = 'aguardando_assumir'),
+                   '-infinity'::timestamptz) < p.created_at
     union all
     select c.kind, c.id, c.protocol, 'aguardando_assumir', c.created_at
     from contatos c cross join espera
@@ -130,7 +131,8 @@ begin
         select 1 from site_private.quote_request_events evento
         where evento.quote_request_id = p.id and evento.event_type = 'proposal_published'
       )
-      and coalesce((select v.visto_em from vistos v where v.id = p.id), '-infinity'::timestamptz) >= p.updated_at
+      and coalesce((select v.visto_em from vistos v where v.id = p.id and v.motivo = 'marcado_como_spam'),
+                   '-infinity'::timestamptz) >= p.updated_at
     union all
     select p.kind, p.id, p.protocol, 'sem_desfecho', a.desde
     from pedidos p join andamento a on a.id = p.id
@@ -186,11 +188,14 @@ begin
   insert into site_private.quote_request_events (quote_request_id, event_type, title, audience)
   -- so o que esta na lista dada: a tabela tem leitura trancada e nao serve de base para gravar
   select (item ->> 'id')::uuid, 'commercial_watch_alert',
-         'Comercial avisado: o pedido espera uma decisao', 'internal'
+         (item ->> 'reason') || '|Comercial avisado: o pedido espera uma decisao', 'internal'
   from jsonb_array_elements(public.site_commercial_watch(24, 10000)) item
   where (item ->> 'id')::uuid = any(coalesce(p_ids, '{}'::uuid[]));
   get diagnostics v_marked = row_count;
-  raise log 'MARCA total=%', v_marked;
+  raise warning 'M1=% M2=%', v_marked,
+    (select string_agg(e.event_type||':'||left(split_part(e.title,'|',1),20)||':'||(extract(epoch from e.created_at-now())::int)::text, ',')
+       from site_private.quote_request_events e join site_private.quote_requests q on q.id=e.quote_request_id
+      where q.client_request_id='e262-spam');
   return v_marked;
 end;
 $$;

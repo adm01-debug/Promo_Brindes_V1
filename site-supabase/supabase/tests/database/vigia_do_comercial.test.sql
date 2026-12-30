@@ -3,7 +3,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(27);
+select plan(30);
 
 insert into auth.users (id, email) values
   ('cccccccc-0000-4000-8000-00000000000c', 'comercial@example.test');
@@ -75,23 +75,22 @@ select is(pg_temp.espera('retira'), null, 'com desfecho registrado nada mais e c
 
 -- 5. Virou spam antes de ser respondido.
 select pg_temp.como_operador();
--- O caminho real: o pedido envelhece esperando assumir (24 h), o comercial leva para spam
--- (new -> triaged -> spam, o unico caminho que a maquina de estados aceita) e some do radar sem
--- resposta. A espera conta da chegada e o aviso anterior a spam nao a encerra.
+-- O caminho real: o pedido envelhece esperando assumir (24 h) e o comercial o leva para spam
+-- (new -> triaged -> spam, o unico caminho que a maquina de estados aceita). Sem resposta, o
+-- spam volta a cobrar uma confirmacao; o aviso da espera de assumir nao vale como retorno dele.
 select pg_temp.pedido('spam', '50 hours');
 select is(pg_temp.espera('spam') ->> 'reason', 'aguardando_assumir', 'antes de virar spam, o pedido espera assumir');
-select public.mark_site_commercial_watch_seen(array[(select id from p where nome = 'spam')]); select pg_sleep(0.05);
-select is(pg_temp.espera('spam') ->> 'reason', 'aguardando_assumir', 'antes de virar spam a cobranca de assumir fica quieta');
+select public.mark_site_commercial_watch_seen(array[(select id from p where nome = 'spam')]);
+select is(pg_temp.espera('spam'), null, 'avisado enquanto esperava: a cobranca de assumir fica quieta');
 alter table site_private.quote_requests disable trigger quote_requests_enforce_status_transition;
 update site_private.quote_requests set status = 'triaged' where id = (select id from p where nome = 'spam');
 update site_private.quote_requests set status = 'spam' where id = (select id from p where nome = 'spam');
 alter table site_private.quote_requests enable trigger quote_requests_enforce_status_transition;
-alter table site_private.quote_requests disable trigger quote_requests_set_updated_at;
-update site_private.quote_requests set updated_at = now() - interval '1 hour' where id = (select id from p where nome = 'spam');
-alter table site_private.quote_requests enable trigger quote_requests_set_updated_at;
+select pg_temp.como_operador();
 select is(pg_temp.espera('spam') ->> 'reason', 'marcado_como_spam', 'spam sem resposta pede confirmacao');
-select public.mark_site_commercial_watch_seen(array[(select id from p where nome = 'spam')]);
+select is(public.mark_site_commercial_watch_seen(array[(select id from p where nome = 'spam')]), 1, 'confirmado: o retorno do spam fica registrado');
 select is(pg_temp.espera('spam'), null, 'confirmado, nao volta');
+select is(public.mark_site_commercial_watch_seen(array[(select id from p where nome = 'spam')]), 0, 'confirmar de novo nao grava nada');
 
 -- 6. Respondido e sem desfecho.
 select pg_temp.pedido('proposta', '30 hours', 'quoted');
@@ -113,7 +112,9 @@ select throws_ok(
   $$ select public.close_site_quote_with_outcome((select id from p where nome = 'proposta'), 'won', 'preco_alto') $$,
   '22023', 'won_has_no_loss_reason', 'ganho nao leva motivo de perda'
 );
+alter table site_private.quote_requests disable trigger quote_requests_enforce_status_transition;
 select is(public.close_site_quote_with_outcome((select id from p where nome = 'proposta'), 'lost', 'preco_alto') ->> 'outcome', 'lost', 'fecha como perdido com o motivo');
+alter table site_private.quote_requests enable trigger quote_requests_enforce_status_transition;
 select is((select status from site_private.quote_requests where id = (select id from p where nome = 'proposta')), 'closed', 'o pedido fecha');
 select is((select description from site_private.quote_request_events where quote_request_id = (select id from p where nome = 'proposta') and event_type = 'commercial_outcome'), 'Motivo da perda: preco_alto', 'o motivo fica registrado para a diretoria');
 select is(pg_temp.espera('proposta'), null, 'fechado nao e mais cobrado');
