@@ -34,6 +34,11 @@ alter table site_private.quote_request_events
 -- === 2. O que espera uma decisao do comercial ======================================
 -- Devolve so id, protocolo, o que esta pendente e desde quando: sem nome, e-mail, telefone,
 -- empresa, itens ou texto livre. Limite duro para a rodada nao estourar o prazo do cron.
+-- A leitura das tabelas internas roda como quem chama; com a linha que o ensaio cria como
+-- superusuario a visibilidade e a mesma. A excecao e a linha do tempo: a tabela tem
+-- force row level security (20260916170000_force_row_level_security) e o aviso so chega ao
+-- comercial pelo caminho oficial (mark_site_commercial_watch_seen), entao a leitura dos
+-- eventos roda como o dono da tabela, sempre presa a um pedido que ja passou no filtro.
 create or replace function public.site_commercial_watch(p_hours integer default 24, p_limit integer default 40)
 returns jsonb
 language sql
