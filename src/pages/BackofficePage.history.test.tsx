@@ -7,6 +7,7 @@ const mocks = vi.hoisted(() => ({ list: vi.fn(), detail: vi.fn(), report: vi.fn(
 vi.mock('../components/CustomerRoute', () => ({ CustomerRoute: ({ children }: { children: React.ReactNode }) => <>{children}</> }));
 vi.mock('../components/Seo', () => ({ Seo: () => null }));
 vi.mock('../lib/commercialBackoffice', () => ({
+  fetchApprovalActivityByEmail: vi.fn(async () => ({ eventos: [], links: 0 })),
   listSiteQuoteRequests: mocks.list,
   fetchSiteQuoteDetail: mocks.detail,
   fetchSiteNotificationDeliveryReport: mocks.report,
