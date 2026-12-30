@@ -41,29 +41,29 @@ alter table site_private.quote_request_events
 -- eventos roda como o dono da tabela, sempre presa a um pedido que ja passou no filtro.
 create or replace function public.site_commercial_watch(p_hours integer default 24, p_limit integer default 40)
 returns jsonb
-language sql
+language plpgsql
 stable
 security definer
 set search_path = ''
 as $$
   -- a funcao roda como dono; force row level security continua valendo (sem force, RLS e ignorado
   -- pelo dono; com force, a leitura some), entao a troca de contexto e local a estas consultas
-  with base as (
-    select set_config('row_security', 'off', true)
-  ),
-  espera as (
+begin
+  perform set_config('row_security', 'off', false);
+  return (
+  with espera as (
     select now() as agora, make_interval(hours => least(greatest(coalesce(p_hours, 24), 1), 720)) as prazo
   ),
   pedidos as (
     select 'quote'::text as kind, request.id, request.protocol, request.status, request.created_at,
            request.updated_at
-    from site_private.quote_requests request cross join base
+    from site_private.quote_requests request
     where request.contact_name <> '[apagado a pedido do titular]'
   ),
   contatos as (
     select 'contact'::text as kind, contact.id, coalesce(contact.client_request_id, left(contact.id::text, 8)) as protocol,
            contact.status, contact.created_at
-    from site_private.contact_requests contact cross join base
+    from site_private.contact_requests contact
     where contact.contact_name <> '[apagado a pedido do titular]'
   ),
   andamento as (
@@ -141,6 +141,9 @@ as $$
       )
       and coalesce(s.desfecho_em, '-infinity'::timestamptz) < a.desde
       and coalesce(s.avisado_em, '-infinity'::timestamptz) < a.desde
+  ),
+  pendencias as (
+    select * from pendente
   )
   select coalesce(jsonb_agg(jsonb_build_object(
     'kind', pendente.kind,
@@ -151,10 +154,12 @@ as $$
   ) order by pendente.desde), '[]'::jsonb)
   from (
     select distinct on (kind, id) kind, id, protocol, motivo, desde
-    from (select * from pendente order by desde desc) mais_novo
+    from (select * from pendencias order by desde desc) mais_novo
     order by kind, id
     limit least(greatest(coalesce(p_limit, 40), 1), 100)
-  ) pendente;
+  ) pendente
+  );
+end;
 $$;
 revoke all on function public.site_commercial_watch(integer, integer) from public, anon, authenticated;
 grant execute on function public.site_commercial_watch(integer, integer) to service_role, site_api;

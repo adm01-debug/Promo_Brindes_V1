@@ -73,6 +73,8 @@ select is(pg_temp.espera('retira'), null, 'com desfecho registrado nada mais e c
 -- O status_changed do caminho real carrega o status anterior (o check de status nao aceita
 -- spam), entao quem diz que o pedido virou spam e a propria linha dele.
 select pg_temp.pedido('spam', '50 hours');
+-- o spam nao passa pela cobranca de assumir (a linha dele nao fica em 'new'): quem avisa e o
+-- passo do spam. O aviso daqui simula a rodada anterior a ele virar spam.
 select public.mark_site_commercial_watch_seen(array[(select id from p where nome = 'spam')]);
 -- o spam ja tem 30 horas: o aviso anterior a isso nao encerra a pendencia
 alter table site_private.quote_requests disable trigger quote_requests_set_updated_at;
