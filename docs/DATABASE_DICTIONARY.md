@@ -1,6 +1,6 @@
 # Dicionário de dados — site_private (Etapa 35)
 
-Gerado por `npm run db:site:dictionary` a partir de `pg_description` no banco local, na versão do schema da migration mais recente (2026-12-29). Não editar à mão — a fonte de verdade é o comentário na migration (`comment on table`/`comment on column`); rode o script de novo depois de qualquer mudança de schema.
+Gerado por `npm run db:site:dictionary` a partir de `pg_description` no banco local, na versão do schema da migration mais recente (2026-12-30). Não editar à mão — a fonte de verdade é o comentário na migration (`comment on table`/`comment on column`); rode o script de novo depois de qualquer mudança de schema.
 
 ## Tabelas
 
@@ -681,6 +681,7 @@ Trilha do exercicio dos direitos do titular (LGPD art. 18) na Area do Cliente: a
 | `set_my_magazine_archived` | `p_id uuid, p_archived boolean` | Z-249: arquiva ou desarquiva uma revista do auth.uid(). Devolve false quando o id nao pertence a conta. |
 | `set_my_occasion_favorite` | `p_occasion_id text, p_saved boolean` | Adiciona ou remove data favorita da conta autenticada; rejeita estado ausente. |
 | `set_my_selection_archived` | `p_id uuid, p_expected_version integer, p_archived boolean` | — |
+| `site_funnel` | `p_days integer` | E140: etapas do funil do site (recebidos, com perfil, atendidos, com proposta, fechados) em N dias. So numeros: nao devolve id nem dado de pessoa. |
 | `site_notification_queue_health` | `` | F-11: saúde da fila por canal. eligibleCount usa o mesmo critério do claim (status pronto, dentro da janela, pedido não spam e não anonimizado); outOfWindowCount conta o pending/failed que o próximo claim vai cancelar; suppressedCount é o bloqueio ativo de supressão; exhaustedCount conta só a esgotada que o operador consegue reabrir (é o único que dispara alerta) e expiredExhaustedCount a esgotada que o painel desabilita (fora da janela, spam ou pedido apagado). |
 | `site_quotes_awaiting_first_reply` | `p_limit integer` | Pedidos sem primeira resposta e nunca lembrados, com a hora de chegada. O site decide pelo prazo de 4 horas uteis. Sem dado de pessoa. |
 | `site_quotes_without_progress` | `p_limit integer` | Pedidos abertos que passaram de um marco (24 h sem ninguem assumir, 10 ou 15 dias parados) e ainda nao foram lembrados nele. So protocolo, marco e horas: sem dado de pessoa. |
