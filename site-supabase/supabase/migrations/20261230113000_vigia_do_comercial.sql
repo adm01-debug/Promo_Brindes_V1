@@ -194,11 +194,12 @@ security definer
 set search_path = ''
 as $$
 declare
-  v_operator site_private.commercial_operators := site_private.assert_site_operator();
   v_outcome text := lower(btrim(coalesce(p_outcome, '')));
   v_reason text := nullif(lower(btrim(coalesce(p_loss_reason, ''))), '');
   v_protocol text;
 begin
+  -- so o operador do comercial registra desfecho; nao interessa quem e, basta valer
+  perform site_private.assert_site_operator();
   if v_outcome not in ('won', 'lost') then
     raise exception using errcode = '22023', message = 'invalid_quote_outcome';
   end if;
