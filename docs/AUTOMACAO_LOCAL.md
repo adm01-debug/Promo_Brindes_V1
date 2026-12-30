@@ -98,8 +98,6 @@ Os registros `legacy` abaixo preservam ferramentas anteriores e seus chamadores;
 | `scripts/graphify.mjs`                        | `node scripts/graphify.mjs`                          | package.json:scripts                                                                 |
 | `scripts/inventario/gerar-banco.mjs`          | `node scripts/inventario/gerar-banco.mjs`            | package.json:scripts, .github/workflows/inventario-estado-semanal.yml                |
 | `scripts/inventario/mudou-conteudo.mjs`       | `node scripts/inventario/mudou-conteudo.mjs`         | package.json:scripts, .github/workflows/inventario-estado-semanal.yml                |
-| `scripts/liberar-preview-e2e.sh`             | `bash scripts/liberar-preview-e2e.sh`                | G009: encerra o dono da porta do vite preview antes do Playwright (roda na imagem do navegador, onde so bash e ss existem); chamado por `scripts/run-e2e.mjs` no cross-browser |
-| `scripts/liberar-preview-e2e.mjs`            | `node scripts/liberar-preview-e2e.mjs`               | G009: atalho de Node do mesmo liberador, para Windows e para o registro com chamador explicito |
 | `scripts/normalize-vercel-deployment-url.mjs` | `node scripts/normalize-vercel-deployment-url.mjs`   | .github/workflows/release.yml                                                        |
 | `scripts/regras_negocio/generate.py`          | `python3 scripts/regras_negocio/generate.py`         | package.json:scripts, .github/workflows/contexto.yml                                 |
 | `scripts/regras_negocio/indice.py`            | `python3 scripts/regras_negocio/indice.py`           | package.json:scripts, .github/workflows/contexto.yml                                 |
