@@ -66,7 +66,7 @@ as $$
       union all
       select request.id, request.updated_at
       from site_private.quote_requests request
-      where request.status <> 'new'
+      where request.status not in ('new', 'spam')
     ) sinal
     group by sinal.id
   ),
@@ -81,11 +81,16 @@ as $$
     group by evento.quote_request_id
   ),
   -- quando o pedido virou spam (o status_changed mais recente para spam)
+  -- o status do evento nao aceita 'spam' (vocabulario do cliente), entao a marcacao vem
+  -- do proprio pedido: o ultimo sinal de status do pedido enquanto ele esta como spam
   virou_spam as (
-    select evento.quote_request_id as id, max(evento.created_at) as spam_em
-    from site_private.quote_request_events evento
-    where evento.event_type = 'status_changed' and evento.status = 'spam'
-    group by evento.quote_request_id
+    select request.id, coalesce(
+      (select max(evento.created_at) from site_private.quote_request_events evento
+        where evento.quote_request_id = request.id and evento.event_type = 'status_changed'),
+      request.updated_at
+    ) as spam_em
+    from site_private.quote_requests request
+    where request.status = 'spam'
   ),
   pendente as (
     -- a) pedido novo esperando alguem assumir
