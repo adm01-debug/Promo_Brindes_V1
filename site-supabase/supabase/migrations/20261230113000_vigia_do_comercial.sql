@@ -251,7 +251,9 @@ begin
   return jsonb_build_object('status', 'closed', 'outcome', v_outcome, 'lossReason', v_reason, 'protocol', v_protocol);
 end;
 $$;
+-- leitura restrita intencional: quote_requests.status/updated_at - o fechamento le o pedido para
+-- conferir se ele ainda esta aberto; nao devolve dado de pessoa; exige operador do site (assert_site_operator)
 revoke all on function public.close_site_quote_with_outcome(uuid, text, text) from public, anon;
-grant execute on function public.close_site_quote_with_outcome(uuid, text, text) to authenticated, service_role;
+grant execute on function public.close_site_quote_with_outcome(uuid, text, text) to service_role;
 comment on function public.close_site_quote_with_outcome(uuid, text, text) is
   'E262: fecha o pedido registrando ganho ou perdido. Perdido exige o motivo entre os sete aprovados (invalid_quote_outcome, loss_reason_required, won_has_no_loss_reason, quote_request_not_open).';
