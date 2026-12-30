@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 531,
- "arestas": 1628,
+ "nos": 532,
+ "arestas": 1632,
  "hubs": [
   {
    "arquivo": "src/types.ts",
@@ -38,7 +38,7 @@
   },
   {
    "arquivo": "api/_lib/observability.ts",
-   "importado_por": 30
+   "importado_por": 31
   },
   {
    "arquivo": "api/_lib/apiTypes.ts",
@@ -58,7 +58,7 @@
   },
   {
    "arquivo": "api/_lib/siteDatabase.ts",
-   "importado_por": 22
+   "importado_por": 23
   },
   {
    "arquivo": "src/lib/quoteItems.ts",
@@ -77,16 +77,16 @@
    "importado_por": 19
   },
   {
+   "arquivo": "api/_lib/leadHandler.ts",
+   "importado_por": 19
+  },
+  {
    "arquivo": "src/lib/images.ts",
    "importado_por": 19
   },
   {
    "arquivo": "shared/pageMeta.ts",
    "importado_por": 18
-  },
-  {
-   "arquivo": "api/_lib/leadHandler.ts",
-   "importado_por": 17
   },
   {
    "arquivo": "src/lib/featureFlags.ts",
@@ -137,6 +137,10 @@
    "importado_por": 14
   },
   {
+   "arquivo": "api/_lib/operationalAlerts.ts",
+   "importado_por": 13
+  },
+  {
    "arquivo": "src/lib/customerAccount.ts",
    "importado_por": 13
   },
@@ -158,10 +162,6 @@
   },
   {
    "arquivo": "src/lib/overlayDismiss.ts",
-   "importado_por": 12
-  },
-  {
-   "arquivo": "src/lib/siteRpc.ts",
    "importado_por": 12
   }
  ],

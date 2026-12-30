@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 637,
+ "total": 639,
  "por_tipo": {
   "contrato": 18,
   "e2e": 58,
   "pytest": 4,
-  "unit": 488
+  "unit": 489
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "tests/",
-   "arquivos": 190
+   "arquivos": 191
   },
   {
    "padrao": "e2e/",
@@ -3947,6 +3947,17 @@
    "casos": 3
   },
   {
+   "arquivo": "tests/api/funnel.test.ts",
+   "tipo": "unit",
+   "linhas": 128,
+   "testa": [
+    "api/_lib/leadHandler.ts",
+    "api/_lib/operationalAlerts.ts",
+    "api/funnel.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "tests/api/health.test.ts",
    "tipo": "unit",
    "linhas": 154,
@@ -5384,6 +5395,7 @@
   "site-supabase/supabase/tests/database/fila_de_avisos_cuidada.test.sql",
   "site-supabase/supabase/tests/database/force_rls_hygiene.test.sql",
   "site-supabase/supabase/tests/database/function_catalog_hygiene.test.sql",
+  "site-supabase/supabase/tests/database/funil_do_site.test.sql",
   "site-supabase/supabase/tests/database/kit_composition.test.sql",
   "site-supabase/supabase/tests/database/kit_persistence_guards.test.sql",
   "site-supabase/supabase/tests/database/lead_captado.test.sql",
@@ -5436,10 +5448,10 @@
   "api/_lib/ideasPrompt.ts": 2,
   "api/_lib/identifiers.ts": 1,
   "api/_lib/imageMetadata.ts": 1,
-  "api/_lib/leadHandler.ts": 13,
+  "api/_lib/leadHandler.ts": 14,
   "api/_lib/notificationProviders.ts": 1,
   "api/_lib/notificationTypes.ts": 1,
-  "api/_lib/operationalAlerts.ts": 3,
+  "api/_lib/operationalAlerts.ts": 4,
   "api/_lib/pageShell.ts": 3,
   "api/_lib/pedidosParados.ts": 2,
   "api/_lib/persuasionGuard.ts": 1,
@@ -5463,6 +5475,7 @@
   "api/contact-requests.ts": 4,
   "api/cron-watchdog.ts": 2,
   "api/customer-proposals.ts": 3,
+  "api/funnel.ts": 1,
   "api/health.ts": 1,
   "api/ideas.ts": 3,
   "api/kit-ai.ts": 2,

@@ -1,9 +1,9 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 278,
+ "total": 279,
  "por_camada": {
-  "api": 83,
+  "api": 84,
   "context": 4,
   "lib": 188,
   "python": 3
@@ -739,12 +739,12 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "usado_por_modulos": [
     "api",
     "api/_lib"
    ],
-   "coberto_por_testes": 13,
+   "coberto_por_testes": 14,
    "orfao": false
   },
   {
@@ -841,7 +841,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 30,
+   "usado_por": 31,
    "usado_por_modulos": [
     "api",
     "api/_lib"
@@ -858,7 +858,7 @@
     "sendOperationalAlert"
    ],
    "export_default": null,
-   "linhas": 131,
+   "linhas": 132,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -873,12 +873,12 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 8,
+   "usado_por": 9,
    "usado_por_modulos": [
     "api",
     "api/_lib"
    ],
-   "coberto_por_testes": 3,
+   "coberto_por_testes": 4,
    "orfao": false
   },
   {
@@ -1490,7 +1490,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 19,
+   "usado_por": 20,
    "usado_por_modulos": [
     "api",
     "api/_lib"
@@ -1864,6 +1864,41 @@
    "usado_por": 0,
    "usado_por_modulos": [],
    "coberto_por_testes": 3,
+   "orfao": false
+  },
+  {
+   "arquivo": "api/funnel.ts",
+   "camada": "api",
+   "exports": [
+    "EtapaDoFunil",
+    "FUNNEL_TIMEOUT_MS",
+    "FunilDoSite",
+    "JANELA_MAXIMA_DIAS",
+    "JANELA_PADRAO_DIAS",
+    "handler",
+    "janelaValida",
+    "lerFunil"
+   ],
+   "export_default": "handler",
+   "linhas": 104,
+   "tabelas": [],
+   "rpcs": [
+    "site_funnel"
+   ],
+   "edges": [],
+   "env": [
+    "CRON_SECRET",
+    "OPERATIONS_ALERT_WEBHOOK_URL"
+   ],
+   "externos": [
+    "node:crypto"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {

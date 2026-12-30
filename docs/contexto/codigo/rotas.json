@@ -2,8 +2,8 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "resumo": {
-  "urls": 65,
-  "rotas_http_backend": 28,
+  "urls": 66,
+  "rotas_http_backend": 29,
   "vistas_por_id": 0,
   "itens_menu": 15,
   "lazy": 37
@@ -569,6 +569,44 @@
     "anon"
    ],
    "arquivos_puxados": 27
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "api",
+   "caminho": "/api/funnel",
+   "componente": "funnel",
+   "arquivo": "api/funnel.ts",
+   "definida_em": "vercel/api",
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [
+    "check_cron_heartbeats",
+    "check_site_rate_limit",
+    "claim_site_commercial_team_alert",
+    "claim_site_notification_deliveries",
+    "claim_site_quote_notification",
+    "create_site_contact_request",
+    "create_site_quote_request",
+    "finalize_site_notification_delivery",
+    "preflight_site_lead_request",
+    "record_cron_heartbeat",
+    "record_site_notification_dispatch_started",
+    "record_site_notification_provider_acceptance",
+    "site_funnel",
+    "site_notification_queue_health"
+   ],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "anon"
+   ],
+   "arquivos_puxados": 26
   },
   {
    "protegida": false,
@@ -3241,6 +3279,67 @@
    "chamada_por": [
     "src/pages/CustomerQuotePage.tsx"
    ]
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/api/funnel",
+   "arquivo": "api/funnel.ts",
+   "tabelas": [],
+   "env": [
+    "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
+    "COMMERCIAL_TEAM_WEBHOOK_URL",
+    "CRON_SECRET",
+    "LEAD_SCHEMA_STRICT",
+    "OPERATIONS_ALERT_WEBHOOK_TOKEN",
+    "OPERATIONS_ALERT_WEBHOOK_URL",
+    "RESEND_API_KEY",
+    "SITE_EMAIL_FROM",
+    "SITE_PREVIEW_SUPABASE_PROJECT_REF",
+    "SITE_PUBLIC_ORIGIN",
+    "SITE_REQUEST_HASH_SALT",
+    "SITE_SUPABASE_SECRET_KEY",
+    "SITE_SUPABASE_SERVICE_JWT",
+    "SITE_SUPABASE_URL",
+    "VERCEL_BRANCH_URL",
+    "VERCEL_ENV",
+    "VERCEL_URL",
+    "VITE_SITE_SUPABASE_PUBLISHABLE_KEY",
+    "WHATSAPP_ACCESS_TOKEN",
+    "WHATSAPP_GRAPH_API_VERSION",
+    "WHATSAPP_PHONE_NUMBER_ID",
+    "WHATSAPP_QUOTE_TEMPLATE"
+   ],
+   "rpcs": [
+    "check_cron_heartbeats",
+    "check_site_rate_limit",
+    "claim_site_commercial_team_alert",
+    "claim_site_notification_deliveries",
+    "claim_site_quote_notification",
+    "create_site_contact_request",
+    "create_site_quote_request",
+    "finalize_site_notification_delivery",
+    "preflight_site_lead_request",
+    "record_cron_heartbeat",
+    "record_site_notification_dispatch_started",
+    "record_site_notification_provider_acceptance",
+    "site_funnel",
+    "site_notification_queue_health"
+   ],
+   "diretos": {
+    "tabelas": [],
+    "rpcs": [
+     "site_funnel"
+    ],
+    "env": [
+     "CRON_SECRET",
+     "OPERATIONS_ALERT_WEBHOOK_URL"
+    ]
+   },
+   "origem": "vercel/api",
+   "rewrites_de": [],
+   "cron": null,
+   "max_duration": 15,
+   "chamada_por": []
   },
   {
    "metodo": "GET,HEAD",

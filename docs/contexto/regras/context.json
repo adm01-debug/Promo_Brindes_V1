@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "6067362567476aff6b1efc370aee54d11b504ee1",
+  "sha": "d36f6a2560c2bab563810a8020285aaa5c77043d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-30 19:11 UTC",
-  "files_total": 1783,
-  "code_files": 1309,
-  "code_lines": 187824,
+  "generated_at": "2026-12-30 21:51 UTC",
+  "files_total": 1788,
+  "code_files": 1314,
+  "code_lines": 188276,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "92a7c593d928e9bd",
+ "facts_hash": "c24402c2135f318a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -372,9 +372,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 673,
+   ".ts": 675,
    ".tsx": 301,
-   ".sql": 208,
+   ".sql": 211,
    ".mjs": 118,
    ".py": 8,
    ".js": 1
@@ -6729,6 +6729,24 @@
      "novos",
      "site_private"
     ]
+   },
+   "site_funnel": {
+    "args": "p_days integer default 30",
+    "returns": "jsonb",
+    "lang": "sql",
+    "src": "site-supabase/supabase/migrations/20261230140000_funil_do_site.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "with janela as ( select greatest(coalesce(p_days, 30), 1) as dias ), base as ( select r.id, r.status, r.created_at, r.customer_user_id is not null as tem_perfil, exists ( select 1 from site_private.proposal_documents d where d.quote_request_id = r.id and d.published_at is not null ) as tem_proposta from site_private.quote_requests r, janela j where r.status <> 'spam' and r.created_at >= now() - make_interval(days => j.dias) ), passos(ordem, etapa, chave) as ( values (1, 'recebidos', 'recebidos'), (2, 'com_perfil', 'com_perfil'), (3, 'atendidos', 'atendidos'), (4, 'com_proposta', 'com_proposta'), (5, 'fechados', 'fechados') ), marcado as ( select b.*, true as recebidos, b.tem_perfil as com_pe …",
+    "raises": [],
+    "tables": [
+     "base",
+     "janela",
+     "lateral",
+     "marcado",
+     "passos",
+     "site_private"
+    ]
    }
   },
   "enums": {},
@@ -7419,7 +7437,8 @@
    "site-supabase/supabase/migrations/20261227070000_primeira_resposta_4h_uteis.sql",
    "site-supabase/supabase/migrations/20261229090000_vigia_acompanha_novos_intervalos.sql",
    "site-supabase/supabase/migrations/20261229110000_vigia_retencao_diaria.sql",
-   "site-supabase/supabase/migrations/20261229200000_client_errors.sql"
+   "site-supabase/supabase/migrations/20261229200000_client_errors.sql",
+   "site-supabase/supabase/migrations/20261230140000_funil_do_site.sql"
   ],
   "rls": {
    "site_private.quote_requests": "forced",
@@ -12306,6 +12325,22 @@
     "objkind": "function",
     "roles": "site_api, service_role",
     "src": "site-supabase/supabase/migrations/20261229200000_client_errors.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "site_funnel",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261230140000_funil_do_site.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "site_funnel",
+    "objkind": "function",
+    "roles": "site_api, service_role",
+    "src": "site-supabase/supabase/migrations/20261230140000_funil_do_site.sql"
    }
   ],
   "raises": [
@@ -15435,6 +15470,14 @@
     ]
    },
    {
+    "route": "/api/funnel",
+    "file": "api/funnel.ts",
+    "cron": "",
+    "methods": [
+     "GET"
+    ]
+   },
+   {
     "route": "/api/health",
     "file": "api/health.ts",
     "cron": "",
@@ -15623,8 +15666,8 @@
   },
   {
    "module": "api",
-   "files": 84,
-   "lines": 10761,
+   "files": 85,
+   "lines": 10866,
    "tables": [],
    "exports": [
     "approval-token.ts: handler, async",
@@ -15636,6 +15679,7 @@
     "contact-requests.ts: handler, async",
     "cron-watchdog.ts: CRON_WATCHDOG_TIMEOUT_MS, isUnhealthy, ATRASO_QUE_AVISA_SEGUNDOS, mereceAviso, handler, async",
     "customer-proposals.ts: REQUEST_TIMEOUT_MS, handler, async",
+    "funnel.ts: FUNNEL_TIMEOUT_MS, JANELA_PADRAO_DIAS, JANELA_MAXIMA_DIAS, EtapaDoFunil, FunilDoSite, janelaValida",
     "health.ts: handler, async",
     "ideas.ts: IDEA_DAILY_LIMIT, IDEA_GLOBAL_DAILY_LIMIT, IDEA_GLOBAL_ALERT_PERCENT, ideaRequestSchema, IdeaRequest, IdeaDeps",
     "kit-ai.ts: KIT_AI_DAILY_LIMIT, KIT_AI_GLOBAL_DAILY_LIMIT, kitAiRequestSchema, KitAiRequest, KitAiResponseBody, KitAiDeps",
@@ -15665,8 +15709,7 @@
     "contractVersion.ts: ContractVersion, CONTRACT_VERSION_HEADER, contractVersionHeaders, resolveContractVersion",
     "contracts.ts: LeadKind, NormalizedQuoteItem, NormalizedCampaignBrief, NormalizedQuoteBriefing, NormalizedQuotePayload, NormalizedLeadPayload",
     "cronHeartbeats.ts: CronName, CRON_HEARTBEAT_TIMEOUT_MS, recordCronHeartbeat, CronHeartbeatStatus, readCronHeartbeats",
-    "curatedPagePreviews.ts: CuratedPagePreview, catalogPreviews, occasionPreviews",
-    "eventosDespachante.ts: EVENTOS_TIMEOUT_MS, ResumoDosEventos, chaveDoSegredo, cabecalhosDoAviso, despacharEventos"
+    "curatedPagePreviews.ts: CuratedPagePreview, catalogPreviews, occasionPreviews"
    ],
    "docs": [
     "cnpj.ts: Z-251 · CNPJ preenche empresa e setor A pessoa digita o CNPJ no orçamento e recebe razão social, nome fantasia e o setor (descrição do CNAE principal) prontos e editáveis. A consulta é feita no servidor para não expor o visitante a provedores de terceiros e para caber no limite de uso: 20 consultas …",
@@ -15697,6 +15740,7 @@
     "api/contact-requests.ts",
     "api/cron-watchdog.ts",
     "api/customer-proposals.ts",
+    "api/funnel.ts",
     "api/health.ts",
     "api/ideas.ts",
     "api/kit-ai.ts",
@@ -15765,8 +15809,7 @@
     "api/_lib/schemas/campaignToken.ts",
     "api/_lib/schemas/customerProposal.ts",
     "api/_lib/schemas/lead.ts",
-    "api/_lib/schemas/pages.ts",
-    "api/_lib/schemas/resendEvent.ts"
+    "api/_lib/schemas/pages.ts"
    ]
   },
   {
@@ -16102,7 +16145,7 @@
   {
    "module": "shared",
    "files": 44,
-   "lines": 5899,
+   "lines": 5900,
    "tables": [],
    "exports": [
     "approvalToken.ts: APPROVAL_TOKEN_NAME_LIMIT, APPROVAL_TOKEN_IDEA_LIMIT, APPROVAL_TOKEN_AUTHOR_LIMIT, APPROVAL_TOKEN_TTL_SECONDS, ApprovalTokenPayload, approvalAuthorName",
@@ -16202,8 +16245,8 @@
   },
   {
    "module": "site-supabase",
-   "files": 199,
-   "lines": 35186,
+   "files": 202,
+   "lines": 35404,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -16872,8 +16915,8 @@
   },
   {
    "module": "tests",
-   "files": 190,
-   "lines": 27161,
+   "files": 191,
+   "lines": 27289,
    "tables": [
     "constructor",
     "quote_requests",
@@ -16993,6 +17036,7 @@
     "tests/api/eventos-despachante.test.ts",
     "tests/api/eventos-vigia.test.ts",
     "tests/api/fatorx-smoke.test.ts",
+    "tests/api/funnel.test.ts",
     "tests/api/health.test.ts",
     "tests/api/ideas.adversarial.test.ts",
     "tests/api/ideas.test.ts",
@@ -17000,8 +17044,7 @@
     "tests/api/kit-ai.test.ts",
     "tests/api/kit-packaging.test.ts",
     "tests/api/lead-requests.test.ts",
-    "tests/api/llms-full.test.ts",
-    "tests/api/maxDuration.test.ts"
+    "tests/api/llms-full.test.ts"
    ]
   }
  ],
@@ -17212,10 +17255,12 @@
    "CRON_SECRET": [
     "api/commercial-alerts.ts",
     "api/cron-watchdog.ts",
+    "api/funnel.ts",
     "api/notifications.ts",
     "api/retention.ts",
     "scripts/ai-context/cenarios.mjs",
     "scripts/ai-context/gerar.unit.mjs",
+    "tests/api/funnel.test.ts",
     "tests/api/notifications.test.ts",
     "tests/api/retention.test.ts"
    ],
@@ -17319,6 +17364,7 @@
     "api/_lib/operationalAlerts.ts",
     "api/commercial-alerts.ts",
     "api/cron-watchdog.ts",
+    "api/funnel.ts",
     "api/notifications.ts",
     "api/product-page.ts",
     "api/retention.ts",
@@ -19036,6 +19082,10 @@
    {
     "file": "api/customer-proposals.ts",
     "msg": "unsafe_signed_url"
+   },
+   {
+    "file": "api/funnel.ts",
+    "msg": "site_funnel_${response.status}"
    },
    {
     "file": "api/ideas.ts",
@@ -24181,6 +24231,21 @@
     "value": "4 * 1024"
    },
    {
+    "file": "api/funnel.ts",
+    "name": "FUNNEL_TIMEOUT_MS",
+    "value": "8_000"
+   },
+   {
+    "file": "api/funnel.ts",
+    "name": "JANELA_PADRAO_DIAS",
+    "value": "30"
+   },
+   {
+    "file": "api/funnel.ts",
+    "name": "JANELA_MAXIMA_DIAS",
+    "value": "365"
+   },
+   {
     "file": "api/ideas.ts",
     "name": "IDEA_DAILY_LIMIT",
     "value": "10"
@@ -27264,6 +27329,12 @@
    }
   ],
   "calc_fns": [
+   {
+    "file": "api/funnel.ts",
+    "name": "janelaValida",
+    "params": "valor: unknown",
+    "body": "const dias = Number(valor); if (!Number.isFinite(dias)) return JANELA_PADRAO_DIAS; return Math.min(Math.max(Math.trunc(dias), 1), JANELA_MAXIMA_DIAS);"
+   },
    {
     "file": "api/notification-events-resend.ts",
     "name": "applyResendEvent",
@@ -33549,6 +33620,42 @@
    {
     "file": "site-supabase/supabase/tests/database/function_catalog_hygiene.test.sql",
     "name": "idem para site_private"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/funil_do_site.test.sql",
+    "name": "o funil existe como funcao do banco"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/funil_do_site.test.sql",
+    "name": "o retrato tem as etapas e a contagem por status"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/funil_do_site.test.sql",
+    "name": "sao cinco etapas, na ordem do que o cliente vive"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/funil_do_site.test.sql",
+    "name": "a primeira etapa e o pedido recebido"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/funil_do_site.test.sql",
+    "name": "a ultima etapa e o pedido fechado"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/funil_do_site.test.sql",
+    "name": "pedido marcado como spam nao entra no funil"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/funil_do_site.test.sql",
+    "name": "o pedido fechado aparece em fechados"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/funil_do_site.test.sql",
+    "name": "so o pedido da semente que nao fechou fica parado na proposta"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/funil_do_site.test.sql",
+    "name": "o retrato nao devolve nome, empresa, e-mail nem telefone"
    },
    {
     "file": "site-supabase/supabase/tests/database/kit_composition.test.sql",
@@ -49759,6 +49866,30 @@
     "name": "mantem a rota em 503 ai_unavailable em vez de tentar a rede"
    },
    {
+    "file": "tests/api/funnel.test.ts",
+    "name": "funil do site (E140)"
+   },
+   {
+    "file": "tests/api/funnel.test.ts",
+    "name": "recusa quem nao tem o segredo do cron"
+   },
+   {
+    "file": "tests/api/funnel.test.ts",
+    "name": "devolve o retrato do funil sem dado de pessoa"
+   },
+   {
+    "file": "tests/api/funnel.test.ts",
+    "name": "respeita a janela pedida e limita o maximo"
+   },
+   {
+    "file": "tests/api/funnel.test.ts",
+    "name": "falha do banco vira 503 com aviso de operacao, sem vazar detalhe"
+   },
+   {
+    "file": "tests/api/funnel.test.ts",
+    "name": "so aceita GET"
+   },
+   {
     "file": "tests/api/health.test.ts",
     "name": "PF-75: /api/health confere a configuração do banco sem expor segredo"
    },
@@ -57323,6 +57454,24 @@
      "novos",
      "site_private"
     ]
+   },
+   "site_funnel": {
+    "args": "p_days integer default 30",
+    "returns": "jsonb",
+    "lang": "sql",
+    "src": "site-supabase/supabase/migrations/20261230140000_funil_do_site.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "with janela as ( select greatest(coalesce(p_days, 30), 1) as dias ), base as ( select r.id, r.status, r.created_at, r.customer_user_id is not null as tem_perfil, exists ( select 1 from site_private.proposal_documents d where d.quote_request_id = r.id and d.published_at is not null ) as tem_proposta from site_private.quote_requests r, janela j where r.status <> 'spam' and r.created_at >= now() - make_interval(days => j.dias) ), passos(ordem, etapa, chave) as ( values (1, 'recebidos', 'recebidos'), (2, 'com_perfil', 'com_perfil'), (3, 'atendidos', 'atendidos'), (4, 'com_proposta', 'com_proposta'), (5, 'fechados', 'fechados') ), marcado as ( select b.*, true as recebidos, b.tem_perfil as com_pe …",
+    "raises": [],
+    "tables": [
+     "base",
+     "janela",
+     "lateral",
+     "marcado",
+     "passos",
+     "site_private"
+    ]
    }
   },
   "db_enums": {},
@@ -59488,6 +59637,14 @@
     ]
    },
    {
+    "route": "/api/funnel",
+    "file": "api/funnel.ts",
+    "cron": "",
+    "methods": [
+     "GET"
+    ]
+   },
+   {
     "route": "/api/health",
     "file": "api/health.ts",
     "cron": "",
@@ -59772,6 +59929,7 @@
    "set_my_magazine_archived",
    "set_my_occasion_favorite",
    "set_my_selection_archived",
+   "site_funnel",
    "site_quotes_awaiting_first_reply",
    "site_quotes_without_progress",
    "suppress_notification_delivery",
@@ -64624,6 +64782,22 @@
     "objkind": "function",
     "roles": "site_api, service_role",
     "src": "site-supabase/supabase/migrations/20261229200000_client_errors.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "site_funnel",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261230140000_funil_do_site.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "site_funnel",
+    "objkind": "function",
+    "roles": "site_api, service_role",
+    "src": "site-supabase/supabase/migrations/20261230140000_funil_do_site.sql"
    }
   ],
   "guards": [],
@@ -65415,6 +65589,49 @@
    ],
    "temporal": [
     "body: JSON.stringify({ expiresIn: 60 }),"
+   ]
+  },
+  "api/funnel.ts": {
+   "path": "api/funnel.ts",
+   "lines": 104,
+   "exports": [
+    "const FUNNEL_TIMEOUT_MS",
+    "const JANELA_PADRAO_DIAS",
+    "const JANELA_MAXIMA_DIAS",
+    "type EtapaDoFunil",
+    "type FunilDoSite",
+    "function janelaValida",
+    "function lerFunil",
+    "function handler",
+    "default async"
+   ],
+   "env": [
+    "CRON_SECRET",
+    "OPERATIONS_ALERT_WEBHOOK_URL"
+   ],
+   "errors": [
+    "site_funnel_${response.status}"
+   ],
+   "params": [
+    {
+     "name": "FUNNEL_TIMEOUT_MS",
+     "value": "8_000"
+    },
+    {
+     "name": "JANELA_PADRAO_DIAS",
+     "value": "30"
+    },
+    {
+     "name": "JANELA_MAXIMA_DIAS",
+     "value": "365"
+    }
+   ],
+   "calc_fns": [
+    {
+     "name": "janelaValida",
+     "params": "valor: unknown",
+     "body": "const dias = Number(valor); if (!Number.isFinite(dias)) return JANELA_PADRAO_DIAS; return Math.min(Math.max(Math.trunc(dias), 1), JANELA_MAXIMA_DIAS);"
+    }
    ]
   },
   "api/health.ts": {
@@ -66774,7 +66991,7 @@
   },
   "api/_lib/operationalAlerts.ts": {
    "path": "api/_lib/operationalAlerts.ts",
-   "lines": 131,
+   "lines": 132,
    "exports": [
     "const OPERATIONAL_ALERT_TIMEOUT_MS",
     "type OperationalAlertEvent",
@@ -72196,7 +72413,7 @@
   },
   "shared/site-database.types.ts": {
    "path": "shared/site-database.types.ts",
-   "lines": 2636,
+   "lines": 2637,
    "exports": [
     "type Json",
     "type Database",
@@ -73152,6 +73369,11 @@
   "site-supabase/supabase/migrations/20261229200000_client_errors.sql": {
    "path": "site-supabase/supabase/migrations/20261229200000_client_errors.sql",
    "lines": 111,
+   "uses_service_role": true
+  },
+  "site-supabase/supabase/migrations/20261230140000_funil_do_site.sql": {
+   "path": "site-supabase/supabase/migrations/20261230140000_funil_do_site.sql",
+   "lines": 114,
    "uses_service_role": true
   },
   "site-supabase/supabase/tests/database/account_kits.test.sql": {
@@ -74456,6 +74678,30 @@
     "idem para site_private"
    ]
   },
+  "site-supabase/supabase/tests/database/funil_do_site.test.sql": {
+   "path": "site-supabase/supabase/tests/database/funil_do_site.test.sql",
+   "lines": 92,
+   "is_test": true,
+   "temporal": [
+    "('funil-teste-1', repeat('a', 64), 'site-promo-brindes', 'new', 'Teste Um', 'Empresa A', 'funil1@exemplo.com.br', '11999990001', now() - interval '1 day', now() …",
+    "('funil-teste-2', repeat('b', 64), 'site-promo-brindes', 'in_progress','Teste Dois', 'Empresa B', 'funil2@exemplo.com.br', '11999990002', now() - interval '2 da …",
+    "('funil-teste-3', repeat('c', 64), 'site-promo-brindes', 'quoted', 'Teste Tres', 'Empresa C', 'funil3@exemplo.com.br', '11999990003', now() - interval '3 day', …",
+    "('funil-teste-4', repeat('d', 64), 'site-promo-brindes', 'closed', 'Teste Quat', 'Empresa D', 'funil4@exemplo.com.br', '11999990004', now() - interval '4 day', …",
+    "('funil-teste-9', repeat('e', 64), 'site-promo-brindes', 'spam', 'Teste Spam', 'Empresa Z', 'funil9@exemplo.com.br', '11999990009', now() - interval '5 day', no …",
+    "select id, 1, 'Proposta teste', 'funil-teste/' || client_request_id || '.pdf', now() - interval '10 hours'"
+   ],
+   "tests": [
+    "o funil existe como funcao do banco",
+    "o retrato tem as etapas e a contagem por status",
+    "sao cinco etapas, na ordem do que o cliente vive",
+    "a primeira etapa e o pedido recebido",
+    "a ultima etapa e o pedido fechado",
+    "pedido marcado como spam nao entra no funil",
+    "o pedido fechado aparece em fechados",
+    "so o pedido da semente que nao fechou fica parado na proposta",
+    "o retrato nao devolve nome, empresa, e-mail nem telefone"
+   ]
+  },
   "site-supabase/supabase/tests/database/kit_composition.test.sql": {
    "path": "site-supabase/supabase/tests/database/kit_composition.test.sql",
    "lines": 149,
@@ -75710,6 +75956,10 @@
     "trilha registra os 3 exercicios de correcao"
    ],
    "uses_service_role": true
+  },
+  "site-supabase/supabase/volta/20261230140000_funil_do_site.volta.sql": {
+   "path": "site-supabase/supabase/volta/20261230140000_funil_do_site.volta.sql",
+   "lines": 12
   },
   "src/App.tsx": {
    "path": "src/App.tsx",
@@ -90484,6 +90734,25 @@
     "mantem a rota em 503 ai_unavailable em vez de tentar a rede"
    ]
   },
+  "tests/api/funnel.test.ts": {
+   "path": "tests/api/funnel.test.ts",
+   "lines": 128,
+   "is_test": true,
+   "env": [
+    "CRON_SECRET"
+   ],
+   "errors": [
+    "site_funnel_500"
+   ],
+   "tests": [
+    "funil do site (E140)",
+    "recusa quem nao tem o segredo do cron",
+    "devolve o retrato do funil sem dado de pessoa",
+    "respeita a janela pedida e limita o maximo",
+    "falha do banco vira 503 com aviso de operacao, sem vazar detalhe",
+    "so aceita GET"
+   ]
+  },
   "tests/api/health.test.ts": {
    "path": "tests/api/health.test.ts",
    "lines": 154,
@@ -92862,10 +93131,30 @@
   }
  },
  "git": {
-  "sha": "6067362567476aff6b1efc370aee54d11b504ee1",
+  "sha": "d36f6a2560c2bab563810a8020285aaa5c77043d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "d36f6a2",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "feat(observabilidade): funil do site por etapa, sem dado de pessoa (E140) (#869)",
+    "files": [
+     "api/_lib/operationalAlerts.ts",
+     "api/funnel.ts",
+     "docs/DATABASE_DICTIONARY.md",
+     "docs/DATABASE_SCHEMA.md",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "shared/site-database.types.ts",
+     "site-supabase/supabase/migrations/20261230140000_funil_do_site.sql",
+     "site-supabase/supabase/tests/database/funil_do_site.test.sql",
+     "site-supabase/supabase/volta/20261230140000_funil_do_site.volta.sql",
+     "tests/api/contracts/schema-coverage.contract.test.ts",
+     "tests/api/funnel.test.ts",
+     "vercel.json"
+    ]
+   },
    {
     "sha": "6067362",
     "date": "2026-12-30",
@@ -93677,30 +93966,24 @@
      "tests/ui/reenvio-acesso.test.tsx",
      "tests/ui/regiao-viva.test.tsx"
     ]
-   },
-   {
-    "sha": "188ef70",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "ci: automação local e revisão de dependências só quando a mudança as alcança (#822)",
-    "files": [
-     ".github/workflows/automation-local.yml",
-     ".github/workflows/dependency-review.yml"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    23
+    24
    ],
    [
     "docs/DATABASE_DICTIONARY.md",
-    7
+    8
    ],
    [
     "shared/site-database.types.ts",
-    7
+    8
+   ],
+   [
+    "docs/DATABASE_SCHEMA.md",
+    6
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -93715,8 +93998,8 @@
     6
    ],
    [
-    "docs/DATABASE_SCHEMA.md",
-    5
+    "api/_lib/operationalAlerts.ts",
+    4
    ],
    [
     ".env.example",
@@ -93736,10 +94019,6 @@
    ],
    [
     "src/lib/analytics.ts",
-    3
-   ],
-   [
-    "api/_lib/operationalAlerts.ts",
     3
    ],
    [

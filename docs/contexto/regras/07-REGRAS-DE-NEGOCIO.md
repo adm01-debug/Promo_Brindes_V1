@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6067362567` · branch `main` · 2026-12-30 19:11 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d36f6a2560` · branch `main` · 2026-12-30 21:51 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1248,6 +1248,10 @@ _nenhum item encontrado_
 
 ### G.3 Funções de cálculo/decisão no código
 
+- **janelaValida(valor: unknown)** — `api/funnel.ts`
+  ```
+  const dias = Number(valor); if (!Number.isFinite(dias)) return JANELA_PADRAO_DIAS; return Math.min(Math.max(Math.trunc(dias), 1), JANELA_MAXIMA_DIAS);
+  ```
 - **applyResendEvent(payload: ResendWebhookPayload, version: WebhookEventVersion, eventType: ResendEventType, emailId: string, providerEventI)** — `api/notification-events-resend.ts`
   ```
   // `switch` com `default` em vez de `version !== 'v1'`: no dia em que a união // `WebhookEventVersion` crescer, o compilador aponta o caso faltante aqui em // vez de deixar um v2 cair silenciosamente no 400. switch (version) { case 'v1': case 'v2': // O evento é o mesmo nas duas; só a resposta a defeito permanente muda, // e isso é decidido em `acknowledgePermanentDefect`. return applyResendEventV1(payload, eventType, emailId, providerEventId, version); default: return json(400, { error: 'unsupp …
@@ -1662,6 +1666,9 @@ _nenhum item encontrado_
 | `PROPOSAL_BUCKET` | `'customer-proposals'` | `api/customer-proposals.ts` |
 | `REQUEST_TIMEOUT_MS` | `10_000` | `api/customer-proposals.ts` |
 | `MAX_PROPOSAL_BODY_BYTES` | `4 * 1024` | `api/customer-proposals.ts` |
+| `FUNNEL_TIMEOUT_MS` | `8_000` | `api/funnel.ts` |
+| `JANELA_PADRAO_DIAS` | `30` | `api/funnel.ts` |
+| `JANELA_MAXIMA_DIAS` | `365` | `api/funnel.ts` |
 | `IDEA_DAILY_LIMIT` | `10` | `api/ideas.ts` |
 | `IDEA_GLOBAL_DAILY_LIMIT` | `200` | `api/ideas.ts` |
 | `IDEA_GLOBAL_ALERT_PERCENT` | `80` | `api/ideas.ts` |
@@ -1943,10 +1950,7 @@ _nenhum item encontrado_
 | `CACHE_LIMIT` | `30` | `src/lib/searchIntentClient.ts` |
 | `SECTOR_DEMAND_MIN_ORDERS` | `5` | `src/lib/sectorDemand.ts` |
 | `MAX_LENGTH` | `120` | `src/lib/sectorMemory.ts` |
-| `SESSION_IDLE_MS` | `30 * 60 * 1000` | `src/lib/session.ts` |
-| `RETURNING_TTL_MS` | `365 * 24 * 60 * 60 * 1000` | `src/lib/session.ts` |
-| `ACTIVITY_WRITE_MS` | `60 * 1000` | `src/lib/session.ts` |
-| … +39 linhas — lista completa em `context.json` | | |
+| … +42 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -2098,6 +2102,7 @@ _nenhum item encontrado_
 | proposal_storage_credential_missing | `api/customer-proposals.ts` |
 | sign_failed | `api/customer-proposals.ts` |
 | unsafe_signed_url | `api/customer-proposals.ts` |
+| site_funnel_${response.status} | `api/funnel.ts` |
 | A base de conhecimento não carregou; tente de novo em instantes. | `api/ideas.ts` |
 | Confira o pedido. | `api/ideas.ts` |
 | Envie o conteúdo como application/json. | `api/ideas.ts` |
@@ -2378,8 +2383,7 @@ _nenhum item encontrado_
 | blocked_network_sandbox | `scripts/maintenance/run.mjs` |
 | pending_patch | `scripts/maintenance/run.mjs` |
 | ${sku} e ${twin}: SKU ou arquivo repetido no lote (U08) | `scripts/media/encode-and-upload.mjs` |
-| ${sku}: ${error.message} | `scripts/media/encode-and-upload.mjs` |
-| … +143 linhas — lista completa em `context.json` | |
+| … +144 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2389,7 +2393,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (6379 testes em 620 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6394 testes em 622 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2592,6 +2596,7 @@ _nenhum item encontrado_
 | `api/cnpj.test.ts` | 9 | api/cnpj (Z-251) · valida dígitos verificadores e rejeita número repetido · aplica a máscara progressiva · recusa CNPJ inválido sem chamar a fonte externa … |
 | `shared/businessHours.test.ts` | 9 | feriados nacionais · inclui as datas fixas e os móveis de 2027 · calcula a Páscoa de anos conhecidos · horas úteis … |
 | `site-supabase/supabase/tests/database/email_normalization.test.sql` | 9 | normalize_email tira espaços e baixa a caixa · valor já normalizado permanece idêntico (idempotente) · quote_requests rejeita e-mail com maiúsculas não normalizado · quote_requests rejeita e-mail com espaço não normalizado … |
+| `site-supabase/supabase/tests/database/funil_do_site.test.sql` | 9 | o funil existe como funcao do banco · o retrato tem as etapas e a contagem por status · sao cinco etapas, na ordem do que o cliente vive · a primeira etapa e o pedido recebido … |
 | `site-supabase/supabase/tests/database/privacy_notice_versions.test.sql` | 9 | versão vigente está sem prazo de expiração · versão anterior (2026-12-27) tem data-limite de 30 dias após o merge · versão de 2026-12-12 mantém a data-limite original · versão de 2026-12-09 mantém a data-limite original … |
 | `src/components/BriefingAssetUploader.test.tsx` | 9 | privacidade de anexos durante troca de sessão · ignora upload da sessão anterior após %s · registra briefing_asset_uploaded com faixa de tamanho, nunca o byte exato · não registra briefing_asset_uploaded quando o envio é barrado pela sessão … |
 | `src/components/MobileHomeGate.test.tsx` | 9 | porta da home mobile (Z-055) · flag desligada mantém a home mesmo no celular · flag ligada no celular abre o feed como raiz indexável · flag ligada em tela larga continua na home … |
@@ -2692,8 +2697,7 @@ _nenhum item encontrado_
 | `shared/knowledge.test.ts` | 6 | Z-266: base de conhecimento própria da Promo · reconhece o material do catálogo sem acento e sem caixa · técnica vem do material e da aplicação, nunca do modelo de IA · mínimo de personalização sai da ficha da técnica e falta quando ela não declara … |
 | `shared/sharedSelectionPreview.test.ts` | 6 | preview do link de selecao compartilhada (Z-176) · le o nome do kit e o recado do token v2 · le o token v1 em Latin-1 · ignora token vazio, de versao desconhecida ou quebrado … |
 | `src/components/QuoteDrawer.uso.test.tsx` | 6 | indice de uso na selecao (Z-122) · resume quantos itens vivem na rotina e aponta a vida do brinde do item mais fraco · nao mostra o bloco quando nenhum item declara vida do brinde · prazo publicado na selecao (Z-159) … |
-| `src/components/brand/BrandKitCard.test.tsx` | 6 | BrandKitCard · sem login nao oferece retirada de consentimento · marca sem consentimento registrado nao mostra a retirada · retirada em dois passos apaga a marca, limpa o rascunho e explica o que saiu … |
-| … +320 linhas — lista completa em `context.json` | | |
+| … +322 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

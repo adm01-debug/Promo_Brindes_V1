@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (974)",
+   "TypeScript (976)",
    "Markdown (255)",
-   "SQL (208)",
+   "SQL (211)",
    "JavaScript (119)",
    "JSON (114)",
    "CSS (37)",
@@ -982,7 +982,7 @@
   {
    "arquivo": "docs/DATABASE_DICTIONARY.md",
    "titulo": "Dicionário de dados — site_private (Etapa 35)",
-   "linhas": 692
+   "linhas": 693
   },
   {
    "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",

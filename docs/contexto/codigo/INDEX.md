@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6067362567476aff6b1efc370aee54d11b504ee1` (2026-12-30T18:37:09Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d36f6a2560c2bab563810a8020285aaa5c77043d` (2026-12-30T21:40:28Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (974), Markdown (255), SQL (208), JavaScript (119), JSON (114), CSS (37), YAML (26), Python (8)
+- linguagens: TypeScript (976), Markdown (255), SQL (211), JavaScript (119), JSON (114), CSS (37), YAML (26), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: vercel-functions
@@ -34,11 +34,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1985 |
-| arquivos_codigo | 1099 |
-| linhas_codigo | 151809 |
-| rotas | 65 |
-| rotas_http_backend | 28 |
+| arquivos_total | 1990 |
+| arquivos_codigo | 1101 |
+| linhas_codigo | 152043 |
+| rotas | 66 |
+| rotas_http_backend | 29 |
 | vistas_por_id | 0 |
 | itens_menu | 15 |
 | modulos | 27 |
@@ -46,9 +46,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 22 |
 | edge_functions | 0 |
 | tabelas | 44 |
-| migrations | 130 |
+| migrations | 131 |
 | cron_jobs | 0 |
-| testes | 637 |
+| testes | 639 |
 | workflows | 22 |
 | scripts | 64 |
 | docs_md | 255 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (95), src/pages (37), src/context (3)
 - hooks: src/lib (16), src/components (3), src/context (3)
 - servicos_logica: src/lib (188), api/_lib (55), src/context (4)
-- testes: co-localizado (*.test) (310), tests/ (190), e2e/ (58)
+- testes: co-localizado (*.test) (310), tests/ (191), e2e/ (58)
 - edge_functions: n/d
 - migrations: site-supabase/supabase/migrations
 - scripts: scripts/maintenance (4), scripts/inventario (3), scripts/regras_negocio (3)
@@ -69,7 +69,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Módulos (menu → domínio)
 | módulo | itens de menu | telas/rotas | arquivos | hooks locais | edges | tabelas |
 |---|---|---|---|---|---|---|
-| api | 0 | 28 | 28 | 0 | 1 | 0 |
+| api | 0 | 29 | 29 | 0 | 1 | 0 |
 | api/_lib | 0 | 0 | 55 | 0 | 1 | 0 |
 | components | 0 | 0 | 43 | 22 | 0 | 0 |
 | components/account | 0 | 0 | 5 | 4 | 0 | 0 |
@@ -96,6 +96,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `/api/contact-requests` [api] → api/contact-requests.ts
 - `/api/cron-watchdog` [api] → api/cron-watchdog.ts
 - `/api/customer-proposals` [api] → api/customer-proposals.ts
+- `/api/funnel` [api] → api/funnel.ts
 - `/api/health` [api] → api/health.ts
 - `/api/ideas` [api] → api/ideas.ts
 - `/api/kit-ai` [api] → api/kit-ai.ts
@@ -158,6 +159,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `POST /api/contact-requests` → api/contact-requests.ts
 - `GET /api/cron-watchdog` → api/cron-watchdog.ts
 - `POST /api/customer-proposals` → api/customer-proposals.ts
+- `GET /api/funnel` → api/funnel.ts
 - `GET,HEAD /api/health` → api/health.ts
 - `POST /api/ideas` → api/ideas.ts
 - `POST /api/kit-ai` → api/kit-ai.ts
@@ -235,7 +237,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/pages/ProductPage.tsx (23)
 - docs/inventario-afirmacoes/afirmacoes.json (21)
 - src/App.tsx (21)
-- package.json (20)
+- docs/DATABASE_DICTIONARY.md (20)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -406,7 +408,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/AUTOMACAO_LOCAL.md` — Automação local — Promo_Brindes_V1 (157 linhas)
 - `docs/CONTRATOS_API.md` — Contratos da API do site — versões e envelope de erro (180 linhas)
 - `docs/CUSTOMER_PORTAL_IMPLEMENTATION_20260909.md` — Área do Cliente — implementação e critérios de aceite (92 linhas)
-- `docs/DATABASE_DICTIONARY.md` — Dicionário de dados — site_private (Etapa 35) (692 linhas)
+- `docs/DATABASE_DICTIONARY.md` — Dicionário de dados — site_private (Etapa 35) (693 linhas)
 - `docs/DATABASE_FUNCTION_CONTRACTS.md` — Contratos das funções do banco do site (Etapas 22 e 23) (374 linhas)
 - `docs/DATABASE_INVENTORY_PRINCIPAL.md` — Inventário de tabelas — banco principal (`doufsxqlfjyuvxuezpln`) (415 linhas)
 - `docs/DATABASE_PUBLIC_CONTRACT.md` — Contrato público de dados do Site Promo Brindes (89 linhas)
@@ -484,6 +486,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-30 `d36f6a2` feat(observabilidade): funil do site por etapa, sem dado de pessoa (E140) (#869)
 - 2026-12-30 `6067362` chore(deps): bump minimatch from 11.0.10 to 11.0.31 (#872)
 - 2026-12-30 `4a8a123` feat: as 40 fichas dos produtos curados e a prova do vídeo voltam para a main (Z-163, Z-164, Z-145) (#871)
 - 2026-12-29 `3aaa4bc` feat(observabilidade): o erro que aparece na tela do visitante passa a ser registrado e avisado (E140) (#865)
@@ -498,7 +501,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-28 `51e0136` chore(deps): bump the actions-minor-and-patch group across 1 directory with 3 updates (#847)
 - 2026-12-28 `5c17497` chore(deps): bump the npm-minor-and-patch group with 7 updates (#845)
 - 2026-12-28 `e5abb31` fix: busca de Catálogos volta ao lugar e a seta de topo deixa de cobrir o duelo (#836)
-- 2026-12-27 `d440cb2` feat: etapas do plano Z executáveis (formulários, modo escolha, verificador e progresso) (#840)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
