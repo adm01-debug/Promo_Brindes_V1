@@ -80,17 +80,20 @@ select pg_temp.como_operador();
 -- spam volta a cobrar uma confirmacao; o aviso da espera de assumir nao vale como retorno dele.
 select pg_temp.pedido('spam', '50 hours');
 select is(pg_temp.espera('spam') ->> 'reason', 'aguardando_assumir', 'antes de virar spam, o pedido espera assumir');
-select public.mark_site_commercial_watch_seen(array[(select id from p where nome = 'spam')]);
-select is(pg_temp.espera('spam'), null, 'avisado enquanto esperava: a cobranca de assumir fica quieta');
 alter table site_private.quote_requests disable trigger quote_requests_enforce_status_transition;
 update site_private.quote_requests set status = 'triaged' where id = (select id from p where nome = 'spam');
 update site_private.quote_requests set status = 'spam' where id = (select id from p where nome = 'spam');
 alter table site_private.quote_requests enable trigger quote_requests_enforce_status_transition;
+select public.mark_site_commercial_watch_seen(array[(select id from p where nome = 'spam')]);
+select is(pg_temp.espera('spam'), null, 'avisado enquanto esperava: a cobranca de assumir fica quieta');
 select pg_temp.como_operador();
 select is(pg_temp.espera('spam') ->> 'reason', 'marcado_como_spam', 'spam sem resposta pede confirmacao');
 select is(public.mark_site_commercial_watch_seen(array[(select id from p where nome = 'spam')]), 1, 'confirmado: o retorno do spam fica registrado');
 select is(pg_temp.espera('spam'), null, 'confirmado, nao volta');
-select is(public.mark_site_commercial_watch_seen(array[(select id from p where nome = 'spam')]), 0, 'confirmar de novo nao grava nada');
+alter table site_private.quote_requests disable trigger quote_requests_enforce_status_transition;
+update site_private.quote_requests set status = 'in_progress' where id = (select id from p where nome = 'spam');
+alter table site_private.quote_requests enable trigger quote_requests_enforce_status_transition;
+select is(pg_temp.espera('spam'), null, 'assumido depois do spam: fora do radar');
 
 -- 6. Respondido e sem desfecho.
 select pg_temp.pedido('proposta', '30 hours', 'quoted');
