@@ -40,6 +40,8 @@ export type FeedItemType = 'produto' | 'tendencia' | 'combinacao';
 export type PositionBand = '1-5' | '6-20' | '21+';
 /** De onde a experiência nova foi aberta. */
 export type ExperienceOrigin = 'feed' | 'catalogo' | 'quiz' | 'swipe' | 'duelo' | 'kit' | 'revista' | 'ideias' | 'tendencias' | 'produto';
+/** Z-145: quanto do video de uso foi assistido antes de pausar ou sair da tela. */
+export type VideoWatchedBand = '0-25' | '25-50' | '50-75' | '75+';
 /** Z-072: de onde veio o link compartilhado que abriu a pagina. */
 export type ShareLandingOrigin = 'feed' | 'quiz' | 'swipe' | 'revista' | 'aprovacao' | 'presente' | 'reels' | 'tiktok';
 /** Superfície que pediu criação de conta. */
@@ -177,7 +179,9 @@ export interface FunnelEventMap {
   duel_open: { origem: ExperienceOrigin };
   // Z-130: decisão do duelo — os dois, ou o empate quando a tela não elege.
   duel_decide: { posicao_faixa: PositionBand; escolha?: 'a' | 'b' | 'ambos' | 'empate' };
-  product_video_play: { product_id: string };
+  // Z-145: a faixa fecha cada exibicao no ponto mais adiantado que o visitante
+  // chegou. Opcional porque o `play` chega antes de a duracao do arquivo existir.
+  product_video_play: { product_id: string; faixa?: VideoWatchedBand };
   product_pack_download: { product_id: string; cor: string };
   kit_template_pick: { posicao_faixa: PositionBand };
   kit_box_pick: { quantity: number };
@@ -314,7 +318,7 @@ export const ALLOWED_PROPERTIES: { [Name in FunnelEventName]: ReadonlyArray<keyo
   swipe_campaign_link: ['mode'],
   duel_open: ['origem'],
   duel_decide: ['posicao_faixa', 'escolha'],
-  product_video_play: ['product_id'],
+  product_video_play: ['product_id', 'faixa'],
   product_pack_download: ['product_id', 'cor'],
   kit_template_pick: ['posicao_faixa'],
   kit_box_pick: ['quantity'],

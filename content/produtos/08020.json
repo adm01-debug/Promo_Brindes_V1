@@ -1,0 +1,29 @@
+{
+  "sku": "08020",
+  "atualizadoEm": "2026-12-29",
+  "camadaNoArEm": "2026-12-29",
+  "seo": {
+    "titulo": "Pasta convenção c/ fecho magnético personalizado",
+    "descricao": "Organização impecável com estilo profissional. Personalizado com a sua marca."
+  },
+  "tecnicas": [
+    {
+      "id": "silk",
+      "servePara": "Logo colorido em área chapada",
+      "prazoDias": 7,
+      "jargao": "Serigrafia e tinta peneirada sobre o produto, camada por camada.",
+      "serveParaLogoPequeno": false
+    }
+  ],
+  "combinaCom": [
+    "08004",
+    "KT-90497"
+  ],
+  "areaLogo": {
+    "x": 30,
+    "y": 33,
+    "w": 40,
+    "h": 20,
+    "superficie": "tecido"
+  }
+}

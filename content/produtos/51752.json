@@ -1,0 +1,29 @@
+{
+  "sku": "51752",
+  "atualizadoEm": "2026-12-29",
+  "camadaNoArEm": "2026-12-29",
+  "seo": {
+    "titulo": "Caixa cilíndrica em cartão com 12 lápis de cor personalizado",
+    "descricao": "Caixa cilíndrica em papel kraft reciclado com 12 lápis de cor para pintar Personalizado com a sua marca."
+  },
+  "tecnicas": [
+    {
+      "id": "laser",
+      "servePara": "Marca discreta que não sai com a lavagem",
+      "prazoDias": 5,
+      "jargao": "Gravacao a laser queima a camada superficial e deixa o desenho definitivo.",
+      "serveParaLogoPequeno": true
+    }
+  ],
+  "combinaCom": [
+    "30510",
+    "KT-90512"
+  ],
+  "areaLogo": {
+    "x": 30,
+    "y": 33,
+    "w": 40,
+    "h": 20,
+    "superficie": "plana"
+  }
+}
