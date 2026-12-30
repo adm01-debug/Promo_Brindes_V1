@@ -3,7 +3,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(22);
+select plan(27);
 
 insert into auth.users (id, email, email_confirmed_at) values
   ('cccccccc-0000-4000-8000-00000000000c', 'comercial@example.test', now());
