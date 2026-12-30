@@ -457,3 +457,28 @@ depende de decisao do dono (regra 8: migration).
 | E140 | **PODE FECHAR** | `api/client-errors.ts` e `api/cron-watchdog.ts` na main; migration `20261229200000_client_errors.sql` na main; coletor ligado em `src/lib/clientErrorReporter.ts:130` (`endpoint ?? "/api/client-errors"`); crons rodando por `.github/workflows/cron-commercial-alerts.yml` (Vercel Hobby so aceita cron diario). |
 | E262 | **PODE FECHAR** | `git diff --name-status origin/main origin/pr/867` = **4 arquivos `A`**, 15 `M` (main com versao posterior), 31 `D` (main tem, PR nao). Os 4 `A` estao na #876: `api/_lib/vigiaDoComercial.ts`, migration `20261230113000_vigia_do_comercial.sql`, teste pgTAP e o `volta/`. Unica diferenca de codigo: `let esperas = []` -> `const esperas` (lint `no-useless-assignment`). |
 | E490 | **PODE FECHAR** | `docs/execucao/DECISAO_E490_ETAPAS_SEM_EVIDENCIA.md` da a classificacao das 92 etapas: 15 com entrega (PR #870/#871), 5 bloqueadas por terceiro, 53 esperam pessoa (Gate T/V), 3 de conteudo, e as demais com prova em `docs/execucao/`. Nenhuma etapa ficou "sem evidencia" sem classificacao declarada. |
+
+## Migrations fora da main — 12 provadas, 3 pendentes de marca
+
+Metodo: `git log --all --diff-filter=AM --name-only -- 'site-supabase/supabase/migrations/*.sql'`
+menos a lista da main, depois normalizacao do nome (`20260908_230000` -> `20260908230000`) e busca do par.
+As refs `pr/*` somem quando o WSL reinicia: **sempre `git fetch '+refs/pull/*/head'` antes**.
+
+| Arquivo fora da main | Veredito | Prova |
+|---|---|---|
+| `20260908_230000_create_site_lead_storage.sql` | B | rename puro -> `20260908230000_create_site_lead_storage.sql` (main) |
+| `20260909_103000_lock_down_rls_event_trigger.sql` | B | rename puro -> `20260909103000_...` (main) |
+| `20260916120000_add_queue_and_fk_indexes.sql` | B | o commit `e240dda` **apagou** esse arquivo (92 linhas) e o quebrou em 10 migrations menores que estao na main (`add_notification_deliveries_processing_lease_idx`, `..._provider_lookup_idx`, `..._consent_receipts_quote_request_id_idx` etc.) |
+| `20260916240000_add_rate_limit_fillfactor.sql` | B | superada por `20260917000000_add_rate_limit_fillfactor.sql` na main (13 linhas) |
+| `20261218073000_include_consent_receipts_in_export.sql` | C | viva em #732/#752/#769/#785/#797/#862 |
+| `20261218082000_add_kit_box_and_message_to_quote_items.sql` | C | viva em **#873** |
+| `20261218090000_preserve_kit_message_in_selection_references.sql` | C | viva em **#873** |
+| `20261218100000_purge_site_rate_limits_on_retention.sql` | C | viva em #736/#752/#769/#785/#797/#862 |
+| `20261225190000_add_approval_events.sql` | C | viva em #798 |
+| `20261227060000_vigia_acompanha_novos_intervalos.sql` | C | viva em #842 |
+| `20261229120000_aprovacao_chega_ao_vendedor.sql` | C | viva em #857/#870/**#874** |
+| `20261229140000_approval_note.sql` | C | viva em **#873** |
+| `20261230113000_vigia_do_comercial.sql` | C | recuperada por mim em **#876** |
+| `20261230140000_funil_do_site.sql` | C | viva em **#869** |
+
+Nenhuma migration ficou perdida: 4 estao incorporadas/superadas (B) e 10 estao em PR aberta (C).
