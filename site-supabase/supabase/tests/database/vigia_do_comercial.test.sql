@@ -79,7 +79,6 @@ alter table site_private.quote_requests disable trigger quote_requests_set_updat
 update site_private.quote_requests set status = 'spam', updated_at = now() - '30 hours'::interval where id = (select id from p where nome = 'spam');
 alter table site_private.quote_requests enable trigger quote_requests_set_updated_at;
 select is(pg_temp.espera('spam') ->> 'reason', 'marcado_como_spam', 'spam sem resposta pede confirmacao');
-select request.status, request.updated_at, now(), (request.updated_at <= now() - '24 hours'::interval), (select count(*) from site_private.quote_request_events e where e.quote_request_id=request.id and e.event_type='commercial_watch_alert') from site_private.quote_requests request where request.id=(select id from p where nome='spam');
 select public.mark_site_commercial_watch_seen(array[(select id from p where nome = 'spam')]);
 select is(pg_temp.espera('spam'), null, 'confirmado, nao volta');
 

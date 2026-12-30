@@ -114,8 +114,10 @@ as $$
   -- o desempate com o aviso e a sequence do evento, porque o relogio e o da transacao e dois
   -- fatos do mesmo lote nascem com o mesmo carimbo
   virou_spam_seq as (
-    select request.id, max(request.updated_at) as spam_seq
+    select request.id, coalesce(min(evento.sequence), 0) as spam_seq
     from site_private.quote_requests request
+    left join site_private.quote_request_events evento
+      on evento.quote_request_id = request.id and evento.event_type = 'commercial_watch_alert'
     where request.status = 'spam'
     group by request.id
   ),
@@ -150,9 +152,11 @@ as $$
       -- que o proprio banco carimba em toda alteracao de status
       and p.updated_at <= now() - espera.prazo
       and coalesce((select s.desfecho_em from sinais s where s.id = p.id), '-infinity'::timestamptz) < p.updated_at
-      -- o aviso vale se veio depois de o pedido virar spam (o aviso do aviso na mesma rodada
-      -- nao conta: ninguem chegou a ve-lo)
-      and coalesce((select s.avisado_em from sinais s where s.id = p.id), '-infinity'::timestamptz) < p.updated_at
+      -- o relogio e o da transacao e nao a ordem dos fatos: por isso o desempate e a sequence,
+      -- e nao a hora (o aviso anterior a virar spam nao encerra a pendencia; um aviso
+      -- registrado depois do spam sim)
+      and coalesce((select s.avisado_seq from sinais s where s.id = p.id), 0)
+          < coalesce((select v2.spam_seq from virou_spam_seq v2 where v2.id = p.id), 0)
       and not exists (
         -- se o pedido chegou a ser respondido, spam nao e novidade: quem trata e o sem_desfecho
         select 1 from site_private.quote_request_events evento
