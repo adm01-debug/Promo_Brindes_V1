@@ -410,10 +410,6 @@ export type Database = {
           total: number
         }[]
       }
-      site_funnel: {
-        Args: { p_days?: number }
-        Returns: Json
-      }
       confirm_site_briefing_asset_sanitized: {
         Args: {
           p_id: string
@@ -746,6 +742,10 @@ export type Database = {
       record_site_notification_dispatch_started: {
         Args: { p_delivery_id: string; p_lease_token: string }
         Returns: boolean
+      }
+      site_funnel: {
+        Args: { p_days?: number }
+        Returns: Json
       }
       record_site_notification_provider_acceptance: {
         Args: {
