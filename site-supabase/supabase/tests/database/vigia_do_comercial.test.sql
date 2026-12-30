@@ -3,7 +3,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(30);
+select plan(31);
 
 insert into auth.users (id, email) values
   ('cccccccc-0000-4000-8000-00000000000c', 'comercial@example.test');
@@ -75,25 +75,42 @@ select is(pg_temp.espera('retira'), null, 'com desfecho registrado nada mais e c
 
 -- 5. Virou spam antes de ser respondido.
 select pg_temp.como_operador();
--- O caminho real: o pedido envelhece esperando assumir (24 h) e o comercial o leva para spam
--- (new -> triaged -> spam, o unico caminho que a maquina de estados aceita). Sem resposta, o
--- spam volta a cobrar uma confirmacao; o aviso da espera de assumir nao vale como retorno dele.
+-- O caminho real: o pedido envelhece esperando assumir (24 h), o comercial assume, e muito depois
+-- o pedido vira spam. O aviso de assumir, ja visto, nao vale como retorno do spam: ele cobra de novo.
+create function pg_temp.assumido(p_id uuid) returns void language plpgsql as $$
+begin
+  alter table site_private.quote_requests disable trigger quote_requests_enforce_status_transition;
+  update site_private.quote_requests set status = 'triaged', updated_at = now() where id = p_id;
+  update site_private.quote_requests set status = 'in_progress', updated_at = now() where id = p_id;
+  alter table site_private.quote_requests enable trigger quote_requests_enforce_status_transition;
+  insert into site_private.quote_request_events (quote_request_id, event_type, status, title, audience)
+  values (p_id, 'status_changed', 'in_progress', 'Briefing em atendimento', 'internal');
+end $$;
+create function pg_temp.virou_spam(p_id uuid) returns void language plpgsql as $$
+begin
+  alter table site_private.quote_requests disable trigger quote_requests_enforce_status_transition;
+  update site_private.quote_requests set status = 'spam', updated_at = now() where id = p_id;
+  alter table site_private.quote_requests enable trigger quote_requests_enforce_status_transition;
+  insert into site_private.quote_request_events (quote_request_id, event_type, status, title, audience)
+  values (p_id, 'status_changed', null, 'Marcado como spam', 'internal');
+end $$;
+create function pg_temp.marca(p_id uuid) returns integer language plpgsql as $$
+declare v integer;
+begin
+  v := public.mark_site_commercial_watch_seen(array[p_id]);
+  return v;
+end $$;
 select pg_temp.pedido('spam', '50 hours');
 select is(pg_temp.espera('spam') ->> 'reason', 'aguardando_assumir', 'antes de virar spam, o pedido espera assumir');
-alter table site_private.quote_requests disable trigger quote_requests_enforce_status_transition;
-update site_private.quote_requests set status = 'triaged' where id = (select id from p where nome = 'spam');
-update site_private.quote_requests set status = 'spam' where id = (select id from p where nome = 'spam');
-alter table site_private.quote_requests enable trigger quote_requests_enforce_status_transition;
+select pg_temp.como_operador();
 select public.mark_site_commercial_watch_seen(array[(select id from p where nome = 'spam')]);
 select is(pg_temp.espera('spam'), null, 'avisado enquanto esperava: a cobranca de assumir fica quieta');
-select pg_temp.como_operador();
-select is(pg_temp.espera('spam') ->> 'reason', 'marcado_como_spam', 'spam sem resposta pede confirmacao');
-select is(public.mark_site_commercial_watch_seen(array[(select id from p where nome = 'spam')]), 1, 'confirmado: o retorno do spam fica registrado');
+select pg_temp.assumido((select id from p where nome = 'spam'));
+select pg_temp.virou_spam((select id from p where nome = 'spam'));
+select is(pg_temp.espera('spam') ->> 'reason', 'marcado_como_spam', 'foi para spam depois do aviso: cobra de novo');
+select is(pg_temp.marca((select id from p where nome = 'spam')), 1, 'confirmado: o retorno do spam fica registrado');
 select is(pg_temp.espera('spam'), null, 'confirmado, nao volta');
-alter table site_private.quote_requests disable trigger quote_requests_enforce_status_transition;
-update site_private.quote_requests set status = 'in_progress' where id = (select id from p where nome = 'spam');
-alter table site_private.quote_requests enable trigger quote_requests_enforce_status_transition;
-select is(pg_temp.espera('spam'), null, 'assumido depois do spam: fora do radar');
+select is(pg_temp.marca((select id from p where nome = 'spam')), 0, 'confirmar de novo nao grava nada');
 
 -- 6. Respondido e sem desfecho.
 select pg_temp.pedido('proposta', '30 hours', 'quoted');

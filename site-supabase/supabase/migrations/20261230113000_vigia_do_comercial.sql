@@ -133,7 +133,7 @@ begin
         select 1 from site_private.quote_request_events evento
         where evento.quote_request_id = p.id and evento.event_type = 'proposal_published'
       )
-      and coalesce((select v.visto_em from vistos v where v.id = p.id and v.motivo = 'marcado_como_spam'), '-infinity'::timestamptz) >= p.updated_at
+      and coalesce((select v.visto_em from vistos v where v.id = p.id and v.motivo = 'marcado_como_spam'), '-infinity'::timestamptz) < p.updated_at
     union all
     select p.kind, p.id, p.protocol, 'sem_desfecho', a.desde
     from pedidos p join andamento a on a.id = p.id
