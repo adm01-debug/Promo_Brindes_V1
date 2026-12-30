@@ -482,3 +482,17 @@ As refs `pr/*` somem quando o WSL reinicia: **sempre `git fetch '+refs/pull/*/he
 | `20261230140000_funil_do_site.sql` | C | viva em **#869** |
 
 Nenhuma migration ficou perdida: 4 estao incorporadas/superadas (B) e 10 estao em PR aberta (C).
+
+### As 3 migrations que so viviam em PR fechada
+
+Apareceram como "SÓ EM PR FECHADA" (nenhuma PR aberta as carrega). Medicao arquivo a arquivo:
+
+| Arquivo | Veredito | Prova |
+|---|---|---|
+| `20261218073000_include_consent_receipts_in_export.sql` | **B** | blob de **0 linhas** — vazio, nada a recuperar |
+| `20261218100000_purge_site_rate_limits_on_retention.sql` | **B** | cria `finalize_expired_site_data`, que ja existe na main desde `20260911150000_fix_retention_storage_orchestration.sql:52` (3 meses antes da PR) |
+| `20261225190000_add_approval_events.sql` | **B** | superada por `20261226214000_add_approval_events.sql` na main: a versao da main e `create table if not exists`, **tira o `on delete cascade` do token** (regra do dono: nada apagado por rotina) e tem 17 linhas de comentario a mais |
+| `20261227060000_vigia_acompanha_novos_intervalos.sql` | **B** | renumerada como `20261229090000_vigia_acompanha_novos_intervalos.sql`, que esta na main |
+| `20261229120000_aprovacao_chega_ao_vendedor.sql` | **C** | viva em **#874** |
+
+**Resultado: nenhuma migration ficou perdida em PR fechada.** As 3 restantes nao tinham conteudo real.
