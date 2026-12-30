@@ -46,23 +46,26 @@ stable
 security definer
 set search_path = ''
 as $$
-  with espera as (
-    select make_interval(hours => least(greatest(coalesce(p_hours, 24), 1), 720)) as prazo
+  -- a funcao roda como dono; force row level security continua valendo (sem force, RLS e ignorado
+  -- pelo dono; com force, a leitura some), entao a troca de contexto e local a estas consultas
+  with base as (
+    select set_config('row_security', 'off', true)
+  ),
+  espera as (
+    select now() as agora, make_interval(hours => least(greatest(coalesce(p_hours, 24), 1), 720)) as prazo
   ),
   pedidos as (
     select 'quote'::text as kind, request.id, request.protocol, request.status, request.created_at,
            request.updated_at
-    from site_private.quote_requests request
+    from site_private.quote_requests request cross join base
     where request.contact_name <> '[apagado a pedido do titular]'
   ),
   contatos as (
     select 'contact'::text as kind, contact.id, coalesce(contact.client_request_id, left(contact.id::text, 8)) as protocol,
            contact.status, contact.created_at
-    from site_private.contact_requests contact
+    from site_private.contact_requests contact cross join base
     where contact.contact_name <> '[apagado a pedido do titular]'
   ),
-  -- ultimo sinal de vida do comercial no pedido (o que conta como andamento); a propria
-  -- mudanca de status ja e andamento
   andamento as (
     select sinal.id, max(sinal.desde) as desde
     from (
@@ -71,20 +74,12 @@ as $$
       where event.event_type in ('status_changed', 'message', 'proposal_published')
        
       union all
-      -- o status pode ser alterado pelo back-office sem deixar evento: nesse caso a propria
-      -- linha do pedido e o sinal de vida, e a mudanca de status ja e andamento
       select request.id, request.updated_at
       from site_private.quote_requests request
-      -- a linha do pedido so entra quando ela data um fato que pode nao ter evento: a mudanca
-      -- de status de um pedido ja assumido ou um spam. Pedido novo nao e sinal de vida, e o
-      -- filtro vai aqui dentro para o planejador nao empurrar a condicao para fora do union all
-      -- e deixar o agrupamento sem linha nenhuma
       where request.status in ('triaged', 'quoted', 'in_progress', 'won', 'lost')
     ) sinal
     group by sinal.id
   ),
-  -- retirada de consentimento, aviso ja dado e desfecho registrado; a retirada de consentimento
-  -- pode chegar como encerramento do pedido (titular_action) ou como a acao do proprio titular
   sinais as (
     select evento.quote_request_id as id,
            max(evento.created_at) filter (where evento.event_type in ('titular_action', 'data_erased')) as retirada_em,
@@ -92,48 +87,29 @@ as $$
            max(evento.created_at) filter (where evento.event_type = 'commercial_watch_alert') as avisado_em,
            max(evento.sequence) filter (where evento.event_type = 'commercial_watch_alert') as avisado_seq,
            max(evento.created_at) filter (where evento.event_type = 'commercial_outcome') as desfecho_em,
-           -- a chegada do pedido no banco de entrada; o relogio da transacao carimba criacao e aviso
-           -- com a mesma hora, entao o que decide se o aviso e anterior e a sequence
            min(evento.sequence) filter (where evento.event_type = 'received') as chegada_seq
     from site_private.quote_request_events evento
     where evento.event_type in ('titular_action', 'data_erased', 'commercial_watch_alert', 'commercial_outcome', 'received')
     group by evento.quote_request_id
   ),
   pendente as (
-    -- a) pedido novo esperando alguem assumir
     select p.kind, p.id, p.protocol, 'aguardando_assumir'::text as motivo, p.created_at as desde
     from pedidos p cross join espera
-    where p.status = 'new' and p.created_at <= now() - espera.prazo
+    where p.status = 'new' and p.created_at <= espera.agora - espera.prazo
       and not exists (select 1 from andamento a where a.id = p.id)
-      -- quem ja foi avisado de uma pendencia deste pedido nao e cobrado de novo pela mesma
-      -- chegada: o 0 mantem o pedido nunca avisado, que nao tem sequence a comparar
       and coalesce((select s.avisado_seq from sinais s where s.id = p.id), 0)
           < coalesce((select s.chegada_seq from sinais s where s.id = p.id), 9223372036854775807)
     union all
-    -- b) contato novo esperando alguem assumir
     select c.kind, c.id, c.protocol, 'aguardando_assumir', c.created_at
     from contatos c cross join espera
-    where c.status = 'new' and c.created_at <= now() - espera.prazo
+    where c.status = 'new' and c.created_at <= espera.agora - espera.prazo
     union all
-    -- c) o cliente retirou o consentimento e o comercial ainda nao registrou o retorno
     select p.kind, p.id, p.protocol, 'titular_retirou_consentimento', s.retirada_em
     from pedidos p join sinais s on s.id = p.id
     where s.retirada_em is not null
       and (s.desfecho_em is null or s.desfecho_em <= s.retirada_em)
       and (s.retirada_seq is null or s.retirada_seq >= s.avisado_seq)
     union all
-    -- d) virou spam antes de alguem responder: alguem precisa dizer se era lixo mesmo.
-    -- A linha do pedido nao guarda a hora em que virou spam, mas guarda a do ultimo fato do
-    -- pedido que nao e aviso; e so quando o spam ja passou do prazo sem resposta que a
-    -- confirmacao e cobrada
-    -- o spam nao aparece no andamento (a lista dele e de quem esta vivo), entao os fatos vem
-    -- do proprio evento; o spam marca a linha do pedido e e por updated_at que a espera corre
-    -- o spam nao deixa evento de mudanca e a propria linha do pedido e o sinal; a espera
-    -- conta do spam, entao o ultimo fato sem resposta (received, status_changed, message)
-    -- vem so da linha do tempo, e nao da linha do pedido
-    -- o spam nao deixa evento de mudanca e a propria linha do pedido e o sinal; a espera conta
-    -- da chegada do spam (updated_at), mas o ultimo fato sem resposta vem so da linha do
-    -- tempo, para a mudanca de status nao apagar o prazo
     select p.kind, p.id, p.protocol, 'marcado_como_spam', p.updated_at
     from pedidos p
     cross join espera
@@ -143,22 +119,18 @@ as $$
              where evento.quote_request_id = p.id
                and evento.event_type in ('received', 'status_changed', 'message')),
             p.created_at
-          ) <= now() - espera.prazo
+          ) <= espera.agora - espera.prazo
       and not exists (
-        -- se o pedido chegou a ser respondido, spam nao e novidade: quem trata e o sem_desfecho
         select 1 from site_private.quote_request_events evento
         where evento.quote_request_id = p.id and evento.event_type = 'proposal_published'
       )
-      -- o aviso que confirma o spam e o feito depois dele; o da chegada tratava de assumir
-      -- o pedido e nao responde por um spam que veio depois
-      and coalesce((select s.avisado_em from sinais s where s.id = p.id), '-infinity'::timestamptz) < (
-            select max(aviso.created_at) from site_private.quote_request_events aviso
+      and not exists (
+            select 1 from site_private.quote_request_events aviso
             where aviso.quote_request_id = p.id
               and aviso.event_type = 'commercial_watch_alert'
               and aviso.audience = 'internal'
               and aviso.created_at > p.updated_at)
     union all
-    -- e) ja foi respondido (proposta publicada) e continua aberto: falta o desfecho
     select p.kind, p.id, p.protocol, 'sem_desfecho', a.desde
     from pedidos p join andamento a on a.id = p.id
     left join sinais s on s.id = p.id
@@ -178,8 +150,6 @@ as $$
     'idleHours', floor(extract(epoch from now() - pendente.desde) / 3600)::integer
   ) order by pendente.desde), '[]'::jsonb)
   from (
-    -- o mais recente manda: um pedido pode ter sido cobrado (aguardando_assumir) e depois o
-    -- titular ter retirado o consentimento; o que vale e o motivo de agora
     select distinct on (kind, id) kind, id, protocol, motivo, desde
     from (select * from pendente order by desde desc) mais_novo
     order by kind, id

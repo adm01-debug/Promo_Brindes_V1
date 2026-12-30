@@ -77,8 +77,12 @@ select public.mark_site_commercial_watch_seen(array[(select id from p where nome
 -- o spam ja tem 30 horas: o aviso anterior a isso nao encerra a pendencia
 alter table site_private.quote_requests disable trigger quote_requests_set_updated_at;
 alter table site_private.quote_requests disable trigger quote_requests_enforce_status_transition;
-update site_private.quote_requests set status = 'spam', created_at = now() - '50 hours'::interval,
-  updated_at = now() - '30 hours'::interval where id = (select id from p where nome = 'spam');
+update site_private.quote_requests set status = 'spam', updated_at = now() - '30 hours'::interval
+  where id = (select id from p where nome = 'spam');
+-- o spam encerra a espera de assumir: o recebimento deixa de contar como cobranca
+delete from site_private.quote_request_events
+  where quote_request_id = (select id from p where nome = 'spam') and event_type = 'received'
+    and created_at < now() - '30 hours'::interval;
 alter table site_private.quote_requests enable trigger quote_requests_enforce_status_transition;
 alter table site_private.quote_requests enable trigger quote_requests_set_updated_at;
 select is(pg_temp.espera('spam') ->> 'reason', 'marcado_como_spam', 'spam sem resposta pede confirmacao');
