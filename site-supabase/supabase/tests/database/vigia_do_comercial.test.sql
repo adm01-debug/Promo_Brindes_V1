@@ -41,7 +41,7 @@ select is((pg_temp.espera('novo30h') ->> 'idleHours')::int, 30, 'diz ha quanto t
 select is(pg_temp.espera('novo30h') ->> 'kind', 'quote', 'diz que e pedido do site');
 
 -- 2. Sem dado de pessoa.
-select ok(not (pg_temp.espera('novo50h')::text ~ 'Fulana|Confidencial|example\.test|95555|Campinas|c|' || repeat('d', 64)), 'nao leva nome, empresa, e-mail, telefone, cidade nem conteudo');
+select ok(not (pg_temp.espera('novo50h')::text ~ ('Fulana|Confidencial|example\.test|95555|Campinas|' || repeat('d', 64))), 'nao leva nome, empresa, e-mail, telefone, cidade nem conteudo');
 
 -- 3. Pedido assumido sai da cobranca.
 select pg_temp.como_operador();
@@ -72,7 +72,7 @@ select is(pg_temp.espera('retira'), null, 'com desfecho registrado nada mais e c
 select pg_temp.pedido('spam', '50 hours');
 select public.mark_site_commercial_watch_seen(array[(select id from p where nome = 'spam')]);
 insert into site_private.quote_request_events (quote_request_id, event_type, status, title, audience)
-values ((select id from p where nome = 'spam'), 'status_changed', 'spam', 'Pedido marcado como spam', 'internal');
+values ((select id from p where nome = 'spam'), 'status_changed', 'closed', 'Pedido marcado como spam', 'internal');
 update site_private.quote_requests set status = 'spam', updated_at = now() where id = (select id from p where nome = 'spam');
 select is(pg_temp.espera('spam') ->> 'reason', 'marcado_como_spam', 'spam sem resposta pede confirmacao');
 select public.mark_site_commercial_watch_seen(array[(select id from p where nome = 'spam')]);
