@@ -5,8 +5,8 @@ create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
 select plan(22);
 
-insert into auth.users (id, email, email_confirmed_at) values
-  ('cccccccc-0000-4000-8000-00000000000c', 'comercial@example.test', now());
+insert into auth.users (id, email) values
+  ('cccccccc-0000-4000-8000-00000000000c', 'comercial@example.test');
 insert into site_private.commercial_operators (user_id, display_name, is_active)
 values ('cccccccc-0000-4000-8000-00000000000c', 'Comercial', true);
 
@@ -41,7 +41,7 @@ select is((pg_temp.espera('novo30h') ->> 'idleHours')::int, 30, 'diz ha quanto t
 select is(pg_temp.espera('novo30h') ->> 'kind', 'quote', 'diz que e pedido do site');
 
 -- 2. Sem dado de pessoa.
-select ok(not (pg_temp.espera('novo50h')::text ~ 'Fulana|Confidencial|example\.test|95555|Campinas|c|' || repeat('d', 64)), 'nao leva nome, empresa, e-mail, telefone, cidade nem conteudo');
+select ok((pg_temp.espera('novo50h')::text !~ 'Fulana|Confidencial|example\.test|95555|Campinas') and position(repeat('d', 64) in pg_temp.espera('novo50h')::text) = 0, 'nao leva nome, empresa, e-mail, telefone, cidade nem conteudo');
 
 -- 3. Pedido assumido sai da cobranca.
 select pg_temp.como_operador();
