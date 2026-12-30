@@ -74,6 +74,7 @@ values ((select id from p where nome = 'retira'), 'commercial_outcome', 'closed'
 select is(pg_temp.espera('retira'), null, 'com desfecho registrado nada mais e cobrado');
 
 -- 5. Virou spam antes de ser respondido.
+select pg_temp.como_operador();
 -- O caminho real: o pedido envelhece esperando assumir (24 h), o comercial leva para spam
 -- (new -> triaged -> spam, o unico caminho que a maquina de estados aceita) e some do radar sem
 -- resposta. A espera conta da chegada e o aviso anterior a spam nao a encerra.
