@@ -63,6 +63,7 @@ as $$
       select event.quote_request_id as id, event.created_at as desde
       from site_private.quote_request_events event
       where event.event_type in ('status_changed', 'message', 'proposal_published')
+        and event.status is distinct from 'spam'
       union all
       select request.id, request.updated_at
       from site_private.quote_requests request
@@ -70,14 +71,15 @@ as $$
     ) sinal
     group by sinal.id
   ),
-  -- retirada de consentimento, aviso ja dado e desfecho registrado
+  -- retirada de consentimento, aviso ja dado e desfecho registrado; a retirada de consentimento
+  -- pode chegar como encerramento do pedido (titular_action) ou como a acao do proprio titular
   sinais as (
     select evento.quote_request_id as id,
-           max(evento.created_at) filter (where evento.event_type = 'titular_action') as retirada_em,
+           max(evento.created_at) filter (where evento.event_type in ('titular_action', 'data_erased')) as retirada_em,
            max(evento.created_at) filter (where evento.event_type = 'commercial_watch_alert') as avisado_em,
            max(evento.created_at) filter (where evento.event_type = 'commercial_outcome') as desfecho_em
     from site_private.quote_request_events evento
-    where evento.event_type in ('titular_action', 'commercial_watch_alert', 'commercial_outcome')
+    where evento.event_type in ('titular_action', 'data_erased', 'commercial_watch_alert', 'commercial_outcome')
     group by evento.quote_request_id
   ),
   -- quando o pedido virou spam (o status_changed mais recente para spam)
@@ -86,6 +88,20 @@ as $$
     from site_private.quote_request_events evento
     where evento.event_type = 'status_changed' and evento.status = 'spam'
     group by evento.quote_request_id
+    union all
+    -- o pedido pode entrar em spam pelo back-office sem deixar evento de mudanca
+    select request.id, request.updated_at
+    from site_private.quote_requests request
+    where request.status = 'spam'
+      and not exists (
+        select 1 from site_private.quote_request_events evento
+        where evento.quote_request_id = request.id
+          and evento.event_type = 'status_changed' and evento.status = 'spam'
+      )
+      and not exists (
+        select 1 from site_private.quote_request_events evento
+        where evento.quote_request_id = request.id and evento.event_type = 'commercial_watch_alert'
+      )
   ),
   pendente as (
     -- a) pedido novo esperando alguem assumir
