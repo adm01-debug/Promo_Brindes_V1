@@ -365,6 +365,7 @@ const BUDGET_LIMITS = {
   // arquivo paga o proprio dicionario Brotli, por isso a soma cresce sem crescer o que o visitante
   // baixa), 1,2 e o ShortVideo da Z-067 que a ficha usa. Tetos 500/507 mantem 2,2 e 4,8 KiB sobre a
   // medicao do runner, o criterio das recalibracoes anteriores; a entrada segue em 152,9 de 158.
+  javascriptBrotliWorstCase: 507,
   // Recalibrado em 14/12/2026 de 360/364 para 366/370 KiB na entrada: a Z-243
   // (marca da conta na revista) somou o contexto da marca em src/context, que
   // vive no bundle de entrada porque a gaveta de orcamento o consulta. O
