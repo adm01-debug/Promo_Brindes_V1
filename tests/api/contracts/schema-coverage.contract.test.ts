@@ -58,7 +58,7 @@ const VALIDACAO_MANUAL: Readonly<Record<string, string>> = {};
  * Declarados para que a conta feche: todo arquivo de `api/` está numa das listas.
  */
 const BODYLESS_ENDPOINTS: readonly string[] = [
-  'commercial-alerts.ts', 'cron-watchdog.ts', 'health.ts', 'llms-full.ts', 'not-found.ts',
+  'commercial-alerts.ts', 'cron-watchdog.ts', 'funnel.ts', 'health.ts', 'llms-full.ts', 'not-found.ts',
   'notifications.ts', 'og-card.ts', 'present-page.ts', 'product-page.ts', 'retention.ts',
   'robots.ts', 'sector-demand.ts', 'site-page.ts', 'sitemap.ts',
 ];
