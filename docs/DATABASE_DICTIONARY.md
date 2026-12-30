@@ -1,6 +1,6 @@
 # Dicionário de dados — site_private (Etapa 35)
 
-Gerado por `npm run db:site:dictionary` a partir de `pg_description` no banco local, na versão do schema da migration mais recente (2026-12-30). Não editar à mão — a fonte de verdade é o comentário na migration (`comment on table`/`comment on column`); rode o script de novo depois de qualquer mudança de schema.
+Gerado por `npm run db:site:dictionary` a partir de `pg_description` no banco local, na versão do schema da migration mais recente (2026-12-29). Não editar à mão — a fonte de verdade é o comentário na migration (`comment on table`/`comment on column`); rode o script de novo depois de qualquer mudança de schema.
 
 ## Tabelas
 
@@ -43,6 +43,7 @@ Z-216: reacoes de quem abriu o link de aprovacao (aprovo, quero-mudar, aprovo-co
 | `nome_opcional` | `text` | — |
 | `item_ref` | `text` | — |
 | `created_at` | `timestamp with time zone` | — |
+| `recado` | `text` | Z-210: o que a pessoa escreveu ao pedir ajuste. Opcional, sem nome e sem conta; aparece no link e na lista do back-office. |
 
 ### `site_private.client_errors`
 
@@ -570,7 +571,7 @@ Trilha do exercicio dos direitos do titular (LGPD art. 18) na Area do Cliente: a
 | Função | Argumentos | Comentário |
 |---|---|---|
 | `apply_site_notification_provider_event` | `p_provider text, p_provider_message_id text, p_event_type text, p_provider_event_id text, p_occurred_at timestamp with time zone, p_bounce_reason text` | Aplica evento de webhook de forma idempotente. delivered só grava se delivery_state ainda for null; bounced grava se null OU se o estado atual for delivered (bounce tardio corrige delivered otimista). complained é independente e idempotente via coalesce. F-12: o evento também guarda provider_message_id e bounce_reason, para o re-vínculo de evento precoce. |
-| `approval_events_for_token` | `p_token uuid` | Z-216: lista as respostas que o link recebeu, para quem enviou. Token invalido responde unknown_selection. |
+| `approval_events_for_token` | `p_token uuid` | Z-216/Z-210: lista as respostas que o link recebeu, com o recado de cada uma. Token invalido responde unknown_selection. |
 | `attach_my_briefing_assets_to_quote` | `p_request_id uuid, p_asset_ids uuid[]` | — |
 | `can_delete_my_unverified_briefing_asset_path` | `p_path text` | Permite limpeza direta somente antes da verificação; depois dela a exclusão ocorre pela fila server-side. Guard da policy de DELETE do bucket customer-briefing-assets; concessão a authenticated é intencional (issue #703). |
 | `cancel_site_notification_backlog` | `p_reason text` | F-11: porta do back-office para cortar o backlog inelegível da fila de notificações. Exige operador ativo (assert_site_operator) e motivo de 3 a 200 caracteres, que vai para admin_audit_log junto com o nome do operador. Devolve cancelled/scanned/cancelledIds; anon sem EXECUTE desde a issue #703. |
@@ -659,7 +660,7 @@ Trilha do exercicio dos direitos do titular (LGPD art. 18) na Area do Cliente: a
 | `purge_site_notification_provider_events` | `p_retention_days integer, p_batch_size integer` | F-12: expurga eventos de webhook órfãos (delivery_id NULL) mais antigos que a retenção, em lote. Chamada por api/retention.ts depois da reconciliação — órfão recente ainda pode ser religado. |
 | `purge_site_pii_read_audit_log` | `p_retention_days integer, p_batch_size integer` | PF-34: purga em lote a trilha de leitura de PII. Mesma janela e mesmo teto de lote que purge_site_admin_audit_logs. |
 | `reconcile_site_notification_provider_events` | `p_batch_size integer` | F-12: religa eventos de webhook que chegaram antes do aceite do provedor (delivery_id NULL) e reaplica delivery_state/complained_at com a mesma precedência de apply_site_notification_provider_event. Idempotente: evento já vinculado nunca é reprocessado. |
-| `record_approval_event` | `p_token uuid, p_acao text, p_nome_opcional text, p_item_ref text` | Z-216: grava a reacao de quem abriu o link de aprovacao. Token invalido responde unknown_selection. |
+| `record_approval_event` | `p_token uuid, p_acao text, p_nome_opcional text, p_item_ref text, p_recado text` | Z-216/Z-210: grava a reacao de quem abriu o link de aprovacao, com o recado opcional do ajuste. Token invalido responde unknown_selection. |
 | `record_cron_heartbeat` | `p_name text, p_ok boolean, p_detail text` | Grava o desfecho de uma rodada de cron (F-87). Chamada com a credencial de servico no fim de cada execucao. |
 | `record_site_client_errors` | `p_events jsonb` | Grava o lote de erros do cliente (idempotente por occurrence) e aplica a retenção de 90 dias (E140). |
 | `record_site_notification_dispatch_started` | `p_delivery_id uuid, p_lease_token uuid` | Persiste intenção WhatsApp antes da chamada externa; sem confirmação do marcador, a Meta não é chamada. Um envio incerto exige reconciliação humana e nunca é reenviado cegamente. |
@@ -681,7 +682,6 @@ Trilha do exercicio dos direitos do titular (LGPD art. 18) na Area do Cliente: a
 | `set_my_magazine_archived` | `p_id uuid, p_archived boolean` | Z-249: arquiva ou desarquiva uma revista do auth.uid(). Devolve false quando o id nao pertence a conta. |
 | `set_my_occasion_favorite` | `p_occasion_id text, p_saved boolean` | Adiciona ou remove data favorita da conta autenticada; rejeita estado ausente. |
 | `set_my_selection_archived` | `p_id uuid, p_expected_version integer, p_archived boolean` | — |
-| `site_funnel` | `p_days integer` | E140: etapas do funil do site (recebidos, com perfil, atendidos, com proposta, fechados) em N dias. So numeros: nao devolve id nem dado de pessoa. |
 | `site_notification_queue_health` | `` | F-11: saúde da fila por canal. eligibleCount usa o mesmo critério do claim (status pronto, dentro da janela, pedido não spam e não anonimizado); outOfWindowCount conta o pending/failed que o próximo claim vai cancelar; suppressedCount é o bloqueio ativo de supressão; exhaustedCount conta só a esgotada que o operador consegue reabrir (é o único que dispara alerta) e expiredExhaustedCount a esgotada que o painel desabilita (fora da janela, spam ou pedido apagado). |
 | `site_quotes_awaiting_first_reply` | `p_limit integer` | Pedidos sem primeira resposta e nunca lembrados, com a hora de chegada. O site decide pelo prazo de 4 horas uteis. Sem dado de pessoa. |
 | `site_quotes_without_progress` | `p_limit integer` | Pedidos abertos que passaram de um marco (24 h sem ninguem assumir, 10 ou 15 dias parados) e ainda nao foram lembrados nele. So protocolo, marco e horas: sem dado de pessoa. |

@@ -21,8 +21,8 @@ describe('respostas do link de aprovacao (Z-218)', () => {
       'texto',
     ]);
     expect(entries).toEqual([
-      { acao: 'aprovo', nome: 'Ana', em: '2026-12-25T14:30:00Z' },
-      { acao: 'quero-mudar', nome: null, em: '' },
+      { acao: 'aprovo', nome: 'Ana', recado: null, em: '2026-12-25T14:30:00Z' },
+      { acao: 'quero-mudar', nome: null, recado: null, em: '' },
     ]);
     expect(normalizeApprovalResponses({ eventos: [] })).toEqual([]);
   });
@@ -31,7 +31,7 @@ describe('respostas do link de aprovacao (Z-218)', () => {
     const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ eventos: [{ acao: 'aprovo', nome: 'Ana', em: '2026-12-25T14:30:00Z' }] }) });
     vi.stubGlobal('fetch', fetchMock);
     const result = await fetchApprovalResponses('token-1');
-    expect(result).toEqual({ status: 'ok', entries: [{ acao: 'aprovo', nome: 'Ana', em: '2026-12-25T14:30:00Z' }] });
+    expect(result).toEqual({ status: 'ok', entries: [{ acao: 'aprovo', nome: 'Ana', recado: null, em: '2026-12-25T14:30:00Z' }] });
     const body = JSON.parse(String((fetchMock.mock.calls[0]?.[1] as { body?: string }).body));
     expect(body).toEqual({ action: 'approval-responses', token: 'token-1' });
   });
