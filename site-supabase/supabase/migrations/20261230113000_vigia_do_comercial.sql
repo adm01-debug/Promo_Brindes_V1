@@ -64,7 +64,7 @@ as $$
   -- ultimo sinal de vida do comercial no pedido (o que conta como andamento); a propria
   -- mudanca de status ja e andamento
   andamento as (
-    select sinal.id, max(sinal.desde) as desde, count(*) as sinais_n
+    select sinal.id, max(sinal.desde) as desde
     from (
       select event.quote_request_id as id, event.created_at as desde
       from site_private.quote_request_events event
@@ -75,7 +75,10 @@ as $$
       -- linha do pedido e o sinal de vida, e a mudanca de status ja e andamento
       select request.id, request.updated_at
       from site_private.quote_requests request
-      where request.status not in ('new', 'spam')
+      -- a linha do pedido so entra quando ele ja saiu do banco de entrada: pedido novo ou spam
+      -- nao e sinal de vida, e o filtro vai aqui dentro para o planejador nao empurrar a
+      -- condicao para fora do union all e deixar o agrupamento sem linha nenhuma
+      where request.status in ('received', 'triaged', 'quoted', 'in_progress', 'won', 'lost')
     ) sinal
     group by sinal.id
   ),
@@ -126,7 +129,7 @@ as $$
     select p.kind, p.id, p.protocol, 'aguardando_assumir'::text as motivo, p.created_at as desde
     from pedidos p cross join espera
     where p.status = 'new' and p.created_at <= now() - espera.prazo
-      and not exists (select 1 from andamento a where a.id = p.id and a.sinais_n > 0)
+      and not exists (select 1 from andamento a where a.id = p.id)
       and coalesce((select s.avisado_em from sinais s where s.id = p.id), '-infinity'::timestamptz)
           < p.created_at
     union all
