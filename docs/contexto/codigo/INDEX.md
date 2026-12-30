@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4a8a123db823072d1ac8d48d6ee2426ae7c74539` (2026-12-30T17:43:48Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6067362567476aff6b1efc370aee54d11b504ee1` (2026-12-30T18:37:09Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -221,7 +221,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (225)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (224)
 - docs/execucao/PLANO_Z_PROGRESSO.md (63)
 - scripts/check-performance-budget.mjs (60)
 - src/styles.css (47)
@@ -484,6 +484,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-30 `6067362` chore(deps): bump minimatch from 11.0.10 to 11.0.31 (#872)
 - 2026-12-30 `4a8a123` feat: as 40 fichas dos produtos curados e a prova do vídeo voltam para a main (Z-163, Z-164, Z-145) (#871)
 - 2026-12-29 `3aaa4bc` feat(observabilidade): o erro que aparece na tela do visitante passa a ser registrado e avisado (E140) (#865)
 - 2026-12-29 `bd95809` feat(selecao): quem recebe o link compartilhado tem a saida para montar a propria campanha (Z-206) (#859)
@@ -498,7 +499,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-28 `5c17497` chore(deps): bump the npm-minor-and-patch group with 7 updates (#845)
 - 2026-12-28 `e5abb31` fix: busca de Catálogos volta ao lugar e a seta de topo deixa de cobrir o duelo (#836)
 - 2026-12-27 `d440cb2` feat: etapas do plano Z executáveis (formulários, modo escolha, verificador e progresso) (#840)
-- 2026-12-27 `98e1784` fix(custo): o teto do JS acompanha o build da main e destrava o cross-browser (#844)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

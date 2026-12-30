@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "4a8a123db823072d1ac8d48d6ee2426ae7c74539",
+  "sha": "6067362567476aff6b1efc370aee54d11b504ee1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-30 17:44 UTC",
+  "generated_at": "2026-12-30 19:11 UTC",
   "files_total": 1783,
   "code_files": 1309,
   "code_lines": 187824,
@@ -92862,10 +92862,19 @@
   }
  },
  "git": {
-  "sha": "4a8a123db823072d1ac8d48d6ee2426ae7c74539",
+  "sha": "6067362567476aff6b1efc370aee54d11b504ee1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "6067362",
+    "date": "2026-12-30",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps): bump minimatch from 11.0.10 to 11.0.31 (#872)",
+    "files": [
+     "package-lock.json"
+    ]
+   },
    {
     "sha": "4a8a123",
     "date": "2026-12-30",
@@ -93678,21 +93687,12 @@
      ".github/workflows/automation-local.yml",
      ".github/workflows/dependency-review.yml"
     ]
-   },
-   {
-    "sha": "d388aac",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "feat(z): prazo na gaveta (Z-159) e verba no quiz (Z-155) — resgate da branch orfa da ex-790 (#819)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    24
+    23
    ],
    [
     "docs/DATABASE_DICTIONARY.md",

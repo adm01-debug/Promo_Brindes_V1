@@ -53,11 +53,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(deps): bump minimatch from 11.0.10 to 11.0.31 (#872)",
    "feat: as 40 fichas dos produtos curados e a prova do vídeo voltam para a main (Z-163, Z-164, Z-145) (#871)",
    "feat(observabilidade): o erro que aparece na tela do visitante passa a ser registrado e avisado (E140) (#865)",
    "feat(selecao): quem recebe o link compartilhado tem a saida para montar a propria campanha (Z-206) (#859)",
-   "[DDL] fix(vigia): retenção volta à janela de 24 h e site pausado vira aviso (#858)",
-   "chore(ci): os crons do site saem do minuto zero (#855)"
+   "[DDL] fix(vigia): retenção volta à janela de 24 h e site pausado vira aviso (#858)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

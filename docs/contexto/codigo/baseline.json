@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4a8a123db823072d1ac8d48d6ee2426ae7c74539",
+  "commit": "6067362567476aff6b1efc370aee54d11b504ee1",
   "branch": "main",
-  "data_commit": "2026-12-30T17:43:48Z",
+  "data_commit": "2026-12-30T18:37:09Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "6067362",
+    "data": "2026-12-30",
+    "assunto": "chore(deps): bump minimatch from 11.0.10 to 11.0.31 (#872)"
+   },
    {
     "sha": "4a8a123",
     "data": "2026-12-30",
@@ -126,18 +131,13 @@
     "sha": "6253299",
     "data": "2026-12-27",
     "assunto": "test(banco): teste de planos não trava mais quando o autovacuum passa no meio (#828)"
-   },
-   {
-    "sha": "807e3c3",
-    "data": "2026-12-27",
-    "assunto": "fix: recado do kit chega com as linhas e a página de aprovação diz quem vê a resposta (#827)"
    }
   ],
   "arquivos_mudados_7d": 520,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 225
+    "mudancas": 224
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 225
+    "mudancas": 224
    },
    {
     "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -274,12 +274,12 @@
     "mudancas": 18
    },
    {
-    "arquivo": ".env.example",
+    "arquivo": "docs/inventario-afirmacoes/INVENTARIO.md",
     "mudancas": 17
    },
    {
-    "arquivo": "docs/inventario-afirmacoes/INVENTARIO.md",
-    "mudancas": 17
+    "arquivo": ".env.example",
+    "mudancas": 16
    },
    {
     "arquivo": "api/site-page.ts",
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 291
+    "commits": 290
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 6
+    "commits": 7
    },
    {
     "autor": "claude",
