@@ -9,16 +9,17 @@ function respostaFalsa() {
     corpo: undefined,
     cabecalhos: {},
   };
-  const response = {
-    setHeader: (nome: string, valor: string) => {
+  const response: ApiResponse = {
+    setHeader(nome, valor) {
       estado.cabecalhos[nome] = valor;
     },
-    status: (codigo: number) => ({
-      json: (corpo: unknown) => {
-        estado.status = codigo;
-        estado.corpo = corpo;
-      },
-    }),
+    status(codigo) {
+      estado.status = codigo;
+      return response;
+    },
+    json(corpo) {
+      estado.corpo = corpo;
+    },
   };
   return { response, estado };
 }
@@ -68,7 +69,7 @@ describe("funil do site (E140)", () => {
   it("recusa quem nao tem o segredo do cron", async () => {
     const handler = await importar();
     const { response, estado } = respostaFalsa();
-    await handler({ method: "GET", headers: {}, query: {} }, response);
+    await handler({ method: "GET", headers: {} }, response);
     expect(estado.status).toBe(401);
   });
 
@@ -76,7 +77,7 @@ describe("funil do site (E140)", () => {
     const handler = await importar();
     const { response, estado } = respostaFalsa();
     await handler(
-      { method: "GET", headers: { authorization: `Bearer ${SEGREDO}` }, query: {} },
+      { method: "GET", headers: { authorization: `Bearer ${SEGREDO}` } },
       response,
     );
     expect(estado.status).toBe(200);
@@ -104,7 +105,7 @@ describe("funil do site (E140)", () => {
     const alerta = await import("../../api/_lib/operationalAlerts.js");
     const { response, estado } = respostaFalsa();
     await handler(
-      { method: "GET", headers: { authorization: `Bearer ${SEGREDO}` }, query: {} },
+      { method: "GET", headers: { authorization: `Bearer ${SEGREDO}` } },
       response,
     );
     expect(estado.status).toBe(503);
@@ -119,7 +120,7 @@ describe("funil do site (E140)", () => {
     const handler = await importar();
     const { response, estado } = respostaFalsa();
     await handler(
-      { method: "POST", headers: { authorization: `Bearer ${SEGREDO}` }, query: {} },
+      { method: "POST", headers: { authorization: `Bearer ${SEGREDO}` } },
       response,
     );
     expect(estado.status).toBe(405);

@@ -743,10 +743,6 @@ export type Database = {
         Args: { p_delivery_id: string; p_lease_token: string }
         Returns: boolean
       }
-      site_funnel: {
-        Args: { p_days?: number }
-        Returns: Json
-      }
       record_site_notification_provider_acceptance: {
         Args: {
           p_delivery_id: string
@@ -854,6 +850,7 @@ export type Database = {
         Args: { p_archived: boolean; p_expected_version: number; p_id: string }
         Returns: Json
       }
+      site_funnel: { Args: { p_days?: number }; Returns: Json }
       site_notification_queue_health: { Args: never; Returns: Json }
       site_quotes_awaiting_first_reply: {
         Args: { p_limit?: number }
