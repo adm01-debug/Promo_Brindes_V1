@@ -99,23 +99,6 @@ as $$
     where evento.event_type in ('titular_action', 'data_erased', 'commercial_watch_alert', 'commercial_outcome', 'received')
     group by evento.quote_request_id
   ),
-  -- quando o pedido virou spam (o status_changed mais recente para spam)
-  virou_spam as (
-    select evento.quote_request_id as id, max(evento.created_at) as spam_em
-    from site_private.quote_request_events evento
-    where evento.event_type = 'status_changed' and evento.status = 'spam'
-    group by evento.quote_request_id
-    union all
-    -- o pedido pode entrar em spam pelo back-office sem deixar evento de mudanca
-    select request.id, request.updated_at
-    from site_private.quote_requests request
-    where request.status = 'spam'
-      and not exists (
-        select 1 from site_private.quote_request_events evento
-        where evento.quote_request_id = request.id
-          and evento.event_type = 'status_changed' and evento.status = 'spam'
-      )
-  ),
   pendente as (
     -- a) pedido novo esperando alguem assumir
     select p.kind, p.id, p.protocol, 'aguardando_assumir'::text as motivo, p.created_at as desde
@@ -148,8 +131,11 @@ as $$
     -- o spam nao deixa evento de mudanca e a propria linha do pedido e o sinal; a espera
     -- conta do spam, entao o ultimo fato sem resposta (received, status_changed, message)
     -- vem so da linha do tempo, e nao da linha do pedido
-    select p.kind, p.id, p.protocol, 'marcado_como_spam', v.spam_em
-    from pedidos p join virou_spam v on v.id = p.id
+    -- o spam nao deixa evento de mudanca e a propria linha do pedido e o sinal; a espera conta
+    -- da chegada do spam (updated_at), mas o ultimo fato sem resposta vem so da linha do
+    -- tempo, para a mudanca de status nao apagar o prazo
+    select p.kind, p.id, p.protocol, 'marcado_como_spam', p.updated_at
+    from pedidos p
     cross join espera
     where p.status = 'spam'
       and coalesce(
@@ -170,7 +156,7 @@ as $$
             where aviso.quote_request_id = p.id
               and aviso.event_type = 'commercial_watch_alert'
               and aviso.audience = 'internal'
-              and aviso.created_at > v.spam_em)
+              and aviso.created_at > p.updated_at)
     union all
     -- e) ja foi respondido (proposta publicada) e continua aberto: falta o desfecho
     select p.kind, p.id, p.protocol, 'sem_desfecho', a.desde
