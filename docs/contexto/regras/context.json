@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "3aaa4bc05cbebb724bb9a744daff748eb291e871",
+  "sha": "4a8a123db823072d1ac8d48d6ee2426ae7c74539",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-29 22:31 UTC",
-  "files_total": 1752,
+  "generated_at": "2026-12-30 17:44 UTC",
+  "files_total": 1783,
   "code_files": 1309,
-  "code_lines": 187719,
+  "code_lines": 187824,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "029985c9af202732",
+ "facts_hash": "92a7c593d928e9bd",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -15916,7 +15916,7 @@
   {
    "module": "scripts",
    "files": 70,
-   "lines": 28203,
+   "lines": 28211,
    "tables": [
     "a",
     "contacts",
@@ -16333,7 +16333,7 @@
   {
    "module": "src/components",
    "files": 188,
-   "lines": 19876,
+   "lines": 19944,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -16534,7 +16534,7 @@
   {
    "module": "src/lib",
    "files": 350,
-   "lines": 32167,
+   "lines": 32173,
    "tables": [],
    "exports": [
     "afterPointerRelease.ts: afterPointerRelease",
@@ -16873,7 +16873,7 @@
   {
    "module": "tests",
    "files": 190,
-   "lines": 27138,
+   "lines": 27161,
    "tables": [
     "constructor",
     "quote_requests",
@@ -18663,6 +18663,11 @@
     "file": "src/lib/analytics.ts",
     "name": "ExperienceOrigin",
     "values": "feed | catalogo | quiz | swipe | duelo | kit | revista | ideias | tendencias | produto"
+   },
+   {
+    "file": "src/lib/analytics.ts",
+    "name": "VideoWatchedBand",
+    "values": "0-25 | 25-50 | 50-75 | 75+"
    },
    {
     "file": "src/lib/analytics.ts",
@@ -39103,6 +39108,14 @@
    },
    {
     "file": "src/components/media/ShortVideo.test.tsx",
+    "name": "a faixa de duracao assistida fecha quando o video pausa (Z-145)"
+   },
+   {
+    "file": "src/components/media/ShortVideo.test.tsx",
+    "name": "quem ve o video inteiro cai na faixa 75+ e conta uma vez"
+   },
+   {
+    "file": "src/components/media/ShortVideo.test.tsx",
     "name": "pausa ao sair da tela"
    },
    {
@@ -48868,6 +48881,10 @@
    {
     "file": "tests/validate-product-content.node.mjs",
     "name": "foto na vida real exige autorizacao e legenda anonima (Z-161/D15)"
+   },
+   {
+    "file": "tests/validate-product-content.node.mjs",
+    "name": "Z-163: SKU da curadoria sem ficha reprova o validador, nao so avisa"
    },
    {
     "file": "tests/validate-site-supabase-target.node.mjs",
@@ -68737,7 +68754,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "path": "scripts/check-performance-budget.mjs",
-   "lines": 983,
+   "lines": 990,
    "env": [
     "PERFORMANCE_BUDGET_PROFILE"
    ],
@@ -69708,7 +69725,7 @@
   },
   "scripts/validate-product-content.mjs": {
    "path": "scripts/validate-product-content.mjs",
-   "lines": 600,
+   "lines": 601,
    "exports": [
     "function validateProductSchema",
     "function checkMediaAndOrigin",
@@ -78332,7 +78349,7 @@
   },
   "src/components/media/ShortVideo.test.tsx": {
    "path": "src/components/media/ShortVideo.test.tsx",
-   "lines": 198,
+   "lines": 225,
    "is_test": true,
    "errors": [
     "esperava dois videos e dois botoes de som"
@@ -78342,6 +78359,8 @@
     "não renderiza nada quando o conteúdo não tem vídeo",
     "carrega sob demanda, sem som e com a legenda em texto",
     "toca ao entrar 60% na tela e registra o play uma única vez",
+    "a faixa de duracao assistida fecha quando o video pausa (Z-145)",
+    "quem ve o video inteiro cai na faixa 75+ e conta uma vez",
     "pausa ao sair da tela",
     "com menos animação, fica no poster até o visitante pedir play",
     "com play recusado pelo navegador, deixa o botão de reproduzir",
@@ -78356,7 +78375,7 @@
   },
   "src/components/media/ShortVideo.tsx": {
    "path": "src/components/media/ShortVideo.tsx",
-   "lines": 167,
+   "lines": 208,
    "exports": [
     "interface ShortVideoSource",
     "function ShortVideo"
@@ -79346,7 +79365,7 @@
   },
   "src/lib/analytics.test.ts": {
    "path": "src/lib/analytics.test.ts",
-   "lines": 407,
+   "lines": 409,
    "is_test": true,
    "routes": [
     {
@@ -79423,7 +79442,7 @@
   },
   "src/lib/analytics.ts": {
    "path": "src/lib/analytics.ts",
-   "lines": 534,
+   "lines": 538,
    "exports": [
     "type NavigationSurface",
     "type OverlayName",
@@ -79440,6 +79459,7 @@
     "type FeedItemType",
     "type PositionBand",
     "type ExperienceOrigin",
+    "type VideoWatchedBand",
     "type ShareLandingOrigin",
     "type MockupSurface",
     "type ExperienceSurface",
@@ -79521,6 +79541,10 @@
     {
      "name": "ExperienceOrigin",
      "values": "feed | catalogo | quiz | swipe | duelo | kit | revista | ideias | tendencias | produto"
+    },
+    {
+     "name": "VideoWatchedBand",
+     "values": "0-25 | 25-50 | 50-75 | 75+"
     },
     {
      "name": "ShareLandingOrigin",
@@ -89927,7 +89951,7 @@
   },
   "tests/validate-product-content.node.mjs": {
    "path": "tests/validate-product-content.node.mjs",
-   "lines": 291,
+   "lines": 314,
    "is_test": true,
    "env": [
     "CATALOG_SUPABASE_PUBLISHABLE_KEY",
@@ -89966,7 +89990,8 @@
     "Z-160/E06: SKU de ",
     "Z-160/E06: conferencia na view publica trata o SKU do bloco como referencia da curadoria",
     "area do logo (Z-162/E10)",
-    "foto na vida real exige autorizacao e legenda anonima (Z-161/D15)"
+    "foto na vida real exige autorizacao e legenda anonima (Z-161/D15)",
+    "Z-163: SKU da curadoria sem ficha reprova o validador, nao so avisa"
    ]
   },
   "tests/validate-site-supabase-target.node.mjs": {
@@ -92837,10 +92862,60 @@
   }
  },
  "git": {
-  "sha": "3aaa4bc05cbebb724bb9a744daff748eb291e871",
+  "sha": "4a8a123db823072d1ac8d48d6ee2426ae7c74539",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "4a8a123",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "feat: as 40 fichas dos produtos curados e a prova do vídeo voltam para a main (Z-163, Z-164, Z-145) (#871)",
+    "files": [
+     "content/produtos/08020.json",
+     "content/produtos/08124.json",
+     "content/produtos/09010.json",
+     "content/produtos/09063.json",
+     "content/produtos/09144.json",
+     "content/produtos/13790.json",
+     "content/produtos/14190.json",
+     "content/produtos/14614.json",
+     "content/produtos/14867.json",
+     "content/produtos/15147.json",
+     "content/produtos/15328.json",
+     "content/produtos/18877.json",
+     "content/produtos/18910.json",
+     "content/produtos/18962.json",
+     "content/produtos/19008.json",
+     "content/produtos/30510.json",
+     "content/produtos/51752.json",
+     "content/produtos/93829.json",
+     "content/produtos/94022.json",
+     "content/produtos/AS-00701.json",
+     "content/produtos/CC-87708.json",
+     "content/produtos/CH-00060.json",
+     "content/produtos/KT-90322.json",
+     "content/produtos/KT-90497.json",
+     "content/produtos/KT-90512.json",
+     "content/produtos/LE-33500.json",
+     "content/produtos/PB-00063.json",
+     "content/produtos/PD-10353.json",
+     "content/produtos/PD-80043.json",
+     "content/produtos/TE-01053.json",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/execucao/DECISAO_E490_ETAPAS_SEM_EVIDENCIA.md",
+     "docs/execucao/PLANO_Z_PROGRESSO.md",
+     "docs/inventario-afirmacoes/INVENTARIO.md",
+     "docs/inventario-afirmacoes/afirmacoes.json",
+     "scripts/check-performance-budget.mjs",
+     "scripts/validate-product-content.mjs",
+     "src/components/media/ShortVideo.test.tsx",
+     "src/components/media/ShortVideo.tsx",
+     "src/lib/analytics.test.ts",
+     "src/lib/analytics.ts",
+     "tests/validate-product-content.node.mjs"
+    ]
+   },
    {
     "sha": "3aaa4bc",
     "date": "2026-12-29",
@@ -93612,22 +93687,12 @@
     "files": [
      "docs/INDICE_EXECUCAO_PLANOS_20261122.md"
     ]
-   },
-   {
-    "sha": "d125e44",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix: faixa de preço lê as colunas reais de v_site_price_bands (Z-154) (#818)",
-    "files": [
-     "src/lib/pg4/pricing/priceBands.test.ts",
-     "src/lib/pg4/pricing/priceBands.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    23
+    24
    ],
    [
     "docs/DATABASE_DICTIONARY.md",
@@ -93638,19 +93703,19 @@
     7
    ],
    [
+    "docs/execucao/PLANO_Z_PROGRESSO.md",
+    6
+   ],
+   [
+    "scripts/check-performance-budget.mjs",
+    6
+   ],
+   [
     "src/styles.css",
     6
    ],
    [
     "docs/DATABASE_SCHEMA.md",
-    5
-   ],
-   [
-    "docs/execucao/PLANO_Z_PROGRESSO.md",
-    5
-   ],
-   [
-    "scripts/check-performance-budget.mjs",
     5
    ],
    [
@@ -93668,6 +93733,10 @@
    [
     "src/pages/QuotePage.tsx",
     4
+   ],
+   [
+    "src/lib/analytics.ts",
+    3
    ],
    [
     "api/_lib/operationalAlerts.ts",
@@ -93699,10 +93768,6 @@
    ],
    [
     "src/components/CatalogComparisonTray.tsx",
-    3
-   ],
-   [
-    "src/pages/CatalogPage.compare.test.tsx",
     3
    ]
   ]

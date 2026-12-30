@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3aaa4bc05cbebb724bb9a744daff748eb291e871",
+  "commit": "4a8a123db823072d1ac8d48d6ee2426ae7c74539",
   "branch": "main",
-  "data_commit": "2026-12-29T22:25:08Z",
+  "data_commit": "2026-12-30T17:43:48Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "4a8a123",
+    "data": "2026-12-30",
+    "assunto": "feat: as 40 fichas dos produtos curados e a prova do vídeo voltam para a main (Z-163, Z-164, Z-145) (#871)"
+   },
    {
     "sha": "3aaa4bc",
     "data": "2026-12-29",
@@ -126,18 +131,13 @@
     "sha": "807e3c3",
     "data": "2026-12-27",
     "assunto": "fix: recado do kit chega com as linhas e a página de aprovação diz quem vê a resposta (#827)"
-   },
-   {
-    "sha": "7923cbf",
-    "data": "2026-12-27",
-    "assunto": "fix: lote com #821, #817, #816 e #814 (textos, contraste, links, fichas e etapas Z) (#824)"
    }
   ],
-  "arquivos_mudados_7d": 487,
+  "arquivos_mudados_7d": 520,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 224
+    "mudancas": 225
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -157,11 +157,11 @@
    },
    {
     "pasta": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 62
+    "mudancas": 63
    },
    {
     "pasta": "scripts/check-performance-budget.mjs",
-    "mudancas": 59
+    "mudancas": 60
    },
    {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
@@ -199,15 +199,15 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 224
+    "mudancas": 225
    },
    {
     "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 62
+    "mudancas": 63
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
-    "mudancas": 59
+    "mudancas": 60
    },
    {
     "arquivo": "src/styles.css",
@@ -231,7 +231,7 @@
    },
    {
     "arquivo": "src/lib/analytics.ts",
-    "mudancas": 24
+    "mudancas": 25
    },
    {
     "arquivo": "tests/check-performance-budget.node.mjs",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1954,
+  "arquivos_total": 1985,
   "arquivos_codigo": 1099,
-  "linhas_codigo": 151704,
+  "linhas_codigo": 151809,
   "rotas": 65,
   "rotas_http_backend": 28,
   "vistas_por_id": 0,
@@ -331,7 +331,7 @@
   "testes": 637,
   "workflows": 22,
   "scripts": 64,
-  "docs_md": 254
+  "docs_md": 255
  },
  "por_pasta": {
   "api/_lib": {
@@ -728,7 +728,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "arquivos": 1,
-   "linhas": 983
+   "linhas": 990
   },
   "scripts/ci": {
    "arquivos": 1,
@@ -888,7 +888,7 @@
   },
   "scripts/validate-product-content.mjs": {
    "arquivos": 1,
-   "linhas": 600
+   "linhas": 601
   },
   "scripts/validate-site-supabase-target.mjs": {
    "arquivos": 1,
@@ -1088,7 +1088,7 @@
   },
   "src/components": {
    "arquivos": 188,
-   "linhas": 19876
+   "linhas": 19944
   },
   "src/context": {
    "arquivos": 13,
@@ -1096,7 +1096,7 @@
   },
   "src/lib": {
    "arquivos": 350,
-   "linhas": 32167
+   "linhas": 32173
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -1324,7 +1324,7 @@
   },
   "tests/validate-product-content.node.mjs": {
    "arquivos": 1,
-   "linhas": 291
+   "linhas": 314
   },
   "tests/validate-site-supabase-target.node.mjs": {
    "arquivos": 1,
@@ -1389,12 +1389,12 @@
    "linhas": 995
   },
   {
-   "arquivo": "src/pages/BackofficePage.tsx",
-   "linhas": 986
+   "arquivo": "scripts/check-performance-budget.mjs",
+   "linhas": 990
   },
   {
-   "arquivo": "scripts/check-performance-budget.mjs",
-   "linhas": 983
+   "arquivo": "src/pages/BackofficePage.tsx",
+   "linhas": 986
   },
   {
    "arquivo": "scripts/maintenance/lib.mjs",
@@ -1417,11 +1417,11 @@
    "linhas": 654
   },
   {
-   "arquivo": "api/_lib/contracts.ts",
-   "linhas": 600
+   "arquivo": "scripts/validate-product-content.mjs",
+   "linhas": 601
   },
   {
-   "arquivo": "scripts/validate-product-content.mjs",
+   "arquivo": "api/_lib/contracts.ts",
    "linhas": 600
   },
   {
@@ -1442,7 +1442,7 @@
   },
   {
    "arquivo": "src/lib/analytics.ts",
-   "linhas": 534
+   "linhas": 538
   },
   {
    "arquivo": "src/lib/catalog.ts",

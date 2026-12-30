@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3aaa4bc05cbebb724bb9a744daff748eb291e871` (2026-12-29T22:25:08Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4a8a123db823072d1ac8d48d6ee2426ae7c74539` (2026-12-30T17:43:48Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (974), Markdown (254), SQL (208), JavaScript (119), JSON (84), CSS (37), YAML (26), Python (8)
+- linguagens: TypeScript (974), Markdown (255), SQL (208), JavaScript (119), JSON (114), CSS (37), YAML (26), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: vercel-functions
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1954 |
+| arquivos_total | 1985 |
 | arquivos_codigo | 1099 |
-| linhas_codigo | 151704 |
+| linhas_codigo | 151809 |
 | rotas | 65 |
 | rotas_http_backend | 28 |
 | vistas_por_id | 0 |
@@ -51,7 +51,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 637 |
 | workflows | 22 |
 | scripts | 64 |
-| docs_md | 254 |
+| docs_md | 255 |
 
 ## Onde ficam as coisas
 - telas: src/pages (37)
@@ -221,15 +221,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (224)
-- docs/execucao/PLANO_Z_PROGRESSO.md (62)
-- scripts/check-performance-budget.mjs (59)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (225)
+- docs/execucao/PLANO_Z_PROGRESSO.md (63)
+- scripts/check-performance-budget.mjs (60)
 - src/styles.css (47)
 - e2e/smoke.spec.ts (30)
 - src/pages/QuotePage.tsx (28)
 - docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (27)
 - docs/plano-z/04-blocos-G-H.md (25)
-- src/lib/analytics.ts (24)
+- src/lib/analytics.ts (25)
 - tests/check-performance-budget.node.mjs (24)
 - src/components/QuoteDrawer.tsx (23)
 - src/pages/ProductPage.tsx (23)
@@ -427,7 +427,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/GRAPHIFY_0994_EVALUATION_20261027.md` — Avaliação isolada do Graphify 0.9.94 — 27/10/2026 (21 linhas)
 - `docs/GRAPHIFY_IMPLEMENTATION_20260911.md` — Execução da integração Graphify — 11/09/2026 (32 linhas)
 - `docs/GUIA_DE_VOZ.md` — Guia de voz da Promo Brindes (92 linhas)
-- `docs/INDICE_EXECUCAO_PLANOS_20261122.md` — Índice de execução dos planos de 22/11/2026 (664 linhas)
+- `docs/INDICE_EXECUCAO_PLANOS_20261122.md` — Índice de execução dos planos de 22/11/2026 (665 linhas)
 - `docs/LUKKA_BENCHMARK_PLANO_50_ETAPAS_20260909.md` — Promo Brindes: análise da Lukka e plano de melhorias em 50 etapas (335 linhas)
 - `docs/MATRIZ_INDEX.md` — Índice de planos e aceites (79 linhas)
 - `docs/MATRIZ_RISCO_CAMADA_TESTE.md` — Matriz risco → camada de teste — 18/11/2026, revista em 01/12/2026 (65 linhas)
@@ -480,10 +480,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/SITE_SUPABASE_SETUP.md` — Supabase exclusivo do Site Promo Brindes (124 linhas)
 - `docs/UX_STRATEGY.md` — Estratégia de experiência — Site Promo Brindes (154 linhas)
 - `docs/prod-readiness.md` — Prod Readiness — Promo_Brindes_V1 (96 linhas)
-- subpastas de docs/: docs/audits (78), docs/plano-z (13), docs/decisoes (11), docs/agentes (9), docs/contexto (6), docs/auditoria-design (4), docs/conteudo (4), docs/pendencias (4), docs/homologacao (3), docs/voz (3), docs/inventario-afirmacoes (2), docs/aprovacoes-visuais (1), docs/arquivo (1), docs/atendimento (1), docs/ci (1), docs/execucao (1), docs/metricas (1), docs/volta (1)
+- subpastas de docs/: docs/audits (78), docs/plano-z (13), docs/decisoes (11), docs/agentes (9), docs/contexto (6), docs/auditoria-design (4), docs/conteudo (4), docs/pendencias (4), docs/homologacao (3), docs/voz (3), docs/execucao (2), docs/inventario-afirmacoes (2), docs/aprovacoes-visuais (1), docs/arquivo (1), docs/atendimento (1), docs/ci (1), docs/metricas (1), docs/volta (1)
 
 
 ## Últimos commits
+- 2026-12-30 `4a8a123` feat: as 40 fichas dos produtos curados e a prova do vídeo voltam para a main (Z-163, Z-164, Z-145) (#871)
 - 2026-12-29 `3aaa4bc` feat(observabilidade): o erro que aparece na tela do visitante passa a ser registrado e avisado (E140) (#865)
 - 2026-12-29 `bd95809` feat(selecao): quem recebe o link compartilhado tem a saida para montar a propria campanha (Z-206) (#859)
 - 2026-12-29 `259c4ce` [DDL] fix(vigia): retenção volta à janela de 24 h e site pausado vira aviso (#858)
@@ -498,7 +499,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-28 `e5abb31` fix: busca de Catálogos volta ao lugar e a seta de topo deixa de cobrir o duelo (#836)
 - 2026-12-27 `d440cb2` feat: etapas do plano Z executáveis (formulários, modo escolha, verificador e progresso) (#840)
 - 2026-12-27 `98e1784` fix(custo): o teto do JS acompanha o build da main e destrava o cross-browser (#844)
-- 2026-12-27 `e3f1c9d` fix: links para páginas desligadas somem do rodapé, do mapa do site e do sitemap (#838)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

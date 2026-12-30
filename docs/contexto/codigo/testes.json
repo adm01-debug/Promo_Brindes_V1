@@ -1151,12 +1151,12 @@
   {
    "arquivo": "src/components/media/ShortVideo.test.tsx",
    "tipo": "unit",
-   "linhas": 198,
+   "linhas": 225,
    "testa": [
     "src/components/media/ShortVideo.tsx",
     "src/lib/soundSession.ts"
    ],
-   "casos": 12
+   "casos": 14
   },
   {
    "arquivo": "src/components/MobileHomeGate.test.tsx",
@@ -1570,7 +1570,7 @@
   {
    "arquivo": "src/lib/analytics.test.ts",
    "tipo": "unit",
-   "linhas": 407,
+   "linhas": 409,
    "testa": [
     "src/lib/analytics.ts"
    ],
@@ -5301,11 +5301,11 @@
   {
    "arquivo": "tests/validate-product-content.node.mjs",
    "tipo": "unit",
-   "linhas": 291,
+   "linhas": 314,
    "testa": [
     "scripts/validate-product-content.mjs"
    ],
-   "casos": 37
+   "casos": 39
   },
   {
    "arquivo": "tests/validate-site-supabase-target.node.mjs",

@@ -4,10 +4,10 @@
  "stack": {
   "linguagens": [
    "TypeScript (974)",
-   "Markdown (254)",
+   "Markdown (255)",
    "SQL (208)",
    "JavaScript (119)",
-   "JSON (84)",
+   "JSON (114)",
    "CSS (37)",
    "YAML (26)",
    "Python (8)"
@@ -1087,7 +1087,7 @@
   {
    "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
    "titulo": "Índice de execução dos planos de 22/11/2026",
-   "linhas": 664
+   "linhas": 665
   },
   {
    "arquivo": "docs/LUKKA_BENCHMARK_PLANO_50_ETAPAS_20260909.md",
@@ -1392,6 +1392,10 @@
    "arquivos_md": 3
   },
   {
+   "pasta": "docs/execucao",
+   "arquivos_md": 2
+  },
+  {
    "pasta": "docs/inventario-afirmacoes",
    "arquivos_md": 2
   },
@@ -1409,10 +1413,6 @@
   },
   {
    "pasta": "docs/ci",
-   "arquivos_md": 1
-  },
-  {
-   "pasta": "docs/execucao",
    "arquivos_md": 1
   },
   {

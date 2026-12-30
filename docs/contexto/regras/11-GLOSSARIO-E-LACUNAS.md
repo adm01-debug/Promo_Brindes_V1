@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3aaa4bc05c` · branch `main` · 2026-12-29 22:31 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4a8a123db8` · branch `main` · 2026-12-30 17:44 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -98,6 +98,7 @@
 | `FeedItemType` (TS) | produto \| tendencia \| combinacao |  | `src/lib/analytics.ts` |
 | `PositionBand` (TS) | 1-5 \| 6-20 \| 21+ |  | `src/lib/analytics.ts` |
 | `ExperienceOrigin` (TS) | feed \| catalogo \| quiz \| swipe \| duelo \| kit \| revista \| ideias \| tendencias \| produto |  | `src/lib/analytics.ts` |
+| `VideoWatchedBand` (TS) | 0-25 \| 25-50 \| 50-75 \| 75+ |  | `src/lib/analytics.ts` |
 | `ShareLandingOrigin` (TS) | feed \| quiz \| swipe \| revista \| aprovacao \| presente \| reels \| tiktok |  | `src/lib/analytics.ts` |
 | `MockupSurface` (TS) | produto \| feed \| catalogo |  | `src/lib/analytics.ts` |
 | `ExperienceSurface` (TS) | feed \| quiz \| kit \| revista \| ideias \| tendencias \| combinacao |  | `src/lib/analytics.ts` |

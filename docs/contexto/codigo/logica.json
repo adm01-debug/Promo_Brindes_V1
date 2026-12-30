@@ -2802,6 +2802,7 @@
     "ShareMode",
     "SwipeCardDirection",
     "TechniqueGroup",
+    "VideoWatchedBand",
     "Z_FUNNEL_EVENTS",
     "briefingAssetSizeBand",
     "draftAgeBand",
@@ -2817,7 +2818,7 @@
     "trackNavigationUsed"
    ],
    "export_default": null,
-   "linhas": 534,
+   "linhas": 538,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
