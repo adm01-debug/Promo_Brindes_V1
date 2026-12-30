@@ -75,10 +75,11 @@ as $$
       -- linha do pedido e o sinal de vida, e a mudanca de status ja e andamento
       select request.id, request.updated_at
       from site_private.quote_requests request
-      -- a linha do pedido so entra quando ele ja saiu do banco de entrada: pedido novo ou spam
-      -- nao e sinal de vida, e o filtro vai aqui dentro para o planejador nao empurrar a
-      -- condicao para fora do union all e deixar o agrupamento sem linha nenhuma
-      where request.status in ('received', 'triaged', 'quoted', 'in_progress', 'won', 'lost')
+      -- a linha do pedido so entra quando ela data um fato que pode nao ter evento: a mudanca
+      -- de status de um pedido ja assumido ou um spam. Pedido novo nao e sinal de vida, e o
+      -- filtro vai aqui dentro para o planejador nao empurrar a condicao para fora do union all
+      -- e deixar o agrupamento sem linha nenhuma
+      where request.status in ('triaged', 'quoted', 'in_progress', 'won', 'lost')
     ) sinal
     group by sinal.id
   ),
@@ -115,18 +116,6 @@ as $$
           and evento.event_type = 'status_changed' and evento.status = 'spam'
       )
   ),
-  -- quando o spam entrou no banco: a linha do pedido ja e a propria ordem (o status_changed
-  -- para spam nao passa pelo check de status, entao quem diz a hora e o updated_at do pedido);
-  -- o desempate com o aviso e a sequence do evento, porque o relogio e o da transacao e dois
-  -- fatos do mesmo lote nascem com o mesmo carimbo
-  virou_spam_seq as (
-    select request.id,
-           (select min(aviso.sequence) from site_private.quote_request_events aviso
-            where aviso.quote_request_id = request.id
-              and aviso.event_type = 'commercial_watch_alert') as spam_seq
-    from site_private.quote_requests request
-    where request.status = 'spam'
-  ),
   pendente as (
     -- a) pedido novo esperando alguem assumir
     select p.kind, p.id, p.protocol, 'aguardando_assumir'::text as motivo, p.created_at as desde
@@ -150,25 +139,38 @@ as $$
       and (s.desfecho_em is null or s.desfecho_em <= s.retirada_em)
       and (s.retirada_seq is null or s.retirada_seq >= s.avisado_seq)
     union all
-    -- d) virou spam antes de alguem responder: alguem precisa dizer se era lixo mesmo
+    -- d) virou spam antes de alguem responder: alguem precisa dizer se era lixo mesmo.
+    -- A linha do pedido nao guarda a hora em que virou spam, mas guarda a do ultimo fato do
+    -- pedido que nao e aviso; e so quando o spam ja passou do prazo sem resposta que a
+    -- confirmacao e cobrada
+    -- o spam nao aparece no andamento (a lista dele e de quem esta vivo), entao os fatos vem
+    -- do proprio evento; o spam marca a linha do pedido e e por updated_at que a espera corre
+    -- o spam nao deixa evento de mudanca e a propria linha do pedido e o sinal; a espera
+    -- conta do spam, entao o ultimo fato sem resposta (received, status_changed, message)
+    -- vem so da linha do tempo, e nao da linha do pedido
     select p.kind, p.id, p.protocol, 'marcado_como_spam', v.spam_em
     from pedidos p join virou_spam v on v.id = p.id
     cross join espera
     where p.status = 'spam'
-      -- a linha do pedido nao guarda a hora em que virou spam; o que da para medir sem
-      -- inventar carimbo e a chegada do pedido no banco de entrada
-      and p.created_at <= now() - espera.prazo
-      and coalesce((select s.desfecho_em from sinais s where s.id = p.id), '-infinity'::timestamptz) < p.updated_at
-      -- o relogio e o da transacao e nao a ordem dos fatos: por isso o desempate e a sequence,
-      -- e nao a hora (o aviso anterior a virar spam nao encerra a pendencia; um aviso
-      -- registrado depois do spam sim)
-      and coalesce((select s.avisado_seq from sinais s where s.id = p.id), 0)
-          < coalesce((select v2.spam_seq from virou_spam_seq v2 where v2.id = p.id), 0)
+      and coalesce(
+            (select max(evento.created_at) from site_private.quote_request_events evento
+             where evento.quote_request_id = p.id
+               and evento.event_type in ('received', 'status_changed', 'message')),
+            p.created_at
+          ) <= now() - espera.prazo
       and not exists (
         -- se o pedido chegou a ser respondido, spam nao e novidade: quem trata e o sem_desfecho
         select 1 from site_private.quote_request_events evento
         where evento.quote_request_id = p.id and evento.event_type = 'proposal_published'
       )
+      -- o aviso que confirma o spam e o feito depois dele; o da chegada tratava de assumir
+      -- o pedido e nao responde por um spam que veio depois
+      and coalesce((select s.avisado_em from sinais s where s.id = p.id), '-infinity'::timestamptz) < (
+            select max(aviso.created_at) from site_private.quote_request_events aviso
+            where aviso.quote_request_id = p.id
+              and aviso.event_type = 'commercial_watch_alert'
+              and aviso.audience = 'internal'
+              and aviso.created_at > v.spam_em)
     union all
     -- e) ja foi respondido (proposta publicada) e continua aberto: falta o desfecho
     select p.kind, p.id, p.protocol, 'sem_desfecho', a.desde
