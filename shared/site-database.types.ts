@@ -743,6 +743,10 @@ export type Database = {
         Args: { p_delivery_id: string; p_lease_token: string }
         Returns: boolean
       }
+      site_funnel: {
+        Args: { p_days?: number }
+        Returns: Json
+      }
       record_site_notification_provider_acceptance: {
         Args: {
           p_delivery_id: string
