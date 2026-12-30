@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "d36f6a2560c2bab563810a8020285aaa5c77043d",
+  "sha": "54e2c0cb8a0110691f4a961f48dead6762489e93",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-30 21:51 UTC",
-  "files_total": 1788,
+  "generated_at": "2026-12-30 22:15 UTC",
+  "files_total": 1789,
   "code_files": 1314,
   "code_lines": 188276,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
@@ -93131,10 +93131,19 @@
   }
  },
  "git": {
-  "sha": "d36f6a2560c2bab563810a8020285aaa5c77043d",
+  "sha": "54e2c0cb8a0110691f4a961f48dead6762489e93",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "54e2c0c",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "chore(garimpo): inventario das 6 fontes provado byte a byte (#877)",
+    "files": [
+     "docs/garimpo/INVENTARIO.md"
+    ]
+   },
    {
     "sha": "d36f6a2",
     "date": "2026-12-30",
@@ -93935,43 +93944,12 @@
      "tests/api/site-page.test.ts",
      "tests/inventario-banco-sql.node.mjs"
     ]
-   },
-   {
-    "sha": "47c4332",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix: lacunas de interface do plano (rebase da #803: E-067, E-082, E-089, E-099, E-102, E-156) (#815)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "src/components/CatalogComparisonTray.tsx",
-     "src/components/CatalogFeedback.tsx",
-     "src/components/CatalogFilterPanel.loading.test.tsx",
-     "src/components/CatalogFilterPanel.tsx",
-     "src/lib/liveRegion.test.ts",
-     "src/lib/liveRegion.ts",
-     "src/lib/useCatalogPageState.ts",
-     "src/pages/CatalogPage.compare.test.tsx",
-     "src/pages/CatalogPage.tsx",
-     "src/pages/CustomerLoginPage.tsx",
-     "src/pages/CustomerQuotePage.adjustment.test.tsx",
-     "src/pages/CustomerQuotePage.tsx",
-     "src/pages/HomePage.loading.test.tsx",
-     "src/pages/HomePage.tsx",
-     "src/pages/KitBuilderPage.e089.test.tsx",
-     "src/pages/KitBuilderPage.tsx",
-     "src/pages/ProductPage.loading.test.tsx",
-     "src/pages/ProductPage.tsx",
-     "src/pages/SharedSelectionPage.test.tsx",
-     "src/test/mutationLog.ts",
-     "tests/ui/reenvio-acesso.test.tsx",
-     "tests/ui/regiao-viva.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    24
+    23
    ],
    [
     "docs/DATABASE_DICTIONARY.md",
@@ -94046,7 +94024,7 @@
     3
    ],
    [
-    "src/components/CatalogComparisonTray.tsx",
+    "src/lib/sharedSelection.ts",
     3
    ]
   ]

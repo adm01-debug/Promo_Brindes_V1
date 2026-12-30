@@ -4,7 +4,7 @@
  "stack": {
   "linguagens": [
    "TypeScript (976)",
-   "Markdown (255)",
+   "Markdown (256)",
    "SQL (211)",
    "JavaScript (119)",
    "JSON (114)",
@@ -1413,6 +1413,10 @@
   },
   {
    "pasta": "docs/ci",
+   "arquivos_md": 1
+  },
+  {
+   "pasta": "docs/garimpo",
    "arquivos_md": 1
   },
   {

@@ -13357,6 +13357,36 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_days integer",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "E140: etapas do funil do site (recebidos, com perfil, atendidos, com proposta, fechados) em N dias. So numeros: nao devolve id nem dado de pessoa.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "3e4e6b5e34ba5553",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "site_funnel",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "",
         "callers": {
           "code": [
@@ -20520,6 +20550,12 @@
         "statements": 17,
         "statements_sha": "00dd8f364c13f133",
         "version": "20261229200000"
+      },
+      {
+        "name": "funil_do_site",
+        "statements": 4,
+        "statements_sha": "c0a5cb19fcefa913",
+        "version": "20261230140000"
       }
     ],
     "policies": [

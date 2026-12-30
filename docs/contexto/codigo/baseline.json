@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d36f6a2560c2bab563810a8020285aaa5c77043d",
+  "commit": "54e2c0cb8a0110691f4a961f48dead6762489e93",
   "branch": "main",
-  "data_commit": "2026-12-30T21:40:28Z",
+  "data_commit": "2026-12-30T22:01:04Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "54e2c0c",
+    "data": "2026-12-30",
+    "assunto": "chore(garimpo): inventario das 6 fontes provado byte a byte (#877)"
+   },
    {
     "sha": "d36f6a2",
     "data": "2026-12-30",
@@ -126,18 +131,13 @@
     "sha": "6aa1f59",
     "data": "2026-12-27",
     "assunto": "fix: publica as correções de tela que nunca tinham subido e tira a promessa de desconto por volume (#834)"
-   },
-   {
-    "sha": "95af2f7",
-    "data": "2026-12-27",
-    "assunto": "[DDL] fix(banco): aviso de lead acompanha o estado do pedido e a falha se refaz (#826)"
    }
   ],
-  "arquivos_mudados_7d": 525,
+  "arquivos_mudados_7d": 526,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 224
+    "mudancas": 223
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/styles.css",
-    "mudancas": 47
+    "mudancas": 46
    },
    {
     "pasta": "src/components/product",
@@ -192,14 +192,14 @@
     "mudancas": 30
    },
    {
-    "pasta": "src/pages/QuotePage.tsx",
-    "mudancas": 28
+    "pasta": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
+    "mudancas": 27
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 224
+    "mudancas": 223
    },
    {
     "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -211,18 +211,18 @@
    },
    {
     "arquivo": "src/styles.css",
-    "mudancas": 47
+    "mudancas": 46
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
     "mudancas": 30
    },
    {
-    "arquivo": "src/pages/QuotePage.tsx",
-    "mudancas": 28
+    "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
+    "mudancas": 27
    },
    {
-    "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
+    "arquivo": "src/pages/QuotePage.tsx",
     "mudancas": 27
    },
    {
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1990,
+  "arquivos_total": 1991,
   "arquivos_codigo": 1101,
   "linhas_codigo": 152043,
   "rotas": 66,
@@ -331,7 +331,7 @@
   "testes": 639,
   "workflows": 22,
   "scripts": 64,
-  "docs_md": 255
+  "docs_md": 256
  },
  "por_pasta": {
   "api/_lib": {

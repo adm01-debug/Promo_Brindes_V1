@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-30 22:18 UTC
+
+- **functions** adicionado (1): `public.site_funnel(p_days integer)`
+- **migrations** adicionado (1): `20261230140000_funil_do_site`
+
 ## 2026-12-29 23:17 UTC
 
 - **colunas** adicionado (10): `site_private.client_errors.app_commit`, `site_private.client_errors.created_at`, `site_private.client_errors.error_class`, `site_private.client_errors.error_reason`, `site_private.client_errors.id`, `site_private.client_errors.incident_id`, `site_private.client_errors.occurred_at`, `site_private.client_errors.occurrence`, `site_private.client_errors.route`, `site_private.client_errors.user_agent_kind`

@@ -53,11 +53,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(garimpo): inventario das 6 fontes provado byte a byte (#877)",
    "feat(observabilidade): funil do site por etapa, sem dado de pessoa (E140) (#869)",
    "chore(deps): bump minimatch from 11.0.10 to 11.0.31 (#872)",
    "feat: as 40 fichas dos produtos curados e a prova do vídeo voltam para a main (Z-163, Z-164, Z-145) (#871)",
-   "feat(observabilidade): o erro que aparece na tela do visitante passa a ser registrado e avisado (E140) (#865)",
-   "feat(selecao): quem recebe o link compartilhado tem a saida para montar a propria campanha (Z-206) (#859)"
+   "feat(observabilidade): o erro que aparece na tela do visitante passa a ser registrado e avisado (E140) (#865)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",
