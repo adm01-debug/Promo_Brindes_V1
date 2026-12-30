@@ -401,6 +401,15 @@ export type Database = {
         Args: { p_channel: string; p_request_id: string }
         Returns: Json
       }
+      client_errors_since: {
+        Args: { p_minutes?: number }
+        Returns: {
+          error_class: string
+          last_at: string
+          route: string
+          total: number
+        }[]
+      }
       confirm_site_briefing_asset_sanitized: {
         Args: {
           p_id: string
@@ -729,6 +738,7 @@ export type Database = {
         Args: { p_detail?: string; p_name: string; p_ok: boolean }
         Returns: undefined
       }
+      record_site_client_errors: { Args: { p_events: Json }; Returns: number }
       record_site_notification_dispatch_started: {
         Args: { p_delivery_id: string; p_lease_token: string }
         Returns: boolean
@@ -965,6 +975,45 @@ export type Database = {
           item_ref?: string | null
           nome_opcional?: string | null
           token?: string
+        }
+        Relationships: []
+      }
+      client_errors: {
+        Row: {
+          app_commit: string | null
+          created_at: string
+          error_class: string | null
+          error_reason: string | null
+          id: number
+          incident_id: string | null
+          occurred_at: string
+          occurrence: string
+          route: string | null
+          user_agent_kind: string | null
+        }
+        Insert: {
+          app_commit?: string | null
+          created_at?: string
+          error_class?: string | null
+          error_reason?: string | null
+          id?: never
+          incident_id?: string | null
+          occurred_at?: string
+          occurrence: string
+          route?: string | null
+          user_agent_kind?: string | null
+        }
+        Update: {
+          app_commit?: string | null
+          created_at?: string
+          error_class?: string | null
+          error_reason?: string | null
+          id?: never
+          incident_id?: string | null
+          occurred_at?: string
+          occurrence?: string
+          route?: string | null
+          user_agent_kind?: string | null
         }
         Relationships: []
       }

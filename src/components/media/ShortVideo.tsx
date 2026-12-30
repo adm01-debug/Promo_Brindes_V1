@@ -49,6 +49,7 @@ export function ShortVideo({
 }) {
   const elementRef = useRef<HTMLVideoElement>(null);
   const playedRef = useRef(false);
+  const faixaEnviadaRef = useRef(false);
   const [autoplayAllowed] = useState(() => !asksLessMotion() && !asksLessData());
   const [blocked, setBlocked] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -82,16 +83,56 @@ export function ShortVideo({
     return () => observer.disconnect();
   }, [autoplayAllowed, failed, play]);
 
+  // Z-145: o evento leva a faixa de duracao assistida. Sem ela o funil so
+  // sabia que o video abriu, nao se alguem passou dos primeiros segundos. A
+  // faixa e fechada quando o visitante pausa, sai da tela ou o video termina:
+  // cada exibicao conta uma vez, no ponto mais adiantado que chegou.
   useEffect(() => {
     const element = elementRef.current;
-    if (!element) return;
+    if (!element) return undefined;
+    const faixa = () => {
+      const total = element.duration;
+      if (!Number.isFinite(total) || total <= 0) return null;
+      const visto = element.currentTime / total;
+      if (visto >= 0.75) return '75+' as const;
+      if (visto >= 0.5) return '50-75' as const;
+      if (visto >= 0.25) return '25-50' as const;
+      return '0-25' as const;
+    };
+    const fechar = (inicial = false) => {
+      if (!playedRef.current || faixaEnviadaRef.current) return;
+      const atual = faixa();
+      // Z-145: ao tocar, a faixa pode nao existir ainda (duracao nao carregada);
+      // nesse caso o evento sai sem faixa, como era antes, e o fechamento real
+      // acontece na pausa ou no fim.
+      if (!atual && !inicial) return;
+      faixaEnviadaRef.current = true;
+      trackFunnelEvent('product_video_play', atual ? { product_id: productId, faixa: atual } : { product_id: productId });
+    };
     const onPlay = () => {
       if (playedRef.current) return;
       playedRef.current = true;
-      trackFunnelEvent('product_video_play', { product_id: productId });
+      faixaEnviadaRef.current = false;
+      fechar(true);
+    };
+    const onFim = () => {
+      faixaEnviadaRef.current = false;
+      fechar();
+    };
+    const onSaida = () => {
+      if (!element.paused) return;
+      faixaEnviadaRef.current = false;
+      fechar();
     };
     element.addEventListener('play', onPlay);
-    return () => element.removeEventListener('play', onPlay);
+    element.addEventListener('pause', onSaida);
+    element.addEventListener('ended', onFim);
+    return () => {
+      element.removeEventListener('play', onPlay);
+      element.removeEventListener('pause', onSaida);
+      element.removeEventListener('ended', onFim);
+      fechar();
+    };
   }, [productId]);
 
   function toggleSound() {

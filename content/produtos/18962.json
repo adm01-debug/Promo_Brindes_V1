@@ -9,9 +9,9 @@
   "tecnicas": [
     {
       "id": "uv",
-      "servePara": "Logo colorido e fino em peca pequena",
+      "servePara": "Logo colorido e fino em peça pequena",
       "prazoDias": 6,
-      "jargao": "Impressao UV cura a tinta na hora e imprime direto na superficie.",
+      "jargao": "Impressão UV cura a tinta na hora e imprime direto na superficie.",
       "serveParaLogoPequeno": true
     }
   ],
