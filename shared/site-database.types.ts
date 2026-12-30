@@ -730,6 +730,7 @@ export type Database = {
           p_acao: string
           p_item_ref?: string
           p_nome_opcional?: string
+          p_recado?: string
           p_token: string
         }
         Returns: Json
@@ -850,7 +851,6 @@ export type Database = {
         Args: { p_archived: boolean; p_expected_version: number; p_id: string }
         Returns: Json
       }
-      site_funnel: { Args: { p_days?: number }; Returns: Json }
       site_notification_queue_health: { Args: never; Returns: Json }
       site_quotes_awaiting_first_reply: {
         Args: { p_limit?: number }
@@ -959,6 +959,7 @@ export type Database = {
           id: string
           item_ref: string | null
           nome_opcional: string | null
+          recado: string | null
           token: string
         }
         Insert: {
@@ -967,6 +968,7 @@ export type Database = {
           id?: string
           item_ref?: string | null
           nome_opcional?: string | null
+          recado?: string | null
           token: string
         }
         Update: {
@@ -975,6 +977,7 @@ export type Database = {
           id?: string
           item_ref?: string | null
           nome_opcional?: string | null
+          recado?: string | null
           token?: string
         }
         Relationships: []
