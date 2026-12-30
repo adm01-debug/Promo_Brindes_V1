@@ -64,7 +64,7 @@ as $$
   -- ultimo sinal de vida do comercial no pedido (o que conta como andamento); a propria
   -- mudanca de status ja e andamento
   andamento as (
-    select sinal.id, max(sinal.desde) as desde
+    select sinal.id, max(sinal.desde) as desde, count(*) as sinais_n
     from (
       select event.quote_request_id as id, event.created_at as desde
       from site_private.quote_request_events event
@@ -116,7 +116,7 @@ as $$
     select p.kind, p.id, p.protocol, 'aguardando_assumir'::text as motivo, p.created_at as desde
     from pedidos p cross join espera
     where p.status = 'new' and p.created_at <= now() - espera.prazo
-      and not exists (select 1 from andamento a where a.id = p.id)
+      and not exists (select 1 from andamento a where a.id = p.id and a.sinais_n > 0)
       and coalesce((select s.avisado_em from sinais s where s.id = p.id), '-infinity'::timestamptz)
           < p.created_at
     union all
@@ -129,8 +129,8 @@ as $$
     select p.kind, p.id, p.protocol, 'titular_retirou_consentimento', s.retirada_em
     from pedidos p join sinais s on s.id = p.id
     where s.retirada_em is not null
-      and (s.desfecho_em is null or s.desfecho_em < s.retirada_em)
-      and (s.avisado_em is null or s.avisado_em < s.retirada_em)
+      and (s.desfecho_em is null or s.desfecho_em <= s.retirada_em)
+      and (s.avisado_em is null or s.avisado_em <= s.retirada_em)
     union all
     -- d) virou spam antes de alguem responder: alguem precisa dizer se era lixo mesmo
     select p.kind, p.id, p.protocol, 'marcado_como_spam', v.spam_em
@@ -166,9 +166,11 @@ as $$
     'idleHours', floor(extract(epoch from now() - pendente.desde) / 3600)::integer
   ) order by pendente.desde), '[]'::jsonb)
   from (
-    select distinct on (kind, id, motivo) kind, id, protocol, motivo, desde
-    from pendente
-    order by kind, id, motivo, desde
+    -- o mais recente manda: um pedido pode ter sido cobrado (aguardando_assumir) e depois o
+    -- titular ter retirado o consentimento; o que vale e o motivo de agora
+    select distinct on (kind, id) kind, id, protocol, motivo, desde
+    from (select * from pendente order by desde desc) mais_novo
+    order by kind, id
     limit least(greatest(coalesce(p_limit, 40), 1), 100)
   ) pendente;
 $$;

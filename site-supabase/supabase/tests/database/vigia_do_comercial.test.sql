@@ -50,6 +50,7 @@ select is(pg_temp.espera('novo30h'), null, 'avisado: nao repete a cada rodada');
 select is((select count(*) from site_private.quote_request_events e where e.quote_request_id = (select id from p where nome = 'novo30h') and e.event_type = 'commercial_watch_alert' and e.audience = 'internal'), 1::bigint, 'o aviso fica na linha do tempo interna');
 select is(public.mark_site_commercial_watch_seen(array[gen_random_uuid()]), 0, 'id que nao existe nao grava nada');
 
+update site_private.quote_requests set status = 'triaged' where id = (select id from p where nome = 'novo50h');
 update site_private.quote_requests set status = 'in_progress' where id = (select id from p where nome = 'novo50h');
 select is(pg_temp.espera('novo50h'), null, 'quem assumiu o pedido nao precisa ser cobrado');
 
