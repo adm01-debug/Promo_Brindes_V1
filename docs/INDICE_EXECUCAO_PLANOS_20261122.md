@@ -475,7 +475,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-064` | Estado vazio inteligente | `scripts/check-performance-budget.mjs:777`<br>`scripts/check-performance-budget.mjs:947`<br>`src/components/CatalogFeedback.test.tsx:54` |
 | `Z-065` | Fim do feed com saída | `src/components/feed/feedItems.ts:133`<br>`src/components/feed/useFeedSource.test.tsx:137`<br>`src/components/feed/useFeedSource.ts:155` |
 | `Z-066` | Os 40 curados primeiro | `docs/atendimento/ROTEIRO_BRIEFING_COM_CONTEXTO.md:123`<br>`scripts/check-content-orphans.mjs:13`<br>`scripts/check-performance-budget.mjs:18` |
-| `Z-067` | Componente de vídeo curto | `scripts/check-performance-budget.mjs:365`<br>`scripts/check-performance-budget.mjs:748`<br>`scripts/check-performance-budget.mjs:929` |
+| `Z-067` | Componente de vídeo curto | `scripts/check-performance-budget.mjs:366`<br>`scripts/check-performance-budget.mjs:748`<br>`scripts/check-performance-budget.mjs:929` |
 | `Z-068` | Proxy de mídia e cache | `src/components/media/BlurImage.tsx:16`<br>`src/lib/images.ts:7`<br>`src/lib/productContent.test.ts:44` |
 | `Z-069` | Blurhash nas fotos do feed | `scripts/check-performance-budget.mjs:603`<br>`scripts/check-performance-budget.mjs:951`<br>`scripts/generate-blurhashes.mjs:2` |
 | `Z-070` | Pré-carregamento do próximo item | `src/components/feed/FeedShell.tsx:156`<br>`src/components/feed/feedPreload.test.ts:32`<br>`src/components/feed/feedPreload.ts:4` |
@@ -534,7 +534,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-134` | Desempenho do swipe | `e2e/swipe-performance.mobile.spec.ts:4`<br>`e2e/swipe-performance.mobile.spec.ts:24` |
 | `Z-136` | Esquema final de `content/produtos/<SKU>.json` | `scripts/validate-product-content.mjs:3`<br>`shared/productContentTypes.ts:1` |
 | `Z-137` | Verificador de conteúdo de produto | `content/README.md:27`<br>`scripts/content/import-sheet.mjs:12`<br>`scripts/validate-product-content.mjs:2` |
-| `Z-138` | Leitura da camada no cliente e no servidor | `api/_lib/productContent.ts:1`<br>`api/_lib/publicProductPage.ts:185`<br>`scripts/check-performance-budget.mjs:363` |
+| `Z-138` | Leitura da camada no cliente e no servidor | `api/_lib/productContent.ts:1`<br>`api/_lib/publicProductPage.ts:185`<br>`scripts/check-performance-budget.mjs:364` |
 | `Z-139` | Índice gerado no build | `api/_lib/productContent.ts:2`<br>`scripts/stage-content.mjs:2`<br>`tests/api/maxDuration.test.ts:157` |
 | `Z-140` | Página de produto mostra só a camada que existe | `src/components/product/ProductLife.tsx:3` |
 | `Z-141` | Produto retirado do catálogo some com a camada | `api/_lib/publicProductPage.ts:185`<br>`content/README.md:49`<br>`scripts/check-content-orphans.mjs:8` |
