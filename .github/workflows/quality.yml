@@ -214,7 +214,45 @@ jobs:
       # A matriz so entra quando o escopo e completo: em `validacao-rapida` este
       # job termina aprovado, porque o comportamento essencial ja passou no
       # `validate`.
-      - run: npm run test:e2e:cross-browser
+      #
+      # 28/12/2026 (#849): o conjunto que reprovava mudava a cada execucao —
+      # 7 testes na primeira, 5 no re-run do mesmo commit, todos passando em
+      # suite limpa na `main` e na PR. Esse check era obrigatorio no merge, e um
+      # gate que falha sozinho trava todas as PRs. O Firefox ja carrega o peso
+      # de engine diferente e fica como check obrigatorio; o WebKit roda no
+      # mesmo job, mas so acusa problema (nao bloqueia) enquanto #849 nao
+      # estiver resolvido. Quando estiver, os dois voltam a rodar aqui e o
+      # `cross-firefox` sai.
+      # Cada passo sobe o proprio preview, e o Vite recusa um segundo preview
+      # do mesmo projeto vivo no mesmo checkout (`Found another Vite preview
+      # process`, runs 52372730215 e 52384493355). Matar o preview antes de
+      # cada passo garante que ninguem herde o servidor do passo anterior.
+      #
+      # 29/12/2026 (run 52397471978): `pkill -f 'vite preview'` nao bastava. Ele
+      # acerta o `npm`/`sh` do webServer, mas o processo `node` que segura o
+      # `vite:command-lock` sobrevive e o passo seguinte morre com `Found
+      # another Vite preview process (PID 971)`. Por isso o preparo procura o
+      # dono da porta e so devolve o controle quando a porta esta livre.
+      #
+      # 29/12/2026 (run 52565151852): liberar a porta nao bastou, porque o
+      # `vite:command-lock` e por projeto e nao por porta - o preview do passo
+      # anterior estava morto na porta 4175 mas com o lock gravado, e o Firefox
+      # morreu com `Found another Vite preview process (PID 977)`. Cada passo
+      # passa a ter porta propria, que o Playwright ja aceita por `PLAYWRIGHT_PORT`.
+      - name: WebKit (informativo ate #849)
+        env:
+          PLAYWRIGHT_PORT: 4175
+        continue-on-error: true
+        run: |
+          bash scripts/liberar-preview-e2e.sh 4175
+          npx playwright test --project=desktop-webkit --workers=1
+        if: needs.validate.outputs.completa == '1'
+      - name: Firefox (bloqueante)
+        env:
+          PLAYWRIGHT_PORT: 4176
+        run: |
+          bash scripts/liberar-preview-e2e.sh 4176
+          npm run test:e2e:cross-firefox
         if: needs.validate.outputs.completa == '1'
       - name: Upload cross-browser evidence
         if: always()
