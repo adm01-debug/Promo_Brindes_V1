@@ -197,3 +197,34 @@ menos o que existe hoje, menos `.snap`, `.lock` e `types.ts` = 7 arquivos. Todos
 | Item | Fonte | Entrega | Veredito | Evidencia |
 | --- | --- | --- | --- | --- |
 | G051 | F5 | codigo chama tabela ou coluna inexistente e vice-versa | NAO VERIFICADO | exige banco de teste pg-descartavel; sem ele nao ha prova |
+
+## F1 — segunda varredura completa (212 PRs fechadas sem juntar)
+
+Varredura vetorizada: `git merge-tree --write-tree origin/main origin/pr/N` para as 212,
+seguida de comparacao de blob por caminho contra `origin/main`.
+
+| Etapa do funil | Quantidade |
+| --- | --- |
+| PRs fechadas sem juntar | 212 |
+| Com arquivo exclusivo do ramo | 23 |
+| Com qualquer conteudo diferente da main | 173 |
+| Com mudanca fora dos arquivos de indice | 161 |
+| Alteracao apenas de dependencia | 28 |
+| Apenas documentacao | 16 |
+| Migration (regra 8, aguarda o dono) | 12 |
+| Fluxo de CI | 8 |
+| requirements-graphify | 8 |
+| Codigo com blob que nunca esteve na main | 89 |
+| - dessas, a main tem versao POSTERIOR | 87 |
+| - perda real a analisar | 2 |
+
+### As 2 suspeitas, resolvidas
+
+| Item | Fonte | Entrega | Veredito | Evidencia |
+| --- | --- | --- | --- | --- |
+| G052 | F1 | #589 catalogo do celular em rolagem continua (Z-060) | B | ja vivo na main: `useCatalogPageState.ts:99-101` implementa o modo continuo (`catalogSourceProducts = catalogoContinuo ? catalogInfinite.products : ...`), a flag `catalogoContinuo` existe em `featureFlags.ts:18,29`, `CatalogPage.tsx:44-48` liga tudo e o e2e `continuo.spec.ts` esta em `e2e/catalog-continuo.spec.ts` |
+| G053 | F1 | #372 resgate da branch pf01 (alertas comerciais) | B | anterior ao #638, que substituiu o `OfflineBanner` por `useOnlineStatus.ts` + `chunkFailure.ts`; o resto do conteudo entrou na main por outra via |
+
+**Conclusao da fonte F1: zero perda real entre as 212 PRs fechadas sem juntar**, alem das
+duas ja recuperadas em #875 e #876. O que resta sao 12 migrations que pertencem a regra 8
+(aguardam decisao do dono) e ramos superados pela main.
