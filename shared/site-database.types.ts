@@ -385,6 +385,10 @@ export type Database = {
         Returns: boolean
       }
       claim_my_quote_requests: { Args: never; Returns: Json }
+      close_site_quote_with_outcome: {
+        Args: { p_request_id: string; p_outcome: string; p_loss_reason?: string | null }
+        Returns: Json
+      }
       claim_site_commercial_team_alert: {
         Args: { p_request_id: string }
         Returns: Json
@@ -679,6 +683,7 @@ export type Database = {
         Args: { p_email_hash: string }
         Returns: Json
       }
+      mark_site_commercial_watch_seen: { Args: { p_ids: string[] }; Returns: number }
       mark_site_quotes_reminded: { Args: { p_ids: string[] }; Returns: number }
       matches_my_briefing_asset_upload: {
         Args: { p_metadata: Json; p_path: string }
@@ -852,6 +857,10 @@ export type Database = {
       }
       site_funnel: { Args: { p_days?: number }; Returns: Json }
       site_notification_queue_health: { Args: never; Returns: Json }
+      site_commercial_watch: {
+        Args: { p_hours?: number; p_limit?: number }
+        Returns: Json
+      }
       site_quotes_awaiting_first_reply: {
         Args: { p_limit?: number }
         Returns: Json

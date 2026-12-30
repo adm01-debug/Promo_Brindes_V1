@@ -12,6 +12,7 @@ import { sendOperationalAlert } from './_lib/operationalAlerts.js';
 import { despacharEventos } from './_lib/eventosDespachante.js';
 import { cuidarDosEventos } from './_lib/eventosVigia.js';
 import { lembrarPedidosParados } from './_lib/pedidosParados.js';
+import { avisarEsperasDoComercial } from './_lib/vigiaDoComercial.js';
 
 /** Orçamento do cron abaixo do maxDuration de 15 s da Vercel. Exportado para
  * o gate de CI tests/api/maxDuration.test.ts. O sinal de deadline da rodada
@@ -83,7 +84,7 @@ export default async function handler(request: ApiRequest, response: ApiResponse
 
   // Os avisos para os outros sistemas e o lembrete de pedido parado pegam carona neste cron:
   // têm fila e orçamento de tempo próprios e nunca lançam.
-  const eventosPromise = Promise.all([despacharEventos(), cuidarDosEventos(), lembrarPedidosParados()]).then(([resumo]) => resumo);
+  const eventosPromise = Promise.all([despacharEventos(), cuidarDosEventos(), lembrarPedidosParados(), avisarEsperasDoComercial()]).then(([resumo]) => resumo);
 
   // Mesma trava do caminho sincrono (commercialTeamAlerts.ts: deliverCommercialTeamAlertNow):
   // sem destino configurado (webhook do time ou e-mail interno) ou em preview, reivindicar o job so consome attempts do lead sem
