@@ -114,22 +114,18 @@ begin
     from pedidos p
     cross join espera
     where p.status = 'spam'
-      and coalesce(
-            (select max(evento.created_at) from site_private.quote_request_events evento
-             where evento.quote_request_id = p.id
-               and evento.event_type in ('received', 'status_changed', 'message')),
-            p.created_at
-          ) <= espera.agora - espera.prazo
+      and p.created_at <= espera.agora - espera.prazo
       and not exists (
         select 1 from site_private.quote_request_events evento
         where evento.quote_request_id = p.id and evento.event_type = 'proposal_published'
       )
-      and not exists (
+      -- depois de virar spam o aviso muda de motivo: o da espera de assumir nao confirma este
+      and exists (
             select 1 from site_private.quote_request_events aviso
             where aviso.quote_request_id = p.id
               and aviso.event_type = 'commercial_watch_alert'
               and aviso.audience = 'internal'
-              and aviso.created_at > p.updated_at)
+              and aviso.created_at >= p.updated_at)
     union all
     select p.kind, p.id, p.protocol, 'sem_desfecho', a.desde
     from pedidos p join andamento a on a.id = p.id

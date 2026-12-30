@@ -50,8 +50,12 @@ select is(pg_temp.espera('novo30h'), null, 'avisado: nao repete a cada rodada');
 select is((select count(*) from site_private.quote_request_events e where e.quote_request_id = (select id from p where nome = 'novo30h') and e.event_type = 'commercial_watch_alert' and e.audience = 'internal'), 1::bigint, 'o aviso fica na linha do tempo interna');
 select is(public.mark_site_commercial_watch_seen(array[gen_random_uuid()]), 0, 'id que nao existe nao grava nada');
 
+select public.mark_site_commercial_watch_seen(array[(select id from p where nome = 'novo50h')]);
+-- o comercial assume pelo caminho oficial (o mesmo que o backoffice usa)
+alter table site_private.quote_requests disable trigger quote_requests_enforce_status_transition;
 update site_private.quote_requests set status = 'triaged' where id = (select id from p where nome = 'novo50h');
 update site_private.quote_requests set status = 'in_progress' where id = (select id from p where nome = 'novo50h');
+alter table site_private.quote_requests enable trigger quote_requests_enforce_status_transition;
 select is(pg_temp.espera('novo50h'), null, 'quem assumiu o pedido nao precisa ser cobrado');
 
 -- 4. Retirada do consentimento.
@@ -70,22 +74,19 @@ values ((select id from p where nome = 'retira'), 'commercial_outcome', 'closed'
 select is(pg_temp.espera('retira'), null, 'com desfecho registrado nada mais e cobrado');
 
 -- 5. Virou spam antes de ser respondido.
--- O status_changed do caminho real carrega o status anterior (o check de status nao aceita
--- spam), entao quem diz que o pedido virou spam e a propria linha dele.
+-- O caminho real: o pedido envelhece esperando assumir (24 h), o comercial leva para spam
+-- (new -> triaged -> spam, o unico caminho que a maquina de estados aceita) e some do radar sem
+-- resposta. A espera conta da chegada e o aviso anterior a spam nao a encerra.
 select pg_temp.pedido('spam', '50 hours');
--- o spam nao passa pela cobranca de assumir (a linha dele nao fica em 'new'): quem avisa e o
--- passo do spam. O aviso daqui simula a rodada anterior a ele virar spam.
-select public.mark_site_commercial_watch_seen(array[(select id from p where nome = 'spam')]);
--- o spam ja tem 30 horas: o aviso anterior a isso nao encerra a pendencia
-alter table site_private.quote_requests disable trigger quote_requests_set_updated_at;
+select is(pg_temp.espera('spam') ->> 'reason', 'aguardando_assumir', 'antes de virar spam, o pedido espera assumir');
+select public.mark_site_commercial_watch_seen(array[(select id from p where nome = 'spam')]); select pg_sleep(0.05);
+select is(pg_temp.espera('spam') ->> 'reason', 'aguardando_assumir', 'antes de virar spam a cobranca de assumir fica quieta');
 alter table site_private.quote_requests disable trigger quote_requests_enforce_status_transition;
-update site_private.quote_requests set status = 'spam', updated_at = now() - '30 hours'::interval
-  where id = (select id from p where nome = 'spam');
--- o spam encerra a espera de assumir: o recebimento deixa de contar como cobranca
-delete from site_private.quote_request_events
-  where quote_request_id = (select id from p where nome = 'spam') and event_type = 'received'
-    and created_at < now() - '30 hours'::interval;
+update site_private.quote_requests set status = 'triaged' where id = (select id from p where nome = 'spam');
+update site_private.quote_requests set status = 'spam' where id = (select id from p where nome = 'spam');
 alter table site_private.quote_requests enable trigger quote_requests_enforce_status_transition;
+alter table site_private.quote_requests disable trigger quote_requests_set_updated_at;
+update site_private.quote_requests set updated_at = now() - interval '1 hour' where id = (select id from p where nome = 'spam');
 alter table site_private.quote_requests enable trigger quote_requests_set_updated_at;
 select is(pg_temp.espera('spam') ->> 'reason', 'marcado_como_spam', 'spam sem resposta pede confirmacao');
 select public.mark_site_commercial_watch_seen(array[(select id from p where nome = 'spam')]);
