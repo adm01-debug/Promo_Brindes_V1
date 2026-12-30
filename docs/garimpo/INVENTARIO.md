@@ -528,3 +528,23 @@ do repositorio; nenhuma foi escrita e depois removida. **E trabalho que nunca ex
 
 **Consequencia para o criterio de aceite:** G051 deixa de ser "NAO VERIFICADO" — foi medido. Mas o item
 continua **aberto**: o banco nao tem as 9 funcoes que o codigo chama.
+
+### Validacao das migrations das PRs em banco de verdade
+
+Nao bastou ler o SQL: montei uma worktree com as 130 migrations da main **mais** as 6 das quatro PRs
+abertas e subi o Supabase local (pgtap incluso).
+
+- **Aplicacao sobre a base limpa:** `ok=130 falhou=0` na main; depois as 6 das PRs, **todas OK**:
+  `20261218082000`, `20261218090000`, `20261229140000` (#873), `20261230140000` (#869),
+  `20261229120000` (#874), `20261230113000` (#876).
+- **Ordem importa:** #876 (`vigia_do_comercial`) usa o tipo `site_private.commercial_operators`, criado pela
+  #869. Aplicada sozinha falha; depois da #869 passa. **A #869 precisa entrar antes da #876.**
+- **Objetos criados, conferidos no catalogo:** `site_funnel`, `record_approval_event`,
+  `approval_events_for_token`, `approval_activity_for_email_hash`, `request_my_quote_adjustment`,
+  `reply_site_quote_adjustment`.
+- **Suite de banco inteira:** `Files=69, Tests=1924`. As unicas 3 falhas estao em
+  `cron_heartbeat.test.sql` (testes 21-23) — **nenhuma nas PRs**, e o arquivo nao e tocado por elas.
+- **Cuidado de metodo:** o `pg-descartavel` cru nao serve para medir estas migrations. Ele nao tem
+  `schema auth` nem os papeis `anon`/`authenticated`/`service_role`, entao `references auth.users(id)` e
+  `revoke ... from anon` falham e o `add column` inteiro e desfeito. Foi o que me fez ver "coluna
+  `customer_user_id` nao existe": **era o banco de teste, nao a migration**. Medicao valida = Supabase CLI.
