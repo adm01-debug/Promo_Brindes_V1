@@ -355,10 +355,16 @@ const BUDGET_LIMITS = {
   // Recalibrado em 27/12/2026 de 488 para 492 KiB na producao, junto com o raw
   // 1662/1672: a main e3f1c9de mediu 490,1 KiB Brotli no build limpo de
   // producao, acima do teto de 488. O pior caso (493) ja cobria a mesma arvore.
-  javascriptBrotli: 492,
+  javascriptBrotli: 498,
   // Recalibrado em 27/12/2026 (mesmas correções de tela) de 486/490 para 488/492 no Brotli e de
   // 178 para 180 no inicial: o build mediu 485,9 / 489,9 e 178,0, a 0,1 KiB do teto.
-  javascriptBrotliWorstCase: 493,
+  // Recalibrado em 30/12/2026 de 492/493 para 498/499 KiB pelo lote de fichas dos curados: o build
+  // limpo desta branch mediu 497,8 KiB contra 486,8 da main 3aaa4bc05 no mesmo runner. Dos 11,0 KiB,
+  // 10,6 sao 30 chunks de ficha de ~0,35 KiB cada que a Z-138 ja carrega por import dinamico (cada
+  // arquivo paga o proprio dicionario Brotli, por isso a soma cresce sem crescer o que o visitante
+  // baixa), 1,2 e o ShortVideo da Z-067 que a ficha usa. Folga ~0,2 e ~1,2 KiB, o criterio das
+  // recalibracoes anteriores; a entrada segue em 152,7 contra o teto de 158.
+  javascriptBrotliWorstCase: 499,
   // Recalibrado em 14/12/2026 de 360/364 para 366/370 KiB na entrada: a Z-243
   // (marca da conta na revista) somou o contexto da marca em src/context, que
   // vive no bundle de entrada porque a gaveta de orcamento o consulta. O
