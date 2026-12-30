@@ -410,6 +410,10 @@ export type Database = {
           total: number
         }[]
       }
+      site_funnel: {
+        Args: { p_days?: number }
+        Returns: Json
+      }
       confirm_site_briefing_asset_sanitized: {
         Args: {
           p_id: string
