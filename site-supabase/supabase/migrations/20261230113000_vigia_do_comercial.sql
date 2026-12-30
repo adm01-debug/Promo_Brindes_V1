@@ -90,9 +90,12 @@ as $$
            max(evento.sequence) filter (where evento.event_type in ('titular_action', 'data_erased')) as retirada_seq,
            max(evento.created_at) filter (where evento.event_type = 'commercial_watch_alert') as avisado_em,
            max(evento.sequence) filter (where evento.event_type = 'commercial_watch_alert') as avisado_seq,
-           max(evento.created_at) filter (where evento.event_type = 'commercial_outcome') as desfecho_em
+           max(evento.created_at) filter (where evento.event_type = 'commercial_outcome') as desfecho_em,
+           -- a chegada do pedido no banco de entrada; o relogio da transacao carimba criacao e aviso
+           -- com a mesma hora, entao o que decide se o aviso e anterior e a sequence
+           min(evento.sequence) filter (where evento.event_type = 'received') as chegada_seq
     from site_private.quote_request_events evento
-    where evento.event_type in ('titular_action', 'data_erased', 'commercial_watch_alert', 'commercial_outcome')
+    where evento.event_type in ('titular_action', 'data_erased', 'commercial_watch_alert', 'commercial_outcome', 'received')
     group by evento.quote_request_id
   ),
   -- quando o pedido virou spam (o status_changed mais recente para spam)
@@ -130,8 +133,10 @@ as $$
     from pedidos p cross join espera
     where p.status = 'new' and p.created_at <= now() - espera.prazo
       and not exists (select 1 from andamento a where a.id = p.id)
-      and coalesce((select s.avisado_em from sinais s where s.id = p.id), '-infinity'::timestamptz)
-          < p.created_at
+      -- quem ja foi avisado de uma pendencia deste pedido nao e cobrado de novo pela mesma
+      -- chegada: o 0 mantem o pedido nunca avisado, que nao tem sequence a comparar
+      and coalesce((select s.avisado_seq from sinais s where s.id = p.id), 0)
+          < coalesce((select s.chegada_seq from sinais s where s.id = p.id), 9223372036854775807)
     union all
     -- b) contato novo esperando alguem assumir
     select c.kind, c.id, c.protocol, 'aguardando_assumir', c.created_at
@@ -151,9 +156,8 @@ as $$
     cross join espera
     where p.status = 'spam'
       -- a linha do pedido nao guarda a hora em que virou spam; o que da para medir sem
-      -- inventar carimbo e o sinal de vida anterior ao spam, que a sequence datou
-      and coalesce((select sinal.desde from andamento sinal where sinal.id = p.id), p.created_at)
-          <= now() - espera.prazo
+      -- inventar carimbo e a chegada do pedido no banco de entrada
+      and p.created_at <= now() - espera.prazo
       and coalesce((select s.desfecho_em from sinais s where s.id = p.id), '-infinity'::timestamptz) < p.updated_at
       -- o relogio e o da transacao e nao a ordem dos fatos: por isso o desempate e a sequence,
       -- e nao a hora (o aviso anterior a virar spam nao encerra a pendencia; um aviso
