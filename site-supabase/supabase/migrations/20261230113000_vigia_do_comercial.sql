@@ -147,10 +147,10 @@ as $$
     from pedidos p join virou_spam v on v.id = p.id
     cross join espera
     where p.status = 'spam'
-      -- o prazo conta de quando o pedido entrou em spam, nao de quando foi criado; a linha do
-      -- pedido nao guarda essa hora, entao a medida e o ultimo movimento dele (updated_at),
-      -- que o proprio banco carimba em toda alteracao de status
-      and p.updated_at <= now() - espera.prazo
+      -- a linha do pedido nao guarda a hora em que virou spam; o que da para medir sem
+      -- inventar carimbo e o sinal de vida anterior ao spam, que a sequence datou
+      and coalesce((select sinal.desde from andamento sinal where sinal.id = p.id), p.created_at)
+          <= now() - espera.prazo
       and coalesce((select s.desfecho_em from sinais s where s.id = p.id), '-infinity'::timestamptz) < p.updated_at
       -- o relogio e o da transacao e nao a ordem dos fatos: por isso o desempate e a sequence,
       -- e nao a hora (o aviso anterior a virar spam nao encerra a pendencia; um aviso
