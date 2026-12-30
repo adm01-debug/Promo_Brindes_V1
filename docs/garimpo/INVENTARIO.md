@@ -449,3 +449,11 @@ depende de decisao do dono (regra 8: migration).
 | G264 | F1 | #56 chore(deps): bump graphifyy from 0.9.48 to 0.9.67 | B | a main tem versao posterior; o ramo so carrega base velha |
 | G265 | F1 | #15 chore(deps): bump the npm-minor-and-patch group wi | B | a main tem versao posterior; o ramo so carrega base velha |
 
+
+## CONFERIR-ETAPAS — vereditos medidos (31/12)
+
+| Etapa | Veredito | O que medi |
+|---|---|---|
+| E140 | **PODE FECHAR** | `api/client-errors.ts` e `api/cron-watchdog.ts` na main; migration `20261229200000_client_errors.sql` na main; coletor ligado em `src/lib/clientErrorReporter.ts:130` (`endpoint ?? "/api/client-errors"`); crons rodando por `.github/workflows/cron-commercial-alerts.yml` (Vercel Hobby so aceita cron diario). |
+| E262 | **PODE FECHAR** | `git diff --name-status origin/main origin/pr/867` = **4 arquivos `A`**, 15 `M` (main com versao posterior), 31 `D` (main tem, PR nao). Os 4 `A` estao na #876: `api/_lib/vigiaDoComercial.ts`, migration `20261230113000_vigia_do_comercial.sql`, teste pgTAP e o `volta/`. Unica diferenca de codigo: `let esperas = []` -> `const esperas` (lint `no-useless-assignment`). |
+| E490 | **PODE FECHAR** | `docs/execucao/DECISAO_E490_ETAPAS_SEM_EVIDENCIA.md` da a classificacao das 92 etapas: 15 com entrega (PR #870/#871), 5 bloqueadas por terceiro, 53 esperam pessoa (Gate T/V), 3 de conteudo, e as demais com prova em `docs/execucao/`. Nenhuma etapa ficou "sem evidencia" sem classificacao declarada. |
