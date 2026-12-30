@@ -84,7 +84,9 @@ as $$
   sinais as (
     select evento.quote_request_id as id,
            max(evento.created_at) filter (where evento.event_type in ('titular_action', 'data_erased')) as retirada_em,
+           max(evento.sequence) filter (where evento.event_type in ('titular_action', 'data_erased')) as retirada_seq,
            max(evento.created_at) filter (where evento.event_type = 'commercial_watch_alert') as avisado_em,
+           max(evento.sequence) filter (where evento.event_type = 'commercial_watch_alert') as avisado_seq,
            max(evento.created_at) filter (where evento.event_type = 'commercial_outcome') as desfecho_em
     from site_private.quote_request_events evento
     where evento.event_type in ('titular_action', 'data_erased', 'commercial_watch_alert', 'commercial_outcome')
@@ -106,10 +108,16 @@ as $$
         where evento.quote_request_id = request.id
           and evento.event_type = 'status_changed' and evento.status = 'spam'
       )
-      and not exists (
-        select 1 from site_private.quote_request_events evento
-        where evento.quote_request_id = request.id and evento.event_type = 'commercial_watch_alert'
-      )
+  ),
+  -- quando o spam entrou no banco: a linha do pedido ja e a propria ordem (o status_changed
+  -- para spam nao passa pelo check de status, entao quem diz a hora e o updated_at do pedido);
+  -- o desempate com o aviso e a sequence do evento, porque o relogio e o da transacao e dois
+  -- fatos do mesmo lote nascem com o mesmo carimbo
+  virou_spam_seq as (
+    select request.id, max(request.updated_at) as spam_seq
+    from site_private.quote_requests request
+    where request.status = 'spam'
+    group by request.id
   ),
   pendente as (
     -- a) pedido novo esperando alguem assumir
@@ -130,16 +138,21 @@ as $$
     from pedidos p join sinais s on s.id = p.id
     where s.retirada_em is not null
       and (s.desfecho_em is null or s.desfecho_em <= s.retirada_em)
-      and (s.avisado_em is null or s.avisado_em <= s.retirada_em)
+      and (s.retirada_seq is null or s.retirada_seq >= s.avisado_seq)
     union all
     -- d) virou spam antes de alguem responder: alguem precisa dizer se era lixo mesmo
     select p.kind, p.id, p.protocol, 'marcado_como_spam', v.spam_em
     from pedidos p join virou_spam v on v.id = p.id
     cross join espera
     where p.status = 'spam'
-      and v.spam_em <= now() - espera.prazo
-      and coalesce((select s.desfecho_em from sinais s where s.id = p.id), '-infinity'::timestamptz) < v.spam_em
-      and coalesce((select s.avisado_em from sinais s where s.id = p.id), '-infinity'::timestamptz) < v.spam_em
+      -- o prazo conta de quando o pedido entrou em spam, nao de quando foi criado; a linha do
+      -- pedido nao guarda essa hora, entao a medida e o ultimo movimento dele (updated_at),
+      -- que o proprio banco carimba em toda alteracao de status
+      and p.updated_at <= now() - espera.prazo
+      and coalesce((select s.desfecho_em from sinais s where s.id = p.id), '-infinity'::timestamptz) < p.updated_at
+      -- o aviso vale se veio depois de o pedido virar spam (o aviso do aviso na mesma rodada
+      -- nao conta: ninguem chegou a ve-lo)
+      and coalesce((select s.avisado_em from sinais s where s.id = p.id), '-infinity'::timestamptz) < p.updated_at
       and not exists (
         -- se o pedido chegou a ser respondido, spam nao e novidade: quem trata e o sem_desfecho
         select 1 from site_private.quote_request_events evento
