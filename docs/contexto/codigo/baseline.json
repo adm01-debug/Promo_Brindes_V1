@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1c3817c6656f0253971dd3574835e754faa223ed",
+  "commit": "1ae48bc7b9a1359e9b23c7ad957121f02ced12dc",
   "branch": "main",
-  "data_commit": "2026-12-31T15:54:59Z",
+  "data_commit": "2026-12-31T15:56:58Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "1ae48bc",
+    "data": "2026-12-31",
+    "assunto": "feat: cinco elementos sem estilo ganham a aparência aprovada (#904)"
+   },
    {
     "sha": "1c3817c",
     "data": "2026-12-31",
@@ -126,18 +131,13 @@
     "sha": "04fd360",
     "data": "2026-12-30",
     "assunto": "fix(z210): o recado do ajuste chega ao sistema, sem desfazer a protecao do titular (#878)"
-   },
-   {
-    "sha": "3d3d0c0",
-    "data": "2026-12-30",
-    "assunto": "feat(e262): o comercial é avisado do que espera decisão (recupera #867) (#876)"
    }
   ],
   "arquivos_mudados_7d": 535,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 210
+    "mudancas": 209
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/styles.css",
-    "mudancas": 45
+    "mudancas": 46
    },
    {
     "pasta": "src/components/product",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 210
+    "mudancas": 209
    },
    {
     "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "src/styles.css",
-    "mudancas": 45
+    "mudancas": 46
    },
    {
     "arquivo": "docs/plano-z/04-blocos-G-H.md",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2016,
   "arquivos_codigo": 1114,
-  "linhas_codigo": 153686,
+  "linhas_codigo": 153664,
   "rotas": 66,
   "rotas_http_backend": 29,
   "vistas_por_id": 0,
@@ -1300,7 +1300,7 @@
   },
   "tests/ui": {
    "arquivos": 50,
-   "linhas": 2907
+   "linhas": 2885
   },
   "tests/validate-agent-instructions.node.mjs": {
    "arquivos": 1,

@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "1c3817c6656f0253971dd3574835e754faa223ed",
+  "sha": "1ae48bc7b9a1359e9b23c7ad957121f02ced12dc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-31 16:07 UTC",
+  "generated_at": "2026-12-31 16:30 UTC",
   "files_total": 1814,
   "code_files": 1337,
-  "code_lines": 190922,
+  "code_lines": 190900,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "3403972ceca3bf7e",
+ "facts_hash": "de39810663a00d94",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -17260,7 +17260,7 @@
   {
    "module": "tests",
    "files": 192,
-   "lines": 27504,
+   "lines": 27482,
    "tables": [
     "constructor",
     "quote_requests",
@@ -54552,7 +54552,7 @@
    },
    {
     "file": "tests/ui/marcacao-sem-estilo.test.ts",
-    "name": "o inventário não repete nem mistura as três situações"
+    "name": "o inventário não repete nem mistura as duas situações"
    },
    {
     "file": "tests/ui/menu-ativo-secao.test.tsx",
@@ -94624,21 +94624,20 @@
   },
   "tests/ui/marcacao-sem-estilo.test.ts": {
    "path": "tests/ui/marcacao-sem-estilo.test.ts",
-   "lines": 134,
+   "lines": 112,
    "is_test": true,
    "rule_comments": [
     "não tem regra em nenhum CSS. É a assinatura de trabalho pela metade — alguém",
     "montou o elemento e nunca escreveu o estilo, ou a regra foi renomeada e a",
     "inventário: classe nova sem regra reprova na hora, e nenhuma delas some de",
-    "`catalog-shelf-teaser__copy` ganhou regra própria com o teaser da home.",
-    "carregam a regra.",
-    "aprovado pelo dono antes de tocar no código (regra de `AGENTS.md`). Ficam"
+    "vista por esquecimento. As cinco que esperavam aprovação visual ganharam regra",
+    "carregam a regra."
    ],
    "tests": [
     "toda classe da marcação tem regra de estilo",
     "o repositório tem folha de estilo e marcação para comparar",
     "nenhuma classe escrita no TSX fica sem regra em nenhum CSS",
-    "o inventário não repete nem mistura as três situações"
+    "o inventário não repete nem mistura as duas situações"
    ]
   },
   "tests/ui/menu-ativo-secao.test.tsx": {
@@ -94974,10 +94973,21 @@
   }
  },
  "git": {
-  "sha": "1c3817c6656f0253971dd3574835e754faa223ed",
+  "sha": "1ae48bc7b9a1359e9b23c7ad957121f02ced12dc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "1ae48bc",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "feat: cinco elementos sem estilo ganham a aparência aprovada (#904)",
+    "files": [
+     "src/pages/kit-builder.css",
+     "src/styles.css",
+     "tests/ui/marcacao-sem-estilo.test.ts"
+    ]
+   },
    {
     "sha": "1c3817c",
     "date": "2026-12-31",
@@ -95425,59 +95435,24 @@
      "src/lib/analytics.ts",
      "tests/validate-product-content.node.mjs"
     ]
-   },
-   {
-    "sha": "3aaa4bc",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "feat(observabilidade): o erro que aparece na tela do visitante passa a ser registrado e avisado (E140) (#865)",
-    "files": [
-     ".env.example",
-     "api/_lib/clientErrorAlerts.ts",
-     "api/_lib/operationalAlerts.ts",
-     "api/client-errors.ts",
-     "api/cron-watchdog.ts",
-     "docs/DATABASE_DICTIONARY.md",
-     "docs/DATABASE_SCHEMA.md",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/RUNBOOK_RESTORE_SITE.md",
-     "docs/RUNBOOK_VERIFICACAO_DB.md",
-     "docs/execucao/PLANO_Z_PROGRESSO.md",
-     "docs/volta/E140_purge_client_errors.sql",
-     "docs/volta/README.md",
-     "shared/site-database.types.ts",
-     "site-supabase/supabase/migrations/20261229200000_client_errors.sql",
-     "site-supabase/supabase/tests/database/client_errors.test.sql",
-     "site-supabase/supabase/tests/database/lead_storage.test.sql",
-     "src/App.tsx",
-     "src/components/AppErrorBoundary.tsx",
-     "src/lib/clientErrorReporter.test.ts",
-     "src/lib/clientErrorReporter.ts",
-     "src/lib/clientObservability.ts",
-     "tests/api/client-error-alerts.test.ts",
-     "tests/api/client-errors.test.ts",
-     "tests/api/contracts/schema-coverage.contract.test.ts",
-     "tests/scripts/operational-docs.test.ts",
-     "tests/ui/rotas-por-flag.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    14
+    13
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
-    6
+    5
    ],
    [
     "docs/DATABASE_DICTIONARY.md",
-    6
+    5
    ],
    [
     "shared/site-database.types.ts",
-    6
+    5
    ],
    [
     "docs/garimpo/INVENTARIO.md",
@@ -95492,11 +95467,7 @@
     3
    ],
    [
-    "docs/DATABASE_SCHEMA.md",
-    3
-   ],
-   [
-    ".env.example",
+    "src/styles.css",
     2
    ],
    [
@@ -95540,7 +95511,11 @@
     2
    ],
    [
-    "api/_lib/clientErrorAlerts.ts",
+    "docs/DATABASE_SCHEMA.md",
+    2
+   ],
+   [
+    "site-supabase/supabase/tests/database/vigia_do_comercial.test.sql",
     2
    ]
   ]

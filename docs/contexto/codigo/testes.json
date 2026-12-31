@@ -5088,7 +5088,7 @@
   {
    "arquivo": "tests/ui/marcacao-sem-estilo.test.ts",
    "tipo": "unit",
-   "linhas": 134,
+   "linhas": 112,
    "testa": [],
    "casos": 3
   },
