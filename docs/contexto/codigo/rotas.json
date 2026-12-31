@@ -440,11 +440,13 @@
     "eventos_reservar_lote",
     "eventos_segredo_destino",
     "finalize_site_notification_delivery",
+    "mark_site_commercial_watch_seen",
     "mark_site_quotes_reminded",
     "preflight_site_lead_request",
     "record_cron_heartbeat",
     "record_site_notification_dispatch_started",
     "record_site_notification_provider_acceptance",
+    "site_commercial_watch",
     "site_notification_queue_health",
     "site_quotes_awaiting_first_reply",
     "site_quotes_without_progress"
@@ -455,7 +457,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 31
+   "arquivos_puxados": 32
   },
   {
    "protegida": false,
@@ -3079,11 +3081,13 @@
     "eventos_reservar_lote",
     "eventos_segredo_destino",
     "finalize_site_notification_delivery",
+    "mark_site_commercial_watch_seen",
     "mark_site_quotes_reminded",
     "preflight_site_lead_request",
     "record_cron_heartbeat",
     "record_site_notification_dispatch_started",
     "record_site_notification_provider_acceptance",
+    "site_commercial_watch",
     "site_notification_queue_health",
     "site_quotes_awaiting_first_reply",
     "site_quotes_without_progress"

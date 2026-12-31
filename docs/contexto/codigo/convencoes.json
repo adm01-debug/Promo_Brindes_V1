@@ -17,7 +17,7 @@
   ],
   "servicos_logica": [
    "src/lib (188)",
-   "api/_lib (55)",
+   "api/_lib (56)",
    "src/context (4)"
   ],
   "testes": [
@@ -41,7 +41,7 @@
  "nomenclatura": {
   "componentes": "PascalCase (100%)",
   "hooks": "use + PascalCase",
-  "servicos": "camelCase (92%)",
+  "servicos": "camelCase (93%)",
   "edge_functions": null,
   "tabelas": "snake_case (95%)"
  },
@@ -53,11 +53,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(e262): o comercial é avisado do que espera decisão (recupera #867) (#876)",
    "chore(garimpo): inventario das 6 fontes provado byte a byte (#877)",
    "feat(observabilidade): funil do site por etapa, sem dado de pessoa (E140) (#869)",
    "chore(deps): bump minimatch from 11.0.10 to 11.0.31 (#872)",
-   "feat: as 40 fichas dos produtos curados e a prova do vídeo voltam para a main (Z-163, Z-164, Z-145) (#871)",
-   "feat(observabilidade): o erro que aparece na tela do visitante passa a ser registrado e avisado (E140) (#865)"
+   "feat: as 40 fichas dos produtos curados e a prova do vídeo voltam para a main (Z-163, Z-164, Z-145) (#871)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

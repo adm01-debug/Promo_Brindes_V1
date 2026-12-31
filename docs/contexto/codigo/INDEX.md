@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `54e2c0cb8a0110691f4a961f48dead6762489e93` (2026-12-30T22:01:04Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3d3d0c0d379890e0566626c11ad853ef25970c51` (2026-12-31T00:05:18Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (976), Markdown (256), SQL (211), JavaScript (119), JSON (114), CSS (37), YAML (26), Python (8)
+- linguagens: TypeScript (977), Markdown (256), SQL (214), JavaScript (119), JSON (114), CSS (37), YAML (26), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: vercel-functions
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1991 |
-| arquivos_codigo | 1101 |
-| linhas_codigo | 152043 |
+| arquivos_total | 1995 |
+| arquivos_codigo | 1102 |
+| linhas_codigo | 152176 |
 | rotas | 66 |
 | rotas_http_backend | 29 |
 | vistas_por_id | 0 |
@@ -46,9 +46,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 22 |
 | edge_functions | 0 |
 | tabelas | 44 |
-| migrations | 131 |
+| migrations | 132 |
 | cron_jobs | 0 |
-| testes | 639 |
+| testes | 640 |
 | workflows | 22 |
 | scripts | 64 |
 | docs_md | 256 |
@@ -57,20 +57,20 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - telas: src/pages (37)
 - componentes: src/components (95), src/pages (37), src/context (3)
 - hooks: src/lib (16), src/components (3), src/context (3)
-- servicos_logica: src/lib (188), api/_lib (55), src/context (4)
+- servicos_logica: src/lib (188), api/_lib (56), src/context (4)
 - testes: co-localizado (*.test) (310), tests/ (191), e2e/ (58)
 - edge_functions: n/d
 - migrations: site-supabase/supabase/migrations
 - scripts: scripts/maintenance (4), scripts/inventario (3), scripts/regras_negocio (3)
 - docs: docs (84), (raiz) (9), .github (1)
-- nomenclatura: {"componentes":"PascalCase (100%)","hooks":"use + PascalCase","servicos":"camelCase (92%)","edge_functions":null,"tabelas":"snake_case (95%)"}
+- nomenclatura: {"componentes":"PascalCase (100%)","hooks":"use + PascalCase","servicos":"camelCase (93%)","edge_functions":null,"tabelas":"snake_case (95%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
 
 ## Módulos (menu → domínio)
 | módulo | itens de menu | telas/rotas | arquivos | hooks locais | edges | tabelas |
 |---|---|---|---|---|---|---|
 | api | 0 | 29 | 29 | 0 | 1 | 0 |
-| api/_lib | 0 | 0 | 55 | 0 | 1 | 0 |
+| api/_lib | 0 | 0 | 56 | 0 | 1 | 0 |
 | components | 0 | 0 | 43 | 22 | 0 | 0 |
 | components/account | 0 | 0 | 5 | 4 | 0 | 0 |
 | components/feed | 0 | 0 | 19 | 10 | 0 | 0 |
@@ -192,7 +192,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Integrações externas
 - SDKs: Supabase, Vercel Analytics, zod
-- hosts mais citados: wa.me, api.resend.com, cliente.sebraees.com.br, www.un.org, br.pinterest.com, brasilapi.com.br, doufsxqlfjyuvxuezpln.supabase.co, facebook.com, graph.facebook.com, instagram.com, promo-brindes-images.adm01.workers.dev, promo-brindes-v1.vercel.app, promo-brindes.invalid, vercel.com, www.sitemaps.org
+- hosts mais citados: api.resend.com, wa.me, cliente.sebraees.com.br, www.un.org, br.pinterest.com, brasilapi.com.br, doufsxqlfjyuvxuezpln.supabase.co, facebook.com, graph.facebook.com, instagram.com, promo-brindes-images.adm01.workers.dev, promo-brindes-v1.vercel.app, promo-brindes.invalid, vercel.com, www.sitemaps.org
 - webhooks recebidos: GET,POST /api/notification-events-whatsapp, POST /api/notification-events-resend
 - env de integração (só nomes): COMMERCIAL_TEAM_WEBHOOK_TOKEN, COMMERCIAL_TEAM_WEBHOOK_URL, CRON_SECRET, FATORX_API_KEY, FATORX_API_KEY_PREVIEW, GOOGLE_PLACES_API_KEY, GOOGLE_PLACE_ID, OPERATIONS_ALERT_WEBHOOK_TOKEN, OPERATIONS_ALERT_WEBHOOK_URL, PRESENT_TOKEN_SECRET, R2_BUCKET, R2_SECRET_ACCESS_KEY, RESEND_API_KEY, RESEND_WEBHOOK_SECRET, SITE_SUPABASE_SECRET_KEY, VITE_CONTACT_WHATSAPP, WHATSAPP_ACCESS_TOKEN, WHATSAPP_APP_SECRET, WHATSAPP_GRAPH_API_VERSION, WHATSAPP_PHONE_NUMBER_ID, WHATSAPP_QUOTE_TEMPLATE, WHATSAPP_WEBHOOK_VERIFY_TOKEN
 
@@ -225,19 +225,19 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/INDICE_EXECUCAO_PLANOS_20261122.md (223)
 - docs/execucao/PLANO_Z_PROGRESSO.md (63)
-- scripts/check-performance-budget.mjs (60)
+- scripts/check-performance-budget.mjs (59)
 - src/styles.css (46)
 - e2e/smoke.spec.ts (30)
 - docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (27)
 - src/pages/QuotePage.tsx (27)
 - docs/plano-z/04-blocos-G-H.md (25)
-- src/lib/analytics.ts (25)
-- tests/check-performance-budget.node.mjs (24)
+- src/lib/analytics.ts (24)
 - src/components/QuoteDrawer.tsx (23)
 - src/pages/ProductPage.tsx (23)
+- tests/check-performance-budget.node.mjs (23)
+- docs/DATABASE_DICTIONARY.md (21)
 - docs/inventario-afirmacoes/afirmacoes.json (21)
-- src/App.tsx (21)
-- docs/DATABASE_DICTIONARY.md (20)
+- package.json (20)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -408,8 +408,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/AUTOMACAO_LOCAL.md` — Automação local — Promo_Brindes_V1 (157 linhas)
 - `docs/CONTRATOS_API.md` — Contratos da API do site — versões e envelope de erro (180 linhas)
 - `docs/CUSTOMER_PORTAL_IMPLEMENTATION_20260909.md` — Área do Cliente — implementação e critérios de aceite (92 linhas)
-- `docs/DATABASE_DICTIONARY.md` — Dicionário de dados — site_private (Etapa 35) (693 linhas)
-- `docs/DATABASE_FUNCTION_CONTRACTS.md` — Contratos das funções do banco do site (Etapas 22 e 23) (374 linhas)
+- `docs/DATABASE_DICTIONARY.md` — Dicionário de dados — site_private (Etapa 35) (696 linhas)
+- `docs/DATABASE_FUNCTION_CONTRACTS.md` — Contratos das funções do banco do site (Etapas 22 e 23) (377 linhas)
 - `docs/DATABASE_INVENTORY_PRINCIPAL.md` — Inventário de tabelas — banco principal (`doufsxqlfjyuvxuezpln`) (415 linhas)
 - `docs/DATABASE_PUBLIC_CONTRACT.md` — Contrato público de dados do Site Promo Brindes (89 linhas)
 - `docs/DATABASE_SCHEMA.md` — Diagrama entidade-relacionamento — site_private (Etapa 48) (76 linhas)
@@ -486,6 +486,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-30 `3d3d0c0` feat(e262): o comercial é avisado do que espera decisão (recupera #867) (#876)
 - 2026-12-30 `54e2c0c` chore(garimpo): inventario das 6 fontes provado byte a byte (#877)
 - 2026-12-30 `d36f6a2` feat(observabilidade): funil do site por etapa, sem dado de pessoa (E140) (#869)
 - 2026-12-30 `6067362` chore(deps): bump minimatch from 11.0.10 to 11.0.31 (#872)
@@ -500,7 +501,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-28 `f961dc1` [DDL] feat(privacidade): pedido de apagamento bloqueia e guarda tudo, inclusive nos links da pessoa (#830)
 - 2026-12-28 `ccd3f5a` [DDL] feat(comercial): o briefing chega no aviso e pedido sem resposta é lembrado (#835)
 - 2026-12-28 `51e0136` chore(deps): bump the actions-minor-and-patch group across 1 directory with 3 updates (#847)
-- 2026-12-28 `5c17497` chore(deps): bump the npm-minor-and-patch group with 7 updates (#845)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

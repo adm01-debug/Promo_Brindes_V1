@@ -1,9 +1,9 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 279,
+ "total": 280,
  "por_camada": {
-  "api": 84,
+  "api": 85,
   "context": 4,
   "lib": 188,
   "python": 3
@@ -636,7 +636,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_modulos": [
     "api/_lib"
    ],
@@ -841,7 +841,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 31,
+   "usado_por": 32,
    "usado_por_modulos": [
     "api",
     "api/_lib"
@@ -1490,7 +1490,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 20,
+   "usado_por": 21,
    "usado_por_modulos": [
     "api",
     "api/_lib"
@@ -1576,6 +1576,41 @@
    "usado_por_modulos": [],
    "coberto_por_testes": 1,
    "orfao": true
+  },
+  {
+   "arquivo": "api/_lib/vigiaDoComercial.ts",
+   "camada": "api",
+   "exports": [
+    "MotivoDaEspera",
+    "VIGIA_DO_COMERCIAL_TIMEOUT_MS",
+    "avisarEsperasDoComercial"
+   ],
+   "export_default": null,
+   "linhas": 115,
+   "tabelas": [],
+   "rpcs": [
+    "mark_site_commercial_watch_seen",
+    "site_commercial_watch"
+   ],
+   "edges": [],
+   "env": [
+    "RESEND_API_KEY",
+    "SITE_EMAIL_FROM",
+    "SITE_PUBLIC_ORIGIN",
+    "VERCEL_ENV"
+   ],
+   "externos": [
+    "node:crypto"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "api"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
   },
   {
    "arquivo": "api/_lib/webhookSignature.ts",
@@ -1770,7 +1805,7 @@
     "handler"
    ],
    "export_default": "handler",
-   "linhas": 164,
+   "linhas": 165,
    "tabelas": [],
    "rpcs": [
     "claim_site_commercial_team_alerts"

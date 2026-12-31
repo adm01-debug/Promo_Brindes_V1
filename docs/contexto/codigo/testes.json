@@ -5,7 +5,7 @@
   "vitest",
   "playwright"
  ],
- "total": 639,
+ "total": 640,
  "por_tipo": {
   "contrato": 18,
   "e2e": 58,
@@ -4050,7 +4050,7 @@
   {
    "arquivo": "tests/api/maxDuration.test.ts",
    "tipo": "unit",
-   "linhas": 163,
+   "linhas": 164,
    "testa": [
     "api/_lib/catalogValidation.ts",
     "api/_lib/commercialTeamAlerts.ts",
@@ -4063,6 +4063,7 @@
     "api/_lib/publicProductPage.ts",
     "api/_lib/sharedSelections.ts",
     "api/_lib/siteDatabase.ts",
+    "api/_lib/vigiaDoComercial.ts",
     "api/briefing-assets.ts",
     "api/commercial-alerts.ts",
     "api/cron-watchdog.ts",
@@ -5428,7 +5429,8 @@
   "site-supabase/supabase/tests/database/storage_authenticated_rls.test.sql",
   "site-supabase/supabase/tests/database/storage_retention_finalize.test.sql",
   "site-supabase/supabase/tests/database/storage_tuning.test.sql",
-  "site-supabase/supabase/tests/database/titular_lgpd_rights.test.sql"
+  "site-supabase/supabase/tests/database/titular_lgpd_rights.test.sql",
+  "site-supabase/supabase/tests/database/vigia_do_comercial.test.sql"
  ],
  "cobertura_por_arquivo": {
   "api/_lib/aiProvider.ts": 5,
@@ -5465,6 +5467,7 @@
   "api/_lib/siteDatabase.ts": 3,
   "api/_lib/siteOrigin.ts": 1,
   "api/_lib/validatedHandler.ts": 1,
+  "api/_lib/vigiaDoComercial.ts": 1,
   "api/_lib/webhookSignature.ts": 1,
   "api/approval-token.ts": 1,
   "api/briefing-assets.ts": 3,

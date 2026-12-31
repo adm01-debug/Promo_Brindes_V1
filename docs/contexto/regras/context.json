@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "54e2c0cb8a0110691f4a961f48dead6762489e93",
+  "sha": "3d3d0c0d379890e0566626c11ad853ef25970c51",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-30 22:15 UTC",
-  "files_total": 1789,
-  "code_files": 1314,
-  "code_lines": 188276,
+  "generated_at": "2026-12-31 00:10 UTC",
+  "files_total": 1793,
+  "code_files": 1318,
+  "code_lines": 188798,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "c24402c2135f318a",
+ "facts_hash": "2200ee974ea4a31e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -372,9 +372,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 675,
+   ".ts": 676,
    ".tsx": 301,
-   ".sql": 211,
+   ".sql": 214,
    ".mjs": 118,
    ".py": 8,
    ".js": 1
@@ -1252,7 +1252,7 @@
     ],
     "constraints": [
      "constraint quote_request_events_sequence_key unique (sequence)",
-     "constraint quote_request_events_event_type_check check (event_type in ('received', 'status_changed', 'message', 'proposal_published', 'adjustment_requested', 'data_erased', 'titular_action', 'followup_reminder'))"
+     "constraint quote_request_events_event_type_check check (event_type in ('received', 'status_changed', 'message', 'proposal_published', 'adjustment_requested', 'data_erased', 'titular_action', 'followup_reminder', 'commercial_watch_alert', 'commercial_outcome'))"
     ],
     "src": "site-supabase/supabase/migrations/20260909180000_create_customer_quote_portal.sql",
     "comment": "Linha do tempo do pedido (recebido, mudança de status, mensagem, proposta publicada). Sem prazo próprio: a FK (on delete cascade) apaga os eventos junto com o pedido de orçamento.",
@@ -6730,6 +6730,59 @@
      "site_private"
     ]
    },
+   "site_commercial_watch": {
+    "args": "p_hours integer default 24, p_limit integer default 40",
+    "returns": "jsonb",
+    "lang": "sql",
+    "src": "site-supabase/supabase/migrations/20261230113000_vigia_do_comercial.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "with espera as ( select make_interval(hours => least(greatest(coalesce(p_hours, 24), 1), 720)) as prazo ), pedidos as ( select 'quote'::text as kind, request.id, request.protocol, request.status, request.created_at from site_private.quote_requests request where request.contact_name <> '[apagado a pedido do titular]' ), contatos as ( select 'contact'::text as kind, contact.id, coalesce(contact.client_request_id, left(contact.id::text, 8)) as protocol, contact.status, contact.created_at from site_private.contact_requests contact where contact.contact_name <> '[apagado a pedido do titular]' ), andamento as ( select sinal.id, max(sinal.desde) as desde from ( select event.quote_request_id as id, …",
+    "raises": [],
+    "tables": [
+     "andamento",
+     "contatos",
+     "espera",
+     "now",
+     "pedidos",
+     "pendente",
+     "sinais",
+     "site_private",
+     "virou_spam"
+    ]
+   },
+   "mark_site_commercial_watch_seen": {
+    "args": "p_ids uuid[]",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "site-supabase/supabase/migrations/20261230113000_vigia_do_comercial.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_marked integer; begin perform site_private.assert_site_operator(); insert into site_private.quote_request_events (quote_request_id, event_type, title, audience) select request.id, 'commercial_watch_alert', 'Comercial avisado: o pedido espera uma decisao', 'internal' from site_private.quote_requests request where request.id = any(coalesce(p_ids, '{}'::uuid[])); get diagnostics v_marked = row_count; return v_marked; end;",
+    "raises": [],
+    "tables": [
+     "site_private"
+    ]
+   },
+   "close_site_quote_with_outcome": {
+    "args": "p_request_id uuid, p_outcome text, p_loss_reason text default null",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "site-supabase/supabase/migrations/20261230113000_vigia_do_comercial.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_outcome text := lower(btrim(coalesce(p_outcome, ''))); v_reason text := nullif(lower(btrim(coalesce(p_loss_reason, ''))), ''); v_protocol text; begin perform site_private.assert_site_operator(); if v_outcome not in ('won', 'lost') then raise exception using errcode = '22023', message = 'invalid_quote_outcome'; end if; if v_outcome = 'lost' and v_reason is null then raise exception using errcode = '22023', message = 'loss_reason_required'; end if; if v_outcome = 'won' and v_reason is not null then raise exception using errcode = '22023', message = 'won_has_no_loss_reason'; end if; select request.protocol into v_protocol from site_private.quote_requests request where request.id = p_r …",
+    "raises": [
+     "invalid_quote_outcome",
+     "loss_reason_required",
+     "won_has_no_loss_reason",
+     "quote_request_not_open"
+    ],
+    "tables": [
+     "site_private",
+     "v_protocol"
+    ]
+   },
    "site_funnel": {
     "args": "p_days integer default 30",
     "returns": "jsonb",
@@ -7438,6 +7491,7 @@
    "site-supabase/supabase/migrations/20261229090000_vigia_acompanha_novos_intervalos.sql",
    "site-supabase/supabase/migrations/20261229110000_vigia_retencao_diaria.sql",
    "site-supabase/supabase/migrations/20261229200000_client_errors.sql",
+   "site-supabase/supabase/migrations/20261230113000_vigia_do_comercial.sql",
    "site-supabase/supabase/migrations/20261230140000_funil_do_site.sql"
   ],
   "rls": {
@@ -12329,6 +12383,54 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "site_commercial_watch",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261230113000_vigia_do_comercial.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "site_commercial_watch",
+    "objkind": "function",
+    "roles": "service_role, site_api",
+    "src": "site-supabase/supabase/migrations/20261230113000_vigia_do_comercial.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "mark_site_commercial_watch_seen",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261230113000_vigia_do_comercial.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "mark_site_commercial_watch_seen",
+    "objkind": "function",
+    "roles": "site_api, service_role",
+    "src": "site-supabase/supabase/migrations/20261230113000_vigia_do_comercial.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "close_site_quote_with_outcome",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "site-supabase/supabase/migrations/20261230113000_vigia_do_comercial.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "close_site_quote_with_outcome",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "site-supabase/supabase/migrations/20261230113000_vigia_do_comercial.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "site_funnel",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -13368,6 +13470,26 @@
     "function": "record_site_client_errors",
     "msg": "p_events precisa ser um array",
     "src": "site-supabase/supabase/migrations/20261229200000_client_errors.sql"
+   },
+   {
+    "function": "close_site_quote_with_outcome",
+    "msg": "invalid_quote_outcome",
+    "src": "site-supabase/supabase/migrations/20261230113000_vigia_do_comercial.sql"
+   },
+   {
+    "function": "close_site_quote_with_outcome",
+    "msg": "loss_reason_required",
+    "src": "site-supabase/supabase/migrations/20261230113000_vigia_do_comercial.sql"
+   },
+   {
+    "function": "close_site_quote_with_outcome",
+    "msg": "won_has_no_loss_reason",
+    "src": "site-supabase/supabase/migrations/20261230113000_vigia_do_comercial.sql"
+   },
+   {
+    "function": "close_site_quote_with_outcome",
+    "msg": "quote_request_not_open",
+    "src": "site-supabase/supabase/migrations/20261230113000_vigia_do_comercial.sql"
    }
   ],
   "seed": [],
@@ -15666,8 +15788,8 @@
   },
   {
    "module": "api",
-   "files": 85,
-   "lines": 10866,
+   "files": 86,
+   "lines": 10982,
    "tables": [],
    "exports": [
     "approval-token.ts: handler, async",
@@ -15802,14 +15924,14 @@
     "api/_lib/siteOrigin.ts",
     "api/_lib/siteRpcContract.ts",
     "api/_lib/validatedHandler.ts",
+    "api/_lib/vigiaDoComercial.ts",
     "api/_lib/webhookSignature.ts",
     "api/_lib/webhookVersion.ts",
     "api/_lib/schemas/approvalToken.ts",
     "api/_lib/schemas/briefingAsset.ts",
     "api/_lib/schemas/campaignToken.ts",
     "api/_lib/schemas/customerProposal.ts",
-    "api/_lib/schemas/lead.ts",
-    "api/_lib/schemas/pages.ts"
+    "api/_lib/schemas/lead.ts"
    ]
   },
   {
@@ -16145,7 +16267,7 @@
   {
    "module": "shared",
    "files": 44,
-   "lines": 5900,
+   "lines": 5916,
    "tables": [],
    "exports": [
     "approvalToken.ts: APPROVAL_TOKEN_NAME_LIMIT, APPROVAL_TOKEN_IDEA_LIMIT, APPROVAL_TOKEN_AUTHOR_LIMIT, APPROVAL_TOKEN_TTL_SECONDS, ApprovalTokenPayload, approvalAuthorName",
@@ -16245,8 +16367,8 @@
   },
   {
    "module": "site-supabase",
-   "files": 202,
-   "lines": 35404,
+   "files": 205,
+   "lines": 35793,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -16916,7 +17038,7 @@
   {
    "module": "tests",
    "files": 191,
-   "lines": 27289,
+   "lines": 27290,
    "tables": [
     "constructor",
     "quote_requests",
@@ -17423,6 +17545,7 @@
     "api/_lib/notificationProviders.ts",
     "api/_lib/operationalAlerts.ts",
     "api/_lib/pedidosParados.ts",
+    "api/_lib/vigiaDoComercial.ts",
     "scripts/ai-context/gerar.unit.mjs",
     "tests/api/notifications.test.ts",
     "tests/validate-env-example.node.mjs"
@@ -17451,6 +17574,7 @@
     "api/_lib/notificationProviders.ts",
     "api/_lib/operationalAlerts.ts",
     "api/_lib/pedidosParados.ts",
+    "api/_lib/vigiaDoComercial.ts",
     "tests/api/notifications.test.ts"
    ],
    "SITE_PREVIEW_SUPABASE_PROJECT_REF": [
@@ -17462,6 +17586,7 @@
     "api/_lib/notificationProviders.ts",
     "api/_lib/pedidosParados.ts",
     "api/_lib/siteOrigin.ts",
+    "api/_lib/vigiaDoComercial.ts",
     "tests/api/searchIntent.test.ts",
     "tests/api/sectorDemand.test.ts",
     "tests/api/site-origin.test.ts"
@@ -17582,6 +17707,7 @@
     "api/_lib/pedidosParados.ts",
     "api/_lib/siteDatabase.ts",
     "api/_lib/siteOrigin.ts",
+    "api/_lib/vigiaDoComercial.ts",
     "scripts/ai-context/cenarios.mjs",
     "scripts/ai-context/gerar.unit.mjs",
     "tests/api/site-origin.test.ts",
@@ -18001,6 +18127,7 @@
     "api/_lib/notificationProviders.ts",
     "api/_lib/operationalAlerts.ts",
     "api/_lib/pedidosParados.ts",
+    "api/_lib/vigiaDoComercial.ts",
     "scripts/ai-context/gerar.unit.mjs"
    ],
    "https://api.x.com": [
@@ -18509,6 +18636,11 @@
     "file": "api/_lib/siteDatabase.ts",
     "name": "ProviderEventApplyReason",
     "values": "duplicate | delivery_not_found | delivery_state_already_set"
+   },
+   {
+    "file": "api/_lib/vigiaDoComercial.ts",
+    "name": "MotivoDaEspera",
+    "values": "aguardando_assumir | titular_retirou_consentimento | marcado_como_spam | sem_desfecho"
    },
    {
     "file": "api/_lib/webhookVersion.ts",
@@ -19454,6 +19586,10 @@
    {
     "file": "api/_lib/validatedHandler.ts",
     "msg": "Dados inválidos na requisição."
+   },
+   {
+    "file": "api/_lib/vigiaDoComercial.ts",
+    "msg": "commercial_watch_email_${resposta.status}"
    },
    {
     "file": "docs/audits/closure-review-20260912/notifications.mjs",
@@ -21170,6 +21306,14 @@
    {
     "file": "api/_lib/validatedHandler.ts",
     "text": "`fieldsFromZodError` dá o código real de cada campo (required,"
+   },
+   {
+    "file": "api/_lib/vigiaDoComercial.ts",
+    "text": "* Roda de carona no cron /api/commercial-alerts, com fila e prazo proprios; nunca lanca."
+   },
+   {
+    "file": "api/_lib/vigiaDoComercial.ts",
+    "text": "* Nunca lanca: roda junto dos outros lembretes do cron e nao pode derrubá-los. */"
    },
    {
     "file": "api/_lib/webhookVersion.ts",
@@ -22991,7 +23135,7 @@
    {
     "table": "site_private.quote_request_events",
     "column": "(tabela)",
-    "rule": "constraint quote_request_events_event_type_check check (event_type in ('received', 'status_changed', 'message', 'proposal_published', 'adjustment_requested', 'data_erased', 'titular_action', 'followup_reminder'))"
+    "rule": "constraint quote_request_events_event_type_check check (event_type in ('received', 'status_changed', 'message', 'proposal_published', 'adjustment_requested', 'data_erased', 'titular_action', 'followup_reminder', 'commercial_watch_alert', 'commercial_outcome'))"
    },
    {
     "table": "site_private.proposal_documents",
@@ -24644,6 +24788,21 @@
     "file": "api/_lib/validatedHandler.ts",
     "name": "API_TIMEOUT_MS",
     "value": "20_000"
+   },
+   {
+    "file": "api/_lib/vigiaDoComercial.ts",
+    "name": "LER_TIMEOUT_MS",
+    "value": "2_000"
+   },
+   {
+    "file": "api/_lib/vigiaDoComercial.ts",
+    "name": "ENVIAR_TIMEOUT_MS",
+    "value": "4_000"
+   },
+   {
+    "file": "api/_lib/vigiaDoComercial.ts",
+    "name": "MARCAR_TIMEOUT_MS",
+    "value": "2_000"
    },
    {
     "file": "api/_lib/webhookSignature.ts",
@@ -37264,6 +37423,114 @@
    {
     "file": "site-supabase/supabase/tests/database/titular_lgpd_rights.test.sql",
     "name": "trilha registra os 3 exercicios de correcao"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/vigia_do_comercial.test.sql",
+    "name": "dentro das 24 horas ninguem e cobrado"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/vigia_do_comercial.test.sql",
+    "name": "passou de 24 horas: espera alguem assumir"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/vigia_do_comercial.test.sql",
+    "name": "diz ha quanto tempo"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/vigia_do_comercial.test.sql",
+    "name": "diz que e pedido do site"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/vigia_do_comercial.test.sql",
+    "name": "nao leva nome, empresa, e-mail, telefone, cidade nem conteudo"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/vigia_do_comercial.test.sql",
+    "name": "avisado: nao repete a cada rodada"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/vigia_do_comercial.test.sql",
+    "name": "o aviso fica na linha do tempo interna"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/vigia_do_comercial.test.sql",
+    "name": "id que nao existe nao grava nada"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/vigia_do_comercial.test.sql",
+    "name": "quem assumiu o pedido nao precisa ser cobrado"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/vigia_do_comercial.test.sql",
+    "name": "ainda nao retirou: espera assumir"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/vigia_do_comercial.test.sql",
+    "name": "retirou depois do aviso: o comercial precisa registrar o retorno"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/vigia_do_comercial.test.sql",
+    "name": "registrado o retorno, a cobranca para"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/vigia_do_comercial.test.sql",
+    "name": "com desfecho registrado nada mais e cobrado"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/vigia_do_comercial.test.sql",
+    "name": "spam sem resposta pede confirmacao"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/vigia_do_comercial.test.sql",
+    "name": "confirmado, nao volta"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/vigia_do_comercial.test.sql",
+    "name": "proposta publicada e pedido aberto: falta ganho ou perdido"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/vigia_do_comercial.test.sql",
+    "name": "desfecho fora de ganho/perdido e recusado"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/vigia_do_comercial.test.sql",
+    "name": "perdido sem motivo e recusado"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/vigia_do_comercial.test.sql",
+    "name": "ganho nao leva motivo de perda"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/vigia_do_comercial.test.sql",
+    "name": "fecha como perdido com o motivo"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/vigia_do_comercial.test.sql",
+    "name": "o pedido fecha"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/vigia_do_comercial.test.sql",
+    "name": "o motivo fica registrado para a diretoria"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/vigia_do_comercial.test.sql",
+    "name": "fechado nao e mais cobrado"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/vigia_do_comercial.test.sql",
+    "name": "nao fecha duas vezes"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/vigia_do_comercial.test.sql",
+    "name": "anon nao le"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/vigia_do_comercial.test.sql",
+    "name": "anon nao fecha"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/vigia_do_comercial.test.sql",
+    "name": "anon nao registra aviso"
    },
    {
     "file": "src/repZ287.test.tsx",
@@ -57455,6 +57722,59 @@
      "site_private"
     ]
    },
+   "site_commercial_watch": {
+    "args": "p_hours integer default 24, p_limit integer default 40",
+    "returns": "jsonb",
+    "lang": "sql",
+    "src": "site-supabase/supabase/migrations/20261230113000_vigia_do_comercial.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "with espera as ( select make_interval(hours => least(greatest(coalesce(p_hours, 24), 1), 720)) as prazo ), pedidos as ( select 'quote'::text as kind, request.id, request.protocol, request.status, request.created_at from site_private.quote_requests request where request.contact_name <> '[apagado a pedido do titular]' ), contatos as ( select 'contact'::text as kind, contact.id, coalesce(contact.client_request_id, left(contact.id::text, 8)) as protocol, contact.status, contact.created_at from site_private.contact_requests contact where contact.contact_name <> '[apagado a pedido do titular]' ), andamento as ( select sinal.id, max(sinal.desde) as desde from ( select event.quote_request_id as id, …",
+    "raises": [],
+    "tables": [
+     "andamento",
+     "contatos",
+     "espera",
+     "now",
+     "pedidos",
+     "pendente",
+     "sinais",
+     "site_private",
+     "virou_spam"
+    ]
+   },
+   "mark_site_commercial_watch_seen": {
+    "args": "p_ids uuid[]",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "site-supabase/supabase/migrations/20261230113000_vigia_do_comercial.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_marked integer; begin perform site_private.assert_site_operator(); insert into site_private.quote_request_events (quote_request_id, event_type, title, audience) select request.id, 'commercial_watch_alert', 'Comercial avisado: o pedido espera uma decisao', 'internal' from site_private.quote_requests request where request.id = any(coalesce(p_ids, '{}'::uuid[])); get diagnostics v_marked = row_count; return v_marked; end;",
+    "raises": [],
+    "tables": [
+     "site_private"
+    ]
+   },
+   "close_site_quote_with_outcome": {
+    "args": "p_request_id uuid, p_outcome text, p_loss_reason text default null",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "site-supabase/supabase/migrations/20261230113000_vigia_do_comercial.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_outcome text := lower(btrim(coalesce(p_outcome, ''))); v_reason text := nullif(lower(btrim(coalesce(p_loss_reason, ''))), ''); v_protocol text; begin perform site_private.assert_site_operator(); if v_outcome not in ('won', 'lost') then raise exception using errcode = '22023', message = 'invalid_quote_outcome'; end if; if v_outcome = 'lost' and v_reason is null then raise exception using errcode = '22023', message = 'loss_reason_required'; end if; if v_outcome = 'won' and v_reason is not null then raise exception using errcode = '22023', message = 'won_has_no_loss_reason'; end if; select request.protocol into v_protocol from site_private.quote_requests request where request.id = p_r …",
+    "raises": [
+     "invalid_quote_outcome",
+     "loss_reason_required",
+     "won_has_no_loss_reason",
+     "quote_request_not_open"
+    ],
+    "tables": [
+     "site_private",
+     "v_protocol"
+    ]
+   },
    "site_funnel": {
     "args": "p_days integer default 30",
     "returns": "jsonb",
@@ -58500,6 +58820,26 @@
     "function": "record_site_client_errors",
     "msg": "p_events precisa ser um array",
     "src": "site-supabase/supabase/migrations/20261229200000_client_errors.sql"
+   },
+   {
+    "function": "close_site_quote_with_outcome",
+    "msg": "invalid_quote_outcome",
+    "src": "site-supabase/supabase/migrations/20261230113000_vigia_do_comercial.sql"
+   },
+   {
+    "function": "close_site_quote_with_outcome",
+    "msg": "loss_reason_required",
+    "src": "site-supabase/supabase/migrations/20261230113000_vigia_do_comercial.sql"
+   },
+   {
+    "function": "close_site_quote_with_outcome",
+    "msg": "won_has_no_loss_reason",
+    "src": "site-supabase/supabase/migrations/20261230113000_vigia_do_comercial.sql"
+   },
+   {
+    "function": "close_site_quote_with_outcome",
+    "msg": "quote_request_not_open",
+    "src": "site-supabase/supabase/migrations/20261230113000_vigia_do_comercial.sql"
    }
   ],
   "db_generated": [],
@@ -59813,6 +60153,7 @@
    "check_site_rate_limit",
    "claim_my_quote_requests",
    "client_errors_since",
+   "close_site_quote_with_outcome",
    "confirm_site_briefing_asset_sanitized",
    "confirm_site_briefing_asset_verification",
    "correct_my_data",
@@ -59890,6 +60231,7 @@
    "log_admin_write",
    "log_pii_read",
    "lookup_site_notification_suppression",
+   "mark_site_commercial_watch_seen",
    "mark_site_quotes_reminded",
    "matches_my_briefing_asset_upload",
    "notification_consent_withdrawn",
@@ -59929,6 +60271,7 @@
    "set_my_magazine_archived",
    "set_my_occasion_favorite",
    "set_my_selection_archived",
+   "site_commercial_watch",
    "site_funnel",
    "site_quotes_awaiting_first_reply",
    "site_quotes_without_progress",
@@ -64786,6 +65129,54 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "site_commercial_watch",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261230113000_vigia_do_comercial.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "site_commercial_watch",
+    "objkind": "function",
+    "roles": "service_role, site_api",
+    "src": "site-supabase/supabase/migrations/20261230113000_vigia_do_comercial.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "mark_site_commercial_watch_seen",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261230113000_vigia_do_comercial.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "mark_site_commercial_watch_seen",
+    "objkind": "function",
+    "roles": "site_api, service_role",
+    "src": "site-supabase/supabase/migrations/20261230113000_vigia_do_comercial.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "close_site_quote_with_outcome",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "site-supabase/supabase/migrations/20261230113000_vigia_do_comercial.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "close_site_quote_with_outcome",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "site-supabase/supabase/migrations/20261230113000_vigia_do_comercial.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "site_funnel",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -65472,7 +65863,7 @@
   },
   "api/commercial-alerts.ts": {
    "path": "api/commercial-alerts.ts",
-   "lines": 164,
+   "lines": 165,
    "exports": [
     "const COMMERCIAL_ALERTS_TIMEOUT_MS",
     "function handler",
@@ -67365,6 +67756,51 @@
     "`fieldsFromZodError` dá o código real de cada campo (required,"
    ],
    "doc": "Z-029 · Padrão de função Vercel com validação Zod, timeout e degradação `validatedHandler(schema, fn)` encapsula: - Parse do corpo JSON com Zod (422 em caso de falha) - Timeout de 20 s via AbortController (503 se a fn demorar mais) - Envelope de erro via ApiError / sendApiError - CORS básico (pré-vô …"
+  },
+  "api/_lib/vigiaDoComercial.ts": {
+   "path": "api/_lib/vigiaDoComercial.ts",
+   "lines": 115,
+   "exports": [
+    "const VIGIA_DO_COMERCIAL_TIMEOUT_MS",
+    "type MotivoDaEspera",
+    "function avisarEsperasDoComercial"
+   ],
+   "external_urls": [
+    "https://api.resend.com/emails"
+   ],
+   "env": [
+    "RESEND_API_KEY",
+    "SITE_EMAIL_FROM",
+    "SITE_PUBLIC_ORIGIN",
+    "VERCEL_ENV"
+   ],
+   "errors": [
+    "commercial_watch_email_${resposta.status}"
+   ],
+   "enums": [
+    {
+     "name": "MotivoDaEspera",
+     "values": "aguardando_assumir | titular_retirou_consentimento | marcado_como_spam | sem_desfecho"
+    }
+   ],
+   "params": [
+    {
+     "name": "LER_TIMEOUT_MS",
+     "value": "2_000"
+    },
+    {
+     "name": "ENVIAR_TIMEOUT_MS",
+     "value": "4_000"
+    },
+    {
+     "name": "MARCAR_TIMEOUT_MS",
+     "value": "2_000"
+    }
+   ],
+   "rule_comments": [
+    "* Roda de carona no cron /api/commercial-alerts, com fila e prazo proprios; nunca lanca.",
+    "* Nunca lanca: roda junto dos outros lembretes do cron e nao pode derrubá-los. */"
+   ]
   },
   "api/_lib/webhookSignature.ts": {
    "path": "api/_lib/webhookSignature.ts",
@@ -72413,7 +72849,7 @@
   },
   "shared/site-database.types.ts": {
    "path": "shared/site-database.types.ts",
-   "lines": 2637,
+   "lines": 2653,
    "exports": [
     "type Json",
     "type Database",
@@ -73369,6 +73805,11 @@
   "site-supabase/supabase/migrations/20261229200000_client_errors.sql": {
    "path": "site-supabase/supabase/migrations/20261229200000_client_errors.sql",
    "lines": 111,
+   "uses_service_role": true
+  },
+  "site-supabase/supabase/migrations/20261230113000_vigia_do_comercial.sql": {
+   "path": "site-supabase/supabase/migrations/20261230113000_vigia_do_comercial.sql",
+   "lines": 240,
    "uses_service_role": true
   },
   "site-supabase/supabase/migrations/20261230140000_funil_do_site.sql": {
@@ -75956,6 +76397,49 @@
     "trilha registra os 3 exercicios de correcao"
    ],
    "uses_service_role": true
+  },
+  "site-supabase/supabase/tests/database/vigia_do_comercial.test.sql": {
+   "path": "site-supabase/supabase/tests/database/vigia_do_comercial.test.sql",
+   "lines": 120,
+   "is_test": true,
+   "temporal": [
+    "update site_private.quote_request_events set created_at = created_at - interval '2 seconds'",
+    "update site_private.quote_request_events set created_at = now() - interval '30 hours'",
+    "update site_private.quote_requests set status = 'spam', updated_at = now() - interval '30 hours' where id = (select id from p where nome = 'spam');"
+   ],
+   "tests": [
+    "dentro das 24 horas ninguem e cobrado",
+    "passou de 24 horas: espera alguem assumir",
+    "diz ha quanto tempo",
+    "diz que e pedido do site",
+    "nao leva nome, empresa, e-mail, telefone, cidade nem conteudo",
+    "avisado: nao repete a cada rodada",
+    "o aviso fica na linha do tempo interna",
+    "id que nao existe nao grava nada",
+    "quem assumiu o pedido nao precisa ser cobrado",
+    "ainda nao retirou: espera assumir",
+    "retirou depois do aviso: o comercial precisa registrar o retorno",
+    "registrado o retorno, a cobranca para",
+    "com desfecho registrado nada mais e cobrado",
+    "spam sem resposta pede confirmacao",
+    "confirmado, nao volta",
+    "proposta publicada e pedido aberto: falta ganho ou perdido",
+    "desfecho fora de ganho/perdido e recusado",
+    "perdido sem motivo e recusado",
+    "ganho nao leva motivo de perda",
+    "fecha como perdido com o motivo",
+    "o pedido fecha",
+    "o motivo fica registrado para a diretoria",
+    "fechado nao e mais cobrado",
+    "nao fecha duas vezes",
+    "anon nao le",
+    "anon nao fecha",
+    "anon nao registra aviso"
+   ]
+  },
+  "site-supabase/supabase/volta/20261230113000_vigia_do_comercial.volta.sql": {
+   "path": "site-supabase/supabase/volta/20261230113000_vigia_do_comercial.volta.sql",
+   "lines": 29
   },
   "site-supabase/supabase/volta/20261230140000_funil_do_site.volta.sql": {
    "path": "site-supabase/supabase/volta/20261230140000_funil_do_site.volta.sql",
@@ -91011,7 +91495,7 @@
   },
   "tests/api/maxDuration.test.ts": {
    "path": "tests/api/maxDuration.test.ts",
-   "lines": 163,
+   "lines": 164,
    "is_test": true,
    "errors": [
     "Função ${path} não declarada."
@@ -93131,10 +93615,28 @@
   }
  },
  "git": {
-  "sha": "54e2c0cb8a0110691f4a961f48dead6762489e93",
+  "sha": "3d3d0c0d379890e0566626c11ad853ef25970c51",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "3d3d0c0",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "feat(e262): o comercial é avisado do que espera decisão (recupera #867) (#876)",
+    "files": [
+     "api/_lib/vigiaDoComercial.ts",
+     "api/commercial-alerts.ts",
+     "docs/DATABASE_DICTIONARY.md",
+     "docs/DATABASE_FUNCTION_CONTRACTS.md",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "shared/site-database.types.ts",
+     "site-supabase/supabase/migrations/20261230113000_vigia_do_comercial.sql",
+     "site-supabase/supabase/tests/database/vigia_do_comercial.test.sql",
+     "site-supabase/supabase/volta/20261230113000_vigia_do_comercial.volta.sql",
+     "tests/api/maxDuration.test.ts"
+    ]
+   },
    {
     "sha": "54e2c0c",
     "date": "2026-12-30",
@@ -93870,80 +94372,6 @@
      "tests/validate-encoding.node.mjs",
      "vercel.json"
     ]
-   },
-   {
-    "sha": "c666c48",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "[DDL] feat: kit completo no pedido, briefing para o comercial e aviso ao Singu (#797, #798, #804) (#825)",
-    "files": [
-     ".env.example",
-     "api/_lib/commercialTeamAlerts.ts",
-     "api/_lib/eventosDespachante.ts",
-     "api/_lib/schemas/sharedSelection.ts",
-     "api/_lib/sharedSelections.ts",
-     "api/commercial-alerts.ts",
-     "api/shared-selections.ts",
-     "api/site-page.ts",
-     "docs/DATABASE_DICTIONARY.md",
-     "docs/DATABASE_FUNCTION_CONTRACTS.md",
-     "docs/DATABASE_SCHEMA.md",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/RUNBOOK_PEDIDO_TITULAR.md",
-     "docs/RUNBOOK_RESTORE_SITE.md",
-     "docs/RUNBOOK_VERIFICACAO_DB.md",
-     "docs/agentes/regras-dominio.md",
-     "docs/execucao/PLANO_Z_PROGRESSO.md",
-     "docs/plano-z/04-blocos-G-H.md",
-     "docs/plano-z/05-blocos-I-J-K-L.md",
-     "scripts/check-performance-budget.mjs",
-     "shared/campaignToken.test.ts",
-     "shared/campaignToken.ts",
-     "shared/site-database.types.ts",
-     "site-supabase/supabase/migrations/20261226211000_add_kit_box_and_message_to_quote_items.sql",
-     "site-supabase/supabase/migrations/20261226212000_preserve_kit_message_in_selection_references.sql",
-     "site-supabase/supabase/migrations/20261226213000_include_consent_receipts_in_export.sql",
-     "site-supabase/supabase/migrations/20261226214000_add_approval_events.sql",
-     "site-supabase/supabase/migrations/20261226215000_promo_eventos.sql",
-     "site-supabase/supabase/migrations/20261226215500_publicar_lead_captado.sql",
-     "site-supabase/supabase/tests/database/approval_events.test.sql",
-     "site-supabase/supabase/tests/database/commercial_backoffice_flow.test.sql",
-     "site-supabase/supabase/tests/database/customer_data_erasure.test.sql",
-     "site-supabase/supabase/tests/database/kit_composition.test.sql",
-     "site-supabase/supabase/tests/database/kit_persistence_guards.test.sql",
-     "site-supabase/supabase/tests/database/lead_captado.test.sql",
-     "site-supabase/supabase/tests/database/lead_storage.test.sql",
-     "site-supabase/supabase/tests/database/titular_lgpd_rights.test.sql",
-     "src/components/BackofficeApprovalActivity.test.tsx",
-     "src/components/BackofficeApprovalActivity.tsx",
-     "src/components/QuoteDrawer.aprovacao.test.tsx",
-     "src/components/QuoteDrawer.tsx",
-     "src/components/approval/ApprovalResponses.test.tsx",
-     "src/components/approval/ApprovalResponses.tsx",
-     "src/components/approval/ApproveActions.tsx",
-     "src/components/approval/approve-actions.css",
-     "src/lib/approvalResponse.ts",
-     "src/lib/approvalResponses.test.ts",
-     "src/lib/approvalResponses.ts",
-     "src/lib/commercialBackofficeContract.test.ts",
-     "src/lib/commercialBackofficeContract.ts",
-     "src/lib/customerAccount.ts",
-     "src/lib/handoffLink.test.ts",
-     "src/lib/handoffLink.ts",
-     "src/lib/quoteBriefing.test.ts",
-     "src/lib/quoteBriefing.ts",
-     "src/lib/sharedSelection.ts",
-     "src/pages/ApprovalPage.tsx",
-     "src/pages/BackofficePage.test.tsx",
-     "src/pages/BackofficePage.tsx",
-     "src/pages/approval.css",
-     "tests/api/commercial-team-alerts.test.ts",
-     "tests/api/eventos-despachante.test.ts",
-     "tests/api/maxDuration.test.ts",
-     "tests/api/shared-selections.test.ts",
-     "tests/api/site-page.test.ts",
-     "tests/inventario-banco-sql.node.mjs"
-    ]
    }
   ],
   "hot_files": [
@@ -93960,31 +94388,23 @@
     8
    ],
    [
-    "docs/DATABASE_SCHEMA.md",
-    6
-   ],
-   [
-    "docs/execucao/PLANO_Z_PROGRESSO.md",
-    6
-   ],
-   [
-    "scripts/check-performance-budget.mjs",
-    6
-   ],
-   [
     "src/styles.css",
     6
    ],
    [
+    "docs/DATABASE_SCHEMA.md",
+    5
+   ],
+   [
+    "docs/execucao/PLANO_Z_PROGRESSO.md",
+    5
+   ],
+   [
+    "scripts/check-performance-budget.mjs",
+    5
+   ],
+   [
     "api/_lib/operationalAlerts.ts",
-    4
-   ],
-   [
-    ".env.example",
-    4
-   ],
-   [
-    "site-supabase/supabase/tests/database/lead_storage.test.sql",
     4
    ],
    [
@@ -93996,15 +94416,23 @@
     4
    ],
    [
+    "api/commercial-alerts.ts",
+    3
+   ],
+   [
+    "tests/api/maxDuration.test.ts",
+    3
+   ],
+   [
     "src/lib/analytics.ts",
     3
    ],
    [
-    "docs/RUNBOOK_RESTORE_SITE.md",
+    ".env.example",
     3
    ],
    [
-    "docs/RUNBOOK_VERIFICACAO_DB.md",
+    "site-supabase/supabase/tests/database/lead_storage.test.sql",
     3
    ],
    [
@@ -94024,7 +94452,7 @@
     3
    ],
    [
-    "src/lib/sharedSelection.ts",
+    "src/pages/PrivacyPage.tsx",
     3
    ]
   ]

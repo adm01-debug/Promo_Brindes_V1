@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "54e2c0cb8a0110691f4a961f48dead6762489e93",
+  "commit": "3d3d0c0d379890e0566626c11ad853ef25970c51",
   "branch": "main",
-  "data_commit": "2026-12-30T22:01:04Z",
+  "data_commit": "2026-12-31T00:05:18Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "3d3d0c0",
+    "data": "2026-12-30",
+    "assunto": "feat(e262): o comercial é avisado do que espera decisão (recupera #867) (#876)"
+   },
    {
     "sha": "54e2c0c",
     "data": "2026-12-30",
@@ -126,14 +131,9 @@
     "sha": "0c8dd45",
     "data": "2026-12-27",
     "assunto": "chore(docs): indice de execucao dos planos volta a bater com o codigo (#833)"
-   },
-   {
-    "sha": "6aa1f59",
-    "data": "2026-12-27",
-    "assunto": "fix: publica as correções de tela que nunca tinham subido e tira a promessa de desconto por volume (#834)"
    }
   ],
-  "arquivos_mudados_7d": 526,
+  "arquivos_mudados_7d": 530,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "site-supabase/supabase/migrations",
-    "mudancas": 131
+    "mudancas": 132
    },
    {
     "pasta": "src/components/feed",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "site-supabase/supabase/tests",
-    "mudancas": 103
+    "mudancas": 104
    },
    {
     "pasta": "docs/audits/marketing-20260909",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "scripts/check-performance-budget.mjs",
-    "mudancas": 60
+    "mudancas": 59
    },
    {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
-    "mudancas": 60
+    "mudancas": 59
    },
    {
     "arquivo": "src/styles.css",
@@ -231,10 +231,6 @@
    },
    {
     "arquivo": "src/lib/analytics.ts",
-    "mudancas": 25
-   },
-   {
-    "arquivo": "tests/check-performance-budget.node.mjs",
     "mudancas": 24
    },
    {
@@ -246,19 +242,23 @@
     "mudancas": 23
    },
    {
+    "arquivo": "tests/check-performance-budget.node.mjs",
+    "mudancas": 23
+   },
+   {
+    "arquivo": "docs/DATABASE_DICTIONARY.md",
+    "mudancas": 21
+   },
+   {
     "arquivo": "docs/inventario-afirmacoes/afirmacoes.json",
     "mudancas": 21
    },
    {
-    "arquivo": "src/App.tsx",
-    "mudancas": 21
-   },
-   {
-    "arquivo": "docs/DATABASE_DICTIONARY.md",
+    "arquivo": "package.json",
     "mudancas": 20
    },
    {
-    "arquivo": "package.json",
+    "arquivo": "src/App.tsx",
     "mudancas": 20
    },
    {
@@ -278,7 +278,7 @@
     "mudancas": 17
    },
    {
-    "arquivo": "vercel.json",
+    "arquivo": "shared/site-database.types.ts",
     "mudancas": 17
    },
    {
@@ -286,12 +286,12 @@
     "mudancas": 16
    },
    {
-    "arquivo": "api/site-page.ts",
+    "arquivo": "vercel.json",
     "mudancas": 16
    },
    {
-    "arquivo": "shared/site-database.types.ts",
-    "mudancas": 16
+    "arquivo": "api/site-page.ts",
+    "mudancas": 15
    },
    {
     "arquivo": "docs/AUTOMACAO_LOCAL.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1991,
-  "arquivos_codigo": 1101,
-  "linhas_codigo": 152043,
+  "arquivos_total": 1995,
+  "arquivos_codigo": 1102,
+  "linhas_codigo": 152176,
   "rotas": 66,
   "rotas_http_backend": 29,
   "vistas_por_id": 0,
@@ -326,17 +326,17 @@
   "hooks": 22,
   "edge_functions": 0,
   "tabelas": 44,
-  "migrations": 131,
+  "migrations": 132,
   "cron_jobs": 0,
-  "testes": 639,
+  "testes": 640,
   "workflows": 22,
   "scripts": 64,
   "docs_md": 256
  },
  "por_pasta": {
   "api/_lib": {
-   "arquivos": 55,
-   "linhas": 6120
+   "arquivos": 56,
+   "linhas": 6235
   },
   "api/approval-token.ts": {
    "arquivos": 1,
@@ -364,7 +364,7 @@
   },
   "api/commercial-alerts.ts": {
    "arquivos": 1,
-   "linhas": 164
+   "linhas": 165
   },
   "api/contact-requests.ts": {
    "arquivos": 1,
@@ -1056,7 +1056,7 @@
   },
   "shared/site-database.types.ts": {
    "arquivos": 1,
-   "linhas": 2637
+   "linhas": 2653
   },
   "shared/siteMap.ts": {
    "arquivos": 1,
@@ -1124,7 +1124,7 @@
   },
   "tests/api": {
    "arquivos": 72,
-   "linhas": 12873
+   "linhas": 12874
   },
   "tests/atendimento-roteiro.node.mjs": {
    "arquivos": 1,
@@ -1366,7 +1366,7 @@
   },
   {
    "arquivo": "shared/site-database.types.ts",
-   "linhas": 2637
+   "linhas": 2653
   },
   {
    "arquivo": "scripts/supabase_snapshot/snapshot.py",

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `54e2c0cb8a` · branch `main` · 2026-12-30 22:15 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3d3d0c0d37` · branch `main` · 2026-12-31 00:10 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -413,7 +413,7 @@ Nenhuma nova.
 | `site_private.quote_request_events` | `audience` | default 'customer'; CHECK audience in ('customer', 'internal') |
 | `site_private.quote_request_events` | `created_at` | default now() |
 | `site_private.quote_request_events` | `(tabela)` | constraint quote_request_events_sequence_key unique (sequence) |
-| `site_private.quote_request_events` | `(tabela)` | constraint quote_request_events_event_type_check check (event_type in ('received', 'status_changed', 'message', 'proposal_published', 'adjustment_requested', 'data_erased', 'titular_action', 'followup_reminder')) |
+| `site_private.quote_request_events` | `(tabela)` | constraint quote_request_events_event_type_check check (event_type in ('received', 'status_changed', 'message', 'proposal_published', 'adjustment_requested', 'data_erased', 'titular_action', 'followup_reminder', 'commercial_watch_alert', 'commercial_outcome')) |
 | `site_private.proposal_documents` | `id` | PK; default gen_random_uuid() |
 | `site_private.proposal_documents` | `quote_request_id` | obrigatório; FK → quote_requests.id on delete cascade |
 | `site_private.proposal_documents` | `version` | obrigatório; CHECK version between 1 and 999 |
@@ -858,6 +858,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `open_customer_vault` | vault_access_requires_who_reason_and_target | `site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql` |
 | `get_briefing_asset_retention_candidates` | invalid_batch_size | `site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql` |
 | `record_site_client_errors` | p_events precisa ser um array | `site-supabase/supabase/migrations/20261229200000_client_errors.sql` |
+| `close_site_quote_with_outcome` | invalid_quote_outcome | `site-supabase/supabase/migrations/20261230113000_vigia_do_comercial.sql` |
+| `close_site_quote_with_outcome` | loss_reason_required | `site-supabase/supabase/migrations/20261230113000_vigia_do_comercial.sql` |
+| `close_site_quote_with_outcome` | won_has_no_loss_reason | `site-supabase/supabase/migrations/20261230113000_vigia_do_comercial.sql` |
+| `close_site_quote_with_outcome` | quote_request_not_open | `site-supabase/supabase/migrations/20261230113000_vigia_do_comercial.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -994,6 +998,7 @@ Transições declaradas no banco — linhas que as migrations inserem em tabela 
 | LeadKind | quote \| contact | `api/_lib/contracts.ts` |
 | CronName | retention \| notifications \| commercial-alerts | `api/_lib/cronHeartbeats.ts` |
 | ProviderEventApplyReason | duplicate \| delivery_not_found \| delivery_state_already_set | `api/_lib/siteDatabase.ts` |
+| MotivoDaEspera | aguardando_assumir \| titular_retirou_consentimento \| marcado_como_spam \| sem_desfecho | `api/_lib/vigiaDoComercial.ts` |
 | WebhookEventVersion | v1 \| v2 | `api/_lib/webhookVersion.ts` |
 | SHARED_SELECTION_ACTIONS | 'create', 'read', 'revoke', 'approval-response', 'approval-responses', 'link-request', 'present' | `api/_lib/schemas/sharedSelection.ts` |
 | CatalogEditorialStatus | published \| draft \| retired | `shared/catalogEditorial.ts` |
@@ -1749,6 +1754,9 @@ _nenhum item encontrado_
 | `REQUEST_TIMEOUT_MS` | `10_000` | `api/_lib/siteDatabase.ts` |
 | `LEAD_PREFLIGHT_TIMEOUT_MS` | `2_500` | `api/_lib/siteDatabase.ts` |
 | `API_TIMEOUT_MS` | `20_000` | `api/_lib/validatedHandler.ts` |
+| `LER_TIMEOUT_MS` | `2_000` | `api/_lib/vigiaDoComercial.ts` |
+| `ENVIAR_TIMEOUT_MS` | `4_000` | `api/_lib/vigiaDoComercial.ts` |
+| `MARCAR_TIMEOUT_MS` | `2_000` | `api/_lib/vigiaDoComercial.ts` |
 | `SVIX_TIMESTAMP_TOLERANCE_SECONDS` | `300` | `api/_lib/webhookSignature.ts` |
 | `WEBHOOK_VERSION_HEADER` | `'x-webhook-version'` | `api/_lib/webhookVersion.ts` |
 | `UNSUPPORTED_WEBHOOK_VERSION_MESSAGE` | `'Versão de webhook não suportada. Use v1 ou v2.'` | `api/_lib/webhookVersion.ts` |
@@ -1947,10 +1955,7 @@ _nenhum item encontrado_
 | `MAX_LENGTH` | `120` | `src/lib/searchDraft.ts` |
 | `DELAY_MS` | `400` | `src/lib/searchDraft.ts` |
 | `CACHE_LIMIT` | `40` | `src/lib/searchIntent.ts` |
-| `CACHE_LIMIT` | `30` | `src/lib/searchIntentClient.ts` |
-| `SECTOR_DEMAND_MIN_ORDERS` | `5` | `src/lib/sectorDemand.ts` |
-| `MAX_LENGTH` | `120` | `src/lib/sectorMemory.ts` |
-| … +42 linhas — lista completa em `context.json` | | |
+| … +45 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -2195,6 +2200,7 @@ _nenhum item encontrado_
 | site_rpc_${name}_failed | `api/_lib/siteDatabase.ts` |
 | site_rpc_${name}_invalid_input | `api/_lib/siteDatabase.ts` |
 | Dados inválidos na requisição. | `api/_lib/validatedHandler.ts` |
+| commercial_watch_email_${resposta.status} | `api/_lib/vigiaDoComercial.ts` |
 | Unexpected mocked transport | `docs/audits/closure-review-20260912/notifications.mjs` |
 | Este diagnóstico só pode usar um servidor local. | `docs/audits/plan-review-20260912/reproduce.mjs` |
 | falha fixture | `scripts/automation.unit.mjs` |
@@ -2382,8 +2388,7 @@ _nenhum item encontrado_
 | formatter fixture failed | `scripts/maintenance/maintenance.unit.mjs` |
 | blocked_network_sandbox | `scripts/maintenance/run.mjs` |
 | pending_patch | `scripts/maintenance/run.mjs` |
-| ${sku} e ${twin}: SKU ou arquivo repetido no lote (U08) | `scripts/media/encode-and-upload.mjs` |
-| … +144 linhas — lista completa em `context.json` | |
+| … +145 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2393,7 +2398,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (6394 testes em 622 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6421 testes em 623 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2445,6 +2450,7 @@ _nenhum item encontrado_
 | `site-supabase/supabase/tests/database/commercial_backoffice.test.sql` | 28 | allowlist de operadores existe no schema privado · trilha de auditoria comercial existe · RPC de fila existe · RPC de detalhe existe … |
 | `site-supabase/supabase/tests/database/kit_composition.test.sql` | 28 | item preserva o grupo do kit · item preserva o nome do kit · item preserva a quantidade de kits · item preserva unidades por kit … |
 | `tests/validate-agent-instructions.node.mjs` | 28 | aceita AGENTS.md com todas as seções obrigatórias · acusa seção obrigatória apagada por outra sessão · ${CLAUDE_FILE} precisa ser exatamente o import do ${AGENTS_FILE} · acusa referência quebrada e referência órfã em docs/agentes … |
+| `site-supabase/supabase/tests/database/vigia_do_comercial.test.sql` | 27 | dentro das 24 horas ninguem e cobrado · passou de 24 horas: espera alguem assumir · diz ha quanto tempo · diz que e pedido do site … |
 | `src/lib/commercialBackofficeContract.test.ts` | 27 | contrato do back-office comercial · lê a fila paginada com totais e itens · lê o kit do item e deixa nulo o item avulso (Z-174) · trata payload que não é objeto como indisponibilidade, não como fila vazia … |
 | `tests/api/notification-events-resend.test.ts` | 27 | api/notification-events-resend (Etapa 30) · rejeita método diferente de POST · responde 503 quando o segredo do webhook não está configurado · rejeita assinatura ausente ou inválida sem chamar o banco … |
 | `site-supabase/supabase/tests/database/customer_selections.test.sql` | 26 | seleções privadas por titular existem · RLS é forçada na tabela · cliente não acessa o schema privado · cliente não consulta tabela diretamente … |
@@ -2696,8 +2702,7 @@ _nenhum item encontrado_
 | `e2e/quiz.mobile.spec.ts` | 6 | quiz de campanha no celular (Z-091) · percorre as oito telas e leva ao catálogo com as três saídas no resultado · a escala respondida limita o catálogo pela quantidade mínima · copia o link do resultado e mostra o caminho para abrir (Z-099) … |
 | `shared/knowledge.test.ts` | 6 | Z-266: base de conhecimento própria da Promo · reconhece o material do catálogo sem acento e sem caixa · técnica vem do material e da aplicação, nunca do modelo de IA · mínimo de personalização sai da ficha da técnica e falta quando ela não declara … |
 | `shared/sharedSelectionPreview.test.ts` | 6 | preview do link de selecao compartilhada (Z-176) · le o nome do kit e o recado do token v2 · le o token v1 em Latin-1 · ignora token vazio, de versao desconhecida ou quebrado … |
-| `src/components/QuoteDrawer.uso.test.tsx` | 6 | indice de uso na selecao (Z-122) · resume quantos itens vivem na rotina e aponta a vida do brinde do item mais fraco · nao mostra o bloco quando nenhum item declara vida do brinde · prazo publicado na selecao (Z-159) … |
-| … +322 linhas — lista completa em `context.json` | | |
+| … +323 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -2816,6 +2821,8 @@ _nenhum item encontrado_
 | os formulários abertos pela URL da branch recebiam 403. Mesma validação de host. | `api/_lib/siteOrigin.ts` |
 | * Z-029 · Padrão de função Vercel com validação Zod, timeout e degradação | `api/_lib/validatedHandler.ts` |
 | `fieldsFromZodError` dá o código real de cada campo (required, | `api/_lib/validatedHandler.ts` |
+| * Roda de carona no cron /api/commercial-alerts, com fila e prazo proprios; nunca lanca. | `api/_lib/vigiaDoComercial.ts` |
+| * Nunca lanca: roda junto dos outros lembretes do cron e nao pode derrubá-los. */ | `api/_lib/vigiaDoComercial.ts` |
 | - **v2**: mesmo evento, mesma assinatura, mesmo limite de corpo; muda só o que | `api/_lib/webhookVersion.ts` |
 | `Sunset` (RFC 8594) = 2027-07-01, prazo mais longo que o do contrato de | `api/_lib/webhookVersion.ts` |
 | * O schema confere o tipo das chaves que o normalizador lê; limite de tamanho, | `api/_lib/schemas/approvalToken.ts` |
@@ -3021,6 +3028,4 @@ _nenhum item encontrado_
 | dado temporal, que some sozinho; o índice de uso não tem prazo. | `src/lib/productBadges.ts` |
 | A regra é a mesma das outras camadas: sem dado válido, o componente devolve | `src/lib/productLayers.ts` |
 | * Closes de textura (Z-147). O schema exige `alt` com no mínimo 3 caracteres | `src/lib/productLayers.ts` |
-| quantidade, personalização (onde e como), embalagem e prazo. | `src/lib/productLimits.ts` |
-| lugar de um limite esconde que o dado falta e sugere restrição inexistente. | `src/lib/productLimits.ts` |
-| … +108 linhas — lista completa em `context.json` | |
+| … +110 linhas — lista completa em `context.json` | |

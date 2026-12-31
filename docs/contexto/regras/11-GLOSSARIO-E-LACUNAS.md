@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `54e2c0cb8a` · branch `main` · 2026-12-30 22:15 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3d3d0c0d37` · branch `main` · 2026-12-31 00:10 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -58,6 +58,7 @@
 | `LeadKind` (TS) | quote \| contact |  | `api/_lib/contracts.ts` |
 | `CronName` (TS) | retention \| notifications \| commercial-alerts |  | `api/_lib/cronHeartbeats.ts` |
 | `ProviderEventApplyReason` (TS) | duplicate \| delivery_not_found \| delivery_state_already_set |  | `api/_lib/siteDatabase.ts` |
+| `MotivoDaEspera` (TS) | aguardando_assumir \| titular_retirou_consentimento \| marcado_como_spam \| sem_desfecho |  | `api/_lib/vigiaDoComercial.ts` |
 | `WebhookEventVersion` (TS) | v1 \| v2 |  | `api/_lib/webhookVersion.ts` |
 | `SHARED_SELECTION_ACTIONS` (TS) | 'create', 'read', 'revoke', 'approval-response', 'approval-responses', 'link-request', 'present' |  | `api/_lib/schemas/sharedSelection.ts` |
 | `CatalogEditorialStatus` (TS) | published \| draft \| retired |  | `shared/catalogEditorial.ts` |

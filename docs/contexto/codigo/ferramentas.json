@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (976)",
+   "TypeScript (977)",
    "Markdown (256)",
-   "SQL (211)",
+   "SQL (214)",
    "JavaScript (119)",
    "JSON (114)",
    "CSS (37)",
@@ -982,12 +982,12 @@
   {
    "arquivo": "docs/DATABASE_DICTIONARY.md",
    "titulo": "Dicionário de dados — site_private (Etapa 35)",
-   "linhas": 693
+   "linhas": 696
   },
   {
    "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
    "titulo": "Contratos das funções do banco do site (Etapas 22 e 23)",
-   "linhas": 374
+   "linhas": 377
   },
   {
    "arquivo": "docs/DATABASE_INVENTORY_PRINCIPAL.md",
@@ -1618,12 +1618,12 @@
   ],
   "hosts_externos": [
    {
-    "host": "wa.me",
+    "host": "api.resend.com",
     "arquivos": 5
    },
    {
-    "host": "api.resend.com",
-    "arquivos": 4
+    "host": "wa.me",
+    "arquivos": 5
    },
    {
     "host": "cliente.sebraees.com.br",

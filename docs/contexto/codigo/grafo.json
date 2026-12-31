@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 532,
- "arestas": 1632,
+ "nos": 533,
+ "arestas": 1636,
  "hubs": [
   {
    "arquivo": "src/types.ts",
@@ -38,7 +38,7 @@
   },
   {
    "arquivo": "api/_lib/observability.ts",
-   "importado_por": 31
+   "importado_por": 32
   },
   {
    "arquivo": "api/_lib/apiTypes.ts",
@@ -53,12 +53,12 @@
    "importado_por": 25
   },
   {
-   "arquivo": "src/context/QuoteCartContext.tsx",
+   "arquivo": "api/_lib/siteDatabase.ts",
    "importado_por": 24
   },
   {
-   "arquivo": "api/_lib/siteDatabase.ts",
-   "importado_por": 23
+   "arquivo": "src/context/QuoteCartContext.tsx",
+   "importado_por": 24
   },
   {
    "arquivo": "src/lib/quoteItems.ts",
