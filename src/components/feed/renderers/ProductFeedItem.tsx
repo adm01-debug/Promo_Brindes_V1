@@ -8,6 +8,7 @@ import { productLinkState } from '../../../lib/catalogReturn';
 import { productMockup } from '../../../lib/mockupFeed';
 import { resolveProductBadge } from '../../../lib/productBadges';
 import { BlurImage } from '../../media/BlurImage';
+import { FeedPriceLine } from '../../product/FeedPriceLine';
 import type { FeedItem, FeedRenderContext } from '../feedItems';
 
 /** Z-052: produto ocupa a tela inteira, um por vez, com a imagem em 560 px. */
@@ -82,6 +83,7 @@ export function ProductFeedItem({ item }: { item: FeedItem; context: FeedRenderC
         <p className="feed-product__description">
           <span>{product.shortDescription || 'Personalize este produto para sua próxima ação de marca.'}</span>
         </p>
+        <FeedPriceLine sku={product.sku} className="feed-product__price" />
         {temMarca && (
           <button
             type="button"

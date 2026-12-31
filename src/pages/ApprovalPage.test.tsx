@@ -4,6 +4,7 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import ApprovalPage from './ApprovalPage';
 import { QuoteCartProvider } from '../context/QuoteCartContext';
+import { approvalCardImage, kitBoxSocialImage } from '../../shared/socialImages';
 
 const mocks = vi.hoisted(() => ({ track: vi.fn(), fetchProductsByIds: vi.fn(), fetchPersistent: vi.fn(), loadProductContent: vi.fn() }));
 
@@ -79,6 +80,18 @@ describe('ApprovalPage (Z-206)', () => {
     expect((await screen.findAllByText(/Versão/)).length).toBeGreaterThan(0);
     expect(await screen.findByText('170')).toBeInTheDocument();
     expect(mocks.track).toHaveBeenCalledWith('approval_open', { item_count: 2, origem: 'link' });
+  });
+
+  // Z-176 + Z-212: com itens a capa continua sendo a caixa do kit; o card da
+  // capa assinada só entra quando ainda não há item para mostrar.
+  it('com itens, o card social mostra a caixa do kit (Z-176)', () => {
+    expect(kitBoxSocialImage).toBe('/images/og/kit-caixa.png');
+    expect(approvalCardImage(COVER)).toBe(`/api/og-card?tipo=aprovacao&token=${encodeURIComponent(COVER)}`);
+  });
+
+  it('o card da capa assinada desenha o nome da campanha quando ainda não há item (Z-212)', () => {
+    expect(approvalCardImage(COVER)).toBe(`/api/og-card?tipo=aprovacao&token=${encodeURIComponent(COVER)}`);
+    expect(approvalCardImage(null)).toBe('/images/og/aprovacao-capa.png');
   });
 
   it('abre sem o token da capa como a própria pessoa que montou (Z-229)', async () => {
