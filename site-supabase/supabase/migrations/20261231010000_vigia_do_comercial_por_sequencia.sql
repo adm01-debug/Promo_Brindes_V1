@@ -6,10 +6,13 @@
 create or replace function public.site_commercial_watch(p_hours integer default 24, p_limit integer default 40)
 returns jsonb
 language plpgsql
-stable
+volatile
 security definer
 set search_path = ''
 as $$
+  -- volatile, nao stable: `set_config` no corpo muda o estado da sessao local e o linter
+  -- (`supabase db lint`, bloqueante na CI) marca stable + volatile como defeito. A funcao so
+  -- le os pedidos, mas o plano ser refeito a cada chamada e o preco de trocar a RLS localmente.
   -- a funcao roda como dono; force row level security continua valendo (sem force, RLS e ignorado
   -- pelo dono; com force, a leitura some), entao a troca de contexto e local a estas consultas
 begin
@@ -177,11 +180,13 @@ security definer
 set search_path = ''
 as $$
 declare
-  v_operator site_private.commercial_operators := site_private.assert_site_operator();
   v_outcome text := lower(btrim(coalesce(p_outcome, '')));
   v_reason text := nullif(lower(btrim(coalesce(p_loss_reason, ''))), '');
   v_protocol text;
 begin
+  -- A checagem de operador do site so levanta excecao; o retorno nao interessa aqui e guarda-lo
+  -- numa variavel sem leitura faria o linter (`db lint`, bloqueante) acusar variavel nunca lida.
+  perform site_private.assert_site_operator();
   if v_outcome not in ('won', 'lost') then
     raise exception using errcode = '22023', message = 'invalid_quote_outcome';
   end if;

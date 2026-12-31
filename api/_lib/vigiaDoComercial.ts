@@ -67,10 +67,9 @@ export async function avisarEsperasDoComercial(agora = new Date()): Promise<void
   const from = process.env.SITE_EMAIL_FROM?.trim();
   if (process.env.VERCEL_ENV !== 'production') return;
   if (!apiKey || !from) return;
-  let esperas: Espera[] = [];
   try {
     const cru = await callSiteRpc<'site_commercial_watch', unknown>('site_commercial_watch', { p_hours: 24, p_limit: 40 }, AbortSignal.timeout(LER_TIMEOUT_MS));
-    esperas = (Array.isArray(cru) ? cru : []).map(lerEspera).filter((e): e is Espera => e !== null);
+    const esperas = (Array.isArray(cru) ? cru : []).map(lerEspera).filter((e): e is Espera => e !== null);
     if (!esperas.length) return;
     const origem = process.env.SITE_PUBLIC_ORIGIN?.trim().replace(/\/+$/, '');
     const resposta = await fetch('https://api.resend.com/emails', {
