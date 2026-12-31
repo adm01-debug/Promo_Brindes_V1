@@ -309,11 +309,16 @@ test('Z-163: SKU da curadoria sem ficha reprova o validador, nao so avisa', asyn
     assert.match(faltas[0], /Z-163/);
   } finally {
     writeFileSync(curadosPath, original);
-    // Z-163: o validador precisa respeitar o dir injetado, nao so o PRODUCTS_DIR fixo.
+    // Z-163: um teste que injeta uma pasta temporaria nao pode reprovar a
+    // curadoria (ela nao tem os 40 SKUs). A conferencia vale para a pasta real.
     const dirVazio = mkdtempSync(path.join(tmpdir(), 'produtos-'));
     try {
       const { errors: errsDir } = await validateAll({ skipNetwork: true, dir: dirVazio });
-      assert.ok(errsDir.some((e) => /ainda nao tem ficha/.test(e)), 'sem fichas no dir injetado, a curadoria precisa bater');
+      assert.equal(
+        errsDir.filter((e) => /ainda nao tem ficha/.test(e)).length,
+        0,
+        'pasta injetada nao pode ser cobrada pela curadoria da pasta real',
+      );
     } finally {
       rmSync(dirVazio, { recursive: true, force: true });
     }

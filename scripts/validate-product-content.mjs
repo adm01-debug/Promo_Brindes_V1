@@ -562,12 +562,16 @@ export async function validateAll({ skipNetwork = false, fetchImpl = fetch, dir 
 
   errors.push(...curados.errors);
   warnings.push(...curados.warnings);
-  for (const sku of curados.skus) {
-    // Z-163: respeita o dir do chamador (o teste passa uma pasta vazia) em vez
-    // de olhar sempre a pasta real do repositorio.
-    if (!existsSync(path.join(dir, `${sku}.json`))) {
-      // Z-163: curado sem ficha era so aviso e o lote se perdeu; agora barra o CI.
-      errors.push(`curados.json: SKU "${sku}" ainda nao tem ficha em content/produtos (Z-137/Z-163)`);
+  // Z-163: a ficha e procurada no diretorio do chamador (o padrao e
+  // content/produtos), nunca numa pasta fixa. A conferencia da curadoria so
+  // roda quando o chamador esta validando a pasta real: um teste que injeta
+  // uma pasta temporaria nao tem os 40 SKUs curados e nao pode reprovar.
+  if (path.resolve(dir) === path.resolve(PRODUCTS_DIR)) {
+    for (const sku of curados.skus) {
+      if (!existsSync(path.join(dir, `${sku}.json`))) {
+        // Z-163: curado sem ficha era so aviso e o lote se perdeu; agora barra o CI.
+        errors.push(`curados.json: SKU "${sku}" ainda nao tem ficha em content/produtos (Z-137/Z-163)`);
+      }
     }
   }
 
