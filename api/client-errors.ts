@@ -5,12 +5,12 @@ import type { Json } from "../shared/site-database.types.js";
 
 /**
  * E140: recebe o erro que o navegador capturou e grava em
- * `site_private.client_errors`. O painel de Analytics da Vercel est? pausado,
- * ent?o at? aqui ningu?m ficava sabendo que uma p?gina quebrou.
+ * `site_private.client_errors`. O painel de Analytics da Vercel está pausado,
+ * então até aqui ninguém ficava sabendo que uma página quebrou.
  *
  * Regras do contrato: `.strict()` (campo desconhecido = 400) para que nenhum
  * dado pessoal entre de fora; lote pequeno; e a resposta ? 204 mesmo quando o
- * banco falha, porque o coletor nunca pode piorar a tela de quem j? tem erro.
+ * banco falha, porque o coletor nunca pode piorar a tela de quem já tem erro.
  */
 const MAX_EVENTS = 10;
 const REASON = /^[a-z][a-z0-9_]{2,60}$/;
@@ -21,7 +21,7 @@ const eventSchema = z
     occurredAt: z.string().datetime({ offset: true }).optional(),
     errorClass: z.string().min(1).max(80).optional(),
     route: z.string().max(200).optional(),
-    // `unknown` existe: navegador que n?o se declara ainda precisa ser contado.
+    // `unknown` existe: navegador que não se declara ainda precisa ser contado.
     userAgentKind: z.enum(["desktop", "mobile", "tablet", "bot", "unknown"]),
     incidentId: z.string().min(1).max(16).optional(),
     reason: z.string().regex(REASON).optional(),
@@ -73,7 +73,7 @@ export function createClientErrorsHandler(deps: ClientErrorsDeps) {
       await deps.record(parsed.data.events.map(toRow));
       response.status(204).json({ ok: true });
     } catch {
-      // Sil?ncio deliberado: o navegador j? est? num estado ruim e n?o h?
+      // Silência deliberado: o navegador já está num estado ruim e não h?
       // nada que ele possa fazer com o erro do coletor.
       response.status(204).json({ ok: true });
     } finally {
