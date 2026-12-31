@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3e6e794701` · branch `main` · 2026-12-31 06:47 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e5699a87b0` · branch `main` · 2026-12-31 08:37 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -57,6 +57,7 @@
 | `site_private.proposal_documents` | forced | — | — | — | — |
 | `site_private.quote_adjustment_requests` | forced | — | — | — | — |
 | `site_private.quote_items` | forced | — | — | — | — |
+| `site_private.quote_loss_reasons` | forced | — | — | — | — |
 | `site_private.quote_request_events` | forced | — | — | — | — |
 | `site_private.quote_requests` | forced | — | — | — | — |
 | `site_private.rate_limit_buckets` | forced | — | — | — | — |
@@ -84,6 +85,7 @@
 - `anonimizar_lead_captado`
 - `approval_activity_for_email_hash`
 - `approval_events_for_token`
+- `assert_quote_loss_reason`
 - `assert_site_operator`
 - `attach_my_briefing_assets_to_quote`
 - `atualizar_lead_captado`
@@ -146,6 +148,7 @@
 - `get_my_proposal_document`
 - `get_my_quote_request`
 - `get_my_quote_requests`
+- `get_site_loss_reasons`
 - `get_site_notification_delivery_report`
 - `get_site_notification_suppression`
 - `get_site_quote_request`
@@ -282,6 +285,7 @@ Middleware matcher (Next.js): nenhum
 | grant | authenticated | execute | `list_my_selections`, `save_my_selection`, `set_my_selection_archived`, `delete_my_selection`, `create_my_briefing_asset`, `list_my_briefing_assets`, `owns_my_briefing_asset_path`, `delete_my_briefing_asset`, `attach_my_briefing_assets_to_quote`, `save_my_selection`, `save_my_selection`, `matches_my_briefing_asset_upload`, `get_my_briefing_asset_verification`, `can_delete_my_unverified_briefing_asset_path`, `list_my_occasion_favorites` … +30 |
 | grant | authenticated, anon, service_role | execute | `site_private.is_valid_proposal_storage_path` |
 | grant | authenticated, service_role | execute | `claim_my_quote_requests`, `get_my_quote_requests`, `get_my_quote_request`, `get_my_proposal_document`, `get_my_quote_request`, `get_my_quote_requests`, `get_my_quote_request`, `request_my_quote_adjustment`, `get_my_quote_request`, `get_my_quote_request`, `get_my_quote_request`, `get_my_quote_requests`, `get_my_quote_request`, `get_my_data_access`, `export_my_data` … +29 |
+| grant | authenticated, site_api, service_role | execute | `get_site_loss_reasons` |
 | grant | service_role | execute | `create_site_quote_request`, `create_site_contact_request`, `site_private.consume_rate_limit`, `site_private.set_updated_at`, `site_private.record_quote_status_event`, `create_site_contact_request`, `create_site_quote_request`, `create_site_contact_request`, `create_site_quote_request`, `site_private.purge_expired_site_data`, `run_site_data_retention`, `create_site_shared_selection`, `get_site_shared_selection`, `revoke_site_shared_selection`, `claim_site_notification_deliveries` … +42 |
 | grant | service_role | select | `site_private.status_transitions`, `site_private.admin_audit_log`, `site_private.admin_ddl_log`, `evento_fila_saude`, `evento_fila_motivos`, `evento_inbox_sem_tratador`, `evento_rota_saude`, `evento_rota_entrada`, `evento_fila_motivos` |
 | grant | service_role | select, insert | `site_private.commercial_audit_log`, `site_private.pii_read_audit_log`, `site_private.approval_events` |
@@ -304,8 +308,8 @@ Middleware matcher (Next.js): nenhum
 | revoke | anon | all | `create_my_briefing_asset` |
 | revoke | anon, authenticated | all | `evento_publicacao_falha_id_seq` |
 | revoke | authenticated | all | `create_my_briefing_asset` |
-| revoke | public | all | `site_private.is_valid_proposal_storage_path`, `create_my_briefing_asset`, `v_site_demand_by_sector` |
-| revoke | public, anon | all | `claim_my_quote_requests`, `get_my_quote_requests`, `get_my_quote_request`, `get_my_proposal_document`, `get_my_quote_request`, `get_my_quote_requests`, `get_my_quote_request`, `request_my_quote_adjustment`, `get_my_quote_request`, `get_my_quote_request`, `get_my_quote_request`, `get_my_quote_requests`, `list_my_selections`, `save_my_selection`, `set_my_selection_archived` … +25 |
+| revoke | public | all | `site_private.is_valid_proposal_storage_path`, `create_my_briefing_asset`, `v_site_demand_by_sector`, `site_private.assert_quote_loss_reason` |
+| revoke | public, anon | all | `claim_my_quote_requests`, `get_my_quote_requests`, `get_my_quote_request`, `get_my_proposal_document`, `get_my_quote_request`, `get_my_quote_requests`, `get_my_quote_request`, `request_my_quote_adjustment`, `get_my_quote_request`, `get_my_quote_request`, `get_my_quote_request`, `get_my_quote_requests`, `list_my_selections`, `save_my_selection`, `set_my_selection_archived` … +26 |
 | revoke | public, anon | execute | `get_site_notification_delivery_report`, `reprocess_site_notification_deliveries`, `cancel_site_notification_backlog`, `update_site_quote_status` |
 | revoke | public, anon, authenticated | all | `site_private`, `create_site_quote_request`, `create_site_contact_request`, `create_site_contact_request`, `create_site_quote_request`, `create_site_contact_request`, `site_private.quote_adjustment_requests`, `create_site_quote_request`, `site_private.purge_expired_site_data`, `run_site_data_retention`, `create_site_shared_selection`, `get_site_shared_selection`, `revoke_site_shared_selection`, `site_private.enqueue_quote_confirmations`, `claim_site_notification_deliveries` … +166 |
 | revoke | public, anon, authenticated | execute | `increment_magazine_open` |
@@ -337,6 +341,7 @@ _nenhuma coluna de tenant identificada — sistema single-tenant ou isolamento p
 | `site_private.customer_kits` | `archived` |
 | `site_private.customer_magazines` | `archived` |
 | `evento_destinos` | `ativo` |
+| `site_private.quote_loss_reasons` | `is_active` |
 
 ## Auditoria (colunas de rastreio)
 
@@ -371,6 +376,7 @@ _nenhuma coluna de tenant identificada — sistema single-tenant ou isolamento p
 | `evento_publicacao_falha` | `criado_em` |
 | `contratos_produzidos` | `criado_em` |
 | `site_private.client_errors` | `created_at` |
+| `site_private.quote_loss_reasons` | `created_at` |
 
 ## Dados pessoais / sensíveis (LGPD — cuidado em logs, exports, prompts de IA)
 

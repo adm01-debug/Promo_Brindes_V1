@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3e6e794701` · branch `main` · 2026-12-31 06:47 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e5699a87b0` · branch `main` · 2026-12-31 08:37 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -602,7 +602,7 @@ Nenhuma nova.
 | `outbox` | `tipo` | obrigatório; CHECK tipo ~ '^[a-z0-9_]+(\.[a-z0-9_]+)+$' |
 | `outbox` | `versao` | default 1 |
 | `outbox` | `origem` | obrigatório |
-| … +44 linhas — lista completa em `context.json` | | |
+| … +49 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -648,6 +648,7 @@ Nenhuma nova.
 | quote_requests_atualizar_lead | AFTER UPDATE OF CONTACT_NAME, COMPANY, EMAIL, PHONE, CITY | `site_private.quote_requests` | `atualizar_lead_captado` | `new.contact_name <> '[apagado a pedido do titular]' and (old.contact_name, old.company, old.email, old.phone, old.city) is distinct from (new.contact_name, new.company, new.email, new.phone, new.city)` |
 | quote_requests_lead_removido | AFTER DELETE | `site_private.quote_requests` | `lead_captado_removido` |  |
 | contact_requests_lead_removido | AFTER DELETE | `site_private.contact_requests` | `lead_captado_removido` |  |
+| quote_request_events_loss_reason | BEFORE INSERT | `site_private.quote_request_events` | `assert_quote_loss_reason` |  |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -864,6 +865,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `record_approval_event` | invalid_approval_note | `site-supabase/supabase/migrations/20261230230000_approval_note.sql` |
 | `record_approval_event` | unknown_selection | `site-supabase/supabase/migrations/20261230230000_approval_note.sql` |
 | `approval_events_for_token` | unknown_selection | `site-supabase/supabase/migrations/20261230230000_approval_note.sql` |
+| `assert_quote_loss_reason` | loss_reason_required | `site-supabase/supabase/migrations/20261230235900_motivos_de_perda_aprovados.sql` |
+| `assert_quote_loss_reason` | loss_reason_not_approved | `site-supabase/supabase/migrations/20261230235900_motivos_de_perda_aprovados.sql` |
 
 ## E. Estados, máquinas de estado e transições
 

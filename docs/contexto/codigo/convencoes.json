@@ -43,7 +43,7 @@
   "hooks": "use + PascalCase",
   "servicos": "camelCase (93%)",
   "edge_functions": null,
-  "tabelas": "snake_case (95%)"
+  "tabelas": "snake_case (96%)"
  },
  "barrels_index": 0,
  "extensao_componentes": [
@@ -53,11 +53,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(perdidos): 7 motivos de perda no site com RPC protegida",
    "feat(z222): o SLA de primeira resposta mostra quando venceu, nao so quantas horas passaram (#880)",
    "fix: desfazer que recusa passa a parar de verdade (#885)",
    "feat(z163,z164): as 30 fichas de produto curado que so existiam na branch da #864 (#881)",
-   "feat(backoffice): vendedor fecha o pedido como ganho ou perdido, com motivo da perda (#882)",
-   "fix(aprovacao): o recado do ajuste aparece na lista de quem ja respondeu (#884)"
+   "feat(backoffice): vendedor fecha o pedido como ganho ou perdido, com motivo da perda (#882)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "3e6e79470196619edd29cb9f317f9d751bdf7f1b",
+  "sha": "e5699a87b03a31fd5c3dc2a674828ca190d0ed45",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-31 06:47 UTC",
-  "files_total": 1809,
-  "code_files": 1334,
-  "code_lines": 190495,
+  "generated_at": "2026-12-31 08:37 UTC",
+  "files_total": 1811,
+  "code_files": 1336,
+  "code_lines": 190658,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "8db4c3dc7abd575c",
+ "facts_hash": "3996709536724440",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -374,7 +374,7 @@
   "languages": {
    ".ts": 681,
    ".tsx": 307,
-   ".sql": 219,
+   ".sql": 221,
    ".mjs": 118,
    ".py": 8,
    ".js": 1
@@ -3358,6 +3358,49 @@
     "src": "site-supabase/supabase/migrations/20261229200000_client_errors.sql",
     "comment": "Erros do cliente sem dado pessoal (só classe, rota redigida, motivo técnico e código do incidente). Alimenta o aviso de falha do E140.",
     "origin": "migration"
+   },
+   "site_private.quote_loss_reasons": {
+    "columns": [
+     {
+      "name": "slug",
+      "type": "text primary key",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261230235900_motivos_de_perda_aprovados.sql"
+     },
+     {
+      "name": "label",
+      "type": "text not null",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261230235900_motivos_de_perda_aprovados.sql"
+     },
+     {
+      "name": "position",
+      "type": "integer not null",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261230235900_motivos_de_perda_aprovados.sql"
+     },
+     {
+      "name": "is_active",
+      "type": "boolean not null default true",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261230235900_motivos_de_perda_aprovados.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz not null default now()",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261230235900_motivos_de_perda_aprovados.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "site-supabase/supabase/migrations/20261230235900_motivos_de_perda_aprovados.sql",
+    "comment": "",
+    "origin": "migration"
    }
   },
   "policies": [
@@ -3752,6 +3795,15 @@
     "condition": "",
     "each": "row",
     "src": "site-supabase/supabase/migrations/20261227030000_fila_de_avisos_cuidada.sql"
+   },
+   {
+    "name": "quote_request_events_loss_reason",
+    "when": "BEFORE INSERT",
+    "table": "site_private.quote_request_events",
+    "function": "assert_quote_loss_reason",
+    "condition": "",
+    "each": "row",
+    "src": "site-supabase/supabase/migrations/20261230235900_motivos_de_perda_aprovados.sql"
    }
   ],
   "functions": {
@@ -6825,6 +6877,35 @@
      "v_events",
      "v_existe"
     ]
+   },
+   "get_site_loss_reasons": {
+    "args": "",
+    "returns": "table (slug text, label text)",
+    "lang": "sql",
+    "src": "site-supabase/supabase/migrations/20261230235900_motivos_de_perda_aprovados.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "select r.slug, r.label from site_private.quote_loss_reasons r where r.is_active order by r.position;",
+    "raises": [],
+    "tables": [
+     "site_private"
+    ]
+   },
+   "assert_quote_loss_reason": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "site-supabase/supabase/migrations/20261230235900_motivos_de_perda_aprovados.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_reason text; begin if new.event_type <> 'commercial_outcome' or new.title <> 'Pedido perdido' then return new; end if; if new.description is null or btrim(new.description) = '' then raise exception using errcode = '22023', message = 'loss_reason_required'; end if; v_reason := lower(btrim(replace(new.description, 'Motivo da perda:', ''))); if not exists ( select 1 from site_private.quote_loss_reasons r where r.slug = v_reason and r.is_active ) then raise exception using errcode = '22023', message = 'loss_reason_not_approved'; end if; new.description := 'Motivo da perda: ' || v_reason; return new; end;",
+    "raises": [
+     "loss_reason_required",
+     "loss_reason_not_approved"
+    ],
+    "tables": [
+     "site_private"
+    ]
    }
   },
   "enums": {},
@@ -7519,7 +7600,8 @@
    "site-supabase/supabase/migrations/20261229200000_client_errors.sql",
    "site-supabase/supabase/migrations/20261230113000_vigia_do_comercial.sql",
    "site-supabase/supabase/migrations/20261230140000_funil_do_site.sql",
-   "site-supabase/supabase/migrations/20261230230000_approval_note.sql"
+   "site-supabase/supabase/migrations/20261230230000_approval_note.sql",
+   "site-supabase/supabase/migrations/20261230235900_motivos_de_perda_aprovados.sql"
   ],
   "rls": {
    "site_private.quote_requests": "forced",
@@ -7564,7 +7646,8 @@
    "evento_inbox_erros": "enabled",
    "contratos_produzidos": "enabled",
    "site_private.customer_data_vault": "forced",
-   "site_private.client_errors": "forced"
+   "site_private.client_errors": "forced",
+   "site_private.quote_loss_reasons": "forced"
   },
   "grants": [
    {
@@ -12518,6 +12601,30 @@
     "objkind": "function",
     "roles": "service_role, site_api",
     "src": "site-supabase/supabase/migrations/20261230230000_approval_note.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_site_loss_reasons",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "site-supabase/supabase/migrations/20261230235900_motivos_de_perda_aprovados.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_site_loss_reasons",
+    "objkind": "function",
+    "roles": "authenticated, site_api, service_role",
+    "src": "site-supabase/supabase/migrations/20261230235900_motivos_de_perda_aprovados.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "site_private.assert_quote_loss_reason",
+    "objkind": "function",
+    "roles": "public",
+    "src": "site-supabase/supabase/migrations/20261230235900_motivos_de_perda_aprovados.sql"
    }
   ],
   "raises": [
@@ -13575,6 +13682,16 @@
     "function": "approval_events_for_token",
     "msg": "unknown_selection",
     "src": "site-supabase/supabase/migrations/20261230230000_approval_note.sql"
+   },
+   {
+    "function": "assert_quote_loss_reason",
+    "msg": "loss_reason_required",
+    "src": "site-supabase/supabase/migrations/20261230235900_motivos_de_perda_aprovados.sql"
+   },
+   {
+    "function": "assert_quote_loss_reason",
+    "msg": "loss_reason_not_approved",
+    "src": "site-supabase/supabase/migrations/20261230235900_motivos_de_perda_aprovados.sql"
    }
   ],
   "seed": [],
@@ -16367,7 +16484,7 @@
   {
    "module": "shared",
    "files": 46,
-   "lines": 6088,
+   "lines": 6119,
    "tables": [],
    "exports": [
     "approvalCard.ts: APPROVAL_CARD_WIDTH, APPROVAL_CARD_HEIGHT, ApprovalCardInput, approvalCardSvg",
@@ -16470,8 +16587,8 @@
   },
   {
    "module": "site-supabase",
-   "files": 210,
-   "lines": 36262,
+   "files": 212,
+   "lines": 36394,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -18327,6 +18444,7 @@
    "proposal_documents",
    "quote_adjustment_requests",
    "quote_items",
+   "quote_loss_reasons",
    "quote_request_events",
    "quote_requests",
    "rate_limit_buckets",
@@ -24483,6 +24601,31 @@
     "table": "site_private.client_errors",
     "column": "(tabela)",
     "rule": "constraint client_errors_reason_len check (error_reason is null or char_length(error_reason) <= 120)"
+   },
+   {
+    "table": "site_private.quote_loss_reasons",
+    "column": "slug",
+    "rule": "PK"
+   },
+   {
+    "table": "site_private.quote_loss_reasons",
+    "column": "label",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "site_private.quote_loss_reasons",
+    "column": "position",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "site_private.quote_loss_reasons",
+    "column": "is_active",
+    "rule": "default true"
+   },
+   {
+    "table": "site_private.quote_loss_reasons",
+    "column": "created_at",
+    "rule": "default now()"
    }
   ],
   "params": [
@@ -55318,6 +55461,15 @@
     "condition": "",
     "each": "row",
     "src": "site-supabase/supabase/migrations/20261227030000_fila_de_avisos_cuidada.sql"
+   },
+   {
+    "name": "quote_request_events_loss_reason",
+    "when": "BEFORE INSERT",
+    "table": "site_private.quote_request_events",
+    "function": "assert_quote_loss_reason",
+    "condition": "",
+    "each": "row",
+    "src": "site-supabase/supabase/migrations/20261230235900_motivos_de_perda_aprovados.sql"
    }
   ],
   "db_functions": {
@@ -58391,6 +58543,35 @@
      "v_events",
      "v_existe"
     ]
+   },
+   "get_site_loss_reasons": {
+    "args": "",
+    "returns": "table (slug text, label text)",
+    "lang": "sql",
+    "src": "site-supabase/supabase/migrations/20261230235900_motivos_de_perda_aprovados.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "select r.slug, r.label from site_private.quote_loss_reasons r where r.is_active order by r.position;",
+    "raises": [],
+    "tables": [
+     "site_private"
+    ]
+   },
+   "assert_quote_loss_reason": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "site-supabase/supabase/migrations/20261230235900_motivos_de_perda_aprovados.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_reason text; begin if new.event_type <> 'commercial_outcome' or new.title <> 'Pedido perdido' then return new; end if; if new.description is null or btrim(new.description) = '' then raise exception using errcode = '22023', message = 'loss_reason_required'; end if; v_reason := lower(btrim(replace(new.description, 'Motivo da perda:', ''))); if not exists ( select 1 from site_private.quote_loss_reasons r where r.slug = v_reason and r.is_active ) then raise exception using errcode = '22023', message = 'loss_reason_not_approved'; end if; new.description := 'Motivo da perda: ' || v_reason; return new; end;",
+    "raises": [
+     "loss_reason_required",
+     "loss_reason_not_approved"
+    ],
+    "tables": [
+     "site_private"
+    ]
    }
   },
   "db_enums": {},
@@ -59449,6 +59630,16 @@
     "function": "approval_events_for_token",
     "msg": "unknown_selection",
     "src": "site-supabase/supabase/migrations/20261230230000_approval_note.sql"
+   },
+   {
+    "function": "assert_quote_loss_reason",
+    "msg": "loss_reason_required",
+    "src": "site-supabase/supabase/migrations/20261230235900_motivos_de_perda_aprovados.sql"
+   },
+   {
+    "function": "assert_quote_loss_reason",
+    "msg": "loss_reason_not_approved",
+    "src": "site-supabase/supabase/migrations/20261230235900_motivos_de_perda_aprovados.sql"
    }
   ],
   "db_generated": [],
@@ -60430,6 +60621,13 @@
     "UPDATE": [],
     "DELETE": []
    },
+   "site_private.quote_loss_reasons": {
+    "rls": "forced",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "site_private.quote_request_events": {
     "rls": "forced",
     "SELECT": [],
@@ -60759,6 +60957,7 @@
    "anonimizar_lead_captado",
    "approval_activity_for_email_hash",
    "approval_events_for_token",
+   "assert_quote_loss_reason",
    "assert_site_operator",
    "attach_my_briefing_assets_to_quote",
    "atualizar_lead_captado",
@@ -60821,6 +61020,7 @@
    "get_my_proposal_document",
    "get_my_quote_request",
    "get_my_quote_requests",
+   "get_site_loss_reasons",
    "get_site_notification_delivery_report",
    "get_site_notification_suppression",
    "get_site_quote_request",
@@ -65855,6 +66055,30 @@
     "objkind": "function",
     "roles": "service_role, site_api",
     "src": "site-supabase/supabase/migrations/20261230230000_approval_note.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_site_loss_reasons",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "site-supabase/supabase/migrations/20261230235900_motivos_de_perda_aprovados.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_site_loss_reasons",
+    "objkind": "function",
+    "roles": "authenticated, site_api, service_role",
+    "src": "site-supabase/supabase/migrations/20261230235900_motivos_de_perda_aprovados.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "site_private.assert_quote_loss_reason",
+    "objkind": "function",
+    "roles": "public",
+    "src": "site-supabase/supabase/migrations/20261230235900_motivos_de_perda_aprovados.sql"
    }
   ],
   "guards": [],
@@ -65884,6 +66108,10 @@
    [
     "evento_destinos",
     "ativo"
+   ],
+   [
+    "site_private.quote_loss_reasons",
+    "is_active"
    ]
   ],
   "audit": {
@@ -65999,6 +66227,9 @@
    ],
    "site_private.customer_data_vault": [],
    "site_private.client_errors": [
+    "created_at"
+   ],
+   "site_private.quote_loss_reasons": [
     "created_at"
    ]
   },
@@ -66227,7 +66458,7 @@
   "gaps": [
    "`site_private.status_transitions.from_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`site_private.status_transitions.to_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "7/43 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `evento_destinos`, `outbox`, `outbox_entregas`, `evento_inbox`, `evento_publicacao_falha`, `evento_inbox_erros`, `contratos_produzidos`"
+   "8/44 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `evento_destinos`, `outbox`, `outbox_entregas`, `evento_inbox`, `evento_publicacao_falha`, `evento_inbox_erros`, `contratos_produzidos`, `site_private.quote_loss_reasons`"
   ]
  },
  "manual": [
@@ -73604,7 +73835,7 @@
   },
   "shared/site-database.types.ts": {
    "path": "shared/site-database.types.ts",
-   "lines": 2661,
+   "lines": 2692,
    "exports": [
     "type Json",
     "type Database",
@@ -74584,6 +74815,11 @@
    "temporal": [
     "'approval_event', encode(sha256(p_token::text::bytea), 'hex'), 20, interval '1 hour'"
    ],
+   "uses_service_role": true
+  },
+  "site-supabase/supabase/migrations/20261230235900_motivos_de_perda_aprovados.sql": {
+   "path": "site-supabase/supabase/migrations/20261230235900_motivos_de_perda_aprovados.sql",
+   "lines": 90,
    "uses_service_role": true
   },
   "site-supabase/supabase/tests/database/account_kits.test.sql": {
@@ -77206,7 +77442,7 @@
   },
   "site-supabase/supabase/tests/database/vigia_do_comercial.test.sql": {
    "path": "site-supabase/supabase/tests/database/vigia_do_comercial.test.sql",
-   "lines": 120,
+   "lines": 121,
    "is_test": true,
    "temporal": [
     "update site_private.quote_request_events set created_at = created_at - interval '2 seconds'",
@@ -77250,6 +77486,10 @@
   "site-supabase/supabase/volta/20261230140000_funil_do_site.volta.sql": {
    "path": "site-supabase/supabase/volta/20261230140000_funil_do_site.volta.sql",
    "lines": 16
+  },
+  "site-supabase/supabase/volta/20261230235900_motivos_de_perda_aprovados.volta.sql": {
+   "path": "site-supabase/supabase/volta/20261230235900_motivos_de_perda_aprovados.volta.sql",
+   "lines": 41
   },
   "site-supabase/supabase/voltas/20261229120000_aprovacao_chega_ao_vendedor.rollback.sql": {
    "path": "site-supabase/supabase/voltas/20261229120000_aprovacao_chega_ao_vendedor.rollback.sql",
@@ -94618,10 +94858,28 @@
   }
  },
  "git": {
-  "sha": "3e6e79470196619edd29cb9f317f9d751bdf7f1b",
+  "sha": "e5699a87b03a31fd5c3dc2a674828ca190d0ed45",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "e5699a8",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "feat(perdidos): 7 motivos de perda no site com RPC protegida",
+    "files": [
+     "docs/DATABASE_DICTIONARY.md",
+     "docs/DATABASE_FUNCTION_CONTRACTS.md",
+     "docs/DATABASE_SCHEMA.md",
+     "docs/RUNBOOK_RESTORE_SITE.md",
+     "docs/RUNBOOK_VERIFICACAO_DB.md",
+     "shared/site-database.types.ts",
+     "site-supabase/supabase/migrations/20261230235900_motivos_de_perda_aprovados.sql",
+     "site-supabase/supabase/tests/database/lead_storage.test.sql",
+     "site-supabase/supabase/tests/database/vigia_do_comercial.test.sql",
+     "site-supabase/supabase/volta/20261230235900_motivos_de_perda_aprovados.volta.sql"
+    ]
+   },
    {
     "sha": "3e6e794",
     "date": "2026-12-31",
@@ -95221,31 +95479,12 @@
      "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
      "tests/api/site-page.test.ts"
     ]
-   },
-   {
-    "sha": "a156b03",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "[DDL] fix(avisos): a fila entre sistemas não prende, se refaz e avisa quando precisa de gente (#831)",
-    "files": [
-     "api/_lib/eventosVigia.ts",
-     "api/_lib/operationalAlerts.ts",
-     "api/commercial-alerts.ts",
-     "docs/DATABASE_DICTIONARY.md",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/RUNBOOK_INCIDENTES.md",
-     "shared/site-database.types.ts",
-     "site-supabase/supabase/migrations/20261227030000_fila_de_avisos_cuidada.sql",
-     "site-supabase/supabase/tests/database/fila_de_avisos_cuidada.test.sql",
-     "tests/api/eventos-vigia.test.ts",
-     "tests/api/maxDuration.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    19
+    18
    ],
    [
     "docs/DATABASE_DICTIONARY.md",
@@ -95260,11 +95499,15 @@
     7
    ],
    [
-    "src/styles.css",
-    4
+    "docs/DATABASE_FUNCTION_CONTRACTS.md",
+    5
    ],
    [
-    "docs/DATABASE_FUNCTION_CONTRACTS.md",
+    "docs/DATABASE_SCHEMA.md",
+    5
+   ],
+   [
+    "src/styles.css",
     4
    ],
    [
@@ -95272,16 +95515,20 @@
     4
    ],
    [
-    "api/_lib/operationalAlerts.ts",
-    4
-   ],
-   [
-    "docs/DATABASE_SCHEMA.md",
-    4
-   ],
-   [
     "e2e/smoke.spec.ts",
     4
+   ],
+   [
+    "docs/RUNBOOK_RESTORE_SITE.md",
+    3
+   ],
+   [
+    "docs/RUNBOOK_VERIFICACAO_DB.md",
+    3
+   ],
+   [
+    "site-supabase/supabase/tests/database/lead_storage.test.sql",
+    3
    ],
    [
     "shared/businessHours.ts",
@@ -95300,11 +95547,7 @@
     3
    ],
    [
-    "api/commercial-alerts.ts",
-    3
-   ],
-   [
-    "tests/api/maxDuration.test.ts",
+    "api/_lib/operationalAlerts.ts",
     3
    ],
    [
@@ -95316,11 +95559,7 @@
     3
    ],
    [
-    "api/_lib/pedidosParados.ts",
-    2
-   ],
-   [
-    "shared/businessHours.test.ts",
+    "site-supabase/supabase/tests/database/vigia_do_comercial.test.sql",
     2
    ]
   ]

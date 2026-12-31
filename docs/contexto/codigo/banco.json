@@ -6,7 +6,7 @@
   "shared/site-database.types.ts",
   "site-supabase/supabase/migrations"
  ],
- "migrations": 134,
+ "migrations": 135,
  "seeds": [],
  "avisos": [
   "8 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -84,6 +84,7 @@
   "get_my_quote_request",
   "get_my_quote_requests",
   "get_site_data_retention_candidates",
+  "get_site_loss_reasons",
   "get_site_notification_delivery_report",
   "get_site_notification_suppression",
   "get_site_quote_request",
@@ -141,6 +142,7 @@
   "site_notification_queue_health",
   "site_private.anonimizar_lead_captado",
   "site_private.apagamento_automatico_ligado",
+  "site_private.assert_quote_loss_reason",
   "site_private.assert_site_operator",
   "site_private.assign_quote_protocol",
   "site_private.atualizar_lead_captado",
@@ -387,6 +389,13 @@
    "evento": "update",
    "tabela": "site_private.quote_adjustment_requests",
    "funcao": "site_private.set_updated_at"
+  },
+  {
+   "nome": "quote_request_events_loss_reason",
+   "quando": "before",
+   "evento": "insert",
+   "tabela": "site_private.quote_request_events",
+   "funcao": "site_private.assert_quote_loss_reason"
   },
   {
    "nome": "quote_request_events_segurar_lead",
@@ -3993,6 +4002,66 @@
    "sem_rls": false,
    "nao_usada": true
   },
+  "site_private.quote_loss_reasons": {
+   "colunas": {
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "is_active": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "true",
+     "ref": null
+    },
+    "label": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "position": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "slug": {
+     "tipo": "text",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [],
+   "fks": [],
+   "criada_em": "20261230235900_motivos_de_perda_aprovados.sql",
+   "colunas_types": {
+    "created_at": "string",
+    "is_active": "boolean",
+    "label": "string",
+    "position": "number",
+    "slug": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
   "site_private.quote_request_events": {
    "colunas": {
     "audience": {
@@ -4090,6 +4159,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [
+    "quote_request_events_loss_reason",
     "quote_request_events_segurar_lead"
    ],
    "sem_rls": false,

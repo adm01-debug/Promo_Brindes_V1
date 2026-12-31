@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3e6e79470196619edd29cb9f317f9d751bdf7f1b",
+  "commit": "e5699a87b03a31fd5c3dc2a674828ca190d0ed45",
   "branch": "main",
-  "data_commit": "2026-12-31T06:46:03Z",
+  "data_commit": "2026-12-31T08:36:52Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "e5699a8",
+    "data": "2026-12-31",
+    "assunto": "feat(perdidos): 7 motivos de perda no site com RPC protegida"
+   },
    {
     "sha": "3e6e794",
     "data": "2026-12-31",
@@ -126,22 +131,17 @@
     "sha": "e5abb31",
     "data": "2026-12-28",
     "assunto": "fix: busca de Catálogos volta ao lugar e a seta de topo deixa de cobrir o duelo (#836)"
-   },
-   {
-    "sha": "d440cb2",
-    "data": "2026-12-27",
-    "assunto": "feat: etapas do plano Z executáveis (formulários, modo escolha, verificador e progresso) (#840)"
    }
   ],
-  "arquivos_mudados_7d": 531,
+  "arquivos_mudados_7d": 528,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 220
+    "mudancas": 219
    },
    {
     "pasta": "site-supabase/supabase/migrations",
-    "mudancas": 134
+    "mudancas": 135
    },
    {
     "pasta": "src/components/feed",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "site-supabase/supabase/tests",
-    "mudancas": 106
+    "mudancas": 108
    },
    {
     "pasta": "docs/audits/marketing-20260909",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 220
+    "mudancas": 219
    },
    {
     "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -222,20 +222,20 @@
     "mudancas": 27
    },
    {
-    "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
-    "mudancas": 26
-   },
-   {
     "arquivo": "docs/plano-z/04-blocos-G-H.md",
     "mudancas": 26
    },
    {
-    "arquivo": "src/lib/analytics.ts",
-    "mudancas": 24
+    "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
+    "mudancas": 25
    },
    {
     "arquivo": "docs/DATABASE_DICTIONARY.md",
-    "mudancas": 23
+    "mudancas": 24
+   },
+   {
+    "arquivo": "src/lib/analytics.ts",
+    "mudancas": 24
    },
    {
     "arquivo": "src/components/QuoteDrawer.tsx",
@@ -259,7 +259,7 @@
    },
    {
     "arquivo": "shared/site-database.types.ts",
-    "mudancas": 19
+    "mudancas": 20
    },
    {
     "arquivo": "src/App.tsx",
@@ -290,11 +290,11 @@
     "mudancas": 16
    },
    {
-    "arquivo": "tests/api/site-page.test.ts",
+    "arquivo": "docs/DATABASE_SCHEMA.md",
     "mudancas": 16
    },
    {
-    "arquivo": "vercel.json",
+    "arquivo": "tests/api/site-page.test.ts",
     "mudancas": 16
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2011,
+  "arquivos_total": 2013,
   "arquivos_codigo": 1113,
-  "linhas_codigo": 153400,
+  "linhas_codigo": 153431,
   "rotas": 66,
   "rotas_http_backend": 29,
   "vistas_por_id": 0,
@@ -325,8 +325,8 @@
   "componentes": 139,
   "hooks": 23,
   "edge_functions": 0,
-  "tabelas": 44,
-  "migrations": 134,
+  "tabelas": 45,
+  "migrations": 135,
   "cron_jobs": 0,
   "testes": 646,
   "workflows": 22,
@@ -1064,7 +1064,7 @@
   },
   "shared/site-database.types.ts": {
    "arquivos": 1,
-   "linhas": 2661
+   "linhas": 2692
   },
   "shared/siteMap.ts": {
    "arquivos": 1,
@@ -1369,12 +1369,12 @@
  },
  "maiores_arquivos": [
   {
-   "arquivo": "scripts/regras_negocio/generate.py",
-   "linhas": 2662
+   "arquivo": "shared/site-database.types.ts",
+   "linhas": 2692
   },
   {
-   "arquivo": "shared/site-database.types.ts",
-   "linhas": 2661
+   "arquivo": "scripts/regras_negocio/generate.py",
+   "linhas": 2662
   },
   {
    "arquivo": "scripts/supabase_snapshot/snapshot.py",

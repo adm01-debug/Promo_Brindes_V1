@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3e6e794701` · branch `main` · 2026-12-31 06:47 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e5699a87b0` · branch `main` · 2026-12-31 08:37 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -41,6 +41,7 @@
 | `site_private.proposal_documents` | Proposta publicada para o titular baixar. Sem prazo próprio: a FK (on delete cascade) apaga o registro junto com o pedido de orçamento; o arquivo no Storage segue a mesma rotina do cron de retenção. | 10 colunas | migration |
 | `site_private.quote_adjustment_requests` | Pedido de ajuste feito pelo titular autenticado sobre um orçamento. Sem prazo próprio: a FK (on delete cascade) apaga o registro junto com o pedido de orçamento. | 8 colunas | migration |
 | `site_private.quote_items` | Snapshot do produto no instante do briefing; sem FK entre projetos Supabase. | 23 colunas | migration |
+| `site_private.quote_loss_reasons` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `site_private.quote_request_events` | Linha do tempo do pedido (recebido, mudança de status, mensagem, proposta publicada). Sem prazo próprio: a FK (on delete cascade) apaga os eventos junto com o pedido de orçamento. | 9 colunas | migration |
 | `site_private.quote_requests` | Pedido de orçamento (LGPD art. 7º V/IX). Guardado por 24 meses a partir do envio (coluna retention_until); depois é apagado pelo cron de retenção (public.finalize_site_data_retention). | 20 colunas | migration |
 | `site_private.rate_limit_buckets` | Etapa 30: UNLOGGED de propósito — só hash + contador efêmero, purgado pela retenção diária. Perda em crash reseta uma janela de rate limit, não é um problema de integridade. | 5 colunas | migration |
@@ -201,7 +202,7 @@ _nenhum item encontrado_
 
 - `site_private.status_transitions.from_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `site_private.status_transitions.to_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 7/43 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `evento_destinos`, `outbox`, `outbox_entregas`, `evento_inbox`, `evento_publicacao_falha`, `evento_inbox_erros`, `contratos_produzidos`
+- 8/44 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `evento_destinos`, `outbox`, `outbox_entregas`, `evento_inbox`, `evento_publicacao_falha`, `evento_inbox_erros`, `contratos_produzidos`, `site_private.quote_loss_reasons`
 
 ## Regras manuais presentes
 

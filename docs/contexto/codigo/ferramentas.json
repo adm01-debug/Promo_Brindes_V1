@@ -5,7 +5,7 @@
   "linguagens": [
    "TypeScript (988)",
    "Markdown (256)",
-   "SQL (219)",
+   "SQL (221)",
    "JavaScript (119)",
    "JSON (114)",
    "CSS (37)",
@@ -982,12 +982,12 @@
   {
    "arquivo": "docs/DATABASE_DICTIONARY.md",
    "titulo": "Dicionário de dados — site_private (Etapa 35)",
-   "linhas": 698
+   "linhas": 711
   },
   {
    "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
    "titulo": "Contratos das funções do banco do site (Etapas 22 e 23)",
-   "linhas": 378
+   "linhas": 379
   },
   {
    "arquivo": "docs/DATABASE_INVENTORY_PRINCIPAL.md",
@@ -1002,7 +1002,7 @@
   {
    "arquivo": "docs/DATABASE_SCHEMA.md",
    "titulo": "Diagrama entidade-relacionamento — site_private (Etapa 48)",
-   "linhas": 76
+   "linhas": 77
   },
   {
    "arquivo": "docs/EXECUCAO_COMPLEMENTAR_20260922.md",
