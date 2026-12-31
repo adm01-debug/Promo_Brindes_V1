@@ -10,6 +10,7 @@ import {
   parseSiteNotificationSuppression,
   parseSiteQuoteDetail,
   parseSiteQuoteListPage,
+  parseSiteQuoteOutcomeChange,
   parseSiteNotificationBacklogCut,
   parseSiteQuoteProposalPublication,
   parseSiteQuoteStatusChange,
@@ -301,6 +302,26 @@ describe('contrato do back-office comercial', () => {
     expect(siteOperatorErrorMessage({ message: 'invalid_notification_reprocessing_input' })).toContain('motivo de 3 a 200 caracteres');
   });
 });
+describe('desfecho comercial do pedido (ganho/perdido)', () => {
+  it('le a resposta da close_site_quote_with_outcome', () => {
+    const change = parseSiteQuoteOutcomeChange({ status: 'closed', outcome: 'lost', lossReason: 'preco', protocol: 'P-1' });
+    expect(change).toEqual({ status: 'closed', outcome: 'lost', lossReason: 'preco', protocol: 'P-1' });
+  });
+
+  it('aceita motivo de perda ausente quando o pedido foi ganho', () => {
+    expect(parseSiteQuoteOutcomeChange({ status: 'closed', outcome: 'won', lossReason: null, protocol: 'P-1' }).lossReason).toBeNull();
+  });
+
+  it('recusa desfecho fora de won|lost em vez de assumir um dos dois', () => {
+    expect(() => parseSiteQuoteOutcomeChange({ status: 'closed', outcome: 'talvez', protocol: 'P-1' })).toThrow(
+      'commercial_backoffice_invalid_outcome_change',
+    );
+    expect(() => parseSiteQuoteOutcomeChange({ status: 'closed', protocol: 'P-1' })).toThrow(
+      'commercial_backoffice_invalid_outcome_change',
+    );
+  });
+});
+
 describe('parseSiteNotificationSuppression', () => {
   const emailHash = 'b'.repeat(64);
 

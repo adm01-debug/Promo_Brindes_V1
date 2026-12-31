@@ -390,6 +390,28 @@ export function parseSiteQuoteStatusChange(data: unknown): SiteQuoteStatusChange
   };
 }
 
+/** Desfecho comercial: `close_site_quote_with_outcome` exige o motivo quando o pedido e perdido. */
+export type SiteQuoteOutcome = 'won' | 'lost';
+
+export interface SiteQuoteOutcomeChange {
+  status: SiteQuoteStatus;
+  outcome: SiteQuoteOutcome;
+  lossReason: string | null;
+  protocol: string | null;
+}
+
+export function parseSiteQuoteOutcomeChange(data: unknown): SiteQuoteOutcomeChange {
+  if (!isRecord(data)) throw new Error('commercial_backoffice_invalid_outcome_change');
+  const outcome = data.outcome === 'won' || data.outcome === 'lost' ? data.outcome : null;
+  if (!outcome) throw new Error('commercial_backoffice_invalid_outcome_change');
+  return {
+    status: readStatus(data.status),
+    outcome,
+    lossReason: readNullableString(data.lossReason),
+    protocol: readNullableString(data.protocol),
+  };
+}
+
 export function parseSiteNotificationBacklogCut(data: unknown): SiteNotificationBacklogCut {
   if (!isRecord(data)) throw new Error('commercial_backoffice_invalid_backlog_cut');
   return {

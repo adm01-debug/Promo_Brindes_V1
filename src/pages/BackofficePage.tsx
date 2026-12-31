@@ -20,10 +20,12 @@ import {
   type SiteNotificationDeliveryReport,
   type SiteQuoteDetail,
   type SiteQuoteListPage,
+  type SiteQuoteOutcome,
   type SiteQuoteStatus,
 } from '../lib/commercialBackofficeContract';
 import {
   cancelNotificationBacklog,
+  closeSiteQuoteWithOutcome,
   fetchSiteNotificationDeliveryReport,
   fetchSiteQuoteDetail,
   listSiteQuoteRequests,
@@ -422,6 +424,7 @@ function BackofficeDetail({
   actionError = '',
   onBack,
   onStatus,
+  onOutcome,
   onReply,
   onPublish,
   onRetry,
@@ -436,6 +439,7 @@ function BackofficeDetail({
   actionError?: string;
   onBack: () => void;
   onStatus: (value: SiteQuoteStatus) => void;
+  onOutcome: (outcome: SiteQuoteOutcome, lossReason: string | null) => void;
   onReply: (adjustmentId: string, response: string) => void;
   onPublish: (input: { title: string; storagePath: string; validUntil: string | null }) => void;
   onRetry: () => void;
@@ -444,6 +448,10 @@ function BackofficeDetail({
   const [proposalPath, setProposalPath] = useState('');
   const [proposalValidUntil, setProposalValidUntil] = useState('');
   const [replyDrafts, setReplyDrafts] = useState<Record<string, string>>({});
+  // Desfecho comercial: o motivo da perda e obrigatorio pela RPC, entao o botao
+  // "Perdido" so envia com texto; sem isso o vendedor receberia loss_reason_required.
+  const [outcomeDraft, setOutcomeDraft] = useState<SiteQuoteOutcome | null>(null);
+  const [lossReasonDraft, setLossReasonDraft] = useState('');
 
   // E-073: os rascunhos só zeram quando muda o pedido aberto, não a cada recarga do
   // mesmo pedido (que acontecia depois de qualquer ação e apagava o que estava sendo digitado).
@@ -523,6 +531,73 @@ function BackofficeDetail({
           </div>
         )}
       </section>
+
+      {detail.allowedStatuses.includes('closed') ? (
+        <section className="customer-detail-section" aria-labelledby="backoffice-outcome">
+          <h2 id="backoffice-outcome">Resultado do pedido</h2>
+          <p className="customer-data-note">
+            Fechar como ganho ou perdido grava o resultado no hist?rico do pedido e avisa o time.
+            Perdido exige o motivo, para a leitura de por que n?o fechamos.
+          </p>
+          <div className="customer-data-actions" role="group" aria-label="Resultado do pedido">
+            <button
+              type="button"
+              className="button button--green button--compact"
+              disabled={busy}
+              onClick={() => onOutcome('won', null)}
+            >
+              Ganho
+            </button>
+            <button
+              type="button"
+              className="button button--outline button--compact"
+              disabled={busy}
+              onClick={() => { setOutcomeDraft(outcomeDraft === 'lost' ? null : 'lost'); setLossReasonDraft(''); }}
+              aria-expanded={outcomeDraft === 'lost'}
+            >
+              Perdido
+            </button>
+          </div>
+          {outcomeDraft === 'lost' ? (
+            <form
+              className="customer-data-form"
+              onSubmit={(event) => {
+                event.preventDefault();
+                const reason = lossReasonDraft.trim();
+                if (!reason) return;
+                onOutcome('lost', reason);
+                setOutcomeDraft(null);
+                setLossReasonDraft('');
+              }}
+            >
+              <div className="form-field">
+                <label htmlFor="backoffice-loss-reason">Motivo da perda (obrigat?rio)</label>
+                <input
+                  id="backoffice-loss-reason"
+                  value={lossReasonDraft}
+                  onChange={(event) => setLossReasonDraft(event.target.value)}
+                  maxLength={200}
+                  disabled={busy}
+                  placeholder="Pre?o, prazo, o cliente desistiu?"
+                />
+              </div>
+              <div className="customer-data-actions">
+                <button className="button button--dark" type="submit" disabled={busy || !lossReasonDraft.trim()}>
+                  Confirmar perda
+                </button>
+                <button
+                  className="button"
+                  type="button"
+                  disabled={busy}
+                  onClick={() => { setOutcomeDraft(null); setLossReasonDraft(''); }}
+                >
+                  Cancelar
+                </button>
+              </div>
+            </form>
+          ) : null}
+        </section>
+      ) : null}
 
       <section className="customer-detail-section" aria-labelledby="backoffice-items">
         <h2 id="backoffice-items">Itens solicitados</h2>
@@ -836,6 +911,24 @@ function BackofficeContent() {
     }
   }, [requestId]);
 
+  const handleOutcome = useCallback(async (outcome: SiteQuoteOutcome, lossReason: string | null) => {
+    if (!requestId) return;
+    setBusy(true);
+    setNotice('');
+    setActionError('');
+    try {
+      const result = await closeSiteQuoteWithOutcome(requestId, outcome, lossReason);
+      setNotice(result.outcome === 'won' ? 'Pedido marcado como ganho.' : 'Pedido marcado como perdido.');
+      setRetryKey((key) => key + 1);
+    } catch (cause) {
+      if (isSiteOperatorError(cause)) setOperatorError(true);
+      else setActionError(siteOperatorErrorMessage(cause));
+      if (isSiteQuoteConflict(cause)) setRetryKey((key) => key + 1);
+    } finally {
+      setBusy(false);
+    }
+  }, [requestId]);
+
   const handleReply = useCallback(async (adjustmentId: string, response: string) => {
     if (!requestId) return;
     setBusy(true);
@@ -930,6 +1023,7 @@ function BackofficeContent() {
           actionError={actionError}
           onBack={() => patchParams({ pedido: null })}
           onStatus={(value) => { void handleStatus(value); }}
+          onOutcome={(outcome, lossReason) => { void handleOutcome(outcome, lossReason); }}
           onReply={(adjustmentId, response) => { void handleReply(adjustmentId, response); }}
           onPublish={(input) => { void handlePublish(input); }}
           onRetry={reloadDetail}

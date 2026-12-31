@@ -9,6 +9,7 @@ const mocks = vi.hoisted(() => ({
   fetchSiteQuoteDetail: vi.fn(),
   publishSiteQuoteProposal: vi.fn(),
   updateSiteQuoteStatus: vi.fn(),
+  closeSiteQuoteWithOutcome: vi.fn(),
   replySiteQuoteAdjustment: vi.fn(),
 }));
 
@@ -22,6 +23,7 @@ vi.mock('../lib/commercialBackoffice', () => ({
   cancelNotificationBacklog: vi.fn(),
   fetchSiteNotificationDeliveryReport: mocks.report,
   fetchSiteQuoteDetail: mocks.fetchSiteQuoteDetail,
+  closeSiteQuoteWithOutcome: mocks.closeSiteQuoteWithOutcome,
   listSiteQuoteRequests: mocks.list,
   publishSiteQuoteProposal: mocks.publishSiteQuoteProposal,
   replySiteQuoteAdjustment: mocks.replySiteQuoteAdjustment,
@@ -99,6 +101,54 @@ describe('formulário de publicação de proposta no back-office', () => {
     await waitFor(() => expect(mocks.fetchSiteQuoteDetail).toHaveBeenCalledTimes(2));
     await waitFor(() => expect(screen.queryByLabelText('Resposta ao cliente')).toBeNull());
     expect(screen.getByLabelText('Caminho do PDF no bucket')).toHaveValue('0001/proposta-v2.pdf');
+  });
+});
+
+describe('desfecho comercial: ganho ou perdido', () => {
+  beforeEach(() => {
+    mocks.list.mockReset();
+    mocks.report.mockReset();
+    mocks.fetchSiteQuoteDetail.mockReset();
+    mocks.closeSiteQuoteWithOutcome.mockReset();
+  });
+  afterEach(() => cleanup());
+
+  it('so oferece o resultado quando o pedido pode ser fechado', async () => {
+    mocks.fetchSiteQuoteDetail.mockResolvedValueOnce(detailWith('new', ['triaged']));
+    renderPage();
+    await screen.findByRole('heading', { name: /atendimento/ });
+    expect(screen.queryByRole('button', { name: 'Ganho' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Perdido' })).toBeNull();
+  });
+
+  it('marca ganho sem pedir motivo e recarrega o pedido', async () => {
+    mocks.fetchSiteQuoteDetail
+      .mockResolvedValueOnce(detailWith('quoted', ['closed'], { proposals: [proposalV1] }))
+      .mockResolvedValueOnce(detailWith('closed', [], { proposals: [proposalV1] }));
+    mocks.closeSiteQuoteWithOutcome.mockResolvedValue({ status: 'closed', outcome: 'won', lossReason: null, protocol: '0001' });
+
+    renderPage();
+    fireEvent.click(await screen.findByRole('button', { name: 'Ganho' }));
+
+    await waitFor(() => expect(mocks.closeSiteQuoteWithOutcome).toHaveBeenCalledWith('req-1', 'won', null));
+    expect(await screen.findByText('Pedido marcado como ganho.')).toBeTruthy();
+  });
+
+  it('so envia perdido depois do motivo, porque a RPC recusa perdido sem motivo', async () => {
+    mocks.fetchSiteQuoteDetail.mockResolvedValue(detailWith('quoted', ['closed'], { proposals: [proposalV1] }));
+    mocks.closeSiteQuoteWithOutcome.mockResolvedValue({ status: 'closed', outcome: 'lost', lossReason: 'preco', protocol: '0001' });
+
+    renderPage();
+    fireEvent.click(await screen.findByRole('button', { name: 'Perdido' }));
+    const confirmar = await screen.findByRole('button', { name: 'Confirmar perda' });
+    expect(confirmar).toBeDisabled();
+
+    fireEvent.change(screen.getByLabelText(/Motivo da perda/), { target: { value: 'preco' } });
+    expect(confirmar).not.toBeDisabled();
+    fireEvent.click(confirmar);
+
+    await waitFor(() => expect(mocks.closeSiteQuoteWithOutcome).toHaveBeenCalledWith('req-1', 'lost', 'preco'));
+    expect(await screen.findByText('Pedido marcado como perdido.')).toBeTruthy();
   });
 });
 
