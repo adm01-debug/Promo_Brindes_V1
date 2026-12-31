@@ -152,6 +152,7 @@ Todas usam `errcode = '22023'` (invalid_text_representation, reaproveitado como
 | `invalid_quote_outcome` (`errcode 22023`) | `record_quote_outcome` (E262) recusa desfecho fora de ganho/perdido | a funcao e chamada pelo backoffice comercial (`src/lib/commercialBackoffice.ts`); valor invalido so chega por chamada manual | erro devolvido ao chamador |
 | `loss_reason_required` (`errcode 22023`) | `record_quote_outcome` (E262) recusa perdido sem motivo | o motivo precisa estar entre os sete aprovados na propria funcao; vazio e recusado antes de gravar | erro devolvido ao chamador |
 | `won_has_no_loss_reason` (`errcode 22023`) | `record_quote_outcome` (E262) recusa ganho com motivo de perda | ganho grava a data de fechamento e nenhum motivo; os dois campos nao se misturam | erro devolvido ao chamador |
+| `loss_reason_not_approved` (`errcode 22023`) | `record_quote_outcome` (E262 e E490) recusa um motivo de perda que nao esta marcado como aprovado na tabela `site_private.quote_loss_reasons` | o vendedor so pode escolher entre os motivos aprovados; um motivo desativado pela retaguarda deixa de ser aceito e a recusa chega ao chamador | erro devolvido ao chamador |
 
 **Leitura honesta desta tabela**: a maioria das mensagens `invalid_*` de `create_site_*`
 não tem tratamento HTTP específico porque **não deveriam ser alcançáveis** — a validação
