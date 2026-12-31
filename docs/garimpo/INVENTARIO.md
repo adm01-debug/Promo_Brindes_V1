@@ -627,3 +627,24 @@ Removidas depois da prova.
 
 **Estado do disco ao fim da rodada:** 2 worktrees (a `main` e a do inventário) e nenhum ramo local sem
 destino. Nada foi apagado sem antes ter sido medido contra a `main`.
+
+## Rodada 31/12 (fechamento) — vereditos desta rodada
+
+O que foi medido e decidido entre a madrugada e o meio-dia de 31/12, com a prova de cada coisa.
+
+| Item | Veredito | Prova |
+|---|---|---|
+| `#896` `claude/fix-kit-encaixe-e-dois-kits-261231-1312` | **mergeada** `b457dc9d7` | `kitBuilder.test.ts` 50 testes verdes na worktree, `tsc --noEmit` exit 0, `eslint` exit 0; CI todo verde |
+| `#897` `claude/fix-textos-sem-acento-261231-1325` | **mergeada** `e6397a54c` | `node scripts/validate-encoding.mjs` na branch: "Codificacao integra" e EXIT=0, sem a lista `PENDENTES`; CI `validate` pass 10m6s |
+| `#898` `claude/chore-registro-plano-z-261231-1335` | **mergeada** `df5bb973d` | só `docs/execucao/PLANO_Z_PROGRESSO.md`; CI todo verde |
+| `#868` `copilot/fix-e262-spam-301231-2340` | **fechada por substituição** | a `#899` (`claude/fix-vigia-do-comercial-261231-1332`, `b6a1f1150`) cria a **mesma migration** (`20261231010000_vigia_do_comercial_por_sequencia.sql`) e as mesmas duas funções (`site_commercial_watch`, `mark_site_commercial_watch_seen`), com `revoke/grant` completos e o aviso. O único extra dela (acento em `api/_lib/vigiaDoComercial.ts`) já está na main. Tag `arquivo/20261231/e262-868` no GitHub guarda o commit `6d12d9116` |
+| `E140` coletor de erros | **já implementada e ligada** | `api/cron-watchdog.ts` chama `clientErrorAlerts` (l.10) e `cronHeartbeats`; `cron_watchdog_failed` em `api/_lib/operationalAlerts.ts:16`; agendado em `vercel.json:19`. Funil em `src/lib/analytics.ts` (`FunnelEventMap`) |
+| `E262` briefing ao comercial | **coberta pela #899** | o cliente não vê retorno ainda; a #899 é o que resta no assunto |
+| `E461` conta do cliente | **já estava feito** | `etapas.jsonl` diz `estado: feito` com prova de 30/12 (RPCs `correct_my_data` e `delete_my_data`, `get_my_data_access` registra leitura, telas `CustomerAccountPage` e `CustomerQuotePage`) |
+| `PF-87`/`PF-120` (E140) | **sem pendência** | zero `TODO/FIXME/WIP` no código (`grep` em `src/` e `api/` = 0 linhas) |
+
+Decisão de registo: a fila em `FILAS/Promo_Brindes_V1.md` ainda lista E140/E461 como "pode fazer agora", mas o
+`etapas.jsonl` já marca E461 como feito. A fila é gerada por script e fica atrás do dado; o que vale é o
+`etapas.jsonl` com prova.
+
+**Estado do disco ao fim da rodada:** 1 worktree (a `main`) e nenhum ramo local sem destino.
