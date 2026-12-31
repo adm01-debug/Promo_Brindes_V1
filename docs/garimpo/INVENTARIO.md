@@ -548,3 +548,35 @@ abertas e subi o Supabase local (pgtap incluso).
   `schema auth` nem os papeis `anon`/`authenticated`/`service_role`, entao `references auth.users(id)` e
   `revoke ... from anon` falham e o `add column` inteiro e desfeito. Foi o que me fez ver "coluna
   `customer_user_id` nao existe": **era o banco de teste, nao a migration**. Medicao valida = Supabase CLI.
+
+## Rodada 31/12 (noite) — vereditos com prova
+
+O que foi **conferido de verdade** nesta rodada, arquivo por arquivo. O criterio nao e "o nome da
+migration existe": conteudo igual ou superior conta como incorporado.
+
+| Item | Veredito | Prova |
+| --- | --- | --- |
+| #894 (teste do heartbeat, da #856) | **Entregue** `56da07755` | O codigo ja estava na main; so o teste ficara para tras (`plan(33)`). Resgatado, fixado em 24 h (a main reverteu 12h30 de proposito) e validado: `supabase db reset` + `supabase test db` -> `Files=72, Tests=1985, PASS`; so o arquivo -> `1..34`, 34/34. Antes do ajuste falhava em #31 (`have 86400 / want 45000`). |
+| #856 (janelas do heartbeat) | **Fechada com tag** `arquivo/20261231/vigia-janelas` | Migration `20261229090000` na main; a `20261229110000` corrigiu a retencao para 24 h; o teste foi para a #894. |
+| #892 (Z-163 guarda da curadoria) | **Entregue** `06e7a34c7` | CI 9/9 verde. `validate-product-content` 33/33, `stage-content` 4/4, `planos-indice` 12/12. |
+| #861 (fichas dos curados) | **Fechada com tag** `arquivo/20261231/z210-recado-ajuste` | Mesma linha da #892, que entrou com os dois defeitos de CI corrigidos. |
+| #888 (Z-239, limpeza dos limites) | **Fechada com tag** `arquivo/20261231/z239-retencao` — **fora por decisao do dono** | O unico conteudo exclusivo e o `delete ... interval '30 days'` dentro de `finalize_expired_site_data`. A regra e guardar tudo, sem rotina de apagar. |
+| `claude/fix-vigia-janelas-alinhadas-281229-1520` | Incorporada (teste resgatado na #894) | Tag `arquivo/20261231/vigia-janelas`. |
+| `claude/chore-crons-saem-do-minuto-zero-281229-1510` | Incorporada | 1 linha exclusiva que a main ja superou (`toMatch` tolerante a aspas); tag `arquivo/20261231/crons-minuto-zero`. |
+| `claude/fix-teste-do-token-261227-1045` | Incorporada | A main ja tem o `og-card` da Z-212; tag `arquivo/20261231/teste-do-token`. |
+| `claude/fix-busca-e-voltar-topo-261227-1520` | Incorporada | `git diff origin/main...branca -- e2e/smoke.spec.ts` vazio; tag `arquivo/20261231/busca-voltar-topo`. |
+| `claude/feat-z210-recado-ajuste-301212-1530` | Incorporada | `20261229140000_approval_note.sql`: 101 linhas uteis, **0 exclusivas**; tag `arquivo/20261231/z210-recado-ajuste`. |
+| `copilot/feat-recupera-plano-z-301230-1120` | Incorporada | `20261229120000_aprovacao_chega_ao_vendedor.sql` identica (`fd754c18`); tag `arquivo/20261231/recupera-plano-z`. |
+| `copilot/fix-conflito-plano-z-301230-1500` | Incorporada | Mesmo blob da anterior; tag `arquivo/20261231/conflito-plano-z`. |
+| #868 (E262, vigia por sequencia) | **Corrigida e aberta** `eb2e0e708` | Dois defeitos de CI de outro agente: `no-useless-assignment` em `vigiaDoComercial.ts:70` e `db lint` recusando a migration (`site_commercial_watch` era `stable` com `perform set_config`; `v_operator` nunca lido). Depois: `db lint` -> `No schema errors found`, `vigia_do_comercial` 31/31, suite `1988 PASS`. |
+
+### Metodo que vale para o resto do garimpo
+
+- **`git diff --name-only --diff-filter=A origin/main...<sha>` mente sobre migration**: nome pode ter
+  sido renomeado (`20260908_230000` -> `20260908230000`). So vale comparar **conteudo**.
+- **Contagem de linhas exclusivas** (`git show <br>:<arquivo>` linha a linha, com `grep -rqF` sobre
+  `site-supabase/supabase/migrations/`) mede perda de verdade. Linha curta (<20 caracteres) fica fora
+  da conta porque casaria por acidente.
+- **Medir com Supabase CLI**, nao com `pg-descartavel` cru: sem `schema auth` e sem os papeis
+  `anon`/`authenticated`/`service_role`, `references auth.users(id)` e `revoke ... from anon` falham e
+  o `add column` inteiro e desfeito — o "defeito" e do banco de teste, nao da migration.
