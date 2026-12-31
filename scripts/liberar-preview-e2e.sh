@@ -1,17 +1,22 @@
 #!/usr/bin/env bash
 # Libera a porta do preview antes de um passo do Playwright subir o proprio.
 #
-# O `pkill -f 'vite preview'` sozinho nao resolve: ele acerta o `npm`/`sh` do
-# webServer, mas o processo `node` que registra o `vite:command-lock` continua
-# vivo e o passo seguinte morre com `Found another Vite preview process`.
-# Aqui o dono da porta e encerrado e a porta e aguardada ate fechar.
+# Aqui o dono da porta e encerrado e a porta e aguardada ate fechar. Isto nao
+# trata preview que ja morreu e virou zumbi do PID 1 (a porta esta livre, mas o
+# `vite:command-lock` ainda o ve vivo): no container do CI quem resolve e o
+# `options: --init` do job.
 set -u
 
 PORTA="${1:-4175}"
 LIMITE="${2:-30}"
 
+if ! command -v ss >/dev/null 2>&1; then
+  # Porta ocupada ainda reprova: o Playwright nao reaproveita servidor alheio.
+  echo "aviso: ss nao esta instalado; porta ${PORTA} nao conferida" >&2
+  exit 0
+fi
+
 donos() {
-  # `ss` esta na imagem do runner; `lsof` nao.
   ss -Hltnp "sport = :${PORTA}" 2>/dev/null | grep -o 'pid=[0-9]*' | cut -d= -f2 | sort -u
 }
 

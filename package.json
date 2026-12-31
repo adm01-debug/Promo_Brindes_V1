@@ -138,7 +138,8 @@
     "metrics:weekly": "node scripts/metrics/weekly.mjs",
     "test:persuasion": "node --test tests/validate-persuasion-limits.node.mjs",
     "vitest:node": "vitest run --config vitest.node.config.ts",
-    "test:e2e:cross-firefox": "playwright test --project=desktop-firefox --workers=1"
+    "test:e2e:cross-firefox": "playwright test --project=desktop-firefox --workers=1",
+    "test:e2e:cross-webkit": "playwright test --project=desktop-webkit --workers=1"
   },
   "dependencies": {
     "@fontsource/dm-serif-display": "^5.3.1",
