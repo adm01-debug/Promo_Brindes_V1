@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "1a9cae56a180d12554487fb5994936f1ad73ea46",
+  "sha": "83237e61446766e8186dac9a662457013e1b6d32",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-31 22:20 UTC",
+  "generated_at": "2026-12-31 23:11 UTC",
   "files_total": 1816,
   "code_files": 1339,
   "code_lines": 191354,
@@ -95145,10 +95145,19 @@
   }
  },
  "git": {
-  "sha": "1a9cae56a180d12554487fb5994936f1ad73ea46",
+  "sha": "83237e61446766e8186dac9a662457013e1b6d32",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "83237e6",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "chore(docs): registra Z-217 e Z-218 adiadas por decisao do coordenador em 31/12 (mural 11118) (#919)",
+    "files": [
+     "docs/execucao/PLANO_Z_PROGRESSO.md"
+    ]
+   },
    {
     "sha": "1a9cae5",
     "date": "2026-12-31",
@@ -95498,13 +95507,6 @@
      "site-supabase/supabase/volta/20261230113000_vigia_do_comercial.volta.sql",
      "site-supabase/supabase/volta/20261230140000_funil_do_site.volta.sql"
     ]
-   },
-   {
-    "sha": "f31b07e",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "feat(z163,z164): as 30 fichas de produto curado que so existiam na branch da #864 (#881)",
-    "files": []
    }
   ],
   "hot_files": [
@@ -95513,12 +95515,12 @@
     9
    ],
    [
-    "docs/garimpo/INVENTARIO.md",
+    "docs/execucao/PLANO_Z_PROGRESSO.md",
     4
    ],
    [
-    "docs/execucao/PLANO_Z_PROGRESSO.md",
-    3
+    "docs/garimpo/INVENTARIO.md",
+    4
    ],
    [
     "tests/validate-product-content.node.mjs",

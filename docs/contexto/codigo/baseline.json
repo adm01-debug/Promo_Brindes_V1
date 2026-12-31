@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1a9cae56a180d12554487fb5994936f1ad73ea46",
+  "commit": "83237e61446766e8186dac9a662457013e1b6d32",
   "branch": "main",
-  "data_commit": "2026-12-31T22:08:50Z",
+  "data_commit": "2026-12-31T22:31:36Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "83237e6",
+    "data": "2026-12-31",
+    "assunto": "chore(docs): registra Z-217 e Z-218 adiadas por decisao do coordenador em 31/12 (mural 11118) (#919)"
+   },
    {
     "sha": "1a9cae5",
     "data": "2026-12-31",
@@ -126,18 +131,13 @@
     "sha": "f576293",
     "data": "2026-12-31",
     "assunto": "feat(whatsapp): confirmacao diz quando a primeira resposta comeca (Z-221/A15) (#890)"
-   },
-   {
-    "sha": "bdbde58",
-    "data": "2026-12-31",
-    "assunto": "fix(e2e): assercao do Playwright espera 15 s no CI (#849) (#886)"
    }
   ],
   "arquivos_mudados_7d": 537,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 202
+    "mudancas": 201
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 68
+    "mudancas": 69
    },
    {
     "pasta": "scripts/check-performance-budget.mjs",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "tests/api/contracts",
-    "mudancas": 31
+    "mudancas": 30
    },
    {
     "pasta": "src/components/magazine",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 202
+    "mudancas": 201
    },
    {
     "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 68
+    "mudancas": 69
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
@@ -254,12 +254,12 @@
     "mudancas": 20
    },
    {
-    "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
+    "arquivo": "src/App.tsx",
     "mudancas": 19
    },
    {
-    "arquivo": "src/App.tsx",
-    "mudancas": 19
+    "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
+    "mudancas": 18
    },
    {
     "arquivo": "docs/plano-z/05-blocos-I-J-K-L.md",

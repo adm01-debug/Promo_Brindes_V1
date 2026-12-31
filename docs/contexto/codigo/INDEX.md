@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1a9cae56a180d12554487fb5994936f1ad73ea46` (2026-12-31T22:08:50Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `83237e61446766e8186dac9a662457013e1b6d32` (2026-12-31T22:31:36Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -223,8 +223,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (202)
-- docs/execucao/PLANO_Z_PROGRESSO.md (68)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (201)
+- docs/execucao/PLANO_Z_PROGRESSO.md (69)
 - scripts/check-performance-budget.mjs (59)
 - src/styles.css (46)
 - docs/plano-z/04-blocos-G-H.md (26)
@@ -237,7 +237,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/inventario-afirmacoes/afirmacoes.json (21)
 - package.json (20)
 - shared/site-database.types.ts (20)
-- docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (19)
+- src/App.tsx (19)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -489,6 +489,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-31 `83237e6` chore(docs): registra Z-217 e Z-218 adiadas por decisao do coordenador em 31/12 (mural 11118) (#919)
 - 2026-12-31 `1a9cae5` fix(feed): so promete personalizacao quando o produto permite (PF-19) (#918)
 - 2026-12-31 `8a45e94` fix(conteudo): curado sem ficha barra o validador em qualquer pasta (Z-163) (#916)
 - 2026-12-31 `a4bd831` fix: vigia do comercial avisa toda retirada, registra o aviso e não tira permissão do vendedor (#899)
@@ -503,7 +504,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-31 `47849c4` docs(garimpo): registra os vereditos da tarde de 31/12 (#866, #875, #903, #904) (#905)
 - 2026-12-31 `fcdccf0` docs(garimpo): o inventario fecha a rodada de 31/12 com os vereditos provados (#903)
 - 2026-12-31 `b823479` infra: Firefox e WebKit em passos separados, sem o preview anterior derrubar o seguinte (#901)
-- 2026-12-31 `edfdbbb` infra: release só pelo botão, com índice e regras atualizados (#900)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
