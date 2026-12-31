@@ -3,6 +3,8 @@
 -- linha do tempo, e o check nao aceita mais os registros que ja estiverem gravados.
 -- Aplicar com o banco vazio dessas pendencias, ou aceitar que os registros de
 -- commercial_watch_alert/commercial_outcome sejam removidos antes.
+begin;
+
 do $$
 declare
   v_alertas bigint;
@@ -27,3 +29,5 @@ alter table site_private.quote_request_events
 alter table site_private.quote_request_events
   add constraint quote_request_events_event_type_check
   check (event_type in ('received', 'status_changed', 'message', 'proposal_published', 'adjustment_requested', 'data_erased', 'titular_action', 'followup_reminder'));
+
+commit;

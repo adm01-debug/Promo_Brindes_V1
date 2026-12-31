@@ -81,6 +81,9 @@
 .approval__responses ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
 .approval__responses li { font-size: .88rem; color: var(--ink); }
 .approval__responses small { color: var(--muted, #6b6b63); }
+/* Z-210: o recado do ajuste aparece aqui. Sem esta regra ele herda a margem de 10px
+   e o cinza da legenda do bloco, e o pedido do cliente some no meio da lista. */
+.approval__responses li p { margin: 2px 0 0; font-size: .84rem; color: var(--ink); }
 
 /* Z-157: soma estimada por quantidade. Cinza, sempre como referencia de volume. */
 .approval__price-sum { margin: 24px 0 0; padding: 18px 20px; border: 1px solid var(--line, #e2ded2); border-radius: 16px; background: #fff; }
