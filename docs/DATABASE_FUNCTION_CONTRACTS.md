@@ -59,7 +59,7 @@ Todas usam `errcode = '22023'` (invalid_text_representation, reaproveitado como
 | `invalid_shared_selection_management_token` | `revoke_site_shared_selection` | `api/shared-selections.ts` | ver arquivo |
 | `invalid_selection_reference_set` | `normalize_selection_references` | fronteira interna; wrappers convertem para o erro público do fluxo | não exposto diretamente |
 | `invalid_shared_selection_rate_limit` | `consume_shared_selection_action_limit` | `api/_lib/sharedSelections.ts` | erro de configuração; não expor detalhe |
-| `invalid_approval_action`, `invalid_approval_name` | `record_approval_event` | Defesa em profundidade: `api/_lib/sharedSelections.ts` recusa a ação fora da lista (422) e corta o nome em 60 antes de chamar | genérico |
+| `invalid_approval_action`, `invalid_approval_name`, `invalid_approval_note` | `record_approval_event` | Defesa em profundidade: `api/_lib/sharedSelections.ts` recusa a ação fora da lista (422) e corta o nome em 60 antes de chamar | genérico |
 | `unknown_selection` | `record_approval_event`, `approval_events_for_token` | `api/_lib/sharedSelections.ts`: vira 404 `shared_selection_not_found`, sem dizer se o link existiu | "Este link já foi revogado ou expirou." |
 | `invalid_shared_selection_links` | `link_my_shared_selections`, `link_site_shared_selections` | Defesa em profundidade: `src/lib/linkOwnership.ts` só envia o que está guardado e `api/_lib/sharedSelections.ts` valida antes (422). Melhor esforço: a tela não mostra nada | n/a |
 | `janela_invalida`, `limite_invalido`, `nome_obrigatorio`, `origem_obrigatoria`, `parametro_invalido`, `tipos_obrigatorios` | Kit de eventos promo-tarefas 0.23.0 (`eventos_*`, `20261226215000_promo_eventos.sql`) | Só operação administrativa com `service_role`: cadastro de destino, reenvio e teste de rota. Nenhuma tela do site chama | n/a |
@@ -149,6 +149,9 @@ Todas usam `errcode = '22023'` (invalid_text_representation, reaproveitado como
 | `moment_limit_reached` (`errcode P0001`) | `save_my_moment` (limite de 50 momentos por conta, o mesmo anotado em `customer_moments`) | `MOMENT_LIMIT` em `src/lib/relationshipMoments.ts` mostra "N de 50" na lista antes de tentar | erro visível no bloco "Meus momentos" |
 | `moment_rate_limited` (`errcode P0001`) | `save_my_moment` (`public.check_site_rate_limit`, chave `moment-save:<uid>`, 30 gravações por hora) | `rpcError` traduz para "Aguarde alguns minutos e tente de novo." | erro visível no bloco "Meus momentos" |
 | `moment_id_invalid` (`errcode 22023`) | `delete_my_moment` (id nulo) | `delete_my_moment` devolve `false` para momento de outra conta e a tela avisa | aviso na lista |
+| `invalid_quote_outcome` (`errcode 22023`) | `record_quote_outcome` (E262) recusa desfecho fora de ganho/perdido | a funcao e chamada pelo backoffice comercial (`src/lib/commercialBackoffice.ts`); valor invalido so chega por chamada manual | erro devolvido ao chamador |
+| `loss_reason_required` (`errcode 22023`) | `record_quote_outcome` (E262) recusa perdido sem motivo | o motivo precisa estar entre os sete aprovados na propria funcao; vazio e recusado antes de gravar | erro devolvido ao chamador |
+| `won_has_no_loss_reason` (`errcode 22023`) | `record_quote_outcome` (E262) recusa ganho com motivo de perda | ganho grava a data de fechamento e nenhum motivo; os dois campos nao se misturam | erro devolvido ao chamador |
 
 **Leitura honesta desta tabela**: a maioria das mensagens `invalid_*` de `create_site_*`
 não tem tratamento HTTP específico porque **não deveriam ser alcançáveis** — a validação
