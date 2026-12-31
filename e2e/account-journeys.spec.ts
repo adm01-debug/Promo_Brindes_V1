@@ -19,35 +19,28 @@ import {
 // a resposta que ela mostra, não a entrega do e-mail (ensaio humano, PF-26).
 
 const titular = novoTitular('f6f6f6f6-ffff-4fff-8fff-ffffffffffff', 'jornada@empresa.com');
-// Valor de fixture, sem uso real; fica numa constante para o detector de
-// segredos do CI (gitleaks) não ler `password: '<literal>'` como chave vazada.
-const senhaDaConta = 'senha-forte-2026';
 
 test.beforeEach(async ({ page }) => {
   await mockCatalog(page);
 });
 
-test('criar conta pede confirmação do e-mail e manda o link de volta para a área do cliente', async ({ page }) => {
-  let signup: { url: URL; body: Record<string, unknown> } | undefined;
-  await page.route('**/auth/v1/signup**', (route) => {
-    signup = { url: new URL(route.request().url()), body: route.request().postDataJSON() };
-    // Com confirmação de e-mail ligada o Auth devolve o usuário sem sessão.
-    return json(route, { ...authUser({ id: titular.id, email: titular.email }), email_confirmed_at: null, confirmation_sent_at: '2026-12-01T12:00:00Z' });
-  });
+test('cadastro livre fechado: a tela de acesso pede convite do administrador e nao chama o cadastro', async ({ page }) => {
+  let chamouCadastro = false;
+  await page.route('**/auth/v1/signup**', (route) => { chamouCadastro = true; return route.abort(); });
 
   await page.goto('/entrar');
-  await page.getByRole('button', { name: 'Prefiro criar uma senha' }).click();
-  await expect(page.getByRole('heading', { name: 'Criar meu acesso' })).toBeVisible();
-  await page.getByLabel('E-mail').fill('  Jornada@Empresa.com ');
-  await page.locator('#customer-password').fill('curta');
-  await expect(page.getByRole('button', { name: /Criar acesso/ })).toBeDisabled();
-  await page.locator('#customer-password').fill(senhaDaConta);
-  await page.getByRole('button', { name: /Criar acesso/ }).click();
+  await expect(page.getByRole('button', { name: 'Prefiro criar uma senha' })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Criar meu acesso' })).toHaveCount(0);
+  await expect(page.locator('#customer-password')).toHaveCount(0);
+  await page.getByRole('button', { name: /Preciso criar um acesso/ }).click();
+  await expect(page.getByText(/O cadastro livre est. fechado\. Pe.a acesso ao administrador\./)).toBeVisible();
+  expect(chamouCadastro).toBe(false);
+});
 
-  await expect(page.getByRole('status').filter({ hasText: 'Conta criada. Confirme o link enviado ao seu e-mail.' })).toBeVisible();
-  await expect(page).toHaveURL(/\/entrar$/);
-  expect(signup?.body).toMatchObject({ email: 'jornada@empresa.com', password: senhaDaConta });
-  expect(signup?.url.searchParams.get('redirect_to')).toMatch(/\/auth\/confirm\?next=%2Fminha-conta$/);
+test('/entrar?motivo=criar-conta abre com o aviso de acesso por convite', async ({ page }) => {
+  await page.goto('/entrar?motivo=criar-conta');
+  await expect(page.getByText(/O cadastro livre est. fechado\. Pe.a acesso ao administrador\./)).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Prefiro criar uma senha' })).toHaveCount(0);
 });
 
 test('entrar com senha: erro de credencial é explicado e o acerto abre o histórico', async ({ page }) => {
