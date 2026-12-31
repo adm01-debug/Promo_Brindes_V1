@@ -6,7 +6,8 @@
     "docs/mockups-flags-d7-20261201",
     "docs/mockups-titular-mg6-mg7-20261209",
     "docs/mockups-particulas-ver-com-minha-marca-20261224",
-    "docs/mockups-particulas-meus-mockups-20261225"
+    "docs/mockups-particulas-meus-mockups-20261225",
+    "docs/mockups-cinco-elementos-20261231"
   ],
   "approvals": [
     {
@@ -96,6 +97,19 @@
       "screen": "Revelação em pontos das miniaturas de \"Meus mockups\" (conta do cliente)",
       "decision": "aprovado",
       "evidence": "Dono viu a proposta (desktop e celular, três momentos da animação) na sessão de 2026-12-25 e devolveu a lista de próximos passos com \"Implementar o efeito na galeria Meus mockups\", que pelas regras dele manda executar; implementada e mergeada na PR #794 (commit 8c91d0c). Na proposta o fundo da miniatura aparece bege; no site ele segue o branco do cartão, como já era.",
+      "documentedIn": [
+        "docs/aprovacoes-visuais/REGISTRO.md"
+      ]
+    },
+    {
+      "id": "AV-2026-12-31-cinco-elementos-sem-estilo",
+      "pr": 904,
+      "mergeCommit": "1ae48bc7b9a1359e9b23c7ad957121f02ced12dc",
+      "approvedBy": "adm01-debug",
+      "approvedAt": "2026-12-31",
+      "screen": "Cinco elementos sem estilo: botão secundário (tendências, logo da marca e kit de marca), \"Abrir pedido\" no back-office, aviso de erro no detalhe do orçamento, situação da etapa no montador de kit e carregamento do produto",
+      "decision": "aprovado",
+      "evidence": "Dono recebeu a proposta em imagens (desktop e celular) na sessão de 2026-12-31 e respondeu \"Aprovar o visual\"; implementada e mergeada na PR #904 (commit 1ae48bc). Os cinco elementos foram comparados com a proposta em 1280 e 390 px.",
       "documentedIn": [
         "docs/aprovacoes-visuais/REGISTRO.md"
       ]
@@ -560,6 +574,24 @@
       "width": 2560,
       "height": 1800,
       "bytes": 149443
+    },
+    {
+      "path": "docs/mockups-cinco-elementos-20261231/cinco-elementos-celular.png",
+      "kind": "proposta",
+      "approvalId": "AV-2026-12-31-cinco-elementos-sem-estilo",
+      "sha256": "0675d34d8a976e485d9d09ff5db320c7f14560519ff8338d8c72e6b7a1bb1927",
+      "width": 780,
+      "height": 5772,
+      "bytes": 390525
+    },
+    {
+      "path": "docs/mockups-cinco-elementos-20261231/cinco-elementos-desktop.png",
+      "kind": "proposta",
+      "approvalId": "AV-2026-12-31-cinco-elementos-sem-estilo",
+      "sha256": "2a42bb27ffc2893b6b453d69cfceb1b617610d5314dfc16d405e19b88548fb14",
+      "width": 2560,
+      "height": 3252,
+      "bytes": 396840
     }
   ]
 }
