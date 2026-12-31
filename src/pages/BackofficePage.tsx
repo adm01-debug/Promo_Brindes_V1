@@ -156,7 +156,7 @@ function BackofficeList({
           Acompanhe os pedidos do site, mude o estágio do atendimento e publique a proposta versionada.
           {page?.operator ? ` Operador: ${page.operator}.` : ''}
         </p>{/* A fila de contatos so tinha link de volta; sem este a rota /admin/contatos nao tem nenhuma entrada. Em uma linha para nao deslocar as referencias de linha do indice de planos, que outra PR aberta edita. */}
-        <Link to="/admin/contatos" className="button button--outline button--compact">Ir para os contatos <ArrowRight aria-hidden="true" size={16} /></Link>
+        <Link to="/admin/contatos" className="button button--outline button--compact">Ir para os contatos <ArrowRight aria-hidden="true" size={16} /></Link> <Link to="/admin/convites" className="button button--outline button--compact">Convites de acesso <ArrowRight aria-hidden="true" size={16} /></Link>
       </div>
       <form className="customer-pagination" onSubmit={onSubmitSearch} role="search">
         <label htmlFor="backoffice-search">Buscar por protocolo, empresa, contato, e-mail ou telefone</label>
