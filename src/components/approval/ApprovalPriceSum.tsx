@@ -67,19 +67,23 @@ export default function ApprovalPriceSum({ items, variant = 'pagina' }: Approval
   }
 
   if (!somas.length) return null;
-  const classe = variant === 'revista' ? 'price-sum price-sum--revista' : 'approval__price-sum price-sum';
+  // A revista nao leva a classe `price-sum`: o CSS da aprovacao fica carregado
+  // quando a pessoa navega entre as duas telas e vazaria para a folha.
+  const revista = variant === 'revista';
+  const classe = revista ? 'price-sum--revista' : 'approval__price-sum price-sum';
+  const Titulo = revista ? 'h3' : 'h2';
 
   return (
     <aside className={classe} aria-labelledby={`price-sum-${variant}`}>
-      <h2 id={`price-sum-${variant}`}><ShoppingBasket size={18} /> Soma estimada</h2>
+      <Titulo id={`price-sum-${variant}`}>{revista ? null : <ShoppingBasket size={18} />} Soma estimada</Titulo>
       <button className="price-sum__toggle" type="button" onClick={alternar} aria-pressed={ligado}>
         {ligado ? 'Ocultar a soma' : 'Mostrar a soma'}
       </button>
       {ligado ? (
         <>
           <ul className="price-sum__lines">
-            {somas.map((item) => (
-              <li key={item.sku}>
+            {somas.map((item, posicao) => (
+              <li key={`${item.sku}-${posicao}`}>
                 <span className="price-sum__name">{item.name}</span>
                 <span className="price-sum__qty">{item.quantidade} un. {item.quantidade < item.faixa.quantidade ? `(faixa de ${item.faixa.quantidade})` : null}</span>
                 <span className="price-sum__value">{formatarMoeda(item.total, item.faixa.moeda)}</span>

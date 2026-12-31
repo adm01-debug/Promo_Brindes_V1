@@ -70,4 +70,22 @@ describe('ApprovalPriceSum', () => {
     render(<ApprovalPriceSum items={[{ sku: 'SKU-A', name: 'Caneta', quantity: 200 }, { sku: 'SKU-Z', name: 'Kit', quantity: 50 }]} />);
     expect(await screen.findByText(/1 peça fica fora da soma/)).toBeInTheDocument();
   });
+
+  it('na revista usa classe propria e nao herda a caixa da pagina de aprovacao', async () => {
+    mocks.fetch.mockResolvedValue(BANDAS['SKU-A']);
+    render(<ApprovalPriceSum variant="revista" items={[{ sku: 'SKU-A', name: 'Caneta', quantity: 100 }]} />);
+    const bloco = await screen.findByRole('complementary', { name: 'Soma estimada' });
+    expect(bloco).toHaveClass('price-sum--revista', { exact: true });
+    expect(screen.getByRole('heading', { level: 3, name: 'Soma estimada' })).toBeInTheDocument();
+  });
+
+  it('soma o mesmo produto em duas cores como duas linhas', async () => {
+    mocks.fetch.mockResolvedValue(BANDAS['SKU-A']);
+    const erro = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    render(<ApprovalPriceSum variant="revista" items={[{ sku: 'SKU-A', name: 'Caneta', quantity: 100 }, { sku: 'SKU-A', name: 'Caneta', quantity: 200 }]} />);
+    expect(await screen.findAllByRole('listitem')).toHaveLength(2);
+    expect(screen.getByText(/3\.000,00/)).toBeInTheDocument();
+    expect(erro).not.toHaveBeenCalled();
+    erro.mockRestore();
+  });
 });
