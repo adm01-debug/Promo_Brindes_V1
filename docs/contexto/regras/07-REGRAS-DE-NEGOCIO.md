@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e5699a87b0` · branch `main` · 2026-12-31 08:37 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `19f86d37cb` · branch `main` · 2026-12-31 08:54 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1114,7 +1114,7 @@ Transições declaradas no banco — linhas que as migrations inserem em tabela 
 
 - **eventSchema** (`api/client-errors.ts`, z.object):
   ```ts
-  { occurrence: z.string().uuid(), occurredAt: z.string().datetime({ offset: true }).optional(), errorClass: z.string().min(1).max(80).optional(), route: z.string().max(200).optional(), // `unknown` existe: navegador que n?o se declara ainda precisa ser contado. userAgentKind: z.enum(["desktop", "mobile", "tablet", "bot", "unknown"]), incidentId: z.string().min(1).max(16).optional(), reason: z.string().regex(REASON).optional(), commit: z.string().min(7).max(40).optional(), }
+  { occurrence: z.string().uuid(), occurredAt: z.string().datetime({ offset: true }).optional(), errorClass: z.string().min(1).max(80).optional(), route: z.string().max(200).optional(), // `unknown` existe: navegador que não se declara ainda precisa ser contado. userAgentKind: z.enum(["desktop", "mobile", "tablet", "bot", "unknown"]), incidentId: z.string().min(1).max(16).optional(), reason: z.string().regex(REASON).optional(), commit: z.string().min(7).max(40).optional(), }
   ```
 - **bodySchema** (`api/client-errors.ts`, z.object):
   ```ts

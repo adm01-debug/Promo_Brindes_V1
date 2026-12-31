@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e5699a87b03a31fd5c3dc2a674828ca190d0ed45",
+  "commit": "19f86d37cbde3b07798d46dc0f54e929ef5bf97e",
   "branch": "main",
-  "data_commit": "2026-12-31T08:36:52Z",
+  "data_commit": "2026-12-31T08:53:11Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "19f86d3",
+    "data": "2026-12-31",
+    "assunto": "fix: corrige acentuacao corrompida em comentarios (4 arquivos)"
+   },
    {
     "sha": "e5699a8",
     "data": "2026-12-31",
@@ -126,18 +131,13 @@
     "sha": "5c17497",
     "data": "2026-12-28",
     "assunto": "chore(deps): bump the npm-minor-and-patch group with 7 updates (#845)"
-   },
-   {
-    "sha": "e5abb31",
-    "data": "2026-12-28",
-    "assunto": "fix: busca de Catálogos volta ao lugar e a seta de topo deixa de cobrir o duelo (#836)"
    }
   ],
   "arquivos_mudados_7d": 528,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 219
+    "mudancas": 218
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 219
+    "mudancas": 218
    },
    {
     "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -282,10 +282,6 @@
     "mudancas": 17
    },
    {
-    "arquivo": ".env.example",
-    "mudancas": 16
-   },
-   {
     "arquivo": "api/site-page.ts",
     "mudancas": 16
    },
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "tests/api/site-page.test.ts",
+    "mudancas": 16
+   },
+   {
+    "arquivo": "vercel.json",
     "mudancas": 16
    }
   ],
