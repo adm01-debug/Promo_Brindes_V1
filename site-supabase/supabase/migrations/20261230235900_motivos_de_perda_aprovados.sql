@@ -43,7 +43,9 @@ as $function$
   order by r.position;
 $function$;
 
-revoke all on function public.get_site_loss_reasons() from public;
+-- No Supabase o anon ja recebe EXECUTE direto na funcao criada, entao o revoke
+-- de public sozinho nao tira o visitante; vai revogado tambem dele.
+revoke all on function public.get_site_loss_reasons() from public, anon;
 -- Motivo de perda e informacao interna: o vendedor chama logado. Visitante nao executa.
 grant execute on function public.get_site_loss_reasons() to authenticated, site_api, service_role;
 
