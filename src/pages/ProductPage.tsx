@@ -117,7 +117,7 @@ export default function ProductPage() {
   }
 
   const quantityAdjustment = product && requestedQuantity !== null && requestedQuantity < product.minQuantity
-    ? `Ajustamos para o minimo deste item: ${product.minQuantity}.`
+    ? `Ajustamos para o mínimo deste item: ${product.minQuantity}.`
     : '';
 
   function adjustQuantity(delta: number) {

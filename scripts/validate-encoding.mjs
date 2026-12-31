@@ -102,20 +102,6 @@ const SEM_ACENTO_NO_CONTEUDO = new Map(Object.entries({
 /** Onde a palavra sem acento é dado de comparação ou tela interna, não texto do site. */
 const SEM_ACENTO_FORA = ['src/lib/search.ts', 'src/lib/searchRelevance.ts', 'shared/persuasionLimits.ts', 'src/pages/admin/'];
 
-/**
- * Defeitos já conhecidos em arquivos presos a PR aberta (803, 804, 798/801).
- * Cada linha sai daqui quando o texto for corrigido; sobra não reprova.
- */
-export const PENDENTES = [
-  ['src/components/QuoteDrawer.tsx', 'pr&eacute;via'],
-  ['src/components/QuoteDrawer.tsx', 'Selecao de brindes'],
-  ['src/pages/SharedSelectionPage.tsx', 'Selecao de brindes'],
-  ['src/lib/handoffLink.ts', 'Selecao de brindes'],
-  ['src/pages/ProductPage.tsx', 'Ajustamos para o minimo'],
-  ['api/shared-selections.ts', 'O QR do presente nao esta'],
-  ['api/shared-selections.ts', 'as pecas do kit'],
-];
-
 // "a??o", "cart?o", "D? um"; `?q=` é URL, não acento perdido.
 const INTERROGACAO = /\p{L}\?{1,3}(?![\p{L}\p{N}_-]*=)\p{L}|\p{L}\? [\p{Ll}?]/gu;
 const ENTIDADE_DE_ACENTO = /&[A-Za-z](?:acute|grave|circ|tilde|cedil|uml);/g;
@@ -162,7 +148,6 @@ export function findBrokenText(codigo, arquivo) {
   const conferirPalavras = !SEM_ACENTO_FORA.some((fora) => rel.startsWith(fora));
   const achados = [];
   for (const { texto, prosa, decodificado, line } of textos) {
-    if (PENDENTES.some(([file, trecho]) => file === rel && texto.includes(trecho))) continue;
     for (const [sequence] of texto.matchAll(INTERROGACAO)) achados.push({ line, sequence, suggestion: 'a letra acentuada no lugar do "?"' });
     if (!decodificado) {
       for (const [sequence] of texto.matchAll(ENTIDADE_DE_ACENTO)) achados.push({ line, sequence, suggestion: 'a própria letra acentuada' });

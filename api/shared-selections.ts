@@ -133,7 +133,7 @@ export default async function handler(request: ApiRequest, response: ApiResponse
       // recurso fica desligado em vez de cair num segredo adivinhado.
       const secret = presentTokenSecret();
       if (!secret) {
-        throw new SiteDatabaseError('O QR do presente nao esta disponivel agora.', 'present_token_unavailable', 503);
+        throw new SiteDatabaseError('O QR do presente não está disponível agora.', 'present_token_unavailable', 503);
       }
       const token = await encryptPresentPayload({
         c: payload.campaign,
@@ -141,7 +141,7 @@ export default async function handler(request: ApiRequest, response: ApiResponse
         i: payload.items,
       }, secret);
       if (!token) {
-        throw new SiteDatabaseError('Confira o nome da campanha e as pecas do kit.', 'invalid_present_payload', 422);
+        throw new SiteDatabaseError('Confira o nome da campanha e as peças do kit.', 'invalid_present_payload', 422);
       }
       response.status(201).json({ token, path: `/presente/${token}` });
       return;
