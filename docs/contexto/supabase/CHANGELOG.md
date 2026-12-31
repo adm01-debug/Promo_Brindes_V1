@@ -2,6 +2,12 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-31 02:21 UTC
+
+- **functions** adicionado (1): `public.approval_activity_for_email_hash(p_email_hash text)`
+- **functions** alterado (2): `site_private.assert_site_operator()`, `site_private.log_pii_read(p_table_name text, p_subject uuid, p_row_count integer, p_filter text, p_actor_kind text)`
+- **migrations** adicionado (1): `20261229120000_aprovacao_chega_ao_vendedor`
+
 ## 2026-12-31 01:20 UTC
 
 - **colunas** adicionado (1): `site_private.approval_events.recado`

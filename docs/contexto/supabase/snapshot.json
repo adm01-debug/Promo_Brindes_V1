@@ -9463,6 +9463,41 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_email_hash text",
+        "callers": {
+          "code": [
+            {
+              "file": "src/lib/commercialBackoffice.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Z-218: o que quem recebeu o link de aprovacao respondeu, achado pelo sha256 do e-mail do pedido (42501 nos demais; 22023 para hash invalido). Le site_private.shared_selections por person_email_sha256, devolve {\"eventos\": [...], \"links\": n} e registra a leitura em pii_read_audit_log.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "72e80309a29934e3",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "approval_activity_for_email_hash",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_token uuid",
         "callers": {
           "code": [],
@@ -13976,6 +14011,10 @@
               "hits": 1
             },
             {
+              "file": "site-supabase/supabase/migrations/20261229120000_aprovacao_chega_ao_vendedor.sql",
+              "hits": 1
+            },
+            {
               "file": "site-supabase/supabase/migrations/20261230113000_vigia_do_comercial.sql",
               "hits": 2
             },
@@ -13984,9 +14023,10 @@
               "hits": 1
             }
           ],
-          "code_total_files": 12,
+          "code_total_files": 13,
           "cron": [],
           "db": [
+            "public.approval_activity_for_email_hash",
             "public.cancel_site_notification_backlog",
             "public.close_site_quote_with_outcome",
             "public.get_site_notification_delivery_report",
@@ -15985,11 +16025,16 @@
             {
               "file": "site-supabase/supabase/migrations/20261226213000_include_consent_receipts_in_export.sql",
               "hits": 6
+            },
+            {
+              "file": "site-supabase/supabase/migrations/20261229120000_aprovacao_chega_ao_vendedor.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 10,
+          "code_total_files": 11,
           "cron": [],
           "db": [
+            "public.approval_activity_for_email_hash",
             "public.export_my_data",
             "public.get_my_data_access",
             "public.get_my_quote_request",
@@ -20684,6 +20729,12 @@
         "statements": 4,
         "statements_sha": "eda14868c5d4631a",
         "version": "20261229110000"
+      },
+      {
+        "name": "aprovacao_chega_ao_vendedor",
+        "statements": 4,
+        "statements_sha": "0aa91e152da2a097",
+        "version": "20261229120000"
       },
       {
         "name": "client_errors",
