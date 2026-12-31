@@ -71,6 +71,19 @@ entrega ao cliente algo que ninguém testou.
 | E — fechadas por verificação | 3 |
 | F — ligam depois do gate | 5 |
 | **Total** | **73** |
+| **Indice depois desta rodada** | **233 de 300 com evidencia** (230 + as 3 do grupo E) |
 
 Nada aqui foi dispensado sem prova. As **61 etapas dos grupos B, C, D e F** dependem de
 gente, fornecedor ou decisão — continuam abertas de propósito.
+
+## Duas etapas novas fechadas nesta rodada (31/12, 16h)
+
+O garimpo de 31/12 achou o que estas duas pediam e conferiu linha por linha:
+
+| Etapa | O que a etapa pedia | Prova | Onde |
+|---|---|---|---|
+| E140 | Coletor de erros, vigia de rotina e funil sem dado pessoal | `api/cron-watchdog.ts` chama `clientErrorAlerts` e `cronHeartbeats`; `cron_watchdog_failed` em `api/_lib/operationalAlerts.ts:16`; agendado em `vercel.json:19`; funil em `api/_lib/analytics.ts` | na `main` |
+| E461 | Perfil, linha do tempo, exclusao de dados e auditoria do cliente | `src/pages/CustomerAccountPage.tsx` tem perfil, LGPD art. 18 (acesso, exportar, corrigir, encerrar) e `claim_my_quote_requests` registra a leitura | na `main` |
+
+Com elas o **indice vai a 233**. O que falta continua sendo o que depende de gente: as 53
+do Gate T e do Gate V, as 5 ligadas atras de flag e as 5 bloqueadas fora do repositorio.
