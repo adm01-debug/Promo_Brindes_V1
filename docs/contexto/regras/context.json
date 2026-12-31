@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "5543e8e2125bd7bfce44a66a59166e8e0623055d",
+  "sha": "f5f40ee777729908f8966c4ccae6c87b07188f8a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-31 11:08 UTC",
-  "files_total": 1811,
+  "generated_at": "2026-12-31 12:27 UTC",
+  "files_total": 1812,
   "code_files": 1336,
   "code_lines": 190785,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
@@ -94916,10 +94916,19 @@
   }
  },
  "git": {
-  "sha": "5543e8e2125bd7bfce44a66a59166e8e0623055d",
+  "sha": "f5f40ee777729908f8966c4ccae6c87b07188f8a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "f5f40ee",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "chore: relatório da auditoria de branches remotas de 31/12 (#893)",
+    "files": [
+     "docs/auditoria-branches-261231.md"
+    ]
+   },
    {
     "sha": "5543e8e",
     "date": "2026-12-31",
@@ -95471,48 +95480,12 @@
      "src/pages/catalogs.css",
      "src/styles.css"
     ]
-   },
-   {
-    "sha": "d440cb2",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "feat: etapas do plano Z executáveis (formulários, modo escolha, verificador e progresso) (#840)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/MATRIZ_INDEX.md",
-     "docs/decisoes/2026-12-26-zd-10-rpc-importacao-revista.md",
-     "docs/execucao/PLANO_Z_PROGRESSO.md",
-     "docs/plano-z/02-blocos-C-D.md",
-     "docs/plano-z/03-blocos-E-F.md",
-     "docs/plano-z/05-blocos-I-J-K-L.md",
-     "docs/plano-z/relatorio-bloco-h.md",
-     "docs/plano-z/relatorio-kit.md",
-     "e2e/smoke.spec.ts",
-     "scripts/validate-persuasion-limits.mjs",
-     "shared/persuasionLimits.ts",
-     "shared/productContentTypes.ts",
-     "src/components/ConversationForm.test.tsx",
-     "src/components/ConversationForm.tsx",
-     "src/lib/afterPointerRelease.test.ts",
-     "src/lib/afterPointerRelease.ts",
-     "src/lib/analytics.test.ts",
-     "src/lib/analytics.ts",
-     "src/lib/feedCurados.ts",
-     "src/pages/IdeaAiPage.test.tsx",
-     "src/pages/IdeaAiPage.tsx",
-     "src/pages/QuotePage.context.test.tsx",
-     "src/pages/QuotePage.tsx",
-     "src/pages/SwipePage.test.tsx",
-     "src/pages/SwipePage.tsx",
-     "tests/planos-indice.node.mjs",
-     "tests/validate-persuasion-limits.node.mjs"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    16
+    15
    ],
    [
     "docs/DATABASE_DICTIONARY.md",
@@ -95523,10 +95496,6 @@
     8
    ],
    [
-    "docs/execucao/PLANO_Z_PROGRESSO.md",
-    6
-   ],
-   [
     "docs/DATABASE_FUNCTION_CONTRACTS.md",
     5
    ],
@@ -95535,11 +95504,11 @@
     5
    ],
    [
-    "src/styles.css",
-    4
+    "docs/execucao/PLANO_Z_PROGRESSO.md",
+    5
    ],
    [
-    "e2e/smoke.spec.ts",
+    "src/styles.css",
     4
    ],
    [
@@ -95584,6 +95553,10 @@
    ],
    [
     "scripts/gerar-indice-etapas.mjs",
+    3
+   ],
+   [
+    "e2e/smoke.spec.ts",
     3
    ],
    [

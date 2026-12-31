@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5543e8e2125bd7bfce44a66a59166e8e0623055d",
+  "commit": "f5f40ee777729908f8966c4ccae6c87b07188f8a",
   "branch": "main",
-  "data_commit": "2026-12-31T11:07:56Z",
+  "data_commit": "2026-12-31T11:52:03Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "f5f40ee",
+    "data": "2026-12-31",
+    "assunto": "chore: relatório da auditoria de branches remotas de 31/12 (#893)"
+   },
    {
     "sha": "5543e8e",
     "data": "2026-12-31",
@@ -126,18 +131,13 @@
     "sha": "2483d4e",
     "data": "2026-12-28",
     "assunto": "fix(catalogo): o motivo do limite aparece quando a bandeja de decisao sobe (#851)"
-   },
-   {
-    "sha": "f961dc1",
-    "data": "2026-12-28",
-    "assunto": "[DDL] feat(privacidade): pedido de apagamento bloqueia e guarda tudo, inclusive nos links da pessoa (#830)"
    }
   ],
-  "arquivos_mudados_7d": 528,
+  "arquivos_mudados_7d": 529,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 217
+    "mudancas": 216
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "e2e/smoke.spec.ts",
-    "mudancas": 28
+    "mudancas": 27
    },
    {
     "pasta": "src/pages/QuotePage.tsx",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 217
+    "mudancas": 216
    },
    {
     "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
-    "mudancas": 28
+    "mudancas": 27
    },
    {
     "arquivo": "src/pages/QuotePage.tsx",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2013,
+  "arquivos_total": 2014,
   "arquivos_codigo": 1113,
   "linhas_codigo": 153558,
   "rotas": 66,
@@ -331,7 +331,7 @@
   "testes": 646,
   "workflows": 22,
   "scripts": 64,
-  "docs_md": 256
+  "docs_md": 257
  },
  "por_pasta": {
   "api/_lib": {

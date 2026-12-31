@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5543e8e2125bd7bfce44a66a59166e8e0623055d` (2026-12-31T11:07:56Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f5f40ee777729908f8966c4ccae6c87b07188f8a` (2026-12-31T11:52:03Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (988), Markdown (256), SQL (221), JavaScript (119), JSON (114), CSS (37), YAML (26), Python (8)
+- linguagens: TypeScript (988), Markdown (257), SQL (221), JavaScript (119), JSON (114), CSS (37), YAML (26), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: vercel-functions
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2013 |
+| arquivos_total | 2014 |
 | arquivos_codigo | 1113 |
 | linhas_codigo | 153558 |
 | rotas | 66 |
@@ -51,7 +51,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 646 |
 | workflows | 22 |
 | scripts | 64 |
-| docs_md | 256 |
+| docs_md | 257 |
 
 ## Onde ficam as coisas
 - telas: src/pages (37)
@@ -62,7 +62,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - edge_functions: n/d
 - migrations: site-supabase/supabase/migrations
 - scripts: scripts/maintenance (4), scripts/inventario (3), scripts/regras_negocio (3)
-- docs: docs (84), (raiz) (9), .github (1)
+- docs: docs (85), (raiz) (9), .github (1)
 - nomenclatura: {"componentes":"PascalCase (100%)","hooks":"use + PascalCase","servicos":"camelCase (93%)","edge_functions":null,"tabelas":"snake_case (96%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
 
@@ -223,11 +223,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (217)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (216)
 - docs/execucao/PLANO_Z_PROGRESSO.md (65)
 - scripts/check-performance-budget.mjs (59)
 - src/styles.css (45)
-- e2e/smoke.spec.ts (28)
+- e2e/smoke.spec.ts (27)
 - src/pages/QuotePage.tsx (27)
 - docs/plano-z/04-blocos-G-H.md (26)
 - docs/DATABASE_DICTIONARY.md (24)
@@ -481,11 +481,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/SITE_SUPABASE_IMPLEMENTATION_REPORT_20260908.md` — Relatório de implementação — Supabase exclusivo do site (67 linhas)
 - `docs/SITE_SUPABASE_SETUP.md` — Supabase exclusivo do Site Promo Brindes (124 linhas)
 - `docs/UX_STRATEGY.md` — Estratégia de experiência — Site Promo Brindes (154 linhas)
+- `docs/auditoria-branches-261231.md` — Auditoria de branches remotas e PRs abertas — 31/12/2026 (78 linhas)
 - `docs/prod-readiness.md` — Prod Readiness — Promo_Brindes_V1 (96 linhas)
 - subpastas de docs/: docs/audits (78), docs/plano-z (13), docs/decisoes (11), docs/agentes (9), docs/contexto (6), docs/auditoria-design (4), docs/conteudo (4), docs/pendencias (4), docs/homologacao (3), docs/voz (3), docs/execucao (2), docs/inventario-afirmacoes (2), docs/aprovacoes-visuais (1), docs/arquivo (1), docs/atendimento (1), docs/ci (1), docs/garimpo (1), docs/metricas (1), docs/volta (1)
 
 
 ## Últimos commits
+- 2026-12-31 `f5f40ee` chore: relatório da auditoria de branches remotas de 31/12 (#893)
 - 2026-12-31 `5543e8e` fix(crons): recusa por credencial grava heartbeat de falha (E140) (#891)
 - 2026-12-31 `f576293` feat(whatsapp): confirmacao diz quando a primeira resposta comeca (Z-221/A15) (#890)
 - 2026-12-31 `bdbde58` fix(e2e): assercao do Playwright espera 15 s no CI (#849) (#886)
@@ -500,7 +502,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-30 `04fd360` fix(z210): o recado do ajuste chega ao sistema, sem desfazer a protecao do titular (#878)
 - 2026-12-30 `3d3d0c0` feat(e262): o comercial é avisado do que espera decisão (recupera #867) (#876)
 - 2026-12-30 `54e2c0c` chore(garimpo): inventario das 6 fontes provado byte a byte (#877)
-- 2026-12-30 `d36f6a2` feat(observabilidade): funil do site por etapa, sem dado de pessoa (E140) (#869)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

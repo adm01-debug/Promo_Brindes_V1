@@ -1,19 +1,19 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "gerado_em": "2026-12-31T11:10:12.629Z",
- "commit": "5543e8e2125bd7bfce44a66a59166e8e0623055d",
+ "gerado_em": "2026-12-31T12:29:50.728Z",
+ "commit": "f5f40ee777729908f8966c4ccae6c87b07188f8a",
  "branch": "main",
  "gerador": "scripts/ai-context/gerar.mjs",
  "node": "v24.15.0",
  "arquivos": {
-  "INDEX.md": "aefd874453211761",
+  "INDEX.md": "48e95a20675623bc",
   "banco.json": "7bc323e3569b16eb",
-  "baseline.json": "07594c4a8d01c9b3",
+  "baseline.json": "733a095f33282a71",
   "componentes.json": "05f68d3dfc61e2a8",
-  "convencoes.json": "b3d3f69002286943",
+  "convencoes.json": "05bfbf78aebbd488",
   "edge-functions.json": "0aee89d04944d53b",
-  "ferramentas.json": "4ca363071c25b173",
+  "ferramentas.json": "37ec3978e82e18a9",
   "grafo-arestas.json": "91c943807881f851",
   "grafo-graphify.json": "7bb5fa70df62ce12",
   "grafo.json": "418594258f36dad5",
@@ -25,7 +25,7 @@
   "testes.json": "a4d207e0fe6e68ed"
  },
  "contagens": {
-  "arquivos_total": 2013,
+  "arquivos_total": 2014,
   "arquivos_codigo": 1113,
   "linhas_codigo": 153558,
   "rotas": 66,
@@ -42,7 +42,7 @@
   "testes": 646,
   "workflows": 22,
   "scripts": 64,
-  "docs_md": 256
+  "docs_md": 257
  },
  "erros": []
 }
