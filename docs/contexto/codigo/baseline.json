@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1ae48bc7b9a1359e9b23c7ad957121f02ced12dc",
+  "commit": "fe21bb8068289799735fd44660a66d5666d85636",
   "branch": "main",
-  "data_commit": "2026-12-31T15:56:58Z",
+  "data_commit": "2026-12-31T16:38:04Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "fe21bb8",
+    "data": "2026-12-31",
+    "assunto": "chore: registra a aprovação visual dos cinco elementos da #904 (#906)"
+   },
+   {
+    "sha": "6e8b749",
+    "data": "2026-12-31",
+    "assunto": "docs(garimpo): a rodada de 31/12 fecha com a 904 dentro e a 899 como a unica aberta (#907)"
+   },
    {
     "sha": "1ae48bc",
     "data": "2026-12-31",
@@ -121,23 +131,13 @@
     "sha": "6e1fe0a",
     "data": "2026-12-31",
     "assunto": "fix(aprovacao): o recado do ajuste aparece na lista de quem ja respondeu (#884)"
-   },
-   {
-    "sha": "ed9ffc7",
-    "data": "2026-12-30",
-    "assunto": "fix(z274): resgata o aviso ao vendedor da #874 sem conflito (#879)"
-   },
-   {
-    "sha": "04fd360",
-    "data": "2026-12-30",
-    "assunto": "fix(z210): o recado do ajuste chega ao sistema, sem desfazer a protecao do titular (#878)"
    }
   ],
-  "arquivos_mudados_7d": 535,
+  "arquivos_mudados_7d": 537,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 209
+    "mudancas": 207
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/styles.css",
-    "mudancas": 46
+    "mudancas": 45
    },
    {
     "pasta": "src/components/product",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 209
+    "mudancas": 207
    },
    {
     "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "src/styles.css",
-    "mudancas": 46
+    "mudancas": 45
    },
    {
     "arquivo": "docs/plano-z/04-blocos-G-H.md",
@@ -223,10 +223,6 @@
    },
    {
     "arquivo": "docs/DATABASE_DICTIONARY.md",
-    "mudancas": 24
-   },
-   {
-    "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
     "mudancas": 24
    },
    {
@@ -242,6 +238,10 @@
     "mudancas": 24
    },
    {
+    "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
+    "mudancas": 23
+   },
+   {
     "arquivo": "tests/check-performance-budget.node.mjs",
     "mudancas": 22
    },
@@ -254,10 +254,6 @@
     "mudancas": 21
    },
    {
-    "arquivo": "e2e/smoke.spec.ts",
-    "mudancas": 20
-   },
-   {
     "arquivo": "shared/site-database.types.ts",
     "mudancas": 20
    },
@@ -267,6 +263,10 @@
    },
    {
     "arquivo": "docs/plano-z/05-blocos-I-J-K-L.md",
+    "mudancas": 18
+   },
+   {
+    "arquivo": "e2e/smoke.spec.ts",
     "mudancas": 18
    },
    {
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2016,
+  "arquivos_total": 2018,
   "arquivos_codigo": 1114,
   "linhas_codigo": 153664,
   "rotas": 66,

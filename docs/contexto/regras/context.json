@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "1ae48bc7b9a1359e9b23c7ad957121f02ced12dc",
+  "sha": "fe21bb8068289799735fd44660a66d5666d85636",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-31 16:30 UTC",
+  "generated_at": "2026-12-31 17:30 UTC",
   "files_total": 1814,
   "code_files": 1337,
   "code_lines": 190900,
@@ -94973,10 +94973,31 @@
   }
  },
  "git": {
-  "sha": "1ae48bc7b9a1359e9b23c7ad957121f02ced12dc",
+  "sha": "fe21bb8068289799735fd44660a66d5666d85636",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "fe21bb8",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "chore: registra a aprovação visual dos cinco elementos da #904 (#906)",
+    "files": [
+     "docs/aprovacoes-visuais/REGISTRO.md",
+     "docs/aprovacoes-visuais/registro.json",
+     "docs/mockups-cinco-elementos-20261231/cinco-elementos-celular.png",
+     "docs/mockups-cinco-elementos-20261231/cinco-elementos-desktop.png"
+    ]
+   },
+   {
+    "sha": "6e8b749",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "docs(garimpo): a rodada de 31/12 fecha com a 904 dentro e a 899 como a unica aberta (#907)",
+    "files": [
+     "docs/garimpo/INVENTARIO.md"
+    ]
+   },
    {
     "sha": "1ae48bc",
     "date": "2026-12-31",
@@ -95376,74 +95397,15 @@
      "tests/api/funnel.test.ts",
      "vercel.json"
     ]
-   },
-   {
-    "sha": "6067362",
-    "date": "2026-12-30",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): bump minimatch from 11.0.10 to 11.0.31 (#872)",
-    "files": [
-     "package-lock.json"
-    ]
-   },
-   {
-    "sha": "4a8a123",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "feat: as 40 fichas dos produtos curados e a prova do vídeo voltam para a main (Z-163, Z-164, Z-145) (#871)",
-    "files": [
-     "content/produtos/08020.json",
-     "content/produtos/08124.json",
-     "content/produtos/09010.json",
-     "content/produtos/09063.json",
-     "content/produtos/09144.json",
-     "content/produtos/13790.json",
-     "content/produtos/14190.json",
-     "content/produtos/14614.json",
-     "content/produtos/14867.json",
-     "content/produtos/15147.json",
-     "content/produtos/15328.json",
-     "content/produtos/18877.json",
-     "content/produtos/18910.json",
-     "content/produtos/18962.json",
-     "content/produtos/19008.json",
-     "content/produtos/30510.json",
-     "content/produtos/51752.json",
-     "content/produtos/93829.json",
-     "content/produtos/94022.json",
-     "content/produtos/AS-00701.json",
-     "content/produtos/CC-87708.json",
-     "content/produtos/CH-00060.json",
-     "content/produtos/KT-90322.json",
-     "content/produtos/KT-90497.json",
-     "content/produtos/KT-90512.json",
-     "content/produtos/LE-33500.json",
-     "content/produtos/PB-00063.json",
-     "content/produtos/PD-10353.json",
-     "content/produtos/PD-80043.json",
-     "content/produtos/TE-01053.json",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/execucao/DECISAO_E490_ETAPAS_SEM_EVIDENCIA.md",
-     "docs/execucao/PLANO_Z_PROGRESSO.md",
-     "docs/inventario-afirmacoes/INVENTARIO.md",
-     "docs/inventario-afirmacoes/afirmacoes.json",
-     "scripts/check-performance-budget.mjs",
-     "scripts/validate-product-content.mjs",
-     "src/components/media/ShortVideo.test.tsx",
-     "src/components/media/ShortVideo.tsx",
-     "src/lib/analytics.test.ts",
-     "src/lib/analytics.ts",
-     "tests/validate-product-content.node.mjs"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    13
+    12
    ],
    [
-    "docs/execucao/PLANO_Z_PROGRESSO.md",
+    "docs/garimpo/INVENTARIO.md",
     5
    ],
    [
@@ -95455,7 +95417,7 @@
     5
    ],
    [
-    "docs/garimpo/INVENTARIO.md",
+    "docs/execucao/PLANO_Z_PROGRESSO.md",
     4
    ],
    [
@@ -95491,14 +95453,6 @@
     2
    ],
    [
-    "scripts/validate-product-content.mjs",
-    2
-   ],
-   [
-    "tests/validate-product-content.node.mjs",
-    2
-   ],
-   [
     "api/commercial-alerts.ts",
     2
    ],
@@ -95516,6 +95470,14 @@
    ],
    [
     "site-supabase/supabase/tests/database/vigia_do_comercial.test.sql",
+    2
+   ],
+   [
+    "shared/businessHours.ts",
+    2
+   ],
+   [
+    "site-supabase/supabase/volta/20261230113000_vigia_do_comercial.volta.sql",
     2
    ]
   ]

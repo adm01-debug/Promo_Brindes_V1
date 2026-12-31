@@ -53,11 +53,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore: registra a aprovação visual dos cinco elementos da #904 (#906)",
+   "docs(garimpo): a rodada de 31/12 fecha com a 904 dentro e a 899 como a unica aberta (#907)",
    "feat: cinco elementos sem estilo ganham a aparência aprovada (#904)",
    "fix: prévia do kit compartilhado e da aprovação usa só texto do site ou capa com assinatura válida (#902)",
-   "docs(garimpo): registra os vereditos da tarde de 31/12 (#866, #875, #903, #904) (#905)",
-   "docs(garimpo): o inventario fecha a rodada de 31/12 com os vereditos provados (#903)",
-   "infra: Firefox e WebKit em passos separados, sem o preview anterior derrubar o seguinte (#901)"
+   "docs(garimpo): registra os vereditos da tarde de 31/12 (#866, #875, #903, #904) (#905)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",
