@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6e1fe0abd6855e1367cb704e908de4df8ec85f07",
+  "commit": "a8db50f2bd3f3118da1ae5b8f5a1e00dafe116aa",
   "branch": "main",
-  "data_commit": "2026-12-31T04:15:08Z",
+  "data_commit": "2026-12-31T06:29:00Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "a8db50f",
+    "data": "2026-12-31",
+    "assunto": "feat(backoffice): vendedor fecha o pedido como ganho ou perdido, com motivo da perda (#882)"
+   },
    {
     "sha": "6e1fe0a",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "15b4fa3",
     "data": "2026-12-27",
     "assunto": "[DDL] fix(privacidade): o aviso diz que guardamos os dados e como pedir exclusão ou bloqueio (#837)"
-   },
-   {
-    "sha": "42d8454",
-    "data": "2026-12-27",
-    "assunto": "test(campanha): token adulterado do teste nunca coincide com o verdadeiro (#832)"
    }
   ],
-  "arquivos_mudados_7d": 548,
+  "arquivos_mudados_7d": 531,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
@@ -173,19 +173,19 @@
    },
    {
     "pasta": "src/styles.css",
-    "mudancas": 45
+    "mudancas": 46
    },
    {
     "pasta": "src/components/product",
     "mudancas": 43
    },
    {
-    "pasta": "tests/api/contracts",
-    "mudancas": 36
-   },
-   {
     "pasta": "src/components/account",
     "mudancas": 35
+   },
+   {
+    "pasta": "tests/api/contracts",
+    "mudancas": 34
    },
    {
     "pasta": "e2e/smoke.spec.ts",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "src/styles.css",
-    "mudancas": 45
+    "mudancas": 46
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2011,
   "arquivos_codigo": 1113,
-  "linhas_codigo": 153105,
+  "linhas_codigo": 153333,
   "rotas": 66,
   "rotas_http_backend": 29,
   "vistas_por_id": 0,
@@ -1108,7 +1108,7 @@
   },
   "src/lib": {
    "arquivos": 351,
-   "linhas": 32312
+   "linhas": 32391
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -1116,7 +1116,7 @@
   },
   "src/pages": {
    "arquivos": 82,
-   "linhas": 16050
+   "linhas": 16199
   },
   "src/repZ287.test.tsx": {
    "arquivos": 1,
@@ -1389,6 +1389,10 @@
    "linhas": 1174
   },
   {
+   "arquivo": "src/pages/BackofficePage.tsx",
+   "linhas": 1089
+  },
+  {
    "arquivo": "src/pages/QuotePage.tsx",
    "linhas": 1065
   },
@@ -1403,10 +1407,6 @@
   {
    "arquivo": "scripts/graphify.mjs",
    "linhas": 995
-  },
-  {
-   "arquivo": "src/pages/BackofficePage.tsx",
-   "linhas": 990
   },
   {
    "arquivo": "scripts/maintenance/lib.mjs",
@@ -1430,7 +1430,7 @@
   },
   {
    "arquivo": "src/lib/commercialBackofficeContract.ts",
-   "linhas": 610
+   "linhas": 644
   },
   {
    "arquivo": "scripts/validate-product-content.mjs",

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6e1fe0abd6855e1367cb704e908de4df8ec85f07` (2026-12-31T04:15:08Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a8db50f2bd3f3118da1ae5b8f5a1e00dafe116aa` (2026-12-31T06:29:00Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2011 |
 | arquivos_codigo | 1113 |
-| linhas_codigo | 153105 |
+| linhas_codigo | 153333 |
 | rotas | 66 |
 | rotas_http_backend | 29 |
 | vistas_por_id | 0 |
@@ -226,7 +226,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/INDICE_EXECUCAO_PLANOS_20261122.md (223)
 - docs/execucao/PLANO_Z_PROGRESSO.md (65)
 - scripts/check-performance-budget.mjs (60)
-- src/styles.css (45)
+- src/styles.css (46)
 - e2e/smoke.spec.ts (29)
 - docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (27)
 - src/pages/QuotePage.tsx (27)
@@ -486,6 +486,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-31 `a8db50f` feat(backoffice): vendedor fecha o pedido como ganho ou perdido, com motivo da perda (#882)
 - 2026-12-31 `6e1fe0a` fix(aprovacao): o recado do ajuste aparece na lista de quem ja respondeu (#884)
 - 2026-12-30 `ed9ffc7` fix(z274): resgata o aviso ao vendedor da #874 sem conflito (#879)
 - 2026-12-30 `04fd360` fix(z210): o recado do ajuste chega ao sistema, sem desfazer a protecao do titular (#878)
@@ -500,7 +501,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-29 `234ad39` chore(ci): os crons do site saem do minuto zero (#855)
 - 2026-12-29 `f9c57be` chore(planos): o indice marca arquivo e linha sem depender do diretorio de chamada (#854)
 - 2026-12-29 `1a52c00` fix(catalogo): a bandeja de comparação reserva a altura e deixa de cobrir o botão dos cartões (#853)
-- 2026-12-28 `2483d4e` fix(catalogo): o motivo do limite aparece quando a bandeja de decisao sobe (#851)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

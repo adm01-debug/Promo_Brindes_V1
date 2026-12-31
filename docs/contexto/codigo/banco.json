@@ -4860,6 +4860,11 @@
    "usada_em": 1
   },
   {
+   "nome": "close_site_quote_with_outcome",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "confirm_site_briefing_asset_sanitized",
    "definida": true,
    "usada_em": 1

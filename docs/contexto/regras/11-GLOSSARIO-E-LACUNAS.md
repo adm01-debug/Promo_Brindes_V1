@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6e1fe0abd6` · branch `main` · 2026-12-31 04:16 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a8db50f2bd` · branch `main` · 2026-12-31 06:29 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -124,8 +124,10 @@
 | `CatalogCollectionTheme` (TS) | people \| events \| impact \| products |  | `src/lib/catalogLibrary.ts` |
 | `OccasionAudience` (TS) | clientes \| colaboradores \| eventos \| comunidade |  | `src/lib/commemorativeDates.ts` |
 | `OccasionKind` (TS) | relacionamento \| cultura \| impacto \| sazonal |  | `src/lib/commemorativeDates.ts` |
+| `SiteQuoteOutcome` (TS) | won \| lost |  | `src/lib/commercialBackofficeContract.ts` |
 | `SITE_QUOTE_STATUSES` (TS) | 'new', 'triaged', 'in_progress', 'quoted', 'closed', 'spam' |  | `src/lib/commercialBackofficeContract.ts` |
 | `SITE_NOTIFICATION_SKIP_REASONS` (TS) | 'locked', 'not_exhausted', 'erased', 'out_of_window', 'ineligible', |  | `src/lib/commercialBackofficeContract.ts` |
+| `SITE_LOSS_REASONS` (TS) | { slug: 'preco', label: 'Preço acima do esperado' }, { slug: 'prazo', label: 'Prazo de entrega' }, { slug: 'atendimento', label: 'Atendimento' }, { slug: 'desistiu', label: 'Cliente desistiu da compra' }, { slug: 'concorrente', label: 'Fechou com concorrente' }, { slug: 'sem_resposta', label: 'Clien … |  | `src/lib/commercialBackofficeContract.ts` |
 | `QueueWaitTone` (TS) | ok \| warning \| late |  | `src/lib/commercialSla.ts` |
 | `SITE_CONTACT_STATUSES` (TS) | 'new', 'triaged', 'in_progress', 'closed', 'spam' |  | `src/lib/contactBackofficeContract.ts` |
 | `SITE_CONTACT_CHANNELS` (TS) | 'email', 'telefone', 'whatsapp' |  | `src/lib/contactBackofficeContract.ts` |

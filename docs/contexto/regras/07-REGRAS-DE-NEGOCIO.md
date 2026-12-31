@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6e1fe0abd6` · branch `main` · 2026-12-31 04:16 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a8db50f2bd` · branch `main` · 2026-12-31 06:29 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1068,8 +1068,10 @@ Transições declaradas no banco — linhas que as migrations inserem em tabela 
 | CatalogCollectionTheme | people \| events \| impact \| products | `src/lib/catalogLibrary.ts` |
 | OccasionAudience | clientes \| colaboradores \| eventos \| comunidade | `src/lib/commemorativeDates.ts` |
 | OccasionKind | relacionamento \| cultura \| impacto \| sazonal | `src/lib/commemorativeDates.ts` |
+| SiteQuoteOutcome | won \| lost | `src/lib/commercialBackofficeContract.ts` |
 | SITE_QUOTE_STATUSES | 'new', 'triaged', 'in_progress', 'quoted', 'closed', 'spam' | `src/lib/commercialBackofficeContract.ts` |
 | SITE_NOTIFICATION_SKIP_REASONS | 'locked', 'not_exhausted', 'erased', 'out_of_window', 'ineligible', | `src/lib/commercialBackofficeContract.ts` |
+| SITE_LOSS_REASONS | { slug: 'preco', label: 'Preço acima do esperado' }, { slug: 'prazo', label: 'Prazo de entrega' }, { slug: 'atendimento', label: 'Atendimento' }, { slug: 'desistiu', label: 'Cliente desistiu da compra' }, { slug: 'concorrente', label: 'Fechou com concorrente' }, { slug: 'sem_resposta', label: 'Clien … | `src/lib/commercialBackofficeContract.ts` |
 | QueueWaitTone | ok \| warning \| late | `src/lib/commercialSla.ts` |
 | SITE_CONTACT_STATUSES | 'new', 'triaged', 'in_progress', 'closed', 'spam' | `src/lib/contactBackofficeContract.ts` |
 | SITE_CONTACT_CHANNELS | 'email', 'telefone', 'whatsapp' | `src/lib/contactBackofficeContract.ts` |
@@ -2402,7 +2404,7 @@ _nenhum item encontrado_
 | formatter fixture failed | `scripts/maintenance/maintenance.unit.mjs` |
 | blocked_network_sandbox | `scripts/maintenance/run.mjs` |
 | pending_patch | `scripts/maintenance/run.mjs` |
-| … +146 linhas — lista completa em `context.json` | |
+| … +147 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2412,7 +2414,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (6488 testes em 629 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6496 testes em 629 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2445,6 +2447,7 @@ _nenhum item encontrado_
 | `src/lib/catalog.test.ts` | 36 | catálogo público · normaliza apenas os dados necessários para a experiência do cliente · marca como novidade um produto dentro da janela canônica mesmo sem flag explícita · não confirma personalização quando o dado público ainda é desconhecido … |
 | `site-supabase/supabase/tests/database/account_mockups.test.sql` | 35 | list_my_mockups existe · save_my_mockup existe · delete_my_mockup existe · validador da area existe … |
 | `site-supabase/supabase/tests/database/link_da_pessoa.test.sql` | 35 | quem entrou na conta liga o link que criou · o vinculo e o hash do e-mail · o e-mail em claro nao vai para o link · sem a chave de gestao certa nao liga … |
+| `src/lib/commercialBackofficeContract.test.ts` | 35 | contrato do back-office comercial · lê a fila paginada com totais e itens · lê o kit do item e deixa nulo o item avulso (Z-174) · trata payload que não é objeto como indisponibilidade, não como fila vazia … |
 | `site-supabase/supabase/tests/database/brand_kit_account.test.sql` | 34 | list_my_brand_kits existe · save_my_brand_kit existe · delete_my_brand_kit existe · validador de cores existe … |
 | `src/pages/KitBuilderPage.test.tsx` | 34 | aviso ao trocar a estrutura do kit (N-146) · avisa quais componentes saem antes de aplicar a nova estrutura · aplica a troca depois da confirmacao · quantidade de kits aceita digitação livre (E-065) … |
 | `site-supabase/supabase/tests/database/cron_heartbeat.test.sql` | 33 | tabela de heartbeat existe · RPC de registro existe · RPC de verificacao existe · a tabela nasce com os tres crons agendados em vercel.json … |
@@ -2453,7 +2456,6 @@ _nenhum item encontrado_
 | `tests/api/shared-selections.test.ts` | 33 | links persistentes de seleção · cria link opaco, sem dados de produto ou contato no banco público · preserva a composição do kit e rejeita aritmética adulterada · preserva alternativas no envio e na leitura, sem incluir campos privados … |
 | `tests/scripts/docs-inventarios.test.ts` | 33 | matriz risco → camada de teste (PF-103, NOVO-DOC-03) · não grava contagem fixa de arquivos na tabela de camadas · linha que cita um spec e2e existente não declara o risco sem e2e nem pendente de PR · cita o e2e do anexo do briefing, que existe desde o PR #206 … |
 | `tests/catalog-public-contract.node.mjs` | 32 | aceita somente o contrato público exato de 36 colunas · falha se uma coluna esperada sumir ou uma coluna nova aparecer · falha explicitamente se preço, estoque ou fornecedor forem expostos · recusa identificador, arrays e swatches incompatíveis … |
-| `src/lib/commercialBackofficeContract.test.ts` | 31 | contrato do back-office comercial · lê a fila paginada com totais e itens · lê o kit do item e deixa nulo o item avulso (Z-174) · trata payload que não é objeto como indisponibilidade, não como fila vazia … |
 | `src/lib/mockup/particleReveal.test.ts` | 31 | sampleRevealPoints · em foto de fundo branco, os pontos caem só sobre o produto · em PNG transparente, usa o alfa para separar o produto · o contorno do logo vira ponto forte, não some dentro do produto … |
 | `tests/api/notifications.test.ts` | 31 | worker de comprovantes do orçamento · recusa chamada sem o segredo agendado · não reivindica a fila enquanto nenhum provedor estiver configurado, mas mede o tamanho dela · fila velha sem provedor configurado alerta o canal operacional … |
 | `tests/api/site-page.test.ts` | 31 | HTML inicial das páginas estáticas · Z-022: a home serve os itens do feed no HTML e publica ItemList · Z-022: curadoria serve título, texto e checkpoints e continua 200 sem catálogo · entrega metadados específicos para catálogo e não indexa o detalhe privado … |
@@ -2528,6 +2530,7 @@ _nenhum item encontrado_
 | `tests/api/aiProvider.test.ts` | 16 | readAiConfig · exige URL, chave e os tres agentes · no preview usa a chave propria e nunca a de producao (Z-275) · remove a barra final da URL para nao duplicar o caminho … |
 | `site-supabase/supabase/tests/database/customer_kit_history.test.sql` | 15 | detalhe devolve os 3 itens da selecao · detalhe entrega o identificador do kit no primeiro componente · detalhe entrega o nome do kit · detalhe entrega quantos kits foram pedidos … |
 | `src/lib/trends.test.ts` | 15 | parseTrendDate · aceita AAAA-MM-DD e recusa o dia que nao existe · parseTrendCards · ignora JSON invalido e cartao sem campo obrigatorio … |
+| `src/pages/BackofficePage.test.tsx` | 15 | formulário de publicação de proposta no back-office · não reaproveita caminho e validade da versão publicada quando o pedido volta para curadoria · mantém o rascunho da proposta quando outra ação recarrega o mesmo pedido (E-073) · desfecho comercial: ganho ou perdido … |
 | `src/pages/MagazinePage.test.tsx` | 15 | MagazinePage (Z-189) · mostra capa, páginas de itens e fecho a partir da seleção compartilhada · oferece o canal de denúncia com o link da revista dentro do e-mail (Z-194/T07) · abre no modelo pedido pela consulta e deixa trocar de modelo … |
 | `tests/api/architecture-boundaries.test.ts` | 15 | E-162: tipos HTTP fora do tratador de lead · o cron de notificações não importa o tratador de lead, então não há ciclo entre os dois · nenhum handler importa ApiRequest/ApiResponse do tratador de lead · E-163/E-164: uma única chamada de RPC ao banco isolado … |
 | `tests/api/sitemap.test.ts` | 15 | sitemap público · nunca ultrapassa 50 mil URLs incluindo páginas estáticas · página atrás de flag só entra com a flag ligada (%j) · mantém o ano das datas no fuso editorial durante a virada UTC … |
@@ -2582,7 +2585,6 @@ _nenhum item encontrado_
 | `src/lib/budgetFit.test.ts` | 11 | budgetFit (Z-155) · sem faixa ou com verba a definir nao inventa numero · usa o teto da faixa como preco por pessoa · acima de R$ 200 nao fecha teto: assume 200 sem prometer mais … |
 | `src/lib/contactBackofficeContract.test.ts` | 11 | contrato do back-office de contatos · le a pagina da fila no formato da RPC list_site_contact_requests · normaliza campos opcionais ausentes para null · nao inventa canal nem status fora do banco … |
 | `src/lib/image/palette.test.ts` | 11 | extractPalette · retorna vazio quando só há pixels brancos · retorna vazio quando só há pixels transparentes · extrai cor e marca contraste AA corretamente … |
-| `src/pages/BackofficePage.test.tsx` | 11 | formulário de publicação de proposta no back-office · não reaproveita caminho e validade da versão publicada quando o pedido volta para curadoria · mantém o rascunho da proposta quando outra ação recarrega o mesmo pedido (E-073) · back-office comercial … |
 | `tests/ci-health-metrics.node.mjs` | 11 | não contabiliza cancelamento, timeout ou execução pendente como sucesso · separa conclusões neutras e ignoradas do denominador terminal · amostra sem conclusão terminal permanece inconclusiva · taxas arredondadas continuam somando exatamente 100 … |
 | `tests/encode-and-upload.node.mjs` | 11 | E02: recusa video deitado e aceita o vertical marcado com rotacao pelo celular · G08: legenda de 1 linha e ate 40 caracteres · conversao: H.264 720x1280, faststart, loudnorm, sem metadados e legenda por arquivo · assinatura SigV4 confere com o vetor publicado pela AWS para o S3 … |
 | `tests/site-operator.node.mjs` | 11 | validateEmail aceita e-mail bem formado e recusa o resto · validateDisplayName aceita 2 a 120 caracteres sem caractere de controle · buildAddSql e buildDeactivateSql dollar-quotam nome e e-mail com aspas, sem quebrar o literal · cada chamada sorteia uma tag de dollar-quoting diferente … |

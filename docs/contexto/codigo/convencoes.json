@@ -53,11 +53,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(backoffice): vendedor fecha o pedido como ganho ou perdido, com motivo da perda (#882)",
    "fix(aprovacao): o recado do ajuste aparece na lista de quem ja respondeu (#884)",
    "fix(z274): resgata o aviso ao vendedor da #874 sem conflito (#879)",
    "fix(z210): o recado do ajuste chega ao sistema, sem desfazer a protecao do titular (#878)",
-   "feat(e262): o comercial é avisado do que espera decisão (recupera #867) (#876)",
-   "chore(garimpo): inventario das 6 fontes provado byte a byte (#877)"
+   "feat(e262): o comercial é avisado do que espera decisão (recupera #867) (#876)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

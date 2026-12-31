@@ -123,6 +123,7 @@
    "rpcs": [
     "approval_activity_for_email_hash",
     "cancel_site_notification_backlog",
+    "close_site_quote_with_outcome",
     "get_site_notification_delivery_report",
     "get_site_quote_request",
     "list_site_contact_requests",
@@ -206,6 +207,7 @@
    "rpcs": [
     "approval_activity_for_email_hash",
     "cancel_site_notification_backlog",
+    "close_site_quote_with_outcome",
     "get_site_notification_delivery_report",
     "get_site_quote_request",
     "list_site_contact_requests",

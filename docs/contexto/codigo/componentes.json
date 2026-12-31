@@ -1623,7 +1623,7 @@
     "BackofficePage"
    ],
    "export_default": "BackofficePage",
-   "linhas": 990,
+   "linhas": 1089,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],

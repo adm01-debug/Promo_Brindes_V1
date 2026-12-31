@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "6e1fe0abd6855e1367cb704e908de4df8ec85f07",
+  "sha": "a8db50f2bd3f3118da1ae5b8f5a1e00dafe116aa",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-31 04:16 UTC",
+  "generated_at": "2026-12-31 06:29 UTC",
   "files_total": 1809,
   "code_files": 1334,
-  "code_lines": 190187,
+  "code_lines": 190415,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "9a2d997b8363249f",
+ "facts_hash": "d95f8e3b74a0e379",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -13939,6 +13939,7 @@
     "rpc_transitive": [
      "approval_activity_for_email_hash",
      "cancel_site_notification_backlog",
+     "close_site_quote_with_outcome",
      "get_site_notification_delivery_report",
      "get_site_quote_request",
      "list_site_contact_requests",
@@ -13961,6 +13962,7 @@
     "rpc_transitive": [
      "approval_activity_for_email_hash",
      "cancel_site_notification_backlog",
+     "close_site_quote_with_outcome",
      "get_site_notification_delivery_report",
      "get_site_quote_request",
      "list_site_contact_requests",
@@ -14046,6 +14048,7 @@
     "rpc_transitive": [
      "approval_activity_for_email_hash",
      "cancel_site_notification_backlog",
+     "close_site_quote_with_outcome",
      "get_site_notification_delivery_report",
      "get_site_quote_request",
      "list_site_contact_requests",
@@ -14620,6 +14623,7 @@
     "rpc_transitive": [
      "approval_activity_for_email_hash",
      "cancel_site_notification_backlog",
+     "close_site_quote_with_outcome",
      "get_site_notification_delivery_report",
      "get_site_quote_request",
      "list_site_contact_requests",
@@ -14642,6 +14646,7 @@
     "rpc_transitive": [
      "approval_activity_for_email_hash",
      "cancel_site_notification_backlog",
+     "close_site_quote_with_outcome",
      "get_site_notification_delivery_report",
      "get_site_quote_request",
      "list_site_contact_requests",
@@ -16797,7 +16802,7 @@
   {
    "module": "src/lib",
    "files": 351,
-   "lines": 32312,
+   "lines": 32391,
    "tables": [],
    "exports": [
     "afterPointerRelease.ts: afterPointerRelease",
@@ -16835,7 +16840,7 @@
     "clientObservability.ts: describeErrorReason, reportClientError",
     "cnpjLookup.ts: CnpjCompany, CnpjResult, formatCnpj, isValidCnpj, lookupCnpj",
     "commemorativeDates.ts: OccasionAudience, OccasionKind, OccasionRule, OccasionIdea, CommemorativeOccasion, DatedOccasion",
-    "commercialBackoffice.ts: SiteQuoteListQuery, listSiteQuoteRequests, fetchSiteQuoteDetail, updateSiteQuoteStatus, SiteContactListQuery, listContactRequests",
+    "commercialBackoffice.ts: SiteQuoteListQuery, listSiteQuoteRequests, fetchSiteQuoteDetail, updateSiteQuoteStatus, closeSiteQuoteWithOutcome, SiteContactListQuery",
     "commercialBackofficeContract.ts: SITE_QUOTE_STATUSES, SiteQuoteStatus, SITE_QUOTE_STATUS_LABELS, SiteQuoteListItem, SiteQuoteListPage, SiteQuoteItem",
     "commercialSla.ts: FIRST_REPLY_WARNING_BUSINESS_HOURS, QueueWaitTone, QueueWaitState, queueWaitState",
     "contactBackofficeContract.ts: SITE_CONTACT_STATUSES, SiteContactStatus, SITE_CONTACT_STATUS_LABELS, SITE_CONTACT_CHANNELS, SiteContactChannel, SiteContactListItem",
@@ -16953,7 +16958,7 @@
   {
    "module": "src/pages",
    "files": 82,
-   "lines": 16050,
+   "lines": 16199,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -17979,6 +17984,9 @@
    ],
    "claim_my_quote_requests": [
     "src/lib/customerAccount.ts"
+   ],
+   "close_site_quote_with_outcome": [
+    "src/lib/commercialBackoffice.ts"
    ],
    "constructor": [
     "tests/inventario-estado.node.mjs"
@@ -19070,6 +19078,11 @@
    },
    {
     "file": "src/lib/commercialBackofficeContract.ts",
+    "name": "SiteQuoteOutcome",
+    "values": "won | lost"
+   },
+   {
+    "file": "src/lib/commercialBackofficeContract.ts",
     "name": "SITE_QUOTE_STATUSES",
     "values": "'new', 'triaged', 'in_progress', 'quoted', 'closed', 'spam'"
    },
@@ -19077,6 +19090,11 @@
     "file": "src/lib/commercialBackofficeContract.ts",
     "name": "SITE_NOTIFICATION_SKIP_REASONS",
     "values": "'locked', 'not_exhausted', 'erased', 'out_of_window', 'ineligible',"
+   },
+   {
+    "file": "src/lib/commercialBackofficeContract.ts",
+    "name": "SITE_LOSS_REASONS",
+    "values": "{ slug: 'preco', label: 'Preço acima do esperado' }, { slug: 'prazo', label: 'Prazo de entrega' }, { slug: 'atendimento', label: 'Atendimento' }, { slug: 'desistiu', label: 'Cliente desistiu da compra' }, { slug: 'concorrente', label: 'Fechou com concorrente' }, { slug: 'sem_resposta', label: 'Clien …"
    },
    {
     "file": "src/lib/commercialSla.ts",
@@ -20803,6 +20821,10 @@
    {
     "file": "src/lib/commercialBackofficeContract.ts",
     "msg": "commercial_backoffice_invalid_item_line"
+   },
+   {
+    "file": "src/lib/commercialBackofficeContract.ts",
+    "msg": "commercial_backoffice_invalid_outcome_change"
    },
    {
     "file": "src/lib/commercialBackofficeContract.ts",
@@ -41883,6 +41905,22 @@
    },
    {
     "file": "src/lib/commercialBackofficeContract.test.ts",
+    "name": "desfecho comercial do pedido (ganho/perdido)"
+   },
+   {
+    "file": "src/lib/commercialBackofficeContract.test.ts",
+    "name": "le a resposta da close_site_quote_with_outcome"
+   },
+   {
+    "file": "src/lib/commercialBackofficeContract.test.ts",
+    "name": "aceita motivo de perda ausente quando o pedido foi ganho"
+   },
+   {
+    "file": "src/lib/commercialBackofficeContract.test.ts",
+    "name": "recusa desfecho fora de won|lost em vez de assumir um dos dois"
+   },
+   {
+    "file": "src/lib/commercialBackofficeContract.test.ts",
     "name": "parseSiteNotificationSuppression"
    },
    {
@@ -45892,6 +45930,22 @@
    {
     "file": "src/pages/BackofficePage.test.tsx",
     "name": "mantém o rascunho da proposta quando outra ação recarrega o mesmo pedido (E-073)"
+   },
+   {
+    "file": "src/pages/BackofficePage.test.tsx",
+    "name": "desfecho comercial: ganho ou perdido"
+   },
+   {
+    "file": "src/pages/BackofficePage.test.tsx",
+    "name": "so oferece o resultado quando o pedido pode ser fechado"
+   },
+   {
+    "file": "src/pages/BackofficePage.test.tsx",
+    "name": "marca ganho sem pedir motivo e recarrega o pedido"
+   },
+   {
+    "file": "src/pages/BackofficePage.test.tsx",
+    "name": "so envia perdido depois do motivo, porque a RPC recusa perdido sem motivo"
    },
    {
     "file": "src/pages/BackofficePage.test.tsx",
@@ -82696,12 +82750,13 @@
   },
   "src/lib/commercialBackoffice.ts": {
    "path": "src/lib/commercialBackoffice.ts",
-   "lines": 233,
+   "lines": 257,
    "exports": [
     "interface SiteQuoteListQuery",
     "function listSiteQuoteRequests",
     "function fetchSiteQuoteDetail",
     "function updateSiteQuoteStatus",
+    "function closeSiteQuoteWithOutcome",
     "interface SiteContactListQuery",
     "function listContactRequests",
     "function updateContactStatus",
@@ -82717,6 +82772,7 @@
    "rpc": [
     "approval_activity_for_email_hash",
     "cancel_site_notification_backlog",
+    "close_site_quote_with_outcome",
     "get_site_notification_delivery_report",
     "get_site_quote_request",
     "list_site_contact_requests",
@@ -82748,7 +82804,7 @@
   },
   "src/lib/commercialBackofficeContract.test.ts": {
    "path": "src/lib/commercialBackofficeContract.test.ts",
-   "lines": 357,
+   "lines": 378,
    "is_test": true,
    "tests": [
     "contrato do back-office comercial",
@@ -82773,6 +82829,10 @@
     "lê o resultado do reprocessamento normalizando o motivo de skip",
     "preserva os motivos específicos de recusa do banco",
     "traduz a recusa por lote ou motivo inválido no reprocessamento",
+    "desfecho comercial do pedido (ganho/perdido)",
+    "le a resposta da close_site_quote_with_outcome",
+    "aceita motivo de perda ausente quando o pedido foi ganho",
+    "recusa desfecho fora de won|lost em vez de assumir um dos dois",
     "parseSiteNotificationSuppression",
     "lê o resultado de endereço suprimido",
     "lê o resultado de endereço sem restrição com campos nulos",
@@ -82786,7 +82846,7 @@
   },
   "src/lib/commercialBackofficeContract.ts": {
    "path": "src/lib/commercialBackofficeContract.ts",
-   "lines": 610,
+   "lines": 644,
    "exports": [
     "const SITE_QUOTE_STATUSES",
     "type SiteQuoteStatus",
@@ -82811,6 +82871,10 @@
     "function parseSiteQuoteListPage",
     "function parseSiteQuoteDetail",
     "function parseSiteQuoteStatusChange",
+    "type SiteQuoteOutcome",
+    "const SITE_LOSS_REASONS",
+    "interface SiteQuoteOutcomeChange",
+    "function parseSiteQuoteOutcomeChange",
     "function parseSiteNotificationBacklogCut",
     "function parseSiteQuoteProposalPublication",
     "function parseSiteNotificationDeliveryReport",
@@ -82836,6 +82900,7 @@
     "commercial_backoffice_invalid_event",
     "commercial_backoffice_invalid_item",
     "commercial_backoffice_invalid_item_line",
+    "commercial_backoffice_invalid_outcome_change",
     "commercial_backoffice_invalid_proposal",
     "commercial_backoffice_invalid_proposal_publication",
     "commercial_backoffice_invalid_reprocessing_result",
@@ -82845,12 +82910,20 @@
    ],
    "enums": [
     {
+     "name": "SiteQuoteOutcome",
+     "values": "won | lost"
+    },
+    {
      "name": "SITE_QUOTE_STATUSES",
      "values": "'new', 'triaged', 'in_progress', 'quoted', 'closed', 'spam'"
     },
     {
      "name": "SITE_NOTIFICATION_SKIP_REASONS",
      "values": "'locked', 'not_exhausted', 'erased', 'out_of_window', 'ineligible',"
+    },
+    {
+     "name": "SITE_LOSS_REASONS",
+     "values": "{ slug: 'preco', label: 'Preço acima do esperado' }, { slug: 'prazo', label: 'Prazo de entrega' }, { slug: 'atendimento', label: 'Atendimento' }, { slug: 'desistiu', label: 'Cliente desistiu da compra' }, { slug: 'concorrente', label: 'Fechou com concorrente' }, { slug: 'sem_resposta', label: 'Clien …"
     }
    ],
    "rule_comments": [
@@ -88434,7 +88507,7 @@
   },
   "src/pages/BackofficePage.test.tsx": {
    "path": "src/pages/BackofficePage.test.tsx",
-   "lines": 209,
+   "lines": 259,
    "is_test": true,
    "routes": [
     {
@@ -88448,6 +88521,10 @@
     "formulário de publicação de proposta no back-office",
     "não reaproveita caminho e validade da versão publicada quando o pedido volta para curadoria",
     "mantém o rascunho da proposta quando outra ação recarrega o mesmo pedido (E-073)",
+    "desfecho comercial: ganho ou perdido",
+    "so oferece o resultado quando o pedido pode ser fechado",
+    "marca ganho sem pedir motivo e recarrega o pedido",
+    "so envia perdido depois do motivo, porque a RPC recusa perdido sem motivo",
     "back-office comercial",
     "mostra o kit, a caixa e o recado que o cliente escreveu (Z-174)",
     "mostra ao comercial o briefing que o cliente preencheu",
@@ -88460,7 +88537,7 @@
   },
   "src/pages/BackofficePage.tsx": {
    "path": "src/pages/BackofficePage.tsx",
-   "lines": 990,
+   "lines": 1089,
    "exports": [
     "function BackofficePage"
    ],
@@ -94484,10 +94561,25 @@
   }
  },
  "git": {
-  "sha": "6e1fe0abd6855e1367cb704e908de4df8ec85f07",
+  "sha": "a8db50f2bd3f3118da1ae5b8f5a1e00dafe116aa",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "a8db50f",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "feat(backoffice): vendedor fecha o pedido como ganho ou perdido, com motivo da perda (#882)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "src/lib/commercialBackoffice.ts",
+     "src/lib/commercialBackofficeContract.test.ts",
+     "src/lib/commercialBackofficeContract.ts",
+     "src/pages/BackofficePage.test.tsx",
+     "src/pages/BackofficePage.tsx",
+     "src/styles.css"
+    ]
+   },
    {
     "sha": "6e1fe0a",
     "date": "2026-12-31",
@@ -95164,21 +95256,6 @@
      "src/styles.css",
      "tests/ui/marcacao-sem-estilo.test.ts"
     ]
-   },
-   {
-    "sha": "95af2f7",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "[DDL] fix(banco): aviso de lead acompanha o estado do pedido e a falha se refaz (#826)",
-    "files": [
-     "docs/DATABASE_DICTIONARY.md",
-     "docs/DATABASE_SCHEMA.md",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/agentes/regras-dominio.md",
-     "shared/site-database.types.ts",
-     "site-supabase/supabase/migrations/20261227013000_lead_captado_respeita_retirada.sql",
-     "site-supabase/supabase/tests/database/lead_captado_retirada.test.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -95188,22 +95265,22 @@
    ],
    [
     "docs/DATABASE_DICTIONARY.md",
-    10
+    9
    ],
    [
     "shared/site-database.types.ts",
-    10
+    9
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
     7
    ],
    [
-    "scripts/check-performance-budget.mjs",
+    "src/styles.css",
     5
    ],
    [
-    "docs/DATABASE_SCHEMA.md",
+    "scripts/check-performance-budget.mjs",
     5
    ],
    [
@@ -95219,12 +95296,16 @@
     4
    ],
    [
+    "docs/DATABASE_SCHEMA.md",
+    4
+   ],
+   [
     "e2e/smoke.spec.ts",
     4
    ],
    [
-    "src/styles.css",
-    4
+    "src/pages/BackofficePage.tsx",
+    3
    ],
    [
     "src/pages/PrivacyPage.test.tsx",
@@ -95256,10 +95337,6 @@
    ],
    [
     "src/pages/IdeaAiPage.test.tsx",
-    3
-   ],
-   [
-    "src/pages/IdeaAiPage.tsx",
     3
    ]
   ]
