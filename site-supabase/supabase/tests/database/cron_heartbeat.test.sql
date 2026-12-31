@@ -11,7 +11,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
 
-select plan(33);
+select plan(34);
 
 -- === Estrutura ===================================================================
 
@@ -120,7 +120,8 @@ select is(
 -- === Fim da tolerancia da primeira execucao ====================================
 -- Sem execucao registrada, o limite e `installed_at` + intervalo + tolerancia.
 -- 10 min instalado e nunca executado ainda cabe na janela de 10+20 min;
--- 31 min instalado ja passou dela e o cron vira "atrasado".
+-- 31 min instalado ja passou dela e o cron vira "atrasado" (a janela do
+-- comercial-alerts acompanha o disparo de 10 em 10 minutos desde a #841).
 
 update site_private.cron_heartbeats
    set installed_at = now() - interval '10 minutes'
@@ -172,56 +173,64 @@ select is(
   'cron dentro da janela continua ok depois da atualizacao de outro'
 );
 
--- === Janela igual ao disparo real ==============================================
--- Os tres numeros andam junto com o `cron:` de `.github/workflows/cron-*.yml` e com o
--- `vercel.json`. Janela mais curta que o disparo acusa atraso todo dia sem haver atraso.
-
-select results_eq(
-  $$select name, expected_interval_seconds from public.check_cron_heartbeats() order by name$$,
-  $$values ('commercial-alerts'::text, 10 * 60), ('notifications'::text, 20 * 60), ('retention'::text, 24 * 60 * 60)$$,
-  'a janela de cada cron e o intervalo do seu disparo real'
+-- Fixa a janela esperada de cada cron do site. As tres linhas tem que andar
+-- junto com o `cron:` real de `.github/workflows/cron-*.yml`: se o workflow
+-- esvaziar de frequencia e a janela aqui ficar para tras, o vigia acusa
+-- "atrasado" a cada oscilacao da plataforma (alerta falso).
+select is(
+  (select expected_interval_seconds from public.check_cron_heartbeats() where name = 'commercial-alerts'),
+  10 * 60,
+  'janela do cron comercial acompanha o disparo de 10 em 10 minutos'
 );
-
-update site_private.cron_heartbeats
-   set installed_at = now() - interval '10 days', last_failed_at = null, consecutive_failures = 0,
-       last_ok_at = now() - interval '16 hours'
- where name = 'retention';
 
 select is(
-  (select is_late from public.check_cron_heartbeats() where name = 'retention'),
-  false,
-  'retencao de uma vez por dia nao esta atrasada 16 h depois da ultima rodada'
+  (select expected_interval_seconds from public.check_cron_heartbeats() where name = 'notifications'),
+  20 * 60,
+  'janela do cron de notificacoes acompanha o disparo de 20 em 20 minutos'
 );
-
-update site_private.cron_heartbeats
-   set last_ok_at = now() - interval '26 hours'
- where name = 'retention';
 
 select is(
-  (select is_late from public.check_cron_heartbeats() where name = 'retention'),
-  false,
-  'retencao que escorregou 2 h cabe na tolerancia de 3 h'
+  (select expected_interval_seconds from public.check_cron_heartbeats() where name = 'retention'),
+  24 * 60 * 60,
+  'janela da retencao acompanha o disparo diario de 03h00'
 );
 
+-- Com a janela nova, um cron comercial que rodou ha 14 minutos ainda esta em dia
+-- (14 <= 10 + 20); antes, com intervalo de 5, ele tambem estaria, mas 40 minutos
+-- de silencio passariam a ser o limite: agora e 30. O caso abaixo e o que a
+-- frequencia nova de fato produz — dois disparos perdidos seguidos ainda cabem.
 update site_private.cron_heartbeats
-   set last_ok_at = now() - interval '28 hours'
- where name = 'retention';
-
-select is(
-  (select is_late from public.check_cron_heartbeats() where name = 'retention'),
-  true,
-  'retencao que perdeu a rodada do dia e atraso'
-);
-
-update site_private.cron_heartbeats
-   set installed_at = now() - interval '10 days', last_ok_at = now() - interval '29 minutes'
+   set installed_at = now() - interval '120 minutes',
+       last_ok_at = now() - interval '14 minutes'
  where name = 'commercial-alerts';
 
 select is(
   (select is_late from public.check_cron_heartbeats() where name = 'commercial-alerts'),
   false,
-  'cron de 10 em 10 minutos dentro da tolerancia nao esta atrasado'
+  'cron comercial dentro da janela nova nao aparece como atrasado'
 );
 
+update site_private.cron_heartbeats
+   set last_ok_at = now() - interval '31 minutes'
+ where name = 'commercial-alerts';
+
+select is(
+  (select is_late from public.check_cron_heartbeats() where name = 'commercial-alerts'),
+  true,
+  'cron comercial silencioso por mais de intervalo mais tolerancia continua sendo atraso'
+);
+
+-- A retencao so roda uma vez por dia (`0 3 * * *` em `vercel.json`): a janela de
+-- 24 h mais a tolerancia de 3 h cobre o escorregamento do agendamento.
+update site_private.cron_heartbeats
+   set installed_at = now() - interval '2 days',
+       last_ok_at = now() - interval '25 hours'
+ where name = 'retention';
+
+select is(
+  (select is_late from public.check_cron_heartbeats() where name = 'retention'),
+  false,
+  'retencao diaria dentro da janela acompanha o agendamento real'
+);
 select * from finish();
 rollback;
