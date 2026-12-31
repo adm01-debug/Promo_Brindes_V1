@@ -73,6 +73,16 @@ describe('MagazineSheet — capa e aprovação (Z-190)', () => {
     expect(screen.queryByText('Falar com')).not.toBeInTheDocument();
   });
 
+  it('mostra a soma estimada só na última página e só quando o leitor a passa', () => {
+    const soma = <p>Soma de teste</p>;
+    const { rerender } = render(<MagazineSheet page={fecho} edition={edition()} total={2} priceSum={soma} />);
+    expect(screen.getByText('Soma de teste')).toBeInTheDocument();
+    rerender(<MagazineSheet page={capa} edition={edition()} total={2} priceSum={soma} />);
+    expect(screen.queryByText('Soma de teste')).not.toBeInTheDocument();
+    rerender(<MagazineSheet page={fecho} edition={edition()} total={2} />);
+    expect(screen.queryByText('Soma de teste')).not.toBeInTheDocument();
+  });
+
   it('não erra o dia do prazo informado sem hora', () => {
     render(<MagazineSheet page={fecho} edition={edition({ deadline: '2026-01-01' })} total={2} />);
     expect(screen.getByText('01/01/2026')).toBeInTheDocument();
