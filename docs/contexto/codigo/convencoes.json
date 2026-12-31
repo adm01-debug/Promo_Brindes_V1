@@ -53,11 +53,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(crons): recusa por credencial grava heartbeat de falha (E140) (#891)",
    "feat(whatsapp): confirmacao diz quando a primeira resposta comeca (Z-221/A15) (#890)",
    "fix(e2e): assercao do Playwright espera 15 s no CI (#849) (#886)",
    "fix: corrige acentuacao corrompida em comentarios (4 arquivos)",
-   "feat(perdidos): 7 motivos de perda no site com RPC protegida",
-   "feat(z222): o SLA de primeira resposta mostra quando venceu, nao so quantas horas passaram (#880)"
+   "feat(perdidos): 7 motivos de perda no site com RPC protegida"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

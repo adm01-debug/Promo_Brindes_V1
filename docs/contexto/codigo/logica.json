@@ -1829,7 +1829,7 @@
     "handler"
    ],
    "export_default": "handler",
-   "linhas": 165,
+   "linhas": 168,
    "tabelas": [],
    "rpcs": [
     "claim_site_commercial_team_alerts"
@@ -2163,7 +2163,7 @@
     "whatsappChannelConfigured"
    ],
    "export_default": "handler",
-   "linhas": 507,
+   "linhas": 512,
    "tabelas": [],
    "rpcs": [
     "claim_site_notification_deliveries",
@@ -2290,7 +2290,7 @@
     "handler"
    ],
    "export_default": "handler",
-   "linhas": 330,
+   "linhas": 333,
    "tabelas": [],
    "rpcs": [
     "finalize_site_data_retention",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f576293ff78c0f93d68af8eff5b3abf76b401d73",
+  "commit": "5543e8e2125bd7bfce44a66a59166e8e0623055d",
   "branch": "main",
-  "data_commit": "2026-12-31T09:54:52Z",
+  "data_commit": "2026-12-31T11:07:56Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "5543e8e",
+    "data": "2026-12-31",
+    "assunto": "fix(crons): recusa por credencial grava heartbeat de falha (E140) (#891)"
+   },
    {
     "sha": "f576293",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "f961dc1",
     "data": "2026-12-28",
     "assunto": "[DDL] feat(privacidade): pedido de apagamento bloqueia e guarda tudo, inclusive nos links da pessoa (#830)"
-   },
-   {
-    "sha": "ccd3f5a",
-    "data": "2026-12-28",
-    "assunto": "[DDL] feat(comercial): o briefing chega no aviso e pedido sem resposta é lembrado (#835)"
    }
   ],
-  "arquivos_mudados_7d": 529,
+  "arquivos_mudados_7d": 528,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/styles.css",
-    "mudancas": 46
+    "mudancas": 45
    },
    {
     "pasta": "src/components/product",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "e2e/smoke.spec.ts",
-    "mudancas": 29
+    "mudancas": 28
    },
    {
     "pasta": "src/pages/QuotePage.tsx",
@@ -211,11 +211,11 @@
    },
    {
     "arquivo": "src/styles.css",
-    "mudancas": 46
+    "mudancas": 45
    },
    {
     "arquivo": "e2e/smoke.spec.ts",
-    "mudancas": 29
+    "mudancas": 28
    },
    {
     "arquivo": "src/pages/QuotePage.tsx",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2013,
   "arquivos_codigo": 1113,
-  "linhas_codigo": 153505,
+  "linhas_codigo": 153558,
   "rotas": 66,
   "rotas_http_backend": 29,
   "vistas_por_id": 0,
@@ -364,7 +364,7 @@
   },
   "api/commercial-alerts.ts": {
    "arquivos": 1,
-   "linhas": 165
+   "linhas": 168
   },
   "api/contact-requests.ts": {
    "arquivos": 1,
@@ -412,7 +412,7 @@
   },
   "api/notifications.ts": {
    "arquivos": 1,
-   "linhas": 507
+   "linhas": 512
   },
   "api/og-card.ts": {
    "arquivos": 1,
@@ -432,7 +432,7 @@
   },
   "api/retention.ts": {
    "arquivos": 1,
-   "linhas": 330
+   "linhas": 333
   },
   "api/robots.ts": {
    "arquivos": 1,
@@ -1132,7 +1132,7 @@
   },
   "tests/api": {
    "arquivos": 73,
-   "linhas": 13002
+   "linhas": 13044
   },
   "tests/atendimento-roteiro.node.mjs": {
    "arquivos": 1,
@@ -1461,12 +1461,12 @@
    "linhas": 518
   },
   {
-   "arquivo": "src/lib/catalog.ts",
-   "linhas": 508
+   "arquivo": "api/notifications.ts",
+   "linhas": 512
   },
   {
-   "arquivo": "api/notifications.ts",
-   "linhas": 507
+   "arquivo": "src/lib/catalog.ts",
+   "linhas": 508
   }
  ],
  "qualidade": {

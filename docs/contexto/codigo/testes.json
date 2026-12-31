@@ -3744,13 +3744,13 @@
   {
    "arquivo": "tests/api/commercial-alerts-cron.test.ts",
    "tipo": "unit",
-   "linhas": 249,
+   "linhas": 263,
    "testa": [
     "api/_lib/commercialTeamAlerts.ts",
     "api/_lib/leadHandler.ts",
     "api/commercial-alerts.ts"
    ],
-   "casos": 10
+   "casos": 11
   },
   {
    "arquivo": "tests/api/commercial-team-alerts.test.ts",
@@ -4134,13 +4134,13 @@
   {
    "arquivo": "tests/api/notifications.test.ts",
    "tipo": "unit",
-   "linhas": 751,
+   "linhas": 765,
    "testa": [
     "api/_lib/leadHandler.ts",
     "api/_lib/notificationProviders.ts",
     "api/notifications.ts"
    ],
-   "casos": 31
+   "casos": 32
   },
   {
    "arquivo": "tests/api/og-card.test.ts",
@@ -4278,12 +4278,12 @@
   {
    "arquivo": "tests/api/retention.test.ts",
    "tipo": "unit",
-   "linhas": 454,
+   "linhas": 468,
    "testa": [
     "api/_lib/leadHandler.ts",
     "api/retention.ts"
    ],
-   "casos": 17
+   "casos": 18
   },
   {
    "arquivo": "tests/api/robots.test.ts",

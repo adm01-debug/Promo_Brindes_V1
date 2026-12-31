@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f576293ff78c0f93d68af8eff5b3abf76b401d73` (2026-12-31T09:54:52Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5543e8e2125bd7bfce44a66a59166e8e0623055d` (2026-12-31T11:07:56Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2013 |
 | arquivos_codigo | 1113 |
-| linhas_codigo | 153505 |
+| linhas_codigo | 153558 |
 | rotas | 66 |
 | rotas_http_backend | 29 |
 | vistas_por_id | 0 |
@@ -226,8 +226,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/INDICE_EXECUCAO_PLANOS_20261122.md (217)
 - docs/execucao/PLANO_Z_PROGRESSO.md (65)
 - scripts/check-performance-budget.mjs (59)
-- src/styles.css (46)
-- e2e/smoke.spec.ts (29)
+- src/styles.css (45)
+- e2e/smoke.spec.ts (28)
 - src/pages/QuotePage.tsx (27)
 - docs/plano-z/04-blocos-G-H.md (26)
 - docs/DATABASE_DICTIONARY.md (24)
@@ -486,6 +486,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-31 `5543e8e` fix(crons): recusa por credencial grava heartbeat de falha (E140) (#891)
 - 2026-12-31 `f576293` feat(whatsapp): confirmacao diz quando a primeira resposta comeca (Z-221/A15) (#890)
 - 2026-12-31 `bdbde58` fix(e2e): assercao do Playwright espera 15 s no CI (#849) (#886)
 - 2026-12-31 `19f86d3` fix: corrige acentuacao corrompida em comentarios (4 arquivos)
@@ -500,7 +501,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-30 `3d3d0c0` feat(e262): o comercial é avisado do que espera decisão (recupera #867) (#876)
 - 2026-12-30 `54e2c0c` chore(garimpo): inventario das 6 fontes provado byte a byte (#877)
 - 2026-12-30 `d36f6a2` feat(observabilidade): funil do site por etapa, sem dado de pessoa (E140) (#869)
-- 2026-12-30 `6067362` chore(deps): bump minimatch from 11.0.10 to 11.0.31 (#872)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
