@@ -603,7 +603,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-218` | Aprovação chega ao vendedor | `api/site-page.ts:231`<br>`shared/campaignToken.test.ts:134`<br>`shared/campaignToken.test.ts:135` |
 | `Z-219` | Conversa com contexto: mensagem pré-preenchida (CA088) | `docs/atendimento/ROTEIRO_BRIEFING_COM_CONTEXTO.md:3`<br>`e2e/contact-context.mobile.spec.ts:6`<br>`scripts/check-performance-budget.mjs:140` |
 | `Z-220` | Quem atende: rosto, nome, horário, prazo de resposta | `scripts/check-performance-budget.mjs:164`<br>`scripts/check-performance-budget.mjs:253`<br>`scripts/google-rating.mjs:3` |
-| `Z-221` | Confirmação automática no WhatsApp | `api/_lib/replyPromise.ts:2`<br>`scripts/check-performance-budget.mjs:361`<br>`shared/businessHours.ts:90` |
+| `Z-221` | Confirmação automática no WhatsApp | `api/_lib/notificationProviders.ts:250`<br>`api/_lib/replyPromise.ts:2`<br>`scripts/check-performance-budget.mjs:361` |
 | `Z-222` | SLA visível no back-office | `api/_lib/commercialTeamAlerts.ts:236`<br>`api/_lib/commercialTeamAlerts.ts:431`<br>`scripts/check-performance-budget.mjs:750` |
 | `Z-223` | Roteiro do vendedor para briefing com contexto | `docs/atendimento/ROTEIRO_BRIEFING_COM_CONTEXTO.md:1`<br>`docs/atendimento/ROTEIRO_BRIEFING_COM_CONTEXTO.md:3`<br>`docs/atendimento/ROTEIRO_BRIEFING_COM_CONTEXTO.md:88` |
 | `Z-224` | Campos novos no briefing e no Promo Champions | `docs/atendimento/ROTEIRO_BRIEFING_COM_CONTEXTO.md:4`<br>`scripts/check-performance-budget.mjs:306`<br>`scripts/check-performance-budget.mjs:403` |
