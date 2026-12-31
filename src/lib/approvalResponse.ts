@@ -16,6 +16,7 @@ export async function recordApprovalResponse(
   token: string,
   acao: ApprovalResponseAction,
   nome?: string | null,
+  recado?: string | null,
 ): Promise<boolean> {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), TIMEOUT_MS);
@@ -23,7 +24,12 @@ export async function recordApprovalResponse(
     const response = await fetch('/api/shared-selections', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ action: 'approval-response', token, acao, ...(nome?.trim() ? { nome: nome.trim().slice(0, 60) } : {}) }),
+      body: JSON.stringify({
+        action: 'approval-response', token, acao,
+        ...(nome?.trim() ? { nome: nome.trim().slice(0, 60) } : {}),
+        // Z-210: sem o recado, o "o que precisa mudar" existia so no WhatsApp.
+        ...(recado?.trim() ? { recado: recado.trim().slice(0, 280) } : {}),
+      }),
       signal: controller.signal,
     });
     if (!response.ok) return false;

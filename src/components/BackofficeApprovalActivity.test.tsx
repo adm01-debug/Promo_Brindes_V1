@@ -34,6 +34,13 @@ describe('respostas do link de aprovacao no back-office (Z-218)', () => {
     expect(approvalActivityLine({ acao: 'quero-mudar', nome: null, em: '' })).toBe('Pediu ajuste');
   });
 
+  it('Z-210: a linha do pedido de ajuste leva o recado de quem pediu', () => {
+    expect(approvalActivityLine({ acao: 'quero-mudar', nome: null, recado: 'trocar a cor da garrafa', em: '' }))
+      .toBe('Pediu ajuste: trocar a cor da garrafa');
+    // Sem recado, a linha segue exatamente como antes da Z-210.
+    expect(approvalActivityLine({ acao: 'quero-mudar', nome: null, em: '' })).toBe('Pediu ajuste');
+  });
+
   it('lista as respostas que o servidor devolveu', async () => {
     mocks.fetch.mockResolvedValue({ status: 'ok', entries: [{ acao: 'aprovo', nome: 'Ana', em: '2026-12-25T17:30:00Z' }] });
     render(<BackofficeApprovalActivity />);

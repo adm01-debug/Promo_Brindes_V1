@@ -353,6 +353,10 @@ export type Database = {
         }
         Returns: Json
       }
+      approval_activity_for_email_hash: {
+        Args: { p_email_hash: string }
+        Returns: Json
+      }
       approval_events_for_token: { Args: { p_token: string }; Returns: Json }
       attach_my_briefing_assets_to_quote: {
         Args: { p_asset_ids: string[]; p_request_id: string }
@@ -399,6 +403,23 @@ export type Database = {
       }
       claim_site_quote_notification: {
         Args: { p_channel: string; p_request_id: string }
+        Returns: Json
+      }
+      client_errors_since: {
+        Args: { p_minutes?: number }
+        Returns: {
+          error_class: string
+          last_at: string
+          route: string
+          total: number
+        }[]
+      }
+      close_site_quote_with_outcome: {
+        Args: {
+          p_loss_reason?: string
+          p_outcome: string
+          p_request_id: string
+        }
         Returns: Json
       }
       confirm_site_briefing_asset_sanitized: {
@@ -606,6 +627,13 @@ export type Database = {
         Args: { p_batch_size?: number }
         Returns: Json
       }
+      get_site_loss_reasons: {
+        Args: never
+        Returns: {
+          label: string
+          slug: string
+        }[]
+      }
       get_site_notification_delivery_report: {
         Args: { p_limit?: number }
         Returns: Json
@@ -670,6 +698,10 @@ export type Database = {
         Args: { p_email_hash: string }
         Returns: Json
       }
+      mark_site_commercial_watch_seen: {
+        Args: { p_ids: string[] }
+        Returns: number
+      }
       mark_site_quotes_reminded: { Args: { p_ids: string[] }; Returns: number }
       matches_my_briefing_asset_upload: {
         Args: { p_metadata: Json; p_path: string }
@@ -721,6 +753,7 @@ export type Database = {
           p_acao: string
           p_item_ref?: string
           p_nome_opcional?: string
+          p_recado?: string
           p_token: string
         }
         Returns: Json
@@ -729,6 +762,7 @@ export type Database = {
         Args: { p_detail?: string; p_name: string; p_ok: boolean }
         Returns: undefined
       }
+      record_site_client_errors: { Args: { p_events: Json }; Returns: number }
       record_site_notification_dispatch_started: {
         Args: { p_delivery_id: string; p_lease_token: string }
         Returns: boolean
@@ -840,6 +874,11 @@ export type Database = {
         Args: { p_archived: boolean; p_expected_version: number; p_id: string }
         Returns: Json
       }
+      site_commercial_watch: {
+        Args: { p_hours?: number; p_limit?: number }
+        Returns: Json
+      }
+      site_funnel: { Args: { p_days?: number }; Returns: Json }
       site_notification_queue_health: { Args: never; Returns: Json }
       site_quotes_awaiting_first_reply: {
         Args: { p_limit?: number }
@@ -948,6 +987,7 @@ export type Database = {
           id: string
           item_ref: string | null
           nome_opcional: string | null
+          recado: string | null
           token: string
         }
         Insert: {
@@ -956,6 +996,7 @@ export type Database = {
           id?: string
           item_ref?: string | null
           nome_opcional?: string | null
+          recado?: string | null
           token: string
         }
         Update: {
@@ -964,7 +1005,47 @@ export type Database = {
           id?: string
           item_ref?: string | null
           nome_opcional?: string | null
+          recado?: string | null
           token?: string
+        }
+        Relationships: []
+      }
+      client_errors: {
+        Row: {
+          app_commit: string | null
+          created_at: string
+          error_class: string | null
+          error_reason: string | null
+          id: number
+          incident_id: string | null
+          occurred_at: string
+          occurrence: string
+          route: string | null
+          user_agent_kind: string | null
+        }
+        Insert: {
+          app_commit?: string | null
+          created_at?: string
+          error_class?: string | null
+          error_reason?: string | null
+          id?: never
+          incident_id?: string | null
+          occurred_at?: string
+          occurrence: string
+          route?: string | null
+          user_agent_kind?: string | null
+        }
+        Update: {
+          app_commit?: string | null
+          created_at?: string
+          error_class?: string | null
+          error_reason?: string | null
+          id?: never
+          incident_id?: string | null
+          occurred_at?: string
+          occurrence?: string
+          route?: string | null
+          user_agent_kind?: string | null
         }
         Relationships: []
       }
@@ -1929,6 +2010,30 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      quote_loss_reasons: {
+        Row: {
+          created_at: string
+          is_active: boolean
+          label: string
+          position: number
+          slug: string
+        }
+        Insert: {
+          created_at?: string
+          is_active?: boolean
+          label: string
+          position: number
+          slug: string
+        }
+        Update: {
+          created_at?: string
+          is_active?: boolean
+          label?: string
+          position?: number
+          slug?: string
+        }
+        Relationships: []
       }
       quote_request_events: {
         Row: {

@@ -3,6 +3,9 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, writeFileSync, mkdirSync, rmSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 import {
   validateProductSchema,
   checkMediaAndOrigin,
@@ -290,13 +293,29 @@ test('foto na vida real exige autorizacao e legenda anonima (Z-161/D15)', () => 
 });
 
 test('Z-163: SKU da curadoria sem ficha reprova o validador, nao so avisa', async () => {
-  const dir = mkdtempSync(path.join(tmpdir(), 'produtos-'));
+  // Prova pelo caminho real: um SKU de curadoria sem ficha em content/produtos
+  // precisa virar erro (antes era so aviso e o lote se perdeu).
+  const curadosPath = path.join(ROOT, 'content/curados.json');
+  const original = readFileSync(curadosPath, 'utf8');
+  const curados = JSON.parse(original);
+  const sku = 'SKU-SEM-FICHA-Z163';
+  curados.skus = [...curados.skus, sku];
+  writeFileSync(curadosPath, JSON.stringify(curados));
   try {
-    const { errors } = await validateAll({ skipNetwork: true, dir });
+    const { errors } = await validateAll({ skipNetwork: true });
     const faltas = errors.filter((e) => /ainda nao tem ficha/.test(e));
-    assert.ok(faltas.length > 0, 'a curadoria sem ficha precisa barrar o CI');
+    assert.equal(faltas.length, 1, 'a curadoria sem ficha precisa barrar o CI');
+    assert.match(faltas[0], new RegExp(`"${sku}"`));
     assert.match(faltas[0], /Z-163/);
   } finally {
-    rmSync(dir, { recursive: true, force: true });
+    writeFileSync(curadosPath, original);
+    // Z-163: o validador precisa respeitar o dir injetado, nao so o PRODUCTS_DIR fixo.
+    const dirVazio = mkdtempSync(path.join(tmpdir(), 'produtos-'));
+    try {
+      const { errors: errsDir } = await validateAll({ skipNetwork: true, dir: dirVazio });
+      assert.ok(errsDir.some((e) => /ainda nao tem ficha/.test(e)), 'sem fichas no dir injetado, a curadoria precisa bater');
+    } finally {
+      rmSync(dirVazio, { recursive: true, force: true });
+    }
   }
 });

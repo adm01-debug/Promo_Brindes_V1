@@ -24,6 +24,8 @@ const BODY_ENDPOINT_SCHEMAS: Readonly<Record<string, string>> = {
   'approval-token.ts': '_lib/schemas/approvalToken.ts',
   'briefing-assets.ts': '_lib/schemas/briefingAsset.ts',
   'campaign-token.ts': '_lib/schemas/campaignToken.ts',
+  // O lote de erros do navegador ? validado no pr?prio handler (`clientErrorsSchema`).
+  'client-errors.ts': 'client-errors.ts',
   // O schema do CNPJ é declarado no próprio handler (`cnpjRequestSchema`).
   'cnpj.ts': 'cnpj.ts',
   'customer-proposals.ts': '_lib/schemas/customerProposal.ts',
@@ -56,7 +58,7 @@ const VALIDACAO_MANUAL: Readonly<Record<string, string>> = {};
  * Declarados para que a conta feche: todo arquivo de `api/` está numa das listas.
  */
 const BODYLESS_ENDPOINTS: readonly string[] = [
-  'commercial-alerts.ts', 'cron-watchdog.ts', 'health.ts', 'llms-full.ts', 'not-found.ts',
+  'commercial-alerts.ts', 'cron-watchdog.ts', 'funnel.ts', 'health.ts', 'llms-full.ts', 'not-found.ts',
   'notifications.ts', 'og-card.ts', 'present-page.ts', 'product-page.ts', 'retention.ts',
   'robots.ts', 'sector-demand.ts', 'site-page.ts', 'sitemap.ts',
 ];

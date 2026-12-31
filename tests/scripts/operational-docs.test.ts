@@ -154,7 +154,7 @@ describe('runbooks coerentes com o código', () => {
     expect(incidentes).toMatch(/para `OPERATIONS_ALERT_WEBHOOK_URL`,\s+se for uma URL HTTPS; sem ela, por e-mail para `OPERATIONS_ALERT_EMAIL`/);
     const alertas = read('api/_lib/operationalAlerts.ts');
     expect(alertas).toContain('process.env.OPERATIONS_ALERT_WEBHOOK_URL');
-    expect(alertas).toContain("internalEmail('OPERATIONS_ALERT_EMAIL')");
+    expect(alertas).toMatch(/internalEmail\(['"]OPERATIONS_ALERT_EMAIL['"]\)/);
   });
 
   it('RUNBOOK_PEDIDO_TITULAR: cita a migration que define erase_customer_data hoje e o plan() atual do pgTAP', () => {

@@ -40,10 +40,10 @@ export default function ApproveActions({ campaignName, items, link, selection, c
 
   // Z-217: o gesto vale mesmo sem WhatsApp; o registro e best-effort e nunca
   // atrasa a ida para o aplicativo ou para a area de transferencia.
-  function save(action: ApprovalResponseAction) {
+  function save(action: ApprovalResponseAction, recado?: string | null) {
     if (!token) return;
     setSaveFailed(false);
-    void recordApprovalResponse(token, action)
+    void recordApprovalResponse(token, action, null, recado)
       .then((ok) => { if (ok) setSaved(action); else setSaveFailed(true); })
       .catch(() => setSaveFailed(true));
   }
@@ -83,7 +83,8 @@ export default function ApproveActions({ campaignName, items, link, selection, c
     try {
       await navigator.clipboard.writeText(message);
       trackFunnelEvent('approval_marked', { item_count: items.length, acao: action });
-      save(action === 'aprovo' ? 'aprovo' : 'quero-mudar');
+      // Z-210: o recado do ajuste vai junto; sem ele o texto so existia no WhatsApp.
+      save(action === 'aprovo' ? 'aprovo' : 'quero-mudar', action === 'ajuste' ? adjustment : null);
       setCopied(action);
       setCopyFailed(false);
       window.setTimeout(() => setCopied(null), 4000);

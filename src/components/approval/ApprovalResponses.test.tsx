@@ -38,6 +38,19 @@ describe('quem já respondeu (Z-217)', () => {
     expect(screen.queryByText(/x{61}/)).not.toBeInTheDocument();
   });
 
+  it('mostra o recado de quem pediu ajuste (Z-210)', async () => {
+    respondWith({
+      eventos: [
+        { acao: 'quero-mudar', nome: 'Ana', recado: 'trocar o azul por verde', em: '2026-12-25T22:00:00.000Z' },
+        { acao: 'aprovo', nome: 'Bia', recado: null, em: '2026-12-25T21:00:00.000Z' },
+      ],
+    });
+    render(<ApprovalResponses token={token} />);
+
+    expect(await screen.findByText('trocar o azul por verde')).toBeInTheDocument();
+    expect(screen.queryByText('null')).not.toBeInTheDocument();
+  });
+
   it('falha de rede não quebra a página', async () => {
     vi.stubGlobal('fetch', vi.fn<typeof fetch>(async () => { throw new Error('offline'); }));
     const { container } = render(<ApprovalResponses token={token} />);

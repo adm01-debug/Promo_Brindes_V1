@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { isNationalHoliday, nationalHolidays } from './holidays';
-import { businessHoursElapsed, businessMinutesElapsed, isBusinessDay } from './businessHours';
+import { businessHoursElapsed, businessMinutesElapsed, firstReplyDueAt, isBusinessDay } from './businessHours';
 
 /** Instante UTC de uma hora local de São Paulo (UTC-3, sem horário de verão desde 2019). */
 function sp(year: number, month: number, day: number, hour: number, minute = 0): number {
@@ -56,5 +56,27 @@ describe('horas úteis', () => {
   it('não conta nada antes do início ou com data inválida', () => {
     expect(businessMinutesElapsed(sp(2027, 3, 2, 10), sp(2027, 3, 2, 10))).toBe(0);
     expect(businessMinutesElapsed(Number.NaN, sp(2027, 3, 2, 10))).toBe(0);
+  });
+});
+
+describe('vencimento do SLA de primeira resposta (Z-222)', () => {
+  // A busca fecha no minuto, entao comparamos com folga de 1 minuto.
+  const esperado = (entrada: number, saida: number) => expect(Math.abs(Date.parse(firstReplyDueAt(entrada)) - saida)).toBeLessThanOrEqual(60_000);
+
+  it('pedido de segunda 09:00 vence as 13:00 do mesmo dia', () => {
+    esperado(sp(2027, 3, 1, 9), sp(2027, 3, 1, 13));
+  });
+
+  it('pedido de sexta 17:00 vence na segunda 11:00, porque o fim de semana nao conta', () => {
+    esperado(sp(2027, 3, 5, 17), sp(2027, 3, 8, 11));
+  });
+
+  it('feriado prolongado nao vira atraso: quinta de Carnaval empurra o vencimento', () => {
+    // 2027-02-08 e 09 sao Carnaval (segunda e terca); quarta 10/02 o expediente volta.
+    esperado(sp(2027, 2, 5, 17), sp(2027, 2, 10, 11));
+  });
+
+  it('pedido de madrugada comeca a contar as 08:00', () => {
+    esperado(sp(2027, 3, 2, 3), sp(2027, 3, 2, 12));
   });
 });

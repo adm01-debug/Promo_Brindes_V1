@@ -81,3 +81,19 @@
 .approval__responses ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
 .approval__responses li { font-size: .88rem; color: var(--ink); }
 .approval__responses small { color: var(--muted, #6b6b63); }
+/* Z-210: o recado do ajuste aparece aqui. Sem esta regra ele herda a margem de 10px
+   e o cinza da legenda do bloco, e o pedido do cliente some no meio da lista. */
+.approval__responses li p { margin: 2px 0 0; font-size: .84rem; color: var(--ink); }
+
+/* Z-157: soma estimada por quantidade. Cinza, sempre como referencia de volume. */
+.approval__price-sum { margin: 24px 0 0; padding: 18px 20px; border: 1px solid var(--line, #e2ded2); border-radius: 16px; background: #fff; }
+.price-sum h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 1rem; }
+.price-sum__toggle { border: 0; background: none; padding: 0; margin: 0 0 10px; font: inherit; font-size: .8rem; color: var(--muted, #6b6b63); text-decoration: underline; cursor: pointer; }
+.price-sum__lines { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.price-sum__lines li { display: flex; align-items: baseline; gap: 8px; font-size: .88rem; color: var(--ink); }
+.price-sum__name { flex: 1; min-width: 0; }
+.price-sum__qty { color: var(--muted, #6b6b63); font-size: .78rem; }
+.price-sum__value { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.price-sum__total { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 12px 0 0; padding-top: 10px; border-top: 1px dashed var(--line, #e2ded2); font-size: .9rem; color: var(--muted, #6b6b63); }
+.price-sum__total strong { font-size: 1.05rem; color: var(--ink); font-variant-numeric: tabular-nums; }
+.price-sum__notice, .price-sum__partial { margin: 8px 0 0; font-size: .78rem; line-height: 1.5; color: var(--muted, #6b6b63); }

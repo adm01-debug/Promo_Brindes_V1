@@ -112,7 +112,7 @@ export default async function handler(request: ApiRequest, response: ApiResponse
     if (action === 'approval-response') {
       // Z-217: token invalido ou expirado responde o mesmo 404 da leitura — a
       // RPC usa `unknown_selection` e o link nao revela se existiu.
-      const result = await recordApprovalResponse(String(payload.token || ''), payload.acao, payload.nome);
+      const result = await recordApprovalResponse(String(payload.token || ''), payload.acao, payload.nome, payload.recado);
       response.status(201).json(result);
       return;
     }

@@ -390,6 +390,40 @@ export function parseSiteQuoteStatusChange(data: unknown): SiteQuoteStatusChange
   };
 }
 
+/** Desfecho comercial: `close_site_quote_with_outcome` exige o motivo quando o pedido e perdido. */
+export type SiteQuoteOutcome = 'won' | 'lost';
+
+// Lista aprovada (E262/N25). O banco recusa qualquer motivo fora dela pelo gatilho
+// quote_request_events_loss_reason, então esta lista e a mesma de site_private.quote_loss_reasons.
+export const SITE_LOSS_REASONS = [
+  { slug: 'preco', label: 'Preço acima do esperado' },
+  { slug: 'prazo', label: 'Prazo de entrega' },
+  { slug: 'atendimento', label: 'Atendimento' },
+  { slug: 'desistiu', label: 'Cliente desistiu da compra' },
+  { slug: 'concorrente', label: 'Fechou com concorrente' },
+  { slug: 'sem_resposta', label: 'Cliente sem resposta' },
+  { slug: 'sem_estoque', label: 'Produto sem estoque' },
+] as const;
+
+export interface SiteQuoteOutcomeChange {
+  status: SiteQuoteStatus;
+  outcome: SiteQuoteOutcome;
+  lossReason: string | null;
+  protocol: string | null;
+}
+
+export function parseSiteQuoteOutcomeChange(data: unknown): SiteQuoteOutcomeChange {
+  if (!isRecord(data)) throw new Error('commercial_backoffice_invalid_outcome_change');
+  const outcome = data.outcome === 'won' || data.outcome === 'lost' ? data.outcome : null;
+  if (!outcome) throw new Error('commercial_backoffice_invalid_outcome_change');
+  return {
+    status: readStatus(data.status),
+    outcome,
+    lossReason: readNullableString(data.lossReason),
+    protocol: readNullableString(data.protocol),
+  };
+}
+
 export function parseSiteNotificationBacklogCut(data: unknown): SiteNotificationBacklogCut {
   if (!isRecord(data)) throw new Error('commercial_backoffice_invalid_backlog_cut');
   return {
@@ -566,4 +600,44 @@ export function siteOperatorErrorMessage(error: unknown): string {
   if (message.includes('invalid_notification_suppression_input')) return 'Informe um e-mail válido para consultar.';
   if (message.includes('not_exhausted')) return 'Essas entregas não estão mais esgotadas — recarregue a fila.';
   return 'Não foi possível concluir a operação.';
+}
+
+/** Z-218: uma resposta que o link de aprovação recebeu, achada pelo e-mail do pedido. */
+export interface SiteApprovalActivityEntry {
+  acao: string;
+  nome: string | null;
+  item: string | null;
+  em: string;
+  selecao: string;
+}
+
+export interface SiteApprovalActivity {
+  eventos: SiteApprovalActivityEntry[];
+  /** Quantos links de aprovação deste e-mail existem (com ou sem resposta). */
+  links: number;
+}
+
+const APPROVAL_ACTIONS = ['aprovo', 'quero-mudar', 'aprovo-com-ressalva'] as const;
+const UUID_PATTERN_SOURCE = '[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}';
+const SELECTION_TOKEN = new RegExp(`^${UUID_PATTERN_SOURCE}$`, 'i');
+
+/**
+ * Fronteira estrita: ação fora da lista, data que não é data ou token fora do formato
+ * derrubam a leitura inteira. Um evento inventado apareceria como pessoa dizendo "aprovado por
+ * Fulano" no pedido -- melhor o operador ver "não foi possível ler" do que ler uma aprovação
+ * que ninguém deu.
+ */
+export function parseSiteApprovalActivity(data: unknown): SiteApprovalActivity {
+  if (!isRecord(data) || !Array.isArray(data.eventos)) throw new Error('commercial_backoffice_invalid_approval_activity');
+  const eventos = data.eventos.map((raw): SiteApprovalActivityEntry => {
+    if (!isRecord(raw)) throw new Error('commercial_backoffice_invalid_approval_activity');
+    const acao = readString(raw.acao);
+    const em = readString(raw.em);
+    const selecao = readString(raw.selecao);
+    if (!(APPROVAL_ACTIONS as readonly string[]).includes(acao) || !SELECTION_TOKEN.test(selecao) || Number.isNaN(Date.parse(em))) {
+      throw new Error('commercial_backoffice_invalid_approval_activity');
+    }
+    return { acao, nome: readNullableString(raw.nome), item: readNullableString(raw.item), em, selecao: selecao.toLowerCase() };
+  });
+  return { eventos, links: readCount(data.links) };
 }

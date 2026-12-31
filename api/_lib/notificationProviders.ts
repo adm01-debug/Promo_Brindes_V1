@@ -4,6 +4,8 @@
  * fila ficam lá; aqui só mora a conversa com o mundo externo.
  */
 import type { NotificationBriefing, NotificationCampaign, NotificationItem, NotificationJob } from './notificationTypes.js';
+import { BUSINESS_TIME_ZONE, isBusinessTime } from '../../shared/businessHours.js';
+import { firstReplyPromise } from './replyPromise.js';
 
 export type { NotificationJob };
 
@@ -163,11 +165,12 @@ export async function sendEmail(job: NotificationJob, signal: AbortSignal): Prom
     ...(contextLines.length ? ['Contexto registrado:', ...contextLines.map((line) => `• ${line}`)] : []),
     '', 'As observações livres e os dados de contato ficam apenas na área privada para preservar sua privacidade.',
     'Nosso time de especialistas vai analisar o briefing e conversar com você antes de qualquer decisão.',
+    firstReplyPromise(Date.now()),
     accountUrl ? `Acompanhe em: ${accountUrl}` : '', '', 'Promo Brindes · Conectando Marcas e Pessoas',
   ].filter(Boolean).join('\n');
   const itemHtml = job.items.map((item) => `<li>${html(itemDescription(item))}</li>`).join('');
   const contextHtml = contextLines.length ? `<h2 style="font-size:18px">Contexto registrado</h2><ul>${contextLines.map((line) => `<li>${html(line).replaceAll('\n', '<br>')}</li>`).join('')}</ul>` : '';
-  const emailHtml = `<div style="font-family:Arial,sans-serif;color:#151515;line-height:1.55"><p>Olá, ${html(job.contactName)}.</p><h1 style="font-size:24px">Recebemos sua solicitação.</h1><p>Protocolo <strong>#${html(job.protocol)}</strong> · ${html(job.company)}</p><h2 style="font-size:18px">Seleção enviada</h2><ul>${itemHtml}</ul>${contextHtml}<p>As observações livres e os dados de contato ficam apenas na área privada para preservar sua privacidade.</p><p>Nosso time de especialistas vai analisar o briefing e conversar com você antes de qualquer decisão.</p>${accountUrl ? `<p><a href="${html(accountUrl)}">Acompanhar meus orçamentos</a></p>` : ''}<p><strong>Promo Brindes</strong><br>Conectando Marcas e Pessoas</p></div>`;
+  const emailHtml = `<div style="font-family:Arial,sans-serif;color:#151515;line-height:1.55"><p>Olá, ${html(job.contactName)}.</p><h1 style="font-size:24px">Recebemos sua solicitação.</h1><p>Protocolo <strong>#${html(job.protocol)}</strong> · ${html(job.company)}</p><h2 style="font-size:18px">Seleção enviada</h2><ul>${itemHtml}</ul>${contextHtml}<p>As observações livres e os dados de contato ficam apenas na área privada para preservar sua privacidade.</p><p>Nosso time de especialistas vai analisar o briefing e conversar com você antes de qualquer decisão.</p><p>${html(firstReplyPromise(Date.now()))}</p>${accountUrl ? `<p><a href="${html(accountUrl)}">Acompanhar meus orçamentos</a></p>` : ''}<p><strong>Promo Brindes</strong><br>Conectando Marcas e Pessoas</p></div>`;
   const response = await fetch('https://api.resend.com/emails', {
     method: 'POST', signal,
     headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json', 'Idempotency-Key': `quote-${job.requestId}-customer-email` },
@@ -216,6 +219,7 @@ export async function sendWhatsApp(job: NotificationJob, signal: AbortSignal, co
         name: config.template, language: { code: 'pt_BR' },
         components: [{ type: 'body', parameters: [
           { type: 'text', text: job.contactName }, { type: 'text', text: job.protocol }, { type: 'text', text: job.company },
+          { type: 'text', text: primeiraResposta(Date.now()) },
         ] }],
       },
     }),
@@ -240,6 +244,30 @@ export async function sendWhatsApp(job: NotificationJob, signal: AbortSignal, co
 // de WhatsApp num ambiente que nao tem provedor.
 export function whatsappChannelConfigured(): boolean {
   return configuredChannels().includes('whatsapp');
+}
+
+/**
+ * Z-221/A15: quando a primeira resposta começa, em São Paulo. Dentro do
+ * expediente, é agora. Fora dele, é a próxima abertura útil, que pula fim de
+ * semana e feriado nacional (Q07). É o 4º parâmetro do template
+ * `WHATSAPP_QUOTE_TEMPLATE`: a Meta recusa o envio quando o template declara
+ * um parâmetro a mais e ele não vem.
+ */
+export function primeiraResposta(agoraMs: number): string {
+  const quando = (ms: number) => {
+    const partes = new Intl.DateTimeFormat('pt-BR', {
+      timeZone: BUSINESS_TIME_ZONE, day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit',
+    }).formatToParts(new Date(ms));
+    const valor = (tipo: string) => partes.find((parte) => parte.type === tipo)?.value ?? '';
+    return `${valor('day')}/${valor('month')} às ${valor('hour')}:${valor('minute')}`;
+  };
+  if (isBusinessTime(agoraMs)) return `hoje, ${quando(agoraMs)}`;
+  // Só precisa atravessar um fim de semana prolongado: 4 dias cobrem feriado + folga.
+  for (let minuto = 1; minuto <= 4 * 24 * 60; minuto += 1) {
+    const candidato = agoraMs + minuto * 60_000;
+    if (isBusinessTime(candidato)) return quando(candidato);
+  }
+  return 'no próximo dia útil';
 }
 
 /** PF-14: mesma pergunta do WhatsApp, para o e-mail não prometer envio sem provedor. */

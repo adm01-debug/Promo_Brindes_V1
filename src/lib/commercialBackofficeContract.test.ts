@@ -4,11 +4,13 @@ import {
   isSiteOperatorError,
   isSiteProposalRejected,
   isSiteQuoteConflict,
+  parseSiteApprovalActivity,
   parseSiteNotificationDeliveryReport,
   parseSiteNotificationReprocessingResult,
   parseSiteNotificationSuppression,
   parseSiteQuoteDetail,
   parseSiteQuoteListPage,
+  parseSiteQuoteOutcomeChange,
   parseSiteNotificationBacklogCut,
   parseSiteQuoteProposalPublication,
   parseSiteQuoteStatusChange,
@@ -300,6 +302,26 @@ describe('contrato do back-office comercial', () => {
     expect(siteOperatorErrorMessage({ message: 'invalid_notification_reprocessing_input' })).toContain('motivo de 3 a 200 caracteres');
   });
 });
+describe('desfecho comercial do pedido (ganho/perdido)', () => {
+  it('le a resposta da close_site_quote_with_outcome', () => {
+    const change = parseSiteQuoteOutcomeChange({ status: 'closed', outcome: 'lost', lossReason: 'preco', protocol: 'P-1' });
+    expect(change).toEqual({ status: 'closed', outcome: 'lost', lossReason: 'preco', protocol: 'P-1' });
+  });
+
+  it('aceita motivo de perda ausente quando o pedido foi ganho', () => {
+    expect(parseSiteQuoteOutcomeChange({ status: 'closed', outcome: 'won', lossReason: null, protocol: 'P-1' }).lossReason).toBeNull();
+  });
+
+  it('recusa desfecho fora de won|lost em vez de assumir um dos dois', () => {
+    expect(() => parseSiteQuoteOutcomeChange({ status: 'closed', outcome: 'talvez', protocol: 'P-1' })).toThrow(
+      'commercial_backoffice_invalid_outcome_change',
+    );
+    expect(() => parseSiteQuoteOutcomeChange({ status: 'closed', protocol: 'P-1' })).toThrow(
+      'commercial_backoffice_invalid_outcome_change',
+    );
+  });
+});
+
 describe('parseSiteNotificationSuppression', () => {
   const emailHash = 'b'.repeat(64);
 
@@ -330,5 +352,26 @@ describe('parseSiteNotificationSuppression', () => {
 
   it('traduz a recusa de hash inválido', () => {
     expect(siteOperatorErrorMessage({ message: 'invalid_notification_suppression_input' })).toBe('Informe um e-mail válido para consultar.');
+  });
+});
+
+describe('resposta da aprovacao por e-mail do pedido (Z-218)', () => {
+  const evento = { acao: 'aprovo', nome: 'Ana', item: null, em: '2026-12-25T17:30:00Z', selecao: requestId };
+
+  it('le os eventos e a contagem de links', () => {
+    const result = parseSiteApprovalActivity({ eventos: [evento], links: 2 });
+    expect(result.links).toBe(2);
+    expect(result.eventos[0]).toEqual({ ...evento, selecao: requestId });
+  });
+
+  it('lista vazia e "sem link" nao viram erro', () => {
+    expect(parseSiteApprovalActivity({ eventos: [], links: 0 })).toEqual({ eventos: [], links: 0 });
+  });
+
+  it('recusa acao fora da lista, data invalida e token fora do formato', () => {
+    expect(() => parseSiteApprovalActivity({ eventos: [{ ...evento, acao: 'aprovado' }], links: 1 })).toThrow();
+    expect(() => parseSiteApprovalActivity({ eventos: [{ ...evento, em: 'ontem' }], links: 1 })).toThrow();
+    expect(() => parseSiteApprovalActivity({ eventos: [{ ...evento, selecao: 'nao-e-token' }], links: 1 })).toThrow();
+    expect(() => parseSiteApprovalActivity({ eventos: 'nada', links: 1 })).toThrow();
   });
 });

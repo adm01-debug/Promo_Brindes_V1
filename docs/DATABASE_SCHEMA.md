@@ -1,12 +1,13 @@
 # Diagrama entidade-relacionamento — site_private (Etapa 48)
 
-Gerado por `npm run db:site:schema-doc` a partir de `pg_constraint` no banco local, na versão do schema da migration mais recente (2026-12-29). Complementa `docs/DATABASE_DICTIONARY.md` (colunas e comentários) com as relações entre tabelas.
+Gerado por `npm run db:site:schema-doc` a partir de `pg_constraint` no banco local, na versão do schema da migration mais recente (2026-12-30). Complementa `docs/DATABASE_DICTIONARY.md` (colunas e comentários) com as relações entre tabelas.
 
 ```mermaid
 erDiagram
   admin_audit_log
   admin_ddl_log
   approval_events
+  client_errors
   commercial_audit_log
   commercial_operators
   consent_receipts
@@ -30,6 +31,7 @@ erDiagram
   proposal_documents
   quote_adjustment_requests
   quote_items
+  quote_loss_reasons
   quote_request_events
   quote_requests
   rate_limit_buckets
