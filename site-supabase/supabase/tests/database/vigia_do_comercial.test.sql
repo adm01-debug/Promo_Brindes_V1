@@ -66,8 +66,9 @@ select is(pg_temp.espera('retira') ->> 'reason', 'titular_retirou_consentimento'
 select public.mark_site_commercial_watch_seen(array[(select id from p where nome = 'retira')]);
 select is(pg_temp.espera('retira'), null, 'registrado o retorno, a cobranca para');
 
-insert into site_private.quote_request_events (quote_request_id, event_type, status, title, audience)
-values ((select id from p where nome = 'retira'), 'commercial_outcome', 'closed', 'Pedido perdido', 'internal');
+-- O gatilho da E490 exige motivo aprovado no desfecho perdido; aqui basta registrar.
+insert into site_private.quote_request_events (quote_request_id, event_type, status, title, audience, description)
+values ((select id from p where nome = 'retira'), 'commercial_outcome', 'closed', 'Pedido perdido', 'internal', 'Motivo da perda: desistiu');
 select is(pg_temp.espera('retira'), null, 'com desfecho registrado nada mais e cobrado');
 
 -- 5. Virou spam antes de ser respondido.
@@ -99,12 +100,12 @@ select throws_ok(
   '22023', 'loss_reason_required', 'perdido sem motivo e recusado'
 );
 select throws_ok(
-  $$ select public.close_site_quote_with_outcome((select id from p where nome = 'proposta'), 'won', 'preco_alto') $$,
+  $$ select public.close_site_quote_with_outcome((select id from p where nome = 'proposta'), 'won', 'preco') $$,
   '22023', 'won_has_no_loss_reason', 'ganho nao leva motivo de perda'
 );
-select is(public.close_site_quote_with_outcome((select id from p where nome = 'proposta'), 'lost', 'preco_alto') ->> 'outcome', 'lost', 'fecha como perdido com o motivo');
+select is(public.close_site_quote_with_outcome((select id from p where nome = 'proposta'), 'lost', 'preco') ->> 'outcome', 'lost', 'fecha como perdido com o motivo');
 select is((select status from site_private.quote_requests where id = (select id from p where nome = 'proposta')), 'closed', 'o pedido fecha');
-select is((select description from site_private.quote_request_events where quote_request_id = (select id from p where nome = 'proposta') and event_type = 'commercial_outcome'), 'Motivo da perda: preco_alto', 'o motivo fica registrado para a diretoria');
+select is((select description from site_private.quote_request_events where quote_request_id = (select id from p where nome = 'proposta') and event_type = 'commercial_outcome'), 'Motivo da perda: preco', 'o motivo fica registrado para a diretoria');
 select is(pg_temp.espera('proposta'), null, 'fechado nao e mais cobrado');
 select throws_ok(
   $$ select public.close_site_quote_with_outcome((select id from p where nome = 'proposta'), 'won') $$,

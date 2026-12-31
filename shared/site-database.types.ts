@@ -627,6 +627,13 @@ export type Database = {
         Args: { p_batch_size?: number }
         Returns: Json
       }
+      get_site_loss_reasons: {
+        Args: never
+        Returns: {
+          label: string
+          slug: string
+        }[]
+      }
       get_site_notification_delivery_report: {
         Args: { p_limit?: number }
         Returns: Json
@@ -2003,6 +2010,30 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      quote_loss_reasons: {
+        Row: {
+          created_at: string
+          is_active: boolean
+          label: string
+          position: number
+          slug: string
+        }
+        Insert: {
+          created_at?: string
+          is_active?: boolean
+          label: string
+          position: number
+          slug: string
+        }
+        Update: {
+          created_at?: string
+          is_active?: boolean
+          label?: string
+          position?: number
+          slug?: string
+        }
+        Relationships: []
       }
       quote_request_events: {
         Row: {
