@@ -1,4 +1,4 @@
--- desfaz 20261231010000: volta as tres funcoes para a versao que esta em producao hoje.
+-- desfaz 20261231010000: as duas funcoes voltam ao texto da 20261230113000.
 
 create or replace function public.site_commercial_watch(p_hours integer default 24, p_limit integer default 40)
 returns jsonb
@@ -120,12 +120,6 @@ grant execute on function public.site_commercial_watch(integer, integer) to serv
 comment on function public.site_commercial_watch(integer, integer) is
   'E262: o que espera uma decisao do comercial, sem dado de pessoa: aguardando_assumir (pedido ou contato novo sem ninguem), titular_retirou_consentimento (retirada sem registro de retorno), marcado_como_spam (virou spam antes de ser respondido) e sem_desfecho (proposta publicada e pedido ainda aberto).';
 
--- === 3. O retorno fica registrado ==================================================
--- Marca que o comercial viu e tratou a pendencia. O retorno vai para a linha do tempo
--- interna do pedido, entao a mesma pendencia nao volta a ser avisada a cada rodada; e a
--- proxima proposta publicada, resposta ou desfecho reabre naturalmente o relogio.
--- Ids de pedido que nao existem sao ignorados (o pedido pode ter sido apagado entre a leitura
--- e o registro) e o retorno conta so o que foi de fato gravado.
 create or replace function public.mark_site_commercial_watch_seen(p_ids uuid[])
 returns integer
 language plpgsql
@@ -148,58 +142,3 @@ revoke all on function public.mark_site_commercial_watch_seen(uuid[]) from publi
 grant execute on function public.mark_site_commercial_watch_seen(uuid[]) to site_api, service_role;
 comment on function public.mark_site_commercial_watch_seen(uuid[]) is
   'E262: registra na linha do tempo interna que o comercial ja foi avisado da pendencia do pedido, para o mesmo aviso nao se repetir a cada rodada.';
-
--- === 4. Pedido que ja foi respondido e ainda nao tem desfecho ======================
--- O fechamento do pedido hoje e so "closed": ganho ou perdido nao fica registrado, e por isso
--- nao existe de onde tirar o motivo da perda. Esta funcao fecha o pedido ja dizendo o desfecho,
--- com o motivo da perda entre os sete aprovados.
-create or replace function public.close_site_quote_with_outcome(p_request_id uuid, p_outcome text, p_loss_reason text default null)
-returns jsonb
-language plpgsql
-security definer
-set search_path = ''
-as $$
-declare
-  v_outcome text := lower(btrim(coalesce(p_outcome, '')));
-  v_reason text := nullif(lower(btrim(coalesce(p_loss_reason, ''))), '');
-  v_protocol text;
-begin
-  -- so o operador do comercial registra desfecho; nao interessa quem e, basta valer
-  perform site_private.assert_site_operator();
-  if v_outcome not in ('won', 'lost') then
-    raise exception using errcode = '22023', message = 'invalid_quote_outcome';
-  end if;
-  if v_outcome = 'lost' and v_reason is null then
-    raise exception using errcode = '22023', message = 'loss_reason_required';
-  end if;
-  if v_outcome = 'won' and v_reason is not null then
-    raise exception using errcode = '22023', message = 'won_has_no_loss_reason';
-  end if;
-
-  select request.protocol into v_protocol
-  from site_private.quote_requests request
-  where request.id = p_request_id and request.status <> 'closed'
-  for update;
-  if not found then
-    raise exception using errcode = 'P0002', message = 'quote_request_not_open';
-  end if;
-
-  update site_private.quote_requests
-     set status = 'closed', updated_at = now()
-   where id = p_request_id;
-
-  insert into site_private.quote_request_events (quote_request_id, event_type, status, title, description, audience)
-  values (
-    p_request_id, 'commercial_outcome', 'closed',
-    case when v_outcome = 'won' then 'Pedido ganho' else 'Pedido perdido' end,
-    case when v_reason is null then null else 'Motivo da perda: ' || v_reason end,
-    'internal'
-  );
-
-  return jsonb_build_object('status', 'closed', 'outcome', v_outcome, 'lossReason', v_reason, 'protocol', v_protocol);
-end;
-$$;
-revoke all on function public.close_site_quote_with_outcome(uuid, text, text) from public, anon;
-grant execute on function public.close_site_quote_with_outcome(uuid, text, text) to authenticated, service_role;
-comment on function public.close_site_quote_with_outcome(uuid, text, text) is
-  'E262: fecha o pedido registrando ganho ou perdido. Perdido exige o motivo entre os sete aprovados (invalid_quote_outcome, loss_reason_required, won_has_no_loss_reason, quote_request_not_open).';

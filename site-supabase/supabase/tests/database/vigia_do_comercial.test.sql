@@ -3,7 +3,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(27);
+select plan(34);
 
 insert into auth.users (id, email, email_confirmed_at) values
   ('cccccccc-0000-4000-8000-00000000000c', 'comercial@example.test', now());
@@ -112,7 +112,38 @@ select throws_ok(
   'P0002', 'quote_request_not_open', 'nao fecha duas vezes'
 );
 
--- 8. Ninguem de fora le nem escreve.
+-- 8. Retirada sem aviso anterior tambem e cobrada.
+select pg_temp.pedido('retira_direto', '50 hours');
+insert into site_private.quote_request_events (quote_request_id, event_type, status, title, audience)
+values ((select id from p where nome = 'retira_direto'), 'titular_action', 'closed', 'Titular retirou o consentimento de contato', 'internal');
+update site_private.quote_requests set status = 'closed' where id = (select id from p where nome = 'retira_direto');
+select is(pg_temp.espera('retira_direto') ->> 'reason', 'titular_retirou_consentimento', 'retirou sem nunca ter havido aviso: o comercial e avisado');
+
+-- 9. O aviso de "esperando assumir" nao vale como retorno do spam, e o spam novo espera o prazo.
+select pg_temp.pedido('spam_depois', '50 hours');
+select public.mark_site_commercial_watch_seen(array[(select id from p where nome = 'spam_depois')]);
+update site_private.quote_requests set status = 'spam' where id = (select id from p where nome = 'spam_depois');
+select is(pg_temp.espera('spam_depois'), null, 'acabou de virar spam: ainda dentro do prazo');
+update site_private.quote_request_events set created_at = now() - interval '40 hours'
+ where quote_request_id = (select id from p where nome = 'spam_depois') and event_type = 'commercial_watch_alert';
+alter table site_private.quote_requests disable trigger quote_requests_set_updated_at;
+update site_private.quote_requests set updated_at = now() - interval '30 hours' where id = (select id from p where nome = 'spam_depois');
+alter table site_private.quote_requests enable trigger quote_requests_set_updated_at;
+select is(pg_temp.espera('spam_depois') ->> 'reason', 'marcado_como_spam', 'avisado so da espera: o spam ainda e cobrado');
+
+-- 10. O cron registra o aviso com a credencial do servidor, sem usuario logado.
+select set_config('request.jwt.claims', '', true);
+grant select on p to site_api;
+set local role site_api;
+select set_config('e262.marcados', public.mark_site_commercial_watch_seen(array[(select id from p where nome = 'retira_direto')])::text, true);
+reset role;
+select is(current_setting('e262.marcados'), '1', 'o servidor registra o aviso sem operador logado');
+select is((select title from site_private.quote_request_events where quote_request_id = (select id from p where nome = 'retira_direto') and event_type = 'commercial_watch_alert'),
+  'Comercial avisado: cliente retirou o consentimento', 'o titulo que o vendedor le diz o motivo');
+select is(pg_temp.espera('retira_direto'), null, 'registrado pelo servidor, nao repete');
+
+-- 11. Ninguem de fora le nem escreve, e o vendedor logado continua fechando.
+select ok(has_function_privilege('authenticated', 'public.close_site_quote_with_outcome(uuid, text, text)', 'execute'), 'o vendedor logado fecha com ganho ou perdido');
 select ok(not has_function_privilege('anon', 'public.site_commercial_watch(integer, integer)', 'execute'), 'anon nao le');
 select ok(not has_function_privilege('anon', 'public.close_site_quote_with_outcome(uuid, text, text)', 'execute'), 'anon nao fecha');
 select ok(not has_function_privilege('anon', 'public.mark_site_commercial_watch_seen(uuid[])', 'execute'), 'anon nao registra aviso');
