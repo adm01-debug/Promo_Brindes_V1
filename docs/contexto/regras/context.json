@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "04fd3601934b46ee03ea91a78baf9eb512c86747",
+  "sha": "ed9ffc7849432b9acb8cbf5c4db94a1d5c65303e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-31 00:54 UTC",
-  "files_total": 1795,
-  "code_files": 1320,
-  "code_lines": 189081,
+  "generated_at": "2026-12-31 01:45 UTC",
+  "files_total": 1809,
+  "code_files": 1334,
+  "code_lines": 190173,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "aadcdf6903b86712",
+ "facts_hash": "a747a5e7335312ce",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -372,9 +372,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 676,
-   ".tsx": 301,
-   ".sql": 216,
+   ".ts": 681,
+   ".tsx": 307,
+   ".sql": 219,
    ".mjs": 118,
    ".py": 8,
    ".js": 1
@@ -6671,6 +6671,23 @@
      "site_private"
     ]
    },
+   "approval_activity_for_email_hash": {
+    "args": "p_email_hash text",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "site-supabase/supabase/migrations/20261229120000_aprovacao_chega_ao_vendedor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_links integer; v_eventos jsonb; begin perform site_private.assert_site_operator(); if coalesce(p_email_hash, '') !~ '^[0-9a-f]{64}$' then raise exception using errcode = '22023', message = 'invalid_approval_email_hash'; end if; select count(*) into v_links from site_private.shared_selections selection where selection.person_email_sha256 = p_email_hash; select coalesce(jsonb_agg(jsonb_build_object( 'acao', event.acao, 'nome', event.nome_opcional, 'item', event.item_ref, 'em', event.created_at, 'selecao', selection.token ) order by event.created_at desc), '[]'::jsonb) into v_eventos from site_private.shared_selections selection join site_private.approval_events event on event.token = …",
+    "raises": [
+     "invalid_approval_email_hash"
+    ],
+    "tables": [
+     "site_private",
+     "v_eventos",
+     "v_links"
+    ]
+   },
    "client_errors_since": {
     "args": "p_minutes integer default 60",
     "returns": "table (error_class text, route text, total bigint, last_at timestamptz)",
@@ -7498,6 +7515,7 @@
    "site-supabase/supabase/migrations/20261227070000_primeira_resposta_4h_uteis.sql",
    "site-supabase/supabase/migrations/20261229090000_vigia_acompanha_novos_intervalos.sql",
    "site-supabase/supabase/migrations/20261229110000_vigia_retencao_diaria.sql",
+   "site-supabase/supabase/migrations/20261229120000_aprovacao_chega_ao_vendedor.sql",
    "site-supabase/supabase/migrations/20261229200000_client_errors.sql",
    "site-supabase/supabase/migrations/20261230113000_vigia_do_comercial.sql",
    "site-supabase/supabase/migrations/20261230140000_funil_do_site.sql",
@@ -12328,6 +12346,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "approval_activity_for_email_hash",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261229120000_aprovacao_chega_ao_vendedor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "approval_activity_for_email_hash",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "site-supabase/supabase/migrations/20261229120000_aprovacao_chega_ao_vendedor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "site_private.client_errors",
     "objkind": "table",
     "roles": "public, anon, authenticated",
@@ -13488,6 +13522,11 @@
     "src": "site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql"
    },
    {
+    "function": "approval_activity_for_email_hash",
+    "msg": "invalid_approval_email_hash",
+    "src": "site-supabase/supabase/migrations/20261229120000_aprovacao_chega_ao_vendedor.sql"
+   },
+   {
     "function": "record_site_client_errors",
     "msg": "p_events precisa ser um array",
     "src": "site-supabase/supabase/migrations/20261229200000_client_errors.sql"
@@ -13859,7 +13898,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 63
+    "deps_count": 65
    },
    {
     "path": "",
@@ -13898,6 +13937,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [
+     "approval_activity_for_email_hash",
      "cancel_site_notification_backlog",
      "get_site_notification_delivery_report",
      "get_site_quote_request",
@@ -13910,7 +13950,7 @@
      "update_site_contact_status",
      "update_site_quote_status"
     ],
-    "deps_count": 26
+    "deps_count": 27
    },
    {
     "path": "",
@@ -13919,6 +13959,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [
+     "approval_activity_for_email_hash",
      "cancel_site_notification_backlog",
      "get_site_notification_delivery_report",
      "get_site_quote_request",
@@ -13931,7 +13972,7 @@
      "update_site_contact_status",
      "update_site_quote_status"
     ],
-    "deps_count": 26
+    "deps_count": 27
    },
    {
     "path": "",
@@ -14003,6 +14044,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [
+     "approval_activity_for_email_hash",
      "cancel_site_notification_backlog",
      "get_site_notification_delivery_report",
      "get_site_quote_request",
@@ -14549,7 +14591,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 45
+    "deps_count": 48
    },
    {
     "path": "",
@@ -14576,6 +14618,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [
+     "approval_activity_for_email_hash",
      "cancel_site_notification_backlog",
      "get_site_notification_delivery_report",
      "get_site_quote_request",
@@ -14597,6 +14640,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [
+     "approval_activity_for_email_hash",
      "cancel_site_notification_backlog",
      "get_site_notification_delivery_report",
      "get_site_quote_request",
@@ -14609,7 +14653,7 @@
      "update_site_contact_status",
      "update_site_quote_status"
     ],
-    "deps_count": 25
+    "deps_count": 26
    },
    {
     "path": "/aprovar/:token",
@@ -14618,7 +14662,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 59
+    "deps_count": 61
    },
    {
     "path": "/aprovar/:token/imprimir",
@@ -14747,7 +14791,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 45
+    "deps_count": 48
    },
    {
     "path": "/estudio",
@@ -14774,7 +14818,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 85
+    "deps_count": 86
    },
    {
     "path": "/ideia",
@@ -15462,7 +15506,7 @@
     "file": ".github/workflows/stale-branches.yml"
    }
   ],
-  "components_count": 206,
+  "components_count": 212,
   "hooks": [
    {
     "name": "useFeedPosition",
@@ -15555,6 +15599,10 @@
    {
     "name": "useOverlayHistory",
     "file": "src/lib/useOverlayHistory.ts"
+   },
+   {
+    "name": "useMenorPriceBand",
+    "file": "src/lib/usePriceBands.ts"
    },
    {
     "name": "useSlowLoadingNotice",
@@ -15835,8 +15883,8 @@
   },
   {
    "module": "api",
-   "files": 86,
-   "lines": 10989,
+   "files": 87,
+   "lines": 11091,
    "tables": [],
    "exports": [
     "approval-token.ts: handler, async",
@@ -15966,6 +16014,7 @@
     "api/_lib/productContent.ts",
     "api/_lib/publicProductPage.ts",
     "api/_lib/rateLimit.ts",
+    "api/_lib/replyPromise.ts",
     "api/_lib/sharedSelections.ts",
     "api/_lib/siteDatabase.ts",
     "api/_lib/siteOrigin.ts",
@@ -15977,8 +16026,7 @@
     "api/_lib/schemas/approvalToken.ts",
     "api/_lib/schemas/briefingAsset.ts",
     "api/_lib/schemas/campaignToken.ts",
-    "api/_lib/schemas/customerProposal.ts",
-    "api/_lib/schemas/lead.ts"
+    "api/_lib/schemas/customerProposal.ts"
    ]
   },
   {
@@ -16128,7 +16176,7 @@
   {
    "module": "scripts",
    "files": 70,
-   "lines": 28211,
+   "lines": 28216,
    "tables": [
     "a",
     "contacts",
@@ -16313,10 +16361,11 @@
   },
   {
    "module": "shared",
-   "files": 44,
-   "lines": 5920,
+   "files": 46,
+   "lines": 6045,
    "tables": [],
    "exports": [
+    "approvalCard.ts: APPROVAL_CARD_WIDTH, APPROVAL_CARD_HEIGHT, ApprovalCardInput, approvalCardSvg",
     "approvalToken.ts: APPROVAL_TOKEN_NAME_LIMIT, APPROVAL_TOKEN_IDEA_LIMIT, APPROVAL_TOKEN_AUTHOR_LIMIT, APPROVAL_TOKEN_TTL_SECONDS, ApprovalTokenPayload, approvalAuthorName",
     "businessHours.ts: BUSINESS_OPEN_HOUR, BUSINESS_CLOSE_HOUR, BUSINESS_TIME_ZONE, FIRST_REPLY_SLA_BUSINESS_HOURS, isBusinessDay, isBusinessTime",
     "campaignCard.ts: CAMPAIGN_CARD_WIDTH, CAMPAIGN_CARD_HEIGHT, campaignCardColor, CampaignCardInput, campaignCardSvg",
@@ -16354,18 +16403,20 @@
     "supplierText.ts: cleanSupplierText"
    ],
    "docs": [
+    "approvalCard.ts: Z-212: cartao social da pagina de aprovacao (/aprovar/:token?c=capa). A capa estatica (`/images/og/aprovacao-capa.png`) continua sendo o padrao. Quando o link chega com a capa assinada (`?c=`), `api/og-card.ts?tipo=aprovacao` desenha o card com o nome da campanha e ate 3 itens — o mesmo contrato do …",
     "approvalToken.ts: Z-206: a capa da página de aprovação, assinada no mesmo molde do token da campanha (Z-093) e com o mesmo segredo. O token da seleção continua sendo o que abre os itens — esta capa é complemento, como o `?c=` de `withCoverToken`. Nome, ideia e autor são escritos por quem montou a campanha, então o co …",
     "campaignCard.ts: Z-243: cartao social da campanha desenhado com as cores do kit de marca. A capa estatica (`/images/og/campanha-capa.png`, Z-092) continua sendo o padrao do site. Quando o link da campanha chega com marca (`m`) e cor (`c`), `api/og-card.ts` devolve este SVG no lugar — mesma medida 1200x630, sem image …",
     "campaignToken.ts: Z-093: o resultado da campanha viaja num token assinado, sem banco. Quem assina e o servidor (`api/campaign-token.ts`); o navegador so envia o JSON e recebe o token. Saem do mesmo par: `signCampaignToken` e `verifyCampaignToken` usam a mesma Web Crypto nos dois lados (Node 20 e navegador), sem `node …",
     "catalogAccess.ts: E-169: a chave, o recurso e a origem do catálogo público tinham três ordens de precedência — a validação de orçamento lia `CATALOG_SUPABASE_PUBLISHABLE_KEY` primeiro, o sitemap e a página de produto liam só `VITE_SUPABASE_PUBLISHABLE_KEY`, e o cliente repetia a mesma regra no bundle. Resultado: um a …",
-    "catalogIndexing.ts: N-177: quarentena de indexação do catálogo com parâmetros. A política de E-143 (consolidar todo recorte em `/catalogo`) continua valendo para busca, perfil, preço, ocasião e demais filtros. A exceção é a combinação validada para tráfego — um único momento de campanha, sem outro parâmetro — que ganha …",
-    "catalogMeta.ts: Metadados de /catalogos em uma unica fonte: o shell pre-renderizado (api/site-page.ts) e a hidratacao (src/pages/CatalogsPage.tsx via Seo) precisam entregar o mesmo par titulo/descricao para a mesma URL."
+    "catalogIndexing.ts: N-177: quarentena de indexação do catálogo com parâmetros. A política de E-143 (consolidar todo recorte em `/catalogo`) continua valendo para busca, perfil, preço, ocasião e demais filtros. A exceção é a combinação validada para tráfego — um único momento de campanha, sem outro parâmetro — que ganha …"
    ],
    "deps": [
     "vitest"
    ],
    "imports_modules": [],
    "file_list": [
+    "shared/approvalCard.test.ts",
+    "shared/approvalCard.ts",
     "shared/approvalToken.ts",
     "shared/businessHours.test.ts",
     "shared/businessHours.ts",
@@ -16414,8 +16465,8 @@
   },
   {
    "module": "site-supabase",
-   "files": 207,
-   "lines": 36045,
+   "files": 210,
+   "lines": 36253,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -16544,8 +16595,8 @@
   },
   {
    "module": "src/components",
-   "files": 188,
-   "lines": 19955,
+   "files": 194,
+   "lines": 20368,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -16553,6 +16604,7 @@
     "BackLink.tsx: BackLink",
     "BackToTop.tsx: BackToTop",
     "BackofficeApprovalActivity.tsx: approvalTokenFromInput, approvalActivityLine, BackofficeApprovalActivity",
+    "BackofficeQuoteApproval.tsx: approvalEntryLine, approvalActivitySummary, BackofficeQuoteApproval",
     "BackofficeSuppressionLookup.tsx: BackofficeSuppressionLookup",
     "BrandManifesto.tsx: BrandManifesto",
     "Breadcrumbs.tsx: BreadcrumbItem, BreadcrumbsProps, Breadcrumbs",
@@ -16586,16 +16638,15 @@
     "ReturnActions.tsx: ReturnActions",
     "RouteAnnouncer.tsx: RouteAnnouncer",
     "RouteProgress.tsx: ROUTE_PROGRESS_DELAY_MS, RouteProgress",
-    "RouteSkeleton.tsx: RouteSkeleton",
-    "RouteTransition.tsx: RouteTransition"
+    "RouteSkeleton.tsx: RouteSkeleton"
    ],
    "docs": [
     "BackofficeApprovalActivity.tsx: Z-218: quem atende consulta, no back-office, o que a pessoa do link respondeu. O link de aprovacao e publico e nao pede conta: a leitura usa o proprio token, pela mesma RPC que a tela do link usa (Z-216/Z-217). Nada de Bitrix24 e nada digitado a mao — so o link que a pessoa ja recebeu.",
+    "BackofficeQuoteApproval.tsx: Z-218: quem atende vê, no próprio pedido, se o link de aprovação já foi respondido -- e por quem. Até aqui o comercial só descobria isso colando o token à mão em outra tela (`BackofficeApprovalActivity`). O vínculo pedido ↔ link já existe no banco desde 20261227020000 (`shared_selections.person_emai …",
     "RouteAnnouncer.test.tsx: N-055: a troca de rota não era anunciada a leitor de tela. Estes casos cobrem o que a etapa pede e, principalmente, as duas armadilhas: anunciar na carga inicial (o navegador já anuncia, viraria leitura dobrada) e anunciar antes de o título ser aplicado (sairia o título da rota anterior).",
     "RouteFallback.test.tsx: N-088: a região de espera da troca de rota declarava role=\"status\" com três quadros vazios e um aria-label. Em elemento não interativo o aria-label não é anunciado de forma confiável como conteúdo da região viva: o leitor de tela percebia a mudança e não recebia texto nenhum.",
-    "ApprovalResponses.tsx: Z-217: as respostas que este link ja recebeu. Sem conta e sem notificacao: a lista e lida pelo token, entao qualquer pessoa com o link ve o mesmo que quem montou a campanha, e a tela diz isso. Enquanto ninguem respondeu, nao aparece.",
-    "ApproveActions.tsx: Z-213: quem recebe o link diz \"aprovo\" ou \"pedir ajuste\" pelo WhatsApp, sem conta e sem gravar nada (D17). Sem WhatsApp no aparelho, a mesma mensagem vai para a area de transferencia (G23).",
-    "useSwipeCard.ts: Z-111: gesto de arrastar do modo escolha. Direita salva, esquerda descarta, cima abre. A decisão só acontece depois de 35% da largura, de uma sacudida rápida (toque) ou de 80 px com mouse/touchpad — no desktop, um deslize de touchpad não pode salvar produto sem querer (X16). A trava de eixo entra ao …"
+    "ApprovalPriceSum.tsx: Z-157: a soma estimada por quantidade, com o mesmo aviso da ficha (G04). Nunca é preço fechado: o orçamento confirma. A pessoa pode desligar, e a escolha fica guardada no aparelho. Sem faixa publicada para nenhum item, o bloco inteiro não aparece.",
+    "ApprovalResponses.tsx: Z-217: as respostas que este link ja recebeu. Sem conta e sem notificacao: a lista e lida pelo token, entao qualquer pessoa com o link ve o mesmo que quem montou a campanha, e a tela diz isso. Enquanto ninguem respondeu, nao aparece."
    ],
    "deps": [
     "@supabase/supabase-js",
@@ -16626,6 +16677,8 @@
     "src/components/BackToTop.tsx",
     "src/components/BackofficeApprovalActivity.test.tsx",
     "src/components/BackofficeApprovalActivity.tsx",
+    "src/components/BackofficeQuoteApproval.test.tsx",
+    "src/components/BackofficeQuoteApproval.tsx",
     "src/components/BackofficeSuppressionLookup.test.tsx",
     "src/components/BackofficeSuppressionLookup.tsx",
     "src/components/BrandManifesto.tsx",
@@ -16694,9 +16747,7 @@
     "src/components/RouteTransition.test.tsx",
     "src/components/RouteTransition.tsx",
     "src/components/SavedSelections.test.tsx",
-    "src/components/SavedSelections.tsx",
-    "src/components/SearchAutocomplete.recent.test.tsx",
-    "src/components/SearchAutocomplete.test.tsx"
+    "src/components/SavedSelections.tsx"
    ]
   },
   {
@@ -16745,8 +16796,8 @@
   },
   {
    "module": "src/lib",
-   "files": 350,
-   "lines": 32182,
+   "files": 351,
+   "lines": 32312,
    "tables": [],
    "exports": [
     "afterPointerRelease.ts: afterPointerRelease",
@@ -16902,7 +16953,7 @@
   {
    "module": "src/pages",
    "files": 82,
-   "lines": 16021,
+   "lines": 16050,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -17084,8 +17135,8 @@
   },
   {
    "module": "tests",
-   "files": 191,
-   "lines": 27290,
+   "files": 192,
+   "lines": 27370,
    "tables": [
     "constructor",
     "quote_requests",
@@ -17913,6 +17964,9 @@
   "rpc": {
    "__proto__": [
     "tests/inventario-estado.node.mjs"
+   ],
+   "approval_activity_for_email_hash": [
+    "src/lib/commercialBackoffice.ts"
    ],
    "attach_my_briefing_assets_to_quote": [
     "src/lib/briefingAssets.ts"
@@ -20724,6 +20778,10 @@
    },
    {
     "file": "src/lib/commercialBackofficeContract.ts",
+    "msg": "commercial_backoffice_invalid_approval_activity"
+   },
+   {
+    "file": "src/lib/commercialBackofficeContract.ts",
     "msg": "commercial_backoffice_invalid_audit"
    },
    {
@@ -21168,7 +21226,39 @@
    },
    {
     "file": "api/_lib/commercialTeamAlerts.ts",
+    "text": "* Z-222: prazo de primeira resposta visível para quem recebe o alerta. O"
+   },
+   {
+    "file": "api/_lib/commercialTeamAlerts.ts",
+    "text": "Só aparece quando o prazo vale (orçamento recém-submetido), porque a"
+   },
+   {
+    "file": "api/_lib/commercialTeamAlerts.ts",
+    "text": "\"faltam X\" para um prazo já vencido. */"
+   },
+   {
+    "file": "api/_lib/commercialTeamAlerts.ts",
+    "text": "* Horas úteis que ainda restam do prazo de primeira resposta, ou `null`"
+   },
+   {
+    "file": "api/_lib/commercialTeamAlerts.ts",
+    "text": "quando o prazo não se aplica (contato, ajuste, data inválida) ou já venceu. */"
+   },
+   {
+    "file": "api/_lib/commercialTeamAlerts.ts",
+    "text": "Arredonda para cima: quem corre contra o prazo não pode ler \"3 h\" quando"
+   },
+   {
+    "file": "api/_lib/commercialTeamAlerts.ts",
     "text": "finalização. Não reenvia — apenas finaliza."
+   },
+   {
+    "file": "api/_lib/commercialTeamAlerts.ts",
+    "text": "Z-222: prazo de primeira resposta em horas úteis restantes, para o"
+   },
+   {
+    "file": "api/_lib/commercialTeamAlerts.ts",
+    "text": "destino do webhook medir o mesmo prazo que o back-office mostra."
    },
    {
     "file": "api/_lib/commercialTeamAlerts.ts",
@@ -21311,6 +21401,18 @@
     "text": "@param limit          Número máximo de requisições na janela."
    },
    {
+    "file": "api/_lib/replyPromise.ts",
+    "text": "prazo e o WhatsApp repetia o mesmo template de dia util as 23h."
+   },
+   {
+    "file": "api/_lib/replyPromise.ts",
+    "text": "* Fonte unica do prazo: `shared/businessHours` (D4: 4 horas uteis) e o mesmo"
+   },
+   {
+    "file": "api/_lib/replyPromise.ts",
+    "text": "* Frase de prazo. Dentro do expediente: \"respondemos em ate 4 horas uteis\"."
+   },
+   {
     "file": "api/_lib/sharedSelections.ts",
     "text": "entao o numero vem desta RPC. A estatistica nao pode derrubar a leitura do"
    },
@@ -21433,6 +21535,10 @@
    {
     "file": "api/_lib/schemas/zodFields.ts",
     "text": "`required`/`invalid_type`/`out_of_range` em `api/_lib/contracts.ts`; isto dá a"
+   },
+   {
+    "file": "shared/approvalCard.ts",
+    "text": "* Payload minimo lido do token da capa: nome e rotulos de item. */"
    },
    {
     "file": "shared/businessHours.ts",
@@ -24891,6 +24997,16 @@
     "value": "50"
    },
    {
+    "file": "shared/approvalCard.ts",
+    "name": "APPROVAL_CARD_WIDTH",
+    "value": "1200"
+   },
+   {
+    "file": "shared/approvalCard.ts",
+    "name": "APPROVAL_CARD_HEIGHT",
+    "value": "630"
+   },
+   {
     "file": "shared/businessHours.ts",
     "name": "BUSINESS_OPEN_HOUR",
     "value": "8"
@@ -25094,6 +25210,11 @@
     "file": "src/components/account/MyKits.tsx",
     "name": "KIT_THUMBS_VISIVEIS",
     "value": "5"
+   },
+   {
+    "file": "src/components/approval/ApprovalPriceSum.tsx",
+    "name": "STORE_TTL_MS",
+    "value": "30 * 24 * 60 * 60 * 1000"
    },
    {
     "file": "src/components/brand/LogoUpload.tsx",
@@ -26350,6 +26471,30 @@
    },
    {
     "file": "src/components/BackofficeApprovalActivity.tsx",
+    "field": "phase",
+    "value": "ok",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/BackofficeQuoteApproval.tsx",
+    "field": "phase",
+    "value": "loading",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/BackofficeQuoteApproval.tsx",
+    "field": "phase",
+    "value": "denied",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/BackofficeQuoteApproval.tsx",
+    "field": "phase",
+    "value": "unreadable",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/BackofficeQuoteApproval.tsx",
     "field": "phase",
     "value": "ok",
     "kind": "compara"
@@ -27653,6 +27798,12 @@
     "body": "if (submittingRef.current) return; // Avalia só na hora de mostrar: entre o blur e o fim do clique o canal pode ter mudado. afterPointerRelease(() => { const message = validate(leadRef.current)[key]; if (message) setErrors((current) => ({ ...current, [key]: message })); });"
    },
    {
+    "file": "src/components/approval/ApprovalPriceSum.tsx",
+    "name": "sumPriceBands",
+    "params": "itens: readonly ApprovalPriceSumItem[], faixasPorSku: Record<string, PriceBand[]>",
+    "body": "const somas: ItemSum[] = []; for (const item of itens) { const faixa = estimateForQuantity(faixasPorSku[item.sku] ?? [], item.quantity); if (!faixa) continue; somas.push({ sku: item.sku, name: item.name, quantidade: Number(item.quantity), faixa, total: Number((faixa.aPartirDe * Number(item.quantity)).toFixed(2)) }); } return somas;"
+   },
+   {
     "file": "src/components/feed/FeedBar.tsx",
     "name": "FeedBar",
     "params": "",
@@ -27747,6 +27898,12 @@
     "name": "feedKitTemplate",
     "params": "campaign?: CampaignBrief",
     "body": "const id = kitTemplateIdForBrief(campaign); return kitTemplates.find((template) => template.id === id) ?? EDITORIAL_KIT!;"
+   },
+   {
+    "file": "src/components/product/FeedPriceLine.tsx",
+    "name": "FeedPriceLine",
+    "params": "{ sku, className }: FeedPriceLineProps",
+    "body": "const faixa = useMenorPriceBand(sku); if (!faixa) return null; return ( <p className={className ? `price-hint ${className}` : 'price-hint'}> a partir de {formatarMoeda(faixa.aPartirDe, faixa.moeda)} <span className=\"price-hint__base\"> ({faixa.quantidade} un.)</span> </p> );"
    },
    {
     "file": "src/components/product/PriceBands.tsx",
@@ -28495,6 +28652,10 @@
    {
     "file": "src/components/ApprovalPresentation.tsx",
     "line": "cursorTimer.current = setTimeout(() => setCursorHidden(true), 3000);"
+   },
+   {
+    "file": "src/components/approval/ApprovalPriceSum.tsx",
+    "line": "const STORE_TTL_MS = 30 * 24 * 60 * 60 * 1000;"
    },
    {
     "file": "src/components/approval/ApproveActions.tsx",
@@ -29793,6 +29954,26 @@
     "name": "capa da revista fica dentro do teto de CLS e LCP (Z-198)"
    },
    {
+    "file": "shared/approvalCard.test.ts",
+    "name": "approvalCardSvg"
+   },
+   {
+    "file": "shared/approvalCard.test.ts",
+    "name": "leva o nome da campanha e até 3 itens"
+   },
+   {
+    "file": "shared/approvalCard.test.ts",
+    "name": "sem itens, não inventa contagem"
+   },
+   {
+    "file": "shared/approvalCard.test.ts",
+    "name": "escapa o que vem do link: nunca injeta marcação no SVG"
+   },
+   {
+    "file": "shared/approvalCard.test.ts",
+    "name": "nunca leva o autor: o card não mostra nome de pessoa"
+   },
+   {
     "file": "shared/businessHours.test.ts",
     "name": "feriados nacionais"
    },
@@ -30903,6 +31084,86 @@
    {
     "file": "site-supabase/supabase/tests/database/apagamento_automatico_pausado.test.sql",
     "name": "nem o arquivo que a propria pessoa excluiu sai do armazenamento (20261227060000)"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/approval_activity_by_email.test.sql",
+    "name": "consulta de aprovacao por e-mail do operador existe"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/approval_activity_by_email.test.sql",
+    "name": "anon nao consulta a aprovacao pela porta do operador"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/approval_activity_by_email.test.sql",
+    "name": "site_api nao usa a porta do operador"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/approval_activity_by_email.test.sql",
+    "name": "authenticated chama a consulta (a checagem de operador fica dentro)"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/approval_activity_by_email.test.sql",
+    "name": "service_role tem o grant de execucao"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/approval_activity_by_email.test.sql",
+    "name": "consulta recusa chamador sem autenticacao"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/approval_activity_by_email.test.sql",
+    "name": "consulta recusa usuario autenticado que nao e operador"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/approval_activity_by_email.test.sql",
+    "name": "nao operador recebe 42501 mesmo com hash invalido (sem oraculo de formato)"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/approval_activity_by_email.test.sql",
+    "name": "tentativa recusada nao grava leitura de PII"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/approval_activity_by_email.test.sql",
+    "name": "operador com hash fora do formato recebe 22023"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/approval_activity_by_email.test.sql",
+    "name": "operador sem hash recebe 22023"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/approval_activity_by_email.test.sql",
+    "name": "acha as duas respostas do link do cliente"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/approval_activity_by_email.test.sql",
+    "name": "conta so o link ligado a este e-mail"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/approval_activity_by_email.test.sql",
+    "name": "evento mais recente vem primeiro"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/approval_activity_by_email.test.sql",
+    "name": "guarda o item da ressalva"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/approval_activity_by_email.test.sql",
+    "name": "guarda o nome de quem aprovou"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/approval_activity_by_email.test.sql",
+    "name": "identifica a selecao respondida"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/approval_activity_by_email.test.sql",
+    "name": "e-mail sem link nao recebe resposta de ninguem"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/approval_activity_by_email.test.sql",
+    "name": "e-mail sem link conta zero links"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/approval_activity_by_email.test.sql",
+    "name": "cada consulta do operador grava uma leitura na trilha de PII"
    },
    {
     "file": "site-supabase/supabase/tests/database/approval_events.test.sql",
@@ -37709,6 +37970,30 @@
     "name": "abre ja consultando quando chega pelo link de back-office"
    },
    {
+    "file": "src/components/BackofficeQuoteApproval.test.tsx",
+    "name": "resposta da aprovacao dentro do pedido (Z-218)"
+   },
+   {
+    "file": "src/components/BackofficeQuoteApproval.test.tsx",
+    "name": "escreve a linha com acao, nome e data"
+   },
+   {
+    "file": "src/components/BackofficeQuoteApproval.test.tsx",
+    "name": "distingue respondido, enviado sem resposta e sem link"
+   },
+   {
+    "file": "src/components/BackofficeQuoteApproval.test.tsx",
+    "name": "busca pelo e-mail do pedido e lista quem aprovou"
+   },
+   {
+    "file": "src/components/BackofficeQuoteApproval.test.tsx",
+    "name": "avisa o operador quando ele nao tem acesso"
+   },
+   {
+    "file": "src/components/BackofficeQuoteApproval.test.tsx",
+    "name": "nao afirma "
+   },
+   {
     "file": "src/components/BackofficeSuppressionLookup.test.tsx",
     "name": "consulta de supressão de e-mail no back-office"
    },
@@ -38857,6 +39142,38 @@
     "name": "erro do servidor aparece no aviso e mantem a lista"
    },
    {
+    "file": "src/components/approval/ApprovalPriceSum.test.tsx",
+    "name": "sumPriceBands"
+   },
+   {
+    "file": "src/components/approval/ApprovalPriceSum.test.tsx",
+    "name": "usa a maior faixa cabivel e multiplica pela quantidade"
+   },
+   {
+    "file": "src/components/approval/ApprovalPriceSum.test.tsx",
+    "name": "deixa de fora o item sem faixa publicada para o volume"
+   },
+   {
+    "file": "src/components/approval/ApprovalPriceSum.test.tsx",
+    "name": "ApprovalPriceSum"
+   },
+   {
+    "file": "src/components/approval/ApprovalPriceSum.test.tsx",
+    "name": "não renderiza nada quando nenhum item tem faixa"
+   },
+   {
+    "file": "src/components/approval/ApprovalPriceSum.test.tsx",
+    "name": "mostra a soma total e o aviso aprovado"
+   },
+   {
+    "file": "src/components/approval/ApprovalPriceSum.test.tsx",
+    "name": "a pessoa desliga a soma e a escolha fica guardada"
+   },
+   {
+    "file": "src/components/approval/ApprovalPriceSum.test.tsx",
+    "name": "avisa quantas peças ficaram fora da soma"
+   },
+   {
     "file": "src/components/approval/ApprovalResponses.test.tsx",
     "name": "quem já respondeu (Z-217)"
    },
@@ -39643,6 +39960,30 @@
    {
     "file": "src/components/product/DownloadPackLink.test.tsx",
     "name": "o nome acessivel contem o texto visivel nos dois estados (WCAG 2.5.3)"
+   },
+   {
+    "file": "src/components/product/FeedPriceLine.test.tsx",
+    "name": "FeedPriceLine (Z-156)"
+   },
+   {
+    "file": "src/components/product/FeedPriceLine.test.tsx",
+    "name": "sem faixa publicada para o SKU nada e renderizado"
+   },
+   {
+    "file": "src/components/product/FeedPriceLine.test.tsx",
+    "name": "erro de leitura nunca quebra o card"
+   },
+   {
+    "file": "src/components/product/FeedPriceLine.test.tsx",
+    "name": "mostra a menor faixa como referencia de volume, com a quantidade"
+   },
+   {
+    "file": "src/components/product/FeedPriceLine.test.tsx",
+    "name": "faz uma unica leitura por SKU, mesmo com varios cards"
+   },
+   {
+    "file": "src/components/product/FeedPriceLine.test.tsx",
+    "name": "SKU ausente nao consulta a view"
    },
    {
     "file": "src/components/product/LeadTime.test.tsx",
@@ -41555,6 +41896,22 @@
    {
     "file": "src/lib/commercialBackofficeContract.test.ts",
     "name": "traduz a recusa de hash inválido"
+   },
+   {
+    "file": "src/lib/commercialBackofficeContract.test.ts",
+    "name": "resposta da aprovacao por e-mail do pedido (Z-218)"
+   },
+   {
+    "file": "src/lib/commercialBackofficeContract.test.ts",
+    "name": "le os eventos e a contagem de links"
+   },
+   {
+    "file": "src/lib/commercialBackofficeContract.test.ts",
+    "name": "lista vazia e "
+   },
+   {
+    "file": "src/lib/commercialBackofficeContract.test.ts",
+    "name": "recusa acao fora da lista, data invalida e token fora do formato"
    },
    {
     "file": "src/lib/commercialSla.test.ts",
@@ -45414,6 +45771,14 @@
    },
    {
     "file": "src/pages/ApprovalPage.test.tsx",
+    "name": "com itens, o card social mostra a caixa do kit (Z-176)"
+   },
+   {
+    "file": "src/pages/ApprovalPage.test.tsx",
+    "name": "o card da capa assinada desenha o nome da campanha quando ainda não há item (Z-212)"
+   },
+   {
+    "file": "src/pages/ApprovalPage.test.tsx",
     "name": "abre sem o token da capa como a própria pessoa que montou (Z-229)"
    },
    {
@@ -46231,6 +46596,10 @@
    {
     "file": "src/pages/PrivacyPage.test.tsx",
     "name": "diz que guarda por tempo indeterminado, como pedir exclusão ou bloqueio, e não promete apagar por prazo"
+   },
+   {
+    "file": "src/pages/PrivacyPage.test.tsx",
+    "name": "conta que as respostas do link de aprovação ficam guardadas com a seleção"
    },
    {
     "file": "src/pages/PrivacyPage.test.tsx",
@@ -49906,6 +50275,10 @@
    },
    {
     "file": "tests/api/commercial-team-alerts.test.ts",
+    "name": "o e-mail do time diz quanto resta do prazo de primeira resposta"
+   },
+   {
+    "file": "tests/api/commercial-team-alerts.test.ts",
     "name": "Z-174: o corpo diz a caixa, a embalagem e que existe recado, sem o texto"
    },
    {
@@ -49947,6 +50320,18 @@
    {
     "file": "tests/api/commercial-team-alerts.test.ts",
     "name": "preview não envia e-mail comercial, mesmo com o provedor configurado"
+   },
+   {
+    "file": "tests/api/commercial-team-alerts.test.ts",
+    "name": "prazo de primeira resposta no alerta (Z-222)"
+   },
+   {
+    "file": "tests/api/commercial-team-alerts.test.ts",
+    "name": "leva as horas uteis restantes do prazo no envelope do webhook"
+   },
+   {
+    "file": "tests/api/commercial-team-alerts.test.ts",
+    "name": "nao promete prazo para contato, que nao tem primeira resposta medida"
    },
    {
     "file": "tests/api/commercial-team-alerts.test.ts",
@@ -51579,6 +51964,26 @@
    {
     "file": "tests/api/rateLimit.test.ts",
     "name": "bloqueia quando RPC retorna false"
+   },
+   {
+    "file": "tests/api/reply-promise.test.ts",
+    "name": "prazo prometido na confirmacao do orcamento (Z-221)"
+   },
+   {
+    "file": "tests/api/reply-promise.test.ts",
+    "name": "dentro do expediente promete 4 horas uteis sem falar de abertura"
+   },
+   {
+    "file": "tests/api/reply-promise.test.ts",
+    "name": "a noite avisa que a contagem comeca quando o time abrir de novo"
+   },
+   {
+    "file": "tests/api/reply-promise.test.ts",
+    "name": "na sexta a noite a abertura e na segunda, nunca no fim de semana"
+   },
+   {
+    "file": "tests/api/reply-promise.test.ts",
+    "name": "feriado nacional empurra a abertura para o proximo dia util"
    },
    {
     "file": "tests/api/retention.test.ts",
@@ -57736,6 +58141,23 @@
      "site_private"
     ]
    },
+   "approval_activity_for_email_hash": {
+    "args": "p_email_hash text",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "site-supabase/supabase/migrations/20261229120000_aprovacao_chega_ao_vendedor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_links integer; v_eventos jsonb; begin perform site_private.assert_site_operator(); if coalesce(p_email_hash, '') !~ '^[0-9a-f]{64}$' then raise exception using errcode = '22023', message = 'invalid_approval_email_hash'; end if; select count(*) into v_links from site_private.shared_selections selection where selection.person_email_sha256 = p_email_hash; select coalesce(jsonb_agg(jsonb_build_object( 'acao', event.acao, 'nome', event.nome_opcional, 'item', event.item_ref, 'em', event.created_at, 'selecao', selection.token ) order by event.created_at desc), '[]'::jsonb) into v_eventos from site_private.shared_selections selection join site_private.approval_events event on event.token = …",
+    "raises": [
+     "invalid_approval_email_hash"
+    ],
+    "tables": [
+     "site_private",
+     "v_eventos",
+     "v_links"
+    ]
+   },
    "client_errors_since": {
     "args": "p_minutes integer default 60",
     "returns": "table (error_class text, route text, total bigint, last_at timestamptz)",
@@ -58878,6 +59300,11 @@
     "src": "site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql"
    },
    {
+    "function": "approval_activity_for_email_hash",
+    "msg": "invalid_approval_email_hash",
+    "src": "site-supabase/supabase/migrations/20261229120000_aprovacao_chega_ao_vendedor.sql"
+   },
+   {
     "function": "record_site_client_errors",
     "msg": "p_events precisa ser um array",
     "src": "site-supabase/supabase/migrations/20261229200000_client_errors.sql"
@@ -59563,7 +59990,8 @@
     },
     "phase": {
      "loading": [
-      "compara:src/components/BackofficeApprovalActivity.tsx"
+      "compara:src/components/BackofficeApprovalActivity.tsx",
+      "compara:src/components/BackofficeQuoteApproval.tsx"
      ],
      "invalid": [
       "compara:src/components/BackofficeApprovalActivity.tsx"
@@ -59572,7 +60000,14 @@
       "compara:src/components/BackofficeApprovalActivity.tsx"
      ],
      "ok": [
-      "compara:src/components/BackofficeApprovalActivity.tsx"
+      "compara:src/components/BackofficeApprovalActivity.tsx",
+      "compara:src/components/BackofficeQuoteApproval.tsx"
+     ],
+     "denied": [
+      "compara:src/components/BackofficeQuoteApproval.tsx"
+     ],
+     "unreadable": [
+      "compara:src/components/BackofficeQuoteApproval.tsx"
      ],
      "pronto": [
       "compara:src/pages/ApprovalPage.tsx",
@@ -60226,6 +60661,7 @@
   ],
   "security_definer_fns": [
    "anonimizar_lead_captado",
+   "approval_activity_for_email_hash",
    "approval_events_for_token",
    "assert_site_operator",
    "attach_my_briefing_assets_to_quote",
@@ -65151,6 +65587,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "approval_activity_for_email_hash",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261229120000_aprovacao_chega_ao_vendedor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "approval_activity_for_email_hash",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "site-supabase/supabase/migrations/20261229120000_aprovacao_chega_ao_vendedor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "site_private.client_errors",
     "objkind": "table",
     "roles": "public, anon, authenticated",
@@ -65569,7 +66021,8 @@
     "kind": "status",
     "msg": "valor `loading` para `phase` usado no código não existe em nenhum enum do banco/TS",
     "where": [
-     "compara:src/components/BackofficeApprovalActivity.tsx"
+     "compara:src/components/BackofficeApprovalActivity.tsx",
+     "compara:src/components/BackofficeQuoteApproval.tsx"
     ]
    },
    {
@@ -65577,6 +66030,20 @@
     "msg": "valor `invalid` para `phase` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/components/BackofficeApprovalActivity.tsx"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `denied` para `phase` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/components/BackofficeQuoteApproval.tsx"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `unreadable` para `phase` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/components/BackofficeQuoteApproval.tsx"
     ]
    },
    {
@@ -66482,7 +66949,7 @@
   },
   "api/og-card.ts": {
    "path": "api/og-card.ts",
-   "lines": 49,
+   "lines": 67,
    "exports": [
     "function handler",
     "default async"
@@ -66706,7 +67173,7 @@
   },
   "api/site-page.ts": {
    "path": "api/site-page.ts",
-   "lines": 424,
+   "lines": 425,
    "exports": [
     "function handler",
     "default async"
@@ -66888,7 +67355,7 @@
   },
   "api/_lib/commercialTeamAlerts.ts": {
    "path": "api/_lib/commercialTeamAlerts.ts",
-   "lines": 479,
+   "lines": 518,
    "exports": [
     "const COMMERCIAL_ALERT_TIMEOUT_MS",
     "type CommercialAlertChannel",
@@ -66942,7 +67409,15 @@
    ],
    "rule_comments": [
     "existingProvider/existingProviderMessageId e apenas finaliza, sem",
+    "* Z-222: prazo de primeira resposta visível para quem recebe o alerta. O",
+    "Só aparece quando o prazo vale (orçamento recém-submetido), porque a",
+    "\"faltam X\" para um prazo já vencido. */",
+    "* Horas úteis que ainda restam do prazo de primeira resposta, ou `null`",
+    "quando o prazo não se aplica (contato, ajuste, data inválida) ou já venceu. */",
+    "Arredonda para cima: quem corre contra o prazo não pode ler \"3 h\" quando",
     "finalização. Não reenvia — apenas finaliza.",
+    "Z-222: prazo de primeira resposta em horas úteis restantes, para o",
+    "destino do webhook medir o mesmo prazo que o back-office mostra.",
     "próprio do alerta (quem tiver o prazo menor decide). */"
    ]
   },
@@ -67405,7 +67880,7 @@
   },
   "api/_lib/notificationProviders.ts": {
    "path": "api/_lib/notificationProviders.ts",
-   "lines": 264,
+   "lines": 266,
    "exports": [
     "function safeText",
     "function safeMultilineText",
@@ -67684,6 +68159,19 @@
     "@param limit          Número máximo de requisições na janela."
    ],
    "doc": "Z-029 · Limite de uso por IP e por chave global Em produção, usa a RPC check_site_rate_limit(chave, janela_s, limite) do banco do site (criada pela migration Z-239). Antes de Z-239 chegar à main, ou se a RPC falhar, recai em um contador in-memory de melhor esforço — avisado no log, não sigiloso para …"
+  },
+  "api/_lib/replyPromise.ts": {
+   "path": "api/_lib/replyPromise.ts",
+   "lines": 42,
+   "exports": [
+    "function firstReplyPromise"
+   ],
+   "rule_comments": [
+    "prazo e o WhatsApp repetia o mesmo template de dia util as 23h.",
+    "* Fonte unica do prazo: `shared/businessHours` (D4: 4 horas uteis) e o mesmo",
+    "* Frase de prazo. Dentro do expediente: \"respondemos em ate 4 horas uteis\"."
+   ],
+   "doc": "Z-221 (A15): a confirmacao que o cliente recebe diz quanto tempo o time tem para responder e, quando o pedido chega fora do expediente, a partir de quando a contagem comeca. Antes, o e-mail so prometia \"vamos conversar\" sem prazo e o WhatsApp repetia o mesmo template de dia util as 23h. Fonte unica …"
   },
   "api/_lib/sharedSelections.ts": {
    "path": "api/_lib/sharedSelections.ts",
@@ -69526,7 +70014,7 @@
   },
   "scripts/check-performance-budget.mjs": {
    "path": "scripts/check-performance-budget.mjs",
-   "lines": 990,
+   "lines": 995,
    "env": [
     "PERFORMANCE_BUDGET_PROFILE"
    ],
@@ -69547,14 +70035,14 @@
     "6,3 KiB de conteudo editorial novo e nenhuma regra de codigo. Build de",
     "presentToken, PresentQr e a regra de redacao /presente/:token. Medido nesta",
     "(tecnicas lado a lado na ficha) e a Z-159 (prazo em data com fonte)",
+    "(faixa de preco no card, aprovacao com prazo): a branch mede 500,2 contra 497,8 da main",
     "(prazo publicado na gaveta de selecao) soma `fetchProductsByIds` e o",
     "entrada. Rota cujo modulo ainda nao existe no manifest e ignorada: o limite",
     "quality gate passou a reprovar qualquer PR que apenas rodasse no HEAD",
     "variacao de runner sem mascarar regressao acima disso; o limite de",
     "somam ~0,6 KiB raw sobre a main de 189,0 KiB; o lote seguinte (aviso de minimo,",
     "regra duplicada entre chunks nem seletor orfao em quantidade (26 candidatos,",
-    "customer-privacy*, suppression*), nenhuma regra legada alterada. 209 KiB",
-    "nenhuma regra legada alterada; 214 KiB mantem ~1,1 KiB de folga e o gate de"
+    "customer-privacy*, suppression*), nenhuma regra legada alterada. 209 KiB"
    ]
   },
   "scripts/ci-health-metrics.mjs": {
@@ -72100,6 +72588,42 @@
     "notify"
    ]
   },
+  "shared/approvalCard.test.ts": {
+   "path": "shared/approvalCard.test.ts",
+   "lines": 31,
+   "is_test": true,
+   "tests": [
+    "approvalCardSvg",
+    "leva o nome da campanha e até 3 itens",
+    "sem itens, não inventa contagem",
+    "escapa o que vem do link: nunca injeta marcação no SVG",
+    "nunca leva o autor: o card não mostra nome de pessoa"
+   ]
+  },
+  "shared/approvalCard.ts": {
+   "path": "shared/approvalCard.ts",
+   "lines": 62,
+   "exports": [
+    "const APPROVAL_CARD_WIDTH",
+    "const APPROVAL_CARD_HEIGHT",
+    "type ApprovalCardInput",
+    "function approvalCardSvg"
+   ],
+   "params": [
+    {
+     "name": "APPROVAL_CARD_WIDTH",
+     "value": "1200"
+    },
+    {
+     "name": "APPROVAL_CARD_HEIGHT",
+     "value": "630"
+    }
+   ],
+   "rule_comments": [
+    "* Payload minimo lido do token da capa: nome e rotulos de item. */"
+   ],
+   "doc": "Z-212: cartao social da pagina de aprovacao (/aprovar/:token?c=capa). A capa estatica (`/images/og/aprovacao-capa.png`) continua sendo o padrao. Quando o link chega com a capa assinada (`?c=`), `api/og-card.ts?tipo=aprovacao` desenha o card com o nome da campanha e ate 3 itens — o mesmo contrato do …"
+  },
   "shared/approvalToken.ts": {
    "path": "shared/approvalToken.ts",
    "lines": 107,
@@ -72134,7 +72658,7 @@
   },
   "shared/businessHours.ts": {
    "path": "shared/businessHours.ts",
-   "lines": 119,
+   "lines": 140,
    "exports": [
     "const BUSINESS_OPEN_HOUR",
     "const BUSINESS_CLOSE_HOUR",
@@ -72142,6 +72666,7 @@
     "const FIRST_REPLY_SLA_BUSINESS_HOURS",
     "function isBusinessDay",
     "function isBusinessTime",
+    "function nextBusinessOpening",
     "function businessMinutesElapsed",
     "function businessHoursElapsed"
    ],
@@ -72968,7 +73493,7 @@
   },
   "shared/site-database.types.ts": {
    "path": "shared/site-database.types.ts",
-   "lines": 2657,
+   "lines": 2661,
    "exports": [
     "type Json",
     "type Database",
@@ -73016,7 +73541,7 @@
   },
   "shared/socialImages.ts": {
    "path": "shared/socialImages.ts",
-   "lines": 70,
+   "lines": 77,
    "exports": [
     "const catalogSocialImages",
     "function catalogSocialImage",
@@ -73026,6 +73551,7 @@
     "function campaignCardImage",
     "const campaignStoriesSocialImage",
     "const approvalSocialImage",
+    "function approvalCardImage",
     "const kitBoxSocialImage"
    ]
   },
@@ -73921,6 +74447,11 @@
    ],
    "uses_service_role": true
   },
+  "site-supabase/supabase/migrations/20261229120000_aprovacao_chega_ao_vendedor.sql": {
+   "path": "site-supabase/supabase/migrations/20261229120000_aprovacao_chega_ao_vendedor.sql",
+   "lines": 64,
+   "uses_service_role": true
+  },
   "site-supabase/supabase/migrations/20261229200000_client_errors.sql": {
    "path": "site-supabase/supabase/migrations/20261229200000_client_errors.sql",
    "lines": 111,
@@ -74233,6 +74764,39 @@
     "link vencido continua sem abrir, mesmo guardado",
     "nem o arquivo que a propria pessoa excluiu sai do armazenamento (20261227060000)"
    ]
+  },
+  "site-supabase/supabase/tests/database/approval_activity_by_email.test.sql": {
+   "path": "site-supabase/supabase/tests/database/approval_activity_by_email.test.sql",
+   "lines": 135,
+   "is_test": true,
+   "temporal": [
+    "null, now() + interval '7 days');",
+    "site_private.email_hash('cliente-aprovacao@teste.invalid'), now() + interval '7 days'),",
+    "site_private.email_hash('outra-pessoa@teste.invalid'), now() + interval '7 days'),"
+   ],
+   "tests": [
+    "consulta de aprovacao por e-mail do operador existe",
+    "anon nao consulta a aprovacao pela porta do operador",
+    "site_api nao usa a porta do operador",
+    "authenticated chama a consulta (a checagem de operador fica dentro)",
+    "service_role tem o grant de execucao",
+    "consulta recusa chamador sem autenticacao",
+    "consulta recusa usuario autenticado que nao e operador",
+    "nao operador recebe 42501 mesmo com hash invalido (sem oraculo de formato)",
+    "tentativa recusada nao grava leitura de PII",
+    "operador com hash fora do formato recebe 22023",
+    "operador sem hash recebe 22023",
+    "acha as duas respostas do link do cliente",
+    "conta so o link ligado a este e-mail",
+    "evento mais recente vem primeiro",
+    "guarda o item da ressalva",
+    "guarda o nome de quem aprovou",
+    "identifica a selecao respondida",
+    "e-mail sem link nao recebe resposta de ninguem",
+    "e-mail sem link conta zero links",
+    "cada consulta do operador grava uma leitura na trilha de PII"
+   ],
+   "uses_service_role": true
   },
   "site-supabase/supabase/tests/database/approval_events.test.sql": {
    "path": "site-supabase/supabase/tests/database/approval_events.test.sql",
@@ -76576,6 +77140,11 @@
    "path": "site-supabase/supabase/volta/20261230140000_funil_do_site.volta.sql",
    "lines": 12
   },
+  "site-supabase/supabase/voltas/20261229120000_aprovacao_chega_ao_vendedor.rollback.sql": {
+   "path": "site-supabase/supabase/voltas/20261229120000_aprovacao_chega_ao_vendedor.rollback.sql",
+   "lines": 9,
+   "uses_service_role": true
+  },
   "site-supabase/supabase/voltas/20261230230000_approval_note.rollback.sql": {
    "path": "site-supabase/supabase/voltas/20261230230000_approval_note.rollback.sql",
    "lines": 96,
@@ -77064,6 +77633,51 @@
     }
    ],
    "doc": "Z-218: quem atende consulta, no back-office, o que a pessoa do link respondeu. O link de aprovacao e publico e nao pede conta: a leitura usa o proprio token, pela mesma RPC que a tela do link usa (Z-216/Z-217). Nada de Bitrix24 e nada digitado a mao — so o link que a pessoa ja recebeu."
+  },
+  "src/components/BackofficeQuoteApproval.test.tsx": {
+   "path": "src/components/BackofficeQuoteApproval.test.tsx",
+   "lines": 52,
+   "is_test": true,
+   "tests": [
+    "resposta da aprovacao dentro do pedido (Z-218)",
+    "escreve a linha com acao, nome e data",
+    "distingue respondido, enviado sem resposta e sem link",
+    "busca pelo e-mail do pedido e lista quem aprovou",
+    "avisa o operador quando ele nao tem acesso",
+    "nao afirma "
+   ]
+  },
+  "src/components/BackofficeQuoteApproval.tsx": {
+   "path": "src/components/BackofficeQuoteApproval.tsx",
+   "lines": 101,
+   "exports": [
+    "function approvalEntryLine",
+    "function approvalActivitySummary",
+    "function BackofficeQuoteApproval"
+   ],
+   "status_values": [
+    {
+     "field": "phase",
+     "value": "loading",
+     "kind": "compara"
+    },
+    {
+     "field": "phase",
+     "value": "denied",
+     "kind": "compara"
+    },
+    {
+     "field": "phase",
+     "value": "unreadable",
+     "kind": "compara"
+    },
+    {
+     "field": "phase",
+     "value": "ok",
+     "kind": "compara"
+    }
+   ],
+   "doc": "Z-218: quem atende vê, no próprio pedido, se o link de aprovação já foi respondido -- e por quem. Até aqui o comercial só descobria isso colando o token à mão em outra tela (`BackofficeApprovalActivity`). O vínculo pedido ↔ link já existe no banco desde 20261227020000 (`shared_selections.person_emai …"
   },
   "src/components/BackofficeSuppressionLookup.test.tsx": {
    "path": "src/components/BackofficeSuppressionLookup.test.tsx",
@@ -78225,6 +78839,47 @@
     "Recarregar depois de arquivar/duplicar nao pode trocar a lista por \"carregando\"."
    ]
   },
+  "src/components/approval/ApprovalPriceSum.test.tsx": {
+   "path": "src/components/approval/ApprovalPriceSum.test.tsx",
+   "lines": 73,
+   "is_test": true,
+   "tests": [
+    "sumPriceBands",
+    "usa a maior faixa cabivel e multiplica pela quantidade",
+    "deixa de fora o item sem faixa publicada para o volume",
+    "ApprovalPriceSum",
+    "não renderiza nada quando nenhum item tem faixa",
+    "mostra a soma total e o aviso aprovado",
+    "a pessoa desliga a soma e a escolha fica guardada",
+    "avisa quantas peças ficaram fora da soma"
+   ]
+  },
+  "src/components/approval/ApprovalPriceSum.tsx": {
+   "path": "src/components/approval/ApprovalPriceSum.tsx",
+   "lines": 103,
+   "exports": [
+    "interface ApprovalPriceSumItem",
+    "function sumPriceBands",
+    "function ApprovalPriceSum"
+   ],
+   "params": [
+    {
+     "name": "STORE_TTL_MS",
+     "value": "30 * 24 * 60 * 60 * 1000"
+    }
+   ],
+   "doc": "Z-157: a soma estimada por quantidade, com o mesmo aviso da ficha (G04). Nunca é preço fechado: o orçamento confirma. A pessoa pode desligar, e a escolha fica guardada no aparelho. Sem faixa publicada para nenhum item, o bloco inteiro não aparece.",
+   "calc_fns": [
+    {
+     "name": "sumPriceBands",
+     "params": "itens: readonly ApprovalPriceSumItem[], faixasPorSku: Record<string, PriceBand[]>",
+     "body": "const somas: ItemSum[] = []; for (const item of itens) { const faixa = estimateForQuantity(faixasPorSku[item.sku] ?? [], item.quantity); if (!faixa) continue; somas.push({ sku: item.sku, name: item.name, quantidade: Number(item.quantity), faixa, total: Number((faixa.aPartirDe * Number(item.quantity)).toFixed(2)) }); } return somas;"
+    }
+   ],
+   "temporal": [
+    "const STORE_TTL_MS = 30 * 24 * 60 * 60 * 1000;"
+   ]
+  },
   "src/components/approval/ApprovalResponses.test.tsx": {
    "path": "src/components/approval/ApprovalResponses.test.tsx",
    "lines": 47,
@@ -78857,7 +79512,7 @@
   },
   "src/components/feed/renderers/ProductFeedItem.tsx": {
    "path": "src/components/feed/renderers/ProductFeedItem.tsx",
-   "lines": 113,
+   "lines": 115,
    "exports": [
     "function ProductFeedItem"
    ]
@@ -79349,6 +80004,35 @@
     "compartilhado, sem abrir a pagina do produto. O item salvo guarda apenas"
    ]
   },
+  "src/components/product/FeedPriceLine.test.tsx": {
+   "path": "src/components/product/FeedPriceLine.test.tsx",
+   "lines": 58,
+   "is_test": true,
+   "tests": [
+    "FeedPriceLine (Z-156)",
+    "sem faixa publicada para o SKU nada e renderizado",
+    "erro de leitura nunca quebra o card",
+    "mostra a menor faixa como referencia de volume, com a quantidade",
+    "faz uma unica leitura por SKU, mesmo com varios cards",
+    "SKU ausente nao consulta a view"
+   ]
+  },
+  "src/components/product/FeedPriceLine.tsx": {
+   "path": "src/components/product/FeedPriceLine.tsx",
+   "lines": 22,
+   "exports": [
+    "interface FeedPriceLineProps",
+    "function FeedPriceLine"
+   ],
+   "doc": "Z-156: a faixa menor vai no card e na carta sempre em cinza e como referência de volume — nunca em destaque, nunca sozinha como oferta. Quando a view `v_site_price_bands` não cobre o SKU, o componente não renderiza nada.",
+   "calc_fns": [
+    {
+     "name": "FeedPriceLine",
+     "params": "{ sku, className }: FeedPriceLineProps",
+     "body": "const faixa = useMenorPriceBand(sku); if (!faixa) return null; return ( <p className={className ? `price-hint ${className}` : 'price-hint'}> a partir de {formatarMoeda(faixa.aPartirDe, faixa.moeda)} <span className=\"price-hint__base\"> ({faixa.quantidade} un.)</span> </p> );"
+    }
+   ]
+  },
   "src/components/product/LeadTime.test.tsx": {
    "path": "src/components/product/LeadTime.test.tsx",
    "lines": 28,
@@ -79696,7 +80380,7 @@
   },
   "src/components/swipe/SwipeCard.tsx": {
    "path": "src/components/swipe/SwipeCard.tsx",
-   "lines": 67,
+   "lines": 69,
    "exports": [
     "type SwipeCardLayer",
     "function SwipeCard"
@@ -82007,7 +82691,7 @@
   },
   "src/lib/commercialBackoffice.ts": {
    "path": "src/lib/commercialBackoffice.ts",
-   "lines": 216,
+   "lines": 233,
    "exports": [
     "interface SiteQuoteListQuery",
     "function listSiteQuoteRequests",
@@ -82022,9 +82706,11 @@
     "function fetchSiteNotificationDeliveryReport",
     "function reprocessSiteNotificationDeliveries",
     "function hashSiteEmail",
-    "function lookupSiteNotificationSuppression"
+    "function lookupSiteNotificationSuppression",
+    "function fetchApprovalActivityByEmail"
    ],
    "rpc": [
+    "approval_activity_for_email_hash",
     "cancel_site_notification_backlog",
     "get_site_notification_delivery_report",
     "get_site_quote_request",
@@ -82057,7 +82743,7 @@
   },
   "src/lib/commercialBackofficeContract.test.ts": {
    "path": "src/lib/commercialBackofficeContract.test.ts",
-   "lines": 335,
+   "lines": 357,
    "is_test": true,
    "tests": [
     "contrato do back-office comercial",
@@ -82086,12 +82772,16 @@
     "lê o resultado de endereço suprimido",
     "lê o resultado de endereço sem restrição com campos nulos",
     "recusa resposta fora do contrato em vez de tratá-la como ",
-    "traduz a recusa de hash inválido"
+    "traduz a recusa de hash inválido",
+    "resposta da aprovacao por e-mail do pedido (Z-218)",
+    "le os eventos e a contagem de links",
+    "lista vazia e ",
+    "recusa acao fora da lista, data invalida e token fora do formato"
    ]
   },
   "src/lib/commercialBackofficeContract.ts": {
    "path": "src/lib/commercialBackofficeContract.ts",
-   "lines": 569,
+   "lines": 610,
    "exports": [
     "const SITE_QUOTE_STATUSES",
     "type SiteQuoteStatus",
@@ -82127,10 +82817,14 @@
     "function isSiteOperatorError",
     "function isSiteProposalRejected",
     "function isSiteQuoteConflict",
-    "function siteOperatorErrorMessage"
+    "function siteOperatorErrorMessage",
+    "interface SiteApprovalActivityEntry",
+    "interface SiteApprovalActivity",
+    "function parseSiteApprovalActivity"
    ],
    "errors": [
     "commercial_backoffice_invalid_adjustment",
+    "commercial_backoffice_invalid_approval_activity",
     "commercial_backoffice_invalid_audit",
     "commercial_backoffice_invalid_backlog_cut",
     "commercial_backoffice_invalid_delivery_report",
@@ -86919,6 +87613,17 @@
     "useOverlayHistory"
    ]
   },
+  "src/lib/usePriceBands.ts": {
+   "path": "src/lib/usePriceBands.ts",
+   "lines": 50,
+   "exports": [
+    "function useMenorPriceBand"
+   ],
+   "doc": "Z-156: lê uma vez por SKU a faixa \"a partir de\" mais baixa da view `v_site_price_bands` para o card do feed e a carta do swipe. A leitura é compartilhada (promessa em cache) para a rolagem não repetir a consulta; sem faixa publicada, devolve `null` e a linha de preço simplesmente não existe.",
+   "hooks": [
+    "useMenorPriceBand"
+   ]
+  },
   "src/lib/useSlowLoadingNotice.test.tsx": {
    "path": "src/lib/useSlowLoadingNotice.test.tsx",
    "lines": 20,
@@ -87512,7 +88217,7 @@
   },
   "src/pages/ApprovalPage.test.tsx": {
    "path": "src/pages/ApprovalPage.test.tsx",
-   "lines": 173,
+   "lines": 186,
    "is_test": true,
    "routes": [
     {
@@ -87543,6 +88248,8 @@
    "tests": [
     "ApprovalPage (Z-206)",
     "mostra o resumo de 30 s que veio na capa assinada",
+    "com itens, o card social mostra a caixa do kit (Z-176)",
+    "o card da capa assinada desenha o nome da campanha quando ainda não há item (Z-212)",
     "abre sem o token da capa como a própria pessoa que montou (Z-229)",
     "lista as peças com o motivo da curadoria",
     "sem capa, oferece preparar o resumo em vez de inventar título",
@@ -87556,7 +88263,7 @@
   },
   "src/pages/ApprovalPage.tsx": {
    "path": "src/pages/ApprovalPage.tsx",
-   "lines": 383,
+   "lines": 385,
    "exports": [
     "function ApprovalPage"
    ],
@@ -87697,7 +88404,7 @@
   },
   "src/pages/BackofficePage.history.test.tsx": {
    "path": "src/pages/BackofficePage.history.test.tsx",
-   "lines": 105,
+   "lines": 106,
    "is_test": true,
    "routes": [
     {
@@ -87722,7 +88429,7 @@
   },
   "src/pages/BackofficePage.test.tsx": {
    "path": "src/pages/BackofficePage.test.tsx",
-   "lines": 208,
+   "lines": 209,
    "is_test": true,
    "routes": [
     {
@@ -87748,7 +88455,7 @@
   },
   "src/pages/BackofficePage.tsx": {
    "path": "src/pages/BackofficePage.tsx",
-   "lines": 986,
+   "lines": 990,
    "exports": [
     "function BackofficePage"
    ],
@@ -88771,7 +89478,7 @@
   },
   "src/pages/PrivacyPage.test.tsx": {
    "path": "src/pages/PrivacyPage.test.tsx",
-   "lines": 119,
+   "lines": 127,
    "is_test": true,
    "rule_comments": [
     "A limpeza por prazo está pausada por regra: nenhuma frase pode voltar a dizer que apaga sozinha.",
@@ -88783,6 +89490,7 @@
     "PrivacyPage",
     "ao encerrar a conta diz que bloqueou, com protocolo, e a quem recorrer",
     "diz que guarda por tempo indeterminado, como pedir exclusão ou bloqueio, e não promete apagar por prazo",
+    "conta que as respostas do link de aprovação ficam guardadas com a seleção",
     "declara que a entrega pode estar indisponível em vez de prometer envio",
     "não promete que a cópia por WhatsApp sempre será entregue",
     "declara a transferência internacional de dados e a salvaguarda adotada (E-187)",
@@ -91146,8 +91854,11 @@
   },
   "tests/api/commercial-team-alerts.test.ts": {
    "path": "tests/api/commercial-team-alerts.test.ts",
-   "lines": 536,
+   "lines": 586,
    "is_test": true,
+   "rule_comments": [
+    "minuto, entao o prazo de 4 h uteis esta inteiro."
+   ],
    "calc_fns": [
     {
      "name": "validJob",
@@ -91184,6 +91895,7 @@
     "envia o envelope do contato, sem campo de orçamento e sem o texto livre do lead",
     "o timeout da entrega é menor que o orçamento da rodada do cron",
     "canal de e-mail (sem webhook do time)",
+    "o e-mail do time diz quanto resta do prazo de primeira resposta",
     "Z-174: o corpo diz a caixa, a embalagem e que existe recado, sem o texto",
     "Z-174: pedido sem personalização de kit não ganha linha nenhuma",
     "E262: o briefing vai no próprio e-mail, sem o texto livre",
@@ -91195,6 +91907,9 @@
     "recusa do provedor marca a entrega como falha em vez de dar o lead por avisado",
     "não reenvia o e-mail quando o aceite da tentativa anterior já está gravado",
     "preview não envia e-mail comercial, mesmo com o provedor configurado",
+    "prazo de primeira resposta no alerta (Z-222)",
+    "leva as horas uteis restantes do prazo no envelope do webhook",
+    "nao promete prazo para contato, que nao tem primeira resposta medida",
     "deliverCommercialTeamAlertNow",
     "reivindica um único job por requestId e entrega",
     "requestId fora do formato UUID não toca conexão alguma",
@@ -92010,6 +92725,18 @@
     "bloqueia quando RPC retorna false"
    ]
   },
+  "tests/api/reply-promise.test.ts": {
+   "path": "tests/api/reply-promise.test.ts",
+   "lines": 29,
+   "is_test": true,
+   "tests": [
+    "prazo prometido na confirmacao do orcamento (Z-221)",
+    "dentro do expediente promete 4 horas uteis sem falar de abertura",
+    "a noite avisa que a contagem comeca quando o time abrir de novo",
+    "na sexta a noite a abertura e na segunda, nunca no fim de semana",
+    "feriado nacional empurra a abertura para o proximo dia util"
+   ]
+  },
   "tests/api/retention.test.ts": {
    "path": "tests/api/retention.test.ts",
    "lines": 454,
@@ -92207,7 +92934,7 @@
   },
   "tests/api/site-page.test.ts": {
    "path": "tests/api/site-page.test.ts",
-   "lines": 602,
+   "lines": 603,
    "is_test": true,
    "navigates": [
     "/catalogo?momento=evento&amp;publico=publico-evento"
@@ -93752,10 +94479,60 @@
   }
  },
  "git": {
-  "sha": "04fd3601934b46ee03ea91a78baf9eb512c86747",
+  "sha": "ed9ffc7849432b9acb8cbf5c4db94a1d5c65303e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "ed9ffc7",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "fix(z274): resgata o aviso ao vendedor da #874 sem conflito (#879)",
+    "files": [
+     "api/_lib/commercialTeamAlerts.ts",
+     "api/_lib/notificationProviders.ts",
+     "api/_lib/replyPromise.ts",
+     "api/og-card.ts",
+     "api/site-page.ts",
+     "docs/DATABASE_DICTIONARY.md",
+     "docs/DATABASE_FUNCTION_CONTRACTS.md",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/execucao/PLANO_Z_PROGRESSO.md",
+     "scripts/check-performance-budget.mjs",
+     "shared/approvalCard.test.ts",
+     "shared/approvalCard.ts",
+     "shared/businessHours.ts",
+     "shared/site-database.types.ts",
+     "shared/socialImages.ts",
+     "site-supabase/supabase/migrations/20261229120000_aprovacao_chega_ao_vendedor.sql",
+     "site-supabase/supabase/tests/database/approval_activity_by_email.test.sql",
+     "site-supabase/supabase/voltas/20261229120000_aprovacao_chega_ao_vendedor.rollback.sql",
+     "src/components/BackofficeQuoteApproval.test.tsx",
+     "src/components/BackofficeQuoteApproval.tsx",
+     "src/components/approval/ApprovalPriceSum.test.tsx",
+     "src/components/approval/ApprovalPriceSum.tsx",
+     "src/components/feed/feed.css",
+     "src/components/feed/renderers/ProductFeedItem.tsx",
+     "src/components/product/FeedPriceLine.test.tsx",
+     "src/components/product/FeedPriceLine.tsx",
+     "src/components/swipe/SwipeCard.tsx",
+     "src/lib/commercialBackoffice.ts",
+     "src/lib/commercialBackofficeContract.test.ts",
+     "src/lib/commercialBackofficeContract.ts",
+     "src/lib/usePriceBands.ts",
+     "src/pages/ApprovalPage.test.tsx",
+     "src/pages/ApprovalPage.tsx",
+     "src/pages/BackofficePage.history.test.tsx",
+     "src/pages/BackofficePage.test.tsx",
+     "src/pages/BackofficePage.tsx",
+     "src/pages/PrivacyPage.test.tsx",
+     "src/pages/PrivacyPage.tsx",
+     "src/pages/approval.css",
+     "tests/api/commercial-team-alerts.test.ts",
+     "tests/api/reply-promise.test.ts",
+     "tests/api/site-page.test.ts"
+    ]
+   },
    {
     "sha": "04fd360",
     "date": "2026-12-30",
@@ -94396,36 +95173,6 @@
      "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
      "site-supabase/supabase/tests/database/query_plans.test.sql"
     ]
-   },
-   {
-    "sha": "807e3c3",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix: recado do kit chega com as linhas e a página de aprovação diz quem vê a resposta (#827)",
-    "files": [
-     "api/_lib/notificationProviders.ts",
-     "api/notifications.ts",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "shared/sharedSelectionPreview.ts",
-     "src/components/approval/ApprovalResponses.test.tsx",
-     "src/components/approval/ApprovalResponses.tsx",
-     "src/components/approval/ApproveActions.test.tsx",
-     "src/components/approval/ApproveActions.tsx",
-     "src/lib/customerSelections.ts",
-     "src/lib/kitBuilder.ts",
-     "src/lib/kitRecadoComLinhas.test.ts",
-     "src/lib/quoteItems.ts",
-     "src/lib/sharedSelection.ts",
-     "src/pages/BackofficePage.test.tsx",
-     "src/pages/BackofficePage.tsx",
-     "src/pages/QuotePage.tsx",
-     "src/pages/approval.css",
-     "src/pages/sharedselection.css",
-     "src/styles.css",
-     "tests/api/kit-packaging.test.ts",
-     "tests/api/lead-requests.test.ts",
-     "tests/api/notifications.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -94435,30 +95182,34 @@
    ],
    [
     "docs/DATABASE_DICTIONARY.md",
-    9
+    10
    ],
    [
     "shared/site-database.types.ts",
-    9
+    10
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
-    6
+    7
+   ],
+   [
+    "scripts/check-performance-budget.mjs",
+    5
    ],
    [
     "docs/DATABASE_SCHEMA.md",
     5
    ],
    [
-    "src/styles.css",
-    5
-   ],
-   [
-    "api/_lib/operationalAlerts.ts",
+    "docs/DATABASE_FUNCTION_CONTRACTS.md",
     4
    ],
    [
-    "scripts/check-performance-budget.mjs",
+    "src/pages/PrivacyPage.tsx",
+    4
+   ],
+   [
+    "api/_lib/operationalAlerts.ts",
     4
    ],
    [
@@ -94466,7 +95217,11 @@
     4
    ],
    [
-    "docs/DATABASE_FUNCTION_CONTRACTS.md",
+    "src/styles.css",
+    4
+   ],
+   [
+    "src/pages/PrivacyPage.test.tsx",
     3
    ],
    [
@@ -94494,19 +95249,11 @@
     3
    ],
    [
-    "src/pages/PrivacyPage.tsx",
-    3
-   ],
-   [
     "src/pages/IdeaAiPage.test.tsx",
     3
    ],
    [
     "src/pages/IdeaAiPage.tsx",
-    3
-   ],
-   [
-    "src/pages/QuotePage.tsx",
     3
    ]
   ]

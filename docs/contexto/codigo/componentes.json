@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 136,
+ "total": 139,
  "orfaos": 0,
  "nomes_duplicados": {},
  "componentes": [
@@ -101,6 +101,21 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/approval/ApprovalPriceSum.tsx",
+   "exports": [
+    "ApprovalPriceSum",
+    "ApprovalPriceSumItem"
+   ],
+   "export_default": "ApprovalPriceSum",
+   "linhas": 103,
+   "dominio": "components/approval",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/approval/ApprovalResponses.tsx",
    "exports": [
     "ApprovalResponses"
@@ -165,6 +180,20 @@
    ],
    "export_default": null,
    "linhas": 118,
+   "dominio": "components",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/BackofficeQuoteApproval.tsx",
+   "exports": [
+    "BackofficeQuoteApproval"
+   ],
+   "export_default": null,
+   "linhas": 101,
    "dominio": "components",
    "hooks_locais": [],
    "tabelas": [],
@@ -622,7 +651,7 @@
     "ProductFeedItem"
    ],
    "export_default": null,
-   "linhas": 113,
+   "linhas": 115,
    "dominio": "components/feed",
    "hooks_locais": [
     "useBrandKit",
@@ -998,6 +1027,23 @@
    "linhas": 60,
    "dominio": "components/product",
    "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/product/FeedPriceLine.tsx",
+   "exports": [
+    "FeedPriceLine",
+    "FeedPriceLineProps"
+   ],
+   "export_default": null,
+   "linhas": 22,
+   "dominio": "components/product",
+   "hooks_locais": [
+    "useMenorPriceBand"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 2,
@@ -1444,7 +1490,7 @@
     "SwipeCardLayer"
    ],
    "export_default": null,
-   "linhas": 67,
+   "linhas": 69,
    "dominio": "components/swipe",
    "hooks_locais": [],
    "tabelas": [],
@@ -1531,7 +1577,7 @@
     "ApprovalPage"
    ],
    "export_default": "ApprovalPage",
-   "linhas": 383,
+   "linhas": 385,
    "dominio": "pages",
    "hooks_locais": [
     "useQuoteCart"
@@ -1577,7 +1623,7 @@
     "BackofficePage"
    ],
    "export_default": "BackofficePage",
-   "linhas": 986,
+   "linhas": 990,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],

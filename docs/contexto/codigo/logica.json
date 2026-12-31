@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 280,
+ "total": 282,
  "por_camada": {
-  "api": 85,
+  "api": 86,
   "context": 4,
-  "lib": 188,
+  "lib": 189,
   "python": 3
  },
  "arquivos": [
@@ -197,7 +197,7 @@
     "resetCommercialAlertWarnings"
    ],
    "export_default": null,
-   "linhas": 479,
+   "linhas": 518,
    "tabelas": [],
    "rpcs": [
     "claim_site_commercial_team_alert",
@@ -771,7 +771,7 @@
     "whatsappRequestConfig"
    ],
    "export_default": null,
-   "linhas": 264,
+   "linhas": 266,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1092,6 +1092,29 @@
    "usado_por": 4,
    "usado_por_modulos": [
     "api"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "api/_lib/replyPromise.ts",
+   "camada": "api",
+   "exports": [
+    "firstReplyPromise"
+   ],
+   "export_default": null,
+   "linhas": 42,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "api/_lib"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -2174,7 +2197,7 @@
     "handler"
    ],
    "export_default": "handler",
-   "linhas": 49,
+   "linhas": 67,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2400,7 +2423,7 @@
     "handler"
    ],
    "export_default": "handler",
-   "linhas": 424,
+   "linhas": 425,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -3104,7 +3127,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "usado_por_modulos": [
     "components",
     "components/approval",
@@ -3997,6 +4020,7 @@
     "SiteContactListQuery",
     "SiteQuoteListQuery",
     "cancelNotificationBacklog",
+    "fetchApprovalActivityByEmail",
     "fetchSiteNotificationDeliveryReport",
     "fetchSiteQuoteDetail",
     "hashSiteEmail",
@@ -4010,9 +4034,10 @@
     "updateSiteQuoteStatus"
    ],
    "export_default": null,
-   "linhas": 216,
+   "linhas": 233,
    "tabelas": [],
    "rpcs": [
+    "approval_activity_for_email_hash",
     "cancel_site_notification_backlog",
     "get_site_notification_delivery_report",
     "get_site_quote_request",
@@ -4031,12 +4056,12 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_modulos": [
     "components",
     "pages"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {
@@ -4046,6 +4071,8 @@
     "SITE_NOTIFICATION_SKIP_REASONS",
     "SITE_QUOTE_STATUSES",
     "SITE_QUOTE_STATUS_LABELS",
+    "SiteApprovalActivity",
+    "SiteApprovalActivityEntry",
     "SiteNotificationBacklogCut",
     "SiteNotificationDeliveryReport",
     "SiteNotificationExhaustedDelivery",
@@ -4068,6 +4095,7 @@
     "isSiteOperatorError",
     "isSiteProposalRejected",
     "isSiteQuoteConflict",
+    "parseSiteApprovalActivity",
     "parseSiteNotificationBacklogCut",
     "parseSiteNotificationDeliveryReport",
     "parseSiteNotificationReprocessingResult",
@@ -4080,7 +4108,7 @@
     "siteOperatorErrorMessage"
    ],
    "export_default": null,
-   "linhas": 569,
+   "linhas": 610,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -4089,7 +4117,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 6,
+   "usado_por": 7,
    "usado_por_modulos": [
     "components",
     "lib",
@@ -5570,8 +5598,9 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 9,
+   "usado_por": 10,
    "usado_por_modulos": [
+    "components/approval",
     "context",
     "lib"
    ],
@@ -6254,11 +6283,13 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
+   "usado_por": 4,
    "usado_por_modulos": [
-    "components/product"
+    "components/approval",
+    "components/product",
+    "lib"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -8311,6 +8342,31 @@
     "lib"
    ],
    "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/usePriceBands.ts",
+   "camada": "lib",
+   "exports": [
+    "useMenorPriceBand"
+   ],
+   "export_default": null,
+   "linhas": 50,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "react"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/product"
+   ],
+   "coberto_por_testes": 0,
    "orfao": false
   },
   {

@@ -5,21 +5,21 @@
   "vitest",
   "playwright"
  ],
- "total": 640,
+ "total": 646,
  "por_tipo": {
   "contrato": 18,
   "e2e": 58,
   "pytest": 4,
-  "unit": 489
+  "unit": 494
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 310
+   "arquivos": 314
   },
   {
    "padrao": "tests/",
-   "arquivos": 191
+   "arquivos": 192
   },
   {
    "padrao": "e2e/",
@@ -511,6 +511,15 @@
    "casos": 0
   },
   {
+   "arquivo": "shared/approvalCard.test.ts",
+   "tipo": "unit",
+   "linhas": 31,
+   "testa": [
+    "shared/approvalCard.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "shared/businessHours.test.ts",
    "tipo": "unit",
    "linhas": 60,
@@ -669,6 +678,16 @@
    "casos": 3
   },
   {
+   "arquivo": "src/components/approval/ApprovalPriceSum.test.tsx",
+   "tipo": "unit",
+   "linhas": 73,
+   "testa": [
+    "src/components/approval/ApprovalPriceSum.tsx",
+    "src/lib/pg4/pricing/priceBands.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "src/components/approval/ApprovalResponses.test.tsx",
    "tipo": "unit",
    "linhas": 47,
@@ -706,6 +725,16 @@
     "src/lib/approvalResponses.ts"
    ],
    "casos": 8
+  },
+  {
+   "arquivo": "src/components/BackofficeQuoteApproval.test.tsx",
+   "tipo": "unit",
+   "linhas": 52,
+   "testa": [
+    "src/components/BackofficeQuoteApproval.tsx",
+    "src/lib/commercialBackoffice.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "src/components/BackofficeSuppressionLookup.test.tsx",
@@ -1196,6 +1225,15 @@
    "testa": [
     "src/components/product/DownloadPackLink.tsx",
     "src/types.ts"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "src/components/product/FeedPriceLine.test.tsx",
+   "tipo": "unit",
+   "linhas": 58,
+   "testa": [
+    "src/components/product/FeedPriceLine.tsx"
    ],
    "casos": 5
   },
@@ -1916,11 +1954,11 @@
   {
    "arquivo": "src/lib/commercialBackofficeContract.test.ts",
    "tipo": "unit",
-   "linhas": 335,
+   "linhas": 357,
    "testa": [
     "src/lib/commercialBackofficeContract.ts"
    ],
-   "casos": 25
+   "casos": 28
   },
   {
    "arquivo": "src/lib/commercialSla.test.ts",
@@ -3115,9 +3153,10 @@
   {
    "arquivo": "src/pages/ApprovalPage.test.tsx",
    "tipo": "unit",
-   "linhas": 173,
+   "linhas": 186,
    "testa": [
     "shared/approvalToken.ts",
+    "shared/socialImages.ts",
     "src/context/QuoteCartContext.tsx",
     "src/lib/analytics.ts",
     "src/lib/approval.ts",
@@ -3125,7 +3164,7 @@
     "src/lib/siteFeatureFlags.ts",
     "src/pages/ApprovalPage.tsx"
    ],
-   "casos": 9
+   "casos": 11
   },
   {
    "arquivo": "src/pages/ApprovalPrintPage.test.tsx",
@@ -3153,7 +3192,7 @@
   {
    "arquivo": "src/pages/BackofficePage.history.test.tsx",
    "tipo": "unit",
-   "linhas": 105,
+   "linhas": 106,
    "testa": [
     "src/pages/BackofficePage.tsx"
    ],
@@ -3162,7 +3201,7 @@
   {
    "arquivo": "src/pages/BackofficePage.test.tsx",
    "tipo": "unit",
-   "linhas": 208,
+   "linhas": 209,
    "testa": [
     "src/lib/commercialBackofficeContract.ts",
     "src/pages/BackofficePage.tsx"
@@ -3427,13 +3466,13 @@
   {
    "arquivo": "src/pages/PrivacyPage.test.tsx",
    "tipo": "unit",
-   "linhas": 119,
+   "linhas": 127,
    "testa": [
     "src/lib/quoteConfirmation.ts",
     "src/lib/quoteDraft.ts",
     "src/pages/PrivacyPage.tsx"
    ],
-   "casos": 8
+   "casos": 9
   },
   {
    "arquivo": "src/pages/ProductPage.loading.test.tsx",
@@ -3716,11 +3755,11 @@
   {
    "arquivo": "tests/api/commercial-team-alerts.test.ts",
    "tipo": "unit",
-   "linhas": 536,
+   "linhas": 586,
    "testa": [
     "api/_lib/commercialTeamAlerts.ts"
    ],
-   "casos": 28
+   "casos": 31
   },
   {
    "arquivo": "tests/api/consent-server-clock.test.ts",
@@ -4227,6 +4266,15 @@
    "casos": 6
   },
   {
+   "arquivo": "tests/api/reply-promise.test.ts",
+   "tipo": "unit",
+   "linhas": 29,
+   "testa": [
+    "api/_lib/replyPromise.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "tests/api/retention.test.ts",
    "tipo": "unit",
    "linhas": 454,
@@ -4300,7 +4348,7 @@
   {
    "arquivo": "tests/api/site-page.test.ts",
    "tipo": "unit",
-   "linhas": 602,
+   "linhas": 603,
    "testa": [
     "api/_lib/campaignShareSecret.ts",
     "api/_lib/curatedPagePreviews.ts",
@@ -5368,6 +5416,7 @@
   "site-supabase/supabase/tests/database/adjustment_limits.test.sql",
   "site-supabase/supabase/tests/database/admin_write_audit.test.sql",
   "site-supabase/supabase/tests/database/apagamento_automatico_pausado.test.sql",
+  "site-supabase/supabase/tests/database/approval_activity_by_email.test.sql",
   "site-supabase/supabase/tests/database/approval_events.test.sql",
   "site-supabase/supabase/tests/database/bloqueio_do_titular.test.sql",
   "site-supabase/supabase/tests/database/brand_kit_account.test.sql",
@@ -5460,6 +5509,7 @@
   "api/_lib/productContent.ts": 1,
   "api/_lib/publicProductPage.ts": 5,
   "api/_lib/rateLimit.ts": 1,
+  "api/_lib/replyPromise.ts": 1,
   "api/_lib/schemas/lead.ts": 4,
   "api/_lib/schemas/whatsappEvent.ts": 1,
   "api/_lib/schemas/zodFields.ts": 1,
@@ -5538,6 +5588,7 @@
   "scripts/validate-product-content.mjs": 3,
   "scripts/validate-visual-approvals.mjs": 1,
   "scripts/validate-voice.mjs": 1,
+  "shared/approvalCard.ts": 1,
   "shared/approvalToken.ts": 3,
   "shared/businessHours.ts": 2,
   "shared/campaignCard.ts": 1,
@@ -5563,7 +5614,7 @@
   "shared/sharedSelectionPreview.ts": 2,
   "shared/siteMap.ts": 2,
   "shared/siteName.ts": 1,
-  "shared/socialImages.ts": 2,
+  "shared/socialImages.ts": 3,
   "shared/socialMeta.ts": 1,
   "shared/structuredData.ts": 1,
   "shared/supplierText.ts": 1,
@@ -5572,6 +5623,7 @@
   "src/components/ApprovalPresentation.tsx": 1,
   "src/components/BackToTop.tsx": 1,
   "src/components/BackofficeApprovalActivity.tsx": 1,
+  "src/components/BackofficeQuoteApproval.tsx": 1,
   "src/components/BackofficeSuppressionLookup.tsx": 1,
   "src/components/Breadcrumbs.tsx": 1,
   "src/components/BriefingAssetUploader.tsx": 1,
@@ -5605,6 +5657,7 @@
   "src/components/account/MockupGallery.tsx": 2,
   "src/components/account/MyKits.tsx": 1,
   "src/components/account/MyMagazines.tsx": 1,
+  "src/components/approval/ApprovalPriceSum.tsx": 1,
   "src/components/approval/ApprovalResponses.tsx": 1,
   "src/components/approval/ApproveActions.tsx": 1,
   "src/components/brand/BrandKitAccount.tsx": 1,
@@ -5636,6 +5689,7 @@
   "src/components/media/ShortVideo.tsx": 1,
   "src/components/product/DownloadPackButton.tsx": 1,
   "src/components/product/DownloadPackLink.tsx": 1,
+  "src/components/product/FeedPriceLine.tsx": 1,
   "src/components/product/LeadTime.tsx": 1,
   "src/components/product/PairsWith.tsx": 1,
   "src/components/product/PriceBands.tsx": 1,
@@ -5687,7 +5741,7 @@
   "src/lib/clientObservability.ts": 1,
   "src/lib/cnpjLookup.ts": 1,
   "src/lib/commemorativeDates.ts": 4,
-  "src/lib/commercialBackoffice.ts": 2,
+  "src/lib/commercialBackoffice.ts": 3,
   "src/lib/commercialBackofficeContract.ts": 3,
   "src/lib/commercialSla.ts": 2,
   "src/lib/contactBackofficeContract.ts": 2,
@@ -5754,7 +5808,7 @@
   "src/lib/personalDataReset.ts": 3,
   "src/lib/pg4/magazine/pagination.ts": 1,
   "src/lib/pg4/magazine/types.ts": 5,
-  "src/lib/pg4/pricing/priceBands.ts": 1,
+  "src/lib/pg4/pricing/priceBands.ts": 2,
   "src/lib/presentLink.ts": 1,
   "src/lib/productApplications.ts": 1,
   "src/lib/productBadges.ts": 1,
@@ -5868,7 +5922,8 @@
   "hooks": [
    "src/components/feed/useFeedPosition.ts",
    "src/lib/dialogLayer.ts",
-   "src/lib/useDuelUsage.ts"
+   "src/lib/useDuelUsage.ts",
+   "src/lib/usePriceBands.ts"
   ],
   "edges": [],
   "servicos": []

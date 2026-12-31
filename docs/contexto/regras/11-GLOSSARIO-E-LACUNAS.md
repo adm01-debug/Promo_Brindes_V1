@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `04fd360193` · branch `main` · 2026-12-31 00:54 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ed9ffc7849` · branch `main` · 2026-12-31 01:45 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -180,8 +180,10 @@ _nenhum item encontrado_
 | status | valor `loading` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/IdeaAiPage.tsx` |
 | status | valor `done` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/IdeaAiPage.tsx` |
 | status | valor `idle` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/SwipePage.tsx` |
-| status | valor `loading` para `phase` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/BackofficeApprovalActivity.tsx` |
+| status | valor `loading` para `phase` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/BackofficeApprovalActivity.tsx`<br>`compara:src/components/BackofficeQuoteApproval.tsx` |
 | status | valor `invalid` para `phase` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/BackofficeApprovalActivity.tsx` |
+| status | valor `denied` para `phase` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/BackofficeQuoteApproval.tsx` |
+| status | valor `unreadable` para `phase` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/BackofficeQuoteApproval.tsx` |
 | status | valor `pronto` para `phase` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/ApprovalPage.tsx`<br>`compara:src/pages/ApprovalPrintPage.tsx`<br>`compara:src/pages/MagazinePage.tsx`<br>`compara:src/pages/MagazinePrintPage.tsx` |
 | status | valor `carregando` para `phase` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/ApprovalPage.tsx`<br>`compara:src/pages/ApprovalPrintPage.tsx`<br>`compara:src/pages/MagazinePage.tsx`<br>`compara:src/pages/MagazinePrintPage.tsx` |
 | status | valor `indisponivel` para `phase` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/ApprovalPage.tsx`<br>`compara:src/pages/ApprovalPrintPage.tsx`<br>`compara:src/pages/MagazinePage.tsx`<br>`compara:src/pages/MagazinePrintPage.tsx` |

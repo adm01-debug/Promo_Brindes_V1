@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 533,
- "arestas": 1636,
+ "nos": 539,
+ "arestas": 1655,
  "hubs": [
   {
    "arquivo": "src/types.ts",
@@ -61,15 +61,15 @@
    "importado_por": 24
   },
   {
+   "arquivo": "src/lib/localStore.ts",
+   "importado_por": 21
+  },
+  {
    "arquivo": "src/lib/quoteItems.ts",
    "importado_por": 21
   },
   {
    "arquivo": "src/lib/campaignBrief.ts",
-   "importado_por": 20
-  },
-  {
-   "arquivo": "src/lib/localStore.ts",
    "importado_por": 20
   },
   {
@@ -239,6 +239,11 @@
    "importado_por": 2
   },
   {
+   "modulo": "components/product",
+   "depende_de": 7,
+   "importado_por": 4
+  },
+  {
    "modulo": "components",
    "depende_de": 6,
    "importado_por": 4
@@ -254,14 +259,14 @@
    "importado_por": 10
   },
   {
-   "modulo": "components/product",
-   "depende_de": 7,
+   "modulo": "components/feed",
+   "depende_de": 6,
    "importado_por": 2
   },
   {
-   "modulo": "components/feed",
-   "depende_de": 5,
-   "importado_por": 2
+   "modulo": "lib/pg4",
+   "depende_de": 1,
+   "importado_por": 5
   },
   {
    "modulo": "components/account",
@@ -279,14 +284,14 @@
    "importado_por": 4
   },
   {
-   "modulo": "lib/pg4",
-   "depende_de": 1,
-   "importado_por": 4
-  },
-  {
    "modulo": "api/_lib",
    "depende_de": 2,
    "importado_por": 2
+  },
+  {
+   "modulo": "components/approval",
+   "depende_de": 3,
+   "importado_por": 1
   },
   {
    "modulo": "components/brand",
@@ -295,6 +300,11 @@
   },
   {
    "modulo": "components/quiz",
+   "depende_de": 3,
+   "importado_por": 1
+  },
+  {
+   "modulo": "components/swipe",
    "depende_de": 3,
    "importado_por": 1
   },
@@ -309,17 +319,7 @@
    "importado_por": 1
   },
   {
-   "modulo": "components/approval",
-   "depende_de": 2,
-   "importado_por": 1
-  },
-  {
    "modulo": "components/kit",
-   "depende_de": 2,
-   "importado_por": 1
-  },
-  {
-   "modulo": "components/swipe",
    "depende_de": 2,
    "importado_por": 1
   },

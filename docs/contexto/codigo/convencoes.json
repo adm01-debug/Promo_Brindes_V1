@@ -6,23 +6,23 @@
    "src/pages (37)"
   ],
   "componentes": [
-   "src/components (95)",
+   "src/components (98)",
    "src/pages (37)",
    "src/context (3)"
   ],
   "hooks": [
-   "src/lib (16)",
+   "src/lib (17)",
    "src/components (3)",
    "src/context (3)"
   ],
   "servicos_logica": [
-   "src/lib (188)",
-   "api/_lib (56)",
+   "src/lib (189)",
+   "api/_lib (57)",
    "src/context (4)"
   ],
   "testes": [
-   "co-localizado (*.test) (310)",
-   "tests/ (191)",
+   "co-localizado (*.test) (314)",
+   "tests/ (192)",
    "e2e/ (58)"
   ],
   "edge_functions": null,
@@ -47,17 +47,17 @@
  },
  "barrels_index": 0,
  "extensao_componentes": [
-  ".tsx (136)"
+  ".tsx (139)"
  ],
  "alias_imports": {},
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(z274): resgata o aviso ao vendedor da #874 sem conflito (#879)",
    "fix(z210): o recado do ajuste chega ao sistema, sem desfazer a protecao do titular (#878)",
    "feat(e262): o comercial é avisado do que espera decisão (recupera #867) (#876)",
    "chore(garimpo): inventario das 6 fontes provado byte a byte (#877)",
-   "feat(observabilidade): funil do site por etapa, sem dado de pessoa (E140) (#869)",
-   "chore(deps): bump minimatch from 11.0.10 to 11.0.31 (#872)"
+   "feat(observabilidade): funil do site por etapa, sem dado de pessoa (E140) (#869)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

@@ -121,6 +121,7 @@
    ],
    "tabelas": [],
    "rpcs": [
+    "approval_activity_for_email_hash",
     "cancel_site_notification_backlog",
     "get_site_notification_delivery_report",
     "get_site_quote_request",
@@ -203,6 +204,7 @@
    ],
    "tabelas": [],
    "rpcs": [
+    "approval_activity_for_email_hash",
     "cancel_site_notification_backlog",
     "get_site_notification_delivery_report",
     "get_site_quote_request",
@@ -221,7 +223,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 25
+   "arquivos_puxados": 26
   },
   {
    "protegida": false,
@@ -258,7 +260,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 30
+   "arquivos_puxados": 33
   },
   {
    "protegida": false,
@@ -298,7 +300,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 30
+   "arquivos_puxados": 33
   },
   {
    "protegida": false,
@@ -335,7 +337,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 29
+   "arquivos_puxados": 32
   },
   {
    "protegida": false,
@@ -373,7 +375,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 26
+   "arquivos_puxados": 29
   },
   {
    "protegida": false,
@@ -410,7 +412,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 25
+   "arquivos_puxados": 28
   },
   {
    "protegida": false,
@@ -457,7 +459,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 32
+   "arquivos_puxados": 33
   },
   {
    "protegida": false,
@@ -494,7 +496,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 26
+   "arquivos_puxados": 29
   },
   {
    "protegida": false,
@@ -532,7 +534,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 27
+   "arquivos_puxados": 30
   },
   {
    "protegida": false,
@@ -570,7 +572,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 27
+   "arquivos_puxados": 30
   },
   {
    "protegida": false,
@@ -608,7 +610,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 26
+   "arquivos_puxados": 29
   },
   {
    "protegida": false,
@@ -645,7 +647,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 26
+   "arquivos_puxados": 29
   },
   {
    "protegida": false,
@@ -684,7 +686,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 37
+   "arquivos_puxados": 40
   },
   {
    "protegida": false,
@@ -723,7 +725,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 31
+   "arquivos_puxados": 34
   },
   {
    "protegida": false,
@@ -807,7 +809,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 30
+   "arquivos_puxados": 33
   },
   {
    "protegida": false,
@@ -845,7 +847,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 30
+   "arquivos_puxados": 33
   },
   {
    "protegida": false,
@@ -882,7 +884,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 25
+   "arquivos_puxados": 28
   },
   {
    "protegida": false,
@@ -903,7 +905,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 6
+   "arquivos_puxados": 8
   },
   {
    "protegida": false,
@@ -986,7 +988,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 26
+   "arquivos_puxados": 29
   },
   {
    "protegida": false,
@@ -1032,7 +1034,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 26
+   "arquivos_puxados": 29
   },
   {
    "protegida": false,
@@ -1094,7 +1096,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 31
+   "arquivos_puxados": 34
   },
   {
    "protegida": false,
@@ -1131,7 +1133,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 26
+   "arquivos_puxados": 29
   },
   {
    "protegida": false,
@@ -1176,7 +1178,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 30
+   "arquivos_puxados": 33
   },
   {
    "protegida": false,
@@ -1266,7 +1268,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 66
+   "arquivos_puxados": 68
   },
   {
    "protegida": false,
@@ -1714,6 +1716,7 @@
     "useEffect",
     "useLayoutEffect",
     "useMemo",
+    "useMenorPriceBand",
     "useNavigate",
     "useProduct",
     "useQuoteCart",
@@ -1725,6 +1728,7 @@
     "useAllCategories",
     "useCatalog",
     "useCategories",
+    "useMenorPriceBand",
     "useProduct",
     "useQuoteCart",
     "useSwipeCard"
@@ -1739,7 +1743,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 47
+   "arquivos_puxados": 50
   },
   {
    "protegida": false,
@@ -1811,6 +1815,7 @@
     "useFeedSource",
     "useHeaderOffset",
     "useLocation",
+    "useMenorPriceBand",
     "useNavigate",
     "useProduct",
     "useQuoteCart",
@@ -1826,6 +1831,7 @@
     "useDialogLayer",
     "useFeedPosition",
     "useFeedSource",
+    "useMenorPriceBand",
     "useProduct",
     "useQuoteCart"
    ],
@@ -1869,7 +1875,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 107
+   "arquivos_puxados": 110
   },
   {
    "protegida": false,
@@ -2255,6 +2261,7 @@
     "useEffect",
     "useLocation",
     "useMemo",
+    "useMenorPriceBand",
     "useNavigate",
     "useQuoteCart",
     "useRef",
@@ -2267,6 +2274,7 @@
     "useBrandKit",
     "useCustomerAuth",
     "useDialogLayer",
+    "useMenorPriceBand",
     "useQuoteCart",
     "useSlowLoadingNotice",
     "useUnsavedExitGuard"
@@ -2311,7 +2319,7 @@
    "papeis": [
     "anon"
    ],
-   "arquivos_puxados": 115
+   "arquivos_puxados": 118
   },
   {
    "protegida": false,
