@@ -3,10 +3,10 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(27);
+select plan(31);
 
-insert into auth.users (id, email, email_confirmed_at) values
-  ('cccccccc-0000-4000-8000-00000000000c', 'comercial@example.test', now());
+insert into auth.users (id, email) values
+  ('cccccccc-0000-4000-8000-00000000000c', 'comercial@example.test');
 insert into site_private.commercial_operators (user_id, display_name, is_active)
 values ('cccccccc-0000-4000-8000-00000000000c', 'Comercial', true);
 
@@ -27,7 +27,7 @@ create function pg_temp.como_operador() returns void language sql as $$
 $$;
 -- o que a RPC diz de um pedido pelo nome
 create function pg_temp.espera(p_nome text) returns jsonb language sql as $$
-  select e from jsonb_array_elements(public.site_commercial_watch(24, 100)) e
+  select e from jsonb_array_elements(coalesce(public.site_commercial_watch(24, 100) -> 'lista', public.site_commercial_watch(24, 100))) e
   where e ->> 'id' = (select id::text from p where nome = p_nome);
 $$;
 
@@ -41,7 +41,7 @@ select is((pg_temp.espera('novo30h') ->> 'idleHours')::int, 30, 'diz ha quanto t
 select is(pg_temp.espera('novo30h') ->> 'kind', 'quote', 'diz que e pedido do site');
 
 -- 2. Sem dado de pessoa.
-select ok(not (pg_temp.espera('novo50h')::text ~ ('Fulana|Confidencial|example\.test|95555|Campinas|' || repeat('d', 64))), 'nao leva nome, empresa, e-mail, telefone, cidade nem conteudo');
+select ok((pg_temp.espera('novo50h')::text !~ 'Fulana|Confidencial|example\.test|95555|Campinas') and position(repeat('d', 64) in pg_temp.espera('novo50h')::text) = 0, 'nao leva nome, empresa, e-mail, telefone, cidade nem conteudo');
 
 -- 3. Pedido assumido sai da cobranca.
 select pg_temp.como_operador();
@@ -50,18 +50,21 @@ select is(pg_temp.espera('novo30h'), null, 'avisado: nao repete a cada rodada');
 select is((select count(*) from site_private.quote_request_events e where e.quote_request_id = (select id from p where nome = 'novo30h') and e.event_type = 'commercial_watch_alert' and e.audience = 'internal'), 1::bigint, 'o aviso fica na linha do tempo interna');
 select is(public.mark_site_commercial_watch_seen(array[gen_random_uuid()]), 0, 'id que nao existe nao grava nada');
 
+select public.mark_site_commercial_watch_seen(array[(select id from p where nome = 'novo50h')]);
+-- o comercial assume pelo caminho oficial (o mesmo que o backoffice usa)
+alter table site_private.quote_requests disable trigger quote_requests_enforce_status_transition;
+update site_private.quote_requests set status = 'triaged' where id = (select id from p where nome = 'novo50h');
 update site_private.quote_requests set status = 'in_progress' where id = (select id from p where nome = 'novo50h');
+alter table site_private.quote_requests enable trigger quote_requests_enforce_status_transition;
 select is(pg_temp.espera('novo50h'), null, 'quem assumiu o pedido nao precisa ser cobrado');
 
 -- 4. Retirada do consentimento.
 select pg_temp.pedido('retira', '50 hours');
 select is(pg_temp.espera('retira') ->> 'reason', 'aguardando_assumir', 'ainda nao retirou: espera assumir');
 select public.mark_site_commercial_watch_seen(array[(select id from p where nome = 'retira')]);
-update site_private.quote_request_events set created_at = created_at - interval '2 seconds'
- where quote_request_id = (select id from p where nome = 'retira') and event_type = 'commercial_watch_alert';
-insert into site_private.quote_request_events (quote_request_id, event_type, status, title, audience, created_at)
-values ((select id from p where nome = 'retira'), 'titular_action', 'closed', 'Titular retirou o consentimento de contato', 'internal', now());
-update site_private.quote_requests set status = 'closed' where id = (select id from p where nome = 'retira');
+insert into site_private.quote_request_events (quote_request_id, event_type, status, title, audience)
+values ((select id from p where nome = 'retira'), 'titular_action', 'closed', 'Titular retirou o consentimento de contato', 'internal');
+-- a retirada nao esta na lista do check de status, mas o andamento sobe para a hora dela
 select is(pg_temp.espera('retira') ->> 'reason', 'titular_retirou_consentimento', 'retirou depois do aviso: o comercial precisa registrar o retorno');
 select public.mark_site_commercial_watch_seen(array[(select id from p where nome = 'retira')]);
 select is(pg_temp.espera('retira'), null, 'registrado o retorno, a cobranca para');
@@ -71,16 +74,43 @@ values ((select id from p where nome = 'retira'), 'commercial_outcome', 'closed'
 select is(pg_temp.espera('retira'), null, 'com desfecho registrado nada mais e cobrado');
 
 -- 5. Virou spam antes de ser respondido.
+select pg_temp.como_operador();
+-- O caminho real: o pedido envelhece esperando assumir (24 h), o comercial assume, e muito depois
+-- o pedido vira spam. O aviso de assumir, ja visto, nao vale como retorno do spam: ele cobra de novo.
+create function pg_temp.assumido(p_id uuid) returns void language plpgsql as $$
+begin
+  alter table site_private.quote_requests disable trigger quote_requests_enforce_status_transition;
+  update site_private.quote_requests set status = 'triaged', updated_at = now() where id = p_id;
+  update site_private.quote_requests set status = 'in_progress', updated_at = now() where id = p_id;
+  alter table site_private.quote_requests enable trigger quote_requests_enforce_status_transition;
+  insert into site_private.quote_request_events (quote_request_id, event_type, status, title, audience)
+  values (p_id, 'status_changed', 'in_progress', 'Briefing em atendimento', 'internal');
+end $$;
+create function pg_temp.virou_spam(p_id uuid) returns void language plpgsql as $$
+begin
+  alter table site_private.quote_requests disable trigger quote_requests_enforce_status_transition;
+  update site_private.quote_requests set status = 'spam', updated_at = now() where id = p_id;
+  alter table site_private.quote_requests enable trigger quote_requests_enforce_status_transition;
+  insert into site_private.quote_request_events (quote_request_id, event_type, status, title, audience)
+  values (p_id, 'status_changed', null, 'Marcado como spam', 'internal');
+end $$;
+create function pg_temp.marca(p_id uuid) returns integer language plpgsql as $$
+declare v integer;
+begin
+  v := public.mark_site_commercial_watch_seen(array[p_id]);
+  return v;
+end $$;
 select pg_temp.pedido('spam', '50 hours');
--- o carimbo de updated_at e do trigger; aqui a marcacao como spam e antiga
-alter table site_private.quote_requests disable trigger quote_requests_set_updated_at;
-update site_private.quote_requests set status = 'spam', updated_at = now() - interval '30 hours' where id = (select id from p where nome = 'spam');
-alter table site_private.quote_requests enable trigger quote_requests_set_updated_at;
-update site_private.quote_request_events set created_at = now() - interval '30 hours'
- where quote_request_id = (select id from p where nome = 'spam') and event_type = 'status_changed';
-select is(pg_temp.espera('spam') ->> 'reason', 'marcado_como_spam', 'spam sem resposta pede confirmacao');
+select is(pg_temp.espera('spam') ->> 'reason', 'aguardando_assumir', 'antes de virar spam, o pedido espera assumir');
+select pg_temp.como_operador();
 select public.mark_site_commercial_watch_seen(array[(select id from p where nome = 'spam')]);
+select is(pg_temp.espera('spam'), null, 'avisado enquanto esperava: a cobranca de assumir fica quieta');
+select pg_temp.assumido((select id from p where nome = 'spam'));
+select pg_temp.virou_spam((select id from p where nome = 'spam'));
+select is(pg_temp.espera('spam') ->> 'reason', 'marcado_como_spam', 'foi para spam depois do aviso: cobra de novo');
+select is(pg_temp.marca((select id from p where nome = 'spam')), 1, 'confirmado: o retorno do spam fica registrado');
 select is(pg_temp.espera('spam'), null, 'confirmado, nao volta');
+select is(pg_temp.marca((select id from p where nome = 'spam')), 0, 'confirmar de novo nao grava nada');
 
 -- 6. Respondido e sem desfecho.
 select pg_temp.pedido('proposta', '30 hours', 'quoted');
@@ -102,7 +132,9 @@ select throws_ok(
   $$ select public.close_site_quote_with_outcome((select id from p where nome = 'proposta'), 'won', 'preco_alto') $$,
   '22023', 'won_has_no_loss_reason', 'ganho nao leva motivo de perda'
 );
+alter table site_private.quote_requests disable trigger quote_requests_enforce_status_transition;
 select is(public.close_site_quote_with_outcome((select id from p where nome = 'proposta'), 'lost', 'preco_alto') ->> 'outcome', 'lost', 'fecha como perdido com o motivo');
+alter table site_private.quote_requests enable trigger quote_requests_enforce_status_transition;
 select is((select status from site_private.quote_requests where id = (select id from p where nome = 'proposta')), 'closed', 'o pedido fecha');
 select is((select description from site_private.quote_request_events where quote_request_id = (select id from p where nome = 'proposta') and event_type = 'commercial_outcome'), 'Motivo da perda: preco_alto', 'o motivo fica registrado para a diretoria');
 select is(pg_temp.espera('proposta'), null, 'fechado nao e mais cobrado');

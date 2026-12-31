@@ -44,13 +44,13 @@ function linha({ kind, protocol, reason, idleHours }: Espera): string {
   const oQue = kind === 'contact' ? 'Contato' : 'Pedido';
   switch (reason) {
     case 'titular_retirou_consentimento':
-      return `- ${oQue} ${protocol}: o cliente retirou o consentimento de contato há ${tempo(idleHours)}. Ninguém deve procurar essa pessoa; registre o retorno no pedido.`;
+      return `- ${oQue} ${protocol}: o cliente retirou o consentimento de contato ha ${tempo(idleHours)}. Ninguem deve procurar essa pessoa; registre o retorno no pedido.`;
     case 'marcado_como_spam':
-      return `- ${oQue} ${protocol}: marcado como spam há ${tempo(idleHours)} sem nunca ter sido respondido. Confirme se era lixo mesmo ou devolva para a fila.`;
+      return `- ${oQue} ${protocol}: marcado como spam ha ${tempo(idleHours)} sem nunca ter sido respondido. Confirme se era lixo mesmo ou devolva para a fila.`;
     case 'sem_desfecho':
-      return `- ${oQue} ${protocol}: a proposta foi publicada há ${tempo(idleHours)} e o pedido segue aberto. Feche como ganho ou perdido, com o motivo da perda.`;
+      return `- ${oQue} ${protocol}: a proposta foi publicada ha ${tempo(idleHours)} e o pedido segue aberto. Feche como ganho ou perdido, com o motivo da perda.`;
     default:
-      return `- ${oQue} ${protocol}: esperando alguém assumir há ${tempo(idleHours)}. O prazo é de 24 horas.`;
+      return `- ${oQue} ${protocol}: esperando alguem assumir ha ${tempo(idleHours)}. O prazo e de 24 horas.`;
   }
 }
 
@@ -67,9 +67,10 @@ export async function avisarEsperasDoComercial(agora = new Date()): Promise<void
   const from = process.env.SITE_EMAIL_FROM?.trim();
   if (process.env.VERCEL_ENV !== 'production') return;
   if (!apiKey || !from) return;
+  let esperas: Espera[] = [];
   try {
     const cru = await callSiteRpc<'site_commercial_watch', unknown>('site_commercial_watch', { p_hours: 24, p_limit: 40 }, AbortSignal.timeout(LER_TIMEOUT_MS));
-    const esperas = (Array.isArray(cru) ? cru : []).map(lerEspera).filter((e): e is Espera => e !== null);
+    esperas = (Array.isArray(cru) ? cru : []).map(lerEspera).filter((e): e is Espera => e !== null);
     if (!esperas.length) return;
     const origem = process.env.SITE_PUBLIC_ORIGIN?.trim().replace(/\/+$/, '');
     const resposta = await fetch('https://api.resend.com/emails', {

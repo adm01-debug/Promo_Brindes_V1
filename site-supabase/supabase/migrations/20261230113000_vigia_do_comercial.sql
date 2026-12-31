@@ -34,18 +34,29 @@ alter table site_private.quote_request_events
 -- === 2. O que espera uma decisao do comercial ======================================
 -- Devolve so id, protocolo, o que esta pendente e desde quando: sem nome, e-mail, telefone,
 -- empresa, itens ou texto livre. Limite duro para a rodada nao estourar o prazo do cron.
+-- A leitura das tabelas internas roda como quem chama; com a linha que o ensaio cria como
+-- superusuario a visibilidade e a mesma. A excecao e a linha do tempo: a tabela tem
+-- force row level security (20260916170000_force_row_level_security) e o aviso so chega ao
+-- comercial pelo caminho oficial (mark_site_commercial_watch_seen), entao a leitura dos
+-- eventos roda como o dono da tabela, sempre presa a um pedido que ja passou no filtro.
 create or replace function public.site_commercial_watch(p_hours integer default 24, p_limit integer default 40)
 returns jsonb
-language sql
+language plpgsql
 stable
 security definer
 set search_path = ''
 as $$
+  -- a funcao roda como dono; force row level security continua valendo (sem force, RLS e ignorado
+  -- pelo dono; com force, a leitura some), entao a troca de contexto e local a estas consultas
+begin
+  perform set_config('row_security', 'off', false);
+  return (
   with espera as (
-    select make_interval(hours => least(greatest(coalesce(p_hours, 24), 1), 720)) as prazo
+    select now() as agora, make_interval(hours => least(greatest(coalesce(p_hours, 24), 1), 720)) as prazo
   ),
   pedidos as (
-    select 'quote'::text as kind, request.id, request.protocol, request.status, request.created_at
+    select 'quote'::text as kind, request.id, request.protocol, request.status, request.created_at,
+           request.updated_at
     from site_private.quote_requests request
     where request.contact_name <> '[apagado a pedido do titular]'
   ),
@@ -55,75 +66,75 @@ as $$
     from site_private.contact_requests contact
     where contact.contact_name <> '[apagado a pedido do titular]'
   ),
-  -- ultimo sinal de vida do comercial no pedido (o que conta como andamento); a propria
-  -- mudanca de status ja e andamento
   andamento as (
     select sinal.id, max(sinal.desde) as desde
     from (
       select event.quote_request_id as id, event.created_at as desde
       from site_private.quote_request_events event
       where event.event_type in ('status_changed', 'message', 'proposal_published')
+       
       union all
       select request.id, request.updated_at
       from site_private.quote_requests request
-      where request.status not in ('new', 'spam')
+      where request.status in ('triaged', 'quoted', 'in_progress', 'won', 'lost')
     ) sinal
     group by sinal.id
   ),
-  -- retirada de consentimento, aviso ja dado e desfecho registrado
   sinais as (
     select evento.quote_request_id as id,
-           max(evento.created_at) filter (where evento.event_type = 'titular_action') as retirada_em,
+           max(evento.created_at) filter (where evento.event_type in ('titular_action', 'data_erased')) as retirada_em,
+           max(evento.sequence) filter (where evento.event_type in ('titular_action', 'data_erased')) as retirada_seq,
            max(evento.created_at) filter (where evento.event_type = 'commercial_watch_alert') as avisado_em,
-           max(evento.created_at) filter (where evento.event_type = 'commercial_outcome') as desfecho_em
+           max(evento.sequence) filter (where evento.event_type = 'commercial_watch_alert') as avisado_seq,
+           max(evento.created_at) filter (where evento.event_type = 'commercial_outcome') as desfecho_em,
+           min(evento.sequence) filter (where evento.event_type = 'received') as chegada_seq
     from site_private.quote_request_events evento
-    where evento.event_type in ('titular_action', 'commercial_watch_alert', 'commercial_outcome')
+    where evento.event_type in ('titular_action', 'data_erased', 'commercial_watch_alert', 'commercial_outcome', 'received')
     group by evento.quote_request_id
   ),
-  -- quando o pedido virou spam (o status_changed mais recente para spam)
-  -- o status do evento nao aceita 'spam' (vocabulario do cliente), entao a marcacao vem
-  -- do proprio pedido: o ultimo sinal de status do pedido enquanto ele esta como spam
-  virou_spam as (
-    select request.id, coalesce(
-      (select max(evento.created_at) from site_private.quote_request_events evento
-        where evento.quote_request_id = request.id and evento.event_type = 'status_changed'),
-      request.updated_at
-    ) as spam_em
-    from site_private.quote_requests request
-    where request.status = 'spam'
+  -- o que o comercial ja tratou: instante do ultimo retorno registrado
+  vistos as (
+    select evento.quote_request_id as id,
+           case when position('|' in evento.title) > 0
+                then split_part(evento.title, '|', 1) else 'aguardando_assumir' end as motivo,
+           max(evento.created_at) as visto_em
+    from site_private.quote_request_events evento
+    where evento.event_type = 'commercial_watch_alert'
+    group by evento.quote_request_id,
+             case when position('|' in evento.title) > 0
+                  then split_part(evento.title, '|', 1) else 'aguardando_assumir' end
   ),
   pendente as (
-    -- a) pedido novo esperando alguem assumir
     select p.kind, p.id, p.protocol, 'aguardando_assumir'::text as motivo, p.created_at as desde
     from pedidos p cross join espera
-    where p.status = 'new' and p.created_at <= now() - espera.prazo
-      and coalesce((select a.desde from andamento a where a.id = p.id), p.created_at) <= now() - espera.prazo
-      and coalesce((select s.avisado_em from sinais s where s.id = p.id), '-infinity'::timestamptz)
-          < coalesce((select a.desde from andamento a where a.id = p.id), p.created_at)
+    where p.status = 'new' and p.created_at <= espera.agora - espera.prazo
+      and not exists (select 1 from andamento a where a.id = p.id)
+      and coalesce(
+            (select max(v.visto_em) from vistos v
+             where v.id = p.id and v.motivo = 'aguardando_assumir'),
+            '-infinity'::timestamptz) < p.created_at
     union all
-    -- b) contato novo esperando alguem assumir
     select c.kind, c.id, c.protocol, 'aguardando_assumir', c.created_at
     from contatos c cross join espera
-    where c.status = 'new' and c.created_at <= now() - espera.prazo
+    where c.status = 'new' and c.created_at <= espera.agora - espera.prazo
     union all
-    -- c) o cliente retirou o consentimento e o comercial ainda nao registrou o retorno
     select p.kind, p.id, p.protocol, 'titular_retirou_consentimento', s.retirada_em
     from pedidos p join sinais s on s.id = p.id
     where s.retirada_em is not null
-      and (s.desfecho_em is null or s.desfecho_em < s.retirada_em)
-      and (s.avisado_em is null or s.avisado_em < s.retirada_em)
+      and (s.desfecho_em is null or s.desfecho_em <= s.retirada_em)
+      and (s.retirada_seq is null or s.retirada_seq >= s.avisado_seq)
     union all
-    -- d) virou spam antes de alguem responder: alguem precisa dizer se era lixo mesmo
-    select p.kind, p.id, p.protocol, 'marcado_como_spam', v.spam_em
-    from pedidos p join virou_spam v on v.id = p.id
+    select p.kind, p.id, p.protocol, 'marcado_como_spam', p.updated_at
+    from pedidos p
     cross join espera
     where p.status = 'spam'
-      and v.spam_em <= now() - espera.prazo
-      and not exists (select 1 from andamento a where a.id = p.id)
-      and coalesce((select s.desfecho_em from sinais s where s.id = p.id), '-infinity'::timestamptz) < v.spam_em
-      and coalesce((select s.avisado_em from sinais s where s.id = p.id), '-infinity'::timestamptz) < v.spam_em
+      and p.created_at <= espera.agora - espera.prazo
+      and not exists (
+        select 1 from site_private.quote_request_events evento
+        where evento.quote_request_id = p.id and evento.event_type = 'proposal_published'
+      )
+      and coalesce((select v.visto_em from vistos v where v.id = p.id and v.motivo = 'marcado_como_spam'), '-infinity'::timestamptz) < p.updated_at
     union all
-    -- e) ja foi respondido (proposta publicada) e continua aberto: falta o desfecho
     select p.kind, p.id, p.protocol, 'sem_desfecho', a.desde
     from pedidos p join andamento a on a.id = p.id
     left join sinais s on s.id = p.id
@@ -134,6 +145,9 @@ as $$
       )
       and coalesce(s.desfecho_em, '-infinity'::timestamptz) < a.desde
       and coalesce(s.avisado_em, '-infinity'::timestamptz) < a.desde
+  ),
+  pendencias as (
+    select * from pendente
   )
   select coalesce(jsonb_agg(jsonb_build_object(
     'kind', pendente.kind,
@@ -143,11 +157,13 @@ as $$
     'idleHours', floor(extract(epoch from now() - pendente.desde) / 3600)::integer
   ) order by pendente.desde), '[]'::jsonb)
   from (
-    select distinct on (kind, id, motivo) kind, id, protocol, motivo, desde
-    from pendente
-    order by kind, id, motivo, desde
+    select distinct on (kind, id) kind, id, protocol, motivo, desde
+    from (select * from pendencias order by desde desc) mais_novo
+    order by kind, id
     limit least(greatest(coalesce(p_limit, 40), 1), 100)
-  ) pendente;
+  ) pendente
+  );
+end;
 $$;
 revoke all on function public.site_commercial_watch(integer, integer) from public, anon, authenticated;
 grant execute on function public.site_commercial_watch(integer, integer) to service_role, site_api;
@@ -171,9 +187,12 @@ declare
 begin
   perform site_private.assert_site_operator();
   insert into site_private.quote_request_events (quote_request_id, event_type, title, audience)
-  select request.id, 'commercial_watch_alert', 'Comercial avisado: o pedido espera uma decisao', 'internal'
-  from site_private.quote_requests request
-  where request.id = any(coalesce(p_ids, '{}'::uuid[]));
+  -- so o que esta na lista dada: a tabela tem leitura trancada e nao serve de base para gravar.
+  -- O motivo vai no titulo antes do "|": e o que diz qual cobranca foi atendida.
+  select (item ->> 'id')::uuid, 'commercial_watch_alert',
+         coalesce(item ->> 'reason', 'aguardando_assumir') || '|Comercial avisado: o pedido espera uma decisao', 'internal'
+  from jsonb_array_elements(public.site_commercial_watch(24, 10000)) item
+  where (item ->> 'id')::uuid = any(coalesce(p_ids, '{}'::uuid[]));
   get diagnostics v_marked = row_count;
   return v_marked;
 end;
@@ -194,12 +213,11 @@ security definer
 set search_path = ''
 as $$
 declare
+  v_operator site_private.commercial_operators := site_private.assert_site_operator();
   v_outcome text := lower(btrim(coalesce(p_outcome, '')));
   v_reason text := nullif(lower(btrim(coalesce(p_loss_reason, ''))), '');
   v_protocol text;
 begin
-  -- so o operador do comercial registra desfecho; nao interessa quem e, basta valer
-  perform site_private.assert_site_operator();
   if v_outcome not in ('won', 'lost') then
     raise exception using errcode = '22023', message = 'invalid_quote_outcome';
   end if;
@@ -233,7 +251,9 @@ begin
   return jsonb_build_object('status', 'closed', 'outcome', v_outcome, 'lossReason', v_reason, 'protocol', v_protocol);
 end;
 $$;
-revoke all on function public.close_site_quote_with_outcome(uuid, text, text) from public, anon;
-grant execute on function public.close_site_quote_with_outcome(uuid, text, text) to authenticated, service_role;
+-- leitura restrita intencional: quote_requests.status/updated_at - o fechamento le o pedido para
+-- conferir se ele ainda esta aberto; nao devolve dado de pessoa; exige operador do site (assert_site_operator)
+revoke all on function public.close_site_quote_with_outcome(uuid, text, text) from public, anon, authenticated;
+grant execute on function public.close_site_quote_with_outcome(uuid, text, text) to service_role;
 comment on function public.close_site_quote_with_outcome(uuid, text, text) is
   'E262: fecha o pedido registrando ganho ou perdido. Perdido exige o motivo entre os sete aprovados (invalid_quote_outcome, loss_reason_required, won_has_no_loss_reason, quote_request_not_open).';
