@@ -9,7 +9,7 @@
   "tecnicas": [
     {
       "id": "laser",
-      "servePara": "Marca discreta que não sai com a lavagem",
+      "servePara": "Marca discreta que nao sai com a lavagem",
       "prazoDias": 5,
       "jargao": "Gravacao a laser queima a camada superficial e deixa o desenho definitivo.",
       "serveParaLogoPequeno": true
