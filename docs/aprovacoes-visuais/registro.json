@@ -7,7 +7,8 @@
     "docs/mockups-titular-mg6-mg7-20261209",
     "docs/mockups-particulas-ver-com-minha-marca-20261224",
     "docs/mockups-particulas-meus-mockups-20261225",
-    "docs/mockups-cinco-elementos-20261231"
+    "docs/mockups-cinco-elementos-20261231",
+    "docs/mockups-preco-card-carta-revista-20261231"
   ],
   "approvals": [
     {
@@ -110,6 +111,19 @@
       "screen": "Cinco elementos sem estilo: botão secundário (tendências, logo da marca e kit de marca), \"Abrir pedido\" no back-office, aviso de erro no detalhe do orçamento, situação da etapa no montador de kit e carregamento do produto",
       "decision": "aprovado",
       "evidence": "Dono recebeu a proposta em imagens (desktop e celular) na sessão de 2026-12-31 e respondeu \"Aprovar o visual\"; implementada e mergeada na PR #904 (commit 1ae48bc). Os cinco elementos foram comparados com a proposta em 1280 e 390 px.",
+      "documentedIn": [
+        "docs/aprovacoes-visuais/REGISTRO.md"
+      ]
+    },
+    {
+      "id": "AV-2026-12-31-preco-card-carta-revista",
+      "pr": 909,
+      "mergeCommit": "89478ecd2a9900a630061e48d64e013e6818d448",
+      "approvedBy": "adm01-debug",
+      "approvedAt": "2026-12-31",
+      "screen": "Preço \"a partir de\" no card do feed e na carta \"Escolha no olho\", e soma estimada na última página da revista",
+      "decision": "aprovado",
+      "evidence": "Dono recebeu a proposta em imagens (celular e desktop, hoje x proposta) na sessão de 2026-12-31 e respondeu \"Aprovar visual do preço\"; implementada e mergeada na PR #909 (commit 89478ec). Valores, produtos e fotos das imagens são exemplos.",
       "documentedIn": [
         "docs/aprovacoes-visuais/REGISTRO.md"
       ]
@@ -592,6 +606,24 @@
       "width": 2560,
       "height": 3252,
       "bytes": 396840
+    },
+    {
+      "path": "docs/mockups-preco-card-carta-revista-20261231/preco-celular.png",
+      "kind": "proposta",
+      "approvalId": "AV-2026-12-31-preco-card-carta-revista",
+      "sha256": "9236a7c72879d038cb7f94ce0b68011c8db71561dfd28c555d0d09eb23596864",
+      "width": 1800,
+      "height": 3104,
+      "bytes": 791655
+    },
+    {
+      "path": "docs/mockups-preco-card-carta-revista-20261231/preco-desktop.png",
+      "kind": "proposta",
+      "approvalId": "AV-2026-12-31-preco-card-carta-revista",
+      "sha256": "4160121a01703d3dc71d655aa1cc6ccfb12a03b32dc9ef43b7948caf49c5eabd",
+      "width": 3000,
+      "height": 1600,
+      "bytes": 349818
     }
   ]
 }
