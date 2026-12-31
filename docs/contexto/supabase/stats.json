@@ -89,28 +89,28 @@
           "total_ms": 23548
         },
         {
-          "calls": 994,
-          "mean_ms": 15.29,
+          "calls": 995,
+          "mean_ms": 15.3,
           "query": "SELECT n.nspname AS schema, p.proname AS name, pg_get_function_identity_arguments(p.oid) AS args, pg_get_function_result(p.oid) AS returns, l.lanname AS language, CASE p.prokind WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 TH",
           "role": "postgres",
-          "rows": 114677,
-          "total_ms": 15200
+          "rows": 114878,
+          "total_ms": 15227
         },
         {
-          "calls": 2111,
-          "mean_ms": 6.98,
+          "calls": 2113,
+          "mean_ms": 6.99,
           "query": "SELECT t.oid, t.typname, t.typsend, t.typreceive, t.typoutput, t.typinput, coalesce(d.typelem, t.typelem), coalesce(r.rngsubtype, $1), ARRAY ( SELECT a.atttypid FROM pg_attribute AS a WHERE a.attrelid = t.typrelid AND a.",
           "role": "pgbouncer",
-          "rows": 462303,
-          "total_ms": 14741
+          "rows": 462741,
+          "total_ms": 14759
         },
         {
-          "calls": 994,
+          "calls": 995,
           "mean_ms": 14.13,
           "query": "SELECT e.extname AS name, e.extversion AS version, n.nspname AS schema, (SELECT default_version FROM pg_available_extensions a WHERE a.name = e.extname) AS available_version FROM pg_extension e JOIN pg_namespace n ON n.o",
           "role": "postgres",
-          "rows": 4970,
-          "total_ms": 14050
+          "rows": 4975,
+          "total_ms": 14056
         },
         {
           "calls": 93,
@@ -129,12 +129,12 @@
           "total_ms": 12148
         },
         {
-          "calls": 994,
+          "calls": 995,
           "mean_ms": 11.68,
           "query": "SELECT n.nspname AS schema, c.relname AS \"table\", con.conname AS name, CASE con.contype WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 THEN $6 WHEN $7 THEN $8 WHEN $9 THEN $10 ELSE con.contype::text END AS type, pg_get_constrai",
           "role": "postgres",
-          "rows": 177996,
-          "total_ms": 11607
+          "rows": 178240,
+          "total_ms": 11623
         },
         {
           "calls": 29,
@@ -153,28 +153,28 @@
           "total_ms": 9701
         },
         {
-          "calls": 994,
-          "mean_ms": 9.59,
+          "calls": 995,
+          "mean_ms": 9.6,
           "query": "SELECT version, name, statements FROM supabase_migrations.schema_migrations ORDER BY version",
           "role": "postgres",
-          "rows": 88788,
-          "total_ms": 9537
+          "rows": 88923,
+          "total_ms": 9554
         },
         {
-          "calls": 994,
-          "mean_ms": 9.49,
+          "calls": 995,
+          "mean_ms": 9.5,
           "query": "SELECT n.nspname AS schema, c.relname AS name, GREATEST(c.reltuples::bigint, $1) AS est_rows, pg_total_relation_size(c.oid) AS total_bytes, pg_relation_size(c.oid) AS heap_bytes, pg_indexes_size(c.oid) AS index_bytes, s.",
           "role": "postgres",
-          "rows": 28036,
-          "total_ms": 9432
+          "rows": 28080,
+          "total_ms": 9450
         },
         {
-          "calls": 994,
-          "mean_ms": 8.95,
+          "calls": 995,
+          "mean_ms": 8.96,
           "query": "SELECT n.nspname AS schema, t.relname AS \"table\", ic.relname AS name, pg_get_indexdef(ix.indexrelid) AS definition, ix.indisunique AS is_unique, ix.indisprimary AS is_primary, ix.indisvalid AS is_valid, am.amname AS meth",
           "role": "postgres",
-          "rows": 85005,
-          "total_ms": 8898
+          "rows": 85128,
+          "total_ms": 8915
         }
       ]
     },
@@ -1415,7 +1415,7 @@
         "last_autovacuum": "2026-12-27T21:46:09.294243+00:00",
         "name": "cron_heartbeats",
         "schema": "site_private",
-        "seq_scan": 10662,
+        "seq_scan": 10663,
         "total_bytes": 65536
       },
       {

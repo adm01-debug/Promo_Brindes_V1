@@ -5362,11 +5362,11 @@
   {
    "arquivo": "tests/validate-product-content.node.mjs",
    "tipo": "unit",
-   "linhas": 314,
+   "linhas": 327,
    "testa": [
     "scripts/validate-product-content.mjs"
    ],
-   "casos": 39
+   "casos": 40
   },
   {
    "arquivo": "tests/validate-site-supabase-target.node.mjs",

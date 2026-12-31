@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "56da0775522fc4eea0f4e8a1307aa5521339f902",
+  "commit": "06e7a34c7ee4011c2013d470802bce67ce1550b6",
   "branch": "main",
-  "data_commit": "2026-12-31T12:33:26Z",
+  "data_commit": "2026-12-31T12:36:04Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "06e7a34",
+    "data": "2026-12-31",
+    "assunto": "fix(conteudo): curado sem ficha barra o validador, sem quebrar o indice nem a pasta de teste (Z-163) (#892)"
+   },
    {
     "sha": "56da077",
     "data": "2026-12-31",
@@ -126,11 +131,6 @@
     "sha": "f9c57be",
     "data": "2026-12-29",
     "assunto": "chore(planos): o indice marca arquivo e linha sem depender do diretorio de chamada (#854)"
-   },
-   {
-    "sha": "1a52c00",
-    "data": "2026-12-29",
-    "assunto": "fix(catalogo): a bandeja de comparação reserva a altura e deixa de cobrir o botão dos cartões (#853)"
    }
   ],
   "arquivos_mudados_7d": 529,
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 65
+    "mudancas": 66
    },
    {
     "pasta": "scripts/check-performance-budget.mjs",
@@ -188,12 +188,12 @@
     "mudancas": 34
    },
    {
-    "pasta": "e2e/smoke.spec.ts",
-    "mudancas": 27
+    "pasta": "docs/plano-z/04-blocos-G-H.md",
+    "mudancas": 26
    },
    {
-    "pasta": "src/pages/QuotePage.tsx",
-    "mudancas": 27
+    "pasta": "e2e/smoke.spec.ts",
+    "mudancas": 26
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 65
+    "mudancas": 66
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
@@ -214,15 +214,15 @@
     "mudancas": 45
    },
    {
+    "arquivo": "docs/plano-z/04-blocos-G-H.md",
+    "mudancas": 26
+   },
+   {
     "arquivo": "e2e/smoke.spec.ts",
-    "mudancas": 27
+    "mudancas": 26
    },
    {
     "arquivo": "src/pages/QuotePage.tsx",
-    "mudancas": 27
-   },
-   {
-    "arquivo": "docs/plano-z/04-blocos-G-H.md",
     "mudancas": 26
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2014,
   "arquivos_codigo": 1113,
-  "linhas_codigo": 153558,
+  "linhas_codigo": 153577,
   "rotas": 66,
   "rotas_http_backend": 29,
   "vistas_por_id": 0,
@@ -892,7 +892,7 @@
   },
   "scripts/validate-product-content.mjs": {
    "arquivos": 1,
-   "linhas": 601
+   "linhas": 607
   },
   "scripts/validate-site-supabase-target.mjs": {
    "arquivos": 1,
@@ -1336,7 +1336,7 @@
   },
   "tests/validate-product-content.node.mjs": {
    "arquivos": 1,
-   "linhas": 314
+   "linhas": 327
   },
   "tests/validate-site-supabase-target.node.mjs": {
    "arquivos": 1,
@@ -1434,7 +1434,7 @@
   },
   {
    "arquivo": "scripts/validate-product-content.mjs",
-   "linhas": 601
+   "linhas": 607
   },
   {
    "arquivo": "api/_lib/contracts.ts",

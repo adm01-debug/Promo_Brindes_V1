@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "56da0775522fc4eea0f4e8a1307aa5521339f902",
+  "sha": "06e7a34c7ee4011c2013d470802bce67ce1550b6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-31 12:55 UTC",
+  "generated_at": "2026-12-31 13:23 UTC",
   "files_total": 1812,
   "code_files": 1336,
-  "code_lines": 190794,
+  "code_lines": 190813,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "5293aececc6e292f",
+ "facts_hash": "b2f3a28e9835745a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -16298,7 +16298,7 @@
   {
    "module": "scripts",
    "files": 70,
-   "lines": 28216,
+   "lines": 28222,
    "tables": [
     "a",
     "contacts",
@@ -17258,7 +17258,7 @@
   {
    "module": "tests",
    "files": 192,
-   "lines": 27460,
+   "lines": 27473,
    "tables": [
     "constructor",
     "quote_requests",
@@ -71376,7 +71376,7 @@
   },
   "scripts/validate-product-content.mjs": {
    "path": "scripts/validate-product-content.mjs",
-   "lines": 601,
+   "lines": 607,
    "exports": [
     "function validateProductSchema",
     "function checkMediaAndOrigin",
@@ -71416,7 +71416,8 @@
    ],
    "rule_comments": [
     "G13: sem acento (foldText normaliza antes de testar), limite de palavra para",
-    "cache e so performance; falha ao escrever nao pode derrubar o verificador."
+    "cache e so performance; falha ao escrever nao pode derrubar o verificador.",
+    "uma pasta temporaria nao tem os 40 SKUs curados e nao pode reprovar."
    ],
    "doc": "!/usr/bin/env node Z-137: verificador de conteudo por SKU (content/produtos/<SKU>.json) contra o esquema do Anexo A (Z-136) e as regras de dominio que o schema sozinho nao expressa: midia aceita (T13), origem obrigatoria em imagem (G10), alias de SKU (V06), ausencia na view publica (aviso, nunca err …",
    "calc_fns": [
@@ -91962,12 +91963,15 @@
   },
   "tests/validate-product-content.node.mjs": {
    "path": "tests/validate-product-content.node.mjs",
-   "lines": 314,
+   "lines": 327,
    "is_test": true,
    "env": [
     "CATALOG_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
+   ],
+   "rule_comments": [
+    "Z-163: um teste que injeta uma pasta temporaria nao pode reprovar a"
    ],
    "tests": [
     "produto minimo (so sku e atualizadoEm) passa no esquema",
@@ -94921,10 +94925,22 @@
   }
  },
  "git": {
-  "sha": "56da0775522fc4eea0f4e8a1307aa5521339f902",
+  "sha": "06e7a34c7ee4011c2013d470802bce67ce1550b6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "06e7a34",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(conteudo): curado sem ficha barra o validador, sem quebrar o indice nem a pasta de teste (Z-163) (#892)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/execucao/PLANO_Z_PROGRESSO.md",
+     "scripts/validate-product-content.mjs",
+     "tests/validate-product-content.node.mjs"
+    ]
+   },
    {
     "sha": "56da077",
     "date": "2026-12-31",
@@ -95472,22 +95488,12 @@
      ".github/workflows/codeql.yml",
      ".github/workflows/inventario-estado-semanal.yml"
     ]
-   },
-   {
-    "sha": "5c17497",
-    "date": "2026-12-28",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): bump the npm-minor-and-patch group with 7 updates (#845)",
-    "files": [
-     "package-lock.json",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    14
+    15
    ],
    [
     "docs/DATABASE_DICTIONARY.md",
@@ -95498,15 +95504,15 @@
     8
    ],
    [
+    "docs/execucao/PLANO_Z_PROGRESSO.md",
+    6
+   ],
+   [
     "docs/DATABASE_FUNCTION_CONTRACTS.md",
     5
    ],
    [
     "docs/DATABASE_SCHEMA.md",
-    5
-   ],
-   [
-    "docs/execucao/PLANO_Z_PROGRESSO.md",
     5
    ],
    [
@@ -95558,11 +95564,11 @@
     3
    ],
    [
-    "site-supabase/supabase/tests/database/cron_heartbeat.test.sql",
+    "scripts/validate-product-content.mjs",
     2
    ],
    [
-    "api/notifications.ts",
+    "tests/validate-product-content.node.mjs",
     2
    ]
   ]
