@@ -422,6 +422,7 @@ function BackofficeDetail({
   actionError = '',
   onBack,
   onStatus,
+  onOutcome,
   onReply,
   onPublish,
   onRetry,
@@ -436,6 +437,7 @@ function BackofficeDetail({
   actionError?: string;
   onBack: () => void;
   onStatus: (value: SiteQuoteStatus) => void;
+  onOutcome: (outcome: SiteQuoteOutcome, lossReason: string | null) => void;
   onReply: (adjustmentId: string, response: string) => void;
   onPublish: (input: { title: string; storagePath: string; validUntil: string | null }) => void;
   onRetry: () => void;
@@ -444,6 +446,10 @@ function BackofficeDetail({
   const [proposalPath, setProposalPath] = useState('');
   const [proposalValidUntil, setProposalValidUntil] = useState('');
   const [replyDrafts, setReplyDrafts] = useState<Record<string, string>>({});
+  // Desfecho comercial: o motivo da perda e obrigatorio pela RPC, entao o botao
+  // "Perdido" so envia com texto; sem isso o vendedor receberia loss_reason_required.
+  const [outcomeDraft, setOutcomeDraft] = useState<SiteQuoteOutcome | null>(null);
+  const [lossReasonDraft, setLossReasonDraft] = useState('');
 
   // E-073: os rascunhos só zeram quando muda o pedido aberto, não a cada recarga do
   // mesmo pedido (que acontecia depois de qualquer ação e apagava o que estava sendo digitado).
@@ -830,6 +836,24 @@ function BackofficeContent() {
       else setActionError(siteOperatorErrorMessage(cause));
       // Conflito de concorrência: recarrega o estado real em vez de deixar a aba
       // mostrando um estagio que nao existe mais no banco.
+      if (isSiteQuoteConflict(cause)) setRetryKey((key) => key + 1);
+    } finally {
+      setBusy(false);
+    }
+  }, [requestId]);
+
+  const handleOutcome = useCallback(async (outcome: SiteQuoteOutcome, lossReason: string | null) => {
+    if (!requestId) return;
+    setBusy(true);
+    setNotice('');
+    setActionError('');
+    try {
+      const result = await closeSiteQuoteWithOutcome(requestId, outcome, lossReason);
+      setNotice(result.outcome === 'won' ? 'Pedido marcado como ganho.' : 'Pedido marcado como perdido.');
+      setRetryKey((key) => key + 1);
+    } catch (cause) {
+      if (isSiteOperatorError(cause)) setOperatorError(true);
+      else setActionError(siteOperatorErrorMessage(cause));
       if (isSiteQuoteConflict(cause)) setRetryKey((key) => key + 1);
     } finally {
       setBusy(false);
