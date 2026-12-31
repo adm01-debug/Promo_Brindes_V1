@@ -173,3 +173,4 @@
   .kit-prompt__row, .kit-identity__campos { grid-template-columns: 1fr; }
   .kit-prompt__row button, .kit-identity__campos button { justify-content: center; }
 }
+.kit-step-state { padding-left: 9px; border-left: 1px solid currentColor; font-size: inherit; font-weight: 500; letter-spacing: .02em; text-transform: none; }

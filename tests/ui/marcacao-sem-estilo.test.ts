@@ -12,8 +12,8 @@ import { describe, expect, it } from 'vitest';
  * Em 18/12/2026 a varredura achou 32 e cada uma foi julgada com evidência, com
  * um segundo agente encarregado de derrubar o veredito. O resultado vira este
  * inventário: classe nova sem regra reprova na hora, e nenhuma delas some de
- * vista por esquecimento. São 34 desde as camadas da ficha (Z-161/Z-168);
- * `catalog-shelf-teaser__copy` ganhou regra própria com o teaser da home.
+ * vista por esquecimento. As cinco que esperavam aprovação visual ganharam regra
+ * em 31/12/2026, com o mockup aprovado pelo dono.
  */
 const raiz = process.cwd();
 
@@ -65,28 +65,6 @@ const COBERTAS = [
   'techniques',
 ];
 
-/**
- * Perde aparência de verdade, e a correção muda pixel — então depende de mockup
- * aprovado pelo dono antes de tocar no código (regra de `AGENTS.md`). Ficam
- * declaradas aqui para não se perderem enquanto esperam a decisão; quando uma
- * for corrigida, ela sai desta lista e o teste cobra isso.
- */
-const PENDENTES_DE_APROVACAO = [
-  // Botão sem contorno nem fundo: existem `.button--ghost-dark` e
-  // `.button--ghost-light`, nunca `.button--ghost`.
-  'button--ghost',
-  // Botão do back-office com a aparência nativa do navegador dentro de um
-  // cartão desenhado à mão.
-  'customer-quote-card__open',
-  // Mensagem de erro com role="alert" saindo como parágrafo cru.
-  'customer-repeat-error',
-  // O complemento da etapa fica igual ao rótulo, sem hierarquia.
-  'kit-step-state',
-  // O invólucro decorativo vira o único item da grade de quem chama o
-  // LoadingSurface: a ficha e o catálogo empilham o esqueleto em coluna única.
-  'loading-surface__frames',
-];
-
 describe('toda classe da marcação tem regra de estilo', () => {
   const css = rastreados(['*.css']);
   const tsx = rastreados(['src/*.tsx']);
@@ -118,16 +96,16 @@ describe('toda classe da marcação tem regra de estilo', () => {
     expect(escritas.size).toBeGreaterThan(1000);
 
     const semRegra = [...escritas].filter((classe) => !comRegra.has(classe)).sort();
-    const declaradas = [...GANCHOS, ...COBERTAS, ...PENDENTES_DE_APROVACAO].sort();
+    const declaradas = [...GANCHOS, ...COBERTAS].sort();
 
     // Igualdade: corrigir uma pendente também derruba o teste, e aí ela sai da
     // lista em vez de ficar de herança.
     expect(semRegra).toEqual(declaradas);
   });
 
-  it('o inventário não repete nem mistura as três situações', () => {
-    const todas = [...GANCHOS, ...COBERTAS, ...PENDENTES_DE_APROVACAO];
+  it('o inventário não repete nem mistura as duas situações', () => {
+    const todas = [...GANCHOS, ...COBERTAS];
     expect(todas.length).toBe(new Set(todas).size);
-    expect(todas).toHaveLength(33);
+    expect(todas).toHaveLength(28);
   });
 });
