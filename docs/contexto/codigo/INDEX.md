@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `fcdccf0367b7f67b0153148e0192d71bf6a17915` (2026-12-31T15:07:57Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1c3817c6656f0253971dd3574835e754faa223ed` (2026-12-31T15:54:59Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2016 |
 | arquivos_codigo | 1114 |
-| linhas_codigo | 153655 |
+| linhas_codigo | 153686 |
 | rotas | 66 |
 | rotas_http_backend | 29 |
 | vistas_por_id | 0 |
@@ -194,7 +194,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - SDKs: Supabase, Vercel Analytics, zod
 - hosts mais citados: api.resend.com, wa.me, cliente.sebraees.com.br, www.un.org, br.pinterest.com, brasilapi.com.br, doufsxqlfjyuvxuezpln.supabase.co, facebook.com, graph.facebook.com, instagram.com, promo-brindes-images.adm01.workers.dev, promo-brindes-v1.vercel.app, promo-brindes.invalid, vercel.com, www.sitemaps.org
 - webhooks recebidos: GET,POST /api/notification-events-whatsapp, POST /api/notification-events-resend
-- env de integração (só nomes): COMMERCIAL_TEAM_WEBHOOK_TOKEN, COMMERCIAL_TEAM_WEBHOOK_URL, CRON_SECRET, FATORX_API_KEY, FATORX_API_KEY_PREVIEW, GOOGLE_PLACES_API_KEY, GOOGLE_PLACE_ID, OPERATIONS_ALERT_WEBHOOK_TOKEN, OPERATIONS_ALERT_WEBHOOK_URL, PRESENT_TOKEN_SECRET, R2_BUCKET, R2_SECRET_ACCESS_KEY, RESEND_API_KEY, RESEND_WEBHOOK_SECRET, SITE_SUPABASE_SECRET_KEY, VITE_CONTACT_WHATSAPP, WHATSAPP_ACCESS_TOKEN, WHATSAPP_APP_SECRET, WHATSAPP_GRAPH_API_VERSION, WHATSAPP_PHONE_NUMBER_ID, WHATSAPP_QUOTE_TEMPLATE, WHATSAPP_WEBHOOK_VERIFY_TOKEN
+- env de integração (só nomes): CAMPAIGN_SHARE_SECRET, COMMERCIAL_TEAM_WEBHOOK_TOKEN, COMMERCIAL_TEAM_WEBHOOK_URL, CRON_SECRET, FATORX_API_KEY, FATORX_API_KEY_PREVIEW, GOOGLE_PLACES_API_KEY, GOOGLE_PLACE_ID, OPERATIONS_ALERT_WEBHOOK_TOKEN, OPERATIONS_ALERT_WEBHOOK_URL, PRESENT_TOKEN_SECRET, R2_BUCKET, R2_SECRET_ACCESS_KEY, RESEND_API_KEY, RESEND_WEBHOOK_SECRET, SITE_SUPABASE_SECRET_KEY, VITE_CONTACT_WHATSAPP, WHATSAPP_ACCESS_TOKEN, WHATSAPP_APP_SECRET, WHATSAPP_GRAPH_API_VERSION, WHATSAPP_PHONE_NUMBER_ID, WHATSAPP_QUOTE_TEMPLATE, WHATSAPP_WEBHOOK_VERIFY_TOKEN
 
 ## Permissões / papéis
 - papéis no código: anon (2), papel (1)
@@ -223,12 +223,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (211)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (210)
 - docs/execucao/PLANO_Z_PROGRESSO.md (67)
 - scripts/check-performance-budget.mjs (59)
 - src/styles.css (45)
 - docs/plano-z/04-blocos-G-H.md (26)
-- src/pages/QuotePage.tsx (26)
+- src/pages/QuotePage.tsx (25)
 - docs/DATABASE_DICTIONARY.md (24)
 - docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (24)
 - src/components/QuoteDrawer.tsx (24)
@@ -236,8 +236,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/pages/ProductPage.tsx (24)
 - tests/check-performance-budget.node.mjs (22)
 - docs/inventario-afirmacoes/afirmacoes.json (21)
-- e2e/smoke.spec.ts (21)
 - package.json (21)
+- e2e/smoke.spec.ts (20)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -489,6 +489,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-31 `1c3817c` fix: prévia do kit compartilhado e da aprovação usa só texto do site ou capa com assinatura válida (#902)
+- 2026-12-31 `47849c4` docs(garimpo): registra os vereditos da tarde de 31/12 (#866, #875, #903, #904) (#905)
 - 2026-12-31 `fcdccf0` docs(garimpo): o inventario fecha a rodada de 31/12 com os vereditos provados (#903)
 - 2026-12-31 `b823479` infra: Firefox e WebKit em passos separados, sem o preview anterior derrubar o seguinte (#901)
 - 2026-12-31 `edfdbbb` infra: release só pelo botão, com índice e regras atualizados (#900)
@@ -502,8 +504,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-31 `5543e8e` fix(crons): recusa por credencial grava heartbeat de falha (E140) (#891)
 - 2026-12-31 `f576293` feat(whatsapp): confirmacao diz quando a primeira resposta comeca (Z-221/A15) (#890)
 - 2026-12-31 `bdbde58` fix(e2e): assercao do Playwright espera 15 s no CI (#849) (#886)
-- 2026-12-31 `19f86d3` fix: corrige acentuacao corrompida em comentarios (4 arquivos)
-- 2026-12-31 `e5699a8` feat(perdidos): 7 motivos de perda no site com RPC protegida
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

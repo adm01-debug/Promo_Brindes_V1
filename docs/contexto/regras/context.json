@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "fcdccf0367b7f67b0153148e0192d71bf6a17915",
+  "sha": "1c3817c6656f0253971dd3574835e754faa223ed",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-31 15:41 UTC",
+  "generated_at": "2026-12-31 16:07 UTC",
   "files_total": 1814,
   "code_files": 1337,
-  "code_lines": 190891,
+  "code_lines": 190922,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "025fa0968eedd58b",
+ "facts_hash": "3403972ceca3bf7e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -16486,7 +16486,7 @@
   {
    "module": "shared",
    "files": 46,
-   "lines": 6119,
+   "lines": 6118,
    "tables": [],
    "exports": [
     "approvalCard.ts: APPROVAL_CARD_WIDTH, APPROVAL_CARD_HEIGHT, ApprovalCardInput, approvalCardSvg",
@@ -16921,7 +16921,7 @@
   {
    "module": "src/lib",
    "files": 351,
-   "lines": 32434,
+   "lines": 32435,
    "tables": [],
    "exports": [
     "afterPointerRelease.ts: afterPointerRelease",
@@ -17260,7 +17260,7 @@
   {
    "module": "tests",
    "files": 192,
-   "lines": 27473,
+   "lines": 27504,
    "tables": [
     "constructor",
     "quote_requests",
@@ -21685,6 +21685,10 @@
    {
     "file": "shared/approvalCard.ts",
     "text": "* Payload minimo lido do token da capa: nome e rotulos de item. */"
+   },
+   {
+    "file": "shared/approvalToken.ts",
+    "text": "* A leitura do servidor: so devolve a capa com assinatura valida e no prazo. */"
    },
    {
     "file": "shared/businessHours.ts",
@@ -30448,7 +30452,7 @@
    },
    {
     "file": "shared/sharedSelectionPreview.test.ts",
-    "name": "le o nome do kit e o recado do token v2"
+    "name": "conta os itens e avisa que ha caixa, sem devolver nome nem recado"
    },
    {
     "file": "shared/sharedSelectionPreview.test.ts",
@@ -51908,6 +51912,10 @@
    },
    {
     "file": "tests/api/og-card.test.ts",
+    "name": "o cartão de aprovação só sai para capa com assinatura válida"
+   },
+   {
+    "file": "tests/api/og-card.test.ts",
     "name": "usa o nome e a cor da marca enviados no token"
    },
    {
@@ -52716,6 +52724,10 @@
    },
    {
     "file": "tests/api/site-page.test.ts",
+    "name": "a prévia de aprovação sem capa válida usa só os textos do site"
+   },
+   {
+    "file": "tests/api/site-page.test.ts",
     "name": "troca a capa social genérica pelo card da coleção compartilhada"
    },
    {
@@ -52724,7 +52736,7 @@
    },
    {
     "file": "tests/api/site-page.test.ts",
-    "name": "Z-176: o shell do link com kit anuncia a caixa e usa o card da caixa"
+    "name": "Z-176: o shell do link com kit usa o card da caixa e os textos do site"
    },
    {
     "file": "tests/api/site-page.test.ts",
@@ -73045,7 +73057,7 @@
   },
   "shared/approvalToken.ts": {
    "path": "shared/approvalToken.ts",
-   "lines": 107,
+   "lines": 116,
    "exports": [
     "const APPROVAL_TOKEN_NAME_LIMIT",
     "const APPROVAL_TOKEN_IDEA_LIMIT",
@@ -73055,7 +73067,11 @@
     "function approvalAuthorName",
     "function approvalTokenPayload",
     "function decodeApprovalToken",
+    "function verifyApprovalToken",
     "function signApprovalToken"
+   ],
+   "rule_comments": [
+    "* A leitura do servidor: so devolve a capa com assinatura valida e no prazo. */"
    ],
    "doc": "Z-206: a capa da página de aprovação, assinada no mesmo molde do token da campanha (Z-093) e com o mesmo segredo. O token da seleção continua sendo o que abre os itens — esta capa é complemento, como o `?c=` de `withCoverToken`. Nome, ideia e autor são escritos por quem montou a campanha, então o co …"
   },
@@ -73885,11 +73901,11 @@
   },
   "shared/sharedSelectionPreview.test.ts": {
    "path": "shared/sharedSelectionPreview.test.ts",
-   "lines": 48,
+   "lines": 47,
    "is_test": true,
    "tests": [
     "preview do link de selecao compartilhada (Z-176)",
-    "le o nome do kit e o recado do token v2",
+    "conta os itens e avisa que ha caixa, sem devolver nome nem recado",
     "le o token v1 em Latin-1",
     "ignora token vazio, de versao desconhecida ou quebrado",
     "sem kit o titulo e a descricao continuam os padroes",
@@ -73898,7 +73914,7 @@
   },
   "shared/sharedSelectionPreview.ts": {
    "path": "shared/sharedSelectionPreview.ts",
-   "lines": 78,
+   "lines": 69,
    "exports": [
     "interface SharedSelectionPreview",
     "function sharedSelectionPreview",
@@ -84874,7 +84890,7 @@
   },
   "src/lib/kitRecadoComLinhas.test.ts": {
    "path": "src/lib/kitRecadoComLinhas.test.ts",
-   "lines": 45,
+   "lines": 46,
    "is_test": true,
    "params": [
     {
@@ -92989,10 +93005,11 @@
   },
   "tests/api/og-card.test.ts": {
    "path": "tests/api/og-card.test.ts",
-   "lines": 116,
+   "lines": 129,
    "is_test": true,
    "tests": [
     "Z-243: /api/og-card desenha o cartão com a marca do link",
+    "o cartão de aprovação só sai para capa com assinatura válida",
     "usa o nome e a cor da marca enviados no token",
     "sem marca no token cai no fundo padrão do site",
     "escapa o texto do token: nada de HTML nem script no SVG",
@@ -93411,7 +93428,7 @@
   },
   "tests/api/site-page.test.ts": {
    "path": "tests/api/site-page.test.ts",
-   "lines": 603,
+   "lines": 621,
    "is_test": true,
    "navigates": [
     "/catalogo?momento=evento&amp;publico=publico-evento"
@@ -93437,9 +93454,10 @@
     "publica o montador de kits com rewrite e metadados indexáveis próprios",
     "gera previews específicos para coleção e data compartilhadas",
     "dá à página de aprovação uma capa social própria, sem nome de pessoa",
+    "a prévia de aprovação sem capa válida usa só os textos do site",
     "troca a capa social genérica pelo card da coleção compartilhada",
     "serve a capa da revista compartilhada no shell de /revista/:token",
-    "Z-176: o shell do link com kit anuncia a caixa e usa o card da caixa",
+    "Z-176: o shell do link com kit usa o card da caixa e os textos do site",
     "Z-176: link de selecao sem kit mantem titulo e capa padrao",
     "mantém em public/ um card 1200x630 para cada card do mapa social",
     "normaliza no HTML inicial um ano que a agenda da interface não suporta",
@@ -94956,10 +94974,37 @@
   }
  },
  "git": {
-  "sha": "fcdccf0367b7f67b0153148e0192d71bf6a17915",
+  "sha": "1c3817c6656f0253971dd3574835e754faa223ed",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "1c3817c",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix: prévia do kit compartilhado e da aprovação usa só texto do site ou capa com assinatura válida (#902)",
+    "files": [
+     ".env.example",
+     "api/og-card.ts",
+     "api/site-page.ts",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "shared/approvalToken.ts",
+     "shared/sharedSelectionPreview.test.ts",
+     "shared/sharedSelectionPreview.ts",
+     "src/lib/kitRecadoComLinhas.test.ts",
+     "tests/api/og-card.test.ts",
+     "tests/api/site-page.test.ts"
+    ]
+   },
+   {
+    "sha": "47849c4",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "docs(garimpo): registra os vereditos da tarde de 31/12 (#866, #875, #903, #904) (#905)",
+    "files": [
+     "docs/garimpo/INVENTARIO.md"
+    ]
+   },
    {
     "sha": "fcdccf0",
     "date": "2026-12-31",
@@ -95415,37 +95460,6 @@
      "tests/scripts/operational-docs.test.ts",
      "tests/ui/rotas-por-flag.test.tsx"
     ]
-   },
-   {
-    "sha": "bd95809",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "feat(selecao): quem recebe o link compartilhado tem a saida para montar a propria campanha (Z-206) (#859)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/execucao/PLANO_Z_PROGRESSO.md",
-     "docs/plano-z/04-blocos-G-H.md",
-     "src/pages/SharedSelectionPage.test.tsx",
-     "src/pages/SharedSelectionPage.tsx",
-     "src/pages/sharedselection.css"
-    ]
-   },
-   {
-    "sha": "259c4ce",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "[DDL] fix(vigia): retenção volta à janela de 24 h e site pausado vira aviso (#858)",
-    "files": [
-     ".github/workflows/cron-commercial-alerts.yml",
-     ".github/workflows/cron-cron-watchdog.yml",
-     ".github/workflows/cron-notifications.yml",
-     "docs/DATABASE_DICTIONARY.md",
-     "docs/DATABASE_SCHEMA.md",
-     "docs/ci/README.md",
-     "site-supabase/supabase/migrations/20261229090000_vigia_acompanha_novos_intervalos.sql",
-     "site-supabase/supabase/migrations/20261229110000_vigia_retencao_diaria.sql",
-     "site-supabase/supabase/tests/database/cron_heartbeat.test.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -95455,38 +95469,46 @@
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
-    7
+    6
    ],
    [
     "docs/DATABASE_DICTIONARY.md",
-    7
+    6
    ],
    [
     "shared/site-database.types.ts",
     6
    ],
    [
+    "docs/garimpo/INVENTARIO.md",
+    4
+   ],
+   [
     "docs/DATABASE_FUNCTION_CONTRACTS.md",
     4
-   ],
-   [
-    "docs/DATABASE_SCHEMA.md",
-    4
-   ],
-   [
-    "docs/garimpo/INVENTARIO.md",
-    3
-   ],
-   [
-    "src/pages/SharedSelectionPage.tsx",
-    3
    ],
    [
     "src/lib/commercialBackofficeContract.ts",
     3
    ],
    [
-    "docs/ci/README.md",
+    "docs/DATABASE_SCHEMA.md",
+    3
+   ],
+   [
+    ".env.example",
+    2
+   ],
+   [
+    "api/og-card.ts",
+    2
+   ],
+   [
+    "api/site-page.ts",
+    2
+   ],
+   [
+    "tests/api/site-page.test.ts",
     2
    ],
    [
@@ -95494,7 +95516,7 @@
     2
    ],
    [
-    "src/pages/SharedSelectionPage.test.tsx",
+    "src/pages/SharedSelectionPage.tsx",
     2
    ],
    [
@@ -95503,10 +95525,6 @@
    ],
    [
     "tests/validate-product-content.node.mjs",
-    2
-   ],
-   [
-    "site-supabase/supabase/tests/database/cron_heartbeat.test.sql",
     2
    ],
    [
@@ -95523,10 +95541,6 @@
    ],
    [
     "api/_lib/clientErrorAlerts.ts",
-    2
-   ],
-   [
-    "api/client-errors.ts",
     2
    ]
   ]

@@ -53,11 +53,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: prévia do kit compartilhado e da aprovação usa só texto do site ou capa com assinatura válida (#902)",
+   "docs(garimpo): registra os vereditos da tarde de 31/12 (#866, #875, #903, #904) (#905)",
    "docs(garimpo): o inventario fecha a rodada de 31/12 com os vereditos provados (#903)",
    "infra: Firefox e WebKit em passos separados, sem o preview anterior derrubar o seguinte (#901)",
-   "infra: release só pelo botão, com índice e regras atualizados (#900)",
-   "fix: textos sem acento que esperavam PRs encerradas voltam corretos (#897)",
-   "chore: registro do Plano Z volta a dizer o que está pronto (#898)"
+   "infra: release só pelo botão, com índice e regras atualizados (#900)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "fcdccf0367b7f67b0153148e0192d71bf6a17915",
+  "commit": "1c3817c6656f0253971dd3574835e754faa223ed",
   "branch": "main",
-  "data_commit": "2026-12-31T15:07:57Z",
+  "data_commit": "2026-12-31T15:54:59Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "1c3817c",
+    "data": "2026-12-31",
+    "assunto": "fix: prévia do kit compartilhado e da aprovação usa só texto do site ou capa com assinatura válida (#902)"
+   },
+   {
+    "sha": "47849c4",
+    "data": "2026-12-31",
+    "assunto": "docs(garimpo): registra os vereditos da tarde de 31/12 (#866, #875, #903, #904) (#905)"
+   },
    {
     "sha": "fcdccf0",
     "data": "2026-12-31",
@@ -121,23 +131,13 @@
     "sha": "3d3d0c0",
     "data": "2026-12-30",
     "assunto": "feat(e262): o comercial é avisado do que espera decisão (recupera #867) (#876)"
-   },
-   {
-    "sha": "54e2c0c",
-    "data": "2026-12-30",
-    "assunto": "chore(garimpo): inventario das 6 fontes provado byte a byte (#877)"
-   },
-   {
-    "sha": "d36f6a2",
-    "data": "2026-12-30",
-    "assunto": "feat(observabilidade): funil do site por etapa, sem dado de pessoa (E140) (#869)"
    }
   ],
-  "arquivos_mudados_7d": 538,
+  "arquivos_mudados_7d": 535,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 211
+    "mudancas": 210
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -192,14 +192,14 @@
     "mudancas": 26
    },
    {
-    "pasta": "src/pages/QuotePage.tsx",
-    "mudancas": 26
+    "pasta": "src/components/magazine",
+    "mudancas": 25
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 211
+    "mudancas": 210
    },
    {
     "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "src/pages/QuotePage.tsx",
-    "mudancas": 26
+    "mudancas": 25
    },
    {
     "arquivo": "docs/DATABASE_DICTIONARY.md",
@@ -250,12 +250,12 @@
     "mudancas": 21
    },
    {
-    "arquivo": "e2e/smoke.spec.ts",
+    "arquivo": "package.json",
     "mudancas": 21
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 21
+    "arquivo": "e2e/smoke.spec.ts",
+    "mudancas": 20
    },
    {
     "arquivo": "shared/site-database.types.ts",
@@ -270,6 +270,10 @@
     "mudancas": 18
    },
    {
+    "arquivo": "api/site-page.ts",
+    "mudancas": 17
+   },
+   {
     "arquivo": "docs/inventario-afirmacoes/INVENTARIO.md",
     "mudancas": 17
    },
@@ -282,19 +286,15 @@
     "mudancas": 17
    },
    {
-    "arquivo": "api/site-page.ts",
+    "arquivo": "tests/api/site-page.test.ts",
+    "mudancas": 17
+   },
+   {
+    "arquivo": ".env.example",
     "mudancas": 16
    },
    {
     "arquivo": "docs/AUTOMACAO_LOCAL.md",
-    "mudancas": 16
-   },
-   {
-    "arquivo": "docs/DATABASE_SCHEMA.md",
-    "mudancas": 16
-   },
-   {
-    "arquivo": "scripts/automation.config.json",
     "mudancas": 16
    }
   ],
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2016,
   "arquivos_codigo": 1114,
-  "linhas_codigo": 153655,
+  "linhas_codigo": 153686,
   "rotas": 66,
   "rotas_http_backend": 29,
   "vistas_por_id": 0,
@@ -924,7 +924,7 @@
   },
   "shared/approvalToken.ts": {
    "arquivos": 1,
-   "linhas": 107
+   "linhas": 116
   },
   "shared/businessHours.test.ts": {
    "arquivos": 1,
@@ -1060,11 +1060,11 @@
   },
   "shared/sharedSelectionPreview.test.ts": {
    "arquivos": 1,
-   "linhas": 48
+   "linhas": 47
   },
   "shared/sharedSelectionPreview.ts": {
    "arquivos": 1,
-   "linhas": 78
+   "linhas": 69
   },
   "shared/site-database.types.ts": {
    "arquivos": 1,
@@ -1112,7 +1112,7 @@
   },
   "src/lib": {
    "arquivos": 351,
-   "linhas": 32434
+   "linhas": 32435
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -1136,7 +1136,7 @@
   },
   "tests/api": {
    "arquivos": 73,
-   "linhas": 13044
+   "linhas": 13075
   },
   "tests/atendimento-roteiro.node.mjs": {
    "arquivos": 1,

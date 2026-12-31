@@ -1437,6 +1437,7 @@
  "changelog_topo": null,
  "env": {
   "declaradas_no_env_example": [
+   "CAMPAIGN_SHARE_SECRET",
    "CATALOG_BASE_URL",
    "CATALOG_SUPABASE_PUBLISHABLE_KEY",
    "COMMERCIAL_TEAM_ALERT_EMAIL",
@@ -1689,6 +1690,7 @@
    }
   ],
   "env_de_integracao": [
+   "CAMPAIGN_SHARE_SECRET",
    "COMMERCIAL_TEAM_WEBHOOK_TOKEN",
    "COMMERCIAL_TEAM_WEBHOOK_URL",
    "CRON_SECRET",

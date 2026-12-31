@@ -595,7 +595,7 @@
   {
    "arquivo": "shared/sharedSelectionPreview.test.ts",
    "tipo": "unit",
-   "linhas": 48,
+   "linhas": 47,
    "testa": [
     "shared/sharedSelectionPreview.ts"
    ],
@@ -2317,7 +2317,7 @@
   {
    "arquivo": "src/lib/kitRecadoComLinhas.test.ts",
    "tipo": "unit",
-   "linhas": 45,
+   "linhas": 46,
    "testa": [
     "shared/sharedSelectionPreview.ts",
     "src/lib/customerSelections.ts",
@@ -4145,13 +4145,14 @@
   {
    "arquivo": "tests/api/og-card.test.ts",
    "tipo": "unit",
-   "linhas": 116,
+   "linhas": 129,
    "testa": [
     "api/og-card.ts",
+    "shared/approvalToken.ts",
     "shared/campaignToken.ts",
     "shared/socialMeta.ts"
    ],
-   "casos": 6
+   "casos": 7
   },
   {
    "arquivo": "tests/api/operationalAlerts.test.ts",
@@ -4349,11 +4350,12 @@
   {
    "arquivo": "tests/api/site-page.test.ts",
    "tipo": "unit",
-   "linhas": 603,
+   "linhas": 621,
    "testa": [
     "api/_lib/campaignShareSecret.ts",
     "api/_lib/curatedPagePreviews.ts",
     "api/site-page.ts",
+    "shared/approvalToken.ts",
     "shared/campaignToken.ts",
     "shared/campaignYears.ts",
     "shared/catalogMeta.ts",
@@ -4363,7 +4365,7 @@
     "shared/siteName.ts",
     "shared/socialImages.ts"
    ],
-   "casos": 30
+   "casos": 31
   },
   {
    "arquivo": "tests/api/sitemap-idea-landings.test.ts",
@@ -5590,7 +5592,7 @@
   "scripts/validate-visual-approvals.mjs": 1,
   "scripts/validate-voice.mjs": 1,
   "shared/approvalCard.ts": 1,
-  "shared/approvalToken.ts": 3,
+  "shared/approvalToken.ts": 5,
   "shared/businessHours.ts": 2,
   "shared/campaignCard.ts": 1,
   "shared/campaignToken.ts": 4,
