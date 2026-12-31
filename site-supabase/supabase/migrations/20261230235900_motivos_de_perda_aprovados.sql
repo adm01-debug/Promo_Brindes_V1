@@ -11,7 +11,7 @@ create table if not exists site_private.quote_loss_reasons (
 );
 
 insert into site_private.quote_loss_reasons (slug, label, position) values
-  ('preco',        'Preco acima do esperado',      1),
+  ('preco',        'Preço acima do esperado',      1),
   ('prazo',        'Prazo de entrega',             2),
   ('atendimento',  'Atendimento',                  3),
   ('desistiu',     'Cliente desistiu da compra',   4),
@@ -44,7 +44,8 @@ as $function$
 $function$;
 
 revoke all on function public.get_site_loss_reasons() from public;
-grant execute on function public.get_site_loss_reasons() to authenticated, anon, site_api, service_role;
+-- Motivo de perda e informacao interna: o vendedor chama logado. Visitante nao executa.
+grant execute on function public.get_site_loss_reasons() to authenticated, site_api, service_role;
 
 -- 'preco' e o motivo aceito hoje por texto livre; o gatilho traduz antes de validar.
 create or replace function site_private.assert_quote_loss_reason()
