@@ -431,6 +431,90 @@
   text-align: right;
 }
 
+/* Z-157: a soma estimada na ultima pagina, so na tela. */
+.price-sum--revista {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+  width: 100%;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+  font-size: 0.9rem;
+}
+
+.price-sum--revista > :not(h3, button) {
+  grid-column: 1 / -1;
+}
+
+.price-sum--revista :is(h3, .price-sum__toggle, .price-sum__qty, .price-sum__notice, .price-sum__partial) {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--magazine-muted);
+}
+
+.price-sum--revista > p {
+  line-height: 1.45;
+}
+
+.price-sum--revista h3 {
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.price-sum--revista .price-sum__toggle {
+  min-height: 44px;
+  margin: -12px 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.price-sum--revista .price-sum__lines {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.price-sum--revista .price-sum__lines li {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 0.9rem;
+  align-items: baseline;
+  font-size: inherit;
+  color: inherit;
+}
+
+.price-sum--revista .price-sum__value {
+  min-width: 6.2rem;
+  text-align: right;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.price-sum--revista .price-sum__total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 0.2rem 0 0;
+  padding-top: 0.6rem;
+  border-top: 1px dashed var(--magazine-rule);
+  font-size: inherit;
+  color: inherit;
+}
+
+.price-sum--revista strong {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-weight: 400;
+  font-size: 1.45rem;
+  font-variant-numeric: tabular-nums;
+}
+
 .magazine-sheet__closing-text {
   margin: 0;
   font-family: 'DM Serif Display', Georgia, serif;
@@ -522,6 +606,7 @@
 
 @media print {
   .magazine-print__bar,
+  .price-sum--revista,
   .magazine-sheet__favorite {
     display: none !important;
   }

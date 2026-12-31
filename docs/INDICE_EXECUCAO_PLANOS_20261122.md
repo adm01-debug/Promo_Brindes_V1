@@ -549,7 +549,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-154` | Calculadora por quantidade | `scripts/check-performance-budget.mjs:225`<br>`scripts/check-performance-budget.mjs:324`<br>`src/components/approval/ApprovalPriceSum.tsx:33` |
 | `Z-155` | Verba no quiz vira número | `scripts/check-performance-budget.mjs:317`<br>`src/lib/budgetFit.test.ts:4`<br>`src/lib/budgetFit.test.ts:38` |
 | `Z-156` | Preço no card e na carta | `scripts/check-performance-budget.mjs:361`<br>`src/components/product/FeedPriceLine.test.tsx:13`<br>`src/components/product/FeedPriceLine.tsx:1` |
-| `Z-157` | Preço na página de aprovação e na revista | `scripts/check-performance-budget.mjs:361`<br>`src/components/approval/ApprovalPriceSum.tsx:1` |
+| `Z-157` | Preço na página de aprovação e na revista | `scripts/check-performance-budget.mjs:361`<br>`src/components/approval/ApprovalPriceSum.tsx:1`<br>`src/components/magazine/MagazineSheet.tsx:15` |
 | `Z-158` | Prazo de produção: view criada pelo agente (ZD-09 autorizada) e regra | `src/lib/techniques.ts:11` |
 | `Z-159` | Prazo honesto na página, na seleção e na aprovação | `scripts/check-performance-budget.mjs:278`<br>`scripts/check-performance-budget.mjs:405`<br>`scripts/content/draft-life-guard.mjs:19` |
 | `Z-160` | Camada "combina com" | `scripts/check-performance-budget.mjs:148`<br>`scripts/validate-product-content.mjs:224`<br>`src/components/product/PairsWith.tsx:1` |
@@ -578,12 +578,12 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-189` | Leitor público da revista no site | `api/site-page.ts:107`<br>`scripts/check-performance-budget.mjs:44`<br>`scripts/check-performance-budget.mjs:96` |
 | `Z-190` | Capa e última página | `scripts/check-performance-budget.mjs:64`<br>`scripts/check-performance-budget.mjs:96`<br>`src/components/magazine/MagazineSheet.test.tsx:36` |
 | `Z-191` | OG da revista | `api/site-page.ts:109`<br>`scripts/check-performance-budget.mjs:70`<br>`scripts/check-performance-budget.mjs:96` |
-| `Z-192` | Impressão/PDF da revista | `scripts/check-performance-budget.mjs:44`<br>`scripts/check-performance-budget.mjs:52`<br>`src/pages/MagazinePrintPage.test.tsx:34` |
+| `Z-192` | Impressão/PDF da revista | `scripts/check-performance-budget.mjs:44`<br>`scripts/check-performance-budget.mjs:52`<br>`src/pages/MagazinePrintPage.test.tsx:38` |
 | `Z-193` | Escolha de modelo na seleção | `scripts/check-performance-budget.mjs:56`<br>`scripts/check-performance-budget.mjs:123`<br>`scripts/check-performance-budget.mjs:385` |
 | `Z-194` | Logo na revista exige consentimento no compartilhar | `api/_lib/sharedSelections.ts:31`<br>`api/_lib/sharedSelections.ts:74`<br>`api/_lib/sharedSelections.ts:203` |
 | `Z-195` | Revista no feed e no fim do swipe/quiz | `src/components/feed/ClosingFeedItem.test.tsx:53`<br>`src/components/feed/renderers/ClosingFeedItem.tsx:15`<br>`src/lib/magazinePreview.test.ts:34` |
-| `Z-196` | Eventos da revista | `e2e/magazine.mobile.spec.ts:148`<br>`src/lib/analytics.ts:56`<br>`src/pages/MagazinePage.test.tsx:112` |
-| `Z-197` | Acessibilidade da revista | `src/components/magazine/MagazineSheet.tsx:47`<br>`src/lib/magazineAccent.test.ts:4`<br>`src/lib/magazineAccent.ts:2` |
+| `Z-196` | Eventos da revista | `e2e/magazine.mobile.spec.ts:148`<br>`src/lib/analytics.ts:56`<br>`src/pages/MagazinePage.test.tsx:117` |
+| `Z-197` | Acessibilidade da revista | `src/components/magazine/MagazineSheet.tsx:49`<br>`src/lib/magazineAccent.test.ts:4`<br>`src/lib/magazineAccent.ts:2` |
 | `Z-198` | Desempenho da revista | `e2e/web-vitals.spec.ts:163`<br>`e2e/web-vitals.spec.ts:169` |
 | `Z-199` | e2e da revista | `e2e/magazine.mobile.spec.ts:6`<br>`e2e/magazine.mobile.spec.ts:115`<br>`e2e/magazine.mobile.spec.ts:165` |
 | `Z-202` | Verificador cobre a revista | `tests/validate-commercial-claims.node.mjs:202`<br>`tests/validate-persuasion-limits.node.mjs:158` |

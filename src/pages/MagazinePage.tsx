@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { Seo } from '../components/Seo';
+import ApprovalPriceSum from '../components/approval/ApprovalPriceSum';
 import MagazineSheet from '../components/magazine/MagazineSheet';
 import '../components/magazine/magazine.css';
 import { trackFunnelEvent } from '../lib/analytics';
@@ -346,6 +347,7 @@ export default function MagazinePage() {
                   logoSrc={linkLogo}
                   favorite={favorites.includes(page.index)}
                   onToggleFavorite={toggleFavorite}
+                  priceSum={<ApprovalPriceSum items={edition.items} variant="revista" />}
                 />
               </div>
             ))}

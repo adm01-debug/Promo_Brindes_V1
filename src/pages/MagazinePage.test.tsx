@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import MagazinePage from './MagazinePage';
 import { STORAGE_KEYS } from '../lib/storageKeys';
 
-const mocks = vi.hoisted(() => ({ track: vi.fn(), fetchProductsByIds: vi.fn(), fetchAllCategories: vi.fn(), fetchPersistent: vi.fn() }));
+const mocks = vi.hoisted(() => ({ track: vi.fn(), fetchProductsByIds: vi.fn(), fetchAllCategories: vi.fn(), fetchPersistent: vi.fn(), fetchPriceBands: vi.fn() }));
 
 vi.mock('../lib/analytics', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../lib/analytics')>()),
@@ -19,6 +19,10 @@ vi.mock('../lib/siteFeatureFlags', async (importOriginal) => ({
 vi.mock('../lib/sharedSelection', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../lib/sharedSelection')>()),
   fetchPersistentSharedSelection: mocks.fetchPersistent,
+}));
+vi.mock('../lib/pg4/pricing/priceBands', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../lib/pg4/pricing/priceBands')>()),
+  fetchPriceBands: mocks.fetchPriceBands,
 }));
 
 const token = '11111111-1111-4111-8111-111111111111';
@@ -47,6 +51,7 @@ describe('MagazinePage (Z-189)', () => {
   beforeEach(() => {
     mocks.track.mockClear();
     mocks.fetchPersistent.mockReset();
+    mocks.fetchPriceBands.mockReset().mockResolvedValue([]);
     mocks.fetchProductsByIds.mockReset();
     mocks.fetchAllCategories.mockReset();
     mocks.fetchAllCategories.mockResolvedValue([{ id: 'c1', name: 'Canecas', parentId: null }]);
@@ -257,6 +262,22 @@ describe('MagazinePage (Z-189)', () => {
     expect(fecho).toHaveTextContent('150 unidades');
     expect(fecho).not.toHaveTextContent('Prazo pretendido');
     expect(fecho).not.toHaveTextContent('Falar com');
+    expect(fecho).not.toHaveTextContent('Soma estimada');
+  });
+
+  it('fecha com a soma estimada quando há faixa publicada, e a pessoa pode ocultar (Z-157)', async () => {
+    mocks.fetchPriceBands.mockResolvedValue([{ quantidade: 100, moeda: 'BRL', aPartirDe: 50, validoAte: null }]);
+    mocks.fetchPersistent.mockResolvedValue({ expiresAt: null, items: [{ id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', q: 100 }] });
+    mocks.fetchProductsByIds.mockResolvedValue([product('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', 'Mochila')]);
+
+    renderReader();
+
+    const fecho = await screen.findByRole('region', { name: 'Última página da revista' });
+    await waitFor(() => expect(fecho).toHaveTextContent('Soma estimada'));
+    expect(fecho).toHaveTextContent(/5\.000,00/);
+    expect(fecho).toHaveTextContent('O preço final depende da gravação e do prazo');
+    await userEvent.click(screen.getByRole('button', { name: 'Ocultar a soma' }));
+    expect(fecho).not.toHaveTextContent(/5\.000,00/);
   });
 
   it('mostra o destinat\u00e1rio na capa quando a edi\u00e7\u00e3o informa (Z-190)', async () => {

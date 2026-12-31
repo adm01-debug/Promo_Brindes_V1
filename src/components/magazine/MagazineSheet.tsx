@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import type { MagazineEdition, MagazinePage } from '../../lib/pg4/magazine/types';
 import { magazineModelSpec } from '../../lib/pg4/magazine/models';
 import { readableMagazineAccent } from '../../lib/magazineAccent';
@@ -12,6 +12,8 @@ interface MagazineSheetProps {
   logoSrc?: string | null;
   favorite?: boolean;
   onToggleFavorite?: (index: number) => void;
+  /** Z-157: soma estimada na última página. Só o leitor passa; impressão, PDF e miniatura ficam sem preço. */
+  priceSum?: ReactNode;
 }
 
 const dateFormat = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
@@ -36,7 +38,7 @@ function pageLabel(page: MagazinePage, total: number): string {
   return `Página ${page.index + 1} de ${total}`;
 }
 
-export default function MagazineSheet({ page, edition, total, brand, logoSrc, favorite = false, onToggleFavorite }: MagazineSheetProps) {
+export default function MagazineSheet({ page, edition, total, brand, logoSrc, favorite = false, onToggleFavorite, priceSum }: MagazineSheetProps) {
   const spec = magazineModelSpec(edition.model);
   const masthead = (brand ?? '').trim() || 'Promo Brindes';
   const portrait = portraitDate(edition.createdAt);
@@ -167,6 +169,7 @@ export default function MagazineSheet({ page, edition, total, brand, logoSrc, fa
               </div>
             ) : null}
           </dl>
+          {priceSum}
           <p className="magazine-sheet__closing-text">Quantidades, personaliza&ccedil;&atilde;o e frete s&atilde;o confirmados no briefing. Gostou? Monte a sua revista com os brindes da sua campanha.</p>
           <a className="magazine-sheet__cta" href="/montar-kit">
             Monte a sua
