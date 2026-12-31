@@ -5366,11 +5366,11 @@
   {
    "arquivo": "tests/validate-product-content.node.mjs",
    "tipo": "unit",
-   "linhas": 327,
+   "linhas": 344,
    "testa": [
     "scripts/validate-product-content.mjs"
    ],
-   "casos": 40
+   "casos": 42
   },
   {
    "arquivo": "tests/validate-site-supabase-target.node.mjs",

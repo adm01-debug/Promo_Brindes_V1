@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-31 21:53 UTC
+
+- **functions** alterado (2): `public.site_commercial_watch(p_hours integer, p_limit integer)`, `site_private.assert_site_operator()`
+
 ## 2026-12-31 09:14 UTC
 
 - **colunas** adicionado (5): `site_private.quote_loss_reasons.created_at`, `site_private.quote_loss_reasons.is_active`, `site_private.quote_loss_reasons.label`, `site_private.quote_loss_reasons.position`, `site_private.quote_loss_reasons.slug`

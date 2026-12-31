@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a4bd8314cb` · branch `main` · 2026-12-31 21:33 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8a45e944b4` · branch `main` · 2026-12-31 21:58 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2426,7 +2426,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (6531 testes em 629 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6532 testes em 629 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2464,9 +2464,9 @@ _nenhum item encontrado_
 | `site-supabase/supabase/tests/database/cron_heartbeat.test.sql` | 34 | tabela de heartbeat existe · RPC de registro existe · RPC de verificacao existe · a tabela nasce com os tres crons agendados em vercel.json … |
 | `site-supabase/supabase/tests/database/vigia_do_comercial.test.sql` | 34 | dentro das 24 horas ninguem e cobrado · passou de 24 horas: espera alguem assumir · diz ha quanto tempo · diz que e pedido do site … |
 | `src/pages/KitBuilderPage.test.tsx` | 34 | aviso ao trocar a estrutura do kit (N-146) · avisa quais componentes saem antes de aplicar a nova estrutura · aplica a troca depois da confirmacao · quantidade de kits aceita digitação livre (E-065) … |
+| `tests/validate-product-content.node.mjs` | 34 | produto minimo (so sku e atualizadoEm) passa no esquema · reprova campo nao previsto e tipo errado · reprova data fora do formato e sku fora do padrao · texturas exige foto, alt e origem … |
 | `tests/api/notifications.test.ts` | 34 | worker de comprovantes do orçamento · recusa chamada sem o segredo agendado · grava heartbeat de falha com detalhe unauthorized quando a credencial diverge · não reivindica a fila enquanto nenhum provedor estiver configurado, mas mede o tamanho dela … |
 | `src/lib/useCatalogPageState.test.tsx` | 33 | filtro de data comemorativa (N-057) · mostra o nome da data e conta como filtro ativo · remover a data mantém os outros filtros · chips como fonte unica da contagem (N-164) … |
-| `tests/validate-product-content.node.mjs` | 33 | produto minimo (so sku e atualizadoEm) passa no esquema · reprova campo nao previsto e tipo errado · reprova data fora do formato e sku fora do padrao · texturas exige foto, alt e origem … |
 | `tests/api/shared-selections.test.ts` | 33 | links persistentes de seleção · cria link opaco, sem dados de produto ou contato no banco público · preserva a composição do kit e rejeita aritmética adulterada · preserva alternativas no envio e na leitura, sem incluir campos privados … |
 | `tests/scripts/docs-inventarios.test.ts` | 33 | matriz risco → camada de teste (PF-103, NOVO-DOC-03) · não grava contagem fixa de arquivos na tabela de camadas · linha que cita um spec e2e existente não declara o risco sem e2e nem pendente de PR · cita o e2e do anexo do briefing, que existe desde o PR #206 … |
 | `src/lib/kitBuilder.test.ts` | 32 | composição de kits · permite omitir extras, mas exige os dois componentes obrigatórios · recusa estouro de unidades sem degradar o kit para itens avulsos · calcula o mínimo pelo componente mais restritivo … |

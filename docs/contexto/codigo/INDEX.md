@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a4bd8314cb3fa00600209c59e6a3600838594dd7` (2026-12-31T20:25:21Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8a45e944b434159a196546fd66ef846a0b2e58fc` (2026-12-31T20:51:51Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2022 |
 | arquivos_codigo | 1114 |
-| linhas_codigo | 153757 |
+| linhas_codigo | 153774 |
 | rotas | 66 |
 | rotas_http_backend | 29 |
 | vistas_por_id | 0 |
@@ -223,7 +223,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (204)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (203)
 - docs/execucao/PLANO_Z_PROGRESSO.md (68)
 - scripts/check-performance-budget.mjs (59)
 - src/styles.css (46)
@@ -234,8 +234,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/lib/analytics.ts (24)
 - src/pages/ProductPage.tsx (24)
 - tests/check-performance-budget.node.mjs (22)
-- docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (21)
 - docs/inventario-afirmacoes/afirmacoes.json (21)
+- docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (20)
 - package.json (20)
 - shared/site-database.types.ts (20)
 
@@ -489,6 +489,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-31 `8a45e94` fix(conteudo): curado sem ficha barra o validador em qualquer pasta (Z-163) (#916)
 - 2026-12-31 `a4bd831` fix: vigia do comercial avisa toda retirada, registra o aviso e não tira permissão do vendedor (#899)
 - 2026-12-31 `e498f1f` chore: registra a aprovação visual do preço e conclui Z-156 e Z-157 (#912)
 - 2026-12-31 `f6afbdc` fix(docs): contrato de erro do desfecho aponta a funcao que existe no banco (#914)
@@ -503,7 +504,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-31 `b823479` infra: Firefox e WebKit em passos separados, sem o preview anterior derrubar o seguinte (#901)
 - 2026-12-31 `edfdbbb` infra: release só pelo botão, com índice e regras atualizados (#900)
 - 2026-12-31 `e6397a5` fix: textos sem acento que esperavam PRs encerradas voltam corretos (#897)
-- 2026-12-31 `df5bb97` chore: registro do Plano Z volta a dizer o que está pronto (#898)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

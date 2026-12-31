@@ -13614,9 +13614,13 @@
             {
               "file": "site-supabase/supabase/migrations/20261230113000_vigia_do_comercial.sql",
               "hits": 1
+            },
+            {
+              "file": "site-supabase/supabase/migrations/20261231010000_vigia_do_comercial_por_sequencia.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -14177,11 +14181,15 @@
               "hits": 2
             },
             {
+              "file": "site-supabase/supabase/migrations/20261231010000_vigia_do_comercial_por_sequencia.sql",
+              "hits": 1
+            },
+            {
               "file": "src/lib/commercialBackoffice.ts",
               "hits": 1
             }
           ],
-          "code_total_files": 13,
+          "code_total_files": 14,
           "cron": [],
           "db": [
             "public.approval_activity_for_email_hash",
