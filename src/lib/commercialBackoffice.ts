@@ -97,7 +97,7 @@ export async function closeSiteQuoteWithOutcome(
     siteClient().rpc('close_site_quote_with_outcome', {
       p_request_id: requestId,
       p_outcome: outcome,
-      p_loss_reason: outcome === 'lost' ? (lossReason ?? null) : null,
+      p_loss_reason: outcome === 'lost' ? (lossReason ?? undefined) : undefined,
     }),
   );
   if (error) throw error;
