@@ -393,6 +393,18 @@ export function parseSiteQuoteStatusChange(data: unknown): SiteQuoteStatusChange
 /** Desfecho comercial: `close_site_quote_with_outcome` exige o motivo quando o pedido e perdido. */
 export type SiteQuoteOutcome = 'won' | 'lost';
 
+// Lista aprovada (E262/N25). O banco recusa qualquer motivo fora dela pelo gatilho
+// quote_request_events_loss_reason, ent?o esta lista e a mesma de site_private.quote_loss_reasons.
+export const SITE_LOSS_REASONS = [
+  { slug: 'preco', label: 'Preço acima do esperado' },
+  { slug: 'prazo', label: 'Prazo de entrega' },
+  { slug: 'atendimento', label: 'Atendimento' },
+  { slug: 'desistiu', label: 'Cliente desistiu da compra' },
+  { slug: 'concorrente', label: 'Fechou com concorrente' },
+  { slug: 'sem_resposta', label: 'Cliente sem resposta' },
+  { slug: 'sem_estoque', label: 'Produto sem estoque' },
+] as const;
+
 export interface SiteQuoteOutcomeChange {
   status: SiteQuoteStatus;
   outcome: SiteQuoteOutcome;

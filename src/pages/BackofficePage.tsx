@@ -9,6 +9,7 @@ import { Seo } from '../components/Seo';
 import { campaignBriefLabels, normalizeCampaignBrief } from '../lib/campaignBrief';
 import { queueWaitState } from '../lib/commercialSla';
 import {
+  SITE_LOSS_REASONS,
   SITE_QUOTE_STATUSES,
   SITE_QUOTE_STATUS_LABELS,
   describeSiteNotificationSkipReasons,
@@ -571,15 +572,19 @@ function BackofficeDetail({
               }}
             >
               <div className="form-field">
-                <label htmlFor="backoffice-loss-reason">Motivo da perda (obrigat?rio)</label>
-                <input
+                <label htmlFor="backoffice-loss-reason">Motivo da perda</label>
+                <select
                   id="backoffice-loss-reason"
                   value={lossReasonDraft}
                   onChange={(event) => setLossReasonDraft(event.target.value)}
-                  maxLength={200}
                   disabled={busy}
-                  placeholder="Pre?o, prazo, o cliente desistiu?"
-                />
+                  required
+                >
+                  <option value="">Escolha o motivo</option>
+                  {SITE_LOSS_REASONS.map((reason) => (
+                    <option key={reason.slug} value={reason.slug}>{reason.label}</option>
+                  ))}
+                </select>
               </div>
               <div className="customer-data-actions">
                 <button className="button button--dark" type="submit" disabled={busy || !lossReasonDraft.trim()}>

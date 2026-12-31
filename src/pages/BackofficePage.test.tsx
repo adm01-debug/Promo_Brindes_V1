@@ -143,7 +143,7 @@ describe('desfecho comercial: ganho ou perdido', () => {
     const confirmar = await screen.findByRole('button', { name: 'Confirmar perda' });
     expect(confirmar).toBeDisabled();
 
-    fireEvent.change(screen.getByLabelText(/Motivo da perda/), { target: { value: 'preco' } });
+    fireEvent.change(screen.getByLabelText('Motivo da perda'), { target: { value: 'preco' } });
     expect(confirmar).not.toBeDisabled();
     fireEvent.click(confirmar);
 
