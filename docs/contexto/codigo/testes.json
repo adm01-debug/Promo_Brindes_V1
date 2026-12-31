@@ -254,9 +254,9 @@
   {
    "arquivo": "e2e/kit.mobile.spec.ts",
    "tipo": "e2e",
-   "linhas": 99,
+   "linhas": 116,
    "testa": [],
-   "casos": 5
+   "casos": 6
   },
   {
    "arquivo": "e2e/magazine.mobile.spec.ts",
@@ -2285,12 +2285,12 @@
   {
    "arquivo": "src/lib/kitBuilder.test.ts",
    "tipo": "unit",
-   "linhas": 213,
+   "linhas": 225,
    "testa": [
     "src/lib/kitBuilder.ts",
     "src/types.ts"
    ],
-   "casos": 26
+   "casos": 28
   },
   {
    "arquivo": "src/lib/kitCopy.test.ts",
@@ -2331,11 +2331,11 @@
   {
    "arquivo": "src/lib/kitShare.test.ts",
    "tipo": "unit",
-   "linhas": 35,
+   "linhas": 48,
    "testa": [
     "src/lib/kitShare.ts"
    ],
-   "casos": 5
+   "casos": 6
   },
   {
    "arquivo": "src/lib/leadNotes.test.ts",

@@ -5299,7 +5299,7 @@
     "missingRequiredKitSlots"
    ],
    "export_default": null,
-   "linhas": 226,
+   "linhas": 238,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -5427,10 +5427,10 @@
    "camada": "lib",
    "exports": [
     "KitShareGroup",
-    "kitShareItems"
+    "kitShareGroups"
    ],
    "export_default": null,
-   "linhas": 26,
+   "linhas": 32,
    "tabelas": [],
    "rpcs": [],
    "edges": [],

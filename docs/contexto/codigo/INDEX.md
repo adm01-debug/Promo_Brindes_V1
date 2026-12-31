@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `06e7a34c7ee4011c2013d470802bce67ce1550b6` (2026-12-31T12:36:04Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b457dc9d7a8e557849eead6194991b08006b4685` (2026-12-31T13:31:58Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2014 |
 | arquivos_codigo | 1113 |
-| linhas_codigo | 153577 |
+| linhas_codigo | 153639 |
 | rotas | 66 |
 | rotas_http_backend | 29 |
 | vistas_por_id | 0 |
@@ -223,13 +223,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (215)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (214)
 - docs/execucao/PLANO_Z_PROGRESSO.md (66)
 - scripts/check-performance-budget.mjs (59)
 - src/styles.css (45)
 - docs/plano-z/04-blocos-G-H.md (26)
-- e2e/smoke.spec.ts (26)
 - src/pages/QuotePage.tsx (26)
+- e2e/smoke.spec.ts (25)
 - docs/DATABASE_DICTIONARY.md (24)
 - docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (24)
 - src/lib/analytics.ts (24)
@@ -487,6 +487,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-31 `b457dc9` fix: a caixa do kit confere o tamanho da peça e dois kits no mesmo link abrem duas caixas (#896)
+- 2026-12-31 `3704af7` docs(garimpo): o inventario registra os vereditos provados desta rodada (#895)
 - 2026-12-31 `06e7a34` fix(conteudo): curado sem ficha barra o validador, sem quebrar o indice nem a pasta de teste (Z-163) (#892)
 - 2026-12-31 `56da077` test(vigia): o teste do heartbeat fixa as janelas novas dos crons (#894)
 - 2026-12-31 `f5f40ee` chore: relatório da auditoria de branches remotas de 31/12 (#893)
@@ -500,8 +502,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-31 `f31b07e` feat(z163,z164): as 30 fichas de produto curado que so existiam na branch da #864 (#881)
 - 2026-12-31 `a8db50f` feat(backoffice): vendedor fecha o pedido como ganho ou perdido, com motivo da perda (#882)
 - 2026-12-31 `6e1fe0a` fix(aprovacao): o recado do ajuste aparece na lista de quem ja respondeu (#884)
-- 2026-12-30 `ed9ffc7` fix(z274): resgata o aviso ao vendedor da #874 sem conflito (#879)
-- 2026-12-30 `04fd360` fix(z210): o recado do ajuste chega ao sistema, sem desfazer a protecao do titular (#878)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

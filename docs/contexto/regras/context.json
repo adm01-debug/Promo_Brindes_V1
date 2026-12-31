@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "06e7a34c7ee4011c2013d470802bce67ce1550b6",
+  "sha": "b457dc9d7a8e557849eead6194991b08006b4685",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-31 13:23 UTC",
+  "generated_at": "2026-12-31 14:25 UTC",
   "files_total": 1812,
   "code_files": 1336,
-  "code_lines": 190813,
+  "code_lines": 190875,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "b2f3a28e9835745a",
+ "facts_hash": "bb33b337ebebf1b6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -16215,7 +16215,7 @@
   {
    "module": "e2e",
    "files": 58,
-   "lines": 8634,
+   "lines": 8651,
    "tables": [],
    "exports": [
     "analytics.ts: CapturedAnalyticsEvent, captureAnalytics, readAnalytics, containsInOrder, expectFunnelSequence",
@@ -16919,7 +16919,7 @@
   {
    "module": "src/lib",
    "files": 351,
-   "lines": 32391,
+   "lines": 32434,
    "tables": [],
    "exports": [
     "afterPointerRelease.ts: afterPointerRelease",
@@ -17075,7 +17075,7 @@
   {
    "module": "src/pages",
    "files": 82,
-   "lines": 16199,
+   "lines": 16201,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -28972,7 +28972,7 @@
    },
    {
     "file": "src/lib/kitBuilder.ts",
-    "line": "* entre 0% e 15% e \"nao-cabe\" quando nenhuma caixa serve. Sem nenhuma medida no"
+    "line": "* entre 0% e 15% e \"nao-cabe\" quando nenhuma caixa serve. Servir e ter volume e"
    },
    {
     "file": "src/lib/kitBuilder.ts",
@@ -29471,6 +29471,10 @@
    {
     "file": "e2e/kit.mobile.spec.ts",
     "name": "link com kit sem recado abre a caixa sem inventar mensagem (Z-174, Z-182)"
+   },
+   {
+    "file": "e2e/kit.mobile.spec.ts",
+    "name": "dois kits no mesmo link abrem duas caixas, cada uma com os seus itens e recado"
    },
    {
     "file": "e2e/kit.mobile.spec.ts",
@@ -43074,6 +43078,14 @@
    },
    {
     "file": "src/lib/kitBuilder.test.ts",
+    "name": "volume cabe mas o lado nao: item comprido passa para a caixa em que entra"
+   },
+   {
+    "file": "src/lib/kitBuilder.test.ts",
+    "name": "o item pode entrar deitado: a ordem das medidas nao muda o encaixe"
+   },
+   {
+    "file": "src/lib/kitBuilder.test.ts",
     "name": "volume quase no limite da caixa: apertado"
    },
    {
@@ -43218,7 +43230,7 @@
    },
    {
     "file": "src/lib/kitShare.test.ts",
-    "name": "kitShareItems (Z-176)"
+    "name": "kitShareGroups (Z-176)"
    },
    {
     "file": "src/lib/kitShare.test.ts",
@@ -43239,6 +43251,10 @@
    {
     "file": "src/lib/kitShare.test.ts",
     "name": "sem recado nao inventa mensagem na caixa"
+   },
+   {
+    "file": "src/lib/kitShare.test.ts",
+    "name": "dois kits no mesmo link viram duas caixas, cada uma com nome, itens e recado"
    },
    {
     "file": "src/lib/leadNotes.test.ts",
@@ -69635,7 +69651,7 @@
   },
   "e2e/kit.mobile.spec.ts": {
    "path": "e2e/kit.mobile.spec.ts",
-   "lines": 99,
+   "lines": 116,
    "is_test": true,
    "temporal": [
     "await expect.poll(() => tampa.evaluate((node) => getComputedStyle(node).transform), { timeout: 10_000 }).toBe('none');"
@@ -69644,6 +69660,7 @@
     "monta o kit, escolhe a caixa e escreve o recado que vai para o briefing (Z-174)",
     "o link compartilhado abre a caixa com nome, itens e recado da tampa (Z-176, Z-182)",
     "link com kit sem recado abre a caixa sem inventar mensagem (Z-174, Z-182)",
+    "dois kits no mesmo link abrem duas caixas, cada uma com os seus itens e recado",
     "ao fim da abertura o nome do kit volta a ficar em pé, legível",
     "tocar na caixa no meio da abertura não esconde os itens"
    ]
@@ -84678,7 +84695,7 @@
   },
   "src/lib/kitBuilder.test.ts": {
    "path": "src/lib/kitBuilder.test.ts",
-   "lines": 213,
+   "lines": 225,
    "is_test": true,
    "tests": [
     "composição de kits",
@@ -84697,6 +84714,8 @@
     "sem componentes nao inventa embalagem",
     "kitBoxEstimate",
     "caixa pequena e sobra grande: cabe",
+    "volume cabe mas o lado nao: item comprido passa para a caixa em que entra",
+    "o item pode entrar deitado: a ordem das medidas nao muda o encaixe",
     "volume quase no limite da caixa: apertado",
     "volume acima da maior caixa: nao cabe e sem caixa sugerida",
     "item sem medida nao conta no volume e aparece na lista",
@@ -84715,7 +84734,7 @@
   },
   "src/lib/kitBuilder.ts": {
    "path": "src/lib/kitBuilder.ts",
-   "lines": 226,
+   "lines": 238,
    "exports": [
     "interface KitSlotDefinition",
     "interface KitTemplate",
@@ -84755,7 +84774,7 @@
     }
    ],
    "percents": [
-    "* entre 0% e 15% e \"nao-cabe\" quando nenhuma caixa serve. Sem nenhuma medida no",
+    "* entre 0% e 15% e \"nao-cabe\" quando nenhuma caixa serve. Servir e ter volume e",
     "* medidas internas menos uma folga de 10% para o papel e o acolchoado, entao",
     "const fit: KitBoxFit = spareLiters >= smallest.usableVolumeLiters * 0.15 ? 'cabe' : 'apertado';"
    ]
@@ -84871,23 +84890,24 @@
   },
   "src/lib/kitShare.test.ts": {
    "path": "src/lib/kitShare.test.ts",
-   "lines": 35,
+   "lines": 48,
    "is_test": true,
    "tests": [
-    "kitShareItems (Z-176)",
+    "kitShareGroups (Z-176)",
     "link sem kit nao abre caixa",
     "nomeia o kit e lista os itens que saem da caixa",
     "sem nome gravado usa um texto neutro em vez de undefined",
     "leva o recado da tampa para a caixa que abre no link (Z-174)",
-    "sem recado nao inventa mensagem na caixa"
+    "sem recado nao inventa mensagem na caixa",
+    "dois kits no mesmo link viram duas caixas, cada uma com nome, itens e recado"
    ]
   },
   "src/lib/kitShare.ts": {
    "path": "src/lib/kitShare.ts",
-   "lines": 26,
+   "lines": 32,
    "exports": [
     "interface KitShareGroup",
-    "function kitShareItems"
+    "function kitShareGroups"
    ]
   },
   "src/lib/leadNotes.test.ts": {
@@ -90502,7 +90522,7 @@
   },
   "src/pages/SharedSelectionPage.tsx": {
    "path": "src/pages/SharedSelectionPage.tsx",
-   "lines": 255,
+   "lines": 257,
    "exports": [
     "function SharedSelectionPage"
    ],
@@ -94925,10 +94945,35 @@
   }
  },
  "git": {
-  "sha": "06e7a34c7ee4011c2013d470802bce67ce1550b6",
+  "sha": "b457dc9d7a8e557849eead6194991b08006b4685",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "b457dc9",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix: a caixa do kit confere o tamanho da peça e dois kits no mesmo link abrem duas caixas (#896)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "e2e/kit.mobile.spec.ts",
+     "src/lib/kitBuilder.test.ts",
+     "src/lib/kitBuilder.ts",
+     "src/lib/kitShare.test.ts",
+     "src/lib/kitShare.ts",
+     "src/pages/KitBuilderPage.resumo.test.tsx",
+     "src/pages/SharedSelectionPage.tsx"
+    ]
+   },
+   {
+    "sha": "3704af7",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "docs(garimpo): o inventario registra os vereditos provados desta rodada (#895)",
+    "files": [
+     "docs/garimpo/INVENTARIO.md"
+    ]
+   },
    {
     "sha": "06e7a34",
     "date": "2026-12-31",
@@ -95427,67 +95472,6 @@
      "tests/api/shared-selections.test.ts",
      "tests/planos-indice.node.mjs"
     ]
-   },
-   {
-    "sha": "ccd3f5a",
-    "date": "2026-12-28",
-    "author": "adm01-debug",
-    "subject": "[DDL] feat(comercial): o briefing chega no aviso e pedido sem resposta é lembrado (#835)",
-    "files": [
-     ".env.example",
-     "api/_lib/commercialTeamAlerts.ts",
-     "api/_lib/eventosVigia.ts",
-     "api/_lib/internalEmail.ts",
-     "api/_lib/notificationProviders.ts",
-     "api/_lib/operationalAlerts.ts",
-     "api/_lib/pedidosParados.ts",
-     "api/commercial-alerts.ts",
-     "api/cron-watchdog.ts",
-     "api/notifications.ts",
-     "api/retention.ts",
-     "docs/DATABASE_DICTIONARY.md",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/MATRIZ_RISCO_CAMADA_TESTE.md",
-     "docs/RUNBOOK_INCIDENTES.md",
-     "index.html",
-     "public/llms.txt",
-     "scripts/gerar-indice-etapas.mjs",
-     "shared/businessHours.test.ts",
-     "shared/businessHours.ts",
-     "shared/holidays.ts",
-     "shared/site-database.types.ts",
-     "site-supabase/supabase/migrations/20261227040000_briefing_no_aviso_e_lembrete.sql",
-     "site-supabase/supabase/migrations/20261227070000_primeira_resposta_4h_uteis.sql",
-     "site-supabase/supabase/tests/database/briefing_no_aviso_e_lembrete.test.sql",
-     "site-supabase/supabase/tests/database/primeira_resposta_4h_uteis.test.sql",
-     "src/components/Layout.tsx",
-     "src/lib/atendimento.test.ts",
-     "src/lib/commercialSla.test.ts",
-     "src/lib/commercialSla.ts",
-     "src/lib/contactChannels.test.ts",
-     "src/lib/contactChannels.ts",
-     "src/lib/productPack.test.ts",
-     "src/pages/ContactPage.tsx",
-     "src/pages/PrivacyPage.tsx",
-     "tests/api/commercial-team-alerts.test.ts",
-     "tests/api/cron-watchdog.test.ts",
-     "tests/api/eventos-vigia.test.ts",
-     "tests/api/maxDuration.test.ts",
-     "tests/api/operationalAlerts.test.ts",
-     "tests/api/pedidos-parados.test.ts",
-     "tests/scripts/operational-docs.test.ts",
-     "tests/ui/seo-shell-infra.test.tsx"
-    ]
-   },
-   {
-    "sha": "51e0136",
-    "date": "2026-12-28",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): bump the actions-minor-and-patch group across 1 directory with 3 updates (#847)",
-    "files": [
-     ".github/workflows/codeql.yml",
-     ".github/workflows/inventario-estado-semanal.yml"
-    ]
    }
   ],
   "hot_files": [
@@ -95497,11 +95481,11 @@
    ],
    [
     "docs/DATABASE_DICTIONARY.md",
-    9
+    8
    ],
    [
     "shared/site-database.types.ts",
-    8
+    7
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -95514,14 +95498,6 @@
    [
     "docs/DATABASE_SCHEMA.md",
     5
-   ],
-   [
-    "api/commercial-alerts.ts",
-    3
-   ],
-   [
-    "api/_lib/notificationProviders.ts",
-    3
    ],
    [
     "src/lib/commercialBackofficeContract.ts",
@@ -95540,28 +95516,16 @@
     3
    ],
    [
-    "shared/businessHours.ts",
-    3
-   ],
-   [
     "src/styles.css",
     3
    ],
    [
-    "src/pages/PrivacyPage.tsx",
-    3
+    "src/pages/SharedSelectionPage.tsx",
+    2
    ],
    [
-    "api/_lib/operationalAlerts.ts",
-    3
-   ],
-   [
-    "tests/scripts/operational-docs.test.ts",
-    3
-   ],
-   [
-    "scripts/gerar-indice-etapas.mjs",
-    3
+    "docs/garimpo/INVENTARIO.md",
+    2
    ],
    [
     "scripts/validate-product-content.mjs",
@@ -95569,6 +95533,26 @@
    ],
    [
     "tests/validate-product-content.node.mjs",
+    2
+   ],
+   [
+    "site-supabase/supabase/tests/database/cron_heartbeat.test.sql",
+    2
+   ],
+   [
+    "api/commercial-alerts.ts",
+    2
+   ],
+   [
+    "tests/api/notifications.test.ts",
+    2
+   ],
+   [
+    "api/_lib/notificationProviders.ts",
+    2
+   ],
+   [
+    "api/_lib/clientErrorAlerts.ts",
     2
    ]
   ]

@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "06e7a34c7ee4011c2013d470802bce67ce1550b6",
+  "commit": "b457dc9d7a8e557849eead6194991b08006b4685",
   "branch": "main",
-  "data_commit": "2026-12-31T12:36:04Z",
+  "data_commit": "2026-12-31T13:31:58Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "b457dc9",
+    "data": "2026-12-31",
+    "assunto": "fix: a caixa do kit confere o tamanho da peça e dois kits no mesmo link abrem duas caixas (#896)"
+   },
+   {
+    "sha": "3704af7",
+    "data": "2026-12-31",
+    "assunto": "docs(garimpo): o inventario registra os vereditos provados desta rodada (#895)"
+   },
    {
     "sha": "06e7a34",
     "data": "2026-12-31",
@@ -121,23 +131,13 @@
     "sha": "259c4ce",
     "data": "2026-12-29",
     "assunto": "[DDL] fix(vigia): retenção volta à janela de 24 h e site pausado vira aviso (#858)"
-   },
-   {
-    "sha": "234ad39",
-    "data": "2026-12-29",
-    "assunto": "chore(ci): os crons do site saem do minuto zero (#855)"
-   },
-   {
-    "sha": "f9c57be",
-    "data": "2026-12-29",
-    "assunto": "chore(planos): o indice marca arquivo e linha sem depender do diretorio de chamada (#854)"
    }
   ],
-  "arquivos_mudados_7d": 529,
+  "arquivos_mudados_7d": 532,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 215
+    "mudancas": 214
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -192,14 +192,14 @@
     "mudancas": 26
    },
    {
-    "pasta": "e2e/smoke.spec.ts",
+    "pasta": "src/pages/QuotePage.tsx",
     "mudancas": 26
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 215
+    "mudancas": 214
    },
    {
     "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -218,12 +218,12 @@
     "mudancas": 26
    },
    {
-    "arquivo": "e2e/smoke.spec.ts",
+    "arquivo": "src/pages/QuotePage.tsx",
     "mudancas": 26
    },
    {
-    "arquivo": "src/pages/QuotePage.tsx",
-    "mudancas": 26
+    "arquivo": "e2e/smoke.spec.ts",
+    "mudancas": 25
    },
    {
     "arquivo": "docs/DATABASE_DICTIONARY.md",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2014,
   "arquivos_codigo": 1113,
-  "linhas_codigo": 153577,
+  "linhas_codigo": 153639,
   "rotas": 66,
   "rotas_http_backend": 29,
   "vistas_por_id": 0,
@@ -576,7 +576,7 @@
   },
   "e2e/kit.mobile.spec.ts": {
    "arquivos": 1,
-   "linhas": 99
+   "linhas": 116
   },
   "e2e/magazine.mobile.spec.ts": {
    "arquivos": 1,
@@ -1108,7 +1108,7 @@
   },
   "src/lib": {
    "arquivos": 351,
-   "linhas": 32391
+   "linhas": 32434
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -1116,7 +1116,7 @@
   },
   "src/pages": {
    "arquivos": 82,
-   "linhas": 16199
+   "linhas": 16201
   },
   "src/repZ287.test.tsx": {
    "arquivos": 1,
