@@ -441,6 +441,18 @@ Snapshot do produto no instante do briefing; sem FK entre projetos Supabase.
 | `kit_message_snapshot` | `text` | Z-174: recado que o cliente escreveu para ir dentro da caixa. Texto livre do titular: o apagamento LGPD o anonimiza. |
 | `kit_custom_packaging_snapshot` | `boolean` | Z-174: o cliente pediu embalagem personalizada a combinar com o comercial. |
 
+### `site_private.quote_loss_reasons`
+
+_Sem comment on table — considerar adicionar um na próxima migration que tocar esta tabela._
+
+| Coluna | Tipo | Comentário |
+|---|---|---|
+| `slug` | `text` | — |
+| `label` | `text` | — |
+| `position` | `integer` | — |
+| `is_active` | `boolean` | — |
+| `created_at` | `timestamp with time zone` | — |
+
 ### `site_private.quote_request_events`
 
 Linha do tempo do pedido (recebido, mudança de status, mensagem, proposta publicada). Sem prazo próprio: a FK (on delete cascade) apaga os eventos junto com o pedido de orçamento.
@@ -633,6 +645,7 @@ Trilha do exercicio dos direitos do titular (LGPD art. 18) na Area do Cliente: a
 | `get_my_quote_request` | `p_request_id uuid` | Retorna detalhe e contexto de curadoria somente ao auth.uid() proprietário, sem metadados operacionais. |
 | `get_my_quote_requests` | `p_limit integer, p_offset integer, p_status text, p_search text` | Lista solicitações do auth.uid() com título de ação, miniaturas e última movimentação visível ao cliente. |
 | `get_site_data_retention_candidates` | `p_batch_size integer` | — |
+| `get_site_loss_reasons` | `` | — |
 | `get_site_notification_delivery_report` | `p_limit integer` | F-12/F-11: visão operacional da fila para o back-office — entregas esgotadas com pseudônimo do e-mail (12 hex), se o endereço está suprimido/anonimizado e `reopenable`, que é o mesmo critério do reprocessamento, inclusive ao separar por audiência: a supressão do titular não bloqueia o alerta comercial do mesmo pedido. A lista prioriza o que o operador pode reabrir antes de aplicar o limite. Exige operador ativo; anon sem EXECUTE desde a issue #703. |
 | `get_site_notification_suppression` | `p_email_hash text` | F-12: lista de supressão consultável por sha256 do e-mail normalizado. Diz se o endereço já deu bounce ou reclamou de spam, quando, em quais canais e o último motivo — sem devolver o e-mail em claro. |
 | `get_site_quote_request` | `p_request_id uuid` | Detalhe interno do orçamento para o back-office (F-03), com itens, eventos de ambas as audiências, propostas, ajustes, status permitidos pela state machine e trilha de auditoria. |

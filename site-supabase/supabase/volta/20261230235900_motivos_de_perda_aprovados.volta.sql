@@ -7,6 +7,10 @@
 --        aborta e pede decisao humana; o operador pode desativar a trava sem
 --        apagar nada com o comando indicado na mensagem.
 
+-- Sem transacao, o RAISE abaixo abortaria so o bloco e os DROP do fim
+-- derrubariam a tabela mesmo com motivo em uso (mural 9225).
+begin;
+
 do $$
 declare
   v_em_uso integer;
@@ -32,3 +36,5 @@ drop trigger if exists quote_request_events_loss_reason on site_private.quote_re
 drop function if exists site_private.assert_quote_loss_reason();
 drop policy if exists quote_loss_reasons_read on site_private.quote_loss_reasons;
 drop table if exists site_private.quote_loss_reasons;
+
+commit;
