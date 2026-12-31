@@ -537,8 +537,8 @@ function BackofficeDetail({
         <section className="customer-detail-section" aria-labelledby="backoffice-outcome">
           <h2 id="backoffice-outcome">Resultado do pedido</h2>
           <p className="customer-data-note">
-            Fechar como ganho ou perdido grava o resultado no hist?rico do pedido e avisa o time.
-            Perdido exige o motivo, para a leitura de por que n?o fechamos.
+            Fechar como ganho ou perdido grava o resultado no histórico do pedido e avisa o time.
+            Perdido exige o motivo, para a leitura de por que não fechamos.
           </p>
           <div className="customer-data-actions" role="group" aria-label="Resultado do pedido">
             <button
