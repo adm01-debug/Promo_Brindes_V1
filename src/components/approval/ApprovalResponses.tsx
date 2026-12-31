@@ -43,6 +43,7 @@ export default function ApprovalResponses({ token }: ApprovalResponsesProps) {
           <li key={`${response.em}-${index}`}>
             <strong>{approvalResponseLabel(response.acao)}</strong>
             {response.nome ? <span> · {response.nome}</span> : null}
+            {response.recado ? <p>{response.recado}</p> : null}
             {response.em ? <small> · {whenLabel(response.em)}</small> : null}
           </li>
         ))}
