@@ -19,18 +19,18 @@ Gerado automaticamente de hora em hora (minuto 7) pelo workflow `contexto` (job 
 
 | categoria | quantidade |
 |---|---|
-| tabelas | 43 |
-| colunas | 397 |
+| tabelas | 44 |
+| colunas | 402 |
 | views | 6 |
-| functions | 199 |
-| triggers | 115 |
+| functions | 201 |
+| triggers | 116 |
 | policies (RLS) | 3 |
-| índices | 122 |
+| índices | 123 |
 | tipos/enums | 0 |
 | extensões | 5 |
 | cron jobs | 0 |
 | filas pgmq | 0 |
-| migrations | 134 |
+| migrations | 135 |
 | buckets | 2 |
 | edge functions | n/d |
 | webhooks | 0 |

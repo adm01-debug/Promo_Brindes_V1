@@ -101,6 +101,7 @@ Uso e tamanho em `stats.md`.
 | site_private.quote_items | quote_items_pkey | btree | id | sim | sim |  |
 | site_private.quote_items | quote_items_product_id_idx | btree | source_product_id | não | sim |  |
 | site_private.quote_items | quote_items_quote_request_id_position_key | btree | quote_request_id, position | sim | sim |  |
+| site_private.quote_loss_reasons | quote_loss_reasons_pkey | btree | slug | sim | sim |  |
 | site_private.quote_request_events | quote_request_events_pkey | btree | id | sim | sim |  |
 | site_private.quote_request_events | quote_request_events_request_sequence_idx | btree | quote_request_id, sequence | não | sim |  |
 | site_private.quote_request_events | quote_request_events_sequence_key | btree | sequence | sim | sim |  |

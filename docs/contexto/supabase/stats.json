@@ -17,7 +17,7 @@
       },
       "connections": [
         {
-          "n": 1,
+          "n": 2,
           "state": "idle",
           "usename": "authenticator"
         },
@@ -42,11 +42,11 @@
           "usename": "supabase_admin"
         }
       ],
-      "database_bytes": 17001619,
+      "database_bytes": 17050771,
       "queues": [],
       "schema_bytes": [
         {
-          "bytes": 2129920,
+          "bytes": 2162688,
           "schema": "site_private"
         },
         {
@@ -65,12 +65,12 @@
           "total_ms": 93233
         },
         {
-          "calls": 196,
-          "mean_ms": 352.63,
+          "calls": 198,
+          "mean_ms": 349.87,
           "query": "SELECT name FROM pg_timezone_names",
           "role": "authenticator",
-          "rows": 234416,
-          "total_ms": 69115
+          "rows": 236808,
+          "total_ms": 69274
         },
         {
           "calls": 7239,
@@ -89,28 +89,28 @@
           "total_ms": 23548
         },
         {
-          "calls": 990,
-          "mean_ms": 15.23,
+          "calls": 991,
+          "mean_ms": 15.24,
           "query": "SELECT n.nspname AS schema, p.proname AS name, pg_get_function_identity_arguments(p.oid) AS args, pg_get_function_result(p.oid) AS returns, l.lanname AS language, CASE p.prokind WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 TH",
           "role": "postgres",
-          "rows": 113873,
-          "total_ms": 15077
+          "rows": 114074,
+          "total_ms": 15107
         },
         {
-          "calls": 2098,
+          "calls": 2101,
           "mean_ms": 6.98,
           "query": "SELECT t.oid, t.typname, t.typsend, t.typreceive, t.typoutput, t.typinput, coalesce(d.typelem, t.typelem), coalesce(r.rngsubtype, $1), ARRAY ( SELECT a.atttypid FROM pg_attribute AS a WHERE a.attrelid = t.typrelid AND a.",
           "role": "pgbouncer",
-          "rows": 459456,
-          "total_ms": 14637
+          "rows": 460113,
+          "total_ms": 14660
         },
         {
-          "calls": 990,
-          "mean_ms": 14.17,
+          "calls": 991,
+          "mean_ms": 14.16,
           "query": "SELECT e.extname AS name, e.extversion AS version, n.nspname AS schema, (SELECT default_version FROM pg_available_extensions a WHERE a.name = e.extname) AS available_version FROM pg_extension e JOIN pg_namespace n ON n.o",
           "role": "postgres",
-          "rows": 4950,
-          "total_ms": 14030
+          "rows": 4955,
+          "total_ms": 14035
         },
         {
           "calls": 93,
@@ -129,12 +129,12 @@
           "total_ms": 12148
         },
         {
-          "calls": 990,
-          "mean_ms": 11.64,
+          "calls": 991,
+          "mean_ms": 11.65,
           "query": "SELECT n.nspname AS schema, c.relname AS \"table\", con.conname AS name, CASE con.contype WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 THEN $6 WHEN $7 THEN $8 WHEN $9 THEN $10 ELSE con.contype::text END AS type, pg_get_constrai",
           "role": "postgres",
-          "rows": 177020,
-          "total_ms": 11528
+          "rows": 177264,
+          "total_ms": 11543
         },
         {
           "calls": 29,
@@ -153,28 +153,28 @@
           "total_ms": 9701
         },
         {
-          "calls": 990,
-          "mean_ms": 9.55,
+          "calls": 991,
+          "mean_ms": 9.56,
           "query": "SELECT version, name, statements FROM supabase_migrations.schema_migrations ORDER BY version",
           "role": "postgres",
-          "rows": 88248,
-          "total_ms": 9454
+          "rows": 88383,
+          "total_ms": 9474
         },
         {
-          "calls": 990,
+          "calls": 991,
           "mean_ms": 9.46,
           "query": "SELECT n.nspname AS schema, c.relname AS name, GREATEST(c.reltuples::bigint, $1) AS est_rows, pg_total_relation_size(c.oid) AS total_bytes, pg_relation_size(c.oid) AS heap_bytes, pg_indexes_size(c.oid) AS index_bytes, s.",
           "role": "postgres",
-          "rows": 27860,
-          "total_ms": 9366
+          "rows": 27904,
+          "total_ms": 9379
         },
         {
-          "calls": 990,
+          "calls": 991,
           "mean_ms": 8.93,
           "query": "SELECT n.nspname AS schema, t.relname AS \"table\", ic.relname AS name, pg_get_indexdef(ix.indexrelid) AS definition, ix.indisunique AS is_unique, ix.indisprimary AS is_primary, ix.indisvalid AS is_valid, am.amname AS meth",
           "role": "postgres",
-          "rows": 84513,
-          "total_ms": 8837
+          "rows": 84636,
+          "total_ms": 8851
         }
       ]
     },
@@ -544,7 +544,7 @@
         "is_primary": false,
         "is_unique": false,
         "name": "contact_requests_status_created_at_idx",
-        "scans": 0,
+        "scans": 1,
         "schema": "site_private",
         "table": "contact_requests"
       },
@@ -1056,6 +1056,15 @@
         "bytes": 16384,
         "is_primary": true,
         "is_unique": true,
+        "name": "quote_loss_reasons_pkey",
+        "scans": 7,
+        "schema": "site_private",
+        "table": "quote_loss_reasons"
+      },
+      {
+        "bytes": 16384,
+        "is_primary": true,
+        "is_unique": true,
         "name": "quote_request_events_pkey",
         "scans": 0,
         "schema": "site_private",
@@ -1302,7 +1311,7 @@
         "last_autovacuum": null,
         "name": "quote_requests",
         "schema": "site_private",
-        "seq_scan": 315,
+        "seq_scan": 317,
         "total_bytes": 172032
       },
       {
@@ -1322,7 +1331,7 @@
         "dead_rows": 1,
         "est_rows": 0,
         "heap_bytes": 8192,
-        "idx_scan": 115,
+        "idx_scan": 116,
         "index_bytes": 81920,
         "last_autoanalyze": null,
         "last_autovacuum": null,
@@ -1406,7 +1415,7 @@
         "last_autovacuum": "2026-12-27T21:46:09.294243+00:00",
         "name": "cron_heartbeats",
         "schema": "site_private",
-        "seq_scan": 10656,
+        "seq_scan": 10657,
         "total_bytes": 65536
       },
       {
@@ -1419,7 +1428,7 @@
         "last_autovacuum": null,
         "name": "quote_request_events",
         "schema": "site_private",
-        "seq_scan": 37,
+        "seq_scan": 39,
         "total_bytes": 65536
       },
       {
@@ -1693,6 +1702,19 @@
         "name": "privacy_notice_versions",
         "schema": "site_private",
         "seq_scan": 10,
+        "total_bytes": 32768
+      },
+      {
+        "dead_rows": 0,
+        "est_rows": 0,
+        "heap_bytes": 8192,
+        "idx_scan": 7,
+        "index_bytes": 16384,
+        "last_autoanalyze": null,
+        "last_autovacuum": null,
+        "name": "quote_loss_reasons",
+        "schema": "site_private",
+        "seq_scan": 2,
         "total_bytes": 32768
       },
       {

@@ -2,6 +2,18 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-31 09:14 UTC
+
+- **colunas** adicionado (5): `site_private.quote_loss_reasons.created_at`, `site_private.quote_loss_reasons.is_active`, `site_private.quote_loss_reasons.label`, `site_private.quote_loss_reasons.position`, `site_private.quote_loss_reasons.slug`
+- **constraints** adicionado (1): `site_private.quote_loss_reasons.quote_loss_reasons_pkey`
+- **functions** adicionado (2): `public.get_site_loss_reasons()`, `site_private.assert_quote_loss_reason()`
+- **functions** alterado (1): `public.close_site_quote_with_outcome(p_request_id uuid, p_outcome text, p_loss_reason text)`
+- **grants** adicionado (1): `site_private.quote_loss_reasons:service_role`
+- **indexes** adicionado (1): `site_private.quote_loss_reasons_pkey`
+- **migrations** adicionado (1): `20261230235900_motivos_de_perda_aprovados`
+- **tabelas** adicionado (1): `site_private.quote_loss_reasons`
+- **triggers** adicionado (1): `site_private.quote_request_events.quote_request_events_loss_reason`
+
 ## 2026-12-31 07:14 UTC
 
 - **functions** alterado (1): `public.close_site_quote_with_outcome(p_request_id uuid, p_outcome text, p_loss_reason text)`

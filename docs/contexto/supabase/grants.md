@@ -57,6 +57,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | site_private.quote_adjustment_requests | site_api | SELECT |
 | site_private.quote_items | service_role | DELETE, INSERT, SELECT, UPDATE |
 | site_private.quote_items | site_api | INSERT, SELECT |
+| site_private.quote_loss_reasons | service_role | DELETE, INSERT, SELECT, UPDATE |
 | site_private.quote_request_events | service_role | DELETE, INSERT, SELECT, UPDATE |
 | site_private.quote_request_events | site_api | INSERT, SELECT |
 | site_private.quote_requests | service_role | DELETE, INSERT, SELECT, UPDATE |

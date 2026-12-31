@@ -412,6 +412,13 @@ erDiagram
         text kit_message_snapshot
         boolean kit_custom_packaging_snapshot
     }
+    site_private_quote_loss_reasons {
+        text slug PK
+        text label
+        integer position
+        boolean is_active
+        timestamp_with_time_zone created_at
+    }
     site_private_quote_request_events {
         uuid id PK
         uuid quote_request_id FK

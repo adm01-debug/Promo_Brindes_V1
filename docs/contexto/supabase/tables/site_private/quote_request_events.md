@@ -65,6 +65,7 @@
 | quote_request_events_keep_blocked | AFTER | UPDATE | ROW | enabled | site_private.keep_customer_row |
 | quote_request_events_keep_deleted | AFTER | DELETE | ROW | enabled | site_private.keep_customer_row |
 | quote_request_events_log_admin_write | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | site_private.log_admin_write |
+| quote_request_events_loss_reason | BEFORE | INSERT | ROW | enabled | site_private.assert_quote_loss_reason |
 | quote_request_events_segurar_lead | AFTER | INSERT | ROW | enabled | site_private.lead_captado_retido |
 
 

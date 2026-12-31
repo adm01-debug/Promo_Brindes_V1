@@ -4362,6 +4362,71 @@
       },
       {
         "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "slug",
+        "nullable": false,
+        "position": 1,
+        "schema": "site_private",
+        "table": "quote_loss_reasons",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "label",
+        "nullable": false,
+        "position": 2,
+        "schema": "site_private",
+        "table": "quote_loss_reasons",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "position",
+        "nullable": false,
+        "position": 3,
+        "schema": "site_private",
+        "table": "quote_loss_reasons",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": "true",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "is_active",
+        "nullable": false,
+        "position": 4,
+        "schema": "site_private",
+        "table": "quote_loss_reasons",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 5,
+        "schema": "site_private",
+        "table": "quote_loss_reasons",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
         "identity": null,
@@ -8528,6 +8593,23 @@
       },
       {
         "columns": [
+          "slug"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (slug)",
+        "name": "quote_loss_reasons_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "site_private",
+        "table": "quote_loss_reasons",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
           "audience"
         ],
         "deferrable": false,
@@ -9943,11 +10025,15 @@
         "callers": {
           "code": [
             {
+              "file": "site-supabase/supabase/migrations/20261230235900_motivos_de_perda_aprovados.sql",
+              "hits": 1
+            },
+            {
               "file": "src/lib/commercialBackoffice.ts",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -11657,6 +11743,36 @@
         "security_definer": false,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "3d86b4df3b071081",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "get_site_loss_reasons",
+        "owner": "postgres",
+        "returns": "TABLE(slug text, label text)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
       },
       {
         "args": "p_limit integer",
@@ -13970,6 +14086,43 @@
         "security_definer": false,
         "strict": false,
         "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "site-supabase/supabase/migrations/20261230235900_motivos_de_perda_aprovados.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "site_private.quote_request_events.quote_request_events_loss_reason"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "7697527db76c66b9",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "assert_quote_loss_reason",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "site_private",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
       },
       {
         "args": "",
@@ -17904,6 +18057,12 @@
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "site_private",
+          "table": "quote_loss_reasons"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "schema": "site_private",
           "table": "quote_request_events"
         },
         {
@@ -19534,6 +19693,20 @@
       },
       {
         "columns": [
+          "slug"
+        ],
+        "definition": "CREATE UNIQUE INDEX quote_loss_reasons_pkey ON site_private.quote_loss_reasons USING btree (slug)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "quote_loss_reasons_pkey",
+        "predicate": null,
+        "schema": "site_private",
+        "table": "quote_loss_reasons"
+      },
+      {
+        "columns": [
           "id"
         ],
         "definition": "CREATE UNIQUE INDEX quote_request_events_pkey ON site_private.quote_request_events USING btree (id)",
@@ -20764,6 +20937,12 @@
         "statements": 12,
         "statements_sha": "ed732ec5fb1867e5",
         "version": "20261230230000"
+      },
+      {
+        "name": "motivos_de_perda_aprovados",
+        "statements": 11,
+        "statements_sha": "1d2281841c997110",
+        "version": "20261230235900"
       }
     ],
     "policies": [
@@ -21727,6 +21906,21 @@
         "is_partition": false,
         "kind": "table",
         "name": "quote_items",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": true,
+        "schema": "site_private"
+      },
+      {
+        "comment": null,
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "quote_loss_reasons",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,
@@ -22741,6 +22935,17 @@
         "status": "enabled",
         "table": "quote_request_events",
         "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER quote_request_events_loss_reason BEFORE INSERT ON site_private.quote_request_events FOR EACH ROW EXECUTE FUNCTION site_private.assert_quote_loss_reason()",
+        "events": "INSERT",
+        "function": "site_private.assert_quote_loss_reason",
+        "level": "ROW",
+        "name": "quote_request_events_loss_reason",
+        "schema": "site_private",
+        "status": "enabled",
+        "table": "quote_request_events",
+        "timing": "BEFORE"
       },
       {
         "definition": "CREATE TRIGGER quote_request_events_segurar_lead AFTER INSERT ON site_private.quote_request_events FOR EACH ROW WHEN (new.event_type = 'titular_action'::text AND new.status = 'closed'::text) EXECUTE FUNCTION site_private.lead_captado_retido()",

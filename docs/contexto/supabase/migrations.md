@@ -138,3 +138,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261230113000 | [vigia_do_comercial](migrations/20261230113000_vigia_do_comercial.sql) | 14 |
 | 20261230140000 | [funil_do_site](migrations/20261230140000_funil_do_site.sql) | 4 |
 | 20261230230000 | [approval_note](migrations/20261230230000_approval_note.sql) | 12 |
+| 20261230235900 | [motivos_de_perda_aprovados](migrations/20261230235900_motivos_de_perda_aprovados.sql) | 11 |
