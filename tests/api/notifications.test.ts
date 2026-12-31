@@ -54,6 +54,20 @@ describe('worker de comprovantes do orçamento', () => {
     expect(result.statusCode).toBe(401);
   });
 
+  // E140: recusar por credencial nao pode parecer "agendador parado". O cron foi
+  // disparado; o vigia precisa ver last_failure_detail=unauthorized.
+  it('grava heartbeat de falha com detalhe unauthorized quando a credencial diverge', async () => {
+    configure();
+    const fetchMock = vi.fn(async (_url: string, _init?: RequestInit) => new Response('{}', { status: 200 }));
+    vi.stubGlobal('fetch', fetchMock);
+    const { result, response } = responseDouble();
+    await handler(request('Bearer incorreto'), response);
+    expect(result.statusCode).toBe(401);
+    const heartbeat = fetchMock.mock.calls.find(([url]) => String(url).includes('/record_cron_heartbeat'));
+    expect(heartbeat).toBeDefined();
+    expect(JSON.parse(String((heartbeat?.[1] as RequestInit).body))).toEqual({ p_name: 'notifications', p_ok: false, p_detail: 'unauthorized' });
+  });
+
   it('não reivindica a fila enquanto nenhum provedor estiver configurado, mas mede o tamanho dela', async () => {
     configure();
     const fetchMock = vi.fn(async (url: string) => {

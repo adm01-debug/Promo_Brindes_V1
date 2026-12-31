@@ -78,6 +78,9 @@ export default async function handler(request: ApiRequest, response: ApiResponse
   // vercel.json. Uma única credencial reduz a superfície de acesso.
   const cronSecret = process.env.CRON_SECRET?.trim();
   if (!cronSecret || cronSecret.length < 32 || !matchesCronSecret(header(request, 'authorization'), cronSecret)) {
+    // F-87/E140: idem notifications.ts — credencial divergida e falha do cron,
+    // nao "agendador silencioso". O detalhe aparece no vigia.
+    await recordCronHeartbeat('commercial-alerts', false, 'unauthorized');
     response.status(401).json({ error: 'unauthorized' });
     return;
   }
