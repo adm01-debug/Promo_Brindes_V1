@@ -67,9 +67,16 @@ describe('lembrete de pedido sem andamento (E262)', () => {
       await lembrarPedidosParados(new Date(agora));
       expect(corpo('resend.com') !== undefined).toBe(lembra);
       if (lembra) {
-        expect((corpo('resend.com') as { text: string }).text).toContain('- PB-3: 4 horas úteis sem primeira resposta. O prazo é de 4 horas úteis.');
+        expect((corpo('resend.com') as { text: string }).text).toContain('- PB-3: 4 horas úteis sem primeira resposta. O prazo de 4 horas úteis venceu em ');
         expect(corpo('mark_site_quotes_reminded')).toEqual({ p_ids: ['33333333-3333-4333-8333-333333333333'] });
       }
+    });
+
+    it('o e-mail diz quando o prazo venceu, no horario de Sao Paulo', async () => {
+      // chegou sexta 17h; o prazo de 4 h uteis vence segunda 11h (08h + 3h de sexta)
+      const { corpo } = rede([], 200, [espera('2027-01-08T20:00:00Z')]);
+      await lembrarPedidosParados(new Date('2027-01-11T17:00:00Z'));
+      expect((corpo('resend.com') as { text: string }).text).toContain('venceu em 11/01 às 11:00');
     });
 
     it('se só esta consulta falha, os outros marcos continuam lembrando', async () => {
