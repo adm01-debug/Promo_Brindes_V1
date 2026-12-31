@@ -125,6 +125,20 @@ describe('cron do alerta comercial (PF-01)', () => {
     expect(result.statusCode).toBe(401);
   });
 
+  // E140: 401 vira heartbeat de falha; senao o vigia nao distingue credencial
+  // divergida de agendador parado.
+  it('grava heartbeat de falha com detalhe unauthorized quando a credencial diverge', async () => {
+    configure();
+    const fetchMock = vi.fn(async (_url: string, _init?: RequestInit) => new Response('true', { status: 200 }));
+    vi.stubGlobal('fetch', fetchMock);
+    const { result, response } = responseDouble();
+    await handler(request('Bearer incorreto'), response);
+    expect(result.statusCode).toBe(401);
+    const heartbeat = fetchMock.mock.calls.find(([url]) => String(url).includes('/record_cron_heartbeat'));
+    expect(heartbeat).toBeDefined();
+    expect(JSON.parse(String((heartbeat?.[1] as RequestInit).body))).toEqual({ p_name: 'commercial-alerts', p_ok: false, p_detail: 'unauthorized' });
+  });
+
   it('entrega o lote da rodada em paralelo, não um alerta por rodada', async () => {
     configure();
     const jobs = [job(1), job(2), job(3), job(4)];

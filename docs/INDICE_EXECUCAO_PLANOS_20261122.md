@@ -70,7 +70,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-024` | Caso de corpo acima do limite (413) com pré-checagem | `tests/api/contracts/payload-size.contract.test.ts:1`<br>`tests/api/contracts/payload-size.contract.test.ts:60` |
 | `E-025` | Caso de assinatura inválida nos dois webhooks | `tests/api/notification-events-resend.test.ts:266`<br>`tests/api/notification-events-resend.test.ts:271`<br>`tests/api/notification-events-resend.test.ts:284` |
 | `E-026` | Relógio fixo na verificação de assinatura | `tests/api/contracts/webhook-version.contract.test.ts:41`<br>`tests/api/notification-events-resend.test.ts:7`<br>`tests/api/webhookSignature.test.ts:14` |
-| `E-027` | Testes do handler sem cobertura nenhuma (`commercial-alerts`) | `tests/api/commercial-alerts-cron.test.ts:203`<br>`tests/api/commercial-alerts-cron.test.ts:215`<br>`tests/api/commercial-alerts-cron.test.ts:228` |
+| `E-027` | Testes do handler sem cobertura nenhuma (`commercial-alerts`) | `tests/api/commercial-alerts-cron.test.ts:217`<br>`tests/api/commercial-alerts-cron.test.ts:229`<br>`tests/api/commercial-alerts-cron.test.ts:242` |
 | `E-028` | Casos faltantes do webhook do Resend | `tests/api/notification-events-resend.test.ts:311`<br>`tests/api/notification-events-resend.test.ts:312`<br>`tests/api/notification-events-resend.test.ts:322` |
 | `E-029` | Casos faltantes de `shared-selections` | `api/shared-selections.ts:108`<br>`tests/api/shared-selections.test.ts:376`<br>`tests/api/shared-selections.test.ts:389` |
 | `E-030` | Asserções exatas onde hoje se aceita `status >= 400` | `tests/api/briefing-assets.test.ts:293`<br>`tests/api/customer-proposals.test.ts:128` |

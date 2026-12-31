@@ -431,6 +431,11 @@ export default async function handler(request: ApiRequest, response: ApiResponse
   }
   const cronSecret = process.env.CRON_SECRET?.trim();
   if (!cronSecret || cronSecret.length < 32 || !matchesSecret(header(request, 'authorization'), cronSecret)) {
+    // F-87/E140: o cron FOI disparado e chegou aqui; sem este heartbeat o vigia
+    // registra o caso como "agendador parado" (sem atividade) quando a causa real
+    // e credencial divergida. Gravar falha faz o detalhe `unauthorized` aparecer
+    // no check_cron_heartbeats() e no vigia externo.
+    await recordCronHeartbeat('notifications', false, 'unauthorized');
     response.status(401).json({ error: 'unauthorized' });
     return;
   }
