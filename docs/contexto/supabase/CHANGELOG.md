@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-31 07:14 UTC
+
+- **functions** alterado (1): `public.close_site_quote_with_outcome(p_request_id uuid, p_outcome text, p_loss_reason text)`
+
 ## 2026-12-31 02:21 UTC
 
 - **functions** adicionado (1): `public.approval_activity_for_email_hash(p_email_hash text)`
