@@ -45,7 +45,7 @@ describe('quantidade estimada na ficha do produto (CA 057)', () => {
     fireEvent.change(input, { target: { value: '10' } });
     fireEvent.blur(input);
     expect(input).toHaveValue(50);
-    expect(document.getElementById('product-quantity-adjustment')).toHaveTextContent(/minimo deste item: 50/i);
+    expect(document.getElementById('product-quantity-adjustment')).toHaveTextContent(/mínimo deste item: 50/i);
   });
 
   it('nao anuncia ajuste quando a quantidade e aceita', () => {

@@ -192,7 +192,8 @@ export default function SharedSelectionPage() {
     if (visibleLoading || visibleError || !visibleItems.length || requiresSelectionReview) return;
     cart.replaceSelection(visibleItems);
     // Z-207: quem duplica herda o nome e a ideia da campanha que veio na capa.
-    if (cover?.n && cover.n !== 'Selecao de brindes') cart.setSelectionTitle(cover.n);
+    // Título padrão não é nome de campanha; links antigos o levam sem acento.
+    if (cover?.n && !/^Sele(?:ca|çã)o de brindes$/.test(cover.n)) cart.setSelectionTitle(cover.n);
     if (cover?.s) cart.setSelectionIdea(cover.s);
     setDuplicateConfirmationOpen(false);
     cart.setDrawerOpen(true, 'auto');

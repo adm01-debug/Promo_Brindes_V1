@@ -274,7 +274,7 @@ export function QuoteDrawer() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          n: cart.selectionTitle?.trim() || 'Selecao de brindes',
+          n: cart.selectionTitle?.trim() || 'Seleção de brindes',
           s: cart.selectionIdea?.trim() || undefined,
           r: campaignLabels,
           k: skus,

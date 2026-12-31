@@ -6,7 +6,7 @@ import { MAX_QUOTE_ITEMS, normalizeQuoteItems } from './quoteItems';
 import type { QuoteItem } from '../types';
 
 /** Cabecalho fixo: quem recebe sabe de que site veio antes de abrir o link. */
-export const HANDOFF_TITLE = 'Selecao de brindes | Promo Brindes';
+export const HANDOFF_TITLE = 'Seleção de brindes | Promo Brindes';
 /** Acima disso a mensagem vira uma parede no WhatsApp; o link ja tem todos os itens. */
 export const HANDOFF_MAX_ITEM_LINES = 20;
 

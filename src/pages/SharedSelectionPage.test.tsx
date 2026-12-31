@@ -143,6 +143,20 @@ describe('SharedSelectionPage retorno pelo WhatsApp (Z-098)', () => {
     expect(screen.getByText(/10\/03\/2026/)).toBeInTheDocument();
     expect(screen.getByRole('listitem')).toHaveTextContent('MO-42: uso diário');
   });
+
+  it.each([
+    ['Selecao de brindes', undefined],
+    ['Seleção de brindes', undefined],
+    ['Boas-vindas 2026', 'Boas-vindas 2026'],
+  ])('duplicar com a capa "%s" guarda o nome da campanha como %s', async (nome, esperado) => {
+    window.localStorage.clear();
+    const cover = btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify({ n: nome, r: [], k: ['MO-42'], e: [''], t: 1 }))))
+      .replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '');
+    render(<MemoryRouter initialEntries={[`/selecao?s=${token}&c=${cover}.assinatura`]}><QuoteCartProvider><SharedSelectionPage /></QuoteCartProvider></MemoryRouter>);
+    fireEvent.click(await screen.findByRole('button', { name: 'Duplicar e ajustar' }));
+    await waitFor(() => expect(window.localStorage.getItem(STORAGE_KEY)).toContain('MO-42'));
+    expect(JSON.parse(window.localStorage.getItem(STORAGE_KEY)!).selectionTitle || undefined).toBe(esperado);
+  });
 });
 describe('SharedSelectionPage saida de conversao (Z-206/A02)', () => {
   beforeEach(() => {
