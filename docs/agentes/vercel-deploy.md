@@ -17,13 +17,13 @@ Ler quando for confirmar um deploy, mexer em env var do Vercel, domínio, cron o
 
 - **Deploy Git da Vercel está DESLIGADO** (`vercel.json` → `"git": { "deploymentEnabled": false }`). Push
   não publica nada sozinho.
-- Quem publica é o **`release.yml`**, no push da `main`, nesta ordem: autoriza (só `main`) → espera todos
+- Quem publica é o **`release.yml`**, pelo botão "Run workflow" (sem disparo por push enquanto o site está pausado), nesta ordem: autoriza (só `main`) → espera todos
   os gates obrigatórios da `main` → confere o **ledger de migrations** do banco isolado → `vercel build` +
   `node scripts/verify-vercel-artifact.mjs` → `vercel deploy --prebuilt --prod --skip-domain` (candidato
   **não promovido**) → `npm run smoke:deployment` no candidato → `vercel promote` → confere que o alias de
   produção aponta para o SHA → sincroniza o alias `git-main` → smoke no domínio público e no alias →
   **rollback automático** para o deployment anterior se qualquer validação pós-promoção falhar.
-- Portanto: merge em `main` = produção, mas só depois do smoke. Falha ou rollback →
+- Portanto: merge em `main` não publica; publica o botão, e só depois do smoke. Falha ou rollback →
   `docs/RUNBOOK_RELEASE.md`; incidente → `docs/RUNBOOK_INCIDENTES.md`.
 - Nunca rode `vercel deploy`/`vercel promote` à mão para publicar: confirme o run do `release.yml`.
 

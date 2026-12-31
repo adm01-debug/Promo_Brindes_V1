@@ -31,7 +31,7 @@ Não altere o `Promo_Gifts_V4` por este site. As pendências de hardening do ban
 
 ## Banco isolado do site — como aplicar migration
 
-No caminho normal não há passo manual: o merge em `main` dispara `release.yml`, que aplica as migrations
+No caminho normal, o botão "Run workflow" de `release.yml` (o merge em `main` não dispara mais, site pausado) aplica as migrations
 versionadas no projeto isolado antes de promover o deploy. Os comandos abaixo são para aplicar fora do
 release (diagnóstico, reconciliação de ledger), nesta ordem:
 

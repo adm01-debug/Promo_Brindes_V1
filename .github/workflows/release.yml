@@ -1,5 +1,5 @@
 # docs:
-#   gatilho: push em main e dispatch manual
+#   gatilho: dispatch manual (site pausado por decisao do dono; sem gasto de runner por push)
 #   prova: que o SHA da main no isolado do site bate com a URL publicada na Vercel e que as migrations estao aplicadas
 #   falha: a producao nao recebe o deploy e a issue de release fica aberta com o motivo
 #   avisa: comentario na conclusao do job e a Observacao pos-release
@@ -8,8 +8,9 @@
 name: Release isolated database then Vercel
 
 on:
-  push:
-    branches: [main]
+  # Sem disparo por push: o site esta pausado por decisao do dono (economia), e
+  # cada push na main ainda gastava ~45 min de runner (verify-db 16 min + 20 min
+  # de deploy morrendo no timeout). Volta a publicar pelo botao "Run workflow".
   workflow_dispatch:
 
 concurrency:
