@@ -2,7 +2,7 @@ import { requestSiteRpc, getSiteDatabaseConfig } from "./siteDatabase.js";
 import { sendOperationalAlert } from "./operationalAlerts.js";
 
 /**
- * E140: o painel de Analytics da Vercel est? pausado, ent?o o navegador n?o
+ * E140: o painel de Analytics da Vercel está pausado, então o navegador não
  * tinha para onde mandar o erro. `site_private.client_errors` guarda a
  * ocorr?ncia e esta checagem vira alerta para o operador quando o volume passa
  * do limite, por uma rota do site.

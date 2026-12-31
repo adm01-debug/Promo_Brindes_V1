@@ -394,7 +394,7 @@ export function parseSiteQuoteStatusChange(data: unknown): SiteQuoteStatusChange
 export type SiteQuoteOutcome = 'won' | 'lost';
 
 // Lista aprovada (E262/N25). O banco recusa qualquer motivo fora dela pelo gatilho
-// quote_request_events_loss_reason, ent?o esta lista e a mesma de site_private.quote_loss_reasons.
+// quote_request_events_loss_reason, então esta lista e a mesma de site_private.quote_loss_reasons.
 export const SITE_LOSS_REASONS = [
   { slug: 'preco', label: 'Preço acima do esperado' },
   { slug: 'prazo', label: 'Prazo de entrega' },

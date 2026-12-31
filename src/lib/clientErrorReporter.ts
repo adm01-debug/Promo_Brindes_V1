@@ -1,20 +1,20 @@
 /**
  * E140 ? fila local de erros do cliente.
  *
- * O Analytics da Vercel est? pausado, ent?o `reportClientError` n?o avisava
- * ningu?m. Aqui o erro sai do navegador e vira linha em
+ * O Analytics da Vercel está pausado, então `reportClientError` não avisava
+ * ninguém. Aqui o erro sai do navegador e vira linha em
  * `site_private.client_errors` (via /api/client-errors) para quem opera ver.
  *
  * Regras que o produto exige:
- * - nada de dado pessoal: s? classe, rota j? redigida, motivo t?cnico curto e
+ * - nada de dado pessoal: s? classe, rota já redigida, motivo t?cnico curto e
  *   o c?digo do incidente (mesmo crit?rio de `describeErrorReason`);
- * - erro de coletor nunca vira erro novo na tela de quem j? est? com erro;
+ * - erro de coletor nunca vira erro novo na tela de quem já está com erro;
  * - rede caiu? fica numa fila curta no `localStorage` e sai na pr?xima visita.
  */
 
 export const CLIENT_ERROR_QUEUE_KEY = "promo:client-errors";
 export const CLIENT_ERROR_QUEUE_LIMIT = 20;
-/** Lote da requisi??o; o endpoint aceita at? 10 (CLIENT_ERROR_BATCH_LIMIT). */
+/** Lote da requisi??o; o endpoint aceita até 10 (CLIENT_ERROR_BATCH_LIMIT). */
 export const CLIENT_ERROR_BATCH_SIZE = 10;
 
 export interface QueuedClientError {
@@ -73,7 +73,7 @@ function writeClientErrorQueue(queue: QueuedClientError[], storage: Storage | nu
   try {
     storage.setItem(CLIENT_ERROR_QUEUE_KEY, JSON.stringify(queue.slice(-CLIENT_ERROR_QUEUE_LIMIT)));
   } catch {
-    // Cota cheia: a fila ? descart?vel, o erro j? foi registrado uma vez no console.
+    // Cota cheia: a fila ? descart?vel, o erro já foi registrado uma vez no console.
   }
 }
 
@@ -118,7 +118,7 @@ export function clientErrorEntry(
   };
 }
 
-/** Manda a fila em lotes; o que n?o saiu continua guardado. */
+/** Manda a fila em lotes; o que não saiu continua guardado. */
 export async function flushClientErrorQueue(
   options: { fetchImpl?: typeof fetch; storage?: Storage | null; endpoint?: string } = {},
 ): Promise<number> {
