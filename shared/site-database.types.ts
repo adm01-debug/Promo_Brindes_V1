@@ -742,6 +742,7 @@ export type Database = {
           p_acao: string
           p_item_ref?: string
           p_nome_opcional?: string
+          p_recado?: string
           p_token: string
         }
         Returns: Json
@@ -975,6 +976,7 @@ export type Database = {
           id: string
           item_ref: string | null
           nome_opcional: string | null
+          recado: string | null
           token: string
         }
         Insert: {
@@ -983,6 +985,7 @@ export type Database = {
           id?: string
           item_ref?: string | null
           nome_opcional?: string | null
+          recado?: string | null
           token: string
         }
         Update: {
@@ -991,6 +994,7 @@ export type Database = {
           id?: string
           item_ref?: string | null
           nome_opcional?: string | null
+          recado?: string | null
           token?: string
         }
         Relationships: []
