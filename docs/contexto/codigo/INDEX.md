@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `19f86d37cbde3b07798d46dc0f54e929ef5bf97e` (2026-12-31T08:53:11Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f576293ff78c0f93d68af8eff5b3abf76b401d73` (2026-12-31T09:54:52Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2013 |
 | arquivos_codigo | 1113 |
-| linhas_codigo | 153431 |
+| linhas_codigo | 153505 |
 | rotas | 66 |
 | rotas_http_backend | 29 |
 | vistas_por_id | 0 |
@@ -223,15 +223,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (218)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (217)
 - docs/execucao/PLANO_Z_PROGRESSO.md (65)
 - scripts/check-performance-budget.mjs (59)
 - src/styles.css (46)
 - e2e/smoke.spec.ts (29)
 - src/pages/QuotePage.tsx (27)
 - docs/plano-z/04-blocos-G-H.md (26)
-- docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (25)
 - docs/DATABASE_DICTIONARY.md (24)
+- docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (24)
 - src/lib/analytics.ts (24)
 - src/components/QuoteDrawer.tsx (23)
 - src/pages/ProductPage.tsx (23)
@@ -486,6 +486,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-31 `f576293` feat(whatsapp): confirmacao diz quando a primeira resposta comeca (Z-221/A15) (#890)
+- 2026-12-31 `bdbde58` fix(e2e): assercao do Playwright espera 15 s no CI (#849) (#886)
 - 2026-12-31 `19f86d3` fix: corrige acentuacao corrompida em comentarios (4 arquivos)
 - 2026-12-31 `e5699a8` feat(perdidos): 7 motivos de perda no site com RPC protegida
 - 2026-12-31 `3e6e794` feat(z222): o SLA de primeira resposta mostra quando venceu, nao so quantas horas passaram (#880)
@@ -499,8 +501,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-30 `54e2c0c` chore(garimpo): inventario das 6 fontes provado byte a byte (#877)
 - 2026-12-30 `d36f6a2` feat(observabilidade): funil do site por etapa, sem dado de pessoa (E140) (#869)
 - 2026-12-30 `6067362` chore(deps): bump minimatch from 11.0.10 to 11.0.31 (#872)
-- 2026-12-30 `4a8a123` feat: as 40 fichas dos produtos curados e a prova do vídeo voltam para a main (Z-163, Z-164, Z-145) (#871)
-- 2026-12-29 `3aaa4bc` feat(observabilidade): o erro que aparece na tela do visitante passa a ser registrado e avisado (E140) (#865)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

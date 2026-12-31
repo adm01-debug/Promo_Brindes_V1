@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `19f86d37cb` · branch `main` · 2026-12-31 08:54 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f576293ff7` · branch `main` · 2026-12-31 09:56 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1298,6 +1298,10 @@ _nenhum item encontrado_
   ```
   const origin = header(request, 'origin'); const allowedOrigins = allowedSiteOrigins(); if (!allowedOrigins.size) { throw new RequestValidationError('O recebimento online ainda não está configurado.', 503, 'origin_not_configured'); } if (!allowedOrigins.has(origin)) { throw new RequestValidationError('Origem não autorizada.', 403, 'origin_not_allowed'); }
   ```
+- **valor(tipo: string)** — `api/_lib/notificationProviders.ts`
+  ```
+  partes.find((parte) => parte.type === tipo)?.value ?? '';
+  ```
 - **valor(tipo: string)** — `api/_lib/pedidosParados.ts`
   ```
   partes.find((parte) => parte.type === tipo)?.value ?? '';
@@ -1982,6 +1986,7 @@ _nenhum item encontrado_
 
 | Trecho | Arquivo |
 |---|---|
+| `expect: { timeout: 15000 },` | `playwright.config.ts` |
 | `body: JSON.stringify({ expiresIn: 60 }),` | `api/customer-proposals.ts` |
 | `if (difference > 10 * 60_000 \|\| difference < -7 * 24 * 60 * 60_000) {` | `api/_lib/contracts.ts` |
 | `export const CAMPAIGN_TOKEN_TTL_SECONDS = 30 * 24 * 60 * 60;` | `shared/campaignToken.ts` |
@@ -2421,7 +2426,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (6502 testes em 629 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6504 testes em 629 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2460,11 +2465,11 @@ _nenhum item encontrado_
 | `site-supabase/supabase/tests/database/cron_heartbeat.test.sql` | 33 | tabela de heartbeat existe · RPC de registro existe · RPC de verificacao existe · a tabela nasce com os tres crons agendados em vercel.json … |
 | `src/lib/useCatalogPageState.test.tsx` | 33 | filtro de data comemorativa (N-057) · mostra o nome da data e conta como filtro ativo · remover a data mantém os outros filtros · chips como fonte unica da contagem (N-164) … |
 | `tests/validate-product-content.node.mjs` | 33 | produto minimo (so sku e atualizadoEm) passa no esquema · reprova campo nao previsto e tipo errado · reprova data fora do formato e sku fora do padrao · texturas exige foto, alt e origem … |
+| `tests/api/notifications.test.ts` | 33 | worker de comprovantes do orçamento · recusa chamada sem o segredo agendado · não reivindica a fila enquanto nenhum provedor estiver configurado, mas mede o tamanho dela · fila velha sem provedor configurado alerta o canal operacional … |
 | `tests/api/shared-selections.test.ts` | 33 | links persistentes de seleção · cria link opaco, sem dados de produto ou contato no banco público · preserva a composição do kit e rejeita aritmética adulterada · preserva alternativas no envio e na leitura, sem incluir campos privados … |
 | `tests/scripts/docs-inventarios.test.ts` | 33 | matriz risco → camada de teste (PF-103, NOVO-DOC-03) · não grava contagem fixa de arquivos na tabela de camadas · linha que cita um spec e2e existente não declara o risco sem e2e nem pendente de PR · cita o e2e do anexo do briefing, que existe desde o PR #206 … |
 | `tests/catalog-public-contract.node.mjs` | 32 | aceita somente o contrato público exato de 36 colunas · falha se uma coluna esperada sumir ou uma coluna nova aparecer · falha explicitamente se preço, estoque ou fornecedor forem expostos · recusa identificador, arrays e swatches incompatíveis … |
 | `src/lib/mockup/particleReveal.test.ts` | 31 | sampleRevealPoints · em foto de fundo branco, os pontos caem só sobre o produto · em PNG transparente, usa o alfa para separar o produto · o contorno do logo vira ponto forte, não some dentro do produto … |
-| `tests/api/notifications.test.ts` | 31 | worker de comprovantes do orçamento · recusa chamada sem o segredo agendado · não reivindica a fila enquanto nenhum provedor estiver configurado, mas mede o tamanho dela · fila velha sem provedor configurado alerta o canal operacional … |
 | `tests/api/site-page.test.ts` | 31 | HTML inicial das páginas estáticas · Z-022: a home serve os itens do feed no HTML e publica ItemList · Z-022: curadoria serve título, texto e checkpoints e continua 200 sem catálogo · entrega metadados específicos para catálogo e não indexa o detalhe privado … |
 | `site-supabase/supabase/tests/database/briefing_no_aviso_e_lembrete.test.sql` | 30 | verba · canal de resposta · publico · ocasiao pelo codigo, nao pelo texto do navegador … |
 | `site-supabase/supabase/tests/database/notification_provider_events.test.sql` | 30 | entrega ganha estado terminal pós-aceite (Etapa 30) · devolução guarda a categoria curta do provedor · reclamação é rastreada independentemente da entrega · deduplicação de eventos de webhook fica em tabela própria … |

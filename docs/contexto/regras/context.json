@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "19f86d37cbde3b07798d46dc0f54e929ef5bf97e",
+  "sha": "f576293ff78c0f93d68af8eff5b3abf76b401d73",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-31 08:54 UTC",
+  "generated_at": "2026-12-31 09:56 UTC",
   "files_total": 1811,
   "code_files": 1336,
-  "code_lines": 190658,
+  "code_lines": 190732,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "137f4e71f43acd49",
+ "facts_hash": "2bf45588b3ec51be",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -15972,7 +15972,7 @@
   {
    "module": "(raiz)",
    "files": 4,
-   "lines": 302,
+   "lines": 309,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -16006,7 +16006,7 @@
   {
    "module": "api",
    "files": 87,
-   "lines": 11108,
+   "lines": 11134,
    "tables": [],
    "exports": [
     "approval-token.ts: handler, async",
@@ -17258,7 +17258,7 @@
   {
    "module": "tests",
    "files": 192,
-   "lines": 27377,
+   "lines": 27418,
    "tables": [
     "constructor",
     "quote_requests",
@@ -26571,6 +26571,12 @@
     "kind": "escreve"
    },
    {
+    "file": "api/_lib/notificationProviders.ts",
+    "field": "type",
+    "value": "text",
+    "kind": "escreve"
+   },
+   {
     "file": "shared/catalogAccess.ts",
     "field": "role",
     "value": "anon",
@@ -27917,6 +27923,12 @@
     "body": "const origin = header(request, 'origin'); const allowedOrigins = allowedSiteOrigins(); if (!allowedOrigins.size) { throw new RequestValidationError('O recebimento online ainda não está configurado.', 503, 'origin_not_configured'); } if (!allowedOrigins.has(origin)) { throw new RequestValidationError('Origem não autorizada.', 403, 'origin_not_allowed'); }"
    },
    {
+    "file": "api/_lib/notificationProviders.ts",
+    "name": "valor",
+    "params": "tipo: string",
+    "body": "partes.find((parte) => parte.type === tipo)?.value ?? '';"
+   },
+   {
     "file": "api/_lib/pedidosParados.ts",
     "name": "valor",
     "params": "tipo: string",
@@ -28428,6 +28440,10 @@
    }
   ],
   "temporal": [
+   {
+    "file": "playwright.config.ts",
+    "line": "expect: { timeout: 15000 },"
+   },
    {
     "file": "api/customer-proposals.ts",
     "line": "body: JSON.stringify({ expiresIn: 60 }),"
@@ -51794,6 +51810,14 @@
    },
    {
     "file": "tests/api/notifications.test.ts",
+    "name": "Z-221: o template de confirmacao diz quando a primeira resposta comeca"
+   },
+   {
+    "file": "tests/api/notifications.test.ts",
+    "name": "Z-221/A15: fora do expediente, a confirmacao aponta a proxima abertura util"
+   },
+   {
+    "file": "tests/api/notifications.test.ts",
     "name": "WhatsApp com retomada não reenvia quando um aceite anterior já foi persistido (R19/R21)"
    },
    {
@@ -66495,13 +66519,16 @@
   },
   "playwright.config.ts": {
    "path": "playwright.config.ts",
-   "lines": 48,
+   "lines": 55,
    "exports": [
     "default defineConfig"
    ],
    "env": [
     "CI",
     "PLAYWRIGHT_PORT"
+   ],
+   "temporal": [
+    "expect: { timeout: 15000 },"
    ]
   },
   "vite.config.ts": {
@@ -68207,7 +68234,7 @@
   },
   "api/_lib/notificationProviders.ts": {
    "path": "api/_lib/notificationProviders.ts",
-   "lines": 266,
+   "lines": 292,
    "exports": [
     "function safeText",
     "function safeMultilineText",
@@ -68225,6 +68252,7 @@
     "function whatsappRequestConfig",
     "function sendWhatsApp",
     "function whatsappChannelConfigured",
+    "function primeiraResposta",
     "function emailChannelConfigured",
     "function configuredChannels"
    ],
@@ -68273,12 +68301,24 @@
      "field": "type",
      "value": "text",
      "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "text",
+     "kind": "escreve"
     }
    ],
    "rule_comments": [
     "linha não foi atualizada (lease expirado ou status já mudou) e nunca deve"
    ],
    "doc": "Transporte dos provedores de notificação (e-mail e WhatsApp) e a política de canais configurados. Extraído de api/notifications.ts no E-176: o handler e a fila ficam lá; aqui só mora a conversa com o mundo externo.",
+   "calc_fns": [
+    {
+     "name": "valor",
+     "params": "tipo: string",
+     "body": "partes.find((parte) => parte.type === tipo)?.value ?? '';"
+    }
+   ],
    "side_effects": [
     "sendEmail",
     "sendWhatsApp"
@@ -92841,7 +92881,7 @@
   },
   "tests/api/notifications.test.ts": {
    "path": "tests/api/notifications.test.ts",
-   "lines": 710,
+   "lines": 751,
    "is_test": true,
    "env": [
     "CRON_SECRET",
@@ -92875,6 +92915,8 @@
     "aceita Retry-After por data HTTP do WhatsApp, limitado a um dia",
     "Etapa 28: drena um segundo lote quando o primeiro vem cheio",
     "só envia WhatsApp por template quando o canal foi enfileirado",
+    "Z-221: o template de confirmacao diz quando a primeira resposta comeca",
+    "Z-221/A15: fora do expediente, a confirmacao aponta a proxima abertura util",
     "WhatsApp com retomada não reenvia quando um aceite anterior já foi persistido (R19/R21)",
     "não chama a Meta quando a intenção durável não pôde ser confirmada no banco",
     "não chama a Meta quando o marcador de intenção retorna um booleano malformado",
@@ -94858,10 +94900,30 @@
   }
  },
  "git": {
-  "sha": "19f86d37cbde3b07798d46dc0f54e929ef5bf97e",
+  "sha": "f576293ff78c0f93d68af8eff5b3abf76b401d73",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "f576293",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "feat(whatsapp): confirmacao diz quando a primeira resposta comeca (Z-221/A15) (#890)",
+    "files": [
+     "api/_lib/notificationProviders.ts",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "tests/api/notifications.test.ts"
+    ]
+   },
+   {
+    "sha": "bdbde58",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(e2e): assercao do Playwright espera 15 s no CI (#849) (#886)",
+    "files": [
+     "playwright.config.ts"
+    ]
+   },
    {
     "sha": "19f86d3",
     "date": "2026-12-31",
@@ -95424,69 +95486,12 @@
      "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
      "scripts/check-performance-budget.mjs"
     ]
-   },
-   {
-    "sha": "e3f1c9d",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix: links para páginas desligadas somem do rodapé, do mapa do site e do sitemap (#838)",
-    "files": [
-     "api/_lib/ideasPrompt.ts",
-     "api/ideas.ts",
-     "api/sitemap.ts",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/agentes/vercel-deploy.md",
-     "docs/execucao/PLANO_Z_PROGRESSO.md",
-     "shared/flagRoutes.ts",
-     "shared/ideaResult.ts",
-     "src/App.tsx",
-     "src/components/feed/FeedJourneyChip.test.tsx",
-     "src/components/feed/FeedJourneyChip.tsx",
-     "src/components/feed/useFeedSource.test.tsx",
-     "src/components/feed/useFeedSource.ts",
-     "src/lib/featureFlags.test.ts",
-     "src/lib/featureFlags.ts",
-     "src/lib/navigation.ts",
-     "src/pages/ApprovalPage.test.tsx",
-     "src/pages/ApprovalPage.tsx",
-     "src/pages/CampaignResultPage.tsx",
-     "src/pages/IdeaAiPage.test.tsx",
-     "src/pages/IdeaAiPage.tsx",
-     "src/pages/QuizPage.test.tsx",
-     "src/pages/QuizPage.tsx",
-     "src/pages/SiteMapPage.test.tsx",
-     "src/pages/SiteMapPage.tsx",
-     "tests/api/ideas.test.ts",
-     "tests/api/sitemap.test.ts",
-     "tests/ui/rotas-por-flag.test.tsx"
-    ]
-   },
-   {
-    "sha": "15b4fa3",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "[DDL] fix(privacidade): o aviso diz que guardamos os dados e como pedir exclusão ou bloqueio (#837)",
-    "files": [
-     "api/_lib/contracts.ts",
-     "api/_lib/schemas/lead.ts",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "e2e/account-journeys.spec.ts",
-     "shared/privacyNotice.ts",
-     "site-supabase/supabase/migrations/20261227050000_bump_privacy_notice_guarda_dos_dados.sql",
-     "site-supabase/supabase/tests/database/privacy_notice_versions.test.sql",
-     "src/components/SavedSelections.tsx",
-     "src/pages/BackofficePage.tsx",
-     "src/pages/CustomerQuotePage.tsx",
-     "src/pages/PrivacyPage.test.tsx",
-     "src/pages/PrivacyPage.tsx",
-     "tests/api/privacy-notice-version.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    17
+    16
    ],
    [
     "docs/DATABASE_DICTIONARY.md",
@@ -95498,7 +95503,7 @@
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
-    7
+    6
    ],
    [
     "docs/DATABASE_FUNCTION_CONTRACTS.md",
@@ -95513,12 +95518,12 @@
     4
    ],
    [
-    "src/pages/PrivacyPage.tsx",
+    "e2e/smoke.spec.ts",
     4
    ],
    [
-    "e2e/smoke.spec.ts",
-    4
+    "api/_lib/notificationProviders.ts",
+    3
    ],
    [
     "src/lib/commercialBackofficeContract.ts",
@@ -95541,15 +95546,11 @@
     3
    ],
    [
-    "src/pages/BackofficePage.tsx",
-    3
-   ],
-   [
     "scripts/check-performance-budget.mjs",
     3
    ],
    [
-    "src/pages/PrivacyPage.test.tsx",
+    "src/pages/PrivacyPage.tsx",
     3
    ],
    [
@@ -95563,6 +95564,10 @@
    [
     "scripts/gerar-indice-etapas.mjs",
     3
+   ],
+   [
+    "api/_lib/clientErrorAlerts.ts",
+    2
    ]
   ]
  }

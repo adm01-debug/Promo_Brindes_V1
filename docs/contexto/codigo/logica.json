@@ -758,6 +758,7 @@
     "confirmationContext",
     "emailChannelConfigured",
     "itemDescription",
+    "primeiraResposta",
     "safeBriefing",
     "safeCampaign",
     "safeDate",
@@ -771,7 +772,7 @@
     "whatsappRequestConfig"
    ],
    "export_default": null,
-   "linhas": 266,
+   "linhas": 292,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -794,7 +795,7 @@
     "api",
     "api/_lib"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {

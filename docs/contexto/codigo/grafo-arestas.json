@@ -101,7 +101,8 @@
   ],
   "api/_lib/notificationProviders.ts": [
    "api/_lib/notificationTypes.ts",
-   "api/_lib/replyPromise.ts"
+   "api/_lib/replyPromise.ts",
+   "shared/businessHours.ts"
   ],
   "api/_lib/operationalAlerts.ts": [
    "api/_lib/internalEmail.ts",

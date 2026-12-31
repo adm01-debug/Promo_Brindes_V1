@@ -4134,12 +4134,13 @@
   {
    "arquivo": "tests/api/notifications.test.ts",
    "tipo": "unit",
-   "linhas": 710,
+   "linhas": 751,
    "testa": [
     "api/_lib/leadHandler.ts",
+    "api/_lib/notificationProviders.ts",
     "api/notifications.ts"
    ],
-   "casos": 29
+   "casos": 31
   },
   {
    "arquivo": "tests/api/og-card.test.ts",
@@ -5500,7 +5501,7 @@
   "api/_lib/identifiers.ts": 1,
   "api/_lib/imageMetadata.ts": 1,
   "api/_lib/leadHandler.ts": 14,
-  "api/_lib/notificationProviders.ts": 1,
+  "api/_lib/notificationProviders.ts": 2,
   "api/_lib/notificationTypes.ts": 1,
   "api/_lib/operationalAlerts.ts": 4,
   "api/_lib/pageShell.ts": 3,

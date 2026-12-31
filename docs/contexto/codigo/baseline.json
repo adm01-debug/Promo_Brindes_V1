@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "19f86d37cbde3b07798d46dc0f54e929ef5bf97e",
+  "commit": "f576293ff78c0f93d68af8eff5b3abf76b401d73",
   "branch": "main",
-  "data_commit": "2026-12-31T08:53:11Z",
+  "data_commit": "2026-12-31T09:54:52Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "f576293",
+    "data": "2026-12-31",
+    "assunto": "feat(whatsapp): confirmacao diz quando a primeira resposta comeca (Z-221/A15) (#890)"
+   },
+   {
+    "sha": "bdbde58",
+    "data": "2026-12-31",
+    "assunto": "fix(e2e): assercao do Playwright espera 15 s no CI (#849) (#886)"
+   },
    {
     "sha": "19f86d3",
     "data": "2026-12-31",
@@ -121,23 +131,13 @@
     "sha": "ccd3f5a",
     "data": "2026-12-28",
     "assunto": "[DDL] feat(comercial): o briefing chega no aviso e pedido sem resposta é lembrado (#835)"
-   },
-   {
-    "sha": "51e0136",
-    "data": "2026-12-28",
-    "assunto": "chore(deps): bump the actions-minor-and-patch group across 1 directory with 3 updates (#847)"
-   },
-   {
-    "sha": "5c17497",
-    "data": "2026-12-28",
-    "assunto": "chore(deps): bump the npm-minor-and-patch group with 7 updates (#845)"
    }
   ],
-  "arquivos_mudados_7d": 528,
+  "arquivos_mudados_7d": 529,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 218
+    "mudancas": 217
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 218
+    "mudancas": 217
    },
    {
     "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -226,11 +226,11 @@
     "mudancas": 26
    },
    {
-    "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
-    "mudancas": 25
+    "arquivo": "docs/DATABASE_DICTIONARY.md",
+    "mudancas": 24
    },
    {
-    "arquivo": "docs/DATABASE_DICTIONARY.md",
+    "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
     "mudancas": 24
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2013,
   "arquivos_codigo": 1113,
-  "linhas_codigo": 153431,
+  "linhas_codigo": 153505,
   "rotas": 66,
   "rotas_http_backend": 29,
   "vistas_por_id": 0,
@@ -336,7 +336,7 @@
  "por_pasta": {
   "api/_lib": {
    "arquivos": 57,
-   "linhas": 6342
+   "linhas": 6368
   },
   "api/approval-token.ts": {
    "arquivos": 1,
@@ -688,7 +688,7 @@
   },
   "playwright.config.ts": {
    "arquivos": 1,
-   "linhas": 48
+   "linhas": 55
   },
   "scripts/_lib": {
    "arquivos": 1,
@@ -1132,7 +1132,7 @@
   },
   "tests/api": {
    "arquivos": 73,
-   "linhas": 12961
+   "linhas": 13002
   },
   "tests/atendimento-roteiro.node.mjs": {
    "arquivos": 1,
