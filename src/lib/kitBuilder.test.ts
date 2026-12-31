@@ -125,7 +125,19 @@ describe('kitBoxEstimate', () => {
     const estimate = kitBoxEstimate([measured('a', 'Caneca', 8, 9, 8)]);
     expect(estimate.fit).toBe('cabe');
     expect(estimate.usedLiters).toBeCloseTo(0.58, 2);
-    expect(estimate.smallest?.id).toBe('envelope');
+    // A caneca tem 8 cm no menor lado e o envelope, 4 cm de altura: so a compacta serve.
+    expect(estimate.smallest?.id).toBe('compacta');
+  });
+
+  it('volume cabe mas o lado nao: item comprido passa para a caixa em que entra', () => {
+    const estimate = kitBoxEstimate([measured('a', 'Guarda-chuva curto', 4, 4, 45)]);
+    expect(estimate.smallest?.id).toBe('kit-corporativo');
+    expect(kitBoxEstimate([measured('a', 'Guarda-chuva', 5, 5, 60)])).toMatchObject({ fit: 'nao-cabe', smallest: null });
+  });
+
+  it('o item pode entrar deitado: a ordem das medidas nao muda o encaixe', () => {
+    expect(kitBoxEstimate([measured('a', 'Caderno', 30, 21, 2)]).smallest?.id).toBe('envelope');
+    expect(kitBoxEstimate([measured('a', 'Caderno', 2, 30, 21)]).smallest?.id).toBe('envelope');
   });
 
   it('volume quase no limite da caixa: apertado', () => {

@@ -140,9 +140,20 @@ function itemVolumeLiters(component: KitComponent): number | null {
   return (widthCm * heightCm * lengthCm * units) / 1000;
 }
 
+/** O item entra na caixa em alguma posicao: lados do menor para o maior, um a um. */
+function fitsInside({ dimensions }: CatalogProduct, { inner }: KitBox): boolean {
+  const { widthCm, heightCm, lengthCm } = dimensions ?? {};
+  // Sem medida nao da para negar o encaixe: a tela lista o item a parte.
+  if (!widthCm || !heightCm || !lengthCm) return true;
+  const item = [widthCm, heightCm, lengthCm].sort((a, b) => a - b);
+  const box = [inner.widthCm, inner.heightCm, inner.lengthCm].sort((a, b) => a - b);
+  return item.every((side, index) => side <= box[index]!);
+}
+
 /**
  * Z-173: "cabe" quando a menor caixa tem pelo menos 15% de sobra, "apertado"
- * entre 0% e 15% e "nao-cabe" quando nenhuma caixa serve. Sem nenhuma medida no
+ * entre 0% e 15% e "nao-cabe" quando nenhuma caixa serve. Servir e ter volume e
+ * lado: um item de 60 cm nao entra numa caixa de 32 cm. Sem nenhuma medida no
  * catalogo nao da para afirmar nada: o resultado e "sem-medida" e a tela convida
  * o time a montar a embalagem.
  */
@@ -152,7 +163,8 @@ export function kitBoxEstimate(components: KitComponent[], boxes: KitBox[] = kit
   const usedLiters = Number(measured.reduce((total, entry) => total + (entry.liters ?? 0), 0).toFixed(2));
   if (usedLiters <= 0) return { fit: 'sem-medida', usedLiters: 0, unmeasured, smallest: null, spareLiters: null };
   const ordered = [...boxes].sort((a, b) => a.usableVolumeLiters - b.usableVolumeLiters);
-  const smallest = ordered.find((box) => box.usableVolumeLiters >= usedLiters) ?? null;
+  const smallest = ordered.find((box) => box.usableVolumeLiters >= usedLiters
+    && components.every((component) => fitsInside(component.product, box))) ?? null;
   if (!smallest) return { fit: 'nao-cabe', usedLiters, unmeasured, smallest: null, spareLiters: null };
   const spareLiters = Number((smallest.usableVolumeLiters - usedLiters).toFixed(2));
   const fit: KitBoxFit = spareLiters >= smallest.usableVolumeLiters * 0.15 ? 'cabe' : 'apertado';

@@ -24,10 +24,10 @@ vi.mock('../lib/hooks', () => ({
 import KitBuilderPage from './KitBuilderPage';
 import { clearKitDraft } from '../lib/kitDraft';
 
-function product(id: string, name: string, sideCm: number, minQuantity = 1): CatalogProduct {
+function product(id: string, name: string, sideCm: number, minQuantity = 1, lengthCm = 10): CatalogProduct {
   return {
     id, name, sku: id, slug: id, imageUrl: '/x.svg', minQuantity, colors: [], materials: [],
-    hasCommercialPackaging: false, dimensions: { widthCm: sideCm, heightCm: sideCm, lengthCm: 10 },
+    hasCommercialPackaging: false, dimensions: { widthCm: sideCm, heightCm: sideCm, lengthCm },
   } as unknown as CatalogProduct;
 }
 
@@ -48,7 +48,7 @@ describe('resumo do montador de kit', () => {
     montar(product('p1', 'Copo', 10), product('p2', 'Garrafa', 7));
     escolher('Copo');
     escolher('Garrafa');
-    expect(resumo()).toContain('Cabe no envelope rígido.');
+    expect(resumo()).toContain('Cabe na caixa compacta.');
     escolherCaixa('padrao');
     expect(resumo()).toContain('Cabe na caixa padrão. Os itens ocupam 1,5 L e sobram 10,3 L.');
   });
@@ -62,7 +62,7 @@ describe('resumo do montador de kit', () => {
   });
 
   it('não recomenda a caixa ampla quando ela é a própria caixa apertada', () => {
-    montar(product('p1', 'Copo', 47), product('p2', 'Garrafa', 7));
+    montar(product('p1', 'Copo', 32, 1, 20), product('p2', 'Garrafa', 7));
     escolher('Copo');
     escolher('Garrafa');
     escolherCaixa('ampla');
