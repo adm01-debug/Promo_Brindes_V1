@@ -3591,7 +3591,7 @@
   {
    "arquivo": "src/pages/SharedSelectionPage.test.tsx",
    "tipo": "unit",
-   "linhas": 168,
+   "linhas": 182,
    "testa": [
     "src/context/QuoteCartContext.tsx",
     "src/lib/analytics.ts",
@@ -3599,7 +3599,7 @@
     "src/lib/siteFeatureFlags.ts",
     "src/pages/SharedSelectionPage.tsx"
    ],
-   "casos": 11
+   "casos": 12
   },
   {
    "arquivo": "src/pages/SiteMapPage.test.tsx",

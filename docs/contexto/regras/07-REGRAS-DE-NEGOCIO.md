@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b457dc9d7a` · branch `main` · 2026-12-31 14:25 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e6397a54c4` · branch `main` · 2026-12-31 15:14 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1636,7 +1636,7 @@ _nenhum item encontrado_
   ```
 - **applyDuplicate()** — `src/pages/SharedSelectionPage.tsx`
   ```
-  if (visibleLoading || visibleError || !visibleItems.length || requiresSelectionReview) return; cart.replaceSelection(visibleItems); // Z-207: quem duplica herda o nome e a ideia da campanha que veio na capa. if (cover?.n && cover.n !== 'Selecao de brindes') cart.setSelectionTitle(cover.n); if (cover?.s) cart.setSelectionIdea(cover.s); setDuplicateConfirmationOpen(false); cart.setDrawerOpen(true, 'auto');
+  if (visibleLoading || visibleError || !visibleItems.length || requiresSelectionReview) return; cart.replaceSelection(visibleItems); // Z-207: quem duplica herda o nome e a ideia da campanha que veio na capa. // Título padrão não é nome de campanha; links antigos o levam sem acento. if (cover?.n && !/^Sele(?:ca|çã)o de brindes$/.test(cover.n)) cart.setSelectionTitle(cover.n); if (cover?.s) cart.setSelectionIdea(cover.s); setDuplicateConfirmationOpen(false); cart.setDrawerOpen(true, 'auto');
   ```
 - **apply()** — `src/pages/SwipePage.tsx`
   ```
@@ -1910,7 +1910,7 @@ _nenhum item encontrado_
 | `MAX_SIGNAL_COUNT` | `20` | `src/lib/feedRanking.ts` |
 | `FEED_VIEW_DWELL_MS` | `1000` | `src/lib/feedViews.ts` |
 | `FEED_VIEW_MEMORY_LIMIT` | `200` | `src/lib/feedViews.ts` |
-| `HANDOFF_TITLE` | `'Selecao de brindes \| Promo Brindes'` | `src/lib/handoffLink.ts` |
+| `HANDOFF_TITLE` | `'Seleção de brindes \| Promo Brindes'` | `src/lib/handoffLink.ts` |
 | `HANDOFF_MAX_ITEM_LINES` | `20` | `src/lib/handoffLink.ts` |
 | `CATALOG_CACHE_LIMIT` | `30` | `src/lib/hooks.ts` |
 | `REQUEST_TIMEOUT_MS` | `28_000` | `src/lib/http.ts` |
@@ -2160,11 +2160,11 @@ _nenhum item encontrado_
 | sector_demand_unavailable | `api/sector-demand.ts` |
 | A solicitação ultrapassa o limite permitido. | `api/shared-selections.ts` |
 | Ação de compartilhamento inválida. | `api/shared-selections.ts` |
-| Confira o nome da campanha e as pecas do kit. | `api/shared-selections.ts` |
+| Confira o nome da campanha e as peças do kit. | `api/shared-selections.ts` |
 | Envie o conteúdo como application/json. | `api/shared-selections.ts` |
 | Envie uma solicitação válida. | `api/shared-selections.ts` |
 | Escolha entre 1 e 50 referências para compartilhar. | `api/shared-selections.ts` |
-| O QR do presente nao esta disponivel agora. | `api/shared-selections.ts` |
+| O QR do presente não está disponível agora. | `api/shared-selections.ts` |
 | Origem não autorizada. | `api/shared-selections.ts` |
 | empty_body | `api/shared-selections.ts` |
 | Assistente indisponível no momento; tente em breve. | `api/_lib/aiProvider.ts` |
@@ -2426,7 +2426,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (6512 testes em 629 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6513 testes em 629 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2544,6 +2544,7 @@ _nenhum item encontrado_
 | `src/lib/trends.test.ts` | 15 | parseTrendDate · aceita AAAA-MM-DD e recusa o dia que nao existe · parseTrendCards · ignora JSON invalido e cartao sem campo obrigatorio … |
 | `src/pages/BackofficePage.test.tsx` | 15 | formulário de publicação de proposta no back-office · não reaproveita caminho e validade da versão publicada quando o pedido volta para curadoria · mantém o rascunho da proposta quando outra ação recarrega o mesmo pedido (E-073) · desfecho comercial: ganho ou perdido … |
 | `src/pages/MagazinePage.test.tsx` | 15 | MagazinePage (Z-189) · mostra capa, páginas de itens e fecho a partir da seleção compartilhada · oferece o canal de denúncia com o link da revista dentro do e-mail (Z-194/T07) · abre no modelo pedido pela consulta e deixa trocar de modelo … |
+| `src/pages/SharedSelectionPage.test.tsx` | 15 | SharedSelectionPage telemetria · registra a abertura do link compartilhado com a contagem de itens · nao registra a abertura quando a consulta falha · imagem de produto que nao carrega e trocada pela imagem de reserva (E-082) … |
 | `tests/api/architecture-boundaries.test.ts` | 15 | E-162: tipos HTTP fora do tratador de lead · o cron de notificações não importa o tratador de lead, então não há ciclo entre os dois · nenhum handler importa ApiRequest/ApiResponse do tratador de lead · E-163/E-164: uma única chamada de RPC ao banco isolado … |
 | `tests/api/sitemap.test.ts` | 15 | sitemap público · nunca ultrapassa 50 mil URLs incluindo páginas estáticas · página atrás de flag só entra com a flag ligada (%j) · mantém o ano das datas no fuso editorial durante a virada UTC … |
 | `shared/businessHours.test.ts` | 14 | feriados nacionais · inclui as datas fixas e os móveis de 2027 · calcula a Páscoa de anos conhecidos · horas úteis … |
@@ -2551,7 +2552,6 @@ _nenhum item encontrado_
 | `site-supabase/supabase/tests/database/customer_erasure_cascade.test.sql` | 14 | anonimizar o perfil dispara a exclusão das seleções salvas · anonimizar o perfil dispara a exclusão dos anexos de briefing · anonimizar o perfil dispara a exclusão dos favoritos de data · os três são AFTER UPDATE OF verified_email, por linha … |
 | `src/components/feed/FeedItemActions.test.tsx` | 14 | barra lateral do item (Z-054) · mostra guardar, compartilhar, abrir e ficha quando o item é produto · guardar usa o reducer do carrinho e registra feed_item_save · no limite de itens mostra o aviso e leva ao briefing sem guardar … |
 | `src/lib/productApplications.test.ts` | 14 | product applications · omite razão de material quando a ficha não declara material · declara apenas os materiais presentes no cadastro, normalizados · descreve material durável sem prometer desempenho da campanha … |
-| `src/pages/SharedSelectionPage.test.tsx` | 14 | SharedSelectionPage telemetria · registra a abertura do link compartilhado com a contagem de itens · nao registra a abertura quando a consulta falha · imagem de produto que nao carrega e trocada pela imagem de reserva (E-082) … |
 | `tests/soak-test-notification-queue.node.mjs` | 14 | percentile usa o método nearest-rank e devolve null para lista vazia · parseSoakConfig aplica os padrões e recusa valores fora do contrato · isTerminalDelivery reconhece sent, exhausted e failed com tentativas esgotadas · maxBackoffBeforeAttemptMs soma a escada de next_retry_at com o jitter máximo … |
 | `tests/api/contracts/webhook-version.contract.test.ts` | 14 | contrato de versão dos webhooks de entrada (E-042) · cobre os dois webhooks de entrada em todas as tabelas · %s · v1 retroativa: %s responde o mesmo sucesso · %s · versão  … |
 | `tests/scripts/areas-seguras-e-camadas.test.ts` | 14 | área segura nos elementos fixos (N-184) · o aviso de desfazer respeita os insets lateral e inferior · a bandeja de comparação reserva os insets no próprio preenchimento · o botão flutuante e o voltar ao topo respeitam o lado do recorte … |

@@ -702,7 +702,7 @@
   {
    "arquivo": "scripts/validate-encoding.mjs",
    "descricao": "* Guarda de texto quebrado (mojibake): acusa arquivo gravado com UTF-8 lido",
-   "linhas": 233,
+   "linhas": 218,
    "env": [],
    "npm_scripts": [
     "encoding:check"

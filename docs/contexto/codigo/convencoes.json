@@ -53,11 +53,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: textos sem acento que esperavam PRs encerradas voltam corretos (#897)",
+   "chore: registro do Plano Z volta a dizer o que está pronto (#898)",
    "fix: a caixa do kit confere o tamanho da peça e dois kits no mesmo link abrem duas caixas (#896)",
    "docs(garimpo): o inventario registra os vereditos provados desta rodada (#895)",
-   "fix(conteudo): curado sem ficha barra o validador, sem quebrar o indice nem a pasta de teste (Z-163) (#892)",
-   "test(vigia): o teste do heartbeat fixa as janelas novas dos crons (#894)",
-   "chore: relatório da auditoria de branches remotas de 31/12 (#893)"
+   "fix(conteudo): curado sem ficha barra o validador, sem quebrar o indice nem a pasta de teste (Z-163) (#892)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

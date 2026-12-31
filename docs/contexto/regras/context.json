@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "b457dc9d7a8e557849eead6194991b08006b4685",
+  "sha": "e6397a54c4ff61a414fba2b6beb97344703805e1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-31 14:25 UTC",
+  "generated_at": "2026-12-31 15:14 UTC",
   "files_total": 1812,
   "code_files": 1336,
   "code_lines": 190875,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "bb33b337ebebf1b6",
+ "facts_hash": "8b450fe5a8050608",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -16298,7 +16298,7 @@
   {
    "module": "scripts",
    "files": 70,
-   "lines": 28222,
+   "lines": 28207,
    "tables": [
     "a",
     "contacts",
@@ -16343,7 +16343,7 @@
     "validate-analytics-contract.mjs: declaredEvents, emittedEvents, auditContract, readAnalyticsBaseline",
     "validate-closure-ledger.mjs: parseCsv, validateLedger",
     "validate-commercial-claims.mjs: INVENTORY_PATH, listCodeFiles, validateClaims, findLineDrift, fixLineDrift, readInventoryFromDisk",
-    "validate-encoding.mjs: findMojibake, PENDENTES, findBrokenText, scanTree",
+    "validate-encoding.mjs: findMojibake, findBrokenText, scanTree",
     "validate-env-example.mjs: extractEnvNames, extractViteConfigEnv, findUndocumentedConfigEnvVars, findUndocumentedWorkflowSecrets, findUndocumentedEnvVars",
     "validate-error-catalog.mjs: extractErrorMessagesFromSql, findUndocumentedErrorMessages",
     "validate-migration-names.mjs: MIGRATION_DIRS, isValidCalendarTimestamp, validateMigrationFileNames, validateMigrationDirsOnDisk, validateMigrationDirsNotEmpty, validateNoTopLevelSupabaseMigrationsDir",
@@ -17075,7 +17075,7 @@
   {
    "module": "src/pages",
    "files": 82,
-   "lines": 16201,
+   "lines": 16216,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -19554,7 +19554,7 @@
    },
    {
     "file": "api/shared-selections.ts",
-    "msg": "Confira o nome da campanha e as pecas do kit."
+    "msg": "Confira o nome da campanha e as peças do kit."
    },
    {
     "file": "api/shared-selections.ts",
@@ -19570,7 +19570,7 @@
    },
    {
     "file": "api/shared-selections.ts",
-    "msg": "O QR do presente nao esta disponivel agora."
+    "msg": "O QR do presente não está disponível agora."
    },
    {
     "file": "api/shared-selections.ts",
@@ -25782,7 +25782,7 @@
    {
     "file": "src/lib/handoffLink.ts",
     "name": "HANDOFF_TITLE",
-    "value": "'Selecao de brindes | Promo Brindes'"
+    "value": "'Seleção de brindes | Promo Brindes'"
    },
    {
     "file": "src/lib/handoffLink.ts",
@@ -28430,7 +28430,7 @@
     "file": "src/pages/SharedSelectionPage.tsx",
     "name": "applyDuplicate",
     "params": "",
-    "body": "if (visibleLoading || visibleError || !visibleItems.length || requiresSelectionReview) return; cart.replaceSelection(visibleItems); // Z-207: quem duplica herda o nome e a ideia da campanha que veio na capa. if (cover?.n && cover.n !== 'Selecao de brindes') cart.setSelectionTitle(cover.n); if (cover?.s) cart.setSelectionIdea(cover.s); setDuplicateConfirmationOpen(false); cart.setDrawerOpen(true, 'auto');"
+    "body": "if (visibleLoading || visibleError || !visibleItems.length || requiresSelectionReview) return; cart.replaceSelection(visibleItems); // Z-207: quem duplica herda o nome e a ideia da campanha que veio na capa. // Título padrão não é nome de campanha; links antigos o levam sem acento. if (cover?.n && !/^Sele(?:ca|çã)o de brindes$/.test(cover.n)) cart.setSelectionTitle(cover.n); if (cover?.s) cart.setSelectionIdea(cover.s); setDuplicateConfirmationOpen(false); cart.setDrawerOpen(true, 'auto');"
    },
    {
     "file": "src/pages/SwipePage.tsx",
@@ -47411,6 +47411,10 @@
    {
     "file": "src/pages/SharedSelectionPage.test.tsx",
     "name": "mostra a capa assinada que veio junto do link"
+   },
+   {
+    "file": "src/pages/SharedSelectionPage.test.tsx",
+    "name": "duplicar com a capa "
    },
    {
     "file": "src/pages/SharedSelectionPage.test.tsx",
@@ -67538,11 +67542,11 @@
    "errors": [
     "A solicitação ultrapassa o limite permitido.",
     "Ação de compartilhamento inválida.",
-    "Confira o nome da campanha e as pecas do kit.",
+    "Confira o nome da campanha e as peças do kit.",
     "Envie o conteúdo como application/json.",
     "Envie uma solicitação válida.",
     "Escolha entre 1 e 50 referências para compartilhar.",
-    "O QR do presente nao esta disponivel agora.",
+    "O QR do presente não está disponível agora.",
     "Origem não autorizada.",
     "empty_body"
    ],
@@ -71270,10 +71274,9 @@
   },
   "scripts/validate-encoding.mjs": {
    "path": "scripts/validate-encoding.mjs",
-   "lines": 233,
+   "lines": 218,
    "exports": [
     "function findMojibake",
-    "const PENDENTES",
     "function findBrokenText",
     "function scanTree"
    ],
@@ -84399,7 +84402,7 @@
    "params": [
     {
      "name": "HANDOFF_TITLE",
-     "value": "'Selecao de brindes | Promo Brindes'"
+     "value": "'Seleção de brindes | Promo Brindes'"
     },
     {
      "name": "HANDOFF_MAX_ITEM_LINES",
@@ -90501,7 +90504,7 @@
   },
   "src/pages/SharedSelectionPage.test.tsx": {
    "path": "src/pages/SharedSelectionPage.test.tsx",
-   "lines": 168,
+   "lines": 182,
    "is_test": true,
    "tests": [
     "SharedSelectionPage telemetria",
@@ -90515,6 +90518,7 @@
     "junta com a seleção atual somando a quantidade do mesmo item",
     "carrinho vazio não oferece juntar: só a importação do link",
     "mostra a capa assinada que veio junto do link",
+    "duplicar com a capa ",
     "SharedSelectionPage saida de conversao (Z-206/A02)",
     "quem recebe o link tem a saida para montar a propria campanha",
     "link expirado continua sem a saida para nao sugerir campanha nova a quem ja saiu"
@@ -90522,7 +90526,7 @@
   },
   "src/pages/SharedSelectionPage.tsx": {
    "path": "src/pages/SharedSelectionPage.tsx",
-   "lines": 257,
+   "lines": 258,
    "exports": [
     "function SharedSelectionPage"
    ],
@@ -90535,7 +90539,7 @@
     {
      "name": "applyDuplicate",
      "params": "",
-     "body": "if (visibleLoading || visibleError || !visibleItems.length || requiresSelectionReview) return; cart.replaceSelection(visibleItems); // Z-207: quem duplica herda o nome e a ideia da campanha que veio na capa. if (cover?.n && cover.n !== 'Selecao de brindes') cart.setSelectionTitle(cover.n); if (cover?.s) cart.setSelectionIdea(cover.s); setDuplicateConfirmationOpen(false); cart.setDrawerOpen(true, 'auto');"
+     "body": "if (visibleLoading || visibleError || !visibleItems.length || requiresSelectionReview) return; cart.replaceSelection(visibleItems); // Z-207: quem duplica herda o nome e a ideia da campanha que veio na capa. // Título padrão não é nome de campanha; links antigos o levam sem acento. if (cover?.n && !/^Sele(?:ca|çã)o de brindes$/.test(cover.n)) cart.setSelectionTitle(cover.n); if (cover?.s) cart.setSelectionIdea(cover.s); setDuplicateConfirmationOpen(false); cart.setDrawerOpen(true, 'auto');"
     }
    ]
   },
@@ -94945,10 +94949,36 @@
   }
  },
  "git": {
-  "sha": "b457dc9d7a8e557849eead6194991b08006b4685",
+  "sha": "e6397a54c4ff61a414fba2b6beb97344703805e1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "e6397a5",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix: textos sem acento que esperavam PRs encerradas voltam corretos (#897)",
+    "files": [
+     "api/shared-selections.ts",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "scripts/validate-encoding.mjs",
+     "src/components/QuoteDrawer.tsx",
+     "src/lib/handoffLink.ts",
+     "src/pages/ProductPage.quantity.test.tsx",
+     "src/pages/ProductPage.tsx",
+     "src/pages/SharedSelectionPage.test.tsx",
+     "src/pages/SharedSelectionPage.tsx"
+    ]
+   },
+   {
+    "sha": "df5bb97",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "chore: registro do Plano Z volta a dizer o que está pronto (#898)",
+    "files": [
+     "docs/execucao/PLANO_Z_PROGRESSO.md"
+    ]
+   },
    {
     "sha": "b457dc9",
     "date": "2026-12-31",
@@ -95410,68 +95440,6 @@
      "src/pages/CatalogPage.tsx",
      "src/styles.css"
     ]
-   },
-   {
-    "sha": "2483d4e",
-    "date": "2026-12-28",
-    "author": "adm01-debug",
-    "subject": "fix(catalogo): o motivo do limite aparece quando a bandeja de decisao sobe (#851)",
-    "files": [
-     "e2e/smoke.spec.ts",
-     "src/lib/useCatalogPageState.ts",
-     "src/pages/CatalogPage.compare.test.tsx",
-     "src/styles.css",
-     "tests/ui/classe-so-dentro-de-media.test.ts"
-    ]
-   },
-   {
-    "sha": "f961dc1",
-    "date": "2026-12-28",
-    "author": "adm01-debug",
-    "subject": "[DDL] feat(privacidade): pedido de apagamento bloqueia e guarda tudo, inclusive nos links da pessoa (#830)",
-    "files": [
-     "api/_lib/schemas/sharedSelection.ts",
-     "api/_lib/sharedSelections.ts",
-     "api/shared-selections.ts",
-     "docs/DATABASE_DICTIONARY.md",
-     "docs/DATABASE_FUNCTION_CONTRACTS.md",
-     "docs/DATABASE_SCHEMA.md",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/RUNBOOK_PEDIDO_TITULAR.md",
-     "docs/RUNBOOK_RESTORE_SITE.md",
-     "docs/RUNBOOK_VERIFICACAO_DB.md",
-     "scripts/gerar-indice-etapas.mjs",
-     "shared/privacyNotice.ts",
-     "shared/site-database.types.ts",
-     "site-supabase/supabase/migrations/20261227020000_link_da_pessoa_e_contato_atual.sql",
-     "site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql",
-     "site-supabase/supabase/tests/database/apagamento_automatico_pausado.test.sql",
-     "site-supabase/supabase/tests/database/bloqueio_do_titular.test.sql",
-     "site-supabase/supabase/tests/database/customer_data_erasure.test.sql",
-     "site-supabase/supabase/tests/database/lead_storage.test.sql",
-     "site-supabase/supabase/tests/database/link_da_pessoa.test.sql",
-     "site-supabase/supabase/tests/database/privacy_notice_versions.test.sql",
-     "src/components/brand/BrandKitAccount.test.tsx",
-     "src/components/brand/BrandKitAccount.tsx",
-     "src/components/brand/BrandKitCard.test.tsx",
-     "src/components/brand/BrandKitCard.tsx",
-     "src/lib/contactRequest.ts",
-     "src/lib/controllerIdentity.ts",
-     "src/lib/customerAccount.delete.test.ts",
-     "src/lib/customerAccount.ts",
-     "src/lib/linkOwnership.test.ts",
-     "src/lib/linkOwnership.ts",
-     "src/lib/quoteRequest.ts",
-     "src/lib/sharedSelection.ts",
-     "src/lib/siteSupabase.ts",
-     "src/lib/siteSupabaseConfig.ts",
-     "src/pages/CustomerAccountPage.tsx",
-     "src/pages/CustomerQuotePage.tsx",
-     "src/pages/PrivacyPage.test.tsx",
-     "src/pages/PrivacyPage.tsx",
-     "tests/api/shared-selections.test.ts",
-     "tests/planos-indice.node.mjs"
-    ]
    }
   ],
   "hot_files": [
@@ -95480,47 +95448,39 @@
     15
    ],
    [
-    "docs/DATABASE_DICTIONARY.md",
-    8
-   ],
-   [
-    "shared/site-database.types.ts",
+    "docs/execucao/PLANO_Z_PROGRESSO.md",
     7
    ],
    [
-    "docs/execucao/PLANO_Z_PROGRESSO.md",
+    "docs/DATABASE_DICTIONARY.md",
+    7
+   ],
+   [
+    "shared/site-database.types.ts",
     6
    ],
    [
     "docs/DATABASE_FUNCTION_CONTRACTS.md",
-    5
+    4
    ],
    [
     "docs/DATABASE_SCHEMA.md",
-    5
+    4
+   ],
+   [
+    "src/pages/SharedSelectionPage.tsx",
+    3
    ],
    [
     "src/lib/commercialBackofficeContract.ts",
     3
    ],
    [
-    "docs/RUNBOOK_RESTORE_SITE.md",
-    3
+    "api/shared-selections.ts",
+    2
    ],
    [
-    "docs/RUNBOOK_VERIFICACAO_DB.md",
-    3
-   ],
-   [
-    "site-supabase/supabase/tests/database/lead_storage.test.sql",
-    3
-   ],
-   [
-    "src/styles.css",
-    3
-   ],
-   [
-    "src/pages/SharedSelectionPage.tsx",
+    "src/pages/SharedSelectionPage.test.tsx",
     2
    ],
    [
@@ -95553,6 +95513,14 @@
    ],
    [
     "api/_lib/clientErrorAlerts.ts",
+    2
+   ],
+   [
+    "api/client-errors.ts",
+    2
+   ],
+   [
+    "src/lib/clientErrorReporter.ts",
     2
    ]
   ]

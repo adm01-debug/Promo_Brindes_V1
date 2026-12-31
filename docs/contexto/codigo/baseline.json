@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b457dc9d7a8e557849eead6194991b08006b4685",
+  "commit": "e6397a54c4ff61a414fba2b6beb97344703805e1",
   "branch": "main",
-  "data_commit": "2026-12-31T13:31:58Z",
+  "data_commit": "2026-12-31T14:11:48Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "e6397a5",
+    "data": "2026-12-31",
+    "assunto": "fix: textos sem acento que esperavam PRs encerradas voltam corretos (#897)"
+   },
+   {
+    "sha": "df5bb97",
+    "data": "2026-12-31",
+    "assunto": "chore: registro do Plano Z volta a dizer o que está pronto (#898)"
+   },
    {
     "sha": "b457dc9",
     "data": "2026-12-31",
@@ -121,23 +131,13 @@
     "sha": "3aaa4bc",
     "data": "2026-12-29",
     "assunto": "feat(observabilidade): o erro que aparece na tela do visitante passa a ser registrado e avisado (E140) (#865)"
-   },
-   {
-    "sha": "bd95809",
-    "data": "2026-12-29",
-    "assunto": "feat(selecao): quem recebe o link compartilhado tem a saida para montar a propria campanha (Z-206) (#859)"
-   },
-   {
-    "sha": "259c4ce",
-    "data": "2026-12-29",
-    "assunto": "[DDL] fix(vigia): retenção volta à janela de 24 h e site pausado vira aviso (#858)"
    }
   ],
-  "arquivos_mudados_7d": 532,
+  "arquivos_mudados_7d": 533,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 214
+    "mudancas": 213
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 66
+    "mudancas": 67
    },
    {
     "pasta": "scripts/check-performance-budget.mjs",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 214
+    "mudancas": 213
    },
    {
     "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 66
+    "mudancas": 67
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
@@ -222,10 +222,6 @@
     "mudancas": 26
    },
    {
-    "arquivo": "e2e/smoke.spec.ts",
-    "mudancas": 25
-   },
-   {
     "arquivo": "docs/DATABASE_DICTIONARY.md",
     "mudancas": 24
    },
@@ -234,15 +230,19 @@
     "mudancas": 24
    },
    {
+    "arquivo": "src/components/QuoteDrawer.tsx",
+    "mudancas": 24
+   },
+   {
     "arquivo": "src/lib/analytics.ts",
     "mudancas": 24
    },
    {
-    "arquivo": "src/components/QuoteDrawer.tsx",
-    "mudancas": 23
+    "arquivo": "src/pages/ProductPage.tsx",
+    "mudancas": 24
    },
    {
-    "arquivo": "src/pages/ProductPage.tsx",
+    "arquivo": "e2e/smoke.spec.ts",
     "mudancas": 23
    },
    {
@@ -270,15 +270,15 @@
     "mudancas": 18
    },
    {
-    "arquivo": "src/pages/KitBuilderPage.tsx",
-    "mudancas": 18
-   },
-   {
     "arquivo": "docs/inventario-afirmacoes/INVENTARIO.md",
     "mudancas": 17
    },
    {
     "arquivo": "src/components/Layout.tsx",
+    "mudancas": 17
+   },
+   {
+    "arquivo": "src/pages/KitBuilderPage.tsx",
     "mudancas": 17
    },
    {
@@ -290,11 +290,11 @@
     "mudancas": 16
    },
    {
-    "arquivo": "tests/api/site-page.test.ts",
+    "arquivo": "src/pages/SharedSelectionPage.tsx",
     "mudancas": 16
    },
    {
-    "arquivo": "vercel.json",
+    "arquivo": "tests/api/site-page.test.ts",
     "mudancas": 16
    }
   ],
@@ -872,7 +872,7 @@
   },
   "scripts/validate-encoding.mjs": {
    "arquivos": 1,
-   "linhas": 233
+   "linhas": 218
   },
   "scripts/validate-env-example.mjs": {
    "arquivos": 1,
@@ -1116,7 +1116,7 @@
   },
   "src/pages": {
    "arquivos": 82,
-   "linhas": 16201
+   "linhas": 16216
   },
   "src/repZ287.test.tsx": {
    "arquivos": 1,
