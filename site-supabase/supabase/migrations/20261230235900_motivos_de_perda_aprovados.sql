@@ -21,14 +21,30 @@ insert into site_private.quote_loss_reasons (slug, label, position) values
 on conflict (slug) do update
   set label = excluded.label, position = excluded.position, is_active = true;
 
+-- site_private nao concede acesso direto a cliente: a lista sai por funcao
+-- security definer, como as demais leituras do portal (get_site_*).
 alter table site_private.quote_loss_reasons enable row level security;
+alter table site_private.quote_loss_reasons force row level security;
 
-drop policy if exists quote_loss_reasons_read on site_private.quote_loss_reasons;
-create policy quote_loss_reasons_read on site_private.quote_loss_reasons
-  for select to authenticated, anon
-  using (is_active);
+-- Sem policy nenhuma: site_private nao expoe tabela a role de cliente, e quem
+-- precisa ler passa pela funcao security definer abaixo ou pelo service_role
+-- (que atravessa RLS por ser dono das tabelas).
 
-grant select on site_private.quote_loss_reasons to authenticated, anon;
+create or replace function public.get_site_loss_reasons()
+returns table (slug text, label text)
+language sql
+security definer
+set search_path = ''
+stable
+as $function$
+  select r.slug, r.label
+  from site_private.quote_loss_reasons r
+  where r.is_active
+  order by r.position;
+$function$;
+
+revoke all on function public.get_site_loss_reasons() from public;
+grant execute on function public.get_site_loss_reasons() to authenticated, anon, site_api, service_role;
 
 -- 'preco' e o motivo aceito hoje por texto livre; o gatilho traduz antes de validar.
 create or replace function site_private.assert_quote_loss_reason()
