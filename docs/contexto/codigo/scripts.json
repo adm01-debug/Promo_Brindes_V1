@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 64,
+ "total": 66,
  "scripts": [
   {
    "arquivo": "scripts/_lib/supabaseDbQuery.mjs",
@@ -419,6 +419,26 @@
    ],
    "workflows": [
     "inventario-estado-semanal.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/liberar-preview-e2e.mjs",
+   "descricao": "* Encadeia `scripts/liberar-preview-e2e.sh` a partir do Node, para o registro",
+   "linhas": 16,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/liberar-preview-e2e.sh",
+   "descricao": "Libera a porta do preview antes de um passo do Playwright subir o proprio. Aqui o dono da porta e encerrado e a porta e aguardada ate fechar. Isto nao",
+   "linhas": 54,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "quality.yml"
    ],
    "orfao": false
   },

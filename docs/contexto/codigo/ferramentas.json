@@ -6,7 +6,7 @@
    "TypeScript (988)",
    "Markdown (257)",
    "SQL (221)",
-   "JavaScript (119)",
+   "JavaScript (120)",
    "JSON (114)",
    "CSS (37)",
    "YAML (26)",
@@ -139,6 +139,8 @@
    "test:database-docs": "node --test tests/generate-database-docs.node.mjs",
    "test:e2e": "playwright test --project=desktop-chromium --project=mobile-chromium --project=tablet-chromium --project=mobile-landscape-chromium",
    "test:e2e:cross-browser": "playwright test --project=desktop-firefox --project=desktop-webkit --workers=1",
+   "test:e2e:cross-firefox": "playwright test --project=desktop-firefox --workers=1",
+   "test:e2e:cross-webkit": "playwright test --project=desktop-webkit --workers=1",
    "test:env-example": "node --test tests/validate-env-example.node.mjs",
    "test:error-catalog": "node --test tests/validate-error-catalog.node.mjs",
    "test:graphify": "node --test tests/graphify-tools.node.mjs",
@@ -720,6 +722,7 @@
     "contents: read"
    ],
    "scripts_usados": [
+    "scripts/liberar-preview-e2e.sh",
     "scripts/validate-agent-instructions.mjs"
    ],
    "npm_scripts": [
@@ -727,7 +730,8 @@
     "check:performance-budget",
     "ci:docs:check",
     "ledger:check",
-    "test:e2e:cross-browser"
+    "test:e2e:cross-firefox",
+    "test:e2e:cross-webkit"
    ],
    "secrets": [
     "GITHUB_TOKEN"
@@ -768,13 +772,10 @@
    "arquivo": ".github/workflows/release.yml",
    "nome": "Release isolated database then Vercel",
    "gatilhos": [
-    "push",
     "workflow_dispatch"
    ],
    "crons": [],
-   "branches": [
-    "main"
-   ],
+   "branches": [],
    "jobs": [
     "authorize-main",
     "verify-db",
@@ -967,7 +968,7 @@
   {
    "arquivo": "docs/AUTOMACAO_LOCAL.md",
    "titulo": "Automação local — Promo_Brindes_V1",
-   "linhas": 157
+   "linhas": 159
   },
   {
    "arquivo": "docs/CONTRATOS_API.md",

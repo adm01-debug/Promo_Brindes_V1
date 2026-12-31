@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "e6397a54c4ff61a414fba2b6beb97344703805e1",
+  "sha": "fcdccf0367b7f67b0153148e0192d71bf6a17915",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-31 15:14 UTC",
-  "files_total": 1812,
-  "code_files": 1336,
-  "code_lines": 190875,
+  "generated_at": "2026-12-31 15:41 UTC",
+  "files_total": 1814,
+  "code_files": 1337,
+  "code_lines": 190891,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "8b450fe5a8050608",
+ "facts_hash": "025fa0968eedd58b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -180,7 +180,9 @@
    "test:planos-indice": "node --test tests/planos-indice.node.mjs",
    "metrics:weekly": "node scripts/metrics/weekly.mjs",
    "test:persuasion": "node --test tests/validate-persuasion-limits.node.mjs",
-   "vitest:node": "vitest run --config vitest.node.config.ts"
+   "vitest:node": "vitest run --config vitest.node.config.ts",
+   "test:e2e:cross-firefox": "playwright test --project=desktop-firefox --workers=1",
+   "test:e2e:cross-webkit": "playwright test --project=desktop-webkit --workers=1"
   },
   "infra": [
    {
@@ -342,7 +344,6 @@
     "file": ".github/workflows/release.yml",
     "name": "Release isolated database then Vercel",
     "triggers": [
-     "push",
      "workflow_dispatch"
     ]
    },
@@ -375,7 +376,7 @@
    ".ts": 681,
    ".tsx": 307,
    ".sql": 221,
-   ".mjs": 118,
+   ".mjs": 119,
    ".py": 8,
    ".js": 1
   },
@@ -16297,8 +16298,8 @@
   },
   {
    "module": "scripts",
-   "files": 70,
-   "lines": 28207,
+   "files": 71,
+   "lines": 28223,
    "tables": [
     "a",
     "contacts",
@@ -16433,6 +16434,7 @@
     "scripts/graphify-local.unit.mjs",
     "scripts/graphify-quality.mjs",
     "scripts/graphify.mjs",
+    "scripts/liberar-preview-e2e.mjs",
     "scripts/normalize-vercel-deployment-url.mjs",
     "scripts/run-node-tests.mjs",
     "scripts/site-operator.mjs",
@@ -70913,6 +70915,11 @@
    ],
    "uses_service_role": true
   },
+  "scripts/liberar-preview-e2e.mjs": {
+   "path": "scripts/liberar-preview-e2e.mjs",
+   "lines": 16,
+   "doc": "!/usr/bin/env node"
+  },
   "scripts/normalize-vercel-deployment-url.mjs": {
    "path": "scripts/normalize-vercel-deployment-url.mjs",
    "lines": 59,
@@ -94949,10 +94956,47 @@
   }
  },
  "git": {
-  "sha": "e6397a54c4ff61a414fba2b6beb97344703805e1",
+  "sha": "fcdccf0367b7f67b0153148e0192d71bf6a17915",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "fcdccf0",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "docs(garimpo): o inventario fecha a rodada de 31/12 com os vereditos provados (#903)",
+    "files": [
+     "docs/garimpo/INVENTARIO.md"
+    ]
+   },
+   {
+    "sha": "b823479",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "infra: Firefox e WebKit em passos separados, sem o preview anterior derrubar o seguinte (#901)",
+    "files": [
+     ".github/workflows/quality.yml",
+     "docs/AUTOMACAO_LOCAL.md",
+     "package.json",
+     "scripts/automation.config.json",
+     "scripts/liberar-preview-e2e.mjs",
+     "scripts/liberar-preview-e2e.sh"
+    ]
+   },
+   {
+    "sha": "edfdbbb",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "infra: release só pelo botão, com índice e regras atualizados (#900)",
+    "files": [
+     ".github/workflows/release.yml",
+     "AGENTS.md",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/agentes/banco.md",
+     "docs/agentes/vercel-deploy.md",
+     "docs/ci/README.md"
+    ]
+   },
    {
     "sha": "e6397a5",
     "date": "2026-12-31",
@@ -95402,50 +95446,12 @@
      "site-supabase/supabase/migrations/20261229110000_vigia_retencao_diaria.sql",
      "site-supabase/supabase/tests/database/cron_heartbeat.test.sql"
     ]
-   },
-   {
-    "sha": "234ad39",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "chore(ci): os crons do site saem do minuto zero (#855)",
-    "files": [
-     ".github/workflows/cron-commercial-alerts.yml",
-     ".github/workflows/cron-cron-watchdog.yml",
-     ".github/workflows/cron-notifications.yml",
-     "docs/ci/README.md",
-     "tests/api/vercelContract.test.ts",
-     "tests/scripts/operational-docs.test.ts"
-    ]
-   },
-   {
-    "sha": "f9c57be",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "chore(planos): o indice marca arquivo e linha sem depender do diretorio de chamada (#854)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "scripts/gerar-indice-etapas.mjs"
-    ]
-   },
-   {
-    "sha": "1a52c00",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix(catalogo): a bandeja de comparação reserva a altura e deixa de cobrir o botão dos cartões (#853)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "e2e/smoke.spec.ts",
-     "src/components/CatalogComparisonTray.tsx",
-     "src/pages/CatalogPage.compare.test.tsx",
-     "src/pages/CatalogPage.tsx",
-     "src/styles.css"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    15
+    14
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -95468,6 +95474,10 @@
     4
    ],
    [
+    "docs/garimpo/INVENTARIO.md",
+    3
+   ],
+   [
     "src/pages/SharedSelectionPage.tsx",
     3
    ],
@@ -95476,15 +95486,15 @@
     3
    ],
    [
+    "docs/ci/README.md",
+    2
+   ],
+   [
     "api/shared-selections.ts",
     2
    ],
    [
     "src/pages/SharedSelectionPage.test.tsx",
-    2
-   ],
-   [
-    "docs/garimpo/INVENTARIO.md",
     2
    ],
    [
@@ -95517,10 +95527,6 @@
    ],
    [
     "api/client-errors.ts",
-    2
-   ],
-   [
-    "src/lib/clientErrorReporter.ts",
     2
    ]
   ]

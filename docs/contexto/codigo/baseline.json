@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e6397a54c4ff61a414fba2b6beb97344703805e1",
+  "commit": "fcdccf0367b7f67b0153148e0192d71bf6a17915",
   "branch": "main",
-  "data_commit": "2026-12-31T14:11:48Z",
+  "data_commit": "2026-12-31T15:07:57Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "fcdccf0",
+    "data": "2026-12-31",
+    "assunto": "docs(garimpo): o inventario fecha a rodada de 31/12 com os vereditos provados (#903)"
+   },
+   {
+    "sha": "b823479",
+    "data": "2026-12-31",
+    "assunto": "infra: Firefox e WebKit em passos separados, sem o preview anterior derrubar o seguinte (#901)"
+   },
+   {
+    "sha": "edfdbbb",
+    "data": "2026-12-31",
+    "assunto": "infra: release só pelo botão, com índice e regras atualizados (#900)"
+   },
    {
     "sha": "e6397a5",
     "data": "2026-12-31",
@@ -116,28 +131,13 @@
     "sha": "d36f6a2",
     "data": "2026-12-30",
     "assunto": "feat(observabilidade): funil do site por etapa, sem dado de pessoa (E140) (#869)"
-   },
-   {
-    "sha": "6067362",
-    "data": "2026-12-30",
-    "assunto": "chore(deps): bump minimatch from 11.0.10 to 11.0.31 (#872)"
-   },
-   {
-    "sha": "4a8a123",
-    "data": "2026-12-30",
-    "assunto": "feat: as 40 fichas dos produtos curados e a prova do vídeo voltam para a main (Z-163, Z-164, Z-145) (#871)"
-   },
-   {
-    "sha": "3aaa4bc",
-    "data": "2026-12-29",
-    "assunto": "feat(observabilidade): o erro que aparece na tela do visitante passa a ser registrado e avisado (E140) (#865)"
    }
   ],
-  "arquivos_mudados_7d": 533,
+  "arquivos_mudados_7d": 538,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 213
+    "mudancas": 211
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 213
+    "mudancas": 211
    },
    {
     "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -242,10 +242,6 @@
     "mudancas": 24
    },
    {
-    "arquivo": "e2e/smoke.spec.ts",
-    "mudancas": 23
-   },
-   {
     "arquivo": "tests/check-performance-budget.node.mjs",
     "mudancas": 22
    },
@@ -254,8 +250,12 @@
     "mudancas": 21
    },
    {
+    "arquivo": "e2e/smoke.spec.ts",
+    "mudancas": 21
+   },
+   {
     "arquivo": "package.json",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
     "arquivo": "shared/site-database.types.ts",
@@ -286,15 +286,15 @@
     "mudancas": 16
    },
    {
+    "arquivo": "docs/AUTOMACAO_LOCAL.md",
+    "mudancas": 16
+   },
+   {
     "arquivo": "docs/DATABASE_SCHEMA.md",
     "mudancas": 16
    },
    {
-    "arquivo": "src/pages/SharedSelectionPage.tsx",
-    "mudancas": 16
-   },
-   {
-    "arquivo": "tests/api/site-page.test.ts",
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 16
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2014,
-  "arquivos_codigo": 1113,
-  "linhas_codigo": 153639,
+  "arquivos_total": 2016,
+  "arquivos_codigo": 1114,
+  "linhas_codigo": 153655,
   "rotas": 66,
   "rotas_http_backend": 29,
   "vistas_por_id": 0,
@@ -330,7 +330,7 @@
   "cron_jobs": 0,
   "testes": 646,
   "workflows": 22,
-  "scripts": 64,
+  "scripts": 66,
   "docs_md": 257
  },
  "por_pasta": {
@@ -805,6 +805,10 @@
   "scripts/inventario": {
    "arquivos": 2,
    "linhas": 724
+  },
+  "scripts/liberar-preview-e2e.mjs": {
+   "arquivos": 1,
+   "linhas": 16
   },
   "scripts/maintenance": {
    "arquivos": 4,
