@@ -24,6 +24,7 @@
 | 4 | `nome_opcional` | `text` | sim |  |  |  |
 | 5 | `item_ref` | `text` | sim |  |  |  |
 | 6 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
+| 7 | `recado` | `text` | sim |  |  | Z-210: o que a pessoa escreveu ao pedir ajuste. Opcional, sem nome e sem conta; aparece no link e na lista do back-office. |
 
 
 ## Constraints
@@ -34,6 +35,7 @@
 | approval_events_item_ref_check | CHECK | `CHECK (item_ref IS NULL OR item_ref ~ '^[a-z0-9][a-z0-9:-]{0,63}$'::text)` |  |  | sim |
 | approval_events_nome_opcional_check | CHECK | `CHECK (nome_opcional IS NULL OR char_length(nome_opcional) >= 1 AND char_length(nome_opcional) <= 60)` |  |  | sim |
 | approval_events_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
+| approval_events_recado_check | CHECK | `CHECK (recado IS NULL OR char_length(recado) >= 1 AND char_length(recado) <= 280)` |  |  | sim |
 
 
 ## Índices

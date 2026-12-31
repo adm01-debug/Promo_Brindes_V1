@@ -1384,6 +1384,19 @@
         "type": "timestamp with time zone"
       },
       {
+        "comment": "Z-210: o que a pessoa escreveu ao pedir ajuste. Opcional, sem nome e sem conta; aparece no link e na lista do back-office.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "recado",
+        "nullable": true,
+        "position": 7,
+        "schema": "site_private",
+        "table": "approval_events",
+        "type": "text"
+      },
+      {
         "comment": null,
         "default": null,
         "generated": null,
@@ -5623,6 +5636,23 @@
       },
       {
         "columns": [
+          "recado"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (recado IS NULL OR char_length(recado) >= 1 AND char_length(recado) <= 280)",
+        "name": "approval_events_recado_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "site_private",
+        "table": "approval_events",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "error_class"
         ],
         "deferrable": false,
@@ -9442,12 +9472,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": "Z-216: lista as respostas que o link recebeu, para quem enviou. Token invalido responde unknown_selection.",
+        "comment": "Z-216/Z-210: lista as respostas que o link recebeu, com o recado de cada uma. Token invalido responde unknown_selection.",
         "config": [
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "b4bef5fb82448afe",
+        "definition_sha": "cc88a703069baf40",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -12636,7 +12666,7 @@
         "volatility": "volatile"
       },
       {
-        "args": "p_token uuid, p_acao text, p_nome_opcional text, p_item_ref text",
+        "args": "p_token uuid, p_acao text, p_nome_opcional text, p_item_ref text, p_recado text",
         "callers": {
           "code": [
             {
@@ -12650,12 +12680,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": "Z-216: grava a reacao de quem abriu o link de aprovacao. Token invalido responde unknown_selection.",
+        "comment": "Z-216/Z-210: grava a reacao de quem abriu o link de aprovacao, com o recado opcional do ajuste. Token invalido responde unknown_selection.",
         "config": [
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "b1eee03080f733a4",
+        "definition_sha": "8fe06f57c69c35c8",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -14483,9 +14513,13 @@
             {
               "file": "site-supabase/supabase/migrations/20261226214000_add_approval_events.sql",
               "hits": 1
+            },
+            {
+              "file": "site-supabase/supabase/migrations/20261230230000_approval_note.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 11,
+          "code_total_files": 12,
           "cron": [],
           "db": [
             "public.create_site_contact_request",
@@ -20668,6 +20702,12 @@
         "statements": 4,
         "statements_sha": "c0a5cb19fcefa913",
         "version": "20261230140000"
+      },
+      {
+        "name": "approval_note",
+        "statements": 12,
+        "statements_sha": "ed732ec5fb1867e5",
+        "version": "20261230230000"
       }
     ],
     "policies": [

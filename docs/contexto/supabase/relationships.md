@@ -134,6 +134,7 @@ erDiagram
         text nome_opcional
         text item_ref
         timestamp_with_time_zone created_at
+        text recado
     }
     site_private_client_errors {
         bigint id PK

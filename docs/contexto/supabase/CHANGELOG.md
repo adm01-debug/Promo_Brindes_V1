@@ -2,6 +2,15 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-31 01:20 UTC
+
+- **colunas** adicionado (1): `site_private.approval_events.recado`
+- **constraints** adicionado (1): `site_private.approval_events.approval_events_recado_check`
+- **functions** adicionado (1): `public.record_approval_event(p_token uuid, p_acao text, p_nome_opcional text, p_item_ref text, p_recado text)`
+- **functions** removido (1): `public.record_approval_event(p_token uuid, p_acao text, p_nome_opcional text, p_item_ref text)`
+- **functions** alterado (2): `public.approval_events_for_token(p_token uuid)`, `site_private.consume_rate_limit(p_request_kind text, p_identifier_hash text, p_limit integer, p_window interval)`
+- **migrations** adicionado (1): `20261230230000_approval_note`
+
 ## 2026-12-31 00:33 UTC
 
 - **constraints** alterado (1): `site_private.quote_request_events.quote_request_events_event_type_check`

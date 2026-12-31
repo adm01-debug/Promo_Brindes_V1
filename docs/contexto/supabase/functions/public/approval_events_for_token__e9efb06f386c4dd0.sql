@@ -21,6 +21,7 @@ begin
     'acao', event.acao,
     'nome', event.nome_opcional,
     'item', event.item_ref,
+    'recado', event.recado,
     'em', event.created_at
   ) order by event.created_at desc), '[]'::jsonb)
   into v_events
