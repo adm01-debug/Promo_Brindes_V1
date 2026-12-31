@@ -19,6 +19,8 @@
 --   * chamada `perform site_private.purge_client_errors(90)` no fim de
 --     `public.record_site_client_errors(jsonb)`.
 
+begin;
+
 create or replace function site_private.purge_client_errors(dias integer default 90)
 returns bigint
 language plpgsql
@@ -50,3 +52,5 @@ grant execute on function site_private.purge_client_errors(integer)
 -- `return entrada;`:
 --
 --   perform site_private.purge_client_errors(90);
+
+commit;
