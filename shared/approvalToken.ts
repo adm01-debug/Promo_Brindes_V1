@@ -11,6 +11,7 @@ import {
   CAMPAIGN_TOKEN_TTL_SECONDS,
   campaignTokenText,
   signTokenPayload,
+  verifyCampaignToken,
   type CampaignTokenPayload,
   type VerifyCampaignTokenOptions,
 } from './campaignToken.js';
@@ -91,6 +92,14 @@ export function decodeApprovalToken(token: string | null | undefined): ApprovalT
   } catch {
     return null;
   }
+}
+
+/** A leitura do servidor: so devolve a capa com assinatura valida e no prazo. */
+export async function verifyApprovalToken(
+  token: string | null | undefined,
+  options: VerifyCampaignTokenOptions,
+): Promise<ApprovalTokenPayload | null> {
+  return (await verifyCampaignToken(token, options)) ? decodeApprovalToken(token) : null;
 }
 
 /**

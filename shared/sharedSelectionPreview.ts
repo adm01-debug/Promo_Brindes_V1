@@ -12,10 +12,8 @@ const DEFAULT_DESCRIPTION = 'Referências de brindes compartilhadas pela Promo B
 
 export interface SharedSelectionPreview {
   itemCount: number;
-  /** Nome do kit escolhido no montador (`kn` no payload). */
-  kitName?: string;
-  /** Recado da tampa (`km` no payload). */
-  kitMessage?: string;
+  /** Ha caixa no link. O nome e o recado ficam para a pagina, fora do preview. */
+  hasKit: boolean;
 }
 
 /** v1 usava Latin-1 via `btoa`; v2 usa UTF-8 para nomes com acento e emoji. */
@@ -52,15 +50,8 @@ export function sharedSelectionPreview(token: string | null | undefined): Shared
       : new TextDecoder('utf-8', { fatal: true }).decode(Uint8Array.from(raw, (char) => char.charCodeAt(0)));
     const entries = (JSON.parse(text) as { i?: unknown }).i;
     if (!Array.isArray(entries) || !entries.length) return null;
-    let kitName: string | undefined;
-    let kitMessage: string | undefined;
-    for (const entry of entries) {
-      if (!entry || typeof entry !== 'object') continue;
-      const candidate = entry as { kn?: unknown; km?: unknown };
-      kitName ??= previewText(candidate.kn, 60);
-      kitMessage ??= previewText(candidate.km, 140);
-    }
-    return { itemCount: entries.length, ...(kitName ? { kitName } : {}), ...(kitMessage ? { kitMessage } : {}) };
+    const hasKit = entries.some((entry) => Boolean(previewText((entry as { kn?: unknown } | null)?.kn, 60)));
+    return { itemCount: entries.length, hasKit };
   } catch {
     return null;
   }

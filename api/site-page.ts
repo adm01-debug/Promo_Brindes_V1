@@ -15,7 +15,7 @@ import { SITE_MAP_PATH, siteMapFixedLinks } from '../shared/siteMap.js';
 import { pageParam, yearParam, type SitePageQuery } from './_lib/schemas/pages.js';
 import { CAMPAIGN_TOKEN_MAX_LENGTH, campaignTokenText, verifyCampaignToken } from '../shared/campaignToken.js';
 import { campaignShareSecret } from './_lib/campaignShareSecret.js';
-import { decodeApprovalToken } from '../shared/approvalToken.js';
+import { verifyApprovalToken } from '../shared/approvalToken.js';
 
 interface VercelRequest {
   method?: string;
@@ -242,32 +242,32 @@ seleção e mande para o time.`,
 /**
  * Z-206: o shell da pagina de aprovacao. O token da selecao e o mesmo da
  * selecao compartilhada (sem DDL); a capa assinada (`?c=`) so acrescenta o que
- * a pessoa escreveu. Sem capa valida, o kit do token legado ainda vira titulo.
+ * a pessoa escreveu. Sem capa valida, valem o titulo e a descricao padrao.
  */
-function approvalPage(request: VercelRequest): StaticPage | null {
+async function approvalPage(request: VercelRequest): Promise<StaticPage | null> {
   const staticPage = own(pages, 'aprovar');
   if (!staticPage) return null;
   const selection = sharedSelectionPreview(queryValue(request, 's'));
-  const cover = decodeApprovalToken(queryValue(request, 'c'));
-  const name = cover?.n || (selection?.kitName ? `Kit ${selection.kitName}` : '');
-  const idea = cover ? campaignTokenText(cover.s, 140) : '';
-  const author = campaignTokenText(cover?.a, 24);
-  if (!name) return staticPage;
+  const cover = await verifyApprovalToken(queryValue(request, 'c'), { secret: campaignShareSecret() });
+  if (!cover?.n) return staticPage;
+  const name = cover.n;
+  const idea = campaignTokenText(cover.s, 140);
+  const author = campaignTokenText(cover.a, 24);
   return {
     ...staticPage,
     title: `${name} | Aprovação | ${SITE_NAME}`,
-    description: idea || (selection?.kitMessage ? `${selection.kitMessage} — campanha montada na ${SITE_NAME} para você aprovar.` : `Confira e aprove a campanha "${name}" montada na ${SITE_NAME}.`),
+    description: idea || `Confira e aprove a campanha "${name}" montada na ${SITE_NAME}.`,
     // Z-212: com capa assinada, o card e desenhado com o nome da campanha e os
     // itens (`?tipo=aprovacao`); sem ela, a capa fixa. Nenhum nome de pessoa.
-    image: approvalCardImage(cover ? queryValue(request, 'c') : null),
+    image: approvalCardImage(queryValue(request, 'c')),
     serverCopy: {
       heading: name,
-      summary: idea || (selection?.kitMessage ?? 'Uma campanha montada na Promo Brindes para você aprovar.'),
+      summary: idea || 'Uma campanha montada na Promo Brindes para você aprovar.',
       facts: [
         ...(author ? [{ label: 'Montado por', value: author }] : []),
-        ...(cover?.v ? [{ label: 'Versão', value: String(cover.v) }] : []),
+        ...(cover.v ? [{ label: 'Versão', value: String(cover.v) }] : []),
         ...(selection?.itemCount ? [{ label: 'Itens', value: String(selection.itemCount) }] : []),
-        ...(cover?.d ? [{ label: 'Prazo pretendido', value: new Date(`${cover.d}T12:00:00`).toLocaleDateString('pt-BR') }] : []),
+        ...(cover.d ? [{ label: 'Prazo pretendido', value: new Date(`${cover.d}T12:00:00`).toLocaleDateString('pt-BR') }] : []),
       ],
       links: [{ label: 'Montar a minha campanha', href: campaignStartHref() }],
     },
@@ -312,16 +312,16 @@ async function pageFrom(request: VercelRequest): Promise<StaticPage | null> {
     if (staticPage) return { ...staticPage, path: decision.canonicalPath, noIndex: decision.noIndex };
   }
   if (page === 'compartilhada') {
-    // Z-176: o link legado carrega o kit no proprio token, entao o preview pode
-    // anunciar a caixa com o nome escolhido sem consultar o banco. Sem kit, o
-    // titulo padrao continua valendo.
+    // Z-176: o link legado carrega o kit no proprio token, entao o preview usa o
+    // card da caixa sem consultar o banco. Titulo e descricao sao sempre os do
+    // site; o nome e o recado do kit aparecem so na pagina.
     const preview = sharedSelectionPreview(queryValue(request, 's'));
     const staticPage = own(pages, 'compartilhada');
     if (staticPage && preview) return {
       ...staticPage,
-      title: `${sharedSelectionHeadline(preview.kitName)} | ${SITE_NAME}`,
-      description: sharedSelectionDescription(preview.kitMessage),
-      ...(preview.kitName ? { image: kitBoxSocialImage } : {}),
+      title: `${sharedSelectionHeadline(null)} | ${SITE_NAME}`,
+      description: sharedSelectionDescription(null),
+      ...(preview.hasKit ? { image: kitBoxSocialImage } : {}),
     };
   }
   if (page === 'datas') {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { sharedSelectionPreview } from '../../shared/sharedSelectionPreview';
+import { sharedSelectionDescription, sharedSelectionPreview } from '../../shared/sharedSelectionPreview';
 import { buildKitQuoteItems, type KitComponent } from './kitBuilder';
 import { referencesFromCart } from './customerSelections';
 import { normalizeQuoteItemsForTransmission } from './quoteItems';
@@ -33,7 +33,8 @@ describe('recado da caixa com quebra de linha', () => {
     expect(references).toHaveLength(2);
     expect(references[0]?.km).not.toMatch(/\n/);
     expect(hydrateSharedSelectionDetails(references, produtos).items.map((item) => item.kitMessage)).toEqual([RECADO, RECADO]);
-    expect(sharedSelectionPreview(encoded)?.kitMessage).toBe('Bem-vindo ao time! Conte com a gente. Equipe Promo');
+    expect(sharedSelectionPreview(encoded)).toEqual({ itemCount: 2, hasKit: true });
+    expect(sharedSelectionDescription(RECADO)).toBe('Bem-vindo ao time! Conte com a gente. Equipe Promo');
   });
 
   it('acompanha a seleção salva na conta', () => {

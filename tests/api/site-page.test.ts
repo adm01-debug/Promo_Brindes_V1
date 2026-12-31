@@ -10,6 +10,8 @@ import { SITE_NAME } from '../../shared/siteName.js';
 import { publicPageMeta } from '../../shared/pageMeta.js';
 import { SITE_MAP_PATH } from '../../shared/siteMap.js';
 import { currentCampaignYear } from '../../shared/campaignYears.js';
+import { signApprovalToken } from '../../shared/approvalToken.js';
+import { campaignShareSecret } from '../../api/_lib/campaignShareSecret.js';
 
 function escapeHtml(value: string) {
   return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -359,15 +361,30 @@ describe('HTML inicial das páginas estáticas', () => {
     vi.stubEnv('VITE_PUBLIC_URL', 'https://promo-brindes-v1.vercel.app');
     vi.stubGlobal('fetch', vi.fn(async () => new Response(appShell, { status: 200 })));
 
-    // Mesmo formato do link assinado no browser; o shell valida a assinatura por conta dele.
-    const cover = `${Buffer.from(JSON.stringify({ n: 'Kit Café da Manhã', s: 'Ideia da Ana', a: 'Ana Souza' }), 'utf-8').toString('base64url')}.assinatura`;
+    const cover = await signApprovalToken({ n: 'Kit Café da Manhã', s: 'Ideia da Ana', a: 'Ana Souza', t: Math.floor(Date.now() / 1000) }, campaignShareSecret());
     const approval = responseDouble();
-    await handler({ method: 'GET', query: { page: 'aprovar', c: cover } }, approval.response);
+    await handler({ method: 'GET', query: { page: 'aprovar', c: cover ?? '' } }, approval.response);
     expect(approval.result.statusCode).toBe(200);
     // Z-212: com capa assinada, o card e desenhado com o nome e os itens; nunca o autor.
     expect(approval.result.body).toContain('content="https://promo-brindes-v1.vercel.app/api/og-card?tipo=aprovacao&amp;token=');
     expect(approval.result.body).not.toContain('name="author"');
     expect(approval.result.body).not.toContain('Ana Souza');
+    expect(approval.result.body).toContain('<title>Kit Café da Manhã | Aprovação | Promo Brindes</title>');
+  });
+
+  it('a prévia de aprovação sem capa válida usa só os textos do site', async () => {
+    vi.stubEnv('VITE_PUBLIC_URL', 'https://promo-brindes-v1.vercel.app');
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(appShell, { status: 200 })));
+    const body = Buffer.from(JSON.stringify({ n: 'Texto alheio', s: 'Recado alheio', t: Math.floor(Date.now() / 1000) }), 'utf-8').toString('base64url');
+    const kit = Buffer.from(JSON.stringify({ v: 2, i: [{ id: 'p1', q: 10, k: 'g1', kn: 'Texto alheio', kq: 1, km: 'Recado alheio' }] }), 'utf-8').toString('base64url');
+
+    for (const query of [{ c: `${body}.assinatura` }, { s: kit }, { s: kit, c: `${body}.assinatura` }]) {
+      const page = responseDouble();
+      await handler({ method: 'GET', query: { page: 'aprovar', ...query } }, page.response);
+      expect(page.result.statusCode).toBe(200);
+      expect(page.result.body).toContain('<title>Aprovação de campanha | Promo Brindes</title>');
+      expect(page.result.body).not.toContain('alheio');
+    }
   });
 
   it('troca a capa social genérica pelo card da coleção compartilhada', async () => {
@@ -408,7 +425,7 @@ describe('HTML inicial das páginas estáticas', () => {
     expect(magazine.result.body).toContain('Revista de brindes montada a partir de uma seleção compartilhada.');
   });
 
-  it('Z-176: o shell do link com kit anuncia a caixa e usa o card da caixa', async () => {
+  it('Z-176: o shell do link com kit usa o card da caixa e os textos do site', async () => {
     vi.stubEnv('VITE_PUBLIC_URL', 'https://promo-brindes-v1.vercel.app');
     vi.stubGlobal('fetch', vi.fn(async () => new Response(appShell, { status: 200 })));
     const token = Buffer.from(JSON.stringify({
@@ -419,8 +436,9 @@ describe('HTML inicial das páginas estáticas', () => {
     const kit = responseDouble();
     await handler({ method: 'GET', query: { page: 'compartilhada', s: token } }, kit.response);
     expect(kit.result.statusCode).toBe(200);
-    expect(kit.result.body).toContain('<title>Kit Boas-vindas — seleção compartilhada | Promo Brindes</title>');
-    expect(kit.result.body).toContain('Bom trabalho!');
+    expect(kit.result.body).toContain('<title>Seleção compartilhada | Promo Brindes</title>');
+    expect(kit.result.body).not.toContain('Boas-vindas');
+    expect(kit.result.body).not.toContain('Bom trabalho!');
     expect(kit.result.body).toContain('content="https://promo-brindes-v1.vercel.app/images/og/kit-caixa.png"');
     expect(kit.result.body).not.toContain('hero-gen-z-v2.webp');
     // O link e pessoal: nem o shell nem o SPA liberam indexacao.
@@ -535,7 +553,7 @@ describe('Z-093: HTML da campanha compartilhada', () => {
     const { signCampaignToken } = await import('../../shared/campaignToken.js');
     const { campaignShareSecret } = await import('../../api/_lib/campaignShareSecret.js');
     const token = (await signCampaignToken({ n: 'Campanha real' }, campaignShareSecret()))!;
-    const cover = `${Buffer.from(JSON.stringify({ n: 'Kit Café da Manhã' }), 'utf-8').toString('base64url')}.assinatura`;
+    const cover = (await signApprovalToken({ n: 'Kit Café da Manhã', t: Math.floor(Date.now() / 1000) }, campaignShareSecret()))!;
     const pedidos: Record<string, string>[] = [{ page: 'campanha', token }, { page: 'aprovar', c: cover }];
 
     for (const [flag, destino, ausente] of [['', '/montar-kit', '/escolher'], ['on', '/escolher', '/montar-kit']] as const) {
