@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e498f1ffba` · branch `main` · 2026-12-31 20:35 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a4bd8314cb` · branch `main` · 2026-12-31 21:33 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2426,7 +2426,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (6524 testes em 629 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6531 testes em 629 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2462,6 +2462,7 @@ _nenhum item encontrado_
 | `src/lib/commercialBackofficeContract.test.ts` | 35 | contrato do back-office comercial · lê a fila paginada com totais e itens · lê o kit do item e deixa nulo o item avulso (Z-174) · trata payload que não é objeto como indisponibilidade, não como fila vazia … |
 | `site-supabase/supabase/tests/database/brand_kit_account.test.sql` | 34 | list_my_brand_kits existe · save_my_brand_kit existe · delete_my_brand_kit existe · validador de cores existe … |
 | `site-supabase/supabase/tests/database/cron_heartbeat.test.sql` | 34 | tabela de heartbeat existe · RPC de registro existe · RPC de verificacao existe · a tabela nasce com os tres crons agendados em vercel.json … |
+| `site-supabase/supabase/tests/database/vigia_do_comercial.test.sql` | 34 | dentro das 24 horas ninguem e cobrado · passou de 24 horas: espera alguem assumir · diz ha quanto tempo · diz que e pedido do site … |
 | `src/pages/KitBuilderPage.test.tsx` | 34 | aviso ao trocar a estrutura do kit (N-146) · avisa quais componentes saem antes de aplicar a nova estrutura · aplica a troca depois da confirmacao · quantidade de kits aceita digitação livre (E-065) … |
 | `tests/api/notifications.test.ts` | 34 | worker de comprovantes do orçamento · recusa chamada sem o segredo agendado · grava heartbeat de falha com detalhe unauthorized quando a credencial diverge · não reivindica a fila enquanto nenhum provedor estiver configurado, mas mede o tamanho dela … |
 | `src/lib/useCatalogPageState.test.tsx` | 33 | filtro de data comemorativa (N-057) · mostra o nome da data e conta como filtro ativo · remover a data mantém os outros filtros · chips como fonte unica da contagem (N-164) … |
@@ -2479,7 +2480,6 @@ _nenhum item encontrado_
 | `site-supabase/supabase/tests/database/commercial_backoffice.test.sql` | 28 | allowlist de operadores existe no schema privado · trilha de auditoria comercial existe · RPC de fila existe · RPC de detalhe existe … |
 | `site-supabase/supabase/tests/database/kit_composition.test.sql` | 28 | item preserva o grupo do kit · item preserva o nome do kit · item preserva a quantidade de kits · item preserva unidades por kit … |
 | `tests/validate-agent-instructions.node.mjs` | 28 | aceita AGENTS.md com todas as seções obrigatórias · acusa seção obrigatória apagada por outra sessão · ${CLAUDE_FILE} precisa ser exatamente o import do ${AGENTS_FILE} · acusa referência quebrada e referência órfã em docs/agentes … |
-| `site-supabase/supabase/tests/database/vigia_do_comercial.test.sql` | 27 | dentro das 24 horas ninguem e cobrado · passou de 24 horas: espera alguem assumir · diz ha quanto tempo · diz que e pedido do site … |
 | `tests/api/notification-events-resend.test.ts` | 27 | api/notification-events-resend (Etapa 30) · rejeita método diferente de POST · responde 503 quando o segredo do webhook não está configurado · rejeita assinatura ausente ou inválida sem chamar o banco … |
 | `site-supabase/supabase/tests/database/customer_selections.test.sql` | 26 | seleções privadas por titular existem · RLS é forçada na tabela · cliente não acessa o schema privado · cliente não consulta tabela diretamente … |
 | `src/lib/useOccasionFavorites.test.tsx` | 26 | useOccasionFavorites · preserva uma adição confirmada quando uma leitura iniciada antes dela retorna vazia · preserva uma remoção enquanto uma leitura antiga ainda contém o favorito · não deixa uma leitura antiga apagar a escrita anterior quando a intenção seguinte falha … |

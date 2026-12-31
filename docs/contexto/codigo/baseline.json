@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e498f1ffbadd21673f25ca28b01cca9cfe316277",
+  "commit": "a4bd8314cb3fa00600209c59e6a3600838594dd7",
   "branch": "main",
-  "data_commit": "2026-12-31T19:53:06Z",
+  "data_commit": "2026-12-31T20:25:21Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "a4bd831",
+    "data": "2026-12-31",
+    "assunto": "fix: vigia do comercial avisa toda retirada, registra o aviso e não tira permissão do vendedor (#899)"
+   },
    {
     "sha": "e498f1f",
     "data": "2026-12-31",
@@ -126,22 +131,17 @@
     "sha": "e5699a8",
     "data": "2026-12-31",
     "assunto": "feat(perdidos): 7 motivos de perda no site com RPC protegida"
-   },
-   {
-    "sha": "3e6e794",
-    "data": "2026-12-31",
-    "assunto": "feat(z222): o SLA de primeira resposta mostra quando venceu, nao so quantas horas passaram (#880)"
    }
   ],
-  "arquivos_mudados_7d": 541,
+  "arquivos_mudados_7d": 542,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 205
+    "mudancas": 204
    },
    {
     "pasta": "site-supabase/supabase/migrations",
-    "mudancas": 135
+    "mudancas": 136
    },
    {
     "pasta": "src/components/feed",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "site-supabase/supabase/tests",
-    "mudancas": 109
+    "mudancas": 110
    },
    {
     "pasta": "docs/audits/marketing-20260909",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "tests/api/contracts",
-    "mudancas": 33
+    "mudancas": 31
    },
    {
     "pasta": "src/components/magazine",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 205
+    "mudancas": 204
    },
    {
     "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -218,12 +218,12 @@
     "mudancas": 26
    },
    {
-    "arquivo": "src/pages/QuotePage.tsx",
+    "arquivo": "docs/DATABASE_DICTIONARY.md",
     "mudancas": 25
    },
    {
-    "arquivo": "docs/DATABASE_DICTIONARY.md",
-    "mudancas": 24
+    "arquivo": "src/pages/QuotePage.tsx",
+    "mudancas": 25
    },
    {
     "arquivo": "src/components/QuoteDrawer.tsx",
@@ -238,12 +238,12 @@
     "mudancas": 24
    },
    {
-    "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
+    "arquivo": "tests/check-performance-budget.node.mjs",
     "mudancas": 22
    },
    {
-    "arquivo": "tests/check-performance-budget.node.mjs",
-    "mudancas": 22
+    "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
+    "mudancas": 21
    },
    {
     "arquivo": "docs/inventario-afirmacoes/afirmacoes.json",
@@ -270,6 +270,10 @@
     "mudancas": 18
    },
    {
+    "arquivo": "docs/DATABASE_SCHEMA.md",
+    "mudancas": 17
+   },
+   {
     "arquivo": "docs/inventario-afirmacoes/INVENTARIO.md",
     "mudancas": 17
    },
@@ -287,10 +291,6 @@
    },
    {
     "arquivo": "docs/AUTOMACAO_LOCAL.md",
-    "mudancas": 16
-   },
-   {
-    "arquivo": "docs/DATABASE_SCHEMA.md",
     "mudancas": 16
    },
    {
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2020,
+  "arquivos_total": 2022,
   "arquivos_codigo": 1114,
   "linhas_codigo": 153757,
   "rotas": 66,
@@ -326,7 +326,7 @@
   "hooks": 23,
   "edge_functions": 0,
   "tabelas": 45,
-  "migrations": 135,
+  "migrations": 136,
   "cron_jobs": 0,
   "testes": 646,
   "workflows": 22,

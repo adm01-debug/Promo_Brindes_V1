@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "e498f1ffbadd21673f25ca28b01cca9cfe316277",
+  "sha": "a4bd8314cb3fa00600209c59e6a3600838594dd7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-31 20:35 UTC",
-  "files_total": 1814,
-  "code_files": 1337,
-  "code_lines": 190993,
+  "generated_at": "2026-12-31 21:33 UTC",
+  "files_total": 1816,
+  "code_files": 1339,
+  "code_lines": 191322,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "6843d1450c258636",
+ "facts_hash": "b63aaeeb445496de",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -375,7 +375,7 @@
   "languages": {
    ".ts": 681,
    ".tsx": 307,
-   ".sql": 221,
+   ".sql": 223,
    ".mjs": 119,
    ".py": 8,
    ".js": 1
@@ -6776,10 +6776,10 @@
     "args": "p_hours integer default 24, p_limit integer default 40",
     "returns": "jsonb",
     "lang": "sql",
-    "src": "site-supabase/supabase/migrations/20261230113000_vigia_do_comercial.sql",
+    "src": "site-supabase/supabase/migrations/20261231010000_vigia_do_comercial_por_sequencia.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "with espera as ( select make_interval(hours => least(greatest(coalesce(p_hours, 24), 1), 720)) as prazo ), pedidos as ( select 'quote'::text as kind, request.id, request.protocol, request.status, request.created_at from site_private.quote_requests request where request.contact_name <> '[apagado a pedido do titular]' ), contatos as ( select 'contact'::text as kind, contact.id, coalesce(contact.client_request_id, left(contact.id::text, 8)) as protocol, contact.status, contact.created_at from site_private.contact_requests contact where contact.contact_name <> '[apagado a pedido do titular]' ), andamento as ( select sinal.id, max(sinal.desde) as desde from ( select event.quote_request_id as id, …",
+    "body": "with espera as ( select make_interval(hours => least(greatest(coalesce(p_hours, 24), 1), 720)) as prazo ), pedidos as ( select 'quote'::text as kind, request.id, request.protocol, request.status, request.created_at, request.updated_at from site_private.quote_requests request where request.contact_name <> '[apagado a pedido do titular]' ), contatos as ( select 'contact'::text as kind, contact.id, coalesce(contact.client_request_id, left(contact.id::text, 8)) as protocol, contact.status, contact.created_at from site_private.contact_requests contact where contact.contact_name <> '[apagado a pedido do titular]' ), andamento as ( select sinal.id, max(sinal.desde) as desde from ( select event.quot …",
     "raises": [],
     "tables": [
      "andamento",
@@ -6789,20 +6789,20 @@
      "pedidos",
      "pendente",
      "sinais",
-     "site_private",
-     "virou_spam"
+     "site_private"
     ]
    },
    "mark_site_commercial_watch_seen": {
     "args": "p_ids uuid[]",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "site-supabase/supabase/migrations/20261230113000_vigia_do_comercial.sql",
+    "src": "site-supabase/supabase/migrations/20261231010000_vigia_do_comercial_por_sequencia.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare v_marked integer; begin perform site_private.assert_site_operator(); insert into site_private.quote_request_events (quote_request_id, event_type, title, audience) select request.id, 'commercial_watch_alert', 'Comercial avisado: o pedido espera uma decisao', 'internal' from site_private.quote_requests request where request.id = any(coalesce(p_ids, '{}'::uuid[])); get diagnostics v_marked = row_count; return v_marked; end;",
+    "body": "declare v_marked integer; begin insert into site_private.quote_request_events (quote_request_id, event_type, title, audience) select (item ->> 'id')::uuid, 'commercial_watch_alert', 'Comercial avisado: ' || case item ->> 'reason' when 'titular_retirou_consentimento' then 'cliente retirou o consentimento' when 'marcado_como_spam' then 'pedido marcado como spam' when 'sem_desfecho' then 'proposta sem desfecho' else 'pedido esperando alguém assumir' end, 'internal' from jsonb_array_elements(public.site_commercial_watch(24, 100)) item where item ->> 'kind' = 'quote' and (item ->> 'id')::uuid = any(coalesce(p_ids, '{}'::uuid[])); get diagnostics v_marked = row_count; return v_marked; end;",
     "raises": [],
     "tables": [
+     "jsonb_array_elements",
      "site_private"
     ]
    },
@@ -7602,7 +7602,8 @@
    "site-supabase/supabase/migrations/20261230113000_vigia_do_comercial.sql",
    "site-supabase/supabase/migrations/20261230140000_funil_do_site.sql",
    "site-supabase/supabase/migrations/20261230230000_approval_note.sql",
-   "site-supabase/supabase/migrations/20261230235900_motivos_de_perda_aprovados.sql"
+   "site-supabase/supabase/migrations/20261230235900_motivos_de_perda_aprovados.sql",
+   "site-supabase/supabase/migrations/20261231010000_vigia_do_comercial_por_sequencia.sql"
   ],
   "rls": {
    "site_private.quote_requests": "forced",
@@ -12626,6 +12627,38 @@
     "objkind": "function",
     "roles": "public",
     "src": "site-supabase/supabase/migrations/20261230235900_motivos_de_perda_aprovados.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "site_commercial_watch",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261231010000_vigia_do_comercial_por_sequencia.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "site_commercial_watch",
+    "objkind": "function",
+    "roles": "service_role, site_api",
+    "src": "site-supabase/supabase/migrations/20261231010000_vigia_do_comercial_por_sequencia.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "mark_site_commercial_watch_seen",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261231010000_vigia_do_comercial_por_sequencia.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "mark_site_commercial_watch_seen",
+    "objkind": "function",
+    "roles": "site_api, service_role",
+    "src": "site-supabase/supabase/migrations/20261231010000_vigia_do_comercial_por_sequencia.sql"
    }
   ],
   "raises": [
@@ -16589,8 +16622,8 @@
   },
   {
    "module": "site-supabase",
-   "files": 212,
-   "lines": 36403,
+   "files": 214,
+   "lines": 36732,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -38092,6 +38125,34 @@
    },
    {
     "file": "site-supabase/supabase/tests/database/vigia_do_comercial.test.sql",
+    "name": "retirou sem nunca ter havido aviso: o comercial e avisado"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/vigia_do_comercial.test.sql",
+    "name": "acabou de virar spam: ainda dentro do prazo"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/vigia_do_comercial.test.sql",
+    "name": "avisado so da espera: o spam ainda e cobrado"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/vigia_do_comercial.test.sql",
+    "name": "o servidor registra o aviso sem operador logado"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/vigia_do_comercial.test.sql",
+    "name": "o titulo que o vendedor le diz o motivo"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/vigia_do_comercial.test.sql",
+    "name": "registrado pelo servidor, nao repete"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/vigia_do_comercial.test.sql",
+    "name": "o vendedor logado fecha com ganho ou perdido"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/vigia_do_comercial.test.sql",
     "name": "anon nao le"
    },
    {
@@ -58551,10 +58612,10 @@
     "args": "p_hours integer default 24, p_limit integer default 40",
     "returns": "jsonb",
     "lang": "sql",
-    "src": "site-supabase/supabase/migrations/20261230113000_vigia_do_comercial.sql",
+    "src": "site-supabase/supabase/migrations/20261231010000_vigia_do_comercial_por_sequencia.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "with espera as ( select make_interval(hours => least(greatest(coalesce(p_hours, 24), 1), 720)) as prazo ), pedidos as ( select 'quote'::text as kind, request.id, request.protocol, request.status, request.created_at from site_private.quote_requests request where request.contact_name <> '[apagado a pedido do titular]' ), contatos as ( select 'contact'::text as kind, contact.id, coalesce(contact.client_request_id, left(contact.id::text, 8)) as protocol, contact.status, contact.created_at from site_private.contact_requests contact where contact.contact_name <> '[apagado a pedido do titular]' ), andamento as ( select sinal.id, max(sinal.desde) as desde from ( select event.quote_request_id as id, …",
+    "body": "with espera as ( select make_interval(hours => least(greatest(coalesce(p_hours, 24), 1), 720)) as prazo ), pedidos as ( select 'quote'::text as kind, request.id, request.protocol, request.status, request.created_at, request.updated_at from site_private.quote_requests request where request.contact_name <> '[apagado a pedido do titular]' ), contatos as ( select 'contact'::text as kind, contact.id, coalesce(contact.client_request_id, left(contact.id::text, 8)) as protocol, contact.status, contact.created_at from site_private.contact_requests contact where contact.contact_name <> '[apagado a pedido do titular]' ), andamento as ( select sinal.id, max(sinal.desde) as desde from ( select event.quot …",
     "raises": [],
     "tables": [
      "andamento",
@@ -58564,20 +58625,20 @@
      "pedidos",
      "pendente",
      "sinais",
-     "site_private",
-     "virou_spam"
+     "site_private"
     ]
    },
    "mark_site_commercial_watch_seen": {
     "args": "p_ids uuid[]",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "site-supabase/supabase/migrations/20261230113000_vigia_do_comercial.sql",
+    "src": "site-supabase/supabase/migrations/20261231010000_vigia_do_comercial_por_sequencia.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare v_marked integer; begin perform site_private.assert_site_operator(); insert into site_private.quote_request_events (quote_request_id, event_type, title, audience) select request.id, 'commercial_watch_alert', 'Comercial avisado: o pedido espera uma decisao', 'internal' from site_private.quote_requests request where request.id = any(coalesce(p_ids, '{}'::uuid[])); get diagnostics v_marked = row_count; return v_marked; end;",
+    "body": "declare v_marked integer; begin insert into site_private.quote_request_events (quote_request_id, event_type, title, audience) select (item ->> 'id')::uuid, 'commercial_watch_alert', 'Comercial avisado: ' || case item ->> 'reason' when 'titular_retirou_consentimento' then 'cliente retirou o consentimento' when 'marcado_como_spam' then 'pedido marcado como spam' when 'sem_desfecho' then 'proposta sem desfecho' else 'pedido esperando alguém assumir' end, 'internal' from jsonb_array_elements(public.site_commercial_watch(24, 100)) item where item ->> 'kind' = 'quote' and (item ->> 'id')::uuid = any(coalesce(p_ids, '{}'::uuid[])); get diagnostics v_marked = row_count; return v_marked; end;",
     "raises": [],
     "tables": [
+     "jsonb_array_elements",
      "site_private"
     ]
    },
@@ -66189,6 +66250,38 @@
     "objkind": "function",
     "roles": "public",
     "src": "site-supabase/supabase/migrations/20261230235900_motivos_de_perda_aprovados.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "site_commercial_watch",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261231010000_vigia_do_comercial_por_sequencia.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "site_commercial_watch",
+    "objkind": "function",
+    "roles": "service_role, site_api",
+    "src": "site-supabase/supabase/migrations/20261231010000_vigia_do_comercial_por_sequencia.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "mark_site_commercial_watch_seen",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261231010000_vigia_do_comercial_por_sequencia.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "mark_site_commercial_watch_seen",
+    "objkind": "function",
+    "roles": "site_api, service_role",
+    "src": "site-supabase/supabase/migrations/20261231010000_vigia_do_comercial_por_sequencia.sql"
    }
   ],
   "guards": [],
@@ -74959,6 +75052,11 @@
    "lines": 90,
    "uses_service_role": true
   },
+  "site-supabase/supabase/migrations/20261231010000_vigia_do_comercial_por_sequencia.sql": {
+   "path": "site-supabase/supabase/migrations/20261231010000_vigia_do_comercial_por_sequencia.sql",
+   "lines": 153,
+   "uses_service_role": true
+  },
   "site-supabase/supabase/tests/database/account_kits.test.sql": {
    "path": "site-supabase/supabase/tests/database/account_kits.test.sql",
    "lines": 171,
@@ -77580,12 +77678,14 @@
   },
   "site-supabase/supabase/tests/database/vigia_do_comercial.test.sql": {
    "path": "site-supabase/supabase/tests/database/vigia_do_comercial.test.sql",
-   "lines": 121,
+   "lines": 152,
    "is_test": true,
    "temporal": [
     "update site_private.quote_request_events set created_at = created_at - interval '2 seconds'",
     "update site_private.quote_request_events set created_at = now() - interval '30 hours'",
-    "update site_private.quote_requests set status = 'spam', updated_at = now() - interval '30 hours' where id = (select id from p where nome = 'spam');"
+    "update site_private.quote_request_events set created_at = now() - interval '40 hours'",
+    "update site_private.quote_requests set status = 'spam', updated_at = now() - interval '30 hours' where id = (select id from p where nome = 'spam');",
+    "update site_private.quote_requests set updated_at = now() - interval '30 hours' where id = (select id from p where nome = 'spam_depois');"
    ],
    "tests": [
     "dentro das 24 horas ninguem e cobrado",
@@ -77612,6 +77712,13 @@
     "o motivo fica registrado para a diretoria",
     "fechado nao e mais cobrado",
     "nao fecha duas vezes",
+    "retirou sem nunca ter havido aviso: o comercial e avisado",
+    "acabou de virar spam: ainda dentro do prazo",
+    "avisado so da espera: o spam ainda e cobrado",
+    "o servidor registra o aviso sem operador logado",
+    "o titulo que o vendedor le diz o motivo",
+    "registrado pelo servidor, nao repete",
+    "o vendedor logado fecha com ganho ou perdido",
     "anon nao le",
     "anon nao fecha",
     "anon nao registra aviso"
@@ -77628,6 +77735,11 @@
   "site-supabase/supabase/volta/20261230235900_motivos_de_perda_aprovados.volta.sql": {
    "path": "site-supabase/supabase/volta/20261230235900_motivos_de_perda_aprovados.volta.sql",
    "lines": 41
+  },
+  "site-supabase/supabase/volta/20261231010000_vigia_do_comercial_por_sequencia.volta.sql": {
+   "path": "site-supabase/supabase/volta/20261231010000_vigia_do_comercial_por_sequencia.volta.sql",
+   "lines": 145,
+   "uses_service_role": true
   },
   "site-supabase/supabase/voltas/20261229120000_aprovacao_chega_ao_vendedor.rollback.sql": {
    "path": "site-supabase/supabase/voltas/20261229120000_aprovacao_chega_ao_vendedor.rollback.sql",
@@ -95018,10 +95130,23 @@
   }
  },
  "git": {
-  "sha": "e498f1ffbadd21673f25ca28b01cca9cfe316277",
+  "sha": "a4bd8314cb3fa00600209c59e6a3600838594dd7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "a4bd831",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix: vigia do comercial avisa toda retirada, registra o aviso e não tira permissão do vendedor (#899)",
+    "files": [
+     "docs/DATABASE_DICTIONARY.md",
+     "docs/DATABASE_SCHEMA.md",
+     "site-supabase/supabase/migrations/20261231010000_vigia_do_comercial_por_sequencia.sql",
+     "site-supabase/supabase/tests/database/vigia_do_comercial.test.sql",
+     "site-supabase/supabase/volta/20261231010000_vigia_do_comercial_por_sequencia.volta.sql"
+    ]
+   },
    {
     "sha": "e498f1f",
     "date": "2026-12-31",
@@ -95372,73 +95497,19 @@
      "src/components/approval/ApprovalResponses.tsx",
      "src/pages/approval.css"
     ]
-   },
-   {
-    "sha": "ed9ffc7",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "fix(z274): resgata o aviso ao vendedor da #874 sem conflito (#879)",
-    "files": [
-     "api/_lib/commercialTeamAlerts.ts",
-     "api/_lib/notificationProviders.ts",
-     "api/_lib/replyPromise.ts",
-     "api/og-card.ts",
-     "api/site-page.ts",
-     "docs/DATABASE_DICTIONARY.md",
-     "docs/DATABASE_FUNCTION_CONTRACTS.md",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/execucao/PLANO_Z_PROGRESSO.md",
-     "scripts/check-performance-budget.mjs",
-     "shared/approvalCard.test.ts",
-     "shared/approvalCard.ts",
-     "shared/businessHours.ts",
-     "shared/site-database.types.ts",
-     "shared/socialImages.ts",
-     "site-supabase/supabase/migrations/20261229120000_aprovacao_chega_ao_vendedor.sql",
-     "site-supabase/supabase/tests/database/approval_activity_by_email.test.sql",
-     "site-supabase/supabase/voltas/20261229120000_aprovacao_chega_ao_vendedor.rollback.sql",
-     "src/components/BackofficeQuoteApproval.test.tsx",
-     "src/components/BackofficeQuoteApproval.tsx",
-     "src/components/approval/ApprovalPriceSum.test.tsx",
-     "src/components/approval/ApprovalPriceSum.tsx",
-     "src/components/feed/feed.css",
-     "src/components/feed/renderers/ProductFeedItem.tsx",
-     "src/components/product/FeedPriceLine.test.tsx",
-     "src/components/product/FeedPriceLine.tsx",
-     "src/components/swipe/SwipeCard.tsx",
-     "src/lib/commercialBackoffice.ts",
-     "src/lib/commercialBackofficeContract.test.ts",
-     "src/lib/commercialBackofficeContract.ts",
-     "src/lib/usePriceBands.ts",
-     "src/pages/ApprovalPage.test.tsx",
-     "src/pages/ApprovalPage.tsx",
-     "src/pages/BackofficePage.history.test.tsx",
-     "src/pages/BackofficePage.test.tsx",
-     "src/pages/BackofficePage.tsx",
-     "src/pages/PrivacyPage.test.tsx",
-     "src/pages/PrivacyPage.tsx",
-     "src/pages/approval.css",
-     "tests/api/commercial-team-alerts.test.ts",
-     "tests/api/reply-promise.test.ts",
-     "tests/api/site-page.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    11
-   ],
-   [
-    "docs/execucao/PLANO_Z_PROGRESSO.md",
-    4
+    10
    ],
    [
     "docs/garimpo/INVENTARIO.md",
     4
    ],
    [
-    "docs/DATABASE_FUNCTION_CONTRACTS.md",
+    "docs/execucao/PLANO_Z_PROGRESSO.md",
     3
    ],
    [
@@ -95446,8 +95517,16 @@
     3
    ],
    [
-    "src/lib/commercialBackofficeContract.ts",
-    3
+    "docs/DATABASE_DICTIONARY.md",
+    2
+   ],
+   [
+    "docs/DATABASE_SCHEMA.md",
+    2
+   ],
+   [
+    "site-supabase/supabase/tests/database/vigia_do_comercial.test.sql",
+    2
    ],
    [
     "docs/aprovacoes-visuais/REGISTRO.md",
@@ -95458,27 +95537,7 @@
     2
    ],
    [
-    "src/components/approval/ApprovalPriceSum.test.tsx",
-    2
-   ],
-   [
-    "src/components/approval/ApprovalPriceSum.tsx",
-    2
-   ],
-   [
-    "src/components/feed/feed.css",
-    2
-   ],
-   [
-    "api/og-card.ts",
-    2
-   ],
-   [
-    "api/site-page.ts",
-    2
-   ],
-   [
-    "tests/api/site-page.test.ts",
+    "docs/DATABASE_FUNCTION_CONTRACTS.md",
     2
    ],
    [
@@ -95490,20 +95549,36 @@
     2
    ],
    [
-    "api/_lib/notificationProviders.ts",
+    "src/lib/commercialBackofficeContract.ts",
     2
    ],
    [
-    "docs/DATABASE_DICTIONARY.md",
-    2
+    "site-supabase/supabase/migrations/20261231010000_vigia_do_comercial_por_sequencia.sql",
+    1
    ],
    [
-    "shared/site-database.types.ts",
-    2
+    "site-supabase/supabase/volta/20261231010000_vigia_do_comercial_por_sequencia.volta.sql",
+    1
    ],
    [
-    "shared/businessHours.ts",
-    2
+    "docs/mockups-preco-card-carta-revista-20261231/preco-celular.png",
+    1
+   ],
+   [
+    "docs/mockups-preco-card-carta-revista-20261231/preco-desktop.png",
+    1
+   ],
+   [
+    "e2e/account-journeys.spec.ts",
+    1
+   ],
+   [
+    "src/pages/CustomerLoginPage.test.tsx",
+    1
+   ],
+   [
+    "src/pages/CustomerLoginPage.tsx",
+    1
    ]
   ]
  }

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e498f1ffbadd21673f25ca28b01cca9cfe316277` (2026-12-31T19:53:06Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a4bd8314cb3fa00600209c59e6a3600838594dd7` (2026-12-31T20:25:21Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (988), Markdown (257), SQL (221), JavaScript (120), JSON (114), CSS (37), YAML (26), Python (8)
+- linguagens: TypeScript (988), Markdown (257), SQL (223), JavaScript (120), JSON (114), CSS (37), YAML (26), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: vercel-functions
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2020 |
+| arquivos_total | 2022 |
 | arquivos_codigo | 1114 |
 | linhas_codigo | 153757 |
 | rotas | 66 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 23 |
 | edge_functions | 0 |
 | tabelas | 45 |
-| migrations | 135 |
+| migrations | 136 |
 | cron_jobs | 0 |
 | testes | 646 |
 | workflows | 22 |
@@ -223,18 +223,18 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (205)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (204)
 - docs/execucao/PLANO_Z_PROGRESSO.md (68)
 - scripts/check-performance-budget.mjs (59)
 - src/styles.css (46)
 - docs/plano-z/04-blocos-G-H.md (26)
+- docs/DATABASE_DICTIONARY.md (25)
 - src/pages/QuotePage.tsx (25)
-- docs/DATABASE_DICTIONARY.md (24)
 - src/components/QuoteDrawer.tsx (24)
 - src/lib/analytics.ts (24)
 - src/pages/ProductPage.tsx (24)
-- docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (22)
 - tests/check-performance-budget.node.mjs (22)
+- docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (21)
 - docs/inventario-afirmacoes/afirmacoes.json (21)
 - package.json (20)
 - shared/site-database.types.ts (20)
@@ -489,6 +489,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-31 `a4bd831` fix: vigia do comercial avisa toda retirada, registra o aviso e não tira permissão do vendedor (#899)
 - 2026-12-31 `e498f1f` chore: registra a aprovação visual do preço e conclui Z-156 e Z-157 (#912)
 - 2026-12-31 `f6afbdc` fix(docs): contrato de erro do desfecho aponta a funcao que existe no banco (#914)
 - 2026-12-31 `84cd82e` fix: cadastro livre fechado de verdade na Area do Cliente (recupera a #908) (#913)
@@ -503,7 +504,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-31 `edfdbbb` infra: release só pelo botão, com índice e regras atualizados (#900)
 - 2026-12-31 `e6397a5` fix: textos sem acento que esperavam PRs encerradas voltam corretos (#897)
 - 2026-12-31 `df5bb97` chore: registro do Plano Z volta a dizer o que está pronto (#898)
-- 2026-12-31 `b457dc9` fix: a caixa do kit confere o tamanho da peça e dois kits no mesmo link abrem duas caixas (#896)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
