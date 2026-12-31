@@ -648,3 +648,17 @@ Decisão de registo: a fila em `FILAS/Promo_Brindes_V1.md` ainda lista E140/E461
 `etapas.jsonl` com prova.
 
 **Estado do disco ao fim da rodada:** 1 worktree (a `main`) e nenhum ramo local sem destino.
+## Rodada 31/12 (tarde) ? as PRs de infra e o que sobrou na fila
+
+Medido depois do meio-dia, quando a `main` j? estava em `b823479a1` (com a #900 e a #901 dentro).
+
+| Item | Veredito | Prova |
+|---|---|---|
+| `#903` `copilot/chore-garimpo-fechamento-311231` | **mergeada** `fcdccf036` | auto-merge ligado e `validate` verde; s? `docs/garimpo/INVENTARIO.md` |
+| `#866` `copilot/infra-release-manual-301229-0000` | **fechada por substitui??o** | altera s? `release.yml` e `docs/ci/README.md`; ambos **id?nticos** na `main` (SHA256 `e676ac743be234a7` e `309b3aec98e8a9bc`). Tag `arquivo/20261231/pr866-release-manual` -> `9f1541e8d`. O `validate` dela estava vermelho por um HEAD em que o ?ndice saiu diferente: hoje `npm run planos:indice` n?o altera o arquivo |
+| `#875` `copilot/fix-cross-browser-preview-301230-1900` | **fechada por substitui??o** | a #901 (`b823479a1`) faz o mesmo e vai al?m: WebKit tamb?m bloqueante e um relat?rio por navegador. `scripts/automation.config.json` e `scripts/liberar-preview-e2e.mjs` **id?nticos**; a fun??o do `.sh` (`ss -Hltnp`, espera da porta, aviso de `ss` ausente) e `test:e2e:cross-firefox` est?o na `main`; a doc registra as duas linhas G009. Tag `arquivo/20261231/pr875-cross-browser` -> `0b70d7f6c` |
+| `#904` `claude/feat-estilo-cinco-elementos-261231-1440` | **mergeada com auto-merge** | as cinco classes que esperavam aprova??o visual ganham regra (`button--ghost`, `customer-quote-card__open`, `customer-repeat-error`, `kit-step-state`, `loading-surface__frames`) e saem da lista de pendentes do teste. 535 testes de `tests/ui` e `src/pages` verdes na worktree |
+| `#902` `claude/fix-previa-do-kit-compartilhado-261231-1415` | **aberta, regra 8** | a capa da aprova??o e o cart?o social passam a exigir assinatura v?lida (`verifyApprovalToken`), fechando um token que era s? decodificado. Toca `.env.example` (nova vari?vel `CAMPAIGN_SHARE_SECRET`). 52 testes verdes, `tsc` e `eslint` limpos. Espera o dono |
+| `#899` `claude/fix-vigia-do-comercial-261231-1332` | **aberta, regra 8** | mesma migration da #868, com `revoke/grant`, o aviso e o registro do aviso pelo cron. Espera a marca do coordenador |
+
+**Estado do disco ao fim da rodada:** 1 worktree (a `main`) e nenhum ramo local sem destino.
