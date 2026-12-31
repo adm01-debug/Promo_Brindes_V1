@@ -9,7 +9,7 @@ import { siteSupabase } from '../lib/siteSupabase';
 import { otpSenderFor, supabaseEmailOtp } from '../lib/auth/providers';
 import { trackFunnelEvent } from '../lib/analytics';
 
-type AccessMode = 'email' | 'password' | 'create' | 'recover';
+type AccessMode = 'email' | 'password' | 'recover';
 
 /**
  * E-156: o reenvio já funcionava (submeter com o código vazio pede outro
@@ -34,6 +34,10 @@ function authMessage(message: string): string {
     return 'Já enviamos um link há pouco: procure na caixa de entrada ou no spam. Se não achar em alguns minutos, tente de novo.';
   }
   if (normalized.includes('already registered')) return 'Este e-mail já possui acesso. Entre com sua senha ou use a recuperação.';
+  // Cadastro livre fechado na produção: o servidor recusa e a pessoa precisa do caminho certo.
+  if (normalized.includes('signups not allowed') || normalized.includes('signup is disabled')) {
+    return 'O cadastro livre está fechado: peça acesso ao administrador.';
+  }
   return 'Não conseguimos concluir o acesso agora. Tente novamente.';
 }
 
@@ -46,6 +50,9 @@ export default function CustomerLoginPage() {
   // com a explicação, em vez de deixar o visitante no beco sem saída.
   const reason = params.get('motivo');
   const [mode, setMode] = useState<AccessMode>(reason === 'link-expirado' ? 'recover' : 'email');
+  // Cadastro livre fechado por ordem do dono (mural 10049): quem chega para criar conta
+  // le que o acesso e por convite, em vez de um botao que o servidor vai recusar.
+  const [signupClosed, setSignupClosed] = useState(reason === 'criar-conta');
   const [email, setEmail] = useState('');
   const [emailInvalid, setEmailInvalid] = useState(false);
   const emailRef = useRef<HTMLInputElement>(null);
@@ -134,20 +141,6 @@ export default function CustomerLoginPage() {
         void navigate(next, { replace: true });
         return;
       }
-      if (mode === 'create') {
-        const result = await siteSupabase.auth.signUp({
-          email: email.trim().toLowerCase(),
-          password,
-          options: { emailRedirectTo: customerAuthRedirect(next) },
-        });
-        if (result.error) throw result.error;
-        setMessage(result.data.session ? 'Acesso criado. Abrindo seus orçamentos…' : 'Conta criada. Confirme o link enviado ao seu e-mail.');
-        if (result.data.session) {
-          await auth.claimHistory();
-          void navigate(next, { replace: true });
-        }
-        return;
-      }
       const result = await siteSupabase.auth.resetPasswordForEmail(email.trim().toLowerCase(), {
         redirectTo: customerAuthRedirect('/definir-senha'),
       });
@@ -177,17 +170,17 @@ export default function CustomerLoginPage() {
       </section>
       <section className="customer-auth-card" aria-labelledby="customer-access-title">
         <div className="customer-auth-card__mark"><LockKeyhole aria-hidden="true" /><span>ACESSO SEGURO</span></div>
-        <h2 id="customer-access-title">{mode === 'create' ? 'Criar meu acesso' : mode === 'recover' ? 'Recuperar minha senha' : 'Acessar meus orçamentos'}</h2>
-        <p>{mode === 'email' ? 'Use o mesmo e-mail informado nas solicitações.' : mode === 'create' ? 'Você precisará confirmar o e-mail antes de ver o histórico.' : mode === 'recover' ? 'Enviaremos um link seguro para definir uma nova senha.' : 'Entre com o e-mail e a senha cadastrados.'}</p>
+        <h2 id="customer-access-title">{mode === 'recover' ? 'Recuperar minha senha' : 'Acessar meus orçamentos'}</h2>
+        <p>{mode === 'email' ? 'Use o mesmo e-mail informado nas solicitações.' : mode === 'recover' ? 'Enviaremos um link seguro para definir uma nova senha.' : 'Entre com o e-mail e a senha cadastrados.'}</p>
         {(mode === 'email' || mode === 'password') && <div className="customer-auth-tabs" role="group" aria-label="Forma de acesso"><button type="button" disabled={sending} aria-pressed={mode === 'email'} onClick={() => { setMode('email'); setError(''); }}>Link ou código</button><button type="button" disabled={sending} aria-pressed={mode === 'password'} onClick={() => { setMode('password'); setError(''); }}>Senha</button></div>}
         <form onSubmit={(event) => void submit(event)} noValidate aria-busy={sending}>
           <fieldset className="submission-lock" disabled={sending}>
           <div className="form-field"><label htmlFor="customer-email">E-mail</label><input ref={emailRef} id="customer-email" name="email" type="email" inputMode="email" autoComplete="email" required aria-invalid={emailInvalid || undefined} aria-describedby={emailInvalid ? 'customer-login-error' : undefined} value={email} onChange={(event) => { setEmail(event.target.value); setEmailInvalid(false); }} /><small>Use o e-mail da empresa para a equipe encontrar depois — pode ser pessoal também.</small></div>
-          {(mode === 'password' || mode === 'create') && <div className="form-field"><label htmlFor="customer-password">Senha</label><div className="password-field"><input id="customer-password" name="password" type={passwordVisible ? 'text' : 'password'} autoComplete={mode === 'create' ? 'new-password' : 'current-password'} minLength={8} required value={password} onChange={(event) => setPassword(event.target.value)} /><button type="button" onClick={() => setPasswordVisible((visible) => !visible)} aria-label={passwordVisible ? 'Ocultar senha' : 'Mostrar senha'}>{passwordVisible ? <EyeOff size={18} /> : <Eye size={18} />}</button></div><small>Mínimo de 8 caracteres.</small></div>}
+          {(mode === 'password') && <div className="form-field"><label htmlFor="customer-password">Senha</label><div className="password-field"><input id="customer-password" name="password" type={passwordVisible ? 'text' : 'password'} autoComplete="current-password" minLength={8} required value={password} onChange={(event) => setPassword(event.target.value)} /><button type="button" onClick={() => setPasswordVisible((visible) => !visible)} aria-label={passwordVisible ? 'Ocultar senha' : 'Mostrar senha'}>{passwordVisible ? <EyeOff size={18} /> : <Eye size={18} />}</button></div><small>Mínimo de 8 caracteres.</small></div>}
           {mode === 'email' && codeSent && <div className="form-field"><label htmlFor="customer-code">Código recebido <span>opcional se usar o link</span></label><input ref={codeRef} id="customer-code" name="one-time-code" inputMode="numeric" autoComplete="one-time-code" maxLength={8} value={code} onChange={(event) => setCode(event.target.value.replace(/\D/g, ''))} /></div>}
           {error && <div id="customer-login-error" className="submit-error" role="alert">{error}</div>}
           {message && <div className="customer-auth-message" role="status"><Mail aria-hidden="true" /> {message}</div>}
-          <button className="button button--green button--large button--wide" type="submit" disabled={!email.trim() || ((mode === 'password' || mode === 'create') && password.length < 8)}>{sending ? 'Aguarde…' : mode === 'email' && codeSent && code ? 'Validar código' : mode === 'email' ? 'Enviar acesso por e-mail' : mode === 'password' ? 'Entrar com senha' : mode === 'create' ? 'Criar acesso' : 'Enviar recuperação'} <ArrowRight size={18} /></button>
+          <button className="button button--green button--large button--wide" type="submit" disabled={!email.trim() || ((mode === 'password') && password.length < 8)}>{sending ? 'Aguarde…' : mode === 'email' && codeSent && code ? 'Validar código' : mode === 'email' ? 'Enviar acesso por e-mail' : mode === 'password' ? 'Entrar com senha' : 'Enviar recuperação'} <ArrowRight size={18} /></button>
           </fieldset>
         </form>
         {mode === 'email' && codeSent && (
@@ -214,9 +207,9 @@ export default function CustomerLoginPage() {
           <Link to="/privacidade">aviso de privacidade</Link>.
         </p>
         <div className="customer-auth-links">
-          {mode !== 'create' && <button type="button" disabled={sending} onClick={() => { setMode('create'); setCodeSent(false); setError(''); setMessage(''); }}>Prefiro criar uma senha</button>}
+          {signupClosed ? <p className="customer-auth-privacy">O cadastro livre está fechado. Peça acesso ao administrador.</p> : <button type="button" disabled={sending} onClick={() => setSignupClosed(true)}>Preciso criar um acesso</button>}
           {mode !== 'recover' && <button type="button" disabled={sending} onClick={() => { setMode('recover'); setCodeSent(false); setError(''); setMessage(''); }}>Esqueci minha senha</button>}
-          {(mode === 'create' || mode === 'recover') && <button type="button" disabled={sending} onClick={() => { setMode('email'); setError(''); setMessage(''); }}>Voltar ao acesso por e-mail</button>}
+          {(mode === 'recover') && <button type="button" disabled={sending} onClick={() => { setMode('email'); setSignupClosed(false); setError(''); setMessage(''); }}>Voltar ao acesso por e-mail</button>}
         </div>
       </section>
     </div>
