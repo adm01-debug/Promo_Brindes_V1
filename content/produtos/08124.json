@@ -1,0 +1,29 @@
+{
+  "sku": "08124",
+  "atualizadoEm": "2026-12-29",
+  "camadaNoArEm": "2026-12-29",
+  "seo": {
+    "titulo": "Massageador portátil personalizado",
+    "descricao": "Alívio, relaxamento, massagem e modelador em um só produto! Nosso massageador portátil de... Personalizado com a sua marca."
+  },
+  "tecnicas": [
+    {
+      "id": "silk",
+      "servePara": "Logo colorido em área chapada",
+      "prazoDias": 7,
+      "jargao": "Serigrafia e tinta peneirada sobre o produto, camada por camada.",
+      "serveParaLogoPequeno": false
+    }
+  ],
+  "combinaCom": [
+    "AS-00701",
+    "PB-00063"
+  ],
+  "areaLogo": {
+    "x": 30,
+    "y": 33,
+    "w": 40,
+    "h": 20,
+    "superficie": "tecido"
+  }
+}

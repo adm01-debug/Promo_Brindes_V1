@@ -564,7 +564,8 @@ export async function validateAll({ skipNetwork = false, fetchImpl = fetch, dir 
   warnings.push(...curados.warnings);
   for (const sku of curados.skus) {
     if (!existsSync(path.join(PRODUCTS_DIR, `${sku}.json`))) {
-      warnings.push(`curados.json: SKU "${sku}" ainda nao tem ficha em content/produtos (Z-137)`);
+      // Z-163: curado sem ficha era so aviso e o lote se perdeu; agora barra o CI.
+      errors.push(`curados.json: SKU "${sku}" ainda nao tem ficha em content/produtos (Z-137/Z-163)`);
     }
   }
 

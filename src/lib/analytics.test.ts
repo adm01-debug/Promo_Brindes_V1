@@ -261,6 +261,8 @@ describe('eventos das experiências novas (Z-008)', () => {
     // Z-225: se o momento foi gravado na conta ou no navegador, enum sim/nao.
     'account',
     'total',
+    // Z-145: quanto do video de uso foi assistido, em faixas de 25%.
+    'faixa',
     // Z-206: o que a pessoa fez com a capa de aprovacao (copiar/imprimir).
     'acao',
     // Z-128: qual lado do duelo foi para a selecao, enum fechado.

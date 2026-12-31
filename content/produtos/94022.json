@@ -1,0 +1,29 @@
+{
+  "sku": "94022",
+  "atualizadoEm": "2026-12-29",
+  "camadaNoArEm": "2026-12-29",
+  "seo": {
+    "titulo": "Alicate dobrável com ferramentas multifunções em aço inox e madeira pe",
+    "descricao": "Alicate dobrável multifunções em aço inox e madeira, com 20 funções Personalizado com a sua marca."
+  },
+  "tecnicas": [
+    {
+      "id": "uv",
+      "servePara": "Logo colorido e fino em peça pequena",
+      "prazoDias": 6,
+      "jargao": "Impressão UV cura a tinta na hora e imprime direto na superficie.",
+      "serveParaLogoPequeno": true
+    }
+  ],
+  "combinaCom": [
+    "93829",
+    "09063"
+  ],
+  "areaLogo": {
+    "x": 30,
+    "y": 33,
+    "w": 40,
+    "h": 20,
+    "superficie": "plana"
+  }
+}
