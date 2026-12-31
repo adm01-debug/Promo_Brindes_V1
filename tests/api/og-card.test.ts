@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import handler from '../../api/og-card.js';
+import { signApprovalToken } from '../../shared/approvalToken.js';
 import { signCampaignToken } from '../../shared/campaignToken.js';
 import { socialImageSize } from '../../shared/socialMeta.js';
 
@@ -49,6 +50,18 @@ describe('Z-243: /api/og-card desenha o cartão com a marca do link', () => {
   afterEach(() => {
     if (previous === undefined) delete process.env[ENV_KEY];
     else process.env[ENV_KEY] = previous;
+  });
+
+  it('o cartão de aprovação só sai para capa com assinatura válida', async () => {
+    const cover = (await signApprovalToken({ n: 'Kit Café da Manhã', t: Math.floor(Date.now() / 1000) }, SECRET))!;
+    const valid = responseDouble();
+    await handler(request({ tipo: 'aprovacao', token: cover }), valid.response);
+    expect(valid.statusCode).toBe(200);
+    expect(valid.body).toContain('Kit Café da Manhã');
+
+    const invalid = responseDouble();
+    await handler(request({ tipo: 'aprovacao', token: `${cover.split('.')[0]}.assinatura` }), invalid.response);
+    expect(invalid.statusCode).toBe(404);
   });
 
   it('usa o nome e a cor da marca enviados no token', async () => {

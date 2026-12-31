@@ -12,19 +12,18 @@ function token(payload: unknown, version = 2): string {
 }
 
 describe('preview do link de selecao compartilhada (Z-176)', () => {
-  it('le o nome do kit e o recado do token v2', () => {
+  it('conta os itens e avisa que ha caixa, sem devolver nome nem recado', () => {
     const preview = sharedSelectionPreview(token([
       { id: 'p1', q: 10, k: 'g1', kn: 'Boas-vindas', kq: 1, km: 'Bom trabalho!' },
       { id: 'p2', q: 10, k: 'g1', kn: 'Boas-vindas', kq: 2 },
     ]));
-    expect(preview).toEqual({ itemCount: 2, kitName: 'Boas-vindas', kitMessage: 'Bom trabalho!' });
+    expect(preview).toEqual({ itemCount: 2, hasKit: true });
   });
 
   it('le o token v1 em Latin-1', () => {
     const raw = JSON.stringify({ v: 1, i: [{ id: 'p1', q: 5, k: 'g1', kn: 'Onboarding' }] });
     const preview = sharedSelectionPreview(toBase64Url(raw));
-    expect(preview?.kitName).toBe('Onboarding');
-    expect(preview?.kitMessage).toBeUndefined();
+    expect(preview).toEqual({ itemCount: 1, hasKit: true });
   });
 
   it('ignora token vazio, de versao desconhecida ou quebrado', () => {
