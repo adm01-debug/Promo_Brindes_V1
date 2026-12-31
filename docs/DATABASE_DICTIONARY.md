@@ -190,23 +190,6 @@ Cofre: copia integral de cada linha mudada por pedido de apagamento (com protoco
 | `actor_user_id` | `uuid` | — |
 | `stored_at` | `timestamp with time zone` | — |
 
-### `site_private.customer_invites`
-
-Pedidos de acesso criados pelo administrador enquanto o cadastro livre esta fechado.
-
-| Coluna | Tipo | Comentário |
-|---|---|---|
-| `id` | `uuid` | — |
-| `email` | `text` | — |
-| `invited_by` | `uuid` | — |
-| `state` | `text` | — |
-| `reason` | `text` | — |
-| `last_error` | `text` | — |
-| `sent_at` | `timestamp with time zone` | — |
-| `accepted_at` | `timestamp with time zone` | — |
-| `created_at` | `timestamp with time zone` | — |
-| `updated_at` | `timestamp with time zone` | — |
-
 ### `site_private.customer_kits`
 
 Kit de brindes montado pelo titular. Limite 20/conta. Retencao: ate apagamento. Apagamento: cascade.
@@ -599,9 +582,6 @@ Trilha do exercicio dos direitos do titular (LGPD art. 18) na Area do Cliente: a
 
 | Função | Argumentos | Comentário |
 |---|---|---|
-| `admin_invite_customer` | `p_email text, p_reason text` | Administrador registra o pedido de acesso do cliente; endereco com conta recebe 23505. |
-| `admin_list_customer_invites` | `p_state text, p_search text, p_limit integer, p_offset integer` | Fila paginada dos pedidos de acesso, com busca por endereco e filtro por estado. |
-| `admin_mark_customer_invite` | `p_invite_id uuid, p_state text, p_error text` | Marca o pedido como enviado, aceito, cancelado ou falhou (com o motivo do envio). |
 | `apply_site_notification_provider_event` | `p_provider text, p_provider_message_id text, p_event_type text, p_provider_event_id text, p_occurred_at timestamp with time zone, p_bounce_reason text` | Aplica evento de webhook de forma idempotente. delivered só grava se delivery_state ainda for null; bounced grava se null OU se o estado atual for delivered (bounce tardio corrige delivered otimista). complained é independente e idempotente via coalesce. F-12: o evento também guarda provider_message_id e bounce_reason, para o re-vínculo de evento precoce. |
 | `approval_activity_for_email_hash` | `p_email_hash text` | Z-218: o que quem recebeu o link de aprovacao respondeu, achado pelo sha256 do e-mail do pedido (42501 nos demais; 22023 para hash invalido). Le site_private.shared_selections por person_email_sha256, devolve {"eventos": [...], "links": n} e registra a leitura em pii_read_audit_log. |
 | `approval_events_for_token` | `p_token uuid` | Z-216/Z-210: lista as respostas que o link recebeu, com o recado de cada uma. Token invalido responde unknown_selection. |
@@ -659,7 +639,6 @@ Trilha do exercicio dos direitos do titular (LGPD art. 18) na Area do Cliente: a
 | `finalize_site_notification_delivery` | `p_delivery_id uuid, p_lease_token uuid, p_status text, p_provider text, p_provider_message_id text, p_error_code text, p_retry_after_seconds integer` | Finaliza uma tentativa previamente reivindicada; exige o lease_token da reivindicação ativa (R04). Backoff exponencial com jitter via site_private.next_retry_at (Etapa 11); p_retry_after_seconds é só um piso opcional do provedor. |
 | `finalize_site_storage_retention` | `p_objects jsonb, p_batch_size integer` | Finaliza metadados somente depois que a API removeu, por bucket, todos os objetos privados informados. |
 | `get_briefing_asset_retention_candidates` | `p_batch_size integer` | — |
-| `get_customer_invite` | `` | Diz ao cliente convidado em que pe esta o acesso dele. Nao revela convite de outra pessoa. |
 | `get_my_briefing_asset_verification` | `p_id uuid` | — |
 | `get_my_data_access` | `` | F-30: confirmacao de tratamento — devolve ao titular autenticado um resumo do que o site guarda sobre ele (perfil e contagens), sem expor registros. Nenhum dado pessoal alem do do proprio titular. |
 | `get_my_proposal_document` | `p_proposal_id uuid` | Entrega o local de um documento somente ao cliente proprietário para assinatura server-side. |
