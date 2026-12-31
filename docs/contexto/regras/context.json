@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "3d3d0c0d379890e0566626c11ad853ef25970c51",
+  "sha": "04fd3601934b46ee03ea91a78baf9eb512c86747",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-31 00:10 UTC",
-  "files_total": 1793,
-  "code_files": 1318,
-  "code_lines": 188798,
+  "generated_at": "2026-12-31 00:54 UTC",
+  "files_total": 1795,
+  "code_files": 1320,
+  "code_lines": 189081,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "2200ee974ea4a31e",
+ "facts_hash": "aadcdf6903b86712",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -374,7 +374,7 @@
   "languages": {
    ".ts": 676,
    ".tsx": 301,
-   ".sql": 214,
+   ".sql": 216,
    ".mjs": 118,
    ".py": 8,
    ".js": 1
@@ -2754,6 +2754,13 @@
       "fk": "",
       "generated": "",
       "src": "site-supabase/supabase/migrations/20261226214000_add_approval_events.sql"
+     },
+     {
+      "name": "recado",
+      "type": "text check (recado is null or char_length(recado) between 1 and 280)",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261230230000_approval_note.sql"
      }
     ],
     "constraints": [],
@@ -6082,41 +6089,6 @@
      "site_private"
     ]
    },
-   "record_approval_event": {
-    "args": "p_token uuid, p_acao text, p_nome_opcional text default null, p_item_ref text default null",
-    "returns": "jsonb",
-    "lang": "plpgsql",
-    "src": "site-supabase/supabase/migrations/20261226214000_add_approval_events.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "declare v_nome text; v_saved_at timestamptz; begin if p_acao is null or p_acao not in ('aprovo', 'quero-mudar', 'aprovo-com-ressalva') then raise exception using errcode = '22023', message = 'invalid_approval_action'; end if; v_nome := nullif( btrim(regexp_replace(coalesce(p_nome_opcional, ''), '[[:cntrl:]]+', ' ', 'g')), '' ); if v_nome is not null and char_length(v_nome) > 60 then raise exception using errcode = '22023', message = 'invalid_approval_name'; end if; perform 1 from site_private.shared_selections selection where selection.token = p_token and selection.revoked_at is null and selection.expires_at > now(); if not found then raise exception using errcode = 'P0002', message = 'unkno …",
-    "raises": [
-     "invalid_approval_action",
-     "invalid_approval_name",
-     "unknown_selection"
-    ],
-    "tables": [
-     "site_private",
-     "v_saved_at"
-    ]
-   },
-   "approval_events_for_token": {
-    "args": "p_token uuid",
-    "returns": "jsonb",
-    "lang": "plpgsql",
-    "src": "site-supabase/supabase/migrations/20261226214000_add_approval_events.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "declare v_events jsonb; v_existe boolean; begin select true into v_existe from site_private.shared_selections selection where selection.token = p_token and selection.revoked_at is null and selection.expires_at > now(); if v_existe is not true then raise exception using errcode = 'P0002', message = 'unknown_selection'; end if; select coalesce(jsonb_agg(jsonb_build_object( 'acao', event.acao, 'nome', event.nome_opcional, 'item', event.item_ref, 'em', event.created_at ) order by event.created_at desc), '[]'::jsonb) into v_events from site_private.approval_events event where event.token = p_token; return jsonb_build_object('eventos', v_events); end;",
-    "raises": [
-     "unknown_selection"
-    ],
-    "tables": [
-     "site_private",
-     "v_events",
-     "v_existe"
-    ]
-   },
    "eventos_publicar": {
     "args": "p_tipo text, p_origem text, p_dados jsonb default '{}'::jsonb, p_ids jsonb default '{}'::jsonb, p_chave_unica text default null, p_versao int default 1",
     "returns": "text",
@@ -6799,6 +6771,42 @@
      "marcado",
      "passos",
      "site_private"
+    ]
+   },
+   "record_approval_event": {
+    "args": "p_token uuid, p_acao text, p_nome_opcional text default null, p_item_ref text default null, p_recado text default null",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "site-supabase/supabase/migrations/20261230230000_approval_note.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_nome text; v_recado text; v_saved_at timestamptz; begin if p_acao is null or p_acao not in ('aprovo', 'quero-mudar', 'aprovo-com-ressalva') then raise exception using errcode = '22023', message = 'invalid_approval_action'; end if; v_nome := nullif( btrim(regexp_replace(coalesce(p_nome_opcional, ''), '[[:cntrl:]]+', ' ', 'g')), '' ); if v_nome is not null and char_length(v_nome) > 60 then raise exception using errcode = '22023', message = 'invalid_approval_name'; end if; v_recado := nullif( btrim(regexp_replace(coalesce(p_recado, ''), '[[:cntrl:]]+', ' ', 'g')), '' ); if v_recado is not null and char_length(v_recado) > 280 then raise exception using errcode = '22023', message = 'inv …",
+    "raises": [
+     "invalid_approval_action",
+     "invalid_approval_name",
+     "invalid_approval_note",
+     "unknown_selection"
+    ],
+    "tables": [
+     "site_private",
+     "v_saved_at"
+    ]
+   },
+   "approval_events_for_token": {
+    "args": "p_token uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "site-supabase/supabase/migrations/20261230230000_approval_note.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_events jsonb; v_existe boolean; begin select true into v_existe from site_private.shared_selections selection where selection.token = p_token and selection.revoked_at is null and selection.expires_at > now(); if v_existe is not true then raise exception using errcode = 'P0002', message = 'unknown_selection'; end if; select coalesce(jsonb_agg(jsonb_build_object( 'acao', event.acao, 'nome', event.nome_opcional, 'item', event.item_ref, 'recado', event.recado, 'em', event.created_at ) order by event.created_at desc), '[]'::jsonb) into v_events from site_private.approval_events event where event.token = p_token; return jsonb_build_object('eventos', v_events); end;",
+    "raises": [
+     "unknown_selection"
+    ],
+    "tables": [
+     "site_private",
+     "v_events",
+     "v_existe"
     ]
    }
   },
@@ -7492,7 +7500,8 @@
    "site-supabase/supabase/migrations/20261229110000_vigia_retencao_diaria.sql",
    "site-supabase/supabase/migrations/20261229200000_client_errors.sql",
    "site-supabase/supabase/migrations/20261230113000_vigia_do_comercial.sql",
-   "site-supabase/supabase/migrations/20261230140000_funil_do_site.sql"
+   "site-supabase/supabase/migrations/20261230140000_funil_do_site.sql",
+   "site-supabase/supabase/migrations/20261230230000_approval_note.sql"
   ],
   "rls": {
    "site_private.quote_requests": "forced",
@@ -12443,6 +12452,38 @@
     "objkind": "function",
     "roles": "site_api, service_role",
     "src": "site-supabase/supabase/migrations/20261230140000_funil_do_site.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "record_approval_event",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261230230000_approval_note.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "record_approval_event",
+    "objkind": "function",
+    "roles": "service_role, site_api",
+    "src": "site-supabase/supabase/migrations/20261230230000_approval_note.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "approval_events_for_token",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261230230000_approval_note.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "approval_events_for_token",
+    "objkind": "function",
+    "roles": "service_role, site_api",
+    "src": "site-supabase/supabase/migrations/20261230230000_approval_note.sql"
    }
   ],
   "raises": [
@@ -13322,26 +13363,6 @@
     "src": "site-supabase/supabase/migrations/20261226214000_add_approval_events.sql"
    },
    {
-    "function": "record_approval_event",
-    "msg": "invalid_approval_action",
-    "src": "site-supabase/supabase/migrations/20261226214000_add_approval_events.sql"
-   },
-   {
-    "function": "record_approval_event",
-    "msg": "invalid_approval_name",
-    "src": "site-supabase/supabase/migrations/20261226214000_add_approval_events.sql"
-   },
-   {
-    "function": "record_approval_event",
-    "msg": "unknown_selection",
-    "src": "site-supabase/supabase/migrations/20261226214000_add_approval_events.sql"
-   },
-   {
-    "function": "approval_events_for_token",
-    "msg": "unknown_selection",
-    "src": "site-supabase/supabase/migrations/20261226214000_add_approval_events.sql"
-   },
-   {
     "function": "eventos_publicar",
     "msg": "chave_negocio_obrigatoria: %",
     "src": "site-supabase/supabase/migrations/20261226215000_promo_eventos.sql"
@@ -13490,6 +13511,31 @@
     "function": "close_site_quote_with_outcome",
     "msg": "quote_request_not_open",
     "src": "site-supabase/supabase/migrations/20261230113000_vigia_do_comercial.sql"
+   },
+   {
+    "function": "record_approval_event",
+    "msg": "invalid_approval_action",
+    "src": "site-supabase/supabase/migrations/20261230230000_approval_note.sql"
+   },
+   {
+    "function": "record_approval_event",
+    "msg": "invalid_approval_name",
+    "src": "site-supabase/supabase/migrations/20261230230000_approval_note.sql"
+   },
+   {
+    "function": "record_approval_event",
+    "msg": "invalid_approval_note",
+    "src": "site-supabase/supabase/migrations/20261230230000_approval_note.sql"
+   },
+   {
+    "function": "record_approval_event",
+    "msg": "unknown_selection",
+    "src": "site-supabase/supabase/migrations/20261230230000_approval_note.sql"
+   },
+   {
+    "function": "approval_events_for_token",
+    "msg": "unknown_selection",
+    "src": "site-supabase/supabase/migrations/20261230230000_approval_note.sql"
    }
   ],
   "seed": [],
@@ -13565,7 +13611,8 @@
    "table:site_private.customer_data_vault": "Cofre: copia integral de cada linha mudada por pedido de apagamento (com protocolo) ou excluida pela pessoa na conta (sem protocolo). Sem acesso por API, painel ou service_role; so o administrador do banco.",
    "column:site_private.customer_data_vault.protocol": "Protocolo do pedido de apagamento; nulo quando foi exclusao comum na conta.",
    "column:site_private.erased_customer_identities.protocols": "Todos os protocolos de bloqueio desta identidade, do primeiro ao ultimo; cada um aponta para customer_data_vault.",
-   "table:site_private.client_errors": "Erros do cliente sem dado pessoal (só classe, rota redigida, motivo técnico e código do incidente). Alimenta o aviso de falha do E140."
+   "table:site_private.client_errors": "Erros do cliente sem dado pessoal (só classe, rota redigida, motivo técnico e código do incidente). Alimenta o aviso de falha do E140.",
+   "column:site_private.approval_events.recado": "Z-210: o que a pessoa escreveu ao pedir ajuste. Opcional, sem nome e sem conta; aparece no link e na lista do back-office."
   },
   "types_file": "",
   "transitions": [
@@ -15789,7 +15836,7 @@
   {
    "module": "api",
    "files": 86,
-   "lines": 10982,
+   "lines": 10989,
    "tables": [],
    "exports": [
     "approval-token.ts: handler, async",
@@ -16267,7 +16314,7 @@
   {
    "module": "shared",
    "files": 44,
-   "lines": 5916,
+   "lines": 5920,
    "tables": [],
    "exports": [
     "approvalToken.ts: APPROVAL_TOKEN_NAME_LIMIT, APPROVAL_TOKEN_IDEA_LIMIT, APPROVAL_TOKEN_AUTHOR_LIMIT, APPROVAL_TOKEN_TTL_SECONDS, ApprovalTokenPayload, approvalAuthorName",
@@ -16367,8 +16414,8 @@
   },
   {
    "module": "site-supabase",
-   "files": 205,
-   "lines": 35793,
+   "files": 207,
+   "lines": 36045,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -16498,7 +16545,7 @@
   {
    "module": "src/components",
    "files": 188,
-   "lines": 19944,
+   "lines": 19955,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -16699,7 +16746,7 @@
   {
    "module": "src/lib",
    "files": 350,
-   "lines": 32173,
+   "lines": 32182,
    "tables": [],
    "exports": [
     "afterPointerRelease.ts: afterPointerRelease",
@@ -21276,6 +21323,10 @@
     "text": "O nome e opcional e nao pede cadastro: 60 caracteres no maximo, sem"
    },
    {
+    "file": "api/_lib/sharedSelections.ts",
+    "text": "caracteres (o banco repete a regra). Sem isso o texto existia so na conversa"
+   },
+   {
     "file": "api/_lib/siteDatabase.ts",
     "text": "Allowlist exata: por definição, o catálogo canônico não pode receber escritas do site."
    },
@@ -24011,6 +24062,11 @@
     "table": "site_private.approval_events",
     "column": "created_at",
     "rule": "default now()"
+   },
+   {
+    "table": "site_private.approval_events",
+    "column": "recado",
+    "rule": "CHECK recado is null or char_length(recado) between 1 and 280"
    },
    {
     "table": "evento_destinos",
@@ -28433,6 +28489,10 @@
     "line": "('retention', 24 * 60 * 60, 180),"
    },
    {
+    "file": "site-supabase/supabase/migrations/20261230230000_approval_note.sql",
+    "line": "'approval_event', encode(sha256(p_token::text::bytea), 'hex'), 20, interval '1 hour'"
+   },
+   {
     "file": "src/components/ApprovalPresentation.tsx",
     "line": "cursorTimer.current = setTimeout(() => setCursorHidden(true), 3000);"
    },
@@ -30891,6 +30951,22 @@
    {
     "file": "site-supabase/supabase/tests/database/approval_events.test.sql",
     "name": "nome acima de 60 caracteres e recusado"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/approval_events.test.sql",
+    "name": "o recado do ajuste e gravado sem espaco nas pontas"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/approval_events.test.sql",
+    "name": "a leitura devolve o recado junto com a acao"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/approval_events.test.sql",
+    "name": "recado acima de 280 caracteres e recusado"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/approval_events.test.sql",
+    "name": "o aprovo sem recado continua gravando recado nulo"
    },
    {
     "file": "site-supabase/supabase/tests/database/approval_events.test.sql",
@@ -37607,6 +37683,10 @@
    {
     "file": "src/components/BackofficeApprovalActivity.test.tsx",
     "name": "mostra quem respondeu, quando e o que respondeu"
+   },
+   {
+    "file": "src/components/BackofficeApprovalActivity.test.tsx",
+    "name": "Z-210: a linha do pedido de ajuste leva o recado de quem pediu"
    },
    {
     "file": "src/components/BackofficeApprovalActivity.test.tsx",
@@ -57074,41 +57154,6 @@
      "site_private"
     ]
    },
-   "record_approval_event": {
-    "args": "p_token uuid, p_acao text, p_nome_opcional text default null, p_item_ref text default null",
-    "returns": "jsonb",
-    "lang": "plpgsql",
-    "src": "site-supabase/supabase/migrations/20261226214000_add_approval_events.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "declare v_nome text; v_saved_at timestamptz; begin if p_acao is null or p_acao not in ('aprovo', 'quero-mudar', 'aprovo-com-ressalva') then raise exception using errcode = '22023', message = 'invalid_approval_action'; end if; v_nome := nullif( btrim(regexp_replace(coalesce(p_nome_opcional, ''), '[[:cntrl:]]+', ' ', 'g')), '' ); if v_nome is not null and char_length(v_nome) > 60 then raise exception using errcode = '22023', message = 'invalid_approval_name'; end if; perform 1 from site_private.shared_selections selection where selection.token = p_token and selection.revoked_at is null and selection.expires_at > now(); if not found then raise exception using errcode = 'P0002', message = 'unkno …",
-    "raises": [
-     "invalid_approval_action",
-     "invalid_approval_name",
-     "unknown_selection"
-    ],
-    "tables": [
-     "site_private",
-     "v_saved_at"
-    ]
-   },
-   "approval_events_for_token": {
-    "args": "p_token uuid",
-    "returns": "jsonb",
-    "lang": "plpgsql",
-    "src": "site-supabase/supabase/migrations/20261226214000_add_approval_events.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "declare v_events jsonb; v_existe boolean; begin select true into v_existe from site_private.shared_selections selection where selection.token = p_token and selection.revoked_at is null and selection.expires_at > now(); if v_existe is not true then raise exception using errcode = 'P0002', message = 'unknown_selection'; end if; select coalesce(jsonb_agg(jsonb_build_object( 'acao', event.acao, 'nome', event.nome_opcional, 'item', event.item_ref, 'em', event.created_at ) order by event.created_at desc), '[]'::jsonb) into v_events from site_private.approval_events event where event.token = p_token; return jsonb_build_object('eventos', v_events); end;",
-    "raises": [
-     "unknown_selection"
-    ],
-    "tables": [
-     "site_private",
-     "v_events",
-     "v_existe"
-    ]
-   },
    "eventos_publicar": {
     "args": "p_tipo text, p_origem text, p_dados jsonb default '{}'::jsonb, p_ids jsonb default '{}'::jsonb, p_chave_unica text default null, p_versao int default 1",
     "returns": "text",
@@ -57791,6 +57836,42 @@
      "marcado",
      "passos",
      "site_private"
+    ]
+   },
+   "record_approval_event": {
+    "args": "p_token uuid, p_acao text, p_nome_opcional text default null, p_item_ref text default null, p_recado text default null",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "site-supabase/supabase/migrations/20261230230000_approval_note.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_nome text; v_recado text; v_saved_at timestamptz; begin if p_acao is null or p_acao not in ('aprovo', 'quero-mudar', 'aprovo-com-ressalva') then raise exception using errcode = '22023', message = 'invalid_approval_action'; end if; v_nome := nullif( btrim(regexp_replace(coalesce(p_nome_opcional, ''), '[[:cntrl:]]+', ' ', 'g')), '' ); if v_nome is not null and char_length(v_nome) > 60 then raise exception using errcode = '22023', message = 'invalid_approval_name'; end if; v_recado := nullif( btrim(regexp_replace(coalesce(p_recado, ''), '[[:cntrl:]]+', ' ', 'g')), '' ); if v_recado is not null and char_length(v_recado) > 280 then raise exception using errcode = '22023', message = 'inv …",
+    "raises": [
+     "invalid_approval_action",
+     "invalid_approval_name",
+     "invalid_approval_note",
+     "unknown_selection"
+    ],
+    "tables": [
+     "site_private",
+     "v_saved_at"
+    ]
+   },
+   "approval_events_for_token": {
+    "args": "p_token uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "site-supabase/supabase/migrations/20261230230000_approval_note.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_events jsonb; v_existe boolean; begin select true into v_existe from site_private.shared_selections selection where selection.token = p_token and selection.revoked_at is null and selection.expires_at > now(); if v_existe is not true then raise exception using errcode = 'P0002', message = 'unknown_selection'; end if; select coalesce(jsonb_agg(jsonb_build_object( 'acao', event.acao, 'nome', event.nome_opcional, 'item', event.item_ref, 'recado', event.recado, 'em', event.created_at ) order by event.created_at desc), '[]'::jsonb) into v_events from site_private.approval_events event where event.token = p_token; return jsonb_build_object('eventos', v_events); end;",
+    "raises": [
+     "unknown_selection"
+    ],
+    "tables": [
+     "site_private",
+     "v_events",
+     "v_existe"
     ]
    }
   },
@@ -58672,26 +58753,6 @@
     "src": "site-supabase/supabase/migrations/20261226214000_add_approval_events.sql"
    },
    {
-    "function": "record_approval_event",
-    "msg": "invalid_approval_action",
-    "src": "site-supabase/supabase/migrations/20261226214000_add_approval_events.sql"
-   },
-   {
-    "function": "record_approval_event",
-    "msg": "invalid_approval_name",
-    "src": "site-supabase/supabase/migrations/20261226214000_add_approval_events.sql"
-   },
-   {
-    "function": "record_approval_event",
-    "msg": "unknown_selection",
-    "src": "site-supabase/supabase/migrations/20261226214000_add_approval_events.sql"
-   },
-   {
-    "function": "approval_events_for_token",
-    "msg": "unknown_selection",
-    "src": "site-supabase/supabase/migrations/20261226214000_add_approval_events.sql"
-   },
-   {
     "function": "eventos_publicar",
     "msg": "chave_negocio_obrigatoria: %",
     "src": "site-supabase/supabase/migrations/20261226215000_promo_eventos.sql"
@@ -58840,6 +58901,31 @@
     "function": "close_site_quote_with_outcome",
     "msg": "quote_request_not_open",
     "src": "site-supabase/supabase/migrations/20261230113000_vigia_do_comercial.sql"
+   },
+   {
+    "function": "record_approval_event",
+    "msg": "invalid_approval_action",
+    "src": "site-supabase/supabase/migrations/20261230230000_approval_note.sql"
+   },
+   {
+    "function": "record_approval_event",
+    "msg": "invalid_approval_name",
+    "src": "site-supabase/supabase/migrations/20261230230000_approval_note.sql"
+   },
+   {
+    "function": "record_approval_event",
+    "msg": "invalid_approval_note",
+    "src": "site-supabase/supabase/migrations/20261230230000_approval_note.sql"
+   },
+   {
+    "function": "record_approval_event",
+    "msg": "unknown_selection",
+    "src": "site-supabase/supabase/migrations/20261230230000_approval_note.sql"
+   },
+   {
+    "function": "approval_events_for_token",
+    "msg": "unknown_selection",
+    "src": "site-supabase/supabase/migrations/20261230230000_approval_note.sql"
    }
   ],
   "db_generated": [],
@@ -65189,6 +65275,38 @@
     "objkind": "function",
     "roles": "site_api, service_role",
     "src": "site-supabase/supabase/migrations/20261230140000_funil_do_site.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "record_approval_event",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261230230000_approval_note.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "record_approval_event",
+    "objkind": "function",
+    "roles": "service_role, site_api",
+    "src": "site-supabase/supabase/migrations/20261230230000_approval_note.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "approval_events_for_token",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261230230000_approval_note.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "approval_events_for_token",
+    "objkind": "function",
+    "roles": "service_role, site_api",
+    "src": "site-supabase/supabase/migrations/20261230230000_approval_note.sql"
    }
   ],
   "guards": [],
@@ -67569,7 +67687,7 @@
   },
   "api/_lib/sharedSelections.ts": {
    "path": "api/_lib/sharedSelections.ts",
-   "lines": 383,
+   "lines": 390,
    "exports": [
     "const TIMEOUT_MS",
     "type SharedSelectionReference",
@@ -67628,7 +67746,8 @@
    "rule_comments": [
     "entao o numero vem desta RPC. A estatistica nao pode derrubar a leitura do",
     "guarda-corpo e o limite por token (20 por hora) aplicado na propria RPC.",
-    "O nome e opcional e nao pede cadastro: 60 caracteres no maximo, sem"
+    "O nome e opcional e nao pede cadastro: 60 caracteres no maximo, sem",
+    "caracteres (o banco repete a regra). Sem isso o texto existia so na conversa"
    ]
   },
   "api/_lib/siteDatabase.ts": {
@@ -72849,7 +72968,7 @@
   },
   "shared/site-database.types.ts": {
    "path": "shared/site-database.types.ts",
-   "lines": 2653,
+   "lines": 2657,
    "exports": [
     "type Json",
     "type Database",
@@ -73817,6 +73936,14 @@
    "lines": 114,
    "uses_service_role": true
   },
+  "site-supabase/supabase/migrations/20261230230000_approval_note.sql": {
+   "path": "site-supabase/supabase/migrations/20261230230000_approval_note.sql",
+   "lines": 127,
+   "temporal": [
+    "'approval_event', encode(sha256(p_token::text::bytea), 'hex'), 20, interval '1 hour'"
+   ],
+   "uses_service_role": true
+  },
   "site-supabase/supabase/tests/database/account_kits.test.sql": {
    "path": "site-supabase/supabase/tests/database/account_kits.test.sql",
    "lines": 171,
@@ -74109,7 +74236,7 @@
   },
   "site-supabase/supabase/tests/database/approval_events.test.sql": {
    "path": "site-supabase/supabase/tests/database/approval_events.test.sql",
-   "lines": 98,
+   "lines": 127,
    "is_test": true,
    "temporal": [
     "now() + interval '7 days'",
@@ -74128,6 +74255,10 @@
     "link revogado responde como inexistente",
     "acao fora da lista e recusada",
     "nome acima de 60 caracteres e recusado",
+    "o recado do ajuste e gravado sem espaco nas pontas",
+    "a leitura devolve o recado junto com a acao",
+    "recado acima de 280 caracteres e recusado",
+    "o aprovo sem recado continua gravando recado nulo",
     "quem enviou consegue ler os eventos do proprio link",
     "token desconhecido nao entrega evento",
     "a API do site grava e le a resposta",
@@ -76445,6 +76576,11 @@
    "path": "site-supabase/supabase/volta/20261230140000_funil_do_site.volta.sql",
    "lines": 12
   },
+  "site-supabase/supabase/voltas/20261230230000_approval_note.rollback.sql": {
+   "path": "site-supabase/supabase/voltas/20261230230000_approval_note.rollback.sql",
+   "lines": 96,
+   "uses_service_role": true
+  },
   "src/App.tsx": {
    "path": "src/App.tsx",
    "lines": 306,
@@ -76868,12 +77004,13 @@
   },
   "src/components/BackofficeApprovalActivity.test.tsx": {
    "path": "src/components/BackofficeApprovalActivity.test.tsx",
-   "lines": 73,
+   "lines": 80,
    "is_test": true,
    "tests": [
     "respostas do link de aprovacao no back-office (Z-218)",
     "aceita o link inteiro, o codigo solto, e recusa o resto",
     "mostra quem respondeu, quando e o que respondeu",
+    "Z-210: a linha do pedido de ajuste leva o recado de quem pediu",
     "lista as respostas que o servidor devolveu",
     "avisa quando ninguem respondeu",
     "nao chama o servidor com link invalido",
@@ -76883,7 +77020,7 @@
   },
   "src/components/BackofficeApprovalActivity.tsx": {
    "path": "src/components/BackofficeApprovalActivity.tsx",
-   "lines": 115,
+   "lines": 118,
    "exports": [
     "function approvalTokenFromInput",
     "function approvalActivityLine",
@@ -78148,7 +78285,7 @@
   },
   "src/components/approval/ApproveActions.tsx": {
    "path": "src/components/approval/ApproveActions.tsx",
-   "lines": 159,
+   "lines": 160,
    "exports": [
     "function ApproveActions"
    ],
@@ -80540,7 +80677,7 @@
   },
   "src/lib/approvalResponse.ts": {
    "path": "src/lib/approvalResponse.ts",
-   "lines": 38,
+   "lines": 44,
    "exports": [
     "function recordApprovalResponse"
    ],
@@ -80566,7 +80703,7 @@
   },
   "src/lib/approvalResponses.ts": {
    "path": "src/lib/approvalResponses.ts",
-   "lines": 72,
+   "lines": 75,
    "exports": [
     "type ApprovalResponseAction",
     "interface ApprovalResponseEntry",
@@ -93615,10 +93752,36 @@
   }
  },
  "git": {
-  "sha": "3d3d0c0d379890e0566626c11ad853ef25970c51",
+  "sha": "04fd3601934b46ee03ea91a78baf9eb512c86747",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "04fd360",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "fix(z210): o recado do ajuste chega ao sistema, sem desfazer a protecao do titular (#878)",
+    "files": [
+     "api/_lib/sharedSelections.ts",
+     "api/shared-selections.ts",
+     "docs/DATABASE_DICTIONARY.md",
+     "docs/DATABASE_FUNCTION_CONTRACTS.md",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/RUNBOOK_PEDIDO_TITULAR.md",
+     "docs/execucao/PLANO_Z_PROGRESSO.md",
+     "docs/plano-z/04-blocos-G-H.md",
+     "shared/site-database.types.ts",
+     "site-supabase/supabase/migrations/20261230230000_approval_note.sql",
+     "site-supabase/supabase/tests/database/approval_events.test.sql",
+     "site-supabase/supabase/voltas/20261230230000_approval_note.rollback.sql",
+     "src/components/BackofficeApprovalActivity.test.tsx",
+     "src/components/BackofficeApprovalActivity.tsx",
+     "src/components/approval/ApproveActions.tsx",
+     "src/lib/approvalResponse.ts",
+     "src/lib/approvalResponses.test.ts",
+     "src/lib/approvalResponses.ts"
+    ]
+   },
    {
     "sha": "3d3d0c0",
     "date": "2026-12-30",
@@ -94263,115 +94426,6 @@
      "tests/api/lead-requests.test.ts",
      "tests/api/notifications.test.ts"
     ]
-   },
-   {
-    "sha": "7923cbf",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix: lote com #821, #817, #816 e #814 (textos, contraste, links, fichas e etapas Z) (#824)",
-    "files": [
-     ".env.example",
-     "api/_lib/publicProductPage.ts",
-     "api/present-page.ts",
-     "api/site-page.ts",
-     "content/README.md",
-     "content/produtos/00708P.json",
-     "content/produtos/02505.json",
-     "content/produtos/03006.json",
-     "content/produtos/05045.json",
-     "content/produtos/05048.json",
-     "content/produtos/05068.json",
-     "content/produtos/06070M.json",
-     "content/produtos/08004.json",
-     "content/produtos/13404.json",
-     "content/produtos/14809.json",
-     "content/schema/produto.schema.json",
-     "docs/AUTOMACAO_LOCAL.md",
-     "docs/DATABASE_PUBLIC_CONTRACT.md",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/audits/persuasao-lgpd-20261226/README.md",
-     "docs/conteudo/PIPELINE_MIDIA.md",
-     "docs/conteudo/ROTEIRO_GRAVACAO.md",
-     "docs/conteudo/rascunhos/03006-escala.png",
-     "docs/conteudo/rascunhos/03006-textura-laser.png",
-     "docs/conteudo/rascunhos/03006-textura-silk.png",
-     "docs/decisoes/2026-12-26-views-bd-gold.md",
-     "docs/decisoes/2026-12-26-z204-rpc-importacao-revista.md",
-     "docs/metricas/linha-de-base-2026-12.md",
-     "docs/plano-z/relatorio-bloco-h.md",
-     "docs/plano-z/relatorio-bloco-i.md",
-     "e2e/contraste.mobile.spec.ts",
-     "e2e/kit.mobile.spec.ts",
-     "e2e/magazine.mobile.spec.ts",
-     "e2e/product-card-estreito.spec.ts",
-     "e2e/product-layers.mobile.spec.ts",
-     "e2e/swipe-performance.mobile.spec.ts",
-     "e2e/swipe.mobile.spec.ts",
-     "scripts/automation.config.json",
-     "scripts/check-catalog-public-contract.mjs",
-     "scripts/check-performance-budget.mjs",
-     "scripts/media/encode-and-upload.mjs",
-     "scripts/metrics/convince.mjs",
-     "scripts/validate-encoding.mjs",
-     "shared/pageMeta.ts",
-     "shared/productContentTypes.ts",
-     "src/components/CatalogFeedback.tsx",
-     "src/components/QuoteDrawer.tsx",
-     "src/components/QuoteDrawerMagazine.test.tsx",
-     "src/components/brand/logo-upload.css",
-     "src/components/feed/FilterChips.test.tsx",
-     "src/components/feed/FilterChips.tsx",
-     "src/components/feed/feed.css",
-     "src/components/feed/renderers/NoveltyFeedItem.tsx",
-     "src/components/gesture/useSwipeCard.test.ts",
-     "src/components/gesture/useSwipeCard.ts",
-     "src/components/kit/BoxOpening.tsx",
-     "src/components/magazine/magazine.css",
-     "src/components/product/PairsWith.test.tsx",
-     "src/components/product/PairsWith.tsx",
-     "src/components/product/ProductLife.tsx",
-     "src/components/product/RealLife.tsx",
-     "src/components/product/SeeWithMyBrand.flag.test.tsx",
-     "src/components/product/SeeWithMyBrand.save.test.tsx",
-     "src/components/product/SeeWithMyBrand.tsx",
-     "src/components/quiz/ShareResult.test.tsx",
-     "src/components/quiz/ShareResult.tsx",
-     "src/lib/analytics.ts",
-     "src/lib/brandKit.ts",
-     "src/lib/budgetFit.test.ts",
-     "src/lib/budgetFit.ts",
-     "src/lib/catalog.test.ts",
-     "src/lib/catalog.ts",
-     "src/lib/image/palette.test.ts",
-     "src/lib/image/palette.ts",
-     "src/lib/images.ts",
-     "src/lib/magazines.test.ts",
-     "src/lib/magazines.ts",
-     "src/lib/novelties.test.ts",
-     "src/lib/novelties.ts",
-     "src/lib/productContent.test.ts",
-     "src/lib/productContent.ts",
-     "src/lib/usageIndex.ts",
-     "src/pages/CampaignResultPage.test.tsx",
-     "src/pages/CampaignResultPage.tsx",
-     "src/pages/KitBuilderPage.tsx",
-     "src/pages/QuizPage.tsx",
-     "src/pages/QuotePage.tsx",
-     "src/pages/SwipePage.tsx",
-     "src/pages/quiz.css",
-     "src/pages/sharedselection.css",
-     "src/styles.css",
-     "tests/api/product-content-layers.test.ts",
-     "tests/api/product-content-metadata.test.ts",
-     "tests/api/site-page.test.ts",
-     "tests/api/vercelContract.test.ts",
-     "tests/catalog-public-contract.node.mjs",
-     "tests/encode-and-upload.node.mjs",
-     "tests/metrics-convince.node.mjs",
-     "tests/ui/contraste-do-logo.test.ts",
-     "tests/validate-encoding.node.mjs",
-     "vercel.json"
-    ]
    }
   ],
   "hot_files": [
@@ -94381,14 +94435,14 @@
    ],
    [
     "docs/DATABASE_DICTIONARY.md",
-    8
+    9
    ],
    [
     "shared/site-database.types.ts",
-    8
+    9
    ],
    [
-    "src/styles.css",
+    "docs/execucao/PLANO_Z_PROGRESSO.md",
     6
    ],
    [
@@ -94396,11 +94450,7 @@
     5
    ],
    [
-    "docs/execucao/PLANO_Z_PROGRESSO.md",
-    5
-   ],
-   [
-    "scripts/check-performance-budget.mjs",
+    "src/styles.css",
     5
    ],
    [
@@ -94408,12 +94458,16 @@
     4
    ],
    [
+    "scripts/check-performance-budget.mjs",
+    4
+   ],
+   [
     "e2e/smoke.spec.ts",
     4
    ],
    [
-    "src/pages/QuotePage.tsx",
-    4
+    "docs/DATABASE_FUNCTION_CONTRACTS.md",
+    3
    ],
    [
     "api/commercial-alerts.ts",
@@ -94421,14 +94475,6 @@
    ],
    [
     "tests/api/maxDuration.test.ts",
-    3
-   ],
-   [
-    "src/lib/analytics.ts",
-    3
-   ],
-   [
-    ".env.example",
     3
    ],
    [
@@ -94444,15 +94490,23 @@
     3
    ],
    [
-    "src/pages/sharedselection.css",
-    3
-   ],
-   [
     "scripts/gerar-indice-etapas.mjs",
     3
    ],
    [
     "src/pages/PrivacyPage.tsx",
+    3
+   ],
+   [
+    "src/pages/IdeaAiPage.test.tsx",
+    3
+   ],
+   [
+    "src/pages/IdeaAiPage.tsx",
+    3
+   ],
+   [
+    "src/pages/QuotePage.tsx",
     3
    ]
   ]

@@ -6,7 +6,7 @@
   "shared/site-database.types.ts",
   "site-supabase/supabase/migrations"
  ],
- "migrations": 132,
+ "migrations": 133,
  "seeds": [],
  "avisos": [
   "8 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -1345,6 +1345,13 @@
      "default": null,
      "ref": null
     },
+    "recado": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "token": {
      "tipo": "uuid",
      "nn": true,
@@ -1370,6 +1377,7 @@
     "id": "string",
     "item_ref": "string | null",
     "nome_opcional": "string | null",
+    "recado": "string | null",
     "token": "string"
    },
    "drift": {

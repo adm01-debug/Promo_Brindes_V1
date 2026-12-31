@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3d3d0c0d379890e0566626c11ad853ef25970c51` (2026-12-31T00:05:18Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `04fd3601934b46ee03ea91a78baf9eb512c86747` (2026-12-31T00:49:33Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (977), Markdown (256), SQL (214), JavaScript (119), JSON (114), CSS (37), YAML (26), Python (8)
+- linguagens: TypeScript (977), Markdown (256), SQL (216), JavaScript (119), JSON (114), CSS (37), YAML (26), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: vercel-functions
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1995 |
+| arquivos_total | 1997 |
 | arquivos_codigo | 1102 |
-| linhas_codigo | 152176 |
+| linhas_codigo | 152207 |
 | rotas | 66 |
 | rotas_http_backend | 29 |
 | vistas_por_id | 0 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 22 |
 | edge_functions | 0 |
 | tabelas | 44 |
-| migrations | 132 |
+| migrations | 133 |
 | cron_jobs | 0 |
 | testes | 640 |
 | workflows | 22 |
@@ -223,19 +223,19 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (223)
-- docs/execucao/PLANO_Z_PROGRESSO.md (63)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (224)
+- docs/execucao/PLANO_Z_PROGRESSO.md (64)
 - scripts/check-performance-budget.mjs (59)
 - src/styles.css (46)
 - e2e/smoke.spec.ts (30)
 - docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (27)
 - src/pages/QuotePage.tsx (27)
-- docs/plano-z/04-blocos-G-H.md (25)
+- docs/plano-z/04-blocos-G-H.md (26)
 - src/lib/analytics.ts (24)
 - src/components/QuoteDrawer.tsx (23)
 - src/pages/ProductPage.tsx (23)
 - tests/check-performance-budget.node.mjs (23)
-- docs/DATABASE_DICTIONARY.md (21)
+- docs/DATABASE_DICTIONARY.md (22)
 - docs/inventario-afirmacoes/afirmacoes.json (21)
 - package.json (20)
 
@@ -408,7 +408,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/AUTOMACAO_LOCAL.md` — Automação local — Promo_Brindes_V1 (157 linhas)
 - `docs/CONTRATOS_API.md` — Contratos da API do site — versões e envelope de erro (180 linhas)
 - `docs/CUSTOMER_PORTAL_IMPLEMENTATION_20260909.md` — Área do Cliente — implementação e critérios de aceite (92 linhas)
-- `docs/DATABASE_DICTIONARY.md` — Dicionário de dados — site_private (Etapa 35) (696 linhas)
+- `docs/DATABASE_DICTIONARY.md` — Dicionário de dados — site_private (Etapa 35) (697 linhas)
 - `docs/DATABASE_FUNCTION_CONTRACTS.md` — Contratos das funções do banco do site (Etapas 22 e 23) (377 linhas)
 - `docs/DATABASE_INVENTORY_PRINCIPAL.md` — Inventário de tabelas — banco principal (`doufsxqlfjyuvxuezpln`) (415 linhas)
 - `docs/DATABASE_PUBLIC_CONTRACT.md` — Contrato público de dados do Site Promo Brindes (89 linhas)
@@ -469,7 +469,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/RUNBOOK_BANCO_PRINCIPAL.md` — Runbook — banco principal (`doufsxqlfjyuvxuezpln`) (99 linhas)
 - `docs/RUNBOOK_FEED_E_ESTUDIO.md` — Runbook — feed, conteúdo e estúdio (Z-299) (199 linhas)
 - `docs/RUNBOOK_INCIDENTES.md` — Runbooks de incidente (Etapa 49) (226 linhas)
-- `docs/RUNBOOK_PEDIDO_TITULAR.md` — Runbook — pedido de apagamento do titular (LGPD art. 18, Etapa 32) (159 linhas)
+- `docs/RUNBOOK_PEDIDO_TITULAR.md` — Runbook — pedido de apagamento do titular (LGPD art. 18, Etapa 32) (160 linhas)
 - `docs/RUNBOOK_PREVIEW_ISOLADO.md` — Preview isolado do Site Promo Brindes (19 linhas)
 - `docs/RUNBOOK_RECONCILIACAO_LEDGER.md` — Runbook — reconciliação do ledger de migrations (Etapa 1 / Etapa 49) (70 linhas)
 - `docs/RUNBOOK_RELEASE.md` — Runbook — release banco isolado → aplicação → smoke (58 linhas)
@@ -486,6 +486,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-30 `04fd360` fix(z210): o recado do ajuste chega ao sistema, sem desfazer a protecao do titular (#878)
 - 2026-12-30 `3d3d0c0` feat(e262): o comercial é avisado do que espera decisão (recupera #867) (#876)
 - 2026-12-30 `54e2c0c` chore(garimpo): inventario das 6 fontes provado byte a byte (#877)
 - 2026-12-30 `d36f6a2` feat(observabilidade): funil do site por etapa, sem dado de pessoa (E140) (#869)
@@ -500,7 +501,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-28 `2483d4e` fix(catalogo): o motivo do limite aparece quando a bandeja de decisao sobe (#851)
 - 2026-12-28 `f961dc1` [DDL] feat(privacidade): pedido de apagamento bloqueia e guarda tudo, inclusive nos links da pessoa (#830)
 - 2026-12-28 `ccd3f5a` [DDL] feat(comercial): o briefing chega no aviso e pedido sem resposta é lembrado (#835)
-- 2026-12-28 `51e0136` chore(deps): bump the actions-minor-and-patch group across 1 directory with 3 updates (#847)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

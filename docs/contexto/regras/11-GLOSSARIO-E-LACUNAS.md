@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3d3d0c0d37` · branch `main` · 2026-12-31 00:10 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `04fd360193` · branch `main` · 2026-12-31 00:54 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -16,7 +16,7 @@
 | `outbox_entregas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `site_private.admin_audit_log` | Etapa 36: audita escritas em tabelas de negócio feitas por qualquer role além de site_api/service_role — ou seja, fora do caminho normal da API (Studio, SQL manual). Não registra o conteúdo da linha, só que uma escrita aconteceu, quem e quando. | 7 colunas | migration |
 | `site_private.admin_ddl_log` | Etapa 36: DDL (create/alter/drop) fora do fluxo de migrations do CLI. Toda migration legítima também aparece aqui — não é um sinal de problema por si só, é o registro bruto para cruzar com o histórico de migrations quando precisar auditar. | 6 colunas | migration |
-| `site_private.approval_events` | Z-216: reacoes de quem abriu o link de aprovacao (aprovo, quero-mudar, aprovo-com-ressalva). Sem dado pessoal obrigatorio. O token nao tem chave estrangeira de proposito: a resposta fica mesmo depois que o link vence. | 6 colunas | migration |
+| `site_private.approval_events` | Z-216: reacoes de quem abriu o link de aprovacao (aprovo, quero-mudar, aprovo-com-ressalva). Sem dado pessoal obrigatorio. O token nao tem chave estrangeira de proposito: a resposta fica mesmo depois que o link vence. | 7 colunas | migration |
 | `site_private.client_errors` | Erros do cliente sem dado pessoal (só classe, rota redigida, motivo técnico e código do incidente). Alimenta o aviso de falha do E140. | 10 colunas | migration |
 | `site_private.commercial_audit_log` | Trilha append-only das escritas feitas pelo back-office (F-03): quem mudou o quê e quando. Não é permanente: a FK (on delete cascade, em quote_request_id e em contact_request_id) apaga a linha junto com o pedido a que pertence, ao vencer a retenção dele. Sem policy para anon/authenticated; leitura só por service_role. | 8 colunas | migration |
 | `site_private.commercial_operators` | Allowlist do back-office comercial (F-03). Só service_role escreve; as RPCs de escrita comercial recusam chamador fora daqui, mesmo com JWT válido. | 5 colunas | migration |

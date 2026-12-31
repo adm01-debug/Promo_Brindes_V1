@@ -700,12 +700,12 @@
   {
    "arquivo": "src/components/BackofficeApprovalActivity.test.tsx",
    "tipo": "unit",
-   "linhas": 73,
+   "linhas": 80,
    "testa": [
     "src/components/BackofficeApprovalActivity.tsx",
     "src/lib/approvalResponses.ts"
    ],
-   "casos": 7
+   "casos": 8
   },
   {
    "arquivo": "src/components/BackofficeSuppressionLookup.test.tsx",

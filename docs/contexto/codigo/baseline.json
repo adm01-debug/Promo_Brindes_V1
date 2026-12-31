@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3d3d0c0d379890e0566626c11ad853ef25970c51",
+  "commit": "04fd3601934b46ee03ea91a78baf9eb512c86747",
   "branch": "main",
-  "data_commit": "2026-12-31T00:05:18Z",
+  "data_commit": "2026-12-31T00:49:33Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "04fd360",
+    "data": "2026-12-30",
+    "assunto": "fix(z210): o recado do ajuste chega ao sistema, sem desfazer a protecao do titular (#878)"
+   },
    {
     "sha": "3d3d0c0",
     "data": "2026-12-30",
@@ -126,22 +131,17 @@
     "sha": "095c53b",
     "data": "2026-12-27",
     "assunto": "[DDL] feat(banco): a limpeza por prazo nasce pausada e so liga por decisao do dono (#829)"
-   },
-   {
-    "sha": "0c8dd45",
-    "data": "2026-12-27",
-    "assunto": "chore(docs): indice de execucao dos planos volta a bater com o codigo (#833)"
    }
   ],
-  "arquivos_mudados_7d": 530,
+  "arquivos_mudados_7d": 532,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 223
+    "mudancas": 224
    },
    {
     "pasta": "site-supabase/supabase/migrations",
-    "mudancas": 132
+    "mudancas": 133
    },
    {
     "pasta": "src/components/feed",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "site-supabase/supabase/tests",
-    "mudancas": 104
+    "mudancas": 105
    },
    {
     "pasta": "docs/audits/marketing-20260909",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 63
+    "mudancas": 64
    },
    {
     "pasta": "scripts/check-performance-budget.mjs",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 223
+    "mudancas": 224
    },
    {
     "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 63
+    "mudancas": 64
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
@@ -227,7 +227,7 @@
    },
    {
     "arquivo": "docs/plano-z/04-blocos-G-H.md",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "arquivo": "src/lib/analytics.ts",
@@ -247,7 +247,7 @@
    },
    {
     "arquivo": "docs/DATABASE_DICTIONARY.md",
-    "mudancas": 21
+    "mudancas": 22
    },
    {
     "arquivo": "docs/inventario-afirmacoes/afirmacoes.json",
@@ -266,6 +266,10 @@
     "mudancas": 18
    },
    {
+    "arquivo": "shared/site-database.types.ts",
+    "mudancas": 18
+   },
+   {
     "arquivo": "src/components/Layout.tsx",
     "mudancas": 18
    },
@@ -275,10 +279,6 @@
    },
    {
     "arquivo": "docs/inventario-afirmacoes/INVENTARIO.md",
-    "mudancas": 17
-   },
-   {
-    "arquivo": "shared/site-database.types.ts",
     "mudancas": 17
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1995,
+  "arquivos_total": 1997,
   "arquivos_codigo": 1102,
-  "linhas_codigo": 152176,
+  "linhas_codigo": 152207,
   "rotas": 66,
   "rotas_http_backend": 29,
   "vistas_por_id": 0,
@@ -326,7 +326,7 @@
   "hooks": 22,
   "edge_functions": 0,
   "tabelas": 44,
-  "migrations": 132,
+  "migrations": 133,
   "cron_jobs": 0,
   "testes": 640,
   "workflows": 22,
@@ -336,7 +336,7 @@
  "por_pasta": {
   "api/_lib": {
    "arquivos": 56,
-   "linhas": 6235
+   "linhas": 6242
   },
   "api/approval-token.ts": {
    "arquivos": 1,
@@ -1056,7 +1056,7 @@
   },
   "shared/site-database.types.ts": {
    "arquivos": 1,
-   "linhas": 2653
+   "linhas": 2657
   },
   "shared/siteMap.ts": {
    "arquivos": 1,
@@ -1092,7 +1092,7 @@
   },
   "src/components": {
    "arquivos": 188,
-   "linhas": 19944
+   "linhas": 19955
   },
   "src/context": {
    "arquivos": 13,
@@ -1100,7 +1100,7 @@
   },
   "src/lib": {
    "arquivos": 350,
-   "linhas": 32173
+   "linhas": 32182
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -1366,7 +1366,7 @@
   },
   {
    "arquivo": "shared/site-database.types.ts",
-   "linhas": 2653
+   "linhas": 2657
   },
   {
    "arquivo": "scripts/supabase_snapshot/snapshot.py",

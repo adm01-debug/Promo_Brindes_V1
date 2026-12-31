@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3d3d0c0d37` · branch `main` · 2026-12-31 00:10 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `04fd360193` · branch `main` · 2026-12-31 00:54 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -589,6 +589,7 @@ Nenhuma nova.
 | `site_private.approval_events` | `nome_opcional` | CHECK nome_opcional is null or char_length(nome_opcional) between 1 and 60 |
 | `site_private.approval_events` | `item_ref` | CHECK item_ref is null or item_ref ~ '^[a-z0-9][a-z0-9:-]{0,63}$' |
 | `site_private.approval_events` | `created_at` | default now() |
+| `site_private.approval_events` | `recado` | CHECK recado is null or char_length(recado) between 1 and 280 |
 | `evento_destinos` | `nome` | PK |
 | `evento_destinos` | `url` | obrigatório; CHECK url ~ '^https?://' |
 | `evento_destinos` | `tipos` | default '{}' |
@@ -601,8 +602,7 @@ Nenhuma nova.
 | `outbox` | `tipo` | obrigatório; CHECK tipo ~ '^[a-z0-9_]+(\.[a-z0-9_]+)+$' |
 | `outbox` | `versao` | default 1 |
 | `outbox` | `origem` | obrigatório |
-| `outbox` | `ocorrido_em` | default now() |
-| … +43 linhas — lista completa em `context.json` | | |
+| … +44 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -828,10 +828,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `normalize_selection_references` | duplicate_selection_reference | `site-supabase/supabase/migrations/20261226212000_preserve_kit_message_in_selection_references.sql` |
 | `consume_rate_limit` | invalid_rate_limit_input | `site-supabase/supabase/migrations/20261226214000_add_approval_events.sql` |
 | `consume_rate_limit` | rate_limit_exceeded | `site-supabase/supabase/migrations/20261226214000_add_approval_events.sql` |
-| `record_approval_event` | invalid_approval_action | `site-supabase/supabase/migrations/20261226214000_add_approval_events.sql` |
-| `record_approval_event` | invalid_approval_name | `site-supabase/supabase/migrations/20261226214000_add_approval_events.sql` |
-| `record_approval_event` | unknown_selection | `site-supabase/supabase/migrations/20261226214000_add_approval_events.sql` |
-| `approval_events_for_token` | unknown_selection | `site-supabase/supabase/migrations/20261226214000_add_approval_events.sql` |
 | `eventos_publicar` | chave_negocio_obrigatoria: % | `site-supabase/supabase/migrations/20261226215000_promo_eventos.sql` |
 | `eventos_publicar` | versao_invalida: % v% | `site-supabase/supabase/migrations/20261226215000_promo_eventos.sql` |
 | `eventos_reenviar_janela` | janela_invalida | `site-supabase/supabase/migrations/20261226215000_promo_eventos.sql` |
@@ -862,6 +858,11 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `close_site_quote_with_outcome` | loss_reason_required | `site-supabase/supabase/migrations/20261230113000_vigia_do_comercial.sql` |
 | `close_site_quote_with_outcome` | won_has_no_loss_reason | `site-supabase/supabase/migrations/20261230113000_vigia_do_comercial.sql` |
 | `close_site_quote_with_outcome` | quote_request_not_open | `site-supabase/supabase/migrations/20261230113000_vigia_do_comercial.sql` |
+| `record_approval_event` | invalid_approval_action | `site-supabase/supabase/migrations/20261230230000_approval_note.sql` |
+| `record_approval_event` | invalid_approval_name | `site-supabase/supabase/migrations/20261230230000_approval_note.sql` |
+| `record_approval_event` | invalid_approval_note | `site-supabase/supabase/migrations/20261230230000_approval_note.sql` |
+| `record_approval_event` | unknown_selection | `site-supabase/supabase/migrations/20261230230000_approval_note.sql` |
+| `approval_events_for_token` | unknown_selection | `site-supabase/supabase/migrations/20261230230000_approval_note.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -2060,6 +2061,7 @@ _nenhum item encontrado_
 | `when p_idle >= interval '24 hours' and p_status = 'new' then 1` | `site-supabase/supabase/migrations/20261227040000_briefing_no_aviso_e_lembrete.sql` |
 | `('retention', 12 * 60 * 60 + 30 * 60, 180),` | `site-supabase/supabase/migrations/20261229090000_vigia_acompanha_novos_intervalos.sql` |
 | `('retention', 24 * 60 * 60, 180),` | `site-supabase/supabase/migrations/20261229110000_vigia_retencao_diaria.sql` |
+| `'approval_event', encode(sha256(p_token::text::bytea), 'hex'), 20, interval '1 hour'` | `site-supabase/supabase/migrations/20261230230000_approval_note.sql` |
 | `cursorTimer.current = setTimeout(() => setCursorHidden(true), 3000);` | `src/components/ApprovalPresentation.tsx` |
 | `window.setTimeout(() => setCopied(null), 4000);` | `src/components/approval/ApproveActions.tsx` |
 | `const timer = window.setTimeout(() => setNotice(null), 2600);` | `src/components/feed/FeedShell.tsx` |
@@ -2398,7 +2400,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (6421 testes em 623 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6426 testes em 623 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2469,6 +2471,7 @@ _nenhum item encontrado_
 | `src/lib/visitorErrors.test.ts` | 22 | D29: SiteRpcError · guarda o código e usa como mensagem quando nenhuma é dada · aceita uma mensagem própria sem perder o código · D29: isUncertain … |
 | `tests/smoke-deployment.node.mjs` | 22 | aprova um deployment saudável consultando cada rota uma única vez · reprova status inesperado sem repetir a rota · o 503 do health entra na mensagem com o código do problema · o 5xx de uma página HTML nao despeja o corpo no log … |
 | `tests/api/kit-ai.test.ts` | 22 | kitAiRequestSchema · recusa frase curta e nome longo · aceita os dois modos dentro dos tetos · applyKitSuggestion (Z-177) … |
+| `site-supabase/supabase/tests/database/approval_events.test.sql` | 21 | eventos de aprovacao vivem no schema privado · existe a RPC de escrita do evento · existe a RPC de leitura do evento · anon nao le nem escreve a tabela direto … |
 | `site-supabase/supabase/tests/database/customer_quote_assets.test.sql` | 21 | authenticated executa get_my_quote_request · anon não executa get_my_quote_request · fixture: anexo vinculado e não verificado existe · o detalhe traz a chave assets como lista … |
 | `src/lib/http.test.ts` | 21 | transporte dos formulários · recusa endpoint malformado antes de chamar fetch · envia JSON com chave de idempotência apenas para a API do site · aceita rota server-side de mesma origem sem expor outro host … |
 | `site-supabase/supabase/tests/database/lead_captado.test.sql` | 20 | sem destino cadastrado o pedido entra normalmente · nada vai para a fila de saida · a tentativa fica registrada, nao some calada · o aviso que esperava vai para a fila … |
@@ -2491,7 +2494,6 @@ _nenhum item encontrado_
 | `tests/api/contracts/validation-matrix.contract.test.ts` | 18 | matriz de validação da v2 do fluxo de lead · cobre todos os casos congelados da v1 · a mensagem principal da v2 é a mesma da v1 para o primeiro erro · %s → 422 com o código do campo (E-015 a E-017) … |
 | `tests/scripts/operational-docs.test.ts` | 18 | instruções de agente batem com os workflows e o vercel.json · descreve a cadência real do contexto.yml (push em main + cron horário), não  · não diz que falta SITE_SUPABASE_DB_URL, do qual o release depende · lista em vercel-deploy.md todos os crons do vercel.json … |
 | `tests/scripts/verify-vercel-artifact.test.ts` | 18 | verificador do artefato Vercel · exige o app shell somente das funções de página declaradas em vercel.json · remove o index.html estático quando vercel.json manda a raiz para uma função · mantém o index.html estático quando a raiz não tem rewrite para função … |
-| `site-supabase/supabase/tests/database/approval_events.test.sql` | 17 | eventos de aprovacao vivem no schema privado · existe a RPC de escrita do evento · existe a RPC de leitura do evento · anon nao le nem escreve a tabela direto … |
 | `site-supabase/supabase/tests/database/quote_protocol.test.sql` | 17 | dígito verificador de 26000001 é determinístico e conhecido (conferido manualmente) · mod11_check_digit é determinística: mesma entrada, mesma saída · entradas diferentes tendem a produzir dígitos diferentes (não uma prova geral, só o par de teste) · soma zero cai no ramo remainder<2 e retorna 0 … |
 | `site-supabase/supabase/tests/database/selection_asset_integrity.test.sql` | 17 | leitura limitada recebe hash do solicitante · revogação limitada recebe hash do solicitante · site_api usa leitura limitada · anônimo não chama leitura limitada diretamente … |
 | `site-supabase/supabase/tests/database/shared_selection_logo_consent.test.sql` | 17 | link guarda quando o uso do logo foi consentido · criacao aceita o consentimento do logo · leitura do logo tem RPC propria · site_api consulta o logo autorizado … |
@@ -2604,6 +2606,7 @@ _nenhum item encontrado_
 | `site-supabase/supabase/tests/database/email_normalization.test.sql` | 9 | normalize_email tira espaços e baixa a caixa · valor já normalizado permanece idêntico (idempotente) · quote_requests rejeita e-mail com maiúsculas não normalizado · quote_requests rejeita e-mail com espaço não normalizado … |
 | `site-supabase/supabase/tests/database/funil_do_site.test.sql` | 9 | o funil existe como funcao do banco · o retrato tem as etapas e a contagem por status · sao cinco etapas, na ordem do que o cliente vive · a primeira etapa e o pedido recebido … |
 | `site-supabase/supabase/tests/database/privacy_notice_versions.test.sql` | 9 | versão vigente está sem prazo de expiração · versão anterior (2026-12-27) tem data-limite de 30 dias após o merge · versão de 2026-12-12 mantém a data-limite original · versão de 2026-12-09 mantém a data-limite original … |
+| `src/components/BackofficeApprovalActivity.test.tsx` | 9 | respostas do link de aprovacao no back-office (Z-218) · aceita o link inteiro, o codigo solto, e recusa o resto · mostra quem respondeu, quando e o que respondeu · Z-210: a linha do pedido de ajuste leva o recado de quem pediu … |
 | `src/components/BriefingAssetUploader.test.tsx` | 9 | privacidade de anexos durante troca de sessão · ignora upload da sessão anterior após %s · registra briefing_asset_uploaded com faixa de tamanho, nunca o byte exato · não registra briefing_asset_uploaded quando o envio é barrado pela sessão … |
 | `src/components/MobileHomeGate.test.tsx` | 9 | porta da home mobile (Z-055) · flag desligada mantém a home mesmo no celular · flag ligada no celular abre o feed como raiz indexável · flag ligada em tela larga continua na home … |
 | `src/components/RelationshipMoments.test.tsx` | 9 | RelationshipMoments (Z-225) · mostra o estado vazio com convite para cadastrar o primeiro momento · grava no navegador quem não está logado · oferece levar os momentos para o WhatsApp depois do primeiro … |
@@ -2630,7 +2633,6 @@ _nenhum item encontrado_
 | `tests/api/product-page.test.ts` | 9 | HTML inicial de fichas de produto · escapa conteúdo de catálogo no head e no JSON-LD · Z-021: entrega o conteúdo da rota dentro de #root, sem depender de JavaScript · entrega produto com metadados específicos e schema sem virar checkout … |
 | `tests/api/sectorDemand.test.ts` | 9 | normalizeSector · tira acento, baixa a caixa e colapsa espaço · GET /api/sector-demand · recusa origem fora da lista … |
 | `e2e/product-detail.spec.ts` | 8 | ficha compacta reúne seleção e especificações ao lado da galeria no desktop · galeria permite todas as fotos, volta ao início e amplia com foco contido · descrição completa formata marcadores sem perder conteúdo nem esconder especificações · cor e quantidade seguem para o orçamento, sem preço ou bloqueio por estoque … |
-| `src/components/BackofficeApprovalActivity.test.tsx` | 8 | respostas do link de aprovacao no back-office (Z-218) · aceita o link inteiro, o codigo solto, e recusa o resto · mostra quem respondeu, quando e o que respondeu · lista as respostas que o servidor devolveu … |
 | `src/components/ProgressTrail.test.tsx` | 8 | ProgressTrail (Z-108) · marca a etapa atual e as anteriores sem elogiar a escolha · diz quantas frentes a seleção cobre, com o nome real da categoria · vira kit a partir da terceira frente, nomeando até três e resumindo o resto … |
 | `src/components/SearchAutocomplete.test.tsx` | 8 | SearchAutocomplete · nomeia o landmark de busca %s de forma única · remove a opção ativa do leitor de tela quando o campo perde foco · abre o teclado de busca sem correção automática (E-155) … |
 | `src/components/account/MockupGallery.reveal.test.tsx` | 8 | MockupGallery: miniaturas em pontos · cada miniatura toca uma vez, em fila, com o ritmo curto aprovado · com  · servidor que recusa CORS: pede a imagem de novo sem CORS e não anima … |
@@ -2813,6 +2815,7 @@ _nenhum item encontrado_
 | entao o numero vem desta RPC. A estatistica nao pode derrubar a leitura do | `api/_lib/sharedSelections.ts` |
 | guarda-corpo e o limite por token (20 por hora) aplicado na propria RPC. | `api/_lib/sharedSelections.ts` |
 | O nome e opcional e nao pede cadastro: 60 caracteres no maximo, sem | `api/_lib/sharedSelections.ts` |
+| caracteres (o banco repete a regra). Sem isso o texto existia so na conversa | `api/_lib/sharedSelections.ts` |
 | Allowlist exata: por definição, o catálogo canônico não pode receber escritas do site. | `api/_lib/siteDatabase.ts` |
 | mínimo — ver docs/RUNBOOK_SITE_API_CUTOVER.md) tem prioridade sobre | `api/_lib/siteDatabase.ts` |
 | PostgREST. Uma resposta 200 malformada não pode confirmar para Resend ou | `api/_lib/siteDatabase.ts` |
@@ -3027,5 +3030,4 @@ _nenhum item encontrado_
 | * O campo canônico continua soberano; a taxonomia é apenas um fallback para | `src/lib/productBadges.ts` |
 | dado temporal, que some sozinho; o índice de uso não tem prazo. | `src/lib/productBadges.ts` |
 | A regra é a mesma das outras camadas: sem dado válido, o componente devolve | `src/lib/productLayers.ts` |
-| * Closes de textura (Z-147). O schema exige `alt` com no mínimo 3 caracteres | `src/lib/productLayers.ts` |
-| … +110 linhas — lista completa em `context.json` | |
+| … +111 linhas — lista completa em `context.json` | |

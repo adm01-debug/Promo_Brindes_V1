@@ -1419,7 +1419,7 @@
     "revokeSharedSelection"
    ],
    "export_default": null,
-   "linhas": 383,
+   "linhas": 390,
    "tabelas": [],
    "rpcs": [
     "approval_events_for_token",
@@ -3067,7 +3067,7 @@
     "recordApprovalResponse"
    ],
    "export_default": null,
-   "linhas": 38,
+   "linhas": 44,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -3095,7 +3095,7 @@
     "normalizeApprovalResponses"
    ],
    "export_default": null,
-   "linhas": 72,
+   "linhas": 75,
    "tabelas": [],
    "rpcs": [],
    "edges": [],

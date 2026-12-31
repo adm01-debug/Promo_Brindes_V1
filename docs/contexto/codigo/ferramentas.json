@@ -5,7 +5,7 @@
   "linguagens": [
    "TypeScript (977)",
    "Markdown (256)",
-   "SQL (214)",
+   "SQL (216)",
    "JavaScript (119)",
    "JSON (114)",
    "CSS (37)",
@@ -982,7 +982,7 @@
   {
    "arquivo": "docs/DATABASE_DICTIONARY.md",
    "titulo": "Dicionário de dados — site_private (Etapa 35)",
-   "linhas": 696
+   "linhas": 697
   },
   {
    "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
@@ -1287,7 +1287,7 @@
   {
    "arquivo": "docs/RUNBOOK_PEDIDO_TITULAR.md",
    "titulo": "Runbook — pedido de apagamento do titular (LGPD art. 18, Etapa 32)",
-   "linhas": 159
+   "linhas": 160
   },
   {
    "arquivo": "docs/RUNBOOK_PREVIEW_ISOLADO.md",
