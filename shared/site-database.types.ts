@@ -353,10 +353,6 @@ export type Database = {
         }
         Returns: Json
       }
-      approval_activity_for_email_hash: {
-        Args: { p_email_hash: string }
-        Returns: Json
-      }
       approval_events_for_token: { Args: { p_token: string }; Returns: Json }
       attach_my_briefing_assets_to_quote: {
         Args: { p_asset_ids: string[]; p_request_id: string }
@@ -746,6 +742,7 @@ export type Database = {
           p_acao: string
           p_item_ref?: string
           p_nome_opcional?: string
+          p_recado?: string
           p_token: string
         }
         Returns: Json
@@ -979,6 +976,7 @@ export type Database = {
           id: string
           item_ref: string | null
           nome_opcional: string | null
+          recado: string | null
           token: string
         }
         Insert: {
@@ -987,6 +985,7 @@ export type Database = {
           id?: string
           item_ref?: string | null
           nome_opcional?: string | null
+          recado?: string | null
           token: string
         }
         Update: {
@@ -995,6 +994,7 @@ export type Database = {
           id?: string
           item_ref?: string | null
           nome_opcional?: string | null
+          recado?: string | null
           token?: string
         }
         Relationships: []
