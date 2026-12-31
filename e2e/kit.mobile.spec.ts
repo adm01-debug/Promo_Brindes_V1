@@ -6,7 +6,8 @@ import { SELECTION_STORAGE_KEY, catalogProduct, mockCatalog } from './helpers/cu
 
 const bottle = { ...catalogProduct, id: 'b74ae6e5-b462-4c9e-8108-663f7fd11e71', slug: 'garrafa-termica', sku: 'GA-10', name: 'Garrafa térmica', min_quantity: 60 };
 const notebook = { ...catalogProduct, id: 'c74ae6e5-b462-4c9e-8108-663f7fd11e72', slug: 'caderno-capa-dura', sku: 'CA-20', name: 'Caderno capa dura', min_quantity: 30 };
-const kitProducts = [catalogProduct, bottle, notebook];
+const mug = { ...catalogProduct, id: 'd74ae6e5-b462-4c9e-8108-663f7fd11e73', slug: 'caneca-esmaltada', sku: 'CN-30', name: 'Caneca esmaltada', min_quantity: 30 };
+const kitProducts = [catalogProduct, bottle, notebook, mug];
 const recado = 'Bom trabalho!';
 
 /** O link legado v2 leva as referencias publicas em base64url; o recado vai em `km`. */
@@ -17,7 +18,7 @@ function tokenDoLink(items: Record<string, unknown>[]): string {
 async function abrirSelecaoCompartilhada(page: Page, items: Record<string, unknown>[]) {
   await mockCatalog(page, kitProducts);
   await page.goto(`/selecoes/compartilhada?s=${tokenDoLink(items)}`);
-  await expect(page.locator('.box-opening')).toBeVisible();
+  await expect(page.locator('.box-opening').first()).toBeVisible();
 }
 
 test('monta o kit, escolhe a caixa e escreve o recado que vai para o briefing (Z-174)', async ({ page }) => {
@@ -71,6 +72,22 @@ test('link com kit sem recado abre a caixa sem inventar mensagem (Z-174, Z-182)'
 
   await expect(page.locator('.box-opening__lid')).toHaveText('Kit Cultura');
   await expect(page.locator('.box-opening__message')).toHaveCount(0);
+});
+
+test('dois kits no mesmo link abrem duas caixas, cada uma com os seus itens e recado', async ({ page }) => {
+  const boasVindas = '7a7a7a7a-7a7a-4a7a-8a7a-7a7a7a7a7a7a';
+  const evento = '8b8b8b8b-8b8b-4b8b-8b8b-8b8b8b8b8b8b';
+  await abrirSelecaoCompartilhada(page, [
+    { id: catalogProduct.id, q: 100, k: boasVindas, kn: 'Kit boas-vindas', kq: 100, ku: 1, km: recado },
+    { id: bottle.id, q: 100, k: boasVindas, kn: 'Kit boas-vindas', kq: 100, ku: 1, km: recado },
+    { id: notebook.id, q: 60, k: evento, kn: 'Kit evento', kq: 60, ku: 1, km: 'Bom evento!' },
+    { id: mug.id, q: 60, k: evento, kn: 'Kit evento', kq: 60, ku: 1, km: 'Bom evento!' },
+  ]);
+
+  await expect(page.locator('.box-opening__lid')).toHaveText(['Kit boas-vindas', 'Kit evento']);
+  await expect(page.locator('.box-opening__message')).toHaveText([recado, 'Bom evento!']);
+  const caixaDoEvento = page.locator('.box-opening').nth(1);
+  await expect(caixaDoEvento.locator('.box-opening__item')).toHaveText([/Caderno capa dura/, /Caneca esmaltada/]);
 });
 
 const grupoDaCaixa = '7a7a7a7a-7a7a-4a7a-8a7a-7a7a7a7a7a7a';

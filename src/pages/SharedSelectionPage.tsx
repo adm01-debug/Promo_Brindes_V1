@@ -19,7 +19,7 @@ import { readMagazineModel } from '../lib/magazineModelPreference';
 import { backdropDismissProps, restoreFocus } from '../lib/overlayDismiss';
 import { useDialogLayer } from '../lib/dialogLayer';
 import BoxOpening from '../components/kit/BoxOpening';
-import { kitShareItems } from '../lib/kitShare';
+import { kitShareGroups } from '../lib/kitShare';
 import { sharedSelectionDescription, sharedSelectionHeadline } from '../../shared/sharedSelectionPreview';
 import { kitBoxSocialImage } from '../../shared/socialImages';
 import { InternalBreadcrumbs } from '../components/InternalBreadcrumbs';
@@ -79,7 +79,9 @@ export default function SharedSelectionPage() {
   const visibleTerminalError = contentIsCurrent && terminalError;
   const visibleLoading = loading || !contentIsCurrent || (visiblePayload.length > 0 && itemsKey !== selectionKey);
   // Z-176: um link com kit abre como caixa: o nome do kit e os itens que saem dela.
-  const kitShare = kitShareItems(visibleItems);
+  const kitShares = kitShareGroups(visibleItems);
+  // O titulo e a previa do link falam do primeiro kit; cada kit abre a propria caixa.
+  const [kitShare] = kitShares;
   const snapshotLabel = snapshotAt ? formatSnapshot(snapshotAt) : '';
   const requiresSelectionReview = Boolean(visibleUnavailableProducts.length || visibleUnavailableVariants.length || visibleInvalidKitReferences.length);
 
@@ -243,7 +245,7 @@ export default function SharedSelectionPage() {
           ? <><p>Peça um novo link a quem compartilhou esta seleção ou comece outra pelo catálogo.</p><Link className="button button--dark" to="/catalogo">Ver o catálogo</Link></>
           : <button className="button button--dark" type="button" onClick={() => setRetryKey((key) => key + 1)}>Tentar novamente</button>}</div>}
         {!visibleLoading && !visibleError && !visibleItems.length && <div className="shared-selection-state"><PackageOpen size={40} /><h2>Os produtos deste link não estão mais publicados.</h2><p>O catálogo muda; explore as alternativas disponíveis agora.</p><Link className="button button--dark" to="/catalogo">Ver alternativas</Link></div>}
-        {!visibleLoading && !visibleError && kitShare ? <BoxOpening kitName={kitShare.name} items={kitShare.items} message={kitShare.message} onOpen={(pulou) => trackFunnelEvent('kit_open_box', { item_count: kitShare.items.length, pulou })} /> : null}
+        {!visibleLoading && !visibleError && kitShares.map((kit) => <BoxOpening key={kit.id} kitName={kit.name} items={kit.items} message={kit.message} onOpen={(pulou) => trackFunnelEvent('kit_open_box', { item_count: kit.items.length, pulou })} />)}
         {!visibleLoading && !visibleError && visibleItems.length > 0 && <><div className="shared-selection__heading"><div><span>{visibleItems.length} {visibleItems.length === 1 ? 'referência atual' : 'referências atuais'}</span><h2>{totalUnits(visibleItems).toLocaleString('pt-BR')} unidades estimadas</h2></div><p>{requiresSelectionReview ? 'Revise as referências sinalizadas e peça um link atualizado antes de duplicar esta seleção.' : 'Você pode duplicar esta base e ajustar quantidades antes de pedir uma proposta.'}</p></div><div className="shared-selection__grid">{visibleItems.map((item) => <article key={item.key}><img src={item.imageUrl} alt="" width="180" height="180" referrerPolicy="no-referrer" onError={replaceBrokenProductImage} /><div><p>Cód. {item.sku}</p><h2>{item.name}</h2>{item.decisionGroup === 'alternative' && <span>Alternativa para comparar</span>}{item.kitGroupId && <span>{item.kitName} · {item.kitQuantity} kits × {item.unitsPerKit} un.</span>}{item.colorName && <span>{item.colorName}</span>}{item.variantUnavailable && <span>Variante não publicada</span>}</div><strong>{item.quantity.toLocaleString('pt-BR')} un.</strong><Link to={`/produto/${item.slug}`}>Ver produto <ArrowRight size={16} /></Link>{!item.kitGroupId && !item.variantUnavailable && <DownloadPackLink productId={item.productId} slug={item.slug} name={item.name} colorName={item.colorName} colorHex={item.colorHex} />}</article>)}</div></>}
       </div></section>
       {/* Z-206/A02: quem recebe o link e o proximo visitante; a saida para montar a propria campanha vive em toda pagina por token. */}
