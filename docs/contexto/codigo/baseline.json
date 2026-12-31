@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a8db50f2bd3f3118da1ae5b8f5a1e00dafe116aa",
+  "commit": "8a138a323dc4dd96bf8ee9557f054f90cc87358f",
   "branch": "main",
-  "data_commit": "2026-12-31T06:29:00Z",
+  "data_commit": "2026-12-31T06:41:55Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "8a138a3",
+    "data": "2026-12-31",
+    "assunto": "fix: desfazer que recusa passa a parar de verdade (#885)"
+   },
+   {
+    "sha": "f31b07e",
+    "data": "2026-12-31",
+    "assunto": "feat(z163,z164): as 30 fichas de produto curado que so existiam na branch da #864 (#881)"
+   },
    {
     "sha": "a8db50f",
     "data": "2026-12-31",
@@ -121,23 +131,13 @@
     "sha": "98e1784",
     "data": "2026-12-27",
     "assunto": "fix(custo): o teto do JS acompanha o build da main e destrava o cross-browser (#844)"
-   },
-   {
-    "sha": "e3f1c9d",
-    "data": "2026-12-27",
-    "assunto": "fix: links para páginas desligadas somem do rodapé, do mapa do site e do sitemap (#838)"
-   },
-   {
-    "sha": "15b4fa3",
-    "data": "2026-12-27",
-    "assunto": "[DDL] fix(privacidade): o aviso diz que guardamos os dados e como pedir exclusão ou bloqueio (#837)"
    }
   ],
   "arquivos_mudados_7d": 531,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 223
+    "mudancas": 221
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -192,14 +192,14 @@
     "mudancas": 29
    },
    {
-    "pasta": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
+    "pasta": "src/pages/QuotePage.tsx",
     "mudancas": 27
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 223
+    "mudancas": 221
    },
    {
     "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -218,12 +218,12 @@
     "mudancas": 29
    },
    {
-    "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
+    "arquivo": "src/pages/QuotePage.tsx",
     "mudancas": 27
    },
    {
-    "arquivo": "src/pages/QuotePage.tsx",
-    "mudancas": 27
+    "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
+    "mudancas": 26
    },
    {
     "arquivo": "docs/plano-z/04-blocos-G-H.md",

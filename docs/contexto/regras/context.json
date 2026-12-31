@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "a8db50f2bd3f3118da1ae5b8f5a1e00dafe116aa",
+  "sha": "8a138a323dc4dd96bf8ee9557f054f90cc87358f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-31 06:29 UTC",
+  "generated_at": "2026-12-31 06:42 UTC",
   "files_total": 1809,
   "code_files": 1334,
-  "code_lines": 190415,
+  "code_lines": 190428,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "d95f8e3b74a0e379",
+ "facts_hash": "3d88e350da42b241",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -16037,7 +16037,7 @@
   {
    "module": "docs",
    "files": 19,
-   "lines": 1452,
+   "lines": 1456,
    "tables": [],
    "exports": [
     "vitest.config.ts: mergeConfig",
@@ -16471,7 +16471,7 @@
   {
    "module": "site-supabase",
    "files": 210,
-   "lines": 36253,
+   "lines": 36262,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -68891,7 +68891,7 @@
   },
   "docs/volta/E140_purge_client_errors.sql": {
    "path": "docs/volta/E140_purge_client_errors.sql",
-   "lines": 52,
+   "lines": 56,
    "uses_service_role": true
   },
   "e2e/account-a11y.spec.ts": {
@@ -77192,11 +77192,11 @@
   },
   "site-supabase/supabase/volta/20261230113000_vigia_do_comercial.volta.sql": {
    "path": "site-supabase/supabase/volta/20261230113000_vigia_do_comercial.volta.sql",
-   "lines": 29
+   "lines": 34
   },
   "site-supabase/supabase/volta/20261230140000_funil_do_site.volta.sql": {
    "path": "site-supabase/supabase/volta/20261230140000_funil_do_site.volta.sql",
-   "lines": 12
+   "lines": 16
   },
   "site-supabase/supabase/voltas/20261229120000_aprovacao_chega_ao_vendedor.rollback.sql": {
    "path": "site-supabase/supabase/voltas/20261229120000_aprovacao_chega_ao_vendedor.rollback.sql",
@@ -94561,10 +94561,28 @@
   }
  },
  "git": {
-  "sha": "a8db50f2bd3f3118da1ae5b8f5a1e00dafe116aa",
+  "sha": "8a138a323dc4dd96bf8ee9557f054f90cc87358f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "8a138a3",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix: desfazer que recusa passa a parar de verdade (#885)",
+    "files": [
+     "docs/volta/E140_purge_client_errors.sql",
+     "site-supabase/supabase/volta/20261230113000_vigia_do_comercial.volta.sql",
+     "site-supabase/supabase/volta/20261230140000_funil_do_site.volta.sql"
+    ]
+   },
+   {
+    "sha": "f31b07e",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "feat(z163,z164): as 30 fichas de produto curado que so existiam na branch da #864 (#881)",
+    "files": []
+   },
    {
     "sha": "a8db50f",
     "date": "2026-12-31",
@@ -95173,95 +95191,12 @@
      "site-supabase/supabase/tests/database/notification_suppression.test.sql",
      "site-supabase/supabase/tests/database/pii_read_audit.test.sql"
     ]
-   },
-   {
-    "sha": "0c8dd45",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "chore(docs): indice de execucao dos planos volta a bater com o codigo (#833)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md"
-    ]
-   },
-   {
-    "sha": "6aa1f59",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix: publica as correções de tela que nunca tinham subido e tira a promessa de desconto por volume (#834)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "scripts/check-performance-budget.mjs",
-     "src/App.tsx",
-     "src/components/BackToTop.test.tsx",
-     "src/components/BackToTop.tsx",
-     "src/components/CatalogComparisonTray.duel.test.tsx",
-     "src/components/CatalogComparisonTray.tsx",
-     "src/components/Layout.presente.test.tsx",
-     "src/components/Layout.tsx",
-     "src/components/MobileHomeGate.tsx",
-     "src/components/ProductCard.compare.test.tsx",
-     "src/components/ProductCard.tsx",
-     "src/components/RouteProgress.test.tsx",
-     "src/components/RouteProgress.tsx",
-     "src/components/account/MyMagazines.tsx",
-     "src/components/account/mockup-gallery.css",
-     "src/components/account/my-kits.css",
-     "src/components/account/my-magazines.css",
-     "src/components/approval-presentation.css",
-     "src/components/feed/feed.css",
-     "src/components/kit/BoxOpening.test.tsx",
-     "src/components/kit/BoxOpening.tsx",
-     "src/components/magazine/MagazineSheet.test.tsx",
-     "src/components/magazine/MagazineSheet.tsx",
-     "src/components/magazine/magazine.css",
-     "src/components/product/PriceBands.test.tsx",
-     "src/components/product/PriceBands.tsx",
-     "src/components/product/SeeWithMyBrand.save.test.tsx",
-     "src/components/product/SeeWithMyBrand.tsx",
-     "src/lib/approvalLeadTime.test.ts",
-     "src/lib/approvalLeadTime.ts",
-     "src/lib/campaignBrief.ts",
-     "src/lib/campaignPresets.test.ts",
-     "src/lib/campaignPresets.ts",
-     "src/lib/image/palette.test.ts",
-     "src/lib/image/palette.ts",
-     "src/lib/leadTime.test.ts",
-     "src/lib/leadTime.ts",
-     "src/lib/quoteBriefing.test.ts",
-     "src/lib/quoteBriefing.ts",
-     "src/lib/routeLoad.ts",
-     "src/lib/useDuelUsage.ts",
-     "src/pages/CustomerAccountPage.tsx",
-     "src/pages/DuelPage.test.tsx",
-     "src/pages/DuelPage.tsx",
-     "src/pages/IdeaAiPage.test.tsx",
-     "src/pages/IdeaAiPage.tsx",
-     "src/pages/KitBuilderPage.resumo.test.tsx",
-     "src/pages/KitBuilderPage.test.tsx",
-     "src/pages/KitBuilderPage.tsx",
-     "src/pages/MagazinePage.test.tsx",
-     "src/pages/MagazinePage.tsx",
-     "src/pages/QuizPage.test.tsx",
-     "src/pages/QuizPage.tsx",
-     "src/pages/QuotePage.tsx",
-     "src/pages/SwipePage.test.tsx",
-     "src/pages/SwipePage.tsx",
-     "src/pages/duel.css",
-     "src/pages/idea.css",
-     "src/pages/kit-builder.css",
-     "src/pages/present.css",
-     "src/pages/quiz.css",
-     "src/pages/studio.css",
-     "src/pages/swipe.css",
-     "src/styles.css",
-     "tests/ui/marcacao-sem-estilo.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    22
+    20
    ],
    [
     "docs/DATABASE_DICTIONARY.md",
@@ -95277,14 +95212,14 @@
    ],
    [
     "src/styles.css",
-    5
-   ],
-   [
-    "scripts/check-performance-budget.mjs",
-    5
+    4
    ],
    [
     "docs/DATABASE_FUNCTION_CONTRACTS.md",
+    4
+   ],
+   [
+    "scripts/check-performance-budget.mjs",
     4
    ],
    [
@@ -95324,10 +95259,6 @@
     3
    ],
    [
-    "src/App.tsx",
-    3
-   ],
-   [
     "tests/scripts/operational-docs.test.ts",
     3
    ],
@@ -95336,8 +95267,12 @@
     3
    ],
    [
-    "src/pages/IdeaAiPage.test.tsx",
-    3
+    "docs/volta/E140_purge_client_errors.sql",
+    2
+   ],
+   [
+    "site-supabase/supabase/volta/20261230113000_vigia_do_comercial.volta.sql",
+    2
    ]
   ]
  }

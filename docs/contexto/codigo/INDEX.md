@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a8db50f2bd3f3118da1ae5b8f5a1e00dafe116aa` (2026-12-31T06:29:00Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8a138a323dc4dd96bf8ee9557f054f90cc87358f` (2026-12-31T06:41:55Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -223,13 +223,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (223)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (221)
 - docs/execucao/PLANO_Z_PROGRESSO.md (65)
 - scripts/check-performance-budget.mjs (60)
 - src/styles.css (46)
 - e2e/smoke.spec.ts (29)
-- docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (27)
 - src/pages/QuotePage.tsx (27)
+- docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (26)
 - docs/plano-z/04-blocos-G-H.md (26)
 - src/lib/analytics.ts (24)
 - docs/DATABASE_DICTIONARY.md (23)
@@ -486,6 +486,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-31 `8a138a3` fix: desfazer que recusa passa a parar de verdade (#885)
+- 2026-12-31 `f31b07e` feat(z163,z164): as 30 fichas de produto curado que so existiam na branch da #864 (#881)
 - 2026-12-31 `a8db50f` feat(backoffice): vendedor fecha o pedido como ganho ou perdido, com motivo da perda (#882)
 - 2026-12-31 `6e1fe0a` fix(aprovacao): o recado do ajuste aparece na lista de quem ja respondeu (#884)
 - 2026-12-30 `ed9ffc7` fix(z274): resgata o aviso ao vendedor da #874 sem conflito (#879)
@@ -499,8 +501,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-29 `bd95809` feat(selecao): quem recebe o link compartilhado tem a saida para montar a propria campanha (Z-206) (#859)
 - 2026-12-29 `259c4ce` [DDL] fix(vigia): retenção volta à janela de 24 h e site pausado vira aviso (#858)
 - 2026-12-29 `234ad39` chore(ci): os crons do site saem do minuto zero (#855)
-- 2026-12-29 `f9c57be` chore(planos): o indice marca arquivo e linha sem depender do diretorio de chamada (#854)
-- 2026-12-29 `1a52c00` fix(catalogo): a bandeja de comparação reserva a altura e deixa de cobrir o botão dos cartões (#853)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
