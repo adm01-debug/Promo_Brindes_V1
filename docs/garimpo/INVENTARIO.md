@@ -662,3 +662,16 @@ Medido depois do meio-dia, quando a `main` j? estava em `b823479a1` (com a #900 
 | `#899` `claude/fix-vigia-do-comercial-261231-1332` | **aberta, regra 8** | mesma migration da #868, com `revoke/grant`, o aviso e o registro do aviso pelo cron. Espera a marca do coordenador |
 
 **Estado do disco ao fim da rodada:** 1 worktree (a `main`) e nenhum ramo local sem destino.
+### Rodada 31/12 (fim da tarde) — a #904, a #902 e a #899
+
+| PR | ramo | veredito | o que a medição achou |
+| --- | --- | --- | --- |
+| `#904` | `claude/feat-estilo-cinco-elementos-261231-1440` | **entrou** (`1ae48bc7b`) | as cinco classes sem estilo ganharam regra, e o commit `3c80b90` do próprio autor enxugou o CSS até caber: as regras novas dividem o corpo com regras irmãs (`.customer-quote-card > a, .customer-quote-card__open`, `.customer-proposal-error, .customer-repeat-error`). O teto de 325 KiB continua igual; nada foi afrouxado |
+| `#902` | `claude/fix-previa-do-kit-compartilhado-261231-1415` | **entrou** (`1c3817c66`) | capa da aprovação e cartão social só aceitam assinatura válida (`verifyApprovalToken`) |
+| `#899` | `claude/fix-vigia-do-comercial-261231-1332` | **aberta, regra 8** | é a única PR aberta do repositório. Aplica migration e troca as funções do vigia do comercial. Espera a marca do coordenador |
+
+**Medição que sobra desta rodada:** a #904 falhou no `validate` só no commit `e7c42f6c8` (CSS 325,6 KiB). O autor corrigiu antes do merge; a `main` em `1ae48bc7b` sai com o mesmo teto. Uma segunda tentativa de enxugar o CSS a partir do commit antigo foi descartada depois de medir 325,5 KiB — a correção dele já estava melhor e é a que entrou.
+
+**Release:** o `release.yml` tem **só** `workflow_dispatch` desde que o site foi pausado. As execuções de 31/12 que aparecem como `cancelled` foram disparadas por `push` em commits anteriores a essa mudança, não por agendamento; não há fluxo repetindo a cada 20 minutos. O job que falhou (`52943433906`, 09:54) também foi um `push`, de antes da troca.
+
+**Estado do disco:** 1 worktree (a `main` em `1ae48bc7b`) e nenhum ramo local sem destino.
