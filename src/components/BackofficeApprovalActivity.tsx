@@ -43,7 +43,10 @@ export function approvalActivityLine(entry: ApprovalResponseEntry): string {
   const action = approvalResponseLabel(entry.acao) ?? 'Respondeu';
   const who = entry.nome ? ` por ${entry.nome}` : '';
   const when = whenLabel(entry.em);
-  return when ? `${action}${who} em ${when}` : `${action}${who}`;
+  // Z-210: o recado do ajuste aparece na mesma linha, para o vendedor nao
+  // precisar abrir a conversa do WhatsApp.
+  const note = entry.recado ? `: ${entry.recado}` : '';
+  return when ? `${action}${who}${note} em ${when}` : `${action}${who}${note}`;
 }
 
 export function BackofficeApprovalActivity({ initialToken = '' }: { initialToken?: string }) {

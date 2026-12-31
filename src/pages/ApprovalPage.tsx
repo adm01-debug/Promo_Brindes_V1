@@ -32,10 +32,11 @@ import { usageIndex } from '../lib/usageIndex';
 import { approvalUsageLine, approvalUsageSummary, type ApprovalUsageLine } from '../lib/approvalUsage';
 import { approvalLeadTime, approvalLeadTimeSentence } from '../lib/approvalLeadTime';
 import type { QuoteItem } from '../types';
-import { approvalSocialImage, kitBoxSocialImage } from '../../shared/socialImages';
+import { approvalCardImage, kitBoxSocialImage } from '../../shared/socialImages';
 import ApprovalPresentation from '../components/ApprovalPresentation';
 import ApproveActions from '../components/approval/ApproveActions';
 import ApprovalResponses from '../components/approval/ApprovalResponses';
+import ApprovalPriceSum from '../components/approval/ApprovalPriceSum';
 import '../components/approval/approve-actions.css';
 import './approval.css';
 
@@ -225,7 +226,7 @@ export default function ApprovalPage() {
       <Seo
         title={cover.name ? `${cover.name} | Aprovação` : 'Aprovação de campanha'}
         description={cover.idea || 'Confira e aprove a campanha montada para o seu time.'}
-        image={items.length ? kitBoxSocialImage : approvalSocialImage}
+        image={items.length ? kitBoxSocialImage : approvalCardImage(coverToken)}
         path="/aprovar"
         noIndex
       />
@@ -352,6 +353,7 @@ export default function ApprovalPage() {
               link={typeof window !== 'undefined' ? window.location.href : null}
             />
           ) : null}
+          <ApprovalPriceSum items={items.map((item) => ({ sku: item.sku, name: item.name, quantity: item.quantity }))} />
           <ApprovalResponses token={token} />
           <aside className="approval__cta">
             <div>

@@ -30,6 +30,7 @@ select public.erase_customer_data('email-do-titular@exemplo.com');
 A função, criada em `20260916200000_add_customer_data_erasure.sql` e redefinida por
 último em `20261227060000_bloqueio_do_titular.sql` (passando por
 `20261226211000_add_kit_box_and_message_to_quote_items.sql`,
+último em `20261218082000_add_kit_box_and_message_to_quote_items.sql` (passando por
 `20260923120000_audit_security_reliability_hardening.sql`,
 `20261117030000_complete_customer_data_erasure.sql`,
 `20261121110000_add_titular_lgpd_rights_rpcs.sql`,

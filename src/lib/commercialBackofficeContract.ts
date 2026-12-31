@@ -567,3 +567,43 @@ export function siteOperatorErrorMessage(error: unknown): string {
   if (message.includes('not_exhausted')) return 'Essas entregas não estão mais esgotadas — recarregue a fila.';
   return 'Não foi possível concluir a operação.';
 }
+
+/** Z-218: uma resposta que o link de aprovação recebeu, achada pelo e-mail do pedido. */
+export interface SiteApprovalActivityEntry {
+  acao: string;
+  nome: string | null;
+  item: string | null;
+  em: string;
+  selecao: string;
+}
+
+export interface SiteApprovalActivity {
+  eventos: SiteApprovalActivityEntry[];
+  /** Quantos links de aprovação deste e-mail existem (com ou sem resposta). */
+  links: number;
+}
+
+const APPROVAL_ACTIONS = ['aprovo', 'quero-mudar', 'aprovo-com-ressalva'] as const;
+const UUID_PATTERN_SOURCE = '[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}';
+const SELECTION_TOKEN = new RegExp(`^${UUID_PATTERN_SOURCE}$`, 'i');
+
+/**
+ * Fronteira estrita: ação fora da lista, data que não é data ou token fora do formato
+ * derrubam a leitura inteira. Um evento inventado apareceria como pessoa dizendo "aprovado por
+ * Fulano" no pedido -- melhor o operador ver "não foi possível ler" do que ler uma aprovação
+ * que ninguém deu.
+ */
+export function parseSiteApprovalActivity(data: unknown): SiteApprovalActivity {
+  if (!isRecord(data) || !Array.isArray(data.eventos)) throw new Error('commercial_backoffice_invalid_approval_activity');
+  const eventos = data.eventos.map((raw): SiteApprovalActivityEntry => {
+    if (!isRecord(raw)) throw new Error('commercial_backoffice_invalid_approval_activity');
+    const acao = readString(raw.acao);
+    const em = readString(raw.em);
+    const selecao = readString(raw.selecao);
+    if (!(APPROVAL_ACTIONS as readonly string[]).includes(acao) || !SELECTION_TOKEN.test(selecao) || Number.isNaN(Date.parse(em))) {
+      throw new Error('commercial_backoffice_invalid_approval_activity');
+    }
+    return { acao, nome: readNullableString(raw.nome), item: readNullableString(raw.item), em, selecao: selecao.toLowerCase() };
+  });
+  return { eventos, links: readCount(data.links) };
+}

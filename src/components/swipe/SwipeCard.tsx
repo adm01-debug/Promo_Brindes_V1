@@ -2,6 +2,7 @@ import type { CSSProperties, Ref } from 'react';
 import type { CatalogProduct } from '../../types';
 import type { SwipeCardHandlers } from '../gesture/useSwipeCard';
 import { BlurImage } from '../media/BlurImage';
+import { FeedPriceLine } from '../product/FeedPriceLine';
 
 export type SwipeCardLayer = 'top' | 'middle' | 'bottom';
 
@@ -60,6 +61,7 @@ export function SwipeCard({ product, why, categoryName, layer, offset, dragging,
           ? <h2 className="swipe-card__title">{product.name}</h2>
           : <p className="swipe-card__title">{product.name}</p>}
         <p className="swipe-card__why">{why}</p>
+        <FeedPriceLine sku={product.sku} className="swipe-card__price" />
       </div>
     </article>
   );
