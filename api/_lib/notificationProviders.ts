@@ -4,6 +4,7 @@
  * fila ficam lá; aqui só mora a conversa com o mundo externo.
  */
 import type { NotificationBriefing, NotificationCampaign, NotificationItem, NotificationJob } from './notificationTypes.js';
+import { BUSINESS_TIME_ZONE, isBusinessTime } from '../../shared/businessHours.js';
 import { firstReplyPromise } from './replyPromise.js';
 
 export type { NotificationJob };
@@ -218,6 +219,7 @@ export async function sendWhatsApp(job: NotificationJob, signal: AbortSignal, co
         name: config.template, language: { code: 'pt_BR' },
         components: [{ type: 'body', parameters: [
           { type: 'text', text: job.contactName }, { type: 'text', text: job.protocol }, { type: 'text', text: job.company },
+          { type: 'text', text: primeiraResposta(Date.now()) },
         ] }],
       },
     }),
@@ -242,6 +244,30 @@ export async function sendWhatsApp(job: NotificationJob, signal: AbortSignal, co
 // de WhatsApp num ambiente que nao tem provedor.
 export function whatsappChannelConfigured(): boolean {
   return configuredChannels().includes('whatsapp');
+}
+
+/**
+ * Z-221/A15: quando a primeira resposta começa, em São Paulo. Dentro do
+ * expediente, é agora. Fora dele, é a próxima abertura útil, que pula fim de
+ * semana e feriado nacional (Q07). É o 4º parâmetro do template
+ * `WHATSAPP_QUOTE_TEMPLATE`: a Meta recusa o envio quando o template declara
+ * um parâmetro a mais e ele não vem.
+ */
+export function primeiraResposta(agoraMs: number): string {
+  const quando = (ms: number) => {
+    const partes = new Intl.DateTimeFormat('pt-BR', {
+      timeZone: BUSINESS_TIME_ZONE, day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit',
+    }).formatToParts(new Date(ms));
+    const valor = (tipo: string) => partes.find((parte) => parte.type === tipo)?.value ?? '';
+    return `${valor('day')}/${valor('month')} às ${valor('hour')}:${valor('minute')}`;
+  };
+  if (isBusinessTime(agoraMs)) return `hoje, ${quando(agoraMs)}`;
+  // Só precisa atravessar um fim de semana prolongado: 4 dias cobrem feriado + folga.
+  for (let minuto = 1; minuto <= 4 * 24 * 60; minuto += 1) {
+    const candidato = agoraMs + minuto * 60_000;
+    if (isBusinessTime(candidato)) return quando(candidato);
+  }
+  return 'no próximo dia útil';
 }
 
 /** PF-14: mesma pergunta do WhatsApp, para o e-mail não prometer envio sem provedor. */
