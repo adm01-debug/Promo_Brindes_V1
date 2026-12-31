@@ -555,7 +555,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-160` | Camada "combina com" | `scripts/check-performance-budget.mjs:148`<br>`scripts/validate-product-content.mjs:224`<br>`src/components/product/PairsWith.tsx:1` |
 | `Z-161` | Camada "na vida real" (D15) | `scripts/check-performance-budget.mjs:216`<br>`scripts/check-performance-budget.mjs:221`<br>`scripts/validate-product-content.mjs:179` |
 | `Z-162` | Área do logo marcada nos 40 (preparação do mockup) | `scripts/check-performance-budget.mjs:283`<br>`scripts/validate-product-content.mjs:246`<br>`shared/productContentTypes.ts:40` |
-| `Z-163` | Lote 2 de conteúdo: produtos 11–25 | `scripts/validate-product-content.mjs:567`<br>`scripts/validate-product-content.mjs:568`<br>`tests/validate-product-content.node.mjs:295` |
+| `Z-163` | Lote 2 de conteúdo: produtos 11–25 | `scripts/validate-product-content.mjs:565`<br>`scripts/validate-product-content.mjs:572`<br>`scripts/validate-product-content.mjs:573` |
 | `Z-165` | SEO específico dos 40 no HTML do servidor | `scripts/check-performance-budget.mjs:225`<br>`scripts/check-performance-budget.mjs:324`<br>`src/lib/productSeo.test.ts:17` |
 | `Z-168` | e2e da página de produto com camadas | `api/_lib/publicProductPage.ts:164`<br>`e2e/product-layers.mobile.spec.ts:4`<br>`e2e/product-layers.mobile.spec.ts:35` |
 | `Z-169` | Métrica "o produto convence?" sem viés | `content/README.md:18`<br>`scripts/metrics/convince.mjs:3`<br>`shared/productContentTypes.ts:16` |
