@@ -410,6 +410,14 @@ export type Database = {
           total: number
         }[]
       }
+      close_site_quote_with_outcome: {
+        Args: {
+          p_loss_reason?: string
+          p_outcome: string
+          p_request_id: string
+        }
+        Returns: Json
+      }
       confirm_site_briefing_asset_sanitized: {
         Args: {
           p_id: string
@@ -679,6 +687,10 @@ export type Database = {
         Args: { p_email_hash: string }
         Returns: Json
       }
+      mark_site_commercial_watch_seen: {
+        Args: { p_ids: string[] }
+        Returns: number
+      }
       mark_site_quotes_reminded: { Args: { p_ids: string[] }; Returns: number }
       matches_my_briefing_asset_upload: {
         Args: { p_metadata: Json; p_path: string }
@@ -848,6 +860,10 @@ export type Database = {
       }
       set_my_selection_archived: {
         Args: { p_archived: boolean; p_expected_version: number; p_id: string }
+        Returns: Json
+      }
+      site_commercial_watch: {
+        Args: { p_hours?: number; p_limit?: number }
         Returns: Json
       }
       site_funnel: { Args: { p_days?: number }; Returns: Json }
