@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "89478ecd2a9900a630061e48d64e013e6818d448",
+  "commit": "84cd82e27cf2191413e42ade73a0317ce9c2cda7",
   "branch": "main",
-  "data_commit": "2026-12-31T17:11:45Z",
+  "data_commit": "2026-12-31T19:14:22Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "84cd82e",
+    "data": "2026-12-31",
+    "assunto": "fix: cadastro livre fechado de verdade na Area do Cliente (recupera a #908) (#913)"
+   },
    {
     "sha": "89478ec",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "f31b07e",
     "data": "2026-12-31",
     "assunto": "feat(z163,z164): as 30 fichas de produto curado que so existiam na branch da #864 (#881)"
-   },
-   {
-    "sha": "a8db50f",
-    "data": "2026-12-31",
-    "assunto": "feat(backoffice): vendedor fecha o pedido como ganho ou perdido, com motivo da perda (#882)"
    }
   ],
-  "arquivos_mudados_7d": 538,
+  "arquivos_mudados_7d": 539,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 290
+    "commits": 291
    },
    {
     "autor": "dependabot[bot]",
@@ -309,14 +309,14 @@
    },
    {
     "autor": "claude",
-    "commits": 3
+    "commits": 2
    }
   ]
  },
  "contagens": {
   "arquivos_total": 2018,
   "arquivos_codigo": 1114,
-  "linhas_codigo": 153739,
+  "linhas_codigo": 153757,
   "rotas": 66,
   "rotas_http_backend": 29,
   "vistas_por_id": 0,
@@ -468,7 +468,7 @@
   },
   "e2e/account-journeys.spec.ts": {
    "arquivos": 1,
-   "linhas": 227
+   "linhas": 220
   },
   "e2e/account-switch.spec.ts": {
    "arquivos": 1,
@@ -1120,7 +1120,7 @@
   },
   "src/pages": {
    "arquivos": 82,
-   "linhas": 16255
+   "linhas": 16280
   },
   "src/repZ287.test.tsx": {
    "arquivos": 1,

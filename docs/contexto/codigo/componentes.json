@@ -1749,7 +1749,7 @@
     "RESEND_COOLDOWN_SECONDS"
    ],
    "export_default": "CustomerLoginPage",
-   "linhas": 225,
+   "linhas": 218,
    "dominio": "pages",
    "hooks_locais": [
     "useCustomerAuth"

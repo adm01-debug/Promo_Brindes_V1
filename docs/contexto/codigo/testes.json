@@ -51,9 +51,9 @@
   {
    "arquivo": "e2e/account-journeys.spec.ts",
    "tipo": "e2e",
-   "linhas": 227,
+   "linhas": 220,
    "testa": [],
-   "casos": 8
+   "casos": 9
   },
   {
    "arquivo": "e2e/account-switch.spec.ts",
@@ -3282,12 +3282,12 @@
   {
    "arquivo": "src/pages/CustomerLoginPage.test.tsx",
    "tipo": "unit",
-   "linhas": 46,
+   "linhas": 78,
    "testa": [
     "src/lib/customerAuthRedirect.ts",
     "src/pages/CustomerLoginPage.tsx"
    ],
-   "casos": 3
+   "casos": 5
   },
   {
    "arquivo": "src/pages/CustomerQuotePage.adjustment.test.tsx",

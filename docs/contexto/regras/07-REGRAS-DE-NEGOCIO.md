@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `89478ecd2a` · branch `main` · 2026-12-31 17:57 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `84cd82e27c` · branch `main` · 2026-12-31 19:33 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2426,7 +2426,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (6520 testes em 629 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6524 testes em 629 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2661,6 +2661,7 @@ _nenhum item encontrado_
 | `tests/api/eventos-vigia.test.ts` | 9 | vigia da fila de avisos entre sistemas · fila em ordem não avisa ninguém · problema vira alerta interno com motivo, destino e contagem · a cada rodada o problema fica no registro e o envio leva a mesma chave da hora … |
 | `tests/api/product-page.test.ts` | 9 | HTML inicial de fichas de produto · escapa conteúdo de catálogo no head e no JSON-LD · Z-021: entrega o conteúdo da rota dentro de #root, sem depender de JavaScript · entrega produto com metadados específicos e schema sem virar checkout … |
 | `tests/api/sectorDemand.test.ts` | 9 | normalizeSector · tira acento, baixa a caixa e colapsa espaço · GET /api/sector-demand · recusa origem fora da lista … |
+| `e2e/account-journeys.spec.ts` | 8 | cadastro livre fechado: a tela de acesso pede convite do administrador e nao chama o cadastro · /entrar?motivo=criar-conta abre com o aviso de acesso por convite · entrar com senha: erro de credencial é explicado e o acerto abre o histórico · esqueci minha senha envia o link para definir uma nova, sem revelar se a conta existe … |
 | `e2e/product-detail.spec.ts` | 8 | ficha compacta reúne seleção e especificações ao lado da galeria no desktop · galeria permite todas as fotos, volta ao início e amplia com foco contido · descrição completa formata marcadores sem perder conteúdo nem esconder especificações · cor e quantidade seguem para o orçamento, sem preço ou bloqueio por estoque … |
 | `src/components/ProgressTrail.test.tsx` | 8 | ProgressTrail (Z-108) · marca a etapa atual e as anteriores sem elogiar a escolha · diz quantas frentes a seleção cobre, com o nome real da categoria · vira kit a partir da terceira frente, nomeando até três e resumindo o resto … |
 | `src/components/SearchAutocomplete.test.tsx` | 8 | SearchAutocomplete · nomeia o landmark de busca %s de forma única · remove a opção ativa do leitor de tela quando o campo perde foco · abre o teclado de busca sem correção automática (E-155) … |
@@ -2679,6 +2680,7 @@ _nenhum item encontrado_
 | `src/lib/scrollRestoration.test.ts` | 8 | restauração de rolagem · aguarda uma rota assíncrona crescer antes de concluir a posição salva · para no limite de tempo quando a página não alcança a altura anterior · cancela frames pendentes quando a rota muda ou a pessoa interage … |
 | `src/lib/session.test.ts` | 8 | memória de retorno sem identificador (Z-019) · primeira visita grava só a data e não inventa faixa de dias · mesmo dia ainda é primeira visita; dias seguintes viram faixa · agrupa os dias em faixas fechadas nas bordas … |
 | `src/lib/useInitialSuccessScroll.test.tsx` | 8 | rolagem inicial da confirmação · reposiciona apenas na entrada do sucesso, não em atualizações posteriores · respeita a interação %s antes das tentativas atrasadas · useInitialSuccessScroll (N-095) … |
+| `src/pages/CustomerLoginPage.test.tsx` | 8 | login com motivo (N-012) · link vencido abre a recuperação de senha com a explicação do vencimento · sem motivo a tela abre no acesso por e-mail · cadastro livre fechado … |
 | `src/pages/CustomerQuotePage.adjustment.test.tsx` | 8 | pedido de ajuste na Área do Cliente · mensagem curta mostra o motivo, não um erro de conexão (E-068) · a confirmação de envio continua na tela depois de atualizar o orçamento (E-066) · E-067: falha desconhecida da RPC vira frase gen?rica em portugu?s, sem o texto do banco … |
 | `src/pages/QuoteSentPage.test.tsx` | 8 | nova tentativa de vincular o arquivo do briefing (NV-099) · vincula o arquivo sem reenviar o briefing e troca o aviso por confirmação · grava o vínculo no recibo, então recarregar não volta para pendente · responder ao feedback depois do vínculo não desfaz o vínculo gravado … |
 | `tests/inventario-banco-sql.node.mjs` | 8 | banco.sql roda inteiro em transação somente leitura e passa na prova de origem · banco.sql: a transação somente leitura barra escrita, e a consulta não muda nada no banco · banco.sql: fila travada conta só o que ainda vai ser tentado; erro sai como código, nunca como texto · banco.sql: pg_cron sai com nome estável, só o nome das funções chamadas e as contas certas … |
@@ -2687,7 +2689,6 @@ _nenhum item encontrado_
 | `tests/api/og-card.test.ts` | 8 | Z-243: /api/og-card desenha o cartão com a marca do link · o cartão de aprovação só sai para capa com assinatura válida · usa o nome e a cor da marca enviados no token · sem marca no token cai no fundo padrão do site … |
 | `tests/api/page-shell-preload.test.ts` | 8 | documento inicial (index.html) · E-111: pré-carrega a imagem da home sem script síncrono · E-112: pré-carrega os pesos 500 e 700 dos títulos com o mesmo endereço do @font-face · E-119: abre conexão antecipada com o host do catálogo liberado na CSP … |
 | `tests/api/rateLimit.test.ts` | 8 | createRateLimiter — in-memory (db=null) · permite requisições dentro do limite · bloqueia quando ultrapassa o limite · keys diferentes não interferem entre si … |
-| `e2e/account-journeys.spec.ts` | 7 | criar conta pede confirmação do e-mail e manda o link de volta para a área do cliente · entrar com senha: erro de credencial é explicado e o acerto abre o histórico · esqueci minha senha envia o link para definir uma nova, sem revelar se a conta existe · troca de senha valida as regras, grava a nova senha e mostra o recibo na conta … |
 | `site-supabase/supabase/tests/database/default_privileges.test.sql` | 7 | anon não recebe nenhum privilégio implícito em futura tabela pública · authenticated não recebe nenhum privilégio implícito em futura tabela pública · anon não recebe privilégio implícito em futura sequência pública · authenticated não recebe privilégio implícito em futura sequência pública … |
 | `site-supabase/supabase/tests/database/shared_selection_branding.test.sql` | 7 | link compartilhado guarda a marca da revista · criacao aceita a marca opcional · anonimo nao cria link direto · marca chega normalizada a quem abre o link … |
 | `site-supabase/supabase/tests/database/storage_tuning.test.sql` | 7 | rate_limit_buckets é UNLOGGED (Etapa 30) · shared_selection_rate_limits é UNLOGGED (Etapa 30) · notification_deliveries continua persistente (não é efêmera como as tabelas de rate limit) · notification_deliveries tem fillfactor 80 (Etapa 40, espaço para HOT updates) … |
@@ -2729,7 +2730,6 @@ _nenhum item encontrado_
 | `tests/ui/menu-celular-modal.test.ts` | 7 | N-125 · menu de celular como diálogo de verdade · o diálogo é nomeado pelo título visível · o fechar fica dentro do painel, antes do resto da navegação · o cabeçalho do painel tem estilo próprio … |
 | `e2e/contraste.mobile.spec.ts` | 6 | botão principal do quiz · é legível na tela de ${nome} · feed no modo escuro · botões, barra inferior e chip da jornada continuam legíveis … |
 | `e2e/feed-a11y.mobile.spec.ts` | 6 | acessibilidade do feed · a home e o catalogo mobile nao tem violacao seria de acessibilidade · o foco atravessa as acoes do item na ordem em que elas aparecem · com texto a 200% o item nao corta o texto nem cria rolagem horizontal … |
-| `e2e/journey.spec.ts` | 6 | jornada completa: home, catálogos, catálogo, produto, briefing enviado · retorno do briefing para a seleção não perde o que foi escrito (N-015) · falha do catálogo e nova tentativa entram no funil com a rota redigida · jornada sobrevive a rede lenta: o visitante vê o progresso e a seleção chega ao briefing … |
 | … +329 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)

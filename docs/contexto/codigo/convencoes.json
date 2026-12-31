@@ -53,11 +53,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: cadastro livre fechado de verdade na Area do Cliente (recupera a #908) (#913)",
    "feat: preço no card e na carta fica legível e a revista ganha a soma estimada (#909)",
    "chore: registra a aprovação visual dos cinco elementos da #904 (#906)",
    "docs(garimpo): a rodada de 31/12 fecha com a 904 dentro e a 899 como a unica aberta (#907)",
-   "feat: cinco elementos sem estilo ganham a aparência aprovada (#904)",
-   "fix: prévia do kit compartilhado e da aprovação usa só texto do site ou capa com assinatura válida (#902)"
+   "feat: cinco elementos sem estilo ganham a aparência aprovada (#904)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",
