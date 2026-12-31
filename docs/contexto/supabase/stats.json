@@ -89,28 +89,28 @@
           "total_ms": 23548
         },
         {
-          "calls": 999,
-          "mean_ms": 15.35,
+          "calls": 1001,
+          "mean_ms": 15.37,
           "query": "SELECT n.nspname AS schema, p.proname AS name, pg_get_function_identity_arguments(p.oid) AS args, pg_get_function_result(p.oid) AS returns, l.lanname AS language, CASE p.prokind WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 TH",
           "role": "postgres",
-          "rows": 115682,
-          "total_ms": 15339
+          "rows": 116084,
+          "total_ms": 15386
         },
         {
-          "calls": 2121,
+          "calls": 2125,
           "mean_ms": 6.99,
           "query": "SELECT t.oid, t.typname, t.typsend, t.typreceive, t.typoutput, t.typinput, coalesce(d.typelem, t.typelem), coalesce(r.rngsubtype, $1), ARRAY ( SELECT a.atttypid FROM pg_attribute AS a WHERE a.attrelid = t.typrelid AND a.",
           "role": "pgbouncer",
-          "rows": 464493,
-          "total_ms": 14826
+          "rows": 465369,
+          "total_ms": 14851
         },
         {
-          "calls": 999,
-          "mean_ms": 14.09,
+          "calls": 1001,
+          "mean_ms": 14.07,
           "query": "SELECT e.extname AS name, e.extversion AS version, n.nspname AS schema, (SELECT default_version FROM pg_available_extensions a WHERE a.name = e.extname) AS available_version FROM pg_extension e JOIN pg_namespace n ON n.o",
           "role": "postgres",
-          "rows": 4995,
-          "total_ms": 14075
+          "rows": 5005,
+          "total_ms": 14083
         },
         {
           "calls": 93,
@@ -129,12 +129,12 @@
           "total_ms": 12148
         },
         {
-          "calls": 999,
-          "mean_ms": 11.71,
+          "calls": 1001,
+          "mean_ms": 11.72,
           "query": "SELECT n.nspname AS schema, c.relname AS \"table\", con.conname AS name, CASE con.contype WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 THEN $6 WHEN $7 THEN $8 WHEN $9 THEN $10 ELSE con.contype::text END AS type, pg_get_constrai",
           "role": "postgres",
-          "rows": 179216,
-          "total_ms": 11700
+          "rows": 179704,
+          "total_ms": 11728
         },
         {
           "calls": 29,
@@ -153,28 +153,28 @@
           "total_ms": 9701
         },
         {
-          "calls": 999,
-          "mean_ms": 9.63,
+          "calls": 1001,
+          "mean_ms": 9.64,
           "query": "SELECT version, name, statements FROM supabase_migrations.schema_migrations ORDER BY version",
           "role": "postgres",
-          "rows": 89463,
-          "total_ms": 9622
+          "rows": 89733,
+          "total_ms": 9651
         },
         {
-          "calls": 999,
+          "calls": 1001,
           "mean_ms": 9.52,
           "query": "SELECT n.nspname AS schema, c.relname AS name, GREATEST(c.reltuples::bigint, $1) AS est_rows, pg_total_relation_size(c.oid) AS total_bytes, pg_relation_size(c.oid) AS heap_bytes, pg_indexes_size(c.oid) AS index_bytes, s.",
           "role": "postgres",
-          "rows": 28256,
-          "total_ms": 9506
+          "rows": 28344,
+          "total_ms": 9530
         },
         {
-          "calls": 999,
-          "mean_ms": 8.98,
+          "calls": 1001,
+          "mean_ms": 8.99,
           "query": "SELECT n.nspname AS schema, t.relname AS \"table\", ic.relname AS name, pg_get_indexdef(ix.indexrelid) AS definition, ix.indisunique AS is_unique, ix.indisprimary AS is_primary, ix.indisvalid AS is_valid, am.amname AS meth",
           "role": "postgres",
-          "rows": 85620,
-          "total_ms": 8974
+          "rows": 85866,
+          "total_ms": 8996
         }
       ]
     },
@@ -1311,7 +1311,7 @@
         "last_autovacuum": null,
         "name": "quote_requests",
         "schema": "site_private",
-        "seq_scan": 317,
+        "seq_scan": 319,
         "total_bytes": 172032
       },
       {
@@ -1415,7 +1415,7 @@
         "last_autovacuum": "2026-12-27T21:46:09.294243+00:00",
         "name": "cron_heartbeats",
         "schema": "site_private",
-        "seq_scan": 10667,
+        "seq_scan": 10669,
         "total_bytes": 65536
       },
       {
@@ -1623,7 +1623,7 @@
         "last_autovacuum": null,
         "name": "client_errors",
         "schema": "site_private",
-        "seq_scan": 4,
+        "seq_scan": 5,
         "total_bytes": 32768
       },
       {
