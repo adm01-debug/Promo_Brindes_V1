@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "fe21bb8068289799735fd44660a66d5666d85636",
+  "commit": "89478ecd2a9900a630061e48d64e013e6818d448",
   "branch": "main",
-  "data_commit": "2026-12-31T16:38:04Z",
+  "data_commit": "2026-12-31T17:11:45Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "89478ec",
+    "data": "2026-12-31",
+    "assunto": "feat: preço no card e na carta fica legível e a revista ganha a soma estimada (#909)"
+   },
    {
     "sha": "fe21bb8",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "a8db50f",
     "data": "2026-12-31",
     "assunto": "feat(backoffice): vendedor fecha o pedido como ganho ou perdido, com motivo da perda (#882)"
-   },
-   {
-    "sha": "6e1fe0a",
-    "data": "2026-12-31",
-    "assunto": "fix(aprovacao): o recado do ajuste aparece na lista de quem ja respondeu (#884)"
    }
   ],
-  "arquivos_mudados_7d": 537,
+  "arquivos_mudados_7d": 538,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/feed",
-    "mudancas": 127
+    "mudancas": 128
    },
    {
     "pasta": "site-supabase/supabase/tests",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/styles.css",
-    "mudancas": 45
+    "mudancas": 46
    },
    {
     "pasta": "src/components/product",
@@ -188,12 +188,12 @@
     "mudancas": 34
    },
    {
-    "pasta": "docs/plano-z/04-blocos-G-H.md",
-    "mudancas": 26
+    "pasta": "src/components/magazine",
+    "mudancas": 28
    },
    {
-    "pasta": "src/components/magazine",
-    "mudancas": 25
+    "pasta": "docs/plano-z/04-blocos-G-H.md",
+    "mudancas": 26
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "src/styles.css",
-    "mudancas": 45
+    "mudancas": 46
    },
    {
     "arquivo": "docs/plano-z/04-blocos-G-H.md",
@@ -251,7 +251,7 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 21
+    "mudancas": 20
    },
    {
     "arquivo": "shared/site-database.types.ts",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2018,
   "arquivos_codigo": 1114,
-  "linhas_codigo": 153664,
+  "linhas_codigo": 153739,
   "rotas": 66,
   "rotas_http_backend": 29,
   "vistas_por_id": 0,
@@ -1104,7 +1104,7 @@
   },
   "src/components": {
    "arquivos": 194,
-   "linhas": 20382
+   "linhas": 20418
   },
   "src/context": {
    "arquivos": 13,
@@ -1120,7 +1120,7 @@
   },
   "src/pages": {
    "arquivos": 82,
-   "linhas": 16216
+   "linhas": 16255
   },
   "src/repZ287.test.tsx": {
    "arquivos": 1,

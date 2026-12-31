@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "fe21bb8068289799735fd44660a66d5666d85636",
+  "sha": "89478ecd2a9900a630061e48d64e013e6818d448",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-31 17:30 UTC",
+  "generated_at": "2026-12-31 17:57 UTC",
   "files_total": 1814,
   "code_files": 1337,
-  "code_lines": 190900,
+  "code_lines": 190975,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "de39810663a00d94",
+ "facts_hash": "ac2a03e9ddbe304e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -14470,7 +14470,7 @@
      "save_my_magazine",
      "set_my_magazine_archived"
     ],
-    "deps_count": 41
+    "deps_count": 44
    },
    {
     "path": "",
@@ -15183,7 +15183,7 @@
      "save_my_magazine",
      "set_my_magazine_archived"
     ],
-    "deps_count": 41
+    "deps_count": 44
    },
    {
     "path": "/revista/:token/imprimir",
@@ -16720,7 +16720,7 @@
   {
    "module": "src/components",
    "files": 194,
-   "lines": 20382,
+   "lines": 20418,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -17077,7 +17077,7 @@
   {
    "module": "src/pages",
    "files": 82,
-   "lines": 16216,
+   "lines": 16255,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -39403,6 +39403,14 @@
     "name": "avisa quantas peças ficaram fora da soma"
    },
    {
+    "file": "src/components/approval/ApprovalPriceSum.test.tsx",
+    "name": "na revista usa classe propria e nao herda a caixa da pagina de aprovacao"
+   },
+   {
+    "file": "src/components/approval/ApprovalPriceSum.test.tsx",
+    "name": "soma o mesmo produto em duas cores como duas linhas"
+   },
+   {
     "file": "src/components/approval/ApprovalResponses.test.tsx",
     "name": "quem já respondeu (Z-217)"
    },
@@ -40065,6 +40073,10 @@
    {
     "file": "src/components/magazine/MagazineSheet.test.tsx",
     "name": "esconde prazo e contato quando a edição não os tem"
+   },
+   {
+    "file": "src/components/magazine/MagazineSheet.test.tsx",
+    "name": "mostra a soma estimada só na última página e só quando o leitor a passa"
    },
    {
     "file": "src/components/magazine/MagazineSheet.test.tsx",
@@ -46808,6 +46820,10 @@
    },
    {
     "file": "src/pages/MagazinePage.test.tsx",
+    "name": "fecha com a soma estimada quando há faixa publicada, e a pessoa pode ocultar (Z-157)"
+   },
+   {
+    "file": "src/pages/MagazinePage.test.tsx",
     "name": "mostra o destinat\\u00e1rio na capa quando a edi\\u00e7\\u00e3o informa (Z-190)"
    },
    {
@@ -46817,6 +46833,10 @@
    {
     "file": "src/pages/MagazinePrintPage.test.tsx",
     "name": "entrega todas as páginas em sequência e volta para o leitor"
+   },
+   {
+    "file": "src/pages/MagazinePrintPage.test.tsx",
+    "name": "não leva a soma estimada para a impressão nem consulta preço (Z-157)"
    },
    {
     "file": "src/pages/MagazinePrintPage.test.tsx",
@@ -79293,7 +79313,7 @@
   },
   "src/components/approval/ApprovalPriceSum.test.tsx": {
    "path": "src/components/approval/ApprovalPriceSum.test.tsx",
-   "lines": 73,
+   "lines": 92,
    "is_test": true,
    "tests": [
     "sumPriceBands",
@@ -79303,12 +79323,14 @@
     "não renderiza nada quando nenhum item tem faixa",
     "mostra a soma total e o aviso aprovado",
     "a pessoa desliga a soma e a escolha fica guardada",
-    "avisa quantas peças ficaram fora da soma"
+    "avisa quantas peças ficaram fora da soma",
+    "na revista usa classe propria e nao herda a caixa da pagina de aprovacao",
+    "soma o mesmo produto em duas cores como duas linhas"
    ]
   },
   "src/components/approval/ApprovalPriceSum.tsx": {
    "path": "src/components/approval/ApprovalPriceSum.tsx",
-   "lines": 103,
+   "lines": 107,
    "exports": [
     "interface ApprovalPriceSumItem",
     "function sumPriceBands",
@@ -80278,7 +80300,7 @@
   },
   "src/components/magazine/MagazineSheet.test.tsx": {
    "path": "src/components/magazine/MagazineSheet.test.tsx",
-   "lines": 89,
+   "lines": 99,
    "is_test": true,
    "tests": [
     "MagazineSheet — capa e aprovação (Z-190)",
@@ -80286,6 +80308,7 @@
     "não mostra o aviso de exclusividade quando não há destinatário",
     "resume o que a pessoa aprova: itens, peças, prazo e contato",
     "esconde prazo e contato quando a edição não os tem",
+    "mostra a soma estimada só na última página e só quando o leitor a passa",
     "não erra o dia do prazo informado sem hora",
     "MagazineSheet — numeração da folha",
     "numera a folha como o contador do leitor, com a capa sendo a página 1"
@@ -80293,7 +80316,7 @@
   },
   "src/components/magazine/MagazineSheet.tsx": {
    "path": "src/components/magazine/MagazineSheet.tsx",
-   "lines": 201,
+   "lines": 204,
    "exports": [
     "function MagazineSheet"
    ],
@@ -89717,7 +89740,7 @@
   },
   "src/pages/MagazinePage.test.tsx": {
    "path": "src/pages/MagazinePage.test.tsx",
-   "lines": 270,
+   "lines": 291,
    "is_test": true,
    "routes": [
     {
@@ -89742,6 +89765,7 @@
     "cresce e encolhe o texto do leitor pelo teclado, sem sair da revista (Z-197)",
     "abre folha de secao com o nome real da categoria no modelo de grade",
     "a última p\\u00e1gina diz o que a pessoa est\\u00e1 aprovando (Z-190)",
+    "fecha com a soma estimada quando há faixa publicada, e a pessoa pode ocultar (Z-157)",
     "mostra o destinat\\u00e1rio na capa quando a edi\\u00e7\\u00e3o informa (Z-190)"
    ],
    "side_effects": [
@@ -89750,7 +89774,7 @@
   },
   "src/pages/MagazinePage.tsx": {
    "path": "src/pages/MagazinePage.tsx",
-   "lines": 381,
+   "lines": 383,
    "exports": [
     "function MagazinePage"
    ],
@@ -89794,7 +89818,7 @@
   },
   "src/pages/MagazinePrintPage.test.tsx": {
    "path": "src/pages/MagazinePrintPage.test.tsx",
-   "lines": 74,
+   "lines": 90,
    "is_test": true,
    "routes": [
     {
@@ -89810,6 +89834,7 @@
    "tests": [
     "MagazinePrintPage (Z-192)",
     "entrega todas as páginas em sequência e volta para o leitor",
+    "não leva a soma estimada para a impressão nem consulta preço (Z-157)",
     "imprime contando as páginas no analytics"
    ]
   },
@@ -94973,10 +94998,29 @@
   }
  },
  "git": {
-  "sha": "fe21bb8068289799735fd44660a66d5666d85636",
+  "sha": "89478ecd2a9900a630061e48d64e013e6818d448",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "89478ec",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "feat: preço no card e na carta fica legível e a revista ganha a soma estimada (#909)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "src/components/approval/ApprovalPriceSum.test.tsx",
+     "src/components/approval/ApprovalPriceSum.tsx",
+     "src/components/feed/feed.css",
+     "src/components/magazine/MagazineSheet.test.tsx",
+     "src/components/magazine/MagazineSheet.tsx",
+     "src/components/magazine/magazine.css",
+     "src/pages/MagazinePage.test.tsx",
+     "src/pages/MagazinePage.tsx",
+     "src/pages/MagazinePrintPage.test.tsx",
+     "src/styles.css"
+    ]
+   },
    {
     "sha": "fe21bb8",
     "date": "2026-12-31",
@@ -95377,26 +95421,6 @@
     "files": [
      "docs/garimpo/INVENTARIO.md"
     ]
-   },
-   {
-    "sha": "d36f6a2",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "feat(observabilidade): funil do site por etapa, sem dado de pessoa (E140) (#869)",
-    "files": [
-     "api/_lib/operationalAlerts.ts",
-     "api/funnel.ts",
-     "docs/DATABASE_DICTIONARY.md",
-     "docs/DATABASE_SCHEMA.md",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "shared/site-database.types.ts",
-     "site-supabase/supabase/migrations/20261230140000_funil_do_site.sql",
-     "site-supabase/supabase/tests/database/funil_do_site.test.sql",
-     "site-supabase/supabase/volta/20261230140000_funil_do_site.volta.sql",
-     "tests/api/contracts/schema-coverage.contract.test.ts",
-     "tests/api/funnel.test.ts",
-     "vercel.json"
-    ]
    }
   ],
   "hot_files": [
@@ -95409,15 +95433,11 @@
     5
    ],
    [
-    "docs/DATABASE_DICTIONARY.md",
-    5
-   ],
-   [
-    "shared/site-database.types.ts",
-    5
-   ],
-   [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
+    4
+   ],
+   [
+    "docs/DATABASE_DICTIONARY.md",
     4
    ],
    [
@@ -95425,11 +95445,27 @@
     4
    ],
    [
+    "shared/site-database.types.ts",
+    4
+   ],
+   [
+    "src/styles.css",
+    3
+   ],
+   [
     "src/lib/commercialBackofficeContract.ts",
     3
    ],
    [
-    "src/styles.css",
+    "src/components/approval/ApprovalPriceSum.test.tsx",
+    2
+   ],
+   [
+    "src/components/approval/ApprovalPriceSum.tsx",
+    2
+   ],
+   [
+    "src/components/feed/feed.css",
     2
    ],
    [
@@ -95465,19 +95501,7 @@
     2
    ],
    [
-    "docs/DATABASE_SCHEMA.md",
-    2
-   ],
-   [
     "site-supabase/supabase/tests/database/vigia_do_comercial.test.sql",
-    2
-   ],
-   [
-    "shared/businessHours.ts",
-    2
-   ],
-   [
-    "site-supabase/supabase/volta/20261230113000_vigia_do_comercial.volta.sql",
     2
    ]
   ]

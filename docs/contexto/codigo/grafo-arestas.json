@@ -2143,6 +2143,7 @@
   "src/pages/MagazinePage.tsx": [
    "shared/socialImages.ts",
    "src/components/Seo.tsx",
+   "src/components/approval/ApprovalPriceSum.tsx",
    "src/components/magazine/MagazineSheet.tsx",
    "src/components/magazine/magazine.css",
    "src/lib/analytics.ts",

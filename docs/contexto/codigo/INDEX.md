@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `fe21bb8068289799735fd44660a66d5666d85636` (2026-12-31T16:38:04Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `89478ecd2a9900a630061e48d64e013e6818d448` (2026-12-31T17:11:45Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2018 |
 | arquivos_codigo | 1114 |
-| linhas_codigo | 153664 |
+| linhas_codigo | 153739 |
 | rotas | 66 |
 | rotas_http_backend | 29 |
 | vistas_por_id | 0 |
@@ -226,7 +226,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/INDICE_EXECUCAO_PLANOS_20261122.md (207)
 - docs/execucao/PLANO_Z_PROGRESSO.md (67)
 - scripts/check-performance-budget.mjs (59)
-- src/styles.css (45)
+- src/styles.css (46)
 - docs/plano-z/04-blocos-G-H.md (26)
 - src/pages/QuotePage.tsx (25)
 - docs/DATABASE_DICTIONARY.md (24)
@@ -236,7 +236,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/PLANO_CORRECOES_190_ETAPAS_20261122.md (23)
 - tests/check-performance-budget.node.mjs (22)
 - docs/inventario-afirmacoes/afirmacoes.json (21)
-- package.json (21)
+- package.json (20)
 - shared/site-database.types.ts (20)
 
 ## Workflows
@@ -489,6 +489,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-31 `89478ec` feat: preço no card e na carta fica legível e a revista ganha a soma estimada (#909)
 - 2026-12-31 `fe21bb8` chore: registra a aprovação visual dos cinco elementos da #904 (#906)
 - 2026-12-31 `6e8b749` docs(garimpo): a rodada de 31/12 fecha com a 904 dentro e a 899 como a unica aberta (#907)
 - 2026-12-31 `1ae48bc` feat: cinco elementos sem estilo ganham a aparência aprovada (#904)
@@ -503,7 +504,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-31 `3704af7` docs(garimpo): o inventario registra os vereditos provados desta rodada (#895)
 - 2026-12-31 `06e7a34` fix(conteudo): curado sem ficha barra o validador, sem quebrar o indice nem a pasta de teste (Z-163) (#892)
 - 2026-12-31 `56da077` test(vigia): o teste do heartbeat fixa as janelas novas dos crons (#894)
-- 2026-12-31 `f5f40ee` chore: relatório da auditoria de branches remotas de 31/12 (#893)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

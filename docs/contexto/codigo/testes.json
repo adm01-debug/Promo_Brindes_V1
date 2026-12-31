@@ -680,12 +680,12 @@
   {
    "arquivo": "src/components/approval/ApprovalPriceSum.test.tsx",
    "tipo": "unit",
-   "linhas": 73,
+   "linhas": 92,
    "testa": [
     "src/components/approval/ApprovalPriceSum.tsx",
     "src/lib/pg4/pricing/priceBands.ts"
    ],
-   "casos": 6
+   "casos": 8
   },
   {
    "arquivo": "src/components/approval/ApprovalResponses.test.tsx",
@@ -1160,12 +1160,12 @@
   {
    "arquivo": "src/components/magazine/MagazineSheet.test.tsx",
    "tipo": "unit",
-   "linhas": 89,
+   "linhas": 99,
    "testa": [
     "src/components/magazine/MagazineSheet.tsx",
     "src/lib/pg4/magazine/types.ts"
    ],
-   "casos": 6
+   "casos": 7
   },
   {
    "arquivo": "src/components/media/BlurImage.test.tsx",
@@ -3422,27 +3422,29 @@
   {
    "arquivo": "src/pages/MagazinePage.test.tsx",
    "tipo": "unit",
-   "linhas": 270,
+   "linhas": 291,
    "testa": [
     "src/lib/analytics.ts",
+    "src/lib/pg4/pricing/priceBands.ts",
     "src/lib/sharedSelection.ts",
     "src/lib/siteFeatureFlags.ts",
     "src/lib/storageKeys.ts",
     "src/pages/MagazinePage.tsx"
    ],
-   "casos": 14
+   "casos": 15
   },
   {
    "arquivo": "src/pages/MagazinePrintPage.test.tsx",
    "tipo": "unit",
-   "linhas": 74,
+   "linhas": 90,
    "testa": [
     "src/lib/analytics.ts",
+    "src/lib/pg4/pricing/priceBands.ts",
     "src/lib/sharedSelection.ts",
     "src/lib/siteFeatureFlags.ts",
     "src/pages/MagazinePrintPage.tsx"
    ],
-   "casos": 2
+   "casos": 3
   },
   {
    "arquivo": "src/pages/NotFoundPage.test.tsx",
@@ -5811,7 +5813,7 @@
   "src/lib/personalDataReset.ts": 3,
   "src/lib/pg4/magazine/pagination.ts": 1,
   "src/lib/pg4/magazine/types.ts": 5,
-  "src/lib/pg4/pricing/priceBands.ts": 2,
+  "src/lib/pg4/pricing/priceBands.ts": 4,
   "src/lib/presentLink.ts": 1,
   "src/lib/productApplications.ts": 1,
   "src/lib/productBadges.ts": 1,

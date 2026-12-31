@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fe21bb8068` · branch `main` · 2026-12-31 17:30 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `89478ecd2a` · branch `main` · 2026-12-31 17:57 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2426,7 +2426,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (6515 testes em 629 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6520 testes em 629 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2538,12 +2538,12 @@ _nenhum item encontrado_
 | `src/lib/campaignPresets.test.ts` | 16 | ache pelo briefing · gera URL compartilhável somente com escolhas válidas · expõe escolhas como contexto removível sem duplicar critérios ocultos · traduz apenas sinais confiáveis para o contrato público … |
 | `src/lib/quoteBriefing.test.ts` | 16 | contexto opcional do briefing · preserva apenas escolhas reconhecidas e texto limitado · descarta briefing vazio ou valores manipulados · gera um resumo humano para e-mail e área do cliente … |
 | `src/lib/whatsappContact.test.ts` | 16 | contato via WhatsApp (F-47) · monta link wa.me com mensagem codificada · usa o numero padrao quando nao ha mensagem personalizada · codifica espacos e caracteres especiais … |
+| `src/pages/MagazinePage.test.tsx` | 16 | MagazinePage (Z-189) · mostra capa, páginas de itens e fecho a partir da seleção compartilhada · oferece o canal de denúncia com o link da revista dentro do e-mail (Z-194/T07) · abre no modelo pedido pela consulta e deixa trocar de modelo … |
 | `tests/validate-encoding.node.mjs` | 16 | acusa cedilha gravada como dois caracteres e diz qual era o certo · acusa as aspas curvas quebradas, abertura e fecho · acusa o ponto medial e o sinal de vezes do resumo do kit · acusa as reticências e o travessão … |
 | `tests/api/aiProvider.test.ts` | 16 | readAiConfig · exige URL, chave e os tres agentes · no preview usa a chave propria e nunca a de producao (Z-275) · remove a barra final da URL para nao duplicar o caminho … |
 | `site-supabase/supabase/tests/database/customer_kit_history.test.sql` | 15 | detalhe devolve os 3 itens da selecao · detalhe entrega o identificador do kit no primeiro componente · detalhe entrega o nome do kit · detalhe entrega quantos kits foram pedidos … |
 | `src/lib/trends.test.ts` | 15 | parseTrendDate · aceita AAAA-MM-DD e recusa o dia que nao existe · parseTrendCards · ignora JSON invalido e cartao sem campo obrigatorio … |
 | `src/pages/BackofficePage.test.tsx` | 15 | formulário de publicação de proposta no back-office · não reaproveita caminho e validade da versão publicada quando o pedido volta para curadoria · mantém o rascunho da proposta quando outra ação recarrega o mesmo pedido (E-073) · desfecho comercial: ganho ou perdido … |
-| `src/pages/MagazinePage.test.tsx` | 15 | MagazinePage (Z-189) · mostra capa, páginas de itens e fecho a partir da seleção compartilhada · oferece o canal de denúncia com o link da revista dentro do e-mail (Z-194/T07) · abre no modelo pedido pela consulta e deixa trocar de modelo … |
 | `src/pages/SharedSelectionPage.test.tsx` | 15 | SharedSelectionPage telemetria · registra a abertura do link compartilhado com a contagem de itens · nao registra a abertura quando a consulta falha · imagem de produto que nao carrega e trocada pela imagem de reserva (E-082) … |
 | `tests/api/architecture-boundaries.test.ts` | 15 | E-162: tipos HTTP fora do tratador de lead · o cron de notificações não importa o tratador de lead, então não há ciclo entre os dois · nenhum handler importa ApiRequest/ApiResponse do tratador de lead · E-163/E-164: uma única chamada de RPC ao banco isolado … |
 | `tests/api/sitemap.test.ts` | 15 | sitemap público · nunca ultrapassa 50 mil URLs incluindo páginas estáticas · página atrás de flag só entra com a flag ligada (%j) · mantém o ano das datas no fuso editorial durante a virada UTC … |
@@ -2614,6 +2614,7 @@ _nenhum item encontrado_
 | `site-supabase/supabase/tests/database/demand_by_sector.test.sql` | 10 | a view existe · so quatro colunas: setor, categoria, contagem e janela · nunca o nome da empresa · nunca e-mail … |
 | `site-supabase/supabase/tests/database/notification_dispatch_uncertainty.test.sql` | 10 | anon não marca intenção de disparo · worker limitado pode marcar a intenção antes de chamar a Meta · orçamento com opt-in WhatsApp é criado · worker reivindica o WhatsApp … |
 | `src/components/ProductDescription.test.tsx` | 10 | descrição compacta e segura do produto · preserva texto curto sem exigir expansão · usa o resumo editorial no estado compacto e revela a descrição integral · limita um resumo longo antes de revelar a descrição integral … |
+| `src/components/approval/ApprovalPriceSum.test.tsx` | 10 | sumPriceBands · usa a maior faixa cabivel e multiplica pela quantidade · deixa de fora o item sem faixa publicada para o volume · ApprovalPriceSum … |
 | `src/components/gesture/useSwipeCard.test.ts` | 10 | gesto da carta (Z-111) · direita salva, esquerda descarta e cima abre · soltar antes do limiar não decide nada · trava de eixo: abaixo de 10 px nada arrasta e o vertical para baixo não decide … |
 | `src/lib/campaignShareCard.test.ts` | 10 | cartao do resultado do quiz (Z-094) · story sai em 1080x1920 e feed em 1080x1350 · escreve o nome, as pilulas preenchidas e as tres mecanicas · pilula vazia nao vira retangulo solto … |
 | `src/lib/catalog.requests.test.ts` | 10 | E-115: contagem exata só na listagem paginada · pede a contagem na listagem e usa o total do Content-Range · não pede contagem na ficha, na busca por IDs nem na prévia de foto · E-110: prévia de foto pede colunas mínimas … |
@@ -2639,6 +2640,7 @@ _nenhum item encontrado_
 | `src/components/MobileHomeGate.test.tsx` | 9 | porta da home mobile (Z-055) · flag desligada mantém a home mesmo no celular · flag ligada no celular abre o feed como raiz indexável · flag ligada em tela larga continua na home … |
 | `src/components/RelationshipMoments.test.tsx` | 9 | RelationshipMoments (Z-225) · mostra o estado vazio com convite para cadastrar o primeiro momento · grava no navegador quem não está logado · oferece levar os momentos para o WhatsApp depois do primeiro … |
 | `src/components/RouteAnnouncer.test.tsx` | 9 | Seo avisa quando aplicou o título (N-055) · dispara o evento com o título completo que gravou · RouteAnnouncer (N-055) · é uma região de status invisível, não um texto na tela … |
+| `src/components/magazine/MagazineSheet.test.tsx` | 9 | MagazineSheet — capa e aprovação (Z-190) · anuncia o destinatário na capa quando a edição informa · não mostra o aviso de exclusividade quando não há destinatário · resume o que a pessoa aprova: itens, peças, prazo e contato … |
 | `src/components/product/SeeWithMyBrand.reveal.test.tsx` | 9 | SeeWithMyBrand — revelação em pontos · a prévia recém-criada toca a revelação por cima da imagem e some ao terminar · quando não dá para animar (movimento reduzido, CORS), a imagem aparece direto · ajustar a posição interrompe a revelação e não toca outra … |
 | `src/lib/approvalUsage.test.ts` | 9 | approvalUsageLine (Z-210) · mostra o motivo e o índice com a fonte · sem conteúdo não inventa elogio · mantém só o motivo quando o conteúdo não declara índice … |
 | `src/lib/catalogLibrary.test.ts` | 9 | biblioteca de catálogos · combina tema e busca sem depender de acentos · não inventa resultados quando os termos não aparecem juntos · usa o nome atual em links novos e mantém links antigos da coleção … |
@@ -2663,9 +2665,7 @@ _nenhum item encontrado_
 | `src/components/ProgressTrail.test.tsx` | 8 | ProgressTrail (Z-108) · marca a etapa atual e as anteriores sem elogiar a escolha · diz quantas frentes a seleção cobre, com o nome real da categoria · vira kit a partir da terceira frente, nomeando até três e resumindo o resto … |
 | `src/components/SearchAutocomplete.test.tsx` | 8 | SearchAutocomplete · nomeia o landmark de busca %s de forma única · remove a opção ativa do leitor de tela quando o campo perde foco · abre o teclado de busca sem correção automática (E-155) … |
 | `src/components/account/MockupGallery.reveal.test.tsx` | 8 | MockupGallery: miniaturas em pontos · cada miniatura toca uma vez, em fila, com o ritmo curto aprovado · com  · servidor que recusa CORS: pede a imagem de novo sem CORS e não anima … |
-| `src/components/approval/ApprovalPriceSum.test.tsx` | 8 | sumPriceBands · usa a maior faixa cabivel e multiplica pela quantidade · deixa de fora o item sem faixa publicada para o volume · ApprovalPriceSum … |
 | `src/components/approval/ApproveActions.test.tsx` | 8 | ApproveActions (Z-213) · abre o WhatsApp com a mensagem de aprovação e registra o evento sem conteúdo · avisa antes e depois que a resposta fica visível para quem tem o link · pede o ajuste antes de abrir o WhatsApp … |
-| `src/components/magazine/MagazineSheet.test.tsx` | 8 | MagazineSheet — capa e aprovação (Z-190) · anuncia o destinatário na capa quando a edição informa · não mostra o aviso de exclusividade quando não há destinatário · resume o que a pessoa aprova: itens, peças, prazo e contato … |
 | `src/context/QuoteCartNotices.test.tsx` | 8 | avisos de desfazer com pausa e piso de 10 s (N-039) · fica pelo menos 10 s (antes eram 8) · não expira enquanto pausado e recomeça a contagem ao sair · aviso da limpeza total (N-129) … |
 | `src/lib/analyticsConsent.test.ts` | 8 | N-200: recusa de medição · reconhece Global Privacy Control · reconhece Do Not Track 1 e  · sem sinal do navegador não bloqueia … |
 | `src/lib/catalogInfinite.test.tsx` | 8 | Z-061: useCatalogInfinite · Z-291: busca sem resultado pede a intencao uma unica vez e mostra o que ela achou · Z-291: intencao do dicionario nao dispara uma segunda consulta · carrega 12 no primeiro recorte e anexa o próximo sem repetir item … |

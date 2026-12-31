@@ -107,12 +107,12 @@
     "ApprovalPriceSumItem"
    ],
    "export_default": "ApprovalPriceSum",
-   "linhas": 103,
+   "linhas": 107,
    "dominio": "components/approval",
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -923,7 +923,7 @@
     "MagazineSheet"
    ],
    "export_default": "MagazineSheet",
-   "linhas": 201,
+   "linhas": 204,
    "dominio": "components/magazine",
    "hooks_locais": [],
    "tabelas": [],
@@ -1900,7 +1900,7 @@
     "MagazinePage"
    ],
    "export_default": "MagazinePage",
-   "linhas": 381,
+   "linhas": 383,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],
