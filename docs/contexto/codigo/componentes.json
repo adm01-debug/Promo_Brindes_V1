@@ -121,7 +121,7 @@
     "ApprovalResponses"
    ],
    "export_default": "ApprovalResponses",
-   "linhas": 53,
+   "linhas": 54,
    "dominio": "components/approval",
    "hooks_locais": [],
    "tabelas": [],

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ed9ffc7849432b9acb8cbf5c4db94a1d5c65303e",
+  "commit": "6e1fe0abd6855e1367cb704e908de4df8ec85f07",
   "branch": "main",
-  "data_commit": "2026-12-31T01:38:36Z",
+  "data_commit": "2026-12-31T04:15:08Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "6e1fe0a",
+    "data": "2026-12-31",
+    "assunto": "fix(aprovacao): o recado do ajuste aparece na lista de quem ja respondeu (#884)"
+   },
    {
     "sha": "ed9ffc7",
     "data": "2026-12-30",
@@ -126,18 +131,13 @@
     "sha": "42d8454",
     "data": "2026-12-27",
     "assunto": "test(campanha): token adulterado do teste nunca coincide com o verdadeiro (#832)"
-   },
-   {
-    "sha": "a156b03",
-    "data": "2026-12-27",
-    "assunto": "[DDL] fix(avisos): a fila entre sistemas não prende, se refaz e avisa quando precisa de gente (#831)"
    }
   ],
-  "arquivos_mudados_7d": 552,
+  "arquivos_mudados_7d": 548,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 224
+    "mudancas": 223
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 224
+    "mudancas": 223
    },
    {
     "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -258,11 +258,11 @@
     "mudancas": 20
    },
    {
-    "arquivo": "src/App.tsx",
-    "mudancas": 20
+    "arquivo": "shared/site-database.types.ts",
+    "mudancas": 19
    },
    {
-    "arquivo": "shared/site-database.types.ts",
+    "arquivo": "src/App.tsx",
     "mudancas": 19
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2011,
   "arquivos_codigo": 1113,
-  "linhas_codigo": 153091,
+  "linhas_codigo": 153105,
   "rotas": 66,
   "rotas_http_backend": 29,
   "vistas_por_id": 0,
@@ -1100,7 +1100,7 @@
   },
   "src/components": {
    "arquivos": 194,
-   "linhas": 20368
+   "linhas": 20382
   },
   "src/context": {
    "arquivos": 13,

@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "ed9ffc7849432b9acb8cbf5c4db94a1d5c65303e",
+  "sha": "6e1fe0abd6855e1367cb704e908de4df8ec85f07",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-31 01:45 UTC",
+  "generated_at": "2026-12-31 04:16 UTC",
   "files_total": 1809,
   "code_files": 1334,
-  "code_lines": 190173,
+  "code_lines": 190187,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "a747a5e7335312ce",
+ "facts_hash": "9a2d997b8363249f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -16596,7 +16596,7 @@
   {
    "module": "src/components",
    "files": 194,
-   "lines": 20368,
+   "lines": 20382,
    "tables": [],
    "exports": [
     "AppErrorBoundary.tsx: createIncidentId, AppErrorBoundary",
@@ -39184,6 +39184,10 @@
    {
     "file": "src/components/approval/ApprovalResponses.test.tsx",
     "name": "lista a ação, o nome e ignora nome acima do limite"
+   },
+   {
+    "file": "src/components/approval/ApprovalResponses.test.tsx",
+    "name": "mostra o recado de quem pediu ajuste (Z-210)"
    },
    {
     "file": "src/components/approval/ApprovalResponses.test.tsx",
@@ -78882,7 +78886,7 @@
   },
   "src/components/approval/ApprovalResponses.test.tsx": {
    "path": "src/components/approval/ApprovalResponses.test.tsx",
-   "lines": 47,
+   "lines": 60,
    "is_test": true,
    "errors": [
     "offline"
@@ -78891,12 +78895,13 @@
     "quem já respondeu (Z-217)",
     "não aparece enquanto ninguém respondeu",
     "lista a ação, o nome e ignora nome acima do limite",
+    "mostra o recado de quem pediu ajuste (Z-210)",
     "falha de rede não quebra a página"
    ]
   },
   "src/components/approval/ApprovalResponses.tsx": {
    "path": "src/components/approval/ApprovalResponses.tsx",
-   "lines": 53,
+   "lines": 54,
    "exports": [
     "function ApprovalResponses"
    ],
@@ -94479,10 +94484,21 @@
   }
  },
  "git": {
-  "sha": "ed9ffc7849432b9acb8cbf5c4db94a1d5c65303e",
+  "sha": "6e1fe0abd6855e1367cb704e908de4df8ec85f07",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "6e1fe0a",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(aprovacao): o recado do ajuste aparece na lista de quem ja respondeu (#884)",
+    "files": [
+     "src/components/approval/ApprovalResponses.test.tsx",
+     "src/components/approval/ApprovalResponses.tsx",
+     "src/pages/approval.css"
+    ]
+   },
    {
     "sha": "ed9ffc7",
     "date": "2026-12-30",
@@ -95163,22 +95179,12 @@
      "site-supabase/supabase/migrations/20261227013000_lead_captado_respeita_retirada.sql",
      "site-supabase/supabase/tests/database/lead_captado_retirada.test.sql"
     ]
-   },
-   {
-    "sha": "6253299",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "test(banco): teste de planos não trava mais quando o autovacuum passa no meio (#828)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "site-supabase/supabase/tests/database/query_plans.test.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    23
+    22
    ],
    [
     "docs/DATABASE_DICTIONARY.md",

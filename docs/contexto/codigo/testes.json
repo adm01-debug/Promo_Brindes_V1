@@ -690,11 +690,11 @@
   {
    "arquivo": "src/components/approval/ApprovalResponses.test.tsx",
    "tipo": "unit",
-   "linhas": 47,
+   "linhas": 60,
    "testa": [
     "src/components/approval/ApprovalResponses.tsx"
    ],
-   "casos": 3
+   "casos": 4
   },
   {
    "arquivo": "src/components/approval/ApproveActions.test.tsx",
