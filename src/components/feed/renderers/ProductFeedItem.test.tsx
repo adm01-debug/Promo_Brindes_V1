@@ -52,4 +52,19 @@ describe('ProductFeedItem (Z-246)', () => {
     fireEvent.click(toggle);
     expect(screen.getByAltText('Caneca térmica')).toHaveAttribute('src', 'https://example.test/caneca.webp');
   });
+
+  it('sem descrição: não promete personalização quando o produto não permite (PF-19)', () => {
+    const semPersonalizacao = { ...product, shortDescription: '', allowsPersonalization: false } as unknown as CatalogProduct;
+    const semTexto = { kind: 'produto', id: 'i-2', product: semPersonalizacao } as const;
+    render(<MemoryRouter><ProductFeedItem item={semTexto} context={context} /></MemoryRouter>);
+    expect(screen.queryByText(/Personalize este produto/i)).toBeNull();
+    expect(screen.getByText(/Consulte nosso time de especialistas/i)).toBeInTheDocument();
+  });
+
+  it('sem descrição: manda personalizar quando o produto permite', () => {
+    const comPersonalizacao = { ...product, shortDescription: '' } as unknown as CatalogProduct;
+    const semTexto = { kind: 'produto', id: 'i-3', product: comPersonalizacao } as const;
+    render(<MemoryRouter><ProductFeedItem item={semTexto} context={context} /></MemoryRouter>);
+    expect(screen.getByText(/Personalize este produto/i)).toBeInTheDocument();
+  });
 });
