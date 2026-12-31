@@ -4,7 +4,7 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import MagazinePrintPage from './MagazinePrintPage';
 
-const mocks = vi.hoisted(() => ({ track: vi.fn(), fetchProductsByIds: vi.fn(), fetchPersistent: vi.fn() }));
+const mocks = vi.hoisted(() => ({ track: vi.fn(), fetchProductsByIds: vi.fn(), fetchPersistent: vi.fn(), fetchPriceBands: vi.fn() }));
 
 vi.mock('../lib/analytics', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../lib/analytics')>()),
@@ -18,6 +18,10 @@ vi.mock('../lib/siteFeatureFlags', async (importOriginal) => ({
 vi.mock('../lib/sharedSelection', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../lib/sharedSelection')>()),
   fetchPersistentSharedSelection: mocks.fetchPersistent,
+}));
+vi.mock('../lib/pg4/pricing/priceBands', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../lib/pg4/pricing/priceBands')>()),
+  fetchPriceBands: mocks.fetchPriceBands,
 }));
 
 const token = '11111111-1111-4111-8111-111111111111';
@@ -59,6 +63,18 @@ describe('MagazinePrintPage (Z-192)', () => {
     expect(document.querySelectorAll('.magazine-sheet')).toHaveLength(3);
     expect(screen.getByRole('link', { name: 'Voltar à revista' })).toHaveAttribute('href', `/revista/${token}?modelo=editorial`);
     expect(screen.getByText('3 páginas em A4')).toBeInTheDocument();
+  });
+
+  it('não leva a soma estimada para a impressão nem consulta preço (Z-157)', async () => {
+    mocks.fetchPriceBands.mockResolvedValue([{ quantidade: 100, moeda: 'BRL', aPartirDe: 50, validoAte: null }]);
+    mocks.fetchPersistent.mockResolvedValue({ expiresAt: '', items: [{ id: product.id, q: 100 }] });
+    mocks.fetchProductsByIds.mockResolvedValue([product]);
+
+    renderPrint();
+
+    expect(await screen.findByRole('region', { name: 'Última página da revista' })).toHaveTextContent('100 unidades');
+    expect(screen.queryByText('Soma estimada')).not.toBeInTheDocument();
+    expect(mocks.fetchPriceBands).not.toHaveBeenCalled();
   });
 
   it('imprime contando as páginas no analytics', async () => {
