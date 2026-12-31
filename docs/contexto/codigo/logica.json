@@ -918,7 +918,7 @@
     "lembrarPedidosParados"
    ],
    "export_default": null,
-   "linhas": 95,
+   "linhas": 112,
    "tabelas": [],
    "rpcs": [
     "mark_site_quotes_reminded",

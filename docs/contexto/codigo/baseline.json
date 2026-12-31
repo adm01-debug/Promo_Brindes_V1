@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8a138a323dc4dd96bf8ee9557f054f90cc87358f",
+  "commit": "3e6e79470196619edd29cb9f317f9d751bdf7f1b",
   "branch": "main",
-  "data_commit": "2026-12-31T06:41:55Z",
+  "data_commit": "2026-12-31T06:46:03Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "3e6e794",
+    "data": "2026-12-31",
+    "assunto": "feat(z222): o SLA de primeira resposta mostra quando venceu, nao so quantas horas passaram (#880)"
+   },
    {
     "sha": "8a138a3",
     "data": "2026-12-31",
@@ -126,18 +131,13 @@
     "sha": "d440cb2",
     "data": "2026-12-27",
     "assunto": "feat: etapas do plano Z executáveis (formulários, modo escolha, verificador e progresso) (#840)"
-   },
-   {
-    "sha": "98e1784",
-    "data": "2026-12-27",
-    "assunto": "fix(custo): o teto do JS acompanha o build da main e destrava o cross-browser (#844)"
    }
   ],
   "arquivos_mudados_7d": 531,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 221
+    "mudancas": 220
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "scripts/check-performance-budget.mjs",
-    "mudancas": 60
+    "mudancas": 59
    },
    {
     "pasta": "docs/audits/planejado-x-implementado-20261120",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 221
+    "mudancas": 220
    },
    {
     "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
-    "mudancas": 60
+    "mudancas": 59
    },
    {
     "arquivo": "src/styles.css",
@@ -247,7 +247,7 @@
    },
    {
     "arquivo": "tests/check-performance-budget.node.mjs",
-    "mudancas": 23
+    "mudancas": 22
    },
    {
     "arquivo": "docs/inventario-afirmacoes/afirmacoes.json",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2011,
   "arquivos_codigo": 1113,
-  "linhas_codigo": 153333,
+  "linhas_codigo": 153400,
   "rotas": 66,
   "rotas_http_backend": 29,
   "vistas_por_id": 0,
@@ -336,7 +336,7 @@
  "por_pasta": {
   "api/_lib": {
    "arquivos": 57,
-   "linhas": 6325
+   "linhas": 6342
   },
   "api/approval-token.ts": {
    "arquivos": 1,
@@ -924,11 +924,11 @@
   },
   "shared/businessHours.test.ts": {
    "arquivos": 1,
-   "linhas": 60
+   "linhas": 83
   },
   "shared/businessHours.ts": {
    "arquivos": 1,
-   "linhas": 140
+   "linhas": 160
   },
   "shared/campaignCard.test.ts": {
    "arquivos": 1,
@@ -1132,7 +1132,7 @@
   },
   "tests/api": {
    "arquivos": 73,
-   "linhas": 12954
+   "linhas": 12961
   },
   "tests/atendimento-roteiro.node.mjs": {
    "arquivos": 1,

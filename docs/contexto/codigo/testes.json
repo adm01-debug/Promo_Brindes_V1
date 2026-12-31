@@ -522,12 +522,12 @@
   {
    "arquivo": "shared/businessHours.test.ts",
    "tipo": "unit",
-   "linhas": 60,
+   "linhas": 83,
    "testa": [
     "shared/businessHours.ts",
     "shared/holidays.ts"
    ],
-   "casos": 7
+   "casos": 11
   },
   {
    "arquivo": "shared/campaignCard.test.ts",
@@ -4174,11 +4174,11 @@
   {
    "arquivo": "tests/api/pedidos-parados.test.ts",
    "tipo": "unit",
-   "linhas": 126,
+   "linhas": 133,
    "testa": [
     "api/_lib/pedidosParados.ts"
    ],
-   "casos": 9
+   "casos": 10
   },
   {
    "arquivo": "tests/api/present-page.test.ts",

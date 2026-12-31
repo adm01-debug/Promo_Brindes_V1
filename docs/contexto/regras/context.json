@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "8a138a323dc4dd96bf8ee9557f054f90cc87358f",
+  "sha": "3e6e79470196619edd29cb9f317f9d751bdf7f1b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-31 06:42 UTC",
+  "generated_at": "2026-12-31 06:47 UTC",
   "files_total": 1809,
   "code_files": 1334,
-  "code_lines": 190428,
+  "code_lines": 190495,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "3d88e350da42b241",
+ "facts_hash": "8db4c3dc7abd575c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -15889,7 +15889,7 @@
   {
    "module": "api",
    "files": 87,
-   "lines": 11091,
+   "lines": 11108,
    "tables": [],
    "exports": [
     "approval-token.ts: handler, async",
@@ -16367,7 +16367,7 @@
   {
    "module": "shared",
    "files": 46,
-   "lines": 6045,
+   "lines": 6088,
    "tables": [],
    "exports": [
     "approvalCard.ts: APPROVAL_CARD_WIDTH, APPROVAL_CARD_HEIGHT, ApprovalCardInput, approvalCardSvg",
@@ -17141,7 +17141,7 @@
   {
    "module": "tests",
    "files": 192,
-   "lines": 27370,
+   "lines": 27377,
    "tables": [
     "constructor",
     "quote_requests",
@@ -21380,6 +21380,10 @@
    },
    {
     "file": "api/_lib/pedidosParados.ts",
+    "text": "* Vencimento do SLA no fuso de São Paulo, dd/mm às hh:mm; quem lê o e-mail confere sem converter. */"
+   },
+   {
+    "file": "api/_lib/pedidosParados.ts",
     "text": "* Nunca lança: roda junto do aviso de pedido novo e não pode derrubá-lo. */"
    },
    {
@@ -21565,6 +21569,10 @@
    {
     "file": "shared/businessHours.ts",
     "text": "* Minutos úteis decorridos entre dois instantes, contando apenas o expediente"
+   },
+   {
+    "file": "shared/businessHours.ts",
+    "text": "* Quando o SLA de primeira resposta vence, em ISO (Z-222). É o mesmo prazo das"
    },
    {
     "file": "shared/campaignToken.ts",
@@ -27766,6 +27774,12 @@
     "body": "const origin = header(request, 'origin'); const allowedOrigins = allowedSiteOrigins(); if (!allowedOrigins.size) { throw new RequestValidationError('O recebimento online ainda não está configurado.', 503, 'origin_not_configured'); } if (!allowedOrigins.has(origin)) { throw new RequestValidationError('Origem não autorizada.', 403, 'origin_not_allowed'); }"
    },
    {
+    "file": "api/_lib/pedidosParados.ts",
+    "name": "valor",
+    "params": "tipo: string",
+    "body": "partes.find((parte) => parte.type === tipo)?.value ?? '';"
+   },
+   {
     "file": "api/_lib/publicProductPage.ts",
     "name": "validProductIdentifier",
     "params": "value: string",
@@ -30030,6 +30044,26 @@
    {
     "file": "shared/businessHours.test.ts",
     "name": "não conta nada antes do início ou com data inválida"
+   },
+   {
+    "file": "shared/businessHours.test.ts",
+    "name": "vencimento do SLA de primeira resposta (Z-222)"
+   },
+   {
+    "file": "shared/businessHours.test.ts",
+    "name": "pedido de segunda 09:00 vence as 13:00 do mesmo dia"
+   },
+   {
+    "file": "shared/businessHours.test.ts",
+    "name": "pedido de sexta 17:00 vence na segunda 11:00, porque o fim de semana nao conta"
+   },
+   {
+    "file": "shared/businessHours.test.ts",
+    "name": "feriado prolongado nao vira atraso: quinta de Carnaval empurra o vencimento"
+   },
+   {
+    "file": "shared/businessHours.test.ts",
+    "name": "pedido de madrugada comeca a contar as 08:00"
    },
    {
     "file": "shared/campaignCard.test.ts",
@@ -51785,6 +51819,10 @@
    },
    {
     "file": "tests/api/pedidos-parados.test.ts",
+    "name": "o e-mail diz quando o prazo venceu, no horario de Sao Paulo"
+   },
+   {
+    "file": "tests/api/pedidos-parados.test.ts",
     "name": "se só esta consulta falha, os outros marcos continuam lembrando"
    },
    {
@@ -68079,7 +68117,7 @@
   },
   "api/_lib/pedidosParados.ts": {
    "path": "api/_lib/pedidosParados.ts",
-   "lines": 95,
+   "lines": 112,
    "exports": [
     "const PEDIDOS_PARADOS_TIMEOUT_MS",
     "function lembrarPedidosParados"
@@ -68111,7 +68149,15 @@
     }
    ],
    "rule_comments": [
+    "* Vencimento do SLA no fuso de São Paulo, dd/mm às hh:mm; quem lê o e-mail confere sem converter. */",
     "* Nunca lança: roda junto do aviso de pedido novo e não pode derrubá-lo. */"
+   ],
+   "calc_fns": [
+    {
+     "name": "valor",
+     "params": "tipo: string",
+     "body": "partes.find((parte) => parte.type === tipo)?.value ?? '';"
+    }
    ]
   },
   "api/_lib/persuasionGuard.ts": {
@@ -72700,7 +72746,7 @@
   },
   "shared/businessHours.test.ts": {
    "path": "shared/businessHours.test.ts",
-   "lines": 60,
+   "lines": 83,
    "is_test": true,
    "tests": [
     "feriados nacionais",
@@ -72711,12 +72757,17 @@
     "ignora o intervalo fora do expediente e o fim de semana",
     "feriado prolongado não vira atraso",
     "criação fora do expediente começa a contar na próxima abertura",
-    "não conta nada antes do início ou com data inválida"
+    "não conta nada antes do início ou com data inválida",
+    "vencimento do SLA de primeira resposta (Z-222)",
+    "pedido de segunda 09:00 vence as 13:00 do mesmo dia",
+    "pedido de sexta 17:00 vence na segunda 11:00, porque o fim de semana nao conta",
+    "feriado prolongado nao vira atraso: quinta de Carnaval empurra o vencimento",
+    "pedido de madrugada comeca a contar as 08:00"
    ]
   },
   "shared/businessHours.ts": {
    "path": "shared/businessHours.ts",
-   "lines": 140,
+   "lines": 160,
    "exports": [
     "const BUSINESS_OPEN_HOUR",
     "const BUSINESS_CLOSE_HOUR",
@@ -72726,7 +72777,8 @@
     "function isBusinessTime",
     "function nextBusinessOpening",
     "function businessMinutesElapsed",
-    "function businessHoursElapsed"
+    "function businessHoursElapsed",
+    "function firstReplyDueAt"
    ],
    "params": [
     {
@@ -72759,7 +72811,8 @@
     }
    ],
    "rule_comments": [
-    "* Minutos úteis decorridos entre dois instantes, contando apenas o expediente"
+    "* Minutos úteis decorridos entre dois instantes, contando apenas o expediente",
+    "* Quando o SLA de primeira resposta vence, em ISO (Z-222). É o mesmo prazo das"
    ]
   },
   "shared/campaignCard.test.ts": {
@@ -92652,15 +92705,19 @@
   },
   "tests/api/pedidos-parados.test.ts": {
    "path": "tests/api/pedidos-parados.test.ts",
-   "lines": 126,
+   "lines": 133,
    "is_test": true,
    "errors": [
     "fetch inesperado: ${url}"
+   ],
+   "rule_comments": [
+    "chegou sexta 17h; o prazo de 4 h uteis vence segunda 11h (08h + 3h de sexta)"
    ],
    "tests": [
     "lembrete de pedido sem andamento (E262)",
     "manda um e-mail só, para o comercial, e registra os lembrados",
     "primeira resposta em 4 horas úteis",
+    "o e-mail diz quando o prazo venceu, no horario de Sao Paulo",
     "se só esta consulta falha, os outros marcos continuam lembrando",
     "pedido que já está em outro marco aparece uma vez só",
     "sem pedido parado não manda nada",
@@ -94561,10 +94618,22 @@
   }
  },
  "git": {
-  "sha": "8a138a323dc4dd96bf8ee9557f054f90cc87358f",
+  "sha": "3e6e79470196619edd29cb9f317f9d751bdf7f1b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "3e6e794",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "feat(z222): o SLA de primeira resposta mostra quando venceu, nao so quantas horas passaram (#880)",
+    "files": [
+     "api/_lib/pedidosParados.ts",
+     "shared/businessHours.test.ts",
+     "shared/businessHours.ts",
+     "tests/api/pedidos-parados.test.ts"
+    ]
+   },
    {
     "sha": "8a138a3",
     "date": "2026-12-31",
@@ -95171,32 +95240,12 @@
      "tests/api/eventos-vigia.test.ts",
      "tests/api/maxDuration.test.ts"
     ]
-   },
-   {
-    "sha": "095c53b",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "[DDL] feat(banco): a limpeza por prazo nasce pausada e so liga por decisao do dono (#829)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/agentes/regras-dominio.md",
-     "scripts/check-performance-budget.mjs",
-     "shared/site-database.types.ts",
-     "site-supabase/supabase/migrations/20261226230000_pausar_apagamento_automatico.sql",
-     "site-supabase/supabase/tests/database/admin_write_audit.test.sql",
-     "site-supabase/supabase/tests/database/apagamento_automatico_pausado.test.sql",
-     "site-supabase/supabase/tests/database/briefing_assets.test.sql",
-     "site-supabase/supabase/tests/database/customer_selections.test.sql",
-     "site-supabase/supabase/tests/database/lead_storage.test.sql",
-     "site-supabase/supabase/tests/database/notification_suppression.test.sql",
-     "site-supabase/supabase/tests/database/pii_read_audit.test.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    20
+    19
    ],
    [
     "docs/DATABASE_DICTIONARY.md",
@@ -95204,7 +95253,7 @@
    ],
    [
     "shared/site-database.types.ts",
-    9
+    8
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -95216,10 +95265,6 @@
    ],
    [
     "docs/DATABASE_FUNCTION_CONTRACTS.md",
-    4
-   ],
-   [
-    "scripts/check-performance-budget.mjs",
     4
    ],
    [
@@ -95239,7 +95284,15 @@
     4
    ],
    [
+    "shared/businessHours.ts",
+    3
+   ],
+   [
     "src/pages/BackofficePage.tsx",
+    3
+   ],
+   [
+    "scripts/check-performance-budget.mjs",
     3
    ],
    [
@@ -95255,10 +95308,6 @@
     3
    ],
    [
-    "site-supabase/supabase/tests/database/lead_storage.test.sql",
-    3
-   ],
-   [
     "tests/scripts/operational-docs.test.ts",
     3
    ],
@@ -95267,11 +95316,11 @@
     3
    ],
    [
-    "docs/volta/E140_purge_client_errors.sql",
+    "api/_lib/pedidosParados.ts",
     2
    ],
    [
-    "site-supabase/supabase/volta/20261230113000_vigia_do_comercial.volta.sql",
+    "shared/businessHours.test.ts",
     2
    ]
   ]

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8a138a323d` · branch `main` · 2026-12-31 06:42 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3e6e794701` · branch `main` · 2026-12-31 06:47 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1295,6 +1295,10 @@ _nenhum item encontrado_
   ```
   const origin = header(request, 'origin'); const allowedOrigins = allowedSiteOrigins(); if (!allowedOrigins.size) { throw new RequestValidationError('O recebimento online ainda não está configurado.', 503, 'origin_not_configured'); } if (!allowedOrigins.has(origin)) { throw new RequestValidationError('Origem não autorizada.', 403, 'origin_not_allowed'); }
   ```
+- **valor(tipo: string)** — `api/_lib/pedidosParados.ts`
+  ```
+  partes.find((parte) => parte.type === tipo)?.value ?? '';
+  ```
 - **validProductIdentifier(value: string)** — `api/_lib/publicProductPage.ts`
   ```
   return UUID_PATTERN.test(value) || SLUG_PATTERN.test(value);
@@ -2414,7 +2418,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (6496 testes em 629 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6502 testes em 629 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2534,6 +2538,7 @@ _nenhum item encontrado_
 | `src/pages/MagazinePage.test.tsx` | 15 | MagazinePage (Z-189) · mostra capa, páginas de itens e fecho a partir da seleção compartilhada · oferece o canal de denúncia com o link da revista dentro do e-mail (Z-194/T07) · abre no modelo pedido pela consulta e deixa trocar de modelo … |
 | `tests/api/architecture-boundaries.test.ts` | 15 | E-162: tipos HTTP fora do tratador de lead · o cron de notificações não importa o tratador de lead, então não há ciclo entre os dois · nenhum handler importa ApiRequest/ApiResponse do tratador de lead · E-163/E-164: uma única chamada de RPC ao banco isolado … |
 | `tests/api/sitemap.test.ts` | 15 | sitemap público · nunca ultrapassa 50 mil URLs incluindo páginas estáticas · página atrás de flag só entra com a flag ligada (%j) · mantém o ano das datas no fuso editorial durante a virada UTC … |
+| `shared/businessHours.test.ts` | 14 | feriados nacionais · inclui as datas fixas e os móveis de 2027 · calcula a Páscoa de anos conhecidos · horas úteis … |
 | `site-supabase/supabase/tests/database/adjustment_commercial_alert.test.sql` | 14 | novo ajuste alimenta a fila do alerta comercial na mesma transacao · a fila de entregas aceita request_kind = adjustment · o ajuste enfileira exatamente uma entrega · o ajuste usa o canal de e-mail do time comercial … |
 | `site-supabase/supabase/tests/database/customer_erasure_cascade.test.sql` | 14 | anonimizar o perfil dispara a exclusão das seleções salvas · anonimizar o perfil dispara a exclusão dos anexos de briefing · anonimizar o perfil dispara a exclusão dos favoritos de data · os três são AFTER UPDATE OF verified_email, por linha … |
 | `src/components/feed/FeedItemActions.test.tsx` | 14 | barra lateral do item (Z-054) · mostra guardar, compartilhar, abrir e ficha quando o item é produto · guardar usa o reducer do carrinho e registra feed_item_save · no limite de itens mostra o aviso e leva ao briefing sem guardar … |
@@ -2592,6 +2597,7 @@ _nenhum item encontrado_
 | `tests/api/commercial-alerts-cron.test.ts` | 11 | cron do alerta comercial (PF-01) · recusa chamada sem o segredo do agendador · entrega o lote da rodada em paralelo, não um alerta por rodada · um webhook que falha não impede os outros alertas do mesmo lote … |
 | `tests/api/health.test.ts` | 11 | PF-75: /api/health confere a configuração do banco sem expor segredo · responde 200 quando o deployment aponta para o projeto isolado do site · responde 503 backend_not_configured quando falta variável obrigatória · rejeita o banco canônico com unsafe_database_target … |
 | `tests/api/operationalAlerts.test.ts` | 11 | alertas operacionais · não abre conexão sem endpoint HTTPS explicitamente configurado · envia somente o envelope técnico ao endpoint HTTPS configurado · webhook que descarta a chave repetida conta como avisado … |
+| `tests/api/pedidos-parados.test.ts` | 11 | lembrete de pedido sem andamento (E262) · manda um e-mail só, para o comercial, e registra os lembrados · primeira resposta em 4 horas úteis · o e-mail diz quando o prazo venceu, no horario de Sao Paulo … |
 | `tests/api/searchIntent.test.ts` | 11 | planFromRequest · sobra só palavra que nem dicionário nem léxico explicam · texto curto demais não é plano · POST /api/search-intent … |
 | `tests/api/site-origin.test.ts` | 11 | allowedSiteOrigins · sem configuracao devolve conjunto vazio (falha fechada) · producao aceita exatamente a origem configurada · rejeita origin com caminho, com barra final ou com porta implicita … |
 | `tests/ui/pagina-atual-e-aviso.test.ts` | 11 | N-131 · página atual nas três superfícies · a ficha de produto e as rotas filhas contam como a seção dona · o orçamento e a área do cliente contam com suas rotas filhas · o rodapé usa a mesma regra do menu … |
@@ -2613,12 +2619,10 @@ _nenhum item encontrado_
 | `tests/check-content-orphans.node.mjs` | 10 | coleta SKU da ficha editorial e da curadoria, dizendo onde cada um aparece · sem chave do catalogo a conferencia e pulada com aviso, nunca dada por aprovada · SKU ausente da view vira orfao; SKU presente nao · alias mais novo e consultado no lugar do SKU antigo … |
 | `tests/generate-site-api-jwt.node.mjs` | 10 | falha com mensagem clara quando SITE_SUPABASE_JWT_SECRET não está definido · gera um JWT HS256 válido com role:site_api, verificável com o mesmo segredo (nunca um segredo real: fixture de teste) · permite TTL explícito apenas dentro do teto operacional de 90 dias · segredos diferentes produzem assinaturas diferentes para o mesmo payload (não é uma constante disfarçada) … |
 | `tests/api/eventos-despachante.test.ts` | 10 | despachante de avisos do site (kit promo-tarefas 0.23.0) · assina exatamente como o kit · entrega o envelope inteiro e registra a entrega · recusa do destino vira motivo legível e volta para a fila … |
-| `tests/api/pedidos-parados.test.ts` | 10 | lembrete de pedido sem andamento (E262) · manda um e-mail só, para o comercial, e registra os lembrados · primeira resposta em 4 horas úteis · se só esta consulta falha, os outros marcos continuam lembrando … |
 | `tests/scripts/reduced-motion-feedback.test.ts` | 10 | feedback preservado com movimento reduzido (N-079) · o indicador de rota troca o pulo por pulso de opacidade · a barra de progresso da rota também ganha animação só de opacidade · estado pressionado da camada de ação (N-080) … |
 | `tests/ui/estilos-legibilidade.test.ts` | 10 | legibilidade do texto de apoio (E-154) · nenhuma regra declara fonte abaixo de 0,625rem · mede o piso de verdade (fonte encontrada, nao arquivo vazio) · alvo de toque (E-153) … |
 | `tests/ui/reenvio-acesso.test.tsx` | 10 | E-156: bloco de reenvio do acesso por e-mail · mostra o bloco, o destino e a contagem depois do primeiro envio · leva o foco para o campo de código · libera o reenvio quando a contagem termina e pede outro e-mail … |
 | `api/cnpj.test.ts` | 9 | api/cnpj (Z-251) · valida dígitos verificadores e rejeita número repetido · aplica a máscara progressiva · recusa CNPJ inválido sem chamar a fonte externa … |
-| `shared/businessHours.test.ts` | 9 | feriados nacionais · inclui as datas fixas e os móveis de 2027 · calcula a Páscoa de anos conhecidos · horas úteis … |
 | `site-supabase/supabase/tests/database/email_normalization.test.sql` | 9 | normalize_email tira espaços e baixa a caixa · valor já normalizado permanece idêntico (idempotente) · quote_requests rejeita e-mail com maiúsculas não normalizado · quote_requests rejeita e-mail com espaço não normalizado … |
 | `site-supabase/supabase/tests/database/funil_do_site.test.sql` | 9 | o funil existe como funcao do banco · o retrato tem as etapas e a contagem por status · sao cinco etapas, na ordem do que o cliente vive · a primeira etapa e o pedido recebido … |
 | `site-supabase/supabase/tests/database/privacy_notice_versions.test.sql` | 9 | versão vigente está sem prazo de expiração · versão anterior (2026-12-27) tem data-limite de 30 dias após o merge · versão de 2026-12-12 mantém a data-limite original · versão de 2026-12-09 mantém a data-limite original … |
@@ -2823,6 +2827,7 @@ _nenhum item encontrado_
 | bucket de rate limit; fora da Vercel, usamos somente o endereço do socket. | `api/_lib/leadHandler.ts` |
 | D26: o contador de uso da v1 só deve contar origem permitida — por isso | `api/_lib/leadHandler.ts` |
 | linha não foi atualizada (lease expirado ou status já mudou) e nunca deve | `api/_lib/notificationProviders.ts` |
+| * Vencimento do SLA no fuso de São Paulo, dd/mm às hh:mm; quem lê o e-mail confere sem converter. */ | `api/_lib/pedidosParados.ts` |
 | * Nunca lança: roda junto do aviso de pedido novo e não pode derrubá-lo. */ | `api/_lib/pedidosParados.ts` |
 | - dinheiro, prazo e mínimo só podem ser os números que o código preencheu; | `api/_lib/persuasionGuard.ts` |
 | * Números que o código já calculou; o modelo não pode inventar outros. */ | `api/_lib/persuasionGuard.ts` |
@@ -2870,6 +2875,7 @@ _nenhum item encontrado_
 | `required`/`invalid_type`/`out_of_range` em `api/_lib/contracts.ts`; isto dá a | `api/_lib/schemas/zodFields.ts` |
 | * Payload minimo lido do token da capa: nome e rotulos de item. */ | `shared/approvalCard.ts` |
 | * Minutos úteis decorridos entre dois instantes, contando apenas o expediente | `shared/businessHours.ts` |
+| * Quando o SLA de primeira resposta vence, em ISO (Z-222). É o mesmo prazo das | `shared/businessHours.ts` |
 | * Z-098: prazo combinado da campanha (AAAA-MM-DD), quando o briefing tem data. */ | `shared/campaignToken.ts` |
 | * Corta texto do cartao: sem URL, sem quebra de linha e no limite do cartao. */ | `shared/campaignToken.ts` |
 | cadeia acima): um valor invalido nao pode gastar uma das tres vagas. | `shared/campaignToken.ts` |
@@ -3042,6 +3048,4 @@ _nenhum item encontrado_
 | * `contact.deadline` (AAAA-MM-DD): quando a pessoa precisa receber. */ | `src/lib/leadNotes.ts` |
 | verba, prazo, ideia, estilo, resultado do quiz, canal de resposta, link e, | `src/lib/leadNotes.ts` |
 | * Aviso de prazo curto: não bloqueia o pedido (a viabilidade é confirmada pelo time), | `src/lib/leadTime.ts` |
-| mas deixa claro que a data escolhida está abaixo do prazo de produção do item. | `src/lib/leadTime.ts` |
-| * UX63/ZD-11: o prazo vem do produto (lead_time_days), nunca de um número genérico. | `src/lib/leadTime.ts` |
-| … +123 linhas — lista completa em `context.json` | |
+| … +125 linhas — lista completa em `context.json` | |
