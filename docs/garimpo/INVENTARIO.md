@@ -548,3 +548,82 @@ abertas e subi o Supabase local (pgtap incluso).
   `schema auth` nem os papeis `anon`/`authenticated`/`service_role`, entao `references auth.users(id)` e
   `revoke ... from anon` falham e o `add column` inteiro e desfeito. Foi o que me fez ver "coluna
   `customer_user_id` nao existe": **era o banco de teste, nao a migration**. Medicao valida = Supabase CLI.
+
+## Rodada 31/12 (noite) — vereditos com prova
+
+O que foi **conferido de verdade** nesta rodada, arquivo por arquivo. O criterio nao e "o nome da
+migration existe": conteudo igual ou superior conta como incorporado.
+
+| Item | Veredito | Prova |
+| --- | --- | --- |
+| #894 (teste do heartbeat, da #856) | **Entregue** `56da07755` | O codigo ja estava na main; so o teste ficara para tras (`plan(33)`). Resgatado, fixado em 24 h (a main reverteu 12h30 de proposito) e validado: `supabase db reset` + `supabase test db` -> `Files=72, Tests=1985, PASS`; so o arquivo -> `1..34`, 34/34. Antes do ajuste falhava em #31 (`have 86400 / want 45000`). |
+| #856 (janelas do heartbeat) | **Fechada com tag** `arquivo/20261231/vigia-janelas` | Migration `20261229090000` na main; a `20261229110000` corrigiu a retencao para 24 h; o teste foi para a #894. |
+| #892 (Z-163 guarda da curadoria) | **Entregue** `06e7a34c7` | CI 9/9 verde. `validate-product-content` 33/33, `stage-content` 4/4, `planos-indice` 12/12. |
+| #861 (fichas dos curados) | **Fechada com tag** `arquivo/20261231/z210-recado-ajuste` | Mesma linha da #892, que entrou com os dois defeitos de CI corrigidos. |
+| #888 (Z-239, limpeza dos limites) | **Fechada com tag** `arquivo/20261231/z239-retencao` — **fora por decisao do dono** | O unico conteudo exclusivo e o `delete ... interval '30 days'` dentro de `finalize_expired_site_data`. A regra e guardar tudo, sem rotina de apagar. |
+| `claude/fix-vigia-janelas-alinhadas-281229-1520` | Incorporada (teste resgatado na #894) | Tag `arquivo/20261231/vigia-janelas`. |
+| `claude/chore-crons-saem-do-minuto-zero-281229-1510` | Incorporada | 1 linha exclusiva que a main ja superou (`toMatch` tolerante a aspas); tag `arquivo/20261231/crons-minuto-zero`. |
+| `claude/fix-teste-do-token-261227-1045` | Incorporada | A main ja tem o `og-card` da Z-212; tag `arquivo/20261231/teste-do-token`. |
+| `claude/fix-busca-e-voltar-topo-261227-1520` | Incorporada | `git diff origin/main...branca -- e2e/smoke.spec.ts` vazio; tag `arquivo/20261231/busca-voltar-topo`. |
+| `claude/feat-z210-recado-ajuste-301212-1530` | Incorporada | `20261229140000_approval_note.sql`: 101 linhas uteis, **0 exclusivas**; tag `arquivo/20261231/z210-recado-ajuste`. |
+| `copilot/feat-recupera-plano-z-301230-1120` | Incorporada | `20261229120000_aprovacao_chega_ao_vendedor.sql` identica (`fd754c18`); tag `arquivo/20261231/recupera-plano-z`. |
+| `copilot/fix-conflito-plano-z-301230-1500` | Incorporada | Mesmo blob da anterior; tag `arquivo/20261231/conflito-plano-z`. |
+| #868 (E262, vigia por sequencia) | **Corrigida e aberta** `eb2e0e708` | Dois defeitos de CI de outro agente: `no-useless-assignment` em `vigiaDoComercial.ts:70` e `db lint` recusando a migration (`site_commercial_watch` era `stable` com `perform set_config`; `v_operator` nunca lido). Depois: `db lint` -> `No schema errors found`, `vigia_do_comercial` 31/31, suite `1988 PASS`. |
+
+### Metodo que vale para o resto do garimpo
+
+- **`git diff --name-only --diff-filter=A origin/main...<sha>` mente sobre migration**: nome pode ter
+  sido renomeado (`20260908_230000` -> `20260908230000`). So vale comparar **conteudo**.
+- **Contagem de linhas exclusivas** (`git show <br>:<arquivo>` linha a linha, com `grep -rqF` sobre
+  `site-supabase/supabase/migrations/`) mede perda de verdade. Linha curta (<20 caracteres) fica fora
+  da conta porque casaria por acidente.
+- **Medir com Supabase CLI**, nao com `pg-descartavel` cru: sem `schema auth` e sem os papeis
+  `anon`/`authenticated`/`service_role`, `references auth.users(id)` e `revoke ... from anon` falham e
+  o `add column` inteiro e desfeito — o "defeito" e do banco de teste, nao da migration.
+
+### Rodada 31/12 (madrugada) — o que sobrava no disco, provado e encerrado
+
+Depois que a origem (GitHub) ficou só com 6 ramos, medi os **47 ramos que existiam apenas no disco**
+da máquina. Nenhum tinha trabalho vivo: em todos, a `main` já tinha a versão igual ou melhor.
+
+| Ramo | Veredito | Prova |
+| --- | --- | --- |
+| `copilot/fix-z274-aviso-vendedor-resgata-301230-1945` | incorporada | 0 linhas exclusivas em `FeedPriceLine.tsx`, `usePriceBands.ts`, `commercialBackoffice.ts`, `SwipeCard.tsx` |
+| `claude/fix-links-paginas-desligadas-261227-1720` | incorporada | 0 exclusivas em `navigation.ts`, `featureFlags.ts`, `QuizPage.tsx`, `SiteMapPage.tsx` |
+| `copilot/fix-z210-so-o-recado-301230-2230` | incorporada | 0 exclusivas em `sharedSelections.ts`; a migration virou `20261230230000_approval_note.sql`, com a coluna `recado` e o `record_approval_event` de 5 parâmetros |
+| `claude/feat-recado-do-aprovador-291229-1400` | incorporada, evoluída | mesma feature da anterior; 6 exclusivas em `sharedSelections.ts` são o comentário da versão antiga |
+| `chk-link` | incorporada | `link-request` e `link_site_shared_selections` já na main, desde `20261227020000_link_da_pessoa_e_contato_atual.sql` |
+| `claude/feat-pausa-limpeza-automatica-261226-1910` | incorporada | `20261226230000_pausar_apagamento_automatico.sql` idêntica na main |
+| `claude/feat-e140-coletor-erros-301212-1600` | incorporada | `src/lib/clientErrorReporter.ts` e `clientObservability.ts` na main; 6 exclusivas são comentário de acentuação |
+| `copilot/feat-e140-coletor-erros-301230-0732` | incorporada | 0 exclusivas em `site-database.types.ts` e `vercel.json` |
+| `claude/feat-briefing-no-aviso-comercial-261227-1240` | incorporada | `20261227040000_briefing_no_aviso_e_lembrete.sql` e `20261227070000_primeira_resposta_4h_uteis.sql` **byte a byte iguais** à main |
+| `claude/feat-primeira-resposta-4h-uteis-261227-1445` | incorporada | mesmas duas migrations, idênticas |
+| `copilot/feat-motivos-perda-aprovados-310401-0500` | incorporada | `20261230235900_motivos_de_perda_aprovados.sql` idêntica |
+| `claude/fix-privacidade-guarda-dos-dados-261227-1420` | incorporada | `20261227050000_bump_privacy_notice_guarda_dos_dados.sql` idêntica; 7 exclusivas em `PrivacyPage.tsx` são texto antigo |
+| `claude/feat-link-pessoa-e-contato-atual-261227-0210` | incorporada | as três migrations (`link_da_pessoa`, `bump_privacy_notice`, `bloqueio_do_titular`) na main |
+| `claude/feat-fichas-dos-curados-291229-2200` | incorporada | diferenças em `content/produtos/*.json` são 1 linha de ficha cada, já validadas na main |
+| `copilot/feat-fichas-curados-video-301230-1240` | incorporada | sem nenhum arquivo de código exclusivo |
+| `claude/feat-preco-no-card-e-na-carta-291229-0750` | incorporada | `20261229120000_aprovacao_chega_ao_vendedor.sql` idêntica (`fd754c18`) |
+| `copilot/feat-z210-z239-z174-recupera-301230-1330` | incorporada | migrations todas na main; só um arquivo de `voltas/` com nome antigo |
+| `claude/fix-vigia-acompanha-novos-intervalos-271227-1830` | incorporada | `20261229090000_vigia_acompanha_novos_intervalos.sql` na main |
+| `claude/fix-vigia-retencao-e-pausa-261229-0815` | incorporada | `20261229110000_vigia_retencao_diaria.sql` na main (retenção em 24 h) |
+| `claude/chore-crons-nao-travam-a-fila-271227-1730` | incorporada | 2 exclusivas no YAML são o antigo curl inline; a main usa script próprio |
+| `claude/chore-crons-saem-do-minuto-zero-281229-1510` | incorporada | a main tem o teste mais forte (`toMatch(/internalEmail\(['"].../)` ) |
+| `claude/fix-vigia-janelas-alinhadas-281229-1520` | **resgatada na #894** | era a única com teste vivo |
+| `claude/fix-teste-do-token-261227-1045` | incorporada | a main já tem a versão Z-212 (`og-card?tipo=aprovacao&token=`) |
+| `claude/fix-busca-e-voltar-topo-261227-1520` | incorporada | reverter e refazer o diff deu vazio: os dois fixes já estão na main |
+| `claude/feat-z210-recado-ajuste-301212-1530` | incorporada | 0 exclusivas em `20261229140000_approval_note.sql` |
+| `claude/feat-cta-selecao-compartilhada-291229-1210` | incorporada | 0 exclusivas em `SharedSelectionPage.tsx` |
+| `claude/fix-indice-estavel-281229-1500` | incorporada | só `docs/` e `gerar-indice-etapas.mjs`, já na main |
+| `claude/feat-z239-retencao-limites-301211-1430` | fora por decisão do dono | único exclusivo é um `delete ... interval '30 days'`: guardar tudo, sem rotina de apagar |
+| `copilot/feat-e262-vigia-do-comercial-301230-0130` | **segue na #868** | 5 exclusivas em `vigiaDoComercial.ts` são a versão anterior; a #868 corrige o lint e está aberta por regra 8 |
+
+As quatro worktrees soltas (`bv1-830`, `bv1-835`, `bv1-837`, `bv1-839`, todas em `detached HEAD`) foram
+medidas do mesmo jeito: as ~100 a ~290 linhas que pareciam exclusivas eram o sistema antigo de alerta por
+e-mail (`sendOperationalAlert` com Resend), que a main já trocou por `eventosVigia`. Os 18 rótulos de
+`EVENT_LABELS` da branch existem todos na main, e `pedidosParados.ts` e `site-page.ts` estão **mais
+completos** lá (prazo com hora de vencimento; `approvalCardImage` em vez de `approvalSocialImage`).
+Removidas depois da prova.
+
+**Estado do disco ao fim da rodada:** 2 worktrees (a `main` e a do inventário) e nenhum ramo local sem
+destino. Nada foi apagado sem antes ter sido medido contra a `main`.
