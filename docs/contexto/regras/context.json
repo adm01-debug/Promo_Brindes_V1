@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "f5f40ee777729908f8966c4ccae6c87b07188f8a",
+  "sha": "56da0775522fc4eea0f4e8a1307aa5521339f902",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-31 12:27 UTC",
+  "generated_at": "2026-12-31 12:55 UTC",
   "files_total": 1812,
   "code_files": 1336,
-  "code_lines": 190785,
+  "code_lines": 190794,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "a4df61ef6a6889e7",
+ "facts_hash": "5293aececc6e292f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -16588,7 +16588,7 @@
   {
    "module": "site-supabase",
    "files": 212,
-   "lines": 36394,
+   "lines": 36403,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -33162,23 +33162,27 @@
    },
    {
     "file": "site-supabase/supabase/tests/database/cron_heartbeat.test.sql",
-    "name": "a janela de cada cron e o intervalo do seu disparo real"
+    "name": "janela do cron comercial acompanha o disparo de 10 em 10 minutos"
    },
    {
     "file": "site-supabase/supabase/tests/database/cron_heartbeat.test.sql",
-    "name": "retencao de uma vez por dia nao esta atrasada 16 h depois da ultima rodada"
+    "name": "janela do cron de notificacoes acompanha o disparo de 20 em 20 minutos"
    },
    {
     "file": "site-supabase/supabase/tests/database/cron_heartbeat.test.sql",
-    "name": "retencao que escorregou 2 h cabe na tolerancia de 3 h"
+    "name": "janela da retencao acompanha o disparo diario de 03h00"
    },
    {
     "file": "site-supabase/supabase/tests/database/cron_heartbeat.test.sql",
-    "name": "retencao que perdeu a rodada do dia e atraso"
+    "name": "cron comercial dentro da janela nova nao aparece como atrasado"
    },
    {
     "file": "site-supabase/supabase/tests/database/cron_heartbeat.test.sql",
-    "name": "cron de 10 em 10 minutos dentro da tolerancia nao esta atrasado"
+    "name": "cron comercial silencioso por mais de intervalo mais tolerancia continua sendo atraso"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/cron_heartbeat.test.sql",
+    "name": "retencao diaria dentro da janela acompanha o agendamento real"
    },
    {
     "file": "site-supabase/supabase/tests/database/customer_data_erasure.test.sql",
@@ -75742,19 +75746,19 @@
   },
   "site-supabase/supabase/tests/database/cron_heartbeat.test.sql": {
    "path": "site-supabase/supabase/tests/database/cron_heartbeat.test.sql",
-   "lines": 228,
+   "lines": 237,
    "is_test": true,
    "temporal": [
-    "$$values ('commercial-alerts'::text, 10 * 60), ('notifications'::text, 20 * 60), ('retention'::text, 24 * 60 * 60)$$,",
-    "last_ok_at = now() - interval '16 hours'",
+    "24 * 60 * 60,",
+    "last_ok_at = now() - interval '14 minutes'",
+    "last_ok_at = now() - interval '25 hours'",
     "last_ok_at = now() - interval '40 minutes'",
-    "set installed_at = now() - interval '10 days', last_failed_at = null, consecutive_failures = 0,",
-    "set installed_at = now() - interval '10 days', last_ok_at = now() - interval '29 minutes'",
     "set installed_at = now() - interval '10 minutes'",
+    "set installed_at = now() - interval '120 minutes',",
+    "set installed_at = now() - interval '2 days',",
     "set installed_at = now() - interval '31 minutes'",
     "set installed_at = now() - interval '40 minutes',",
-    "set last_ok_at = now() - interval '26 hours'",
-    "set last_ok_at = now() - interval '28 hours'"
+    "set last_ok_at = now() - interval '31 minutes'"
    ],
    "tests": [
     "tabela de heartbeat existe",
@@ -75785,11 +75789,12 @@
     "cron silencioso alem da tolerancia e marcado como atrasado",
     "somente o cron atrasado conta como doente",
     "cron dentro da janela continua ok depois da atualizacao de outro",
-    "a janela de cada cron e o intervalo do seu disparo real",
-    "retencao de uma vez por dia nao esta atrasada 16 h depois da ultima rodada",
-    "retencao que escorregou 2 h cabe na tolerancia de 3 h",
-    "retencao que perdeu a rodada do dia e atraso",
-    "cron de 10 em 10 minutos dentro da tolerancia nao esta atrasado"
+    "janela do cron comercial acompanha o disparo de 10 em 10 minutos",
+    "janela do cron de notificacoes acompanha o disparo de 20 em 20 minutos",
+    "janela da retencao acompanha o disparo diario de 03h00",
+    "cron comercial dentro da janela nova nao aparece como atrasado",
+    "cron comercial silencioso por mais de intervalo mais tolerancia continua sendo atraso",
+    "retencao diaria dentro da janela acompanha o agendamento real"
    ]
   },
   "site-supabase/supabase/tests/database/customer_data_erasure.test.sql": {
@@ -94916,10 +94921,19 @@
   }
  },
  "git": {
-  "sha": "f5f40ee777729908f8966c4ccae6c87b07188f8a",
+  "sha": "56da0775522fc4eea0f4e8a1307aa5521339f902",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "56da077",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "test(vigia): o teste do heartbeat fixa as janelas novas dos crons (#894)",
+    "files": [
+     "site-supabase/supabase/tests/database/cron_heartbeat.test.sql"
+    ]
+   },
    {
     "sha": "f5f40ee",
     "date": "2026-12-31",
@@ -95468,24 +95482,12 @@
      "package-lock.json",
      "package.json"
     ]
-   },
-   {
-    "sha": "e5abb31",
-    "date": "2026-12-28",
-    "author": "adm01-debug",
-    "subject": "fix: busca de Catálogos volta ao lugar e a seta de topo deixa de cobrir o duelo (#836)",
-    "files": [
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "e2e/smoke.spec.ts",
-     "src/pages/catalogs.css",
-     "src/styles.css"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    15
+    14
    ],
    [
     "docs/DATABASE_DICTIONARY.md",
@@ -95506,10 +95508,6 @@
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
     5
-   ],
-   [
-    "src/styles.css",
-    4
    ],
    [
     "api/commercial-alerts.ts",
@@ -95540,6 +95538,10 @@
     3
    ],
    [
+    "src/styles.css",
+    3
+   ],
+   [
     "src/pages/PrivacyPage.tsx",
     3
    ],
@@ -95556,8 +95558,8 @@
     3
    ],
    [
-    "e2e/smoke.spec.ts",
-    3
+    "site-supabase/supabase/tests/database/cron_heartbeat.test.sql",
+    2
    ],
    [
     "api/notifications.ts",

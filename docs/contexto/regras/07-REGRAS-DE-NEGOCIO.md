@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f5f40ee777` · branch `main` · 2026-12-31 12:27 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `56da077552` · branch `main` · 2026-12-31 12:55 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2426,7 +2426,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (6507 testes em 629 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6508 testes em 629 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2461,9 +2461,9 @@ _nenhum item encontrado_
 | `site-supabase/supabase/tests/database/link_da_pessoa.test.sql` | 35 | quem entrou na conta liga o link que criou · o vinculo e o hash do e-mail · o e-mail em claro nao vai para o link · sem a chave de gestao certa nao liga … |
 | `src/lib/commercialBackofficeContract.test.ts` | 35 | contrato do back-office comercial · lê a fila paginada com totais e itens · lê o kit do item e deixa nulo o item avulso (Z-174) · trata payload que não é objeto como indisponibilidade, não como fila vazia … |
 | `site-supabase/supabase/tests/database/brand_kit_account.test.sql` | 34 | list_my_brand_kits existe · save_my_brand_kit existe · delete_my_brand_kit existe · validador de cores existe … |
+| `site-supabase/supabase/tests/database/cron_heartbeat.test.sql` | 34 | tabela de heartbeat existe · RPC de registro existe · RPC de verificacao existe · a tabela nasce com os tres crons agendados em vercel.json … |
 | `src/pages/KitBuilderPage.test.tsx` | 34 | aviso ao trocar a estrutura do kit (N-146) · avisa quais componentes saem antes de aplicar a nova estrutura · aplica a troca depois da confirmacao · quantidade de kits aceita digitação livre (E-065) … |
 | `tests/api/notifications.test.ts` | 34 | worker de comprovantes do orçamento · recusa chamada sem o segredo agendado · grava heartbeat de falha com detalhe unauthorized quando a credencial diverge · não reivindica a fila enquanto nenhum provedor estiver configurado, mas mede o tamanho dela … |
-| `site-supabase/supabase/tests/database/cron_heartbeat.test.sql` | 33 | tabela de heartbeat existe · RPC de registro existe · RPC de verificacao existe · a tabela nasce com os tres crons agendados em vercel.json … |
 | `src/lib/useCatalogPageState.test.tsx` | 33 | filtro de data comemorativa (N-057) · mostra o nome da data e conta como filtro ativo · remover a data mantém os outros filtros · chips como fonte unica da contagem (N-164) … |
 | `tests/validate-product-content.node.mjs` | 33 | produto minimo (so sku e atualizadoEm) passa no esquema · reprova campo nao previsto e tipo errado · reprova data fora do formato e sku fora do padrao · texturas exige foto, alt e origem … |
 | `tests/api/shared-selections.test.ts` | 33 | links persistentes de seleção · cria link opaco, sem dados de produto ou contato no banco público · preserva a composição do kit e rejeita aritmética adulterada · preserva alternativas no envio e na leitura, sem incluir campos privados … |

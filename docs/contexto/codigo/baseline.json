@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f5f40ee777729908f8966c4ccae6c87b07188f8a",
+  "commit": "56da0775522fc4eea0f4e8a1307aa5521339f902",
   "branch": "main",
-  "data_commit": "2026-12-31T11:52:03Z",
+  "data_commit": "2026-12-31T12:33:26Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "56da077",
+    "data": "2026-12-31",
+    "assunto": "test(vigia): o teste do heartbeat fixa as janelas novas dos crons (#894)"
+   },
    {
     "sha": "f5f40ee",
     "data": "2026-12-31",
@@ -126,18 +131,13 @@
     "sha": "1a52c00",
     "data": "2026-12-29",
     "assunto": "fix(catalogo): a bandeja de comparação reserva a altura e deixa de cobrir o botão dos cartões (#853)"
-   },
-   {
-    "sha": "2483d4e",
-    "data": "2026-12-28",
-    "assunto": "fix(catalogo): o motivo do limite aparece quando a bandeja de decisao sobe (#851)"
    }
   ],
   "arquivos_mudados_7d": 529,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 216
+    "mudancas": 215
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "site-supabase/supabase/tests",
-    "mudancas": 108
+    "mudancas": 109
    },
    {
     "pasta": "docs/audits/marketing-20260909",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 216
+    "mudancas": 215
    },
    {
     "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
