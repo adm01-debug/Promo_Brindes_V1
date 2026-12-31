@@ -16,7 +16,7 @@ begin
     select count(*) into v_em_uso
       from site_private.quote_request_events e
       join site_private.quote_loss_reasons r
-        on e.body::text like '%' || r.slug || '%'
+        on lower(btrim(replace(coalesce(e.description, ''), 'Motivo da perda:', ''))) = r.slug
      where e.event_type = 'commercial_outcome';
 
     if v_em_uso > 0 then
