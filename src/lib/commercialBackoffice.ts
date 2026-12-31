@@ -18,6 +18,7 @@ import {
   parseSiteQuoteDetail,
   parseSiteQuoteListPage,
   parseSiteQuoteProposalPublication,
+  parseSiteQuoteOutcomeChange,
   parseSiteQuoteStatusChange,
   type SiteApprovalActivity,
   type SiteNotificationBacklogCut,
@@ -26,6 +27,8 @@ import {
   type SiteNotificationSuppression,
   type SiteQuoteDetail,
   type SiteQuoteListPage,
+  type SiteQuoteOutcome,
+  type SiteQuoteOutcomeChange,
   type SiteQuoteProposalPublication,
   type SiteQuoteStatus,
   type SiteQuoteStatusChange,
@@ -78,6 +81,27 @@ export async function updateSiteQuoteStatus(
   );
   if (error) throw error;
   return parseSiteQuoteStatusChange(data);
+}
+
+/**
+ * Desfecho comercial do pedido (ganho/perdido). A RPC grava o evento
+ * `commercial_outcome` com o motivo da perda, coisa que `update_site_quote_status`
+ * nao faz: por la o pedido so vira 'closed' sem dizer se foi ganho ou perdido.
+ */
+export async function closeSiteQuoteWithOutcome(
+  requestId: string,
+  outcome: SiteQuoteOutcome,
+  lossReason?: string | null,
+): Promise<SiteQuoteOutcomeChange> {
+  const { data, error } = await runSiteRpc(
+    siteClient().rpc('close_site_quote_with_outcome', {
+      p_request_id: requestId,
+      p_outcome: outcome,
+      p_loss_reason: outcome === 'lost' ? (lossReason ?? undefined) : undefined,
+    }),
+  );
+  if (error) throw error;
+  return parseSiteQuoteOutcomeChange(data);
 }
 
 export interface SiteContactListQuery {
