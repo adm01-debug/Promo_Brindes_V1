@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "84cd82e27cf2191413e42ade73a0317ce9c2cda7",
+  "sha": "e498f1ffbadd21673f25ca28b01cca9cfe316277",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-31 19:33 UTC",
+  "generated_at": "2026-12-31 20:35 UTC",
   "files_total": 1814,
   "code_files": 1337,
   "code_lines": 190993,
@@ -95018,10 +95018,32 @@
   }
  },
  "git": {
-  "sha": "84cd82e27cf2191413e42ade73a0317ce9c2cda7",
+  "sha": "e498f1ffbadd21673f25ca28b01cca9cfe316277",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "e498f1f",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "chore: registra a aprovação visual do preço e conclui Z-156 e Z-157 (#912)",
+    "files": [
+     "docs/aprovacoes-visuais/REGISTRO.md",
+     "docs/aprovacoes-visuais/registro.json",
+     "docs/execucao/PLANO_Z_PROGRESSO.md",
+     "docs/mockups-preco-card-carta-revista-20261231/preco-celular.png",
+     "docs/mockups-preco-card-carta-revista-20261231/preco-desktop.png"
+    ]
+   },
+   {
+    "sha": "f6afbdc",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(docs): contrato de erro do desfecho aponta a funcao que existe no banco (#914)",
+    "files": [
+     "docs/DATABASE_FUNCTION_CONTRACTS.md"
+    ]
+   },
    {
     "sha": "84cd82e",
     "date": "2026-12-31",
@@ -95400,76 +95422,24 @@
      "tests/api/reply-promise.test.ts",
      "tests/api/site-page.test.ts"
     ]
-   },
-   {
-    "sha": "04fd360",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "fix(z210): o recado do ajuste chega ao sistema, sem desfazer a protecao do titular (#878)",
-    "files": [
-     "api/_lib/sharedSelections.ts",
-     "api/shared-selections.ts",
-     "docs/DATABASE_DICTIONARY.md",
-     "docs/DATABASE_FUNCTION_CONTRACTS.md",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "docs/RUNBOOK_PEDIDO_TITULAR.md",
-     "docs/execucao/PLANO_Z_PROGRESSO.md",
-     "docs/plano-z/04-blocos-G-H.md",
-     "shared/site-database.types.ts",
-     "site-supabase/supabase/migrations/20261230230000_approval_note.sql",
-     "site-supabase/supabase/tests/database/approval_events.test.sql",
-     "site-supabase/supabase/voltas/20261230230000_approval_note.rollback.sql",
-     "src/components/BackofficeApprovalActivity.test.tsx",
-     "src/components/BackofficeApprovalActivity.tsx",
-     "src/components/approval/ApproveActions.tsx",
-     "src/lib/approvalResponse.ts",
-     "src/lib/approvalResponses.test.ts",
-     "src/lib/approvalResponses.ts"
-    ]
-   },
-   {
-    "sha": "3d3d0c0",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "feat(e262): o comercial é avisado do que espera decisão (recupera #867) (#876)",
-    "files": [
-     "api/_lib/vigiaDoComercial.ts",
-     "api/commercial-alerts.ts",
-     "docs/DATABASE_DICTIONARY.md",
-     "docs/DATABASE_FUNCTION_CONTRACTS.md",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "shared/site-database.types.ts",
-     "site-supabase/supabase/migrations/20261230113000_vigia_do_comercial.sql",
-     "site-supabase/supabase/tests/database/vigia_do_comercial.test.sql",
-     "site-supabase/supabase/volta/20261230113000_vigia_do_comercial.volta.sql",
-     "tests/api/maxDuration.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    13
-   ],
-   [
-    "docs/garimpo/INVENTARIO.md",
-    4
+    11
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
     4
    ],
    [
-    "docs/DATABASE_DICTIONARY.md",
+    "docs/garimpo/INVENTARIO.md",
     4
    ],
    [
     "docs/DATABASE_FUNCTION_CONTRACTS.md",
-    4
-   ],
-   [
-    "shared/site-database.types.ts",
-    4
+    3
    ],
    [
     "src/styles.css",
@@ -95478,6 +95448,14 @@
    [
     "src/lib/commercialBackofficeContract.ts",
     3
+   ],
+   [
+    "docs/aprovacoes-visuais/REGISTRO.md",
+    2
+   ],
+   [
+    "docs/aprovacoes-visuais/registro.json",
+    2
    ],
    [
     "src/components/approval/ApprovalPriceSum.test.tsx",
@@ -95504,15 +95482,7 @@
     2
    ],
    [
-    "api/shared-selections.ts",
-    2
-   ],
-   [
     "src/pages/SharedSelectionPage.tsx",
-    2
-   ],
-   [
-    "api/commercial-alerts.ts",
     2
    ],
    [
@@ -95524,7 +95494,15 @@
     2
    ],
    [
-    "site-supabase/supabase/tests/database/vigia_do_comercial.test.sql",
+    "docs/DATABASE_DICTIONARY.md",
+    2
+   ],
+   [
+    "shared/site-database.types.ts",
+    2
+   ],
+   [
+    "shared/businessHours.ts",
     2
    ]
   ]

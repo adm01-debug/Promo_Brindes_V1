@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "84cd82e27cf2191413e42ade73a0317ce9c2cda7",
+  "commit": "e498f1ffbadd21673f25ca28b01cca9cfe316277",
   "branch": "main",
-  "data_commit": "2026-12-31T19:14:22Z",
+  "data_commit": "2026-12-31T19:53:06Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "e498f1f",
+    "data": "2026-12-31",
+    "assunto": "chore: registra a aprovação visual do preço e conclui Z-156 e Z-157 (#912)"
+   },
+   {
+    "sha": "f6afbdc",
+    "data": "2026-12-31",
+    "assunto": "fix(docs): contrato de erro do desfecho aponta a funcao que existe no banco (#914)"
+   },
    {
     "sha": "84cd82e",
     "data": "2026-12-31",
@@ -121,23 +131,13 @@
     "sha": "3e6e794",
     "data": "2026-12-31",
     "assunto": "feat(z222): o SLA de primeira resposta mostra quando venceu, nao so quantas horas passaram (#880)"
-   },
-   {
-    "sha": "8a138a3",
-    "data": "2026-12-31",
-    "assunto": "fix: desfazer que recusa passa a parar de verdade (#885)"
-   },
-   {
-    "sha": "f31b07e",
-    "data": "2026-12-31",
-    "assunto": "feat(z163,z164): as 30 fichas de produto curado que so existiam na branch da #864 (#881)"
    }
   ],
-  "arquivos_mudados_7d": 539,
+  "arquivos_mudados_7d": 541,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 207
+    "mudancas": 205
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 67
+    "mudancas": 68
    },
    {
     "pasta": "scripts/check-performance-budget.mjs",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "tests/api/contracts",
-    "mudancas": 34
+    "mudancas": 33
    },
    {
     "pasta": "src/components/magazine",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 207
+    "mudancas": 205
    },
    {
     "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 67
+    "mudancas": 68
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
@@ -239,7 +239,7 @@
    },
    {
     "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
-    "mudancas": 23
+    "mudancas": 22
    },
    {
     "arquivo": "tests/check-performance-budget.node.mjs",
@@ -270,10 +270,6 @@
     "mudancas": 18
    },
    {
-    "arquivo": "api/site-page.ts",
-    "mudancas": 17
-   },
-   {
     "arquivo": "docs/inventario-afirmacoes/INVENTARIO.md",
     "mudancas": 17
    },
@@ -286,15 +282,19 @@
     "mudancas": 17
    },
    {
-    "arquivo": "tests/api/site-page.test.ts",
-    "mudancas": 17
-   },
-   {
-    "arquivo": ".env.example",
+    "arquivo": "api/site-page.ts",
     "mudancas": 16
    },
    {
     "arquivo": "docs/AUTOMACAO_LOCAL.md",
+    "mudancas": 16
+   },
+   {
+    "arquivo": "docs/DATABASE_SCHEMA.md",
+    "mudancas": 16
+   },
+   {
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 16
    }
   ],
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2018,
+  "arquivos_total": 2020,
   "arquivos_codigo": 1114,
   "linhas_codigo": 153757,
   "rotas": 66,
