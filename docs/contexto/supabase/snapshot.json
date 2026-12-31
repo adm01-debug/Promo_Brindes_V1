@@ -8535,7 +8535,7 @@
           "event_type"
         ],
         "deferrable": false,
-        "definition": "CHECK (event_type = ANY (ARRAY['received'::text, 'status_changed'::text, 'message'::text, 'proposal_published'::text, 'adjustment_requested'::text, 'data_erased'::text, 'titular_action'::text, 'followup_reminder'::text]))",
+        "definition": "CHECK (event_type = ANY (ARRAY['received'::text, 'status_changed'::text, 'message'::text, 'proposal_published'::text, 'adjustment_requested'::text, 'data_erased'::text, 'titular_action'::text, 'followup_reminder'::text, 'commercial_watch_alert'::text, 'commercial_outcome'::text]))",
         "name": "quote_request_events_event_type_check",
         "on_delete": null,
         "on_update": null,
@@ -9872,6 +9872,36 @@
         "security_definer": true,
         "strict": false,
         "volatility": "stable"
+      },
+      {
+        "args": "p_request_id uuid, p_outcome text, p_loss_reason text",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "E262: fecha o pedido registrando ganho ou perdido. Perdido exige o motivo entre os sete aprovados (invalid_quote_outcome, loss_reason_required, won_has_no_loss_reason, quote_request_not_open).",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "18e2b08f242bc2ef",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "close_site_quote_with_outcome",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
       },
       {
         "args": "p_id uuid, p_storage_path text, p_mime_type text, p_sanitized_size_bytes integer",
@@ -12238,6 +12268,41 @@
       {
         "args": "p_ids uuid[]",
         "callers": {
+          "code": [
+            {
+              "file": "site-supabase/supabase/migrations/20261230113000_vigia_do_comercial.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "E262: registra na linha do tempo interna que o comercial ja foi avisado da pendencia do pedido, para o mesmo aviso nao se repetir a cada rodada.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "986a0a1bd47c06cd",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "mark_site_commercial_watch_seen",
+        "owner": "postgres",
+        "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_ids uuid[]",
+        "callers": {
           "code": [],
           "code_total_files": 0,
           "cron": [],
@@ -13357,6 +13422,41 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_hours integer, p_limit integer",
+        "callers": {
+          "code": [
+            {
+              "file": "site-supabase/supabase/migrations/20261230113000_vigia_do_comercial.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "E262: o que espera uma decisao do comercial, sem dado de pessoa: aguardando_assumir (pedido ou contato novo sem ninguem), titular_retirou_consentimento (retirada sem registro de retorno), marcado_como_spam (virou spam antes de ser respondido) e sem_desfecho (proposta publicada e pedido ainda aberto).",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "885c78c5874ead43",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "site_commercial_watch",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "p_days integer",
         "callers": {
           "code": [],
@@ -13846,19 +13946,25 @@
               "hits": 1
             },
             {
+              "file": "site-supabase/supabase/migrations/20261230113000_vigia_do_comercial.sql",
+              "hits": 2
+            },
+            {
               "file": "src/lib/commercialBackoffice.ts",
               "hits": 1
             }
           ],
-          "code_total_files": 11,
+          "code_total_files": 12,
           "cron": [],
           "db": [
             "public.cancel_site_notification_backlog",
+            "public.close_site_quote_with_outcome",
             "public.get_site_notification_delivery_report",
             "public.get_site_quote_request",
             "public.list_site_contact_requests",
             "public.list_site_quote_requests",
             "public.lookup_site_notification_suppression",
+            "public.mark_site_commercial_watch_seen",
             "public.publish_site_quote_proposal",
             "public.reply_site_quote_adjustment",
             "public.reprocess_site_notification_deliveries",
@@ -20550,6 +20656,12 @@
         "statements": 17,
         "statements_sha": "00dd8f364c13f133",
         "version": "20261229200000"
+      },
+      {
+        "name": "vigia_do_comercial",
+        "statements": 14,
+        "statements_sha": "419c79342233fae5",
+        "version": "20261230113000"
       },
       {
         "name": "funil_do_site",

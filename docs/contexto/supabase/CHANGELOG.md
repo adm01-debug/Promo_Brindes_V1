@@ -2,6 +2,13 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-31 00:33 UTC
+
+- **constraints** alterado (1): `site_private.quote_request_events.quote_request_events_event_type_check`
+- **functions** adicionado (3): `public.close_site_quote_with_outcome(p_request_id uuid, p_outcome text, p_loss_reason text)`, `public.mark_site_commercial_watch_seen(p_ids uuid[])`, `public.site_commercial_watch(p_hours integer, p_limit integer)`
+- **functions** alterado (1): `site_private.assert_site_operator()`
+- **migrations** adicionado (1): `20261230113000_vigia_do_comercial`
+
 ## 2026-12-30 22:18 UTC
 
 - **functions** adicionado (1): `public.site_funnel(p_days integer)`

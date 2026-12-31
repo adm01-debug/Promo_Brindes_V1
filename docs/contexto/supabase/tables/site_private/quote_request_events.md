@@ -35,7 +35,7 @@
 |---|---|---|---|---|---|
 | quote_request_events_audience_check | CHECK | `CHECK (audience = ANY (ARRAY['customer'::text, 'internal'::text]))` |  |  | sim |
 | quote_request_events_description_check | CHECK | `CHECK (description IS NULL OR length(description) <= 500)` |  |  | sim |
-| quote_request_events_event_type_check | CHECK | `CHECK (event_type = ANY (ARRAY['received'::text, 'status_changed'::text, 'message'::text, 'proposal_published'::text, 'adjustment_requested'::text, 'data_erased'::text, 'titular_action'::text, 'followup_reminder'::text]))` |  |  | sim |
+| quote_request_events_event_type_check | CHECK | `CHECK (event_type = ANY (ARRAY['received'::text, 'status_changed'::text, 'message'::text, 'proposal_published'::text, 'adjustment_requested'::text, 'data_erased'::text, 'titular_action'::text, 'followup_reminder'::text, 'commercial_watch_alert'::text, 'commercial_outcome'::text]))` |  |  | sim |
 | quote_request_events_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | quote_request_events_quote_request_id_fkey | FOREIGN KEY | `FOREIGN KEY (quote_request_id) REFERENCES site_private.quote_requests(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 | quote_request_events_sequence_key | UNIQUE | `UNIQUE (sequence)` |  |  | sim |

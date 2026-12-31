@@ -134,4 +134,5 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261229090000 | [vigia_acompanha_novos_intervalos](migrations/20261229090000_vigia_acompanha_novos_intervalos.sql) | 4 |
 | 20261229110000 | [vigia_retencao_diaria](migrations/20261229110000_vigia_retencao_diaria.sql) | 4 |
 | 20261229200000 | [client_errors](migrations/20261229200000_client_errors.sql) | 17 |
+| 20261230113000 | [vigia_do_comercial](migrations/20261230113000_vigia_do_comercial.sql) | 14 |
 | 20261230140000 | [funil_do_site](migrations/20261230140000_funil_do_site.sql) | 4 |
