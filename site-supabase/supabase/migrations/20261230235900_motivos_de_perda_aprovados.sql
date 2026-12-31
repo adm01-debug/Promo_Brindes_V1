@@ -24,6 +24,11 @@ on conflict (slug) do update
 -- site_private nao concede acesso direto a cliente: a lista sai por funcao
 -- security definer, como as demais leituras do portal (get_site_*).
 alter table site_private.quote_loss_reasons enable row level security;
+alter table site_private.quote_loss_reasons force row level security;
+
+-- Sem policy nenhuma: site_private nao expoe tabela a role de cliente, e quem
+-- precisa ler passa pela funcao security definer abaixo ou pelo service_role
+-- (que atravessa RLS por ser dono das tabelas).
 
 create or replace function public.get_site_loss_reasons()
 returns table (slug text, label text)
