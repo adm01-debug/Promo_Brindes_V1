@@ -31,6 +31,7 @@ erDiagram
   proposal_documents
   quote_adjustment_requests
   quote_items
+  quote_loss_reasons
   quote_request_events
   quote_requests
   rate_limit_buckets
