@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8a45e944b434159a196546fd66ef846a0b2e58fc",
+  "commit": "1a9cae56a180d12554487fb5994936f1ad73ea46",
   "branch": "main",
-  "data_commit": "2026-12-31T20:51:51Z",
+  "data_commit": "2026-12-31T22:08:50Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "1a9cae5",
+    "data": "2026-12-31",
+    "assunto": "fix(feed): so promete personalizacao quando o produto permite (PF-19) (#918)"
+   },
    {
     "sha": "8a45e94",
     "data": "2026-12-31",
@@ -126,18 +131,13 @@
     "sha": "bdbde58",
     "data": "2026-12-31",
     "assunto": "fix(e2e): assercao do Playwright espera 15 s no CI (#849) (#886)"
-   },
-   {
-    "sha": "19f86d3",
-    "data": "2026-12-31",
-    "assunto": "fix: corrige acentuacao corrompida em comentarios (4 arquivos)"
    }
   ],
-  "arquivos_mudados_7d": 542,
+  "arquivos_mudados_7d": 537,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 203
+    "mudancas": 202
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/feed",
-    "mudancas": 128
+    "mudancas": 130
    },
    {
     "pasta": "site-supabase/supabase/tests",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 203
+    "mudancas": 202
    },
    {
     "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -246,16 +246,16 @@
     "mudancas": 21
    },
    {
-    "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
-    "mudancas": 20
-   },
-   {
     "arquivo": "package.json",
     "mudancas": 20
    },
    {
     "arquivo": "shared/site-database.types.ts",
     "mudancas": 20
+   },
+   {
+    "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
+    "mudancas": 19
    },
    {
     "arquivo": "src/App.tsx",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2022,
   "arquivos_codigo": 1114,
-  "linhas_codigo": 153774,
+  "linhas_codigo": 153789,
   "rotas": 66,
   "rotas_http_backend": 29,
   "vistas_por_id": 0,
@@ -1104,7 +1104,7 @@
   },
   "src/components": {
    "arquivos": 194,
-   "linhas": 20418
+   "linhas": 20433
   },
   "src/context": {
    "arquivos": 13,

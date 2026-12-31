@@ -974,12 +974,12 @@
   {
    "arquivo": "src/components/feed/renderers/ProductFeedItem.test.tsx",
    "tipo": "unit",
-   "linhas": 56,
+   "linhas": 71,
    "testa": [
     "src/components/feed/renderers/ProductFeedItem.tsx",
     "src/types.ts"
    ],
-   "casos": 2
+   "casos": 4
   },
   {
    "arquivo": "src/components/feed/renderers/QuestionFeedItem.test.tsx",

@@ -53,11 +53,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(feed): so promete personalizacao quando o produto permite (PF-19) (#918)",
    "fix(conteudo): curado sem ficha barra o validador em qualquer pasta (Z-163) (#916)",
    "fix: vigia do comercial avisa toda retirada, registra o aviso e não tira permissão do vendedor (#899)",
    "chore: registra a aprovação visual do preço e conclui Z-156 e Z-157 (#912)",
-   "fix(docs): contrato de erro do desfecho aponta a funcao que existe no banco (#914)",
-   "fix: cadastro livre fechado de verdade na Area do Cliente (recupera a #908) (#913)"
+   "fix(docs): contrato de erro do desfecho aponta a funcao que existe no banco (#914)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",
