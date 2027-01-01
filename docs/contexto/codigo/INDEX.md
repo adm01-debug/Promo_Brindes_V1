@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1b3f572f92eee76093940d1d0c4fc70a504ab8a5` (2027-01-01T15:49:32Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a3585ab2b51e5565d98e21034c2b6325388cddc5` (2027-01-01T18:32:04Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (988), Markdown (258), SQL (229), JavaScript (122), JSON (114), CSS (37), YAML (26), Python (8)
+- linguagens: TypeScript (988), Markdown (259), SQL (231), JavaScript (122), JSON (114), CSS (37), YAML (26), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: vercel-functions
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2031 |
+| arquivos_total | 2034 |
 | arquivos_codigo | 1116 |
 | linhas_codigo | 154078 |
 | rotas | 66 |
@@ -46,12 +46,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 23 |
 | edge_functions | 0 |
 | tabelas | 45 |
-| migrations | 138 |
+| migrations | 139 |
 | cron_jobs | 0 |
 | testes | 649 |
 | workflows | 22 |
 | scripts | 67 |
-| docs_md | 258 |
+| docs_md | 259 |
 
 ## Onde ficam as coisas
 - telas: src/pages (37)
@@ -62,7 +62,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - edge_functions: n/d
 - migrations: site-supabase/supabase/migrations
 - scripts: scripts/maintenance (4), scripts/inventario (3), scripts/regras_negocio (3)
-- docs: docs (85), (raiz) (9), .github (1)
+- docs: docs (86), (raiz) (9), .github (1)
 - nomenclatura: {"componentes":"PascalCase (100%)","hooks":"use + PascalCase","servicos":"camelCase (93%)","edge_functions":null,"tabelas":"snake_case (96%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
 
@@ -223,11 +223,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (198)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (197)
 - docs/execucao/PLANO_Z_PROGRESSO.md (69)
 - scripts/check-performance-budget.mjs (59)
 - src/styles.css (46)
-- docs/DATABASE_DICTIONARY.md (26)
+- docs/DATABASE_DICTIONARY.md (27)
 - docs/plano-z/04-blocos-G-H.md (26)
 - src/pages/QuotePage.tsx (25)
 - src/components/QuoteDrawer.tsx (24)
@@ -449,6 +449,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/PLANO_UX_100_ETAPAS_20260909.md` — Promo Brindes — plano de evolução da experiência em 100 etapas (757 linhas)
 - `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` — Plano de navegação e fluidez em 200 etapas — Promo Brindes V1 (1684 linhas)
 - `docs/PLANO_WORKFLOWS_100_ETAPAS_20260927.md` — Plano de correções e melhorias — GitHub Actions (100 etapas) (505 linhas)
+- `docs/PROVA_E140_MAIN.md` — Prova E140 sobre a main 1b3f572f92eee76093940d1d0c4fc70a504ab8a5 (76 linhas)
 - `docs/REACT_BITS_MOTION_AUDIT.md` — Auditoria de movimento — React Bits para Promo Brindes (97 linhas)
 - `docs/RELATORIO_EXPERIENCIA_MARKETING_GEN_Z_20260909.md` — Promo Brindes — experiência de uma pessoa de marketing (514 linhas)
 - `docs/RELATORIO_SOAK_TEST_FILA_20260916.md` — Relatório do soak test da fila de notificações (Etapa 38) (46 linhas)
@@ -489,6 +490,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2027-01-01 `a3585ab` fix(erros): o erro do visitante volta a chegar com classe, motivo e versao (#921)
 - 2027-01-01 `1b3f572` docs(e490): confere 226 etapas citadas pelo codigo e publica lista unica das 64 restantes (#926)
 - 2027-01-01 `3cfe59b` docs(e490): lista nominal das 300 etapas do plano Z, com contador e veredito (#923)
 - 2027-01-01 `69cd3b3` fix(comercial): fechar o pedido avisa o cliente com o resumo do atendimento (E262) (#915)
@@ -503,7 +505,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-31 `89478ec` feat: preço no card e na carta fica legível e a revista ganha a soma estimada (#909)
 - 2026-12-31 `fe21bb8` chore: registra a aprovação visual dos cinco elementos da #904 (#906)
 - 2026-12-31 `6e8b749` docs(garimpo): a rodada de 31/12 fecha com a 904 dentro e a 899 como a unica aberta (#907)
-- 2026-12-31 `1ae48bc` feat: cinco elementos sem estilo ganham a aparência aprovada (#904)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1b3f572f92eee76093940d1d0c4fc70a504ab8a5",
+  "commit": "a3585ab2b51e5565d98e21034c2b6325388cddc5",
   "branch": "main",
-  "data_commit": "2027-01-01T15:49:32Z",
+  "data_commit": "2027-01-01T18:32:04Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "a3585ab",
+    "data": "2027-01-01",
+    "assunto": "fix(erros): o erro do visitante volta a chegar com classe, motivo e versao (#921)"
+   },
    {
     "sha": "1b3f572",
     "data": "2027-01-01",
@@ -126,22 +131,17 @@
     "sha": "3704af7",
     "data": "2026-12-31",
     "assunto": "docs(garimpo): o inventario registra os vereditos provados desta rodada (#895)"
-   },
-   {
-    "sha": "06e7a34",
-    "data": "2026-12-31",
-    "assunto": "fix(conteudo): curado sem ficha barra o validador, sem quebrar o indice nem a pasta de teste (Z-163) (#892)"
    }
   ],
-  "arquivos_mudados_7d": 538,
+  "arquivos_mudados_7d": 529,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 198
+    "mudancas": 197
    },
    {
     "pasta": "site-supabase/supabase/migrations",
-    "mudancas": 138
+    "mudancas": 139
    },
    {
     "pasta": "src/components/feed",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "site-supabase/supabase/tests",
-    "mudancas": 116
+    "mudancas": 117
    },
    {
     "pasta": "docs/audits/marketing-20260909",
@@ -193,13 +193,13 @@
    },
    {
     "pasta": "docs/DATABASE_DICTIONARY.md",
-    "mudancas": 26
+    "mudancas": 27
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 198
+    "mudancas": 197
    },
    {
     "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "docs/DATABASE_DICTIONARY.md",
-    "mudancas": 26
+    "mudancas": 27
    },
    {
     "arquivo": "docs/plano-z/04-blocos-G-H.md",
@@ -262,15 +262,15 @@
     "mudancas": 19
    },
    {
+    "arquivo": "docs/DATABASE_SCHEMA.md",
+    "mudancas": 18
+   },
+   {
     "arquivo": "docs/plano-z/05-blocos-I-J-K-L.md",
     "mudancas": 18
    },
    {
     "arquivo": "docs/AUTOMACAO_LOCAL.md",
-    "mudancas": 17
-   },
-   {
-    "arquivo": "docs/DATABASE_SCHEMA.md",
     "mudancas": 17
    },
    {
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2031,
+  "arquivos_total": 2034,
   "arquivos_codigo": 1116,
   "linhas_codigo": 154078,
   "rotas": 66,
@@ -326,12 +326,12 @@
   "hooks": 23,
   "edge_functions": 0,
   "tabelas": 45,
-  "migrations": 138,
+  "migrations": 139,
   "cron_jobs": 0,
   "testes": 649,
   "workflows": 22,
   "scripts": 67,
-  "docs_md": 258
+  "docs_md": 259
  },
  "por_pasta": {
   "api/_lib": {

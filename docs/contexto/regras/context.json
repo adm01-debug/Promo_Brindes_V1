@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "1b3f572f92eee76093940d1d0c4fc70a504ab8a5",
+  "sha": "a3585ab2b51e5565d98e21034c2b6325388cddc5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2027-01-01 16:13 UTC",
-  "files_total": 1825,
-  "code_files": 1347,
-  "code_lines": 192190,
+  "generated_at": "2027-01-01 18:32 UTC",
+  "files_total": 1828,
+  "code_files": 1349,
+  "code_lines": 192342,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "06c391c3d74bc43b",
+ "facts_hash": "3c833eee7a2b1d67",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -375,7 +375,7 @@
   "languages": {
    ".ts": 681,
    ".tsx": 307,
-   ".sql": 229,
+   ".sql": 231,
    ".mjs": 121,
    ".py": 8,
    ".js": 1
@@ -6774,10 +6774,10 @@
     "args": "p_events jsonb",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "site-supabase/supabase/migrations/20261229200000_client_errors.sql",
+    "src": "site-supabase/supabase/migrations/20270101030000_erro_do_cliente_grava_o_que_o_navegador_manda.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare entrada integer := 0; begin if p_events is null or jsonb_typeof(p_events) <> 'array' then raise exception 'p_events precisa ser um array' using errcode = '22023'; end if; with novos as ( insert into site_private.client_errors (occurrence, occurred_at, incident_id, error_class, route, error_reason, user_agent_kind, app_commit) select (e->>'occurrence')::uuid, coalesce(nullif(e->>'occurredAt', '')::timestamptz, now()), left(nullif(e->>'incidentId', ''), 16), left(nullif(e->>'errorClass', ''), 80), left(nullif(e->>'route', ''), 200), left(nullif(e->>'reason', ''), 120), left(nullif(e->>'userAgentKind', ''), 16), left(nullif(e->>'commit', ''), 40) from jsonb_array_elements(p_events) e wh …",
+    "body": "declare entrada integer := 0; begin if p_events is null or jsonb_typeof(p_events) <> 'array' then raise exception 'p_events precisa ser um array' using errcode = '22023'; end if; with novos as ( insert into site_private.client_errors (occurrence, occurred_at, incident_id, error_class, route, error_reason, user_agent_kind, app_commit) select (e->>'occurrence')::uuid, coalesce(nullif(e->>'occurred_at', '')::timestamptz, nullif(e->>'occurredAt', '')::timestamptz, now()), left(nullif(coalesce(nullif(e->>'incident_id', ''), e->>'incidentId'), ''), 16), left(nullif(coalesce(nullif(e->>'error_class', ''), e->>'errorClass'), ''), 80), left(nullif(e->>'route', ''), 200), left(nullif(coalesce(nullif(e …",
     "raises": [
      "p_events precisa ser um array"
     ],
@@ -7668,7 +7668,8 @@
    "site-supabase/supabase/migrations/20261230235900_motivos_de_perda_aprovados.sql",
    "site-supabase/supabase/migrations/20261231010000_vigia_do_comercial_por_sequencia.sql",
    "site-supabase/supabase/migrations/20261231200000_retorno_ao_cliente_ao_fechar.sql",
-   "site-supabase/supabase/migrations/20261231233000_link_sabe_se_quem_montou.sql"
+   "site-supabase/supabase/migrations/20261231233000_link_sabe_se_quem_montou.sql",
+   "site-supabase/supabase/migrations/20270101030000_erro_do_cliente_grava_o_que_o_navegador_manda.sql"
   ],
   "rls": {
    "site_private.quote_requests": "forced",
@@ -12780,6 +12781,22 @@
     "objkind": "function",
     "roles": "authenticated, site_api, service_role",
     "src": "site-supabase/supabase/migrations/20261231233000_link_sabe_se_quem_montou.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "record_site_client_errors",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20270101030000_erro_do_cliente_grava_o_que_o_navegador_manda.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "record_site_client_errors",
+    "objkind": "function",
+    "roles": "site_api, service_role",
+    "src": "site-supabase/supabase/migrations/20270101030000_erro_do_cliente_grava_o_que_o_navegador_manda.sql"
    }
   ],
   "raises": [
@@ -13789,11 +13806,6 @@
     "src": "site-supabase/supabase/migrations/20261229120000_aprovacao_chega_ao_vendedor.sql"
    },
    {
-    "function": "record_site_client_errors",
-    "msg": "p_events precisa ser um array",
-    "src": "site-supabase/supabase/migrations/20261229200000_client_errors.sql"
-   },
-   {
     "function": "close_site_quote_with_outcome",
     "msg": "invalid_quote_outcome",
     "src": "site-supabase/supabase/migrations/20261230113000_vigia_do_comercial.sql"
@@ -13872,6 +13884,11 @@
     "function": "create_site_shared_selection",
     "msg": "shared_selection_rate_limit_exceeded",
     "src": "site-supabase/supabase/migrations/20261231233000_link_sabe_se_quem_montou.sql"
+   },
+   {
+    "function": "record_site_client_errors",
+    "msg": "p_events precisa ser um array",
+    "src": "site-supabase/supabase/migrations/20270101030000_erro_do_cliente_grava_o_que_o_navegador_manda.sql"
    }
   ],
   "seed": [],
@@ -16770,8 +16787,8 @@
   },
   {
    "module": "site-supabase",
-   "files": 220,
-   "lines": 37279,
+   "files": 222,
+   "lines": 37431,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -32691,6 +32708,38 @@
    {
     "file": "site-supabase/supabase/tests/database/client_errors.test.sql",
     "name": "e conta so uma vez"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/client_errors.test.sql",
+    "name": "lote no formato do coletor grava uma linha"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/client_errors.test.sql",
+    "name": "a classe do erro que o navegador mandou fica gravada (nao vira nula)"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/client_errors.test.sql",
+    "name": "o motivo tecnico fica gravado"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/client_errors.test.sql",
+    "name": "o codigo do incidente fica gravado"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/client_errors.test.sql",
+    "name": "a versao que estava no ar fica gravada"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/client_errors.test.sql",
+    "name": "o instante do erro vem do navegador e nao do relogio do banco"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/client_errors.test.sql",
+    "name": "lote antigo em camelCase continua entrando"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/client_errors.test.sql",
+    "name": "e a classe do lote antigo tambem fica gravada"
    },
    {
     "file": "site-supabase/supabase/tests/database/client_errors.test.sql",
@@ -58920,10 +58969,10 @@
     "args": "p_events jsonb",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "site-supabase/supabase/migrations/20261229200000_client_errors.sql",
+    "src": "site-supabase/supabase/migrations/20270101030000_erro_do_cliente_grava_o_que_o_navegador_manda.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare entrada integer := 0; begin if p_events is null or jsonb_typeof(p_events) <> 'array' then raise exception 'p_events precisa ser um array' using errcode = '22023'; end if; with novos as ( insert into site_private.client_errors (occurrence, occurred_at, incident_id, error_class, route, error_reason, user_agent_kind, app_commit) select (e->>'occurrence')::uuid, coalesce(nullif(e->>'occurredAt', '')::timestamptz, now()), left(nullif(e->>'incidentId', ''), 16), left(nullif(e->>'errorClass', ''), 80), left(nullif(e->>'route', ''), 200), left(nullif(e->>'reason', ''), 120), left(nullif(e->>'userAgentKind', ''), 16), left(nullif(e->>'commit', ''), 40) from jsonb_array_elements(p_events) e wh …",
+    "body": "declare entrada integer := 0; begin if p_events is null or jsonb_typeof(p_events) <> 'array' then raise exception 'p_events precisa ser um array' using errcode = '22023'; end if; with novos as ( insert into site_private.client_errors (occurrence, occurred_at, incident_id, error_class, route, error_reason, user_agent_kind, app_commit) select (e->>'occurrence')::uuid, coalesce(nullif(e->>'occurred_at', '')::timestamptz, nullif(e->>'occurredAt', '')::timestamptz, now()), left(nullif(coalesce(nullif(e->>'incident_id', ''), e->>'incidentId'), ''), 16), left(nullif(coalesce(nullif(e->>'error_class', ''), e->>'errorClass'), ''), 80), left(nullif(e->>'route', ''), 200), left(nullif(coalesce(nullif(e …",
     "raises": [
      "p_events precisa ser um array"
     ],
@@ -60126,11 +60175,6 @@
     "src": "site-supabase/supabase/migrations/20261229120000_aprovacao_chega_ao_vendedor.sql"
    },
    {
-    "function": "record_site_client_errors",
-    "msg": "p_events precisa ser um array",
-    "src": "site-supabase/supabase/migrations/20261229200000_client_errors.sql"
-   },
-   {
     "function": "close_site_quote_with_outcome",
     "msg": "invalid_quote_outcome",
     "src": "site-supabase/supabase/migrations/20261230113000_vigia_do_comercial.sql"
@@ -60209,6 +60253,11 @@
     "function": "create_site_shared_selection",
     "msg": "shared_selection_rate_limit_exceeded",
     "src": "site-supabase/supabase/migrations/20261231233000_link_sabe_se_quem_montou.sql"
+   },
+   {
+    "function": "record_site_client_errors",
+    "msg": "p_events precisa ser um array",
+    "src": "site-supabase/supabase/migrations/20270101030000_erro_do_cliente_grava_o_que_o_navegador_manda.sql"
    }
   ],
   "db_generated": [],
@@ -66738,6 +66787,22 @@
     "objkind": "function",
     "roles": "authenticated, site_api, service_role",
     "src": "site-supabase/supabase/migrations/20261231233000_link_sabe_se_quem_montou.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "record_site_client_errors",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20270101030000_erro_do_cliente_grava_o_que_o_navegador_manda.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "record_site_client_errors",
+    "objkind": "function",
+    "roles": "site_api, service_role",
+    "src": "site-supabase/supabase/migrations/20270101030000_erro_do_cliente_grava_o_que_o_navegador_manda.sql"
    }
   ],
   "guards": [],
@@ -75549,6 +75614,11 @@
    ],
    "uses_service_role": true
   },
+  "site-supabase/supabase/migrations/20270101030000_erro_do_cliente_grava_o_que_o_navegador_manda.sql": {
+   "path": "site-supabase/supabase/migrations/20270101030000_erro_do_cliente_grava_o_que_o_navegador_manda.sql",
+   "lines": 50,
+   "uses_service_role": true
+  },
   "site-supabase/supabase/tests/database/account_kits.test.sql": {
    "path": "site-supabase/supabase/tests/database/account_kits.test.sql",
    "lines": 171,
@@ -76221,7 +76291,7 @@
   },
   "site-supabase/supabase/tests/database/client_errors.test.sql": {
    "path": "site-supabase/supabase/tests/database/client_errors.test.sql",
-   "lines": 72,
+   "lines": 127,
    "is_test": true,
    "tests": [
     "tabela de erros do cliente existe",
@@ -76234,6 +76304,14 @@
     "continua existindo exatamente uma linha",
     "o agrupado por rota devolve o erro recente",
     "e conta so uma vez",
+    "lote no formato do coletor grava uma linha",
+    "a classe do erro que o navegador mandou fica gravada (nao vira nula)",
+    "o motivo tecnico fica gravado",
+    "o codigo do incidente fica gravado",
+    "a versao que estava no ar fica gravada",
+    "o instante do erro vem do navegador e nao do relogio do banco",
+    "lote antigo em camelCase continua entrando",
+    "e a classe do lote antigo tambem fica gravada",
     "corpo que nao e array e recusado",
     "lote vazio nao grava nada",
     "nao existe funcao que apague erro do cliente"
@@ -78278,6 +78356,11 @@
     "set request_count = case when bucket.window_started_at <= now() - interval '1 hour' then 1 else bucket.request_count + 1 end,",
     "window_started_at = case when bucket.window_started_at <= now() - interval '1 hour' then now() else bucket.window_started_at end,"
    ],
+   "uses_service_role": true
+  },
+  "site-supabase/supabase/volta/20270101030000_erro_do_cliente_grava_o_que_o_navegador_manda.volta.sql": {
+   "path": "site-supabase/supabase/volta/20270101030000_erro_do_cliente_grava_o_que_o_navegador_manda.volta.sql",
+   "lines": 47,
    "uses_service_role": true
   },
   "site-supabase/supabase/voltas/20261229120000_aprovacao_chega_ao_vendedor.rollback.sql": {
@@ -95692,10 +95775,24 @@
   }
  },
  "git": {
-  "sha": "1b3f572f92eee76093940d1d0c4fc70a504ab8a5",
+  "sha": "a3585ab2b51e5565d98e21034c2b6325388cddc5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "a3585ab",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "fix(erros): o erro do visitante volta a chegar com classe, motivo e versao (#921)",
+    "files": [
+     "docs/DATABASE_DICTIONARY.md",
+     "docs/DATABASE_SCHEMA.md",
+     "docs/PROVA_E140_MAIN.md",
+     "site-supabase/supabase/migrations/20270101030000_erro_do_cliente_grava_o_que_o_navegador_manda.sql",
+     "site-supabase/supabase/tests/database/client_errors.test.sql",
+     "site-supabase/supabase/volta/20270101030000_erro_do_cliente_grava_o_que_o_navegador_manda.volta.sql"
+    ]
+   },
    {
     "sha": "1b3f572",
     "date": "2027-01-01",
@@ -96056,15 +96153,6 @@
      "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
      "tests/api/notifications.test.ts"
     ]
-   },
-   {
-    "sha": "bdbde58",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix(e2e): assercao do Playwright espera 15 s no CI (#849) (#886)",
-    "files": [
-     "playwright.config.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -96081,6 +96169,14 @@
     4
    ],
    [
+    "docs/DATABASE_DICTIONARY.md",
+    3
+   ],
+   [
+    "docs/DATABASE_SCHEMA.md",
+    2
+   ],
+   [
     "docs/execucao/DECISAO_E490_ETAPAS_SEM_EVIDENCIA.md",
     2
    ],
@@ -96094,10 +96190,6 @@
    ],
    [
     "api/shared-selections.ts",
-    2
-   ],
-   [
-    "docs/DATABASE_DICTIONARY.md",
     2
    ],
    [
@@ -96133,19 +96225,15 @@
     2
    ],
    [
-    "docs/conteudo/LOTE1_FICHAS_20261202.md",
+    "docs/PROVA_E140_MAIN.md",
     1
    ],
    [
-    "scripts/e490/contar-etapas.mjs",
+    "site-supabase/supabase/migrations/20270101030000_erro_do_cliente_grava_o_que_o_navegador_manda.sql",
     1
    ],
    [
-    "tests/e490-contador.node.mjs",
-    1
-   ],
-   [
-    "site-supabase/supabase/migrations/20261231200000_retorno_ao_cliente_ao_fechar.sql",
+    "site-supabase/supabase/tests/database/client_errors.test.sql",
     1
    ]
   ]

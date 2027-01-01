@@ -4,8 +4,8 @@
  "stack": {
   "linguagens": [
    "TypeScript (988)",
-   "Markdown (258)",
-   "SQL (229)",
+   "Markdown (259)",
+   "SQL (231)",
    "JavaScript (122)",
    "JSON (114)",
    "CSS (37)",
@@ -1174,6 +1174,11 @@
    "arquivo": "docs/PLANO_WORKFLOWS_100_ETAPAS_20260927.md",
    "titulo": "Plano de correções e melhorias — GitHub Actions (100 etapas)",
    "linhas": 505
+  },
+  {
+   "arquivo": "docs/PROVA_E140_MAIN.md",
+   "titulo": "Prova E140 sobre a main 1b3f572f92eee76093940d1d0c4fc70a504ab8a5",
+   "linhas": 76
   },
   {
    "arquivo": "docs/REACT_BITS_MOTION_AUDIT.md",

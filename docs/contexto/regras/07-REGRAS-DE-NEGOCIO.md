@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1b3f572f92` · branch `main` · 2027-01-01 16:13 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a3585ab2b5` · branch `main` · 2027-01-01 18:32 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -856,7 +856,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `open_customer_vault` | vault_access_requires_who_reason_and_target | `site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql` |
 | `get_briefing_asset_retention_candidates` | invalid_batch_size | `site-supabase/supabase/migrations/20261227060000_bloqueio_do_titular.sql` |
 | `approval_activity_for_email_hash` | invalid_approval_email_hash | `site-supabase/supabase/migrations/20261229120000_aprovacao_chega_ao_vendedor.sql` |
-| `record_site_client_errors` | p_events precisa ser um array | `site-supabase/supabase/migrations/20261229200000_client_errors.sql` |
 | `close_site_quote_with_outcome` | invalid_quote_outcome | `site-supabase/supabase/migrations/20261230113000_vigia_do_comercial.sql` |
 | `close_site_quote_with_outcome` | loss_reason_required | `site-supabase/supabase/migrations/20261230113000_vigia_do_comercial.sql` |
 | `close_site_quote_with_outcome` | won_has_no_loss_reason | `site-supabase/supabase/migrations/20261230113000_vigia_do_comercial.sql` |
@@ -873,6 +872,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `create_site_shared_selection` | invalid_kit_reference_set | `site-supabase/supabase/migrations/20261231233000_link_sabe_se_quem_montou.sql` |
 | `create_site_shared_selection` | invalid_shared_selection_item | `site-supabase/supabase/migrations/20261231233000_link_sabe_se_quem_montou.sql` |
 | `create_site_shared_selection` | shared_selection_rate_limit_exceeded | `site-supabase/supabase/migrations/20261231233000_link_sabe_se_quem_montou.sql` |
+| `record_site_client_errors` | p_events precisa ser um array | `site-supabase/supabase/migrations/20270101030000_erro_do_cliente_grava_o_que_o_navegador_manda.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -2438,7 +2438,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (6566 testes em 632 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6574 testes em 632 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2510,6 +2510,7 @@ _nenhum item encontrado_
 | `tests/smoke-deployment.node.mjs` | 22 | aprova um deployment saudável consultando cada rota uma única vez · reprova status inesperado sem repetir a rota · o 503 do health entra na mensagem com o código do problema · o 5xx de uma página HTML nao despeja o corpo no log … |
 | `tests/api/kit-ai.test.ts` | 22 | kitAiRequestSchema · recusa frase curta e nome longo · aceita os dois modos dentro dos tetos · applyKitSuggestion (Z-177) … |
 | `site-supabase/supabase/tests/database/approval_events.test.sql` | 21 | eventos de aprovacao vivem no schema privado · existe a RPC de escrita do evento · existe a RPC de leitura do evento · anon nao le nem escreve a tabela direto … |
+| `site-supabase/supabase/tests/database/client_errors.test.sql` | 21 | tabela de erros do cliente existe · chave primaria e o id · guarda a ocorrencia para idempotencia · guarda a classe do erro … |
 | `site-supabase/supabase/tests/database/customer_quote_assets.test.sql` | 21 | authenticated executa get_my_quote_request · anon não executa get_my_quote_request · fixture: anexo vinculado e não verificado existe · o detalhe traz a chave assets como lista … |
 | `src/lib/http.test.ts` | 21 | transporte dos formulários · recusa endpoint malformado antes de chamar fetch · envia JSON com chave de idempotência apenas para a API do site · aceita rota server-side de mesma origem sem expor outro host … |
 | `site-supabase/supabase/tests/database/approval_activity_by_email.test.sql` | 20 | consulta de aprovacao por e-mail do operador existe · anon nao consulta a aprovacao pela porta do operador · site_api nao usa a porta do operador · authenticated chama a consulta (a checagem de operador fica dentro) … |
@@ -2570,7 +2571,6 @@ _nenhum item encontrado_
 | `tests/ui/aviso-de-rascunho.test.ts` | 14 | N-139 · aviso de rascunho recuperado com data e saída · anuncia o rascunho recuperado com papel amigável e nome próprio · mostra a data no formato brasileiro e a retenção · dá uma saída explícita sem apagar o formulário … |
 | `e2e/feed-shell.mobile.spec.ts` | 13 | feed de tela cheia · mostra um item por tela, anuncia a posição e avança pelas setas · a barra inferior tem as cinco saídas e o contador da seleção · o feed não rola na horizontal no celular … |
 | `shared/campaignToken.test.ts` | 13 | token da campanha compartilhada (Z-093) · assina e verifica o mesmo conteudo · recusa token adulterado, com outro segredo e com formato invalido · vence depois de 30 dias e ignora emissao no futuro … |
-| `site-supabase/supabase/tests/database/client_errors.test.sql` | 13 | tabela de erros do cliente existe · chave primaria e o id · guarda a ocorrencia para idempotencia · guarda a classe do erro … |
 | `src/lib/customerAccount.rpc.test.ts` | 13 | RPCs da Área do Cliente · aceita somente o contrato de leitura esperado para o histórico · não mascara JSON malformado como um histórico vazio · rejeita detalhe e confirmação de ajuste com identificadores ou datas inválidas … |
 | `src/lib/search.test.ts` | 13 | busca assistida · normaliza acentos, caixa e espaços sem transportar operadores · expande sinônimos como alternativas da mesma dimensão · descarta linguagem de preço e contexto quando há um objeto pesquisável … |
 | `src/pages/ApprovalPage.test.tsx` | 13 | ApprovalPage (Z-206) · mostra o resumo de 30 s que veio na capa assinada · com itens, o card social mostra a caixa do kit (Z-176) · o card da capa assinada desenha o nome da campanha quando ainda não há item (Z-212) … |
