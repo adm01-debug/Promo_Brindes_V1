@@ -12,8 +12,14 @@ insert into auth.users (id, email, email_confirmed_at) values
 create function pg_temp.como(p_user text) returns void language sql as $$
   select set_config('request.jwt.claims', format('{"sub":"%s","role":"authenticated"}', p_user), true);
 $$;
-create function pg_temp.sem_conta() returns void language sql as $$
-  select set_config('request.jwt.claims', null, true);
+-- Sem conta: set_config(..., '') nao basta. A leitura seguinte do auth.uid() ve
+-- "existe claim, ainda que vazia" e so devolve NULL na linha; a funcao de sessao,
+-- chamada depois, ja ve a claims vazia como valor. Dentro do bloco, o set_config
+-- e lido pela leitura seguinte no mesmo estado.
+create function pg_temp.sem_conta() returns void language plpgsql as $$
+begin
+  perform set_config('request.jwt.claims', '', true);
+end;
 $$;
 create function pg_temp.chave() returns text language sql as $$
   select encode(sha256(convert_to('chave-de-gestao-do-teste', 'UTF8')), 'hex');
@@ -24,6 +30,7 @@ create temp table criados (rotulo text, token uuid);
 select pg_temp.como('aaaaaaaa-1111-4000-8000-00000000000a');
 select is(public.has_site_customer_session(), true, 'titular logado e confirmado e reconhecido pela conta');
 
+-- 2. Sem sessao, ninguem e conta.
 select pg_temp.sem_conta();
 select is(public.has_site_customer_session(), false, 'sem sessao a conferencia responde sem conta e sem erro');
 
