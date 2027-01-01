@@ -62,3 +62,48 @@ Para cada SKU, depois da grava??o:
 | PD-80043 | | | | |
 | 03006 | | | | |
 | CH-00060 | | | | |
+# Lote 1 das fichas: os 10 produtos e os campos de m?dia pendentes (Z-144)
+
+Registro nominal. Ainda **n?o** ? entrega: as m?dias (v?deo, foto na m?o, closes) precisam ser
+gravadas. Nada aqui inventa arquivo de m?dia.
+
+## AS-00701 ? Garrafa em aluminio reciclado personalizado
+- `videoUso`: ausente ? `tamanhoNaMao`: ausente ? `texturas`: ausente (0 m?dia)
+- texturas atuais: 0 ? v?deo: n?o
+
+## PB-00063 ? Conj. De garfo e faca inox / madeira / bambu com estojo- 3 pçs persona
+- `videoUso`: ausente ? `tamanhoNaMao`: ausente ? `texturas`: ausente (0 m?dia)
+- texturas atuais: 0 ? v?deo: n?o
+
+## 18910 ? Garrafa térmica 1L c/ 2 canecas personalizado
+- `videoUso`: ausente ? `tamanhoNaMao`: ausente ? `texturas`: ausente (0 m?dia)
+- texturas atuais: 0 ? v?deo: n?o
+
+## 00708P ? Suporte de celular com alcance
+- `videoUso`: ausente ? `tamanhoNaMao`: ausente ? `texturas`: ausente (0 m?dia)
+- texturas atuais: 0 ? v?deo: n?o
+
+## 19008 ? Bolsa térmica 6 litros personalizado
+- `videoUso`: ausente ? `tamanhoNaMao`: ausente ? `texturas`: ausente (0 m?dia)
+- texturas atuais: 0 ? v?deo: n?o
+
+## CC-87708 ? Caneta chaveiro em metal retangular personalizado
+- `videoUso`: ausente ? `tamanhoNaMao`: ausente ? `texturas`: ausente (0 m?dia)
+- texturas atuais: 0 ? v?deo: n?o
+
+## TE-01053 ? Porta condimentos em bambu com acessórios personalizado
+- `videoUso`: ausente ? `tamanhoNaMao`: ausente ? `texturas`: ausente (0 m?dia)
+- texturas atuais: 0 ? v?deo: n?o
+
+## PD-80043 ? Conj. Para queijo em bambu / madeira / inox personalizado
+- `videoUso`: ausente ? `tamanhoNaMao`: ausente ? `texturas`: ausente (0 m?dia)
+- texturas atuais: 0 ? v?deo: n?o
+
+## 03006 ? Copo personalizado de 350 ml
+- `videoUso`: ausente ? `tamanhoNaMao`: ausente ? `texturas`: ausente (0 m?dia)
+- texturas atuais: 0 ? v?deo: n?o
+
+## CH-00060 ? Chaveiro em metal cromado fosco personalizado
+- `videoUso`: ausente ? `tamanhoNaMao`: ausente ? `texturas`: ausente (0 m?dia)
+- texturas atuais: 0 ? v?deo: n?o
+
