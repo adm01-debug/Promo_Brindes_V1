@@ -20,7 +20,7 @@ export function lerTabela(texto) {
     if (!s.startsWith('|')) { dentro = false; continue; }
     const celulas = s.split('|').slice(1, -1).map((c) => c.trim());
     if (celulas.length < 5) continue;
-    if (celulas[0].replace(/[\`*]/g, '').toUpperCase() === 'ETAPA') { dentro = true; continue; }
+    if (celulas[0].replace(/[`*]/g, '').toUpperCase() === 'ETAPA') { dentro = true; continue; }
     if (!dentro) continue;
     if (/^[-:\s]+$/.test(celulas[0])) continue;
     linhas.push({
