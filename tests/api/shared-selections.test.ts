@@ -68,21 +68,25 @@ describe('links persistentes de seleção', () => {
   it('grava no banco que o link nasceu com a conta e devolve isso na leitura', async () => {
     configure();
     const session = 'Bearer ' + 'a'.repeat(40) + '.eyJzdWIiOiJ1c3VhcmlvIn0.' + 'b'.repeat(40);
-    const createFetch = vi.fn().mockResolvedValue(new Response(JSON.stringify({ token, expiresAt: '2026-10-11T12:00:00.000Z', criadoPelaConta: true }), { status: 200 }));
+    // 1a chamada: a conferencia da conta (has_site_customer_session); 2a: a criacao.
+    const createFetch = vi.fn()
+      .mockResolvedValueOnce(new Response('true', { status: 200 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ token, expiresAt: '2026-10-11T12:00:00.000Z', criadoPelaConta: true }), { status: 200 }));
     vi.stubGlobal('fetch', createFetch);
     const created = responseDouble();
     const createRequest = request({ action: 'create', items: [item] });
-    createRequest.headers = { ...(createRequest.headers || {}), authorization: session };
-    await handler(createRequest, created);
+    createRequest.headers = { ...createRequest.headers, authorization: session };
+    await handler(createRequest, created.response);
     expect(created.result.statusCode).toBe(201);
-    const [, createInit] = createFetch.mock.calls[0] as [string, RequestInit];
+    expect(String(createFetch.mock.calls[0]?.[0])).toContain('/rpc/has_site_customer_session');
+    const [, createInit] = createFetch.mock.calls[1] as [string, RequestInit];
     expect(JSON.parse(String(createInit.body)).p_created_with_account).toBe(true);
     expect(created.result.body).toMatchObject({ criadoPelaConta: true });
 
     const readFetch = vi.fn().mockResolvedValue(new Response(JSON.stringify({ items: [item], expiresAt: '2026-10-11T12:00:00.000Z', criadoPelaConta: true }), { status: 200 }));
     vi.stubGlobal('fetch', readFetch);
     const read = responseDouble();
-    await handler(request({ action: 'read', token }), read);
+    await handler(request({ action: 'read', token }), read.response);
     expect(read.result.statusCode).toBe(200);
     expect(read.result.body).toMatchObject({ criadoPelaConta: true });
   });

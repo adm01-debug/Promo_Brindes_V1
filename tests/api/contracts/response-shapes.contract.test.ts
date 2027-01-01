@@ -94,7 +94,8 @@ describe('shape golden das respostas dos POST públicos (E-032)', () => {
         ['/create_site_shared_selection', 200, { token: SELECTION_TOKEN, expiresAt: EXPIRES_AT }],
       ]);
       expect(result.statusCode).toBe(201);
-      expect(result.body).toEqual({ token: SELECTION_TOKEN, managementToken: expect.stringMatching(UUID), expiresAt: EXPIRES_AT });
+      // Z-196: a criacao tambem diz, pelo banco, se o link nasceu com a conta aberta.
+      expect(result.body).toEqual({ token: SELECTION_TOKEN, managementToken: expect.stringMatching(UUID), expiresAt: EXPIRES_AT, criadoPelaConta: false });
     });
 
     it('shared-selections read 200: referências públicas e validade', async () => {

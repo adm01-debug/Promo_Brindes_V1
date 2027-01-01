@@ -117,3 +117,24 @@ $$;
 
 revoke all on function public.get_site_shared_selection(uuid, text) from public, anon, authenticated;
 grant execute on function public.get_site_shared_selection(uuid, text) to site_api, service_role;
+
+-- Z-196: quem montou o link, conferido pelo banco. Reaproveita a mesma prova de
+-- identidade do vinculo existente (e-mail do titular confirmado, Z-198): o link
+-- so nasce "proprio" quando essa prova existe no instante da criacao.
+create or replace function public.has_site_customer_session()
+returns boolean
+language plpgsql
+stable
+security definer
+set search_path = ''
+as $$
+begin
+  return site_private.current_titular_verified_email() is not null;
+end;
+$$;
+
+comment on function public.has_site_customer_session() is
+  'Z-196: true quando quem chama tem conta de titular com e-mail confirmado. Marca no link que ele nasceu com a conta aberta; nao devolve dado algum.';
+
+revoke all on function public.has_site_customer_session() from public, anon;
+grant execute on function public.has_site_customer_session() to authenticated, site_api, service_role;

@@ -3,7 +3,7 @@ import { createSharedSelection, linkSharedSelectionsToRequest, readApprovalRespo
 import { encryptPresentPayload } from '../shared/presentToken.js';
 import { presentTokenSecret } from './_lib/presentTokenSecret.js';
 import { errorClass, logServerError } from './_lib/observability.js';
-import { SiteDatabaseError, getSiteDatabaseConfig, userApiKey } from './_lib/siteDatabase.js';
+import { SiteDatabaseError, getSiteDatabaseConfig } from './_lib/siteDatabase.js';
 import { allowedSiteOrigins } from './_lib/siteOrigin.js';
 import type { FieldIssue } from './_lib/apiError.js';
 import { fieldsFromZodError } from './_lib/schemas/zodFields.js';
@@ -32,6 +32,8 @@ function requestIp(request: ApiRequest): string {
 // Z-196: o vinculo do link e com a PESSOA (Z-198), conferida pelo banco no mesmo
 // instante da criacao. O navegador nao prova nada: a prova e o token do titular.
 // Falha aqui nunca impede o link; ela so tira a marca de "montado pela conta".
+const publicSiteKey = (config: { publishableKey: string | null; serviceCredential: string }) => config.publishableKey || config.serviceCredential;
+
 async function createdWithAccount(request: ApiRequest): Promise<boolean> {
   const authorization = header(request, 'authorization');
   if (!/^Bearer\s+\S/i.test(authorization)) return false;
@@ -42,7 +44,7 @@ async function createdWithAccount(request: ApiRequest): Promise<boolean> {
     try {
       const response = await fetch(`${config.url}/rest/v1/rpc/has_site_customer_session`, {
         method: 'POST',
-        headers: { apikey: userApiKey(config), Authorization: authorization, 'Content-Type': 'application/json' },
+        headers: { apikey: publicSiteKey(config), Authorization: authorization, 'Content-Type': 'application/json' },
         body: '{}',
         signal: controller.signal,
       });

@@ -91,4 +91,13 @@ $$;
 revoke all on function public.get_site_shared_selection(uuid, text) from public, anon, authenticated;
 grant execute on function public.get_site_shared_selection(uuid, text) to site_api, service_role;
 
+-- 3. A conferencia da conta some com a volta; nada mais a chama.
+begin;
+do $$
+begin
+  if to_regprocedure('public.has_site_customer_session()') is not null then
+    drop function public.has_site_customer_session();
+  end if;
+end
+$$;
 commit;
