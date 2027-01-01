@@ -6,7 +6,7 @@
   "shared/site-database.types.ts",
   "site-supabase/supabase/migrations"
  ],
- "migrations": 137,
+ "migrations": 138,
  "seeds": [],
  "avisos": [
   "8 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -205,6 +205,7 @@
   "site_private.notification_request_suppressed",
   "site_private.open_customer_vault",
   "site_private.publicar_lead_captado",
+  "site_private.publicar_resumo_ao_fechar",
   "site_private.queue_briefing_asset_deletion",
   "site_private.quote_idle_milestone",
   "site_private.quote_notification_payload",
@@ -454,6 +455,13 @@
    "evento": "insert or update of status",
    "tabela": "site_private.quote_requests",
    "funcao": "site_private.record_quote_status_event"
+  },
+  {
+   "nome": "quote_requests_resumo_ao_fechar",
+   "quando": "after",
+   "evento": "update of status",
+   "tabela": "site_private.quote_requests",
+   "funcao": "site_private.publicar_resumo_ao_fechar"
   },
   {
    "nome": "quote_requests_segurar_lead",
@@ -4389,6 +4397,7 @@
     "quote_requests_lead_removido",
     "quote_requests_publicar_lead",
     "quote_requests_record_customer_event",
+    "quote_requests_resumo_ao_fechar",
     "quote_requests_segurar_lead",
     "quote_requests_set_updated_at"
    ],

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6ab92bb9d9` · branch `main` · 2027-01-01 09:49 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `69cd3b354e` · branch `main` · 2027-01-01 10:11 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -649,6 +649,7 @@ Nenhuma nova.
 | quote_requests_lead_removido | AFTER DELETE | `site_private.quote_requests` | `lead_captado_removido` |  |
 | contact_requests_lead_removido | AFTER DELETE | `site_private.contact_requests` | `lead_captado_removido` |  |
 | quote_request_events_loss_reason | BEFORE INSERT | `site_private.quote_request_events` | `assert_quote_loss_reason` |  |
+| quote_requests_resumo_ao_fechar | AFTER UPDATE OF STATUS | `site_private.quote_requests` | `publicar_resumo_ao_fechar` |  |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -2437,7 +2438,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (6547 testes em 630 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6556 testes em 631 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2647,6 +2648,7 @@ _nenhum item encontrado_
 | `site-supabase/supabase/tests/database/email_normalization.test.sql` | 9 | normalize_email tira espaços e baixa a caixa · valor já normalizado permanece idêntico (idempotente) · quote_requests rejeita e-mail com maiúsculas não normalizado · quote_requests rejeita e-mail com espaço não normalizado … |
 | `site-supabase/supabase/tests/database/funil_do_site.test.sql` | 9 | o funil existe como funcao do banco · o retrato tem as etapas e a contagem por status · sao cinco etapas, na ordem do que o cliente vive · a primeira etapa e o pedido recebido … |
 | `site-supabase/supabase/tests/database/privacy_notice_versions.test.sql` | 9 | versão vigente está sem prazo de expiração · versão anterior (2026-12-27) tem data-limite de 30 dias após o merge · versão de 2026-12-12 mantém a data-limite original · versão de 2026-12-09 mantém a data-limite original … |
+| `site-supabase/supabase/tests/database/retorno_ao_cliente_ao_fechar.test.sql` | 9 | fechar o pedido publica um resumo do atendimento para o cliente · sem resposta anterior, o resumo traz o texto padrao · o fechamento continua sendo publicado na linha do tempo do cliente · o resumo leva a ultima resposta que o cliente recebeu … |
 | `src/components/BackofficeApprovalActivity.test.tsx` | 9 | respostas do link de aprovacao no back-office (Z-218) · aceita o link inteiro, o codigo solto, e recusa o resto · mostra quem respondeu, quando e o que respondeu · Z-210: a linha do pedido de ajuste leva o recado de quem pediu … |
 | `src/components/BriefingAssetUploader.test.tsx` | 9 | privacidade de anexos durante troca de sessão · ignora upload da sessão anterior após %s · registra briefing_asset_uploaded com faixa de tamanho, nunca o byte exato · não registra briefing_asset_uploaded quando o envio é barrado pela sessão … |
 | `src/components/MobileHomeGate.test.tsx` | 9 | porta da home mobile (Z-055) · flag desligada mantém a home mesmo no celular · flag ligada no celular abre o feed como raiz indexável · flag ligada em tela larga continua na home … |
@@ -2740,8 +2742,7 @@ _nenhum item encontrado_
 | `tests/api/present-page.test.ts` | 7 | Z-290: rota do presente · devolve o envelope so pelo JSON, com noindex e sem cache · explica o 404 em JSON quando o token nao abre · recusa metodo que nao seja GET ou HEAD … |
 | `tests/api/validatedHandler.test.ts` | 7 | validatedHandler · chama fn com body válido · retorna 422 quando body inválido · retorna 422 com fields quando campo ausente … |
 | `tests/ui/menu-celular-modal.test.ts` | 7 | N-125 · menu de celular como diálogo de verdade · o diálogo é nomeado pelo título visível · o fechar fica dentro do painel, antes do resto da navegação · o cabeçalho do painel tem estilo próprio … |
-| `e2e/contraste.mobile.spec.ts` | 6 | botão principal do quiz · é legível na tela de ${nome} · feed no modo escuro · botões, barra inferior e chip da jornada continuam legíveis … |
-| … +330 linhas — lista completa em `context.json` | | |
+| … +331 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

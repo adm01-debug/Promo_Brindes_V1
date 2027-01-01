@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6ab92bb9d9` · branch `main` · 2027-01-01 09:49 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `69cd3b354e` · branch `main` · 2027-01-01 10:11 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -189,6 +189,7 @@
 - `open_customer_vault`
 - `owns_my_briefing_asset_path`
 - `publicar_lead_captado`
+- `publicar_resumo_ao_fechar`
 - `publish_site_quote_proposal`
 - `purge_archived_customer_selections`
 - `purge_site_admin_audit_logs`
@@ -309,7 +310,7 @@ Middleware matcher (Next.js): nenhum
 | revoke | anon | all | `create_my_briefing_asset` |
 | revoke | anon, authenticated | all | `evento_publicacao_falha_id_seq` |
 | revoke | authenticated | all | `create_my_briefing_asset` |
-| revoke | public | all | `site_private.is_valid_proposal_storage_path`, `create_my_briefing_asset`, `v_site_demand_by_sector`, `site_private.assert_quote_loss_reason` |
+| revoke | public | all | `site_private.is_valid_proposal_storage_path`, `create_my_briefing_asset`, `v_site_demand_by_sector`, `site_private.assert_quote_loss_reason`, `site_private.publicar_resumo_ao_fechar` |
 | revoke | public, anon | all | `claim_my_quote_requests`, `get_my_quote_requests`, `get_my_quote_request`, `get_my_proposal_document`, `get_my_quote_request`, `get_my_quote_requests`, `get_my_quote_request`, `request_my_quote_adjustment`, `get_my_quote_request`, `get_my_quote_request`, `get_my_quote_request`, `get_my_quote_requests`, `list_my_selections`, `save_my_selection`, `set_my_selection_archived` … +27 |
 | revoke | public, anon | execute | `get_site_notification_delivery_report`, `reprocess_site_notification_deliveries`, `cancel_site_notification_backlog`, `update_site_quote_status` |
 | revoke | public, anon, authenticated | all | `site_private`, `create_site_quote_request`, `create_site_contact_request`, `create_site_contact_request`, `create_site_quote_request`, `create_site_contact_request`, `site_private.quote_adjustment_requests`, `create_site_quote_request`, `site_private.purge_expired_site_data`, `run_site_data_retention`, `create_site_shared_selection`, `get_site_shared_selection`, `revoke_site_shared_selection`, `site_private.enqueue_quote_confirmations`, `claim_site_notification_deliveries` … +170 |

@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "6ab92bb9d9e42cf5af2502ac2b188c393df69c22",
+  "sha": "69cd3b354e55edc331009a97834ddf27ecdc6d11",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2027-01-01 09:49 UTC",
-  "files_total": 1819,
-  "code_files": 1342,
-  "code_lines": 191769,
+  "generated_at": "2027-01-01 10:11 UTC",
+  "files_total": 1822,
+  "code_files": 1345,
+  "code_lines": 192006,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "321466778e3bf671",
+ "facts_hash": "1f284f63be3cb897",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -375,7 +375,7 @@
   "languages": {
    ".ts": 681,
    ".tsx": 307,
-   ".sql": 226,
+   ".sql": 229,
    ".mjs": 119,
    ".py": 8,
    ".js": 1
@@ -3812,6 +3812,15 @@
     "condition": "",
     "each": "row",
     "src": "site-supabase/supabase/migrations/20261230235900_motivos_de_perda_aprovados.sql"
+   },
+   {
+    "name": "quote_requests_resumo_ao_fechar",
+    "when": "AFTER UPDATE OF STATUS",
+    "table": "site_private.quote_requests",
+    "function": "publicar_resumo_ao_fechar",
+    "condition": "",
+    "each": "row",
+    "src": "site-supabase/supabase/migrations/20261231200000_retorno_ao_cliente_ao_fechar.sql"
    }
   ],
   "functions": {
@@ -6915,6 +6924,20 @@
      "site_private"
     ]
    },
+   "publicar_resumo_ao_fechar": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "site-supabase/supabase/migrations/20261231200000_retorno_ao_cliente_ao_fechar.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_resposta text; begin if new.status is not distinct from old.status or new.status <> 'closed' then return new; end if; if exists ( select 1 from site_private.quote_request_events evento where evento.quote_request_id = new.id and evento.event_type = 'commercial_outcome' ) then return new; end if; if exists ( select 1 from site_private.quote_request_events evento where evento.quote_request_id = new.id and evento.title = 'Resumo do atendimento' ) then return new; end if; select evento.description into v_resposta from site_private.quote_request_events evento where evento.quote_request_id = new.id and evento.audience = 'customer' and evento.event_type = 'message' and evento.description i …",
+    "raises": [],
+    "tables": [
+     "site_private",
+     "v_resposta"
+    ]
+   },
    "create_site_shared_selection": {
     "args": "p_items jsonb, p_management_token_hash text, p_identifier_hash text, p_branding jsonb default null, p_logo_consent boolean default false, p_created_with_account boolean default false",
     "returns": "jsonb",
@@ -7644,6 +7667,7 @@
    "site-supabase/supabase/migrations/20261230230000_approval_note.sql",
    "site-supabase/supabase/migrations/20261230235900_motivos_de_perda_aprovados.sql",
    "site-supabase/supabase/migrations/20261231010000_vigia_do_comercial_por_sequencia.sql",
+   "site-supabase/supabase/migrations/20261231200000_retorno_ao_cliente_ao_fechar.sql",
    "site-supabase/supabase/migrations/20261231233000_link_sabe_se_quem_montou.sql"
   ],
   "rls": {
@@ -12704,6 +12728,14 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "site_private.publicar_resumo_ao_fechar",
+    "objkind": "function",
+    "roles": "public",
+    "src": "site-supabase/supabase/migrations/20261231200000_retorno_ao_cliente_ao_fechar.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "create_site_shared_selection",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -16737,8 +16769,8 @@
   },
   {
    "module": "site-supabase",
-   "files": 217,
-   "lines": 37042,
+   "files": 220,
+   "lines": 37279,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -37112,6 +37144,42 @@
     "name": "protocol é not null"
    },
    {
+    "file": "site-supabase/supabase/tests/database/retorno_ao_cliente_ao_fechar.test.sql",
+    "name": "fechar o pedido publica um resumo do atendimento para o cliente"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/retorno_ao_cliente_ao_fechar.test.sql",
+    "name": "sem resposta anterior, o resumo traz o texto padrao"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/retorno_ao_cliente_ao_fechar.test.sql",
+    "name": "o fechamento continua sendo publicado na linha do tempo do cliente"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/retorno_ao_cliente_ao_fechar.test.sql",
+    "name": "o resumo leva a ultima resposta que o cliente recebeu"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/retorno_ao_cliente_ao_fechar.test.sql",
+    "name": "gravar de novo o mesmo estagio nao repete o resumo"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/retorno_ao_cliente_ao_fechar.test.sql",
+    "name": "pedido fechado pelo desfecho fala com o cliente uma vez so"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/retorno_ao_cliente_ao_fechar.test.sql",
+    "name": "trocar de estagio sem fechar nao publica resumo"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/retorno_ao_cliente_ao_fechar.test.sql",
+    "name": "a funcao do gatilho nao pode ser chamada diretamente"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/retorno_ao_cliente_ao_fechar.test.sql",
+    "name": "usuario sem cadastro de operador nao registra desfecho"
+   },
+   {
     "file": "site-supabase/supabase/tests/database/security_definer_grants.test.sql",
     "name": "anon nao muda status de orcamento"
    },
@@ -55849,6 +55917,15 @@
     "condition": "",
     "each": "row",
     "src": "site-supabase/supabase/migrations/20261230235900_motivos_de_perda_aprovados.sql"
+   },
+   {
+    "name": "quote_requests_resumo_ao_fechar",
+    "when": "AFTER UPDATE OF STATUS",
+    "table": "site_private.quote_requests",
+    "function": "publicar_resumo_ao_fechar",
+    "condition": "",
+    "each": "row",
+    "src": "site-supabase/supabase/migrations/20261231200000_retorno_ao_cliente_ao_fechar.sql"
    }
   ],
   "db_functions": {
@@ -58952,6 +59029,20 @@
      "site_private"
     ]
    },
+   "publicar_resumo_ao_fechar": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "site-supabase/supabase/migrations/20261231200000_retorno_ao_cliente_ao_fechar.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_resposta text; begin if new.status is not distinct from old.status or new.status <> 'closed' then return new; end if; if exists ( select 1 from site_private.quote_request_events evento where evento.quote_request_id = new.id and evento.event_type = 'commercial_outcome' ) then return new; end if; if exists ( select 1 from site_private.quote_request_events evento where evento.quote_request_id = new.id and evento.title = 'Resumo do atendimento' ) then return new; end if; select evento.description into v_resposta from site_private.quote_request_events evento where evento.quote_request_id = new.id and evento.audience = 'customer' and evento.event_type = 'message' and evento.description i …",
+    "raises": [],
+    "tables": [
+     "site_private",
+     "v_resposta"
+    ]
+   },
    "create_site_shared_selection": {
     "args": "p_items jsonb, p_management_token_hash text, p_identifier_hash text, p_branding jsonb default null, p_logo_consent boolean default false, p_created_with_account boolean default false",
     "returns": "jsonb",
@@ -61498,6 +61589,7 @@
    "open_customer_vault",
    "owns_my_briefing_asset_path",
    "publicar_lead_captado",
+   "publicar_resumo_ao_fechar",
    "publish_site_quote_proposal",
    "purge_archived_customer_selections",
    "purge_site_admin_audit_logs",
@@ -66549,6 +66641,14 @@
     "objkind": "function",
     "roles": "site_api, service_role",
     "src": "site-supabase/supabase/migrations/20261231010000_vigia_do_comercial_por_sequencia.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "site_private.publicar_resumo_ao_fechar",
+    "objkind": "function",
+    "roles": "public",
+    "src": "site-supabase/supabase/migrations/20261231200000_retorno_ao_cliente_ao_fechar.sql"
    },
    {
     "kind": "revoke",
@@ -75372,6 +75472,10 @@
    "lines": 153,
    "uses_service_role": true
   },
+  "site-supabase/supabase/migrations/20261231200000_retorno_ao_cliente_ao_fechar.sql": {
+   "path": "site-supabase/supabase/migrations/20261231200000_retorno_ao_cliente_ao_fechar.sql",
+   "lines": 74
+  },
   "site-supabase/supabase/migrations/20261231233000_link_sabe_se_quem_montou.sql": {
    "path": "site-supabase/supabase/migrations/20261231233000_link_sabe_se_quem_montou.sql",
    "lines": 145,
@@ -77624,6 +77728,22 @@
     "protocol é not null"
    ]
   },
+  "site-supabase/supabase/tests/database/retorno_ao_cliente_ao_fechar.test.sql": {
+   "path": "site-supabase/supabase/tests/database/retorno_ao_cliente_ao_fechar.test.sql",
+   "lines": 140,
+   "is_test": true,
+   "tests": [
+    "fechar o pedido publica um resumo do atendimento para o cliente",
+    "sem resposta anterior, o resumo traz o texto padrao",
+    "o fechamento continua sendo publicado na linha do tempo do cliente",
+    "o resumo leva a ultima resposta que o cliente recebeu",
+    "gravar de novo o mesmo estagio nao repete o resumo",
+    "pedido fechado pelo desfecho fala com o cliente uma vez so",
+    "trocar de estagio sem fechar nao publica resumo",
+    "a funcao do gatilho nao pode ser chamada diretamente",
+    "usuario sem cadastro de operador nao registra desfecho"
+   ]
+  },
   "site-supabase/supabase/tests/database/security_definer_grants.test.sql": {
    "path": "site-supabase/supabase/tests/database/security_definer_grants.test.sql",
    "lines": 126,
@@ -77924,7 +78044,7 @@
   },
   "site-supabase/supabase/tests/database/titular_lgpd_rights.test.sql": {
    "path": "site-supabase/supabase/tests/database/titular_lgpd_rights.test.sql",
-   "lines": 770,
+   "lines": 778,
    "is_test": true,
    "temporal": [
     "('quote', '11111111-1111-4111-8111-111111111111', true, '2026-12-09', now() - interval '2 minutes', now() - interval '1 minute'),",
@@ -78082,6 +78202,10 @@
    "path": "site-supabase/supabase/volta/20261231010000_vigia_do_comercial_por_sequencia.volta.sql",
    "lines": 145,
    "uses_service_role": true
+  },
+  "site-supabase/supabase/volta/20261231200000_retorno_ao_cliente_ao_fechar.volta.sql": {
+   "path": "site-supabase/supabase/volta/20261231200000_retorno_ao_cliente_ao_fechar.volta.sql",
+   "lines": 15
   },
   "site-supabase/supabase/volta/20261231233000_link_sabe_se_quem_montou.volta.sql": {
    "path": "site-supabase/supabase/volta/20261231233000_link_sabe_se_quem_montou.volta.sql",
@@ -95488,10 +95612,22 @@
   }
  },
  "git": {
-  "sha": "6ab92bb9d9e42cf5af2502ac2b188c393df69c22",
+  "sha": "69cd3b354e55edc331009a97834ddf27ecdc6d11",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "69cd3b3",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "fix(comercial): fechar o pedido avisa o cliente com o resumo do atendimento (E262) (#915)",
+    "files": [
+     "site-supabase/supabase/migrations/20261231200000_retorno_ao_cliente_ao_fechar.sql",
+     "site-supabase/supabase/tests/database/retorno_ao_cliente_ao_fechar.test.sql",
+     "site-supabase/supabase/tests/database/titular_lgpd_rights.test.sql",
+     "site-supabase/supabase/volta/20261231200000_retorno_ao_cliente_ao_fechar.volta.sql"
+    ]
+   },
    {
     "sha": "6ab92bb",
     "date": "2027-01-01",
@@ -95856,18 +95992,6 @@
      "site-supabase/supabase/tests/database/vigia_do_comercial.test.sql",
      "site-supabase/supabase/volta/20261230235900_motivos_de_perda_aprovados.volta.sql"
     ]
-   },
-   {
-    "sha": "3e6e794",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "feat(z222): o SLA de primeira resposta mostra quando venceu, nao so quantas horas passaram (#880)",
-    "files": [
-     "api/_lib/pedidosParados.ts",
-     "shared/businessHours.test.ts",
-     "shared/businessHours.ts",
-     "tests/api/pedidos-parados.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -95944,11 +96068,11 @@
     2
    ],
    [
-    "api/_lib/sharedSelections.ts",
+    "site-supabase/supabase/migrations/20261231200000_retorno_ao_cliente_ao_fechar.sql",
     1
    ],
    [
-    "e2e/magazine.mobile.spec.ts",
+    "site-supabase/supabase/tests/database/retorno_ao_cliente_ao_fechar.test.sql",
     1
    ]
   ]

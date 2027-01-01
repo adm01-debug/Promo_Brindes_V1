@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6ab92bb9d9e42cf5af2502ac2b188c393df69c22` (2027-01-01T09:49:00Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `69cd3b354e55edc331009a97834ddf27ecdc6d11` (2027-01-01T10:11:01Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (988), Markdown (257), SQL (226), JavaScript (120), JSON (114), CSS (37), YAML (26), Python (8)
+- linguagens: TypeScript (988), Markdown (257), SQL (229), JavaScript (120), JSON (114), CSS (37), YAML (26), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: vercel-functions
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2025 |
+| arquivos_total | 2028 |
 | arquivos_codigo | 1114 |
 | linhas_codigo | 153894 |
 | rotas | 66 |
@@ -46,9 +46,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 23 |
 | edge_functions | 0 |
 | tabelas | 45 |
-| migrations | 137 |
+| migrations | 138 |
 | cron_jobs | 0 |
-| testes | 647 |
+| testes | 648 |
 | workflows | 22 |
 | scripts | 66 |
 | docs_md | 257 |
@@ -223,7 +223,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (201)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (200)
 - docs/execucao/PLANO_Z_PROGRESSO.md (69)
 - scripts/check-performance-budget.mjs (59)
 - src/styles.css (46)
@@ -489,6 +489,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2027-01-01 `69cd3b3` fix(comercial): fechar o pedido avisa o cliente com o resumo do atendimento (E262) (#915)
 - 2027-01-01 `6ab92bb` fix(z-196): a revista sabe pelo banco se o link nasceu com a conta (#920)
 - 2026-12-31 `83237e6` chore(docs): registra Z-217 e Z-218 adiadas por decisao do coordenador em 31/12 (mural 11118) (#919)
 - 2026-12-31 `1a9cae5` fix(feed): so promete personalizacao quando o produto permite (PF-19) (#918)
@@ -503,7 +504,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-31 `1ae48bc` feat: cinco elementos sem estilo ganham a aparência aprovada (#904)
 - 2026-12-31 `1c3817c` fix: prévia do kit compartilhado e da aprovação usa só texto do site ou capa com assinatura válida (#902)
 - 2026-12-31 `47849c4` docs(garimpo): registra os vereditos da tarde de 31/12 (#866, #875, #903, #904) (#905)
-- 2026-12-31 `fcdccf0` docs(garimpo): o inventario fecha a rodada de 31/12 com os vereditos provados (#903)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

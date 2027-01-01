@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6ab92bb9d9e42cf5af2502ac2b188c393df69c22",
+  "commit": "69cd3b354e55edc331009a97834ddf27ecdc6d11",
   "branch": "main",
-  "data_commit": "2027-01-01T09:49:00Z",
+  "data_commit": "2027-01-01T10:11:01Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "69cd3b3",
+    "data": "2027-01-01",
+    "assunto": "fix(comercial): fechar o pedido avisa o cliente com o resumo do atendimento (E262) (#915)"
+   },
    {
     "sha": "6ab92bb",
     "data": "2027-01-01",
@@ -126,22 +131,17 @@
     "sha": "f5f40ee",
     "data": "2026-12-31",
     "assunto": "chore: relatório da auditoria de branches remotas de 31/12 (#893)"
-   },
-   {
-    "sha": "5543e8e",
-    "data": "2026-12-31",
-    "assunto": "fix(crons): recusa por credencial grava heartbeat de falha (E140) (#891)"
    }
   ],
-  "arquivos_mudados_7d": 532,
+  "arquivos_mudados_7d": 535,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 201
+    "mudancas": 200
    },
    {
     "pasta": "site-supabase/supabase/migrations",
-    "mudancas": 137
+    "mudancas": 138
    },
    {
     "pasta": "src/components/feed",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "site-supabase/supabase/tests",
-    "mudancas": 114
+    "mudancas": 116
    },
    {
     "pasta": "docs/audits/marketing-20260909",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 201
+    "mudancas": 200
    },
    {
     "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -270,10 +270,6 @@
     "mudancas": 17
    },
    {
-    "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
-    "mudancas": 17
-   },
-   {
     "arquivo": "docs/inventario-afirmacoes/INVENTARIO.md",
     "mudancas": 17
    },
@@ -291,6 +287,10 @@
    },
    {
     "arquivo": "docs/AUTOMACAO_LOCAL.md",
+    "mudancas": 16
+   },
+   {
+    "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
     "mudancas": 16
    },
    {
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2025,
+  "arquivos_total": 2028,
   "arquivos_codigo": 1114,
   "linhas_codigo": 153894,
   "rotas": 66,
@@ -326,9 +326,9 @@
   "hooks": 23,
   "edge_functions": 0,
   "tabelas": 45,
-  "migrations": 137,
+  "migrations": 138,
   "cron_jobs": 0,
-  "testes": 647,
+  "testes": 648,
   "workflows": 22,
   "scripts": 66,
   "docs_md": 257
