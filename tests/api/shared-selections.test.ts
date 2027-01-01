@@ -63,6 +63,30 @@ describe('links persistentes de seleção', () => {
     expect(JSON.stringify(sent)).not.toContain('contact');
   });
 
+  // Z-196: o mesmo pedido, agora com a conta aberta, deixa o vinculo no banco;
+  // e o que volta na leitura e o banco quem diz, nao o navegador.
+  it('grava no banco que o link nasceu com a conta e devolve isso na leitura', async () => {
+    configure();
+    const session = 'Bearer ' + 'a'.repeat(40) + '.eyJzdWIiOiJ1c3VhcmlvIn0.' + 'b'.repeat(40);
+    const createFetch = vi.fn().mockResolvedValue(new Response(JSON.stringify({ token, expiresAt: '2026-10-11T12:00:00.000Z', criadoPelaConta: true }), { status: 200 }));
+    vi.stubGlobal('fetch', createFetch);
+    const created = responseDouble();
+    const createRequest = request({ action: 'create', items: [item] });
+    createRequest.headers = { ...(createRequest.headers || {}), authorization: session };
+    await handler(createRequest, created);
+    expect(created.result.statusCode).toBe(201);
+    const [, createInit] = createFetch.mock.calls[0] as [string, RequestInit];
+    expect(JSON.parse(String(createInit.body)).p_created_with_account).toBe(true);
+    expect(created.result.body).toMatchObject({ criadoPelaConta: true });
+
+    const readFetch = vi.fn().mockResolvedValue(new Response(JSON.stringify({ items: [item], expiresAt: '2026-10-11T12:00:00.000Z', criadoPelaConta: true }), { status: 200 }));
+    vi.stubGlobal('fetch', readFetch);
+    const read = responseDouble();
+    await handler(request({ action: 'read', token }), read);
+    expect(read.result.statusCode).toBe(200);
+    expect(read.result.body).toMatchObject({ criadoPelaConta: true });
+  });
+
   it('preserva a composição do kit e rejeita aritmética adulterada', async () => {
     configure();
     const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify({ token, expiresAt: '2026-10-11T12:00:00.000Z' }), { status: 200 }));

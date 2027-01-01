@@ -3,7 +3,7 @@ import { createSharedSelection, linkSharedSelectionsToRequest, readApprovalRespo
 import { encryptPresentPayload } from '../shared/presentToken.js';
 import { presentTokenSecret } from './_lib/presentTokenSecret.js';
 import { errorClass, logServerError } from './_lib/observability.js';
-import { SiteDatabaseError } from './_lib/siteDatabase.js';
+import { SiteDatabaseError, getSiteDatabaseConfig, userApiKey } from './_lib/siteDatabase.js';
 import { allowedSiteOrigins } from './_lib/siteOrigin.js';
 import type { FieldIssue } from './_lib/apiError.js';
 import { fieldsFromZodError } from './_lib/schemas/zodFields.js';
@@ -27,6 +27,35 @@ function requestIp(request: ApiRequest): string {
   return header(request, 'x-vercel-forwarded-for').split(',')[0]?.trim()
     || request.socket?.remoteAddress
     || 'unknown';
+}
+
+// Z-196: o vinculo do link e com a PESSOA (Z-198), conferida pelo banco no mesmo
+// instante da criacao. O navegador nao prova nada: a prova e o token do titular.
+// Falha aqui nunca impede o link; ela so tira a marca de "montado pela conta".
+async function createdWithAccount(request: ApiRequest): Promise<boolean> {
+  const authorization = header(request, 'authorization');
+  if (!/^Bearer\s+\S/i.test(authorization)) return false;
+  try {
+    const config = getSiteDatabaseConfig();
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 5_000);
+    try {
+      const response = await fetch(`${config.url}/rest/v1/rpc/has_site_customer_session`, {
+        method: 'POST',
+        headers: { apikey: userApiKey(config), Authorization: authorization, 'Content-Type': 'application/json' },
+        body: '{}',
+        signal: controller.signal,
+      });
+      if (!response.ok) return false;
+      const found = await response.json().catch(() => null);
+      return found === true;
+    } finally {
+      clearTimeout(timeout);
+    }
+  } catch (error) {
+    logServerError('shared_selection_account_check_failed', { errorClass: errorClass(error) });
+    return false;
+  }
 }
 
 function body(request: ApiRequest): Record<string, unknown> {
@@ -92,7 +121,7 @@ export default async function handler(request: ApiRequest, response: ApiResponse
         fields = fieldsFromZodError(parsedItems.error, payload, 'items');
         throw new SiteDatabaseError('Escolha entre 1 e 50 referências para compartilhar.', 'invalid_shared_selection', 422);
       }
-      const result = await createSharedSelection(payload.items, { ip: requestIp(request), userAgent: header(request, 'user-agent'), origin: header(request, 'origin') }, payload.branding, payload.logoConsent === true);
+      const result = await createSharedSelection(payload.items, { ip: requestIp(request), userAgent: header(request, 'user-agent'), origin: header(request, 'origin') }, payload.branding, payload.logoConsent === true, await createdWithAccount(request));
       response.status(201).json(result);
       return;
     }
