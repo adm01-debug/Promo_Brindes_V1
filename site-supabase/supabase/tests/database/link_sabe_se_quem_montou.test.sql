@@ -26,7 +26,7 @@ select is(public.has_site_customer_session(), true, 'titular logado e confirmado
 
 -- 2. Sem sessao, ninguem e conta.
 select pg_temp.sem_conta();
-select is(public.has_site_customer_session(), false, 'sem sessao a conferencia responde falso');
+select throws_ok($$select public.has_site_customer_session()$$, '42501', 'authentication_required', 'sem sessao a conferencia recusa e nao devolve conta');
 
 -- 3. Criacao com conta: a coluna e o retorno dizem a verdade.
 select pg_temp.como('aaaaaaaa-1111-4000-8000-00000000000a');
