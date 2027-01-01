@@ -9,9 +9,8 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(79);
+select plan(78);
 
--- === Atores e dados ficticios ===================================================
 insert into auth.users (instance_id, id, aud, role, email, encrypted_password, email_confirmed_at, raw_app_meta_data, raw_user_meta_data, created_at, updated_at) values
   ('00000000-0000-0000-0000-000000000000', 'a3410000-0000-4000-8000-000000000001', 'authenticated', 'authenticated', 'operador.e341@teste.invalid', '', now(), '{}'::jsonb, '{}'::jsonb, now(), now()),
   ('00000000-0000-0000-0000-000000000000', 'a3410000-0000-4000-8000-000000000002', 'authenticated', 'authenticated', 'ana.e341@teste.invalid', '', now(), '{}'::jsonb, '{}'::jsonb, now(), now()),
@@ -30,266 +29,307 @@ insert into storage.objects (bucket_id, name, metadata) values
   ('customer-proposals', 'e341/proposta-v1.pdf', '{"mimetype":"application/pdf"}'::jsonb),
   ('customer-proposals', 'e341/proposta-v2.pdf', '{"mimetype":"application/pdf"}'::jsonb);
 
-create function pg_temp.como(p_user uuid) returns void language sql as $$
-  select set_config('request.jwt.claims', case when p_user is null then '' else format('{"sub":"%s","role":"authenticated"}', p_user) end, true);
-$$;
-create function pg_temp.cliente(p_user uuid) returns void language plpgsql as $$
-begin
-  perform pg_temp.como(null);
-  execute 'set local role authenticated';
-  perform set_config('request.jwt.claims', format('{"sub":"%s","role":"authenticated"}', p_user), true);
-end;
-$$;
-create function pg_temp.api() returns void language plpgsql as $$
-begin
-  perform pg_temp.como(null);
-  execute 'set local role site_api';
-end;
-$$;
-create function pg_temp.operador() returns void language plpgsql as $$
-begin
-  perform pg_temp.como(null);
-  execute 'set local role authenticated';
-  perform set_config('request.jwt.claims', '{"sub":"a3410000-0000-4000-8000-000000000001","role":"authenticated"}', true);
-end;
-$$;
-create function pg_temp.anonimo() returns void language plpgsql as $$
-begin
-  perform pg_temp.como(null);
-  execute 'set local role authenticated';
-end;
-$$;
-create function pg_temp.dono_da_sala() returns void language plpgsql as $$
-begin
-  perform pg_temp.como(null);
-  execute 'set local role none';
-end;
-$$;
-
 -- === 1. Normal: publicar, ver, pedir ajuste, responder, versao ajustada, aceitar ===
-select pg_temp.operador();
+select public.e341_papel('a3410000-0000-4000-8000-000000000001');
 select is(public.update_site_quote_status('a3410000-0000-4000-8000-0000000000a1', 'triaged') ->> 'status', 'triaged', 'operador tria o pedido');
+select public.e341_papel('nada');
 select is(public.update_site_quote_status('a3410000-0000-4000-8000-0000000000a1', 'in_progress') ->> 'status', 'in_progress', 'operador poe em curadoria');
-select pg_temp.dono_da_sala();
 create temporary table v1 as
 select public.publish_site_quote_proposal('a3410000-0000-4000-8000-0000000000a1', 'Proposta comercial v1', 'e341/proposta-v1.pdf', current_date + 15) as r,
        (select id from site_private.proposal_documents where storage_path = 'e341/proposta-v1.pdf') as pid;
+select public.e341_papel('nada');
 select is((select r ->> 'version' from v1), '1', 'publicar grava a versao 1');
+select public.e341_papel('nada');
 select is((select r ->> 'status' from v1), 'quoted', 'publicar move o pedido para proposta enviada');
+select public.e341_papel('nada');
 select is((select count(*)::int from site_private.proposal_documents where quote_request_id = 'a3410000-0000-4000-8000-0000000000a1' and published_at is not null and superseded_at is null), 1, 'uma proposta publicada e vigente');
+select public.e341_papel('nada');
 select ok((select published_at is not null and valid_until is not null from site_private.proposal_documents where id = (select pid from v1)), 'proposta tem data de publicacao e validade');
+select public.e341_papel('nada');
 select is((select count(*)::int from site_private.quote_request_events where quote_request_id = 'a3410000-0000-4000-8000-0000000000a1' and event_type = 'proposal_published' and audience = 'internal'), 1, 'publicacao fica na trilha interna');
 
-select pg_temp.cliente('a3410000-0000-4000-8000-000000000002');
+select public.e341_papel('a3410000-0000-4000-8000-000000000002');
 create temporary table vista as
 select public.get_my_quote_request('a3410000-0000-4000-8000-0000000000a1') as j;
-select pg_temp.dono_da_sala();
+select public.e341_papel('nada');
 select is((select j ->> 'status' from vista), 'quoted', 'cliente ve a proposta enviada');
+select public.e341_papel('nada');
 select is((select j -> 'proposals' -> 0 ->> 'version' from vista), '1', 'cliente ve a versao 1 como vigente');
+select public.e341_papel('nada');
 select is((select j -> 'proposals' -> 0 ->> 'isCurrent' from vista), 'true', 'e marcada como atual');
+select public.e341_papel('nada');
 select is((select count(*)::int from jsonb_array_elements((select j -> 'events' from vista)) e where e ->> 'title' = 'Proposta disponível' and e ->> 'status' = 'quoted'), 1, 'linha do tempo do cliente tem Proposta disponível');
+select public.e341_papel('nada');
 select is((select j -> 'proposals' -> 0 ->> 'validUntil' from vista), to_char(current_date + 15, 'YYYY-MM-DD'), 'cliente ve o prazo de validade');
 
-select pg_temp.cliente('a3410000-0000-4000-8000-000000000002');
+select public.e341_papel('a3410000-0000-4000-8000-000000000002');
 create temporary table pedido_ajuste as
 select public.request_my_quote_adjustment('a3410000-0000-4000-8000-0000000000a1', '  Mudar a cor para azul  ', 'e341-ajuste-0001') as r;
-select pg_temp.dono_da_sala();
+select public.e341_papel('nada');
 select ok((select (r ->> 'id') is not null and r ? 'createdAt' from pedido_ajuste), 'cliente pede ajuste e recebe id com data');
+select public.e341_papel('nada');
 select is((select message from site_private.quote_adjustment_requests where id = (select (r ->> 'id')::uuid from pedido_ajuste)), 'Mudar a cor para azul', 'pedido de ajuste gravado sem os espacos das pontas');
+select public.e341_papel('nada');
 select is((select status from site_private.quote_adjustment_requests where id = (select (r ->> 'id')::uuid from pedido_ajuste)), 'new', 'pedido de ajuste nasce novo');
+select public.e341_papel('nada');
 select is((select count(*)::int from site_private.quote_request_events where quote_request_id = 'a3410000-0000-4000-8000-0000000000a1' and event_type = 'adjustment_requested' and audience = 'internal' and description = (select r ->> 'id' from pedido_ajuste)), 1, 'trilha interna recebe o ajuste');
+select public.e341_papel('nada');
 select is((select count(*)::int from site_private.quote_request_events where quote_request_id = 'a3410000-0000-4000-8000-0000000000a1' and event_type = 'adjustment_requested' and audience = 'customer' and title = 'Pedido de ajuste enviado'), 1, 'cliente ve Pedido de ajuste enviado na linha do tempo');
+select public.e341_papel('nada');
 select is((select count(*)::int from site_private.notification_deliveries where request_kind = 'adjustment' and request_id = (select (r ->> 'id')::uuid from pedido_ajuste) and channel = 'email' and audience = 'commercial_team' and status = 'pending'), 1, 'equipe comercial recebe aviso do ajuste');
 
-select pg_temp.operador();
+select public.e341_papel('a3410000-0000-4000-8000-000000000001');
 select is(public.reply_site_quote_adjustment((select (r ->> 'id')::uuid from pedido_ajuste), '  Cor azul incluida na versao 2  ', 'resolved') ->> 'status', 'resolved', 'equipe responde e resolve o ajuste');
-select pg_temp.dono_da_sala();
+select public.e341_papel('nada');
 select is((select status from site_private.quote_adjustment_requests where id = (select (r ->> 'id')::uuid from pedido_ajuste)), 'resolved', 'ajuste fica como resolvido');
+select public.e341_papel('nada');
 select is((select description from site_private.quote_request_events where quote_request_id = 'a3410000-0000-4000-8000-0000000000a1' and event_type = 'message' and audience = 'customer' and title = 'Resposta da equipe ao seu ajuste' order by sequence desc limit 1), 'Cor azul incluida na versao 2', 'cliente ve a resposta trimada na linha do tempo');
+select public.e341_papel('nada');
 select is((select actor_label from site_private.commercial_audit_log where quote_request_id = 'a3410000-0000-4000-8000-0000000000a1' and action = 'adjustment_replied' order by created_at desc limit 1), 'Comercial E341', 'trilha comercial registra quem respondeu');
+select public.e341_papel('nada');
 select is((select detail ->> 'status' from site_private.commercial_audit_log where quote_request_id = 'a3410000-0000-4000-8000-0000000000a1' and action = 'adjustment_replied' order by created_at desc limit 1), 'resolved', 'e o estado do ajuste');
+select public.e341_papel('nada');
 select is((select count(*)::int from site_private.quote_adjustment_requests where id = (select (r ->> 'id')::uuid from pedido_ajuste)), 1, 'a linha do ajuste e a mesma');
 
-select pg_temp.operador();
+select public.e341_papel('a3410000-0000-4000-8000-000000000001');
 select is(public.update_site_quote_status('a3410000-0000-4000-8000-0000000000a1', 'in_progress') ->> 'previousStatus', 'quoted', 'depois de proposta enviada a equipe volta para curadoria para ajustar');
-select pg_temp.dono_da_sala();
 create temporary table v2 as
 select public.publish_site_quote_proposal('a3410000-0000-4000-8000-0000000000a1', 'Proposta comercial v2 ajustada', 'e341/proposta-v2.pdf', null) as r,
        (select id from site_private.proposal_documents where storage_path = 'e341/proposta-v2.pdf') as pid;
+select public.e341_papel('nada');
 select is((select r ->> 'version' from v2), '2', 'versao ajustada vira a versao 2');
+select public.e341_papel('nada');
 select is((select r ->> 'status' from v2), 'quoted', 'pedido volta para proposta enviada');
+select public.e341_papel('nada');
 select ok((select superseded_at is not null from site_private.proposal_documents where id = (select pid from v1)), 'versao 1 fica marcada como substituida');
+select public.e341_papel('nada');
 select is((select count(*)::int from site_private.proposal_documents where quote_request_id = 'a3410000-0000-4000-8000-0000000000a1' and superseded_at is null), 1, 'so a versao 2 fica vigente');
 
-select pg_temp.cliente('a3410000-0000-4000-8000-000000000002');
+select public.e341_papel('a3410000-0000-4000-8000-000000000002');
 select is(public.get_my_proposal_document((select pid from v2)) ->> 'path', 'e341/proposta-v2.pdf', 'cliente baixa a versao 2 vigente');
+select public.e341_papel('nada');
 select is(public.get_my_proposal_document((select pid from v1)), null, 'versao substituida nao e mais entregue ao cliente');
 create temporary table vista2 as
 select public.get_my_quote_request('a3410000-0000-4000-8000-0000000000a1') as j;
-select pg_temp.dono_da_sala();
+select public.e341_papel('nada');
 select is((select jsonb_array_length(j -> 'proposals') from vista2), 2, 'cliente ve as duas versoes');
+select public.e341_papel('nada');
 select ok((select (p ->> 'version') = '2' and (p ->> 'isCurrent') = 'true' from vista2, jsonb_array_elements(vista2.j -> 'proposals') p where (p ->> 'isCurrent') = 'true'), 'com a versao 2 como atual');
+select public.e341_papel('nada');
 select ok((select (p ->> 'version') = '1' and (p ->> 'isCurrent') = 'false' from vista2, jsonb_array_elements(vista2.j -> 'proposals') p where (p ->> 'version') = '1'), 'e a versao 1 como antiga');
+select public.e341_papel('nada');
 select ok(not exists (select 1 from vista2, jsonb_array_elements(vista2.j -> 'events') e where e ->> 'description' like '%e341/%'), 'o caminho do arquivo da proposta nao aparece na linha do tempo');
 
 -- O aceite chega pelo link de aprovacao, ligado ao e-mail do pedido.
-select pg_temp.api();
+select public.e341_papel('api');
 create temporary table link_asal as
 select public.create_site_shared_selection(
   '[{"id":"11111111-1111-4111-8111-111111111111","q":25}]'::jsonb,
   encode(sha256(convert_to('e341-chave-de-gestao-da-ana', 'UTF8')), 'hex'),
   repeat('2', 64), null::jsonb, false, false) ->> 'token' as token;
-select pg_temp.dono_da_sala();
 create temporary table ligado as
 select public.link_site_shared_selections('a3410000-0000-4000-8000-0000000000a1', 'e341-aceite-0001',
   repeat('3', 64),
   jsonb_build_array(jsonb_build_object('token', (select token from link_asal),
     'managementTokenHash', repeat('4', 64)))) as n;
+select public.e341_papel('nada');
 select is((select n from ligado), 1, 'link criado no navegador do pedido fica ligado ao e-mail do pedido');
 
-select pg_temp.api();
+select public.e341_papel('api');
 select ok((public.record_approval_event((select token::uuid from link_asal), 'aprovo', 'Ana Souza', 'kit-1', 'Pode seguir') ->> 'savedAt') is not null, 'cliente registra o aceite pelo link com data');
-select pg_temp.dono_da_sala();
+select public.e341_papel('nada');
 select is((select count(*)::int from site_private.approval_events where token = (select token::uuid from link_asal) and acao = 'aprovo'), 1, 'aceite gravado');
+select public.e341_papel('nada');
 select is((select count(*)::int from site_private.pii_read_audit_log where table_name = 'approval_events' and filter = 'approval_activity_by_person'), 0, 'leitura da atividade so acontece quando o operador consulta');
 
-select pg_temp.api();
+select public.e341_papel('api');
 create temporary table respostas as
 select public.approval_events_for_token((select token::uuid from link_asal)) as j;
-select pg_temp.dono_da_sala();
+select public.e341_papel('nada');
 select is((select j -> 'eventos' -> 0 ->> 'acao' from respostas), 'aprovo', 'quem tem o link ve o aceite registrado');
+select public.e341_papel('nada');
 select is((select j -> 'eventos' -> 0 ->> 'nome' from respostas), 'Ana Souza', 'com o nome de quem aceitou');
+select public.e341_papel('nada');
 select ok((select (j -> 'eventos' -> 0 -> 'em') is not null from respostas), 'e com a data');
 
-select pg_temp.operador();
+select public.e341_papel('a3410000-0000-4000-8000-000000000001');
 create temporary table atividade as
 select public.approval_activity_for_email_hash(site_private.email_hash('ana.e341@teste.invalid')) as j;
-select pg_temp.dono_da_sala();
+select public.e341_papel('nada');
 select is((select (j ->> 'links')::int from atividade), 1, 'operador acha o link pelo e-mail do pedido');
+select public.e341_papel('nada');
 select is((select j -> 'eventos' -> 0 ->> 'acao' from atividade), 'aprovo', 'operador ve o aceite com tipo');
+select public.e341_papel('nada');
 select ok((select (j -> 'eventos' -> 0 -> 'em') is not null from atividade), 'operador ve a data do aceite');
+select public.e341_papel('nada');
 select is((select j -> 'eventos' -> 0 ->> 'selecao' from atividade), (select token from link_asal), 'operador ve de qual selecao veio o aceite');
+select public.e341_papel('nada');
 select is((select j -> 'eventos' -> 0 ->> 'recado' from atividade), null, 'a atividade da pessoa nao devolve o recado');
+select public.e341_papel('nada');
 select is((select count(*)::int from site_private.pii_read_audit_log where table_name = 'approval_events' and filter = 'approval_activity_by_person' and actor_kind = 'operador'), 1, 'consulta do operador fica registrada na trilha de leitura');
+select public.e341_papel('nada');
 select is((select count(*)::int from site_private.approval_events where token = (select token::uuid from link_asal)), 1, 'o aceite nao grava nada no pedido por conta propria');
 
 -- === 2. Ressalva: aceita com reparo, texto preservado =============================
-select pg_temp.api();
+select public.e341_papel('api');
 select ok((public.record_approval_event((select token::uuid from link_asal), 'aprovo-com-ressalva', '  Ana  ', 'moletom-azul', E'Pode seguir,\nmas trocar o azul\tao por verde') ->> 'savedAt') is not null, 'ressalva e registrada');
-select pg_temp.dono_da_sala();
+select public.e341_papel('nada');
 select is((select recado from site_private.approval_events where token = (select token::uuid from link_asal) and acao = 'aprovo-com-ressalva'), 'Pode seguir, mas trocar o azul ao por verde', 'recado da ressalva guardado com quebras e tabulacao virando espaco');
+select public.e341_papel('nada');
 select is((select nome_opcional from site_private.approval_events where token = (select token::uuid from link_asal) and acao = 'aprovo-com-ressalva'), 'Ana', 'nome da ressalva trimado');
+select public.e341_papel('nada');
 select is((select item_ref from site_private.approval_events where token = (select token::uuid from link_asal) and acao = 'aprovo-com-ressalva'), 'moletom-azul', 'ressalva aponta o item');
+select public.e341_papel('nada');
 select is((select count(*)::int from site_private.approval_events where token = (select token::uuid from link_asal) and acao = 'aprovo-com-ressalva' and created_at is not null), 1, 'ressalva tem data e tipo proprio');
 
 -- === 3. Quero mudar: registrado sem contar como aceite ============================
-select pg_temp.api();
+select public.e341_papel('api');
 select ok((public.record_approval_event((select token::uuid from link_asal), 'quero-mudar', 'Ana', null, 'Trocar a cor para verde') ->> 'savedAt') is not null, 'quero mudar e registrado');
-select pg_temp.dono_da_sala();
+select public.e341_papel('nada');
 select is((select count(*)::int from site_private.approval_events where token = (select token::uuid from link_asal) and acao = 'quero-mudar'), 1, 'quero mudar gravado');
+select public.e341_papel('nada');
 select is((select count(*)::int from site_private.approval_events where token = (select token::uuid from link_asal) and acao = 'aprovo'), 1, 'quero mudar nao entra como aceite');
+select public.e341_papel('nada');
 select is((select count(*)::int from site_private.approval_events where token = (select token::uuid from link_asal) and acao = 'aprovo-com-ressalva'), 1, 'e nem como ressalva');
+select public.e341_papel('nada');
 select is((select recado from site_private.approval_events where token = (select token::uuid from link_asal) and acao = 'quero-mudar'), 'Trocar a cor para verde', 'o texto do quero mudar fica guardado');
+select public.e341_papel('nada');
 select is((select count(*)::int from site_private.quote_request_events where quote_request_id = 'a3410000-0000-4000-8000-0000000000a1' and event_type = 'message' and title ilike '%aprov%'), 0, 'o aceite hoje nao aparece na linha do tempo do pedido');
 
 -- === 4. Erro: entrada invalida nao grava nada =====================================
-select pg_temp.operador();
+select public.e341_papel('a3410000-0000-4000-8000-000000000001');
 select throws_ok($$ select public.update_site_quote_status('a3410000-0000-4000-8000-0000000000a1', 'new') $$, '22023', 'invalid_status_transition: quoted -> new', 'nao se volta de proposta enviada para novo por transicao direta');
+select public.e341_papel('nada');
 select throws_ok($$ select public.update_site_quote_status('a3410000-0000-4000-8000-0000000000a1', 'closed') $$, '22023', 'invalid_status_transition: quoted -> closed', 'a equipe nao fecha direto um pedido com proposta enviada');
-select pg_temp.dono_da_sala();
+select public.e341_papel('nada');
 select throws_ok($$ select public.publish_site_quote_proposal('a3410000-0000-4000-8000-0000000000a1', 'Sem arquivo', 'e341/nao-existe.pdf', null) $$, 'P0002', 'proposal_file_not_found', 'publicar exige o arquivo no espaco de propostas');
+select public.e341_papel('nada');
 select throws_ok($$ select public.publish_site_quote_proposal('a3410000-0000-4000-8000-0000000000a1', 'Caminho torto', '../outro.pdf', null) $$, '22023', 'invalid_storage_path', 'caminho fora do padrao e recusado');
-select pg_temp.cliente('a3410000-0000-4000-8000-000000000002');
+select public.e341_papel('a3410000-0000-4000-8000-000000000002');
 select is(public.get_my_proposal_document(gen_random_uuid()), null, 'proposta que nao existe devolve nada');
-select pg_temp.api();
+select public.e341_papel('api');
 select throws_ok(format($$ select public.record_approval_event(%L, 'aprovo') $$, gen_random_uuid()), 'P0002', 'unknown_selection', 'token que nao existe e recusado');
+select public.e341_papel('nada');
 select throws_ok(format($$ select public.record_approval_event(%L, 'aprovo') $$, (select token from link_asal)), '22023', 'invalid_approval_action', 'acao fora da lista e recusada');
+select public.e341_papel('nada');
 select is((select count(*)::int from site_private.approval_events where token = (select token::uuid from link_asal)), 3, 'tentativas invalidas nao gravam linha');
-select pg_temp.dono_da_sala();
+select public.e341_papel('nada');
 select is((select count(*)::int from site_private.approval_events), 3, 'so os tres eventos validos existem');
 
 -- === 5. Vazio: o que falta nao passa ou fica nulo =================================
-select pg_temp.cliente('a3410000-0000-4000-8000-000000000002');
+select public.e341_papel('a3410000-0000-4000-8000-000000000002');
 select throws_ok($$ select public.request_my_quote_adjustment('a3410000-0000-4000-8000-0000000000a1', '   ', 'e341-vazio-0001') $$, '22023', 'adjustment_message_required', 'ajuste em branco e recusado');
+select public.e341_papel('nada');
 select throws_ok($$ select public.request_my_quote_adjustment('a3410000-0000-4000-8000-0000000000a1', 'ok', 'e341-vazio-0002') $$, '22023', 'adjustment_message_required', 'ajuste com menos de dois caracteres e recusado');
-select pg_temp.dono_da_sala();
+select public.e341_papel('nada');
 select is((select count(*)::int from site_private.quote_adjustment_requests where quote_request_id = 'a3410000-0000-4000-8000-0000000000a1'), 1, 'nenhum ajuste vazio foi gravado');
-select pg_temp.operador();
+select public.e341_papel('a3410000-0000-4000-8000-000000000001');
 select throws_ok(format($$ select public.reply_site_quote_adjustment(%L, '   ', 'resolved') $$, (select (r ->> 'id')::uuid from pedido_ajuste)), '22023', 'response_required', 'resposta em branco e recusada');
+select public.e341_papel('nada');
 select throws_ok(format($$ select public.reply_site_quote_adjustment(%L, 'ok', 'resposta') $$, (select (r ->> 'id')::uuid from pedido_ajuste)), '22023', 'invalid_adjustment_status', 'estado de ajuste fora da lista e recusado');
+select public.e341_papel('nada');
 select throws_ok(format($$ select public.reply_site_quote_adjustment(%L, 'ok', 'new') $$, (select (r ->> 'id')::uuid from pedido_ajuste)), '22023', 'invalid_adjustment_status', 'nao se responde deixando o ajuste como novo');
-select pg_temp.dono_da_sala();
+select public.e341_papel('nada');
 select is((select count(*)::int from site_private.quote_request_events where title = 'Resposta da equipe ao seu ajuste'), 1, 'recusas nao deixam resposta parcial');
-select pg_temp.api();
+select public.e341_papel('api');
 select ok((public.record_approval_event((select token::uuid from link_asal), 'aprovo') ->> 'savedAt') is not null, 'aceite sem nome, item e recado e aceito');
-select pg_temp.dono_da_sala();
+select public.e341_papel('nada');
 select ok((select nome_opcional is null and item_ref is null and recado is null from site_private.approval_events order by created_at desc, id desc limit 1), 'os campos opcionais vazios ficam nulos');
-select pg_temp.api();
+select public.e341_papel('api');
 select ok((public.record_approval_event((select token::uuid from link_asal), 'aprovo', 'Ana', 'Item Errado:1', 'ok') ->> 'savedAt') is not null, 'item fora do padrao nao impede o aceite');
-select pg_temp.dono_da_sala();
+select public.e341_papel('nada');
 select is((select item_ref from site_private.approval_events where token = (select token::uuid from link_asal) and nome_opcional = 'Ana' and recado = 'ok' order by created_at desc limit 1), null, 'item fora do padrao vira nulo');
 
 -- === 6. Limite: exatamente no teto passa, acima e recusado =======================
-select pg_temp.cliente('a3410000-0000-4000-8000-000000000002');
+select public.e341_papel('a3410000-0000-4000-8000-000000000002');
 select ok((public.request_my_quote_adjustment('a3410000-0000-4000-8000-0000000000a1', repeat('v', 800), 'e341-limite-0001') ->> 'id') is not null, 'ajuste com 800 caracteres passa');
+select public.e341_papel('nada');
 select throws_ok($$ select public.request_my_quote_adjustment('a3410000-0000-4000-8000-0000000000a1', repeat('v', 801), 'e341-limite-0002') $$, '22023', 'adjustment_message_required', 'ajuste com um caractere a mais e recusado sem corte');
-select pg_temp.dono_da_sala();
+select public.e341_papel('nada');
 select is((select length(message) from site_private.quote_adjustment_requests where client_request_id = 'e341-limite-0001'), 800, 'o de 800 fica com 800');
-select pg_temp.cliente('a3410000-0000-4000-8000-000000000002');
+select public.e341_papel('a3410000-0000-4000-8000-000000000002');
 select throws_ok($$ select public.request_my_quote_adjustment('a3410000-0000-4000-8000-0000000000a1', 'Outro ajuste valido', 'curto') $$, '22023', 'invalid_client_request_id', 'codigo do envio fora do padrao e recusado');
-select pg_temp.operador();
+select public.e341_papel('a3410000-0000-4000-8000-000000000001');
 select is(public.reply_site_quote_adjustment((select id from site_private.quote_adjustment_requests where client_request_id = 'e341-limite-0001'), repeat('r', 500), 'resolved') ->> 'status', 'resolved', 'resposta com 500 caracteres passa');
+select public.e341_papel('nada');
 select throws_ok(format($$ select public.reply_site_quote_adjustment(%L, %L, 'resolved') $$, (select id from site_private.quote_adjustment_requests where client_request_id = 'e341-limite-0001'), repeat('r', 501)), '22023', 'response_too_long', 'resposta com um caractere a mais e recusada');
-select pg_temp.api();
+select public.e341_papel('api');
 select ok((public.record_approval_event((select token::uuid from link_asal), 'aprovo', repeat('n', 60), null, repeat('c', 280)) ->> 'savedAt') is not null, 'nome com 60 e recado com 280 caracteres passam');
+select public.e341_papel('nada');
 select throws_ok(format($$ select public.record_approval_event(%L, 'aprovo', %L) $$, (select token from link_asal), repeat('n', 61)), '22023', 'invalid_approval_name', 'nome com 61 caracteres e recusado');
+select public.e341_papel('nada');
 select throws_ok(format($$ select public.record_approval_event(%L, 'aprovo', 'Ana', null, %L) $$, (select token from link_asal), repeat('c', 281)), '22023', 'invalid_approval_note', 'recado com 281 caracteres e recusado');
-select pg_temp.dono_da_sala();
+select public.e341_papel('nada');
 select is((select count(*)::int from site_private.approval_events where token = (select token::uuid from link_asal)), 9, 'nada acima do teto foi gravado');
 
 -- === 7. Sem permissao: cada um so ve o que e seu ==================================
-select pg_temp.cliente('a3410000-0000-4000-8000-000000000003');
+select public.e341_papel('a3410000-0000-4000-8000-000000000003');
 select is(public.get_my_proposal_document((select pid from v2)), null, 'outro cliente nao baixa a proposta');
+select public.e341_papel('nada');
 select is(public.get_my_quote_request('a3410000-0000-4000-8000-0000000000a1'), null, 'outro cliente nao ve o pedido');
+select public.e341_papel('nada');
 select throws_ok($$ select public.request_my_quote_adjustment('a3410000-0000-4000-8000-0000000000a1', 'Quero mexer no pedido alheio', 'e341-outro-0001') $$, '42501', 'quote_not_found', 'outro cliente nao pede ajuste no pedido');
+select public.e341_papel('nada');
 select throws_ok($$ select public.publish_site_quote_proposal('a3410000-0000-4000-8000-0000000000a1', 'Proposta falsa', 'e341/proposta-v1.pdf', null) $$, '42501', 'not_a_site_operator', 'cliente nao publica proposta');
+select public.e341_papel('nada');
 select throws_ok($$ select public.update_site_quote_status('a3410000-0000-4000-8000-0000000000a1', 'closed') $$, '42501', 'not_a_site_operator', 'cliente nao muda o estado do pedido');
+select public.e341_papel('nada');
 select throws_ok(format($$ select public.reply_site_quote_adjustment(%L, 'resposta forjada', 'resolved') $$, (select (r ->> 'id')::uuid from pedido_ajuste)), '42501', 'not_a_site_operator', 'cliente nao responde o proprio ajuste');
+select public.e341_papel('nada');
 select throws_ok($$ select public.approval_activity_for_email_hash(site_private.email_hash('ana.e341@teste.invalid')) $$, '42501', 'not_a_site_operator', 'cliente nao le a atividade de aprovacao de ninguem');
+select public.e341_papel('nada');
 select throws_ok(format($$ select public.record_approval_event(%L, 'aprovo') $$, (select token from link_asal)), '42501', 'permission denied for function record_approval_event', 'cliente nao grava aceite direto');
+select public.e341_papel('nada');
 select throws_ok(format($$ select public.approval_events_for_token(%L) $$, (select token from link_asal)), '42501', 'permission denied for function approval_events_for_token', 'cliente nao le as respostas do link');
+select public.e341_papel('nada');
 select is((select count(*)::int from storage.objects where bucket_id = 'customer-proposals'), 0, 'nenhuma proposta aparece para o outro cliente em storage');
-select pg_temp.api();
+select public.e341_papel('api');
 select throws_ok($$ select public.publish_site_quote_proposal('a3410000-0000-4000-8000-0000000000a1', 'Proposta falsa', 'e341/proposta-v1.pdf', null) $$, '42501', 'authentication_required', 'a API sem identidade de operador nao publica');
-select pg_temp.anonimo();
+select public.e341_papel('anonimo');
 select throws_ok($$ select public.get_my_quote_request('a3410000-0000-4000-8000-0000000000a1') $$, undefined, 'authentication_required', 'quem nao esta logado nao ve pedido');
+select public.e341_papel('nada');
 select throws_ok($$ select public.get_my_proposal_document((select pid from v2)) $$, undefined, 'authentication_required', 'quem nao esta logado nao baixa proposta');
+select public.e341_papel('nada');
 select throws_ok($$ select public.request_my_quote_adjustment('a3410000-0000-4000-8000-0000000000a1', 'ajuste sem login', 'e341-anon-0001') $$, undefined, 'authentication_required', 'quem nao esta logado nao pede ajuste');
+select public.e341_papel('nada');
 select throws_ok($$ select public.publish_site_quote_proposal('a3410000-0000-4000-8000-0000000000a1', 'Proposta falsa', 'e341/proposta-v1.pdf', null) $$, undefined, 'authentication_required', 'quem nao esta logado nao publica');
+select public.e341_papel('nada');
 select throws_ok($$ select public.update_site_quote_status('a3410000-0000-4000-8000-0000000000a1', 'closed') $$, undefined, 'authentication_required', 'quem nao esta logado nao muda estado');
+select public.e341_papel('nada');
 select throws_ok(format($$ select public.reply_site_quote_adjustment(%L, 'resposta', 'resolved') $$, (select (r ->> 'id')::uuid from pedido_ajuste)), undefined, 'authentication_required', 'quem nao esta logado nao responde ajuste');
+select public.e341_papel('nada');
 select throws_ok($$ select public.claim_my_quote_requests() $$, undefined, 'authentication_required', 'quem nao esta logado nao reivindica pedido');
+select public.e341_papel('nada');
 select throws_ok($$ select public.link_my_shared_selections('[]') $$, undefined, 'authentication_required', 'quem nao esta logado nao liga link');
-select pg_temp.dono_da_sala();
+select public.e341_papel('nada');
 select ok(not has_function_privilege('anon', 'public.record_approval_event(uuid,text,text,text,text)', 'execute'), 'anonimo nao executa record_approval_event');
+select public.e341_papel('nada');
 select ok(not has_function_privilege('anon', 'public.approval_events_for_token(uuid)', 'execute'), 'anonimo nao executa approval_events_for_token');
+select public.e341_papel('nada');
 select ok(not has_function_privilege('anon', 'public.approval_activity_for_email_hash(text)', 'execute'), 'anonimo nao executa approval_activity_for_email_hash');
+select public.e341_papel('nada');
 select ok(not has_function_privilege('anon', 'public.link_site_shared_selections(uuid,text,text,jsonb)', 'execute'), 'anonimo nao executa link_site_shared_selections');
+select public.e341_papel('nada');
 select ok(not has_function_privilege('authenticated', 'public.link_site_shared_selections(uuid,text,text,jsonb)', 'execute'), 'logado nao executa link_site_shared_selections');
+select public.e341_papel('nada');
 select is((select count(*)::int from site_private.approval_events where token = (select token::uuid from link_asal)), 9, 'nenhuma tentativa sem permissao gravou aceite');
+select public.e341_papel('nada');
 select is((select count(*)::int from site_private.quote_adjustment_requests where quote_request_id = 'a3410000-0000-4000-8000-0000000000a1'), 2, 'nenhuma tentativa sem permissao gravou ajuste');
+select public.e341_papel('nada');
 select is((select count(*)::int from site_private.proposal_documents where quote_request_id = 'a3410000-0000-4000-8000-0000000000a1'), 2, 'nenhuma tentativa sem permissao publicou proposta');
 
 -- === 8. Repetido: o cliente nao gera trabalho duplicado, o aceite precisa de chave =
-select pg_temp.cliente('a3410000-0000-4000-8000-000000000002');
+select public.e341_papel('a3410000-0000-4000-8000-000000000002');
 select is(public.request_my_quote_adjustment('a3410000-0000-4000-8000-0000000000a1', 'Outro texto', 'e341-ajuste-0001') ->> 'id', (select r ->> 'id' from pedido_ajuste), 'repetir o mesmo pedido de ajuste devolve o mesmo');
-select pg_temp.dono_da_sala();
+select public.e341_papel('nada');
 select is((select count(*)::int from site_private.quote_adjustment_requests where client_request_id = 'e341-ajuste-0001'), 1, 'e nao cria outro');
+select public.e341_papel('nada');
 select is((select count(*)::int from site_private.notification_deliveries where request_kind = 'adjustment' and request_id = (select (r ->> 'id')::uuid from pedido_ajuste)), 1, 'nem aviso repetido para a equipe');
-select pg_temp.api();
+select public.e341_papel('api');
 select ok((public.record_approval_event((select token::uuid from link_asal), 'aprovo', 'Ana') ->> 'savedAt') is not null, 'repetir o aceite da mesma pessoa');
-select pg_temp.dono_da_sala();
+select public.e341_papel('nada');
 select is((select count(*)::int from site_private.approval_events where acao = 'aprovo'), 4, 'grava uma segunda linha: aceite repetido nao e reconhecido como repetido');
+select public.e341_papel('nada');
 select is((select count(*)::int from site_private.approval_events where token = (select token::uuid from link_asal)), 10, 'sao dez linhas no link');
 
 -- === 9. Dois ao mesmo tempo: outra transacao no meio do caminho ==================
@@ -297,12 +337,13 @@ select is((select count(*)::int from site_private.approval_events where token = 
 -- escritas condicionam ao estado lido (40001). A segunda sessao nao pode alterar o
 -- pedido enquanto a primeira segura a linha; e a primeira, ao tentar mudar o estado
 -- que a outra ja mudou, recebe o codigo de conflito em vez de sobrescrever.
-select pg_temp.dono_da_sala();
+select public.e341_papel('nada');
 select ok(
   (select count(*)::int from pg_proc where oid = 'public.update_site_quote_status(uuid,text)'::regprocedure
      and pg_get_functiondef(oid) ~* 'status[[:space:]]*=[[:space:]]*v_previous') = 1,
   'mudanca de estado so grava se o estado ainda e o lido (a outra transacao nao e sobrescrita)'
 );
+select public.e341_papel('nada');
 select ok(
   (select count(*)::int from pg_proc where oid in (
      'public.request_my_quote_adjustment(uuid,text,text)'::regprocedure,
@@ -311,11 +352,15 @@ select ok(
    and pg_get_functiondef(oid) ~* 'for[[:space:]]+update') = 3,
   'pedido, proposta e ajuste travam a linha na leitura'
 );
+select public.e341_papel('nada');
 select is((select count(*)::int from pg_indexes where schemaname = 'site_private' and tablename = 'proposal_documents' and indexdef ilike '%(quote_request_id, version)%' and indexdef ilike 'CREATE UNIQUE INDEX%'), 1, 'duas publicacoes simultaneas nao podem repetir a versao');
+select public.e341_papel('nada');
 select is((select count(*)::int from pg_indexes where schemaname = 'site_private' and tablename = 'quote_adjustment_requests' and indexdef ilike 'CREATE UNIQUE INDEX%' and indexdef ilike '%client_request_id%'), 1, 'duas copias simultaneas do mesmo pedido de ajuste nao duplicam a linha');
+select public.e341_papel('nada');
 select is((select count(*)::int from site_private.approval_events where token = (select token::uuid from link_asal)), 10, 'estado final do link: dez respostas, todas gravadas');
-select pg_temp.operador();
+select public.e341_papel('a3410000-0000-4000-8000-000000000001');
 select throws_ok($$ select public.approval_activity_for_email_hash('aprovacao-de-hash-invalido') $$, '22023', 'invalid_approval_email_hash', 'operador so consulta hash de e-mail valido');
+select public.e341_papel('nada');
 select is((select j ->> 'links' from atividade), '1', 'estado final do operador: uma selecao ligada a pessoa, sem duplicar');
 
 select * from finish();
