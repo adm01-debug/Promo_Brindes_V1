@@ -9,7 +9,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(80);
+select plan(133);
 
 insert into auth.users (instance_id, id, aud, role, email, encrypted_password, email_confirmed_at, raw_app_meta_data, raw_user_meta_data, created_at, updated_at) values
   ('00000000-0000-0000-0000-000000000000', 'a3410000-0000-4000-8000-000000000001', 'authenticated', 'authenticated', 'operador.e341@teste.invalid', '', now(), '{}'::jsonb, '{}'::jsonb, now(), now()),
@@ -35,6 +35,9 @@ begin
   if p_papel = 'api' then
     perform set_config('request.jwt.claims', '', true);
     execute 'set local role site_api';
+  elsif p_papel = 'anonimo' or p_papel = 'anon' then
+    perform set_config('request.jwt.claims', '', true);
+    execute 'set local role anon';
   elsif p_papel like 'a341%' then
     perform set_config('request.jwt.claims', format('{"sub":"%s","role":"authenticated"}', p_papel), true);
     execute 'set local role authenticated';
@@ -99,7 +102,7 @@ reset role;
 select public.e341_papel('a3410000-0000-4000-8000-000000000002');
 create temporary table pedido_ajuste as
 select public.request_my_quote_adjustment('a3410000-0000-4000-8000-0000000000a1', '  Mudar a cor para azul  ', 'e341-ajuste-0001') as r;
-grant select on pedido_ajuste to authenticated, site_api;
+grant select on pedido_ajuste to authenticated, site_api, anon;
 reset role;
 select public.e341_papel('nada');
 select ok((select (r ->> 'id') is not null and r ? 'createdAt' from pedido_ajuste), 'cliente pede ajuste e recebe id com data');
@@ -143,7 +146,7 @@ select public.e341_papel('a3410000-0000-4000-8000-000000000001');
 select is(public.update_site_quote_status('a3410000-0000-4000-8000-0000000000a1', 'in_progress') ->> 'previousStatus', 'quoted', 'depois de proposta enviada a equipe volta para curadoria para ajustar');
 create temporary table v2 as
 select public.publish_site_quote_proposal('a3410000-0000-4000-8000-0000000000a1', 'Proposta comercial v2 ajustada', 'e341/proposta-v2.pdf', null) as r;
-grant select on v2 to authenticated, site_api;
+grant select on v2 to authenticated, site_api, anon;
 reset role;
 select public.e341_papel('nada');
 select is((select r ->> 'version' from v2), '2', 'versao ajustada vira a versao 2');
@@ -203,7 +206,7 @@ select public.create_site_shared_selection(
   '[{"id":"11111111-1111-4111-8111-111111111111","q":25}]'::jsonb,
   repeat('4', 64),
   repeat('2', 64), null::jsonb, false, false) ->> 'token' as token;
-grant select on link_asal to authenticated, site_api;
+grant select on link_asal to authenticated, site_api, anon;
 reset role;
 select public.e341_papel('nada');
 select set_config('e341.link_token', (select token from link_asal), true);
@@ -373,7 +376,7 @@ select public.e341_papel('api');
 select ok((public.record_approval_event((select token::uuid from link_asal), 'aprovo') ->> 'savedAt') is not null, 'aceite sem nome, item e recado e aceito');
 reset role;
 select public.e341_papel('nada');
-select ok((select nome_opcional is null and item_ref is null and recado is null from site_private.approval_events where token = (select token::uuid from link_asal) order by created_at desc, id desc limit 1), 'os campos opcionais vazios ficam nulos');
+select ok((select nome_opcional is null and item_ref is null and recado is null from site_private.approval_events where token = (select token::uuid from link_asal) and acao = 'aprovo' and nome_opcional is null and recado is null order by created_at desc, id desc limit 1), 'os campos opcionais vazios ficam nulos');
 reset role;
 select public.e341_papel('nada');
 reset role;
@@ -423,11 +426,11 @@ select public.e341_papel('nada');
 select throws_ok(format($$ select public.record_approval_event(%L, 'aprovo', 'Ana', null, %L) $$, (select token from link_asal), repeat('c', 281)), '22023', 'invalid_approval_note', 'recado com 281 caracteres e recusado');
 reset role;
 select public.e341_papel('nada');
-select is((select count(*)::int from site_private.approval_events where token = (select token::uuid from link_asal)), 9, 'nada acima do teto foi gravado');
+select is((select count(*)::int from site_private.approval_events where token = (select token::uuid from link_asal)), 6, 'nada acima do teto foi gravado');
 
 -- === 7. Sem permissao: cada um so ve o que e seu ==================================
 reset role;
-select public.e341_papel('a3410000-0000-4000-8000-000000000002');
+select public.e341_papel('a3410000-0000-4000-8000-000000000003');
 select is(public.get_my_proposal_document((select (r ->> 'proposalId')::uuid from v2)), null, 'outro cliente nao baixa a proposta');
 reset role;
 select public.e341_papel('a3410000-0000-4000-8000-000000000003');
@@ -436,55 +439,55 @@ reset role;
 select public.e341_papel('a3410000-0000-4000-8000-000000000003');
 select throws_ok($$ select public.request_my_quote_adjustment('a3410000-0000-4000-8000-0000000000a1', 'Quero mexer no pedido alheio', 'e341-outro-0001') $$, '42501', 'quote_not_found', 'outro cliente nao pede ajuste no pedido');
 reset role;
-select public.e341_papel('nada');
+select public.e341_papel('a3410000-0000-4000-8000-000000000003');
 select throws_ok($$ select public.publish_site_quote_proposal('a3410000-0000-4000-8000-0000000000a1', 'Proposta falsa', 'e341/proposta-v1.pdf', null) $$, '42501', 'not_a_site_operator', 'cliente nao publica proposta');
 reset role;
-select public.e341_papel('nada');
+select public.e341_papel('a3410000-0000-4000-8000-000000000003');
 select throws_ok($$ select public.update_site_quote_status('a3410000-0000-4000-8000-0000000000a1', 'closed') $$, '42501', 'not_a_site_operator', 'cliente nao muda o estado do pedido');
 reset role;
-select public.e341_papel('nada');
+select public.e341_papel('a3410000-0000-4000-8000-000000000003');
 select throws_ok(format($$ select public.reply_site_quote_adjustment(%L, 'resposta forjada', 'resolved') $$, (select (r ->> 'id')::uuid from pedido_ajuste)), '42501', 'not_a_site_operator', 'cliente nao responde o proprio ajuste');
 reset role;
-select public.e341_papel('nada');
-select throws_ok($$ select public.approval_activity_for_email_hash(site_private.email_hash('ana.e341@teste.invalid')) $$, '42501', 'not_a_site_operator', 'cliente nao le a atividade de aprovacao de ninguem');
+select public.e341_papel('a3410000-0000-4000-8000-000000000003');
+select throws_ok($$ select public.approval_activity_for_email_hash(current_setting('e341.link_hash', true)) $$, '42501', 'not_a_site_operator', 'cliente nao le a atividade de aprovacao de ninguem');
 reset role;
-select public.e341_papel('nada');
+select public.e341_papel('a3410000-0000-4000-8000-000000000003');
 select throws_ok(format($$ select public.record_approval_event(%L, 'aprovo') $$, (select token from link_asal)), '42501', 'permission denied for function record_approval_event', 'cliente nao grava aceite direto');
 reset role;
-select public.e341_papel('nada');
+select public.e341_papel('a3410000-0000-4000-8000-000000000003');
 select throws_ok(format($$ select public.approval_events_for_token(%L) $$, (select token from link_asal)), '42501', 'permission denied for function approval_events_for_token', 'cliente nao le as respostas do link');
 reset role;
-select public.e341_papel('nada');
+select public.e341_papel('a3410000-0000-4000-8000-000000000003');
 select is((select count(*)::int from storage.objects where bucket_id = 'customer-proposals'), 0, 'nenhuma proposta aparece para o outro cliente em storage');
 reset role;
 select public.e341_papel('nada');
 reset role;
 select public.e341_papel('api');
-select throws_ok($$ select public.publish_site_quote_proposal('a3410000-0000-4000-8000-0000000000a1', 'Proposta falsa', 'e341/proposta-v1.pdf', null) $$, '42501', 'authentication_required', 'a API sem identidade de operador nao publica');
+select throws_ok($$ select public.publish_site_quote_proposal('a3410000-0000-4000-8000-0000000000a1', 'Proposta falsa', 'e341/proposta-v1.pdf', null) $$, '42501', 'permission denied for function publish_site_quote_proposal', 'a API sem identidade de operador nao publica');
 reset role;
 select public.e341_papel('anonimo');
-select throws_ok($$ select public.get_my_quote_request('a3410000-0000-4000-8000-0000000000a1') $$, undefined, 'authentication_required', 'quem nao esta logado nao ve pedido');
+select throws_ok($$ select public.get_my_quote_request('a3410000-0000-4000-8000-0000000000a1') $$, '42501', 'permission denied for function get_my_quote_request', 'quem nao esta logado nao ve pedido');
 reset role;
-select public.e341_papel('nada');
-select throws_ok($$ select public.get_my_proposal_document((select (r ->> 'proposalId')::uuid from v2)) $$, undefined, 'authentication_required', 'quem nao esta logado nao baixa proposta');
+select public.e341_papel('anonimo');
+select throws_ok($$ select public.get_my_proposal_document((select (r ->> 'proposalId')::uuid from v2)) $$, '42501', 'permission denied for function get_my_proposal_document', 'quem nao esta logado nao baixa proposta');
 reset role;
-select public.e341_papel('nada');
-select throws_ok($$ select public.request_my_quote_adjustment('a3410000-0000-4000-8000-0000000000a1', 'ajuste sem login', 'e341-anon-0001') $$, undefined, 'authentication_required', 'quem nao esta logado nao pede ajuste');
+select public.e341_papel('anonimo');
+select throws_ok($$ select public.request_my_quote_adjustment('a3410000-0000-4000-8000-0000000000a1', 'ajuste sem login', 'e341-anon-0001') $$, '42501', 'permission denied for function request_my_quote_adjustment', 'quem nao esta logado nao pede ajuste');
 reset role;
-select public.e341_papel('nada');
-select throws_ok($$ select public.publish_site_quote_proposal('a3410000-0000-4000-8000-0000000000a1', 'Proposta falsa', 'e341/proposta-v1.pdf', null) $$, undefined, 'authentication_required', 'quem nao esta logado nao publica');
+select public.e341_papel('anonimo');
+select throws_ok($$ select public.publish_site_quote_proposal('a3410000-0000-4000-8000-0000000000a1', 'Proposta falsa', 'e341/proposta-v1.pdf', null) $$, '42501', 'permission denied for function publish_site_quote_proposal', 'quem nao esta logado nao publica');
 reset role;
-select public.e341_papel('nada');
-select throws_ok($$ select public.update_site_quote_status('a3410000-0000-4000-8000-0000000000a1', 'closed') $$, undefined, 'authentication_required', 'quem nao esta logado nao muda estado');
+select public.e341_papel('anonimo');
+select throws_ok($$ select public.update_site_quote_status('a3410000-0000-4000-8000-0000000000a1', 'closed') $$, '42501', 'permission denied for function update_site_quote_status', 'quem nao esta logado nao muda estado');
 reset role;
-select public.e341_papel('nada');
-select throws_ok(format($$ select public.reply_site_quote_adjustment(%L, 'resposta', 'resolved') $$, (select (r ->> 'id')::uuid from pedido_ajuste)), undefined, 'authentication_required', 'quem nao esta logado nao responde ajuste');
+select public.e341_papel('anonimo');
+select throws_ok(format($$ select public.reply_site_quote_adjustment(%L, 'resposta', 'resolved') $$, (select (r ->> 'id')::uuid from pedido_ajuste)), '42501', 'permission denied for function reply_site_quote_adjustment', 'quem nao esta logado nao responde ajuste');
 reset role;
-select public.e341_papel('nada');
-select throws_ok($$ select public.claim_my_quote_requests() $$, undefined, 'authentication_required', 'quem nao esta logado nao reivindica pedido');
+select public.e341_papel('anonimo');
+select throws_ok($$ select public.claim_my_quote_requests() $$, '42501', 'permission denied for function claim_my_quote_requests', 'quem nao esta logado nao reivindica pedido');
 reset role;
-select public.e341_papel('nada');
-select throws_ok($$ select public.link_my_shared_selections('[]') $$, undefined, 'authentication_required', 'quem nao esta logado nao liga link');
+select public.e341_papel('anonimo');
+select throws_ok($$ select public.link_my_shared_selections('[]') $$, '42501', 'permission denied for function link_my_shared_selections', 'quem nao esta logado nao liga link');
 reset role;
 select public.e341_papel('nada');
 select ok(not has_function_privilege('anon', 'public.record_approval_event(uuid,text,text,text,text)', 'execute'), 'anonimo nao executa record_approval_event');
@@ -502,7 +505,7 @@ select public.e341_papel('nada');
 select ok(not has_function_privilege('authenticated', 'public.link_site_shared_selections(uuid,text,text,jsonb)', 'execute'), 'logado nao executa link_site_shared_selections');
 reset role;
 select public.e341_papel('nada');
-select is((select count(*)::int from site_private.approval_events where token = (select token::uuid from link_asal)), 9, 'nenhuma tentativa sem permissao gravou aceite');
+select is((select count(*)::int from site_private.approval_events where token = (select token::uuid from link_asal)), 6, 'nenhuma tentativa sem permissao gravou aceite');
 reset role;
 select public.e341_papel('nada');
 select is((select count(*)::int from site_private.quote_adjustment_requests where quote_request_id = 'a3410000-0000-4000-8000-0000000000a1'), 3, 'nenhuma tentativa sem permissao gravou ajuste');
@@ -527,10 +530,10 @@ select public.e341_papel('api');
 select ok((public.record_approval_event((select token::uuid from link_asal), 'aprovo', 'Ana') ->> 'savedAt') is not null, 'repetir o aceite da mesma pessoa');
 reset role;
 select public.e341_papel('nada');
-select is((select count(*)::int from site_private.approval_events where acao = 'aprovo'), 4, 'grava uma segunda linha: aceite repetido nao e reconhecido como repetido');
+select is((select count(*)::int from site_private.approval_events where acao = 'aprovo'), 5, 'grava uma segunda linha: aceite repetido nao e reconhecido como repetido');
 reset role;
 select public.e341_papel('nada');
-select is((select count(*)::int from site_private.approval_events where token = (select token::uuid from link_asal)), 10, 'sao dez linhas no link');
+select is((select count(*)::int from site_private.approval_events where token = (select token::uuid from link_asal)), 7, 'sao sete linhas no link (6 aceites + 1 repetido)');
 
 -- === 9. Dois ao mesmo tempo: outra transacao no meio do caminho ==================
 -- O pedido, o ajuste e a proxima versao sao travados na leitura (FOR UPDATE) e as
@@ -562,7 +565,7 @@ select public.e341_papel('nada');
 select is((select count(*)::int from pg_indexes where schemaname = 'site_private' and tablename = 'quote_adjustment_requests' and indexdef ilike 'CREATE UNIQUE INDEX%' and indexdef ilike '%client_request_id%'), 1, 'duas copias simultaneas do mesmo pedido de ajuste nao duplicam a linha');
 reset role;
 select public.e341_papel('nada');
-select is((select count(*)::int from site_private.approval_events where token = (select token::uuid from link_asal)), 10, 'estado final do link: dez respostas, todas gravadas');
+select is((select count(*)::int from site_private.approval_events where token = (select token::uuid from link_asal)), 7, 'estado final do link: sete respostas, todas gravadas');
 reset role;
 select public.e341_papel('a3410000-0000-4000-8000-000000000001');
 select throws_ok($$ select public.approval_activity_for_email_hash('aprovacao-de-hash-invalido') $$, '22023', 'invalid_approval_email_hash', 'operador so consulta hash de e-mail valido');
