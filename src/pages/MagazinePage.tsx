@@ -72,6 +72,8 @@ export default function MagazinePage() {
   const trackRef = useRef<HTMLDivElement | null>(null);
   const pageRefs = useRef<(HTMLElement | null)[]>([]);
   const openedRef = useRef(false);
+  // Z-196: o banco diz se o link nasceu de quem tem conta; o navegador sozinho esquecia isso.
+  const [createdWithAccount, setCreatedWithAccount] = useState(false);
 
   useEffect(() => {
     if (!token) {
@@ -101,6 +103,7 @@ export default function MagazinePage() {
         ]);
         if (controller.signal.aborted) return;
         const hydration = hydrateSharedSelectionDetails(shared.items, products);
+        setCreatedWithAccount(shared.criadoPelaConta === true);
         setLinkBranding(shared.branding);
         setLinkLogo(shared.logoUrl ?? null);
         const categoryByProduct = new Map(products.map((product) => [product.id, product.categoryId ?? '']));
@@ -161,9 +164,9 @@ export default function MagazinePage() {
     openedRef.current = true;
     // Z-196: quem montou e abre a propria revista veio do gerenciamento do link;
     // qualquer outra abertura e de quem recebeu o link.
-    const origem = managedSharedSelectionTokens().includes(token) ? 'propria' : 'link';
+    const origem = createdWithAccount || managedSharedSelectionTokens().includes(token) ? 'propria' : 'link';
     trackFunnelEvent('magazine_open', { template: spec.template, origem });
-  }, [phase, spec.template, token]);
+  }, [createdWithAccount, phase, spec.template, token]);
 
   const total = edition?.pages.length ?? 0;
 

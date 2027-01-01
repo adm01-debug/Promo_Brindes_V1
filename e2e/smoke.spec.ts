@@ -1822,6 +1822,8 @@ test('templates principais não apresentam violações automáticas WCAG A/AA', 
 });
 
 test('agenda transforma uma data em oportunidade salvável e exportável', async ({ page }) => {
+  // A agenda exibida e a exportada seguem o ano em exercicio: relogio fixo em 2026 para o teste nao mudar com a virada do ano.
+  await page.clock.install({ time: new Date(2026, 8, 10, 12) });
   await page.goto('/datas-comemorativas?ano=2026&mes=9');
   await expect(page.getByRole('heading', { name: 'Marque a data. Deixe sua marca.' })).toBeVisible();
   await expect(page.getByText('Dia do Cliente', { exact: true }).first()).toBeVisible();
