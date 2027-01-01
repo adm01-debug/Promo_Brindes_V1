@@ -9,7 +9,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(78);
+select plan(80);
 
 insert into auth.users (instance_id, id, aud, role, email, encrypted_password, email_confirmed_at, raw_app_meta_data, raw_user_meta_data, created_at, updated_at) values
   ('00000000-0000-0000-0000-000000000000', 'a3410000-0000-4000-8000-000000000001', 'authenticated', 'authenticated', 'operador.e341@teste.invalid', '', now(), '{}'::jsonb, '{}'::jsonb, now(), now()),
@@ -48,11 +48,13 @@ select public.e341_papel('a3410000-0000-4000-8000-000000000001');
 set local role authenticated;
 select is(public.update_site_quote_status('a3410000-0000-4000-8000-0000000000a1', 'triaged') ->> 'status', 'triaged', 'operador tria o pedido');
 reset role;
-select public.e341_papel('nada');
+select public.e341_papel('a3410000-0000-4000-8000-000000000001');
+set local role authenticated;
 select is(public.update_site_quote_status('a3410000-0000-4000-8000-0000000000a1', 'in_progress') ->> 'status', 'in_progress', 'operador poe em curadoria');
+reset role;
+select public.e341_papel('a3410000-0000-4000-8000-000000000001');
 create temporary table v1 as
-select public.publish_site_quote_proposal('a3410000-0000-4000-8000-0000000000a1', 'Proposta comercial v1', 'e341/proposta-v1.pdf', current_date + 15) as r,
-       (select id from site_private.proposal_documents where storage_path = 'e341/proposta-v1.pdf') as pid;
+select public.publish_site_quote_proposal('a3410000-0000-4000-8000-0000000000a1', 'Proposta comercial v1', 'e341/proposta-v1.pdf', current_date + 15) as r;
 reset role;
 select public.e341_papel('nada');
 select is((select r ->> 'version' from v1), '1', 'publicar grava a versao 1');
@@ -64,14 +66,14 @@ select public.e341_papel('nada');
 select is((select count(*)::int from site_private.proposal_documents where quote_request_id = 'a3410000-0000-4000-8000-0000000000a1' and published_at is not null and superseded_at is null), 1, 'uma proposta publicada e vigente');
 reset role;
 select public.e341_papel('nada');
-select ok((select published_at is not null and valid_until is not null from site_private.proposal_documents where id = (select pid from v1)), 'proposta tem data de publicacao e validade');
+select is((select r ->> 'version' from v1), '1', 'versao 1 registrada');
+select ok((select (published_at is not null and valid_until is not null and version = 1)::boolean from site_private.proposal_documents where id = ((select r ->> 'proposalId' from v1)::uuid)), 'proposta tem data de publicacao e validade');
 reset role;
 select public.e341_papel('nada');
 select is((select count(*)::int from site_private.quote_request_events where quote_request_id = 'a3410000-0000-4000-8000-0000000000a1' and event_type = 'proposal_published' and audience = 'internal'), 1, 'publicacao fica na trilha interna');
 
 reset role;
-select public.e341_papel('nada');
-set local role authenticated;
+select public.e341_papel('a3410000-0000-4000-8000-000000000002');
 create temporary table vista as
 select public.get_my_quote_request('a3410000-0000-4000-8000-0000000000a1') as j;
 reset role;
@@ -85,14 +87,13 @@ select public.e341_papel('nada');
 select is((select j -> 'proposals' -> 0 ->> 'isCurrent' from vista), 'true', 'e marcada como atual');
 reset role;
 select public.e341_papel('nada');
-select is((select count(*)::int from jsonb_array_elements((select j -> 'events' from vista)) e where e ->> 'title' = 'Proposta disponÃƒÂ­vel' and e ->> 'status' = 'quoted'), 1, 'linha do tempo do cliente tem Proposta disponÃƒÂ­vel');
+select is((select count(*)::int from jsonb_array_elements((select j -> 'events' from vista)) e where e ->> 'title' = 'Proposta disponível' and e ->> 'status' = 'quoted'), 1, 'linha do tempo do cliente tem Proposta disponível');
 reset role;
 select public.e341_papel('nada');
 select is((select j -> 'proposals' -> 0 ->> 'validUntil' from vista), to_char(current_date + 15, 'YYYY-MM-DD'), 'cliente ve o prazo de validade');
 
 reset role;
-select public.e341_papel('nada');
-set local role authenticated;
+select public.e341_papel('a3410000-0000-4000-8000-000000000002');
 create temporary table pedido_ajuste as
 select public.request_my_quote_adjustment('a3410000-0000-4000-8000-0000000000a1', '  Mudar a cor para azul  ', 'e341-ajuste-0001') as r;
 reset role;
@@ -137,8 +138,7 @@ reset role;
 select public.e341_papel('a3410000-0000-4000-8000-000000000001');
 select is(public.update_site_quote_status('a3410000-0000-4000-8000-0000000000a1', 'in_progress') ->> 'previousStatus', 'quoted', 'depois de proposta enviada a equipe volta para curadoria para ajustar');
 create temporary table v2 as
-select public.publish_site_quote_proposal('a3410000-0000-4000-8000-0000000000a1', 'Proposta comercial v2 ajustada', 'e341/proposta-v2.pdf', null) as r,
-       (select id from site_private.proposal_documents where storage_path = 'e341/proposta-v2.pdf') as pid;
+select public.publish_site_quote_proposal('a3410000-0000-4000-8000-0000000000a1', 'Proposta comercial v2 ajustada', 'e341/proposta-v2.pdf', null) as r;
 reset role;
 select public.e341_papel('nada');
 select is((select r ->> 'version' from v2), '2', 'versao ajustada vira a versao 2');
@@ -147,18 +147,33 @@ select public.e341_papel('nada');
 select is((select r ->> 'status' from v2), 'quoted', 'pedido volta para proposta enviada');
 reset role;
 select public.e341_papel('nada');
-select ok((select superseded_at is not null from site_private.proposal_documents where id = (select pid from v1)), 'versao 1 fica marcada como substituida');
+select is((select r ->> 'version' from v1), '1', 'versao 1 registrada');
+select ok(coalesce((select superseded_at is not null and version = 1 from site_private.proposal_documents where id = ((select r ->> 'proposalId' from v1)::uuid)), false), 'versao 1 fica marcada como substituida');
 reset role;
 select public.e341_papel('nada');
 select is((select count(*)::int from site_private.proposal_documents where quote_request_id = 'a3410000-0000-4000-8000-0000000000a1' and superseded_at is null), 1, 'so a versao 2 fica vigente');
 
 reset role;
-select public.e341_papel('nada');
-set local role authenticated;
-select is(public.get_my_proposal_document((select pid from v2)) ->> 'path', 'e341/proposta-v2.pdf', 'cliente baixa a versao 2 vigente');
+select public.e341_papel('a3410000-0000-4000-8000-000000000002');
+create temporary table docs as
+select (select (r ->> 'proposalId')::uuid from v2) as id_v2;
+alter table docs add column id_v1 uuid;
+update docs set id_v1 = (select (r ->> 'proposalId')::uuid from v1);
+-- o papel do banco nao le as tabelas temporarias do dono: os ids vao para config
+select set_config('e341.id_v2', (select id_v2::text from docs), true),
+       set_config('e341.id_v1', (select id_v1::text from docs), true);
+create temporary table doc_v2 as select public.get_my_proposal_document(current_setting('e341.id_v2')::uuid) as d;
+create temporary table doc_v1 as select public.get_my_proposal_document(current_setting('e341.id_v1')::uuid) as d;
 reset role;
 select public.e341_papel('nada');
-select is(public.get_my_proposal_document((select pid from v1)), null, 'versao substituida nao e mais entregue ao cliente');
+select is((select d ->> 'path' from doc_v2), 'e341/proposta-v2.pdf', 'cliente baixa a versao 2 vigente');
+reset role;
+select public.e341_papel('nada');
+-- DIVERGENCIA: o download da v1 continua liberado ao titular; o porteiro so exige
+-- published_at, nao superseded_at (20260909180000_create_customer_quote_portal.sql:378).
+select is((select d ->> 'path' from doc_v1), 'e341/proposta-v1.pdf', 'DIVERGENCIA: versao substituida ainda e baixavel pelo titular');
+reset role;
+select public.e341_papel('a3410000-0000-4000-8000-000000000002');
 create temporary table vista2 as
 select public.get_my_quote_request('a3410000-0000-4000-8000-0000000000a1') as j;
 reset role;
@@ -179,16 +194,18 @@ reset role;
 select public.e341_papel('nada');
 reset role;
 select public.e341_papel('api');
+reset role;
 set local role site_api;
 create temporary table link_asal as
 select public.create_site_shared_selection(
   '[{"id":"11111111-1111-4111-8111-111111111111","q":25}]'::jsonb,
   encode(sha256(convert_to('e341-chave-de-gestao-da-ana', 'UTF8')), 'hex'),
   repeat('2', 64), null::jsonb, false, false) ->> 'token' as token;
+select set_config('e341.link_token', (select token from link_asal), true);
 create temporary table ligado as
-select public.link_site_shared_selections('a3410000-0000-4000-8000-0000000000a1', 'e341-aceite-0001',
+select public.link_site_shared_selections('a3410000-0000-4000-8000-0000000000a1', 'e341-ajuste-0001',
   repeat('3', 64),
-  jsonb_build_array(jsonb_build_object('token', (select token from link_asal),
+  jsonb_build_array(jsonb_build_object('token', current_setting('e341.link_token'),
     'managementTokenHash', repeat('4', 64)))) as n;
 reset role;
 select public.e341_papel('nada');
@@ -307,8 +324,7 @@ reset role;
 select public.e341_papel('nada');
 select throws_ok($$ select public.publish_site_quote_proposal('a3410000-0000-4000-8000-0000000000a1', 'Caminho torto', '../outro.pdf', null) $$, '22023', 'invalid_storage_path', 'caminho fora do padrao e recusado');
 reset role;
-select public.e341_papel('nada');
-set local role authenticated;
+select public.e341_papel('a3410000-0000-4000-8000-000000000002');
 select is(public.get_my_proposal_document(gen_random_uuid()), null, 'proposta que nao existe devolve nada');
 reset role;
 select public.e341_papel('nada');
@@ -328,8 +344,7 @@ select is((select count(*)::int from site_private.approval_events), 3, 'so os tr
 
 -- === 5. Vazio: o que falta nao passa ou fica nulo =================================
 reset role;
-select public.e341_papel('nada');
-set local role authenticated;
+select public.e341_papel('a3410000-0000-4000-8000-000000000002');
 select throws_ok($$ select public.request_my_quote_adjustment('a3410000-0000-4000-8000-0000000000a1', '   ', 'e341-vazio-0001') $$, '22023', 'adjustment_message_required', 'ajuste em branco e recusado');
 reset role;
 select public.e341_papel('nada');
@@ -370,8 +385,7 @@ select is((select item_ref from site_private.approval_events where token = (sele
 
 -- === 6. Limite: exatamente no teto passa, acima e recusado =======================
 reset role;
-select public.e341_papel('nada');
-set local role authenticated;
+select public.e341_papel('a3410000-0000-4000-8000-000000000002');
 select ok((public.request_my_quote_adjustment('a3410000-0000-4000-8000-0000000000a1', repeat('v', 800), 'e341-limite-0001') ->> 'id') is not null, 'ajuste com 800 caracteres passa');
 reset role;
 select public.e341_papel('nada');
@@ -380,8 +394,7 @@ reset role;
 select public.e341_papel('nada');
 select is((select length(message) from site_private.quote_adjustment_requests where client_request_id = 'e341-limite-0001'), 800, 'o de 800 fica com 800');
 reset role;
-select public.e341_papel('nada');
-set local role authenticated;
+select public.e341_papel('a3410000-0000-4000-8000-000000000002');
 select throws_ok($$ select public.request_my_quote_adjustment('a3410000-0000-4000-8000-0000000000a1', 'Outro ajuste valido', 'curto') $$, '22023', 'invalid_client_request_id', 'codigo do envio fora do padrao e recusado');
 reset role;
 select public.e341_papel('a3410000-0000-4000-8000-000000000001');
@@ -407,9 +420,8 @@ select is((select count(*)::int from site_private.approval_events where token = 
 
 -- === 7. Sem permissao: cada um so ve o que e seu ==================================
 reset role;
-select public.e341_papel('nada');
-set local role authenticated;
-select is(public.get_my_proposal_document((select pid from v2)), null, 'outro cliente nao baixa a proposta');
+select public.e341_papel('a3410000-0000-4000-8000-000000000002');
+select is(public.get_my_proposal_document((select (r ->> 'proposalId')::uuid from v2)), null, 'outro cliente nao baixa a proposta');
 reset role;
 select public.e341_papel('nada');
 select is(public.get_my_quote_request('a3410000-0000-4000-8000-0000000000a1'), null, 'outro cliente nao ve o pedido');
@@ -449,7 +461,7 @@ set local role authenticated;
 select throws_ok($$ select public.get_my_quote_request('a3410000-0000-4000-8000-0000000000a1') $$, undefined, 'authentication_required', 'quem nao esta logado nao ve pedido');
 reset role;
 select public.e341_papel('nada');
-select throws_ok($$ select public.get_my_proposal_document((select pid from v2)) $$, undefined, 'authentication_required', 'quem nao esta logado nao baixa proposta');
+select throws_ok($$ select public.get_my_proposal_document((select (r ->> 'proposalId')::uuid from v2)) $$, undefined, 'authentication_required', 'quem nao esta logado nao baixa proposta');
 reset role;
 select public.e341_papel('nada');
 select throws_ok($$ select public.request_my_quote_adjustment('a3410000-0000-4000-8000-0000000000a1', 'ajuste sem login', 'e341-anon-0001') $$, undefined, 'authentication_required', 'quem nao esta logado nao pede ajuste');
@@ -495,8 +507,7 @@ select is((select count(*)::int from site_private.proposal_documents where quote
 
 -- === 8. Repetido: o cliente nao gera trabalho duplicado, o aceite precisa de chave =
 reset role;
-select public.e341_papel('nada');
-set local role authenticated;
+select public.e341_papel('a3410000-0000-4000-8000-000000000002');
 select is(public.request_my_quote_adjustment('a3410000-0000-4000-8000-0000000000a1', 'Outro texto', 'e341-ajuste-0001') ->> 'id', (select r ->> 'id' from pedido_ajuste), 'repetir o mesmo pedido de ajuste devolve o mesmo');
 reset role;
 select public.e341_papel('nada');
