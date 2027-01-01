@@ -200,7 +200,8 @@ export async function createSharedSelection(
   if (!result.token || !UUID_PATTERN.test(result.token) || !result.expiresAt || Number.isNaN(Date.parse(result.expiresAt))) {
     throw new SiteDatabaseError('O serviço não confirmou um link válido.', 'invalid_shared_selection_response');
   }
-  return { token: result.token, managementToken, expiresAt: result.expiresAt, criadoPelaConta: result.criadoPelaConta === true };
+  const criadoPelaConta = result.criadoPelaConta === true;
+  return { token: result.token, managementToken, expiresAt: result.expiresAt, criadoPelaConta };
 }
 
 // Z-194: o blob do logo mora no bucket privado de anexos do titular. O link
