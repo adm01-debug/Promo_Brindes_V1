@@ -8,7 +8,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
 
-select plan(154);
+select plan(155);
 
 -- === Estrutura da trilha =========================================================
 select has_table('site_private', 'subject_right_requests', 'trilha de exercicio de direito existe');
@@ -593,10 +593,18 @@ select is(
 );
 select is(
   (select count(*) from site_private.quote_request_events
-   where quote_request_id = 'd1000000-0000-4000-8000-000000000001' and audience = 'customer')
+   where quote_request_id = 'd1000000-0000-4000-8000-000000000001' and audience = 'customer'
+     and title <> 'Resumo do atendimento')
     - (select total from mg6_customer_events_before),
   1::bigint,
   'o cliente ve exatamente um evento novo ao encerrar'
+);
+select is(
+  (select count(*) from site_private.quote_request_events
+   where quote_request_id = 'd1000000-0000-4000-8000-000000000001' and audience = 'customer'
+     and title = 'Resumo do atendimento'),
+  1::bigint,
+  'o encerramento pela retirada do contato tambem leva o Resumo do atendimento (E262)'
 );
 select is(
   (select count(*) from site_private.quote_request_events
