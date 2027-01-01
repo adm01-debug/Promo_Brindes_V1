@@ -2,7 +2,7 @@
 -- O navegador reenvia a fila quando a rede volta; reenvio nao pode duplicar.
 -- Nada e apagado: a regra do dono e guardar todo o historico de erro.
 begin;
-select plan(19);
+select plan(21);
 
 select has_table('site_private', 'client_errors', 'tabela de erros do cliente existe');
 select col_is_pk('site_private', 'client_errors', 'id', 'chave primaria e o id');
