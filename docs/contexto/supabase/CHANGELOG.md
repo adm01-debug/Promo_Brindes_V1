@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2027-01-01 10:13 UTC
+
+- **functions** alterado (4): `site_private.consume_shared_selection_action_limit(p_identifier_hash text, p_limit integer)`, `site_private.current_titular_verified_email()`, `site_private.normalize_selection_references(p_items jsonb)`, `site_private.normalize_shared_selection_branding(p_branding jsonb, p_logo_consent boolean)`
+
 ## 2026-12-31 21:53 UTC
 
 - **functions** alterado (2): `public.site_commercial_watch(p_hours integer, p_limit integer)`, `site_private.assert_site_operator()`
