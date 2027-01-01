@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "83237e61446766e8186dac9a662457013e1b6d32",
+  "commit": "6ab92bb9d9e42cf5af2502ac2b188c393df69c22",
   "branch": "main",
-  "data_commit": "2026-12-31T22:31:36Z",
+  "data_commit": "2027-01-01T09:49:00Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "6ab92bb",
+    "data": "2027-01-01",
+    "assunto": "fix(z-196): a revista sabe pelo banco se o link nasceu com a conta (#920)"
+   },
    {
     "sha": "83237e6",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "5543e8e",
     "data": "2026-12-31",
     "assunto": "fix(crons): recusa por credencial grava heartbeat de falha (E140) (#891)"
-   },
-   {
-    "sha": "f576293",
-    "data": "2026-12-31",
-    "assunto": "feat(whatsapp): confirmacao diz quando a primeira resposta comeca (Z-221/A15) (#890)"
    }
   ],
-  "arquivos_mudados_7d": 537,
+  "arquivos_mudados_7d": 532,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "site-supabase/supabase/migrations",
-    "mudancas": 136
+    "mudancas": 137
    },
    {
     "pasta": "src/components/feed",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "site-supabase/supabase/tests",
-    "mudancas": 110
+    "mudancas": 114
    },
    {
     "pasta": "docs/audits/marketing-20260909",
@@ -185,14 +185,14 @@
    },
    {
     "pasta": "tests/api/contracts",
-    "mudancas": 30
+    "mudancas": 32
    },
    {
     "pasta": "src/components/magazine",
     "mudancas": 28
    },
    {
-    "pasta": "docs/plano-z/04-blocos-G-H.md",
+    "pasta": "docs/DATABASE_DICTIONARY.md",
     "mudancas": 26
    }
   ],
@@ -214,12 +214,12 @@
     "mudancas": 46
    },
    {
-    "arquivo": "docs/plano-z/04-blocos-G-H.md",
+    "arquivo": "docs/DATABASE_DICTIONARY.md",
     "mudancas": 26
    },
    {
-    "arquivo": "docs/DATABASE_DICTIONARY.md",
-    "mudancas": 25
+    "arquivo": "docs/plano-z/04-blocos-G-H.md",
+    "mudancas": 26
    },
    {
     "arquivo": "src/pages/QuotePage.tsx",
@@ -246,31 +246,31 @@
     "mudancas": 21
    },
    {
+    "arquivo": "shared/site-database.types.ts",
+    "mudancas": 21
+   },
+   {
     "arquivo": "package.json",
     "mudancas": 20
    },
    {
-    "arquivo": "shared/site-database.types.ts",
-    "mudancas": 20
+    "arquivo": "e2e/smoke.spec.ts",
+    "mudancas": 19
    },
    {
     "arquivo": "src/App.tsx",
     "mudancas": 19
    },
    {
-    "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
-    "mudancas": 18
-   },
-   {
     "arquivo": "docs/plano-z/05-blocos-I-J-K-L.md",
     "mudancas": 18
    },
    {
-    "arquivo": "e2e/smoke.spec.ts",
-    "mudancas": 18
+    "arquivo": "docs/DATABASE_SCHEMA.md",
+    "mudancas": 17
    },
    {
-    "arquivo": "docs/DATABASE_SCHEMA.md",
+    "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
     "mudancas": 17
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2022,
+  "arquivos_total": 2025,
   "arquivos_codigo": 1114,
-  "linhas_codigo": 153789,
+  "linhas_codigo": 153894,
   "rotas": 66,
   "rotas_http_backend": 29,
   "vistas_por_id": 0,
@@ -326,9 +326,9 @@
   "hooks": 23,
   "edge_functions": 0,
   "tabelas": 45,
-  "migrations": 136,
+  "migrations": 137,
   "cron_jobs": 0,
-  "testes": 646,
+  "testes": 647,
   "workflows": 22,
   "scripts": 66,
   "docs_md": 257
@@ -336,7 +336,7 @@
  "por_pasta": {
   "api/_lib": {
    "arquivos": 57,
-   "linhas": 6368
+   "linhas": 6374
   },
   "api/approval-token.ts": {
    "arquivos": 1,
@@ -448,7 +448,7 @@
   },
   "api/shared-selections.ts": {
    "arquivos": 1,
-   "linhas": 161
+   "linhas": 192
   },
   "api/site-page.ts": {
    "arquivos": 1,
@@ -580,7 +580,7 @@
   },
   "e2e/magazine.mobile.spec.ts": {
    "arquivos": 1,
-   "linhas": 203
+   "linhas": 205
   },
   "e2e/magazine.print.spec.ts": {
    "arquivos": 1,
@@ -656,7 +656,7 @@
   },
   "e2e/smoke.spec.ts": {
    "arquivos": 1,
-   "linhas": 2476
+   "linhas": 2478
   },
   "e2e/support": {
    "arquivos": 2,
@@ -1068,7 +1068,7 @@
   },
   "shared/site-database.types.ts": {
    "arquivos": 1,
-   "linhas": 2692
+   "linhas": 2697
   },
   "shared/siteMap.ts": {
    "arquivos": 1,
@@ -1112,7 +1112,7 @@
   },
   "src/lib": {
    "arquivos": 351,
-   "linhas": 32435
+   "linhas": 32440
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -1120,7 +1120,7 @@
   },
   "src/pages": {
    "arquivos": 82,
-   "linhas": 16280
+   "linhas": 16305
   },
   "src/repZ287.test.tsx": {
    "arquivos": 1,
@@ -1136,7 +1136,7 @@
   },
   "tests/api": {
    "arquivos": 73,
-   "linhas": 13075
+   "linhas": 13104
   },
   "tests/atendimento-roteiro.node.mjs": {
    "arquivos": 1,
@@ -1374,7 +1374,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "shared/site-database.types.ts",
-   "linhas": 2692
+   "linhas": 2697
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -1519,9 +1519,7 @@
   "tabelas_com_drift_migration_vs_types": [
    "site_private.site_rate_limits"
   ],
-  "rpcs_sem_definicao": [
-   "create_site_shared_selection"
-  ],
+  "rpcs_sem_definicao": [],
   "componentes_orfaos": [],
   "componentes_com_nome_duplicado": [],
   "scripts_orfaos": [],

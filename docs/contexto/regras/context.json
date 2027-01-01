@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "83237e61446766e8186dac9a662457013e1b6d32",
+  "sha": "6ab92bb9d9e42cf5af2502ac2b188c393df69c22",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2026-12-31 23:11 UTC",
-  "files_total": 1816,
-  "code_files": 1339,
-  "code_lines": 191354,
+  "generated_at": "2027-01-01 09:49 UTC",
+  "files_total": 1819,
+  "code_files": 1342,
+  "code_lines": 191769,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "9a0dffbc849f825f",
+ "facts_hash": "321466778e3bf671",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -375,7 +375,7 @@
   "languages": {
    ".ts": 681,
    ".tsx": 307,
-   ".sql": 223,
+   ".sql": 226,
    ".mjs": 119,
    ".py": 8,
    ".js": 1
@@ -1477,6 +1477,13 @@
       "fk": "",
       "generated": "",
       "src": "site-supabase/supabase/migrations/20261227020000_link_da_pessoa_e_contato_atual.sql"
+     },
+     {
+      "name": "created_with_account",
+      "type": "boolean not null default false",
+      "fk": "",
+      "generated": "",
+      "src": "site-supabase/supabase/migrations/20261231233000_link_sabe_se_quem_montou.sql"
      }
     ],
     "constraints": [
@@ -4043,10 +4050,10 @@
     "args": "p_token uuid, p_identifier_hash text",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "site-supabase/supabase/migrations/20261216100000_return_created_at_from_shared_selection.sql",
+    "src": "site-supabase/supabase/migrations/20261231233000_link_sabe_se_quem_montou.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "declare v_result jsonb; begin perform site_private.consume_shared_selection_action_limit(p_identifier_hash, 120); select pg_catalog.jsonb_build_object( 'items', selection.items, 'expiresAt', selection.expires_at, 'createdAt', selection.created_at, 'branding', selection.branding ) into v_result from site_private.shared_selections selection where selection.token = p_token and selection.revoked_at is null and selection.expires_at > now(); return v_result; end;",
+    "body": "declare v_result jsonb; begin perform site_private.consume_shared_selection_action_limit(p_identifier_hash, 120); select pg_catalog.jsonb_build_object( 'items', selection.items, 'expiresAt', selection.expires_at, 'createdAt', selection.created_at, 'branding', selection.branding, 'criadoPelaConta', selection.created_with_account ) into v_result from site_private.shared_selections selection where selection.token = p_token and selection.revoked_at is null and selection.expires_at > now(); return v_result; end;",
     "raises": [],
     "tables": [
      "site_private",
@@ -6907,6 +6914,39 @@
     "tables": [
      "site_private"
     ]
+   },
+   "create_site_shared_selection": {
+    "args": "p_items jsonb, p_management_token_hash text, p_identifier_hash text, p_branding jsonb default null, p_logo_consent boolean default false, p_created_with_account boolean default false",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "site-supabase/supabase/migrations/20261231233000_link_sabe_se_quem_montou.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "declare v_clean_items jsonb; v_branding jsonb; v_token uuid; v_count integer; begin if coalesce(p_management_token_hash, '') !~ '^[0-9a-f]{64}$' or coalesce(p_identifier_hash, '') !~ '^[0-9a-f]{64}$' then raise exception using errcode = '22023', message = 'invalid_shared_selection_payload'; end if; begin v_clean_items := site_private.normalize_selection_references(p_items); exception when sqlstate '22023' then if sqlerrm = 'duplicate_selection_reference' then raise exception using errcode = '22023', message = 'duplicate_shared_selection_item'; elsif sqlerrm = 'invalid_kit_reference_set' then raise exception using errcode = '22023', message = 'invalid_kit_reference_set'; end if; raise excepti …",
+    "raises": [
+     "invalid_shared_selection_payload",
+     "duplicate_shared_selection_item",
+     "invalid_kit_reference_set",
+     "invalid_shared_selection_item",
+     "shared_selection_rate_limit_exceeded"
+    ],
+    "tables": [
+     "set",
+     "site_private",
+     "v_count",
+     "v_token"
+    ]
+   },
+   "has_site_customer_session": {
+    "args": "",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "site-supabase/supabase/migrations/20261231233000_link_sabe_se_quem_montou.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "begin return site_private.current_titular_verified_email() is not null; exception when sqlstate '42501' then return false; end;",
+    "raises": [],
+    "tables": []
    }
   },
   "enums": {},
@@ -7603,7 +7643,8 @@
    "site-supabase/supabase/migrations/20261230140000_funil_do_site.sql",
    "site-supabase/supabase/migrations/20261230230000_approval_note.sql",
    "site-supabase/supabase/migrations/20261230235900_motivos_de_perda_aprovados.sql",
-   "site-supabase/supabase/migrations/20261231010000_vigia_do_comercial_por_sequencia.sql"
+   "site-supabase/supabase/migrations/20261231010000_vigia_do_comercial_por_sequencia.sql",
+   "site-supabase/supabase/migrations/20261231233000_link_sabe_se_quem_montou.sql"
   ],
   "rls": {
    "site_private.quote_requests": "forced",
@@ -12659,6 +12700,54 @@
     "objkind": "function",
     "roles": "site_api, service_role",
     "src": "site-supabase/supabase/migrations/20261231010000_vigia_do_comercial_por_sequencia.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "create_site_shared_selection",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261231233000_link_sabe_se_quem_montou.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "create_site_shared_selection",
+    "objkind": "function",
+    "roles": "site_api, service_role",
+    "src": "site-supabase/supabase/migrations/20261231233000_link_sabe_se_quem_montou.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_site_shared_selection",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261231233000_link_sabe_se_quem_montou.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_site_shared_selection",
+    "objkind": "function",
+    "roles": "site_api, service_role",
+    "src": "site-supabase/supabase/migrations/20261231233000_link_sabe_se_quem_montou.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "has_site_customer_session",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "site-supabase/supabase/migrations/20261231233000_link_sabe_se_quem_montou.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "has_site_customer_session",
+    "objkind": "function",
+    "roles": "authenticated, site_api, service_role",
+    "src": "site-supabase/supabase/migrations/20261231233000_link_sabe_se_quem_montou.sql"
    }
   ],
   "raises": [
@@ -13726,6 +13815,31 @@
     "function": "assert_quote_loss_reason",
     "msg": "loss_reason_not_approved",
     "src": "site-supabase/supabase/migrations/20261230235900_motivos_de_perda_aprovados.sql"
+   },
+   {
+    "function": "create_site_shared_selection",
+    "msg": "invalid_shared_selection_payload",
+    "src": "site-supabase/supabase/migrations/20261231233000_link_sabe_se_quem_montou.sql"
+   },
+   {
+    "function": "create_site_shared_selection",
+    "msg": "duplicate_shared_selection_item",
+    "src": "site-supabase/supabase/migrations/20261231233000_link_sabe_se_quem_montou.sql"
+   },
+   {
+    "function": "create_site_shared_selection",
+    "msg": "invalid_kit_reference_set",
+    "src": "site-supabase/supabase/migrations/20261231233000_link_sabe_se_quem_montou.sql"
+   },
+   {
+    "function": "create_site_shared_selection",
+    "msg": "invalid_shared_selection_item",
+    "src": "site-supabase/supabase/migrations/20261231233000_link_sabe_se_quem_montou.sql"
+   },
+   {
+    "function": "create_site_shared_selection",
+    "msg": "shared_selection_rate_limit_exceeded",
+    "src": "site-supabase/supabase/migrations/20261231233000_link_sabe_se_quem_montou.sql"
    }
   ],
   "seed": [],
@@ -13802,7 +13916,8 @@
    "column:site_private.customer_data_vault.protocol": "Protocolo do pedido de apagamento; nulo quando foi exclusao comum na conta.",
    "column:site_private.erased_customer_identities.protocols": "Todos os protocolos de bloqueio desta identidade, do primeiro ao ultimo; cada um aponta para customer_data_vault.",
    "table:site_private.client_errors": "Erros do cliente sem dado pessoal (só classe, rota redigida, motivo técnico e código do incidente). Alimenta o aviso de falha do E140.",
-   "column:site_private.approval_events.recado": "Z-210: o que a pessoa escreveu ao pedir ajuste. Opcional, sem nome e sem conta; aparece no link e na lista do back-office."
+   "column:site_private.approval_events.recado": "Z-210: o que a pessoa escreveu ao pedir ajuste. Opcional, sem nome e sem conta; aparece no link e na lista do back-office.",
+   "column:site_private.shared_selections.created_with_account": "Z-196: verdadeiro quando quem criou o link estava com a conta aberta. Vai ao navegador como criadoPelaConta para a revista medir a abertura como propria ou link. Nao identifica pessoa."
   },
   "types_file": "",
   "transitions": [
@@ -16040,7 +16155,7 @@
   {
    "module": "api",
    "files": 87,
-   "lines": 11145,
+   "lines": 11182,
    "tables": [],
    "exports": [
     "approval-token.ts: handler, async",
@@ -16249,7 +16364,7 @@
   {
    "module": "e2e",
    "files": 58,
-   "lines": 8644,
+   "lines": 8648,
    "tables": [],
    "exports": [
     "analytics.ts: CapturedAnalyticsEvent, captureAnalytics, readAnalytics, containsInOrder, expectFunnelSequence",
@@ -16519,7 +16634,7 @@
   {
    "module": "shared",
    "files": 46,
-   "lines": 6118,
+   "lines": 6123,
    "tables": [],
    "exports": [
     "approvalCard.ts: APPROVAL_CARD_WIDTH, APPROVAL_CARD_HEIGHT, ApprovalCardInput, approvalCardSvg",
@@ -16622,8 +16737,8 @@
   },
   {
    "module": "site-supabase",
-   "files": 214,
-   "lines": 36732,
+   "files": 217,
+   "lines": 37042,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -16954,7 +17069,7 @@
   {
    "module": "src/lib",
    "files": 351,
-   "lines": 32435,
+   "lines": 32440,
    "tables": [],
    "exports": [
     "afterPointerRelease.ts: afterPointerRelease",
@@ -17110,7 +17225,7 @@
   {
    "module": "src/pages",
    "files": 82,
-   "lines": 16280,
+   "lines": 16305,
    "tables": [],
    "exports": [
     "AboutPage.tsx: AboutPage",
@@ -17293,7 +17408,7 @@
   {
    "module": "tests",
    "files": 192,
-   "lines": 27499,
+   "lines": 27528,
    "tables": [
     "constructor",
     "quote_requests",
@@ -23603,6 +23718,11 @@
    },
    {
     "table": "site_private.shared_selections",
+    "column": "created_with_account",
+    "rule": "default false"
+   },
+   {
+    "table": "site_private.shared_selections",
     "column": "(tabela)",
     "rule": "check (expires_at > created_at)"
    },
@@ -28882,6 +29002,30 @@
    {
     "file": "site-supabase/supabase/migrations/20261230230000_approval_note.sql",
     "line": "'approval_event', encode(sha256(p_token::text::bytea), 'hex'), 20, interval '1 hour'"
+   },
+   {
+    "file": "site-supabase/supabase/migrations/20261231233000_link_sabe_se_quem_montou.sql",
+    "line": "'expiresAt', now() + interval '30 days',"
+   },
+   {
+    "file": "site-supabase/supabase/migrations/20261231233000_link_sabe_se_quem_montou.sql",
+    "line": "set request_count = case when bucket.window_started_at <= now() - interval '1 hour' then 1 else bucket.request_count + 1 end,"
+   },
+   {
+    "file": "site-supabase/supabase/migrations/20261231233000_link_sabe_se_quem_montou.sql",
+    "line": "window_started_at = case when bucket.window_started_at <= now() - interval '1 hour' then now() else bucket.window_started_at end,"
+   },
+   {
+    "file": "site-supabase/supabase/volta/20261231233000_link_sabe_se_quem_montou.volta.sql",
+    "line": "return pg_catalog.jsonb_build_object('token', v_token, 'expiresAt', now() + interval '30 days');"
+   },
+   {
+    "file": "site-supabase/supabase/volta/20261231233000_link_sabe_se_quem_montou.volta.sql",
+    "line": "set request_count = case when bucket.window_started_at <= now() - interval '1 hour' then 1 else bucket.request_count + 1 end,"
+   },
+   {
+    "file": "site-supabase/supabase/volta/20261231233000_link_sabe_se_quem_montou.volta.sql",
+    "line": "window_started_at = case when bucket.window_started_at <= now() - interval '1 hour' then now() else bucket.window_started_at end,"
    },
    {
     "file": "src/components/ApprovalPresentation.tsx",
@@ -35322,6 +35466,46 @@
    {
     "file": "site-supabase/supabase/tests/database/link_da_pessoa.test.sql",
     "name": "e a correcao fica"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/link_sabe_se_quem_montou.test.sql",
+    "name": "titular logado e confirmado e reconhecido pela conta"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/link_sabe_se_quem_montou.test.sql",
+    "name": "sem sessao a conferencia responde falso"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/link_sabe_se_quem_montou.test.sql",
+    "name": "link criado com a conta fica marcado no banco"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/link_sabe_se_quem_montou.test.sql",
+    "name": "a leitura do link devolve que ele veio da conta"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/link_sabe_se_quem_montou.test.sql",
+    "name": "sem conta o link nao ganha a marca"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/link_sabe_se_quem_montou.test.sql",
+    "name": "quem recebeu o link ve origem de link"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/link_sabe_se_quem_montou.test.sql",
+    "name": "a assinatura antiga de criacao foi removida"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/link_sabe_se_quem_montou.test.sql",
+    "name": "a criacao vigente recebe o marcador da conta"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/link_sabe_se_quem_montou.test.sql",
+    "name": "anonimo nao executa a conferencia"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/link_sabe_se_quem_montou.test.sql",
+    "name": "titular autenticado executa a conferencia"
    },
    {
     "file": "site-supabase/supabase/tests/database/notification_backlog_cutoff.test.sql",
@@ -46869,6 +47053,14 @@
    },
    {
     "file": "src/pages/MagazinePage.test.tsx",
+    "name": "marca a abertura como propria mesmo com o navegador limpo, pelo vinculo do banco (Z-196)"
+   },
+   {
+    "file": "src/pages/MagazinePage.test.tsx",
+    "name": "quem recebeu o link continua como link, sem chave no navegador (Z-196)"
+   },
+   {
+    "file": "src/pages/MagazinePage.test.tsx",
     "name": "avisa quando o link expirou ou foi revogado"
    },
    {
@@ -52597,6 +52789,10 @@
    },
    {
     "file": "tests/api/shared-selections.test.ts",
+    "name": "grava no banco que o link nasceu com a conta e devolve isso na leitura"
+   },
+   {
+    "file": "tests/api/shared-selections.test.ts",
     "name": "preserva a composição do kit e rejeita aritmética adulterada"
    },
    {
@@ -55891,10 +56087,10 @@
     "args": "p_token uuid, p_identifier_hash text",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "site-supabase/supabase/migrations/20261216100000_return_created_at_from_shared_selection.sql",
+    "src": "site-supabase/supabase/migrations/20261231233000_link_sabe_se_quem_montou.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "declare v_result jsonb; begin perform site_private.consume_shared_selection_action_limit(p_identifier_hash, 120); select pg_catalog.jsonb_build_object( 'items', selection.items, 'expiresAt', selection.expires_at, 'createdAt', selection.created_at, 'branding', selection.branding ) into v_result from site_private.shared_selections selection where selection.token = p_token and selection.revoked_at is null and selection.expires_at > now(); return v_result; end;",
+    "body": "declare v_result jsonb; begin perform site_private.consume_shared_selection_action_limit(p_identifier_hash, 120); select pg_catalog.jsonb_build_object( 'items', selection.items, 'expiresAt', selection.expires_at, 'createdAt', selection.created_at, 'branding', selection.branding, 'criadoPelaConta', selection.created_with_account ) into v_result from site_private.shared_selections selection where selection.token = p_token and selection.revoked_at is null and selection.expires_at > now(); return v_result; end;",
     "raises": [],
     "tables": [
      "site_private",
@@ -58755,6 +58951,39 @@
     "tables": [
      "site_private"
     ]
+   },
+   "create_site_shared_selection": {
+    "args": "p_items jsonb, p_management_token_hash text, p_identifier_hash text, p_branding jsonb default null, p_logo_consent boolean default false, p_created_with_account boolean default false",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "site-supabase/supabase/migrations/20261231233000_link_sabe_se_quem_montou.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "declare v_clean_items jsonb; v_branding jsonb; v_token uuid; v_count integer; begin if coalesce(p_management_token_hash, '') !~ '^[0-9a-f]{64}$' or coalesce(p_identifier_hash, '') !~ '^[0-9a-f]{64}$' then raise exception using errcode = '22023', message = 'invalid_shared_selection_payload'; end if; begin v_clean_items := site_private.normalize_selection_references(p_items); exception when sqlstate '22023' then if sqlerrm = 'duplicate_selection_reference' then raise exception using errcode = '22023', message = 'duplicate_shared_selection_item'; elsif sqlerrm = 'invalid_kit_reference_set' then raise exception using errcode = '22023', message = 'invalid_kit_reference_set'; end if; raise excepti …",
+    "raises": [
+     "invalid_shared_selection_payload",
+     "duplicate_shared_selection_item",
+     "invalid_kit_reference_set",
+     "invalid_shared_selection_item",
+     "shared_selection_rate_limit_exceeded"
+    ],
+    "tables": [
+     "set",
+     "site_private",
+     "v_count",
+     "v_token"
+    ]
+   },
+   "has_site_customer_session": {
+    "args": "",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "site-supabase/supabase/migrations/20261231233000_link_sabe_se_quem_montou.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "begin return site_private.current_titular_verified_email() is not null; exception when sqlstate '42501' then return false; end;",
+    "raises": [],
+    "tables": []
    }
   },
   "db_enums": {},
@@ -59823,6 +60052,31 @@
     "function": "assert_quote_loss_reason",
     "msg": "loss_reason_not_approved",
     "src": "site-supabase/supabase/migrations/20261230235900_motivos_de_perda_aprovados.sql"
+   },
+   {
+    "function": "create_site_shared_selection",
+    "msg": "invalid_shared_selection_payload",
+    "src": "site-supabase/supabase/migrations/20261231233000_link_sabe_se_quem_montou.sql"
+   },
+   {
+    "function": "create_site_shared_selection",
+    "msg": "duplicate_shared_selection_item",
+    "src": "site-supabase/supabase/migrations/20261231233000_link_sabe_se_quem_montou.sql"
+   },
+   {
+    "function": "create_site_shared_selection",
+    "msg": "invalid_kit_reference_set",
+    "src": "site-supabase/supabase/migrations/20261231233000_link_sabe_se_quem_montou.sql"
+   },
+   {
+    "function": "create_site_shared_selection",
+    "msg": "invalid_shared_selection_item",
+    "src": "site-supabase/supabase/migrations/20261231233000_link_sabe_se_quem_montou.sql"
+   },
+   {
+    "function": "create_site_shared_selection",
+    "msg": "shared_selection_rate_limit_exceeded",
+    "src": "site-supabase/supabase/migrations/20261231233000_link_sabe_se_quem_montou.sql"
    }
   ],
   "db_generated": [],
@@ -61208,6 +61462,7 @@
    "get_site_notification_suppression",
    "get_site_quote_request",
    "get_site_shared_selection_logo",
+   "has_site_customer_session",
    "increment_magazine_open",
    "keep_customer_row",
    "lead_captado_montar",
@@ -66294,6 +66549,54 @@
     "objkind": "function",
     "roles": "site_api, service_role",
     "src": "site-supabase/supabase/migrations/20261231010000_vigia_do_comercial_por_sequencia.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "create_site_shared_selection",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261231233000_link_sabe_se_quem_montou.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "create_site_shared_selection",
+    "objkind": "function",
+    "roles": "site_api, service_role",
+    "src": "site-supabase/supabase/migrations/20261231233000_link_sabe_se_quem_montou.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_site_shared_selection",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "site-supabase/supabase/migrations/20261231233000_link_sabe_se_quem_montou.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_site_shared_selection",
+    "objkind": "function",
+    "roles": "site_api, service_role",
+    "src": "site-supabase/supabase/migrations/20261231233000_link_sabe_se_quem_montou.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "has_site_customer_session",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "site-supabase/supabase/migrations/20261231233000_link_sabe_se_quem_montou.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "has_site_customer_session",
+    "objkind": "function",
+    "roles": "authenticated, site_api, service_role",
+    "src": "site-supabase/supabase/migrations/20261231233000_link_sabe_se_quem_montou.sql"
    }
   ],
   "guards": [],
@@ -67689,7 +67992,7 @@
   },
   "api/shared-selections.ts": {
    "path": "api/shared-selections.ts",
-   "lines": 161,
+   "lines": 192,
    "exports": [
     "function handler",
     "default async"
@@ -68741,7 +69044,7 @@
   },
   "api/_lib/sharedSelections.ts": {
    "path": "api/_lib/sharedSelections.ts",
-   "lines": 390,
+   "lines": 396,
    "exports": [
     "const TIMEOUT_MS",
     "type SharedSelectionReference",
@@ -69827,7 +70130,7 @@
   },
   "e2e/magazine.mobile.spec.ts": {
    "path": "e2e/magazine.mobile.spec.ts",
-   "lines": 203,
+   "lines": 205,
    "is_test": true,
    "rule_comments": [
     "* Firefox e WebKit não dão permissão de clipboard; o shim mantém a asserção portátil. */"
@@ -70095,7 +70398,7 @@
   },
   "e2e/smoke.spec.ts": {
    "path": "e2e/smoke.spec.ts",
-   "lines": 2476,
+   "lines": 2478,
    "is_test": true,
    "navigates": [
     "/catalogo?perfil=novos"
@@ -74077,7 +74380,7 @@
   },
   "shared/site-database.types.ts": {
    "path": "shared/site-database.types.ts",
-   "lines": 2692,
+   "lines": 2697,
    "exports": [
     "type Json",
     "type Database",
@@ -75067,6 +75370,16 @@
   "site-supabase/supabase/migrations/20261231010000_vigia_do_comercial_por_sequencia.sql": {
    "path": "site-supabase/supabase/migrations/20261231010000_vigia_do_comercial_por_sequencia.sql",
    "lines": 153,
+   "uses_service_role": true
+  },
+  "site-supabase/supabase/migrations/20261231233000_link_sabe_se_quem_montou.sql": {
+   "path": "site-supabase/supabase/migrations/20261231233000_link_sabe_se_quem_montou.sql",
+   "lines": 145,
+   "temporal": [
+    "'expiresAt', now() + interval '30 days',",
+    "set request_count = case when bucket.window_started_at <= now() - interval '1 hour' then 1 else bucket.request_count + 1 end,",
+    "window_started_at = case when bucket.window_started_at <= now() - interval '1 hour' then now() else bucket.window_started_at end,"
+   ],
    "uses_service_role": true
   },
   "site-supabase/supabase/tests/database/account_kits.test.sql": {
@@ -76729,6 +77042,23 @@
     "e a correcao fica"
    ]
   },
+  "site-supabase/supabase/tests/database/link_sabe_se_quem_montou.test.sql": {
+   "path": "site-supabase/supabase/tests/database/link_sabe_se_quem_montou.test.sql",
+   "lines": 61,
+   "is_test": true,
+   "tests": [
+    "titular logado e confirmado e reconhecido pela conta",
+    "sem sessao a conferencia responde falso",
+    "link criado com a conta fica marcado no banco",
+    "a leitura do link devolve que ele veio da conta",
+    "sem conta o link nao ganha a marca",
+    "quem recebeu o link ve origem de link",
+    "a assinatura antiga de criacao foi removida",
+    "a criacao vigente recebe o marcador da conta",
+    "anonimo nao executa a conferencia",
+    "titular autenticado executa a conferencia"
+   ]
+  },
   "site-supabase/supabase/tests/database/notification_backlog_cutoff.test.sql": {
    "path": "site-supabase/supabase/tests/database/notification_backlog_cutoff.test.sql",
    "lines": 598,
@@ -77751,6 +78081,16 @@
   "site-supabase/supabase/volta/20261231010000_vigia_do_comercial_por_sequencia.volta.sql": {
    "path": "site-supabase/supabase/volta/20261231010000_vigia_do_comercial_por_sequencia.volta.sql",
    "lines": 145,
+   "uses_service_role": true
+  },
+  "site-supabase/supabase/volta/20261231233000_link_sabe_se_quem_montou.volta.sql": {
+   "path": "site-supabase/supabase/volta/20261231233000_link_sabe_se_quem_montou.volta.sql",
+   "lines": 104,
+   "temporal": [
+    "return pg_catalog.jsonb_build_object('token', v_token, 'expiresAt', now() + interval '30 days');",
+    "set request_count = case when bucket.window_started_at <= now() - interval '1 hour' then 1 else bucket.request_count + 1 end,",
+    "window_started_at = case when bucket.window_started_at <= now() - interval '1 hour' then now() else bucket.window_started_at end,"
+   ],
    "uses_service_role": true
   },
   "site-supabase/supabase/voltas/20261229120000_aprovacao_chega_ao_vendedor.rollback.sql": {
@@ -87408,7 +87748,7 @@
   },
   "src/lib/sharedSelection.test.ts": {
    "path": "src/lib/sharedSelection.test.ts",
-   "lines": 339,
+   "lines": 340,
    "is_test": true,
    "errors": [
     "A criacao com logo nao ocorreu.",
@@ -87444,7 +87784,7 @@
   },
   "src/lib/sharedSelection.ts": {
    "path": "src/lib/sharedSelection.ts",
-   "lines": 449,
+   "lines": 453,
    "exports": [
     "const MAX_SHARED_SELECTION_ITEMS",
     "interface SharedSelectionItem",
@@ -89886,7 +90226,7 @@
   },
   "src/pages/MagazinePage.test.tsx": {
    "path": "src/pages/MagazinePage.test.tsx",
-   "lines": 291,
+   "lines": 313,
    "is_test": true,
    "routes": [
     {
@@ -89902,6 +90242,8 @@
     "oferece o canal de denúncia com o link da revista dentro do e-mail (Z-194/T07)",
     "abre no modelo pedido pela consulta e deixa trocar de modelo",
     "marca a abertura como própria quando quem abre é quem montou a revista (Z-196)",
+    "marca a abertura como propria mesmo com o navegador limpo, pelo vinculo do banco (Z-196)",
+    "quem recebeu o link continua como link, sem chave no navegador (Z-196)",
     "avisa quando o link expirou ou foi revogado",
     "avisa quantas referências saíram do catálogo",
     "favorita a página e guarda a marcação no navegador",
@@ -89920,7 +90262,7 @@
   },
   "src/pages/MagazinePage.tsx": {
    "path": "src/pages/MagazinePage.tsx",
-   "lines": 383,
+   "lines": 386,
    "exports": [
     "function MagazinePage"
    ],
@@ -93528,7 +93870,7 @@
   },
   "tests/api/shared-selections.test.ts": {
    "path": "tests/api/shared-selections.test.ts",
-   "lines": 636,
+   "lines": 664,
    "is_test": true,
    "errors": [
     "A assinatura do logo nao foi pedida.",
@@ -93541,6 +93883,7 @@
    "tests": [
     "links persistentes de seleção",
     "cria link opaco, sem dados de produto ou contato no banco público",
+    "grava no banco que o link nasceu com a conta e devolve isso na leitura",
     "preserva a composição do kit e rejeita aritmética adulterada",
     "preserva alternativas no envio e na leitura, sem incluir campos privados",
     "leva a marca da conta no link e devolve na leitura",
@@ -93924,7 +94267,7 @@
   },
   "tests/api/contracts/response-shapes.contract.test.ts": {
    "path": "tests/api/contracts/response-shapes.contract.test.ts",
-   "lines": 255,
+   "lines": 256,
    "is_test": true,
    "errors": [
     "fetch inesperado: ${String(url)}"
@@ -95145,10 +95488,39 @@
   }
  },
  "git": {
-  "sha": "83237e61446766e8186dac9a662457013e1b6d32",
+  "sha": "6ab92bb9d9e42cf5af2502ac2b188c393df69c22",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "6ab92bb",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "fix(z-196): a revista sabe pelo banco se o link nasceu com a conta (#920)",
+    "files": [
+     "api/_lib/sharedSelections.ts",
+     "api/shared-selections.ts",
+     "docs/DATABASE_DICTIONARY.md",
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "e2e/magazine.mobile.spec.ts",
+     "e2e/smoke.spec.ts",
+     "scripts/sql/verify-shared-selection-contract.sql",
+     "shared/site-database.types.ts",
+     "site-supabase/supabase/migrations/20261231233000_link_sabe_se_quem_montou.sql",
+     "site-supabase/supabase/tests/database/lead_storage.test.sql",
+     "site-supabase/supabase/tests/database/link_sabe_se_quem_montou.test.sql",
+     "site-supabase/supabase/tests/database/shared_selection_branding.test.sql",
+     "site-supabase/supabase/tests/database/shared_selection_logo_consent.test.sql",
+     "site-supabase/supabase/volta/20261231233000_link_sabe_se_quem_montou.volta.sql",
+     "src/lib/sharedSelection.test.ts",
+     "src/lib/sharedSelection.ts",
+     "src/pages/MagazinePage.test.tsx",
+     "src/pages/MagazinePage.tsx",
+     "tests/api/contracts/response-shapes.contract.test.ts",
+     "tests/api/contracts/validation-matrix.contract.test.ts",
+     "tests/api/shared-selections.test.ts"
+    ]
+   },
    {
     "sha": "83237e6",
     "date": "2026-12-31",
@@ -95496,23 +95868,12 @@
      "shared/businessHours.ts",
      "tests/api/pedidos-parados.test.ts"
     ]
-   },
-   {
-    "sha": "8a138a3",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix: desfazer que recusa passa a parar de verdade (#885)",
-    "files": [
-     "docs/volta/E140_purge_client_errors.sql",
-     "site-supabase/supabase/volta/20261230113000_vigia_do_comercial.volta.sql",
-     "site-supabase/supabase/volta/20261230140000_funil_do_site.volta.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    9
+    10
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -95523,11 +95884,31 @@
     4
    ],
    [
-    "tests/validate-product-content.node.mjs",
+    "docs/DATABASE_DICTIONARY.md",
+    3
+   ],
+   [
+    "api/shared-selections.ts",
     2
    ],
    [
-    "docs/DATABASE_DICTIONARY.md",
+    "shared/site-database.types.ts",
+    2
+   ],
+   [
+    "site-supabase/supabase/tests/database/lead_storage.test.sql",
+    2
+   ],
+   [
+    "src/pages/MagazinePage.test.tsx",
+    2
+   ],
+   [
+    "src/pages/MagazinePage.tsx",
+    2
+   ],
+   [
+    "tests/validate-product-content.node.mjs",
     2
    ],
    [
@@ -95563,31 +95944,11 @@
     2
    ],
    [
-    "src/components/feed/renderers/ProductFeedItem.test.tsx",
+    "api/_lib/sharedSelections.ts",
     1
    ],
    [
-    "src/components/feed/renderers/ProductFeedItem.tsx",
-    1
-   ],
-   [
-    "site-supabase/supabase/migrations/20261231010000_vigia_do_comercial_por_sequencia.sql",
-    1
-   ],
-   [
-    "site-supabase/supabase/volta/20261231010000_vigia_do_comercial_por_sequencia.volta.sql",
-    1
-   ],
-   [
-    "docs/mockups-preco-card-carta-revista-20261231/preco-celular.png",
-    1
-   ],
-   [
-    "docs/mockups-preco-card-carta-revista-20261231/preco-desktop.png",
-    1
-   ],
-   [
-    "e2e/account-journeys.spec.ts",
+    "e2e/magazine.mobile.spec.ts",
     1
    ]
   ]

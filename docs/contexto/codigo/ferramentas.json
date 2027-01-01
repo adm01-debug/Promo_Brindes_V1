@@ -5,7 +5,7 @@
   "linguagens": [
    "TypeScript (988)",
    "Markdown (257)",
-   "SQL (223)",
+   "SQL (226)",
    "JavaScript (120)",
    "JSON (114)",
    "CSS (37)",
@@ -983,7 +983,7 @@
   {
    "arquivo": "docs/DATABASE_DICTIONARY.md",
    "titulo": "Dicionário de dados — site_private (Etapa 35)",
-   "linhas": 711
+   "linhas": 713
   },
   {
    "arquivo": "docs/DATABASE_FUNCTION_CONTRACTS.md",
@@ -1733,6 +1733,7 @@
   ],
   "enums_de_papel": [],
   "rpcs_de_autorizacao": [
+   "has_site_customer_session",
    "purge_site_admin_audit_logs"
   ],
   "guards": [],

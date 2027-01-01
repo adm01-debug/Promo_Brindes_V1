@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `83237e61446766e8186dac9a662457013e1b6d32` (2026-12-31T22:31:36Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6ab92bb9d9e42cf5af2502ac2b188c393df69c22` (2027-01-01T09:49:00Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (988), Markdown (257), SQL (223), JavaScript (120), JSON (114), CSS (37), YAML (26), Python (8)
+- linguagens: TypeScript (988), Markdown (257), SQL (226), JavaScript (120), JSON (114), CSS (37), YAML (26), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: vercel-functions
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2022 |
+| arquivos_total | 2025 |
 | arquivos_codigo | 1114 |
-| linhas_codigo | 153789 |
+| linhas_codigo | 153894 |
 | rotas | 66 |
 | rotas_http_backend | 29 |
 | vistas_por_id | 0 |
@@ -46,9 +46,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 23 |
 | edge_functions | 0 |
 | tabelas | 45 |
-| migrations | 136 |
+| migrations | 137 |
 | cron_jobs | 0 |
-| testes | 646 |
+| testes | 647 |
 | workflows | 22 |
 | scripts | 66 |
 | docs_md | 257 |
@@ -211,7 +211,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - tabelas_sem_rls: 0
 - tabelas_usadas_sem_definicao: 0
 - tabelas_com_drift_migration_vs_types: 1 — ex.: site_private.site_rate_limits
-- rpcs_sem_definicao: 1 — ex.: create_site_shared_selection
+- rpcs_sem_definicao: 0
 - componentes_orfaos: 0
 - componentes_com_nome_duplicado: 0
 - scripts_orfaos: 0
@@ -227,17 +227,17 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/execucao/PLANO_Z_PROGRESSO.md (69)
 - scripts/check-performance-budget.mjs (59)
 - src/styles.css (46)
+- docs/DATABASE_DICTIONARY.md (26)
 - docs/plano-z/04-blocos-G-H.md (26)
-- docs/DATABASE_DICTIONARY.md (25)
 - src/pages/QuotePage.tsx (25)
 - src/components/QuoteDrawer.tsx (24)
 - src/lib/analytics.ts (24)
 - src/pages/ProductPage.tsx (24)
 - tests/check-performance-budget.node.mjs (22)
 - docs/inventario-afirmacoes/afirmacoes.json (21)
+- shared/site-database.types.ts (21)
 - package.json (20)
-- shared/site-database.types.ts (20)
-- src/App.tsx (19)
+- e2e/smoke.spec.ts (19)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -410,7 +410,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/AUTOMACAO_LOCAL.md` — Automação local — Promo_Brindes_V1 (159 linhas)
 - `docs/CONTRATOS_API.md` — Contratos da API do site — versões e envelope de erro (180 linhas)
 - `docs/CUSTOMER_PORTAL_IMPLEMENTATION_20260909.md` — Área do Cliente — implementação e critérios de aceite (92 linhas)
-- `docs/DATABASE_DICTIONARY.md` — Dicionário de dados — site_private (Etapa 35) (711 linhas)
+- `docs/DATABASE_DICTIONARY.md` — Dicionário de dados — site_private (Etapa 35) (713 linhas)
 - `docs/DATABASE_FUNCTION_CONTRACTS.md` — Contratos das funções do banco do site (Etapas 22 e 23) (379 linhas)
 - `docs/DATABASE_INVENTORY_PRINCIPAL.md` — Inventário de tabelas — banco principal (`doufsxqlfjyuvxuezpln`) (415 linhas)
 - `docs/DATABASE_PUBLIC_CONTRACT.md` — Contrato público de dados do Site Promo Brindes (89 linhas)
@@ -489,6 +489,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2027-01-01 `6ab92bb` fix(z-196): a revista sabe pelo banco se o link nasceu com a conta (#920)
 - 2026-12-31 `83237e6` chore(docs): registra Z-217 e Z-218 adiadas por decisao do coordenador em 31/12 (mural 11118) (#919)
 - 2026-12-31 `1a9cae5` fix(feed): so promete personalizacao quando o produto permite (PF-19) (#918)
 - 2026-12-31 `8a45e94` fix(conteudo): curado sem ficha barra o validador em qualquer pasta (Z-163) (#916)
@@ -503,7 +504,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-31 `1c3817c` fix: prévia do kit compartilhado e da aprovação usa só texto do site ou capa com assinatura válida (#902)
 - 2026-12-31 `47849c4` docs(garimpo): registra os vereditos da tarde de 31/12 (#866, #875, #903, #904) (#905)
 - 2026-12-31 `fcdccf0` docs(garimpo): o inventario fecha a rodada de 31/12 com os vereditos provados (#903)
-- 2026-12-31 `b823479` infra: Firefox e WebKit em passos separados, sem o preview anterior derrubar o seguinte (#901)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

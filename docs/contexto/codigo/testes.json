@@ -5,7 +5,7 @@
   "vitest",
   "playwright"
  ],
- "total": 646,
+ "total": 647,
  "por_tipo": {
   "contrato": 18,
   "e2e": 58,
@@ -261,7 +261,7 @@
   {
    "arquivo": "e2e/magazine.mobile.spec.ts",
    "tipo": "e2e",
-   "linhas": 203,
+   "linhas": 205,
    "testa": [],
    "casos": 4
   },
@@ -394,7 +394,7 @@
   {
    "arquivo": "e2e/smoke.spec.ts",
    "tipo": "e2e",
-   "linhas": 2476,
+   "linhas": 2478,
    "testa": [],
    "casos": 112
   },
@@ -2923,7 +2923,7 @@
   {
    "arquivo": "src/lib/sharedSelection.test.ts",
    "tipo": "unit",
-   "linhas": 339,
+   "linhas": 340,
    "testa": [
     "src/lib/quoteItems.ts",
     "src/lib/sharedSelection.ts",
@@ -3422,7 +3422,7 @@
   {
    "arquivo": "src/pages/MagazinePage.test.tsx",
    "tipo": "unit",
-   "linhas": 291,
+   "linhas": 313,
    "testa": [
     "src/lib/analytics.ts",
     "src/lib/pg4/pricing/priceBands.ts",
@@ -3431,7 +3431,7 @@
     "src/lib/storageKeys.ts",
     "src/pages/MagazinePage.tsx"
    ],
-   "casos": 15
+   "casos": 17
   },
   {
    "arquivo": "src/pages/MagazinePrintPage.test.tsx",
@@ -3877,7 +3877,7 @@
   {
    "arquivo": "tests/api/contracts/response-shapes.contract.test.ts",
    "tipo": "contrato",
-   "linhas": 255,
+   "linhas": 256,
    "testa": [],
    "casos": 22
   },
@@ -4333,12 +4333,12 @@
   {
    "arquivo": "tests/api/shared-selections.test.ts",
    "tipo": "unit",
-   "linhas": 636,
+   "linhas": 664,
    "testa": [
     "api/_lib/leadHandler.ts",
     "api/shared-selections.ts"
    ],
-   "casos": 30
+   "casos": 31
   },
   {
    "arquivo": "tests/api/site-origin.test.ts",
@@ -5458,6 +5458,7 @@
   "site-supabase/supabase/tests/database/lead_preflight_rate_limit.test.sql",
   "site-supabase/supabase/tests/database/lead_storage.test.sql",
   "site-supabase/supabase/tests/database/link_da_pessoa.test.sql",
+  "site-supabase/supabase/tests/database/link_sabe_se_quem_montou.test.sql",
   "site-supabase/supabase/tests/database/notification_backlog_cutoff.test.sql",
   "site-supabase/supabase/tests/database/notification_delivery_status_machine.test.sql",
   "site-supabase/supabase/tests/database/notification_dispatch_uncertainty.test.sql",

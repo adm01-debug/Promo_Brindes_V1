@@ -6,7 +6,7 @@
   "shared/site-database.types.ts",
   "site-supabase/supabase/migrations"
  ],
- "migrations": 136,
+ "migrations": 137,
  "seeds": [],
  "avisos": [
   "8 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -44,6 +44,7 @@
   "create_my_briefing_asset",
   "create_site_contact_request",
   "create_site_quote_request",
+  "create_site_shared_selection",
   "delete_my_brand_kit",
   "delete_my_briefing_asset",
   "delete_my_data",
@@ -90,6 +91,7 @@
   "get_site_quote_request",
   "get_site_shared_selection",
   "get_site_shared_selection_logo",
+  "has_site_customer_session",
   "increment_magazine_open",
   "link_my_shared_selections",
   "link_site_shared_selections",
@@ -4529,6 +4531,13 @@
      "default": "now()",
      "ref": null
     },
+    "created_with_account": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "false",
+     "ref": null
+    },
     "expires_at": {
      "tipo": "timestamptz",
      "nn": true,
@@ -4605,6 +4614,7 @@
    "colunas_types": {
     "branding": "Json | null",
     "created_at": "string",
+    "created_with_account": "boolean",
     "expires_at": "string",
     "items": "Json",
     "logo_consent_at": "string | null",
@@ -4966,7 +4976,7 @@
   },
   {
    "nome": "create_site_shared_selection",
-   "definida": false,
+   "definida": true,
    "usada_em": 1
   },
   {
@@ -5111,6 +5121,11 @@
   },
   {
    "nome": "get_site_shared_selection_logo",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "has_site_customer_session",
    "definida": true,
    "usada_em": 1
   },

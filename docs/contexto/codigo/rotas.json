@@ -1164,6 +1164,7 @@
     "finalize_site_notification_delivery",
     "get_site_shared_selection",
     "get_site_shared_selection_logo",
+    "has_site_customer_session",
     "increment_magazine_open",
     "link_site_shared_selections",
     "preflight_site_lead_request",
@@ -4161,6 +4162,7 @@
     "finalize_site_notification_delivery",
     "get_site_shared_selection",
     "get_site_shared_selection_logo",
+    "has_site_customer_session",
     "increment_magazine_open",
     "link_site_shared_selections",
     "preflight_site_lead_request",
@@ -4173,7 +4175,9 @@
    ],
    "diretos": {
     "tabelas": [],
-    "rpcs": [],
+    "rpcs": [
+     "has_site_customer_session"
+    ],
     "env": []
    },
    "origem": "vercel/api",

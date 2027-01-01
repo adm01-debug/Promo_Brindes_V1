@@ -1443,7 +1443,7 @@
     "revokeSharedSelection"
    ],
    "export_default": null,
-   "linhas": 390,
+   "linhas": 396,
    "tabelas": [],
    "rpcs": [
     "approval_events_for_token",
@@ -2403,9 +2403,11 @@
     "handler"
    ],
    "export_default": "handler",
-   "linhas": 161,
+   "linhas": 192,
    "tabelas": [],
-   "rpcs": [],
+   "rpcs": [
+    "has_site_customer_session"
+   ],
    "edges": [],
    "env": [],
    "externos": [],
@@ -7593,7 +7595,7 @@
     "sharedSelectionUrl"
    ],
    "export_default": null,
-   "linhas": 449,
+   "linhas": 453,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
