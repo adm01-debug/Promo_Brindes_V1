@@ -51,7 +51,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-005` | Acumular todos os erros de campo em uma resposta | `api/_lib/contracts.ts:421` |
 | `E-006` | Schema Zod do payload de orçamento | `api/_lib/contracts.ts:455`<br>`api/_lib/schemas/lead.ts:8`<br>`api/_lib/schemas/lead.ts:119` |
 | `E-007` | Schema Zod do payload de contato | `api/_lib/contracts.ts:455`<br>`api/_lib/schemas/lead.ts:8`<br>`api/_lib/schemas/lead.ts:140` |
-| `E-008` | Schema Zod das referências de seleção compartilhada | `api/_lib/sharedSelections.ts:106`<br>`tests/api/shared-selections.test.ts:78`<br>`tests/api/shared-selections.test.ts:158` |
+| `E-008` | Schema Zod das referências de seleção compartilhada | `api/_lib/sharedSelections.ts:106`<br>`tests/api/shared-selections.test.ts:106`<br>`tests/api/shared-selections.test.ts:186` |
 | `E-009` | Schema Zod do pedido de ativo de briefing | `api/_lib/schemas/briefingAsset.ts:6`<br>`api/approval-token.ts:61`<br>`api/briefing-assets.ts:33` |
 | `E-010` | Schema Zod do pedido de proposta do cliente | `api/_lib/schemas/customerProposal.ts:4`<br>`api/customer-proposals.ts:33`<br>`api/customer-proposals.ts:107` |
 | `E-011` | Schema Zod do webhook do Resend | `api/_lib/schemas/lead.ts:1`<br>`api/_lib/schemas/resendEvent.ts:4`<br>`api/notification-events-resend.ts:45` |
@@ -72,7 +72,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-026` | Relógio fixo na verificação de assinatura | `tests/api/contracts/webhook-version.contract.test.ts:41`<br>`tests/api/notification-events-resend.test.ts:7`<br>`tests/api/webhookSignature.test.ts:14` |
 | `E-027` | Testes do handler sem cobertura nenhuma (`commercial-alerts`) | `tests/api/commercial-alerts-cron.test.ts:217`<br>`tests/api/commercial-alerts-cron.test.ts:229`<br>`tests/api/commercial-alerts-cron.test.ts:242` |
 | `E-028` | Casos faltantes do webhook do Resend | `tests/api/notification-events-resend.test.ts:311`<br>`tests/api/notification-events-resend.test.ts:312`<br>`tests/api/notification-events-resend.test.ts:322` |
-| `E-029` | Casos faltantes de `shared-selections` | `api/shared-selections.ts:108`<br>`tests/api/shared-selections.test.ts:376`<br>`tests/api/shared-selections.test.ts:389` |
+| `E-029` | Casos faltantes de `shared-selections` | `api/shared-selections.ts:139`<br>`tests/api/shared-selections.test.ts:404`<br>`tests/api/shared-selections.test.ts:417` |
 | `E-030` | Asserções exatas onde hoje se aceita `status >= 400` | `tests/api/briefing-assets.test.ts:293`<br>`tests/api/customer-proposals.test.ts:128` |
 | `E-031` | Cobrir os 503 do fluxo de lead | `tests/api/lead-requests.test.ts:871`<br>`tests/api/lead-requests.test.ts:883` |
 | `E-032` | Teste golden do shape de resposta de sucesso e de erro | `tests/api/contracts/response-shapes.contract.test.ts:6`<br>`tests/api/contracts/response-shapes.contract.test.ts:52` |
@@ -87,7 +87,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-041` | Versão no envelope dos alertas operacionais | `api/_lib/operationalAlerts.ts:120` |
 | `E-042` | Despacho por versão nos webhooks de entrada | `api/_lib/webhookVersion.ts:4`<br>`api/notification-events-resend.ts:77`<br>`api/notification-events-resend.ts:115` |
 | `E-043` | Teste de compatibilidade retroativa com fixtures congelados | `tests/api/contracts/backward-compatibility.contract.test.ts:9`<br>`tests/api/contracts/backward-compatibility.contract.test.ts:17`<br>`tests/api/contracts/leadContractHarness.ts:96` |
-| `E-044` | Marcar `v1` como em descontinuação sem desligar | `api/_lib/apiError.ts:11`<br>`api/_lib/leadHandler.ts:100`<br>`tests/api/contracts/response-shapes.contract.test.ts:137` |
+| `E-044` | Marcar `v1` como em descontinuação sem desligar | `api/_lib/apiError.ts:11`<br>`api/_lib/leadHandler.ts:100`<br>`tests/api/contracts/response-shapes.contract.test.ts:138` |
 | `E-045` | Projeto Vitest `node` para `tests/` e resumo de cobertura por endpoint **[regra 8]** | `vite.config.ts:68`<br>`vitest.node.config.ts:4`<br>`vitest.node.config.ts:15` |
 | `E-046` | Chave de prototype na URL deixa de virar página 200 | `tests/api/site-page.test.ts:173` |
 | `E-047` | Assinatura de arquivo não pode vir do prototype | `api/_lib/fileSignatures.ts:23`<br>`tests/api/serverless-hardening.test.ts:16` |
@@ -97,11 +97,11 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-051` | Orçamento de tempo do cron de notificações estoura o limite da função | `api/notifications.ts:27`<br>`api/notifications.ts:36`<br>`api/notifications.ts:40` |
 | `E-052` | Cron de retenção sem folga | `api/retention.ts:19`<br>`tests/api/maxDuration.test.ts:109` |
 | `E-053` | Gate de `maxDuration` somando o pior caso dos quatro crons | `tests/api/maxDuration.test.ts:105`<br>`tests/api/maxDuration.test.ts:109`<br>`tests/api/maxDuration.test.ts:114` |
-| `E-054` | Erro 500 de seleção compartilhada sem nenhum registro | `api/shared-selections.ts:156` |
+| `E-054` | Erro 500 de seleção compartilhada sem nenhum registro | `api/shared-selections.ts:187` |
 | `E-055` | Log de webhook não pode carregar mensagem de erro | `api/notification-events-resend.ts:189`<br>`api/notification-events-whatsapp.ts:125`<br>`tests/api/notification-events-resend.test.ts:247` |
 | `E-056` | `Cache-Control: no-store` em toda resposta de API | `api/notification-events-resend.ts:52`<br>`api/notification-events-whatsapp.ts:47`<br>`tests/api/notification-events-whatsapp.test.ts:38` |
 | `E-057` | Limitar a concorrência de RPC do webhook do WhatsApp | `api/notification-events-whatsapp.ts:24`<br>`api/notification-events-whatsapp.ts:139`<br>`tests/api/notification-events-whatsapp.test.ts:359` |
-| `E-058` | Dado corrompido do banco não é erro do cliente | `api/_lib/sharedSelections.ts:270`<br>`tests/api/serverless-hardening.test.ts:24` |
+| `E-058` | Dado corrompido do banco não é erro do cliente | `api/_lib/sharedSelections.ts:274`<br>`tests/api/serverless-hardening.test.ts:24` |
 | `E-059` | Status desconhecido de heartbeat não pode passar por saudável | `api/_lib/cronHeartbeats.ts:83`<br>`tests/api/serverless-hardening.test.ts:32` |
 | `E-060` | Chamada "como usuário" não deve levar credencial de serviço | `api/_lib/siteDatabase.ts:31`<br>`api/briefing-assets.ts:57`<br>`api/briefing-assets.ts:180` |
 | `E-061` | Preview por URL de branch recebe 403 nos formulários | `api/_lib/siteOrigin.ts:4`<br>`tests/api/site-origin.test.ts:88` |
@@ -113,7 +113,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `E-067` | Mensagem técnica da RPC chega crua ao cliente | `src/lib/customerAccount.rpc.test.ts:67`<br>`src/lib/customerAccount.ts:136`<br>`src/lib/customerAccount.ts:157` |
 | `E-068` | Validação local do ajuste mostra erro de rede | `src/pages/CustomerQuotePage.adjustment.test.tsx:39`<br>`src/pages/CustomerQuotePage.tsx:268` |
 | `E-069` | "Sair" ignora o erro e deixa a sessão ativa | `src/context/CustomerAuthContext.test.tsx:117`<br>`src/context/CustomerAuthContext.tsx:101` |
-| `E-070` | "Preparando link…" pode ficar para sempre | `src/lib/sharedSelection.test.ts:323`<br>`src/lib/sharedSelection.ts:268` |
+| `E-070` | "Preparando link…" pode ficar para sempre | `src/lib/sharedSelection.test.ts:324`<br>`src/lib/sharedSelection.ts:268` |
 | `E-071` | Envio falha com erro cru em Safari antigo | `src/lib/browserCompat.test.ts:4`<br>`src/lib/browserCompat.ts:3` |
 | `E-072` | Falha de ação no back-office apaga o pedido inteiro | `src/pages/BackofficePage.test.tsx:214`<br>`src/pages/BackofficePage.tsx:439` |
 | `E-073` | Rascunho de proposta é zerado a cada recarga do detalhe | `src/pages/BackofficePage.test.tsx:89`<br>`src/pages/BackofficePage.tsx:457` |
@@ -564,7 +564,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-173` | Caixa isométrica: cabe ou não cabe | `src/lib/kitBuilder.test.ts:117`<br>`src/lib/kitBuilder.ts:154`<br>`src/pages/KitBuilderPage.tsx:259` |
 | `Z-174` | Embalagem e mensagem no kit (CA067) | `api/_lib/commercialTeamAlerts.ts:95`<br>`api/_lib/commercialTeamAlerts.ts:222`<br>`api/_lib/contracts.ts:26` |
 | `Z-175` | Abertura da caixa (animação) | `src/components/kit/BoxOpening.tsx:16` |
-| `Z-176` | Link compartilhado do kit mostra a abertura | `api/_lib/schemas/pages.ts:39`<br>`api/_lib/sharedSelections.ts:279`<br>`api/site-page.ts:315` |
+| `Z-176` | Link compartilhado do kit mostra a abertura | `api/_lib/schemas/pages.ts:39`<br>`api/_lib/sharedSelections.ts:283`<br>`api/site-page.ts:315` |
 | `Z-177` | Kit por uma frase: função `api/kit-ai.ts` | `api/_lib/kitCatalog.ts:2`<br>`api/_lib/kitPrompt.ts:2`<br>`api/_lib/kitPrompt.ts:6` |
 | `Z-178` | Identidade do kit (nome, cor, ícone) | `api/_lib/kitPrompt.ts:2`<br>`api/kit-ai.ts:2`<br>`api/kit-ai.ts:13` |
 | `Z-179` | Tela "monte seu kit em uma frase" | `scripts/check-performance-budget.mjs:195`<br>`scripts/check-performance-budget.mjs:274`<br>`src/components/kit/KitPrompt.test.tsx:2` |
@@ -580,12 +580,12 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-191` | OG da revista | `api/site-page.ts:109`<br>`scripts/check-performance-budget.mjs:70`<br>`scripts/check-performance-budget.mjs:96` |
 | `Z-192` | Impressão/PDF da revista | `scripts/check-performance-budget.mjs:44`<br>`scripts/check-performance-budget.mjs:52`<br>`src/pages/MagazinePrintPage.test.tsx:38` |
 | `Z-193` | Escolha de modelo na seleção | `scripts/check-performance-budget.mjs:56`<br>`scripts/check-performance-budget.mjs:123`<br>`scripts/check-performance-budget.mjs:385` |
-| `Z-194` | Logo na revista exige consentimento no compartilhar | `api/_lib/sharedSelections.ts:31`<br>`api/_lib/sharedSelections.ts:74`<br>`api/_lib/sharedSelections.ts:203` |
+| `Z-194` | Logo na revista exige consentimento no compartilhar | `api/_lib/sharedSelections.ts:31`<br>`api/_lib/sharedSelections.ts:74`<br>`api/_lib/sharedSelections.ts:207` |
 | `Z-195` | Revista no feed e no fim do swipe/quiz | `src/components/feed/ClosingFeedItem.test.tsx:53`<br>`src/components/feed/renderers/ClosingFeedItem.tsx:15`<br>`src/lib/magazinePreview.test.ts:34` |
-| `Z-196` | Eventos da revista | `e2e/magazine.mobile.spec.ts:148`<br>`src/lib/analytics.ts:56`<br>`src/pages/MagazinePage.test.tsx:117` |
+| `Z-196` | Eventos da revista | `api/_lib/sharedSelections.ts:197`<br>`api/_lib/sharedSelections.ts:292`<br>`api/shared-selections.ts:32` |
 | `Z-197` | Acessibilidade da revista | `src/components/magazine/MagazineSheet.tsx:49`<br>`src/lib/magazineAccent.test.ts:4`<br>`src/lib/magazineAccent.ts:2` |
-| `Z-198` | Desempenho da revista | `e2e/web-vitals.spec.ts:163`<br>`e2e/web-vitals.spec.ts:169` |
-| `Z-199` | e2e da revista | `e2e/magazine.mobile.spec.ts:6`<br>`e2e/magazine.mobile.spec.ts:115`<br>`e2e/magazine.mobile.spec.ts:165` |
+| `Z-198` | Desempenho da revista | `api/shared-selections.ts:32`<br>`e2e/web-vitals.spec.ts:163`<br>`e2e/web-vitals.spec.ts:169` |
+| `Z-199` | e2e da revista | `e2e/magazine.mobile.spec.ts:6`<br>`e2e/magazine.mobile.spec.ts:117`<br>`e2e/magazine.mobile.spec.ts:167` |
 | `Z-202` | Verificador cobre a revista | `tests/validate-commercial-claims.node.mjs:202`<br>`tests/validate-persuasion-limits.node.mjs:158` |
 | `Z-203` | Ligar `VITE_MAGAZINE` | `site-supabase/supabase/migrations/20261217100000_magazine_open_days_to_customer_magazines.sql:1`<br>`site-supabase/supabase/migrations/20261217110000_list_my_magazines_open_days.sql:1`<br>`site-supabase/supabase/migrations/20261217110000_list_my_magazines_open_days.sql:47` |
 | `Z-204` | Pedido de RPC de importação para o V4 (ZD-10) | `tests/planos-indice.node.mjs:115` |
@@ -593,13 +593,13 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-207` | Nome da campanha e ideia como campos da seleção | `shared/approvalToken.ts:106`<br>`shared/campaignToken.test.ts:124`<br>`shared/campaignToken.ts:50` |
 | `Z-208` | Modo apresentação | `src/components/ApprovalPresentation.test.tsx:37`<br>`src/components/ApprovalPresentation.tsx:21`<br>`src/pages/ApprovalPage.tsx:69` |
 | `Z-209` | PDF da aprovação | `src/pages/ApprovalPrintPage.test.tsx:71`<br>`src/pages/ApprovalPrintPage.tsx:43` |
-| `Z-210` | Motivos e índice de uso na aprovação | `api/_lib/sharedSelections.ts:330`<br>`site-supabase/supabase/migrations/20261230230000_approval_note.sql:1`<br>`site-supabase/supabase/migrations/20261230230000_approval_note.sql:13` |
+| `Z-210` | Motivos e índice de uso na aprovação | `api/_lib/sharedSelections.ts:336`<br>`site-supabase/supabase/migrations/20261230230000_approval_note.sql:1`<br>`site-supabase/supabase/migrations/20261230230000_approval_note.sql:13` |
 | `Z-211` | Prazo honesto na aprovação | `src/lib/approvalLeadTime.test.ts:4`<br>`src/lib/approvalLeadTime.ts:2`<br>`src/pages/ApprovalPage.tsx:60` |
 | `Z-212` | OG da página de aprovação | `api/og-card.ts:36`<br>`api/site-page.ts:260`<br>`scripts/check-performance-budget.mjs:361` |
 | `Z-213` | "Aprovo" v1: sem persistência (respeita D17) | `src/components/approval/ApproveActions.test.tsx:38`<br>`src/components/approval/ApproveActions.tsx:2`<br>`src/components/approval/ApproveActions.tsx:26` |
 | `Z-214` | "Pedir orçamento oficial" para quem recebe o link | `scripts/check-performance-budget.mjs:185`<br>`scripts/check-performance-budget.mjs:240`<br>`scripts/validate-voice.mjs:8` |
 | `Z-216` | DDL: eventos de aprovação (lote ZD-07) | `site-supabase/supabase/migrations/20261226214000_add_approval_events.sql:1`<br>`site-supabase/supabase/migrations/20261226214000_add_approval_events.sql:38`<br>`site-supabase/supabase/migrations/20261226214000_add_approval_events.sql:148` |
-| `Z-217` | "Aprovo" persistido e reação por item | `api/_lib/sharedSelections.ts:309`<br>`api/shared-selections.ts:113`<br>`src/components/BackofficeApprovalActivity.tsx:5` |
+| `Z-217` | "Aprovo" persistido e reação por item | `api/_lib/sharedSelections.ts:315`<br>`api/shared-selections.ts:144`<br>`src/components/BackofficeApprovalActivity.tsx:5` |
 | `Z-218` | Aprovação chega ao vendedor | `api/site-page.ts:231`<br>`shared/campaignToken.test.ts:134`<br>`shared/campaignToken.test.ts:135` |
 | `Z-219` | Conversa com contexto: mensagem pré-preenchida (CA088) | `docs/atendimento/ROTEIRO_BRIEFING_COM_CONTEXTO.md:3`<br>`e2e/contact-context.mobile.spec.ts:6`<br>`scripts/check-performance-budget.mjs:140` |
 | `Z-220` | Quem atende: rosto, nome, horário, prazo de resposta | `scripts/check-performance-budget.mjs:164`<br>`scripts/check-performance-budget.mjs:253`<br>`scripts/google-rating.mjs:3` |
@@ -628,7 +628,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-246` | Interruptor "com minha marca" no feed e no catálogo | `e2e/product-detail.spec.ts:40`<br>`src/components/feed/renderers/ProductFeedItem.test.tsx:33`<br>`src/components/feed/renderers/ProductFeedItem.tsx:22` |
 | `Z-247` | Galeria de mockups na conta | `site-supabase/supabase/migrations/20261216160000_add_customer_mockup_rpcs.sql:1`<br>`site-supabase/supabase/migrations/20261216160000_add_customer_mockup_rpcs.sql:278`<br>`site-supabase/supabase/migrations/20261216160000_add_customer_mockup_rpcs.sql:280` |
 | `Z-248` | Meus kits | `scripts/check-performance-budget.mjs:171`<br>`site-supabase/supabase/migrations/20261216140000_add_account_kit_rpcs.sql:1`<br>`site-supabase/supabase/migrations/20261216140000_add_account_kit_rpcs.sql:65` |
-| `Z-249` | Minhas revistas | `api/_lib/sharedSelections.ts:291`<br>`api/shared-selections.ts:101`<br>`scripts/check-performance-budget.mjs:37` |
+| `Z-249` | Minhas revistas | `api/_lib/sharedSelections.ts:297`<br>`api/shared-selections.ts:132`<br>`scripts/check-performance-budget.mjs:37` |
 | `Z-250` | Identidade de quem está logado no feed e no quiz | `src/components/Layout.addNotice.test.tsx:16`<br>`src/components/Layout.mobileNav.test.tsx:13`<br>`src/components/Layout.scrollLock.test.tsx:13` |
 | `Z-251` | CNPJ preenche empresa e setor | `api/_lib/contracts.ts:131`<br>`api/_lib/contracts.ts:567`<br>`api/cnpj.test.ts:21` |
 | `Z-252` | Calendário da empresa na conta | `src/components/account/CompanyCalendar.tsx:9`<br>`src/lib/momentCalendar.test.ts:15`<br>`src/lib/momentCalendar.ts:2` |
@@ -660,7 +660,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-287` | Novidades: "chegou esta semana" | `scripts/check-performance-budget.mjs:168`<br>`src/components/feed/feedItems.ts:64`<br>`src/components/feed/renderers/NoveltyFeedItem.tsx:7` |
 | `Z-288` | Prova social agregada: pedido de view (ZD-09) | `api/_lib/siteDatabase.ts:267`<br>`api/sector-demand.ts:4`<br>`site-supabase/supabase/migrations/20261217120000_add_v_site_demand_by_sector.sql:1` |
 | `Z-289` | "Empresas do seu setor pedem…" | `api/_lib/siteDatabase.ts:267`<br>`api/sector-demand.ts:2`<br>`site-supabase/supabase/migrations/20261217120000_add_v_site_demand_by_sector.sql:44` |
-| `Z-290` | Página do presente (QR no kit) | `api/_lib/presentTokenSecret.ts:4`<br>`api/present-page.ts:9`<br>`api/shared-selections.ts:131` |
+| `Z-290` | Página do presente (QR no kit) | `api/_lib/presentTokenSecret.ts:4`<br>`api/present-page.ts:9`<br>`api/shared-selections.ts:162` |
 | `Z-291` | Busca semântica e por foto (fase 3) | `api/_lib/aiProvider.ts:32`<br>`api/_lib/aiProvider.ts:39`<br>`api/_lib/fatorxAgents.ts:4` |
 | `Z-292` | Ligar `VITE_TRENDS_FEED` e relatório do bloco K | `docs/atendimento/ROTEIRO_BRIEFING_COM_CONTEXTO.md:127`<br>`src/components/feed/useFeedSource.test.tsx:114`<br>`src/components/feed/useFeedSource.test.tsx:115` |
 | `Z-295` | Auditoria de acessibilidade completa | `e2e/rotas-novas-a11y.spec.ts:6`<br>`e2e/rotas-novas-a11y.spec.ts:21` |
