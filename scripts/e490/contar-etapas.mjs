@@ -8,19 +8,19 @@ import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 
 export const DOC_PADRAO = 'docs/execucao/DECISAO_E490_ETAPAS_SEM_EVIDENCIA.md';
-export const TOTAL_ESPERADO = 69;
-const VEREDITOS = new Set(['feita', 'dispensada']);
+export const TOTAL_ESPERADO = 300;
+const VEREDITOS = new Set(["feita", "dispensada", "-", "\u2014"]);
 
 /** Le a tabela `| ID | titulo | veredito | evidencia | origem |` de um texto Markdown. */
 export function lerTabela(texto) {
   const linhas = [];
   let dentro = false;
   for (const bruta of texto.split(/\r?\n/)) {
-    const s = bruta.trim();
+    const s = bruta.replace(String.fromCharCode(0xfeff), '').trim();
     if (!s.startsWith('|')) { dentro = false; continue; }
     const celulas = s.split('|').slice(1, -1).map((c) => c.trim());
     if (celulas.length < 5) continue;
-    if (/^ID$/i.test(celulas[0])) { dentro = true; continue; }
+    if (celulas[0].replace(/[\`*]/g, '').toUpperCase() === 'ETAPA') { dentro = true; continue; }
     if (!dentro) continue;
     if (/^[-:\s]+$/.test(celulas[0])) continue;
     linhas.push({
@@ -42,22 +42,25 @@ export function avaliar(linhas, totalEsperado = TOTAL_ESPERADO) {
   const vazios = [];
   const feitas = [];
   const dispensadas = [];
+  const pendentes = [];
   for (const l of linhas) {
     if (!/^Z-\d{3}$/.test(l.id)) { invalidos.push(`${l.id || '(sem id)'}: veredito "${l.veredito}"`); continue; }
     if (vistos.has(l.id)) { if (!repetidos.includes(l.id)) repetidos.push(l.id); continue; }
     vistos.add(l.id);
     if (!VEREDITOS.has(l.veredito)) { invalidos.push(`${l.id}: veredito "${l.veredito}"`); continue; }
-    if (!l.evidencia || l.evidencia === '-' || l.evidencia === '?') { vazios.push(l.id); continue; }
-    if (l.veredito === 'feita') feitas.push(l.id); else dispensadas.push(l.id);
+    if (!l.evidencia || l.evidencia === '-') { vazios.push(l.id); continue; }
+    if (l.veredito === 'feita') feitas.push(l.id);
+    else if (l.veredito === 'dispensada') dispensadas.push(l.id);
+    else pendentes.push(l.id);
   }
   const problemas = [];
   if (linhas.length === 0) problemas.push('tabela sem linhas');
   for (const id of repetidos) problemas.push(`ID repetido: ${id}`);
-  for (const msg of invalidos) problemas.push(`${msg} (so vale feita ou dispensada)`);
+  for (const msg of invalidos) problemas.push(`${msg} (so vale feita, dispensada ou -)`);
   for (const id of vazios) problemas.push(`evidencia vazia: ${id}`);
-  const total = feitas.length + dispensadas.length;
+  const total = feitas.length + dispensadas.length + pendentes.length;
   if (linhas.length > 0 && total !== totalEsperado) problemas.push(`total divergente: ${total} (esperado ${totalEsperado})`);
-  return { total, feitas: feitas.length, dispensadas: dispensadas.length, pendentes: 0, repetidos, invalidos, vazios, problemas };
+  return { total, feitas: feitas.length, dispensadas: dispensadas.length, pendentes: pendentes.length, repetidos, invalidos, vazios, problemas };
 }
 
 export function contarArquivo(caminho, totalEsperado = TOTAL_ESPERADO) {
@@ -65,7 +68,7 @@ export function contarArquivo(caminho, totalEsperado = TOTAL_ESPERADO) {
   try {
     texto = readFileSync(caminho, 'utf8');
   } catch (erro) {
-    return { erro: `nao foi possivel ler ${caminho}: ${erro.code || erro.message}`, total: 0, feitas: 0, dispensadas: 0, pendentes: null, problemas: [] };
+    return { erro: `nao foi possivel ler ${caminho}: ${erro.code || erro.message}`, total: 0, feitas: 0, dispensadas: 0, pendentes: 0, problemas: [] };
   }
   return avaliar(lerTabela(texto), totalEsperado);
 }

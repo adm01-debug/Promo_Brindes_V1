@@ -1,109 +1,44 @@
-# Lote 1 das fichas de conte?do: os 10 primeiros produtos (Z-144)
+# Lote 1 de conteudo: os 10 produtos da etapa Z-144
 
-## Estado
+Registro nominal do lote 1, lido da `main` `69cd3b354` (01/01/2027). A etapa Z-144 existe no
+plano (`docs/plano-z/03-blocos-E-F.md`) e nao esta entregue: a parte de texto esta pronta nas
+fichas, mas **os tres campos de midia continuam vazios** em 0 de 40 fichas de `content/produtos/`.
 
-- **Feito:** o processo de produ??o est? descrito e pronto para executar ?
-  `docs/conteudo/ROTEIRO_GRAVACAO.md` (o que filmar por categoria, take 1, take 2,
-  foto "tamanho na m?o", dois closes de textura, nomes dos arquivos e termo de uso
-  de imagem) e os 10 SKUs do lote 1 est?o listados abaixo, lidos de `content/curados.json`
-  (posi??es 1 a 10).
-- **O que falta:** os v?deos, fotos e as fichas em si. A etapa exige `videoUso`,
-  `tamanhoNaMao` e `texturas` **medidos no produto f?sico** ? m?dia que n?o existe
-  n?o se inventa: as regras T13 (s? mp4, jpg, webp, png) e G10 (origem `promo` ou
-  `cliente-autorizado`) reprovam arquivo inventado, e o site mostraria uma foto de
-  outro produto.
-- **Quem grava:** a opera??o (a mesma pessoa do `ROTEIRO_GRAVACAO.md`). Tempo
-  estimado por produto: 30 min (5 de preparo, 7 do take 1, 8 do take 2, 4 da foto
-  na m?o, 3 dos closes e 3 de confer?ncia).
-- **Por que ainda n?o ? "feita" no ?ndice:** o ?ndice de execu??o conta etapa
-  entregue quando o id aparece no c?digo, e esta nota n?o vai no arquivo do produto
-  justamente porque ele ainda n?o tem m?dia. O registro fica aqui, nominal.
+| Campo | O que e | Quantas fichas tem hoje |
+|---|---|---|
+| `videoUso` | video curto do brinde em uso (`mp4`, `poster`, `posterOrigem`, `legenda`) | 0 de 40 |
+| `tamanhoNaMao` | foto do brinde na mao, para dar escala (`foto`) | 0 de 40 |
+| `texturas` | fotos de textura/acabamento (`foto`, `alt`) | 0 de 40 |
 
-## Os 10 SKUs do lote 1
+Sem midia gravada, Z-144 fica **aberta**. O roteiro de gravacao por categoria e a etapa Z-142
+(`docs/conteudo/ROTEIRO_GRAVACAO.md`).
 
-| Ordem | SKU | Nome no cat?logo | Ficha em `content/produtos/` | Categoria do roteiro |
-|---|---|---|---|---|
-| 1 | AS-00701 | Garrafa em alum?nio reciclado personalizado | texto pronto, sem m?dia | Garrafa e copo |
-| 2 | PB-00063 | Conj. de garfo e faca inox/madeira/bambu com estojo (3 p?s) | texto pronto, sem m?dia | Kit / talheres |
-| 3 | 18910 | Garrafa t?rmica 1L com 2 canecas personalizada | texto pronto, sem m?dia | Garrafa e copo |
-| 4 | 00708P | Suporte de celular com alcance | texto pronto, sem m?dia | Tecnologia |
-| 5 | 19008 | Bolsa t?rmica 6 litros personalizada | texto pronto, sem m?dia | Mochila e bolsa |
-| 6 | CC-87708 | Caneta chaveiro em metal retangular personalizada | texto pronto, sem m?dia | Tecnologia / caneta |
-| 7 | TE-01053 | Porta-condimentos em bambu com acess?rios personalizado | texto pronto, sem m?dia | Kit |
-| 8 | PD-80043 | Conj. para queijo em bambu/madeira/inox personalizado | texto pronto, sem m?dia | Kit |
-| 9 | 03006 | Copo personalizado de 350 ml | texto pronto, sem m?dia | Garrafa e copo |
-| 10 | CH-00060 | Chaveiro em metal cromado fosco personalizado | texto pronto, sem m?dia | Chaveiro |
+## Os 10 produtos do lote 1
 
-As fichas que j? existem trazem texto e ?rea de logo; nenhuma tem `videoUso`,
-`tamanhoNaMao` ou `texturas` (conferido em 01/01/2027: 40 arquivos em
-`content/produtos/`, nenhum com `videoUso`; s? 00708P e 03006 t?m `vidaDoBrinde`
-escrita, e 03006 j? tem as t?cnicas laser e silk).
+A ordem vem de `content/curados.json` (os 40 curados, na ordem do site).
 
-## Como fechar a etapa
+| # | SKU | Produto | Ficha | Video | Tamanho na mao | Texturas |
+|---|---|---|---|---|---|---|
+| 1 | AS-00701 | Garrafa em aluminio reciclado | pronta | falta gravar | falta gravar | falta gravar |
+| 2 | PB-00063 | Conjunto garfo e faca inox, madeira e bambu 3 pecas | pronta | falta gravar | falta gravar | falta gravar |
+| 3 | 18910 | Garrafa termica 1 litro com 2 canecas | pronta | falta gravar | falta gravar | falta gravar |
+| 4 | 00708P | Suporte de celular | pronta | falta gravar | falta gravar | falta gravar |
+| 5 | 19008 | Bolsa termica 6 litros | pronta | falta gravar | falta gravar | falta gravar |
+| 6 | CC-87708 | Caneta chaveiro em metal | pronta | falta gravar | falta gravar | falta gravar |
+| 7 | TE-01053 | Porta-condimentos em bambu | pronta | falta gravar | falta gravar | falta gravar |
+| 8 | PD-80043 | Conjunto para queijo | pronta | falta gravar | falta gravar | falta gravar |
+| 9 | 03006 | Copo 350 ml | pronta | falta gravar | falta gravar | falta gravar |
+| 10 | CH-00060 | Chaveiro em metal cromado fosco | pronta | falta gravar | falta gravar | falta gravar |
 
-Para cada SKU, depois da grava??o:
+## Como fechar
 
-1. Passe o v?deo escolhido no script de envio, com legenda de at? 40 caracteres
-   (padr?o do `ROTEIRO_GRAVACAO.md`).
-2. Acrescente ? ficha do produto `videoUso`, `tamanhoNaMao` e `texturas` com as
-   m?dias e a origem (`promo` para material da Promo).
-3. Rode `npm run content:check` ? tem de ficar verde.
-4. Anote abaixo o tempo real por produto, para ajustar a estimativa.
+1. Gravar cada brinde seguindo o roteiro da categoria (Z-142).
+2. Subir pelo pipeline de midia (Z-143, `scripts/media/encode-and-upload.mjs`): local, depois R2.
+3. Preencher `videoUso`, `tamanhoNaMao` e `texturas` na ficha e rodar `npm run content:check`.
+4. Com os 10 completos, Z-144 fecha e a pagina de produto mostra as camadas (Z-145 a Z-147),
+   que ja existem no codigo.
 
-| SKU | Tempo real | Ficha com m?dia | `content:check` | Data |
-|---|---|---|---|---|
-| AS-00701 | | | | |
-| PB-00063 | | | | |
-| 18910 | | | | |
-| 00708P | | | | |
-| 19008 | | | | |
-| CC-87708 | | | | |
-| TE-01053 | | | | |
-| PD-80043 | | | | |
-| 03006 | | | | |
-| CH-00060 | | | | |
-# Lote 1 das fichas: os 10 produtos e os campos de m?dia pendentes (Z-144)
+## O que ja existe em cada ficha (texto)
 
-Registro nominal. Ainda **n?o** ? entrega: as m?dias (v?deo, foto na m?o, closes) precisam ser
-gravadas. Nada aqui inventa arquivo de m?dia.
-
-## AS-00701 ? Garrafa em aluminio reciclado personalizado
-- `videoUso`: ausente ? `tamanhoNaMao`: ausente ? `texturas`: ausente (0 m?dia)
-- texturas atuais: 0 ? v?deo: n?o
-
-## PB-00063 ? Conj. De garfo e faca inox / madeira / bambu com estojo- 3 pçs persona
-- `videoUso`: ausente ? `tamanhoNaMao`: ausente ? `texturas`: ausente (0 m?dia)
-- texturas atuais: 0 ? v?deo: n?o
-
-## 18910 ? Garrafa térmica 1L c/ 2 canecas personalizado
-- `videoUso`: ausente ? `tamanhoNaMao`: ausente ? `texturas`: ausente (0 m?dia)
-- texturas atuais: 0 ? v?deo: n?o
-
-## 00708P ? Suporte de celular com alcance
-- `videoUso`: ausente ? `tamanhoNaMao`: ausente ? `texturas`: ausente (0 m?dia)
-- texturas atuais: 0 ? v?deo: n?o
-
-## 19008 ? Bolsa térmica 6 litros personalizado
-- `videoUso`: ausente ? `tamanhoNaMao`: ausente ? `texturas`: ausente (0 m?dia)
-- texturas atuais: 0 ? v?deo: n?o
-
-## CC-87708 ? Caneta chaveiro em metal retangular personalizado
-- `videoUso`: ausente ? `tamanhoNaMao`: ausente ? `texturas`: ausente (0 m?dia)
-- texturas atuais: 0 ? v?deo: n?o
-
-## TE-01053 ? Porta condimentos em bambu com acessórios personalizado
-- `videoUso`: ausente ? `tamanhoNaMao`: ausente ? `texturas`: ausente (0 m?dia)
-- texturas atuais: 0 ? v?deo: n?o
-
-## PD-80043 ? Conj. Para queijo em bambu / madeira / inox personalizado
-- `videoUso`: ausente ? `tamanhoNaMao`: ausente ? `texturas`: ausente (0 m?dia)
-- texturas atuais: 0 ? v?deo: n?o
-
-## 03006 ? Copo personalizado de 350 ml
-- `videoUso`: ausente ? `tamanhoNaMao`: ausente ? `texturas`: ausente (0 m?dia)
-- texturas atuais: 0 ? v?deo: n?o
-
-## CH-00060 ? Chaveiro em metal cromado fosco personalizado
-- `videoUso`: ausente ? `tamanhoNaMao`: ausente ? `texturas`: ausente (0 m?dia)
-- texturas atuais: 0 ? v?deo: n?o
-
+Todas as 40 fichas de `content/produtos/` tem texto. A vida do brinde (`vidaDoBrinde`) so esta
+em 00708P e 03006; tecnicas de personalizacao so em 03006 (laser e silk).
