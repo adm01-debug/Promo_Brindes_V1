@@ -81,7 +81,7 @@ export function ProductFeedItem({ item }: { item: FeedItem; context: FeedRenderC
           <Link to={`/produto/${product.slug}`} state={linkState}><span>{product.name}</span></Link>
         </h2>
         <p className="feed-product__description">
-          <span>{product.shortDescription || 'Personalize este produto para sua próxima ação de marca.'}</span>
+          <span>{product.shortDescription || (product.allowsPersonalization ? 'Personalize este produto para sua próxima ação de marca.' : 'Consulte nosso time de especialistas para escolher este produto.')}</span>
         </p>
         <FeedPriceLine sku={product.sku} className="feed-product__price" />
         {temMarca && (

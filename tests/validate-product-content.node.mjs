@@ -324,3 +324,20 @@ test('Z-163: SKU da curadoria sem ficha reprova o validador, nao so avisa', asyn
     }
   }
 });
+
+test('Z-163: curadoria sem ficha na pasta real reprova o validador', async () => {
+  const curadosPath = path.join(ROOT, 'content/curados.json');
+  const original = readFileSync(curadosPath, 'utf8');
+  const curados = JSON.parse(original);
+  const sku = 'SKU-SEM-FICHA-Z163-PASTA-REAL';
+  curados.skus = [...curados.skus, sku];
+  writeFileSync(curadosPath, JSON.stringify(curados));
+  try {
+    const { errors } = await validateAll({ skipNetwork: true });
+    const faltas = errors.filter((e) => /ainda nao tem ficha/.test(e));
+    assert.ok(faltas.length > 0, 'a curadoria sem ficha precisa barrar o CI');
+    assert.match(faltas[0], /Z-163/);
+  } finally {
+    writeFileSync(curadosPath, original);
+  }
+});
