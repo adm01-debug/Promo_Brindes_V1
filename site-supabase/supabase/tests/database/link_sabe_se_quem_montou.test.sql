@@ -13,7 +13,7 @@ create function pg_temp.como(p_user text) returns void language sql as $$
   select set_config('request.jwt.claims', format('{"sub":"%s","role":"authenticated"}', p_user), true);
 $$;
 create function pg_temp.sem_conta() returns void language sql as $$
-  select set_config('request.jwt.claims', '', true);
+  select set_config('request.jwt.claims', null, true);
 $$;
 create function pg_temp.chave() returns text language sql as $$
   select encode(sha256(convert_to('chave-de-gestao-do-teste', 'UTF8')), 'hex');
@@ -24,9 +24,8 @@ create temp table criados (rotulo text, token uuid);
 select pg_temp.como('aaaaaaaa-1111-4000-8000-00000000000a');
 select is(public.has_site_customer_session(), true, 'titular logado e confirmado e reconhecido pela conta');
 
--- 2. Sem sessao, ninguem e conta.
 select pg_temp.sem_conta();
-select throws_ok($$select public.has_site_customer_session()$$, '42501', 'authentication_required', 'sem sessao a conferencia recusa e nao devolve conta');
+select is(public.has_site_customer_session(), false, 'sem sessao a conferencia responde sem conta e sem erro');
 
 -- 3. Criacao com conta: a coluna e o retorno dizem a verdade.
 select pg_temp.como('aaaaaaaa-1111-4000-8000-00000000000a');
