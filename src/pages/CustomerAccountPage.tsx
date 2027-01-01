@@ -10,7 +10,7 @@ import { MockupGallery } from '../components/account/MockupGallery';
 import { CompanyCalendar } from '../components/account/CompanyCalendar';
 import { Seo } from '../components/Seo';
 import { useCustomerAuth } from '../context/customerAuth';
-import { correctMyData, customerAreaErrorMessage, customerStatusLabel, customerStatusOptions, customerStatusTone, deleteMyData, downloadMyData, fetchMyDataAccess, fetchMyQuoteRequests, normalizeCustomerHistoryPage, withdrawMyWhatsappConsent, type CustomerAccessReport, type CustomerQuotePage, type CustomerQuoteStatus } from '../lib/customerAccount';
+import { correctMyData, customerAreaErrorMessage, customerStatusLabel, customerStatusOptions, customerStatusTone, deleteMyData, downloadMyData, fetchMyDataAccess, fetchMyInvite, fetchMyQuoteRequests, normalizeCustomerHistoryPage, withdrawMyWhatsappConsent, type CustomerAccessReport, type CustomerInvite, type CustomerQuotePage, type CustomerQuoteStatus } from '../lib/customerAccount';
 import { trackFunnelEvent } from '../lib/analytics';
 import { accountBlockedMessage, type AccountBlock } from '../lib/controllerIdentity';
 import { replaceBrokenProductImage } from '../lib/images';
@@ -245,12 +245,15 @@ function CustomerDataSection() {
   // E-075: carregamento e falha do resumo têm estado próprio, com nova tentativa.
   const [accessLoading, setAccessLoading] = useState(true);
   const [accessError, setAccessError] = useState(false);
+  // Acesso por convite (31/12): so aparece quando o administrador criou o acesso.
+  const [invite, setInvite] = useState<CustomerInvite | null>(null);
 
   useEffect(() => {
     let active = true;
     setError('');
     setAccessLoading(true);
     setAccessError(false);
+    void fetchMyInvite().then((found) => { if (active) setInvite(found); }).catch(() => { if (active) setInvite(null); });
     void fetchMyDataAccess()
       .then((report) => {
         if (!active) return;
@@ -325,6 +328,12 @@ function CustomerDataSection() {
             <p>Resumo do que sua conta registra para atendimento do seu pedido.</p>
             {access && !accessError ? <dl className="customer-data-counts"><div><dt>Orçamentos</dt><dd>{access.counts.quotes}</dd></div><div><dt>Seleções salvas</dt><dd>{access.counts.selections}</dd></div><div><dt>Favoritos</dt><dd>{access.counts.favorites}</dd></div><div><dt>Contatos</dt><dd>{access.counts.contacts}</dd></div></dl> : accessLoading ? <p role="status">Carregando…</p> : accessError ? <div role="alert"><p>Não conseguimos carregar seus dados agora.</p><button type="button" className="text-button" onClick={() => setLoadKey((key) => key + 1)}>Carregar meus dados de novo</button></div> : null}
           </article>
+
+          {invite && <article className="customer-data-card">
+            <h3><ShieldCheck size={20} aria-hidden="true" /> Seu acesso</h3>
+            <p>{invite.state === 'accepted' ? 'Seu acesso foi criado pelo administrador e já está em uso.' : invite.state === 'sent' || invite.state === 'pending' ? 'Seu acesso foi criado pelo administrador. Se o link de definir senha venceu, peça um novo pelo contato abaixo.' : 'O convite do seu acesso precisa de atenção: fale com o administrador.'}</p>
+            {invite.sentAt && <p>Criado em {dateLabel(invite.sentAt)}.</p>}
+          </article>}
 
           <article className="customer-data-card">
             <h3><FileDown size={20} aria-hidden="true" /> Exportar meus dados</h3>
