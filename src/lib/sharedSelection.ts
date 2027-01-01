@@ -339,7 +339,7 @@ export async function createPersistentSharedSelectionFromReferences(
 ): Promise<PersistentSharedSelection> {
   if (!references.length) throw new Error('Não há referências válidas para compartilhar.');
   const marca = normalizeSharedSelectionBranding(branding);
-  const payload = await selectionApi<{ token?: string; managementToken?: string; expiresAt?: string }>({
+  const payload = await selectionApi<{ token?: string; managementToken?: string; expiresAt?: string; criadoPelaConta?: boolean }>({
     action: 'create',
     items: references,
     ...(marca ? { branding: marca } : {}),
@@ -350,7 +350,7 @@ export async function createPersistentSharedSelectionFromReferences(
   }
   saveManagementToken(payload.token, payload.managementToken, payload.expiresAt);
   // Com a conta aberta o link já nasce ligado a ela; sem conta, liga no envio do pedido ou na entrada.
-  if (safeLocalStorage()?.getItem(CUSTOMER_SESSION_STORAGE_KEY)) {
+  if (payload.criadoPelaConta === true || safeLocalStorage()?.getItem(CUSTOMER_SESSION_STORAGE_KEY)) {
     void import('./linkOwnership').then(({ linkSelectionsToAccount }) => linkSelectionsToAccount()).catch(() => undefined);
   }
   return { token: payload.token, expiresAt: payload.expiresAt, url: persistentSelectionUrl(payload.token) };
@@ -361,13 +361,15 @@ export async function fetchPersistentSharedSelection(token: string): Promise<{
   expiresAt: string;
   /** Z-176b: quando o instantaneo foi criado; o link nao se atualiza depois. */
   createdAt: string | null;
+  /** Z-196: o link nasceu com a conta do cliente aberta (vinculo gravado no banco). */
+  criadoPelaConta: boolean;
   branding: SharedSelectionBranding | null;
   /** Z-194: URL assinada e curta do logo autorizado, quando o link tem consentimento. */
   logoUrl?: string | null;
 } | null> {
   if (!UUID_PATTERN.test(token)) return null;
   try {
-    const payload = await selectionApi<{ items?: unknown; expiresAt?: string; createdAt?: unknown; branding?: unknown; logoUrl?: unknown }>({ action: 'read', token });
+    const payload = await selectionApi<{ items?: unknown; expiresAt?: string; createdAt?: unknown; branding?: unknown; logoUrl?: unknown; criadoPelaConta?: unknown }>({ action: 'read', token });
     const items = normalizeSharedSelectionItems(payload.items);
     if (!items.length) return null;
     // A URL do logo só passa se apontar para o caminho assinado do bucket de anexos do titular.
@@ -379,6 +381,8 @@ export async function fetchPersistentSharedSelection(token: string): Promise<{
       items,
       expiresAt: String(payload.expiresAt || ''),
       createdAt: typeof payload.createdAt === 'string' && !Number.isNaN(Date.parse(payload.createdAt)) ? payload.createdAt : null,
+      // Z-196: vem do banco, nao do navegador; quem recebeu o link nunca ve isto como proprio.
+      criadoPelaConta: payload.criadoPelaConta === true,
       branding: normalizeSharedSelectionBranding(payload.branding),
       ...(logoUrl ? { logoUrl } : {}),
     };

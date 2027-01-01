@@ -71,7 +71,9 @@ const categories = [
 ];
 
 /** O leitor busca a seleção em /api/shared-selections; o caso mede a revista, não o banco. */
-async function mockSelectionApi(page: Page, items = [{ id: mochila.id, q: 100 }, { id: garrafa.id, q: 50 }]) {
+// Z-196: o mock repete o que o banco passou a responder - o link criado aqui nasceu
+// com a conta aberta, e quem recebe o mesmo link le a marca como falsa.
+async function mockSelectionApi(page: Page, items = [{ id: mochila.id, q: 100 }, { id: garrafa.id, q: 50 }], criadoPelaConta = true) {
   const calls: Array<Record<string, unknown>> = [];
   await page.route('**/api/shared-selections', async (route) => {
     const body = route.request().postDataJSON() as { action?: string };
@@ -80,11 +82,11 @@ async function mockSelectionApi(page: Page, items = [{ id: mochila.id, q: 100 },
       return route.fulfill({
         status: 201,
         contentType: 'application/json',
-        body: JSON.stringify({ token, managementToken, expiresAt }),
+        body: JSON.stringify({ token, managementToken, expiresAt, criadoPelaConta }),
       });
     }
     if (body.action === 'read') {
-      return route.fulfill({ contentType: 'application/json', body: JSON.stringify({ items, expiresAt }) });
+      return route.fulfill({ contentType: 'application/json', body: JSON.stringify({ items, expiresAt, criadoPelaConta: body.action === 'read' ? criadoPelaConta : undefined }) });
     }
     return route.fulfill({ status: 400, contentType: 'application/json', body: '{"error":"unsupported_action"}' });
   });
@@ -106,7 +108,7 @@ async function openReceivedLink(browser: Browser) {
   const context = await browser.newContext();
   const page = await context.newPage();
   await stubClipboard(page);
-  await mockSelectionApi(page);
+  await mockSelectionApi(page, undefined, false);
   await mockCatalog(page, { categories, products });
   await captureAnalytics(page);
   return { context, page };

@@ -468,6 +468,7 @@ export type Database = {
       create_site_shared_selection: {
         Args: {
           p_branding?: Json
+          p_created_with_account?: boolean
           p_identifier_hash: string
           p_items: Json
           p_logo_consent?: boolean
@@ -647,6 +648,7 @@ export type Database = {
         Args: { p_identifier_hash: string; p_token: string }
         Returns: Json
       }
+      has_site_customer_session: { Args: never; Returns: boolean }
       get_site_shared_selection_logo: {
         Args: { p_identifier_hash: string; p_token: string }
         Returns: Json
