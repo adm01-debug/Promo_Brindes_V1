@@ -22,7 +22,7 @@
   ],
   "testes": [
    "co-localizado (*.test) (314)",
-   "tests/ (192)",
+   "tests/ (193)",
    "e2e/ (58)"
   ],
   "edge_functions": null,
@@ -53,11 +53,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(e490): confere 226 etapas citadas pelo codigo e publica lista unica das 64 restantes (#926)",
+   "docs(e490): lista nominal das 300 etapas do plano Z, com contador e veredito (#923)",
    "fix(comercial): fechar o pedido avisa o cliente com o resumo do atendimento (E262) (#915)",
    "fix(z-196): a revista sabe pelo banco se o link nasceu com a conta (#920)",
-   "chore(docs): registra Z-217 e Z-218 adiadas por decisao do coordenador em 31/12 (mural 11118) (#919)",
-   "fix(feed): so promete personalizacao quando o produto permite (PF-19) (#918)",
-   "fix(conteudo): curado sem ficha barra o validador em qualquer pasta (Z-163) (#916)"
+   "chore(docs): registra Z-217 e Z-218 adiadas por decisao do coordenador em 31/12 (mural 11118) (#919)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

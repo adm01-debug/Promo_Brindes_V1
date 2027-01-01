@@ -4,9 +4,9 @@
  "stack": {
   "linguagens": [
    "TypeScript (988)",
-   "Markdown (257)",
+   "Markdown (258)",
    "SQL (229)",
-   "JavaScript (120)",
+   "JavaScript (122)",
    "JSON (114)",
    "CSS (37)",
    "YAML (26)",
@@ -968,7 +968,7 @@
   {
    "arquivo": "docs/AUTOMACAO_LOCAL.md",
    "titulo": "Automação local — Promo_Brindes_V1",
-   "linhas": 159
+   "linhas": 160
   },
   {
    "arquivo": "docs/CONTRATOS_API.md",
@@ -1378,11 +1378,11 @@
    "arquivos_md": 6
   },
   {
-   "pasta": "docs/auditoria-design",
-   "arquivos_md": 4
+   "pasta": "docs/conteudo",
+   "arquivos_md": 5
   },
   {
-   "pasta": "docs/conteudo",
+   "pasta": "docs/auditoria-design",
    "arquivos_md": 4
   },
   {

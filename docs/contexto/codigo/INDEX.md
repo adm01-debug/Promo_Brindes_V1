@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `69cd3b354e55edc331009a97834ddf27ecdc6d11` (2027-01-01T10:11:01Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1b3f572f92eee76093940d1d0c4fc70a504ab8a5` (2027-01-01T15:49:32Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (988), Markdown (257), SQL (229), JavaScript (120), JSON (114), CSS (37), YAML (26), Python (8)
+- linguagens: TypeScript (988), Markdown (258), SQL (229), JavaScript (122), JSON (114), CSS (37), YAML (26), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: vercel-functions
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2028 |
-| arquivos_codigo | 1114 |
-| linhas_codigo | 153894 |
+| arquivos_total | 2031 |
+| arquivos_codigo | 1116 |
+| linhas_codigo | 154078 |
 | rotas | 66 |
 | rotas_http_backend | 29 |
 | vistas_por_id | 0 |
@@ -48,17 +48,17 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 45 |
 | migrations | 138 |
 | cron_jobs | 0 |
-| testes | 648 |
+| testes | 649 |
 | workflows | 22 |
-| scripts | 66 |
-| docs_md | 257 |
+| scripts | 67 |
+| docs_md | 258 |
 
 ## Onde ficam as coisas
 - telas: src/pages (37)
 - componentes: src/components (98), src/pages (37), src/context (3)
 - hooks: src/lib (17), src/components (3), src/context (3)
 - servicos_logica: src/lib (189), api/_lib (57), src/context (4)
-- testes: co-localizado (*.test) (314), tests/ (192), e2e/ (58)
+- testes: co-localizado (*.test) (314), tests/ (193), e2e/ (58)
 - edge_functions: n/d
 - migrations: site-supabase/supabase/migrations
 - scripts: scripts/maintenance (4), scripts/inventario (3), scripts/regras_negocio (3)
@@ -223,7 +223,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (200)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (198)
 - docs/execucao/PLANO_Z_PROGRESSO.md (69)
 - scripts/check-performance-budget.mjs (59)
 - src/styles.css (46)
@@ -407,7 +407,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/AUDITORIA_REFS_AUTOSAVE_20261118.md` — Auditoria do namespace `refs/autosave/*` — 18/11/2026 (90 linhas)
 - `docs/AUDITORIA_REFS_REMOTAS_20261217.md` — Auditoria de refs remotas — 17/12/2026 (329 linhas)
 - `docs/AUDIT_REPORT_20260908.md` — Auditoria técnica consolidada — 08–09/09/2026 (75 linhas)
-- `docs/AUTOMACAO_LOCAL.md` — Automação local — Promo_Brindes_V1 (159 linhas)
+- `docs/AUTOMACAO_LOCAL.md` — Automação local — Promo_Brindes_V1 (160 linhas)
 - `docs/CONTRATOS_API.md` — Contratos da API do site — versões e envelope de erro (180 linhas)
 - `docs/CUSTOMER_PORTAL_IMPLEMENTATION_20260909.md` — Área do Cliente — implementação e critérios de aceite (92 linhas)
 - `docs/DATABASE_DICTIONARY.md` — Dicionário de dados — site_private (Etapa 35) (713 linhas)
@@ -485,10 +485,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/UX_STRATEGY.md` — Estratégia de experiência — Site Promo Brindes (154 linhas)
 - `docs/auditoria-branches-261231.md` — Auditoria de branches remotas e PRs abertas — 31/12/2026 (78 linhas)
 - `docs/prod-readiness.md` — Prod Readiness — Promo_Brindes_V1 (96 linhas)
-- subpastas de docs/: docs/audits (78), docs/plano-z (13), docs/decisoes (11), docs/agentes (9), docs/contexto (6), docs/auditoria-design (4), docs/conteudo (4), docs/pendencias (4), docs/homologacao (3), docs/voz (3), docs/execucao (2), docs/inventario-afirmacoes (2), docs/aprovacoes-visuais (1), docs/arquivo (1), docs/atendimento (1), docs/ci (1), docs/garimpo (1), docs/metricas (1), docs/volta (1)
+- subpastas de docs/: docs/audits (78), docs/plano-z (13), docs/decisoes (11), docs/agentes (9), docs/contexto (6), docs/conteudo (5), docs/auditoria-design (4), docs/pendencias (4), docs/homologacao (3), docs/voz (3), docs/execucao (2), docs/inventario-afirmacoes (2), docs/aprovacoes-visuais (1), docs/arquivo (1), docs/atendimento (1), docs/ci (1), docs/garimpo (1), docs/metricas (1), docs/volta (1)
 
 
 ## Últimos commits
+- 2027-01-01 `1b3f572` docs(e490): confere 226 etapas citadas pelo codigo e publica lista unica das 64 restantes (#926)
+- 2027-01-01 `3cfe59b` docs(e490): lista nominal das 300 etapas do plano Z, com contador e veredito (#923)
 - 2027-01-01 `69cd3b3` fix(comercial): fechar o pedido avisa o cliente com o resumo do atendimento (E262) (#915)
 - 2027-01-01 `6ab92bb` fix(z-196): a revista sabe pelo banco se o link nasceu com a conta (#920)
 - 2026-12-31 `83237e6` chore(docs): registra Z-217 e Z-218 adiadas por decisao do coordenador em 31/12 (mural 11118) (#919)
@@ -502,8 +504,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-31 `fe21bb8` chore: registra a aprovação visual dos cinco elementos da #904 (#906)
 - 2026-12-31 `6e8b749` docs(garimpo): a rodada de 31/12 fecha com a 904 dentro e a 899 como a unica aberta (#907)
 - 2026-12-31 `1ae48bc` feat: cinco elementos sem estilo ganham a aparência aprovada (#904)
-- 2026-12-31 `1c3817c` fix: prévia do kit compartilhado e da aprovação usa só texto do site ou capa com assinatura válida (#902)
-- 2026-12-31 `47849c4` docs(garimpo): registra os vereditos da tarde de 31/12 (#866, #875, #903, #904) (#905)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

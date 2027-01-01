@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 648,
+ "total": 649,
  "por_tipo": {
   "contrato": 18,
   "e2e": 58,
   "pytest": 4,
-  "unit": 494
+  "unit": 495
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "tests/",
-   "arquivos": 192
+   "arquivos": 193
   },
   {
    "padrao": "e2e/",
@@ -4523,6 +4523,15 @@
    "casos": 5
   },
   {
+   "arquivo": "tests/e490-contador.node.mjs",
+   "tipo": "unit",
+   "linhas": 92,
+   "testa": [
+    "scripts/e490/contar-etapas.mjs"
+   ],
+   "casos": 10
+  },
+  {
    "arquivo": "tests/encode-and-upload.node.mjs",
    "tipo": "unit",
    "linhas": 195,
@@ -5566,6 +5575,7 @@
   "scripts/content/draft-life-guard.mjs": 1,
   "scripts/content/import-sheet.mjs": 1,
   "scripts/database-drift-diff.mjs": 1,
+  "scripts/e490/contar-etapas.mjs": 1,
   "scripts/generate-blurhashes.mjs": 1,
   "scripts/generate-product-seo.mjs": 1,
   "scripts/google-rating.mjs": 1,

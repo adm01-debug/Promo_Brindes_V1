@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "69cd3b354e55edc331009a97834ddf27ecdc6d11",
+  "commit": "1b3f572f92eee76093940d1d0c4fc70a504ab8a5",
   "branch": "main",
-  "data_commit": "2027-01-01T10:11:01Z",
+  "data_commit": "2027-01-01T15:49:32Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "1b3f572",
+    "data": "2027-01-01",
+    "assunto": "docs(e490): confere 226 etapas citadas pelo codigo e publica lista unica das 64 restantes (#926)"
+   },
+   {
+    "sha": "3cfe59b",
+    "data": "2027-01-01",
+    "assunto": "docs(e490): lista nominal das 300 etapas do plano Z, com contador e veredito (#923)"
+   },
    {
     "sha": "69cd3b3",
     "data": "2027-01-01",
@@ -121,23 +131,13 @@
     "sha": "06e7a34",
     "data": "2026-12-31",
     "assunto": "fix(conteudo): curado sem ficha barra o validador, sem quebrar o indice nem a pasta de teste (Z-163) (#892)"
-   },
-   {
-    "sha": "56da077",
-    "data": "2026-12-31",
-    "assunto": "test(vigia): o teste do heartbeat fixa as janelas novas dos crons (#894)"
-   },
-   {
-    "sha": "f5f40ee",
-    "data": "2026-12-31",
-    "assunto": "chore: relatório da auditoria de branches remotas de 31/12 (#893)"
    }
   ],
-  "arquivos_mudados_7d": 535,
+  "arquivos_mudados_7d": 538,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 200
+    "mudancas": 198
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 200
+    "mudancas": 198
    },
    {
     "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -266,11 +266,19 @@
     "mudancas": 18
    },
    {
+    "arquivo": "docs/AUTOMACAO_LOCAL.md",
+    "mudancas": 17
+   },
+   {
     "arquivo": "docs/DATABASE_SCHEMA.md",
     "mudancas": 17
    },
    {
     "arquivo": "docs/inventario-afirmacoes/INVENTARIO.md",
+    "mudancas": 17
+   },
+   {
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 17
    },
    {
@@ -282,19 +290,11 @@
     "mudancas": 17
    },
    {
-    "arquivo": "api/site-page.ts",
+    "arquivo": "src/pages/SharedSelectionPage.tsx",
     "mudancas": 16
    },
    {
-    "arquivo": "docs/AUTOMACAO_LOCAL.md",
-    "mudancas": 16
-   },
-   {
-    "arquivo": "docs/PLANO_CORRECOES_190_ETAPAS_20261122.md",
-    "mudancas": 16
-   },
-   {
-    "arquivo": "scripts/automation.config.json",
+    "arquivo": "vercel.json",
     "mudancas": 16
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2028,
-  "arquivos_codigo": 1114,
-  "linhas_codigo": 153894,
+  "arquivos_total": 2031,
+  "arquivos_codigo": 1116,
+  "linhas_codigo": 154078,
   "rotas": 66,
   "rotas_http_backend": 29,
   "vistas_por_id": 0,
@@ -328,10 +328,10 @@
   "tabelas": 45,
   "migrations": 138,
   "cron_jobs": 0,
-  "testes": 648,
+  "testes": 649,
   "workflows": 22,
-  "scripts": 66,
-  "docs_md": 257
+  "scripts": 67,
+  "docs_md": 258
  },
  "por_pasta": {
   "api/_lib": {
@@ -749,6 +749,10 @@
   "scripts/database-drift-diff.mjs": {
    "arquivos": 1,
    "linhas": 345
+  },
+  "scripts/e490": {
+   "arquivos": 1,
+   "linhas": 92
   },
   "scripts/generate-blurhashes.mjs": {
    "arquivos": 1,
@@ -1182,6 +1186,10 @@
    "arquivos": 1,
    "linhas": 34
   },
+  "tests/e490-contador.node.mjs": {
+   "arquivos": 1,
+   "linhas": 92
+  },
   "tests/encode-and-upload.node.mjs": {
    "arquivos": 1,
    "linhas": 195
@@ -1475,7 +1483,7 @@
  ],
  "qualidade": {
   "any": 4,
-  "console_log": 143,
+  "console_log": 144,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 3,

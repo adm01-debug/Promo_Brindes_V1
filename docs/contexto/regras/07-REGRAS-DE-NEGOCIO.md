@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `69cd3b354e` · branch `main` · 2027-01-01 10:11 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1b3f572f92` · branch `main` · 2027-01-01 16:13 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2438,7 +2438,7 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (6556 testes em 631 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6566 testes em 632 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2639,6 +2639,7 @@ _nenhum item encontrado_
 | `src/lib/pg4/pricing/priceBands.test.ts` | 10 | priceBands (Z-154) · volume sem valor fica de fora · uma linha da view vira uma faixa por volume, com moeda padrao e data sem hora · ordena por quantidade e descarta faixa repetida … |
 | `src/pages/PrivacyPage.test.tsx` | 10 | PrivacyPage · ao encerrar a conta diz que bloqueou, com protocolo, e a quem recorrer · diz que guarda por tempo indeterminado, como pedir exclusão ou bloqueio, e não promete apagar por prazo · conta que as respostas do link de aprovação ficam guardadas com a seleção … |
 | `tests/check-content-orphans.node.mjs` | 10 | coleta SKU da ficha editorial e da curadoria, dizendo onde cada um aparece · sem chave do catalogo a conferencia e pulada com aviso, nunca dada por aprovada · SKU ausente da view vira orfao; SKU presente nao · alias mais novo e consultado no lugar do SKU antigo … |
+| `tests/e490-contador.node.mjs` | 10 | E490: o documento da main tem as 300 etapas com veredito e passa no contador · E490: aceita os extremos Z-001 e Z-300 e nao inventa etapa em falta · E490: ID repetido reprova · E490: evidencia vazia reprova … |
 | `tests/generate-site-api-jwt.node.mjs` | 10 | falha com mensagem clara quando SITE_SUPABASE_JWT_SECRET não está definido · gera um JWT HS256 válido com role:site_api, verificável com o mesmo segredo (nunca um segredo real: fixture de teste) · permite TTL explícito apenas dentro do teto operacional de 90 dias · segredos diferentes produzem assinaturas diferentes para o mesmo payload (não é uma constante disfarçada) … |
 | `tests/api/eventos-despachante.test.ts` | 10 | despachante de avisos do site (kit promo-tarefas 0.23.0) · assina exatamente como o kit · entrega o envelope inteiro e registra a entrega · recusa do destino vira motivo legível e volta para a fila … |
 | `tests/scripts/reduced-motion-feedback.test.ts` | 10 | feedback preservado com movimento reduzido (N-079) · o indicador de rota troca o pulo por pulso de opacidade · a barra de progresso da rota também ganha animação só de opacidade · estado pressionado da camada de ação (N-080) … |
@@ -2741,8 +2742,7 @@ _nenhum item encontrado_
 | `tests/api/client-errors.test.ts` | 7 | POST /api/client-errors (E140) · grava o lote valido e responde 204 · rejeita campo desconhecido no evento (nada de dado pessoal de fora) · recusa lote acima do teto … |
 | `tests/api/present-page.test.ts` | 7 | Z-290: rota do presente · devolve o envelope so pelo JSON, com noindex e sem cache · explica o 404 em JSON quando o token nao abre · recusa metodo que nao seja GET ou HEAD … |
 | `tests/api/validatedHandler.test.ts` | 7 | validatedHandler · chama fn com body válido · retorna 422 quando body inválido · retorna 422 com fields quando campo ausente … |
-| `tests/ui/menu-celular-modal.test.ts` | 7 | N-125 · menu de celular como diálogo de verdade · o diálogo é nomeado pelo título visível · o fechar fica dentro do painel, antes do resto da navegação · o cabeçalho do painel tem estilo próprio … |
-| … +331 linhas — lista completa em `context.json` | | |
+| … +332 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

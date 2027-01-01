@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "69cd3b354e55edc331009a97834ddf27ecdc6d11",
+  "sha": "1b3f572f92eee76093940d1d0c4fc70a504ab8a5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2027-01-01 10:11 UTC",
-  "files_total": 1822,
-  "code_files": 1345,
-  "code_lines": 192006,
+  "generated_at": "2027-01-01 16:13 UTC",
+  "files_total": 1825,
+  "code_files": 1347,
+  "code_lines": 192190,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "1f284f63be3cb897",
+ "facts_hash": "06c391c3d74bc43b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -376,7 +376,7 @@
    ".ts": 681,
    ".tsx": 307,
    ".sql": 229,
-   ".mjs": 119,
+   ".mjs": 121,
    ".py": 8,
    ".js": 1
   },
@@ -16478,8 +16478,8 @@
   },
   {
    "module": "scripts",
-   "files": 71,
-   "lines": 28223,
+   "files": 72,
+   "lines": 28315,
    "tables": [
     "a",
     "contacts",
@@ -16537,9 +16537,9 @@
     "render-workflow-docs.mjs: extrairDocs, extrairNaoEBug, gerar",
     "draft-life-guard.mjs: encontrarProblemas, materialInventado, verificarRascunho",
     "import-sheet.mjs: parseSheet, rowToProduct, importSheet",
+    "contar-etapas.mjs: DOC_PADRAO, TOTAL_ESPERADO, lerTabela, avaliar, contarArquivo",
     "gerar-banco.mjs: PROJETO_SITE, PROJETO_CATALOGO_CANONICO, LIMIARES, PARECE_CREDENCIAL, CODIGO_DE_ERRO, extrairInventario",
-    "mudou-conteudo.mjs: PADRAO, semCarimbos, mudou",
-    "lib.mjs: MaintenanceError, fail, digest, exists, safeEnv, stopChildren"
+    "mudou-conteudo.mjs: PADRAO, semCarimbos, mudou"
    ],
    "docs": [
     "automation.mjs: !/usr/bin/env node",
@@ -16643,6 +16643,7 @@
     "scripts/ci/render-workflow-docs.mjs",
     "scripts/content/draft-life-guard.mjs",
     "scripts/content/import-sheet.mjs",
+    "scripts/e490/contar-etapas.mjs",
     "scripts/inventario/banco.sql",
     "scripts/inventario/gerar-banco.mjs",
     "scripts/inventario/mudou-conteudo.mjs",
@@ -17439,8 +17440,8 @@
   },
   {
    "module": "tests",
-   "files": 192,
-   "lines": 27528,
+   "files": 193,
+   "lines": 27620,
    "tables": [
     "constructor",
     "quote_requests",
@@ -17500,6 +17501,7 @@
     "tests/content-import-sheet.node.mjs",
     "tests/database-drift-diff.node.mjs",
     "tests/draft-life-guard.node.mjs",
+    "tests/e490-contador.node.mjs",
     "tests/encode-and-upload.node.mjs",
     "tests/generate-blurhashes.node.mjs",
     "tests/generate-database-docs.node.mjs",
@@ -17567,8 +17569,7 @@
     "tests/api/image-metadata.test.ts",
     "tests/api/kit-ai.test.ts",
     "tests/api/kit-packaging.test.ts",
-    "tests/api/lead-requests.test.ts",
-    "tests/api/llms-full.test.ts"
+    "tests/api/lead-requests.test.ts"
    ]
   }
  ],
@@ -48368,6 +48369,46 @@
     "name": "avisa quando falta o primeiro dia"
    },
    {
+    "file": "tests/e490-contador.node.mjs",
+    "name": "E490: o documento da main tem as 300 etapas com veredito e passa no contador"
+   },
+   {
+    "file": "tests/e490-contador.node.mjs",
+    "name": "E490: aceita os extremos Z-001 e Z-300 e nao inventa etapa em falta"
+   },
+   {
+    "file": "tests/e490-contador.node.mjs",
+    "name": "E490: ID repetido reprova"
+   },
+   {
+    "file": "tests/e490-contador.node.mjs",
+    "name": "E490: evidencia vazia reprova"
+   },
+   {
+    "file": "tests/e490-contador.node.mjs",
+    "name": "E490: veredito fora de feita, dispensada e pendente reprova"
+   },
+   {
+    "file": "tests/e490-contador.node.mjs",
+    "name": "E490: total divergente reprova"
+   },
+   {
+    "file": "tests/e490-contador.node.mjs",
+    "name": "E490: tabela sem linhas reprova e nunca conta como zero pendentes"
+   },
+   {
+    "file": "tests/e490-contador.node.mjs",
+    "name": "E490: arquivo ilegivel e erro, nao sucesso"
+   },
+   {
+    "file": "tests/e490-contador.node.mjs",
+    "name": "E490: duas execucoes paralelas dao a mesma saida (o script so le)"
+   },
+   {
+    "file": "tests/e490-contador.node.mjs",
+    "name": "E490: falha com codigo diferente de zero quando a tabela tem defeito"
+   },
+   {
     "file": "tests/encode-and-upload.node.mjs",
     "name": "E02: recusa video deitado e aceita o vertical marcado com rotacao pelo celular"
    },
@@ -72685,6 +72726,28 @@
    ],
    "doc": "!/usr/bin/env node Z-004: a planilha e o caminho curto para marketing preencher o conteudo por SKU sem editar JSON na mao. Este script le `content/planilha-modelo.csv` (ou o arquivo indicado) e escreve `content/produtos/<sku>.json` no formato do Anexo A. Regras que o script aplica, e nao o schema: ` …"
   },
+  "scripts/e490/contar-etapas.mjs": {
+   "path": "scripts/e490/contar-etapas.mjs",
+   "lines": 92,
+   "exports": [
+    "const DOC_PADRAO",
+    "const TOTAL_ESPERADO",
+    "function lerTabela",
+    "function avaliar",
+    "function contarArquivo"
+   ],
+   "params": [
+    {
+     "name": "DOC_PADRAO",
+     "value": "'docs/execucao/DECISAO_E490_ETAPAS_SEM_EVIDENCIA.md'"
+    },
+    {
+     "name": "TOTAL_ESPERADO",
+     "value": "300"
+    }
+   ],
+   "doc": "!/usr/bin/env node E490: contador da lista nominal das etapas do plano Z sem evidencia no indice. Le a tabela de `DECISAO_E490_ETAPAS_SEM_EVIDENCIA.md` e falha com ID repetido, evidencia vazia, veredito diferente de feita/dispensada ou total divergente. So le: nunca escreve nada."
+  },
   "scripts/inventario/banco.sql": {
    "path": "scripts/inventario/banco.sql",
    "lines": 275,
@@ -91682,6 +91745,23 @@
     "avisa quando falta o primeiro dia"
    ]
   },
+  "tests/e490-contador.node.mjs": {
+   "path": "tests/e490-contador.node.mjs",
+   "lines": 92,
+   "is_test": true,
+   "tests": [
+    "E490: o documento da main tem as 300 etapas com veredito e passa no contador",
+    "E490: aceita os extremos Z-001 e Z-300 e nao inventa etapa em falta",
+    "E490: ID repetido reprova",
+    "E490: evidencia vazia reprova",
+    "E490: veredito fora de feita, dispensada e pendente reprova",
+    "E490: total divergente reprova",
+    "E490: tabela sem linhas reprova e nunca conta como zero pendentes",
+    "E490: arquivo ilegivel e erro, nao sucesso",
+    "E490: duas execucoes paralelas dao a mesma saida (o script so le)",
+    "E490: falha com codigo diferente de zero quando a tabela tem defeito"
+   ]
+  },
   "tests/encode-and-upload.node.mjs": {
    "path": "tests/encode-and-upload.node.mjs",
    "lines": 195,
@@ -95612,10 +95692,33 @@
   }
  },
  "git": {
-  "sha": "69cd3b354e55edc331009a97834ddf27ecdc6d11",
+  "sha": "1b3f572f92eee76093940d1d0c4fc70a504ab8a5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "1b3f572",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "docs(e490): confere 226 etapas citadas pelo codigo e publica lista unica das 64 restantes (#926)",
+    "files": [
+     "docs/execucao/DECISAO_E490_ETAPAS_SEM_EVIDENCIA.md"
+    ]
+   },
+   {
+    "sha": "3cfe59b",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "docs(e490): lista nominal das 300 etapas do plano Z, com contador e veredito (#923)",
+    "files": [
+     "docs/AUTOMACAO_LOCAL.md",
+     "docs/conteudo/LOTE1_FICHAS_20261202.md",
+     "docs/execucao/DECISAO_E490_ETAPAS_SEM_EVIDENCIA.md",
+     "scripts/automation.config.json",
+     "scripts/e490/contar-etapas.mjs",
+     "tests/e490-contador.node.mjs"
+    ]
+   },
    {
     "sha": "69cd3b3",
     "date": "2027-01-01",
@@ -95962,36 +96065,6 @@
     "files": [
      "playwright.config.ts"
     ]
-   },
-   {
-    "sha": "19f86d3",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix: corrige acentuacao corrompida em comentarios (4 arquivos)",
-    "files": [
-     "api/_lib/clientErrorAlerts.ts",
-     "api/client-errors.ts",
-     "src/lib/clientErrorReporter.ts",
-     "src/lib/commercialBackofficeContract.ts"
-    ]
-   },
-   {
-    "sha": "e5699a8",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "feat(perdidos): 7 motivos de perda no site com RPC protegida",
-    "files": [
-     "docs/DATABASE_DICTIONARY.md",
-     "docs/DATABASE_FUNCTION_CONTRACTS.md",
-     "docs/DATABASE_SCHEMA.md",
-     "docs/RUNBOOK_RESTORE_SITE.md",
-     "docs/RUNBOOK_VERIFICACAO_DB.md",
-     "shared/site-database.types.ts",
-     "site-supabase/supabase/migrations/20261230235900_motivos_de_perda_aprovados.sql",
-     "site-supabase/supabase/tests/database/lead_storage.test.sql",
-     "site-supabase/supabase/tests/database/vigia_do_comercial.test.sql",
-     "site-supabase/supabase/volta/20261230235900_motivos_de_perda_aprovados.volta.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -96008,19 +96081,23 @@
     4
    ],
    [
-    "docs/DATABASE_DICTIONARY.md",
-    3
+    "docs/execucao/DECISAO_E490_ETAPAS_SEM_EVIDENCIA.md",
+    2
+   ],
+   [
+    "docs/AUTOMACAO_LOCAL.md",
+    2
+   ],
+   [
+    "scripts/automation.config.json",
+    2
    ],
    [
     "api/shared-selections.ts",
     2
    ],
    [
-    "shared/site-database.types.ts",
-    2
-   ],
-   [
-    "site-supabase/supabase/tests/database/lead_storage.test.sql",
+    "docs/DATABASE_DICTIONARY.md",
     2
    ],
    [
@@ -96036,23 +96113,11 @@
     2
    ],
    [
-    "docs/DATABASE_SCHEMA.md",
-    2
-   ],
-   [
-    "site-supabase/supabase/tests/database/vigia_do_comercial.test.sql",
-    2
-   ],
-   [
     "docs/aprovacoes-visuais/REGISTRO.md",
     2
    ],
    [
     "docs/aprovacoes-visuais/registro.json",
-    2
-   ],
-   [
-    "docs/DATABASE_FUNCTION_CONTRACTS.md",
     2
    ],
    [
@@ -96068,11 +96133,19 @@
     2
    ],
    [
-    "site-supabase/supabase/migrations/20261231200000_retorno_ao_cliente_ao_fechar.sql",
+    "docs/conteudo/LOTE1_FICHAS_20261202.md",
     1
    ],
    [
-    "site-supabase/supabase/tests/database/retorno_ao_cliente_ao_fechar.test.sql",
+    "scripts/e490/contar-etapas.mjs",
+    1
+   ],
+   [
+    "tests/e490-contador.node.mjs",
+    1
+   ],
+   [
+    "site-supabase/supabase/migrations/20261231200000_retorno_ao_cliente_ao_fechar.sql",
     1
    ]
   ]
