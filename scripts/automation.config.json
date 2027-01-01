@@ -1075,6 +1075,22 @@
       ]
     },
     {
+      "id": "e490-contador",
+      "kind": "legacy",
+      "files": [
+        "scripts/e490/contar-etapas.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/e490/contar-etapas.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Contador da lista nominal da E490: le a tabela de docs/execucao e so roda quando o dono pede; o teste dele e tests/e490-contador.node.mjs.",
+      "callers": []
+    },
+    {
       "id": "preview-e2e",
       "kind": "legacy",
       "files": [
