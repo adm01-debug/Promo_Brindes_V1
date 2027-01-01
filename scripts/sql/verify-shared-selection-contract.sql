@@ -16,7 +16,7 @@ declare
     {"id":"22222222-2222-4222-8222-222222222222","q":200,"d":"alternative"}
   ]'::jsonb;
 begin
-  v_result := public.create_site_shared_selection(v_items, repeat('a',64), repeat('b',64));
+  v_result := public.create_site_shared_selection(v_items, repeat('a',64), repeat('b',64), null, false, false);
   v_token := (v_result->>'token')::uuid;
   v_read := public.get_site_shared_selection(v_token, repeat('c',64));
   if v_read->'items' is distinct from v_items then

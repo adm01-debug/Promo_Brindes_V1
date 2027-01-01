@@ -120,16 +120,20 @@ grant execute on function public.get_site_shared_selection(uuid, text) to site_a
 
 -- Z-196: quem montou o link, conferido pelo banco. Reaproveita a mesma prova de
 -- identidade do vinculo existente (e-mail do titular confirmado, Z-198): o link
--- so nasce "proprio" quando essa prova existe no instante da criacao.
+-- so nasce "proprio" quando essa prova existe no instante da criacao. Sem
+-- sessao ou sem e-mail confirmado a resposta e false (a API so marca o link
+-- quando recebe true, entao a recusa nunca deixa o link pela metade).
 create or replace function public.has_site_customer_session()
 returns boolean
 language plpgsql
-stable
 security definer
 set search_path = ''
 as $$
 begin
   return site_private.current_titular_verified_email() is not null;
+exception
+  when sqlstate '42501' then
+    return false;
 end;
 $$;
 
