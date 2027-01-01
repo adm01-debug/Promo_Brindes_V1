@@ -468,6 +468,7 @@ export type Database = {
       create_site_shared_selection: {
         Args: {
           p_branding?: Json
+          p_created_with_account?: boolean
           p_identifier_hash: string
           p_items: Json
           p_logo_consent?: boolean
@@ -651,6 +652,7 @@ export type Database = {
         Args: { p_identifier_hash: string; p_token: string }
         Returns: Json
       }
+      has_site_customer_session: { Args: never; Returns: boolean }
       increment_magazine_open: { Args: { p_token: string }; Returns: undefined }
       link_my_shared_selections: { Args: { p_links: Json }; Returns: number }
       link_site_shared_selections: {
@@ -2197,6 +2199,7 @@ export type Database = {
         Row: {
           branding: Json | null
           created_at: string
+          created_with_account: boolean
           expires_at: string
           items: Json
           logo_consent_at: string | null
@@ -2209,6 +2212,7 @@ export type Database = {
         Insert: {
           branding?: Json | null
           created_at?: string
+          created_with_account?: boolean
           expires_at?: string
           items: Json
           logo_consent_at?: string | null
@@ -2221,6 +2225,7 @@ export type Database = {
         Update: {
           branding?: Json | null
           created_at?: string
+          created_with_account?: boolean
           expires_at?: string
           items?: Json
           logo_consent_at?: string | null

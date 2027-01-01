@@ -4,7 +4,7 @@ set local search_path = public, extensions;
 select plan(17);
 
 select has_column('site_private', 'shared_selections', 'logo_consent_at', 'link guarda quando o uso do logo foi consentido');
-select has_function('public', 'create_site_shared_selection', array['jsonb', 'text', 'text', 'jsonb', 'boolean'], 'criacao aceita o consentimento do logo');
+select has_function('public', 'create_site_shared_selection', array['jsonb', 'text', 'text', 'jsonb', 'boolean', 'boolean'], 'criacao aceita o consentimento do logo');
 select has_function('public', 'get_site_shared_selection_logo', array['uuid', 'text'], 'leitura do logo tem RPC propria');
 select ok(pg_catalog.has_function_privilege('site_api', 'public.get_site_shared_selection_logo(uuid,text)', 'execute'), 'site_api consulta o logo autorizado');
 select ok(not pg_catalog.has_function_privilege('anon', 'public.get_site_shared_selection_logo(uuid,text)', 'execute'), 'anonimo nao consulta o logo direto');
@@ -56,7 +56,7 @@ select public.create_site_shared_selection(
   '[{"id":"11111111-1111-4111-8111-111111111111","q":100,"c":"Azul"}]',
   repeat('d', 64), repeat('e', 64),
   '{"marca":"Atelie Aurora","logo":"66666666-6666-4666-8666-666666666666"}',
-  true
+  true, false
 ) result;
 
 select is(
