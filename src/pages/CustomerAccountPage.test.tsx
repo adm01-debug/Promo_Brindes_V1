@@ -7,7 +7,7 @@ const mocks = vi.hoisted(() => ({
   claimHistory: vi.fn(() => Promise.resolve()),
   fetchMyQuoteRequests: vi.fn(() => Promise.resolve({ items: [], total: 0 })),
   fetchMyDataAccess: vi.fn(),
-  fetchMyInvite: vi.fn(() => Promise.resolve(null)),
+  fetchMyInvite: vi.fn<() => Promise<{ state: string; sentAt: string; acceptedAt: null } | null>>(() => Promise.resolve(null)),
   correctMyData: vi.fn(() => Promise.resolve()),
   withdrawMyWhatsappConsent: vi.fn(),
   track: vi.fn(),
