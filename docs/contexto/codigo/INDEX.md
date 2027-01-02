@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ff618f8199b9e0b9df50f7453bd6bd4f9de33490` (2027-01-02T13:19:09Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `593b84dc92efa3220a96e776ede7ae21546ccc3c` (2027-01-02T16:51:16Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (988), Markdown (259), SQL (232), JavaScript (122), JSON (114), CSS (37), YAML (26), Python (8)
+- linguagens: TypeScript (988), Markdown (260), SQL (232), JavaScript (122), JSON (114), CSS (37), YAML (26), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: vercel-functions
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2035 |
+| arquivos_total | 2036 |
 | arquivos_codigo | 1116 |
 | linhas_codigo | 154078 |
 | rotas | 66 |
@@ -51,7 +51,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 650 |
 | workflows | 22 |
 | scripts | 67 |
-| docs_md | 259 |
+| docs_md | 260 |
 
 ## Onde ficam as coisas
 - telas: src/pages (37)
@@ -223,8 +223,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (196)
-- docs/execucao/PLANO_Z_PROGRESSO.md (69)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (195)
+- docs/execucao/PLANO_Z_PROGRESSO.md (70)
 - scripts/check-performance-budget.mjs (59)
 - src/styles.css (46)
 - docs/DATABASE_DICTIONARY.md (27)
@@ -431,7 +431,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/GRAPHIFY_0994_EVALUATION_20261027.md` — Avaliação isolada do Graphify 0.9.94 — 27/10/2026 (21 linhas)
 - `docs/GRAPHIFY_IMPLEMENTATION_20260911.md` — Execução da integração Graphify — 11/09/2026 (32 linhas)
 - `docs/GUIA_DE_VOZ.md` — Guia de voz da Promo Brindes (92 linhas)
-- `docs/INDICE_EXECUCAO_PLANOS_20261122.md` — Índice de execução dos planos de 22/11/2026 (668 linhas)
+- `docs/INDICE_EXECUCAO_PLANOS_20261122.md` — Índice de execução dos planos de 22/11/2026 (670 linhas)
 - `docs/LUKKA_BENCHMARK_PLANO_50_ETAPAS_20260909.md` — Promo Brindes: análise da Lukka e plano de melhorias em 50 etapas (335 linhas)
 - `docs/MATRIZ_INDEX.md` — Índice de planos e aceites (79 linhas)
 - `docs/MATRIZ_RISCO_CAMADA_TESTE.md` — Matriz risco → camada de teste — 18/11/2026, revista em 01/12/2026 (65 linhas)
@@ -486,10 +486,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/UX_STRATEGY.md` — Estratégia de experiência — Site Promo Brindes (154 linhas)
 - `docs/auditoria-branches-261231.md` — Auditoria de branches remotas e PRs abertas — 31/12/2026 (78 linhas)
 - `docs/prod-readiness.md` — Prod Readiness — Promo_Brindes_V1 (96 linhas)
-- subpastas de docs/: docs/audits (78), docs/plano-z (13), docs/decisoes (11), docs/agentes (9), docs/contexto (6), docs/conteudo (5), docs/auditoria-design (4), docs/pendencias (4), docs/homologacao (3), docs/voz (3), docs/execucao (2), docs/inventario-afirmacoes (2), docs/aprovacoes-visuais (1), docs/arquivo (1), docs/atendimento (1), docs/ci (1), docs/garimpo (1), docs/metricas (1), docs/volta (1)
+- subpastas de docs/: docs/audits (78), docs/plano-z (14), docs/decisoes (11), docs/agentes (9), docs/contexto (6), docs/conteudo (5), docs/auditoria-design (4), docs/pendencias (4), docs/homologacao (3), docs/voz (3), docs/execucao (2), docs/inventario-afirmacoes (2), docs/aprovacoes-visuais (1), docs/arquivo (1), docs/atendimento (1), docs/ci (1), docs/garimpo (1), docs/metricas (1), docs/volta (1)
 
 
 ## Últimos commits
+- 2027-01-02 `593b84d` docs(e490): Z-294 e Z-170 marcadas e listas recalculadas (231/7/62) (#930)
+- 2027-01-02 `6785a4b` docs(planos-z): relatorio do bloco F (Z-170) e atualizacao do bloco H (#929)
 - 2027-01-02 `ff618f8` test(e341): grants de teste do pgTAP para site_api (#927)
 - 2027-01-01 `a3585ab` fix(erros): o erro do visitante volta a chegar com classe, motivo e versao (#921)
 - 2027-01-01 `1b3f572` docs(e490): confere 226 etapas citadas pelo codigo e publica lista unica das 64 restantes (#926)
@@ -503,8 +505,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-31 `e498f1f` chore: registra a aprovação visual do preço e conclui Z-156 e Z-157 (#912)
 - 2026-12-31 `f6afbdc` fix(docs): contrato de erro do desfecho aponta a funcao que existe no banco (#914)
 - 2026-12-31 `84cd82e` fix: cadastro livre fechado de verdade na Area do Cliente (recupera a #908) (#913)
-- 2026-12-31 `89478ec` feat: preço no card e na carta fica legível e a revista ganha a soma estimada (#909)
-- 2026-12-31 `fe21bb8` chore: registra a aprovação visual dos cinco elementos da #904 (#906)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "ff618f8199b9e0b9df50f7453bd6bd4f9de33490",
+  "sha": "593b84dc92efa3220a96e776ede7ae21546ccc3c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2027-01-02 13:19 UTC",
-  "files_total": 1829,
+  "generated_at": "2027-01-02 17:09 UTC",
+  "files_total": 1830,
   "code_files": 1350,
   "code_lines": 192927,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
@@ -96187,10 +96187,32 @@
   }
  },
  "git": {
-  "sha": "ff618f8199b9e0b9df50f7453bd6bd4f9de33490",
+  "sha": "593b84dc92efa3220a96e776ede7ae21546ccc3c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "593b84d",
+    "date": "2027-01-02",
+    "author": "adm01-debug",
+    "subject": "docs(e490): Z-294 e Z-170 marcadas e listas recalculadas (231/7/62) (#930)",
+    "files": [
+     "docs/execucao/DECISAO_E490_ETAPAS_SEM_EVIDENCIA.md"
+    ]
+   },
+   {
+    "sha": "6785a4b",
+    "date": "2027-01-02",
+    "author": "adm01-debug",
+    "subject": "docs(planos-z): relatorio do bloco F (Z-170) e atualizacao do bloco H (#929)",
+    "files": [
+     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
+     "docs/execucao/DECISAO_E490_ETAPAS_SEM_EVIDENCIA.md",
+     "docs/execucao/PLANO_Z_PROGRESSO.md",
+     "docs/plano-z/relatorio-bloco-f.md",
+     "docs/plano-z/relatorio-bloco-h.md"
+    ]
+   },
    {
     "sha": "ff618f8",
     "date": "2027-01-02",
@@ -96539,30 +96561,6 @@
     "files": [
      "site-supabase/supabase/tests/database/cron_heartbeat.test.sql"
     ]
-   },
-   {
-    "sha": "f5f40ee",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "chore: relatório da auditoria de branches remotas de 31/12 (#893)",
-    "files": [
-     "docs/auditoria-branches-261231.md"
-    ]
-   },
-   {
-    "sha": "5543e8e",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix(crons): recusa por credencial grava heartbeat de falha (E140) (#891)",
-    "files": [
-     "api/commercial-alerts.ts",
-     "api/notifications.ts",
-     "api/retention.ts",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "tests/api/commercial-alerts-cron.test.ts",
-     "tests/api/notifications.test.ts",
-     "tests/api/retention.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -96572,6 +96570,10 @@
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
+    5
+   ],
+   [
+    "docs/execucao/DECISAO_E490_ETAPAS_SEM_EVIDENCIA.md",
     4
    ],
    [
@@ -96584,10 +96586,6 @@
    ],
    [
     "docs/DATABASE_SCHEMA.md",
-    2
-   ],
-   [
-    "docs/execucao/DECISAO_E490_ETAPAS_SEM_EVIDENCIA.md",
     2
    ],
    [
@@ -96631,19 +96629,19 @@
     2
    ],
    [
+    "docs/plano-z/relatorio-bloco-f.md",
+    1
+   ],
+   [
+    "docs/plano-z/relatorio-bloco-h.md",
+    1
+   ],
+   [
     "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
     1
    ],
    [
     "docs/PROVA_E140_MAIN.md",
-    1
-   ],
-   [
-    "site-supabase/supabase/migrations/20270101030000_erro_do_cliente_grava_o_que_o_navegador_manda.sql",
-    1
-   ],
-   [
-    "site-supabase/supabase/tests/database/client_errors.test.sql",
     1
    ]
   ]

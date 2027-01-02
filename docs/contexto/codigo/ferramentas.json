@@ -4,7 +4,7 @@
  "stack": {
   "linguagens": [
    "TypeScript (988)",
-   "Markdown (259)",
+   "Markdown (260)",
    "SQL (232)",
    "JavaScript (122)",
    "JSON (114)",
@@ -1088,7 +1088,7 @@
   {
    "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
    "titulo": "Índice de execução dos planos de 22/11/2026",
-   "linhas": 668
+   "linhas": 670
   },
   {
    "arquivo": "docs/LUKKA_BENCHMARK_PLANO_50_ETAPAS_20260909.md",
@@ -1368,7 +1368,7 @@
   },
   {
    "pasta": "docs/plano-z",
-   "arquivos_md": 13
+   "arquivos_md": 14
   },
   {
    "pasta": "docs/decisoes",

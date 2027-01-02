@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ff618f8199b9e0b9df50f7453bd6bd4f9de33490",
+  "commit": "593b84dc92efa3220a96e776ede7ae21546ccc3c",
   "branch": "main",
-  "data_commit": "2027-01-02T13:19:09Z",
+  "data_commit": "2027-01-02T16:51:16Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "593b84d",
+    "data": "2027-01-02",
+    "assunto": "docs(e490): Z-294 e Z-170 marcadas e listas recalculadas (231/7/62) (#930)"
+   },
+   {
+    "sha": "6785a4b",
+    "data": "2027-01-02",
+    "assunto": "docs(planos-z): relatorio do bloco F (Z-170) e atualizacao do bloco H (#929)"
+   },
    {
     "sha": "ff618f8",
     "data": "2027-01-02",
@@ -121,23 +131,13 @@
     "sha": "e6397a5",
     "data": "2026-12-31",
     "assunto": "fix: textos sem acento que esperavam PRs encerradas voltam corretos (#897)"
-   },
-   {
-    "sha": "df5bb97",
-    "data": "2026-12-31",
-    "assunto": "chore: registro do Plano Z volta a dizer o que está pronto (#898)"
-   },
-   {
-    "sha": "b457dc9",
-    "data": "2026-12-31",
-    "assunto": "fix: a caixa do kit confere o tamanho da peça e dois kits no mesmo link abrem duas caixas (#896)"
    }
   ],
-  "arquivos_mudados_7d": 520,
+  "arquivos_mudados_7d": 493,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 196
+    "mudancas": 195
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 69
+    "mudancas": 70
    },
    {
     "pasta": "scripts/check-performance-budget.mjs",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "tests/api/contracts",
-    "mudancas": 31
+    "mudancas": 30
    },
    {
     "pasta": "src/components/magazine",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 196
+    "mudancas": 195
    },
    {
     "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 69
+    "mudancas": 70
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2035,
+  "arquivos_total": 2036,
   "arquivos_codigo": 1116,
   "linhas_codigo": 154078,
   "rotas": 66,
@@ -331,7 +331,7 @@
   "testes": 650,
   "workflows": 22,
   "scripts": 67,
-  "docs_md": 259
+  "docs_md": 260
  },
  "por_pasta": {
   "api/_lib": {
