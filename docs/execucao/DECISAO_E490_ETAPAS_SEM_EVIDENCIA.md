@@ -177,7 +177,7 @@ linha `Z-NNN` fora de ordem, etapa de outro plano repetida).
 | `Z-139` | Índice gerado no build | feita | conferida no código da main: o código entrega e cita a etapa — `api/_lib/productContent.ts:2`<br>`scripts/stage-content.mjs:2`<br>`tests/api/maxDuration.test.ts:158` | docs/plano-z/03-blocos-E-F.md (enunciado) |
 | `Z-140` | Página de produto mostra só a camada que existe | feita | conferida no código da main: o código entrega e cita a etapa — `src/components/product/ProductLife.tsx:3` | docs/plano-z/03-blocos-E-F.md (enunciado) |
 | `Z-141` | Produto retirado do catálogo some com a camada | feita | conferida no código da main: o código entrega e cita a etapa — `api/_lib/publicProductPage.ts:185`<br>`content/README.md:49`<br>`scripts/check-content-orphans.mjs:8` | docs/plano-z/03-blocos-E-F.md (enunciado) |
-| `Z-142` | Roteiro de gravação por categoria | - | roteiro pronto em `docs/conteudo/ROTEIRO_GRAVACAO.md`; falta gravar. Lote 1 em `docs/conteudo/LOTE1_FICHAS_20261202.md` | docs/plano-z/03-blocos-E-F.md (enunciado) |
+| `Z-142` | Roteiro de gravação por categoria | feita | roteiro pronto e completo em `docs/conteudo/ROTEIRO_GRAVACAO.md` (126 linhas: ajustes do celular, kit de bancada, regras de todo vídeo, as gravações de cada produto, tabela por categoria, take 3 bastidores por técnica, nomes dos arquivos, termo de uso de imagem, quais produtos gravar, checklist de encerramento) — PR #824 (`7923cbf`); falta apenas gravar a mídia (Z-144/Z-150/Z-166) | docs/plano-z/03-blocos-E-F.md (enunciado) |
 | `Z-143` | Pipeline de mídia (local → R2) | feita | conferida no código da main: o código entrega e cita a etapa — `scripts/media/encode-and-upload.mjs:2`<br>`tests/encode-and-upload.node.mjs:1` | docs/plano-z/03-blocos-E-F.md (enunciado) |
 | `Z-144` | Lote 1 de conteúdo: 10 produtos | - | falta gravar: 0 das 40 fichas de `content/produtos/` tem `videoUso`, `tamanhoNaMao` ou `texturas`. Lote 1 em `docs/conteudo/LOTE1_FICHAS_20261202.md` | docs/plano-z/03-blocos-E-F.md (enunciado) |
 | `Z-145` | Camada "vídeo de uso" na página e no feed | feita | conferida no código da main: o código entrega e cita a etapa — `scripts/check-performance-budget.mjs:222`<br>`src/components/media/ShortVideo.test.tsx:97`<br>`src/components/media/ShortVideo.test.tsx:211` | docs/plano-z/03-blocos-E-F.md (enunciado) |
@@ -338,9 +338,9 @@ linha `Z-NNN` fora de ordem, etapa de outro plano repetida).
 | `Z-300` | Encerramento do plano | - | Gate T/V — espera pessoa: teste com os 5 analistas ou mockup aprovado | docs/plano-z/05-blocos-I-J-K-L.md (enunciado) |
 
 
-## Lista unica para o dono — 62 etapas restantes (fazer ou dispensar?)
+## Lista unica para o dono — 61 etapas restantes (fazer ou dispensar?)
 
-As 231 etapas com veredito `feita` acima foram conferidas na `main`: 4 por entrega direta e 227 porque o código cita a etapa e entrega o que ela pede (arquivo:linha no índice). As 7 `dispensada` tem decisão registrada (recado 11118), PR mergeada ou evidência (Z-294, ZD-04/02/12 — Clarity nunca entrou). Sobram estas **62**, agrupadas por motivo:
+As 232 etapas com veredito `feita` acima foram conferidas na `main`: 4 por entrega direta e 227 porque o código cita a etapa e entrega o que ela pede (arquivo:linha no índice). As 7 `dispensada` tem decisão registrada (recado 11118), PR mergeada ou evidência (Z-294, ZD-04/02/12 — Clarity nunca entrou). Sobram estas **61**, agrupadas por motivo:
 
 ### Gate T/V (pessoa: 5 analistas ou mockup) (44)
 
@@ -354,9 +354,9 @@ Z-085, Z-110, Z-117, Z-135, Z-153, Z-237, Z-262, Z-264, Z-279, Z-296, Z-297, Z-2
 
 Z-144, Z-150, Z-166, Z-167
 
-### Outros faltantes (relatorio, RPC, view) (2)
+### Outros faltantes (relatorio, RPC, view) (1)
 
-Z-142, Z-205
+Z-205
 
 ---
 
