@@ -14,8 +14,8 @@ anexos 11 e 12 da auditoria de 20/11 congelaram um placar de 29/11.
 |---|---:|---:|---:|
 | Correções (E) — `docs/PLANO_CORRECOES_190_ETAPAS_20261122.md` | 190 | 190 | 0 |
 | Navegação (N) — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_20261122.md` | 200 | 200 | 0 |
-| Plano Z — `docs/plano-z/` | 300 | 231 | 69 |
-| **Total** | **690** | **621** | **69** |
+| Plano Z — `docs/plano-z/` | 300 | 233 | 67 |
+| **Total** | **690** | **623** | **67** |
 
 ## Como ler, e o que este arquivo NÃO afirma
 
@@ -434,6 +434,7 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `N-198` | [médio · S] · Guarda de contrato dos eventos | `scripts/validate-analytics-contract.mjs:2` |
 | `N-199` | [médio · M] · Base técnica para comparar duas variantes | `src/lib/experiments.test.ts:9`<br>`src/lib/experiments.ts:1`<br>`src/lib/storageKeys.ts:45` |
 | `N-200` | [médio · S] · Dicionário de métricas e respeito à preferência de não rastrear | `src/lib/analytics.ts:523`<br>`src/lib/analyticsConsent.test.ts:15`<br>`src/lib/analyticsConsent.ts:1` |
+| `Z-001` | Ler o contexto obrigatório antes de qualquer diff | `tests/e490-contador.node.mjs:24`<br>`tests/e490-contador.node.mjs:25`<br>`tests/e490-contador.node.mjs:32` |
 | `Z-003` | Branch e PR do próprio plano | `tests/planos-indice.node.mjs:98` |
 | `Z-004` | Pasta `content/` e esquema dos arquivos de conteúdo | `scripts/content/import-sheet.mjs:2`<br>`tests/planos-indice.node.mjs:67` |
 | `Z-005` | `src/lib/pg4/README.md` e política de porte | `tests/planos-indice.node.mjs:71`<br>`tests/vendor-pg4-headers.node.mjs:1` |
@@ -665,3 +666,4 @@ PR mergeada, deploy confirmado e comportamento verificado.
 | `Z-292` | Ligar `VITE_TRENDS_FEED` e relatório do bloco K | `docs/atendimento/ROTEIRO_BRIEFING_COM_CONTEXTO.md:127`<br>`src/components/feed/useFeedSource.test.tsx:114`<br>`src/components/feed/useFeedSource.test.tsx:115` |
 | `Z-295` | Auditoria de acessibilidade completa | `e2e/rotas-novas-a11y.spec.ts:6`<br>`e2e/rotas-novas-a11y.spec.ts:21` |
 | `Z-299` | Documentação para quem opera | `scripts/check-performance-budget.mjs:274`<br>`src/lib/usageIndex.ts:15` |
+| `Z-300` | Encerramento do plano | `tests/e490-contador.node.mjs:24`<br>`tests/e490-contador.node.mjs:25` |
