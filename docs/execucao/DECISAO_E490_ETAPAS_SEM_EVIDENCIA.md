@@ -329,7 +329,7 @@ linha `Z-NNN` fora de ordem, etapa de outro plano repetida).
 | `Z-291` | Busca semântica e por foto (fase 3) | feita | conferida no código da main: o código entrega e cita a etapa — `api/_lib/aiProvider.ts:32`<br>`api/_lib/aiProvider.ts:39`<br>`api/_lib/fatorxAgents.ts:4` | docs/plano-z/05-blocos-I-J-K-L.md (enunciado) |
 | `Z-292` | Ligar `VITE_TRENDS_FEED` e relatório do bloco K | feita | conferida no código da main: o código entrega e cita a etapa — `docs/atendimento/ROTEIRO_BRIEFING_COM_CONTEXTO.md:127`<br>`src/components/feed/useFeedSource.test.tsx:114`<br>`src/components/feed/useFeedSource.test.tsx:115` | docs/plano-z/05-blocos-I-J-K-L.md (enunciado) |
 | `Z-293` | Comparação com a linha de base (30 dias com tudo ligado) | - | Gate T/V — espera pessoa: teste com os 5 analistas ou mockup aprovado | docs/plano-z/05-blocos-I-J-K-L.md (enunciado) |
-| `Z-294` | Remover gravação de sessão | - | Gate T/V — espera pessoa: teste com os 5 analistas ou mockup aprovado | docs/plano-z/05-blocos-I-J-K-L.md (enunciado) |
+| `Z-294` | Remover gravação de sessão | dispensada | dispensada por evidência (ZD-04, 02/12): nada a remover — Clarity nunca entrou; `docs/execucao/PLANO_Z_PROGRESSO.md:310` e `docs/plano-z/05-blocos-I-J-K-L.md:348` | docs/plano-z/05-blocos-I-J-K-L.md (enunciado) |
 | `Z-295` | Auditoria de acessibilidade completa | feita | `e2e/rotas-novas-a11y.spec.ts:1` — as rotas novas passam pelo axe e violação séria ou crítica reprova | docs/plano-z/05-blocos-I-J-K-L.md (enunciado) |
 | `Z-296` | Auditoria de desempenho | - | dono — auditoria feita em `docs/audits/auditoria-z296-z297-z298-20261226.md`; falta LCP p75 de 30 dias (Speed Insights) | docs/plano-z/05-blocos-I-J-K-L.md (enunciado) |
 | `Z-297` | Auditoria de GEO e SEO | - | dono — auditoria feita no mesmo registro; falta Search Console e o domínio oficial (D14, `docs/decisoes/2026-12-01-decisoes-delegadas.md:290`) | docs/plano-z/05-blocos-I-J-K-L.md (enunciado) |
@@ -338,13 +338,13 @@ linha `Z-NNN` fora de ordem, etapa de outro plano repetida).
 | `Z-300` | Encerramento do plano | - | Gate T/V — espera pessoa: teste com os 5 analistas ou mockup aprovado | docs/plano-z/05-blocos-I-J-K-L.md (enunciado) |
 
 
-## Lista unica para o dono — 64 etapas restantes (fazer ou dispensar?)
+## Lista unica para o dono — 62 etapas restantes (fazer ou dispensar?)
 
-As 230 etapas com veredito `feita` acima foram conferidas na `main`: 4 por entrega direta e 226 porque o código cita a etapa e entrega o que ela pede (arquivo:linha no índice). As 6 `dispensada` tem decisão registrada (recado 11118) ou PR mergeada. Sobram estas **64**, agrupadas por motivo:
+As 231 etapas com veredito `feita` acima foram conferidas na `main`: 4 por entrega direta e 227 porque o código cita a etapa e entrega o que ela pede (arquivo:linha no índice). As 7 `dispensada` tem decisão registrada (recado 11118), PR mergeada ou evidência (Z-294, ZD-04/02/12 — Clarity nunca entrou). Sobram estas **62**, agrupadas por motivo:
 
-### Gate T/V (pessoa: 5 analistas ou mockup) (45)
+### Gate T/V (pessoa: 5 analistas ou mockup) (44)
 
-Z-015, Z-016, Z-017, Z-018, Z-031, Z-033, Z-034, Z-035, Z-036, Z-037, Z-038, Z-039, Z-040, Z-041, Z-042, Z-043, Z-044, Z-045, Z-046, Z-047, Z-048, Z-049, Z-050, Z-082, Z-083, Z-084, Z-086, Z-100, Z-101, Z-132, Z-133, Z-184, Z-185, Z-200, Z-201, Z-215, Z-233, Z-234, Z-260, Z-263, Z-276, Z-278, Z-293, Z-294, Z-300
+Z-015, Z-016, Z-017, Z-018, Z-031, Z-033, Z-034, Z-035, Z-036, Z-037, Z-038, Z-039, Z-040, Z-041, Z-042, Z-043, Z-044, Z-045, Z-046, Z-047, Z-048, Z-049, Z-050, Z-082, Z-083, Z-084, Z-086, Z-100, Z-101, Z-132, Z-133, Z-184, Z-185, Z-200, Z-201, Z-215, Z-233, Z-234, Z-260, Z-263, Z-276, Z-278, Z-293, Z-300
 
 ### Falta decisao do dono (conta, flags, auditorias) (12)
 
@@ -354,9 +354,9 @@ Z-085, Z-110, Z-117, Z-135, Z-153, Z-237, Z-262, Z-264, Z-279, Z-296, Z-297, Z-2
 
 Z-144, Z-150, Z-166, Z-167
 
-### Outros faltantes (relatorio, RPC, view) (3)
+### Outros faltantes (relatorio, RPC, view) (2)
 
-Z-142, Z-170, Z-205
+Z-142, Z-205
 
 ---
 
