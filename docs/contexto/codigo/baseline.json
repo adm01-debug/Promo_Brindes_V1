@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "593b84dc92efa3220a96e776ede7ae21546ccc3c",
+  "commit": "3fe5204c88ce1de8ee3ca0ed1946eae68a3a184e",
   "branch": "main",
-  "data_commit": "2027-01-02T16:51:16Z",
+  "data_commit": "2027-01-02T17:22:46Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "3fe5204",
+    "data": "2027-01-02",
+    "assunto": "docs(e490): Z-142 entregue (roteiro completo) e listas em 232/7/61 (#931)"
+   },
    {
     "sha": "593b84d",
     "data": "2027-01-02",
@@ -126,18 +131,13 @@
     "sha": "edfdbbb",
     "data": "2026-12-31",
     "assunto": "infra: release só pelo botão, com índice e regras atualizados (#900)"
-   },
-   {
-    "sha": "e6397a5",
-    "data": "2026-12-31",
-    "assunto": "fix: textos sem acento que esperavam PRs encerradas voltam corretos (#897)"
    }
   ],
   "arquivos_mudados_7d": 493,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 195
+    "mudancas": 194
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 70
+    "mudancas": 71
    },
    {
     "pasta": "scripts/check-performance-budget.mjs",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 195
+    "mudancas": 194
    },
    {
     "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
-    "mudancas": 70
+    "mudancas": 71
    },
    {
     "arquivo": "scripts/check-performance-budget.mjs",
@@ -222,10 +222,6 @@
     "mudancas": 26
    },
    {
-    "arquivo": "src/pages/QuotePage.tsx",
-    "mudancas": 25
-   },
-   {
     "arquivo": "src/components/QuoteDrawer.tsx",
     "mudancas": 24
    },
@@ -235,6 +231,10 @@
    },
    {
     "arquivo": "src/pages/ProductPage.tsx",
+    "mudancas": 24
+   },
+   {
+    "arquivo": "src/pages/QuotePage.tsx",
     "mudancas": 24
    },
    {

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `593b84dc92efa3220a96e776ede7ae21546ccc3c` (2027-01-02T16:51:16Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3fe5204c88ce1de8ee3ca0ed1946eae68a3a184e` (2027-01-02T17:22:46Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -223,16 +223,16 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. npm run graph:update (wrapper do repositório; não rode o CLI do graphify direto); saída em graphify-out/, não versionada
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/INDICE_EXECUCAO_PLANOS_20261122.md (195)
-- docs/execucao/PLANO_Z_PROGRESSO.md (70)
+- docs/INDICE_EXECUCAO_PLANOS_20261122.md (194)
+- docs/execucao/PLANO_Z_PROGRESSO.md (71)
 - scripts/check-performance-budget.mjs (59)
 - src/styles.css (46)
 - docs/DATABASE_DICTIONARY.md (27)
 - docs/plano-z/04-blocos-G-H.md (26)
-- src/pages/QuotePage.tsx (25)
 - src/components/QuoteDrawer.tsx (24)
 - src/lib/analytics.ts (24)
 - src/pages/ProductPage.tsx (24)
+- src/pages/QuotePage.tsx (24)
 - tests/check-performance-budget.node.mjs (22)
 - docs/inventario-afirmacoes/afirmacoes.json (21)
 - shared/site-database.types.ts (21)
@@ -490,6 +490,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2027-01-02 `3fe5204` docs(e490): Z-142 entregue (roteiro completo) e listas em 232/7/61 (#931)
 - 2027-01-02 `593b84d` docs(e490): Z-294 e Z-170 marcadas e listas recalculadas (231/7/62) (#930)
 - 2027-01-02 `6785a4b` docs(planos-z): relatorio do bloco F (Z-170) e atualizacao do bloco H (#929)
 - 2027-01-02 `ff618f8` test(e341): grants de teste do pgTAP para site_api (#927)
@@ -504,7 +505,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-31 `a4bd831` fix: vigia do comercial avisa toda retirada, registra o aviso e não tira permissão do vendedor (#899)
 - 2026-12-31 `e498f1f` chore: registra a aprovação visual do preço e conclui Z-156 e Z-157 (#912)
 - 2026-12-31 `f6afbdc` fix(docs): contrato de erro do desfecho aponta a funcao que existe no banco (#914)
-- 2026-12-31 `84cd82e` fix: cadastro livre fechado de verdade na Area do Cliente (recupera a #908) (#913)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
