@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a3585ab2b51e5565d98e21034c2b6325388cddc5",
+  "commit": "ff618f8199b9e0b9df50f7453bd6bd4f9de33490",
   "branch": "main",
-  "data_commit": "2027-01-01T18:32:04Z",
+  "data_commit": "2027-01-02T13:19:09Z",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "ultimos_commits": [
+   {
+    "sha": "ff618f8",
+    "data": "2027-01-02",
+    "assunto": "test(e341): grants de teste do pgTAP para site_api (#927)"
+   },
    {
     "sha": "a3585ab",
     "data": "2027-01-01",
@@ -126,18 +131,13 @@
     "sha": "b457dc9",
     "data": "2026-12-31",
     "assunto": "fix: a caixa do kit confere o tamanho da peça e dois kits no mesmo link abrem duas caixas (#896)"
-   },
-   {
-    "sha": "3704af7",
-    "data": "2026-12-31",
-    "assunto": "docs(garimpo): o inventario registra os vereditos provados desta rodada (#895)"
    }
   ],
-  "arquivos_mudados_7d": 529,
+  "arquivos_mudados_7d": 520,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 197
+    "mudancas": 196
    },
    {
     "pasta": "site-supabase/supabase/migrations",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "site-supabase/supabase/tests",
-    "mudancas": 117
+    "mudancas": 118
    },
    {
     "pasta": "docs/audits/marketing-20260909",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "tests/api/contracts",
-    "mudancas": 32
+    "mudancas": 31
    },
    {
     "pasta": "src/components/magazine",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    "mudancas": 197
+    "mudancas": 196
    },
    {
     "arquivo": "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2034,
+  "arquivos_total": 2035,
   "arquivos_codigo": 1116,
   "linhas_codigo": 154078,
   "rotas": 66,
@@ -328,7 +328,7 @@
   "tabelas": 45,
   "migrations": 139,
   "cron_jobs": 0,
-  "testes": 649,
+  "testes": 650,
   "workflows": 22,
   "scripts": 67,
   "docs_md": 259

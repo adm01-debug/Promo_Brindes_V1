@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "a3585ab2b51e5565d98e21034c2b6325388cddc5",
+  "sha": "ff618f8199b9e0b9df50f7453bd6bd4f9de33490",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
-  "generated_at": "2027-01-01 18:32 UTC",
-  "files_total": 1828,
-  "code_files": 1349,
-  "code_lines": 192342,
+  "generated_at": "2027-01-02 13:19 UTC",
+  "files_total": 1829,
+  "code_files": 1350,
+  "code_lines": 192927,
   "schema_ref": "`docs/contexto/supabase/` (snapshot do banco; se a pasta não existir, só há as migrations do repo)"
  },
  "version": "1.3.2",
- "facts_hash": "3c833eee7a2b1d67",
+ "facts_hash": "36fef71ef506375e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -375,7 +375,7 @@
   "languages": {
    ".ts": 681,
    ".tsx": 307,
-   ".sql": 231,
+   ".sql": 232,
    ".mjs": 121,
    ".py": 8,
    ".js": 1
@@ -16787,8 +16787,8 @@
   },
   {
    "module": "site-supabase",
-   "files": 222,
-   "lines": 37431,
+   "files": 223,
+   "lines": 38016,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -37080,6 +37080,326 @@
    {
     "file": "site-supabase/supabase/tests/database/privacy_notice_versions.test.sql",
     "name": "RPC recusa versão desconhecida"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "operador tria o pedido"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "operador poe em curadoria"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "publicar grava a versao 1"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "publicar move o pedido para proposta enviada"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "uma proposta publicada e vigente"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "versao 1 registrada"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "proposta tem data de publicacao e validade"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "publicacao fica na trilha interna"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "cliente ve a proposta enviada"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "cliente ve a versao 1 como vigente"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "e marcada como atual"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "linha do tempo do cliente tem Proposta disponível"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "cliente ve o prazo de validade"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "cliente pede ajuste e recebe id com data"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "pedido de ajuste gravado sem os espacos das pontas"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "pedido de ajuste nasce novo"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "trilha interna recebe o ajuste"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "cliente ve Pedido de ajuste enviado na linha do tempo"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "equipe comercial recebe aviso do ajuste"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "equipe responde e resolve o ajuste"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "ajuste fica como resolvido"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "cliente ve a resposta trimada na linha do tempo"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "trilha comercial registra quem respondeu"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "e o estado do ajuste"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "a linha do ajuste e a mesma"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "depois de proposta enviada a equipe volta para curadoria para ajustar"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "versao ajustada vira a versao 2"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "pedido volta para proposta enviada"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "versao 1 registrada"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "versao 1 fica marcada como substituida"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "so a versao 2 fica vigente"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "cliente baixa a versao 2 vigente"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "DIVERGENCIA: versao substituida ainda e baixavel pelo titular"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "cliente ve as duas versoes"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "com a versao 2 como atual"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "e a versao 1 como antiga"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "o caminho do arquivo da proposta nao aparece na linha do tempo"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "link criado no navegador do pedido fica ligado ao e-mail do pedido"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "cliente registra o aceite pelo link com data"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "aceite gravado"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "leitura da atividade so acontece quando o operador consulta"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "quem tem o link ve o aceite registrado"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "com o nome de quem aceitou"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "e com a data"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "operador acha o link pelo e-mail do pedido"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "operador ve o aceite com tipo"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "operador ve a data do aceite"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "operador ve de qual selecao veio o aceite"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "a atividade da pessoa nao devolve o recado"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "consulta do operador fica registrada na trilha de leitura"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "o aceite nao grava nada no pedido por conta propria"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "ressalva e registrada"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "recado da ressalva guardado com quebras e tabulacao virando espaco"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "nome da ressalva trimado"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "ressalva aponta o item"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "ressalva tem data e tipo proprio"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "quero mudar e registrado"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "quero mudar gravado"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "quero mudar nao entra como aceite"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "e nem como ressalva"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "o texto do quero mudar fica guardado"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "o aceite hoje nao aparece na linha do tempo do pedido"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "nao se volta de proposta enviada para novo por transicao direta"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "pedido com proposta enviada nao volta para triagem"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "equipe volta para curadoria para publicar de novo"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "publicar exige o arquivo no espaco de propostas"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "caminho fora do padrao e recusado"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "proposta que nao existe devolve nada"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "token que nao existe e recusado"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "acao fora da lista e recusada"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "tentativas invalidas nao gravam linha"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "so os tres eventos validos existem"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "resposta em branco e recusada"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "ajuste em branco e recusado"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "ajuste com menos de dois caracteres e recusado"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "nenhum ajuste vazio foi gravado"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "estado de ajuste fora da lista e recusado"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "nao se responde deixando o ajuste como novo"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "recusas nao deixam resposta parcial"
+   },
+   {
+    "file": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    "name": "aceite sem nome, item e recado e aceito"
    },
    {
     "file": "site-supabase/supabase/tests/database/query_plans.test.sql",
@@ -77820,6 +78140,98 @@
     "RPC recusa versão desconhecida"
    ]
   },
+  "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql": {
+   "path": "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+   "lines": 585,
+   "is_test": true,
+   "rule_comments": [
+    ")::int from site_private.approval_events where token = (select token::uuid from link_asal)), 6, 'nenhuma tentativa sem permissao gravou aceite');",
+    ")::int from site_private.quote_adjustment_requests where quote_request_id = 'a3410000-0000-4000-8000-0000000000a1'), 3, 'nenhuma tentativa sem permissao gravou ajuste');",
+    ")::int from site_private.proposal_documents where quote_request_id = 'a3410000-0000-4000-8000-0000000000a1'), 2, 'nenhuma tentativa sem permissao publicou proposta');"
+   ],
+   "tests": [
+    "operador tria o pedido",
+    "operador poe em curadoria",
+    "publicar grava a versao 1",
+    "publicar move o pedido para proposta enviada",
+    "uma proposta publicada e vigente",
+    "versao 1 registrada",
+    "proposta tem data de publicacao e validade",
+    "publicacao fica na trilha interna",
+    "cliente ve a proposta enviada",
+    "cliente ve a versao 1 como vigente",
+    "e marcada como atual",
+    "linha do tempo do cliente tem Proposta disponível",
+    "cliente ve o prazo de validade",
+    "cliente pede ajuste e recebe id com data",
+    "pedido de ajuste gravado sem os espacos das pontas",
+    "pedido de ajuste nasce novo",
+    "trilha interna recebe o ajuste",
+    "cliente ve Pedido de ajuste enviado na linha do tempo",
+    "equipe comercial recebe aviso do ajuste",
+    "equipe responde e resolve o ajuste",
+    "ajuste fica como resolvido",
+    "cliente ve a resposta trimada na linha do tempo",
+    "trilha comercial registra quem respondeu",
+    "e o estado do ajuste",
+    "a linha do ajuste e a mesma",
+    "depois de proposta enviada a equipe volta para curadoria para ajustar",
+    "versao ajustada vira a versao 2",
+    "pedido volta para proposta enviada",
+    "versao 1 registrada",
+    "versao 1 fica marcada como substituida",
+    "so a versao 2 fica vigente",
+    "cliente baixa a versao 2 vigente",
+    "DIVERGENCIA: versao substituida ainda e baixavel pelo titular",
+    "cliente ve as duas versoes",
+    "com a versao 2 como atual",
+    "e a versao 1 como antiga",
+    "o caminho do arquivo da proposta nao aparece na linha do tempo",
+    "link criado no navegador do pedido fica ligado ao e-mail do pedido",
+    "cliente registra o aceite pelo link com data",
+    "aceite gravado",
+    "leitura da atividade so acontece quando o operador consulta",
+    "quem tem o link ve o aceite registrado",
+    "com o nome de quem aceitou",
+    "e com a data",
+    "operador acha o link pelo e-mail do pedido",
+    "operador ve o aceite com tipo",
+    "operador ve a data do aceite",
+    "operador ve de qual selecao veio o aceite",
+    "a atividade da pessoa nao devolve o recado",
+    "consulta do operador fica registrada na trilha de leitura",
+    "o aceite nao grava nada no pedido por conta propria",
+    "ressalva e registrada",
+    "recado da ressalva guardado com quebras e tabulacao virando espaco",
+    "nome da ressalva trimado",
+    "ressalva aponta o item",
+    "ressalva tem data e tipo proprio",
+    "quero mudar e registrado",
+    "quero mudar gravado",
+    "quero mudar nao entra como aceite",
+    "e nem como ressalva",
+    "o texto do quero mudar fica guardado",
+    "o aceite hoje nao aparece na linha do tempo do pedido",
+    "nao se volta de proposta enviada para novo por transicao direta",
+    "pedido com proposta enviada nao volta para triagem",
+    "equipe volta para curadoria para publicar de novo",
+    "publicar exige o arquivo no espaco de propostas",
+    "caminho fora do padrao e recusado",
+    "proposta que nao existe devolve nada",
+    "token que nao existe e recusado",
+    "acao fora da lista e recusada",
+    "tentativas invalidas nao gravam linha",
+    "so os tres eventos validos existem",
+    "resposta em branco e recusada",
+    "ajuste em branco e recusado",
+    "ajuste com menos de dois caracteres e recusado",
+    "nenhum ajuste vazio foi gravado",
+    "estado de ajuste fora da lista e recusado",
+    "nao se responde deixando o ajuste como novo",
+    "recusas nao deixam resposta parcial",
+    "aceite sem nome, item e recado e aceito"
+   ]
+  },
   "site-supabase/supabase/tests/database/query_plans.test.sql": {
    "path": "site-supabase/supabase/tests/database/query_plans.test.sql",
    "lines": 215,
@@ -95775,10 +96187,19 @@
   }
  },
  "git": {
-  "sha": "a3585ab2b51e5565d98e21034c2b6325388cddc5",
+  "sha": "ff618f8199b9e0b9df50f7453bd6bd4f9de33490",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Brindes_V1",
   "commits": [
+   {
+    "sha": "ff618f8",
+    "date": "2027-01-02",
+    "author": "adm01-debug",
+    "subject": "test(e341): grants de teste do pgTAP para site_api (#927)",
+    "files": [
+     "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql"
+    ]
+   },
    {
     "sha": "a3585ab",
     "date": "2027-01-01",
@@ -96142,23 +96563,12 @@
      "tests/api/notifications.test.ts",
      "tests/api/retention.test.ts"
     ]
-   },
-   {
-    "sha": "f576293",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "feat(whatsapp): confirmacao diz quando a primeira resposta comeca (Z-221/A15) (#890)",
-    "files": [
-     "api/_lib/notificationProviders.ts",
-     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-     "tests/api/notifications.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/INDICE_EXECUCAO_PLANOS_20261122.md",
-    10
+    9
    ],
    [
     "docs/execucao/PLANO_Z_PROGRESSO.md",
@@ -96221,8 +96631,8 @@
     2
    ],
    [
-    "tests/api/notifications.test.ts",
-    2
+    "site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql",
+    1
    ],
    [
     "docs/PROVA_E140_MAIN.md",

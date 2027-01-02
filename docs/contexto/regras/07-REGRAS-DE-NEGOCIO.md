@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a3585ab2b5` · branch `main` · 2027-01-01 18:32 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ff618f8199` · branch `main` · 2027-01-02 13:19 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2438,12 +2438,13 @@ _nenhum item encontrado_
 | `function` | `src/components/product/ShareProductSheet.tsx` |
 | `anon` | `src/lib/siteSupabaseConfig.ts` |
 
-## K. Testes como especificação (6574 testes em 632 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6654 testes em 633 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
 | `e2e/smoke.spec.ts` | 80 | headline principal usa Fold Text sem perder acessibilidade · categorias usam fotografia de produto publicado como ponto de descoberta · passo futuro do briefing atinge o contraste minimo de texto pequeno (E-094) · rotas públicas essenciais não introduzem violações automáticas de acessibilidade … |
 | `site-supabase/supabase/tests/database/notification_suppression.test.sql` | 80 | evento guarda o id da mensagem no provedor para poder ser religado depois · evento guarda o motivo do bounce para o re-vínculo não perder a informação · pseudônimo do e-mail existe · consulta de supressão existe … |
+| `site-supabase/supabase/tests/database/proposal_adjustment_approval_flow.test.sql` | 80 | operador tria o pedido · operador poe em curadoria · publicar grava a versao 1 · publicar move o pedido para proposta enviada … |
 | `site-supabase/supabase/tests/database/titular_lgpd_rights.test.sql` | 80 | trilha de exercicio de direito existe · trilha vincula a conta · trilha registra o tipo de direito · coluna right_type tem constraint check … |
 | `site-supabase/supabase/tests/database/customer_data_erasure.test.sql` | 70 | anon não apaga dados de titular · authenticated não apaga dados de titular (operação administrativa) · service_role executa o apagamento · anonimiza 1 quote_request (e-mail com espaço/maiúsculas normalizado na entrada) … |
 | `site-supabase/supabase/tests/database/lead_storage.test.sql` | 69 | schema privado contém as tabelas planejadas, incluindo favoritos de datas sem PII, as duas do back-office (F-03), o heartbeat dos crons (F-87), a trilha de leitura de PII (F-34), as versões do aviso de privacidade (D8) as 6 tabelas do brand studio (Z-239) as respostas do link de aprovação (Z-216) e o cofre do titular · seleções persistentes ficam no schema privado · criação de links recebe rate limit próprio · máquina de estados administrativa vive em tabela dedicada (Etapa 8) … |
@@ -2741,8 +2742,7 @@ _nenhum item encontrado_
 | `tests/generate-product-seo.node.mjs` | 7 | titulo junta nome e diferencial curto, sem preco e sem prazo · titulo cai para o nome quando o resumo e longo · descricao respeita o teto de 160 caracteres da meta description · verificador reprova preco, prazo e promessa de resultado … |
 | `tests/api/client-errors.test.ts` | 7 | POST /api/client-errors (E140) · grava o lote valido e responde 204 · rejeita campo desconhecido no evento (nada de dado pessoal de fora) · recusa lote acima do teto … |
 | `tests/api/present-page.test.ts` | 7 | Z-290: rota do presente · devolve o envelope so pelo JSON, com noindex e sem cache · explica o 404 em JSON quando o token nao abre · recusa metodo que nao seja GET ou HEAD … |
-| `tests/api/validatedHandler.test.ts` | 7 | validatedHandler · chama fn com body válido · retorna 422 quando body inválido · retorna 422 com fields quando campo ausente … |
-| … +332 linhas — lista completa em `context.json` | | |
+| … +333 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

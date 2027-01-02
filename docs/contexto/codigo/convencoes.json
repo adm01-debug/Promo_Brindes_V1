@@ -53,11 +53,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "test(e341): grants de teste do pgTAP para site_api (#927)",
    "fix(erros): o erro do visitante volta a chegar com classe, motivo e versao (#921)",
    "docs(e490): confere 226 etapas citadas pelo codigo e publica lista unica das 64 restantes (#926)",
    "docs(e490): lista nominal das 300 etapas do plano Z, com contador e veredito (#923)",
-   "fix(comercial): fechar o pedido avisa o cliente com o resumo do atendimento (E262) (#915)",
-   "fix(z-196): a revista sabe pelo banco se o link nasceu com a conta (#920)"
+   "fix(comercial): fechar o pedido avisa o cliente com o resumo do atendimento (E262) (#915)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",
