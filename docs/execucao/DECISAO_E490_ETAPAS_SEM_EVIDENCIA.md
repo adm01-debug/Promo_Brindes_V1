@@ -340,7 +340,7 @@ linha `Z-NNN` fora de ordem, etapa de outro plano repetida).
 
 ## Lista unica para o dono — 61 etapas restantes (fazer ou dispensar?)
 
-As 232 etapas com veredito `feita` acima foram conferidas na `main`: 4 por entrega direta e 227 porque o código cita a etapa e entrega o que ela pede (arquivo:linha no índice). As 7 `dispensada` tem decisão registrada (recado 11118), PR mergeada ou evidência (Z-294, ZD-04/02/12 — Clarity nunca entrou). Sobram estas **61**, agrupadas por motivo:
+As 232 etapas com veredito `feita` acima foram conferidas na `main`: 4 por entrega direta e 228 porque o código cita a etapa e entrega o que ela pede (arquivo:linha no índice). As 7 `dispensada` tem decisão registrada (recado 11118), PR mergeada ou evidência (Z-294, ZD-04/02/12 — Clarity nunca entrou). Sobram estas **61**, agrupadas por motivo:
 
 ### Gate T/V (pessoa: 5 analistas ou mockup) (44)
 
