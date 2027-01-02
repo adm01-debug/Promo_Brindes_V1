@@ -376,3 +376,9 @@ marca", onde o logo aparece e como apagar) está em
 5. Teste automatizado (`site-supabase/supabase/tests/database/function_catalog_hygiene.test.sql`,
    já presente): `select proname, count(*) from pg_proc where pronamespace='public'::regnamespace group by proname having count(*) > 1` deve retornar zero linhas — nenhuma função
    pública pode ter duas assinaturas simultâneas (indicaria um `drop` esquecido).
+
+| `invalid_invite_email` (`errcode 22023`) | `admin_invite_customer` (recusa e-mail vazio ou fora do formato) | `src/lib/customerInvitesContract.ts` (`inviteErrorMessage`) — "Informe um e-mail válido" | erro devolvido ao administrador |
+| `invalid_invite_reason` (`errcode 22023`) | `admin_invite_customer` (recusa observação acima de 200 caracteres) | `src/lib/customerInvitesContract.ts` (`inviteErrorMessage`) — limite de 200 caracteres | erro devolvido ao administrador |
+| `invite_email_already_has_account` (`errcode 23505`) | `admin_invite_customer` (recusa convite para e-mail que já tem conta) | `src/lib/customerInvitesContract.ts` (`inviteErrorMessage`) — "Esse e-mail já tem conta" | erro devolvido ao administrador |
+| `invalid_invite_state` (`errcode 22023`) | `admin_list_customer_invites`, `admin_mark_customer_invite` (estado fora de sent/cancelled/accepted) | `src/lib/customerInvitesContract.ts` (`inviteErrorMessage`) — estado inexistente | erro devolvido ao administrador |
+| `invite_not_found` (`errcode P0002`) | `admin_mark_customer_invite` (pedido inexistente) | `src/lib/customerInvitesContract.ts` (`inviteErrorMessage`) — "recarregue a lista" | erro devolvido ao administrador |
