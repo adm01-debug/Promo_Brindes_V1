@@ -345,9 +345,16 @@ const BUDGET_LIMITS = {
   // recalibracoes anteriores tinha registrado esse salto. O pior caso mede os
   // mesmos 1655,2 / 490,1. 1662/1672 mantem ~6,8/~16,8 KiB de folga raw e
   // 488/493 cerca de 2,9/~7,9 Brotli, o criterio das recalibracoes anteriores.
+  // Recalibrado em 02/01/2027 (PR #928, convite de acesso do cliente, regra 8) para
+  // 1671/1681 KiB e 510/516 Brotli a partir de 1662/1672 e 503/509: esta branch, depois de
+  // enxugar a tela (unificacao contrato+servico e remocao de 5 icones lucide), mede
+  // 1663,3 KiB raw / 506,3 Brotli no mesmo runner local, contra 1649,2 raw / 501,5 Brotli da
+  // main 62f31fb30 sem ela -- custo real de 14,1 raw e 4,8 Brotli, e os tetos antigos
+  // reprovavam por 1,3 raw. 1671/1681 e 510/516 mantem ~7,7 raw e ~3,7 Brotli de folga, o
+  // criterio das recalibracoes anteriores.
   // O CSS continua em 322,2 KiB e nao muda.
-  javascriptRaw: 1662,
-  javascriptRawWorstCase: 1672,
+  javascriptRaw: 1671,
+  javascriptRawWorstCase: 1681,
   // Recalibrado em 25/12/2026 sobre a Z-152 (25/12): a main ja tinha subido o
   // JS para 1625/1640 e 483/487 com a revelacao em pontos; o Brotli desta branch
   // media 479,9 local contra um teto de 480 que a CI reprovou por 0,1 KiB de
@@ -355,7 +362,7 @@ const BUDGET_LIMITS = {
   // Recalibrado em 27/12/2026 de 488 para 492 KiB na producao, junto com o raw
   // 1662/1672: a main e3f1c9de mediu 490,1 KiB Brotli no build limpo de
   // producao, acima do teto de 488. O pior caso (493) ja cobria a mesma arvore.
-  javascriptBrotli: 503,
+  javascriptBrotli: 510,
   // Recalibrado em 27/12/2026 (mesmas correções de tela) de 486/490 para 488/492 no Brotli e de
   // 178 para 180 no inicial: o build mediu 485,9 / 489,9 e 178,0, a 0,1 KiB do teto.
   // Recalibrado em 30/12/2026 de 500/507 para 503/509 KiB pelas telas Z-156/Z-157/Z-212/Z-221
@@ -370,7 +377,7 @@ const BUDGET_LIMITS = {
   // arquivo paga o proprio dicionario Brotli, por isso a soma cresce sem crescer o que o visitante
   // baixa), 1,2 e o ShortVideo da Z-067 que a ficha usa. Tetos 500/507 mantem 2,2 e 4,8 KiB sobre a
   // medicao do runner, o criterio das recalibracoes anteriores; a entrada segue em 152,9 de 158.
-  javascriptBrotliWorstCase: 509,
+  javascriptBrotliWorstCase: 516,
   // Recalibrado em 14/12/2026 de 360/364 para 366/370 KiB na entrada: a Z-243
   // (marca da conta na revista) somou o contexto da marca em src/context, que
   // vive no bundle de entrada porque a gaveta de orcamento o consulta. O
