@@ -183,21 +183,25 @@ export async function createSharedSelection(
   metadata: RequestMetadata,
   branding?: unknown,
   logoConsent = false,
+  createdWithAccount = false,
 ) {
   const references = normalizeSharedSelectionReferences(items);
   const managementToken = randomUUID();
   const config = getSiteDatabaseConfig();
-  const result = await rpc<'create_site_shared_selection', { token?: string; expiresAt?: string }>('create_site_shared_selection', {
+  const result = await rpc<'create_site_shared_selection', { token?: string; expiresAt?: string; criadoPelaConta?: boolean }>('create_site_shared_selection', {
     p_items: references,
     p_management_token_hash: hash(managementToken),
     p_identifier_hash: identifierHash(metadata.ip, config.requestHashSalt),
     p_branding: normalizeSharedSelectionBranding(branding),
     p_logo_consent: Boolean(logoConsent),
+    // Z-196: o banco precisa saber se a conta do cliente assinava o pedido ao montar o link.
+    p_created_with_account: Boolean(createdWithAccount),
   });
   if (!result.token || !UUID_PATTERN.test(result.token) || !result.expiresAt || Number.isNaN(Date.parse(result.expiresAt))) {
     throw new SiteDatabaseError('O serviço não confirmou um link válido.', 'invalid_shared_selection_response');
   }
-  return { token: result.token, managementToken, expiresAt: result.expiresAt };
+  const criadoPelaConta = result.criadoPelaConta === true;
+  return { token: result.token, managementToken, expiresAt: result.expiresAt, criadoPelaConta };
 }
 
 // Z-194: o blob do logo mora no bucket privado de anexos do titular. O link
@@ -262,7 +266,7 @@ async function signedSelectionLogoUrl(token: string, metadata: RequestMetadata):
 export async function readSharedSelection(token: string, metadata: RequestMetadata) {
   if (!UUID_PATTERN.test(token)) throw new SiteDatabaseError('Este link não é válido.', 'invalid_shared_selection', 400);
   const config = getSiteDatabaseConfig();
-  const result = await rpc<'get_site_shared_selection', { items?: unknown; expiresAt?: string; createdAt?: string; branding?: unknown } | null>('get_site_shared_selection', {
+  const result = await rpc<'get_site_shared_selection', { items?: unknown; expiresAt?: string; createdAt?: string; branding?: unknown; criadoPelaConta?: boolean } | null>('get_site_shared_selection', {
     p_token: token,
     p_identifier_hash: identifierHash(`${metadata.ip}:read`, config.requestHashSalt),
   });
@@ -285,6 +289,8 @@ export async function readSharedSelection(token: string, metadata: RequestMetada
     ...(createdAt ? { createdAt } : {}),
     ...(branding ? { branding } : {}),
     ...(logoUrl ? { logoUrl } : {}),
+    // Z-196: o vinculo mora no banco; o navegador limpo ainda sabe quem montou.
+    ...(result.criadoPelaConta === true ? { criadoPelaConta: true } : {}),
   };
 }
 

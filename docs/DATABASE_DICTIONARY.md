@@ -1,6 +1,6 @@
 # Dicionário de dados — site_private (Etapa 35)
 
-Gerado por `npm run db:site:dictionary` a partir de `pg_description` no banco local, na versão do schema da migration mais recente (2026-12-31). Não editar à mão — a fonte de verdade é o comentário na migration (`comment on table`/`comment on column`); rode o script de novo depois de qualquer mudança de schema.
+Gerado por `npm run db:site:dictionary` a partir de `pg_description` no banco local, na versão do schema da migration mais recente (2027-01-01). Não editar à mão — a fonte de verdade é o comentário na migration (`comment on table`/`comment on column`); rode o script de novo depois de qualquer mudança de schema.
 
 ## Tabelas
 
@@ -535,6 +535,7 @@ Link de seleção compartilhada, opaco e revogável. Expira sozinho em até 30 d
 | `logo_consent_at` | `timestamp with time zone` | Z-194: instante em que quem compartilhou declarou ter direito de usar o logo na revista publica. Sem este registro o logo nao e exibido. |
 | `branding` | `jsonb` | — |
 | `person_email_sha256` | `text` | Hash do e-mail de quem criou o link, para o apagamento do titular alcancar o recado e o nome do kit. Nulo enquanto a pessoa nao entrou na conta nem enviou pedido ou contato. |
+| `created_with_account` | `boolean` | Z-196: verdadeiro quando quem criou o link estava com a conta aberta. Vai ao navegador como criadoPelaConta para a revista medir a abertura como propria ou link. Nao identifica pessoa. |
 
 ### `site_private.site_rate_limits`
 
@@ -604,7 +605,7 @@ Trilha do exercicio dos direitos do titular (LGPD art. 18) na Area do Cliente: a
 | `create_my_briefing_asset` | `p_original_name text, p_mime_type text, p_size_bytes integer, p_kind text` | Titular reserva um anexo de briefing (logo ou referencia). Limite por conta: 10 arquivos e 50 MB somando o tamanho que existe no Storage com o que sera enviado nesta tentativa; a confirmacao D11/PF-35 regrava o arquivo limpo e abate size_bytes, e a reserva nao pode voltar a cobrar o original. Caminho, MIME e nome sao normalizados aqui. Erros: invalid_briefing_asset, briefing_asset_limit_reached. |
 | `create_site_contact_request` | `p_payload jsonb, p_request_meta jsonb` | — |
 | `create_site_quote_request` | `p_payload jsonb, p_request_meta jsonb` | — |
-| `create_site_shared_selection` | `p_items jsonb, p_management_token_hash text, p_identifier_hash text, p_branding jsonb, p_logo_consent boolean` | Z-194: cria o link revogavel de uma selecao (1 a 50 referencias), guarda a marca da revista e registra o consentimento de uso do logo. Limite de 12 links por hora por solicitante. |
+| `create_site_shared_selection` | `p_items jsonb, p_management_token_hash text, p_identifier_hash text, p_branding jsonb, p_logo_consent boolean, p_created_with_account boolean` | Z-194/Z-196: cria o link revogavel de uma selecao (1 a 50 referencias), guarda a marca da revista, registra o consentimento de uso do logo e marca se quem criou estava na conta. Limite de 12 links por hora por solicitante. |
 | `delete_my_brand_kit` | `p_id uuid` | Z-243: remove um kit de marca do auth.uid(). Devolve false quando o id nao pertence a conta (ou ja nao existe). O anexo do logo continua na biblioteca do titular. |
 | `delete_my_briefing_asset` | `p_id uuid` | — |
 | `delete_my_data` | `` | F-30: autoexclusao — entrega o e-mail verificado do titular a erase_customer_data restrita ao auth.uid() (segundo argumento), que anonimiza registros do proprio titular, remove a conta Auth por cascade e grava o tombstone SHA-256 irreversivel. O JSON devolvido e o mesmo de erase_customer_data (contagens e storagePathsToRemove). |
@@ -651,6 +652,7 @@ Trilha do exercicio dos direitos do titular (LGPD art. 18) na Area do Cliente: a
 | `get_site_quote_request` | `p_request_id uuid` | Detalhe interno do orçamento para o back-office (F-03), com itens, eventos de ambas as audiências, propostas, ajustes, status permitidos pela state machine e trilha de auditoria. |
 | `get_site_shared_selection` | `p_token uuid, p_identifier_hash text` | — |
 | `get_site_shared_selection_logo` | `p_token uuid, p_identifier_hash text` | Z-194: devolve bucket e caminho do logo autorizado de um link, ou nulo quando nao ha consentimento ou o arquivo saiu da retencao. |
+| `has_site_customer_session` | `` | Z-196: true quando quem chama tem conta de titular com e-mail confirmado. Marca no link que ele nasceu com a conta aberta; nao devolve dado algum. |
 | `increment_magazine_open` | `p_token text` | Incrementa open_count e grava last_open_at na revista via selection_token. So service_role/site_api (api/_lib/sharedSelections.ts); anon e authenticated nao chamam (issue #703). |
 | `link_my_shared_selections` | `p_links jsonb` | Liga a conta de quem chama os links que ela prova ter criado (chave de gestao). Serve ao apagamento do titular. |
 | `link_site_shared_selections` | `p_request_id uuid, p_client_request_id text, p_identifier_hash text, p_links jsonb` | Liga ao e-mail do pedido ou contato recem-enviado os links que o mesmo navegador prova ter criado. Pedido desconhecido devolve zero. |
@@ -678,7 +680,7 @@ Trilha do exercicio dos direitos do titular (LGPD art. 18) na Area do Cliente: a
 | `reconcile_site_notification_provider_events` | `p_batch_size integer` | F-12: religa eventos de webhook que chegaram antes do aceite do provedor (delivery_id NULL) e reaplica delivery_state/complained_at com a mesma precedência de apply_site_notification_provider_event. Idempotente: evento já vinculado nunca é reprocessado. |
 | `record_approval_event` | `p_token uuid, p_acao text, p_nome_opcional text, p_item_ref text, p_recado text` | Z-216/Z-210: grava a reacao de quem abriu o link de aprovacao, com o recado opcional do ajuste. Token invalido responde unknown_selection. |
 | `record_cron_heartbeat` | `p_name text, p_ok boolean, p_detail text` | Grava o desfecho de uma rodada de cron (F-87). Chamada com a credencial de servico no fim de cada execucao. |
-| `record_site_client_errors` | `p_events jsonb` | Grava o lote de erros do cliente (idempotente por occurrence) e aplica a retenção de 90 dias (E140). |
+| `record_site_client_errors` | `p_events jsonb` | Grava o lote de erros do cliente lendo a chave da coluna (snake_case do coletor) e, por compatibilidade, camelCase; idempotente por occurrence (E140). |
 | `record_site_notification_dispatch_started` | `p_delivery_id uuid, p_lease_token uuid` | Persiste intenção WhatsApp antes da chamada externa; sem confirmação do marcador, a Meta não é chamada. Um envio incerto exige reconciliação humana e nunca é reenviado cegamente. |
 | `record_site_notification_provider_acceptance` | `p_delivery_id uuid, p_lease_token uuid, p_provider text, p_provider_message_id text` | Registra o aceite do provedor antes da finalização, para reconciliação em caso de falha na etapa seguinte (R01, R02). |
 | `reject_site_briefing_asset_verification` | `p_id uuid, p_storage_path text` | Caminho server-side idempotente para remover uma reserva não vinculada cuja verificação de conteúdo falhou; o trigger enfileira a exclusão do blob privado. |

@@ -158,7 +158,7 @@ describe('sharedSelection', () => {
     if (!createCall) throw new Error('A criação persistente esperada não ocorreu.');
     expect(JSON.stringify(createCall[1])).not.toContain('Garrafa');
 
-    await expect(fetchPersistentSharedSelection(token)).resolves.toEqual({ items: [{ id: item.productId, q: 25, v: 'azul' }], expiresAt, createdAt: null, branding: null });
+    await expect(fetchPersistentSharedSelection(token)).resolves.toEqual({ items: [{ id: item.productId, q: 25, v: 'azul' }], expiresAt, createdAt: null, branding: null, criadoPelaConta: false });
 
     await expect(revokePersistentSharedSelection(token)).resolves.toBe(true);
     expect(managedSharedSelectionToken(token)).toBeNull();
@@ -184,6 +184,7 @@ describe('sharedSelection', () => {
       expiresAt,
       createdAt: null,
       branding: { marca: 'Atelie Aurora', principal: '#aabbcc' },
+      criadoPelaConta: false,
     });
 
     expect(normalizeSharedSelectionBranding({ marca: '   ', paleta: ['roxo'], principal: 'azul' })).toBeNull();

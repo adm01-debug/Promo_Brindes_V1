@@ -128,6 +128,28 @@ describe('MagazinePage (Z-189)', () => {
     await waitFor(() => expect(mocks.track).toHaveBeenCalledWith('magazine_open', { template: 0, origem: 'propria' }));
   });
 
+  // Z-196: o navegador limpo e o caso que derrubou a revista em 31/12. O vinculo
+  // que prova quem montou agora vem do banco, entao a abertura continua sendo propria.
+  it('marca a abertura como propria mesmo com o navegador limpo, pelo vinculo do banco (Z-196)', async () => {
+    mocks.fetchPersistent.mockResolvedValue({ expiresAt: '', createdAt: null, items: [{ id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', q: 10 }], branding: null, criadoPelaConta: true });
+    mocks.fetchProductsByIds.mockResolvedValue([product('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', 'Mochila')]);
+
+    renderReader();
+
+    await screen.findByRole('heading', { level: 1, name: /Revista Promo Brindes/i });
+    await waitFor(() => expect(mocks.track).toHaveBeenCalledWith('magazine_open', { template: 0, origem: 'propria' }));
+  });
+
+  it('quem recebeu o link continua como link, sem chave no navegador (Z-196)', async () => {
+    mocks.fetchPersistent.mockResolvedValue({ expiresAt: '', createdAt: null, items: [{ id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', q: 10 }], branding: null, criadoPelaConta: false });
+    mocks.fetchProductsByIds.mockResolvedValue([product('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', 'Mochila')]);
+
+    renderReader();
+
+    await screen.findByRole('heading', { level: 1, name: /Revista Promo Brindes/i });
+    await waitFor(() => expect(mocks.track).toHaveBeenCalledWith('magazine_open', { template: 0, origem: 'link' }));
+  });
+
   it('avisa quando o link expirou ou foi revogado', async () => {
     mocks.fetchPersistent.mockResolvedValue(null);
     renderReader();
