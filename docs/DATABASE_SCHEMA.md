@@ -16,6 +16,7 @@ erDiagram
   customer_brand_kits
   customer_briefing_assets
   customer_data_vault
+  customer_invites
   customer_kits
   customer_magazines
   customer_mockups
@@ -51,6 +52,7 @@ erDiagram
   customer_brand_kits }o--|| customer_briefing_assets : references
   customer_briefing_assets }o--|| users : references
   customer_briefing_assets }o--|| quote_requests : references
+  customer_invites }o--|| users : references
   customer_kits }o--|| users : references
   customer_magazines }o--|| users : references
   customer_mockups }o--|| users : references
