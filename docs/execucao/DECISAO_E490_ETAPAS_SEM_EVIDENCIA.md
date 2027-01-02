@@ -361,3 +361,31 @@ Z-142, Z-170, Z-205
 ---
 
 Pergunta ao dono, etapa a etapa: **fazer ou dispensar?** Recomendação: as 45 do Gate T/V so fecham com o teste dos 5 analistas (ou mockup aprovado) — dispensar ate la; as 12 do dono precisam de decisao de produto (ligar flags, cadastrar apps Google/Microsoft, ler Speed Insights/Search Console); as 4 de gravacao/fornecedor dependem de conteudo real; e as 3 demais (relatorio do bloco F, RPC da revista no BD Gold, giro 360 do fornecedor) sao trabalho que pode ser feito ou dispensado.
+
+---
+
+## Apêndice — registro recuperado do ramo claude/feat-acesso-por-convite-311231-1618 (PR #910, 31/12, 16h)
+
+Nota preservada da versão de 31/12 deste documento, que a reescrita de 01/01 (lista nominal das 300
+etapas) substituiu. O conteúdo abaixo é registro histórico, não altera o veredito da tabela acima
+(contada por `scripts/e490/contar-etapas.mjs`: 230 feitas, 6 dispensadas, 64 pendentes).
+
+Duas etapas que o garimpo de 31/12 fechou (conferidas linha por linha; já constam como fechadas em
+`docs/garimpo/INVENTARIO.md:641` e `:643`):
+
+| Etapa | O que a etapa pedia | Prova | Onde |
+|---|---|---|---|
+| E140 | Coletor de erros, vigia de rotina e funil sem dado pessoal | `api/cron-watchdog.ts` chama `clientErrorAlerts` e `cronHeartbeats`; `cron_watchdog_failed` em `api/_lib/operationalAlerts.ts:16`; agendado em `vercel.json`; funil em `api/client-errors.ts` | na `main` |
+| E461 | Perfil, linha do tempo, exclusão de dados e auditoria do cliente | `src/pages/CustomerAccountPage.tsx` tem perfil, LGPD art. 18 (acesso, exportar, corrigir, encerrar) e `claim_my_quote_requests` registra a leitura | na `main` |
+
+Com elas o índice daquela rodada ia a **233 de 300 com evidência**. O que faltava continuava sendo o
+que depende de gente: o teste dos 5 analistas e os mockups (Gate T/V), as flags ligadas depois do
+gate e os bloqueios fora do repositório.
+
+Diferenças de `docs/INDICE_EXECUCAO_PLANOS_20261122.md` naquele ramo, conferidas em 02/01/2027:
+
+- só mudavam **números de linha** das evidências, por deslocamento de linhas na `main` daquela data;
+- `Z-196` (Eventos da revista) e `Z-198` (Desempenho da revista) apontavam para arquivos que ainda
+  não tinham a mudança da PR #920 (mergeada depois); a `main` atual já traz as evidências certas
+  (`api/_lib/sharedSelections.ts:197,292`, `api/shared-selections.ts:32`,
+  `e2e/web-vitals.spec.ts:163,169`). As duas etapas já estão `feita` na tabela acima.

@@ -250,6 +250,23 @@ export async function fetchMyDataAccess(): Promise<CustomerAccessReport> {
   };
 }
 
+// Acesso por convite (31/12): o cliente convidado pelo administrador ve em que pe
+// esta o proprio acesso. Devolve null quando nao ha convite -- nao e erro.
+export type CustomerInvite = { state: 'pending' | 'sent' | 'accepted' | 'failed' | 'cancelled'; sentAt: string | null; acceptedAt: string | null };
+
+export async function fetchMyInvite(): Promise<CustomerInvite | null> {
+  const { data, error } = await runSiteRpc(requireClient().rpc('get_customer_invite'));
+  if (error) return null;
+  if (!customerPayloadIsObject(data)) return null;
+  const state = typeof data.state === 'string' ? data.state : 'none';
+  if (state === 'none') return null;
+  return {
+    state: state as CustomerInvite['state'],
+    sentAt: typeof data.sentAt === 'string' ? data.sentAt : null,
+    acceptedAt: typeof data.acceptedAt === 'string' ? data.acceptedAt : null,
+  };
+}
+
 export async function exportMyData(): Promise<CustomerDataExport> {
   const { data, error } = await runSiteRpc(requireClient().rpc('export_my_data'));
   if (error) rpcError(error);

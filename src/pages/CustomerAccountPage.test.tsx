@@ -7,6 +7,7 @@ const mocks = vi.hoisted(() => ({
   claimHistory: vi.fn(() => Promise.resolve()),
   fetchMyQuoteRequests: vi.fn(() => Promise.resolve({ items: [], total: 0 })),
   fetchMyDataAccess: vi.fn(),
+  fetchMyInvite: vi.fn<() => Promise<{ state: string; sentAt: string; acceptedAt: null } | null>>(() => Promise.resolve(null)),
   correctMyData: vi.fn(() => Promise.resolve()),
   withdrawMyWhatsappConsent: vi.fn(),
   track: vi.fn(),
@@ -26,6 +27,7 @@ vi.mock('../lib/customerAccount', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../lib/customerAccount')>()),
   fetchMyQuoteRequests: mocks.fetchMyQuoteRequests,
   fetchMyDataAccess: mocks.fetchMyDataAccess,
+  fetchMyInvite: mocks.fetchMyInvite,
   correctMyData: mocks.correctMyData,
   withdrawMyWhatsappConsent: mocks.withdrawMyWhatsappConsent,
 }));
@@ -50,6 +52,21 @@ describe('Área do Cliente', () => {
     }
     expect(mocks.claimHistory).toHaveBeenCalledTimes(1);
     expect(mocks.track.mock.calls.filter(([event]) => event === 'customer_history_viewed')).toHaveLength(1);
+  });
+
+  it('mostra o estado do acesso quando o administrador criou o convite', async () => {
+    mocks.fetchMyDataAccess.mockResolvedValue(report);
+    mocks.fetchMyInvite.mockResolvedValue({ state: 'sent', sentAt: '2026-12-31T12:00:00Z', acceptedAt: null });
+    renderPage();
+    expect(await screen.findByText(/Seu acesso foi criado pelo administrador/)).toBeInTheDocument();
+  });
+
+  it('sem convite nao aparece o cartao de acesso', async () => {
+    mocks.fetchMyDataAccess.mockResolvedValue(report);
+    mocks.fetchMyInvite.mockResolvedValue(null);
+    renderPage();
+    await waitFor(() => expect(mocks.fetchMyDataAccess).toHaveBeenCalled());
+    expect(screen.queryByText(/Seu acesso foi criado pelo administrador/)).not.toBeInTheDocument();
   });
 
   it('falha no resumo dos dados mostra erro com nova tentativa, sem "Carregando…" junto (E-075)', async () => {

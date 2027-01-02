@@ -342,6 +342,23 @@ export type Database = {
       }
     }
     Functions: {
+      admin_invite_customer: {
+        Args: { p_email: string; p_reason?: string }
+        Returns: Json
+      }
+      admin_list_customer_invites: {
+        Args: {
+          p_limit?: number
+          p_offset?: number
+          p_search?: string
+          p_state?: string
+        }
+        Returns: Json
+      }
+      admin_mark_customer_invite: {
+        Args: { p_error?: string; p_invite_id: string; p_state: string }
+        Returns: Json
+      }
       apply_site_notification_provider_event: {
         Args: {
           p_bounce_reason?: string
@@ -605,6 +622,7 @@ export type Database = {
         Args: { p_batch_size?: number }
         Returns: Json
       }
+      get_customer_invite: { Args: never; Returns: Json }
       get_my_briefing_asset_verification: {
         Args: { p_id: string }
         Returns: Json
@@ -1382,6 +1400,45 @@ export type Database = {
           row_data?: Json
           source_table?: string
           stored_at?: string
+        }
+        Relationships: []
+      }
+      customer_invites: {
+        Row: {
+          accepted_at: string | null
+          created_at: string
+          email: string
+          id: string
+          invited_by: string | null
+          last_error: string | null
+          reason: string | null
+          sent_at: string | null
+          state: string
+          updated_at: string
+        }
+        Insert: {
+          accepted_at?: string | null
+          created_at?: string
+          email: string
+          id?: string
+          invited_by?: string | null
+          last_error?: string | null
+          reason?: string | null
+          sent_at?: string | null
+          state?: string
+          updated_at?: string
+        }
+        Update: {
+          accepted_at?: string | null
+          created_at?: string
+          email?: string
+          id?: string
+          invited_by?: string | null
+          last_error?: string | null
+          reason?: string | null
+          sent_at?: string | null
+          state?: string
+          updated_at?: string
         }
         Relationships: []
       }
