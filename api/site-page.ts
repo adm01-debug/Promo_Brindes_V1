@@ -119,6 +119,7 @@ const pages: Record<string, StaticPage> = {
   // Z-240: o mesmo par que StudioPage grava; a tela é pessoal e fica fora do buscador.
   estudio: { path: '/estudio', title: 'Estúdio da marca | Promo Brindes', description: 'Envie o logo da sua empresa, veja a paleta que sai dele e aplique nas campanhas de brindes.', noIndex: true },
   marcarArea: { path: '/admin/marcar-area', title: 'Marcar área do logo | Promo Brindes', description: 'Ferramenta interna de marcação da área de gravação.', noIndex: true },
+  convites: { path: '/admin/convites', title: 'Convites de acesso | Promo Brindes', description: 'Convites de acesso à Área do Cliente emitidos pelo time comercial.', noIndex: true },
 };
 
 // Derivado de shared/ideaLandingPages.ts: o shell pre-renderizado precisa servir
