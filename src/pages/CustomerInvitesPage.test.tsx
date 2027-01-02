@@ -2,11 +2,17 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import CustomerInvitesPage from './CustomerInvitesPage';
-import { inviteCustomer, listCustomerInvites, markCustomerInvite } from '../lib/customerInvites';
-import type { SiteCustomerInvite, SiteCustomerInvitePage } from '../lib/customerInvitesContract';
+import {
+  inviteCustomer,
+  listCustomerInvites,
+  markCustomerInvite,
+  type SiteCustomerInvite,
+  type SiteCustomerInvitePage,
+} from '../lib/customerInvitesContract';
 
 vi.mock('../components/Seo', () => ({ Seo: () => null }));
-vi.mock('../lib/customerInvites', () => ({
+vi.mock('../lib/customerInvitesContract', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../lib/customerInvitesContract')>()),
   listCustomerInvites: vi.fn(),
   inviteCustomer: vi.fn(),
   markCustomerInvite: vi.fn(),

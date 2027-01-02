@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, CheckCircle2, Clock, Mail, RefreshCw, ShieldCheck, UserPlus, XCircle } from 'lucide-react';
+import { ArrowLeft, ArrowRight, RefreshCw } from 'lucide-react';
 import { type FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Seo } from '../components/Seo';
@@ -8,8 +8,10 @@ import {
   type SiteCustomerInvite,
   type SiteCustomerInvitePage,
   type SiteInviteState,
+  inviteCustomer,
+  listCustomerInvites,
+  markCustomerInvite,
 } from '../lib/customerInvitesContract';
-import { inviteCustomer, listCustomerInvites, markCustomerInvite } from '../lib/customerInvites';
 import { isSiteOperatorError } from '../lib/commercialBackofficeContract';
 
 const PAGE_SIZE = 25;
@@ -139,7 +141,7 @@ function CustomerInvitesList({
         <p className="customer-data-note" role="status">Carregando os pedidos de acesso…</p>
       ) : invites.length === 0 && !error ? (
         <div className="customer-empty">
-          <Mail aria-hidden="true" size={22} />
+          
           <h2>Nenhum pedido de acesso {search ? 'para esta busca' : 'neste estado'}.</h2>
           <p>Use o formulário acima para registrar o primeiro convite.</p>
         </div>
@@ -155,10 +157,10 @@ function CustomerInvitesList({
               </div>
               <h2>{invite.email}</h2>
               <dl>
-                {invite.reason ? <div><dt><Clock aria-hidden="true" size={15} /> Observação</dt><dd>{invite.reason}</dd></div> : null}
-                {invite.sentAt ? <div><dt><Mail aria-hidden="true" size={15} /> Enviado</dt><dd>{dateLabel(invite.sentAt)}</dd></div> : null}
-                {invite.acceptedAt ? <div><dt><CheckCircle2 aria-hidden="true" size={15} /> Em uso desde</dt><dd>{dateLabel(invite.acceptedAt)}</dd></div> : null}
-                {invite.lastError ? <div><dt><XCircle aria-hidden="true" size={15} /> Último erro</dt><dd>{invite.lastError}</dd></div> : null}
+                {invite.reason ? <div><dt>Observação</dt><dd>{invite.reason}</dd></div> : null}
+                {invite.sentAt ? <div><dt>Enviado</dt><dd>{dateLabel(invite.sentAt)}</dd></div> : null}
+                {invite.acceptedAt ? <div><dt>Em uso desde</dt><dd>{dateLabel(invite.acceptedAt)}</dd></div> : null}
+                {invite.lastError ? <div><dt>Último erro</dt><dd>{invite.lastError}</dd></div> : null}
               </dl>
               <div className="customer-data-actions" role="group" aria-label={`Ações do convite de ${invite.email}`}>
                 {invite.state !== 'sent' && invite.state !== 'accepted' && (
@@ -385,14 +387,14 @@ export default function CustomerInvitesPage() {
           placeholder="Ex.: pediu acesso pelo telefone"
         />
         <button type="submit" className="button button--dark button--compact" disabled={creating || !email.trim()}>
-          <UserPlus aria-hidden="true" size={16} /> {creating ? 'Registrando…' : 'Registrar convite'}
+          {creating ? 'Registrando…' : 'Registrar convite'}
         </button>
         {formError ? <p className="customer-data-error" role="alert">{formError}</p> : null}
       </form>
 
       {created ? (
         <article className="customer-data-card">
-          <h2><ShieldCheck aria-hidden="true" size={20} /> Convite registrado para {created.email}</h2>
+          <h2>Convite registrado para {created.email}</h2>
           <p>Link para o cliente definir a senha:</p>
           <p><code>{createdLink}</code></p>
           <div className="customer-data-actions">
