@@ -146,11 +146,11 @@ security definer
 set search_path = ''
 as $$
 declare
-  v_operator site_private.commercial_operators := site_private.assert_site_operator();
   v_state text := btrim(coalesce(p_state, ''));
   v_error text := nullif(btrim(coalesce(p_error, '')), '');
   v_row site_private.customer_invites;
 begin
+  perform site_private.assert_site_operator();
   if v_state not in ('sent', 'accepted', 'cancelled', 'failed') then
     raise exception 'invalid_invite_state' using errcode = '22023';
   end if;
