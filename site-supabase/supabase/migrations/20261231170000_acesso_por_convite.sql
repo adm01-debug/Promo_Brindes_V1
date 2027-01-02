@@ -41,6 +41,10 @@ create index if not exists customer_invites_created_idx
 comment on table site_private.customer_invites is
   'Pedidos de acesso criados pelo administrador enquanto o cadastro livre esta fechado.';
 
+-- Etapa 26: toda tabela de site_private nasce fechada para o dono tambem.
+alter table site_private.customer_invites enable row level security;
+alter table site_private.customer_invites force row level security;
+
 revoke all on site_private.customer_invites from public, anon, authenticated;
 
 -- === Consulta do proprio convite ==================================================

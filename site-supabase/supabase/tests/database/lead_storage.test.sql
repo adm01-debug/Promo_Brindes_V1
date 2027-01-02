@@ -9,8 +9,8 @@ set local site.apagamento_automatico = 'on';
 
 select is(
   (select count(*) from pg_catalog.pg_tables where schemaname = 'site_private'),
-  37::bigint,
-  'schema privado contém as tabelas planejadas, incluindo favoritos de datas sem PII, as duas do back-office (F-03), o heartbeat dos crons (F-87), a trilha de leitura de PII (F-34), as versões do aviso de privacidade (D8) as 6 tabelas do brand studio (Z-239) as respostas do link de aprovação (Z-216) e o cofre do titular'
+  38::bigint,
+  'schema privado contém as tabelas planejadas, incluindo favoritos de datas sem PII, as duas do back-office (F-03), o heartbeat dos crons (F-87), a trilha de leitura de PII (F-34), as versões do aviso de privacidade (D8) as 6 tabelas do brand studio (Z-239) as respostas do link de aprovação (Z-216) o cofre do titular e os convites de acesso'
 );
 
 select has_table('site_private', 'shared_selections', 'seleções persistentes ficam no schema privado');
